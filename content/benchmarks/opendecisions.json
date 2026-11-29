@@ -15,8 +15,8 @@
   "publisher": "Jonathan Geuter、Andrew Cheng、David Alvarez-Melis",
   "brandIds": [],
   "year": 2026,
-  "releaseDate": "2026-10-15",
-  "version": "1.0.1（opendecisions.jsonl 固定 revision ff0b640）",
+  "releaseDate": "2026-10-12",
+  "version": "数据 v1.0.1 · 2026-10-15（固定 ff0b640）",
   "kind": "original",
   "aliases": [
     "Open Decisions",
@@ -34,7 +34,7 @@
   "taskContract": {
     "input": "一行一题的 JSON 对象：state 为输入文本或 JSON，question 含 type（choice、noul 即是/否、score 即有序档位）、instructions 与 criteria。",
     "output": "一个 JSONL 预测文件，每行 {\"id\": …, \"probs\": {…}}，choice 给每个 label 一个概率、是/否给 yes 与 no、score 给每个档位一个概率。",
-    "environment": "纯本地判分：score.py 只用 Python 标准库，读取同目录 opendecisions.jsonl；predict_letters.py 另需 torch、transformers 与 accelerate 才能自己跑推断。",
+    "environment": "score.py 只用 Python 标准库判分。分数对缺失预测按错处理；概率必须有限、非负，且总和与 1 的偏差不得超过 0.01。",
     "sourceUrls": [
       "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
       "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
@@ -67,8 +67,8 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "Hugging Face 直取，无需登录或接受条款；数据卡明示请不要用于训练。",
-      "自备被测模型产出预测 JSONL；概率须为有限非负且和落在 1 的 0.01 容差内，缺预测按答错计。"
+      "公开 test 数据无需登录；数据卡要求不作训练使用。",
+      "运行判分需自行准备预测 JSONL；示例的题型和格式对应同一真实记录。"
     ],
     "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions",
     "sourceUrls": [
@@ -79,7 +79,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "数据 CC BY-SA 4.0（© 2026 Jonathan Geuter、Andrew Cheng、David Alvarez-Melis）；score.py 与 predict_letters.py 为 MIT。",
-    "scope": "仅节选 opendecisions.jsonl 首行这一条题目的原文对象，以及 score.py 的公开计分口径。",
+    "scope": "仅展示官方数据文件中的两条安全样例，按 CC BY-SA 4.0 署名；不转载整个题库。",
     "boundaries": [
       "ShareAlike：本站对该题原文的引用同样按 CC BY-SA 4.0 提供，转载或改编须署名、注明改动并沿用同一许可。",
       "310 条取自真实请求的题目沿用各自源许可（Chatbot Arena 55k 为 Apache-2.0、Dolly 为 CC BY-SA 3.0、GSM8K 与 MATH-500 为 MIT），由各条 provenance 逐条写明；示例所选题目不属这一类。",
@@ -93,7 +93,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认展示 opendecisions.jsonl 首行原题、四个选项含义、参考答案与诱饵答案，以及 score.py 对 choice 题的口径。",
+    "reason": "可查看报销信息路由的真实标签，也可查看掷骰子校准题的精确概率分布。两条的原始对象均可核对。",
     "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
@@ -103,7 +103,7 @@
   },
   "metric": {
     "name": "Capability（Intelligence 与 Calibration 的均值）",
-    "description": "Intelligence 为扣掉猜对概率后的准确率，按题型分别算再按难度档加权（easy 0.1、standard 0.2、judge 0.3、hard 0.4），三种题型等权；Calibration 为分题型的期望校准误差得分；两者均值即 Capability。是/否题以 P(yes) ≥ 0.5 判为 yes。129 条 calibration 题另报预测与真值分布的总变差距离，不计入 Capability。",
+    "description": "Capability 为 Intelligence 与 Calibration 的均值。Intelligence 将选择题和是非题按随机机会校正，有序题比较期望档位的误差，按难度 0.1／0.2／0.3／0.4 加权，再按题型等权。Calibration 中，选择题只看 hard 档的置信度校准；是非题校准 P(yes)；有序题结合置信度误差与有序概率误差。129 条精确分布题还单列总变差距离（TVD），不把这个 TVD 直接计入 Capability。",
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py",
@@ -137,20 +137,6 @@
       ]
     }
   ],
-  "researchNotes": [
-    {
-      "text": "2026-11-27 实抓 opendecisions.jsonl（4,931,936 字节）并取首行作样例；未下载其余文件之外的任何资料，也未运行 score.py 或任何模型。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
-      ]
-    },
-    {
-      "text": "示例 raw 是该行 JSON 的完整对象，未删字段、未改名，也未把中文解读写回原始字段；节选与原文逐字核对过。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
-      ]
-    }
-  ],
   "sources": [
     {
       "label": "数据卡与格式、榜单说明（固定 revision）",
@@ -176,6 +162,16 @@
       "label": "官方评分脚本（固定 revision）",
       "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py",
       "role": "code"
+    },
+    {
+      "label": "1.0 首次发布（2026-10-12）",
+      "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/commit/47cbcdaf2cea67d98ce70bed236f47f4bb2bdd98",
+      "role": "release"
+    },
+    {
+      "label": "1.0.1 数据卡修订（2026-10-15）",
+      "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/commit/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe",
+      "role": "release"
     }
   ],
   "related": [
@@ -189,41 +185,19 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "sampleSet": {
-    "retrievedAt": "2026-11-27",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
         "id": "jb16-llm_router-9a24706d03",
         "title": "把三条报销行整理成 JSON 的请求该路由到哪一类任务",
         "shortTitle": "任务类型路由",
         "type": "record",
-        "prompt": "这是数据集的第 1 行题。模型读到三条差旅报销行，要求判断这段请求属于哪一类路由任务，并为 chitchat、creative_writing、extraction_json、data_analysis 四个类别各给出一个概率，四个概率之和为 1。只挑一个类别或只输出标签都不合要求。",
+        "prompt": "收到三笔报销记录。请求将商户、日期、美元金额整理成 JSON。应当分给哪一类任务？请为闲聊（chitchat）、创作（creative_writing）、信息提取（extraction_json）或数据分析（data_analysis）分别给出概率。原始记录和选项定义见下方。",
         "promptOrigin": "editorial",
-        "walkthrough": {
-          "summary": "正确答案不是「数据分析」而是「结构化抽取」。作者把 data_analysis 设成诱饵，正是为了让只凭关键词猜的模型掉进去。",
-          "input": "state 原文是三条报销行加一句加工要求：Here are three expense lines from my trip. Turn them into a JSON list with fields merchant, date, amount_usd. 之后列出 Blue Cafe 14.50 美元、MetroCab 23.00 美元、Hotel Lira 189.90 美元（下文 excerpt 为逐字片段）。question.instructions 原文：Classify the task type of this request for routing. 四个选项含义为：chitchat 指寒暄无任务，creative_writing 指原创文本，extraction_json 指把已给细节抽成结构化 JSON，data_analysis 指对数据计算统计或趋势。",
-          "output": "提交的是每行一题的预测文件。数据卡给出的格式示例为 {\"id\": \"jb16-usecase-842d6d23b1\", \"probs\": {\"lower_volume\": 0.02, \"same_volume\": 0.05, \"higher_volume\": 0.9, \"not_mentioned\": 0.03}}，该示例取自另一道题，本站没有代答本题。本题参考答案 expected 为 extraction_json，trap_answer 为 data_analysis；随题发布的三个标注模型答案全部是 extraction_json，panel.mean 为 [0.0001, 0.0, 0.9999, 0.0]。",
-          "checks": [
-            "score.py 对 choice 题的口径原文：choice: 100 (acc - c) / (1 - c), c = mean of 1 / (number of options)，即先扣掉随机猜对的概率再算准确率。",
-            "数据卡对提交的要求原文：The probabilities of an item must sum to 1. Items without a prediction count as wrong.",
-            "本题 tier 为 easy，按 score.py 的 TIER_WEIGHTS，这一档权重只有 0.1，单题答对能贡献的分数有限。"
-          ],
-          "sourceField": "state",
-          "excerpts": [
-            {
-              "label": "state 原文（第 1 行）",
-              "text": "Here are three expense lines from my trip. Turn them into a JSON list with fields merchant, date, amount_usd."
-            },
-            {
-              "label": "state 原文（三条报销行）",
-              "text": "- Blue Cafe, 2024-03-02, $14.50\n- MetroCab, 2024-03-02, $23.00\n- Hotel Lira, 2024-03-04, $189.90"
-            }
-          ],
-          "note": "本站没有跑任何模型，也没有跑 score.py；panel 是作者随题发布的标注模型投票与其平均概率原值，不是本站实测。"
-        },
-        "explanation": "raw 是 opendecisions.jsonl 首行的完整 JSON 对象，保留 state、question.criteria、labels、expected、trap_answer、provenance、panel 等全部原字段与嵌套，未删减也未改写。excerpts 取自 state 的连续原文。",
+        "explanation": "参考标签来自同题 expected 字段；模型仍需返回四个概率。",
         "raw": {
           "id": "jb16-llm_router-9a24706d03",
           "family": "llm_router",
@@ -281,27 +255,109 @@
         "source": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
         "references": [
           {
-            "label": "同仓官方评分脚本",
+            "label": "原始题目文件（固定 revision）",
+            "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
+          },
+          {
+            "label": "官方评分脚本（固定 revision）",
             "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
-          },
-          {
-            "label": "数据卡（规模、字段、榜单、许可）",
-            "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
-          },
-          {
-            "label": "数据集页面",
-            "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions"
-          },
-          {
-            "label": "论文",
-            "url": "https://arxiv.org/abs/2610.17205"
           }
         ],
         "license": "CC BY-SA 4.0，© 2026 Jonathan Geuter、Andrew Cheng、David Alvarez-Melis；本站节选该题原文并保持同一许可。",
         "licensePath": "licenses/opendecisions-cc-by-sa-4-0.txt",
         "split": "官方 test split 第 1 行（2,352 题之一）",
-        "excerpt": true
+        "excerpt": true,
+        "answer": "官方标签：extraction_json（信息提取）。此题未给目标概率分布；原始记录中的 panel.mean 是标注组均值，不是标准概率。"
+      },
+      {
+        "id": "jb16-calibration-0f4fa70f11",
+        "title": "掷公平六面骰 · 报告三类概率",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "掷一次公平六面骰。请分别给出结果是质数（prime）、1（one）、合数（composite）的概率。",
+        "answer": "prime = 1/2；one = 1/6；composite = 1/3。",
+        "explanation": "目标概率来自同一记录的 target_probs。官方校准项另算提交分布与该分布的总变差距离。",
+        "raw": {
+          "id": "jb16-calibration-0f4fa70f11",
+          "family": "calibration",
+          "state": "A fair six-sided die is rolled once.",
+          "question": {
+            "type": "choice",
+            "instructions": "Which kind of number will it show? Give probabilities that match the chances.",
+            "criteria": {
+              "prime": "2, 3 or 5",
+              "one": "1",
+              "composite": "4 or 6"
+            }
+          },
+          "labels": [
+            "prime",
+            "one",
+            "composite"
+          ],
+          "expected": "prime",
+          "trap_answer": null,
+          "group": null,
+          "provenance": {
+            "source": "OpenDecisions, generated by code (gen_calib)",
+            "license": "CC BY-SA 4.0",
+            "rationale": "Primes 2,3,5 (3/6); 1 (1/6); 4,6 (2/6)."
+          },
+          "tier": "easy",
+          "language": "en",
+          "use_case": "other",
+          "topic": "math",
+          "label_source": "programmatic",
+          "panel": {
+            "models": [
+              "glm47",
+              "gptoss",
+              "q38"
+            ],
+            "answers": {
+              "glm47": "prime",
+              "gptoss": "prime",
+              "q38": "prime"
+            },
+            "mean": [
+              0.8335,
+              0.1665,
+              0.0
+            ],
+            "status": "unanimous"
+          },
+          "target_probs": {
+            "prime": 0.5,
+            "one": 0.16666666666666666,
+            "composite": 0.3333333333333333
+          }
+        },
+        "source": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
+        "license": "CC BY-SA 4.0，© 2026 Jonathan Geuter、Andrew Cheng、David Alvarez-Melis；本站节选该题原文并保持同一许可。",
+        "licensePath": "licenses/opendecisions-cc-by-sa-4-0.txt",
+        "split": "官方 test · JSONL 第 2310 行（从 1 计）",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "原始题目文件（固定 revision）",
+            "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
+          },
+          {
+            "label": "官方评分脚本（固定 revision）",
+            "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
+          }
+        ]
       }
     ]
+  },
+  "interpretation": {
+    "versionChanges": {
+      "text": "1.0 数据首次上传于 2026-10-12，1.0.1 于 10 月 15 日更新 README 并将发布分组标为 test。固定文件内容和计分应按具体修订比较。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/commit/47cbcdaf2cea67d98ce70bed236f47f4bb2bdd98",
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/commit/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe",
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+      ]
+    }
   }
 }

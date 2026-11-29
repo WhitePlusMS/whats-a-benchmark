@@ -14,58 +14,69 @@
     "matharena"
   ],
   "year": 2026,
-  "version": "arxivlean-0626；2026-06数据集",
+  "version": "公开三期；站内样例固定为 2026-06（46 题）",
   "kind": "original",
   "aliases": [
     "MathArena · ArXivLean"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "使用近期arXiv论文中的研究级数学命题，评估模型在Lean中构造可机器核验的完整证明的能力；题目陈述已抽取并形式化，重点是证明求解。",
-    "task": "针对近期arXiv研究中的数学定理，提交符合给定形式化陈述的完整Lean证明。",
+    "summary": "从近期 arXiv 论文抽取命题并核查 Lean 形式化后，让模型求解；不同月份更新题集和工具链。",
+    "task": "三月、六月以补全证明为主；九月版本要求对给出的 53 个 Lean 命题证明或反驳。",
     "sourceUrls": [
-      "https://matharena.ai/arxivlean/"
+      "https://matharena.ai/arxivlean/",
+      "https://matharena.ai/competitions",
+      "https://matharena.ai/?comp=arxivlean--september"
     ]
   },
   "taskContract": {
-    "input": "problem 中的自然语言定理与 formal_statement 中待补完的 Lean 声明；source/title/authors 用于溯源。六月数据不提供完整参考证明。",
-    "output": "完整 Lean 文件，含给定定理的证明及所需 lemma/定义；不能通过新增公理、改定义或改变定理意义绕过校验。",
-    "environment": "官方工具配置以Lean 4.29.0、Axle、Loogle和LeanExplore为主，最多200次工具调用；Aristotle使用自己的环境及Lean 4.28.0。",
+    "input": "六月任务提供自然语言命题与待补完的 Lean 声明；可按论文编号追溯原文。",
+    "output": "交付可通过核验的 Lean 代码，保留原声明，不以改写定理、增加公理或留下 sorry 绕过校验。",
+    "environment": "按版本和运行配置使用配套工具：三月首发说明与当前工具文档并非同一个环境；九月是 Lean 4.34.1，Aristotle 等独立运行可能用不同环境。",
     "sourceUrls": [
       "https://matharena.ai/arxivlean/",
-      "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md"
+      "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md",
+      "https://matharena.ai/competitions",
+      "https://matharena.ai/?comp=arxivlean--september"
     ]
   },
   "dataProfile": {
-    "summary": "2026-06问题与形式化陈述公开，可沿来源追溯arXiv论文。",
+    "summary": "月份是 arXiv 题源批次，不是公开上传日；本站五个案例都来自固定六月快照。",
     "disclosure": "complete",
     "scale": [
-      "2026-06公开版：46题。"
+      "三月首批 41 题，2026-04-21 对外发布；六月批次 46 题，2026-08-25 初次上传；九月批次 53 题，2026-10-16 发布。"
     ],
     "splits": [
-      "Hugging Face以train标签存放46条记录；该存储标签不代表可用作训练的官方评测协议。"
+      "官方评测记录存于 HF train 标签，不等于模型训练集。"
     ],
     "fields": [
-      "固定六月数据实际7列：problem_idx、problem、answer、formal_statement、source、title、authors。",
-      "answer与formal_statement是不同字段；formal_statement中待完成的证明位置不能当作模型已获完整证明，字段具体语义按官方工具协议解释。"
+      "六月 7 字段：problem_idx、problem、answer、formal_statement、source、title、authors。",
+      "已核对的五条 answer 等于含 sorry 的 formal_statement，不能当作完整参考证明。"
     ],
     "files": [
-      "arxivlean-0626 的 HF data/ Parquet 发布 46 条 train 记录；README_arxivlean.md 说明 Lean 工具与验证协议。"
+      "六月固定版：1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet。"
     ],
     "sourceUrls": [
+      "https://matharena.ai/competitions",
+      "https://huggingface.co/datasets/MathArena/arxivlean-0326",
       "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+      "https://huggingface.co/datasets/MathArena/arxivlean-0926",
       "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "可访问Hugging Face数据；复现工具评测需匹配Lean/Mathlib及所用工具配置。"
+      "公开数据可读取；要复跑需按具体月份与模型配置匹配 Lean、Mathlib 与工具环境。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/MathArena/arxivlean-0626"
+      "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/MathArena/arxivlean-0326",
+      "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+      "https://huggingface.co/datasets/MathArena/arxivlean-0926",
+      "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md"
     ],
-    "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626"
+    "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
   },
   "reusePolicy": {
     "status": "permitted",
@@ -82,19 +93,22 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "5 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "五条六月正式题的原始 Lean 声明、提交要求和对应论文；没有把字段名 answer 当成证明。",
     "sourceUrls": [
       "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
       "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md",
-      "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6"
-    ]
+      "https://matharena.ai/?comp=arxivlean--june"
+    ],
+    "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
   },
   "metric": {
     "name": "形式化证明通过率",
-    "description": "在固定Lean环境中校验最终文件，必须保留原定理意义，不能额外引入公理或改变定义。编译成功只有同时通过声明与信任边界检查才算正确。",
+    "description": "形式化提交按是否通过校验计分；仅能编译不够，还要严格比对原声明，并通过公理和信任边界检查。不要直接混比不同月份数据或工具配置。",
     "direction": "higher",
     "sourceUrls": [
-      "https://matharena.ai/arxivlean/"
+      "https://matharena.ai/arxivlean/",
+      "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md",
+      "https://matharena.ai/competitions"
     ]
   },
   "limitations": [
@@ -106,94 +120,69 @@
       ]
     },
     {
-      "text": "Lean版本影响证明可编译性，尤其要区分Aristotle例外环境。",
+      "text": "Lean/Mathlib 与工具配置随版本和模型而不同，不将首批设备配置套用给六月和九月。",
       "sourceUrls": [
         "https://matharena.ai/arxivlean/",
-        "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md"
-      ]
-    }
-  ],
-  "researchNotes": [
-    {
-      "text": "本条目数据规模固定为2026-06的46题，不把首版2026-03的41题或文章截图当作同一快照。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626"
-      ]
-    },
-    {
-      "text": "本轮核对官方公开材料，未实际运行评测或复核某个模型的成绩。",
-      "sourceUrls": [
-        "https://matharena.ai/arxivlean/"
-      ]
-    },
-    {
-      "text": "本站所选记录 1：config=default，split=train，源文件 SHA-256=0bc14398faf9fe0f108effbafecdca589793fc0db56fe359c3b7b26b14860c9a，完整原记录 SHA-256=df2bbf2a6438da1901ba51ed183bd3925f0126b5c0bbfcf063ec0d4f1d94b147。raw 只保留任务和评分字段，排除第三方参考材料/空字段/模型结果；原题未改。 代码题面直接采用 formal_statement 原字段，problem 仍在 raw；不提供完整证明答案。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“An Improved Lower Bound for the Three-Dimensional Blaschke--Lebesgue Problem from Spectral and Dual Perspectives · problem 5”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→5条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
-        "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6",
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md",
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626"
+        "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md",
+        "https://matharena.ai/competitions"
       ]
     }
   ],
   "sources": [
     {
-      "label": "MathArena ArXivLean methodology",
+      "label": "MathArena 首发说明（2026-04-21）",
       "url": "https://matharena.ai/arxivlean/",
+      "role": "release"
+    },
+    {
+      "label": "MathArena 各期任务与题量",
+      "url": "https://matharena.ai/competitions",
       "role": "definition"
     },
     {
-      "label": "MathArena ArXivLean June 2026 dataset",
+      "label": "三月原始数据 · 41 题",
+      "url": "https://huggingface.co/datasets/MathArena/arxivlean-0326",
+      "role": "data"
+    },
+    {
+      "label": "六月原始数据 · 46 题",
       "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626",
       "role": "data"
     },
     {
-      "label": "MathArena ArXivLean README",
-      "url": "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md",
-      "role": "readme"
-    },
-    {
-      "label": "ArXivLean 六月官方逐题 Viewer",
-      "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/viewer/default/train",
+      "label": "九月原始数据 · 53 题",
+      "url": "https://huggingface.co/datasets/MathArena/arxivlean-0926",
       "role": "data"
     },
     {
-      "label": "所选真实记录的固定版本数据文件",
+      "label": "六月固定原始数据",
       "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
       "role": "data"
     },
     {
-      "label": "所选数据快照的许可说明",
+      "label": "六月固定版许可",
       "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md",
-      "role": "data"
+      "role": "access"
     },
     {
-      "label": "所选材料的固定许可或来源证据",
-      "url": "https://arxiv.org/abs/2606.00316v1",
-      "role": "paper"
+      "label": "作者工具与判分说明",
+      "url": "https://github.com/eth-sri/matharena/blob/main/readmes/README_arxivlean.md",
+      "role": "code"
     },
     {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6",
-      "role": "data"
+      "label": "六月正式榜单",
+      "url": "https://matharena.ai/?comp=arxivlean--june",
+      "role": "leaderboard"
+    },
+    {
+      "label": "九月正式榜单",
+      "url": "https://matharena.ai/?comp=arxivlean--september",
+      "role": "leaderboard"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-21",
-  "updatedAt": "2026-10-20",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "interpretation": {
     "judge": {
       "text": "验证最终 Lean 文件与原声明及公理信任边界，能编译但改写原定理的输出不计正确；所需辅助结果未必已存在于 Mathlib。",
@@ -203,22 +192,23 @@
       ]
     },
     "comparison": {
-      "text": "固定六月 46 题、Lean 与工具预算；Aristotle 的自有环境/Lean 4.28 与主工具协议的 Lean 4.29 需分别记录。",
+      "text": "比较前先固定同月任务及运行环境；本站样例全是六月题，最新九月榜单另有 53 题。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/MathArena/arxivlean-0626",
-        "https://matharena.ai/arxivlean/"
+        "https://matharena.ai/competitions",
+        "https://matharena.ai/?comp=arxivlean--june",
+        "https://matharena.ai/?comp=arxivlean--september"
       ]
     }
   },
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
         "id": "1",
-        "title": "子水平集凸性的 Lean 证明目标",
+        "title": "六月第 1 题 · 证明子水平集凸性",
         "type": "code",
-        "prompt": "theorem sublevel_convex_of_hessian_posDef_on_superlevel (n : ℕ) (f : (Fin n → ℝ) → ℝ) (c : ℝ)\n    (hf : ContDiff ℝ ⊤ f)\n    (hH : ∀ x : Fin n → ℝ, c ≤ f x →\n      (Matrix.of fun i j : Fin n =>\n        ((fderiv ℝ (fun y : Fin n → ℝ => fderiv ℝ f y) x) (Pi.single i (1 : ℝ)))\n          (Pi.single j (1 : ℝ))).PosDef) :\n    Convex ℝ {x : Fin n → ℝ | f x ≤ c} := by\n  sorry\n",
-        "explanation": "原记录的 formal_statement 含 sorry，是需要补完的 Lean 证明目标，不是完整证明或参考答案。自然语言命题保留在原始数据中；这里只展示原字段，不运行 Lean。",
+        "prompt": "补全以下 Lean 声明的证明，保留原定理，不得引入额外公理或留下 sorry。\n\ntheorem sublevel_convex_of_hessian_posDef_on_superlevel (n : ℕ) (f : (Fin n → ℝ) → ℝ) (c : ℝ)\n    (hf : ContDiff ℝ ⊤ f)\n    (hH : ∀ x : Fin n → ℝ, c ≤ f x →\n      (Matrix.of fun i j : Fin n =>\n        ((fderiv ℝ (fun y : Fin n → ℝ => fderiv ℝ f y) x) (Pi.single i (1 : ℝ)))\n          (Pi.single j (1 : ℝ))).PosDef) :\n    Convex ℝ {x : Fin n → ℝ | f x ≤ c} := by\n  sorry",
+        "explanation": "原数据中 answer 与 formal_statement 在此条完全相同，都是待填声明，不是参考证明。原自然语言命题、声明、论文编号及作者见原始数据。",
         "raw": {
           "problem_idx": 1,
           "problem": "Let $f: \\mathbb{R}^n \\to \\mathbb{R}$ be a smooth function, and let $c \\in \\mathbb{R}$. If the Hessian of $f$ is positive definite at every point $x \\in \\mathbb{R}^n$ such that $f(x) \\ge c$, then the sublevel set $\\{x \\in \\mathbb{R}^n \\mid f(x) \\le c\\}$ is convex.\n",
@@ -228,95 +218,152 @@
           "authors": "Tudor Micu; Cornel Pintea; George C. Ţurcaş"
         },
         "source": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
-        "split": "train",
+        "split": "2026-06 公开评测 · HF 存储标签 train · problem_idx=1",
         "excerpt": true,
-        "license": "CC-BY-SA-4.0 · MathArena June 2026 dataset by Jasper Dekoninck et al.; source paper authors retained in sourcePaper; redistributed record under CC BY-SA 4.0",
-        "licensePath": "licenses/matharena-arxivlean-sample-source.txt"
+        "license": "MathArena 2026-06 数据集，CC BY-SA 4.0；本站将提交要求译为中文，Lean 原声明与来源信息保留，改编同许可。",
+        "licensePath": "licenses/matharena-arxivlean-sample-source.txt",
+        "shortTitle": "六月第 1 题",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "该题对应的 arXiv 论文",
+            "url": "https://arxiv.org/abs/2606.00316"
+          },
+          {
+            "label": "六月固定数据文件",
+            "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
+          }
+        ]
       },
       {
         "id": "2",
-        "title": "Exact values of rainbow Turán numbers for fan graphs and even wheel graphs · problem 2",
-        "type": "text",
-        "prompt": "For integers $n$ and $t$ with $t \\geq 2$ and $n > 230t$, the rainbow Turán number $\\text{ex}^*(n, F_t)$ is equal to $\\lfloor n^2/4 \\rfloor + (t-1)\\lfloor n/2 \\rfloor - D_n$, where $D_n = 1$ if $n \\equiv 2 \\pmod 4$ and $D_n = 0$ otherwise. Here, a $t$-fan $F_t$ is a graph formed by $t$ triangles sharing exactly one common vertex, and the rainbow Turán number $\\text{ex}^*(n, H)$ is defined as the maximum number of edges in a properly edge-colored graph with $n$ vertices that does not contain a rainbow subgraph isomorphic to $H$ (a subgraph where all edges have distinct colors).\n",
-        "explanation": "自然语言给出彩虹 Turán 数的精确公式，formal_statement 将最大性、适当边着色和排除彩虹子图写成 Lean 目标。源内名为 answer 的字段仍含 sorry，只有待补证明声明，不能当作完整证明。",
+        "title": "六月第 2 题 · 证明扇图的彩虹 Turán 数",
+        "type": "code",
+        "prompt": "补全以下 Lean 声明的证明，保留原定理，不得引入额外公理或留下 sorry。\n\ntheorem rainbow_turan_fan_statement (n t : ℕ) (ht : 2 ≤ t) (hn : 230 * t < n) :\n    IsGreatest\n      {m : ℕ |\n        ∃ (G : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℕ),\n          (∀ (v : Fin n) (e₁ e₂ : Sym2 (Fin n)),\n              e₁ ∈ G.incidenceSet v → e₂ ∈ G.incidenceSet v →\n                e₁ ≠ e₂ → c e₁ ≠ c e₂) ∧\n          (¬ ∃ (x : Fin n) (w : Fin t × Fin 2 → Fin n),\n              Function.Injective w ∧\n              (∀ p : Fin t × Fin 2, w p ≠ x) ∧\n              (∀ i : Fin t,\n                G.Adj x (w (i, 0)) ∧\n                G.Adj x (w (i, 1)) ∧\n                G.Adj (w (i, 0)) (w (i, 1))) ∧\n              Set.InjOn c\n                {e : Sym2 (Fin n) |\n                  ∃ i : Fin t,\n                    e = s(x, w (i, 0)) ∨\n                    e = s(x, w (i, 1)) ∨\n                    e = s(w (i, 0), w (i, 1))}) ∧\n          m = Nat.card G.edgeSet}\n      (n ^ 2 / 4 + (t - 1) * (n / 2) - if n % 4 = 2 then 1 else 0) := by\n  sorry",
+        "explanation": "原数据中 answer 与 formal_statement 在此条完全相同，都是待填声明，不是参考证明。原自然语言命题、声明、论文编号及作者见原始数据。",
         "raw": {
           "problem_idx": 2,
           "problem": "For integers $n$ and $t$ with $t \\geq 2$ and $n > 230t$, the rainbow Turán number $\\text{ex}^*(n, F_t)$ is equal to $\\lfloor n^2/4 \\rfloor + (t-1)\\lfloor n/2 \\rfloor - D_n$, where $D_n = 1$ if $n \\equiv 2 \\pmod 4$ and $D_n = 0$ otherwise. Here, a $t$-fan $F_t$ is a graph formed by $t$ triangles sharing exactly one common vertex, and the rainbow Turán number $\\text{ex}^*(n, H)$ is defined as the maximum number of edges in a properly edge-colored graph with $n$ vertices that does not contain a rainbow subgraph isomorphic to $H$ (a subgraph where all edges have distinct colors).\n",
-          "answer": "theorem rainbow_turan_fan_statement (n t : ℕ) (ht : 2 ≤ t) (hn : 230 * t < n) :\n    IsGreatest\n      {m : ℕ |\n        ∃ (G : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℕ),\n          (∀ (v : Fin n) (e₁ e₂ : Sym2 (Fin n)),\n              e₁ ∈ G.incidenceSet v → e₂ ∈ G.incidenceSet v →\n                e₁ ≠ e₂ → c e₁ ≠ c e₂) ∧\n          (¬ ∃ (x : Fin n) (w : Fin t × Fin 2 → Fin n),\n              Function.Injective w ∧\n              (∀ p : Fin t × Fin 2, w p ≠ x) ∧\n              (∀ i : Fin t,\n                G.Adj x (w (i, 0)) ∧\n                G.Adj x (w (i, 1)) ∧\n                G.Adj (w (i, 0)) (w (i, 1))) ∧\n              Set.InjOn c\n                {e : Sym2 (Fin n) |\n                  ∃ i : Fin t,\n                    e = s(x, w (i, 0)) ∨\n                    e = s(x, w (i, 1)) ∨\n                    e = s(w (i, 0), w (i, 1))}) ∧\n          m = Nat.card G.edgeSet}\n      (n ^ 2 / 4 + (t - 1) * (n / 2) - if n % 4 = 2 then 1 else 0) := by\n  sorry\n",
           "formal_statement": "theorem rainbow_turan_fan_statement (n t : ℕ) (ht : 2 ≤ t) (hn : 230 * t < n) :\n    IsGreatest\n      {m : ℕ |\n        ∃ (G : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℕ),\n          (∀ (v : Fin n) (e₁ e₂ : Sym2 (Fin n)),\n              e₁ ∈ G.incidenceSet v → e₂ ∈ G.incidenceSet v →\n                e₁ ≠ e₂ → c e₁ ≠ c e₂) ∧\n          (¬ ∃ (x : Fin n) (w : Fin t × Fin 2 → Fin n),\n              Function.Injective w ∧\n              (∀ p : Fin t × Fin 2, w p ≠ x) ∧\n              (∀ i : Fin t,\n                G.Adj x (w (i, 0)) ∧\n                G.Adj x (w (i, 1)) ∧\n                G.Adj (w (i, 0)) (w (i, 1))) ∧\n              Set.InjOn c\n                {e : Sym2 (Fin n) |\n                  ∃ i : Fin t,\n                    e = s(x, w (i, 0)) ∨\n                    e = s(x, w (i, 1)) ∨\n                    e = s(w (i, 0), w (i, 1))}) ∧\n          m = Nat.card G.edgeSet}\n      (n ^ 2 / 4 + (t - 1) * (n / 2) - if n % 4 = 2 then 1 else 0) := by\n  sorry\n",
           "source": "2606.00976",
           "title": "Exact values of rainbow Turán numbers for fan graphs and even wheel graphs",
           "authors": "Xinmin Hou; Daoguang Xiong"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6",
-        "split": "train / row_idx=1 / problem_idx=2",
-        "excerpt": false,
-        "license": "CC-BY-SA-4.0 · MathArena June 2026 dataset by Jasper Dekoninck et al.; source paper authors retained in sourcePaper; redistributed record under CC BY-SA 4.0",
-        "licensePath": "licenses/matharena-arxivlean-sample-source.txt"
+        "source": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "split": "2026-06 公开评测 · HF 存储标签 train · problem_idx=2",
+        "excerpt": true,
+        "license": "MathArena 2026-06 数据集，CC BY-SA 4.0；本站将提交要求译为中文，Lean 原声明与来源信息保留，改编同许可。",
+        "licensePath": "licenses/matharena-arxivlean-sample-source.txt",
+        "shortTitle": "六月第 2 题",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "该题对应的 arXiv 论文",
+            "url": "https://arxiv.org/abs/2606.00976"
+          },
+          {
+            "label": "六月固定数据文件",
+            "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
+          }
+        ]
       },
       {
         "id": "3",
-        "title": "A construction of spherical $5$-designs with $O(d^2)$ points · problem 3",
-        "type": "text",
-        "prompt": "For every integer $d \\ge 1$, there exists an equal-weight spherical $5$-design in the unit sphere $\\mathbb{S}^{d-1} \\subset \\mathbb{R}^d$ consisting of at most $72d^2$ points.\n",
-        "explanation": "任务是形式化证明存在至多72d²个点的等权球面5-design，Lean 声明把它写成有限点集及低阶矩等式。原 answer 含 sorry，本站保留原字段而不将其显示为已完成的参考证明。",
+        "title": "六月第 3 题 · 证明球面 5-设计的点数上界",
+        "type": "code",
+        "prompt": "补全以下 Lean 声明的证明，保留原定理，不得引入额外公理或留下 sorry。\n\ntheorem exists_equal_weight_spherical_five_design (d : ℕ) (hd : 1 ≤ d) :\n    ∃ X : Finset (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) (1 : ℝ)),\n      X.card ≤ 72 * d ^ 2 ∧\n        ∀ α : Fin d → ℕ,\n          Finset.univ.sum α ≤ 5 →\n            (X.card : ℝ)⁻¹ *\n                (X.sum fun x =>\n                  Finset.univ.prod fun i : Fin d =>\n                    ((x : EuclideanSpace ℝ (Fin d)) i) ^ (α i)) =\n              if h : ∀ i : Fin d, Even (α i) then\n                (Finset.univ.prod fun i : Fin d =>\n                    ((Nat.factorial (α i) : ℝ) /\n                      ((2 : ℝ) ^ (α i / 2) * (Nat.factorial (α i / 2) : ℝ)))) /\n                  ((Finset.range (Finset.univ.sum α / 2)).prod fun j : ℕ =>\n                    (d : ℝ) + 2 * (j : ℝ))\n              else\n                0 := by\n  sorry",
+        "explanation": "原数据中 answer 与 formal_statement 在此条完全相同，都是待填声明，不是参考证明。原自然语言命题、声明、论文编号及作者见原始数据。",
         "raw": {
           "problem_idx": 3,
           "problem": "For every integer $d \\ge 1$, there exists an equal-weight spherical $5$-design in the unit sphere $\\mathbb{S}^{d-1} \\subset \\mathbb{R}^d$ consisting of at most $72d^2$ points.\n",
-          "answer": "theorem exists_equal_weight_spherical_five_design (d : ℕ) (hd : 1 ≤ d) :\n    ∃ X : Finset (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) (1 : ℝ)),\n      X.card ≤ 72 * d ^ 2 ∧\n        ∀ α : Fin d → ℕ,\n          Finset.univ.sum α ≤ 5 →\n            (X.card : ℝ)⁻¹ *\n                (X.sum fun x =>\n                  Finset.univ.prod fun i : Fin d =>\n                    ((x : EuclideanSpace ℝ (Fin d)) i) ^ (α i)) =\n              if h : ∀ i : Fin d, Even (α i) then\n                (Finset.univ.prod fun i : Fin d =>\n                    ((Nat.factorial (α i) : ℝ) /\n                      ((2 : ℝ) ^ (α i / 2) * (Nat.factorial (α i / 2) : ℝ)))) /\n                  ((Finset.range (Finset.univ.sum α / 2)).prod fun j : ℕ =>\n                    (d : ℝ) + 2 * (j : ℝ))\n              else\n                0 := by\n  sorry\n",
           "formal_statement": "theorem exists_equal_weight_spherical_five_design (d : ℕ) (hd : 1 ≤ d) :\n    ∃ X : Finset (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) (1 : ℝ)),\n      X.card ≤ 72 * d ^ 2 ∧\n        ∀ α : Fin d → ℕ,\n          Finset.univ.sum α ≤ 5 →\n            (X.card : ℝ)⁻¹ *\n                (X.sum fun x =>\n                  Finset.univ.prod fun i : Fin d =>\n                    ((x : EuclideanSpace ℝ (Fin d)) i) ^ (α i)) =\n              if h : ∀ i : Fin d, Even (α i) then\n                (Finset.univ.prod fun i : Fin d =>\n                    ((Nat.factorial (α i) : ℝ) /\n                      ((2 : ℝ) ^ (α i / 2) * (Nat.factorial (α i / 2) : ℝ)))) /\n                  ((Finset.range (Finset.univ.sum α / 2)).prod fun j : ℕ =>\n                    (d : ℝ) + 2 * (j : ℝ))\n              else\n                0 := by\n  sorry\n",
           "source": "2606.01376",
           "title": "A construction of spherical $5$-designs with $O(d^2)$ points",
           "authors": "Andrii Arman; Andriy Bondarenko; Andriy Prymak; Danylo Radchenko"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6",
-        "split": "train / row_idx=2 / problem_idx=3",
-        "excerpt": false,
-        "license": "CC-BY-SA-4.0 · MathArena June 2026 dataset by Jasper Dekoninck et al.; source paper authors retained in sourcePaper; redistributed record under CC BY-SA 4.0",
-        "licensePath": "licenses/matharena-arxivlean-sample-source.txt"
+        "source": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "split": "2026-06 公开评测 · HF 存储标签 train · problem_idx=3",
+        "excerpt": true,
+        "license": "MathArena 2026-06 数据集，CC BY-SA 4.0；本站将提交要求译为中文，Lean 原声明与来源信息保留，改编同许可。",
+        "licensePath": "licenses/matharena-arxivlean-sample-source.txt",
+        "shortTitle": "六月第 3 题",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "该题对应的 arXiv 论文",
+            "url": "https://arxiv.org/abs/2606.01376"
+          },
+          {
+            "label": "六月固定数据文件",
+            "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
+          }
+        ]
       },
       {
         "id": "4",
-        "title": "Real Matrices as Linear Combinations of Three Orthogonal Matrices · problem 4",
-        "type": "text",
-        "prompt": "For any positive integer n and any n x n matrix A over the real numbers, there exist real numbers c_1, c_2, c_3 and orthogonal n x n real matrices O_1, O_2, O_3 such that A = c_1 O_1 + c_2 O_2 + c_3 O_3.\n",
-        "explanation": "需要证明任意实方阵可写成三个正交矩阵的实线性组合；形式化目标同时约束正交性和线性组合等式。原 answer 只有含 sorry 的声明，没有可核验的完整 Lean 证明。",
+        "title": "六月第 4 题 · 证明实矩阵可由三个正交矩阵线性组合",
+        "type": "code",
+        "prompt": "补全以下 Lean 声明的证明，保留原定理，不得引入额外公理或留下 sorry。\n\ntheorem matrix_as_sum_three_orthogonal (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ) :\n    ∃ (c₁ c₂ c₃ : ℝ) (O₁ O₂ O₃ : Matrix (Fin n) (Fin n) ℝ),\n      Matrix.transpose O₁ * O₁ = 1 ∧\n        Matrix.transpose O₂ * O₂ = 1 ∧\n          Matrix.transpose O₃ * O₃ = 1 ∧\n            A = c₁ • O₁ + c₂ • O₂ + c₃ • O₃ := by\n  sorry",
+        "explanation": "原数据中 answer 与 formal_statement 在此条完全相同，都是待填声明，不是参考证明。原自然语言命题、声明、论文编号及作者见原始数据。",
         "raw": {
           "problem_idx": 4,
           "problem": "For any positive integer n and any n x n matrix A over the real numbers, there exist real numbers c_1, c_2, c_3 and orthogonal n x n real matrices O_1, O_2, O_3 such that A = c_1 O_1 + c_2 O_2 + c_3 O_3.\n",
-          "answer": "theorem matrix_as_sum_three_orthogonal (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ) :\n    ∃ (c₁ c₂ c₃ : ℝ) (O₁ O₂ O₃ : Matrix (Fin n) (Fin n) ℝ),\n      Matrix.transpose O₁ * O₁ = 1 ∧\n        Matrix.transpose O₂ * O₂ = 1 ∧\n          Matrix.transpose O₃ * O₃ = 1 ∧\n            A = c₁ • O₁ + c₂ • O₂ + c₃ • O₃ := by\n  sorry\n",
           "formal_statement": "theorem matrix_as_sum_three_orthogonal (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ) :\n    ∃ (c₁ c₂ c₃ : ℝ) (O₁ O₂ O₃ : Matrix (Fin n) (Fin n) ℝ),\n      Matrix.transpose O₁ * O₁ = 1 ∧\n        Matrix.transpose O₂ * O₂ = 1 ∧\n          Matrix.transpose O₃ * O₃ = 1 ∧\n            A = c₁ • O₁ + c₂ • O₂ + c₃ • O₃ := by\n  sorry\n",
           "source": "2606.01519",
           "title": "Real Matrices as Linear Combinations of Three Orthogonal Matrices",
           "authors": "Zhekai Pang"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6",
-        "split": "train / row_idx=3 / problem_idx=4",
-        "excerpt": false,
-        "license": "CC-BY-SA-4.0 · MathArena June 2026 dataset by Jasper Dekoninck et al.; source paper authors retained in sourcePaper; redistributed record under CC BY-SA 4.0",
-        "licensePath": "licenses/matharena-arxivlean-sample-source.txt"
+        "source": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "split": "2026-06 公开评测 · HF 存储标签 train · problem_idx=4",
+        "excerpt": true,
+        "license": "MathArena 2026-06 数据集，CC BY-SA 4.0；本站将提交要求译为中文，Lean 原声明与来源信息保留，改编同许可。",
+        "licensePath": "licenses/matharena-arxivlean-sample-source.txt",
+        "shortTitle": "六月第 4 题",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "该题对应的 arXiv 论文",
+            "url": "https://arxiv.org/abs/2606.01519"
+          },
+          {
+            "label": "六月固定数据文件",
+            "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
+          }
+        ]
       },
       {
         "id": "5",
-        "title": "An Improved Lower Bound for the Three-Dimensional Blaschke--Lebesgue Problem from Spectral and Dual Perspectives · problem 5",
-        "type": "text",
-        "prompt": "Let K be a convex body in \\mathbb{R}^3$ having constant width $d$. Then the volume of $K$ is bounded below by $\\frac{4\\pi}{33}d^3$.\n",
-        "explanation": "任务将三维等宽凸体的体积下界写成 Lean 定理，条件包括紧致、凸性、非空内部与各方向宽度。原 answer 含 sorry；本站展示真实证明目标，不补写证明。",
+        "title": "六月第 5 题 · 证明三维等宽凸体的体积下界",
+        "type": "code",
+        "prompt": "补全以下 Lean 声明的证明，保留原定理，不得引入额外公理或留下 sorry。\n\ntheorem constant_width_convex_body_volume_lower_bound\n    (K : Set (EuclideanSpace ℝ (Fin 3))) (d : ℝ)\n    (hK_compact : IsCompact K)\n    (hK_convex : Convex ℝ K)\n    (hK_body : (interior K).Nonempty)\n    (h_width : ∀ u : EuclideanSpace ℝ (Fin 3), ‖u‖ = 1 →\n      sSup ((fun x : EuclideanSpace ℝ (Fin 3) => inner ℝ u x) '' K) -\n        sInf ((fun x : EuclideanSpace ℝ (Fin 3) => inner ℝ u x) '' K) = d) :\n    (MeasureTheory.volume K).toReal ≥ (4 * Real.pi / 33) * d ^ 3 := by\n  sorry",
+        "explanation": "原数据中 answer 与 formal_statement 在此条完全相同，都是待填声明，不是参考证明。原自然语言命题、声明、论文编号及作者见原始数据。",
         "raw": {
           "problem_idx": 5,
           "problem": "Let K be a convex body in \\mathbb{R}^3$ having constant width $d$. Then the volume of $K$ is bounded below by $\\frac{4\\pi}{33}d^3$.\n",
-          "answer": "theorem constant_width_convex_body_volume_lower_bound\n    (K : Set (EuclideanSpace ℝ (Fin 3))) (d : ℝ)\n    (hK_compact : IsCompact K)\n    (hK_convex : Convex ℝ K)\n    (hK_body : (interior K).Nonempty)\n    (h_width : ∀ u : EuclideanSpace ℝ (Fin 3), ‖u‖ = 1 →\n      sSup ((fun x : EuclideanSpace ℝ (Fin 3) => inner ℝ u x) '' K) -\n        sInf ((fun x : EuclideanSpace ℝ (Fin 3) => inner ℝ u x) '' K) = d) :\n    (MeasureTheory.volume K).toReal ≥ (4 * Real.pi / 33) * d ^ 3 := by\n  sorry\n",
           "formal_statement": "theorem constant_width_convex_body_volume_lower_bound\n    (K : Set (EuclideanSpace ℝ (Fin 3))) (d : ℝ)\n    (hK_compact : IsCompact K)\n    (hK_convex : Convex ℝ K)\n    (hK_body : (interior K).Nonempty)\n    (h_width : ∀ u : EuclideanSpace ℝ (Fin 3), ‖u‖ = 1 →\n      sSup ((fun x : EuclideanSpace ℝ (Fin 3) => inner ℝ u x) '' K) -\n        sInf ((fun x : EuclideanSpace ℝ (Fin 3) => inner ℝ u x) '' K) = d) :\n    (MeasureTheory.volume K).toReal ≥ (4 * Real.pi / 33) * d ^ 3 := by\n  sorry\n",
           "source": "2606.01754",
           "title": "An Improved Lower Bound for the Three-Dimensional Blaschke--Lebesgue Problem from Spectral and Dual Perspectives",
           "authors": "Akatsuki Nishioka"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=MathArena%2Farxivlean-0626&config=default&split=train&offset=0&length=6",
-        "split": "train / row_idx=4 / problem_idx=5",
-        "excerpt": false,
-        "license": "CC-BY-SA-4.0 · MathArena June 2026 dataset by Jasper Dekoninck et al.; source paper authors retained in sourcePaper; redistributed record under CC BY-SA 4.0",
-        "licensePath": "licenses/matharena-arxivlean-sample-source.txt"
+        "source": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "split": "2026-06 公开评测 · HF 存储标签 train · problem_idx=5",
+        "excerpt": true,
+        "license": "MathArena 2026-06 数据集，CC BY-SA 4.0；本站将提交要求译为中文，Lean 原声明与来源信息保留，改编同许可。",
+        "licensePath": "licenses/matharena-arxivlean-sample-source.txt",
+        "shortTitle": "六月第 5 题",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "该题对应的 arXiv 论文",
+            "url": "https://arxiv.org/abs/2606.01754"
+          },
+          {
+            "label": "六月固定数据文件",
+            "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2026-04-21"
 }

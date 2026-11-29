@@ -22,8 +22,8 @@
     "Lean 数学形式化评测"
   ],
   "researchStatus": "pass-with-limitations",
-  "verifiedAt": "2026-11-24",
-  "updatedAt": "2026-11-24",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "releaseDate": "2026-10-13",
   "officialDefinition": {
     "summary": "测试模型能否在 Lean 4 中为进阶数学定理补齐证明及缺失的辅助引理。",
@@ -36,10 +36,11 @@
   "taskContract": {
     "input": "收到 Lean 项目和命名的目标声明。论文的有来源条件另给书面非形式化证明；公开仓库版不附这些材料。",
     "output": "提交通过检查的 Lean 证明；在允许范围内补充定义和辅助引理，不能改变目标声明。",
-    "environment": "Lean 4、Mathlib 和独立的洁净室工作区；上游也提供 Harbor 适配器。",
+    "environment": "Lean 4 v4.32.2、Mathlib 905b958；独立核验工作区，亦可使用官方 Harbor 适配器。",
     "sourceUrls": [
       "https://ai.meta.com/research/publications/autoformbench-a-lean-formalization-benchmark-for-advanced-mathematics/",
-      "https://github.com/facebookresearch/autoformbench/tree/af1aa38fd44e019e566bce0b5a168609a886d8e6"
+      "https://github.com/facebookresearch/autoformbench/tree/af1aa38fd44e019e566bce0b5a168609a886d8e6",
+      "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/lean-toolchain"
     ]
   },
   "dataProfile": {
@@ -53,7 +54,8 @@
       "Vals 后续对原版 100 道验证题另行筛选，不等同于总榜。"
     ],
     "fields": [
-      "任务 ID、数学领域、目标声明、允许的公理。"
+      "任务清单记录任务 ID、数学来源组、目标声明数和完整声明名。",
+      "工作区配置给出允许的公理；逐题榜单 CSV 记录通过状态等运行统计。"
     ],
     "files": [
       "MANIFEST.csv、SOURCES.csv、各题 Lean 工作区、逐题榜单数据。"
@@ -90,17 +92,18 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认显示实际 Lean 贝祖目标、四个计分声明和允许的公理，原始配置另附固定来源。",
+    "reason": "默认展示贝祖定理的真实 Lean 声明、同工作区的提交与核验要求，以及同题官方通过记录。",
     "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/Challenge.lean#L236-L245",
     "sourceUrls": [
       "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/Challenge.lean#L236-L245",
       "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/MANIFEST.csv",
-      "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/config.json"
+      "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/config.json",
+      "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/leaderboard_data/gpt-6-astra.csv"
     ]
   },
   "metric": {
     "name": "机器核验通过率",
-    "description": "在洁净室中核验要求的证明声明与公理约束，按题统计验证通过。看分数时一并核对运行工具、预算和是否向模型提供书面原证明。",
+    "description": "逐题二元判定并统计通过率。原目标匹配、公理约束、Comparator 与独立内核重验均需通过。官方总榜以 341 题有书面证明的条件汇总；公开无书面证明工作区不是相同运行条件。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/facebookresearch/autoformbench/tree/af1aa38fd44e019e566bce0b5a168609a886d8e6",
@@ -119,7 +122,7 @@
   "related": [],
   "sources": [
     {
-      "label": "Meta FAIR 首发研究页",
+      "label": "Meta FAIR 研究发布页（2026-10-13）",
       "url": "https://ai.meta.com/research/publications/autoformbench-a-lean-formalization-benchmark-for-advanced-mathematics/",
       "role": "release"
     },
@@ -162,17 +165,37 @@
       "label": "固定任务清单与编号",
       "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/MANIFEST.csv",
       "role": "data"
+    },
+    {
+      "label": "作者预印本（与 Meta 发布页日期不同）",
+      "url": "https://arxiv.org/abs/2611.33165",
+      "role": "paper"
+    },
+    {
+      "label": "固定仓库的初始公开版提交",
+      "url": "https://github.com/facebookresearch/autoformbench/commit/af1aa38fd44e019e566bce0b5a168609a886d8e6",
+      "role": "data"
+    },
+    {
+      "label": "贝祖工作区的 Lean 版本",
+      "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/lean-toolchain",
+      "role": "code"
+    },
+    {
+      "label": "官方榜单同题记录 · GPT-6 Astra",
+      "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/leaderboard_data/gpt-6-astra.csv",
+      "role": "leaderboard"
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-11-24",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
         "id": "alg-geom-bezout-plane-projective-curves",
         "title": "平面射影曲线的贝祖定理 · Lean 原题",
         "type": "code",
         "prompt": "theorem bezout_plane_projective_curves\n    [IsAlgClosed k]\n    (C D : PlaneProjectiveCurve k)\n    (hcommon : ¬ C.HasCommonComponent D) :\n    ∃ S : Finset (Projectivization k (Fin 3 → k)),\n      (↑S : Set (Projectivization k (Fin 3 → k))) =\n        C.zeroLocus ∩ D.zeroLocus ∧\n      (∑ p ∈ S, intersectionMultiplicity C D p) =\n        C.degree * D.degree := by\n  sorry",
-        "explanation": "上面是该工作区四个计分声明之一，不是完整输入。须补全相同工作区内的四个证明目标：vanishesAt_scaling_forward、vanishesAt_scaling_reverse、affinePointIdeal_isPrime、bezout_plane_projective_curves。评分器核验提交证明是否匹配原始声明；原始 config.json 只允许 propext、Quot.sound、Classical.choice；sorry 是待填占位，不是答案。本站未转载教材、正式证明或模型答案。",
+        "explanation": "上面只展示最终 Lean 声明，不是完整输入。须补齐同一工作区四个证明目标：vanishesAt_scaling_forward、vanishesAt_scaling_reverse、affinePointIdeal_isPrime、bezout_plane_projective_curves。允许的公理只包括 propext、Quot.sound、Classical.choice。同题公开评分记录中 GPT-6 Astra 的有书面证明条件运行标记为通过，不是本站复跑。",
         "raw": {
           "problem_id": "alg_geom_bezout_plane_projective_curves",
           "Challenge.lean": "theorem bezout_plane_projective_curves\n    [IsAlgClosed k]\n    (C D : PlaneProjectiveCurve k)\n    (hcommon : ¬ C.HasCommonComponent D) :\n    ∃ S : Finset (Projectivization k (Fin 3 → k)),\n      (↑S : Set (Projectivization k (Fin 3 → k))) =\n        C.zeroLocus ∩ D.zeroLocus ∧\n      (∑ p ∈ S, intersectionMultiplicity C D p) =\n        C.degree * D.degree := by\n  sorry",
@@ -187,7 +210,13 @@
             "propext",
             "Quot.sound",
             "Classical.choice"
-          ]
+          ],
+          "GPT-6 Astra · 官方有来源运行": {
+            "problem_id": "alg_geom_bezout_plane_projective_curves",
+            "target_theorem": "Autoform_Algebraic_Geometry_I_alg_geom_bezout_plane_projective_curves.bezout_plane_projective_curves",
+            "passed": "true",
+            "end_reason": "success"
+          }
         },
         "source": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/Challenge.lean#L236-L245",
         "references": [
@@ -202,6 +231,14 @@
           {
             "label": "Meta 原始评分配置：四个目标及允许的公理",
             "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/config.json"
+          },
+          {
+            "label": "提交骨架 · Submission.lean",
+            "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/workspaces/alg_geom_bezout_plane_projective_curves/Submission.lean"
+          },
+          {
+            "label": "同题官方逐题结果 · GPT-6 Astra",
+            "url": "https://github.com/facebookresearch/autoformbench/blob/af1aa38fd44e019e566bce0b5a168609a886d8e6/leaderboard_data/gpt-6-astra.csv"
           }
         ],
         "split": "Meta AutoformBench / 公开无教材正文的完整 341 题 / alg_geom_bezout_plane_projective_curves",

@@ -3,7 +3,7 @@
   "status": "published",
   "order": 600,
   "name": "ARC-Challenge",
-  "subtitle": "小学至中学科学选择题中的困难子集，不是ARC-AGI图形任务",
+  "subtitle": "学校科学选择题中的困难子集，不是 ARC-AGI 网格任务",
   "category": "reasoning",
   "tags": [
     "科学问答",
@@ -27,8 +27,9 @@
     "summary": "AI2 ARC科学选择题的Challenge子集：题目在原始检索与词共现基线上均答错，用于检验知识结合推理的问答能力。",
     "task": "阅读自然科学题干和备选项，选择原始答案标签；与ARC-AGI网格归纳任务没有同一题集关系。",
     "sourceUrls": [
+      "https://allenai.org/data/arc",
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
-      "https://arxiv.org/abs/1803.05457"
+      "https://arxiv.org/abs/1803.05457v1"
     ]
   },
   "taskContract": {
@@ -40,35 +41,39 @@
     ]
   },
   "dataProfile": {
-    "summary": "ARC整体有Easy与Challenge两配置；本页仅Challenge。固定test文件亲自读取1172行。",
-    "disclosure": "partial",
+    "summary": "AI2 ARC 分为 Easy 和 Challenge；本卡仅介绍 Challenge。",
+    "disclosure": "complete",
     "scale": [
       "Challenge：train1119、validation299、test1172，共2590题。",
       "原始ARC全体7787题包含Easy，不可当成本页测试规模。"
     ],
     "splits": [
-      "ARC-Challenge/test；不混入ARC-Easy或ARC-AGI。"
+      "本配置包含 train、validation 和 test，站内样例来自 test。"
     ],
     "fields": [
       "id、question、choices.text、choices.label、answerKey。"
     ],
     "files": [
-      "ARC-Challenge/test-00000-of-00001.parquet：203808字节，1172行。"
+      "固定版 ARC-Challenge 分别提供 train、validation 与 test Parquet 文件。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+      "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
-      "https://arxiv.org/abs/1803.05457"
+      "https://arxiv.org/abs/1803.05457v1"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "固定HF版本公开可读；本次下载小型test Parquet核对字段与样例。"
+      "无需登录；数据卡下可读取三个独立划分。"
     ],
     "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+      "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
     ]
   },
@@ -80,12 +85,13 @@
       "署名并标明中文改编；转载该改编需按相同许可共享。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md"
+      "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "站内展示已核对的公开具体任务，原始材料与本站说明分开。",
+    "reason": "公开 test 中 Mercury_7175875 的真实题目、四个选项和参考标签。中文是本站翻译，原始字段可切换查看。",
     "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
@@ -98,46 +104,66 @@
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
-      "https://arxiv.org/abs/1803.05457"
+      "https://arxiv.org/abs/1803.05457v1"
     ]
   },
   "limitations": [
     {
       "text": "原始困难度来自当时两种基线的筛选，不意味着当代模型同样困难；公开多年题目存在训练暴露可能，不能单独代表前沿能力。",
       "sourceUrls": [
-        "https://arxiv.org/abs/1803.05457"
+        "https://arxiv.org/abs/1803.05457v1"
       ]
     },
     {
       "text": "发布日期采用原论文首次提交日2018-03-14，不是当前HF转换版本日期。",
       "sourceUrls": [
-        "https://arxiv.org/abs/1803.05457"
+        "https://arxiv.org/abs/1803.05457v1"
       ]
     }
   ],
   "sources": [
     {
-      "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
-      "label": "AI2固定数据卡与CC BY-SA许可",
-      "role": "readme"
+      "label": "Ai2 · ARC 官方入口",
+      "url": "https://allenai.org/data/arc",
+      "role": "definition"
     },
     {
-      "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
-      "label": "亲自读取的1172题固定test文件",
+      "label": "AI2 ARC 原论文首版（2018-03-14）",
+      "url": "https://arxiv.org/abs/1803.05457v1",
+      "role": "paper"
+    },
+    {
+      "label": "AI2 · 固定数据卡与许可",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+      "role": "access"
+    },
+    {
+      "label": "固定 ARC-Challenge · train",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
       "role": "data"
     },
     {
-      "url": "https://arxiv.org/abs/1803.05457",
-      "label": "ARC原始论文与2018-03-14发布日期",
-      "role": "paper"
+      "label": "固定 ARC-Challenge · validation",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "固定 ARC-Challenge · test",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "CC BY-SA 4.0 许可",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "role": "access"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "releaseDate": "2018-03-14",
   "sampleSet": {
-    "retrievedAt": "2026-11-13",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
         "id": "Mercury_7175875",
@@ -145,8 +171,8 @@
         "type": "choice",
         "promptOrigin": "editorial",
         "prompt": "天文学家观察到行星在陨石撞击后自转加快，最可能产生什么影响？",
-        "answer": "C — Planetary days will become shorter.",
-        "explanation": "固定ARC-Challenge/test的真实记录，原answerKey为C。raw保留完整英文题干、选项和答案；中文为本站翻译，不新增解题图或虚构模型作答。已按ID、题干及答案文本检索本站，未发现同题。",
+        "answer": "C. 行星的一天变短",
+        "explanation": "题意与选项为中文翻译；原始题目 ID、四个英文选项及参考标签保留在原始数据。",
         "raw": {
           "id": "Mercury_7175875",
           "question": "An astronomer observes that a planet rotates faster after a meteorite impact. Which is the most likely effect of this increase in rotation?",
@@ -175,7 +201,8 @@
           "B. 行星公转年变长",
           "C. 行星的一天变短",
           "D. 行星引力增强"
-        ]
+        ],
+        "licensePath": "licenses/arc-challenge-sample.txt"
       }
     ]
   }
