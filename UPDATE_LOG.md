@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-11-30 · 补齐数理与逻辑推理 5 张评测卡
+
+- `content/benchmarks/mai-held-out-math.json` 与 `content/benchmarks/mai-held-out-stem.json`：引用 2026-10-15 微软报告图 1，分别加入 MAI-Base-2 的 0.3561、0.3653 BPB 及同图的 MAI-Base-1 对照值，注明指标方向与题集公开范围。
+- `content/benchmarks/mystery-game-puzzles.json`：依据 Epoch AI 官方页面明确 2026-07-30 发布日、100 局面的计分口径和榜单入口，说明官方样题的公开状态。
+- `content/benchmarks/mysterymechanism.json`：标注 Vals AI 的 222 个机制与 2026-11-19 榜单成绩，将 3 个公开演示改为官方链接。
+- `content/benchmarks/riemann-bench.json`：固定 arXiv v3 作为方法与表 1 成绩来源，区分首次提交日及后续更新，说明论文许可，公开样题改为官方链接。
+
 ## 2026-11-25 · 丰富主题换色
 
 - `src/lib/theme.ts`：主题色从 7 款增至 12 款，新增海盐青、橄榄绿、石榴红、可可棕和梅子紫。每款仍通过现有入口保存，深浅外观分别使用对应色值。
