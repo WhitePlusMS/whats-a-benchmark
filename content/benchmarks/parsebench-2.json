@@ -1,0 +1,268 @@
+{
+  "id": "parsebench-2",
+  "status": "published",
+  "name": "ParseBench-2",
+  "subtitle": "按错误严重性评价文档解析，覆盖文字、表格和表单等六项能力",
+  "category": "multimodal",
+  "tags": [
+    "文档解析",
+    "OCR",
+    "表单"
+  ],
+  "publisher": "LlamaIndex",
+  "brandIds": [
+    "parsebench"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-11-12",
+  "version": "第 2 版；案例固定快照 1eb046b",
+  "kind": "original",
+  "aliases": [
+    "ParseBench v2",
+    "ParseBench 2",
+    "ParseBench-2 Forms"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "评估文档解析系统能否恢复真实页面的文字、语义格式、表格、图表、布局和表单信息，并按错误后果分层计分。",
+    "task": "按任务恢复文档内容、结构或字段；遗漏、改写或错配严重内容可能限制整页得分。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2611.17400",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2"
+    ]
+  },
+  "taskContract": {
+    "input": "指定测试页（PDF 或图片）及所评能力对应的输入规范。",
+    "output": "按能力输出转录、结构化表格、布局或表单字段。空白字段不能被虚构成已填写值。",
+    "environment": "parse-bench 在固定数据修订及计分器版本上检验任务。所选表单只评已映射字段；裁切图仅用于本站阅读。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2611.17400",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "https://github.com/run-llama/ParseBench",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "来自 2,645 份文档的 4,317 个页面级评测案例；分为 13 个子集。",
+    "disclosure": "partial",
+    "scale": [
+      "Forms 覆盖 500 个政府表单页和 100 个可填表单页。",
+      "文字与语义格式共享部分页面，但按不同规则评分。"
+    ],
+    "splits": [
+      "Data Studio 按能力子集展示；本站案例属于 forms 的空白变体，不是训练演示。"
+    ],
+    "fields": [
+      "id、subset、dimension、document、expected_markdown、test_rules、metadata、tags。"
+    ],
+    "files": [
+      "同一输入页旁提供 .test.json；有些文字任务另有 .md 参考转录。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2611.17400",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "读者可查看固定页面及对应规则；核对不同文件的权利范围。"
+    ],
+    "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "官方数据卡标注 Apache-2.0；原始页面保留各自权利。站内图来自美国 IRS 原表的两栏，规则为 LlamaIndex 验收字段节选。",
+    "scope": "仅展示同一空白政府表单小面积原图及两条参考规则，不转载其他页面或个人字段。",
+    "boundaries": [
+      "不把统一标签扩大为全部底层文档的再发布授权。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+      "https://www.usa.gov/government-works",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json",
+      "https://www.apache.org/licenses/LICENSE-2.0"
+    ]
+  },
+  "metric": {
+    "name": "严重度约束的六维综合分",
+    "description": "每页取基础解析分和该页错误对应上限中的较低者。各维按正式数据集权重聚合，六维等权；与第一代分数不可直比。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2611.17400",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "https://www.parsebench.ai/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "同一模型的不同解析管线和计分器修订不可直接混比。选中空白表单是作者用于检查无中生有的真实评测变体，并非实际纳税人提交件。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+        "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json",
+        "https://www.parsebench.ai/"
+      ]
+    }
+  ],
+  "sampleAccess": {
+    "status": "local",
+    "reason": "使用作者真实评测输入的同页裁切及同字段原始评分记录。",
+    "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
+      "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json"
+    ]
+  },
+  "sources": [
+    {
+      "label": "ParseBench-2 论文与首发日期",
+      "url": "https://arxiv.org/abs/2611.17400",
+      "role": "release"
+    },
+    {
+      "label": "官方持续维护的对比榜单",
+      "url": "https://www.parsebench.ai/",
+      "role": "leaderboard"
+    },
+    {
+      "label": "正式数据与版本历史",
+      "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "role": "data"
+    },
+    {
+      "label": "官方评测代码",
+      "url": "https://github.com/run-llama/ParseBench",
+      "role": "code"
+    },
+    {
+      "label": "第一代数据 · 分数不可直比",
+      "url": "https://huggingface.co/datasets/llamaindex/ParseBench",
+      "role": "data"
+    },
+    {
+      "label": "这张空白 W-4 的固定输入页",
+      "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
+      "role": "data"
+    },
+    {
+      "label": "同页字段原始验收记录",
+      "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json",
+      "role": "data"
+    },
+    {
+      "label": "IRS 2026 W-4 原表",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+      "role": "data"
+    },
+    {
+      "label": "美国政府作品使用说明",
+      "url": "https://www.usa.gov/government-works",
+      "role": "access"
+    },
+    {
+      "label": "Apache-2.0 许可正文",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "role": "access"
+    }
+  ],
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "sampleSet": {
+    "retrievedAt": "2026-11-30",
+    "samples": [
+      {
+        "id": "forms-w4-2026-blank-page-1",
+        "title": "2026 IRS W-4 · 从空白栏提取姓名",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "解析这张 W-4 表单的第一页，提取已映射的字段、复选框和签字状态。这条真实评测的姓名两栏都没有填写。",
+        "explanation": "原页无个人信息。作者规则的两条 value 均为空字符串；原任务评整页，本站只展示对应两个字段。",
+        "walkthrough": {
+          "input": "同一实际评测的一页空白政府表单；下图裁切自固定快照的输入 PDF。",
+          "output": "解析表单字段和选中状态，不给空白项填入猜测值。",
+          "checks": [
+            "两条原始验收： (a) First name and middle initial 的 value 是空字符串 \"\"；Last name 的 value 也是空字符串 \"\"。",
+            "本条文件标注了 21 个字段；这里没有对局部截图单独评分。"
+          ],
+          "sourceField": "test_rules_excerpt",
+          "excerpts": [
+            {
+              "label": "同一页原始字段规则（两条）",
+              "text": "[\n  {\n    \"id\": \"first_mi\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"(a) First name and middle initial\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  },\n  {\n    \"id\": \"last\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"Last name\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  }\n]"
+            }
+          ],
+          "note": "基准作者整理的空白变体，不是已提交的报税材料或模型输出。"
+        },
+        "raw": {
+          "id": "forms/blank__us--01_W-4--p1__blank",
+          "pdf_page": 1,
+          "metadata": {
+            "primary_metric": "forms_v2",
+            "reference_scope": "mapped_fields_only",
+            "synthetic": true,
+            "human_verified": false
+          },
+          "test_rules": [
+            {
+              "id": "first_mi",
+              "type": "form_field",
+              "page": 1,
+              "label": "(a) First name and middle initial",
+              "value": "",
+              "value_type": "text"
+            },
+            {
+              "id": "last",
+              "type": "form_field",
+              "page": 1,
+              "label": "Last name",
+              "value": "",
+              "value_type": "text"
+            }
+          ],
+          "test_rules_excerpt": "[\n  {\n    \"id\": \"first_mi\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"(a) First name and middle initial\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  },\n  {\n    \"id\": \"last\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"Last name\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  }\n]"
+        },
+        "source": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json",
+        "split": "forms · blank__us--01_W-4--p1__blank · page 1",
+        "license": "原表图片：美国政府作品；原始评分字段：LlamaIndex 数据卡 Apache-2.0；仅节录。",
+        "licensePath": "licenses/parsebench-2-w4-sample.txt",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/parsebench-2-w4-blank.webp",
+            "caption": "固定评测 PDF 第 1 页的姓名两栏，与 IRS 原表同处像素一致；无填写内容。",
+            "source": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
+            "alt": "空白 W-4 表单的 First name and middle initial 与 Last name 栏",
+            "width": 571,
+            "height": 38
+          }
+        ],
+        "references": [
+          {
+            "label": "完整同题输入 PDF",
+            "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf"
+          },
+          {
+            "label": "同页原始字段验收",
+            "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json"
+          },
+          {
+            "label": "IRS 原表",
+            "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "order": 24586,
+  "related": []
+}
