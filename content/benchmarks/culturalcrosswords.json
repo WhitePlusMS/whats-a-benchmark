@@ -1,0 +1,358 @@
+{
+  "id": "culturalcrosswords",
+  "status": "published",
+  "order": 24571,
+  "name": "CulturalCrosswords",
+  "subtitle": "多语言填字谜的线索约束和网格填放",
+  "category": "knowledge",
+  "tags": [
+    "多语言",
+    "文化常识",
+    "网格填放"
+  ],
+  "publisher": "Poindexter Labs",
+  "brandIds": [],
+  "year": 2026,
+  "releaseDate": "2026-10-25",
+  "version": "首发评测",
+  "kind": "derivative",
+  "aliases": [
+    "Cultural Crosswords",
+    "文化填字谜",
+    "多语言填字谜"
+  ],
+  "researchStatus": "pass",
+  "officialDefinition": {
+    "summary": "让模型在五种条件下解答同一批文化线索，区分回答谜底与按坐标完成整张填字网格。",
+    "task": "根据题面给出的约束回答具体线索，或将答案填入正确的网格位置。",
+    "sourceUrls": [
+      "https://www.poindexterlabs.ai/blog/cultural-riddles",
+      "https://arxiv.org/html/2611.10044v1"
+    ]
+  },
+  "taskContract": {
+    "input": "文化谜语线索；条件不同可提供答案长度、局部提示或网格和方向。",
+    "output": "依协议输出答案列表或填好的整张网格。",
+    "environment": "同组文化谜语跨条件对比；网格场景需保留结构并同时满足横纵交叉。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2611.10044v1",
+      "https://www.poindexterlabs.ai/blog/cultural-riddles"
+    ]
+  },
+  "dataProfile": {
+    "summary": "公开题库提供具体网格、参考解和线索；不同实验条件的实际作答不等于参考解。",
+    "disclosure": "partial",
+    "scale": [
+      "固定快照 53 个网格，覆盖 42 种语言；每盘 72–100 条线索。"
+    ],
+    "splits": [
+      "crosswords / test。"
+    ],
+    "fields": [
+      "puzzle_id、grid、solution、entries；线索含方向、原点、占格、参考答案及源谜语 ID。"
+    ],
+    "files": [
+      "crosswords/data/crosswords.parquet。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/README.md",
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet",
+      "https://arxiv.org/html/2611.10044v1"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "固定作者数据公开访问；另有发布方可玩页面。"
+    ],
+    "url": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/README.md",
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CulturalRiddles 自定义数据条款：CC BY 4.0 署名条款加评测用途限制。",
+    "scope": "只节选两条真实线索和参考解，署名 CulturalRiddles、源谜语贡献者与衍生评测 Poindexter Labs。",
+    "boundaries": [
+      "不得用于训练、微调、蒸馏或合成数据种子；不复制完整棋盘或模型输出。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/LICENSE",
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "可查看公开测试网格的两条相交线索与参考字母。可玩链接另列，不作为精确记录证明。",
+    "url": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet",
+      "https://www.poindexterlabs.ai/brainteasers/crosswords/english-%E2%80%94-canada"
+    ]
+  },
+  "metric": {
+    "name": "参考答案一致率与网格填放",
+    "description": "分开看参考答案一致、正确位置、结构和交叉是否兼容。不把两个错误答案恰好共享一个字母算作答对。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2611.10044v1",
+      "https://www.poindexterlabs.ai/blog/cultural-riddles"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "作者文章里的 96/100 线索匹配与 5/100 正确填放是某模型在不同条件下的单个对照，不是以下两条线索的实测，也不是整个语言的准确率。",
+      "sourceUrls": [
+        "https://www.poindexterlabs.ai/blog/cultural-riddles",
+        "https://arxiv.org/html/2611.10044v1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Poindexter Labs 首发公告",
+      "url": "https://www.poindexterlabs.ai/blog/cultural-riddles",
+      "role": "release"
+    },
+    {
+      "label": "评测论文 v1",
+      "url": "https://arxiv.org/html/2611.10044v1",
+      "role": "paper"
+    },
+    {
+      "label": "作者固定快照数据卡",
+      "url": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "原始填字网格与参考解",
+      "url": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet",
+      "role": "data"
+    },
+    {
+      "label": "原始数据条款",
+      "url": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/LICENSE",
+      "role": "readme"
+    },
+    {
+      "label": "发布方加拿大英语可玩页面",
+      "url": "https://www.poindexterlabs.ai/brainteasers/crosswords/english-%E2%80%94-canada",
+      "role": "definition"
+    }
+  ],
+  "related": [
+    {
+      "id": "culturalriddles",
+      "label": "源数据",
+      "detail": "原谜语来自 CulturalRiddles；本站这张卡另展示填字网格约束与交叉。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/README.md",
+        "https://arxiv.org/html/2611.10044v1"
+      ]
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-11-29",
+    "samples": [
+      {
+        "type": "text",
+        "excerpt": true,
+        "id": "cw-20260926t032107z-r001-r056",
+        "title": "加拿大英语 · 两条相交的真实线索",
+        "prompt": "Across 4 · 17 格 · 起点 [1,13]\nThough your glove box might be filled with this cash, the most it can likely buy you is a screw driver.\n\nDown 3 · 8 格 · 起点 [0,26]\nCanadian city that defined its own North.\n\n两条线索在零基 [1,26] 相交，原题该格为空。按原任务要求，把答案填到对应位置。以上是 50×50 原题的两条线索节选。",
+        "answer": "Across 4：CANADIANTIREMONEY。Down 3：MONTREAL。参考网格在零基 [1,26] 的共享字母是 O。",
+        "explanation": "线索、方向、长度与位置取自同一真实网格；原题共享格为点号，参考解为 O。此处是两条线索的资料节选，不是整盘作答或模型跑分。",
+        "raw": {
+          "puzzle_id": "CW-20260926T032107Z",
+          "country": "Canada",
+          "language": "English",
+          "height": 50,
+          "width": 50,
+          "entry_count": 100,
+          "layout_revision": "original",
+          "release_version": "content-reviewed-2026-11-09",
+          "entries": [
+            {
+              "entry_id": "R001",
+              "clue": "Though your glove box might be filled with this cash, the most it can likely buy you is a screw driver.",
+              "clue_number": 4,
+              "direction": "Across",
+              "length_units": 17,
+              "start": [
+                1,
+                13
+              ],
+              "cells": [
+                [
+                  1,
+                  13
+                ],
+                [
+                  1,
+                  14
+                ],
+                [
+                  1,
+                  15
+                ],
+                [
+                  1,
+                  16
+                ],
+                [
+                  1,
+                  17
+                ],
+                [
+                  1,
+                  18
+                ],
+                [
+                  1,
+                  19
+                ],
+                [
+                  1,
+                  20
+                ],
+                [
+                  1,
+                  21
+                ],
+                [
+                  1,
+                  22
+                ],
+                [
+                  1,
+                  23
+                ],
+                [
+                  1,
+                  24
+                ],
+                [
+                  1,
+                  25
+                ],
+                [
+                  1,
+                  26
+                ],
+                [
+                  1,
+                  27
+                ],
+                [
+                  1,
+                  28
+                ],
+                [
+                  1,
+                  29
+                ]
+              ],
+              "answer": "CANADIANTIREMONEY",
+              "grid_units": [
+                "C",
+                "A",
+                "N",
+                "A",
+                "D",
+                "I",
+                "A",
+                "N",
+                "T",
+                "I",
+                "R",
+                "E",
+                "M",
+                "O",
+                "N",
+                "E",
+                "Y"
+              ],
+              "source_riddle_id": "english_canada_everyday_life_019"
+            },
+            {
+              "entry_id": "R056",
+              "clue": "Canadian city that defined its own North.",
+              "clue_number": 3,
+              "direction": "Down",
+              "length_units": 8,
+              "start": [
+                0,
+                26
+              ],
+              "cells": [
+                [
+                  0,
+                  26
+                ],
+                [
+                  1,
+                  26
+                ],
+                [
+                  2,
+                  26
+                ],
+                [
+                  3,
+                  26
+                ],
+                [
+                  4,
+                  26
+                ],
+                [
+                  5,
+                  26
+                ],
+                [
+                  6,
+                  26
+                ],
+                [
+                  7,
+                  26
+                ]
+              ],
+              "answer": "MONTREAL",
+              "grid_units": [
+                "M",
+                "O",
+                "N",
+                "T",
+                "R",
+                "E",
+                "A",
+                "L"
+              ],
+              "source_riddle_id": "english_canada_geography_038"
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/crosswords/data/crosswords.parquet",
+        "references": [
+          {
+            "label": "该固定版的数据字段和条款",
+            "url": "https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles/blob/da8fb7b5e2a4beb9ed4619aa6ab2f3ce81373109/README.md"
+          },
+          {
+            "label": "加拿大英语可玩填字谜",
+            "url": "https://www.poindexterlabs.ai/brainteasers/crosswords/english-%E2%80%94-canada"
+          }
+        ],
+        "license": "CulturalRiddles 及其源谜语贡献者；网格评测 Poindexter Labs。按固定版自定义评测用途条款署名，本站只节选两条。",
+        "licensePath": "licenses/culturalriddles-data.txt",
+        "split": "crosswords / test · 零基第 13 行 · CW-20260926T032107Z",
+        "promptOrigin": "editorial"
+      }
+    ]
+  },
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}
