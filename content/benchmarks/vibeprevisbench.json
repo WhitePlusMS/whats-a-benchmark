@@ -229,7 +229,7 @@
           "input": "prompt.txt 原文开头：Rebuild the place shown in the 3 attached photos as one static 3D proxy blockout, with one camera per photo.\n同一份 brief 的规格句：Output: 228 frames at 24 fps, 640x426. Photo k is seen through its camera for frames 12(k-1)+1 to 12k (photo 1: frames 1-12, photo 2: frames 13-24, ...), with a cut between photos.\n场景标签：Place (tag with tag_space): S01 Student bedroom / study。",
           "output": "task.json.output_spec 的真实取值：fps=24、frame_count=228、preview_resolution=[640,426]、final_resolution=[640,426]；orbit.frames=[37,228] 内分两段——pan_360=[37,132] 与 top_down_orbit=[133,228]，eye_height_m=1.6、pan_hfov_deg=70、orbit_elevation_deg=55、hide_above_m=2.2。\n输入侧 task.json 逐张登记 media/photo1.jpg、photo2.jpg、photo3.jpg 及各自 sha256。",
           "checks": [
-            "帧数契约来自 brief 原文：frames 37-228 (8 s) are an orbit of the same scene，其中 37-132 为 1.6 m 眼高的 360 度水平平移、70 度水平视角，133-228 为俯视 55 度绕场一周，高于 2.2 m 的物体要隐藏。",
+            "第 37–132 帧中，相机固定在房间中心，眼高 1.6 米，保持水平并原地旋转 360°，水平视角为 70°。第 133–228 帧从 55° 俯视角绕场景一周，隐藏天花板及高于 2.2 米的物体。",
             "评分钉在论文版 brief：rubrics/B250_135/task.json 的 output_spec 只有 frame_count=36、没有 orbit 段，且原文写 Nothing moves；发布版 brief 多加的 8 秒环绕不参与评分。",
             "隐藏 GT 该题登记 27 个 3D 元素、3 个关键帧；counts 里 L1 为 4,590 条、S1 为 555 条、screen_order 为 349 条。例：obj085 的 cls 为 curtain、space 为 S01、height 为 2.488 米、conf 为 1.0。",
             "Scene Check 按九个维度逐条比对隐藏事实，不用模型；Screen Check 再让 VLM 只看已通过的事实判身份、动作、可见性与叙事。"

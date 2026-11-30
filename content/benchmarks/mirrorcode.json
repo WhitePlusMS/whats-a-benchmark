@@ -19,7 +19,7 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估智能体在无法读取原始源码的条件下，端到端重建完整程序的长程编程能力；可通过执行目标程序探索行为，重建结果须在包括留出测试的端到端检查中精确匹配输出。",
+    "summary": "评估智能体能否通过执行参考程序了解其行为，并重建能在端到端测试中精确复现该行为的完整程序。",
     "task": "在无法读取原始实现源码的条件下，根据程序行为和规格重建完整目标程序。",
     "sourceUrls": [
       "https://epoch.ai/benchmarks/mirrorcode"
@@ -27,11 +27,12 @@
   },
   "taskContract": {
     "input": "仅可执行的参考程序、程序文档和可见测试输入；可用任意参数观察原程序输出，但不能读取原源码或上网找实现。",
-    "output": "指定语言的完整程序；候选实现在独立评分环境中须精确匹配参考程序的stdout和stderr。",
+    "output": "提交指定语言的完整程序。独立评分时，每条用例的标准输出、标准错误和退出状态都须与参考程序一致。",
     "environment": "初始任务在断网容器内用 Inspect 工具编写并提交实现。当前榜单每项运行三次，每次上限 100 亿 token 与七天；这不是论文所有运行的统一预算。",
     "sourceUrls": [
       "https://epoch.ai/benchmarks/mirrorcode",
-      "https://github.com/epoch-research/MirrorCode"
+      "https://github.com/epoch-research/MirrorCode",
+      "https://arxiv.org/html/2606.30182v2#A4.SS2"
     ]
   },
   "dataProfile": {
@@ -150,6 +151,11 @@
       "role": "paper"
     },
     {
+      "label": "论文 v2 附录 D.2 的逐用例匹配规则",
+      "url": "https://arxiv.org/html/2606.30182v2#A4.SS2",
+      "role": "paper"
+    },
+    {
       "label": "2026-10-19 核验的官方原始记录",
       "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE",
       "role": "data"
@@ -185,9 +191,9 @@
   "updatedAt": "2026-11-30",
   "interpretation": {
     "judge": {
-      "text": "在没有参考二进制的评分沙箱重建候选实现；所有端到端测试的stdout/stderr都一致才算100%solve，隐藏测试阻止查表式实现。",
+      "text": "评分器逐条比较候选程序和参考程序的标准输出、标准错误与退出状态。包括留出测试在内，每条用例的三项结果均完全一致才算完全解决。",
       "sourceUrls": [
-        "https://epoch.ai/benchmarks/mirrorcode"
+        "https://arxiv.org/html/2606.30182v2#A4.SS2"
       ]
     },
     "comparison": {
@@ -206,7 +212,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "用可执行参考程序和文档重建 cal，不读取原始源码。论文图 13 的同题输入：cal 11 2026。\n\n原始标准输出开头：\n    November 2026\nSu Mo Tu We Th Fr Sa\n 1  2  3  4  5  6  7",
-        "explanation": "原始数据保留图 13 的命令和原程序标准输出前三行。完整评测逐字节比较标准输出和标准错误，论文附录也记录退出状态。cal 属于 Small，当前 Medium/Large 榜单未纳入它。",
+        "explanation": "原始数据保留图 13 的命令和原程序标准输出前三行。在正式评测中，单条用例的标准输出和标准错误都须逐字节匹配参考程序，退出状态也必须一致。cal 属于 Small，当前 Medium/Large 榜单未纳入它。",
         "raw": "cal 11 2026\n    November 2026\nSu Mo Tu We Th Fr Sa\n 1  2  3  4  5  6  7",
         "excerpt": true,
         "source": "https://arxiv.org/html/2606.30182v2#A6.F13",
@@ -216,6 +222,10 @@
           {
             "label": "论文图 13 的同题输入输出",
             "url": "https://arxiv.org/html/2606.30182v2#A6.F13"
+          },
+          {
+            "label": "正式评测的逐用例匹配规则",
+            "url": "https://arxiv.org/html/2606.30182v2#A4.SS2"
           }
         ]
       },

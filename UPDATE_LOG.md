@@ -13,14 +13,14 @@
 - `hyper-tau-bench.json` 区分 53 项外层构建任务与分领域的内层客服用例。`swe-atlas-qna.json` 固定同一 Grafana 问题的输入、参照结果及 Scale 与 AA 的评分差异。`sudo-l7.json` 区分首发与现行修订协议，补充同题评审结论。
 - `kimi-code-bench-2.json`、`kimi-code-bench-3-long-horizon.json`、`xdev-bench-hard.json` 按报告区分内部评测、披露日期和公开范围。`mai-held-out-code.json` 与 `openai-internal-coding.json` 分别区分留出评测结果与训练诊断、内部偏好比较与公开产品演示。
 - `livecodebench.json` 固定官方题目快照，区分评测场景与测试日期窗口。`livecodebench-pro.json` 区分通过率、等效 Elo 和许可边界，校正三个公开单例的输入范围。`tests/concrete-task-evidence.test.ts` 为单例对应关系补回归检查，并更新 ViBench 标识断言。
-- `mirrorcode.json` 区分公开任务集与榜单范围，将论文图 13 的命令和输出节选保留为原始文本。`programbench.json` 区分论文首发、评测工具版本与数据快照，补充同一程序的测试案例。`nl2repo-bench.json` 核对论文规模和固定任务目录，补充四条项目生成案例。
+- `mirrorcode.json` 区分公开任务集与榜单范围，将论文图 13 的命令和输出节选保留为原始文本。依据论文附录 D.2 补齐任务、读分和案例说明，每条用例的标准输出、标准错误及退出状态均须匹配参考程序。`programbench.json` 区分论文首发、评测工具版本与数据快照，补充同一程序的测试案例。`nl2repo-bench.json` 核对论文规模和固定任务目录，补充四条项目生成案例。
 - `pinchbench.json` 固定 v2.0.0 的 148 项任务规模和鸢尾花 CSV 案例。`rsi-bench.json` 区分首发题量、固定公开文件和榜单分母。`weirdml-v2.json` 核对公开任务和结果，厘清 v1 与 v2 的运行参数，记录两道题退出榜单的原因。
 - `scicode.json` 固定 dev 案例并区分论文分组。`scicode-verified.json` 将版本日期与 v2.2 的 `2026-11-11` 发布记录对齐，区分计分子题与文件对象，并固定 Lanczos 案例。
 - `swe-bench.json` 与 `swe-bench-verified.json` 固定分析样例及其题集、仓库和出处。`swe-bench-multilingual.json` 补充固定的多语言数据和同题验收，`swe-bench-multimodal.json` 区分论文数量、指南和实际发布文件，以对应分组的真实案例展示。
 - `swe-bench-pro.json` 将版本日期与公开 V2 的 `2026-09-22` 发布记录对齐，区分 V1 和 V2 的题量、运行与重评分协议。`swe-bench-pro-v2-hard.json` 核对 HARD-51 子集和同题验收条件。
 - `swe-clar.json` 补清同一委托的需求单元与披露边界。`swe-contextbench.json` 固定真实目标与经验任务配对。`swe-marathon.json` 区分首发题集和后续榜单协议。`swe-rebench.json` 区分原版测试、V2 训练数据和滚动榜单。`swe-refactor-bench.json` 固定 20 项迁移任务及 Jsonnet 案例出处。
 - `taptap-maker.json` 将版本日期与页面所述的 `2026-11-05` 榜单快照对齐，在历史资料中保留更早的公开版本。`vibe-code-bench-1-100.json` 和 `vibe-code-bench-v1-1.json` 分别核对 Zeeter 原始需求、工作流及对应版本的通过条件。`vibench-2.json` 区分公开应用和保留任务，补充官方标识。
-- `build-a-chip-bench.json` 核对官方发布日期、参考设计和功能及 GDS 两项独立通过率，补上 ChipAgents 标识和编辑日期。`vibeprevisbench.json` 区分 228 帧生成版与 36 帧评分版，恢复评分文件原名并在案例说明注明节选范围，同时补上项目标识和编辑日期。
+- `build-a-chip-bench.json` 核对官方发布日期、参考设计和功能及 GDS 两项独立通过率，补上 ChipAgents 标识和编辑日期。`vibeprevisbench.json` 区分 228 帧生成版与 36 帧评分版，恢复评分文件原名并在案例说明注明节选范围，同时补上项目标识和编辑日期。按原题修正第 37–132 帧的镜头要求，相机在房间中心固定机位原地旋转 360°，后半段才绕场景移动。
 - `content/brands.json`、`src/content/schema.ts`、`content/assets/logos/einsia-lab.svg` 登记 SWE-Refactor-Bench、ViBench、Factory、ChipAgents、VibePrevisBench 的官方标识与来源，沿用现有的本地素材和发布方托管标识规则。
 - `.gitattributes` 保留 `content/assets/logos/rogo.svg`、`content/assets/logos/worldleague.svg` 与 `content/assets/licenses/worldleague-mit.txt` 的原始字节，避免 Windows 检出时转换换行并触发素材哈希校验失败。
 
