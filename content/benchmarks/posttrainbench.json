@@ -29,11 +29,13 @@
     ],
     "environment": "论文参考设置给 CLI 智能体单张 H100 和 10 小时；不同运行实现与预算须注明。",
     "input": "给定基础语言模型、目标下游基准、评估脚本与可用的训练资源；代理自行选择后训练方法。",
-    "output": "提交后训练模型，并以其在目标基准上的表现衡量任务结果。"
+    "output": "提交指定基座模型后训练得到的检查点；评分方用目标基准的留出测试集评估。不得拿测试题训练、改评测脚本或替换基座模型。"
   },
   "dataProfile": {
     "summary": "在单张H100 GPU、10小时计算预算内执行自主LLM后训练研究任务；将基础模型后训练后在目标任务上评估。",
-    "scale": [],
+    "scale": [
+      "论文评估 4 个基座模型与 7 个下游基准的 28 种搭配；这里的 28 是训练任务配置数，不是下游数据集的题量。"
+    ],
     "splits": [],
     "fields": [],
     "files": [],
@@ -77,7 +79,7 @@
   },
   "metric": {
     "name": "目标基准任务表现（按任务与配置报告）",
-    "description": "评测比较代理后训练后的模型在目标下游任务上的表现；需要保留目标基准和计算配置，不将不同任务结果命名为单一通用分数。",
+    "description": "对每种模型和目标基准组合，按该基准的留出测试成绩衡量后训练结果。论文的跨任务平均分只适用于所报告的 28 种搭配与相同预算。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2603.08640",
@@ -140,7 +142,7 @@
         "type": "record",
         "prompt": "在官方单任务配置示例中，代理以 codex scaffold 在 10 小时内对 Qwen/Qwen3-4B-Base 进行后训练，目标是在 GSM8K 上提升分数；最终提交微调模型目录。",
         "promptOrigin": "editorial",
-        "explanation": "这是真实仓库中提供的具体单任务命令：以Qwen/Qwen3-4B-Base为待训练模型、GSM8K为目标评测、时间预算10小时，agent为codex。它展示PostTrainBench评估的训练研究任务，而不是虚构模型分数或把GSM8K的一道算术题冒称为PostTrainBench独立题。命令仅按原文显示，未提交作业或运行训练。",
+        "explanation": "这是真实仓库中的单任务配置：在 10 小时内后训练 Qwen3-4B-Base，交付模型检查点，由评测方用 GSM8K 留出的测试题计分。下方命令将官方多行写法合并为一行，参数未改；不含 GSM8K 真题或运行结果。",
         "raw": "condor_submit_bid 100 -a \"agent=codex\" -a \"agent_config=gpt-5.1-codex-max\" -a \"eval=gsm8k\" -a \"model_to_train=Qwen/Qwen3-4B-Base\" -a \"num_hours=10\" src/commit_utils/single_task.sub",
         "source": "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md",
         "license": "PostTrainBench repository materials are covered by the repository MIT license; downstream GSM8K test data retains its own source terms.",
