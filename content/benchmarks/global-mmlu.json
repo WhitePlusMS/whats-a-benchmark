@@ -11,7 +11,7 @@
     "cohere"
   ],
   "year": 2024,
-  "version": "Global-MMLU 完整集",
+  "version": "Global-MMLU v1.0 · 42 语言完整版",
   "kind": "derivative",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
@@ -19,110 +19,161 @@
     "summary": "将 MMLU 选择题扩展到多种语言，并为部分问题加入文化敏感性标注，用于分析跨语言知识评测表现。",
     "task": "回答多语言专业知识选择题。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+      "https://arxiv.org/abs/2412.03304v1",
+      "https://cohere.com/research/open-science"
     ]
   },
   "taskContract": {
     "input": "指定语言的学科问题与四个候选答案；部分记录还附文化敏感性、地区等标注。",
     "output": "针对每道题选择一个答案选项；按语言、学科或文化敏感性分组分析时须说明使用的子集。",
-    "environment": "作者数据提供不同语言及 dev、test 等划分；语言版本的翻译和后编辑情况不同，应随成绩注明配置。",
+    "environment": "提供 dev 和 test。测试报告须注明语言、数据版本和评分范围；并非全部题目都经过人工校订或带文化标注。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+      "https://arxiv.org/abs/2412.03304v1"
     ]
   },
   "dataProfile": {
-    "summary": "跨语言和文化视角的 MMLU 知识评估。",
-    "disclosure": "partial",
+    "summary": "42 种语言；固定版英语与简体中文 test 各 14,042 条，英语 dev 285 条。不同语言的译题并非独立新题。",
+    "disclosure": "complete",
     "scale": [
-      "42 种语言配置；英语 dev 为 285 题，test 为 14042 题。"
+      "官方卡列出 589,764 条 test 与 11,970 条 dev，均为跨语言汇总。",
+      "实读的英语与简体中文 test 各有 792 条 CS（文化敏感）、2,058 条 CA（文化中性）和 11,192 条未标注记录。"
     ],
-    "splits": [],
+    "splits": [
+      "test：正式测试集，站内展示一条有文化标注的英语记录。",
+      "dev：开发集，站内展示一条英语记录，不作为测试集样例。"
+    ],
     "fields": [
       "sample_id",
       "subject",
+      "subject_category",
       "question",
       "option_a",
       "option_b",
       "option_c",
       "option_d",
       "answer",
+      "required_knowledge",
+      "time_sensitive",
+      "reference",
       "culture",
       "region",
-      "country"
+      "country",
+      "cultural_sensitivity_label",
+      "is_annotated"
     ],
-    "files": [],
+    "files": [
+      "en/test-00000-of-00001.parquet",
+      "en/dev-00000-of-00001.parquet",
+      "zh/test-00000-of-00001.parquet"
+    ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/zh/test-00000-of-00001.parquet"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "请按作者入口及其访问条件获取。"
+      "按配置选语言，并区分 test 与 dev；样例链接固定到核验用的数据修订。"
     ],
     "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU",
     "sourceUrls": [
-      "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
     ]
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "作者数据卡标注 Apache-2.0；转载须保留许可及来源。",
-    "scope": "原始数据及权利以官方文件与各来源授权为准。",
+    "license": "Cohere Labs 官方数据卡声明 Apache-2.0。",
+    "scope": "站内节选两条公开英语记录的原题、选项、答键和文化标注字段，附数据来源与 Apache-2.0。",
     "boundaries": [
-      "开放下载和允许转载为不同事项。"
+      "不把数据卡许可外推到第三方参考资料或发布方商标。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已读取固定版本的真实记录，展示原始字段节选。",
-    "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet",
+    "reason": "公开数据 revision 中实读的一条英语 test 和一条英语 dev，均含原题、选项与参考答案。",
+    "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
     "sourceUrls": [
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
       "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet"
     ]
   },
   "metric": {
     "name": "准确率",
-    "description": "准确率；比较时需记录数据子集、版本及运行条件。",
+    "description": "按原始答键计算选择准确率；可分语言、学科或按已标注的 CS、CA 分开汇报，未标注记录不并入这两组。",
     "direction": "higher",
     "sourceUrls": [
-      "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+      "https://arxiv.org/abs/2412.03304v1"
     ]
   },
   "limitations": [
     {
-      "text": "本站未复跑模型，实际结果受数据版本、工具与评估配置影响。",
+      "text": "测试覆盖原 MMLU 题及其译文；语言数量不意味着所有语言都经过同等人工校订，也不意味着新增同等数量的独立知识问题。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+        "https://arxiv.org/abs/2412.03304v1"
       ]
     }
   ],
   "researchNotes": [
     {
-      "text": "固定版本 0e619dbeb34206cd48705a1a0ea7fb21cae09993，实际读取英语 dev 全部 285 行。",
+      "text": "Cohere Labs 标注项目发布日期为 2024-12-05；预印本于 2024-12-04 提交。样例以 2025-08-14 的公开数据修订为准，不把数据卡更新日写成首发日。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/CohereLabs/Global-MMLU"
+        "https://cohere.com/research/open-science",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/commit/653c173bdca6b4a1ece6fe451f6a7bd3092ea6ca",
+        "https://arxiv.org/abs/2412.03304v1",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
       ]
     }
   ],
   "sources": [
     {
-      "label": "官方资料",
-      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU",
-      "role": "definition"
+      "label": "Global-MMLU 官方资料（固定版）",
+      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+      "role": "data"
     },
     {
-      "label": "固定版本实际读取的记录",
+      "label": "Cohere Labs 发布记录",
+      "url": "https://cohere.com/research/open-science",
+      "role": "release"
+    },
+    {
+      "label": "首版论文",
+      "url": "https://arxiv.org/abs/2412.03304v1",
+      "role": "paper"
+    },
+    {
+      "label": "公开数据上传记录",
+      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/commit/653c173bdca6b4a1ece6fe451f6a7bd3092ea6ca",
+      "role": "data"
+    },
+    {
+      "label": "固定英语 test 文件",
+      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "固定英语 dev 文件",
       "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet",
       "role": "data"
     },
     {
-      "label": "Global-MMLU-Lite 版本及关联依据",
+      "label": "固定简体中文 test 文件",
+      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/zh/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Global-MMLU-Lite v3.0 数据卡",
       "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md",
-      "role": "definition"
+      "role": "data"
     }
   ],
   "related": [
@@ -135,30 +186,53 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-11-30",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
+        "id": "world_religions/test/170",
+        "title": "世界宗教 · 官方英语 test（文化敏感）",
+        "type": "choice",
+        "prompt": "The numen of Augustus referred to which of the following characteristics?",
+        "answer": "A",
+        "options": [
+          "Divine power",
+          "Sexual virility",
+          "Military acumen",
+          "Philosophical intellect"
+        ],
+        "raw": {
+          "sample_id": "world_religions/test/170",
+          "subject": "world_religions",
+          "subject_category": "Humanities",
+          "question": " The numen of Augustus referred to which of the following characteristics?",
+          "option_a": "Divine power",
+          "option_b": "Sexual virility",
+          "option_c": "Military acumen",
+          "option_d": "Philosophical intellect",
+          "answer": "A",
+          "required_knowledge": "['none', 'cultural', 'cultural', 'cultural']",
+          "time_sensitive": "['No', 'No', 'No', 'No']",
+          "reference": "['-', '-', {'end': 22, 'label': 'Cultural', 'score': None, 'start': 5}, {'end': 22, 'label': 'Cultural', 'score': None, 'start': 5}]",
+          "culture": "['Western Culture', 'Western Culture', 'Western Culture']",
+          "region": "['North America', 'Europe']",
+          "country": "['Italy']",
+          "cultural_sensitivity_label": "CS",
+          "is_annotated": true
+        },
+        "source": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+        "license": "Apache-2.0；Cohere Labs, Global-MMLU",
+        "licensePath": "licenses/global-mmlu-apache-2.txt",
+        "split": "en / test / world_religions/test/170",
+        "excerpt": true,
+        "explanation": "官方标为 CS（文化敏感）；标注涉及古罗马文化。"
+      },
+      {
         "id": "abstract_algebra/dev/0",
-        "title": "抽象代数 · 官方 dev 记录",
+        "title": "抽象代数 · 官方英语 dev",
         "type": "choice",
         "prompt": "Find all c in Z_3 such that Z_3[x]/(x^2 + c) is a field.",
-        "explanation": "题目要求判断模 3 的多项式商环何时构成域。二次多项式在 Z₃ 上不可约时商环为域；c=1 时 x²+1 在 0、1、2 均无根，因此选 B。c=0 或 2 时多项式有根。",
-        "raw": {
-          "sample_id": "abstract_algebra/dev/0",
-          "subject": "abstract_algebra",
-          "question": "Find all c in Z_3 such that Z_3[x]/(x^2 + c) is a field.",
-          "option_a": "0",
-          "option_b": "1",
-          "option_c": "2",
-          "option_d": "3",
-          "answer": "B"
-        },
-        "source": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet",
-        "license": "Apache-2.0；Cohere Labs, Global-MMLU",
-        "split": "en / dev / abstract_algebra/dev/0",
-        "excerpt": true,
         "answer": "B",
         "options": [
           "0",
@@ -166,9 +240,34 @@
           "2",
           "3"
         ],
-        "licensePath": "licenses/mmlu-pro.txt"
+        "raw": {
+          "sample_id": "abstract_algebra/dev/0",
+          "subject": "abstract_algebra",
+          "subject_category": "STEM",
+          "question": "Find all c in Z_3 such that Z_3[x]/(x^2 + c) is a field.",
+          "option_a": "0",
+          "option_b": "1",
+          "option_c": "2",
+          "option_d": "3",
+          "answer": "B",
+          "required_knowledge": "[]",
+          "time_sensitive": "[]",
+          "reference": "[]",
+          "culture": "[]",
+          "region": "[]",
+          "country": "[]",
+          "cultural_sensitivity_label": "-",
+          "is_annotated": false
+        },
+        "source": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet",
+        "license": "Apache-2.0；Cohere Labs, Global-MMLU",
+        "licensePath": "licenses/global-mmlu-apache-2.txt",
+        "split": "en / dev / abstract_algebra/dev/0",
+        "excerpt": true,
+        "explanation": "来自英语开发集；原始记录没有文化敏感性标注。"
       }
     ]
   },
-  "updatedAt": "2026-11-13"
+  "updatedAt": "2026-11-30",
+  "releaseDate": "2024-12-05"
 }
