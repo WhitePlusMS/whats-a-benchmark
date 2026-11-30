@@ -17,30 +17,31 @@
     "google-deepmind"
   ],
   "year": 2025,
-  "version": "1,000 题；作者论文 v2（2026-03-10）",
+  "version": "1,000 题公开版 · 论文修订 v2（2026-03-10）",
   "kind": "derivative",
   "aliases": [
     "SimpleQA-Verified"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "以OpenAI SimpleQA为基础，通过去重、主题平衡、来源核对和裁判提示改进，评估模型内部知识的短答案事实性；修订后保留1000个问题。",
+    "summary": "Google DeepMind 与 Google Research 从 OpenAI SimpleQA 中去重、平衡主题、核对来源并筛选出 1,000 题，用来测短事实回答的准确性与答题取舍。",
     "task": "不用检索或搜索，根据模型内部知识直接回答短事实题。",
     "sourceUrls": [
       "https://huggingface.co/datasets/google/simpleqa-verified",
-      "https://arxiv.org/html/2509.07968"
+      "https://arxiv.org/html/2509.07968v2"
     ]
   },
   "taskContract": {
     "input": "problem 字段中的短事实问题；answer 与 urls 是核验标签/出处，不作为无工具答题模型输入。",
     "output": "直接短答案；自动评委按 gold 判为正确、错误或未尝试回答。",
-    "environment": "官方使用 GPT-4.1 自动评委与改进提示；不允许外部工具。",
+    "environment": "闭卷：不给答题模型搜索或检索工具。论文中使用 gpt-4.1-2025-04-14 与改进后的自动评委提示。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/simpleqa-verified"
+      "https://arxiv.org/html/2509.07968v2",
+      "https://www.kaggle.com/code/nanliao7/simpleqa-verified-benchmark-starter-code"
     ]
   },
   "dataProfile": {
-    "summary": "官方 eval 分割有 1,000 条记录，并保留原 SimpleQA 索引与支持答案的来源元数据。",
+    "summary": "实读 Google 固定 CSV：1,000 条 eval 记录，original_index 指向原 SimpleQA 的数据行，而不是新表的行号。",
     "disclosure": "complete",
     "scale": [
       "1,000 条问题记录。"
@@ -52,10 +53,12 @@
       "original_index、problem、answer、topic、answer_type、multi_step、requires_reasoning、urls。"
     ],
     "files": [
-      "simpleqa_verified.csv 为官方 1,000 条数据；HF Viewer 提供 eval 分割，Kaggle starter notebook 提供 GPT-4.1 autorater 提示。"
+      "simpleqa_verified.csv · 349,184 字节 · SHA-256 b5db21155444763543fe31b67e7cf28ce2bb225742a5b889421c5f182e2f92f5。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/simpleqa-verified"
+      "https://huggingface.co/datasets/google/simpleqa-verified",
+      "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
+      "https://huggingface.co/datasets/google/simpleqa-verified/raw/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md"
     ]
   },
   "dataAccess": {
@@ -68,7 +71,7 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "官方数据卡标示 MIT。",
+    "license": "MIT（Google 固定 Hugging Face 数据快照）",
     "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
     "boundaries": [
       "保留 MIT 许可与出处，不将链接资料的第三方版权一并视为 MIT。"
@@ -80,18 +83,19 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "5 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "五条站内案例均为公开 eval 记录。可查看原题、参考答案及原始字段；两个来源链接尾部的括号保留自数据，不当作本站修订。",
     "sourceUrls": [
       "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
       "https://huggingface.co/datasets/google/simpleqa-verified/raw/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md"
-    ]
+    ],
+    "url": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv"
   },
   "metric": {
     "name": "F1-score（论文）/ factuality",
-    "description": "官方自动评委依据 gold 答案判定回答，论文报告 F1。引用成绩应注明 F1 或正确率口径、评委版本和提示，避免与原 SimpleQA 不同规模成绩直接互换。",
+    "description": "论文用自动评委将答复判为正确、错误或未尝试。F1 是全题正确率与已作答正确率的调和平均；它与单报全题正确率不同。引用结果时须明确分母、评委版本和提示。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/abs/2509.07968",
+      "https://arxiv.org/html/2509.07968v2",
       "https://huggingface.co/datasets/google/simpleqa-verified"
     ]
   },
@@ -105,37 +109,10 @@
   ],
   "researchNotes": [
     {
-      "text": "本条按所列官方页面整理，未实际运行评测；完整复现仍需固定任务快照和运行配置。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/google/simpleqa-verified"
-      ]
-    },
-    {
-      "text": "本站所选记录 5：config=simpleqa_verified，split=eval，源文件 SHA-256=b5db21155444763543fe31b67e7cf28ce2bb225742a5b889421c5f182e2f92f5，完整原记录 SHA-256=35d7f9837b82543f79e345076540d9012375d275760f46f32035c8b199ae5e4c。raw 保留整条原记录。",
+      "text": "本站五题按同一固定 CSV 逐字段核对。保留原标注和引用字符串，但未复核所有外部事实来源或重跑模型评测。",
       "sourceUrls": [
         "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
         "https://huggingface.co/datasets/google/simpleqa-verified/raw/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md"
-      ]
-    },
-    {
-      "text": "本站所选记录 8：config=simpleqa_verified，split=eval，源文件 SHA-256=b5db21155444763543fe31b67e7cf28ce2bb225742a5b889421c5f182e2f92f5，完整原记录 SHA-256=2100b6bbb18fe8a93e2ad691678321fea3a1d3dd1e4130960bdb811ac048df92。raw 保留整条原记录。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "https://huggingface.co/datasets/google/simpleqa-verified/raw/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 3 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增3条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“临时禁飞区的请求方”等案例；每条的附件缺口与取样范围单独说明。 展示记录2→5条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "https://huggingface.co/datasets/google/simpleqa-verified/raw/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/README.md",
-        "https://huggingface.co/datasets/google/simpleqa-verified"
       ]
     }
   ],
@@ -146,8 +123,8 @@
       "role": "data"
     },
     {
-      "label": "SimpleQA Verified 作者论文",
-      "url": "https://arxiv.org/abs/2509.07968",
+      "label": "首版预印本（2025-09-09）",
+      "url": "https://arxiv.org/abs/2509.07968v1",
       "role": "paper"
     },
     {
@@ -166,9 +143,14 @@
       "role": "data"
     },
     {
-      "label": "SimpleQA Verified paper",
-      "url": "https://arxiv.org/html/2509.07968",
+      "label": "作者论文 v2（方法与评委提示）",
+      "url": "https://arxiv.org/html/2509.07968v2",
       "role": "paper"
+    },
+    {
+      "label": "Kaggle 作者评测示例代码",
+      "url": "https://www.kaggle.com/code/nanliao7/simpleqa-verified-benchmark-starter-code",
+      "role": "code"
     }
   ],
   "related": [
@@ -177,24 +159,25 @@
       "label": "基于并重新核验",
       "detail": "从 OpenAI SimpleQA 重新筛选与核验 1,000 题，并修改自动评委提示，不是原题集的同名成绩。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2509.07968",
+        "https://arxiv.org/abs/2509.07968v1",
         "https://huggingface.co/datasets/google/simpleqa-verified"
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "updatedAt": "2026-10-20",
   "interpretation": {
     "judge": {
       "text": "使用官方 GPT-4.1 autorater 提示对照答案标签；作者改进的是标签质量、主题平衡与裁判提示，非新增搜索工具。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/google/simpleqa-verified"
+        "https://arxiv.org/html/2509.07968v2",
+        "https://www.kaggle.com/code/nanliao7/simpleqa-verified-benchmark-starter-code"
       ]
     },
     "comparison": {
       "text": "记录 F1 或正确率口径、评委版本和提示；F1 同时考虑回答覆盖，不能用原 SimpleQA 的不同题量和提示替换此 1,000 题成绩。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2509.07968",
+        "https://arxiv.org/html/2509.07968v2",
         "https://huggingface.co/datasets/google/simpleqa-verified"
       ]
     }
@@ -207,7 +190,7 @@
         "title": "历史判决中的赔偿金额",
         "type": "text",
         "prompt": "How much money, in euros, was the surgeon held responsible for Stella Obasanjo's death ordered to pay her son?",
-        "explanation": "这是官方固定 CSV 中的短事实问题，参考答案来自同一记录；本站没有复制其链接网页的正文。",
+        "explanation": "这一题来自原 SimpleQA 第 5 行；Verified 的答案补上了欧元单位。本站只在本卡展示，不重复计作另一道题。",
         "raw": {
           "original_index": "5",
           "problem": "How much money, in euros, was the surgeon held responsible for Stella Obasanjo's death ordered to pay her son?",
@@ -219,7 +202,7 @@
           "urls": "https://en.wikipedia.org/wiki/Stella_Obasanjo,https://www.abc.net.au/news/2009-09-22/doctor-jailed-over-former-first-ladys-lipo-death/1437416),https://www.independent.co.uk/news/world/africa/surgeon-jailed-over-death-of-first-lady-1791712.html)"
         },
         "source": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "split": "eval",
+        "split": "eval / original_index=5（原 SimpleQA 索引）",
         "excerpt": false,
         "license": "MIT · SimpleQA Verified by Lukas Haas, Gal Yona, Giovanni D'Antonio, Sasha Goldshtein and Dipanjan Das, Google DeepMind / Google Research; based on OpenAI SimpleQA",
         "licensePath": "licenses/simpleqa-verified-sample-source.txt",
@@ -230,7 +213,7 @@
         "title": "曾任空乘人员的冰岛前总理",
         "type": "text",
         "prompt": "What is the name of the former Prime Minister of Iceland who worked as a cabin crew member until 1971?",
-        "explanation": "这是官方固定 CSV 中的短事实问题，参考答案来自同一记录；本站没有复制其链接网页的正文。",
+        "explanation": "原题以从事空乘工作截至 1971 年为线索，要求给出冰岛前总理姓名；答案按固定 CSV 保留原拼写。",
         "raw": {
           "original_index": "8",
           "problem": "What is the name of the former Prime Minister of Iceland who worked as a cabin crew member until 1971?",
@@ -242,7 +225,7 @@
           "urls": "https://kids.kiddle.co/J%C3%B3hanna_Sigur%C3%B0ard%C3%B3ttir,https://en.wikipedia.org/wiki/J%C3%B3hanna_Sigur%C3%B0ard%C3%B3ttir,https://www.britannica.com/biography/Johanna-Sigurdardottir"
         },
         "source": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "split": "eval",
+        "split": "eval / original_index=8（原 SimpleQA 索引）",
         "excerpt": false,
         "license": "MIT · SimpleQA Verified by Lukas Haas, Gal Yona, Giovanni D'Antonio, Sasha Goldshtein and Dipanjan Das, Google DeepMind / Google Research; based on OpenAI SimpleQA",
         "licensePath": "licenses/simpleqa-verified-sample-source.txt",
@@ -265,7 +248,7 @@
           "urls": "https://www.indiatoday.in/elections/lok-sabha-2019/story/j-k-lok-sabha-results-2019-pdp-chief-mehbooba-mufti-loses-anantnag-seat-to-nc-hasnain-masoodi-1533245-2019-05-23,https://timesofindia.indiatimes.com/elections/lok-sabha-constituencies/jammu-kashmir/anantnag,https://en.wikipedia.org/wiki/Mehbooba_Mufti"
         },
         "source": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "split": "test / CSV record",
+        "split": "eval / original_index=9（原 SimpleQA 索引）",
         "excerpt": false,
         "license": "MIT · SimpleQA Verified by Lukas Haas, Gal Yona, Giovanni D'Antonio, Sasha Goldshtein and Dipanjan Das, Google DeepMind / Google Research; based on OpenAI SimpleQA",
         "licensePath": "licenses/simpleqa-verified-sample-source.txt",
@@ -288,7 +271,7 @@
           "urls": "https://www.monash.vic.gov.au/About-Us/News/Monash-Gallery-of-Art-rebrands-as-MAPh-Museum-of-Australian-Photography,https://www.australianphotography.com/news/monash-gallery-of-art-to-rebrand-as-museum-of-australian-photography,https://maph.org.au/about/"
         },
         "source": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "split": "test / CSV record",
+        "split": "eval / original_index=13（原 SimpleQA 索引）",
         "excerpt": false,
         "license": "MIT · SimpleQA Verified by Lukas Haas, Gal Yona, Giovanni D'Antonio, Sasha Goldshtein and Dipanjan Das, Google DeepMind / Google Research; based on OpenAI SimpleQA",
         "licensePath": "licenses/simpleqa-verified-sample-source.txt",
@@ -311,12 +294,13 @@
           "urls": "https://www.ensynox.com/the-true-story-of-deepwater-horizon,https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill"
         },
         "source": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
-        "split": "test / CSV record",
+        "split": "eval / original_index=14（原 SimpleQA 索引）",
         "excerpt": false,
         "license": "MIT · SimpleQA Verified by Lukas Haas, Gal Yona, Giovanni D'Antonio, Sasha Goldshtein and Dipanjan Das, Google DeepMind / Google Research; based on OpenAI SimpleQA",
         "licensePath": "licenses/simpleqa-verified-sample-source.txt",
         "answer": "The Coast Guard"
       }
     ]
-  }
+  },
+  "releaseDate": "2025-09-09"
 }
