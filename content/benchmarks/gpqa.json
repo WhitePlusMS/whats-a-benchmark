@@ -11,7 +11,7 @@
     }
   ],
   "kind": "original",
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-11-30",
   "id": "gpqa",
   "name": "GPQA",
   "subtitle": "生物、物理与化学的专家级知识与推理",
@@ -67,7 +67,7 @@
       "role": "access"
     },
     {
-      "label": "作者公开数据包与密码说明（固定修订）",
+      "label": "作者数据获取说明（固定修订）",
       "url": "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/README.md#dataset-download",
       "role": "data"
     },
@@ -77,8 +77,18 @@
       "role": "data"
     },
     {
-      "label": "GPQA: A Graduate-Level Google-Proof Q&amp;A Benchmark",
+      "label": "GPQA 论文正文",
       "url": "https://arxiv.org/html/2311.12022",
+      "role": "paper"
+    },
+    {
+      "label": "GPQA 预印本首版（2023-11-20）",
+      "url": "https://arxiv.org/abs/2311.12022v1",
+      "role": "paper"
+    },
+    {
+      "label": "首版 §2.3：题目划分与筛选",
+      "url": "https://arxiv.org/html/2311.12022v1#S2.SS3",
       "role": "paper"
     }
   ],
@@ -106,14 +116,15 @@
     ]
   },
   "dataProfile": {
-    "summary": "GPQA Main有448道科学选择题，Diamond为其中198道筛选子集，Extended含546道题；另有60条专家资料，不能计入题目数量。",
+    "summary": "论文首版共收集 564 题，留出 18 题未发布，余下 546 题构成 Extended；其中 Main 448 题，Diamond 198 题。",
     "disclosure": "complete",
     "scale": [
-      "Main：448 题；Extended：546 题；Diamond：198 题。"
+      "Main：448 题；Extended：546 题；Diamond：198 题。",
+      "固定包另有 60 条专家资料；不是题目，不计入准确率分母。"
     ],
     "splits": [
-      "固定公开包中Diamond是Main的子集，Main是Extended的子集；三种题目配置不是互斥切分，题数不能相加。",
-      "HF另提供gpqa_experts配置，对应专家资料表，不是额外的问题集。"
+      "Extended 包含 Main，Main 包含 Diamond，不能相加；另有未发布的 18 条留出题。",
+      "表 2 将 Main 的筛选概括为两位专家中至少一位同意答案、三位非专家中至多两位答对。正文还说明：第二位专家答错但有明确失误或事后确认理解的题也可保留。"
     ],
     "fields": [
       "Question",
@@ -125,22 +136,22 @@
       "Canary String（以上为已核对 CSV 的部分真实列名，不含题目值）"
     ],
     "files": [
-      "作者 GitHub 固定修订 56686c06f5e19865c153de0fdb11be3890014df7 的 dataset.zip；README 同页公开解压密码。",
-      "dataset/gpqa_main.csv：448 行、78 列；gpqa_diamond.csv：198 行、78 列；gpqa_extended.csv：546 行、78 列；gpqa_experts.csv：60 行、11 列。"
+      "作者公开归档内有 Main、Diamond、Extended 和 Experts 四个 CSV；本站不镜像题目附件。",
+      "固定作者归档历史核验：三个题目表分别为 448、198、546 行，专家表 60 行。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/Idavidrein/gpqa",
       "https://github.com/idavidrein/gpqa",
       "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/dataset.zip",
-      "https://huggingface.co/api/datasets/Idavidrein/gpqa"
+      "https://huggingface.co/api/datasets/Idavidrein/gpqa",
+      "https://arxiv.org/html/2311.12022v1#S2.SS3"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "作者 GitHub 公开 dataset.zip，README 同页公开解压密码；本次已用公开密码读取 CSV 结构和行数，无需向作者申请。",
-      "Hugging Face 是另一路入口，仍需登录并接受访问条件；这不代表 GitHub 数据包也需申请。",
-      "作者明确请求不要在线以文字或图片展示数据集样例，本站保留入口与字段说明，不转载题目和答案。"
+      "作者 GitHub 提供原始数据获取说明；Hugging Face 另需登录并接受访问条件。",
+      "作者要求不要在网上展示题目及截图；本站仅展示数据结构和评测口径。"
     ],
     "sourceUrls": [
       "https://github.com/idavidrein/gpqa",
@@ -163,7 +174,7 @@
   },
   "sampleAccess": {
     "status": "restricted",
-    "reason": "2026-10-19 复核：作者公开数据卡及 HF 访问条件明确要求不要在线以文字或图片披露数据集样例。本页保留数据入口和任务说明，不转载题目、选项或答案；依据是该明确请求，不是 canary 或单独的禁止训练提示。",
+    "reason": "作者明确请求不要在线以文字或图片披露题目样例。本站只保留评测定义和作者访问说明，不展示题目、选项、答案或截图。",
     "sourceUrls": [
       "https://huggingface.co/datasets/Idavidrein/gpqa",
       "https://huggingface.co/api/datasets/Idavidrein/gpqa"
@@ -171,48 +182,20 @@
   },
   "researchNotes": [
     {
-      "text": "2026-10-19 剩余无案例复核：GitHub 固定修订 56686c06f5e19865c153de0fdb11be3890014df7 的 dataset.zip 为 2,348,038 字节，SHA-256 461ae7329f15a3e35f8184d2dac24b990f34fdf12f366ca4062d8e6638cd08dc。按作者公开密码读取 ZIP 内四份 CSV 的完整列头与行数；Main CSV 的 SHA-256 为 acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3。此次核验的是 GitHub 发行文件，未接受 HF 条件，也未把题目值加入站点或新增样例。",
+      "text": "2023-11-20 是预印本初稿提交日；表 2 同列 Extended、Main 与 Diamond。三者是筛选得到的嵌套题集，不是不同的训练/测试划分。",
       "sourceUrls": [
-        "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/README.md#dataset-download",
-        "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/dataset.zip"
+        "https://arxiv.org/abs/2311.12022v1",
+        "https://arxiv.org/html/2311.12022v1#S2.SS3"
       ]
     },
     {
-      "text": "HF 文件精确版本、hash 与每个 split 的字段 schema 未固定到 commit 核验。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Idavidrein/gpqa",
-        "https://github.com/idavidrein/gpqa"
-      ]
-    },
-    {
-      "text": "各模型厂商报告的运行协议与答案解析器尚未逐条比对。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Idavidrein/gpqa",
-        "https://github.com/idavidrein/gpqa"
-      ]
-    },
-    {
-      "text": "公开数据卡的许可声明和 no-online-examples 条件应一并遵循；本条目不将许可范围扩张解释到所有引用材料或第三方依赖。",
+      "text": "数据卡列 CC BY 4.0，另有访问条件和避免在线披露样例的要求。仓库 MIT 是代码许可，不能替代这两项。",
       "sourceUrls": [
         "https://huggingface.co/datasets/Idavidrein/gpqa",
         "https://github.com/idavidrein/gpqa/blob/main/LICENSE"
       ]
-    },
-    {
-      "text": "2026-10-19 公开案例补核：公开 HF 元数据本次返回 gated=auto、数据许可 cc-by-4.0、观察到的仓库 HEAD 83022cefff930aea54f654c0b282e74b9eeda5c6，以及明确的 no-online-examples 访问条件。未访问题目 CSV，不能把观察到的 HEAD 说成已经核验了题目文件。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Idavidrein/gpqa",
-        "https://huggingface.co/api/datasets/Idavidrein/gpqa"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：核对官方README和明确的在线披露请求；保留数据入口/访问条件，不因本站无案例断言无公开数据，也不发布原题。 展示记录0→0条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Idavidrein/gpqa",
-        "https://huggingface.co/api/datasets/Idavidrein/gpqa",
-        "https://github.com/idavidrein/gpqa"
-      ]
     }
   ],
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-10-20",
+  "releaseDate": "2023-11-20"
 }
