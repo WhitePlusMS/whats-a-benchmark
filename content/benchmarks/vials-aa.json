@@ -43,7 +43,7 @@
     ]
   },
   "dataProfile": {
-    "summary": "上游当前2.0.0仍为161题；AA网页样例明确标注VIALS2.0.0。固定HF数据卡为tasks/test，完整题图文件本轮未下载。",
+    "summary": "上游 v2.0.0 含 161 题；AA 公开示例标注 VIALS 2.0.0，站内示例与对应 tasks/test 行比对。",
     "disclosure": "partial",
     "scale": [
       "161任务、174源图像、8类artifact；每题3次。"
@@ -55,7 +55,7 @@
       "id、question、images、answer、domain、metadata（标签、图片文件名及数值答案上下界）。"
     ],
     "files": [
-      "data/tasks/test-*.parquet（固定数据卡声明，本轮未读Parquet）。"
+      "上游 tasks/test 随 Parquet 发布；本站通过数据查看器核对单条题、图及参考答案，未下载整包。"
     ],
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking#vials-aa",
@@ -68,7 +68,7 @@
     "status": "public",
     "requirements": [
       "上游题库公开，官方AA页面可查看5个展示任务及部分保存运行。",
-      "本次读取固定README/CHANGELOG和AA方法；没有重跑代理或逐题验证全部161项。"
+      "已核对下方案例的上游记录与图像归属；没有重跑代理或逐题核验全部 161 项。"
     ],
     "url": "https://huggingface.co/datasets/handshake-ai-research/VIALS/blob/76be0fc34a7b2fbd27de0bac2aa58e07973d1095/README.md",
     "sourceUrls": [
@@ -78,25 +78,28 @@
     ]
   },
   "reusePolicy": {
-    "status": "restricted",
+    "status": "permitted",
     "license": "上游数据CC BY4.0；代码MIT；作者明确要求基准数据不要进入训练语料。",
-    "scope": "本次仅中文说明方法并链接官方任务图像与回答，不搬运实验图片或模型轨迹。",
+    "scope": "本站仅转载这一条非操作性看图题及其同题图像，并保留逐图归属；不转载实验步骤或模型轨迹。",
     "boundaries": [
-      "代码许可不能代替数据/图像许可；若将来收录具体图片还需逐条保留来源归属。",
+      "数据、图像和代码分别适用各自许可。此次图像以该题的逐图归属表为准，不外推到其他图片或整篇论文。",
       "公开示例中的单次正确不等于该任务三次均正确。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/handshake-ai-research/VIALS/blob/76be0fc34a7b2fbd27de0bac2aa58e07973d1095/README.md",
       "https://github.com/Handshake-AI-Research/VIALS",
-      "https://artificialanalysis.ai/evaluations/vials-aa"
+      "https://artificialanalysis.ai/evaluations/vials-aa",
+      "https://huggingface.co/datasets/handshake-ai-research/VIALS/blob/76be0fc34a7b2fbd27de0bac2aa58e07973d1095/attributions.csv"
     ]
   },
   "sampleAccess": {
-    "status": "official",
-    "reason": "官方页面提供科学图像问答的具体展示任务。本站仅链接非操作性视觉解读案例，不搬运实验图片、实验操作步骤或模型轨迹；展示回答不等于本站复验。",
+    "status": "local",
+    "reason": "可查看同一道上游 test 题的原始图像、题目和参考答案。官方页面另将单次运行与整体成绩分开。",
     "url": "https://artificialanalysis.ai/evaluations/vials-aa",
     "sourceUrls": [
-      "https://artificialanalysis.ai/evaluations/vials-aa"
+      "https://artificialanalysis.ai/evaluations/vials-aa",
+      "https://huggingface.co/datasets/handshake-ai-research/VIALS/viewer/tasks/test?row=122",
+      "https://artificialanalysis.ai/evaluations/vials-aa#example-tasks"
     ]
   },
   "metric": {
@@ -154,6 +157,26 @@
       "url": "https://github.com/Handshake-AI-Research/VIALS",
       "label": "上游运行框架及训练边界",
       "role": "code"
+    },
+    {
+      "url": "https://huggingface.co/datasets/handshake-ai-research/VIALS/viewer/tasks/test?row=122",
+      "label": "VIALS test 第 123 行（索引 122）：原题、图像与参考答案",
+      "role": "data"
+    },
+    {
+      "url": "https://huggingface.co/datasets/handshake-ai-research/VIALS/blob/76be0fc34a7b2fbd27de0bac2aa58e07973d1095/attributions.csv",
+      "label": "Handshake AI 固定版逐图归属及许可",
+      "role": "readme"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations/vials-aa#example-tasks",
+      "label": "AA 同题展示与图像归属",
+      "role": "access"
+    },
+    {
+      "url": "https://doi.org/10.1099/mic.0.2006/000513-0",
+      "label": "该图原始论文与作者",
+      "role": "paper"
     }
   ],
   "related": [],
@@ -175,5 +198,55 @@
         "https://artificialanalysis.ai/articles/vials-aa"
       ]
     }
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "be33d994-0646-4ae7-8237-93d340adc704",
+        "title": "从原图读取 22 号标注点的范围",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "在题图中找到编号 22 的点，根据纵轴刻度给出它所在的分子量区间（kDa）。",
+        "explanation": "这是 VIALS 的同一条测试记录。参考答案来自作者；题目只要求读取既有图像，不要求执行实验。",
+        "raw": {
+          "id": "be33d994-0646-4ae7-8237-93d340adc704",
+          "question": "In the 2D gel electrophoresis image, find the labeled spot 22 and estimate its kDa range by observing its position on the y-axis (MW in kDa). Provide your answer as a kDa range (e.g., 10-20 kDa).",
+          "answer": "40-50 kDa",
+          "domain": "Blotting"
+        },
+        "answer": "40-50 kDa",
+        "source": "https://huggingface.co/datasets/handshake-ai-research/VIALS/viewer/tasks/test?row=122",
+        "split": "VIALS 2.0.0 / tasks / test / row index 122",
+        "license": "题目和答案：Handshake AI Research，CC BY 4.0。图像：Sato、Liu、Koc、Tien（2007），该题归属表标明 CC BY 4.0 (US)。",
+        "licensePath": "licenses/vials-spot-22.txt",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/vials-spot-22.jpg",
+            "width": 412,
+            "height": 409,
+            "alt": "带纵轴分子量刻度与编号标注的灰度图，题目要求定位其中的 22 号点。",
+            "caption": "VIALS 官方数据查看器的同题图，412 × 409；原图署名与许可见下方。",
+            "source": "https://huggingface.co/datasets/handshake-ai-research/VIALS/viewer/tasks/test?row=122"
+          }
+        ],
+        "references": [
+          {
+            "label": "AA 官方同题案例",
+            "url": "https://artificialanalysis.ai/evaluations/vials-aa#example-tasks"
+          },
+          {
+            "label": "图像作者、来源与许可",
+            "url": "https://huggingface.co/datasets/handshake-ai-research/VIALS/blob/76be0fc34a7b2fbd27de0bac2aa58e07973d1095/attributions.csv"
+          },
+          {
+            "label": "图像原始论文",
+            "url": "https://doi.org/10.1099/mic.0.2006/000513-0"
+          }
+        ]
+      }
+    ]
   }
 }
