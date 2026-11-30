@@ -45,13 +45,14 @@
     ]
   },
   "dataProfile": {
-    "summary": "NVIDIA 固定 revision 的数据卡公开 train/test 文件及工具调用/不调用/澄清任务字段；test 与 llm_judge 的显示行数属于不同拆分视图。",
+    "summary": "NVIDIA 公开了训练集与两种测试文件。裁判用的 300 行是原始多选测试集的子集，不是额外题目。AA 的 3,423 题是另一套筛选结果。",
     "disclosure": "partial",
     "scale": [
       "AA 决策协议：从 3,652 道原始多选 test 中剔除 229 道澄清需求存在歧义的题，保留 3,423 道；不同于原始全 test 或 300 行 llm_judge 文件。"
     ],
     "splits": [
-      "固定HF修订ca9b4b48225b8236ed7a3d3bc0b78986c19991d7：when2call_test_llm_judge.jsonl有300行，when2call_test_mcq.jsonl有3652行；这是两种评估文件，重叠/派生关系未按ID逐条核实，不将3952行说成去重后的独立题数。"
+      "原始多选测试（test/mcq）：3,652 行，UUID 不重复。",
+      "模型裁判测试（test/llm_judge）：300 行；固定版每个 UUID 对应的完整记录与多选测试一致，不额外计入题数。"
     ],
     "fields": [
       "共同字段：uuid、source、source_id、question、correct_answer、answers、target_tool、tools。",
@@ -96,7 +97,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+    "reason": "本站案例是 NVIDIA 原始多选测试首行，已被 AA 排除。原始数据视图仅展示该行的部分字段，不是完整测试文件。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=nvidia%2FWhen2Call&config=test&split=mcq&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=nvidia%2FWhen2Call&config=test&split=mcq&offset=0&length=1"
@@ -189,7 +190,7 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-13",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
       "text": "When2Call论文及NVIDIA数据/代码发布版；不同评估形式需注明",
@@ -221,7 +222,7 @@
     }
   },
   "releaseDate": "2025-04-26",
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-10-19",
     "samples": [
