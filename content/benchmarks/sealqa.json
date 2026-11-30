@@ -41,23 +41,27 @@
     ]
   },
   "dataProfile": {
-    "summary": "官方数据以 Parquet 提供，区分三个测试配置。",
+    "summary": "公开快照有三个 test 配置，不能把三份文件的行数相加当作不同题目的数量。",
     "disclosure": "complete",
     "scale": [
-      "固定快照 Seal-0 含 111 条公开测试题。"
+      "Seal-0 111 道；Seal-Hard 254 道；LongSeal 254 道。",
+      "此快照 Seal-0 的题目与答案对包含在 Seal-Hard 中；LongSeal 与 Seal-Hard 的题目和答案对一致，但另附不同长度的检索文档。"
     ],
     "splits": [
       "seal_0/test、seal_hard/test、longseal/test。"
     ],
     "fields": [
-      "题目、参考答案、证据链接、适用年份、时效性、题型及搜索结果特征。"
+      "都有题目、参考答案、证据链接、适用年份、时效性、题型及搜索结果特征。",
+      "LongSeal 另有 golds、12_docs、20_docs、30_docs。"
     ],
     "files": [
       "seal-0.parquet、seal-hard.parquet、longseal.parquet。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md",
-      "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet"
+      "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+      "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-hard.parquet",
+      "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/longseal.parquet"
     ]
   },
   "dataAccess": {
@@ -136,19 +140,34 @@
       "label": "数据许可",
       "url": "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/LICENSE",
       "role": "readme"
+    },
+    {
+      "label": "Seal-Hard 原始测试文件",
+      "url": "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-hard.parquet",
+      "role": "data"
+    },
+    {
+      "label": "LongSeal 原始测试文件",
+      "url": "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/longseal.parquet",
+      "role": "data"
+    },
+    {
+      "label": "ICLR 2026 正式论文",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a0e0f9c39b7f6d07a266a3326216ec40-Abstract-Conference.html",
+      "role": "paper"
     }
   ],
   "related": [],
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "seal-0-test-row-1",
-        "title": "Seal-0 · 格莱美年度专辑纪录",
+        "title": "Seal-0 · 格莱美年度专辑纪录（截至 2024 年）",
         "type": "text",
         "prompt": "Who holds the all-time record at the Grammys for the most wins in the album of the year category?",
         "answer": "Serban Ghenea",
-        "explanation": "题库口径为 2024 年；答案以制作、工程或混音等获奖身份计入类别纪录，不只看作为表演者获奖。",
+        "explanation": "这是作者以 2024 年为口径核对的记录。该奖项的获奖者也可能包括制作、工程或混音人员；现在的纪录可能已变化。",
         "source": "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
         "split": "seal_0 / test · Parquet 第 1 行（从 1 开始）",
         "license": "Apache License 2.0；SealQA 作者发布。本站仅选择部分字段，保留原字段值。",
@@ -181,6 +200,17 @@
       }
     ]
   },
-  "verifiedAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "researchNotes": [
+    {
+      "text": "核对三个固定版 Parquet 的行数及题目与答案对的交集，默认案例及证据链接与 Seal-0 第一条一致。未重测模型，也没有把 2024 年参考答案当作当前纪录。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-hard.parquet",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/longseal.parquet"
+      ]
+    }
+  ]
 }
