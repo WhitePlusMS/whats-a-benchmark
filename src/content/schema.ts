@@ -58,6 +58,7 @@ const publisherHostedLogos = new Map([
   ["vibench", "https://vibench.ai/vibench-favicon.svg"],
   ["factory-ai", "https://factory.com/favicon.svg"],
   ["chipagents", "https://chipagents.ai/images/chipagents-logo.png"],
+  ["vibeprevisbench", "https://vibeprevisbench.github.io/assets/img/logo.png"],
   ["inclusion-ai", "https://www.inclusion-ai.org/img/favicon.png"],
   [
     "inclusionmed-collaboration",
