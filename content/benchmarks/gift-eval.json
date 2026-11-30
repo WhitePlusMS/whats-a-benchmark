@@ -14,7 +14,7 @@
     "salesforce"
   ],
   "year": 2024,
-  "version": "原始论文与 Parquet 固定快照 faad405",
+  "version": "论文首发 2024-10-14；展示窗口固定至 faad405",
   "kind": "suite",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
@@ -22,139 +22,241 @@
     "summary": "跨来源、频率与预测长度的时间序列预测评测集合。",
     "task": "根据历史观测预测未来区间，比较多种数据与预测长度上的表现。",
     "sourceUrls": [
-      "https://arxiv.org/html/2410.10393"
+      "https://arxiv.org/html/2410.10393v2",
+      "https://www.salesforce.com/blog/gift-eval-time-series-benchmark/"
     ]
   },
   "taskContract": {
     "input": "给定数据集、采样频率和预测长度，以及预测起点之前的历史时间序列。",
     "output": "预测后续指定长度的数值；概率预测可输出预测分布或分位数，并与实际未来观测比较。",
-    "environment": "论文按数据集、频率和预测长度构成 97 种配置；对测试部分使用不重叠的滚动窗口，深度学习模型使用训练数据末窗调参。",
+    "environment": "按数据集、频率和预测长度组成 97 种配置；测试使用不重叠的滚动窗口。每个窗口只用预测起点之前的信息。",
     "sourceUrls": [
-      "https://arxiv.org/html/2410.10393"
+      "https://arxiv.org/html/2410.10393v2",
+      "https://github.com/SalesforceAIResearch/gift-eval"
     ]
   },
   "dataProfile": {
-    "summary": "原论文和官方 Parquet 数据包公开；该包将原测试窗口整理为历史与未来数组。",
+    "summary": "97 个评测配置。论文的训练／测试部分含 23 个数据集（15 个单变量、8 个多变量）；Parquet 窗口文件与预训练语料另行发布。",
     "disclosure": "partial",
     "scale": [
-      "论文 train/test 部分包含 15 个单变量和 8 个多变量数据集，合计约 14.4 万条时间序列和 1.77 亿个点。"
+      "约 14.4 万条时间序列、1.77 亿个观测点。",
+      "固定版美国出生人数（日频、短期）有 20 个窗口。"
     ],
     "splits": [
-      "论文对 train/test 部分的每个数据集保留末尾 10% 测试；其余用于训练，训练部分末窗用于深度学习模型验证。",
-      "Parquet 数据集使用 train 名称存储原评测窗口；它不是原始训练集。"
+      "论文的训练／测试部分按序列尾段留出测试，训练部分末窗可作验证。",
+      "GiftEvalParquet 的 train 是发布分组；其中的 future_value 是对应测试窗口的真实未来观测。"
     ],
     "fields": [
-      "item_id、frequency、history_start、history_end、history_value、future_start、future_end、future_value、config"
+      "item_id、frequency、history_start、history_end、history_value、future_start、future_end、future_value、config。"
     ],
     "files": [
-      "已实际读取 bitbrains_fast_storage_5T_long 的第 0 行：fastStorage_860_dim0_window0/2013-09-06 13:40:00；history/future 均为 float32 数组。",
-      "固定快照 faad405a631f3082bd3d4e4d47fa8ff976357205，对应文件由下方来源链接提供。"
+      "美国日出生人数固定窗口，以及 Bitbrains 五分钟长周期窗。"
     ],
     "sourceUrls": [
-      "https://arxiv.org/html/2410.10393",
+      "https://arxiv.org/html/2410.10393v2",
+      "https://huggingface.co/datasets/Salesforce/GiftEval",
       "https://huggingface.co/datasets/Salesforce/GiftEvalParquet",
-      "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/resolve/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet",
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "官方数据仓库公开；Parquet 窗口文件可直接下载，原始来源各自约束仍需核查。"
+      "主数据和窗口版均可公开访问；各上游数据的使用和再发布条件要分开判断。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/Salesforce/GiftEval",
       "https://huggingface.co/datasets/Salesforce/GiftEvalParquet",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/resolve/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet",
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet"
     ],
     "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet"
   },
   "reusePolicy": {
     "status": "unknown",
-    "license": "GiftEval 主仓库元数据标注 Apache-2.0，GiftEvalParquet 未见独立许可声明。",
-    "scope": "站内仅列示窗口标识、时间和长度等事实；数值数组及其他来源的使用条件需分别核查。",
+    "license": "Monash 的美国出生人数数据标注 CC BY 4.0，站内出生窗数值逐日与该原始数据一致；不把主项目 Apache-2.0 推及 Bitbrains。",
+    "scope": "仅转载生育总人数序列的少量历史值和同窗 30 个真实未来值。Bitbrains 仅展示窗标识、时段和长度，数值到来源查看。",
     "boundaries": [
-      "本条提供官方窗口文件和行接口；不复制具体时序数组。"
+      "美国出生人数为日级汇总，不含个体出生记录。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/Salesforce/GiftEval",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet",
+      "https://zenodo.org/records/4656049"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "站内展示已读取真实窗口的任务标识、时间和长度；底层数值数组的再发布许可尚未确认，保留原始入口。",
+    "reason": "美国出生人数案例展示最近 7 天的历史输入节选及完整 30 天的真实未来观测；另保留 Bitbrains 官方评测时窗，数值不转载。",
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet",
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet",
+      "https://zenodo.org/records/4656049"
     ],
-    "url": "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1"
+    "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet"
   },
   "metric": {
-    "name": "MASE 与概率预测指标",
-    "description": "按数据集和任务比较预测误差，具体指标和聚合应遵循对应官方配置。",
+    "name": "点值与概率预测误差",
+    "description": "论文表格用中位 MAPE 衡量点预测、CRPS 衡量概率预测，并相对 Seasonal Naive 归一化。复跑或比较榜单应确认具体误差字段（包括 MASE 和加权分位数损失）及汇总设置。",
     "direction": "lower",
     "sourceUrls": [
-      "https://arxiv.org/html/2410.10393"
+      "https://arxiv.org/html/2410.10393v2",
+      "https://github.com/SalesforceAIResearch/gift-eval",
+      "https://huggingface.co/spaces/Salesforce/GIFT-Eval"
     ]
   },
   "limitations": [
     {
-      "text": "原始来源、频率和预测长度不同；汇总结果应连同评测设置阅读。",
+      "text": "时间窗口和预测长度不能混用。基础模型声称零样本不等同于已证明从未见过该评测数据；论文另讨论训练语料重叠。",
       "sourceUrls": [
-        "https://arxiv.org/html/2410.10393"
-      ]
-    }
-  ],
-  "researchNotes": [
-    {
-      "text": "固定快照文件与实时行接口分别列出：行接口可能随仓库版本更新，不保证永久指向同一快照。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Salesforce/GiftEvalParquet",
-        "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1",
-        "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/resolve/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet"
+        "https://arxiv.org/html/2410.10393v2"
       ]
     }
   ],
   "sources": [
     {
-      "label": "GIFT-Eval 原论文",
-      "url": "https://arxiv.org/html/2410.10393",
+      "label": "GIFT-Eval 预印本首发",
+      "url": "https://arxiv.org/abs/2410.10393v1",
+      "role": "release"
+    },
+    {
+      "label": "GIFT-Eval v2 论文与协议",
+      "url": "https://arxiv.org/html/2410.10393v2",
       "role": "paper"
     },
     {
-      "label": "原始数据仓库",
+      "label": "Salesforce 官方发布说明",
+      "url": "https://www.salesforce.com/blog/gift-eval-time-series-benchmark/",
+      "role": "definition"
+    },
+    {
+      "label": "复现代码与结果字段",
+      "url": "https://github.com/SalesforceAIResearch/gift-eval",
+      "role": "code"
+    },
+    {
+      "label": "官方榜单",
+      "url": "https://huggingface.co/spaces/Salesforce/GIFT-Eval",
+      "role": "leaderboard"
+    },
+    {
+      "label": "官方原始数据仓库",
       "url": "https://huggingface.co/datasets/Salesforce/GiftEval",
       "role": "data"
     },
     {
-      "label": "官方评测窗口 Parquet",
+      "label": "公开评测窗口 Parquet",
       "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet",
       "role": "data"
     },
     {
-      "label": "已验证的真实窗口行接口",
+      "label": "美国出生人数固定评测窗口",
+      "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Bitbrains 固定评测窗口文件",
+      "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Bitbrains 第 0 行 · 实时查看",
       "url": "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1",
       "role": "data"
     },
     {
-      "label": "固定版本窗口文件",
-      "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/resolve/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet",
-      "role": "data"
+      "label": "Monash 上游数据及署名许可",
+      "url": "https://zenodo.org/records/4656049",
+      "role": "access"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-11-29",
   "sampleSet": {
-    "retrievedAt": "2026-11-05",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
-        "id": "bitbrains-fast-storage-window-0",
-        "title": "五分钟频率的存储序列预测",
+        "id": "us-births-d-short-window-0",
+        "title": "美国日出生人数 · 预测未来 30 天",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "根据这条存储时间序列已有的 7,200 个历史观测点，预测紧随其后的 720 个五分钟观测点。",
-        "explanation": "从官方 Parquet 行接口读取的真实窗口：历史区间截至 2013-09-06 13:35，预测区间从 13:40 开始；7,200 和 720 分别是根据 history_value、future_value 数组计算的长度。这里只展示窗口时间等元数据，不复制源数值数组；未运行模型。",
+        "prompt": "根据截至 1987-05-11 的 6,705 个每日历史观测，预测 1987-05-12 至 1987-06-10 的每日出生人数（30 天）。最后 7 天的历史观测依次为：11110, 10826, 10956, 11198, 8853, 8567, 10993。",
+        "answer": "11413, 10560, 11038, 11210, 8893, 8329, 11208, 11443, 11226, 11289, 11620, 8954, 8368, 8789, 11131, 11835, 11437, 11779, 9276, 8809, 11099, 11540, 11180, 11231, 11360, 9262, 8551, 11102, 11498, 11357",
+        "explanation": "参考值是同一评测窗之后 30 天的真实每日出生人数，不是模型预测。站内只显示最后 7 个历史值，其余可在固定文件查看。",
+        "raw": {
+          "item_id": "T1_window0/1987-05-12 00:00:00",
+          "frequency": "D",
+          "history_start": "1969-01-01 00:00:00",
+          "history_end": "1987-05-11 00:00:00",
+          "future_start": "1987-05-12 00:00:00",
+          "future_end": "1987-06-10 00:00:00",
+          "future_value": [
+            11413.0,
+            10560.0,
+            11038.0,
+            11210.0,
+            8893.0,
+            8329.0,
+            11208.0,
+            11443.0,
+            11226.0,
+            11289.0,
+            11620.0,
+            8954.0,
+            8368.0,
+            8789.0,
+            11131.0,
+            11835.0,
+            11437.0,
+            11779.0,
+            9276.0,
+            8809.0,
+            11099.0,
+            11540.0,
+            11180.0,
+            11231.0,
+            11360.0,
+            9262.0,
+            8551.0,
+            11102.0,
+            11498.0,
+            11357.0
+          ],
+          "config": "us_births/D/short",
+          "history_value": [
+            11110.0,
+            10826.0,
+            10956.0,
+            11198.0,
+            8853.0,
+            8567.0,
+            10993.0
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet",
+        "split": "us_births/D/short · 测试窗口 0；Parquet 存储分组 train",
+        "license": "CC BY 4.0 · Godahewa、Bergmeir、Webb、Hyndman、Montero-Manso（Monash）；经 Salesforce 切窗，历史值已节录。",
+        "licensePath": "licenses/cc-by-4-0.txt",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "美国出生人数固定评测窗口",
+            "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/us_births_D_short/train.parquet"
+          },
+          {
+            "label": "Monash 日出生人数原数据与许可",
+            "url": "https://zenodo.org/records/4656049"
+          }
+        ]
+      },
+      {
+        "id": "bitbrains-fast-storage-window-0",
+        "title": "Bitbrains · 五分钟频率时序预测",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "利用 7,200 个五分钟历史观测预测接下来的 720 个观测点（60 小时）。FastStorage 是虚拟机资源类别；站内不推断 dim0 的物理量。",
+        "explanation": "原始数据区只列同一真实窗口的时间和标识。实际数值在数据入口，不在站内转载。",
         "raw": {
           "item_id": "fastStorage_860_dim0_window0/2013-09-06 13:40:00",
           "frequency": "5T",
@@ -167,8 +269,30 @@
         "source": "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1",
         "license": "窗口文件的独立再发布许可尚未核实；仅列示任务标识、时间和长度等事实，不转载数值数组。",
         "split": "GiftEvalParquet / bitbrains_fast_storage_5T_long / train 行 0；该 train 名称用于存储原评测窗口，不等同原始训练集。",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "查看官方窗口第 0 行",
+            "url": "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2FGiftEvalParquet&config=bitbrains_fast_storage_5T_long&split=train&offset=0&length=1"
+          },
+          {
+            "label": "Bitbrains 固定窗口文件",
+            "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/bitbrains_fast_storage_5T_long/train.parquet"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2024-10-14",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2024-10-14 是首篇预印本公开日期；Salesforce 博文于 2024-11-12 发布。更新后的评测窗文件不等同于预印本首次上线时的数据。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2410.10393v1",
+        "https://www.salesforce.com/blog/gift-eval-time-series-benchmark/",
+        "https://huggingface.co/datasets/Salesforce/GiftEvalParquet"
+      ]
+    }
+  },
+  "updatedAt": "2026-11-29"
 }

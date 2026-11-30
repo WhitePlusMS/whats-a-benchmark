@@ -14,9 +14,11 @@
     "epoch-ai"
   ],
   "year": 2025,
-  "version": "100局面；2025-12方法发布",
+  "version": "官网 v2（2026-10-14）· 固定 100 局面",
   "kind": "original",
-  "aliases": [],
+  "aliases": [
+    "Epoch Chess Puzzles"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "summary": "用引擎程序生成的新颖棋局评估模型选择唯一最佳下一步的能力，作为空间推理与规划的轻量测试；依据Stockfish判定的最佳着法检查答案。",
@@ -26,64 +28,75 @@
     ]
   },
   "taskContract": {
-    "input": "FEN文字表示的棋局，无需处理棋盘图片。",
-    "output": "起点和终点组成的着法，提取后与答案键匹配。",
-    "environment": "可用单次API回答，Stockfish用于生成和筛选题目，最终着法由答案抽取器解析。",
+    "input": "FEN 文本棋局，包含棋子位置、当前走棋方和回合状态；不是图像输入。",
+    "output": "按 UCI 提交唯一最佳下一步，使用 submit_answer；固定镜像的 2.1.0 评分器也接受可合法解析的 SAN 表示。",
+    "environment": "v2 有输出预算和多轮继续；答复被单次输出上限截断时可继续。Stockfish 用于生成、筛选和建立标准答案，不是被测模型的输入。",
     "sourceUrls": [
-      "https://epoch.ai/benchmarks/chess-puzzles"
+      "https://epoch.ai/benchmarks/chess-puzzles",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/scorer.py"
     ]
   },
   "dataProfile": {
-    "summary": "方法和样例公开，完整100局面数据下载及许可尚未确认。",
-    "disclosure": "partial",
+    "summary": "Epoch AI 公开镜像提供 100 个可核对的 FEN 与目标着法。",
+    "disclosure": "complete",
     "scale": [
-      "100个新生成棋局。"
+      "100 个程序生成的不同棋局。"
     ],
-    "splits": [],
-    "fields": [],
+    "splits": [
+      "固定 CSV 是正式评测的 100 题；不是训练集。"
+    ],
+    "fields": [
+      "input：FEN；target：唯一最佳着法（UCI）。"
+    ],
     "files": [
-      "官方方法页展示部分局面与模型日志入口。"
+      "bench/task/chess_puzzles/puzzles.csv"
     ],
     "sourceUrls": [
-      "https://epoch.ai/benchmarks/chess-puzzles"
+      "https://epoch.ai/benchmarks/chess-puzzles",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
     ]
   },
   "dataAccess": {
-    "status": "partial",
+    "status": "public",
     "requirements": [
-      "官网可阅读局面示例，未找到完整题库下载说明。"
+      "100 局的 FEN 和答案键可直接访问；复跑模型则需相应 API 凭据。"
     ],
     "sourceUrls": [
-      "https://epoch.ai/benchmarks/chess-puzzles"
-    ]
+      "https://github.com/epoch-research/chess-puzzles-mirror",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
+    ],
+    "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
   },
   "reusePolicy": {
     "status": "unknown",
-    "license": "官方材料未明确完整任务数据的复用许可；本站不推定公开访问意味着可再发布。",
-    "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+    "license": "镜像未单列仓库或任务数据的许可；不能仅凭文件公开就视为授予整库再发布权。",
+    "scope": "本站仅展示所选四条局面的 FEN 与最佳着法事实；不镜像题库、代码、模型回复或日志。",
     "boundaries": [
-      "代码仓库的开源许可与底层任务数据授权需分别核对。",
-      "后续转载题目或媒体前，须核实对应材料的授权范围。"
+      "现有四局只取可核验的棋盘状态与着法，不复制报告或棋盘插图。"
     ],
     "sourceUrls": [
+      "https://github.com/epoch-research/chess-puzzles-mirror",
       "https://epoch.ai/benchmarks/chess-puzzles"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "4个真实FEN局面与官方target可切换，保留原始任务字段，不含模型输出/推理；棋子与着法按FEN解释，未运行Stockfish。",
-    "url": "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
+    "reason": "四道正式评测局面可切换查看，原始 FEN 默认可见，官方最佳着法可展开。",
+    "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
     "sourceUrls": [
-      "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
       "https://epoch.ai/benchmarks/chess-puzzles"
     ]
   },
   "metric": {
     "name": "最佳着法准确率",
-    "description": "最终提取的着法匹配唯一正确答案才计成功；分数针对所选100个局面。",
+    "description": "最佳着法匹配答案键得 1 分，其余得 0；100 局取准确率。v1 使用模型抽取最终着法，v2 用答题工具和明确匹配，旧榜分数不能直接混比。",
     "direction": "higher",
     "sourceUrls": [
-      "https://epoch.ai/benchmarks/chess-puzzles"
+      "https://epoch.ai/benchmarks/chess-puzzles",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md",
+      "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/scorer.py"
     ]
   },
   "limitations": [
@@ -94,60 +107,43 @@
       ]
     }
   ],
-  "researchNotes": [
-    {
-      "text": "输入是FEN文字，主分类为推理，不归入图像识别。",
-      "sourceUrls": [
-        "https://epoch.ai/benchmarks/chess-puzzles"
-      ]
-    },
-    {
-      "text": "本轮核对官方公开材料，未实际运行评测或复核某个模型的成绩。",
-      "sourceUrls": [
-        "https://epoch.ai/benchmarks/chess-puzzles"
-      ]
-    },
-    {
-      "text": "本轮核对公开具体案例，定位 samples/1_epoch_1.json / id=1 / epoch=1；正式训练/测试用途与本站展示范围不混用。",
-      "sourceUrls": [
-        "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
-        "https://epoch.ai/benchmarks/chess-puzzles"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增3条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“白方第31回合：车横移”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→4条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
-        "https://epoch.ai/benchmarks/chess-puzzles"
-      ]
-    }
-  ],
   "sources": [
     {
-      "label": "Epoch Chess Puzzles",
+      "label": "Epoch AI 正式发布、现行方法及榜单",
       "url": "https://epoch.ai/benchmarks/chess-puzzles",
       "role": "definition"
     },
     {
-      "label": "具体公开案例的原始来源",
-      "url": "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
+      "label": "Epoch AI 官方镜像与调用说明",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror",
+      "role": "code"
+    },
+    {
+      "label": "固定数据 · 100 局 FEN 与目标着法",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
       "role": "data"
+    },
+    {
+      "label": "固定任务版本历史",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md",
+      "role": "definition"
+    },
+    {
+      "label": "固定评分器 · UCI / SAN",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/scorer.py",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-10-20",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "interpretation": {
     "judge": {
-      "text": "从最终文本抽取起点/终点着法并对唯一最佳答案键；Stockfish用于生成筛选题，不意味着答题模型可调用该引擎。",
+      "text": "按官方 target 比对唯一最佳着法。v1 从回答抽取，v2 改为提交工具；若采用固定镜像的 2.1.0 评分器，还会将合法 SAN 规范化后对比。",
       "sourceUrls": [
-        "https://epoch.ai/benchmarks/chess-puzzles"
+        "https://epoch.ai/benchmarks/chess-puzzles",
+        "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md",
+        "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/scorer.py"
       ]
     },
     "comparison": {
@@ -158,86 +154,115 @@
     }
   },
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
         "id": "public-case-chess-puzzles",
-        "title": "公开日志样例 1 · 黑方最佳着法",
+        "title": "第 1 题 · 黑方走棋",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "官方公开棋局的 FEN 为：\n6k1/3R4/2N3p1/PpPp4/1P1r4/5r2/6K1/8 b - - 3 56\n当前轮到黑方，需要给出最佳下一步的四字符 UCI 着法。原日志的 target 字段是 d4d3；本页不将模型猜测当作标准答案，也未复制其推理过程。",
-        "explanation": "这是具名公开题、官方指令算例或公开日志输入的真实事实节选；原文保留必要短引，不镜像完整题库/参考代码/模型输出。 定位：samples/1_epoch_1.json / id=1 / epoch=1\n原始数据精简说明：保留原生字段 id、input、target、metadata；其他源字段省略。 仅来自 Inspect .eval 的 samples/1_epoch_1.json；未展示messages、模型输出、scores、events或推理。",
+        "prompt": "观察下方 FEN 棋局：第 56 回合，轮到黑方，请选择唯一最佳下一步。按起点和终点提交 UCI，如 b1c3。\n\n6k1/3R4/2N3p1/PpPp4/1P1r4/5r2/6K1/8 b - - 3 56",
+        "explanation": "同一组 FEN 与最佳着法已对照 Epoch AI 固定 100 题 CSV。参考着法来自官方答案键，并非本站运行 Stockfish 的结果。",
         "raw": {
-          "id": 1,
           "input": "6k1/3R4/2N3p1/PpPp4/1P1r4/5r2/6K1/8 b - - 3 56",
-          "target": "d4d3",
-          "metadata": {}
+          "target": "d4d3"
         },
-        "source": "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
+        "source": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
         "answer": "d4d3",
-        "license": "本站原创事实解读与必要来源短引；竞赛原题、代码或完整数据集的整体再发布许可按原说明单独处理。 原始数据只展示所列真实字段、配置事实与必要原文节录；其格式不被解释为整套数据或其他材料的再发布授权。",
-        "split": "官方公开 GPT-5 评测日志 / 单条真实棋局状态",
-        "excerpt": true
+        "license": "仅展示四局中的事实字段：FEN 与最佳着法。未核得适用于整库、代码或模型日志的独立复用许可。",
+        "split": "Epoch AI 正式 100 题评测 · CSV 第 1 条",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "Epoch AI 固定 100 局原始 CSV",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
+          },
+          {
+            "label": "官方评分版本记录",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md"
+          }
+        ]
       },
       {
         "id": "public-case-chess-puzzles-2",
-        "title": "黑方第27回合：车从g7移至g6",
+        "title": "第 2 题 · 黑方走棋",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "公开日志中的 FEN：\n8/p1k2pr1/Ppp1bN1b/5p2/7P/2P2RPB/P1P1P3/3K4 b - - 2 27\n原记录的 target 为 g7g6。此处保留棋局状态与原目标字段，不附模型输出或推理。",
-        "explanation": "FEN第7横线的g7为黑车r，当前轮到黑方；日志target=g7g6表示黑车沿同一纵线移动一格。原局面、回合和目标保留，不附模型推理或把它误认为兵的推进。",
+        "prompt": "观察下方 FEN 棋局：第 27 回合，轮到黑方，请选择唯一最佳下一步。按起点和终点提交 UCI，如 b1c3。\n\n8/p1k2pr1/Ppp1bN1b/5p2/7P/2P2RPB/P1P1P3/3K4 b - - 2 27",
+        "explanation": "同一组 FEN 与最佳着法已对照 Epoch AI 固定 100 题 CSV。参考着法来自官方答案键，并非本站运行 Stockfish 的结果。",
         "raw": {
-          "id": 2,
-          "epoch": 1,
           "input": "8/p1k2pr1/Ppp1bN1b/5p2/7P/2P2RPB/P1P1P3/3K4 b - - 2 27",
-          "target": "g7g6",
-          "metadata": {}
+          "target": "g7g6"
         },
-        "source": "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
-        "license": "Epoch官方公开评测日志中的棋局状态与目标着法；整体日志复用许可本次未确认。仅保留任务字段，不复制模型输出、思维过程、事件或成绩。",
-        "split": "官方公开 GPT-5 评测日志 / 单条真实棋局状态",
+        "source": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
+        "license": "仅展示四局中的事实字段：FEN 与最佳着法。未核得适用于整库、代码或模型日志的独立复用许可。",
+        "split": "Epoch AI 正式 100 题评测 · CSV 第 2 条",
         "excerpt": true,
-        "answer": "g7g6"
+        "answer": "g7g6",
+        "references": [
+          {
+            "label": "Epoch AI 固定 100 局原始 CSV",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
+          },
+          {
+            "label": "官方评分版本记录",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md"
+          }
+        ]
       },
       {
         "id": "public-case-chess-puzzles-3",
-        "title": "黑方第27回合：车从g8移至g7",
+        "title": "第 3 题 · 黑方走棋",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "公开日志中的 FEN：\n3rk1r1/1pq5/1n3p1p/p1b4P/P1PNPPb1/3QB1P1/R4KB1/7R b - - 4 27\n原记录的 target 为 g8g7。此处保留棋局状态与原目标字段，不附模型输出或推理。",
-        "explanation": "第8横线3rk1r1表示黑王在e8、黑车在d8与g8；target=g8g7移动的是车。FEN与UCI目标原值保留，本地没有运行Stockfish重新求解。",
+        "prompt": "观察下方 FEN 棋局：第 27 回合，轮到黑方，请选择唯一最佳下一步。按起点和终点提交 UCI，如 b1c3。\n\n3rk1r1/1pq5/1n3p1p/p1b4P/P1PNPPb1/3QB1P1/R4KB1/7R b - - 4 27",
+        "explanation": "同一组 FEN 与最佳着法已对照 Epoch AI 固定 100 题 CSV。参考着法来自官方答案键，并非本站运行 Stockfish 的结果。",
         "raw": {
-          "id": 3,
-          "epoch": 1,
           "input": "3rk1r1/1pq5/1n3p1p/p1b4P/P1PNPPb1/3QB1P1/R4KB1/7R b - - 4 27",
-          "target": "g8g7",
-          "metadata": {}
+          "target": "g8g7"
         },
-        "source": "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
-        "license": "Epoch官方公开评测日志中的棋局状态与目标着法；整体日志复用许可本次未确认。仅保留任务字段，不复制模型输出、思维过程、事件或成绩。",
-        "split": "官方公开 GPT-5 评测日志 / 单条真实棋局状态",
+        "source": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
+        "license": "仅展示四局中的事实字段：FEN 与最佳着法。未核得适用于整库、代码或模型日志的独立复用许可。",
+        "split": "Epoch AI 正式 100 题评测 · CSV 第 3 条",
         "excerpt": true,
-        "answer": "g8g7"
+        "answer": "g8g7",
+        "references": [
+          {
+            "label": "Epoch AI 固定 100 局原始 CSV",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
+          },
+          {
+            "label": "官方评分版本记录",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md"
+          }
+        ]
       },
       {
         "id": "public-case-chess-puzzles-4",
-        "title": "白方第31回合：车横移",
+        "title": "第 4 题 · 白方走棋",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "公开日志中的 FEN：\n4k3/1p1r4/1n1q3p/p1b2p1P/P1PNPPr1/3QB1P1/1R3KB1/8 w - - 0 31\n原记录的 target 为 b2d2。此处保留棋局状态与原目标字段，不附模型输出或推理。",
-        "explanation": "定位：samples/4_epoch_1.json / id=4 / epoch=1。此局面轮到白方第31回合，目标着法是 b2 到 d2 的车移动；原始 FEN 与 UCI 着法保留，未带入模型的解释或得分。 原记录另含模型对话、输出和评分；本站仅投影 id、epoch、input、target、metadata。",
+        "prompt": "观察下方 FEN 棋局：第 31 回合，轮到白方，请选择唯一最佳下一步。按起点和终点提交 UCI，如 b1c3。\n\n4k3/1p1r4/1n1q3p/p1b2p1P/P1PNPPr1/3QB1P1/1R3KB1/8 w - - 0 31",
+        "explanation": "同一组 FEN 与最佳着法已对照 Epoch AI 固定 100 题 CSV。参考着法来自官方答案键，并非本站运行 Stockfish 的结果。",
         "raw": {
-          "id": 4,
-          "epoch": 1,
           "input": "4k3/1p1r4/1n1q3p/p1b2p1P/P1PNPPr1/3QB1P1/1R3KB1/8 w - - 0 31",
-          "target": "b2d2",
-          "metadata": {}
+          "target": "b2d2"
         },
-        "source": "https://epoch-benchmarks-staging-public.s3.us-east-2.amazonaws.com/inspect_ai_logs/6DcmBdRZz57U5cusZNBeGW.eval",
-        "license": "Epoch官方公开评测日志中的棋局状态与目标着法；整体日志复用许可本次未确认。仅保留任务字段，不复制模型输出、思维过程、事件或成绩。",
-        "split": "官方公开 GPT-5 评测日志 / 单条真实棋局状态",
+        "source": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
+        "license": "仅展示四局中的事实字段：FEN 与最佳着法。未核得适用于整库、代码或模型日志的独立复用许可。",
+        "split": "Epoch AI 正式 100 题评测 · CSV 第 4 条",
         "excerpt": true,
-        "answer": "b2d2"
+        "answer": "b2d2",
+        "references": [
+          {
+            "label": "Epoch AI 固定 100 局原始 CSV",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv"
+          },
+          {
+            "label": "官方评分版本记录",
+            "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md"
+          }
+        ]
       }
     ]
   },

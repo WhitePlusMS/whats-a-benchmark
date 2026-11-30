@@ -14,131 +14,134 @@
     "real-tsf"
   ],
   "year": 2026,
-  "version": "主数据快照 83e3d0b，CSV 快照 683bb21",
+  "version": "论文首发 2026-02-12；展示窗口按固定代码与数据重建",
   "kind": "suite",
-  "aliases": [],
+  "aliases": [
+    "It's TIME",
+    "TIME Forecasting Benchmark"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "面向时间序列基础模型的任务中心基准，强调数据质量和现实预测任务。",
+    "summary": "用于零样本时间序列预测的任务基准，覆盖不同来源、采样频率与预测尺度，并按趋势、季节性等序列特征分析结果。",
     "task": "用历史时间序列对不同时间尺度的未来数值进行零样本预测。",
     "sourceUrls": [
-      "https://arxiv.org/html/2602.12147"
+      "https://arxiv.org/html/2602.12147v4",
+      "https://github.com/zqiao11/TIME"
     ]
   },
   "taskContract": {
-    "input": "各数据源的历史目标序列、预测长度及任务配置。",
-    "output": "未来数值预测及概率预测。",
-    "environment": "官方提供评估代码与可视化排行榜，按不同预测任务和窗口评估。",
+    "input": "预测起点之前的目标序列、采样频率及预测长度。",
+    "output": "按指定时间步给出点预测或概率预测，与对应留出观测比较。",
+    "environment": "官方按配置指定验证尾段、测试尾段和滚动步长。美国失业保险申领数据是日历周序列；每次预测接下来 13 周。",
     "sourceUrls": [
-      "https://arxiv.org/html/2602.12147"
+      "https://arxiv.org/html/2602.12147v4",
+      "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
+      "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397"
     ]
   },
   "dataProfile": {
-    "summary": "官方主数据和参考 CSV 分别发布，两仓库许可标签不一致。",
+    "summary": "官方主数据与参考 CSV 分开发布。",
     "disclosure": "partial",
     "scale": [
-      "论文及数据卡给出 50 个数据集、98 个预测任务。"
+      "50 个数据集，98 项预测任务。",
+      "美国失业保险申领：196 周、两个变量；从最后 52 周划出四个互不重叠的 13 周测试窗。"
     ],
     "splits": [
-      "按时间窗口评估；主数据目录内部使用 train 存储，不能直接等同最终评测训练划分。",
-      "Australia Solar 的 test_data/val_data 目标区各2520小时；预测长度24/72/168小时，测试窗口数105/35/15，相邻窗口按预测长度推进。仅此数据配置，不外推全部TIME任务。"
+      "数据文件的 train 是存储分组，并非实际测试协议。",
+      "在该周频任务中，前 131 周为初始历史，随后 13 周为验证区，末 52 周为测试区。首个测试窗可使用此前 144 周的观测作为历史。"
     ],
     "fields": [
-      "主数据包含 item_id、start、freq、target、variate_names；CSV 含 timestamp 及序列列。"
+      "主数据含 item_id、start、freq、target、variate_names。参考 CSV 按日期列出对应时间序列。"
     ],
     "files": [
-      "已实际下载并读取 Australia_Solar/H/item0.csv；固定快照 683bb21b470f5a26586e1ab2295f0a2a1529ef0f。",
-      "首行为 2021-04-01 00:00:00，含 solar_63726、solar_51616、solar_31378 三列。"
+      "站内任务采用官方美国失业保险申领 CSV；测试边界按固定评测代码与该数据集配置重建。"
     ],
     "sourceUrls": [
-      "https://arxiv.org/html/2602.12147",
+      "https://arxiv.org/html/2602.12147v4",
       "https://huggingface.co/datasets/Real-TSF/TIME",
-      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
-      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Australia_Solar/H/item0.csv",
-      "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L186-L194",
+      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+      "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow",
+      "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
       "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "官方主数据与参考 CSV 可下载；TIME 数据卡说明 CSV 为参考或自定义流水线用途。"
+      "主数据用于官方评测；CSV 用于检查或自定义流程。完整 CSV 本身不是一条测试题。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/Real-TSF/TIME",
       "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
-      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Australia_Solar/H/item0.csv"
+      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+      "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow"
     ],
     "url": "https://huggingface.co/datasets/Real-TSF/TIME"
   },
   "reusePolicy": {
     "status": "restricted",
-    "license": "主数据集标注 CC BY-NC-4.0；参考 CSV 仓库仍标 Apache-2.0。",
-    "scope": "具体数据需结合主数据限制、来源数据许可和用途判断。",
+    "license": "主数据卡声明 CC BY-NC 4.0；参考 CSV 仓库与各原始数据源的条件需分别阅读。",
+    "scope": "站内仅节选作者列明属于公共领域的美国政府失业保险统计；标明来源，保留 TIME 的非商业数据许可和对应版本说明。",
     "boundaries": [
-      "论文标注 Australia Solar 来源受 PVOutput 服务条款约束；不能仅据参考仓库标签确认该行可公开转载。",
-      "PVOutput Data Service 条款向有效订阅者授予带署名的再发布权；本轮未确认该权利可转授至本站，不能只按CSV的Apache标签复制上游数值。"
+      "澳大利亚光伏数据受 PVOutput 服务条款约束，本站仅提供入口，不转载该序列数值。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/Real-TSF/TIME",
       "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
-      "https://arxiv.org/html/2602.12147",
-      "https://www.pvoutput.org/help/terms_of_service.html",
-      "https://arxiv.org/html/2602.12147v4"
+      "https://arxiv.org/html/2602.12147v4",
+      "https://oui.doleta.gov/unemploy/claims.asp",
+      "https://www.pvoutput.org/help/terms_of_service.html"
     ]
   },
   "sampleAccess": {
-    "status": "license-pending",
-    "reason": "已读取真实 CSV 记录；来源条款和仓库许可标注存在差异，本站不复制数据值。",
+    "status": "local",
+    "reason": "展示美国失业保险申领的实际测试窗及同窗参考观测，区分历史输入节选和留出目标。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
-      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Australia_Solar/H/item0.csv",
-      "https://arxiv.org/html/2602.12147"
+      "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+      "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow",
+      "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
+      "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397",
+      "https://oui.doleta.gov/unemploy/claims.asp"
     ],
-    "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Australia_Solar/H/item0.csv"
+    "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv"
   },
   "metric": {
     "name": "MASE、CRPS",
-    "description": "分别衡量点预测误差和概率预测表现，需结合具体任务及聚合设置。",
+    "description": "MASE 衡量按朴素基线缩放的点预测误差，CRPS 衡量概率预测质量，均越低越好。比较时检查榜单所列原始值、归一化值、排名和使用的配置。",
     "direction": "lower",
     "sourceUrls": [
-      "https://arxiv.org/html/2602.12147"
+      "https://arxiv.org/html/2602.12147v4",
+      "https://huggingface.co/spaces/Real-TSF/TIME-leaderboard"
     ]
   },
   "limitations": [
     {
-      "text": "部分来源数据的许可与使用条件不同，不能将整个集合视为完全相同的商业授权。",
+      "text": "各数据源许可不同。任务适用性及模型是否见过类似数据不能只从零样本标签推断；汇总指标应结合预测长度、历史长度和数据修订阅读。",
       "sourceUrls": [
-        "https://arxiv.org/html/2602.12147",
+        "https://arxiv.org/html/2602.12147v4",
         "https://huggingface.co/datasets/Real-TSF/TIME",
         "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV"
       ]
     }
   ],
-  "researchNotes": [
-    {
-      "text": "官方数据卡记载 2026-05-16 修复 Global_Influenza/W，2026-05-20 更新 Crypto/D，2026-05-25 更新主数据许可；对比结果时应固定快照。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Real-TSF/TIME"
-      ]
-    },
-    {
-      "text": "2026-11-06：CSV的35064行时间戳连续逐小时。按官方test_data/val_data规则推导测试目标区2024-12-17至2025-03-31，验证目标区2024-09-03至2024-12-16；未运行模型/完整框架，未下载主Arrow逐值核对，也未调用PVOutput API。原始整份CSV不是一道测试题，代码历史training_dataset接口不等同此验证窗口。",
-      "sourceUrls": [
-        "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L186-L194",
-        "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397",
-        "https://arxiv.org/html/2602.12147v4"
-      ]
-    }
-  ],
   "sources": [
     {
-      "label": "TIME 论文与来源数据表",
-      "url": "https://arxiv.org/html/2602.12147",
+      "label": "首篇预印本（2026-02-12）",
+      "url": "https://arxiv.org/abs/2602.12147v1",
+      "role": "release"
+    },
+    {
+      "label": "论文 v4 · 方法与各数据来源",
+      "url": "https://arxiv.org/html/2602.12147v4",
       "role": "paper"
     },
     {
-      "label": "TIME 主数据集与更新记录",
+      "label": "官方代码与更新记录",
+      "url": "https://github.com/zqiao11/TIME",
+      "role": "code"
+    },
+    {
+      "label": "官方数据及主许可",
       "url": "https://huggingface.co/datasets/Real-TSF/TIME",
       "role": "data"
     },
@@ -148,8 +151,28 @@
       "role": "data"
     },
     {
-      "label": "固定快照的真实 CSV 文件",
-      "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Australia_Solar/H/item0.csv",
+      "label": "美国失业保险申领固定 CSV",
+      "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+      "role": "data"
+    },
+    {
+      "label": "美国失业保险申领固定 Arrow",
+      "url": "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow",
+      "role": "data"
+    },
+    {
+      "label": "失业保险申领预测配置",
+      "url": "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
+      "role": "code"
+    },
+    {
+      "label": "测试与验证滚动切分",
+      "url": "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397",
+      "role": "code"
+    },
+    {
+      "label": "U.S. Department of Labor 原统计入口",
+      "url": "https://oui.doleta.gov/unemploy/claims.asp",
       "role": "data"
     },
     {
@@ -158,27 +181,156 @@
       "role": "leaderboard"
     },
     {
-      "label": "固定Australia Solar任务配置",
-      "url": "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L186-L194",
-      "role": "code"
+      "label": "澳大利亚光伏的参考文件（仅链接）",
+      "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Australia_Solar/H/item0.csv",
+      "role": "data"
     },
     {
-      "label": "固定test_data/val_data切分实现",
-      "url": "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397",
-      "role": "code"
-    },
-    {
-      "label": "PVOutput上游服务条款",
+      "label": "PVOutput 上游服务条款",
       "url": "https://www.pvoutput.org/help/terms_of_service.html",
       "role": "access"
-    },
-    {
-      "label": "TIME论文v4：上游数据来源",
-      "url": "https://arxiv.org/html/2602.12147v4",
-      "role": "paper"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
-  "updatedAt": "2026-11-06"
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "releaseDate": "2026-02-12",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-02-12 为首篇预印本日期。5 月主数据修订了流感、加密资产两项数据，并更新了许可。站内样例固定于所列版本，不把不同修订的成绩混报。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2602.12147v1",
+        "https://github.com/zqiao11/TIME",
+        "https://huggingface.co/datasets/Real-TSF/TIME"
+      ]
+    }
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-11-29",
+    "samples": [
+      {
+        "id": "job-claims-w-short-test-0",
+        "title": "美国失业保险申领 · 预测未来 13 周",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "利用截至 2024-09-28 的 144 周历史观测，预测接下来 13 周的两条序列：续领人数和首次申领人数的四周移动平均。以下为最近 4 周的输入节选（依次为续领、初领）：\n2024-09-07：1846250 / 230500\n2024-09-14：1838000 / 228000\n2024-09-21：1832000 / 225250\n2024-09-28：1835250 / 225000",
+        "answer": "2024-10-05：1845750 / 232250\n2024-10-12：1859000 / 236750\n2024-10-19：1866500 / 238500\n2024-10-26：1872000 / 236250\n2024-11-02：1872750 / 226750\n2024-11-09：1874750 / 221500\n2024-11-16：1884000 / 218500\n2024-11-23：1881750 / 218000\n2024-11-30：1882000 / 219000\n2024-12-07：1874500 / 224000\n2024-12-14：1872000 / 225500\n2024-12-21：1861250 / 226250\n2024-12-28：1860750 / 222250",
+        "explanation": "参考值来自 2024-10-05 至 2024-12-28 的实际留出观测（续领／初领），不是模型输出。两条序列均取自相同周次；完整历史请见固定数据。",
+        "raw": {
+          "dataset": "Job_Claims/W",
+          "horizon": 13,
+          "test_window_index": 0,
+          "history_length": 144,
+          "history_excerpt": [
+            {
+              "timestamp": "2024-09-07",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1846250,
+              "4-WeekMovingAverageofInitialClaims": 230500
+            },
+            {
+              "timestamp": "2024-09-14",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1838000,
+              "4-WeekMovingAverageofInitialClaims": 228000
+            },
+            {
+              "timestamp": "2024-09-21",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1832000,
+              "4-WeekMovingAverageofInitialClaims": 225250
+            },
+            {
+              "timestamp": "2024-09-28",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1835250,
+              "4-WeekMovingAverageofInitialClaims": 225000
+            }
+          ],
+          "held_out": [
+            {
+              "timestamp": "2024-10-05",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1845750,
+              "4-WeekMovingAverageofInitialClaims": 232250
+            },
+            {
+              "timestamp": "2024-10-12",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1859000,
+              "4-WeekMovingAverageofInitialClaims": 236750
+            },
+            {
+              "timestamp": "2024-10-19",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1866500,
+              "4-WeekMovingAverageofInitialClaims": 238500
+            },
+            {
+              "timestamp": "2024-10-26",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1872000,
+              "4-WeekMovingAverageofInitialClaims": 236250
+            },
+            {
+              "timestamp": "2024-11-02",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1872750,
+              "4-WeekMovingAverageofInitialClaims": 226750
+            },
+            {
+              "timestamp": "2024-11-09",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1874750,
+              "4-WeekMovingAverageofInitialClaims": 221500
+            },
+            {
+              "timestamp": "2024-11-16",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1884000,
+              "4-WeekMovingAverageofInitialClaims": 218500
+            },
+            {
+              "timestamp": "2024-11-23",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1881750,
+              "4-WeekMovingAverageofInitialClaims": 218000
+            },
+            {
+              "timestamp": "2024-11-30",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1882000,
+              "4-WeekMovingAverageofInitialClaims": 219000
+            },
+            {
+              "timestamp": "2024-12-07",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1874500,
+              "4-WeekMovingAverageofInitialClaims": 224000
+            },
+            {
+              "timestamp": "2024-12-14",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1872000,
+              "4-WeekMovingAverageofInitialClaims": 225500
+            },
+            {
+              "timestamp": "2024-12-21",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1861250,
+              "4-WeekMovingAverageofInitialClaims": 226250
+            },
+            {
+              "timestamp": "2024-12-28",
+              "4-WeekMovingAverageofContinuedClaims(InsuredUnemployment)": 1860750,
+              "4-WeekMovingAverageofInitialClaims": 222250
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+        "split": "官方 test_data · 13 周预测长度 · 首窗（索引 0）",
+        "license": "TIME 主数据 CC BY-NC 4.0；上游美国劳工部就业与培训管理局周度统计为公共领域。本站重建时窗并节录历史。",
+        "licensePath": "licenses/cc-by-nc-4.txt",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "美国失业保险申领固定 CSV",
+            "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv"
+          },
+          {
+            "label": "固定评测配置",
+            "url": "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306"
+          },
+          {
+            "label": "美国劳工部原统计",
+            "url": "https://oui.doleta.gov/unemploy/claims.asp"
+          }
+        ]
+      }
+    ]
+  }
 }
