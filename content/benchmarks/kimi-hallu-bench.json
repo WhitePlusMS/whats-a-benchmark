@@ -13,34 +13,39 @@
     "moonshot-ai"
   ],
   "year": 2026,
-  "version": "Kimi K3.1 Pro 发布页披露版本（具体题集版本未披露）",
+  "version": "K3.1 Pro 公开披露的无工具与 Hard 有工具口径",
   "kind": "internal",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "对来自真实工作任务的去标识化高难度提示进行事实性压力测试。",
-    "task": "事实核查 Agent 审核回答中的事实性声明，统计幻觉率。",
+    "summary": "Moonshot AI 内部事实性压力测试，使用经过去标识化的高难度实际工作提示，不是公开题库。",
+    "task": "回答工作场景中的困难提问；评测系统再核查回答中的事实声明。",
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "taskContract": {
-    "input": "来自工作任务的去标识化高难提示；完整提示未公开。",
-    "output": "模型回答中的事实声明及核查结果。",
-    "environment": "按无工具与 Hard 带工具等配置分开评估。",
+    "input": "从实际工作任务提取的去标识化难题；未披露原始提示或题集规模。",
+    "output": "被测模型输出回答，不是事实核查报告；评测方在回答生成后对其中的事实声明判错。",
+    "environment": "官方分列无工具和 Hard 有工具。题目是否重叠、工具清单和核查代理实现未公开。",
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "dataProfile": {
-    "summary": "官方公开评测用途及部分设置和成绩；未找到可下载的完整题集、题目样例或评分数据。",
+    "summary": "模型发布页和固定模型卡只披露评测设定与汇总成绩，不提供题集、分组明细或逐题事实核查记录。",
     "disclosure": "not-public",
     "scale": [],
-    "splits": [],
+    "splits": [
+      "无工具和 Hard 有工具是公开表中分列的评测口径，不能当作已知的训练／测试划分。"
+    ],
     "fields": [],
     "files": [],
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "dataAccess": {
@@ -49,7 +54,8 @@
       "官方称为内部评测；截至核验日未找到公开数据下载地址或申请流程。"
     ],
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "reusePolicy": {
@@ -57,56 +63,62 @@
     "license": "未找到评测题集的公开许可。",
     "scope": "仅整理官方公开的方法和结果，不复制未公开的题目。",
     "boundaries": [
-      "发布模型展示材料不等于测试题集可以下载或再发布。"
+      "模型权重许可不是题库许可；产品演示不是已核实评测记录。"
     ],
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "sampleAccess": {
     "status": "unverified",
-    "reason": "未找到可定位的真实评测案例；官方演示不能自动视作该内部题集中的样本。",
+    "reason": "官方图表只有汇总结果；未发现可定位到该内部题库的公开原题、回答与同题核查。",
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "metric": {
     "name": "声明级幻觉率",
-    "description": "错误事实声明所占比例越低越好。官方报告 Hard 带工具 K3.1 Pro 8.3%、K3 23.4%；无工具 K3.1 Pro 5.4%，不与 Hard 带工具混算。",
+    "description": "由事实核查 Agent 统计错误事实声明占比，越低越好。K3.1 Pro 自报无工具 5.4%，Hard 有工具 8.3%；相同 Hard 有工具口径下 K3 为 23.4%。这不是“有至少一个错误的回答”占比。",
     "direction": "lower",
     "sourceUrls": [
-      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
     ]
   },
   "limitations": [
     {
-      "text": "厂商自行设计并报告成绩，完整题集和实现未公开，外部尚无法据此独立复现。",
+      "text": "属于主动挑选易错问题的压力测试，不能代表日常回答出错率。因题集与核查实现未公开，外部无法独立复跑。",
       "sourceUrls": [
-        "https://www.kimi.ai/blog/kimi-k3-1-pro"
+        "https://www.kimi.ai/blog/kimi-k3-1-pro",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
       ]
     }
   ],
   "researchNotes": [
     {
-      "text": "官方强调这是刻意挑选易错问题的压力测试，不能当作日常使用整体错误率。",
+      "text": "页面日期对应作者 K3.1 Pro 发布资料的披露，不是题库公开或独立版本发布日期。",
       "sourceUrls": [
-        "https://www.kimi.ai/blog/kimi-k3-1-pro"
+        "https://www.kimi.ai/blog/kimi-k3-1-pro",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
       ]
     }
   ],
   "sources": [
     {
-      "label": "Kimi K3.1 Pro 发布页及评测脚注",
+      "label": "Kimi K3.1 Pro 发布页（事实性压力测试）",
       "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
-      "role": "definition"
+      "role": "release"
     },
     {
-      "label": "当前版本发布日期来源",
-      "url": "https://www.kimi.ai/blog/",
-      "role": "definition"
+      "label": "固定官方模型卡：表格与计分脚注",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "role": "vendor-report"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
-  "releaseDate": "2026-10-24"
+  "verifiedAt": "2026-11-30",
+  "releaseDate": "2026-10-24",
+  "updatedAt": "2026-11-30"
 }
