@@ -1,0 +1,356 @@
+{
+  "id": "doclaynet",
+  "status": "published",
+  "order": 26000,
+  "name": "DocLayNet",
+  "subtitle": "文档页面版面检测：类别与边界框",
+  "category": "multimodal",
+  "tags": [
+    "文档理解",
+    "版面分析",
+    "目标检测"
+  ],
+  "publisher": "IBM Research（Deep Search 团队）",
+  "brandIds": [],
+  "year": 2022,
+  "releaseDate": "2022-06-02",
+  "version": "论文原始评测；站内样例取自官方 DocLayNet v1.2 分发版 test 划分",
+  "kind": "original",
+  "aliases": [
+    "DocLayNet v1",
+    "DocLayNet v1.2"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "用人工标注的文档页面评估通用版面分析，识别页眉、标题、正文、图、表等 11 类版面区域。",
+    "task": "对一张页面图像预测各版面元素的类别及边界框。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2206.01062",
+      "https://github.com/DS4SD/DocLayNet"
+    ]
+  },
+  "taskContract": {
+    "input": "单页文档图像。",
+    "output": "每个检测区域的类别、边界框和置信分数。",
+    "environment": "划分按来源文档隔离，避免同一文档的相似页面跨训练与测试集。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2206.01062",
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "原始数据集有 80,863 张不同页面，含六类文档来源。v1.2 分发版保留测试标签并另带单页 PDF。",
+    "disclosure": "complete",
+    "scale": [
+      "80,863 张不同页面；6 类文档、11 种版面标签。"
+    ],
+    "splits": [
+      "固定训练、验证、测试划分；站内展示 v1.2 test 第 3003 行（从 0 起）。"
+    ],
+    "fields": [
+      "image",
+      "category_id",
+      "bboxes",
+      "metadata",
+      "segmentation"
+    ],
+    "files": [
+      "data/test-*：官方 v1.2 测试分片。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2206.01062",
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://github.com/DS4SD/DocLayNet",
+    "requirements": [
+      "阅读单条记录不需运行作者代码；全量下载与单条展示分开。"
+    ],
+    "sourceUrls": [
+      "https://github.com/DS4SD/DocLayNet",
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2",
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CDLA-Permissive-1.0（作者数据集）；站内附许可全文。",
+    "scope": "仅展示官方分发的一张 FAA 文档页面及同题人工标签节选。",
+    "boundaries": [
+      "不搬运原整册 PDF，不将数据许可延伸到发布方 Logo 或其他第三方材料。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+      "https://github.com/DS4SD/DocLayNet/blob/main/LICENSE",
+      "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/index.cfm"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+    "reason": "展示官方 test 同一条记录的页面图和版面检测标注。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+      "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+    ]
+  },
+  "metric": {
+    "name": "COCO mAP（按交并比评价版面框）",
+    "description": "按类别比较预测框与人工框的重叠程度；论文采用 COCO 风格的平均精度汇总，不用文字转写准确率代替版面检测分。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2206.01062"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "DocLayout-YOLO 将 DocLayNet 用于版面检测评估；IBM Granite Docling V2 还报告了按 DocLang 重新标注的解析协议，不能和原始检测 mAP 横向混比。 Granite 文中的内部 DocLayNet v2 也不等于这里展示的公开 v1.2 分发版。",
+      "sourceUrls": [
+        "https://github.com/opendatalab/DocLayout-YOLO",
+        "https://arxiv.org/html/2611.37727"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "原论文（arXiv 首次提交 2022-06-02）",
+      "url": "https://arxiv.org/abs/2206.01062",
+      "role": "paper"
+    },
+    {
+      "label": "IBM Research 官方项目",
+      "url": "https://github.com/DS4SD/DocLayNet",
+      "role": "code"
+    },
+    {
+      "label": "DocLayNet v1.2 固定数据说明",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+      "role": "data"
+    },
+    {
+      "label": "固定发布快照与测试分片",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3",
+      "role": "data"
+    },
+    {
+      "label": "同题 test 行索引 3003（从 0 起）",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+      "role": "data"
+    },
+    {
+      "label": "CDLA-Permissive-1.0 许可全文",
+      "url": "https://github.com/DS4SD/DocLayNet/blob/main/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "FAA 航图用户指南项目页（非样例版次）",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/index.cfm",
+      "role": "definition"
+    },
+    {
+      "label": "DocLayout-YOLO 独立采用",
+      "url": "https://github.com/opendatalab/DocLayout-YOLO",
+      "role": "code"
+    },
+    {
+      "label": "Granite Docling V2 评估协议，表 5 与表 8",
+      "url": "https://arxiv.org/html/2611.37727",
+      "role": "paper"
+    },
+    {
+      "label": "官方 DocLayNet v1.2 数据卡",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2",
+      "role": "data"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-11-30",
+  "sampleSet": {
+    "retrievedAt": "2026-11-30",
+    "samples": [
+      {
+        "id": "doclaynet-test-faa-3429",
+        "title": "FAA 航图指南 · 检测标题、图与图注",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "输入为官方 test 行索引 3003（从 0 起）的 FAA 指南页面（1025 × 1025 像素）。请为页面中的版面元素定位边界框并分类，包括小节标题、正文、图、图注和页码；不是 OCR 转写题。",
+        "explanation": "同页有 18 个人工标注框。预测类别正确后，再按框重叠程度计分；完整标签和坐标可在原始数据中核对。",
+        "raw": {
+          "metadata": {
+            "coco_height": 1025,
+            "coco_width": 1025,
+            "collection": "faa_regulations",
+            "doc_category": "laws_and_regulations",
+            "image_id": 3429,
+            "num_pages": 131,
+            "original_filename": "cug-complete.pdf",
+            "original_height": 792.0,
+            "original_width": 612.0,
+            "page_hash": "d0945d9321628a0bbe35d2abb3f970cc3c87b9dae62adbcb14bfe59549fe21fe",
+            "page_no": 86
+          },
+          "category_id": [
+            5,
+            6,
+            8,
+            8,
+            10,
+            10,
+            10,
+            10,
+            10,
+            7,
+            7,
+            8,
+            8,
+            7,
+            7,
+            1,
+            7,
+            1
+          ],
+          "bboxes": [
+            [
+              502.8531254084968,
+              985.5218389835859,
+              19.294100898692818,
+              20.950378787878783
+            ],
+            [
+              983.1557651143792,
+              398.1838854166667,
+              18.288579248365977,
+              228.62468402777773
+            ],
+            [
+              60.294117647058826,
+              78.60446748737377,
+              404.67232802287583,
+              18.53284122474747
+            ],
+            [
+              60.294117647058826,
+              41.704428661616134,
+              366.5862254901961,
+              22.239432765151605
+            ],
+            [
+              60.16012736928105,
+              102.35806597222222,
+              111.40845923202613,
+              15.40991729797986
+            ],
+            [
+              188.2516339869281,
+              101.86887436868699,
+              384.2393382352941,
+              85.78547253787872
+            ],
+            [
+              188.2516339869281,
+              199.70958933080806,
+              142.44485294117644,
+              15.899121843434386
+            ],
+            [
+              60.16012736928105,
+              421.71272159090915,
+              96.35,
+              29.387177083333313
+            ],
+            [
+              188.2516339869281,
+              421.36338036616166,
+              131.53999183006536,
+              17.122172032828303
+            ],
+            [
+              235.34602136397206,
+              225.56903531324326,
+              85.19944987063678,
+              36.695441151436626
+            ],
+            [
+              575.5827596702352,
+              115.88463568339853,
+              295.7122435003042,
+              271.34958707556325
+            ],
+            [
+              576.5457348856208,
+              102.35806597222222,
+              166.6337642973857,
+              15.40991729797986
+            ],
+            [
+              60.16012736928105,
+              400.9928125,
+              261.80543635620916,
+              18.53284122474747
+            ],
+            [
+              190.62878554216044,
+              454.15351942120606,
+              227.59281597969854,
+              26.522891969791885
+            ],
+            [
+              573.4705293595188,
+              437.015650763802,
+              314.7223162967523,
+              238.2979832362842
+            ],
+            [
+              576.5457348856208,
+              421.71272159090915,
+              309.97510702614386,
+              15.409917297979746
+            ],
+            [
+              572.9424717818396,
+              705.1008819046217,
+              317.36260418514814,
+              241.15429467918486
+            ],
+            [
+              576.5457348856208,
+              690.3351575126262,
+              185.9470420751635,
+              15.409956123737402
+            ]
+          ]
+        },
+        "source": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+        "license": "CDLA-Permissive-1.0；图和标注均来自同一官方记录。",
+        "licensePath": "licenses/doclaynet-cdla-permissive-1-0.txt",
+        "split": "DocLayNet v1.2 · test · row 3003 / image_id 3429",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/doclaynet-faa-3429.jpg",
+            "width": 1025,
+            "height": 1025,
+            "alt": "FAA 航图指南的一页，左侧列出术语及说明，右侧包含航图符号示意。",
+            "caption": "官方数据预览原图 · 未裁切、未加标记",
+            "source": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003"
+          }
+        ],
+        "references": [
+          {
+            "label": "同页图像与人工标注（test）",
+            "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003"
+          },
+          {
+            "label": "固定 v1.2 数据快照",
+            "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+          }
+        ],
+        "answer": "左上方的主节标题人工标为 Section-header（类 8），原像素框按 [x, y, 宽, 高] 约为 [60.29, 41.70, 366.59, 22.24]。完整未舍入坐标见原始数据。"
+      }
+    ]
+  }
+}
