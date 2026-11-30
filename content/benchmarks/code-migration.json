@@ -2,7 +2,7 @@
   "id": "code-migration",
   "status": "published",
   "order": 1100,
-  "name": "Code Migration",
+  "name": "Code Migration v1.0",
   "subtitle": "跨语言程序迁移的行为保持能力",
   "category": "coding",
   "tags": [
@@ -13,13 +13,16 @@
   "brandIds": [
     "vals-ai"
   ],
-  "year": null,
-  "version": "CLI / COBOL 两组；官网2026-10-06快照",
+  "year": 2026,
+  "version": "v1.0（历史版）",
   "kind": "original",
-  "aliases": [],
+  "aliases": [
+    "Vals Code Migration",
+    "Code Migration"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估模型在读取源程序与迁移要求后，用目标语言重建原有功能的能力；涵盖现代编程语言间迁移及COBOL到Java的现代化，通过隐藏行为测试检查结果。",
+    "summary": "评估模型能否在另一种语言中复现程序行为，包括现代语言间的 CLI 工具迁移，以及 COBOL 转 Java。此卡记录 v1.0 的独立协议和历史成绩。",
     "task": "读取原程序，在指定目标语言中重写，实现相同行为，并提交可构建的程序。",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/code-migration"
@@ -28,21 +31,21 @@
   "taskContract": {
     "input": "CLI 任务提供 30 个源仓库之一的实现和迁移要求（Python/Java/Kotlin/Rust/C++ 中选一种非源语言）；COBOL 任务提供源系统并要求重写为 Java。",
     "output": "可由 Dockerfile 构建的目标语言源码；必须独立实现原行为，不能包装原二进制或硬编码隐藏测试输出。",
-    "environment": "离线开发后在评分端 cleanroom 构建镜像，并通过 CLI 验证标准输出、错误、退出及持久行为；CLI 每项约 100–400 个隐藏测试，代码质量另外诊断。",
+    "environment": "在评测端重新构建并按 CLI 行为校验，检查标准输出、错误、退出状态和持久状态。CLI 每项约 100–400 个隐藏行为测试；代码质量另行诊断。",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/code-migration"
     ]
   },
   "dataProfile": {
-    "summary": "方法和分数公开，完整任务材料与隐藏测试未作为开放数据集提供。",
+    "summary": "方法和模型分数公开；源仓库清单、逐题任务正文及隐藏测试未在 v1.0 官方页公布。",
     "disclosure": "not-public",
     "scale": [
-      "CLI：30个源仓库，各迁移至4种其他语言，共120项任务。",
-      "COBOL转Java：10个仓库。",
-      "CLI每项约100至400个隐藏行为测试。"
+      "CLI：30 个公开源仓库，每个迁移到其余四种语言，共 120 个迁移实例；评测网站未发布具体仓库清单。",
+      "COBOL：10 个迁移至 Java 的仓库，含开源程序及为评测构造的业务系统。",
+      "每个 CLI 迁移实例约 100–400 个隐藏行为测试。"
     ],
     "splits": [
-      "CLI与COBOL按不同来源和目标语言分组。"
+      "CLI 与 COBOL 是任务组；没有公开的训练/验证/测试划分。"
     ],
     "fields": [],
     "files": [],
@@ -53,16 +56,17 @@
   "dataAccess": {
     "status": "private",
     "requirements": [
-      "官网标注Proprietary，未提供完整任务下载入口。"
+      "官方标注 Proprietary。方法、榜单和通过率分布可访问；未找到任务包、逐题输入或隐藏测试的公开入口。"
     ],
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/code-migration"
-    ]
+    ],
+    "url": "https://www.vals.ai/benchmarks/code-migration"
   },
   "reusePolicy": {
     "status": "unknown",
     "license": "官方材料未明确完整任务数据的复用许可；本站不推定公开访问意味着可再发布。",
-    "scope": "本站只整理评测概述并链接官方材料，不在本条目复制题目、答案或媒体。",
+    "scope": "只整理公开方法并链接官方版本说明，不转载题目、答案、源码、媒体或隐藏测试。",
     "boundaries": [
       "代码仓库的开源许可与底层任务数据授权需分别核对。",
       "后续转载题目或媒体前，须核实对应材料的授权范围。"
@@ -73,10 +77,11 @@
   },
   "sampleAccess": {
     "status": "private",
-    "reason": "2026-10-19 重新读取 Vals 官方方法、榜单和页面嵌入数据：可取得迁移组别与分项分数，但未找到源仓库标识、具体任务指令或任务包。数值分布不是任务记录；其他机构的 MigrationBench 也不是本项。",
+    "reason": "暂无可展示的真实任务。v1.0/v1.1 的公开页面提供方法、模型成绩与分布，不公开逐题迁移指令或源仓库标识；分数不作为样例。",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/code-migration",
-      "https://www.vals.ai/"
+      "https://www.vals.ai/benchmarks/code-migration-v1-1",
+      "https://www.vals.ai/home"
     ]
   },
   "metric": {
@@ -89,55 +94,61 @@
   },
   "limitations": [
     {
-      "text": "行为测试通过比例不等于代码相似度或人工代码质量评分。",
+      "text": "v1.0 已归档。v1.1 改用 Pi agent harness 并修订隐藏测试；官方说明任务相同，但两版分数不能直接比较。",
       "sourceUrls": [
-        "https://www.vals.ai/benchmarks/code-migration"
+        "https://www.vals.ai/benchmarks/code-migration",
+        "https://www.vals.ai/benchmarks/code-migration-v1-1"
+      ]
+    },
+    {
+      "text": "公开的通过率分布不是逐题记录，无法据此复现具体输入或独立审核每个模型的结果。",
+      "sourceUrls": [
+        "https://www.vals.ai/benchmarks/code-migration",
+        "https://www.vals.ai/benchmarks/code-migration-v1-1"
       ]
     }
   ],
   "researchNotes": [
     {
-      "text": "本条目为Vals Code Migration，不与Amazon MigrationBench混为同一评测。",
+      "text": "首发日期取 Vals 官方发布动态（Code Migration Released，2026-06-16），不是榜单最后更新日或入指数日期。",
       "sourceUrls": [
+        "https://www.vals.ai/home",
         "https://www.vals.ai/benchmarks/code-migration"
       ]
     },
     {
-      "text": "本轮核对官方公开材料，未实际运行评测或复核某个模型的成绩。",
+      "text": "旧 Vals Index v2 使用固定 50 个 CLI 迁移实例与 10 个 COBOL 实例，不是 v1.0 独立榜单的全部 120 个 CLI；其组权重仍为 75% / 25%。",
       "sourceUrls": [
+        "https://www.vals.ai/benchmarks/vals_index_v2",
         "https://www.vals.ai/benchmarks/code-migration"
-      ]
-    },
-    {
-      "text": "2026-10-19 公开案例补核：检查了公开 HTML 的方法正文与 PassRateDistribution 组件序列化数据；其内容为模型 ID 和数值分布，不能反推出源仓库或补写迁移指令。首页将 Code Migration 称为 proprietary benchmark。",
-      "sourceUrls": [
-        "https://www.vals.ai/benchmarks/code-migration",
-        "https://www.vals.ai/"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：核对Vals官方Migration入口与已披露评分；未取得实际待迁移仓库/输入案例，不能用产品说明或成绩代替任务。 展示记录0→0条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://www.vals.ai/benchmarks/code-migration",
-        "https://www.vals.ai/"
       ]
     }
   ],
   "sources": [
     {
-      "label": "Code Migration methodology and leaderboard",
+      "label": "Vals AI v1.0 方法与历史榜单",
       "url": "https://www.vals.ai/benchmarks/code-migration",
       "role": "definition"
     },
     {
-      "label": "2026-10-19 公开数据与案例核查入口",
-      "url": "https://www.vals.ai/",
-      "role": "access"
+      "label": "Vals AI 首发公告（2026-06-16，Code Migration Released）",
+      "url": "https://www.vals.ai/home",
+      "role": "release"
+    },
+    {
+      "label": "Code Migration v1.1（独立评分协议）",
+      "url": "https://www.vals.ai/benchmarks/code-migration-v1-1",
+      "role": "leaderboard"
+    },
+    {
+      "label": "Vals Index v2 方法与组成",
+      "url": "https://www.vals.ai/benchmarks/vals_index_v2",
+      "role": "definition"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-10-20",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "interpretation": {
     "judge": {
       "text": "主要成绩是隐藏行为测试通过比例；评分还检查包装原实现、复制参考产物或硬编码等捷径，人工代码质量不参与通过率。",
@@ -146,10 +157,13 @@
       ]
     },
     "comparison": {
-      "text": "先平均每个 CLI 源仓库的四个目标语言成绩，再对 40 个源仓库等权；CLI 75%、COBOL 25%，避免把 120 次迁移当作 120 个源仓库。",
+      "text": "v1.0 独立榜单先对每个 CLI 源仓库的四种迁移取平均，再按源仓库等权汇总。先区分独立榜、指数子集和 v1.1 协议，再比较分数。",
       "sourceUrls": [
-        "https://www.vals.ai/benchmarks/code-migration"
+        "https://www.vals.ai/benchmarks/code-migration",
+        "https://www.vals.ai/benchmarks/code-migration-v1-1",
+        "https://www.vals.ai/benchmarks/vals_index_v2"
       ]
     }
-  }
+  },
+  "releaseDate": "2026-06-16"
 }

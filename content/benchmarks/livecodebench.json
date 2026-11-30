@@ -16,6 +16,7 @@
   ],
   "publisher": "LiveCodeBench 研究团队",
   "year": 2024,
+  "releaseDate": "2024-03-12",
   "version": "须指定 release 与题目时间窗口",
   "metric": {
     "name": "pass@k / 对应任务正确率",
@@ -31,15 +32,18 @@
       "text": "cc 是 Hugging Face 卡上的通用 license 元数据，没有指定具体许可文本；题目与测试的逐平台再分发条款未在 LiveCodeBench 软件仓库中汇总。",
       "sourceUrls": [
         "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
-        "https://huggingface.co/datasets/livecodebench/code_generation_lite"
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+        "https://arxiv.org/html/2403.07974#A1.SS1"
       ]
     },
     {
-      "text": "主仓库的当前 release_latest 与数据卡版本可能随时间变化；发布成绩时需重新固定数据 revision 和题目日期区间。",
+      "text": "当前官方代码生成 runner 的 Lite 路径应用 release 与日期窗口（含首末日）；Full 路径使用另一数据集的默认 test，传入的 release 不生效，也不应用该日期窗口。比较分数时请记录实际数据修订与有效题数，不能只看所传参数。",
       "sourceUrls": [
         "https://github.com/LiveCodeBench/LiveCodeBench#dataset-versions",
         "https://huggingface.co/datasets/livecodebench/code_generation_lite",
-        "https://huggingface.co/livecodebench"
+        "https://huggingface.co/livecodebench",
+        "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/scenario_router.py#L50-L59",
+        "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/benchmarks/code_generation.py#L120-L143"
       ]
     },
     {
@@ -52,6 +56,36 @@
     }
   ],
   "sources": [
+    {
+      "label": "首版预印本与发布日期",
+      "url": "https://arxiv.org/abs/2403.07974v1",
+      "role": "paper"
+    },
+    {
+      "label": "官方榜单",
+      "url": "https://livecodebench.github.io/leaderboard.html",
+      "role": "leaderboard"
+    },
+    {
+      "label": "场景路由：Lite 与 Full 分流",
+      "url": "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/scenario_router.py#L50-L59",
+      "role": "code"
+    },
+    {
+      "label": "数据装载器：日期窗口与默认测试集",
+      "url": "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/benchmarks/code_generation.py#L120-L143",
+      "role": "code"
+    },
+    {
+      "label": "站内案例数据快照（固定版本）",
+      "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/tree/0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+      "role": "data"
+    },
+    {
+      "label": "论文附录 A.1：竞赛数据来源及使用说明",
+      "url": "https://arxiv.org/html/2403.07974#A1.SS1",
+      "role": "access"
+    },
     {
       "label": "LiveCodeBench 官方 GitHub 仓库",
       "url": "https://github.com/LiveCodeBench/LiveCodeBench",
@@ -103,9 +137,34 @@
       "role": "readme"
     },
     {
-      "label": "具体公开案例的原始来源",
+      "label": "官方固定版首个测试分片（大型 JSONL 文件）",
       "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
       "role": "data"
+    },
+    {
+      "label": "A. Short Sort（Codeforces 原题）",
+      "url": "https://codeforces.com/problemset/problem/1873/A",
+      "role": "data"
+    },
+    {
+      "label": "B. Good Kid（Codeforces 原题）",
+      "url": "https://codeforces.com/problemset/problem/1873/B",
+      "role": "data"
+    },
+    {
+      "label": "D. 1D Eraser（Codeforces 原题）",
+      "url": "https://codeforces.com/problemset/problem/1873/D",
+      "role": "data"
+    },
+    {
+      "label": "B. Chemistry（Codeforces 原题）",
+      "url": "https://codeforces.com/problemset/problem/1883/B",
+      "role": "data"
+    },
+    {
+      "label": "官方 Lite 分片映射",
+      "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/raw/main/code_generation_lite.py",
+      "role": "code"
     }
   ],
   "status": "published",
@@ -118,18 +177,22 @@
     "summary": "从编程竞赛持续采集新题，评估代码生成、自我修复、代码执行和测试输出预测等能力，通过时间划分降低测试污染；不同任务设置与数据版本应分别报告。",
     "task": "依据选定 scenario 生成代码、预测运行输出或根据测试反馈修复代码；结果需同时标明 scenario 和 release。",
     "sourceUrls": [
+      "https://arxiv.org/abs/2403.07974v1",
       "https://github.com/LiveCodeBench/LiveCodeBench#introduction",
       "https://arxiv.org/html/2403.07974"
     ]
   },
   "taskContract": {
-    "input": "随 scenario 而异：代码生成接收竞赛题，输出预测接收代码及输入，自我修复接收测试反馈。",
-    "output": "代码生成输出程序；执行/输出预测返回执行结果；自我修复输出修订程序。",
+    "input": "代码生成读取题面和公开样例；自我修复再读取上次提交及测试反馈；代码执行给出代码和输入，测试输出预测只给题面和指定输入，不给代码。",
+    "output": "前两种输出可执行程序或修订后的程序；后两种分别预测给定代码的运行结果或题面对该输入规定的输出。",
     "environment": "代码生成 runner 支持 vLLM/open model 和闭源 API；运行生成代码时应使用隔离容器和明确超时，并固定 checker、release 与模型参数。",
     "sourceUrls": [
       "https://github.com/LiveCodeBench/LiveCodeBench#data",
       "https://huggingface.co/datasets/livecodebench/code_generation_lite",
-      "https://github.com/LiveCodeBench/LiveCodeBench#inference-and-evaluation"
+      "https://github.com/LiveCodeBench/LiveCodeBench#inference-and-evaluation",
+      "https://arxiv.org/html/2403.07974",
+      "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/scenario_router.py#L50-L59",
+      "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/benchmarks/code_generation.py#L120-L143"
     ]
   },
   "dataProfile": {
@@ -139,18 +202,20 @@
       "release_v6：1,055 题；release_v1：400 题。"
     ],
     "splits": [
-      "release 按题目公开日期划分，不是随机 train/validation/test；code_generation_lite 对测试用例做修剪/抽样。"
+      "代码生成数据按竞赛题的公开日期滚动更新，不是随机训练／验证切分；Lite 分片在数据加载器中统一映射到 test。",
+      "当前 Lite 构建器中，release_v6 和 release_latest 均加载累计六个分片；v6 只加载第六片。Lite 会删减单题测试，不等同 Full。"
     ],
     "fields": [
-      "code-generation 记录含 problem description、输入/输出样例、hidden test cases、difficulty 和 release date。"
+      "代码生成记录含题面、竞赛题号、题目日期、难度、公开输入输出和用于评测的非公开输入输出；站内仅保留五个原始索引字段。"
     ],
     "files": [
-      "官方 code_generation_lite 数据集；code execution、test generation 和 execution 等场景另有独立数据集。"
+      "代码生成 Lite 与 Full 使用不同数据集；代码执行与测试输出预测有独立数据集，自我修复使用代码生成题及先前结果。"
     ],
     "sourceUrls": [
       "https://github.com/LiveCodeBench/LiveCodeBench#dataset-versions",
       "https://huggingface.co/datasets/livecodebench/code_generation_lite",
-      "https://huggingface.co/livecodebench"
+      "https://huggingface.co/livecodebench",
+      "https://huggingface.co/datasets/livecodebench/code_generation_lite/raw/main/code_generation_lite.py"
     ]
   },
   "dataAccess": {
@@ -173,30 +238,34 @@
     ],
     "sourceUrls": [
       "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
-      "https://huggingface.co/datasets/livecodebench/code_generation_lite"
+      "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+      "https://arxiv.org/html/2403.07974#A1.SS1"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "保留4条真实记录的定位字段与本站中文任务概述；完整竞赛题面及公开输入输出仅提供原始入口，不在本站转载。",
-    "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
+    "reason": "站内四条为 Lite 代码生成测试记录。默认展示 Short Sort 的真实任务要求与五个原始索引字段，每题都有 Codeforces 同题入口，可核对原题和公开输入输出。站内不转载完整竞赛题面或隐藏测试。",
+    "url": "https://codeforces.com/problemset/problem/1873/A",
     "sourceUrls": [
+      "https://huggingface.co/datasets/livecodebench/code_generation_lite/tree/0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
       "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
-      "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
-      "https://huggingface.co/datasets/livecodebench/code_generation_lite"
+      "https://codeforces.com/problemset/problem/1873/A",
+      "https://codeforces.com/problemset/problem/1873/B",
+      "https://codeforces.com/problemset/problem/1873/D",
+      "https://codeforces.com/problemset/problem/1883/B"
     ]
   },
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-11-30",
   "sampleSet": {
-    "retrievedAt": "2026-11-06",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "public-case-livecodebench",
         "title": "Codeforces 1873_A · 最多一次交换排序",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "给定由 A、B、C 组成的长度三字符串，判断最多交换一次后能否成为 ABC。",
-        "explanation": "本站依据原题整理中文任务概述；raw 仅保留官方记录的题名、平台、题号、比赛编号及难度，用于定位真实记录，不是完整测试题。未在本站复制竞赛题面、公开输入输出、参考程序或隐藏测试；完整题目及使用条件请到原始来源核对。",
+        "prompt": "三张卡分别写有 a、b、c，以某种顺序排列。判断能否经过零次或一次任意两张卡的交换，达到 abc；每组输出 YES 或 NO。",
+        "explanation": "中文任务说明由本站据真实题目转述；原始数据只保留定位字段。完整题面和公开样例见 Codeforces，本站不展示隐藏测试。",
         "raw": {
           "question_title": "A. Short Sort",
           "platform": "codeforces",
@@ -206,15 +275,21 @@
         },
         "source": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
         "license": "仅展示官方固定记录的必要定位字段及本站中文概述；数据卡 CC 标识未写版本，上游为 Codeforces，不外推竞赛题面或完整题库转载许可。未复制公开输入输出、参考实现、私有测试或模型回答。",
-        "split": "test",
-        "excerpt": true
+        "split": "code_generation_lite / test",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "Codeforces 1873A：原题与公开输入输出",
+            "url": "https://codeforces.com/problemset/problem/1873/A"
+          }
+        ]
       },
       {
         "id": "livecodebench-1873-b",
         "title": "B. Good Kid",
         "type": "record",
-        "prompt": "必须恰好把数组中的一个数字加一，求可达到的最大乘积。",
-        "explanation": "本站依据原题整理中文任务概述；raw 仅保留官方记录的题名、平台、题号、比赛编号及难度，用于定位真实记录，不是完整测试题。未在本站复制竞赛题面、公开输入输出、参考程序或隐藏测试；完整题目及使用条件请到原始来源核对。",
+        "prompt": "给定一组数字，必须选其中一个加 1，其余保持不变。输出这组数最后能达到的最大乘积。",
+        "explanation": "中文任务说明由本站据真实题目转述；原始数据只保留定位字段。完整题面和公开样例见 Codeforces，本站不展示隐藏测试。",
         "raw": {
           "question_title": "B. Good Kid",
           "platform": "codeforces",
@@ -224,16 +299,22 @@
         },
         "source": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
         "license": "仅展示官方固定记录的必要定位字段及本站中文概述；数据卡 CC 标识未写版本，上游为 Codeforces，不外推竞赛题面或完整题库转载许可。未复制公开输入输出、参考实现、私有测试或模型回答。",
-        "split": "test / Codeforces public task",
+        "split": "code_generation_lite / test",
         "excerpt": true,
-        "promptOrigin": "editorial"
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "Codeforces 1873B：原题与公开输入输出",
+            "url": "https://codeforces.com/problemset/problem/1873/B"
+          }
+        ]
       },
       {
         "id": "livecodebench-1873-d",
         "title": "D. 1D Eraser",
         "type": "record",
-        "prompt": "给定黑白纸带及固定长度的擦除操作，求擦除全部黑色格子的最少操作次数。",
-        "explanation": "本站依据原题整理中文任务概述；raw 仅保留官方记录的题名、平台、题号、比赛编号及难度，用于定位真实记录，不是完整测试题。未在本站复制竞赛题面、公开输入输出、参考程序或隐藏测试；完整题目及使用条件请到原始来源核对。",
+        "prompt": "给定由黑白格组成的纸带，一次操作可把长度为 k 的连续区间涂白。输出使所有格子变白的最少操作次数。",
+        "explanation": "中文任务说明由本站据真实题目转述；原始数据只保留定位字段。完整题面和公开样例见 Codeforces，本站不展示隐藏测试。",
         "raw": {
           "question_title": "D. 1D Eraser",
           "platform": "codeforces",
@@ -243,16 +324,22 @@
         },
         "source": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
         "license": "仅展示官方固定记录的必要定位字段及本站中文概述；数据卡 CC 标识未写版本，上游为 Codeforces，不外推竞赛题面或完整题库转载许可。未复制公开输入输出、参考实现、私有测试或模型回答。",
-        "split": "test / Codeforces public task",
+        "split": "code_generation_lite / test",
         "excerpt": true,
-        "promptOrigin": "editorial"
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "Codeforces 1873D：原题与公开输入输出",
+            "url": "https://codeforces.com/problemset/problem/1873/D"
+          }
+        ]
       },
       {
         "id": "livecodebench-1883-b",
         "title": "B. Chemistry",
         "type": "record",
-        "prompt": "从字符串恰好删除 k 个字符，判断剩余字符能否重排成回文。",
-        "explanation": "本站依据原题整理中文任务概述；raw 仅保留官方记录的题名、平台、题号、比赛编号及难度，用于定位真实记录，不是完整测试题。未在本站复制竞赛题面、公开输入输出、参考程序或隐藏测试；完整题目及使用条件请到原始来源核对。",
+        "prompt": "给定字符串和整数 k，必须恰好删除 k 个字符。判断剩下的字符任意重排后能否构成回文，每组输出 YES 或 NO。",
+        "explanation": "中文任务说明由本站据真实题目转述；原始数据只保留定位字段。完整题面和公开样例见 Codeforces，本站不展示隐藏测试。",
         "raw": {
           "question_title": "B. Chemistry",
           "platform": "codeforces",
@@ -262,39 +349,23 @@
         },
         "source": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
         "license": "仅展示官方固定记录的必要定位字段及本站中文概述；数据卡 CC 标识未写版本，上游为 Codeforces，不外推竞赛题面或完整题库转载许可。未复制公开输入输出、参考实现、私有测试或模型回答。",
-        "split": "test / Codeforces public task",
+        "split": "code_generation_lite / test",
         "excerpt": true,
-        "promptOrigin": "editorial"
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "Codeforces 1883B：原题与公开输入输出",
+            "url": "https://codeforces.com/problemset/problem/1883/B"
+          }
+        ]
       }
     ]
   },
   "researchNotes": [
     {
-      "text": "本轮核对公开具体案例，定位 codeforces-1873_A；正式训练/测试用途与本站展示范围不混用。",
+      "text": "四条站内案例固定到 Lite 数据仓库提交 0fe84c3 的首个测试分片，原始字段与 Codeforces 原题逐题核对；不代表展示了完整题面，或复跑了官方评测。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
-        "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
-        "https://huggingface.co/datasets/livecodebench/code_generation_lite"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增3条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“B. Chemistry”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→4条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
-        "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
-        "https://huggingface.co/datasets/livecodebench/code_generation_lite",
-        "https://github.com/LiveCodeBench/LiveCodeBench"
-      ]
-    },
-    {
-      "text": "2026-11-06 已从固定文件小范围读取并核对4条记录；发现原raw仍含完整question_content，与现行“不复制竞赛题面”边界和旧节选说明不符。现移除完整题面及脱离题面的示例输出，只保留原始定位字段和中文概述；不将代码MIT或未标版本cc当作竞赛题库转载授权。",
-      "sourceUrls": [
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite/tree/0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
         "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl"
       ]
     }

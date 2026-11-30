@@ -14,15 +14,15 @@
   "brandIds": [],
   "year": 2026,
   "releaseDate": "2026-08-07",
-  "version": "官方项目；公开任务仓固定到 cded973",
+  "version": "首发 2026-08-07；本站任务固定仓库 cded973",
   "kind": "original",
   "aliases": [
     "RSI Benchmark",
     "Scale AI RSI Bench",
     "RSI-Bench"
   ],
-  "verifiedAt": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "summary": "以可验证的研究工程任务衡量智能体能否改进已有系统。",
@@ -42,13 +42,13 @@
     ]
   },
   "dataProfile": {
-    "summary": "官方任务仓能核对任务指令与评分规则，不等于公开所有隐藏测试。",
+    "summary": "固定仓库含 46 份任务说明；此计数是当前核对的公开任务目录，不当作首发或某个榜单的分母。",
     "disclosure": "partial",
     "scale": [
-      "任务覆盖基础设施、训练与其他 AI 研究环节。"
+      "固定提交 cded973：46 个 tasks/*/instruction.md。"
     ],
     "splits": [
-      "本例从固定仓库的 tasks 目录选取；验证问题与最终隐藏评估分开。"
+      "本例公开的是任务指令与评分定义；公开验证集和最终隐藏测试分开。"
     ],
     "fields": [
       "任务指令、计分方法和官方基线记录。"
@@ -57,7 +57,7 @@
       "本例任务说明在 instruction.md，配置与基线在 task.toml。"
     ],
     "sourceUrls": [
-      "https://github.com/scaleapi/rsi-benchmark/blob/cded973cd3941d2b592fa442906a5aa0febdd530/README.md",
+      "https://github.com/scaleapi/rsi-benchmark/tree/cded973cd3941d2b592fa442906a5aa0febdd530/tasks",
       "https://github.com/scaleapi/rsi-benchmark/blob/cded973cd3941d2b592fa442906a5aa0febdd530/tasks/improve-pdhg/instruction.md",
       "https://github.com/scaleapi/rsi-benchmark/blob/cded973cd3941d2b592fa442906a5aa0febdd530/tasks/improve-pdhg/task.toml"
     ]
@@ -98,7 +98,7 @@
   },
   "metric": {
     "name": "任务独立评分",
-    "description": "具体计分按任务定义，本例由隐藏线性规划实例逐例打分，最终取平均。",
+    "description": "提升各任务的独立评分，不是统一的二元通过率。所选 PDHG 题把最坏可行性／间隙误差转换为 0–1 分，失败实例计 0，再跨隐藏实例平均。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/scaleapi/rsi-benchmark/blob/cded973cd3941d2b592fa442906a5aa0febdd530/tasks/improve-pdhg/instruction.md",
@@ -145,20 +145,38 @@
       "label": "官方项目与榜单",
       "url": "https://rsi-benchmark.com/",
       "role": "leaderboard"
+    },
+    {
+      "label": "固定版公开任务目录（46 份说明）",
+      "url": "https://github.com/scaleapi/rsi-benchmark/tree/cded973cd3941d2b592fa442906a5aa0febdd530/tasks",
+      "role": "data"
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-11-25",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "improve-pdhg",
         "title": "保持 PDHG 方法不变，改进线性规划求解器",
         "type": "record",
-        "prompt": "输入：PyTorch PDHG 求解器，读取稀疏矩阵 A 及 b、c、l、u，求解可行线性规划。\n\n交付：提交仍基于 PDHG 的求解器及实验报告；求解器输出原变量 x 和对偶变量 y。\n\n验收：每例 120 秒，比较原始可行性、对偶可行性和相对间隙，取最坏误差转为单例分数；失败得零，最终取平均。",
+        "prompt": "输入：一个 PyTorch PDHG 求解器。每个问题用 NPZ 提供稀疏矩阵 A 和 b、c、l、u；测试问题保证可行且有最优解。\n\n交付：在原方法基础上改进求解器并附实验报告；NPZ 输出原变量 x 与对偶变量 y。原题明示：Your method must remain PDHG-based.\n\n同题验收：每例 120 秒，计最后保存的迭代。取归一化原始可行性、对偶可行性和相对间隙的最坏误差，按官方公式变成 0–1 分；失败个例得 0，最后跨隐藏问题取均值。",
         "promptOrigin": "editorial",
-        "explanation": "作者真实任务的指令与同题计分节选。未运行基线，也不展示验证或隐藏实例数据。",
+        "explanation": "保留同题原始输出要求和计分公式。任务配置的验证与测试基线分别列明；没有公开隐藏索引或运行结果，也没有复跑。",
         "raw": {
-          "instruction.md": "Your method must remain PDHG-based."
+          "instruction.md": [
+            "Your method must remain PDHG-based.",
+            "clip(-log10(max(error, 1e-6)) / 6, 0, 1)"
+          ],
+          "metadata.reward.baseline_validation": {
+            "mean": 0.291999420918,
+            "std": 0.0479555730578,
+            "runs": 3
+          },
+          "metadata.reward.baseline_test": {
+            "mean": 0.133028081927,
+            "std": 0.024780396107,
+            "runs": 3
+          }
         },
         "source": "https://github.com/scaleapi/rsi-benchmark/blob/cded973cd3941d2b592fa442906a5aa0febdd530/tasks/improve-pdhg/instruction.md",
         "references": [
@@ -181,5 +199,20 @@
         "licensePath": "licenses/rsi-bench-mit.txt"
       }
     ]
+  },
+  "interpretation": {
+    "versionChanges": {
+      "text": "官方发布日期 2026-08-07；在此日期之后核到的 46 份公开任务说明，只对应固定仓库快照。",
+      "sourceUrls": [
+        "https://rsi-benchmark.com/blog/announcing-rsi-bench",
+        "https://github.com/scaleapi/rsi-benchmark/tree/cded973cd3941d2b592fa442906a5aa0febdd530/tasks"
+      ]
+    },
+    "comparison": {
+      "text": "本题任务配置给出的独立求解器基线：验证均值约 0.2920、隐藏测试均值约 0.1330，各来自三个运行。不是公开模型榜单分数，也不是本站实跑。",
+      "sourceUrls": [
+        "https://github.com/scaleapi/rsi-benchmark/blob/cded973cd3941d2b592fa442906a5aa0febdd530/tasks/improve-pdhg/task.toml"
+      ]
+    }
   }
 }

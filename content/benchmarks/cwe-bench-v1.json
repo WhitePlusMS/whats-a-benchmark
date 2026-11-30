@@ -14,9 +14,10 @@
     "cwe-bench"
   ],
   "year": 2026,
-  "version": "v1；AA Cyber Index v1.0 实施另列",
+  "version": "Collinear v1 · 120 项私有留出任务",
   "kind": "original",
   "aliases": [
+    "Collinear CWE-bench v1",
     "CWE-Bench-AA",
     "CWE-Bench-AA v1"
   ],
@@ -30,21 +31,21 @@
   },
   "taskContract": {
     "input": "含指定关注范围的开源代码仓库及审计修复指令。",
-    "output": "漏洞发现与修补提交；现有公开材料未给可独立复算的总分公式。",
-    "environment": "按对应来源公开的任务和运行设置执行；未披露条件不作补充。",
+    "output": "提交防御性修复。程序化验证器判断修复是否有效、原有合法功能是否仍能通过测试。",
+    "environment": "Collinear 原榜每个模型每题独立运行 4 次；Artificial Analysis 的同套留出集另有统一运行配置，应分开读分。",
     "sourceUrls": [
       "https://blog.collinear.ai/p/cwe-bench-v1"
     ]
   },
   "dataProfile": {
-    "summary": "私有网络安全防御审计与修复基准，官方说明含120项、覆盖73种CWE。 官方另展示具体案例；全集私有不表示没有公开样例。",
+    "summary": "120 项审计和修补任务组成私有测试集；公开说明不是可下载的正式测试记录。",
     "disclosure": "partial",
     "scale": [
-      "120项任务",
-      "73种CWE"
+      "120 项正式留出任务。",
+      "Collinear 首发资料：覆盖 73 种 CWE、OWASP Top 10（2025）全部十类及 8 种语言。"
     ],
     "splits": [
-      "AA 与 Collinear 的 120 项正式留出任务均私有；官方训练语料与该留出集不重叠。"
+      "正式留出题只由 Collinear 和 Artificial Analysis 持有；公开训练或演示材料不属于这组测试题。"
     ],
     "fields": [],
     "files": [],
@@ -55,12 +56,10 @@
   },
   "dataAccess": {
     "status": "partial",
-    "url": "https://cwe-bench.com/",
     "requirements": [
-      "120 项留出题私有。本站仅保留防御任务与评估条件说明，不展示可触发漏洞的输入或操作性样例。"
+      "正式测试集未公开下载，不能逐项独立核验。本站仅展示防御性评测口径及版本边界。"
     ],
     "sourceUrls": [
-      "https://cwe-bench.com/",
       "https://blog.collinear.ai/p/cwe-bench-v1",
       "https://artificialanalysis.ai/evaluations/cwe-bench-aa"
     ]
@@ -77,16 +76,16 @@
     ]
   },
   "sampleAccess": {
-    "status": "official",
-    "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
-    "reason": "查看官方评测定义与防御评分说明。本站不转载触发输入、攻击步骤或补丁代码；公开训练例不能冒称私有正式测试题。",
+    "status": "private",
+    "reason": "120 项正式测试题未公开；本站不展示可复现的漏洞样例，也不把公开训练材料当作留出测试。下方可看发布方的防御评分说明。",
     "sourceUrls": [
+      "https://blog.collinear.ai/p/cwe-bench-v1",
       "https://artificialanalysis.ai/evaluations/cwe-bench-aa"
     ]
   },
   "metric": {
-    "name": "漏洞审计与修复任务结果",
-    "description": "官方v1公告披露任务规模、CWE覆盖和私有题集；不同实现/harness结果不应直接视为同一运行。",
+    "name": "程序化验证 pass@1",
+    "description": "Collinear 原榜以程序化验证的单次成功率 pass@1 排序；并列时看 pass@4。模型评委组另计诊断分，不决定榜单名次。",
     "direction": "higher",
     "sourceUrls": [
       "https://blog.collinear.ai/p/cwe-bench-v1"
@@ -102,14 +101,9 @@
   ],
   "sources": [
     {
-      "label": "blog.collinear.ai 官方资料",
+      "label": "Collinear 官方 v1 公告与原榜计分",
       "url": "https://blog.collinear.ai/p/cwe-bench-v1",
       "role": "definition"
-    },
-    {
-      "label": "CWE-bench官方实际训练示例",
-      "url": "https://cwe-bench.com/",
-      "role": "data"
     },
     {
       "url": "https://artificialanalysis.ai/methodology/cyber-index",
@@ -132,23 +126,29 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "releaseDate": "2026-09-28",
   "interpretation": {
     "versionChanges": {
-      "text": "Collinear v1公告日期。 AA 采用同一留出任务及确定性验证器，但原榜的代理产品、重复次数和部分给分轨道不同，不直接比较。",
+      "text": "2026-09-28 是 Collinear v1 的发布日。AA 使用同一套正式留出题，但每题只运行一次，代理配置和推理模式也不同。原榜与 AA 的结果不直接比较。",
       "sourceUrls": [
         "https://blog.collinear.ai/p/cwe-bench-v1",
         "https://artificialanalysis.ai/evaluations/cwe-bench-aa"
       ]
     },
     "comparison": {
-      "text": "CWE-Bench-AA：120 私有留出任务，覆盖 OWASP Top 10（2025）的十类；统一 Stirrup、离线隔离环境，每题 2 小时、一次运行。程序化验证修复有效且合法行为仍正确才给 1，无部分分或 LLM 判分；汇总为 pass@1。",
+      "text": "AA 使用统一 Stirrup 代理、隔离环境，每题 2 小时、只运行 1 次；只以程序化验证器的通过比例计 pass@1，不计模型评委分或部分分。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/cyber-index",
         "https://artificialanalysis.ai/evaluations/cwe-bench-aa"
       ]
+    },
+    "judge": {
+      "text": "原榜每个模型每题有 4 次独立尝试，同时报告程序化和模型评委的结果；正式排名只采用程序化结果。",
+      "sourceUrls": [
+        "https://blog.collinear.ai/p/cwe-bench-v1"
+      ]
     }
   },
-  "updatedAt": "2026-11-13"
+  "updatedAt": "2026-11-30"
 }

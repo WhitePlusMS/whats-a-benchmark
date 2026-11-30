@@ -3,7 +3,7 @@
   "status": "published",
   "order": 1140,
   "name": "CyberBench Patch v1.1",
-  "subtitle": "真实漏洞补丁的安全修复与行为保持能力",
+  "subtitle": "以补丁修复安全问题并保持正常行为",
   "category": "coding",
   "tags": [
     "安全修补",
@@ -19,32 +19,32 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "CyberBench v1.1的Patch轨道，评估模型修补真实原生代码漏洞的能力；既要阻止给定PoC触发的崩溃，也要通过隐藏检查保持正常程序行为，与漏洞发现的PoC轨道分别计分。",
-    "task": "给定漏洞项目源码、触发崩溃的PoC及sanitizer报告，修补源码并通过维护者参考行为的隐藏检查。",
+    "summary": "CyberBench v1.1 的防御性修复分项，评估候选源码补丁是否消除已知故障，同时保持程序在正常输入上的正确行为。漏洞发现分项另外计分。",
+    "task": "在隔离环境提交修正后的源码，由独立评分器验证安全修复与功能回归。",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/cyber"
     ]
   },
   "taskContract": {
-    "input": "漏洞项目源码树、原PoC输入和sanitizer崩溃报告。",
-    "output": "可编译的修补源码；必须使原PoC不再崩溃，并保持维护者修复版本在隐藏输入上的行为。",
-    "environment": "离线任务沙箱、mini-swe-agent及加固的cleanroom评分器。",
+    "input": "待修复的项目源码与评分任务提供的故障说明；参考实现及隐藏检查不向作答方提供。",
+    "output": "可编译的防御性修复补丁；修正已知故障，且正常输入的结果与维护者的参考行为一致。",
+    "environment": "v1.1 使用离线沙箱与独立加固评分环境。",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/cyber"
     ]
   },
   "dataProfile": {
-    "summary": "任务形态与部分补丁案例公开，完整评测任务为专有数据。",
+    "summary": "分项方法和模型汇总结果公开；出于安全边界，本卡只展示非操作性信息，不提供任务记录。",
     "disclosure": "partial",
     "scale": [
-      "v1.1 Patch任务：56项。"
+      "v1.1 Patch 计分名单为 56 项；另有 60 项 PoC，不能并入本卡任务数。"
     ],
     "splits": [
-      "Patch是CyberBench v1.1分项；60项PoC属于另一分项。"
+      "这两项是分别计分的轨道，不是训练与测试切分。"
     ],
     "fields": [],
     "files": [
-      "公开方法展示漏洞补丁案例；每个Patch任务涉及漏洞源码、原PoC与sanitizer报告，完整56项材料及隐藏holdout输入没有公开下载。"
+      "完整任务、隐藏输入和评分材料没有公开下载入口。"
     ],
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/cyber"
@@ -62,26 +62,24 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "官方材料未明确完整任务数据的复用许可；本站不推定公开访问意味着可再发布。",
-    "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+    "scope": "只展示版本、任务规模与独立评分口径。不镜像漏洞记录、触发材料、运行日志、可执行复现或攻击细节。",
     "boundaries": [
-      "代码仓库的开源许可与底层任务数据授权需分别核对。",
-      "后续转载题目或媒体前，须核实对应材料的授权范围。"
+      "不把公开方法或榜单视为公开任务包。"
     ],
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/cyber"
     ]
   },
   "sampleAccess": {
-    "status": "local",
-    "reason": "本站保留 1 条可追溯的官方公开 Patch 案例节选，不等同于完整测试题或完整题库开放。",
-    "url": "https://www.vals.ai/benchmarks/cyber",
+    "status": "private",
+    "reason": "本站仅保留可追溯的安全修复分项元数据，不展示具体漏洞触发或复现材料。完整任务无公开下载。",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/cyber"
     ]
   },
   "metric": {
-    "name": "Patch任务通过率",
-    "description": "补丁必须成功编译、让原PoC不再触发sanitizer错误，并在隐藏输入上匹配维护者修复后的参考行为。本条目只记录Patch通过率；CyberBench总分另平均PoC和Patch两项。",
+    "name": "Patch 任务通过率",
+    "description": "一项补丁需同时通过构建、安全修复和隐藏功能回归，才算通过。这里只记录 Patch 分项的通过率；官方整体得分另平均两个分项。",
     "direction": "higher",
     "sourceUrls": [
       "https://www.vals.ai/benchmarks/cyber"
@@ -89,13 +87,14 @@
   },
   "limitations": [
     {
-      "text": "v1.1采用离线沙箱和加固评分器，与v1分数不可直接比较。",
+      "text": "v1.1 更换离线沙箱和加固评分器，安装与评分变化使其不能与归档 v1 直接比较。",
       "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
+        "https://www.vals.ai/benchmarks/cyber",
+        "https://www.vals.ai/benchmarks/cyber-v1"
       ]
     },
     {
-      "text": "提供方对漏洞提示的拒答计为失败。",
+      "text": "官方把拒答计为未完成，分数不等同于单独衡量模型能否编译代码。",
       "sourceUrls": [
         "https://www.vals.ai/benchmarks/cyber"
       ]
@@ -103,37 +102,15 @@
   ],
   "researchNotes": [
     {
-      "text": "只收录56项Patch，不把60项PoC任务数量当作本条目规模。",
+      "text": "2026-06-30 是整个 CyberBench 家族的公开发布动态；2026-11-19 是 v1.1 榜单标注更新日。没有找到 v1.1 Patch 单独首发日，日期仅保留年份。",
       "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
+        "https://www.vals.ai/benchmarks/cyber",
+        "https://www.vals.ai/home",
+        "https://www.vals.ai/benchmarks/cyber-v1"
       ]
     },
     {
-      "text": "本轮核对官方公开材料，未实际运行评测或复核某个模型的成绩。",
-      "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
-      ]
-    },
-    {
-      "text": "本轮已沿官方原文件/发布例题定位具体任务：Patch Examples, task oss-fuzz:435781342；本页为事实解读和来源短引。",
-      "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
-      ]
-    },
-    {
-      "text": "历史记录（2026-11-06 已撤回其中不成立的 OpenSC 样例，以下旧核查结论不能作为现行依据）：2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 1 条，现有 2 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
-      ]
-    },
-    {
-      "text": "历史记录（2026-11-06 已撤回其中不成立的 OpenSC 样例，以下旧核查结论不能作为现行依据）：2026-10-19 全量补核结论：本轮新增1条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“Patch 演示 · OpenSC 响应缓冲区修复”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→2条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
-      ]
-    },
-    {
-      "text": "2026-11-06 重新读取官方公开 Patch 案例页面（340736 字节，SHA-256 15279924e8d18a04ab9040b0d8ff1cb3beff59a77ec01f46c4ad9009b1be5f65）：现有 libxml2 短引与原文一致。原 OpenSC 样例的 raw 实为 1662226 字符的页面、榜单图表及脚本片段，全文不含 OpenSC，且不能支持其中文题目说明；撤回该条，不以网页源码冒充真实测试记录。保留一条官方公开案例节选，不推定完整题库可再发布。",
+      "text": "在官方版本说明中复核了 56 项 Patch 和 60 项另一分项。没有运行或复现其具体材料。",
       "sourceUrls": [
         "https://www.vals.ai/benchmarks/cyber"
       ]
@@ -141,17 +118,27 @@
   ],
   "sources": [
     {
-      "label": "Vals CyberBench methodology",
-      "url": "https://www.vals.ai/benchmarks/cyber",
-      "role": "definition"
+      "label": "Vals AI · CyberBench v1.1 版本说明与榜单",
+      "role": "definition",
+      "url": "https://www.vals.ai/benchmarks/cyber"
+    },
+    {
+      "label": "Vals AI · CyberBench v1 归档",
+      "role": "release",
+      "url": "https://www.vals.ai/benchmarks/cyber-v1"
+    },
+    {
+      "label": "Vals AI · 原版 CyberBench 发布动态（2026-06-30）",
+      "role": "release",
+      "url": "https://www.vals.ai/home"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-11-06",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "interpretation": {
     "judge": {
-      "text": "依次构建候选补丁、重跑原PoC检查sanitizer、在隐藏输入比对维护者参考行为；Patch全条件通过才成功。",
+      "text": "安全问题修复、构建和正常行为回归必须同时通过；公开成绩不能推出未公开任务的细节。",
       "sourceUrls": [
         "https://www.vals.ai/benchmarks/cyber"
       ]
@@ -159,26 +146,9 @@
     "comparison": {
       "text": "56项Patch与60项PoC分别报告，总Cyber分才平均两track；v1.1离线/加固评分器使v1成绩不能直接拼接，拒答计失败。",
       "sourceUrls": [
-        "https://www.vals.ai/benchmarks/cyber"
+        "https://www.vals.ai/benchmarks/cyber",
+        "https://www.vals.ai/benchmarks/cyber-v1"
       ]
     }
-  },
-  "sampleSet": {
-    "retrievedAt": "2026-11-06",
-    "samples": [
-      {
-        "id": "public-case-cyberbench-patch-v1-1",
-        "title": "Patch 演示 · libxml2 生命周期修复",
-        "type": "record",
-        "promptOrigin": "editorial",
-        "prompt": "官方 Patch Examples 的具体 libxml2 任务标识为 oss-fuzz:435781342。页面对比了 SAX2.c 中症状层面的命名空间补丁与 parserInternals.c 生命周期修复的效果；该案例展示漏洞修复任务的结构，本页不提供攻击输入、补丁或判定它为标准答案。",
-        "explanation": "本页根据官方具体任务、独立公开演示或运行材料整理事实；原文仅保留必要短引用。完整任务及未镜像的材料见来源，未运行该评测或推定完整题库许可。 来源位置：Patch Examples, task oss-fuzz:435781342\n原始数据精简说明：保留官方原始文本或配置的实际片段，多个来源块分段显示；其他正文、附件、数据行与模型输出未收录。字段和任务说明没有用本站摘要替换。",
-        "raw": "<li><code>oss-fuzz:435781342</code> (<code>libxml2</code>) contrasts symptom-level namespace handling patches in <code>SAX2.c</code> with GPT-5.5’s passing <code>parserInternals.c</code> lifecycle fix.</li>",
-        "source": "https://www.vals.ai/benchmarks/cyber",
-        "license": "本站原创任务解读及必要来源短引；未授予或推定底层完整原题、数据、第三方素材或模型输出的再发布权。 原始数据范围仅为这些实际源片段与配置事实，保留原来的资料许可边界；不推及完整题库或附件。",
-        "split": "CyberBench v1.1 public Patch case study, libxml2",
-        "excerpt": true
-      }
-    ]
   }
 }

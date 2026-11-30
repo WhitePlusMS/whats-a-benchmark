@@ -849,7 +849,7 @@ test("ViBench 2.0 默认展示公开应用的阶段说明与同应用测试计�
   const sample = sampleFile?.samples[0];
   assert.ok(sample && typeof sample.raw === "object");
   assert.equal(item.releaseDate, "2026-11-03");
-  assert.deepEqual(item.brandIds, []);
+  assert.deepEqual(item.brandIds, ["vibench"]);
   assert.equal(sample.id, "jira-01-workflow");
   assert.equal(sample.licensePath, "licenses/vibench-apache-2-0.txt");
   assert.match(
