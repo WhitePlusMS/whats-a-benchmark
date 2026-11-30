@@ -24,7 +24,7 @@
     "BrowseComp（AA 搜索子集）"
   ],
   "related": [],
-  "verifiedAt": "2026-11-13",
+  "verifiedAt": "2026-11-30",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "summary": "BrowseComp 是 OpenAI 发布的 browsing benchmark，包含需要搜索并综合多个网页信息才能回答的高难度问题。",
@@ -32,7 +32,7 @@
     "sourceUrls": [
       "https://openai.com/index/browsecomp/",
       "https://arxiv.org/abs/2504.12516",
-      "https://raw.githubusercontent.com/openai/simple-evals/main/browsecomp_eval.py"
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py"
     ]
   },
   "taskContract": {
@@ -40,7 +40,7 @@
     "output": "可核验的简洁答案；评测实现读取问题、参考答案和 canary。",
     "environment": "通过 simple-evals 的浏览器/搜索评测流程执行；完整工具权限与运行配置需按报告注明。",
     "sourceUrls": [
-      "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py",
       "https://openai.com/index/browsecomp/"
     ]
   },
@@ -52,10 +52,10 @@
       "AA Search Index：从原版 1,266 题中抽取困难 200 题（n200），不代表完整原版。"
     ],
     "splits": [
-      "官方没有发布标准 train/dev/test 划分。"
+      "官方 CSV 是 1,266 条记录的评测池；未定义独立训练集、验证集。"
     ],
     "fields": [
-      "评测记录包含 question、reference answer 和 canary 等字段。"
+      "官方 CSV 四列：problem、answer、problem_topic、canary。"
     ],
     "files": [
       "simple-evals 仓库提供 browsecomp 评测实现。",
@@ -63,7 +63,7 @@
     ],
     "sourceUrls": [
       "https://openai.com/index/browsecomp/",
-      "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py",
       "https://github.com/openai/simple-evals#evals",
       "https://artificialanalysis.ai/methodology/search-api#browsecomp"
     ]
@@ -75,34 +75,36 @@
     ],
     "sourceUrls": [
       "https://openai.com/index/browsecomp/",
-      "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py",
       "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
     ],
     "url": "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
   },
   "reusePolicy": {
     "status": "restricted",
-    "license": "OpenAI对BrowseComp数据题明确提出不得在线披露；本页案例是独立创题示例，不是已确认数据集行，示例页自身未声明复用许可。",
-    "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+    "license": "作者请求不在线公开计分池题目；评测代码的许可证不等于题库转载授权。",
+    "scope": "只保留作者单列的创题演示：中文题意、必要原文短引与可展开的参考答案。",
     "boundaries": [
       "不展示或复制BrowseComp数据集题目。",
       "不把创题示例标成正式数据集记录。"
     ],
     "sourceUrls": [
-      "https://openai.com/index/browsecomp/"
+      "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=2",
+      "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "保留作者论文第3页创题方法中单独刊载的演示短引及独立解析，不是 BrowseComp 正式计分数据行；数据集禁止在线披露的请求继续遵守。",
-    "url": "https://openai.com/index/browsecomp/",
+    "reason": "仅展示作者论文第 3 页的创题方法演示，不把它当作正式计分题。",
+    "url": "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3",
     "sourceUrls": [
-      "https://openai.com/index/browsecomp/"
+      "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3",
+      "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=2"
     ]
   },
   "metric": {
     "name": "正确率",
-    "description": "官方核心指标为 accuracy（正确题数/总题数）。官方论文还研究 test-time compute、64 次采样后的多数/加权/Best-of-N 聚合，以及按每道题 pass rate 的分布；这些需要与单次 accuracy 分开报告。发布页原始表列模型准确率（如 GPT-4o、GPT-4o browsing、o1、Deep Research），且说明 Deep Research 受过专门 BrowseComp 训练，不应无注释地视为同条件模型比较。（行 82–107、112）。",
+    "description": "用模型判分器比较简短答复和参考答案；正确题数除以评测题数。论文另外研究多次采样和聚合，不等同单次准确率。Deep Research 曾针对 BrowseComp 训练，发布页成绩不应视为完全同条件对照。",
     "direction": "higher",
     "sourceUrls": [
       "https://openai.com/index/browsecomp/",
@@ -113,7 +115,7 @@
     {
       "text": "公开代码不等同于可公开转载明文题目；题目文件按官方流程加密交付。",
       "sourceUrls": [
-        "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py",
         "https://github.com/openai/simple-evals/blob/main/LICENSE"
       ]
     },
@@ -148,11 +150,6 @@
       "role": "code"
     },
     {
-      "label": "官方评测实现",
-      "url": "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
-      "role": "code"
-    },
-    {
       "label": "simple-evals README",
       "url": "https://github.com/openai/simple-evals#evals",
       "role": "readme"
@@ -173,11 +170,6 @@
       "role": "data"
     },
     {
-      "label": "OpenAI simple-evals browsecomp_eval.py",
-      "url": "https://raw.githubusercontent.com/openai/simple-evals/main/browsecomp_eval.py",
-      "role": "readme"
-    },
-    {
       "label": "演示所指论文的正式出版信息",
       "url": "https://aclanthology.org/2021.emnlp-main.72/",
       "role": "paper"
@@ -191,50 +183,61 @@
       "label": "AA 搜索 API 供应商比较结果",
       "url": "https://artificialanalysis.ai/agents/search-api",
       "role": "leaderboard"
+    },
+    {
+      "label": "固定版评测脚本",
+      "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py",
+      "role": "code"
+    },
+    {
+      "label": "论文表 1 的数据披露说明",
+      "url": "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=2",
+      "role": "access"
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "official-case-browsecomp",
         "title": "官方创题演示 · 反向检索论文",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "寻找 2018—2023 年 EMNLP 的一篇论文：第一作者本科毕业于 Dartmouth，第四作者本科毕业于 University of Pennsylvania。官方创题说明给出所求标题为 Frequency Effects on Syntactic Rule Learning in Transformers（EMNLP 2021）。",
-        "explanation": "采用作者在论文创题方法说明中单独印出的反向检索演示。raw是其中一段连续短引，已核对PDF排版换行；作者公布的论文标题另列参考值，不拼接成原始数据行。论文标题及EMNLP2021年份另由ACL Anthology核对。未读取或再发布BrowseComp题库记录，数据集禁止在线披露请求仍保留。",
+        "prompt": "寻找 2018–2023 年在 EMNLP 发表的一篇论文：第一作者本科就读于 Dartmouth College，第四作者本科就读于 University of Pennsylvania。请给出论文标题。",
+        "explanation": "作者用这一例说明如何从已知答案反向设计搜索题。原始数据保留论文中的一段短引；答案可以单独展开。本站没有转载正式计分题。",
         "raw": "the EMNLP conference between 2018-2023 where the first author did their undergrad at Dartmouth College",
         "source": "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3",
-        "license": "本页为本站原创任务解读及官方公开示例的必要简短引用；未确认底层题库或附件整体转载许可。 原始数据只显示上述已公开源字段、事实配置与必要原文节录，不扩展为受控题库、第三方完整正文或附件的公开再发布授权。",
+        "license": "中文题意由本站整理；只引用作者创题演示的必要节选，不转载正式数据集行。",
         "split": "官方论文第3页 §2.1 创题方法演示；非已定位的 BrowseComp 计分数据行",
         "excerpt": true,
-        "answer": "Frequency Effects on Syntactic Rule Learning in Transformers, EMNLP 2021"
+        "answer": "Frequency Effects on Syntactic Rule Learning in Transformers, EMNLP 2021",
+        "references": [
+          {
+            "label": "论文第 3 页：创题演示",
+            "url": "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3"
+          }
+        ]
       }
     ]
   },
   "researchNotes": [
     {
-      "text": "本轮核对官方公开案例并以具体任务事实作本站解读；仅采用 OpenAI 在创题方法中单独刊载的示范问题，未复制 BrowseComp 数据集记录；该池仍有明确禁止在线披露的请求。",
-      "sourceUrls": [
-        "https://openai.com/index/browsecomp/"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 0 条，现有 1 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://openai.com/index/browsecomp/"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：只采用作者创题说明中印出的演示短引及作者公布标题，不发布数据集行；数据集在线披露请求单独保留。 展示记录1→1条；核验日期不是发布日期。",
+      "text": "OpenAI 于 2025-04-10 发布；arXiv 首版于 2025-04-16 提交。实查官方 CSV 表头及 1,266 条记录，未解密题库或读取明文数据行。",
       "sourceUrls": [
         "https://openai.com/index/browsecomp/",
-        "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
-        "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
+        "https://arxiv.org/abs/2504.12516",
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py"
+      ]
+    },
+    {
+      "text": "核对公开论文第 3 页创题演示及 ACL Anthology 出版记录；未把演示当作已证实的计分记录。",
+      "sourceUrls": [
+        "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3",
+        "https://aclanthology.org/2021.emnlp-main.72/"
       ]
     }
   ],
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-11-30",
   "releaseDate": "2025-04-10",
   "interpretation": {
     "comparison": {
