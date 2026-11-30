@@ -14,6 +14,7 @@
     "surge-ai"
   ],
   "year": 2026,
+  "releaseDate": "2026-07-16",
   "version": "首版",
   "kind": "original",
   "aliases": [
@@ -23,11 +24,12 @@
   "verifiedAt": "2026-10-19",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "Chartography 是专业图表理解 benchmark，任务将真实图表与专家撰写的问题及标准答案配对，覆盖 STEM、金融、制造/供应链和医疗等领域。",
+    "summary": "Chartography 是专业图表理解评测，任务将真实图表与专家撰写的问题及标准答案配对，覆盖 STEM、金融、制造/供应链和医疗等 12 个领域。Surge AI 于 2026-07-16 在官网发布，论文预印本于 2026-08-11 上传。",
     "task": "读取图表图像并回答问题；问题可能要求提取、估算、比较或组合图表信息。",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
-      "https://arxiv.org/abs/2608.10677"
+      "https://arxiv.org/abs/2608.10677",
+      "https://surgehq.ai/blog/chartography"
     ]
   },
   "taskContract": {
@@ -63,7 +65,7 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "100 项正式数据可从 Surge AI 的 Hugging Face 页面公开浏览；代码仓库也公开。"
+      "官方数据卡列出 100 项正式测试任务，代码仓库公开。本次匿名读取 Hugging Face 数据文件及行接口返回 401；保留官方入口，不将数据卡可见等同于文件可匿名下载。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
@@ -88,7 +90,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "本站保存一条官方公开记录的编辑性中文概述和必要短引；原始答案/媒体/输出的展示范围以样例许可说明为准。",
+    "reason": "本站展示一条作者公开案例的中文整理和数值。论文图 3 可查看同题原图；未核对 Hugging Face 正式数据行。",
     "sourceUrls": [
       "https://surgehq.ai/blog/chartography",
       "https://huggingface.co/datasets/surgeai/chartography"
@@ -97,10 +99,11 @@
   },
   "metric": {
     "name": "准确率",
-    "description": "评测器报告 accuracy/mean：由一次模型裁判调用判断最终答案是否匹配标准答案的比例；裁判看到问题、标准答案和模型回应，但不看图表。排行榜配置建议每题 10 次运行，并报告 Pass@1、Pass@10 与 10 次全通过率；README 另提供 Inspect 计算 Pass@K / Pass^K 的说明。准确率受裁判模型与任务运行配置影响。",
+    "description": "评测器报告 accuracy/mean：由一次模型裁判调用判断最终答案是否匹配标准答案的比例；裁判看到问题、标准答案和模型回应，但不看图表。排行榜配置建议每题 10 次运行，并报告 Pass@1、Pass@10 与 10 次全通过率；同一批运行可计算 Pass@K 和 K 次全通过率。论文另报告每题 20 次计分试验的 mean Pass@1，不与榜单的 10 次配置混用。准确率受裁判模型与任务运行配置影响。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/surge-ai/chartography"
+      "https://github.com/surge-ai/chartography",
+      "https://arxiv.org/abs/2608.10677"
     ]
   },
   "limitations": [
@@ -153,7 +156,7 @@
       ]
     },
     {
-      "text": "2026-10-19 全量补核结论：官网Question/Answer/accepted range可逐值定位；保留公开示范与精度范围，未取得固定数据行或原图独立转载许可。 展示记录1→1条；核验日期不是发布日期。",
+      "text": "官网示例 1 与论文图 3 的题目条件、参考答案及接受区间一致；尚未独立核对数据集行，也不将数据集许可推定为覆盖同题上游原图。",
       "sourceUrls": [
         "https://surgehq.ai/blog/chartography",
         "https://huggingface.co/datasets/surgeai/chartography",
@@ -170,14 +173,26 @@
         "title": "工程图表：下游防护宽度",
         "type": "text",
         "promptOrigin": "editorial",
-        "prompt": "官方博客 Example 1 是工程设计图表题：给定出水管直径 48 英寸、流量每秒 73 立方英尺，要求判断下游 riprap apron 的最小宽度。官方给出的答案为 30 feet；图表未随本站样例打包，完整视觉输入需打开原文。",
-        "raw": "For an outlet pipe with a diameter of 48 inches and a flow of 73 cubic feet per second, what is the minimum downstream width",
+        "prompt": "官方博客 Example 1 是工程设计图表题：给定出水管直径 48 英寸、流量每秒 73 立方英尺，要求判断下游 riprap apron 的最小宽度。官方给出的答案为 30 feet；图表未随本站样例打包，可点开论文图 3 查看同题原图。",
+        "raw": {
+          "record_type": "官方博客示例 1 / 论文图 3 的数值摘录，非测试集原始行",
+          "outlet_pipe_diameter_in": 48,
+          "flow_ft3_per_second": 73,
+          "golden_answer_ft": 30,
+          "accepted_range_ft": [29, 31]
+        },
         "answer": "30 feet",
-        "explanation": "官方文章明确将其列为 Example 1，并给出答案 30 feet、接受区间 29–31 feet及对应图像。本站未提供原图，文本节选不能代替完整视觉输入。本样例按官方博客定位；HF 数据卡的许可声明不自动适用于博客题文或原图。",
+        "explanation": "官方文章明确将其列为 Example 1，并给出答案 30 feet、接受区间 29–31 feet及对应图像。论文图 3 展示该题的同一张图表。本站整理公开数值，不转载原图或完整题文，也不将网页案例冒称为已下载的测试集行。",
         "source": "https://surgehq.ai/blog/chartography",
-        "license": "Surge 网站条款限制站内内容未经允许复制、分发或公开展示；本博客题文未确认独立再发布许可。HF 数据卡声明不自动覆盖博客示例及上游图像；本站未复制原图。",
+        "license": "本站用中文整理案例及公开数值，未转载博客英文题面及原图。数据卡许可不自动覆盖第三方图表。",
         "split": "official blog Example 1 · engineering design chart · no dataset row id exposed",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "查看论文图 3 的同题原图",
+            "url": "https://arxiv.org/html/2608.10677v1#S5.F3"
+          }
+        ]
       }
     ]
   }
