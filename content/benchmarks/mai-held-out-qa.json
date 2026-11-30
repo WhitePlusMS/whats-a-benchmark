@@ -25,38 +25,38 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "微软内部预训练评测，在受委托供应商制作的问答留出文本上，以每字节比特数BPB衡量模型的预测表现；题型、知识领域分布及完整内容未在文章中披露。",
-    "task": "微软在 受微软委托的供应商制作的问答数据上进行留出文本评估，以 BPB 比较预训练模型的预测表现。供应商名称、题型与知识领域分布未披露。",
+    "summary": "微软用于比较预训练模型的内部留出问答评测。其结果反映模型对问答文本的预测损失，不判断模型生成的答案是否正确。",
+    "task": "对供应商受微软委托制作的留出问答文本计算每字节比特数（BPB）。",
     "sourceUrls": [
       "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=3"
     ]
   },
   "taskContract": {
-    "input": "来自受微软委托的供应商制作的问答数据的留出文本。供应商名称、题型与知识领域分布未披露。",
-    "output": "对留出文本计算 BPB（每字节比特数），数值越低越好；具体计分文本和目标范围未披露。",
-    "environment": "微软内部预训练评估流程。报告称已与训练数据去污染；上下文长度、文本处理配置及可复现评估脚本未披露。",
+    "input": "受微软委托制作的留出问答文本。报告未披露具体题文，也未说明是给整段文本还是只给答案部分计分。",
+    "output": "汇总预测损失 BPB，而非模型作答范例、通过率或准确率。",
+    "environment": "微软称评测集已与自己的训练数据去污染；未公开单题切分、上下文设置或可复现脚本。",
     "sourceUrls": [
-      "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=3",
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=1"
     ]
   },
   "dataProfile": {
-    "summary": "数据来自受微软委托的供应商制作的问答数据；官方报告公开了来源概述和汇总结果，未公开题集与结构。供应商名称、题型与知识领域分布未披露。",
+    "summary": "公开报告仅给委托来源、指标和汇总成绩；QA 与 STEM、Math 均由供应商制作，代码分项来自微软自有代码库。不要把代码分项或训练数据量当作 QA 数据。",
     "disclosure": "not-public",
     "scale": [],
     "splits": [],
     "fields": [],
     "files": [],
     "sourceUrls": [
-      "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=3",
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=1"
     ]
   },
   "dataAccess": {
     "status": "private",
     "requirements": [
-      "截至 2026-10-19，重新核查官方文章和完整报告，未找到该内部题集的下载地址或申请访问流程。"
+      "截至 2026-11-30，官方文章、报告和前代报告均未给出该内部题集的下载或申请入口。"
     ],
     "sourceUrls": [
       "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
@@ -78,19 +78,19 @@
   },
   "sampleAccess": {
     "status": "private",
-    "reason": "截至 2026-10-19，重新核对官方文章及 13 页报告，未找到能确认属于该留出评测的题文、记录或下载文件。报告图 9 展示的是训练预处理异常，不能用作留出评测案例。",
+    "reason": "没有可确认属于该评测的公开题文、答案或单题运行记录。报告图 1 只有汇总，图 9 是训练数据诊断，不能用作留出题示例。",
     "sourceUrls": [
-      "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=1",
       "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
     ]
   },
   "metric": {
     "name": "BPB（bits per byte）",
-    "description": "按字节衡量留出文本的预测损失，越低越好。微软用它跨 tokenizer 比较模型；它不是解题正确率或代码通过率。具体计算配置和汇总实现未披露。",
+    "description": "BPB 衡量预测实际文本平均每字节需要多少比特，越低越好；微软用它跨分词器比较。报告没有公开足以复现这项评测的计算配置或汇总脚本。",
     "direction": "lower",
     "sourceUrls": [
-      "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=3",
+      "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=1"
     ]
   },
   "limitations": [
@@ -110,24 +110,11 @@
   ],
   "researchNotes": [
     {
-      "text": "前代报告表 3 的通识套件包括供应商制作的高难度知识问答，但没有将该行与图 10 的 Held-Out QA 完整对应，不能推定本次 QA 的组成。",
+      "text": "两代报告均只给 Held-Out QA 的汇总。本站不以训练片段、前代任务类型或公开榜单数据代替未披露的原题；未运行评测。",
       "sourceUrls": [
-        "https://microsoft.ai/pdf/mai-thinking-1.pdf",
-        "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/"
-      ]
-    },
-    {
-      "text": "2026-10-19 公开案例补核：重新核对报告图 1、第 3 页评测方法及全文：Code 使用 MAI 自有代码库，QA、STEM、Math 由供应商制作。第 11 页图 9 明确是训练序列诊断，不属于任何一项 held-out 评测；不跨用途借用该片段。",
-      "sourceUrls": [
-        "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-        "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：微软MAI留出问答内部评测；公开图表未披露可定位的具体问题/答案，保持内部评测说明。 展示记录0→0条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-        "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2"
+        "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=1",
+        "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=3",
+        "https://microsoft.ai/pdf/mai-thinking-1.pdf#page=24"
       ]
     }
   ],
@@ -147,10 +134,10 @@
       ]
     },
     "versionChanges": {
-      "text": "版本发布日期 2026-10-15 取本次官方报告日期，不代表内部评测首次启用时间。前代报告也出现同名评测，但官方未确认本次与前代使用完全相同的题集版本。",
+      "text": "2026-10-15 是本卡所述 MAI-Base-2 报告的公开日期，不是内部题集首发。MAI-Base-1 报告图 10 也有同名分项，但未确认是否使用相同题目。",
       "sourceUrls": [
         "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
-        "https://microsoft.ai/pdf/mai-thinking-1.pdf"
+        "https://microsoft.ai/pdf/mai-thinking-1.pdf#page=24"
       ]
     }
   },
@@ -169,9 +156,24 @@
       "label": "前代 MAI-Thinking-1 技术报告（仅作背景，版本未确认）",
       "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
       "role": "paper"
+    },
+    {
+      "label": "报告图 1：四项留出评测的汇总（无原题）",
+      "url": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=1",
+      "role": "paper"
+    },
+    {
+      "label": "报告第 3 页：BPB、数据来源与去污染说明",
+      "url": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=3",
+      "role": "paper"
+    },
+    {
+      "label": "前代报告图 10：同名留出评测（题集版本未确认）",
+      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf#page=24",
+      "role": "paper"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "updatedAt": "2026-10-20"
 }
