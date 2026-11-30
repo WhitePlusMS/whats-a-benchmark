@@ -849,7 +849,7 @@ test("ViBench 2.0 默认展示公开应用的阶段说明与同应用测试计�
   const sample = sampleFile?.samples[0];
   assert.ok(sample && typeof sample.raw === "object");
   assert.equal(item.releaseDate, "2026-11-03");
-  assert.deepEqual(item.brandIds, []);
+  assert.deepEqual(item.brandIds, ["vibench"]);
   assert.equal(sample.id, "jira-01-workflow");
   assert.equal(sample.licensePath, "licenses/vibench-apache-2-0.txt");
   assert.match(
@@ -923,4 +923,27 @@ test("LegalReasonBench 默认展示同题案卷输入、交付位置与 rubric �
   assert.match(shown, /罚款|罚分/);
   assert.match(shown, /不是「推翻决定」|不能因此得到禁令救济/);
   assert.ok(html.includes("licenses/legalreasonbench-cc-by-4-0.txt"));
+});
+
+test("LiveCodeBench Pro 的三个单例与官方批量样例的第一组对应", async () => {
+  const { sampleFile } = await load("livecodebench-pro");
+  const expected = [
+    { problem: "CF2050D", input: "19", output: "81", next: "1709" },
+    { problem: "CF2043B", input: "2 6", output: "1 3", next: "7 1" },
+    { problem: "CF2046B", input: "3\n2 1 3", output: "1 3 3", next: "5" },
+  ];
+  assert.ok(sampleFile);
+  assert.equal(sampleFile.samples.length, expected.length);
+  for (const [index, record] of expected.entries()) {
+    const sample: SampleFile["samples"][number] | undefined = sampleFile.samples[index];
+    assert.ok(sample && sample.raw && typeof sample.raw === "object");
+    assert.equal(sample.raw.problem, record.problem);
+    assert.equal(
+      sample.prompt.split("公开示例（原题第一个用例）\n")[1],
+      `输入：${record.input}\n输出：${record.output}`,
+    );
+    const [, ...batchLines] = String(sample.raw.sample_input).split("\n");
+    assert.ok(batchLines.join("\n").startsWith(`${record.input}\n${record.next}\n`));
+    assert.equal(String(sample.raw.sample_output).split("\n")[0], record.output);
+  }
 });

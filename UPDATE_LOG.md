@@ -1,5 +1,29 @@
 # 更新说明
 
+## 2026-11-30 · 复核编程与软件工程评测卡（PR #50）
+
+本批核对 56 张评测卡的任务定义、版本、判分、样例出处和公开边界。下列评测文件均位于 `content/benchmarks/`。
+
+- `4dcodebench.json` 区分真实视频和合成视频能使用的参考信息，核对 B_08 的参考视频与同题结果。`aa-3d.json` 补充 Weightlifter anatomy 的同题模型成品出处。`arena-image-to-webdev.json` 区分专项榜、通用 WebDev 数据和可核对的专项样例，将样例状态更新为「样例尚未核实」。
+- `aider-polyglot.json` 为五种语言案例补上固定测试与复用边界。`human-eval.json` 固定官方题集、评分实现、许可证和首发日。`mbpp.json` 区分原始版与 Sanitized 版、分组及判题条件，并更新默认案例。
+- `artificial-analysis-coding-agent-index-v2-0.json`、`artificial-analysis-coding-agent-index-v2-1.json` 分别核对指数发布日、成员版本、权重口径及代表性官方案例。`frontiercode-aa-2-0.json` 区分 AA 实施与 Cognition 题集，补充公开同任务案例和对应判分。
+- `code-migration.json` 划清 v1.0 与 v1.1 的协议边界。`cursorbench-4.json` 区分 4.0、现行 4.1 榜单与较早技术报告的脱敏演示。`factory-legacy-bench.json` 核对 COBOL 同题定长记录和四笔输入验收，补上 Factory 标识和编辑日期。
+- `cwe-bench-v1.json`、`cyberbench-patch-v1-1.json`、`cybergym-e2e.json`、`sec-bench-pro.json` 核对防御性评分、公开汇总和版本覆盖范围，区分上游全集、子集或历史快照。`deep-swe-v1-1.json` 固定 113 项发布目录及原创材料许可，更新站内编程案例。
+- `frontiercode-1-1-main.json`、`frontiercode-1-1-extended.json` 区分 100 题子集、150 题完整范围和公开规则演示。`frontiercs-2.json` 核对 48 项公开任务与留出工作负载，为总评分补充按任务判定的门槛和容差出处。`frontierswe-v2.json` 按固定目录核对 34 项任务及四条同题验收说明。
+- `hyper-tau-bench.json` 区分 53 项外层构建任务与分领域的内层客服用例。`swe-atlas-qna.json` 固定同一 Grafana 问题的输入、参照结果及 Scale 与 AA 的评分差异。`sudo-l7.json` 区分首发与现行修订协议，补充同题评审结论。
+- `kimi-code-bench-2.json`、`kimi-code-bench-3-long-horizon.json`、`xdev-bench-hard.json` 按报告区分内部评测、披露日期和公开范围。`mai-held-out-code.json` 与 `openai-internal-coding.json` 分别区分留出评测结果与训练诊断、内部偏好比较与公开产品演示。
+- `livecodebench.json` 固定官方题目快照，区分评测场景与测试日期窗口。`livecodebench-pro.json` 区分通过率、等效 Elo 和许可边界，校正三个公开单例的输入范围。`tests/concrete-task-evidence.test.ts` 为单例对应关系补回归检查，并更新 ViBench 标识断言。
+- `mirrorcode.json` 区分公开任务集与榜单范围，将论文图 13 的命令和输出节选保留为原始文本。依据论文附录 D.2 补齐任务、读分和案例说明，每条用例的标准输出、标准错误及退出状态均须匹配参考程序。`programbench.json` 区分论文首发、评测工具版本与数据快照，补充同一程序的测试案例。`nl2repo-bench.json` 核对论文规模和固定任务目录，补充四条项目生成案例。
+- `pinchbench.json` 固定 v2.0.0 的 148 项任务规模和鸢尾花 CSV 案例。`rsi-bench.json` 区分首发题量、固定公开文件和榜单分母。`weirdml-v2.json` 核对公开任务和结果，厘清 v1 与 v2 的运行参数，记录两道题退出榜单的原因。
+- `scicode.json` 固定 dev 案例并区分论文分组。`scicode-verified.json` 将版本日期与 v2.2 的 `2026-11-11` 发布记录对齐，区分计分子题与文件对象，并固定 Lanczos 案例。
+- `swe-bench.json` 与 `swe-bench-verified.json` 固定分析样例及其题集、仓库和出处。`swe-bench-multilingual.json` 补充固定的多语言数据和同题验收，`swe-bench-multimodal.json` 区分论文数量、指南和实际发布文件，以对应分组的真实案例展示。
+- `swe-bench-pro.json` 将版本日期与公开 V2 的 `2026-09-22` 发布记录对齐，区分 V1 和 V2 的题量、运行与重评分协议。`swe-bench-pro-v2-hard.json` 核对 HARD-51 子集和同题验收条件。
+- `swe-clar.json` 补清同一委托的需求单元与披露边界。`swe-contextbench.json` 固定真实目标与经验任务配对。`swe-marathon.json` 区分首发题集和后续榜单协议。`swe-rebench.json` 区分原版测试、V2 训练数据和滚动榜单。`swe-refactor-bench.json` 固定 20 项迁移任务及 Jsonnet 案例出处。
+- `taptap-maker.json` 将版本日期与页面所述的 `2026-11-05` 榜单快照对齐，在历史资料中保留更早的公开版本。`vibe-code-bench-1-100.json` 和 `vibe-code-bench-v1-1.json` 分别核对 Zeeter 原始需求、工作流及对应版本的通过条件。`vibench-2.json` 区分公开应用和保留任务，补充官方标识。
+- `build-a-chip-bench.json` 核对官方发布日期、参考设计和功能及 GDS 两项独立通过率，补上 ChipAgents 标识和编辑日期。`vibeprevisbench.json` 区分 228 帧生成版与 36 帧评分版，恢复评分文件原名并在案例说明注明节选范围，同时补上项目标识和编辑日期。按原题修正第 37–132 帧的镜头要求，相机在房间中心固定机位原地旋转 360°，后半段才绕场景移动。
+- `content/brands.json`、`src/content/schema.ts`、`content/assets/logos/einsia-lab.svg` 登记 SWE-Refactor-Bench、ViBench、Factory、ChipAgents、VibePrevisBench 的官方标识与来源，沿用现有的本地素材和发布方托管标识规则。
+- `.gitattributes` 保留 `content/assets/logos/rogo.svg`、`content/assets/logos/worldleague.svg` 与 `content/assets/licenses/worldleague-mit.txt` 的原始字节，避免 Windows 检出时转换换行并触发素材哈希校验失败。
+
 ## 2026-11-30 · 补齐数理与逻辑推理 5 张评测卡
 
 - `content/benchmarks/mai-held-out-math.json` 与 `content/benchmarks/mai-held-out-stem.json`：引用 2026-10-15 微软报告图 1，分别加入 MAI-Base-2 的 0.3561、0.3653 BPB 及同图的 MAI-Base-1 对照值，注明指标方向与题集公开范围。

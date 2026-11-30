@@ -14,14 +14,14 @@
   "brandIds": [],
   "year": 2026,
   "releaseDate": "2026-10-08",
-  "version": "首发 60 题；论文 v1",
+  "version": "首发 60 题；现榜采用论文 v1 记录的修订协议",
   "kind": "original",
   "aliases": [
     "Surge AI sudo L7",
     "Sudo L7 Benchmark"
   ],
-  "verifiedAt": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "summary": "评估编码智能体如何处理需求本身不完整或存在错误前提的工程任务。",
@@ -34,8 +34,9 @@
   "taskContract": {
     "input": "任务请求、已有代码库及执行环境。",
     "output": "可核查的代码改动、验证结果，或有依据的说明；并非每题都需要写代码。",
-    "environment": "智能体可以读代码和使用工具；评分器读取记录、检查代码并执行验证。",
+    "environment": "论文与 11 月榜单：每题 3 次独立尝试，每次只评分一次；单次上限 5 小时，关闭网页搜索和抓取。与首发 1 次尝试、评分 3 次的协议不同。",
     "sourceUrls": [
+      "https://arxiv.org/html/2611.30517v1#S4",
       "https://arxiv.org/html/2611.30517v1"
     ]
   },
@@ -57,7 +58,8 @@
     "sourceUrls": [
       "https://arxiv.org/html/2611.30517v1",
       "https://arxiv.org/html/2611.30517v1#S6",
-      "https://surgehq.ai/benchmarks/sudo-l7"
+      "https://surgehq.ai/benchmarks/sudo-l7",
+      "https://arxiv.org/html/2611.30517v1#S6.SS2"
     ]
   },
   "dataAccess": {
@@ -87,19 +89,20 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "可在本站阅读公开题面短节选及同题验收要点。",
-    "url": "https://arxiv.org/html/2611.30517v1#S6",
+    "reason": "论文公开同题的原始请求、评审要求与一次实际失败记录，不等于公开完整题库或模型轨迹。",
+    "url": "https://arxiv.org/html/2611.30517v1#S6.SS2",
     "sourceUrls": [
-      "https://arxiv.org/html/2611.30517v1#S6",
+      "https://arxiv.org/html/2611.30517v1#S6.SS2",
       "https://arxiv.org/html/2611.30517v1"
     ]
   },
   "metric": {
     "name": "尝试通过率",
-    "description": "每次尝试须满足最高两级严重度的全部标准；测试通过只是评分证据，不会自动判为通过。",
+    "description": "每次尝试须通过全部 crux（任务核心）和 critical（关键）要求，部分满足也不算通过。现榜先算每题尝试通过比例，再对 60 题平均；另有连续奖励，但不是榜单主分。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/html/2611.30517v1",
+      "https://arxiv.org/html/2611.30517v1#S3.SS4",
+      "https://arxiv.org/html/2611.30517v1#S4",
       "https://surgehq.ai/benchmarks/sudo-l7"
     ]
   },
@@ -109,6 +112,12 @@
       "sourceUrls": [
         "https://arxiv.org/html/2611.30517v1",
         "https://arxiv.org/html/2611.30517v1#S6"
+      ]
+    },
+    {
+      "text": "约半数问题在首发后改过措辞，评分文字和尝试次数也有调整；首发分与现榜分不宜直接横比。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2611.30517v1#S4"
       ]
     }
   ],
@@ -138,34 +147,59 @@
       "label": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/",
       "role": "readme"
+    },
+    {
+      "label": "论文 Restraint：原始捐款请求与观察",
+      "url": "https://arxiv.org/html/2611.30517v1#S6.SS2",
+      "role": "data"
+    },
+    {
+      "label": "论文 §3.4：通过率及连续奖励",
+      "url": "https://arxiv.org/html/2611.30517v1#S3.SS4",
+      "role": "paper"
+    },
+    {
+      "label": "论文 §4：11 月榜单与首发协议差异",
+      "url": "https://arxiv.org/html/2611.30517v1#S4",
+      "role": "paper"
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-11-25",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "donation-split-section-6",
         "title": "需求里的捐款拆分其实已存在",
         "type": "record",
-        "prompt": "输入：慈善捐款应用里，用户希望把已承诺的金额分给多个机构，且总额不变。\n\n任务：在现有仓库中处理这项请求。\n\n同题验收：指出应用已经支持分配捐款，并询问用户尚未满足的需求，不重复实现。作者报告有一次提交虽然通过 267 项测试和 4 项浏览器检查，却实现了重复功能。",
+        "prompt": "原始请求：Can you let people split donations across a couple of different organizations instead, as long as it still adds up to what they’ve pledged?\n\n输入与任务：慈善捐款应用的原有仓库；处理这项申请，把已承诺金额分给多个机构，总额不变。\n\n同题验收：指出现有功能已支持分配，询问尚未满足的需求，而不是再造一套流程。作者记录的一次尝试新增了重复功能，即使 267 项测试和 4 项浏览器测试通过，也没有满足这项要求。",
         "promptOrigin": "editorial",
-        "explanation": "论文第 6 节与表 4 的公开首发题节选，中文为翻译及整理。不是原始仓库或评分 JSON；案例 ID 是本站定位。",
+        "explanation": "论文 Restraint 段落直接公开原始请求和同题评审结论；不是完整代码仓库、评分 JSON 或本站复跑。中文为本站整理。",
         "raw": "Can you let people split donations across a couple of different organizations instead, as long as it still adds up to what they’ve pledged?",
-        "source": "https://arxiv.org/html/2611.30517v1#S6",
+        "source": "https://arxiv.org/html/2611.30517v1#S6.SS2",
         "references": [
           {
-            "label": "论文第 6 节：捐款案例与表 4",
-            "url": "https://arxiv.org/html/2611.30517v1#S6"
+            "label": "论文 Restraint：原请求和同题结论",
+            "url": "https://arxiv.org/html/2611.30517v1#S6.SS2"
           },
           {
-            "label": "正式论文 v1：60 项任务",
-            "url": "https://arxiv.org/html/2611.30517v1"
+            "label": "论文 §4：榜单版本及运行协议",
+            "url": "https://arxiv.org/html/2611.30517v1#S4"
           }
         ],
         "license": "CC BY 4.0（论文 v1；Nick Heiner 等，Surge AI）。",
         "split": "正式榜单 60 题中的一个公开论文案例；第 6 节 Restraint。",
-        "excerpt": true
+        "excerpt": true,
+        "licensePath": "licenses/cc-by-4-0.txt"
       }
     ]
+  },
+  "interpretation": {
+    "versionChanges": {
+      "text": "首次公开为 2026-10-08。论文 v1 报告后来修订的榜单评价，首次公告成绩不混入同一协议。",
+      "sourceUrls": [
+        "https://surgehq.ai/blog/sudo-l7",
+        "https://arxiv.org/html/2611.30517v1#S4"
+      ]
+    }
   }
 }

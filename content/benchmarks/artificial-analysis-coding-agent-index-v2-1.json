@@ -27,25 +27,27 @@
     "summary": "对 FrontierCode-AA 2.0、Terminal-Bench 4.1 和 SWE-Atlas-QnA-AA 三项成绩等权平均。",
     "task": "在仓库修改、终端执行和只读仓库问答三类工作流中评估代理完成能力。",
     "sourceUrls": [
-      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+      "https://x.com/ArtificialAnlys/status/2121393821955334328",
+      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#version-history"
     ]
   },
   "taskContract": {
     "input": "共 322 项：132 项真实代码仓库修改、66 项终端任务、124 项仓库问答。",
     "output": "按任务要求提交代码修改、终端执行结果或只读问答答案。",
-    "environment": "每题 3 次；不同 coding agent 使用各自 harness，按方法记录运行配置和完整性审查。",
+    "environment": "计分对象是模型与编码代理配置的组合；每题使用三次计分尝试。评测设置、重评及数据版本须与成绩一起记录。",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
     ]
   },
   "dataProfile": {
-    "summary": "同一指数包含私有代码修改任务和公开终端、问答任务；没有独立指数题库。",
+    "summary": "指数没有独立题库：132 项仓库修改、66 项终端任务和 124 项问答来自各自的评测协议。",
     "disclosure": "partial",
     "scale": [
       "322 项任务，每题运行 3 次。"
     ],
     "splits": [
-      "公开程度按各组成项分别判断。"
+      "各组成项分别发布；不能把第三方公开演示或模型输出直接当作指数样例。"
     ],
     "fields": [],
     "files": [],
@@ -61,7 +63,9 @@
     "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
-      "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA"
+      "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA",
+      "https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0",
+      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#version-history"
     ]
   },
   "reusePolicy": {
@@ -78,14 +82,16 @@
   "sampleAccess": {
     "status": "official",
     "reason": "指数不另出题。默认展示正式组成清单中的 Terminal-Bench 4.1 弹簧卡扣参数化建模原题，不是指数独立题、AA 单次模型输出或指数得分。",
-    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+    "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench/4070d6cef56a7d20cb5dc98d5e10ada88a6b9440/tasks/freecad-spring-clip/instruction.md",
     "sourceUrls": [
-      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+      "https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0",
+      "https://raw.githubusercontent.com/harbor-framework/terminal-bench/4070d6cef56a7d20cb5dc98d5e10ada88a6b9440/tasks/freecad-spring-clip/instruction.md"
     ]
   },
   "metric": {
     "name": "三项等权平均",
-    "description": "先对同题三次尝试取平均，再等权平均各题；最后对三项评测等权平均。FrontierCode-AA 2.0 采用平均分，另两项采用 pass@1。",
+    "description": "每道题先平均三次尝试，再在每个评测内等权平均各题，最后三个评测分数各占三分之一。FrontierCode-AA 2.0 用 rubric 平均分，另两项按单次完成率 pass@1；不把 322 题直接混在一起平均。",
     "direction": "higher",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
@@ -99,13 +105,23 @@
       ]
     },
     {
-      "text": "Terminal-Bench 4.1 使用保存产出重评；无法重评或判分变化来自运行波动时保留 4.0 判分。",
+      "text": "AA 用 Terminal-Bench 4.1 的更新验证器重评已有产出；无法重评，或判分变化源于运行波动时，沿用 4.0 判分。这不是把所有代理在新环境里重跑一遍。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
       ]
     }
   ],
   "sources": [
+    {
+      "label": "Artificial Analysis v2.1 首发公告（2026-11-14，UTC）",
+      "url": "https://x.com/ArtificialAnlys/status/2121393821955334328",
+      "role": "release"
+    },
+    {
+      "label": "编码代理公开榜单",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "role": "leaderboard"
+    },
     {
       "label": "AA Coding Agent Index v2.1 方法",
       "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
@@ -120,6 +136,16 @@
       "label": "AA 仓库问答公开数据",
       "url": "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA",
       "role": "data"
+    },
+    {
+      "label": "Terminal-Bench 4.1 官方固定版本",
+      "url": "https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0",
+      "role": "release"
+    },
+    {
+      "label": "默认案例：固定版卡扣任务指令",
+      "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench/4070d6cef56a7d20cb5dc98d5e10ada88a6b9440/tasks/freecad-spring-clip/instruction.md",
+      "role": "data"
     }
   ],
   "related": [
@@ -133,8 +159,8 @@
     }
   ],
   "verifiedAt": "2026-11-24",
-  "updatedAt": "2026-11-25",
-  "releaseDate": "2026-11",
+  "updatedAt": "2026-11-30",
+  "releaseDate": "2026-11-14",
   "composition": {
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
@@ -156,7 +182,7 @@
         "id": "swe-atlas-qna",
         "group": "仓库问答",
         "weight": 33.333333333333336,
-        "detail": "AA 实施：124 项，每题 3 次；GPT-6 Luna（xhigh）对每项标准投票 5 次，所有标准均通过才计为解决。"
+        "detail": "AA 实施：124 题，每题 3 次；每项标准由 GPT-6 Luna（xhigh）投 5 票取多数，所有标准均满足才计为解决。"
       }
     ]
   },
@@ -167,5 +193,15 @@
         "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#version-history"
       ]
     }
-  }
+  },
+  "researchNotes": [
+    {
+      "text": "首发日期按公告 UTC 日记为 2026-11-14（美国东部仍为 11 月 13 日），不是组成项 Terminal-Bench 4.1 的早期发布日。",
+      "sourceUrls": [
+        "https://x.com/ArtificialAnlys/status/2121393821955334328",
+        "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#version-history",
+        "https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0"
+      ]
+    }
+  ]
 }
