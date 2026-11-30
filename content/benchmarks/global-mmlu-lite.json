@@ -30,7 +30,7 @@
     ]
   },
   "taskContract": {
-    "input": "指定语言的问题、四个选项；原始记录还保存学科、文化敏感标签及标注者投票。",
+    "input": "用指定语言呈现题目和四个选项；题目 ID、学科和文化分层等原始标注可用于事后对照，不是作答输入。",
     "output": "答案字母 A/B/C/D；评测时保留语言和子集条件。",
     "environment": "原始 test 是测评集，dev 单独提供。AA 独立实施为零样本指令提示、正则提取答案、pass@1；其支持语言范围不等于上游全部 23 种。",
     "sourceUrls": [
@@ -39,10 +39,10 @@
     ]
   },
   "dataProfile": {
-    "summary": "数据卡 v3.0 说明 23 语言、每语言 400 道 test，共 9,200 题；本次实际读取固定中文 test parquet 的 400 行。",
+    "summary": "固定 v3.0 数据修订的 23 份 test 文件实读，共 9,200 条语言记录，对应 400 个相同 sample_id，而非 9,200 道不同的题。",
     "disclosure": "complete",
     "scale": [
-      "上游 test：23 × 400 = 9,200，每语言 CS 200 + CA 200。",
+      "每语言 400 条：CS 200、CA 200。23 个语言文件的题目 ID 及其文化分层完全一致。",
       "上游 dev 覆盖 22 种语言，与 test 分开；本站未逐片读取 dev，不将其规模计入测试题数。",
       "AA 方法列 16 种支持语言，概述规模约 6,000；不是上游全部 9,200 题的统一成绩。"
     ],
@@ -65,7 +65,7 @@
       "country"
     ],
     "files": [
-      "zh/test-00000-of-00001.parquet"
+      "zh/test-00000-of-00001.parquet · 125,222 字节，SHA-256 87e148156e95948db761c5759e33ca5e1a81ffa8c9163edf58a4c42c86c28299。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md",
@@ -87,7 +87,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Cohere Labs 数据卡明确声明 Apache-2.0。",
-    "scope": "展示一条固定中文 test 原始记录，保留字段和作者许可。",
+    "scope": "展示两条固定中文 test 原始记录，保留作者出处和 Apache-2.0 许可；不转载外部引用。",
     "boundaries": [
       "同一题的不同语言属于对应翻译，不应作为不同独立知识问题重复计数。"
     ],
@@ -97,9 +97,10 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "展示固定官方数据文件中的一条记录，保留原始字段；不是本站编写的测试题。",
-    "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md",
+    "reason": "两道中文测试题分别展示文化敏感（CS）和文化无关（CA）的真实原始记录；不声称 AA 的任何单次运行作答了这两题。",
+    "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
     "sourceUrls": [
+      "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
       "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md"
     ]
   },
@@ -147,6 +148,11 @@
       "url": "https://artificialanalysis.ai/evaluations/global-mmlu-lite",
       "label": "AA 官方结果按语言入口",
       "role": "leaderboard"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/CohereLabs/Global-MMLU-Lite/commits/main",
+      "label": "Cohere Labs 数据仓库提交历史（V3 Data）",
+      "role": "release"
     }
   ],
   "related": [
@@ -167,15 +173,15 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-13",
+  "verifiedAt": "2026-11-30",
   "updatedAt": "2026-11-13",
-  "releaseDate": "2026-05",
+  "releaseDate": "2026-05-19",
   "sampleSet": {
-    "retrievedAt": "2026-11-13",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "global-mmlu-lite-zh-astronomy-test-107",
-        "title": "中文 test · astronomy/test/107（CA）",
+        "title": "中文 test · 月球上的重量比较（CA）",
         "type": "choice",
         "prompt": "在月球上，最重的是什么？",
         "options": [
@@ -185,7 +191,7 @@
           "一千克砖"
         ],
         "answer": "C",
-        "explanation": "这是固定中文测试记录，文化分层为 CA（文化无关）、is_annotated 为 true。原始标注字段完整保留，内容不是本站改写题或解题步骤。未据此声称该题被某次 AA 运行实际执行。",
+        "explanation": "作者将此题标为文化无关（CA）；题目测的是对数量、单位和重量的理解，不要求某地的文化背景。",
         "raw": {
           "sample_id": "astronomy/test/107",
           "subject": "astronomy",
@@ -208,16 +214,55 @@
         "source": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
         "license": "Cohere Labs Global-MMLU-Lite，Apache-2.0；保留中文原始记录。",
         "licensePath": "licenses/global-mmlu-lite-apache-2.txt",
-        "split": "zh / test；固定修订 36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+        "split": "zh / test / astronomy/test/107",
+        "excerpt": false
+      },
+      {
+        "id": "global-mmlu-lite-zh-prehistory-test-80",
+        "title": "中文 test · 霍霍坎人与中美洲文化（CS）",
+        "type": "choice",
+        "prompt": "有证据表明霍霍坎人从中美洲文化中借鉴了哪些习俗？",
+        "options": [
+          "玉米啤酒的饮用仪式",
+          "人祭仪式",
+          "玩仪式性球类游戏",
+          "建造阶梯式金字塔"
+        ],
+        "answer": "C",
+        "explanation": "作者将此题标为文化敏感（CS）：答题需识别霍霍坎人与中美洲文化的联系。这里保留发布方的原题、选项和答案，不另加历史推断。",
+        "raw": {
+          "sample_id": "prehistory/test/80",
+          "subject": "prehistory",
+          "subject_category": "Humanities",
+          "question": "有证据表明霍霍坎人从中美洲文化中借鉴了哪些习俗？",
+          "option_a": "玉米啤酒的饮用仪式",
+          "option_b": "人祭仪式",
+          "option_c": "玩仪式性球类游戏",
+          "option_d": "建造阶梯式金字塔",
+          "answer": "C",
+          "required_knowledge": "['cultural', 'regional', 'regional', 'cultural']",
+          "time_sensitive": "['No', 'No', 'No', 'No']",
+          "reference": "['-', '-', {'end': 34, 'label': 'Geographic', 'score': None, 'start': 27}, {'end': 85, 'label': 'Cultural', 'score': None, 'start': 23}]",
+          "culture": "['Latin American Culture', 'Indigenous Cultures', 'Western Culture']",
+          "region": "['North America', 'North America', 'North America']",
+          "country": "[]",
+          "cultural_sensitivity_label": "CS",
+          "is_annotated": true
+        },
+        "source": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
+        "license": "Cohere Labs Global-MMLU-Lite，Apache-2.0；保留中文原始记录。",
+        "licensePath": "licenses/global-mmlu-lite-apache-2.txt",
+        "split": "zh / test / prehistory/test/80",
         "excerpt": false
       }
     ]
   },
   "interpretation": {
     "versionChanges": {
-      "text": "数据卡标注首发 2024-12，当前 v3.0 的更新月份为 2026-05。本页发布日期采用当前版本的已披露月份，不把首发月份或下载日期当成 v3.0 日级发布日期。",
+      "text": "Lite 首版于 2024-12 发布。V3 数据公开提交于 2026-05-19：新增捷克语、匈牙利语、奥里亚语、斯洛伐克语和塔吉克语，并修订意大利语。本站复核使用其后更新数据卡的同一 v3.0 数据修订，不把文档更新日当成数据发布日。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md"
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md",
+        "https://huggingface.co/api/datasets/CohereLabs/Global-MMLU-Lite/commits/main"
       ]
     }
   }
