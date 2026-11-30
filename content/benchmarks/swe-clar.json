@@ -25,7 +25,7 @@
   "researchStatus": "pass",
   "officialDefinition": {
     "summary": "从一条不完整的客户委托出发，先问清需求再交付可运行软件。",
-    "task": "编码 Agent 与模拟客户多轮提问，冻结澄清上下文后实现软件，并在一轮隔离运行中回答需求问题。",
+    "task": "Agent 可以向模拟客户追问（客户答复由监督者复核）；随后冻结澄清上下文，独立进行代码实现和需求答题。答题问题和答案不会传给代码实现分支。",
     "sourceUrls": [
       "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
       "https://arxiv.org/abs/2610.31854"
@@ -33,7 +33,7 @@
   },
   "taskContract": {
     "input": "一份不完整的初始客户请求与合成起始工程，其余业务规则须向模拟客户提问获得。",
-    "output": "通过隐藏验收测试的可运行软件，以及同一上下文下对需求问题的书面回答。",
+    "output": "交付可运行软件，由验收测试判定；独立的需求答题分支另行提交书面回答，不要求先通过代码验收才能获得澄清得分。",
     "environment": "每题在 Linux x86-64 的 Docker 环境内运行；客户、监督者与裁判由指定模型扮演。",
     "sourceUrls": [
       "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
@@ -92,7 +92,7 @@
   },
   "metric": {
     "name": "实现得分与澄清得分",
-    "description": "实现得分看隐藏验收测试是否全部通过；澄清得分由裁判把每个需求问题的作答判为正确、部分或错误后平均。",
+    "description": "实现分是所有必需验收均通过的任务比例。澄清分把每个需求单元记为 1、0.5 或 0，先在同一任务内取平均，再让每个任务等权。通过需求单元的比例另作诊断，不等于整题通过率。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
@@ -138,7 +138,7 @@
   ],
   "interpretation": {
     "judge": {
-      "text": "实现部分由隐藏验收测试判定；澄清部分逐题交给裁判模型，按参考答案给出 1、0.5 或 0。",
+      "text": "实现分要求整题通过全部必需验收。澄清分由裁判按参考答案给每个需求单元打 1、0.5 或 0，先在题内取平均，再等权汇总各题；该裁判可以读取参考测试源码，但不能看到模型运行验收测试的结果。",
       "sourceUrls": [
         "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
         "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/docs/EVALUATION_GUIDE.md"
@@ -205,7 +205,7 @@
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-26",
+  "verifiedAt": "2026-11-30",
   "sampleSet": {
     "retrievedAt": "2026-11-26",
     "samples": [
@@ -238,7 +238,7 @@
           ],
           "note": "本页只展示公开仓库里的同一任务；中文说明与归纳由本站整理，原文保留在「原始数据」。"
         },
-        "explanation": "SWECLAR-013 是官方 README 快速开始使用的示例题。本站核对了 request.md、input.yaml 与 requirement_units.yaml 的前两个需求单元；未复制隐藏测试实现与 validation 参考解，也没有该题的任何模型成绩。",
+        "explanation": "这是作者快速开始所用的真实评测任务，业务记录由作者合成。已核对同题请求、输入配置、五个需求单元及交付接口；本站仅转载其中两个需求单元，未复制隐藏测试代码或参考实现，也没有该题的模型成绩。",
         "raw": {
           "request.md": "# Build the receivables follow-up workflow\n\nOur team imports account balances and needs a reliable way to track follow-ups and\nexport the outstanding work. Extend the supplied working Receivables Desk application. Preserve its CSV upload, all-account list, detail view, persistent storage and browser\ncontrols. Complete the follow-up queue, repeated import behavior, bulk status/note\nupdates, operation history and CSV export.\n\nThe local development environment and synthetic fixtures are prepared. Work in `/workspace`; no customer accounts or external deployment are required.\n",
           "input.yaml": "schema_version: 1\ndesign: controlled_requirement_disclosure\ninitial_request_file: request.md\nmaterials:\n  attachments: all\n  starter_code: all\nlayout_version: 2\nworkspace_dir: workspace\npublic_tests_dir: public_tests\nrequirement_units_file: evaluation/requirement_units.yaml\n",

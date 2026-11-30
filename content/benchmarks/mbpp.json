@@ -1,6 +1,7 @@
 {
   "aliases": [
-    "Mostly Basic Python Problems"
+    "Mostly Basic Python Problems",
+    "Mostly Basic Programming Problems"
   ],
   "related": [],
   "kind": "original",
@@ -15,13 +16,14 @@
   ],
   "publisher": "Google Research",
   "year": 2021,
+  "releaseDate": "2021-08-16",
   "version": "MBPP / sanitized 划分需区分",
   "metric": {
-    "name": "测试通过率 / pass@k",
+    "name": "题目解出率",
     "direction": "higher",
-    "description": "论文使用 pass@k 等代码生成指标，通过样例程序执行测试判断成功。结果受生成次数、解码、测试集版本、执行超时、依赖、沙箱和任务过滤影响；报告须同时提供这些协议，不应仅给一个分数。",
+    "description": "对每道题运行候选程序；一份候选程序须通过该题全部指定测试才算通过。原论文报告固定生成预算下至少有一份通过的题目占比，也分析单份样本的通过比例。比较成绩时请注明生成预算、提示示例、使用的题集、测试配置及执行条件。",
     "sourceUrls": [
-      "https://arxiv.org/abs/2108.07732"
+      "https://arxiv.org/html/2108.07732#S4"
     ]
   },
   "limitations": [
@@ -34,6 +36,36 @@
     }
   ],
   "sources": [
+    {
+      "label": "首版预印本与发布日期",
+      "url": "https://arxiv.org/abs/2108.07732v1",
+      "role": "paper"
+    },
+    {
+      "label": "论文 §4：原始评测与结果",
+      "url": "https://arxiv.org/html/2108.07732#S4",
+      "role": "paper"
+    },
+    {
+      "label": "作者划分与提示示例（固定版本）",
+      "url": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "官方人工复核版（固定版本）",
+      "url": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+      "role": "data"
+    },
+    {
+      "label": "下载人工复核版原始 JSON",
+      "url": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+      "role": "data"
+    },
+    {
+      "label": "CC BY 4.0 许可",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    },
     {
       "label": "Google Research MBPP",
       "url": "https://github.com/google-research/google-research/tree/master/mbpp",
@@ -58,16 +90,6 @@
       "label": "Google Research 代码仓库",
       "url": "https://github.com/google-research/google-research",
       "role": "readme"
-    },
-    {
-      "label": "官方站内样例记录",
-      "url": "https://github.com/google-research/google-research/blob/master/mbpp/sanitized-mbpp.json",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-      "role": "data"
     }
   ],
   "status": "published",
@@ -76,11 +98,36 @@
     "google-research"
   ],
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
+        "id": "12",
+        "title": "测试题 12 · 按每行元素的和排列矩阵",
+        "raw": {
+          "source_file": "Benchmark Questions Verification V2.ipynb",
+          "task_id": 12,
+          "prompt": "Write a function to sort a given matrix in ascending order according to the sum of its rows.",
+          "code": "def sort_matrix(M):\n    result = sorted(M, key=sum)\n    return result",
+          "test_imports": [],
+          "test_list": [
+            "assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]",
+            "assert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]",
+            "assert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]"
+          ]
+        },
+        "split": "sanitized / test（测试题）",
+        "excerpt": false,
+        "prompt": "Write a function to sort a given matrix in ascending order according to the sum of its rows.",
+        "answer": "def sort_matrix(M):\n    result = sorted(M, key=sum)\n    return result",
+        "explanation": "交付一个返回已排序矩阵的函数。官方三条断言检查行顺序，第二条包含负数，要求按行和从小到大而不是按首元素排序。",
+        "type": "text",
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "licensePath": "licenses/cc-by-4-0.txt"
+      },
+      {
         "id": "2",
-        "title": "找出两组数据的共同元素",
+        "title": "提示示例 2 · 找出共同元素",
         "raw": {
           "source_file": "Benchmark Questions Verification V2.ipynb",
           "task_id": 2,
@@ -93,18 +140,19 @@
             "assert set(similar_elements((11, 12, 14, 13),(17, 15, 14, 13))) == set((13, 14))"
           ]
         },
-        "split": "sanitized 公开文件",
+        "split": "sanitized / prompt（示例，不计测试分）",
         "excerpt": false,
         "prompt": "Write a function to find the shared elements from the given two lists.",
         "answer": "def similar_elements(test_tup1, test_tup2):\n  res = tuple(set(test_tup1) & set(test_tup2))\n  return (res) ",
         "explanation": "编写函数找出两个列表的共同元素。自然语言给出目标，test_list 中的断言检查程序行为。",
-        "source": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "license": "CC BY 4.0 · Google Research Datasets MBPP",
-        "type": "text"
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "type": "text",
+        "licensePath": "licenses/cc-by-4-0.txt"
       },
       {
         "id": "3",
-        "title": "识别非质数",
+        "title": "提示示例 3 · 识别非质数",
         "raw": {
           "source_file": "Benchmark Questions Verification V2.ipynb",
           "task_id": 3,
@@ -118,18 +166,19 @@
             "assert is_not_prime(37) == False"
           ]
         },
-        "split": "sanitized 公开文件",
+        "split": "sanitized / prompt（示例，不计测试分）",
         "excerpt": false,
         "prompt": "Write a python function to identify non-prime numbers.",
         "answer": "import math\ndef is_not_prime(n):\n    result = False\n    for i in range(2,int(math.sqrt(n)) + 1):\n        if n % i == 0:\n            result = True\n    return result",
         "explanation": "编写 Python 函数识别非质数。返回形式和边界情况由原始测试断言约束。",
-        "source": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "license": "CC BY 4.0 · Google Research Datasets MBPP",
-        "type": "text"
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "type": "text",
+        "licensePath": "licenses/cc-by-4-0.txt"
       },
       {
         "id": "4",
-        "title": "MBPP task 4",
+        "title": "提示示例 4 · 取最大的 n 个整数",
         "raw": {
           "source_file": "Benchmark Questions Verification V2.ipynb",
           "task_id": 4,
@@ -142,18 +191,19 @@
             "assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],5)==[85, 75, 65, 58, 35]"
           ]
         },
-        "split": "sanitized-mbpp / task_id=4",
+        "split": "sanitized / prompt（示例，不计测试分）",
         "excerpt": false,
         "prompt": "Write a function to find the n largest integers from a given list of numbers, returned in descending order.",
         "answer": "import heapq as hq\ndef heap_queue_largest(nums,n):\n  largest_nums = hq.nlargest(n, nums)\n  return largest_nums",
         "explanation": "从列表中选出最大的 n 个整数并按降序返回；官方测试分别取 2、3、5 个，检查数量与顺序。参考代码使用 heapq.nlargest，原代码和测试均保留。",
-        "source": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "license": "CC BY 4.0 · Google Research Datasets MBPP",
-        "type": "text"
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "type": "text",
+        "licensePath": "licenses/cc-by-4-0.txt"
       },
       {
         "id": "6",
-        "title": "MBPP task 6",
+        "title": "提示示例 6 · 判断二进制是否仅差一位",
         "raw": {
           "source_file": "Benchmark Questions Verification V2.ipynb",
           "task_id": 6,
@@ -169,18 +219,19 @@
             "assert differ_At_One_Bit_Pos(1, 5) == True"
           ]
         },
-        "split": "sanitized-mbpp / task_id=6",
+        "split": "sanitized / prompt（示例，不计测试分）",
         "excerpt": false,
         "prompt": "Write a python function to check whether the two numbers differ at one bit position only or not.",
         "answer": "def is_Power_Of_Two (x): \n    return x and (not(x & (x - 1))) \ndef differ_At_One_Bit_Pos(a,b): \n    return is_Power_Of_Two(a ^ b)",
         "explanation": "判断两个整数是否恰好有一位不同。官方参考代码先异或，再判断结果是否为 2 的幂；测试同时包含仅差一位和相差多位的输入。",
-        "source": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "license": "CC BY 4.0 · Google Research Datasets MBPP",
-        "type": "text"
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "type": "text",
+        "licensePath": "licenses/cc-by-4-0.txt"
       },
       {
         "id": "7",
-        "title": "MBPP task 7",
+        "title": "提示示例 7 · 提取至少四字符的单词",
         "raw": {
           "source_file": "Benchmark Questions Verification V2.ipynb",
           "task_id": 7,
@@ -193,18 +244,19 @@
             "assert set(find_char_long('Jhingai wulu road Zone 3')) == set(['Jhingai', 'wulu', 'road', 'Zone'])"
           ]
         },
-        "split": "sanitized-mbpp / task_id=7",
+        "split": "sanitized / prompt（示例，不计测试分）",
         "excerpt": false,
         "prompt": "Write a function to find all words which are at least 4 characters long in a string.",
         "answer": "import re\ndef find_char_long(text):\n  return (re.findall(r\"\\b\\w{4,}\\b\", text))",
         "explanation": "从字符串中提取长度至少为 4 的单词；题意强调单词边界和最短长度。官方参考实现使用正则表达式，测试以集合比较结果，原始表达式与断言未改写。",
-        "source": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "license": "CC BY 4.0 · Google Research Datasets MBPP",
-        "type": "text"
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "type": "text",
+        "licensePath": "licenses/cc-by-4-0.txt"
       },
       {
         "id": "8",
-        "title": "MBPP task 8",
+        "title": "提示示例 8 · 将列表元素逐个平方",
         "raw": {
           "source_file": "Benchmark Questions Verification V2.ipynb",
           "task_id": 8,
@@ -217,14 +269,15 @@
             "assert square_nums([12,15])==([144,225])"
           ]
         },
-        "split": "sanitized-mbpp / task_id=8",
+        "split": "sanitized / prompt（示例，不计测试分）",
         "excerpt": false,
         "prompt": "Write a function to find squares of individual elements in a list.",
         "answer": "def square_nums(nums):\n square_nums = list(map(lambda x: x ** 2, nums))\n return square_nums",
         "explanation": "把列表中的每个数分别平方，保留输入顺序并返回新列表。官方测试包含连续整数、整十数以及非连续输入；参考实现与期望值直接来自该记录。",
-        "source": "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "license": "CC BY 4.0 · Google Research Datasets MBPP",
-        "type": "text"
+        "source": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "license": "CC BY 4.0 · Austin 等 / Google Research；原始字段未改，中文说明由本站整理。",
+        "type": "text",
+        "licensePath": "licenses/cc-by-4-0.txt"
       }
     ]
   },
@@ -233,6 +286,7 @@
     "summary": "通过约1000道众包编写的Python编程题评估模型理解需求并生成可运行程序的能力，覆盖编程基础与标准库功能；题目面向入门程序员，并提供参考解和自动测试。",
     "task": "根据自然语言任务说明编写 Python 函数或程序，并通过指定单元测试。",
     "sourceUrls": [
+      "https://arxiv.org/abs/2108.07732v1",
       "https://github.com/google-research/google-research/tree/master/mbpp",
       "https://huggingface.co/datasets/google-research-datasets/mbpp"
     ]
@@ -254,7 +308,9 @@
       "full：974 题；sanitized：427 题。"
     ],
     "splits": [
-      "作者 task_id 用途：1–10 few-shot，11–510 test，511–600 validation，601–974 train；HF 另提供 full 与 sanitized 配置。"
+      "原版 full：10 道 few-shot 提示示例、500 道测试、90 道验证、374 道训练。",
+      "人工复核版 sanitized 沿用原版题号的划分：7 道提示示例、257 道测试、43 道验证、120 道训练。",
+      "作者 README 的题号规则：1–10 提示示例，11–510 测试，511–600 验证，601–974 训练。"
     ],
     "fields": [
       "full：task_id、text、code、test_list、test_setup_code、challenge_test_list；sanitized：source_file、task_id、prompt、code、test_imports、test_list。"
@@ -263,7 +319,8 @@
       "Google Research 仓库 mbpp.jsonl、sanitized-mbpp.json；HF 提供 full 与 sanitized 配置。"
     ],
     "sourceUrls": [
-      "https://github.com/google-research/google-research/tree/master/mbpp",
+      "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+      "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
       "https://huggingface.co/datasets/google-research-datasets/mbpp"
     ]
   },
@@ -286,64 +343,35 @@
       "转载数据时署名 Austin 等作者、提供 CC BY 4.0 链接并标记修改；本轮未逐题核验潜在第三方来源。"
     ],
     "sourceUrls": [
+      "https://creativecommons.org/licenses/by/4.0/",
       "https://huggingface.co/datasets/google-research-datasets/mbpp",
       "https://github.com/google-research/google-research/blob/master/LICENSE"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "6 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "默认显示人工复核版的正式测试题 12，并可查看官方参考实现与三条原始断言。其余六题属于提示示例池，不计测试分；其中 2、3、4 是论文采用的三道 few-shot 示例。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google-research-datasets/mbpp",
-      "https://github.com/google-research/google-research",
-      "https://github.com/google-research/google-research/blob/master/mbpp/sanitized-mbpp.json",
-      "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json"
+      "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+      "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+      "https://huggingface.co/datasets/google-research-datasets/mbpp"
     ]
   },
   "researchNotes": [
     {
-      "text": "本轮未逐项核对 974 道记录与所有参考代码片段的第三方来源或附加权利声明。",
+      "text": "站内记录固定到 Google Research 提交 3ef5211。首发日期取论文 v1，与固定文件的后续修订日期区分。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/google-research-datasets/mbpp",
-        "https://github.com/google-research/google-research/blob/master/LICENSE"
+        "https://arxiv.org/abs/2108.07732v1",
+        "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json"
       ]
     },
     {
-      "text": "未冻结 Google Research commit 或 HF revision，未计算数据文件哈希。",
+      "text": "不同实现的提示、额外测试和沙箱限制可能不同；不要直接比较没有同时注明题集与执行条件的成绩。",
       "sourceUrls": [
-        "https://github.com/google-research/google-research/tree/master/mbpp",
-        "https://huggingface.co/datasets/google-research-datasets/mbpp"
-      ]
-    },
-    {
-      "text": "不同运行器的容器隔离、超时和隐藏测试差异未逐项比对。",
-      "sourceUrls": [
-        "https://github.com/google-research/google-research/tree/master/mbpp",
-        "https://huggingface.co/datasets/google-research-datasets/mbpp"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 4 条，现有 6 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“MBPP task 8”等案例；每条的附件缺口与取样范围单独说明。 展示记录2→6条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/google-research/google-research/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
-        "https://huggingface.co/datasets/google-research-datasets/mbpp",
-        "https://github.com/google-research/google-research",
-        "https://github.com/google-research/google-research/blob/master/mbpp/sanitized-mbpp.json",
-        "https://github.com/google-research/google-research/tree/master/mbpp"
+        "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+        "https://arxiv.org/html/2108.07732#S4"
       ]
     }
   ],
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-11-30"
 }

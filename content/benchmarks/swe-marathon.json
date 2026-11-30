@@ -6,14 +6,16 @@
   "subtitle": "超长时程软件工程任务",
   "category": "coding",
   "tags": [],
-  "publisher": "SWE-Marathon 作者团队",
+  "publisher": "Abundant AI / SWE-Marathon 作者团队",
   "brandIds": [
     "swe-marathon"
   ],
   "year": 2026,
-  "version": "数据修订 8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb",
+  "version": "首发论文 v1 · 20 项；实跑需区分榜单 v1.0 / v1.1",
   "kind": "original",
-  "aliases": [],
+  "aliases": [
+    "SWE Marathon"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "summary": "评估智能体自主完成多小时软件工程工作的能力。",
@@ -31,30 +33,36 @@
     ]
   },
   "dataProfile": {
-    "summary": "20 个长时程软件工程任务。",
+    "summary": "固定数据版共有 20 条官方工程任务；首发榜单与 v1.1 都有 20 项，但发布方说明训练类任务的运行方式和尝试次数有变。",
     "disclosure": "partial",
     "scale": [
-      "20 个长时程软件工程任务。"
+      "固定任务索引 20 条，BioFabric 在第 1 行。"
     ],
-    "splits": [],
+    "splits": [
+      "Hugging Face 的公开划分名为 tasks。这是任务登记表，并非训练用语料；BioFabric 的隐藏验收属于该任务内部，不是单独的 Hugging Face split。"
+    ],
     "fields": [
       "task_id",
       "name",
-      "description"
+      "description",
+      "instruction",
+      "verification_explanation"
     ],
     "files": [
       "tasks.jsonl"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2606.07682",
-      "https://huggingface.co/datasets/rdesai2/swe-marathon",
-      "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl"
+      "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md",
+      "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl",
+      "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official",
+      "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.1-official"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "具体任务、脚手架及访问限制以官方入口为准。"
+      "可读取固定版本 tasks.jsonl 的任务元数据及题面。完整项目依赖、运行资源和各题条件以相应版本为准。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/rdesai2/swe-marathon"
@@ -69,13 +77,13 @@
       "不得将仓库代码许可自动推及所有第三方输入及评测材料。"
     ],
     "sourceUrls": [
-      "https://github.com/abundant-ai/swe-marathon/blob/main/LICENSE",
-      "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl"
+      "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md",
+      "https://github.com/abundant-ai/swe-marathon/blob/9a7083e30059b04b73108708834a8cee4b21b15a/LICENSE"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已从固定版本官方数据读取真实记录并展示节选。",
+    "reason": "站内展示固定数据第 1 行的 BioFabric 同题输入、交付及验收；原题和运行配置见对应的固定版来源。",
     "url": "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl"
@@ -83,10 +91,12 @@
   },
   "metric": {
     "name": "任务通过率",
-    "description": "按任务验证器判定成功，汇总通过比例。",
+    "description": "任务验证结果为二元通过或未通过，汇总任务通过率。报告成绩要注明版本和尝试次数：官方发布记录的 v1.0 为 k=5，v1.1 为 k=8。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/abs/2606.07682"
+      "https://arxiv.org/abs/2606.07682",
+      "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official",
+      "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.1-official"
     ]
   },
   "limitations": [
@@ -114,34 +124,76 @@
       "role": "data"
     },
     {
-      "label": "样例来源许可",
-      "url": "https://github.com/abundant-ai/swe-marathon/blob/main/LICENSE",
+      "label": "固定版数据卡：划分及 Apache-2.0",
+      "url": "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md",
       "role": "data"
+    },
+    {
+      "label": "首发归档的 BioFabric 完整题面",
+      "url": "https://github.com/abundant-ai/swe-marathon/blob/9a7083e30059b04b73108708834a8cee4b21b15a/tasks/biofabric-rust-rewrite/instruction.md",
+      "role": "data"
+    },
+    {
+      "label": "首发归档 Apache-2.0 许可证",
+      "url": "https://github.com/abundant-ai/swe-marathon/blob/9a7083e30059b04b73108708834a8cee4b21b15a/LICENSE",
+      "role": "data"
+    },
+    {
+      "label": "原版 v1.0 榜单归档",
+      "url": "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official",
+      "role": "leaderboard"
+    },
+    {
+      "label": "后续 v1.1 榜单版本",
+      "url": "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.1-official",
+      "role": "leaderboard"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
-  "updatedAt": "2026-10-28",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-11-30",
     "samples": [
       {
         "id": "biofabric-rust-rewrite",
-        "title": "官方真实记录",
+        "title": "BioFabric：用 Rust 重写 Java 网络可视化工具",
         "type": "record",
-        "prompt": "Reimplement BioFabric (a Java network visualization tool) and its Network Alignment plugin as a Rust library + CLI that achieves byte-level parity with the Java reference on every test case.",
-        "explanation": "真实任务要求以 Rust 重新实现 BioFabric 与网络对齐插件，达到参考实现字节级一致；完整说明和代码以官方文件为准。",
+        "prompt": "输入：提供两个 Rust 骨架 crate、原版 Java 工具和网络对齐插件作为参考。骨架已定义公开类型和函数签名。\n\n交付：实现 biofabric-core 库与 biofabric 命令行工具，保留公开 API，只能改指定的测试运行器。\n\n验收：Rust 输出要与 Java 参考结果逐字节一致。评分运行整个工作区测试，另查不提供给模型的网络样例；所有测试通过才得 1。",
+        "explanation": "这一条是官方评测任务，不是模型跑分。公开题面与首发归档仓库一致；展示的是要求和验收，不含参考实现、第三方图数据或隐藏测试文件。",
         "raw": {
           "task_id": "biofabric-rust-rewrite",
           "name": "biofabric-rust-rewrite",
-          "description": "Reimplement BioFabric (a Java network visualization tool) and its Network Alignment plugin as a Rust library + CLI that achieves byte-level parity with the Java reference on every test case."
+          "instruction": "cargo test --workspace --no-fail-fast"
         },
         "source": "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl",
-        "license": "Apache License 2.0；来源 SWE-Marathon 数据集；保留许可证及来源，第三方代码另按其许可。",
-        "split": "tasks",
+        "license": "任务说明节选来自 Abundant AI 的 SWE-Marathon，适用 Apache-2.0。本站中文整理并有删节；不分发第三方工具或网络数据。",
+        "split": "tasks，第 1 行；首发归档有相同任务",
         "excerpt": true,
-        "licensePath": "licenses/lhtb-apache-2-0.txt"
+        "licensePath": "licenses/lhtb-apache-2-0.txt",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "同题官方说明与验收",
+            "url": "https://github.com/abundant-ai/swe-marathon/blob/9a7083e30059b04b73108708834a8cee4b21b15a/tasks/biofabric-rust-rewrite/instruction.md"
+          },
+          {
+            "label": "固定数据第 1 行",
+            "url": "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl#L1"
+          }
+        ]
       }
     ]
+  },
+  "releaseDate": "2026-06-05",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-06-05 为 arXiv v1 的首次提交日期。GitHub 的 v1.0-official 是六月首发榜单的归档标签；v1.1-official 更改了训练任务运行和报告尝试次数。样例核对到首发归档代码与固定数据，不把后续榜单混作首发成绩。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2606.07682",
+        "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official",
+        "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.1-official"
+      ]
+    }
   }
 }

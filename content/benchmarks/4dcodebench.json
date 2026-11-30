@@ -11,7 +11,7 @@
     "4dcodebench"
   ],
   "year": 2026,
-  "version": "论文 v1 · Synthetic B_08",
+  "version": "论文 v1 · 200 个视频任务",
   "kind": "original",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
@@ -33,22 +33,26 @@
     ]
   },
   "dataProfile": {
-    "summary": "作者区分真实视频与具有参考三维世界的合成场景。",
+    "summary": "作者共使用 200 段参考视频，其中 100 段真实视频、100 段模拟视频。只有合成场景具有对应的参考三维世界。",
     "disclosure": "partial",
     "scale": [
-      "本例属于 100 个合成场景。"
+      "100 个真实视频场景。",
+      "100 个合成场景；站内案例 B_08 属于此组。"
     ],
     "splits": [
-      "Synthetic · B_08，不是实机操控。"
+      "Real：真实视频，有视频推估参考和人工标注。",
+      "Synthetic：模拟视频，另有合成世界作为几何与运动的评分参考。"
     ],
     "fields": [
       "场景编号、参考视频、参考世界和实跑渲染。"
     ],
     "files": [
-      "作者数据清单 B_08 及对应两段视频。"
+      "作者的合成集提供单题参考视频（videos/<case>.mp4）和参考世界（worlds/<case>.h5）；模型渲染由独立的 Results 数据仓库提供。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+      "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases",
+      "https://arxiv.org/abs/2610.03715v1",
+      "https://4dcodebench.com/"
     ]
   },
   "dataAccess": {
@@ -63,7 +67,7 @@
   },
   "reusePolicy": {
     "status": "unknown",
-    "license": "本站仅整理公开任务事实；原始视频与模型输出由作者托管，未转载。",
+    "license": "固定数据卡未明确标注原始视频及模型渲染的再发布许可。",
     "scope": "本站仅整理公开任务事实；原始视频与模型输出由作者托管，未转载。",
     "boundaries": [
       "本站不分发原始附件、未公开题库或整批运行数据。"
@@ -81,12 +85,13 @@
     ]
   },
   "metric": {
-    "name": "动态重建评分",
-    "description": "先验证视频与产物格式，再按适用指标比较视频、几何与运动。",
+    "name": "Overall（五类指标平均）",
+    "description": "论文总分对画面感知、二维运动、2.5D 几何、三维几何和三维运动五类成绩取平均。合成场景的三维几何与运动使用参考世界；真实场景使用视频得到的参考估计和标注。视频格式不匹配时停止计分；世界文件未通过检查时几何指标记错，部分纯视频指标仍可计算。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2610.03715v1",
-      "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation"
+      "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation",
+      "https://4dcodebench.com/"
     ]
   },
   "limitations": [
@@ -128,10 +133,15 @@
       "label": "作者公告（10 月 5 日发布）",
       "url": "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/README.md#news",
       "role": "release"
+    },
+    {
+      "label": "作者项目页与官方总榜",
+      "url": "https://4dcodebench.com/",
+      "role": "leaderboard"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-26",
+  "verifiedAt": "2026-11-30",
   "sampleSet": {
     "retrievedAt": "2026-11-26",
     "samples": [
@@ -141,7 +151,7 @@
         "type": "record",
         "prompt": "输入：作者固定测试场景 B_08 的参考视频。原始案例标识：conveyor_drops_screws_and_nuts_into_bin。视频显示滚筒输送线把紧固件送进料箱；场景名称是数据清单标签，并不是额外发给模型的提示。\n\n交付：生成可执行重建程序，产出相机、几何与同步渲染；重新执行时不能依赖参考视频。\n\n验收：合成场景的几何与运动对照参考三维世界，不能仅凭画面相似判通过。",
         "promptOrigin": "editorial",
-        "explanation": "已核对同题输入与 Codex GPT-6 Astra High 的发布渲染。未取得该次运行的程序或单题得分。 「原始数据」只保留作者清单的同题编号和场景标识，不是视频或结果文件。",
+        "explanation": "两段视频均已核到同一个 B_08 编号，都是 1280 × 720、24 帧/秒、165 帧。模型渲染来自 Codex GPT-6 Astra High；它不是参考世界，也不能据此判断几何检查通过或推断单题分数。未取得这次运行的程序或单题分数。「原始数据」只摘录清单里的原始编号和场景标识。",
         "raw": "B_08 | `conveyor_drops_screws_and_nuts_into_bin`",
         "source": "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases",
         "license": "本站仅整理公开任务事实；原始视频与模型输出由作者托管，未转载。",

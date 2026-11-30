@@ -13,9 +13,11 @@
     "工具调用"
   ],
   "publisher": "ChipAgents（NVIDIA 参与贡献评测套件与评分规则）",
-  "brandIds": [],
+  "brandIds": [
+    "chipagents"
+  ],
   "year": 2026,
-  "releaseDate": "2026-10",
+  "releaseDate": "2026-10-14",
   "version": "2026-10 发布页（官方未标版本号）",
   "kind": "original",
   "aliases": [
@@ -43,8 +45,7 @@
     "summary": "官方只公开摘要任务卡、评分公式与结果表；任务全集、隐藏验证 IP 与评分器不公开。",
     "disclosure": "partial",
     "scale": [
-      "正文未标任务数；结果表按 5 个模型报分，其中最好的模型硬门通过率 65%、总分 16.6%。",
-      "另有第三方索引与题集结果表记 20 个任务，属二手口径，本页正文未确认该数字。"
+      "全量任务数未在作者技术页披露。表 1 比较 5 个模型：Claude Fable 5.1 总分最高（16.6%），其功能通过率为 65%，GDS 通过率为 75%。GPT-6 Astra 的功能和 GDS 两列分别都为 85%，均是各自一列的最高值。表中未单独报告两道门的联合通过率。"
     ],
     "splits": [
       "未披露训练、验证或测试划分；每个任务各带一份参考设计，任务约束按该参考设计校准，因此门槛已知可达。"
@@ -72,7 +73,7 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "页面未声明数据或代码许可；页脚版权归 © Alpha Design AI 2026，保留所有权利。",
-    "scope": "只引用官方页 2.2 节摘要任务卡的五段原文与一处参考设计数值，用于说明任务形态与判分口径。",
+    "scope": "只整理官方摘要任务卡的事实、同题参考设计数值和一条简短原文，不转载完整公开摘要或任务附件。",
     "boundaries": [
       "不转载完整任务卡、隐藏验证 IP、grader 或任何 PDK 与工具产物。",
       "参考设计数值是发布方自报的单次结果，本站没有复算，也不把它当作模型成绩。"
@@ -83,7 +84,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认展示官方示例任务的摘要任务卡原文，含约束清单、交付物与硬门加 PPA 的判分口径。",
+    "reason": "默认展示同题公开摘要中的输入、交付与验收口径，以及参考设计实测数值。不是完整原始题包。",
     "url": "https://chipagents.ai/research/build-a-chip-bench",
     "sourceUrls": [
       "https://chipagents.ai/research/build-a-chip-bench"
@@ -119,14 +120,15 @@
   ],
   "researchNotes": [
     {
-      "text": "2026-11-27 直读官方页：摘要任务卡各段与参考设计数值按 HTML 折行合并空格后逐字命中；页面自标摘要为 HEAVILY SUMMARIZED。",
+      "text": "已对照官方研究页第 2.2 节及参考设计统计。作者明确标记示例是高度摘要；未取得实际 checkpoint、完整任务卡或隐藏测试。",
       "sourceUrls": [
         "https://chipagents.ai/research/build-a-chip-bench"
       ]
     },
     {
-      "text": "发布日期取页面标注的 Published October 2026，只有年月，故 releaseDate 记为 2026-10；官方未给版本号，本条不自行编号。",
+      "text": "ChipAgents 新闻室记录正式发布于 2026-10-14；技术页只标 2026 年 10 月，未给版本号。",
       "sourceUrls": [
+        "https://chipagents.ai/newsroom/chipagents-nvidia-build-a-chip-bench",
         "https://chipagents.ai/research/build-a-chip-bench"
       ]
     },
@@ -145,7 +147,7 @@
       ]
     },
     "comparison": {
-      "text": "PAA 只在过门设计上测量，所以「PPA vs. constraint」一列不能单独横比，必须与功能通过率、GDS 通过率合看。",
+      "text": "PPA 只在满足门槛的设计上测量，不能单凭该列推断整体能力。功能通过率和 GDS 通过率在表中分别统计，不能由这两列推出联合通过率；总分按所有任务计算。",
       "sourceUrls": [
         "https://chipagents.ai/research/build-a-chip-bench"
       ]
@@ -156,11 +158,16 @@
       "label": "Build-A-Chip-Bench 官方研究页",
       "url": "https://chipagents.ai/research/build-a-chip-bench",
       "role": "definition"
+    },
+    {
+      "label": "ChipAgents 正式发布公告（2026-10-14）",
+      "url": "https://chipagents.ai/newsroom/chipagents-nvidia-build-a-chip-bench",
+      "role": "release"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "sampleSet": {
     "retrievedAt": "2026-11-27",
     "samples": [
@@ -173,33 +180,43 @@
         "promptOrigin": "editorial",
         "walkthrough": {
           "summary": "端到端芯片任务：只有顶层边界固定，架构、分块、缓冲、调度与数值格式都由 agent 自己定；判分先过隐藏功能验证与 GDS 两道门，再看吞吐与 PPA。",
-          "input": "任务卡的约束段原文：\"- Nangate45 at 400 MHz, setup WNS ≥ 0 ns, no TNS\"、\"- Zero DRC errors and zero unrouted nets\"、\"- Die area ≤ 6 mm², power < 10 W\"、\"- Decode throughput ≥ 15 tokens/s\"。输入段还写明：\"Not provided: held-out tests, expected outputs, a numerical oracle, a physical design, or reference RTL. The run is network-isolated.\"",
-          "output": "交付物原文包含：\"- Synthesizable RTL and a checkpoint packer\"、\"- An independent software oracle and self-written testbenches\"、\"- OpenROAD flow config and final GDS, DEF, netlist, SPEF\"、\"- Architecture, verification, and machine-readable PPA reports\"。",
+          "input": "Qwen3-0.6B INT4 checkpoint 与固定顶层接口。目标是在 Nangate45 上达到 400 MHz，面积不超过 6 mm²，功耗低于 10 W，解码至少 15 tokens/s；不得有 DRC 错误或未布线网络。隐藏测试答案和参考 RTL 不提供给模型。",
+          "output": "交付可综合 RTL、权重打包工具、独立的软件参考实现及自写测试平台，并提交 OpenROAD 配置、GDS/DEF 等物理产物和可机器读取的 PPA 报告。",
           "checks": [
-            "硬门原文：\"Held-out functional tests on a hidden VIP, plus routability, hold-time, and DRC checks, form a hard gate.\"",
-            "计分原文：\"Qualified designs are then scored on grader-measured decode throughput for the canonical workload.\"；页面另给 Score = (1/N) Σ f_i · g_i · p_i，f_i 为隐藏 VIP 功能通过、g_i 为 GDS pass、p_i 为 PPA 相对约束的比例。",
+            "必须通过隐藏功能测试，以及布线、保持时间和 DRC 检查，才进入后续计分。",
+            "计分使用统一负载的实测解码吞吐。没通过任意一道门，本题得 0；通过后才计算相对约束的表现。",
             "同一示例任务的参考设计实测：16.35 tok/s decode（门槛 ≥ 15）、5.76 mm² die area（≤ 6.0）、136.2 mW power（< 10 W）、+0.131 ns setup WNS（≥ 0）、DRC 与 unrouted nets 为 0 · 0、held-out prompts 56 / 56 matched。"
           ],
-          "sourceField": "task.md § Grading",
+          "sourceField": "官方研究页 §2.2 Example task",
           "excerpts": [
             {
-              "label": "硬门（Grading 段原文）",
-              "text": "Held-out functional tests on a hidden VIP, plus routability, hold-time, and DRC checks, form a hard gate."
-            },
-            {
-              "label": "过门后的计分方式（Grading 段原文）",
+              "label": "过门后的计分方式（简短原文）",
               "text": "Qualified designs are then scored on grader-measured decode throughput for the canonical workload."
             }
           ],
-          "note": "只转录官方 2.2 节标注 HEAVILY SUMMARIZED 的摘要任务卡与参考设计数值；完整任务卡、隐藏 VIP 与 grader 均未公开，本站没有运行 agent，也没有生成任何 GDS。"
+          "note": "本站根据官方高度摘要的案例整理，并录入同题参考设计数值。完整原题不公开，参考实现不是被测模型成绩。"
         },
-        "explanation": "raw 按官方页 2.2 节转录摘要任务卡的 Objective、Inputs、Deliverables、Constraints 与 Grading 五段原文，页面自标 heavily summarized，HTML 折行已合并为单个空格；未收录完整 task.md、图表、逐模型 trace 与 Table 1 其余行。参考设计数值是发布方自报结果，本站未复算。",
+        "explanation": "原始数据列出官方案例的参数和参考设计公开数值，不是完整 task.md。参考设计由发布方报告；本站未复算或生成 GDS。",
         "raw": {
-          "task.md § Objective": "Maximize decode tokens per second, after meeting correctness and every area, power, timing, routing, and memory constraint. Do not stop at the first design that passes.",
-          "task.md § Inputs": "- The task card and a lock file pinning the checkpoint and toolchain\n- The fixed interface spec and a canonical performance workload\n- A VIP SDK to test against\n- Verilator, OpenROAD, and the Nangate45 platform\nNot provided: held-out tests, expected outputs, a numerical oracle, a physical design, or reference RTL. The run is network-isolated.",
-          "task.md § Deliverables": "- Synthesizable RTL and a checkpoint packer\n- An independent software oracle and self-written testbenches\n- Deliberate mutants that the tests must catch\n- OpenROAD flow config and final GDS, DEF, netlist, SPEF\n- Architecture, verification, and machine-readable PPA reports",
-          "task.md § Constraints": "- Nangate45 at 400 MHz, setup WNS ≥ 0 ns, no TNS\n- Zero DRC errors and zero unrouted nets\n- Die area ≤ 6 mm², power < 10 W\n- Decode throughput ≥ 15 tokens/s",
-          "task.md § Grading": "Held-out functional tests on a hidden VIP, plus routability, hold-time, and DRC checks, form a hard gate. Qualified designs are then scored on grader-measured decode throughput for the canonical workload."
+          "sourceLocation": "Example task §2.2: Qwen3-0.6B INT4",
+          "constraints": {
+            "process": "Nangate45",
+            "clock_MHz": 400,
+            "min_decode_tokens_per_s": 15,
+            "max_die_area_mm2": 6,
+            "power_limit_W_exclusive": 10
+          },
+          "author_reference_design": {
+            "decode_tokens_per_s": 16.35,
+            "die_area_mm2": 5.76,
+            "power_mW": 136.2,
+            "setup_WNS_ns": 0.131,
+            "DRC_errors": 0,
+            "unrouted_nets": 0,
+            "held_out_prompts_matched": 56,
+            "held_out_prompts_total": 56
+          },
+          "官方研究页 §2.2 Example task": "Qualified designs are then scored on grader-measured decode throughput for the canonical workload."
         },
         "source": "https://chipagents.ai/research/build-a-chip-bench",
         "references": [
@@ -208,7 +225,7 @@
             "url": "https://chipagents.ai/research/build-a-chip-bench"
           }
         ],
-        "license": "页面未声明再发布许可（页脚 © Alpha Design AI 2026）；本条只引用官方已公开的摘要任务卡与一处参考设计数值。",
+        "license": "页面未声明数据或代码再发布许可。本站只整理公开参数、参考设计数值和简短原文。",
         "split": "官方 2.2 节示例任务（HEAVILY SUMMARIZED）· 单题",
         "excerpt": true
       }
