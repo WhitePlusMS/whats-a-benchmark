@@ -16,7 +16,7 @@
     "mteb"
   ],
   "year": 2025,
-  "version": "MTEB(Code, v1)；MMTEB 原论文在该日首次公开并列出该代码检索套件，具体运行仍需固定任务清单/commit",
+  "version": "MTEB(Code, v1) · 12 个检索任务",
   "kind": "suite",
   "aliases": [
     "Code (MTEB Code, v1)",
@@ -47,25 +47,29 @@
     ]
   },
   "dataProfile": {
-    "summary": "MTEB 官方套件、API、排行榜与运行器公开；MTEB(Code) 子任务的数据字段、拆分、访问方式和许可由各自上游数据集维护。",
+    "summary": "MTEB(Code, v1) 官方清单有 12 个检索任务，包含代码续段、代码搜索、代码反馈和文本到 SQL。",
     "disclosure": "partial",
-    "scale": [],
-    "splits": [],
-    "fields": [],
+    "scale": [
+      "12 个成员任务；样例来自具名成员 CodeSearchNetCCRetrieval，不当作全套的数据行。"
+    ],
+    "splits": [
+      "样例的 python-queries、python-corpus 与 python-qrels 均从官方 test 读取；每个成员任务单独定义划分。"
+    ],
+    "fields": [
+      "查询和候选代码各有 id 和 text，qrels 用 query-id、corpus-id 和 score 标记相关性。"
+    ],
     "files": [],
     "sourceUrls": [
-      "https://leaderboard.mteb.org/",
-      "https://docs.mteb.org/api/benchmark/",
-      "https://arxiv.org/abs/2502.13595",
-      "https://arxiv.org/html/2502.13595",
-      "https://github.com/embeddings-benchmark/mteb",
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1"
+      "https://docs.mteb.org/overview/available_benchmarks/#mtebcode-v1",
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-qrels&split=test&offset=0&length=1",
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-corpus&split=test&offset=265734&length=1"
     ]
   },
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "The suite definition and runner are public; constituent task datasets are hosted upstream and their access/license conditions vary by task."
+      "套件定义和运行器公开；访问条件与许可须按成员任务、原代码仓库分别查。"
     ],
     "sourceUrls": [
       "https://leaderboard.mteb.org/",
@@ -73,7 +77,8 @@
       "https://arxiv.org/abs/2502.13595",
       "https://arxiv.org/html/2502.13595",
       "https://github.com/embeddings-benchmark/mteb",
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
+      "https://docs.mteb.org/overview/available_benchmarks/#mtebcode-v1"
     ],
     "url": "https://docs.mteb.org/api/benchmark/"
   },
@@ -92,11 +97,12 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
-    "url": "https://huggingface.co/datasets/mteb/CodeSearchNetCCRetrieval",
+    "reason": "默认展示 CodeSearchNetCCRetrieval 的真实代码前缀；可展开同题正确续段，并核对三张来源表和相关性标签。该案例只代表一个成员任务。",
+    "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
-      "https://huggingface.co/datasets/mteb/CodeSearchNetCCRetrieval"
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-qrels&split=test&offset=0&length=1",
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-corpus&split=test&offset=265734&length=1"
     ]
   },
   "metric": {
@@ -190,10 +196,20 @@
       "label": "所选代码的 MIT 许可与版权通知",
       "url": "https://github.com/soimort/you-get/blob/b746ac01c9f39de94cac2d56f665285b0523b974/LICENSE.txt",
       "role": "readme"
+    },
+    {
+      "url": "https://docs.mteb.org/overview/available_benchmarks/#mtebcode-v1",
+      "label": "MTEB Code v1 官方 12 个成员任务",
+      "role": "definition"
+    },
+    {
+      "url": "https://arxiv.org/abs/2502.13595v1",
+      "label": "首版论文（2025-02-19）",
+      "role": "paper"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "interpretation": {
     "versionChanges": {
       "text": "arXiv v1 的 MMTEB 论文于 2025-02-19 首次提交，正文明确列出 MTEB(Code) 套件；此日期是论文公开日，不等同于每个底层任务数据集的发布时间。",
@@ -201,7 +217,8 @@
         "https://leaderboard.mteb.org/",
         "https://docs.mteb.org/api/benchmark/",
         "https://arxiv.org/abs/2502.13595",
-        "https://arxiv.org/html/2502.13595"
+        "https://arxiv.org/html/2502.13595",
+        "https://arxiv.org/abs/2502.13595v1"
       ]
     }
   },
@@ -211,30 +228,38 @@
     "samples": [
       {
         "id": "python-test-q265734",
-        "title": "Python query q265734 with positive corpus item",
-        "type": "record",
-        "prompt": "给定sina_xml_to_url_list的代码前缀，从候选语料中检索正确的代码续段。真实query为q265734，相关corpus记录为c265734，qrel分值为1。",
-        "promptOrigin": "editorial",
+        "title": "Python：检索 XML 解析函数的后续片段",
+        "type": "code",
+        "prompt": "def sina_xml_to_url_list(xml_data):\n    \"\"\"str->list\n    Convert XML to URL List.\n    From Biligrab.\n    \"\"\"\n    rawurl = []\n    dom = parseString(xml_data)\n    for node in dom.getElementsByTagName('durl'):",
         "raw": "{\n  \"id\": \"q265734\",\n  \"text\": \"def sina_xml_to_url_list(xml_data):\\n    \\\"\\\"\\\"str->list\\n    Convert XML to URL List.\\n    From Biligrab.\\n    \\\"\\\"\\\"\\n    rawurl = []\\n    dom = parseString(xml_data)\\n    for node in dom.getElementsByTagName('durl'):\\n      \"\n}\n\n{\n  \"id\": \"c265734\",\n  \"text\": \"  url = node.getElementsByTagName('url')[0]\\n        rawurl.append(url.childNodes[0].data)\\n    return rawurl\",\n  \"title\": \"\"\n}\n\n{\n  \"query-id\": \"q265734\",\n  \"corpus-id\": \"c265734\",\n  \"score\": 1\n}",
-        "source": "https://huggingface.co/datasets/mteb/CodeSearchNetCCRetrieval",
+        "source": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
         "license": "所选代码来自 you-get 固定版本，MIT；版权归 Mort Yao、Boyu Guo。MTEB 检索配对不改变原代码许可，其他组成数据另行核对。",
-        "split": "python-queries/test row_idx=0 q265734; paired positive c265734 and qrel score 1",
+        "split": "CodeSearchNetCCRetrieval / Python test / q265734 → c265734",
         "excerpt": true,
-        "explanation": "这个CodeSearchNetCCRetrieval例子是代码续段检索：query在遍历durl节点的循环处结束，正例继续读取url子节点、收集文本并返回列表。它不是检索英文函数说明，也不是运行代码验证输出。raw依次保留query、corpus和qrel三条真实记录的原字段；不添加query/positive_corpus_item/qrel这样的来源外包装，不附其他代码库。 查询代码与正例续段拼接后对应原仓库 miomio.py 的同一完整函数；这是检索相关性示例，不是函数执行结果。",
-        "licensePath": "licenses/mteb-code-you-get-mit.txt"
+        "explanation": "输入是停在循环里的代码前缀。任务是把正确续段从候选库里排到前面，不是让模型编写或执行函数。此例官方相关性标签为 q265734 → c265734，score=1；点开可看正例，原始数据还保留三表字段。",
+        "licensePath": "licenses/mteb-code-you-get-mit.txt",
+        "answer": "  url = node.getElementsByTagName('url')[0]\n        rawurl.append(url.childNodes[0].data)\n    return rawurl",
+        "references": [
+          {
+            "label": "原始查询 q265734",
+            "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1"
+          },
+          {
+            "label": "同题正例 c265734",
+            "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-corpus&split=test&offset=265734&length=1"
+          },
+          {
+            "label": "官方相关性标签 score=1",
+            "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-qrels&split=test&offset=0&length=1"
+          }
+        ]
       }
     ],
-    "retrievedAt": "2026-10-19"
+    "retrievedAt": "2026-11-30"
   },
   "researchNotes": [
     {
-      "text": "2026-10-19直接取得实际记录python-test-q265734；已核对来源文件、版本或响应快照、记录定位与哈希。这个CodeSearchNetCCRetrieval例子是代码续段检索：query在遍历durl节点的循环处结束，正例继续读取url子节点、收集文本并返回列表。它不是检索英文函数说明，也不是运行代码验证输出。raw依次保留query、corpus和qrel三条真实记录的原字段；不添加query/positive_corpus_item/qrel这样的来源外包装，不附其他代码库。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1"
-      ]
-    },
-    {
-      "text": "原始数据依次为python-queries第0行q265734、python-corpus第265734行c265734、python-qrels第0行score=1；分别保存三个完整rows响应与哈希，不是一个官方包装行。",
+      "text": "官方 Python test 的查询、语料和 qrels 是三个上游记录，不能混成一行。本站对照了同一个正例，未执行代码或重新运行评测。",
       "sourceUrls": [
         "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
         "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-qrels&split=test&offset=0&length=1",
