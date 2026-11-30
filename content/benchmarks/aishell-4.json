@@ -1,0 +1,201 @@
+{
+  "id": "aishell-4",
+  "status": "published",
+  "order": 602,
+  "name": "AISHELL-4",
+  "subtitle": "从真实普通话会议中检测说话活动",
+  "category": "multimodal",
+  "tags": [
+    "普通话",
+    "会议语音",
+    "语音活动检测"
+  ],
+  "publisher": "北京希尔贝壳科技有限公司（AISHELL）",
+  "brandIds": [
+    "aishelltech"
+  ],
+  "year": 2021,
+  "releaseDate": "2021-01",
+  "version": "OpenSLR SLR111",
+  "kind": "original",
+  "aliases": [
+    "AISHELL-4 VAD",
+    "AISHELL 4",
+    "SLR111"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "真实普通话会议的多通道语料，用于语音增强、分离、识别和说话人区分（谁在何时发言）等任务。本页展示语音活动检测。",
+    "task": "听取会议录音，预测何时有人说话。",
+    "sourceUrls": [
+      "https://www.aishelltech.com/aishell_4",
+      "https://arxiv.org/abs/2104.03603v1",
+      "https://www.openslr.org/111/"
+    ]
+  },
+  "taskContract": {
+    "input": "会议音频。原始语料记录 8 通道；站内试听选取其中 1 个通道。",
+    "output": "每个评估时间窗是否有人说话，或等价的语音起止区间。",
+    "environment": "下方 14 秒案例由真实测试录音与同一会议的原标注制成，不是重新运行的模型预测。",
+    "sourceUrls": [
+      "https://www.openslr.org/111/",
+      "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "211 场真实录制会议，约 120 小时；提供音频、时间标注和转录。",
+    "disclosure": "complete",
+    "splits": [
+      "官方有大型、中型、小型会议室训练档案和单独的 test 档案；此案例取自 test。"
+    ],
+    "fields": [
+      "此案例使用 FLAC 和 RTTM 的起点、时长字段。"
+    ],
+    "sourceUrls": [
+      "https://www.openslr.org/111/",
+      "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf"
+    ],
+    "scale": [
+      "211 场会议，约 120 小时。"
+    ],
+    "files": [
+      "原测试档案为 test.tar.gz；此条固定为 S_R004S03C01 的 FLAC 和 RTTM。"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "原始会议档案可公开下载；站内仅提供一小段同源音频。"
+    ],
+    "url": "https://www.openslr.org/111/",
+    "sourceUrls": [
+      "https://www.openslr.org/111/",
+      "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "按原始发布页的 CC BY-SA 4.0。",
+    "scope": "只展示同一测试会议前 14 秒的第 1 通道及覆盖片段的两条 RTTM 标注；裁切、单通道提取与 MP3 转码遵守同许可。",
+    "boundaries": [
+      "不发布整场录音或转录。"
+    ],
+    "sourceUrls": [
+      "https://www.openslr.org/111/",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "站内可试听同条录音，并展开参考标注。",
+    "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm"
+    ]
+  },
+  "metric": {
+    "name": "VAD 的 F1、召回率等",
+    "direction": "higher",
+    "description": "在固定时间窗上将活动预测与人声标注比较；Qwen-Audio-Jev 报告 F1、召回率、准确率、ROC AUC 和 EER，其中 EER 越低越好。",
+    "sourceUrls": [
+      "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+      "https://arxiv.org/abs/2104.03603v1"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "单通道短片段用来理解任务，不是完整多通道输入，也不能证明 Qwen-Audio-Jev 对这场会议采用了同一处理方式。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+        "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "发布方数据页（2021 年 1 月开源）",
+      "url": "https://www.aishelltech.com/aishell_4",
+      "role": "release"
+    },
+    {
+      "label": "原始数据档案与许可",
+      "url": "https://www.openslr.org/111/",
+      "role": "data"
+    },
+    {
+      "label": "固定版会议目录",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf",
+      "role": "data"
+    },
+    {
+      "label": "同场会议音频",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/wav/S_R004S03C01.flac",
+      "role": "data"
+    },
+    {
+      "label": "同场 RTTM 标注",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+      "role": "data"
+    },
+    {
+      "label": "首版预印本",
+      "url": "https://arxiv.org/abs/2104.03603v1",
+      "role": "paper"
+    },
+    {
+      "label": "Qwen-Audio-Jev 流式 VAD 评测",
+      "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+      "role": "vendor-report"
+    },
+    {
+      "label": "Creative Commons 许可",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "role": "access"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "sampleSet": {
+    "retrievedAt": "2026-11-30",
+    "samples": [
+      {
+        "id": "aishell-4-test-r004s03c01-vad",
+        "title": "听一段会议：哪些时间有人说话？",
+        "type": "audio",
+        "promptOrigin": "editorial",
+        "prompt": "试听这段 14 秒的普通话会议录音。找出有人说话的时间区间，标出每段的起止秒数，不需要辨认说话者或转写。",
+        "answer": "6.1039–8.1088 秒、12.2624–13.7223 秒。",
+        "explanation": "按同场会议的 RTTM 标注，用「起点＋时长」计算终点。站内只展示原标注覆盖在试听片段内的两段。",
+        "raw": {
+          "recording": "S_R004S03C01",
+          "mediaPath": "test/wav/S_R004S03C01.flac",
+          "RTTM": "SPEAKER S_R004S03C01 1 6.1039 2.0049 <NA> <NA> 001-M <NA> <NA>\nSPEAKER S_R004S03C01 1 12.2624 1.4599 <NA> <NA> 002-F <NA> <NA>"
+        },
+        "source": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+        "license": "北京希尔贝壳科技有限公司 / AISHELL-4，CC BY-SA 4.0。片段经过裁切、单通道提取和 MP3 转码。",
+        "licensePath": "licenses/aishell4-r004s03c01.txt",
+        "split": "test / S_R004S03C01",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "audio",
+            "path": "audio/aishell4-s-r004s03c01-0-14.mp3",
+            "caption": "同场会议前 14 秒 · 第 1 通道 · MP3",
+            "source": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/wav/S_R004S03C01.flac"
+          }
+        ],
+        "references": [
+          {
+            "label": "同场 RTTM 原始标注",
+            "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm"
+          },
+          {
+            "label": "原发布页和许可",
+            "url": "https://www.openslr.org/111/"
+          }
+        ]
+      }
+    ]
+  }
+}
