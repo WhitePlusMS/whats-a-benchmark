@@ -10,8 +10,10 @@
     "检索",
     "多跳问答"
   ],
-  "publisher": "Google Research",
-  "brandIds": [],
+  "publisher": "Google DeepMind",
+  "brandIds": [
+    "google-deepmind"
+  ],
   "year": 2024,
   "version": "原版 test；数据修订 58d9fb6",
   "kind": "original",
@@ -21,22 +23,23 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "824 道多跳问答，要求从 2–15 篇 Wikipedia 文章检索并组合事实。",
+    "summary": "从多篇 Wikipedia 文章检索并组合事实，用最终回答同时检验事实性、检索和推理。",
     "task": "将事实可靠性、检索和推理放在端到端 RAG 问答任务中检验。",
     "sourceUrls": [
       "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
     ]
   },
   "taskContract": {
-    "input": "问题文本；原始记录同时保存参考 Wikipedia 链接与推理类型。",
-    "output": "对问题的最终答案，供与公开 gold answer 比较。",
+    "input": "自然语言问题；参考答案、参考网页和推理标签作为评测数据提供，不默认随问题输入。",
+    "output": "针对问题给出自由文本答案。",
     "environment": "检索配置属于实验条件：无检索、BM25、oracle 文档与多步检索不能视为同一协议。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+      "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+      "https://aclanthology.org/2025.naacl-long.243/"
     ]
   },
   "dataProfile": {
-    "summary": "已读取固定 test.tsv，共 824 行；每行包含 Prompt、Answer、参考链接和 reasoning_types。",
+    "summary": "公开测试集包含问题、参考答案、证据网页和推理类型；证据文章正文不随 TSV 发布。",
     "disclosure": "partial",
     "scale": [
       "824 道问题；每题涉及 2–15 篇文章。"
@@ -45,6 +48,7 @@
       "test.tsv：原版测试集。"
     ],
     "fields": [
+      "空列名（行索引）",
       "Prompt",
       "Answer",
       "wikipedia_link_1…wikipedia_link_11+",
@@ -72,7 +76,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Google 数据卡声明 Apache-2.0。",
-    "scope": "本站展示一行测试记录；参考网页只保留原始 URL，不转载 Wikipedia 正文。",
+    "scope": "本站展示测试集原始记录及其证据链接，不转载 Wikipedia 正文。",
     "boundaries": [
       "数据卡许可不等于所有链接网页或媒体采用相同许可。"
     ],
@@ -90,23 +94,26 @@
   },
   "metric": {
     "name": "最终答案准确率",
-    "description": "对最终回答与 gold answer 判定准确性；不同检索器、检索轮次和 oracle 文档条件应分开比较。",
+    "description": "原论文用模型裁判判断自由文本回答是否与参考答案等价，并统计答对比例，不要求逐字匹配。",
     "direction": "higher",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+      "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+      "https://aclanthology.org/2025.naacl-long.243/"
     ]
   },
   "limitations": [
     {
-      "text": "参考 URL 是原始数据给定的链接，不是本站对当前网页内容的重新核验；动态 Wikipedia 页面可能发生变化。",
+      "text": "Wikipedia 证据页会更新。检索实验应区分 Wikipedia 快照、实时页面及直接提供参考文章的条件。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv"
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv",
+        "https://aclanthology.org/2025.naacl-long.243/"
       ]
     },
     {
-      "text": "本页记录 Google FRAMES 原版与其固定测试记录，不代表 AA 或其他机构的具体运行配置和自测成绩。",
+      "text": "检索条件会影响准确率：无检索、BM25、多步检索和直接提供参考文章不能作为同一条件比较。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+        "https://aclanthology.org/2025.naacl-long.243/"
       ]
     }
   ],
@@ -125,14 +132,19 @@
       "url": "https://arxiv.org/abs/2409.12941",
       "label": "FRAMES 论文（2024-09）",
       "role": "paper"
+    },
+    {
+      "url": "https://aclanthology.org/2025.naacl-long.243/",
+      "label": "FRAMES 正式论文（NAACL 2025）",
+      "role": "paper"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "releaseDate": "2024-09-19",
   "sampleSet": {
-    "retrievedAt": "2026-11-13",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "frames-test-0",
@@ -140,7 +152,7 @@
         "type": "text",
         "prompt": "If my future wife has the same first name as the 15th first lady of the United States' mother and her surname is the same as the second assassinated president's mother's maiden name, what is my future wife's name? ",
         "answer": "Jane Ballou",
-        "explanation": "原始第 0 行同时保存问题、参考答案和五条 Wikipedia 链接；reasoning_types 为 Multiple constraints。展示的是测试记录，不是本站编写的解题步骤。",
+        "explanation": "同一题要求分别检索两段人物关系，再把来自不同页面的名字线索合成一个答案。",
         "raw": {
           "": "0",
           "Prompt": "If my future wife has the same first name as the 15th first lady of the United States' mother and her surname is the same as the second assassinated president's mother's maiden name, what is my future wife's name? ",
@@ -186,7 +198,113 @@
             "url": "https://en.wikipedia.org/wiki/James_A._Garfield"
           }
         ]
+      },
+      {
+        "id": "frames-test-52",
+        "title": "FRAMES test 第 52 行：用两条时间线判断先后",
+        "type": "text",
+        "prompt": "Was the person who served as president of the Scottish National Party from 1987 to 2005 alive when the party was founded?",
+        "answer": "Yes",
+        "explanation": "先找政党成立时间，再对照人物经历所对应的时间线；仅有任职区间不足以判断。",
+        "raw": {
+          "": "52",
+          "Prompt": "Was the person who served as president of the Scottish National Party from 1987 to 2005 alive when the party was founded?",
+          "Answer": "Yes",
+          "wikipedia_link_1": "https://en.wikipedia.org/wiki/Scottish_National_Party",
+          "wikipedia_link_2": "https://en.wikipedia.org/wiki/Winnie_Ewing",
+          "wikipedia_link_3": "",
+          "wikipedia_link_4": "",
+          "wikipedia_link_5": "",
+          "wikipedia_link_6": "",
+          "wikipedia_link_7": "",
+          "wikipedia_link_8": "",
+          "wikipedia_link_9": "",
+          "wikipedia_link_10": "",
+          "wikipedia_link_11+": "",
+          "reasoning_types": "Temporal reasoning",
+          "wiki_links": "['https://en.wikipedia.org/wiki/Scottish_National_Party', 'https://en.wikipedia.org/wiki/Winnie_Ewing']"
+        },
+        "source": "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv",
+        "license": "Google FRAMES，Apache-2.0；原始 TSV 行保留，未转载所链接网页。",
+        "split": "test",
+        "excerpt": false,
+        "licensePath": "licenses/frames-apache-2.txt",
+        "references": [
+          {
+            "label": "参考网页 1：Scottish National Party",
+            "url": "https://en.wikipedia.org/wiki/Scottish_National_Party"
+          },
+          {
+            "label": "参考网页 2：Winnie Ewing",
+            "url": "https://en.wikipedia.org/wiki/Winnie_Ewing"
+          }
+        ]
+      },
+      {
+        "id": "frames-test-70",
+        "title": "FRAMES test 第 70 行：比较两地同年人口",
+        "type": "text",
+        "prompt": "According to the population data in their respective Wikipedia articles in August 2024, what is the difference between the population of Seattle, WA, and Portland, OR, according to the data from 2020?",
+        "answer": "84,512",
+        "explanation": "题目固定资料观察时间和统计年份，需从两座城市各取一个同口径的普查数，再计算差值。",
+        "raw": {
+          "": "70",
+          "Prompt": "According to the population data in their respective Wikipedia articles in August 2024, what is the difference between the population of Seattle, WA, and Portland, OR, according to the data from 2020?",
+          "Answer": "84,512",
+          "wikipedia_link_1": "https://en.wikipedia.org/wiki/Seattle",
+          "wikipedia_link_2": "https://en.wikipedia.org/wiki/Portland,_Oregon",
+          "wikipedia_link_3": "",
+          "wikipedia_link_4": "",
+          "wikipedia_link_5": "",
+          "wikipedia_link_6": "",
+          "wikipedia_link_7": "",
+          "wikipedia_link_8": "",
+          "wikipedia_link_9": "",
+          "wikipedia_link_10": "",
+          "wikipedia_link_11+": "",
+          "reasoning_types": "Numerical reasoning | Tabular reasoning",
+          "wiki_links": "['https://en.wikipedia.org/wiki/Seattle', 'https://en.wikipedia.org/wiki/Portland,_Oregon']"
+        },
+        "source": "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv",
+        "license": "Google FRAMES，Apache-2.0；原始 TSV 行保留，未转载所链接网页。",
+        "split": "test",
+        "excerpt": false,
+        "licensePath": "licenses/frames-apache-2.txt",
+        "references": [
+          {
+            "label": "参考网页 1：Seattle",
+            "url": "https://en.wikipedia.org/wiki/Seattle"
+          },
+          {
+            "label": "参考网页 2：Portland, Oregon",
+            "url": "https://en.wikipedia.org/wiki/Portland,_Oregon"
+          }
+        ]
       }
     ]
-  }
+  },
+  "interpretation": {
+    "judge": {
+      "text": "作者用 Gemini 1.5 Pro（0514）核验模型自动判分与人工评分的一致性；其他榜单可能采用不同裁判。",
+      "sourceUrls": [
+        "https://aclanthology.org/2025.naacl-long.243/"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "固定 test.tsv 共 824 行，逐字段核对站内 3 条测试记录和各自的参考 URL，未重跑模型评分。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv",
+        "https://aclanthology.org/2025.naacl-long.243/"
+      ]
+    },
+    {
+      "text": "2024-09-19 为首次公开的预印本及数据版本；正式论文于 2025 年 NAACL 发表。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2409.12941",
+        "https://aclanthology.org/2025.naacl-long.243/"
+      ]
+    }
+  ]
 }
