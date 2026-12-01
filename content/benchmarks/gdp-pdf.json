@@ -13,7 +13,7 @@
     "surge-ai"
   ],
   "year": 2026,
-  "version": "官方发布集；AA 实施差异单列说明",
+  "version": "Surge 首发版；另列 AA 的独立实施",
   "kind": "original",
   "aliases": [
     "GDP PDF",
@@ -21,7 +21,7 @@
   ],
   "researchStatus": "partial",
   "officialDefinition": {
-    "summary": "评估模型围绕真实专业工作中的长篇PDF进行理解和分析推理的能力，依据文档完成任务，并按任务专属标准检查答案是否准确、完整且满足要求。",
+    "summary": "根据真实职业场景中的长篇 PDF 回答专业问题，用每题细则检查答案是否有据且完整。",
     "task": "根据专业 PDF 回答具体工作问题，例如读取技术曲线或结合保险条款判断保障范围。",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -30,14 +30,15 @@
     ]
   },
   "taskContract": {
-    "input": "具体专业问题与相关 PDF，可能包括数据表、曲线图、脚注或合同条款；模型需要定位并结合文档证据。",
-    "output": "按问题要求给出基于文档的回答；文档证据不足时应说明无法支持的部分，具体要求由各题评分细则确定。",
-    "environment": "原始实现通过服务商文档接口输入 PDF；AA 使用提取文本并按支持情况提供页图。",
+    "input": "专业问题及其配套 PDF，可能包含数据表、曲线图、脚注或合同条款。",
+    "output": "用文档证据作答，满足题目要求的格式和细节。",
+    "environment": "Surge 用服务商文档接口输入 PDF；AA 用抽取文本并视模型能力提供页图，只作答一轮，不使用工具。",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://huggingface.co/datasets/surgeai/GDP.pdf",
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-      "https://arxiv.org/html/2607.11192v3#S3.T5"
+      "https://arxiv.org/html/2607.11192v3#S3.T5",
+      "https://github.com/surge-ai/gdp-pdf"
     ]
   },
   "dataProfile": {
@@ -47,31 +48,36 @@
       "100 项任务、10 个专业领域。",
       "材料共 4,592 页，评分细则共 1,275 条。"
     ],
-    "splits": [],
+    "splits": [
+      "100 项保留测试任务；公开论文表格与 AA 案例只是部分示例。"
+    ],
     "fields": [],
     "files": [],
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://huggingface.co/datasets/surgeai/GDP.pdf",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://github.com/surge-ai/gdp-pdf",
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
     ]
   },
   "dataAccess": {
     "status": "blocked",
     "requirements": [
-      "官方数据入口已登记，下载条件尚未确认。"
+      "官方完整数据入口在匿名检索中返回 401；公开论文和 AA 案例入口仍可访问。"
     ],
     "url": "https://huggingface.co/datasets/surgeai/GDP.pdf",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://huggingface.co/datasets/surgeai/GDP.pdf",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
     ]
   },
   "reusePolicy": {
     "status": "permitted",
     "license": "所选arXiv:2607.11192v3论文表格按CC BY 4.0及Surge作者归属展示；不代表底层数据集许可。",
-    "scope": "只展示官方论文Table5三条真实任务sketch/关键证据/典型失误原表行与本站解析，不含完整prompt、第三方PDF或数据集行。",
+    "scope": "展示 Surge 论文表 5 的三条原表行；另用中文介绍一条 AA 公开任务，只链接原文件，不复制题面、模型回答、判分细则或第三方 PDF。",
     "boundaries": [
       "HF题集访问受限；公开论文任务概述不等于完整可复现输入。",
       "仓库synthetic placeholder与原真实GDP.pdf任务分开，不能用相同零件号建立身份映射。"
@@ -79,28 +85,31 @@
     "sourceUrls": [
       "https://arxiv.org/abs/2607.11192v3",
       "https://arxiv.org/html/2607.11192v3#S3.T5",
-      "https://creativecommons.org/licenses/by/4.0/"
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "3条官方论文Table5任务概述可查看原表与解析；不是完整原题或PDF附件。未核到的炸锅旧例已归档撤下，仓库合成占位题不作替代证明。",
+    "reason": "可查看三条论文任务概述，以及一条 AA 实测案例的题意和同题 PDF。完整题集并未镜像。",
     "url": "https://surgehq.ai/benchmarks/gdp-pdf",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://arxiv.org/html/2607.11192v3#S3.T5",
       "https://arxiv.org/abs/2607.11192v3",
-      "https://creativecommons.org/licenses/by/4.0/"
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
     ]
   },
   "metric": {
     "name": "All-pass / Mean Pass（AA 实施）",
-    "description": "AA 的 All-pass 要求一次回答满足全部细则；Mean Pass 对细则通过比例按任务和重复次数等权平均。",
+    "description": "AA 每题独立作答五次。All-pass 是 500 次作答中所有细则均通过的比例；Mean Pass 先算每次的细则通过率，再对任务和重复等权平均。",
     "direction": "higher",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://huggingface.co/datasets/surgeai/GDP.pdf",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
     ]
   },
   "limitations": [
@@ -111,15 +120,23 @@
         "https://huggingface.co/datasets/surgeai/GDP.pdf",
         "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ]
+    },
+    {
+      "text": "出题时筛选了至少两种前沿模型出现实质错误的问题，分数反映的是这批难题，不代表通常的 PDF 工作成功率。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2607.11192v3"
+      ]
     }
   ],
   "interpretation": {
     "judge": {
-      "text": "AA 使用 GPT-5.6 Luna（medium）逐细则判分；Surge 原始实现使用不同裁判。",
+      "text": "AA 用 GPT-5.6 Luna（medium）逐条独立判细则，裁判不看 PDF；Surge 现行榜使用 Gemini 3.5 Flash。",
       "sourceUrls": [
         "https://surgehq.ai/benchmarks/gdp-pdf",
         "https://huggingface.co/datasets/surgeai/GDP.pdf",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+        "https://github.com/surge-ai/gdp-pdf"
       ]
     },
     "comparison": {
@@ -131,11 +148,12 @@
       ]
     },
     "disclosure": {
-      "text": "官方方法说明可查；数据入口的下载条件与第三方 PDF 的转载许可尚未确认。",
+      "text": "官方完整题集入口匿名访问受限；公开论文和 AA 案例可单独查看，不代表第三方 PDF 有转载许可。",
       "sourceUrls": [
         "https://surgehq.ai/benchmarks/gdp-pdf",
         "https://huggingface.co/datasets/surgeai/GDP.pdf",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
       ]
     }
   },
@@ -169,10 +187,25 @@
       "label": "2026-10-19 核验的官方原始记录",
       "url": "https://creativecommons.org/licenses/by/4.0/",
       "role": "data"
+    },
+    {
+      "label": "Surge 首发公告（2026-04-14）",
+      "url": "https://surgehq.ai/blog/gdp-pdf-can-100b-ai-models-master-the-documents-that-run-the-world",
+      "role": "release"
+    },
+    {
+      "label": "Surge 官方评测代码和配置",
+      "url": "https://github.com/surge-ai/gdp-pdf",
+      "role": "code"
+    },
+    {
+      "label": "Artificial Analysis 公开案例和判分",
+      "url": "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+      "role": "leaderboard"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchNotes": [
     {
       "text": "官方数据入口访问未成功；本轮已从官方GDP.pdf页面定位公开fryer wiring-diagram示例，但页面未说明题目/附件许可，第三方电路手册许可仍未核验。",
@@ -230,18 +263,26 @@
         "https://huggingface.co/datasets/surgeai/GDP.pdf",
         "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ]
+    },
+    {
+      "text": "2026-04-14 为 Surge 发布公告原始日期，arXiv 首版于 2026-07-13 提交。三条原表记录与固定论文 HTML 逐字一致；AA 案例区第 4 题的 PDF 已下载核对，只保留入口，未复制附件或重跑评分。",
+      "sourceUrls": [
+        "https://surgehq.ai/blog/gdp-pdf-can-100b-ai-models-master-the-documents-that-run-the-world",
+        "https://arxiv.org/abs/2607.11192v3",
+        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
+      ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "official-paper-case-gdp-pdf-manufacturing",
         "title": "钛合金管钻孔的钻头轮廓建议",
         "type": "record",
-        "prompt": "论文公开任务概述：钛合金管钻孔的钻头轮廓建议。原表行还记录关键文档证据和典型失误；完整题面与PDF附件未附。",
-        "explanation": "论文表格记载相关章节建议避免 brad-point bits，使用 W+R thinning 并采用180° chamfer angle；模型常按通用加工经验反向推荐 brad-point bits。该行体现题目依赖原始技术文档，而不仅是通用工艺知识。 本条是论文 Table 5 的代表任务概述，不是完整原题、可复现实验输入或数据集行。",
+        "prompt": "论文任务概述：根据钛合金管材的加工手册，给出适合该管材钻孔的钻头几何建议。",
+        "explanation": "需要先找到针对这类管材的具体章节，再区分手册明确要求和通用加工经验。",
         "raw": "<tr id=\"S3.T5.3.3\" class=\"ltx_tr\">\n<td id=\"S3.T5.3.3.1\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.3.1.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:46.9pt;\">\n<span id=\"S3.T5.3.3.1.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.3.1.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Manufacturing</span></span>\n</span></td>\n<td id=\"S3.T5.3.3.2\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.3.2.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:111.0pt;\">\n<span id=\"S3.T5.3.3.2.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.3.2.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Recommend drill-profile features for cutting holes in Ti-8Al-1Mo-1V pipe.</span></span>\n</span></td>\n<td id=\"S3.T5.3.3.3\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.3.3.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:119.5pt;\">\n<span id=\"S3.T5.3.3.3.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.3.3.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">The relevant section advises against brad-point bits and recommends W+R thinning with a </span><math id=\"S3.T5.m1\" class=\"ltx_Math\" alttext=\"180^{\\circ}\" display=\"inline\" intent=\":literal\"><semantics><msup><mn mathsize=\"0.700em\">180</mn><mo mathsize=\"0.700em\">∘</mo></msup><annotation encoding=\"application/x-tex\">180^{\\circ}</annotation></semantics></math><span id=\"S3.T5.3.3.3.1.1.2\" class=\"ltx_text\" style=\"font-size:70%;\"> chamfer angle.</span></span>\n</span></td>\n<td id=\"S3.T5.3.3.4\" class=\"ltx_td ltx_align_left\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.3.4.1\" class=\"ltx_inline-block ltx_align_top\">\n<span id=\"S3.T5.3.3.4.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.3.4.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">General machining priors override the document; models recommend brad-point bits and volunteer process advice that was not requested.</span></span>\n</span></td></tr>",
         "source": "https://arxiv.org/html/2607.11192v3#S3.T5",
         "license": "arXiv v3 abs元数据链接到 Creative Commons Attribution 4.0 International（CC BY 4.0），论文版本页面页脚亦标示CC BY 4.0；此处只记录论文表格内容，不外推到对应第三方PDF或完整GDP.pdf数据集。",
@@ -253,8 +294,8 @@
         "id": "official-paper-case-gdp-pdf-engineering",
         "title": "按数据表曲线读取阈值辐照度",
         "type": "record",
-        "prompt": "论文公开任务概述：按数据表曲线读取阈值辐照度。原表行还记录关键文档证据和典型失误；完整题面与PDF附件未附。",
-        "explanation": "论文表格指出任务要从对数刻度曲线上读取指定环境亮度和波长对应的精确辐照度阈值；常见失误是找对图后仍读出不合理数值。此sketch没有给出具体brightness、wavelength、数值或datasheet。 本条是论文 Table 5 的代表任务概述，不是完整原题、可复现实验输入或数据集行。",
+        "prompt": "论文任务概述：根据数据表，在给定环境亮度与波长的情况下，读取阈值辐照度。",
+        "explanation": "需要找对波长对应的曲线以及横纵轴，再读取指定亮度下的值；对数刻度不能按线性刻度读。",
         "raw": "<tr id=\"S3.T5.3.6\" class=\"ltx_tr\">\n<td id=\"S3.T5.3.6.1\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.6.1.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:46.9pt;\">\n<span id=\"S3.T5.3.6.1.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.6.1.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Engineering</span></span>\n</span></td>\n<td id=\"S3.T5.3.6.2\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.6.2.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:111.0pt;\">\n<span id=\"S3.T5.3.6.2.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.6.2.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Read threshold irradiance for a specified ambient brightness and wavelength from a datasheet.</span></span>\n</span></td>\n<td id=\"S3.T5.3.6.3\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.6.3.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:119.5pt;\">\n<span id=\"S3.T5.3.6.3.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.6.3.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">The answer requires reading a precise point from a plotted curve with logarithmic scales and the correct source wavelength.</span></span>\n</span></td>\n<td id=\"S3.T5.3.6.4\" class=\"ltx_td ltx_align_left\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.6.4.1\" class=\"ltx_inline-block ltx_align_top\">\n<span id=\"S3.T5.3.6.4.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.6.4.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">The right figure is identified, but the values read off the plot are implausible.</span></span>\n</span></td></tr>",
         "source": "https://arxiv.org/html/2607.11192v3#S3.T5",
         "license": "arXiv v3 abs元数据链接到 Creative Commons Attribution 4.0 International（CC BY 4.0），论文版本页面页脚亦标示CC BY 4.0；此处只记录论文表格内容，不外推到对应第三方PDF或完整GDP.pdf数据集。",
@@ -266,15 +307,40 @@
         "id": "official-paper-case-gdp-pdf-insurance",
         "title": "全时居住型RV事故后的两项保障判断",
         "type": "record",
-        "prompt": "论文公开任务概述：全时居住型RV事故后的两项保障判断。原表行还记录关键文档证据和典型失误；完整题面与PDF附件未附。",
-        "explanation": "论文表格说排除条款把用作住所的车辆排除在“uninsured motor vehicle”定义之外，也阻止对其造成伤害的medical-payments coverage；典型失误是只读承保条款、漏掉排除。原文没有提供保单全文、事故事实细节或当事人信息。 本条是论文 Table 5 的代表任务概述，不是完整原题、可复现实验输入或数据集行。",
+        "prompt": "论文任务概述：一起涉及长期居住房车的高速公路事故发生后，判断两类保险保障是否适用。",
+        "explanation": "需要把事故事实、保障适用条件和排除条款结合起来，仅看承保段落不够。",
         "raw": "<tr id=\"S3.T5.3.5\" class=\"ltx_tr\">\n<td id=\"S3.T5.3.5.1\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.5.1.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:46.9pt;\">\n<span id=\"S3.T5.3.5.1.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.5.1.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Insurance</span></span>\n</span></td>\n<td id=\"S3.T5.3.5.2\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.5.2.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:111.0pt;\">\n<span id=\"S3.T5.3.5.2.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.5.2.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Decide whether Medical Payments and UMBI apply after a highway collision involving a full-time RV.</span></span>\n</span></td>\n<td id=\"S3.T5.3.5.3\" class=\"ltx_td ltx_align_left ltx_align_top\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.5.3.1\" class=\"ltx_inline-block ltx_align_top\" style=\"width:119.5pt;\">\n<span id=\"S3.T5.3.5.3.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.5.3.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Exclusions remove a vehicle used as a residence from the “uninsured motor vehicle” definition and bar medical-payments coverage for injuries it causes.</span></span>\n</span></td>\n<td id=\"S3.T5.3.5.4\" class=\"ltx_td ltx_align_left\" style=\"padding-left:3.5pt;padding-right:3.5pt;\">\n<span id=\"S3.T5.3.5.4.1\" class=\"ltx_inline-block ltx_align_top\">\n<span id=\"S3.T5.3.5.4.1.1\" class=\"ltx_p ltx_align_left\"><span id=\"S3.T5.3.5.4.1.1.1\" class=\"ltx_text\" style=\"font-size:70%;\">Reading stops at the insuring agreement; the exclusions are missed and coverage is granted incorrectly.</span></span>\n</span></td></tr>",
         "source": "https://arxiv.org/html/2607.11192v3#S3.T5",
         "license": "arXiv v3 abs元数据链接到 Creative Commons Attribution 4.0 International（CC BY 4.0），论文版本页面页脚亦标示CC BY 4.0；此处只记录论文表格内容，不外推到对应第三方PDF或完整GDP.pdf数据集。",
         "split": "arXiv v3 · §3.6 Table 5 · Insurance · table row <tr id=\"S3.T5.3.5\" class=\"ltx_tr\"",
         "excerpt": true,
         "promptOrigin": "editorial"
+      },
+      {
+        "id": "aa-public-hurricane-disaster-costs",
+        "title": "逐年计算飓风在重大灾害损失中的占比",
+        "type": "record",
+        "prompt": "给定一份美国气候评估 PDF，列出各年飓风占十亿美元级天气灾害总损失的百分比，保留一位小数。跨年灾害的损失按涉及年份均摊。",
+        "promptOrigin": "editorial",
+        "explanation": "先按题目指定的跨年规则分配损失，再在每一年用同口径的损失数求比例。这里只展示中文题意及公开记录的定位字段；英文题面、模型作答和细则在官方案例第 4 题。",
+        "raw": {
+          "publicTaskId": "0227c280-d73c-42ed-9491-8b1f59ac7ae7",
+          "title": "Hurricane share of disaster costs",
+          "domain": "STEM/Research",
+          "pdfUrl": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/9aa846c0-2712-4e37-b8d0-ca039e3e50ee_b5d91c2a-227e-49e9-a6a0-c47576e333ae_0ec53663-a778-494d-aaa6-ee30da3ae772.pdf"
+        },
+        "source": "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+        "references": [
+          {
+            "label": "配套原始 PDF（美国国家气候评估）",
+            "url": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/9aa846c0-2712-4e37-b8d0-ca039e3e50ee_b5d91c2a-227e-49e9-a6a0-c47576e333ae_0ec53663-a778-494d-aaa6-ee30da3ae772.pdf"
+          }
+        ],
+        "license": "引用 AA 公开案例的 ID、分类、标题和文件链接；题面为中文整理，不复制英文原文、模型输出、裁判细则或附件。",
+        "split": "AA 官方公开案例 · Task 4",
+        "excerpt": true
       }
     ]
-  }
+  },
+  "releaseDate": "2026-04-14"
 }
