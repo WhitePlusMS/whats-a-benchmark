@@ -44,7 +44,7 @@
     "summary": "Artificial Analysis 发布1,000段英语音频，覆盖四类 BIG-Bench Hard 推理任务；数据卡列出记录字段并标注该 HF 数据集为 MIT。题目文本取自上游 BBH，相关来源权利需另行区分。",
     "disclosure": "partial",
     "scale": [
-      "The publisher dataset card describes 1,000 English audio recordings: four BIG-Bench Hard categories with 250 questions each."
+      "共 1,000 段英语题音频，四类各 250 题。"
     ],
     "splits": [
       "公开数据集的 Hugging Face split 名为 train；不能据此推断其在其他评测中的使用划分。"
@@ -53,14 +53,19 @@
       "id",
       "category",
       "official_answer",
-      "audio"
+      "audio",
+      "file_name（源索引内的 MP3 相对路径；查看器解析为 audio）"
     ],
-    "files": [],
+    "files": [
+      "metadata.jsonl（1,000 条题目索引）",
+      "data/question_0.mp3 至 data/question_999.mp3"
+    ],
     "sourceUrls": [
       "https://huggingface.co/blog/big-bench-audio-release",
       "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
       "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/raw/main/README.md",
-      "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1",
+      "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L1"
     ]
   },
   "dataAccess": {
@@ -75,10 +80,10 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "The official Artificial Analysis Big Bench Audio dataset card declares MIT for the hosted dataset. This candidate selects a single row and its included audio.",
-    "scope": "The selected hosted dataset record/audio asset as presented by the official dataset card.",
+    "license": "Artificial Analysis 官方数据卡标注 MIT。",
+    "scope": "仅展示该数据集的一条记录及其原始音频，不扩大到外部上游材料。",
     "boundaries": [
-      "The MIT statement is scoped to the hosted dataset card and is not extended to separately sourced upstream materials without independent terms."
+      "作者的数据卡许可不推定覆盖另从上游取得的材料。"
     ],
     "sourceUrls": [
       "https://huggingface.co/blog/big-bench-audio-release",
@@ -87,7 +92,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+    "reason": "默认可播放第 0 题的官方原音频，并查看原始答案标签和音频路径。数据源不单列题干转写。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1"
@@ -143,6 +148,16 @@
       "label": "实际原始任务、数据或许可依据",
       "url": "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "label": "官方固定索引 · 第 1 行（题目 ID 0）",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L1",
+      "role": "data"
+    },
+    {
+      "label": "官方固定版本原音频 · question_0.mp3",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_0.mp3",
+      "role": "data"
     }
   ],
   "related": [
@@ -174,7 +189,8 @@
         "raw": {
           "id": 0,
           "category": "formal_fallacies",
-          "official_answer": "invalid"
+          "official_answer": "invalid",
+          "file_name": "data/question_0.mp3"
         },
         "title": "Formal fallacies 音频判断",
         "prompt": "判断所附音频中的形式谬误论证是 valid 还是 invalid。该题干是本站对 BBA 类别/答案字段的编辑性呈现，非数据行内原句。",
@@ -186,14 +202,24 @@
         "assets": [
           {
             "path": "audio/big-bench-audio-0.mp3",
-            "caption": "该行真实音频，无转写",
+            "caption": "官方第 0 题原音频 · 约 23.56 秒 · 未剪辑或转码",
             "source": "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1",
             "kind": "audio"
           }
         ],
         "excerpt": true,
         "type": "audio",
-        "explanation": "Artificial Analysis官方BBA train row0：category=formal_fallacies，official_answer=invalid，数据行提供音频但不提供转写题干；上方 valid/invalid 句为本地编辑呈现，不声称逐字复刻音频内容。 这类题判断结论是否由前提必然推出；不能因为结论听起来合理就选valid。本例保留官方invalid标签，数据没有提供可核对转写，因此不补写音频中的论证内容。"
+        "explanation": "Artificial Analysis官方BBA train row0：category=formal_fallacies，official_answer=invalid，数据行提供音频但不提供转写题干；上方 valid/invalid 句为本地编辑呈现，不声称逐字复刻音频内容。 这类题判断结论是否由前提必然推出；不能因为结论听起来合理就选valid。本例保留官方invalid标签，数据没有提供可核对转写，因此不补写音频中的论证内容。",
+        "references": [
+          {
+            "label": "官方固定索引 · 第 1 行（题目 ID 0）",
+            "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L1"
+          },
+          {
+            "label": "官方固定版本原音频 · question_0.mp3",
+            "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_0.mp3"
+          }
+        ]
       }
     ]
   },
