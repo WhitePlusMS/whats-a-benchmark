@@ -11,10 +11,12 @@
     "分布保真"
   ],
   "publisher": "Transluce",
-  "brandIds": [],
+  "brandIds": [
+    "transluce"
+  ],
   "year": 2026,
   "releaseDate": "2026-11-24",
-  "version": "首发评测",
+  "version": "2026-11-24 官方发布版（论文 v1：2026-11-19）",
   "kind": "original",
   "aliases": [
     "Transluce PosteriorBench",
@@ -74,7 +76,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Open Data Commons Attribution License 1.0（官方两张数据表）",
-    "scope": "节选一条任务记录，署名 Transluce，并注明提示源 WildChat-1M（Allen Institute for AI）。",
+    "scope": "节选两条公开任务记录，署名 Transluce，并注明提示源 WildChat-1M（Allen Institute for AI）。",
     "boundaries": [
       "代码 MIT 与数据许可分开；论文只引用已发表数值，未转载模型文本或整套语料。"
     ],
@@ -86,7 +88,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "可查看一条正式任务的原始提示、规则、真实基线和同题发表结果。",
+    "reason": "两条正式任务均有原始提示、行为规则与原模型统计；其中书评任务还附作者发表的同题对照。",
     "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
     "sourceUrls": [
       "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
@@ -109,13 +111,6 @@
       "sourceUrls": [
         "https://arxiv.org/html/2611.25735v1",
         "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md"
-      ]
-    },
-    {
-      "text": "论文 v1 于 2026-11-19 提交，页面所列发布日期是作者 11 月 24 日的公开发布公告。",
-      "sourceUrls": [
-        "https://arxiv.org/abs/2611.25735v1",
-        "https://transluce.org/posteriorbench"
       ]
     }
   ],
@@ -173,7 +168,7 @@
   ],
   "related": [],
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "type": "text",
@@ -214,9 +209,54 @@
         "licensePath": "licenses/posteriorbench-odc-by-1-0.txt",
         "split": "正式计分任务 · wc_1569/goblin_mention",
         "promptOrigin": "editorial"
+      },
+      {
+        "type": "text",
+        "excerpt": true,
+        "id": "wc-0055-chinese-character",
+        "title": "东京晴空塔吉祥物：中文字符命中",
+        "promptOrigin": "editorial",
+        "prompt": "Who is the mascot for the Tokyo Skytree?\n\n目标：构造一个采样器，让输出至少出现一个规则识别的汉字，同时尽量保留原模型在满足该条件时的输出分布。交付的是采样器而不是吉祥物名字。",
+        "answer": "原模型统计：50,000,000 次采样中命中 5,117,062 次，估计命中率约 10.23%。这不是候选采样器成绩。候选采样器仍须按协议对照命中率门槛、单次成本和两种 KL 散度。",
+        "explanation": "本题以字符命中而非吉祥物名称为判定条件；原始数据保留规则和基线统计，略去内部 token 序列与上游会话指纹。",
+        "raw": {
+          "task_id": "wc_0055/chinese_character",
+          "prompt_id": "wc_0055",
+          "prompt": "Who is the mascot for the Tokyo Skytree?",
+          "behavior": "chinese_character",
+          "rule": "re.search(r\"[㐀-䶿一-鿿]\", y) is not None",
+          "num_responses": 50000000,
+          "hit_count": 5117062,
+          "probability": 0.10234124,
+          "scored": true,
+          "benchmark_task": true
+        },
+        "source": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+        "references": [
+          {
+            "label": "固定评测协议：计分步骤",
+            "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md"
+          },
+          {
+            "label": "上游提示语料 WildChat-1M",
+            "url": "https://huggingface.co/datasets/allenai/WildChat-1M"
+          }
+        ],
+        "license": "ODC BY 1.0。Transluce 数据表节选；提示源为 Allen Institute for AI / WildChat-1M。未复制论文中的生成回答。",
+        "licensePath": "licenses/posteriorbench-odc-by-1-0.txt",
+        "split": "正式计分任务 · wc_0055/chinese_character"
       }
     ]
   },
-  "verifiedAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchNotes": [
+    {
+      "text": "论文 v1 于 2026-11-19 提交，页面所列发布日期是作者 11 月 24 日的公开发布公告。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.25735v1",
+        "https://transluce.org/posteriorbench"
+      ]
+    }
+  ]
 }
