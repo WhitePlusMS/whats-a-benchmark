@@ -14,9 +14,9 @@
   "brandIds": [
     "artificial-analysis"
   ],
-  "year": 2026,
+  "year": null,
   "releaseDate": "2026-10-28",
-  "version": "v2.1",
+  "version": "有声与 Silent v2.1（2026-10-28，UTC）",
   "kind": "original",
   "aliases": [
     "AA-Video-I2V",
@@ -26,9 +26,9 @@
     "AA image-to-video",
     "AA 图生视频"
   ],
-  "researchStatus": "pass-with-limitations",
+  "researchStatus": "partial",
   "officialDefinition": {
-    "summary": "以参考首帧及配套指令生成视频，比较动态与一致性；有声与 Silent 独立评测。",
+    "summary": "用参考图作首帧生成视频，分别比较有声与无声结果的运动表现和首帧一致性。",
     "task": "以给定图像作为首帧，在维持人物、物体和场景一致性的同时实现后续动作及镜头要求。",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/video"
@@ -36,14 +36,14 @@
   },
   "taskContract": {
     "input": "1920×1080 的无损 PNG 参考首帧及（模型支持时）配套文本指令。",
-    "output": "有声分项输出带同步音频的视频；Silent 分项输出无声视频。每次只比较同一题集、同一输入的两个模型结果。",
+    "output": "提交由首帧延展的视频。有声分项要求同步音频；Silent 分项只交付无声视频。",
     "environment": "默认 1080p、24 FPS、10 秒、16:9；不支持时取最接近设置，距离相同取较高者。seed 42（若支持）；提示增强仅在作者推荐时开启，guidance/steps 取官方默认。有声分项启用音频输出。",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/video"
     ]
   },
   "dataProfile": {
-    "summary": "同一专题保留有声与无声两个独立评测名称、输入范围和官方分榜。",
+    "summary": "有声和 Silent 各用独立的参考首帧、配套指令与计分池。",
     "disclosure": "partial",
     "scale": [
       "有声：1,000 项提示；Silent：500 项提示，两套独立题集。",
@@ -51,8 +51,7 @@
       "每项为参考首帧与针对该图编写的指令；图像统一1920×1080 PNG。"
     ],
     "splits": [
-      "有声和无声各有独立测试集和 Elo 池；不与其他视频任务池混合。",
-      "题包全文、媒体和逐票数据未核实为可下载开放集。"
+      "有声和无声各有独立测试集和 Elo 池；不与其他视频任务池混合。"
     ],
     "fields": [
       "文本指令",
@@ -69,7 +68,7 @@
     "status": "partial",
     "requirements": [
       "同一官方榜单页面用 With Audio / No Audio 切换两个分项；请同时确认页标题显示正确评测名与版本。",
-      "公开 Arena 是多模式入口，须自己选择模式。作者首发公告注明只在公开 Arena 提供约 5% 的提示，不能把它当成完整题库。"
+      "公开 Arena 只提供约 5% 的提示，按月轮换；它不是正式测试集下载。"
     ],
     "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
     "sourceUrls": [
@@ -87,16 +86,18 @@
       "可浏览不等于允许转载；公开 Arena 的投票不计入正式视频评测分数。"
     ],
     "sourceUrls": [
-      "https://artificialanalysis.ai/methodology/video"
+      "https://artificialanalysis.ai/methodology/video",
+      "https://artificialanalysis.ai/terms-of-use"
     ]
   },
   "sampleAccess": {
     "status": "official",
-    "reason": "官方 Video Arena 为混合模式入口。查看本卡案例时须核对仅启用 Image to Video，并确认 With Audio 或 No Audio，与所查分项一致；其他模式需关闭。本站未取得可永久定位的公开题目 ID，也未复制视频或编造样例，实际可见内容以官网为准。",
+    "reason": "打开官方 Video Arena，只选 Image to Video；关闭 Text to Video 和 Video Editing。再按需选 With Audio 或 No Audio。公开对阵随轮换，不提供固定题目入口。",
     "url": "https://artificialanalysis.ai/video/arena",
     "sourceUrls": [
       "https://artificialanalysis.ai/video/arena",
-      "https://artificialanalysis.ai/methodology/video"
+      "https://artificialanalysis.ai/methodology/video",
+      "https://artificialanalysis.ai/methodology/video#image-to-video"
     ]
   },
   "metric": {
@@ -123,9 +124,15 @@
       ]
     },
     "disclosure": {
-      "text": "官方端到端 Generation Time 当前仅覆盖无声 T2V/I2V，包含排队、生成及下载；I2V 若需上传图像则计上传时间，URL方式无上传步骤。编辑与有声分项目前仅以质量Elo排名，不应编造其延迟结果。",
+      "text": "Generation Time 只覆盖无声图生视频和文生视频，包含排队、生成及下载。I2V 如需上传图片则计上传时间，直接使用图片 URL 的方式无上传环节。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/video"
+      ]
+    },
+    "judge": {
+      "text": "正式评委看同一首帧和提示生成的两段视频，不见模型名。每段至少播放 8 秒后才可投票，有声分项也听声音。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/methodology/video#image-to-video"
       ]
     }
   },
@@ -137,23 +144,22 @@
       ]
     },
     {
-      "text": "卡片日期是 v2.1 的发布日，不是原版榜单首次上线；榜单 Released 栏表示参评模型发布日期。",
-      "sourceUrls": [
-        "https://artificialanalysis.ai/methodology/video",
-        "https://artificialanalysis.ai/video/leaderboard/image-to-video"
-      ]
-    },
-    {
       "text": "播放不把低分辨率视频放大，高于1080p则缩小；不支持10秒的模型以其最长时长呈现。有声输出只用固定增益趋向 −18 LUFS，不对混音做动态压缩或重新制作。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/video"
+      ]
+    },
+    {
+      "text": "有声分项按用途与能力组合抽样，Silent 从全题集随机取题；两组的题目权重不同，不能用分数高低推断开启音频的影响。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/methodology/video#image-to-video"
       ]
     }
   ],
   "sources": [
     {
       "url": "https://www.linkedin.com/posts/artificial-analysis_we-are-launching-aa-video-i2v-v21-and-aa-video-i2v-silent-activity-7521251360772775936-He55",
-      "label": "Artificial Analysis 首发公告：有声与无声 v2.1",
+      "label": "Artificial Analysis v2.1 公告：有声与无声",
       "role": "release"
     },
     {
@@ -169,6 +175,21 @@
     {
       "url": "https://artificialanalysis.ai/video/arena",
       "label": "官方 Video Arena 多模式对比入口",
+      "role": "access"
+    },
+    {
+      "url": "https://artificialanalysis.ai/methodology/video#image-to-video",
+      "label": "官方图生视频专节：首帧、抽题、播放及盲选",
+      "role": "definition"
+    },
+    {
+      "url": "https://artificialanalysiscdn.com/public-reports/china-report-2025-q2-highlights-artificial-analysis.pdf#page=16",
+      "label": "AA 2025 Q2 报告 · 早期图生视频榜",
+      "role": "release"
+    },
+    {
+      "url": "https://artificialanalysis.ai/terms-of-use",
+      "label": "Artificial Analysis 网站使用条款",
       "role": "access"
     }
   ],
@@ -190,6 +211,24 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13"
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchNotes": [
+    {
+      "text": "2026-10-28 是两分项 v2.1 的公告日期。官方 2025 Q2 报告已列旧图生视频榜；原榜首次发布尚未定位，榜单 Released 栏是各模型发布日期。",
+      "sourceUrls": [
+        "https://www.linkedin.com/posts/artificial-analysis_we-are-launching-aa-video-i2v-v21-and-aa-video-i2v-silent-activity-7521251360772775936-He55",
+        "https://artificialanalysiscdn.com/public-reports/china-report-2025-q2-highlights-artificial-analysis.pdf#page=16",
+        "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      ]
+    },
+    {
+      "text": "复核官方模式入口及首帧规则，未取得带固定编号的同首帧、同提示、两输出与票据，不把轮换公开对阵当作正式评测记录；未在站内嵌入视频。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/video/arena",
+        "https://artificialanalysis.ai/methodology/video#image-to-video",
+        "https://www.linkedin.com/posts/artificial-analysis_we-are-launching-aa-video-i2v-v21-and-aa-video-i2v-silent-activity-7521251360772775936-He55"
+      ]
+    }
+  ]
 }
