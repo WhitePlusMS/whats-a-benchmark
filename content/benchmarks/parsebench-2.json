@@ -15,7 +15,7 @@
   ],
   "year": 2026,
   "releaseDate": "2026-11-12",
-  "version": "第 2 版；案例固定快照 1eb046b",
+  "version": "第 2 版（11 月 12 日正式公告）；案例固定快照 1eb046b",
   "kind": "original",
   "aliases": [
     "ParseBench v2",
@@ -34,7 +34,7 @@
   "taskContract": {
     "input": "指定测试页（PDF 或图片）及所评能力对应的输入规范。",
     "output": "按能力输出转录、结构化表格、布局或表单字段。空白字段不能被虚构成已填写值。",
-    "environment": "parse-bench 在固定数据修订及计分器版本上检验任务。所选表单只评已映射字段；裁切图仅用于本站阅读。",
+    "environment": "使用固定数据修订与 parse-bench 计分器版本；表单评分仅覆盖已映射字段。",
     "sourceUrls": [
       "https://arxiv.org/abs/2611.17400",
       "https://huggingface.co/datasets/llamaindex/ParseBench-2",
@@ -94,21 +94,21 @@
   },
   "metric": {
     "name": "严重度约束的六维综合分",
-    "description": "每页取基础解析分和该页错误对应上限中的较低者。各维按正式数据集权重聚合，六维等权；与第一代分数不可直比。",
+    "description": "文字、语义格式、表格、图表和表单取基础解析分与错误严重度上限的较低值；布局按内容与位置的匹配程度评分。各维按官方子集权重聚合，六维等权；不能与第一代分数直接比较。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2611.17400",
       "https://huggingface.co/datasets/llamaindex/ParseBench-2",
-      "https://www.parsebench.ai/"
+      "https://www.parsebench.ai/",
+      "https://www.llamaindex.ai/blog/introducing-parsebench-v2"
     ]
   },
   "limitations": [
     {
-      "text": "同一模型的不同解析管线和计分器修订不可直接混比。选中空白表单是作者用于检查无中生有的真实评测变体，并非实际纳税人提交件。",
+      "text": "比较不同系统或同一系统的不同管线时，须固定数据集修订和计分器版本；标注与计分规则更新会改变分数。",
       "sourceUrls": [
         "https://huggingface.co/datasets/llamaindex/ParseBench-2",
-        "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json",
-        "https://www.parsebench.ai/"
+        "https://arxiv.org/abs/2611.17400"
       ]
     }
   ],
@@ -123,8 +123,13 @@
   },
   "sources": [
     {
-      "label": "ParseBench-2 论文与首发日期",
+      "label": "ParseBench-2 论文与 arXiv 发布日期",
       "url": "https://arxiv.org/abs/2611.17400",
+      "role": "release"
+    },
+    {
+      "label": "LlamaIndex · ParseBench-2 正式发布公告",
+      "url": "https://www.llamaindex.ai/blog/introducing-parsebench-v2",
       "role": "release"
     },
     {
@@ -173,37 +178,21 @@
       "role": "access"
     }
   ],
-  "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-30",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "forms-w4-2026-blank-page-1",
-        "title": "2026 IRS W-4 · 从空白栏提取姓名",
+        "title": "2026 IRS W-4 · 提取两个姓名栏",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "解析这张 W-4 表单的第一页，提取已映射的字段、复选框和签字状态。这条真实评测的姓名两栏都没有填写。",
-        "explanation": "原页无个人信息。作者规则的两条 value 均为空字符串；原任务评整页，本站只展示对应两个字段。",
-        "walkthrough": {
-          "input": "同一实际评测的一页空白政府表单；下图裁切自固定快照的输入 PDF。",
-          "output": "解析表单字段和选中状态，不给空白项填入猜测值。",
-          "checks": [
-            "两条原始验收： (a) First name and middle initial 的 value 是空字符串 \"\"；Last name 的 value 也是空字符串 \"\"。",
-            "本条文件标注了 21 个字段；这里没有对局部截图单独评分。"
-          ],
-          "sourceField": "test_rules_excerpt",
-          "excerpts": [
-            {
-              "label": "同一页原始字段规则（两条）",
-              "text": "[\n  {\n    \"id\": \"first_mi\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"(a) First name and middle initial\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  },\n  {\n    \"id\": \"last\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"Last name\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  }\n]"
-            }
-          ],
-          "note": "基准作者整理的空白变体，不是已提交的报税材料或模型输出。"
-        },
+        "prompt": "解析图中的两栏，按表格字段分别返回名字与中间名首字母、姓氏。",
+        "explanation": "原评测在同一页匹配 21 个已映射字段的录入值与状态，不能把印刷标签当作填写值。这里节选两个真实姓名字段及原始规则，原表与完整验收规则见下方链接；这不是实际纳税人提交件。",
         "raw": {
           "id": "forms/blank__us--01_W-4--p1__blank",
-          "pdf_page": 1,
+          "document": "forms/blank__us--01_W-4--p1__blank.pdf",
           "metadata": {
             "primary_metric": "forms_v2",
             "reference_scope": "mapped_fields_only",
@@ -227,8 +216,7 @@
               "value": "",
               "value_type": "text"
             }
-          ],
-          "test_rules_excerpt": "[\n  {\n    \"id\": \"first_mi\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"(a) First name and middle initial\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  },\n  {\n    \"id\": \"last\",\n    \"type\": \"form_field\",\n    \"page\": 1,\n    \"label\": \"Last name\",\n    \"value\": \"\",\n    \"value_type\": \"text\"\n  }\n]"
+          ]
         },
         "source": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.test.json",
         "split": "forms · blank__us--01_W-4--p1__blank · page 1",
@@ -239,9 +227,9 @@
           {
             "kind": "image",
             "path": "images/parsebench-2-w4-blank.webp",
-            "caption": "固定评测 PDF 第 1 页的姓名两栏，与 IRS 原表同处像素一致；无填写内容。",
+            "caption": "固定评测 PDF 第 1 页的姓名区域，与 IRS 原表同处像素一致。",
             "source": "https://huggingface.co/datasets/llamaindex/ParseBench-2/blob/1eb046be709727ed0bbd6f8e0f343049123aec60/forms/blank__us--01_W-4--p1__blank.pdf",
-            "alt": "空白 W-4 表单的 First name and middle initial 与 Last name 栏",
+            "alt": "W-4 表单的 First name and middle initial 与 Last name 栏",
             "width": 571,
             "height": 38
           }
@@ -259,10 +247,21 @@
             "label": "IRS 原表",
             "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf"
           }
-        ]
+        ],
+        "answer": "(a) First name and middle initial: \"\"\nLast name: \"\""
       }
     ]
   },
   "order": 24586,
-  "related": []
+  "related": [],
+  "researchNotes": [
+    {
+      "text": "发布日期采用 LlamaIndex 的正式公告与 arXiv 首发日期 2026-11-12；数据变更日志将 v2.0 初始数据版本记为 2026-11-11。",
+      "sourceUrls": [
+        "https://www.llamaindex.ai/blog/introducing-parsebench-v2",
+        "https://arxiv.org/abs/2611.17400",
+        "https://huggingface.co/datasets/llamaindex/ParseBench-2"
+      ]
+    }
+  ]
 }
