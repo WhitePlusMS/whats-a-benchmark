@@ -1,0 +1,226 @@
+{
+  "id": "mem-gallery",
+  "status": "published",
+  "order": 1601,
+  "name": "Mem-Gallery",
+  "subtitle": "从多场文字和图像对话中找回证据，再回答记忆问题",
+  "category": "context",
+  "tags": [
+    "对话记忆",
+    "多模态",
+    "跨轮推理"
+  ],
+  "publisher": "Yuanchen Bei 等（Mem-Gallery 作者团队）",
+  "brandIds": [
+    "mem-gallery"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-01-07",
+  "version": "论文评估协议 · 作者数据公开快照",
+  "kind": "original",
+  "aliases": [
+    "Mem Gallery",
+    "MemGallery"
+  ],
+  "researchStatus": "pass",
+  "officialDefinition": {
+    "summary": "评估多模态代理能否记住长对话中的文字和图像，并根据后续信息更新判断。",
+    "task": "先接收带多会话历史的文字与图像，再回答检索、推理和状态更新类问题。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.03515",
+      "https://aclanthology.org/2026.acl-long.1892/"
+    ]
+  },
+  "taskContract": {
+    "input": "角色设定下的多轮对话；部分轮次带图片和图注。评估问题可引用一个或多个先前轮次。",
+    "output": "短答案、图像标识或是非判断，具体格式按子任务。",
+    "environment": "由作者评测脚本读取完整场景，站内示例只展示其中与这一题有关的两轮。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.03515",
+      "https://github.com/YuanchenBei/Mem-Gallery"
+    ]
+  },
+  "dataProfile": {
+    "summary": "论文报告 20 个场景、240 个会话和 3,962 个对话轮次；评估基于 1,711 组人工标注问答。",
+    "disclosure": "complete",
+    "scale": [
+      "论文统计对话中实际使用 1,003 张图，1,711 题中 487 题标为视觉题。",
+      "分为记忆提取与适应、推理、知识管理三组，共九个子任务。"
+    ],
+    "splits": [
+      "作者按场景发布评估问答，每题有子任务类型与相关会话；本站不把场景文件称作官方 train 或 test split。"
+    ],
+    "fields": [
+      "question、answer、point、session_id、clue；有图题可另引用图片。"
+    ],
+    "files": [
+      "原始场景对话按 JSON 发布，图像按场景另存。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.03515",
+      "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/README.md",
+      "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "公开仓库可下载评估代码；对应场景对话和标注从作者数据集读取。"
+    ],
+    "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery",
+      "https://github.com/YuanchenBei/Mem-Gallery",
+      "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "固定数据卡标注 MIT；站内仅引用作者发布的合成对话文字与标注，并保留授权及作者署名。",
+    "scope": "展示同题的两个原始对话线索与参考答案，中文为本站整理。项目标识使用作者发布的缩小版，不转载对话图像。",
+    "boundaries": [
+      "原论文的部分图片有各自上游，未验证其逐项权利，不将数据许可扩展为逐图再发布结论。",
+      "场景叙事经构建，不是用户真实聊天日志；不把同题的两轮节选说成完整输入。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/README.md",
+      "https://github.com/YuanchenBei/Mem-Gallery/blob/main/LICENSE",
+      "https://arxiv.org/html/2601.03515"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示同一条知识更新（KR）评估记录：两个原始文字线索、原题及人工参考答案。",
+    "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json"
+    ]
+  },
+  "metric": {
+    "name": "F1、BLEU-1、精确匹配与模型裁判",
+    "description": "原论文在答案上报告 F1、BLEU-1、精确匹配和 Qwen2.5-72B-Instruct 语义评判；裁判从 0、0.25、0.5、0.75、1 中给分，再对记录求平均。另报告线索检索的召回率、精确率和命中率，不混作答案正确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.03515"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "本例是文字知识更新题，不代表视觉子任务，也不以两轮节选替代完整历史或报告模型分数。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json",
+        "https://arxiv.org/html/2601.03515"
+      ]
+    },
+    {
+      "text": "已有独立研究 V-Mem 用 1,711 道 Mem-Gallery 问题作实测；该研究采用的裁判与原论文不同，分数不直接横向比较。",
+      "sourceUrls": [
+        "https://github.com/Dingyi-Kang/V-Mem",
+        "https://arxiv.org/html/2601.03515"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2601.03515v1",
+      "label": "首版预印本（2026-01-07）",
+      "role": "release"
+    },
+    {
+      "url": "https://arxiv.org/html/2601.03515",
+      "label": "作者论文：任务、规模、上下文与评分",
+      "role": "paper"
+    },
+    {
+      "url": "https://aclanthology.org/2026.acl-long.1892/",
+      "label": "ACL 正式出版记录",
+      "role": "paper"
+    },
+    {
+      "url": "https://github.com/YuanchenBei/Mem-Gallery",
+      "label": "官方实现与评估代码",
+      "role": "code"
+    },
+    {
+      "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery",
+      "label": "作者公开数据入口",
+      "role": "data"
+    },
+    {
+      "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/README.md",
+      "label": "固定数据卡与 MIT 声明",
+      "role": "readme"
+    },
+    {
+      "url": "https://github.com/YuanchenBei/Mem-Gallery/blob/main/LICENSE",
+      "label": "作者 MIT 许可原文",
+      "role": "access"
+    },
+    {
+      "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json",
+      "label": "固定场景 JSON（问答索引 13）",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/Dingyi-Kang/V-Mem",
+      "label": "V-Mem 的独立采用和实际评测",
+      "role": "vendor-report"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "ai-robotics-kr-q13",
+        "title": "从两轮讨论判断对自动化的最新看法",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "以下是作者标注的两处真实对话线索节选：\n\nD2:1：For instance, could the escalating automation precipitate a substantial loss of jobs for factory workers?\n\nD2:10：Given the dizzying speed of technological transformation, will the skills requisite for working with these new robots become obsolete just as rapidly?\n\n问题：考虑工作岗位被替代和技能过时这两点后，Julian 更新了对自动化影响工人的什么看法？",
+        "answer": "He believes rapid automation creates both displacement risks and unstable skill requirements, making long-term employability uncertain.",
+        "explanation": "人工参考答案同时提到岗位替代与技能要求不稳定，解释了为什么长期就业前景不确定。上方是作者标注的两处证据节选；原始数据保留该题字段和两个完整证据轮次，不是全场对话。",
+        "raw": {
+          "point": "KR",
+          "question": "After considering both job displacement and skill obsolescence, what is Julian’s updated belief about automation’s effect on workers?",
+          "answer": "He believes rapid automation creates both displacement risks and unstable skill requirements, making long-term employability uncertain.",
+          "session_id": [
+            "D2"
+          ],
+          "clue": [
+            "D2:1",
+            "D2:10"
+          ],
+          "evidence_turns": [
+            {
+              "round": "D2:1",
+              "user": "Today I want to talk to you about the pros and cons of robotic intelligence. In today's high-tech panorama, it's an undeniable fact that robots have achieved staggering progress in industrial manufacturing. At the outset, I was firmly of the view that this is an unadulterated boon, as it supercharges productivity and slashes costs. However, I'm now starting to harbor doubts. For instance, could the escalating automation precipitate a substantial loss of jobs for factory workers? What sort of data or in-depth studies are available to precisely gauge this potential fallout?",
+              "assistant": "You've hit the nail on the head. Indeed, as robots commandeer repetitive factory tasks, there has been a degree of job displacement. Research by labor economists indicates that in sectors like automotive manufacturing, the embrace of advanced robotics has led to a dip in the number of manual labor positions. Data on employment trends in regions with a dense concentration of robotic manufacturing can offer valuable insights. For instance, comparative studies of employment levels pre and post major robotic overhauls in factories can help us accurately assess the scale of job losses."
+            },
+            {
+              "round": "D2:10",
+              "user": "The breakneck advancement of robot technology is anticipated to spawn new job opportunities in fields like robotics engineering and maintenance. I was once convinced of this, given the demand for specialized skills. But now, I'm skeptical. Given the dizzying speed of technological transformation, will the skills requisite for working with these new robots become obsolete just as rapidly? What strategies can individuals and educational institutions adopt to ensure continuous employability?",
+              "assistant": "You've pinpointed a critical issue. The tech landscape evolves at a breakneck pace, and skills can quickly become passé. To stay relevant, individuals must engage in lifelong learning. Educational institutions should offer flexible, updated curricula that emphasize foundational concepts and adaptability. For example, courses could incorporate modules on emerging robot technologies and hands-on projects that mimic real-world challenges. Industry partnerships can also furnish internships and on-the-job training opportunities. Tracking the career trajectories of robotics professionals and analyzing the skills they utilize over time can help design efficacious educational strategies."
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json",
+        "license": "Yuanchen Bei 等，MIT；中文题意由本站整理。",
+        "licensePath": "licenses/mem-gallery-mit.txt",
+        "split": "作者公开评估场景 AI_Robotics_Automation_Future_Tech · human-annotated QAs[13] · KR",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "固定版场景数据、线索与答案",
+            "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/data/dialog/AI_Robotics_Automation_Future_Tech.json"
+          },
+          {
+            "label": "数据卡与许可范围",
+            "url": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery/blob/af912daba984e896e253016b7c7e334ef92c2a6f/README.md"
+          }
+        ]
+      }
+    ]
+  }
+}
