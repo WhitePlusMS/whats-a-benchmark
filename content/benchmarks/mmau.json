@@ -33,7 +33,7 @@
     ]
   },
   "taskContract": {
-    "input": "一段音频、一条问题及四个选项。",
+    "input": "一段音频、一条问题及给定选项。公开 Test Mini 多数为四选一，但也有 2、5 或 8 个选项的题。",
     "output": "一个答案选项。",
     "environment": "离线选择题，不需要转写整段音频。",
     "sourceUrls": [
@@ -54,10 +54,12 @@
     "sourceUrls": [
       "https://mmaubench.github.io/",
       "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
-      "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md"
+      "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+      "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
     ],
     "scale": [
-      "Mini 1,000 题；Test 9,000 题。"
+      "Mini 1,000 题；Test 9,000 题。",
+      "固定版 Mini 1,000 题：948 题有 4 个选项，27 题有 2 个，24 题有 5 个，1 题有 8 个。"
     ],
     "files": [
       "公开 Mini 的题目、音频与答案。"
@@ -66,12 +68,13 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "Test Mini 公开；正式 Test 不公开参考答案，可通过官方评估流程获取成绩。"
+      "Test Mini 提供题目与参考答案；正式 Test 的公开数据页可查题目和选项，但不含参考答案，计分走官方流程。"
     ],
     "url": "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
     "sourceUrls": [
       "https://mmaubench.github.io/",
-      "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a"
+      "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
+      "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test"
     ]
   },
   "reusePolicy": {
@@ -98,10 +101,11 @@
   "metric": {
     "name": "答题准确率",
     "direction": "higher",
-    "description": "比较模型所选选项和参考答案；报告成绩时区分 Mini、Test 和合并口径。",
+    "description": "报告答题准确率，区分 Mini、Test 和合并口径。作者公开评估脚本将参考和模型输出转成小写词元集合，要求答案词元全出现，且不能出现只属于错误选项的词元；这不是简单比较选项字母。",
     "sourceUrls": [
       "https://mmaubench.github.io/",
-      "https://arxiv.org/abs/2410.19168v1"
+      "https://arxiv.org/abs/2410.19168v1",
+      "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/evaluation.py"
     ]
   },
   "limitations": [
@@ -148,6 +152,21 @@
       "label": "Creative Commons 许可",
       "url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "role": "access"
+    },
+    {
+      "label": "官方正式 Test 数据页（无公开参考答案）",
+      "url": "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test",
+      "role": "data"
+    },
+    {
+      "label": "作者固定版评分脚本",
+      "url": "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/evaluation.py",
+      "role": "code"
+    },
+    {
+      "label": "作者固定版 v05.15.25 更新说明",
+      "url": "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/README.md",
+      "role": "release"
     }
   ],
   "related": [],
@@ -210,5 +229,14 @@
         ]
       }
     ]
+  },
+  "interpretation": {
+    "versionChanges": {
+      "text": "2024-10-24 是初版论文日期；v05.15.25 为后续修订版，作者称约 25% 的问答和约 5% 的音频有更新。跨版本比较时应同时注明数据版本与划分。",
+      "sourceUrls": [
+        "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/README.md",
+        "https://arxiv.org/abs/2410.19168v1"
+      ]
+    }
   }
 }
