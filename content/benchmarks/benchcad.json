@@ -51,7 +51,7 @@
     ],
     "splits": [
       "Hugging Face 分为 code_gen、edit-bench、QA 三个配置。",
-      "当前 QA 配置显示一个 split；官方没有统一声明跨配置的 train/test 划分。"
+      "QA 配置的划分名为 QA，含 2,400 个问答；仓库另附供快速跑通流程的小样例，不能用仓库文件名推断正式划分。"
     ],
     "fields": [
       "记录字段包括 record_id、stem、family、CadQuery code 与视图信息。",
@@ -64,7 +64,8 @@
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main#dataset",
       "https://huggingface.co/datasets/BenchCAD/BenchCAD",
-      "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl"
+      "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
+      "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
     ]
   },
   "dataAccess": {
@@ -81,7 +82,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Hugging Face 数据集标注 CC BY 4.0；评测代码仓库另标 MIT，二者适用范围不同。",
-    "scope": "QA标注按官方CC BY 4.0数据许可，配对代码文本按仓库MIT声明，分别保留归属与许可。没有复制第三方图片、STEP模型或完整评分数据集。",
+    "scope": "正式 Vision-QA 展示作者数据集的合成渲染图与标注（CC BY 4.0）；仓库小样例配对代码按 MIT 许可。未复制第三方工程图片、STEP 模型或完整数据集。",
     "boundaries": [
       "外部工程图像的逐项权利仍需核对；不得将代码许可证视为图像数据许可证。"
     ],
@@ -89,12 +90,55 @@
       "https://github.com/BenchCAD/BenchCAD-main/blob/main/LICENSE",
       "https://huggingface.co/datasets/BenchCAD/BenchCAD",
       "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/README.md",
-      "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE"
+      "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE",
+      "https://benchcad.com/benchcad-1"
     ]
   },
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
+      {
+        "id": "aacbc37ec1cf4ba2",
+        "title": "椅子：椅腿高度与座板厚度之比",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "只根据同一零件的多视图，估计椅腿高度与座板厚度的比值。",
+        "answer": "9.5",
+        "explanation": "这是正式 Vision-QA 数据的原题，参考比值为 9.5。图为同一条记录的合成视图（数据查看器 JPEG 版本），不是 Vision2Code 的渲染输入；本站没有重跑模型。",
+        "raw": {
+          "stem": "chair_000109_s4420",
+          "family": "chair",
+          "qa": "{\"question\": \"What is the leg height to seat thickness ratio?\", \"answer\": 9.5, \"type\": \"ratio\", \"source\": \"ORIG\", \"level\": \"L3\"}",
+          "qa_level": "L3",
+          "qa_id": "aacbc37ec1cf4ba2"
+        },
+        "source": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9",
+        "split": "BenchCAD 1.0 / QA / QA / row index 9",
+        "license": "BenchCAD 作者团队，CC BY 4.0；中文题面由本站整理。",
+        "licensePath": "licenses/benchcad-qa-chair.txt",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/benchcad-qa-chair.jpg",
+            "caption": "作者数据中同一把椅子的合成视图，数据查看器 JPEG 版本。",
+            "width": 268,
+            "height": 268,
+            "alt": "同一把椅子的多视图组合。",
+            "source": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
+          }
+        ],
+        "references": [
+          {
+            "label": "作者正式题目、图与参考值",
+            "url": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
+          },
+          {
+            "label": "官方 QA 规则",
+            "url": "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA"
+          }
+        ]
+      },
       {
         "id": "threaded_adapter_000240_s4420",
         "title": "螺纹转接件：最大倒角",
@@ -455,21 +499,24 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "4条官方 smoke fixture 零件记录，每条完整保留12个QA，共48个问答，并提供各自的原始CadQuery代码文本；它们不是正式计分test split，本站没有执行代码或导出模型。",
+    "reason": "首例来自正式 Vision-QA 数据，提供同题图和比例答案。另保留仓库四条用于快速验证流程的零件记录、48 个原问答和配对代码文本。",
     "url": "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
       "https://huggingface.co/datasets/BenchCAD/BenchCAD",
-      "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl"
+      "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl",
+      "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
     ]
   },
   "metric": {
     "name": "几何 IoU / 对称比例准确率",
-    "description": "Vision2Code 的 IoU 基于模型生成并执行后的 STEP 几何体与 GT STEP 的 voxel 比较；官方榜还同时展示 execution rate 与 composite total。CodeEdit 的 accuracy 是原始到目标 IoU 间隙被关闭的归一化比例。QA 计 symmetric ratio accuracy，整数要求精确命中，比例题有容差；不同任务的指标不应横向合并。（行 200–206）；（行 190–201、221–258）",
+    "description": "Vision2Code 按执行后的 STEP 几何与参考 STEP 的体素 IoU 评分，并报告执行率；失败计入 IoU-score 为零。CodeEdit 衡量编辑后的结果填补了原始几何与目标的多少 IoU 差距。QA 的整数、计数和布尔须精确匹配；正数尺寸和比例按较小值÷较大值连续给分，不是按容差判对。不同任务的分数不能直接混算。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main#tasks",
-      "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md"
+      "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md",
+      "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA",
+      "https://benchcad.com/benchcad-1"
     ]
   },
   "limitations": [
@@ -540,7 +587,7 @@
       "role": "readme"
     },
     {
-      "label": "arXiv:2605.10865",
+      "label": "BenchCAD 首版预印本（2026-05-11，UTC）",
       "url": "https://arxiv.org/abs/2605.10865",
       "role": "paper"
     },
@@ -583,6 +630,21 @@
       "label": "BenchCAD 固定版本代码/数据许可",
       "url": "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE",
       "role": "access"
+    },
+    {
+      "url": "https://benchcad.com/benchcad-1",
+      "role": "definition",
+      "label": "作者 BenchCAD 1.0 项目页与版本许可"
+    },
+    {
+      "url": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9",
+      "role": "data",
+      "label": "正式 Vision-QA 椅子题：图与标注"
+    },
+    {
+      "url": "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA",
+      "role": "code",
+      "label": "官方 QA 评分规则与正式图像输入"
     }
   ],
   "researchNotes": [
@@ -609,5 +671,6 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-10-20",
+  "releaseDate": "2026-05-11"
 }
