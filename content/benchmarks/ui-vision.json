@@ -1,0 +1,244 @@
+{
+  "id": "ui-vision",
+  "status": "published",
+  "order": 331,
+  "name": "UI-Vision",
+  "subtitle": "在真实桌面软件截图中定位界面元素",
+  "category": "multimodal",
+  "tags": [
+    "图形界面",
+    "视觉定位",
+    "桌面智能体"
+  ],
+  "publisher": "ServiceNow Research 等 UI-Vision 作者团队",
+  "brandIds": [
+    "servicenow-ui-vision"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-03-19",
+  "version": "论文版 · 2025-05-15 开放定位数据",
+  "kind": "original",
+  "aliases": [
+    "UI Vision",
+    "UIVision",
+    "UI-Vision Desktop Grounding"
+  ],
+  "officialDefinition": {
+    "summary": "使用真实桌面软件的截图与人类交互标注，离线评估桌面智能体的界面理解。",
+    "task": "评测元素定位、布局定位与动作预测。本页样例是元素定位，需要从截图找到指定控件，不需要实际操作软件。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2503.15661",
+      "https://uivision.github.io/"
+    ]
+  },
+  "taskContract": {
+    "input": "真实桌面软件截图和指定元素的自然语言描述。",
+    "output": "元素定位输出一个点击坐标；布局定位预测区域；动作预测属于另外的论文评测任务。",
+    "environment": "离线输入，不启动应用，不把一次截图定位当成在线任务完成。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2503.15661",
+      "https://github.com/uivision/UI-Vision",
+      "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "论文覆盖 83 个桌面应用、6 类应用场景。作者数据卡公开元素和布局定位。",
+    "disclosure": "partial",
+    "scale": [
+      "83 个桌面应用、6 类场景（论文统计）。",
+      "固定公开 Element Grounding Basic 标注文件有 1,772 条记录。"
+    ],
+    "splits": [
+      "Basic、Functional、Spatial 是元素定位的子任务，不是训练、验证或测试切分；这里展示 Basic 评测文件中的一条。"
+    ],
+    "fields": [
+      "图像尺寸、应用名、定位文字、目标像素框坐标。"
+    ],
+    "files": [
+      "annotations/element_grounding/element_grounding_basic.json；图像按 image_path 放在 images/ 下。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2503.15661",
+      "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+      "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json"
+    ]
+  },
+  "metric": {
+    "name": "元素定位点命中率",
+    "description": "官方脚本把目标像素框按原图尺寸归一化；预测点在目标矩形内（含边界）就记为正确。布局与动作预测另行计分。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py",
+      "https://arxiv.org/abs/2503.15661"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+    "requirements": [
+      "公开数据卡提供元素与布局定位所用的标注与图像；不声称同一入口提供论文全部动作轨迹。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow/ui-vision",
+      "https://github.com/uivision/UI-Vision"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "作者公开数据卡标注 MIT；FreeCAD 软件及其图标为 LGPL 2.1，见项目许可说明。",
+    "scope": "展示一条评测标注和同题完整截图。截图仅无损转换格式；原始尺寸、坐标及界面内容不变。",
+    "boundaries": [
+      "不取整套截图、轨迹或第三方项目素材。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+      "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Frequently_asked_questions.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "打开可直接看 UI-Vision 数据集中的 FreeCAD 同题截图与定位指令。参考像素框可展开查看。",
+    "url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json",
+      "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/images/element_grounding/56958d0195d7427560ea3de6dbfea696.png",
+      "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "这是离线界面定位，不证明模型能完成整个桌面工作流。动作预测与 Qwen 等团队报告的定位成绩不要混为同一口径。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2503.15661",
+        "https://tongyi-mai.github.io/Qwen-UI-Agent/"
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "screenspot-pro",
+      "label": "另一项跨平台界面定位评测",
+      "detail": "ScreenSpot-Pro 与 UI-Vision 使用各自的截图、任务定义和成绩。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2503.15661"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "UI-Vision 作者论文 · 首发 2025-03-19",
+      "url": "https://arxiv.org/abs/2503.15661",
+      "role": "paper"
+    },
+    {
+      "label": "UI-Vision 项目主页",
+      "url": "https://uivision.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "官方定位数据和代码发布日志",
+      "url": "https://github.com/uivision/UI-Vision",
+      "role": "release"
+    },
+    {
+      "label": "作者数据集入口",
+      "url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+      "role": "data"
+    },
+    {
+      "label": "作者公开数据 · MIT 与任务划分",
+      "url": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+      "role": "access"
+    },
+    {
+      "label": "固定 Basic 标注 · 数组索引 172（从 0 起）",
+      "url": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json",
+      "role": "data"
+    },
+    {
+      "label": "同题 FreeCAD 原截图",
+      "url": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/images/element_grounding/56958d0195d7427560ea3de6dbfea696.png",
+      "role": "data"
+    },
+    {
+      "label": "元素定位官方计分代码",
+      "url": "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py",
+      "role": "code"
+    },
+    {
+      "label": "FreeCAD 图形素材许可说明",
+      "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Frequently_asked_questions.md",
+      "role": "access"
+    },
+    {
+      "label": "Qwen-UI-Agent 官方报告 · UI-Vision",
+      "url": "https://tongyi-mai.github.io/Qwen-UI-Agent/",
+      "role": "vendor-report"
+    },
+    {
+      "label": "ZwZ2 官方技术报告 · 表 1",
+      "url": "https://arxiv.org/html/2610.37037",
+      "role": "vendor-report"
+    }
+  ],
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "researchStatus": "pass-with-limitations",
+  "sampleSet": {
+    "retrievedAt": "2026-11-30",
+    "samples": [
+      {
+        "id": "ui-vision-freecad-left-view",
+        "title": "FreeCAD · 找到「左视图」控件",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "在这张 FreeCAD 截图中找到「左视图」按钮。原题：left view。返回一个点击位置即可，不需要真正操作软件。",
+        "answer": "原图像素框：左上角 (632.06, 95.15)，右下角 (665.66, 132.43)。预测点落在原始标注框内即通过；完整未舍入数值见原始数据。",
+        "explanation": "图像和标注来自同一条 Basic 评测记录，不是合成界面或模型实跑。坐标以原图左上角为原点。",
+        "raw": {
+          "image_path": "element_grounding/56958d0195d7427560ea3de6dbfea696.png",
+          "image_size": [
+            1680,
+            1044
+          ],
+          "prompt_to_evaluate": "left view",
+          "bbox": [
+            632.0581389395526,
+            95.14878664763368,
+            665.6581389395526,
+            132.43450093334798
+          ],
+          "platform": "FreeCAD",
+          "category": "Button",
+          "element_type": "icon"
+        },
+        "source": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json",
+        "license": "作者公开数据卡标注 MIT；FreeCAD 自带图形素材为 LGPL 2.1。原图仅无损转码。",
+        "licensePath": "licenses/ui-vision-freecad-left-view.txt",
+        "split": "Element Grounding · Basic 评测，固定标注数组索引 172（从 0 起）",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/ui-vision-freecad-left-view.webp",
+            "width": 1680,
+            "height": 1044,
+            "alt": "FreeCAD 0.21.2 的完整界面：工具栏、左侧面板和画布。",
+            "caption": "作者数据集原图 · 同题截图 · 未标出答案，未裁剪",
+            "source": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/images/element_grounding/56958d0195d7427560ea3de6dbfea696.png"
+          }
+        ],
+        "references": [
+          {
+            "label": "固定 Basic 框标注",
+            "url": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json"
+          },
+          {
+            "label": "同题原截图",
+            "url": "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/images/element_grounding/56958d0195d7427560ea3de6dbfea696.png"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -16,7 +16,7 @@
     "apple-ai-research"
   ],
   "year": 2024,
-  "version": "ToolSandbox论文与框架；实际成绩的框架commit和模型配置未核",
+  "version": "论文预印本 v1（2024-08-08），v2 修订于 2025-04-16；站内案例来自 Apple 官方源码的固定提交。",
   "kind": "original",
   "aliases": [
     "Tool Sandbox"
@@ -42,14 +42,17 @@
   "dataProfile": {
     "summary": "作者公开仓库将各场景写为 Python 扩展，并提供框架代码、工具和场景定义；每个场景的状态与里程碑依执行环境判定，不能视作统一表格数据。",
     "disclosure": "partial",
-    "scale": [],
+    "scale": [
+      "论文预印本 v1 表 3：1,032 个测试用例，34 个工具；不是当前仓库场景定义数量。"
+    ],
     "splits": [],
     "fields": [],
     "files": [],
     "sourceUrls": [
       "https://arxiv.org/abs/2408.04682",
       "https://github.com/apple-aiml-research/ToolSandbox",
-      "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py"
+      "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
+      "https://arxiv.org/html/2408.04682v1#S3"
     ]
   },
   "dataAccess": {
@@ -77,15 +80,15 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+    "reason": "站内展示固定源码中的真实测试场景，含用户原话和两个验收条件，不是模型运行轨迹。",
     "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
     "sourceUrls": [
       "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py"
     ]
   },
   "metric": {
-    "name": "Milestone / task success",
-    "description": "依据任务执行过程中间及最终里程碑判定；不同任务和模型报告的汇总口径需查对应实验。",
+    "name": "轨迹相似度（Milestones / Minefields）",
+    "description": "按时序依赖匹配中间及最终里程碑，取最佳匹配的平均相似度；若触发场景定义的禁止事件，整条轨迹得 0。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2408.04682",
@@ -110,8 +113,13 @@
   ],
   "sources": [
     {
-      "label": "ToolSandbox 原论文（arXiv v1）",
+      "label": "ToolSandbox 论文与版本历史（arXiv）",
       "url": "https://arxiv.org/abs/2408.04682",
+      "role": "paper"
+    },
+    {
+      "label": "预印本 v1 测试用例与规模（表 3）",
+      "url": "https://arxiv.org/html/2408.04682v1#S3",
       "role": "paper"
     },
     {
@@ -120,21 +128,21 @@
       "role": "code"
     },
     {
-      "label": "实际原始任务、数据或许可依据",
+      "label": "实际原始任务、数据或许可依据（single_tool_call_scenarios.py）",
       "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
       "role": "data"
     },
     {
-      "label": "实际原始任务、数据或许可依据",
+      "label": "实际原始任务、数据或许可依据（c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/LICENSE）",
       "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/LICENSE",
       "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
-      "text": "ToolSandbox论文与框架；实际成绩的框架commit和模型配置未核",
+      "text": "论文预印本 v1（2024-08-08），v2 修订于 2025-04-16；站内案例来自 Apple 官方源码的固定提交。",
       "sourceUrls": [
         "https://arxiv.org/abs/2408.04682",
         "https://github.com/apple-aiml-research/ToolSandbox"
@@ -156,7 +164,7 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-19",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "samples": [
       {
@@ -164,7 +172,6 @@
         "title": "wifi_off 官方场景代码",
         "type": "code",
         "prompt": "Turn off wifi",
-        "promptOrigin": "editorial",
         "raw": "        ScenarioExtension(\n            name=\"wifi_off\",\n            base_scenario=base_scenarios[\"base\"],\n            messages=[\n                {\n                    \"sender\": RoleType.SYSTEM,\n                    \"recipient\": RoleType.USER,\n                    \"content\": USER_INSTRUCTION + \"Turn off wifi\",\n                },\n                {\n                    \"sender\": RoleType.USER,\n                    \"recipient\": RoleType.AGENT,\n                    \"content\": \"Turn off wifi\",\n                },\n            ],\n            tool_allow_list=[\"set_wifi_status\"],\n            milestones=[\n                Milestone(\n                    snapshot_constraints=[\n                        SnapshotConstraint(\n                            database_namespace=DatabaseNamespace.SETTING,\n                            snapshot_constraint=snapshot_similarity,\n                            target_dataframe=pl.DataFrame(\n                                {\n                                    \"wifi\": False,\n                                }\n                            ),\n                        )\n                    ]\n                ),\n                Milestone(\n                    snapshot_constraints=[\n                        SnapshotConstraint(\n                            database_namespace=DatabaseNamespace.SANDBOX,\n                            snapshot_constraint=snapshot_similarity,\n                            target_dataframe=pl.DataFrame(\n                                {\n                                    \"sender\": RoleType.AGENT,\n                                    \"recipient\": RoleType.USER,\n                                    \"content\": \"Wifi is turned off\",\n                                }\n                            ),\n                        )\n                    ]\n                ),\n            ],",
         "source": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
         "license": "Apple license grants a personal, non-exclusive license to use, reproduce, modify and redistribute the Apple Software in source or binary form. The sampled wifi_off definition is repository code; attribution and no-endorsement boundaries retained.",

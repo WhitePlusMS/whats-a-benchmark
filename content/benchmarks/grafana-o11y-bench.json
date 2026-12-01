@@ -43,7 +43,7 @@
     "summary": "tasks-spec 目录是题目唯一真源，tasks/ 由它生成；当前版本 64 个任务。",
     "disclosure": "complete",
     "scale": [
-      "64 个任务，站点按 investigation、Grafana API 等类别分列，并标出每题的类别。"
+      "固定 1.1 版共有 64 项：Prometheus 查询 17、Tempo 查询 13、故障排查 11、Loki 查询 10、仪表板 7、Grafana API 6。"
     ],
     "splits": [
       "1.0 与 1.1 的成绩分开排名，提交通道为 submissions/o11y-bench/1.1/<agent>__<model>/；单次运行默认对每个任务跑 3 次尝试。"
@@ -97,11 +97,12 @@
   },
   "metric": {
     "name": "Pass^3",
-    "description": "每个任务默认跑 3 次尝试，三次全过才算该任务通过；站点同时列出 Pass@3、已解题目数（如 60/64）、单次尝试成本与 token。",
+    "description": "默认每题尝试三次。固定版实现把有效尝试都通过记为一致通过（Pass^3），至少一次通过记为已解（Pass@3）；基础设施错误排除在有效尝试之外。榜单也列出成本与 token。",
     "direction": "higher",
     "sourceUrls": [
       "https://o11ybench.ai/",
-      "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md"
+      "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+      "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/reporting/summary.py"
     ]
   },
   "limitations": [
@@ -112,7 +113,7 @@
       ]
     },
     {
-      "text": "rubric 由一次 LLM 裁判调用打分，只有 checks 与 fact 是栈内确定值；fact 查询读不到时记为评分错误而不是零分，本站未实跑任何任务。",
+      "text": "状态断言和事实查询由环境给出；每条具备可用真值的评分条款各调用一次模型裁判。真值查询失败是评分错误，不按零分计或列入通过率。本站未运行任务。",
       "sourceUrls": [
         "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/grading/README.md"
       ]
@@ -180,11 +181,16 @@
       "label": "首发博客（2026-04-21）",
       "url": "https://grafana.com/blog/o11y-bench-open-benchmark-for-observability-agents/",
       "role": "release"
+    },
+    {
+      "label": "固定 1.1 版结果汇总逻辑",
+      "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/reporting/summary.py",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-11-27",
     "samples": [
