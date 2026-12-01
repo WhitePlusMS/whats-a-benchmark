@@ -1,0 +1,211 @@
+{
+  "id": "anli",
+  "status": "published",
+  "order": 1982,
+  "name": "ANLI",
+  "subtitle": "用对抗性标注检验三分类自然语言推理",
+  "category": "reasoning",
+  "tags": [
+    "常识推理",
+    "自然语言推理"
+  ],
+  "publisher": "Meta FAIR 与合作作者",
+  "brandIds": [
+    "meta"
+  ],
+  "year": 2019,
+  "releaseDate": "2019-10-31",
+  "version": "三轮对抗式自然语言推理原版",
+  "kind": "original",
+  "aliases": [
+    "Adversarial NLI",
+    "Adversarial Natural Language Inference"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "officialDefinition": {
+    "summary": "读前提并判断假设是否成立，样本由人类针对当轮模型弱点构造。",
+    "task": "判断前提与假设的三种语义关系。",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/anli",
+      "https://arxiv.org/abs/1910.14599v1"
+    ]
+  },
+  "taskContract": {
+    "input": "英文前提及待判断的英文假设。",
+    "output": "返回 entailment、neutral 或 contradiction 中一个标签。",
+    "environment": "离线文本分类。三个采集轮次采用不同对抗模型和上下文来源，结果应注明轮次。",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/anli",
+      "https://arxiv.org/abs/1910.14599v1"
+    ]
+  },
+  "dataProfile": {
+    "summary": "三个采集轮次各有训练、开发和测试划分。测试合计 3,200 条。",
+    "disclosure": "complete",
+    "splits": [
+      "test_r1 1,000 条、test_r2 1,000 条、test_r3 1,200 条。",
+      "样例为 test_r1，未混入训练。"
+    ],
+    "fields": [
+      "uid、premise、hypothesis、label、reason。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/facebook/anli",
+      "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+    ],
+    "scale": [
+      "三个轮次合计公开测试 3,200 条。"
+    ],
+    "files": [
+      "plain_text/test_r1-00000-of-00001.parquet：第一轮测试。"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "从固定的作者数据文件定位原始记录；不同分组的结果分开比较。"
+    ],
+    "url": "https://huggingface.co/datasets/facebook/anli",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/facebook/anli",
+      "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "ANLI 标注 CC BY-NC 4.0；本文选例中上游英文维基百科文字单独按 CC BY-SA 3.0 署名。",
+    "scope": "仅展示一条短选例及标签；维基文字单独依 CC BY-SA 署名。",
+    "boundaries": [
+      "只展示精选原始节选，不替代完整作者数据集。"
+    ],
+    "sourceUrls": [
+      "https://github.com/facebookresearch/anli/blob/main/LICENSE",
+      "https://en.wikipedia.org/w/index.php?title=Ernest_Jones_(retailer)&oldid=876131639",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "阅读区直接展示真实输入；官方参考标签在答案区，原数据按需展开。",
+    "url": "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+    ]
+  },
+  "metric": {
+    "name": "分类准确率",
+    "description": "原版比较模型预测与人工标签，按轮报告准确率。Decision Index 0.3 使用 3,200 条测试记录及原标签，但分项报告 Macro-F1，不等同于原准确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/anli",
+      "https://arxiv.org/abs/1910.14599v1",
+      "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+      "https://huggingface.co/inclusionAI/SingVL_S1_4B?hardware=radeon-740m-32gb"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "每轮依赖当时的对抗模型和采集机制；不能从一个轮次外推到任意文本领域。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/1910.14599v1",
+        "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "作者官方仓库",
+      "url": "https://github.com/facebookresearch/anli",
+      "role": "code"
+    },
+    {
+      "label": "首版论文",
+      "url": "https://arxiv.org/abs/1910.14599v1",
+      "role": "paper"
+    },
+    {
+      "label": "作者整理的官方数据",
+      "url": "https://huggingface.co/datasets/facebook/anli",
+      "role": "data"
+    },
+    {
+      "label": "固定样例文件",
+      "url": "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Decision Index 0.3 成员与划分",
+      "url": "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+      "role": "definition"
+    },
+    {
+      "label": "inclusionAI SingVL S1 27B · 采用 Decision Index 协议",
+      "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+      "role": "vendor-report"
+    },
+    {
+      "label": "作者数据许可证",
+      "url": "https://github.com/facebookresearch/anli/blob/main/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "英文维基百科历史版（前提经 ANLI 改写）",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ernest_Jones_(retailer)&oldid=876131639",
+      "role": "data"
+    },
+    {
+      "label": "上游文字许可条款",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "role": "access"
+    },
+    {
+      "label": "inclusionAI SingVL S1 4B · 公开逐项成绩",
+      "role": "vendor-report",
+      "url": "https://huggingface.co/inclusionAI/SingVL_S1_4B?hardware=radeon-740m-32gb"
+    }
+  ],
+  "related": [
+    {
+      "id": "jev-decision-index",
+      "label": "Decision Index 0.3 收录协议",
+      "detail": "该版本公开协议使用 ANLI 三轮测试，保留三类原始标签。",
+      "sourceUrls": [
+        "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+        "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+        "https://huggingface.co/inclusionAI/SingVL_S1_4B?hardware=radeon-740m-32gb"
+      ]
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "4aae63a8-fcf7-406c-a2f3-50c31c5934a9",
+        "title": "判断门店位置能否推出地理结论",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "Premise（原文节选）: Ernest Jones is a British jeweller and watchmaker. Established in 1949, its first store was opened in Oxford Street, London.\n\nHypothesis: The first Ernest Jones store was opened on the continent of Europe.\n\n判断关系属于 entailment（蕴含）、neutral（中立）还是 contradiction（矛盾）。",
+        "answer": "entailment（蕴含）",
+        "explanation": "要判断的是前提是否支持假设，而非核查珠宝商的经营历史。节选只保留与假设有关的连续原句，省略其余前提和作者推理说明。",
+        "raw": {
+          "uid": "4aae63a8-fcf7-406c-a2f3-50c31c5934a9",
+          "premise": "Ernest Jones is a British jeweller and watchmaker. Established in 1949, its first store was opened in Oxford Street, London.",
+          "hypothesis": "The first Ernest Jones store was opened on the continent of Europe.",
+          "label": 0
+        },
+        "source": "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet",
+        "references": [
+          {
+            "label": "前提上游：英文维基百科历史版（ANLI 已改写）",
+            "url": "https://en.wikipedia.org/w/index.php?title=Ernest_Jones_(retailer)&oldid=876131639"
+          }
+        ],
+        "license": "Meta/ANLI 作者的假设与标注：CC BY-NC 4.0；前提中的维基百科来源按 CC BY-SA 3.0 署名，不受前者非商业限制；前提只节选。",
+        "split": "plain_text/test_r1 · 文件第 1 条（从 1 起算）",
+        "excerpt": true
+      }
+    ]
+  }
+}
