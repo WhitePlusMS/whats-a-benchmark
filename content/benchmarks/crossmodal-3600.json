@@ -1,0 +1,275 @@
+{
+  "id": "crossmodal-3600",
+  "status": "published",
+  "order": 24580,
+  "name": "Crossmodal-3600（XM3600）",
+  "subtitle": "36 种语言的图像描述评测与图文检索数据",
+  "category": "multimodal",
+  "tags": [
+    "图像描述",
+    "多语言",
+    "图文检索"
+  ],
+  "publisher": "Google Research",
+  "brandIds": [
+    "google-research"
+  ],
+  "year": 2022,
+  "releaseDate": "2022-10-13",
+  "version": "作者公开的 3,600 张图像评测集",
+  "kind": "original",
+  "aliases": [
+    "XM3600",
+    "Crossmodal 3600",
+    "Crossmodal-3600"
+  ],
+  "researchStatus": "pass",
+  "officialDefinition": {
+    "summary": "为地理来源多样的照片生成指定语言的描述，与母语人工参考对照，而不是翻译同一条英文描述。",
+    "task": "输入一张照片，按指定语言描述画面；原论文用同图同语的人工参考比较不同模型。",
+    "sourceUrls": [
+      "https://google.github.io/crossmodal-3600/",
+      "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+      "https://aclanthology.org/2022.emnlp-main.45/"
+    ]
+  },
+  "taskContract": {
+    "input": "照片和要使用的目标语言。",
+    "output": "用目标语言生成自然语言图像描述。",
+    "environment": "原始协议为单图图像描述；独立采用方也把这些真图文对用于双向检索，成绩不可混用。",
+    "sourceUrls": [
+      "https://google.github.io/crossmodal-3600/",
+      "https://aclanthology.org/2022.emnlp-main.45/",
+      "https://arxiv.org/abs/2611.40240"
+    ]
+  },
+  "dataProfile": {
+    "summary": "3,600 张不同地理来源的评测照片，每张均有 36 种语言的人工描述。",
+    "disclosure": "complete",
+    "scale": [
+      "3,600 张图、36 种语言、261,375 条参考描述。"
+    ],
+    "splits": [
+      "官方署名表将这些图像列为 test；不是训练集。"
+    ],
+    "fields": [
+      "image/key、image/locale。",
+      "每个语言键下有 caption、caption/tokenized、caption/tokenized/lowercase。"
+    ],
+    "files": [
+      "captions.zip 内 captions.jsonl；图像署名清单单独提供。"
+    ],
+    "sourceUrls": [
+      "https://google.github.io/crossmodal-3600/",
+      "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+      "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+      "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://google.github.io/crossmodal-3600/",
+    "requirements": [
+      "项目页提供描述、图片来源及署名清单；复用每张照片需分别查看原许可。"
+    ],
+    "sourceUrls": [
+      "https://google.github.io/crossmodal-3600/",
+      "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+      "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "参考描述：Google LLC，CC BY 4.0；本例照片：Brian Solis，CC BY 2.0。",
+    "scope": "只显示同一测试记录的一张照片和两种语言的人工参考；不镜像整套数据。",
+    "boundaries": [
+      "照片取自论文附录中的同图，文件未另裁切、未加标题或生成内容。",
+      "不同照片的署名和许可不一定相同，参考描述许可不扩展到全部照片。"
+    ],
+    "sourceUrls": [
+      "https://google.github.io/crossmodal-3600/",
+      "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845",
+      "https://www.flickr.com/photos/briansolis/5129089526",
+      "https://creativecommons.org/licenses/by/2.0/",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认直接看原始测试照片；可展开同图的英语与中文人工参考，也可查原始字段。",
+    "url": "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+    "sourceUrls": [
+      "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+      "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+    ]
+  },
+  "metric": {
+    "name": "图像描述 CIDEr；检索采用方可另报 Recall@1",
+    "description": "论文用 CIDEr 比较生成描述与同语言的人工参考，并与人工偏好对照；Mistral 的检索结果是图搜文和文搜图的 Recall@1，不是描述得分。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://aclanthology.org/2022.emnlp-main.45/",
+      "https://arxiv.org/abs/2611.40240"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "人工参考描述不是唯一正确表达；词形、表述习惯和语言的分词会影响自动分数，不宜把各语言数字直接当成人工质量判定。",
+      "sourceUrls": [
+        "https://aclanthology.org/2022.emnlp-main.45/",
+        "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/"
+      ]
+    }
+  ],
+  "interpretation": {
+    "versionChanges": {
+      "text": "2022-10-13 为 Google Research 宣布数据开放的日期；论文初版更早，后续 EMNLP 正式发表。",
+      "sourceUrls": [
+        "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+        "https://aclanthology.org/2022.emnlp-main.45/"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "url": "https://google.github.io/crossmodal-3600/",
+      "label": "Google Research 项目及许可",
+      "role": "definition"
+    },
+    {
+      "url": "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+      "label": "Google Research 数据公开公告",
+      "role": "release"
+    },
+    {
+      "url": "https://aclanthology.org/2022.emnlp-main.45/",
+      "label": "EMNLP 正式论文",
+      "role": "paper"
+    },
+    {
+      "url": "https://arxiv.org/html/2205.12522v2#A1",
+      "label": "论文附录图 4 与同题参考描述",
+      "role": "paper"
+    },
+    {
+      "url": "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+      "label": "36 语原始描述文件",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845",
+      "label": "本图官方署名清单第 845 行",
+      "role": "data"
+    },
+    {
+      "url": "https://arxiv.org/html/2205.12522v2/figures/06c5f87181c30e00.jpeg",
+      "label": "附录原尺寸照片文件",
+      "role": "data"
+    },
+    {
+      "url": "https://www.flickr.com/photos/briansolis/5129089526",
+      "label": "Brian Solis 同题原照片与许可",
+      "role": "access"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40240",
+      "label": "Mistral CLIPstral 采用的检索协议",
+      "role": "vendor-report"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.0/",
+      "label": "图像 CC BY 2.0 条款",
+      "role": "access"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "label": "参考标注 CC BY 4.0 条款",
+      "role": "access"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchNotes": [
+    {
+      "text": "从官方归档 captions.jsonl 第 62 行取同键记录 06c5f87181c30e00，与署名清单行 845 及论文图 4 对齐。原记录含 36 种语言；这里只展示 en 和 zh。",
+      "sourceUrls": [
+        "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+        "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845",
+        "https://arxiv.org/html/2205.12522v2#A1"
+      ]
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "06c5f87181c30e00",
+        "title": "正式测试图：展厅里的复古跑车",
+        "type": "image",
+        "prompt": "看这张照片，任选中文或英文，写一句自然的描述，说明画面中显眼的物体和场景。",
+        "promptOrigin": "editorial",
+        "explanation": "照片是给模型的原始输入。参考答案区保留作者发布的两条英文、两条中文人工描述；这不是模型输出，也不是该图唯一正确的说法。其余 34 种语言已省略。",
+        "answer": "英语人工参考：\nThe branded classic cars in a row at display.\nA vintage sports car in a showroom with many other vintage sports cars.\n\n中文人工参考：\n在展厅里停靠着一排老爷车正在展出，离得最近的是这一辆灰色的\n车展中都是保时捷敞篷跑车",
+        "raw": {
+          "image/key": "06c5f87181c30e00",
+          "image/locale": "de",
+          "en": {
+            "caption": [
+              "The branded classic cars in a row at display.",
+              "A vintage sports car in a showroom with many other vintage sports cars."
+            ],
+            "caption/tokenized": [
+              "The branded classic cars in a row at display .",
+              "A vintage sports car in a showroom with many other vintage sports cars ."
+            ],
+            "caption/tokenized/lowercase": [
+              "the branded classic cars in a row at display .",
+              "a vintage sports car in a showroom with many other vintage sports cars ."
+            ]
+          },
+          "zh": {
+            "caption": [
+              "在展厅里停靠着一排老爷车正在展出，离得最近的是这一辆灰色的",
+              "车展中都是保时捷敞篷跑车"
+            ],
+            "caption/tokenized": [
+              "在 展厅 里 停靠 着 一 排 老爷 车 正在 展出 ， 离 得 最近 的 是 这 一辆 灰色 的",
+              "车展 中 都是 保时捷 敞篷 跑车"
+            ],
+            "caption/tokenized/lowercase": [
+              "在 展厅 里 停靠 着 一 排 老爷 车 正在 展出 ， 离 得 最近 的 是 这 一辆 灰色 的",
+              "车展 中 都是 保时捷 敞篷 跑车"
+            ]
+          }
+        },
+        "source": "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+        "license": "原图 Brian Solis / CC BY 2.0，人工参考 Google LLC / CC BY 4.0；分别处理。",
+        "licensePath": "licenses/crossmodal-3600-06c5f87181c30e00.txt",
+        "split": "正式评测 test · captions.jsonl 第 62 行 · 06c5f87181c30e00",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/crossmodal-3600-06c5f87181c30e00.jpg",
+            "width": 641,
+            "height": 479,
+            "alt": "展厅内的复古跑车。",
+            "caption": "同题输入照片：Porsche Museum, Stuttgart，Brian Solis，CC BY 2.0；论文附录所附原图文件。",
+            "source": "https://arxiv.org/html/2205.12522v2/figures/06c5f87181c30e00.jpeg"
+          }
+        ],
+        "references": [
+          {
+            "label": "官方同题照片署名",
+            "url": "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+          },
+          {
+            "label": "原摄影作品与许可",
+            "url": "https://www.flickr.com/photos/briansolis/5129089526"
+          }
+        ]
+      }
+    ]
+  }
+}
