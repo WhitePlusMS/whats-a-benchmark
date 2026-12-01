@@ -762,13 +762,17 @@ test("DAYJOB Finance 默认并列原始汇总值、输出和独立复算要求",
   assert.match(shown, /c004：.*不把汇总的 2838 当成.*真实支票量/);
 });
 
-test("DAYJOB Tax 默认展示同一日志定义、工作底稿与核验天数", async () => {
+test("DAYJOB Tax 默认展示日志定义和工作底稿，核验天数须主动展开", async () => {
   const { item, sampleFile } = await load("dayjob-tax");
   assert.deepEqual(item.brandIds, ["surge-ai"]);
   assert.equal(sampleFile?.samples[0]?.id, "tax_f9d73a67");
   const { shown } = await renderDefault(item, sampleFile);
   assert.match(shown, /counts working days actually performing work/);
-  assert.match(shown, /GA 12 天、TN 2 天、KY 35 天、WV 4 天/);
+  assert.doesNotMatch(shown, /GA 12|Georgia 12|Kentucky 35/);
+  const source = sampleFile?.samples[0]?.raw;
+  assert.equal(typeof source, "string");
+  assert.match(String(source), /Georgia 12, Tennessee 2, Kentucky 35, and West Virginia 4/);
+  assert.equal(sampleFile?.samples[1]?.id, "tax_c2b4af4b");
   assert.match(shown, /Form 1120-S 草稿和调查工作底稿/);
   assert.match(shown, /c003：.*现场工作日须与派工日志一致/);
 });
