@@ -114,7 +114,7 @@
   },
   "limitations": [
     {
-      "text": "固定 revision 的公开记录包含完整题面；样例未复制 expected-answer、测试或评分器内容，数据卡仍要求不得训练或在线发布解答。",
+      "text": "固定 revision 的公开记录包含完整题面，数据卡要求不得用于模型训练或在线发布解答。",
       "sourceUrls": [
         "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
         "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet"
@@ -235,7 +235,7 @@
     }
   ],
   "verifiedAt": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-11-29",
     "samples": [
@@ -244,12 +244,16 @@
         "title": "全息 Weyl 反常：求展开系数",
         "type": "code",
         "prompt": "给定全息理论的 Weyl 缩放及题面列出的张量，求八维反常表达式 X⁽⁴⁾ 展开中各项的系数。\n\n按题面所列顺序提交系数列表 list[float]。 完整题面和符号定义见「原始数据」。",
-        "explanation": "固定原版 notebook 的求解目标和提交模板已核对；不展示解答、评分测试或隐藏材料。",
+        "explanation": "全息 Weyl 反常问题：在 d≤8 边界度规变换下提取 X^(4) 中 11 个曲率不变量项的系数，按代码模板顺序返回浮点列表。",
         "raw": {
           "problem_id": "Challenge_1_main",
           "problem_type": "main",
+          "problem_index": null,
           "problem_description": "\n\n# Problem setup:\nConsider a quantum field theory with holographic dual. Under a Weyl transformation, the boundary metric transforms as $\\gamma_{\\mu\\nu}^{(0)}\\to{\\cal B}^{-2}(x)\\gamma_{\\mu\\nu}^{(0)}$. The Weyl anomaly ${\\cal A}_k$ of the theory in $2k$ dimensions appears in the transformation of the partition function:\n\\begin{align}\nZ[\\gamma_{\\mu\\nu}^{(0)}]\\to e^{-{\\cal A}_k}Z[{\\cal B}(x)^{-2}\\gamma^{(0)}].\n\\end{align}\nThis can be computed by evaluating the on-shell action of the bulk gravitational theory.\n\nThe holographic Weyl anomaly in $d\\leqslant8$ can be express using the following quantities:\n\\begin{align}\nP_{\\mu\\nu}={}&R^{(0)}_{\\mu\\nu}-\\frac{R^{(0)}}{2(d-1)}\\gamma_{\\mu\\nu}^{(0)}\\,,\\\\\nB_{\\mu\\nu}={}&\\frac{1}{d-2}\\big(\\nabla^{(0)}_\\rho\\nabla_{(0)}^\\rho  P_{\\mu\\nu}-\\nabla^{(0)}_\\rho\\nabla^{(0)}_{\\nu} P_{\\mu}{}^{\\rho}- W^{(0)}_{\\rho\\nu\\mu\\sigma} P^{\\sigma\\rho}\\big)\\,,\\\\\nO_{\\mu\\nu}={}&\\nabla_{(0)}^\\lambda\\nabla^{(0)}_\\lambda B_{\\mu\\nu}-2W^{(0)}_{\\rho\\nu\\mu\\lambda}B^{\\lambda\\rho}-\\frac{4}{d-2}B_{\\mu\\nu}P^\\mu{}_\\mu+\\frac{2(d-4)}{(d-2)^2}\\big(2P^{\\rho\\lambda}\\nabla^{(0)}_\\lambda C_{(\\mu\\nu)\\rho}\\\\\n&+\\nabla^{(0)}_\\lambda PC_{(\\mu\\nu)}{}^\\lambda-C^{\\rho}{}_{\\mu}{}^{\\lambda}C_{\\lambda\\nu\\rho}+ \\nabla_{(0)}^\\lambda P^\\rho{}_{(\\mu}C_{\\nu)\\rho\\lambda}-W^{(0)}_{\\rho\\mu\\nu\\lambda}P^{\\lambda}{}_\\sigma P^{\\sigma\\rho}\\big)\\,,\\\\\n\\Omega_{\\mu\\nu}={}&\\nabla_{(0)}^\\lambda\\nabla^{(0)}_\\lambda B_{\\mu\\nu}-2W^{(0)}_{\\rho\\nu\\mu\\lambda}B^{\\lambda\\rho}-4B_{\\mu\\nu}P^\\mu{}_\\mu+2(d-4)\\big(2P^{\\rho\\lambda}\\nabla^{(0)}_\\lambda C_{(\\mu\\nu)\\rho}\\\\\n&+\\nabla^{(0)}_\\lambda PC_{(\\mu\\nu)}{}^\\lambda-C^{\\rho}{}_{\\mu}{}^{\\lambda}C_{\\lambda\\nu\\rho}+ \\nabla_{(0)}^\\lambda P^\\rho{}_{(\\mu}C_{\\nu)\\rho\\lambda}-W^{(0)}_{\\rho\\mu\\nu\\lambda}P^{\\lambda}{}_\\sigma P^{\\sigma\\rho}\\big)+P_{\\mu\\rho}P^{\\rho\\sigma}P_{\\sigma\\nu},\n\\end{align}\nwhere $R^{(0)}_{\\mu\\nu}$ is the Ricci tensor for the boundary metric $\\gamma_{\\mu\\nu}^{(0)}$, $\\nabla^{(0)}_\\mu$ is the covariant derivative associated with $\\gamma^{(0)}_{ij}$ on the boundary, $W^{(0)}_{\\rho\\nu\\mu\\sigma}$ is the Weyl tensor on the boundary, and $C_{\\mu\\nu\\rho}=\\nabla^{(0)}_\\rho P_{\\mu\\nu}-\\nabla^{(0)}_\\nu P_{\\mu\\rho}$.\n\nThe final expression will have the form\n\\begin{align}\n{\\cal A}_4=&-\\frac{L^7}{8\\pi G}\\int d^8x\\sqrt{-\\det\\gamma^{(0)}}X^{(4)}\\ln {\\cal B},\n\\end{align}\nwhere $X^{(4)}$ may contain the following terms: $\\text{tr}(P^4)$, $\\text{tr}(P^3)$, $\\text{tr}(P^3)\\text{tr}(P)$, $\\text{tr}(BP)$, $\\text{tr}(BP^2)$, $\\text{tr}(B^2)$, $\\text{tr}(B^2P)$, $\\text{tr}(OP)$, $\\text{tr}(OP^2)$, $\\text{tr}(\\Omega)$, $\\text{tr}(\\Omega P)$.\n\n# Main problem:\nDetermine the coefficients of these terms in $X^{(4)}$.",
-          "metadata_notebook_path": "data/public_test_challenges/Challenge_1.ipynb"
+          "code_template": "def answer():\n    r\"\"\"\n    Return coefficients of the terms.\n\n    Input\n    ----------\n    None\n\n    Output\n    ----------\n    coeffs: list[float], the coefficients of terms in $X^{(4)}$, in the order given in the problem\n    \"\"\"\n    # ------------------ FILL IN YOUR RESULTS BELOW ------------------\n    coeffs = ...\n    # ---------------------------------------------------------------\n\n    return coeffs",
+          "metadata_notebook_path": "data/public_test_challenges/Challenge_1.ipynb",
+          "metadata_problem_setup": "\n\n# Problem setup:\nConsider a quantum field theory with holographic dual. Under a Weyl transformation, the boundary metric transforms as $\\gamma_{\\mu\\nu}^{(0)}\\to{\\cal B}^{-2}(x)\\gamma_{\\mu\\nu}^{(0)}$. The Weyl anomaly ${\\cal A}_k$ of the theory in $2k$ dimensions appears in the transformation of the partition function:\n\\begin{align}\nZ[\\gamma_{\\mu\\nu}^{(0)}]\\to e^{-{\\cal A}_k}Z[{\\cal B}(x)^{-2}\\gamma^{(0)}].\n\\end{align}\nThis can be computed by evaluating the on-shell action of the bulk gravitational theory.\n\nThe holographic Weyl anomaly in $d\\leqslant8$ can be express using the following quantities:\n\\begin{align}\nP_{\\mu\\nu}={}&R^{(0)}_{\\mu\\nu}-\\frac{R^{(0)}}{2(d-1)}\\gamma_{\\mu\\nu}^{(0)}\\,,\\\\\nB_{\\mu\\nu}={}&\\frac{1}{d-2}\\big(\\nabla^{(0)}_\\rho\\nabla_{(0)}^\\rho  P_{\\mu\\nu}-\\nabla^{(0)}_\\rho\\nabla^{(0)}_{\\nu} P_{\\mu}{}^{\\rho}- W^{(0)}_{\\rho\\nu\\mu\\sigma} P^{\\sigma\\rho}\\big)\\,,\\\\\nO_{\\mu\\nu}={}&\\nabla_{(0)}^\\lambda\\nabla^{(0)}_\\lambda B_{\\mu\\nu}-2W^{(0)}_{\\rho\\nu\\mu\\lambda}B^{\\lambda\\rho}-\\frac{4}{d-2}B_{\\mu\\nu}P^\\mu{}_\\mu+\\frac{2(d-4)}{(d-2)^2}\\big(2P^{\\rho\\lambda}\\nabla^{(0)}_\\lambda C_{(\\mu\\nu)\\rho}\\\\\n&+\\nabla^{(0)}_\\lambda PC_{(\\mu\\nu)}{}^\\lambda-C^{\\rho}{}_{\\mu}{}^{\\lambda}C_{\\lambda\\nu\\rho}+ \\nabla_{(0)}^\\lambda P^\\rho{}_{(\\mu}C_{\\nu)\\rho\\lambda}-W^{(0)}_{\\rho\\mu\\nu\\lambda}P^{\\lambda}{}_\\sigma P^{\\sigma\\rho}\\big)\\,,\\\\\n\\Omega_{\\mu\\nu}={}&\\nabla_{(0)}^\\lambda\\nabla^{(0)}_\\lambda B_{\\mu\\nu}-2W^{(0)}_{\\rho\\nu\\mu\\lambda}B^{\\lambda\\rho}-4B_{\\mu\\nu}P^\\mu{}_\\mu+2(d-4)\\big(2P^{\\rho\\lambda}\\nabla^{(0)}_\\lambda C_{(\\mu\\nu)\\rho}\\\\\n&+\\nabla^{(0)}_\\lambda PC_{(\\mu\\nu)}{}^\\lambda-C^{\\rho}{}_{\\mu}{}^{\\lambda}C_{\\lambda\\nu\\rho}+ \\nabla_{(0)}^\\lambda P^\\rho{}_{(\\mu}C_{\\nu)\\rho\\lambda}-W^{(0)}_{\\rho\\mu\\nu\\lambda}P^{\\lambda}{}_\\sigma P^{\\sigma\\rho}\\big)+P_{\\mu\\rho}P^{\\rho\\sigma}P_{\\sigma\\nu},\n\\end{align}\nwhere $R^{(0)}_{\\mu\\nu}$ is the Ricci tensor for the boundary metric $\\gamma_{\\mu\\nu}^{(0)}$, $\\nabla^{(0)}_\\mu$ is the covariant derivative associated with $\\gamma^{(0)}_{ij}$ on the boundary, $W^{(0)}_{\\rho\\nu\\mu\\sigma}$ is the Weyl tensor on the boundary, and $C_{\\mu\\nu\\rho}=\\nabla^{(0)}_\\rho P_{\\mu\\nu}-\\nabla^{(0)}_\\nu P_{\\mu\\rho}$.\n\nThe final expression will have the form\n\\begin{align}\n{\\cal A}_4=&-\\frac{L^7}{8\\pi G}\\int d^8x\\sqrt{-\\det\\gamma^{(0)}}X^{(4)}\\ln {\\cal B},\n\\end{align}\nwhere $X^{(4)}$ may contain the following terms: $\\text{tr}(P^4)$, $\\text{tr}(P^3)$, $\\text{tr}(P^3)\\text{tr}(P)$, $\\text{tr}(BP)$, $\\text{tr}(BP^2)$, $\\text{tr}(B^2)$, $\\text{tr}(B^2P)$, $\\text{tr}(OP)$, $\\text{tr}(OP^2)$, $\\text{tr}(\\Omega)$, $\\text{tr}(\\Omega P)$.",
+          "metadata_tag": ""
         },
         "source": "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/data/public_test_challenges/Challenge_1.ipynb",
         "license": "Apache-2.0 — fixed HF dataset revision metadata",
@@ -274,7 +278,7 @@
         "title": "宇宙暴胀：计算 e-fold 次数",
         "type": "code",
         "prompt": "代入题面中的暴胀模型参数和初值，计算演化至 t = 25,000 时的 e-fold 次数。\n\n在无参数的 answer() 中返回浮点数 efolds。 完整题面和符号定义见「原始数据」。",
-        "explanation": "固定原版 notebook 的求解目标和提交模板已核对；不展示解答、评分测试或隐藏材料。",
+        "explanation": "该题设置含挠率与 Chern–Simons 项的 Palatini 引力及 FRW 背景，给定初值和势函数，要求在 t=25000 处求暴胀 e-fold 数。",
         "raw": {
           "problem_id": "Challenge_10_main",
           "problem_type": "main",
@@ -308,7 +312,7 @@
         "title": "场论：求两个单圈 β 函数",
         "type": "code",
         "prompt": "根据题面中的场论模型，求 Δ 和 x 的单圈 β 函数。题设约定正 β 表示红外趋向强耦合。\n\n提交按 Δ、x 顺序排列的两个 SymPy 表达式。 完整题面和符号定义见「原始数据」。",
-        "explanation": "固定原版 notebook 的求解目标和提交模板已核对；不展示解答、评分测试或隐藏材料。",
+        "explanation": "题面给出 Majorana 费米子与紧致玻色场的 (1+1) 维耦合拉氏量，要求按指定红外流向约定求 Δ 与其标度维数 x 的一圈 β 函数。",
         "raw": {
           "problem_id": "Challenge_11_main",
           "problem_type": "main",
@@ -342,7 +346,7 @@
         "title": "零模置换：求初末基态相位",
         "type": "code",
         "prompt": "按题面给出四站点隧穿循环与零模置换，求指定融合通道下的初态和末态之间的相位。\n\n返回依赖题面参数与融合通道的 SymPy 表达式。 完整题面和符号定义见「原始数据」。",
-        "explanation": "固定原版 notebook 的求解目标和提交模板已核对；不展示解答、评分测试或隐藏材料。",
+        "explanation": "题目描述 Z_N parafermion 四站点隧穿循环及随后的零模置换，要求给出初末基态间相位，并用各链接的整数融合通道和 q 表示。",
         "raw": {
           "problem_id": "Challenge_12_main",
           "problem_type": "main",
@@ -376,7 +380,7 @@
         "title": "共形场论：求 Verlinde 线期望值",
         "type": "code",
         "prompt": "令 k=2，恒等算符期望值归一为 1，求题面所列 Verlinde 线的期望值。\n\n返回集合，每个元素是四个标签和一个期望值组成的五元组。 完整题面和符号定义见「原始数据」。",
-        "explanation": "固定原版 notebook 的求解目标和提交模板已核对；不展示解答、评分测试或隐藏材料。",
+        "explanation": "题目给 Moore–Read 态边缘 CFT 的主场标签与电子算符，固定 k=2，要求列出各 Verlinde 线标签及其期望值。",
         "raw": {
           "problem_id": "Challenge_13_main",
           "problem_type": "main",
@@ -407,5 +411,14 @@
       }
     ]
   },
-  "releaseDate": "2025-11-21"
+  "releaseDate": "2025-11-21",
+  "researchNotes": [
+    {
+      "text": "站内样例仅保留题面与 code_template，未复制 expected-answer、测试或评分器内容。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet"
+      ]
+    }
+  ]
 }

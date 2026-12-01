@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-01 · 复核数理与逻辑推理评测卡（PR #46 审查修复）
+
+基于对 PR #46（`f0e650f`，共 34 张数理与逻辑推理评测卡）的独立代码审查与逐卡联网核验，分两阶段完成回归与样例准确性修复及结构文案规范清理：
+
+- **回归恢复与真实字段修复**：恢复 `simplebench.json`（7 条）、`critpt.json`（4 条）及 `matharena-arxivlean.json`（5 条）在 PR #46 中被同质化模板覆盖的逐题解析；为 `critpt.json` 第 1 题补齐缺失的 `problem_index`、`code_template`、`metadata_problem_setup` 与 `metadata_tag`；将 `critpt-v2.json`、`horizonmath.json`、`fev-bench.json`、`gift-eval-ctx.json`、`time-series-time.json` 样例 `raw` 中的自造或 `*_excerpt` 键名替换为上游真实字段（并清理 `frontiermath*` `raw` 中的答案混写与中文前缀）；将 `gift-eval.json` 样例 2 的 `/rows` 接口与 `aime-2025.json`、`graphwalks.json`、`matharena-*`、`gift-eval-ctx.json` 中的 `/blob/main/` 链接全部固定到具体 commit SHA；将 `gift-eval-ctx.json` 误用的 `licenses/lhtb-apache-2-0.txt` 替换为专用 `licenses/giftevalctx-apache-2-0.txt`。
+- **学科与题型覆盖补齐**：`horizonmath.json` 新增 `benchmark_best_known`（`schur_6`）与 `new_construction`（`sum_three_cubes_627`）真实记录并补充 `licenses/horizonmath-mit.txt`；`frontierscience.json` 补齐化学（`C4H6` 异构体）与生物（`cGAS-STING`）公开样题，修复此前仅剩物理题的覆盖回退；`arc-challenge.json` 新增数字标签（`1–4`）样题 `NYSEDREGENTS_2015_8_9` 并同步 `licenses/arc-challenge-sample.txt`；`opendecisions.json` 新增 `noul`（`jb16-jaggedness-e35296cd92`）与 `score`（`jb16-jaggedness-857263ea45`）题型样例并更新 `licenses/opendecisions-cc-by-sa-4-0.txt`。
+- **字段职责、防剧透与文案规范**：将 `aime-2024`、`aime-2025`、`gsm8k`（保留 `2026-04-08` 归档区分说明）、`arc-agi-2`、`arc-challenge`、`critpt`、`critpt-v2`、`frontiermath-v2-tiers-1-3`、`frontiermath-v2-tier-4` 中错置于 `limitations` 的站点取样/日期选取/未复制材料说明迁入 `researchNotes`；清除 `aime-2026`、`graphwalks`、`matharena-arxivmath`、`matharena-brokenarxiv` 非选择题 `explanation` 中的答案或扰动剧透；将 `aime-2024`、`aime-2025`、`math-500`、`chess-puzzles`、`graphwalks`、`matharena-*`、`frontierscience-research` 的复制粘贴模板解析改写为逐题专属解析，清理 `arc-agi-2`、`arc-agi-3`、`frontierscience`、`autoformbench`、`autoform-hard`、`gift-eval` 中的 GPT 防御性免责套话，并统一刷新受影响卡片的 `updatedAt`。
+
 ## 2026-12-01 · 复核知识与专业问答评测卡（PR #51 审查修复）
 
 基于对 PR #51（`codex/catalog-audit-knowledge`，共 33 个提交、31 张评测卡）的逐条联网复核，分两批完成回归修复、样例增补与文本规范清理：
