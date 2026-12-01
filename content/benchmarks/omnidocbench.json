@@ -2,7 +2,7 @@
   "aliases": [],
   "related": [],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "id": "omnidocbench",
   "name": "OmniDocBench",
   "subtitle": "复杂文档的内容识别与结构解析能力",
@@ -13,7 +13,7 @@
   ],
   "publisher": "OpenDataLab / 研究合作者",
   "year": 2024,
-  "version": "版本须随报告记录",
+  "version": "2024 年首发；v1.6 更新评测页与匹配方法，v1.7 加入技能式评测支持",
   "metric": {
     "name": "编辑距离 / 表格与公式等分项指标",
     "direction": "mixed",
@@ -27,17 +27,17 @@
   },
   "limitations": [
     {
-      "text": "v1.7 的记录没有明确说明数据文件是否同步更新；不可假定其与 v1.6 数据完全相同或不同。",
+      "text": "v1.6 更改了页面及预测匹配算法。比较不同报告时应对齐数据与评分脚本；v1.7 公告提到技能式评测，不足以证明页面是否再次变动。",
       "sourceUrls": [
-        "https://github.com/opendatalab/OmniDocBench",
-        "https://huggingface.co/datasets/opendatalab/OmniDocBench",
-        "https://github.com/opendatalab/OmniDocBench#updates"
+        "https://github.com/opendatalab/OmniDocBench#updates",
+        "https://huggingface.co/datasets/opendatalab/OmniDocBench"
       ]
     },
     {
-      "text": "在两条 demo 中，官方 JPEG 的像素宽高与 page_info 的宽高字段顺序互换；坐标与文件页号保留原值，不据此推断其他页面的标注。",
+      "text": "端到端总分会把文本、表格、公式的差异合在一起；总分相近不代表三个模块或不同文档类型上的表现相同。",
       "sourceUrls": [
-        "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json"
+        "https://github.com/opendatalab/OmniDocBench#updates",
+        "https://arxiv.org/abs/2412.07626"
       ]
     }
   ],
@@ -83,8 +83,23 @@
       "role": "data"
     },
     {
-      "label": "2026-10-19 核验的官方原始记录",
+      "label": "旧版核验使用的许可链接",
       "url": "https://github.com/opendatalab/OmniDocBench#data-license",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/opendatalab/OmniDocBench#copyright-statement",
+      "label": "现行官方数据版权声明",
+      "role": "access"
+    },
+    {
+      "url": "https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+      "label": "固定版 Hugging Face 文件目录",
+      "role": "data"
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/parquet?dataset=opendatalab%2FOmniDocBench",
+      "label": "Hugging Face 图像预览 Parquet 文件入口",
       "role": "data"
     }
   ],
@@ -114,29 +129,34 @@
     ]
   },
   "dataProfile": {
-    "summary": "OmniDocBench 提供文档页面及组件标注数据；README 与 HF Viewer 的计数口径不同。",
+    "summary": "文档页配套组件标注，覆盖文本、公式、表格、版面和阅读顺序。",
     "disclosure": "partial",
     "scale": [
-      "README 报告 1,651 页、10 种文档类型、5 种版面类型和 5 种语言；HF 显示 1,657 rows。",
+      "官方报告 1,651 页、10 种文档类型、5 种版面、5 种语言；HF 预览的 1,657 行另含 6 张说明图，不计入评测页。",
       "v1.6 更新加入 296 页并调整标注。"
     ],
     "splits": [
-      "HF 当前预览的 default/train 为数据集加载标签（1,657 行），不能当作论文定义的训练集；本页展示独立官方 demo 的节选。"
+      "Hugging Face 的 default/train 是图片预览的加载名称，不是论文的训练划分。作者仓库另附一份独立 demo。"
     ],
     "fields": [
-      "原始 demo 的 page_info 包含文件名、页号、宽高和页面属性；layout_dets 记录类别、多边形坐标、阅读顺序和识别文本。"
+      "page_info 记录文件名、页号、宽高与页面属性；layout_dets 记录类别、坐标、顺序及按组件类型提供的文本、LaTeX 或 HTML。"
     ],
-    "files": [],
+    "files": [
+      "正式数据在 OmniDocBench.json 与 images/；官方 demo 另附小规模标注与匹配的原页图。"
+    ],
     "sourceUrls": [
       "https://github.com/opendatalab/OmniDocBench",
       "https://huggingface.co/datasets/opendatalab/OmniDocBench",
-      "https://github.com/opendatalab/OmniDocBench#updates"
+      "https://github.com/opendatalab/OmniDocBench#updates",
+      "https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+      "https://datasets-server.huggingface.co/parquet?dataset=opendatalab%2FOmniDocBench",
+      "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "评测代码与数据入口公开可访问，数据可从官方 Hugging Face、OpenDataLab 页面获取。公开下载不表示 PDF 页面及其识别内容可无限制转载；官方声明数据仅供研究使用、不可商用。"
+      "官方 Hugging Face 与 OpenDataLab 提供下载入口。原页和标注的研究使用及转载边界见下方许可。"
     ],
     "url": "https://github.com/opendatalab/OmniDocBench",
     "sourceUrls": [
@@ -148,33 +168,36 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "官方README：demo仅供研究、不可商用；第三方原页权利另计。",
-    "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+    "scope": "保留选定页面的元数据及少量原生标注，包含短文字、单条公式和一张事实型小表的识别结果；原页链接指回作者 demo。",
     "boundaries": [
       "页面元数据page_no与文件名页号有差异时均保留原值。",
-      "站内仅展示标注结构节选；原图仅提供作者 demo 外链，不复制第三方页面。"
+      "不转载页图、整页标注、论文正文或手写笔记正文。Apache 代码许可不覆盖原文档。"
     ],
     "sourceUrls": [
       "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
-      "https://github.com/opendatalab/OmniDocBench#data-license"
+      "https://github.com/opendatalab/OmniDocBench#copyright-statement"
     ]
   },
   "sampleAccess": {
     "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
     "status": "local",
-    "reason": "四条真实页面标注节选可查看。各案例可打开作者 demo 中对应的原页 JPEG；本站不托管图片，也不把节选当作完整评测。",
+    "reason": "六条官方 demo 案例覆盖标题、独立公式与表格。各题可打开对应的作者原页，参考标注不等同于整页输出。",
     "sourceUrls": [
       "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
       "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
-      "https://github.com/opendatalab/OmniDocBench#data-license"
+      "https://github.com/opendatalab/OmniDocBench#data-license",
+      "https://github.com/opendatalab/OmniDocBench#copyright-statement"
     ]
   },
   "researchNotes": [
     {
-      "text": "Hugging Face 页面显示 1,657 rows，而仓库 README 记载 1,651 PDF 页面；条目与页面的映射及当前数据快照差异未逐项核查。",
+      "text": "曾记录 HF 预览 1,657 行与 README 1,651 页的口径差异。2026-12-01 逐条读取预览 Parquet 路径：1,651 项与固定版 images/ 目录一一对应，其余六项为根目录说明图（3 张图各有 JPG/PNG）。",
       "sourceUrls": [
         "https://github.com/opendatalab/OmniDocBench",
         "https://huggingface.co/datasets/opendatalab/OmniDocBench",
-        "https://github.com/opendatalab/OmniDocBench#updates"
+        "https://github.com/opendatalab/OmniDocBench#updates",
+        "https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+        "https://datasets-server.huggingface.co/parquet?dataset=opendatalab%2FOmniDocBench"
       ]
     },
     {
@@ -209,18 +232,26 @@
         "https://huggingface.co/datasets/opendatalab/OmniDocBench",
         "https://github.com/opendatalab/OmniDocBench#updates"
       ]
+    },
+    {
+      "text": "2024-12-10 是论文首次公开日期，独立于后来数据与评测代码的版本。2026-12-01 对照固定 demo 的原页与标注；例 8、12、15 的 JPEG 实际宽高顺序与 page_info 相反，按原坐标读取，并保留源字段值与页号。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2412.07626",
+        "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
+        "https://github.com/opendatalab/OmniDocBench#updates"
+      ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "omnidocbench-demo-index-0-page-7",
         "title": "PPT 转 PDF 第 7 页文档解析",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "查看官方PPT页面中一条真实标题标注，了解文字、类别、多边形与阅读顺序如何记录。",
+        "prompt": "打开作者 demo 原页，转写左上方带项目符号的粗体标题，保留符号。",
         "raw": {
           "page_info": {
             "page_attribute": {
@@ -277,7 +308,7 @@
             }
           ]
         },
-        "explanation": "原标注文本是“- Human Factors”，类别为title，保留anno_id=2、order=1以及原始多边形和字跨度；这是一条文档解析标注，而非本站编造的OCR题。页面图未复制，不能在本站核对完整页面解析。",
+        "explanation": "节选一个标题块：块级文字与其内原始文字片段各有自己的多边形。",
         "source": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
         "license": "官方README标注demo仅供研究、不可商用；这里只引页面元数据和一条短标题标注，不复制第三方页面/图片或整页标注。Apache代码许可未外推到数据。",
         "split": "官方 demo JSON · index=0 · page_no=7 · source=PPT2PDF · English · single_column",
@@ -287,15 +318,16 @@
             "label": "打开作者 demo 中的同题原页（外链）",
             "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/images/yanbaopptmerge_SE05.pdf_7.jpg"
           }
-        ]
+        ],
+        "answer": "- Human Factors"
       },
       {
         "id": "omnidocbench-official-demo-index-2-page-4",
         "title": "学术论文 · 章节标题标注",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "页面文档类型：academic_literature；布局：double_column。请关注所选标注框中的原始文字及其版面类别。",
-        "explanation": "此页原标注将“3. Results and discussion”识别为 title，保留其原始多边形坐标、order、anno_id 和文本；论文来源页面不作为本站媒体复制。该标题表示结果讨论章节的起点。",
+        "prompt": "打开作者 demo 原页，转写左栏 2.9 小节之后出现的粗体章节标题，保留节号。",
+        "explanation": "节选左栏一个标题块；标题本身和阅读顺序分属不同字段。",
         "raw": {
           "page_info": {
             "page_attribute": {
@@ -364,15 +396,16 @@
             "label": "打开作者 demo 中的同题原页（外链）",
             "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/images/docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg"
           }
-        ]
+        ],
+        "answer": "3. Results and discussion"
       },
       {
         "id": "omnidocbench-official-demo-index-8-exam-title",
         "title": "练习试卷 · 页面标题",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "查看官方试卷页面的一条真实标题标注；原布局值为1andmore_column。",
-        "explanation": "该页原始title标注是练习册的页面标题“ISAT Practice Cumulative, Chapters 1-9”，显示累计练习卷的章节范围；只保留这个短标题标注及其真实bbox元数据，不复制整页考试图或题目正文。 官方 JPEG 的像素宽高与 page_info 的宽高字段顺序互换；保留源值，不据此改变原坐标。",
+        "prompt": "打开作者 demo 原页，转写试卷顶部的主标题和紧接其下的副标题，按阅读顺序输出。",
+        "explanation": "节选一条跨两行的标题标注，行级文字和块级合并文本可在原始记录对照。",
         "raw": {
           "page_info": {
             "page_attribute": {
@@ -455,15 +488,16 @@
             "label": "打开作者 demo 中的同题原页（外链）",
             "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/images/jiaocaineedrop_Chapter9.pdf_46.jpg"
           }
-        ]
+        ],
+        "answer": "ISAT Practice Cumulative, Chapters 1-9"
       },
       {
         "id": "omnidocbench-official-demo-index-15-page-4",
         "title": "政府公报页面 · 签署姓名标注",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "页面文档类型：newspaper；布局：three_column。请关注所选标注框中的原始文字及其版面类别。",
-        "explanation": "该页layout_dets[10]的原始title标注为“Robbie McAboy.”，位于该页公告文本末尾署名位置；候选仅保留这条短标签和原始坐标/anno元数据，不复制包含公告全文的报纸整页图。 官方 JPEG 的像素宽高与 page_info 的宽高字段顺序互换；保留源值，不据此改变原坐标。",
+        "prompt": "打开作者 demo 原页，转写中栏顶部、Authority 行和职务行之间的署名，保留句末符号。",
+        "explanation": "节选公告署名块，保留作者选用的版面分类，不将署名按通常语义另标。",
         "raw": {
           "page_info": {
             "page_attribute": {
@@ -526,6 +560,113 @@
           {
             "label": "打开作者 demo 中的同题原页（外链）",
             "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/images/newspaper_5e266dfd9c498cab274e12a7b4a75755_4.jpg"
+          }
+        ],
+        "answer": "Robbie McAboy."
+      },
+      {
+        "id": "omnidocbench-official-demo-index-3-anno-10",
+        "title": "学术论文 · 独立公式转写",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "打开作者 demo 中的论文页，转写编号 (15) 的公式本体为 LaTeX，不必包含右侧公式编号。",
+        "answer": "$$\nT_{k} \\equiv\\mu^{2} \\varPi_{k}^{B}=0\n$$",
+        "explanation": "节选单个独立公式块，保留原生 LaTeX 和位置标注；右侧编号是另一个标注块，不是这条公式的参考输出。 原始记录只显示区块坐标、分类及 LaTeX；不复制正文或跨度数据。",
+        "raw": {
+          "page_info": {
+            "page_attribute": {
+              "data_source": "academic_literature",
+              "language": "english",
+              "layout": "single_column",
+              "special_issue": [
+                "None"
+              ]
+            },
+            "page_no": 3,
+            "height": 2059,
+            "width": 1517,
+            "image_path": "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.jpg"
+          },
+          "layout_dets": [
+            {
+              "category_type": "equation_isolated",
+              "poly": [
+                188.887738,
+                608.06388,
+                377.097377,
+                608.06388,
+                377.097377,
+                653.586311,
+                188.887738,
+                653.586311
+              ],
+              "ignore": false,
+              "order": 8,
+              "anno_id": 10,
+              "latex": "$$\nT_{k} \\equiv\\mu^{2} \\varPi_{k}^{B}=0\n$$"
+            }
+          ]
+        },
+        "source": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
+        "license": "作者将数据限定为非商业研究使用；仅保留所选组件的原生标注节选，不包含页图或整页文本。",
+        "split": "官方 demo JSON · index=3 · page_no=3 · anno_id=10",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "打开作者 demo 中的同题原页（外链）",
+            "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/images/docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.jpg"
+          }
+        ]
+      },
+      {
+        "id": "omnidocbench-official-demo-index-12-anno-11",
+        "title": "手写笔记 · 空气质量表格",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "打开作者 demo 中的中文手写页，将页面下方的空气质量表转成 HTML，保留表头、三列和各行的对应关系。",
+        "answer": "<table>\n<thead>\n<tr>\n <th>空气质量级别</th>\n <th>空气污染指数</th>\n <th>空气质量状况</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n <td>一级</td>\n <td>1~50</td>\n <td>优</td>\n</tr>\n<tr>\n <td>二级</td>\n <td>51~100</td>\n <td>良</td>\n</tr>\n<tr>\n <td>三级</td>\n <td>100~200</td>\n <td>轻度污染</td>\n</tr>\n<tr>\n <td>四级</td>\n <td>200~300</td>\n <td>中度污染</td>\n</tr>\n<tr>\n <td>五级</td>\n <td>2300</td>\n <td>重度污染</td>\n</tr>\n</tbody>\n</table>",
+        "explanation": "节选该事实型表格块的 HTML、坐标及类别，省略同一块的 LaTeX 副本、属性与其他页面文字。",
+        "raw": {
+          "page_info": {
+            "page_attribute": {
+              "data_source": "note",
+              "language": "simplified_chinese",
+              "layout": "single_column",
+              "special_issue": []
+            },
+            "page_no": 15,
+            "height": 516,
+            "width": 729,
+            "image_path": "notes_1ba14cb325bc448f7201b20502ecf2b5_15.jpg"
+          },
+          "layout_dets": [
+            {
+              "category_type": "table",
+              "poly": [
+                73.76108264412365,
+                548.5673612823919,
+                436.1189236847077,
+                548.5673612823919,
+                436.1189236847077,
+                684.9480834279952,
+                73.76108264412365,
+                684.9480834279952
+              ],
+              "ignore": false,
+              "order": 18,
+              "anno_id": 11,
+              "html": "<table>\n<thead>\n<tr>\n <th>空气质量级别</th>\n <th>空气污染指数</th>\n <th>空气质量状况</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n <td>一级</td>\n <td>1~50</td>\n <td>优</td>\n</tr>\n<tr>\n <td>二级</td>\n <td>51~100</td>\n <td>良</td>\n</tr>\n<tr>\n <td>三级</td>\n <td>100~200</td>\n <td>轻度污染</td>\n</tr>\n<tr>\n <td>四级</td>\n <td>200~300</td>\n <td>中度污染</td>\n</tr>\n<tr>\n <td>五级</td>\n <td>2300</td>\n <td>重度污染</td>\n</tr>\n</tbody>\n</table>"
+            }
+          ]
+        },
+        "source": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/OmniDocBench_demo.json",
+        "license": "作者将数据限定为非商业研究使用；仅保留所选组件的原生标注节选，不包含页图或整页文本。",
+        "split": "官方 demo JSON · index=12 · page_no=15 · anno_id=11",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "打开作者 demo 中的同题原页（外链）",
+            "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/f133a71e9e91c3621c7ce8994200a7b394a06eb3/demo_data/omnidocbench_demo/images/notes_1ba14cb325bc448f7201b20502ecf2b5_15.jpg"
           }
         ]
       }
