@@ -15,7 +15,7 @@
     "artificial-analysis"
   ],
   "year": 2024,
-  "version": "Big Bench Audio 数据集；v1.x修订需区分评判和评分口径",
+  "version": "2024-12-20 公开题集；AA 计分协议历经 v1.0、v1.1 和 v1.2，区分题集发布与计分修订。",
   "kind": "derivative",
   "aliases": [
     "BBA",
@@ -23,7 +23,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "将Big-Bench Hard中的逻辑谬误、导航、物体计数和真假推理四类问题转为音频，评估语音模型理解问题并正确推理作答的能力，也可比较不同输入输出模态。",
+    "summary": "把 BIG-Bench Hard 的四类英语推理题改成语音输入，考查模型能否听懂并正确作答。",
     "task": "模型理解音频形式的问题并生成答案，按官方数据和评估配置判断答案表现。",
     "sourceUrls": [
       "https://huggingface.co/blog/big-bench-audio-release",
@@ -33,7 +33,7 @@
   "taskContract": {
     "input": "合成语音朗读的英语推理问题，涵盖形式谬误、路线导航、物体计数和真假推理。",
     "output": "音频到音频设置要求生成语音答案；官方裁判结合原始问题与参考答案判断回答正误，不同配置需分别注明。",
-    "environment": "官方数据集与其对应评估代码/裁判流程；不同版本的评分器和裁判变化需单独核对。",
+    "environment": "官方基准逐条提供合成语音；原生语音模式用音频直接作答，首发研究还比较了语音与文本的不同组合。",
     "sourceUrls": [
       "https://huggingface.co/blog/big-bench-audio-release",
       "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
@@ -42,7 +42,7 @@
   },
   "dataProfile": {
     "summary": "Artificial Analysis 发布1,000段英语音频，覆盖四类 BIG-Bench Hard 推理任务；数据卡列出记录字段并标注该 HF 数据集为 MIT。题目文本取自上游 BBH，相关来源权利需另行区分。",
-    "disclosure": "partial",
+    "disclosure": "complete",
     "scale": [
       "共 1,000 段英语题音频，四类各 250 题。"
     ],
@@ -81,7 +81,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Artificial Analysis 官方数据卡标注 MIT。",
-    "scope": "仅展示该数据集的一条记录及其原始音频，不扩大到外部上游材料。",
+    "scope": "本页展示两条官方索引记录；第 0 题保留原有站内音频，第 500 题链接官方 MP3，不另存副本。",
     "boundaries": [
       "作者的数据卡许可不推定覆盖另从上游取得的材料。"
     ],
@@ -92,7 +92,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认可播放第 0 题的官方原音频，并查看原始答案标签和音频路径。数据源不单列题干转写。",
+    "reason": "第 0 题可直接在站内试听；第 500 题可打开对应的官方原音频。两题均可查阅原始索引和答案。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1"
@@ -100,11 +100,12 @@
   },
   "metric": {
     "name": "Answer accuracy",
-    "description": "按答案与标准/判分流程匹配评估音频推理作答；引用成绩应注明数据和裁判版本。",
+    "description": "按判为正确的答案占比计分。原生语音设置下，裁判结合原题和参考答案判定正误；2026-03 起分母包含未答题。",
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/blog/big-bench-audio-release",
-      "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio"
+      "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+      "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
     ]
   },
   "limitations": [
@@ -116,10 +117,9 @@
       ]
     },
     {
-      "text": "底层 Big-Bench Hard 内容与音频派生集的数据许可应分别核对，不能由仓库代码许可推断。",
+      "text": "题目由 23 种合成音色朗读，不能据此推断模型在真实录音、背景噪声或重叠说话下的表现。",
       "sourceUrls": [
-        "https://huggingface.co/blog/big-bench-audio-release",
-        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio"
+        "https://huggingface.co/blog/big-bench-audio-release"
       ]
     }
   ],
@@ -158,6 +158,16 @@
       "label": "官方固定版本原音频 · question_0.mp3",
       "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_0.mp3",
       "role": "data"
+    },
+    {
+      "label": "官方固定索引 · 第 501 行（题目 ID 500）",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L501",
+      "role": "data"
+    },
+    {
+      "label": "官方固定版本原音频 · question_500.mp3",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_500.mp3",
+      "role": "data"
     }
   ],
   "related": [
@@ -170,7 +180,7 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
       "text": "数据集首次公开为 2024-12；AA 评分协议 v1.0（2024-12 至 2026-03）只以非错误响应为分母、Claude Sonnet 3.5 判分；v1.1（2026-03 至 05）改为全部 1,000 题含未答题、Claude Sonnet 4.6 判分；v1.2（2026-05 起）更新裁判与评分框架以识别冗长回答中的正确最终答案，当前方法未在此历史段明确新裁判型号。",
@@ -180,9 +190,9 @@
     }
   },
   "releaseDate": "2024-12-20",
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "answer": "invalid",
@@ -193,7 +203,7 @@
           "file_name": "data/question_0.mp3"
         },
         "title": "Formal fallacies 音频判断",
-        "prompt": "判断所附音频中的形式谬误论证是 valid 还是 invalid。该题干是本站对 BBA 类别/答案字段的编辑性呈现，非数据行内原句。",
+        "prompt": "听完整段英语论证，判断结论能否从所给前提演绎得出，回答 valid 或 invalid。",
         "promptOrigin": "editorial",
         "split": "train row_idx=0 id=0",
         "id": "bba-formal-fallacies-0",
@@ -209,7 +219,7 @@
         ],
         "excerpt": true,
         "type": "audio",
-        "explanation": "Artificial Analysis官方BBA train row0：category=formal_fallacies，official_answer=invalid，数据行提供音频但不提供转写题干；上方 valid/invalid 句为本地编辑呈现，不声称逐字复刻音频内容。 这类题判断结论是否由前提必然推出；不能因为结论听起来合理就选valid。本例保留官方invalid标签，数据没有提供可核对转写，因此不补写音频中的论证内容。",
+        "explanation": "这是形式逻辑判断题。现有音频保留完整问题；原始索引记录含类别、答案和音频文件路径，不含转写。",
         "references": [
           {
             "label": "官方固定索引 · 第 1 行（题目 ID 0）",
@@ -220,6 +230,35 @@
             "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_0.mp3"
           }
         ]
+      },
+      {
+        "id": "bba-object-counting-500",
+        "title": "听英语列举：计算指定类别的物品数量",
+        "type": "record",
+        "excerpt": true,
+        "promptOrigin": "editorial",
+        "prompt": "打开本题官方音频，听完物品及其数量的列举，回答音频最后问到的那类物品一共有多少。",
+        "answer": "8",
+        "explanation": "这道物体计数题需要把录音中的数量和物品逐一对应，再按结尾指定的类别合计。原始索引没有逐字稿。",
+        "raw": {
+          "category": "object_counting",
+          "official_answer": "8",
+          "file_name": "data/question_500.mp3",
+          "id": 500
+        },
+        "source": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L501",
+        "split": "train · metadata.jsonl 第 501 行 · id=500",
+        "license": "Artificial Analysis 官方数据卡标注 MIT；音频由作者托管，本页仅链接。",
+        "references": [
+          {
+            "label": "听本题官方原音频（约 13.4 秒）",
+            "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_500.mp3"
+          },
+          {
+            "label": "官方固定索引 · 第 501 行（题目 ID 500）",
+            "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L501"
+          }
+        ]
       }
     ]
   },
@@ -228,6 +267,14 @@
       "text": "2026-10-19直接取得实际记录bba-formal-fallacies-0；已核对来源文件、版本或响应快照、记录定位与哈希。Artificial Analysis官方BBA train row0：category=formal_fallacies，official_answer=invalid，数据行提供音频但不提供转写题干；上方 valid/invalid 句为本地编辑呈现，不声称逐字复刻音频内容。",
       "sourceUrls": [
         "https://datasets-server.huggingface.co/rows?dataset=ArtificialAnalysis%2Fbig_bench_audio&config=default&split=train&offset=0&length=1"
+      ]
+    },
+    {
+      "text": "复核同一固定修订的 1,000 条索引及四类题量；第 0 题站内 MP3 与官方原文件字节一致，第 500 题使用对应的官方音频入口。两条索引均未提供逐字稿。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L1",
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L501",
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/resolve/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/data/question_500.mp3"
       ]
     }
   ]
