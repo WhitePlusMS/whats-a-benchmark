@@ -14,27 +14,28 @@
     "salesforce"
   ],
   "year": 2026,
-  "version": "2026-10-13 论文版本",
+  "version": "论文首发 2026-10-13；样例固定数据修订 0febcb7",
   "kind": "derivative",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "在 GIFT-Eval 留出测试窗口上，评估预测器能否把结构化未来信息转换为数值预测。",
+    "summary": "以原 GIFT-Eval 的留出窗口检验模型能否将已知的未来走势和局部变化转成数值轨迹。",
     "task": "以历史序列和宏观、微观效果信息预测未来轨迹。",
     "sourceUrls": [
       "https://arxiv.org/html/2610.17794"
     ]
   },
   "taskContract": {
-    "input": "历史序列及由真实未来派生的 Macro 和 Micro 结构化效果。",
+    "input": "历史序列以及视实验而定的宏观和微观效果标签；标签是从已发生的未来观测反向构造的，不是事前新闻或事件原文。",
     "output": "与指定预测长度一致的未来数值序列。",
-    "environment": "结构化效果由真实未来反向派生，衡量的是给定未来信息时的条件预测，不可直接等同无未来信息的预测。",
+    "environment": "宏观效果描述全窗趋势或季节性，微观效果标注局部区段。比较只给历史和同时给结构化效果等条件，不能当成无未来信息的预测。",
     "sourceUrls": [
-      "https://arxiv.org/html/2610.17794"
+      "https://arxiv.org/html/2610.17794",
+      "https://www.salesforce.com/blog/gift-eval-ctx/"
     ]
   },
   "dataProfile": {
-    "summary": "作者公开 test 分区 10,000 条真实实例及预测结果；固定版文件已下载并读取。",
+    "summary": "单一公开 test 分组包含 10,000 条评测实例；参评模型的预测和误差另行发布。",
     "disclosure": "partial",
     "scale": [
       "10,000 个实例，来自 20 个数据源，78 个数据集—频率—预测长度配置。",
@@ -47,12 +48,12 @@
       "dataset、term、item_id、window_id、history、future、n_history、n_horizon、frequency、tsfm_average_forecast、macro、micro"
     ],
     "files": [
-      "已下载并核验 0febcb7d0513c9583bd96347b015aab86ba7975b 的 structured_effects.parquet：62,821,273 字节、10,000 行，SHA-256 3b12d74ee90d21ec9a8dabd98ff69bda99d591099acffe9345320578e8c23248。",
-      "第 1 行的 dataset=ett1/15T、item_id=item_0_dim0、window_id=1；历史长度 480、预测长度 48。"
+      "固定 Parquet 含完整 history、真实 future 与分别存储的 macro / micro；成绩文件用 dataset、term、item_id、window_id 对齐。"
     ],
     "sourceUrls": [
+      "https://arxiv.org/html/2610.17794",
       "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/resolve/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
     ]
   },
   "dataAccess": {
@@ -64,68 +65,65 @@
     "sourceUrls": [
       "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
       "https://github.com/SalesforceAIResearch/gift-eval-ctx",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/resolve/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
     ]
   },
   "reusePolicy": {
     "status": "restricted",
-    "license": "作者 CTX 数据卡标注 Apache-2.0；ETT 原始数据仓库使用 CC BY-ND 4.0。",
-    "scope": "本站只展示 CTX 真实记录的索引与作者生成的结构化效果字段节选；未复制 ETT 原始序列数值。",
+    "license": "CTX 数据卡标注 Apache-2.0；Saugeen 河流量源自 Monash CC BY 4.0 数据，ETT 原始数据声明 CC BY-ND 4.0。",
+    "scope": "Saugeen 案例按原序列核对后只节录历史并展示对应留出观测；ETT 只展示官方效果标签和索引，不转载序列数值。",
     "boundaries": [
-      "各原始时间序列的许可与作者整理集的许可需分别核查；此示例不复制 history、future 或预测数组。"
+      "整理套件许可不覆盖全部第三方时序。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+      "https://zenodo.org/records/4656058",
       "https://github.com/zhouhaoyi/ETDataset/blob/main/LICENSE"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已下载固定快照并读取 test 首条真实实例，展示其索引及结构化效果；原始数组请通过官方数据集查看。",
-    "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+    "reason": "默认案例展示 Saugeen 河流量的历史与真实未来、宏观趋势及局部变化；另保留 ETT 的真实结构化效果案例。",
+    "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
     "sourceUrls": [
-      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
-      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/resolve/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+      "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
+      "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/saugeen_D_short/train.parquet",
+      "https://zenodo.org/records/4656058"
     ]
   },
   "metric": {
-    "name": "MASE",
-    "description": "论文以 MASE 比较历史预测和加入结构化效果后的预测误差，越低越好。",
+    "name": "相对 MASE",
+    "description": "每个窗口先算经历史季节误差缩放的 MAE；同一组内取均值，再除以该组季节朴素法的均值。对 78 个组做几何平均，季节朴素基线为 1，越低越好。",
     "direction": "lower",
     "sourceUrls": [
-      "https://arxiv.org/html/2610.17794"
+      "https://arxiv.org/html/2610.17794",
+      "https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX"
     ]
   },
   "limitations": [
     {
-      "text": "结构化信息是由已实现未来构造的条件，结果不能直接与仅依赖过去数据的普通预测成绩等同。",
-      "sourceUrls": [
-        "https://arxiv.org/html/2610.17794"
-      ]
-    }
-  ],
-  "researchNotes": [
-    {
-      "text": "CTX 是原 GIFT-Eval 的衍生评测，具有独立实例和上下文，不是原数据换名。",
+      "text": "结构化效果由已实现未来反推，测的是利用这些提示的能力。试验还选取历史模型较难预测的窗口，不能将提升直接当作真实经营部署的收益。",
       "sourceUrls": [
         "https://arxiv.org/html/2610.17794",
-        "https://arxiv.org/html/2410.10393"
-      ]
-    },
-    {
-      "text": "先前使用错误猜测的 Hugging Face 路径；本次从论文的官方 Space 找到实际仓库 Salesforce/GiftEvalCTX，并下载固定快照核对文件哈希与首条记录。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
-        "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/resolve/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
-        "https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX"
+        "https://www.salesforce.com/blog/gift-eval-ctx/"
       ]
     }
   ],
   "sources": [
     {
-      "label": "GIFT-Eval-CTX 官方论文",
+      "label": "首篇预印本（2026-10-13）",
+      "url": "https://arxiv.org/abs/2610.17794v1",
+      "role": "release"
+    },
+    {
+      "label": "GIFT-Eval-CTX 论文与指标",
       "url": "https://arxiv.org/html/2610.17794",
       "role": "paper"
+    },
+    {
+      "label": "Salesforce 发布与案例说明",
+      "url": "https://www.salesforce.com/blog/gift-eval-ctx/",
+      "role": "definition"
     },
     {
       "label": "原 GIFT-Eval 论文",
@@ -133,27 +131,37 @@
       "role": "paper"
     },
     {
-      "label": "作者官方 HF 测试集与数据卡",
+      "label": "官方 CTX 数据",
       "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
       "role": "data"
     },
     {
-      "label": "作者官方评测代码与数据下载说明",
+      "label": "官方评测代码",
       "url": "https://github.com/SalesforceAIResearch/gift-eval-ctx",
       "role": "code"
     },
     {
-      "label": "固定快照结构化效果文件",
-      "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/resolve/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
+      "label": "结构化测试窗固定文件",
+      "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
       "role": "data"
     },
     {
-      "label": "来源 ETT 数据许可",
+      "label": "Saugeen 原 GIFT-Eval 固定窗口",
+      "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/saugeen_D_short/train.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Monash 河流量数据与许可",
+      "url": "https://zenodo.org/records/4656058",
+      "role": "access"
+    },
+    {
+      "label": "ETT 原始数据许可",
       "url": "https://github.com/zhouhaoyi/ETDataset/blob/main/LICENSE",
       "role": "access"
     },
     {
-      "label": "官方在线榜单与样例浏览器",
+      "label": "官方排行榜与案例浏览器",
       "url": "https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX",
       "role": "leaderboard"
     }
@@ -169,15 +177,95 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-11-29",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-11-29",
     "samples": [
+      {
+        "id": "saugeen-d-short-t1-window-0",
+        "title": "Saugeen 河流量 · 给定趋势预测 30 天",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "根据截止 1978-05-10 的 300 天历史，预测 1978-05-11 至 06-09 的每日平均流量（m³/s）。最近 7 天的输入：28.1、26.8、27.9、27.5、27.4、42.2、49.8。同题标签提示整体下降但降幅逐渐减缓，前半段有两处向上的局部脉冲（原始标注见下方数据）。",
+        "answer": "47.9、44.2、44.5、55.5、71.1、67.7、53.8、41.6、35.4、32.8、54.7、57.8、45.9、35.4、29.7、25.5、22.9、21.1、19.7、18.5、17.6、17.3、16.6、15.6、15、16.9、17.8、16.8、16.1、15.8",
+        "explanation": "参考值为 30 天实际流量，不是模型预测。输入区只列最近 7 个历史点；数值按 Monash 原数据的精度显示，以免把浮点存储误差当成测量精度。",
+        "raw": {
+          "dataset": "saugeenday/D",
+          "term": "short",
+          "item_id": "T1",
+          "window_id": 0,
+          "n_history": 300,
+          "n_horizon": 30,
+          "frequency": "D",
+          "macro": "{\"trend\":[{\"direction\":\"down\",\"shape\":\"decelerating_curved\",\"duration\":1.0}],\"seasonality\":null,\"level_range\":[3.6295,27.0338]}",
+          "micro": "[{\"family\":\"excursion\",\"subtype\":\"impulse\",\"direction\":\"up\",\"amplitude_trend\":null,\"envelope_change\":null,\"start\":2,\"end\":7,\"intensity\":27.0338},{\"family\":\"excursion\",\"subtype\":\"impulse\",\"direction\":\"up\",\"amplitude_trend\":null,\"envelope_change\":null,\"start\":9,\"end\":16,\"intensity\":21.4852}]",
+          "history_excerpt": [
+            28.1,
+            26.8,
+            27.9,
+            27.5,
+            27.4,
+            42.2,
+            49.8
+          ],
+          "future": [
+            47.9,
+            44.2,
+            44.5,
+            55.5,
+            71.1,
+            67.7,
+            53.8,
+            41.6,
+            35.4,
+            32.8,
+            54.7,
+            57.8,
+            45.9,
+            35.4,
+            29.7,
+            25.5,
+            22.9,
+            21.1,
+            19.7,
+            18.5,
+            17.6,
+            17.3,
+            16.6,
+            15.6,
+            15.0,
+            16.9,
+            17.8,
+            16.8,
+            16.1,
+            15.8
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
+        "split": "官方 test · saugeenday/D · short · T1 · 窗口 0 · 行索引 3544",
+        "license": "观测：Monash CC BY 4.0，Godahewa、Bergmeir、Webb、Hyndman、Montero-Manso；效果标签：Salesforce CTX 数据卡 Apache-2.0。本站节录展示。",
+        "licensePath": "licenses/cc-by-4-0.txt",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "结构化测试窗固定文件",
+            "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+          },
+          {
+            "label": "原 GIFT-Eval 同一窗口",
+            "url": "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/saugeen_D_short/train.parquet"
+          },
+          {
+            "label": "Monash 原始流量数据与许可",
+            "url": "https://zenodo.org/records/4656058"
+          }
+        ]
+      },
       {
         "id": "ett1-15t-item-0-dim0-window-1",
         "title": "ETT 15 分钟窗口：真实结构化效果",
         "type": "record",
-        "prompt": "根据 480 个历史观测及结构化效果，预测此窗口的 48 个未来点。",
+        "prompt": "给定 480 个十五分钟历史点，以及作者标注的宏观趋势和局部异常，预测随后 48 个点（12 小时）。本例的宏观趋势是先降后升；微观标注指出三个局部升高区段。",
         "promptOrigin": "editorial",
         "raw": {
           "dataset": "ett1/15T",
@@ -190,13 +278,35 @@
           "macro": "{\"trend\":[{\"direction\":\"down\",\"shape\":\"curved\",\"duration\":0.375},{\"direction\":\"up\",\"shape\":\"curved\",\"duration\":0.625}],\"seasonality\":{\"period\":null,\"waveform\":\"irregular\"},\"level_range\":[4.2407,78.1813]}",
           "micro": "[{\"family\":\"excursion\",\"subtype\":\"sustained\",\"direction\":\"up\",\"amplitude_trend\":null,\"envelope_change\":null,\"start\":1,\"end\":8,\"intensity\":66.0594},{\"family\":\"excursion\",\"subtype\":\"sustained\",\"direction\":\"up\",\"amplitude_trend\":null,\"envelope_change\":null,\"start\":9,\"end\":16,\"intensity\":47.474},{\"family\":\"excursion\",\"subtype\":\"sustained\",\"direction\":\"up\",\"amplitude_trend\":null,\"envelope_change\":null,\"start\":22,\"end\":33,\"intensity\":45.6553}]"
         },
-        "explanation": "固定 Parquet 第 1 行的索引和作者生成效果字段；macro/micro 原样保留为 JSON 字符串。history、future 和基线预测数组未转载。效果由真实未来派生，不是预测时天然可知的信息。",
-        "source": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/resolve/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
+        "explanation": "趋势和区段来自同一个官方记录的 Macro／Micro 字段。此处不转载该时窗的实际观测和参考数组。",
+        "source": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
         "license": "CTX 数据卡标 Apache-2.0；上游 ETT 为 CC BY-ND 4.0。此处只摘录索引及结构化效果，未转存原始序列。",
         "licensePath": "licenses/lhtb-apache-2-0.txt",
-        "split": "test / Parquet row 0",
-        "excerpt": true
+        "split": "官方 test · Parquet 第 1 行（索引 0）",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "结构化测试窗固定文件",
+            "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+          },
+          {
+            "label": "ETT 原始数据许可",
+            "url": "https://github.com/zhouhaoyi/ETDataset/blob/main/LICENSE"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2026-10-13",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-10-13 是论文首次公开日期；Salesforce 的发布博文为 2026-11-09。它是 GIFT-Eval 的情境衍生基准，而非原榜单换名。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2610.17794v1",
+        "https://www.salesforce.com/blog/gift-eval-ctx/",
+        "https://arxiv.org/html/2410.10393"
+      ]
+    }
+  },
+  "updatedAt": "2026-11-29"
 }

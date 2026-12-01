@@ -1,0 +1,204 @@
+{
+  "id": "hover",
+  "status": "published",
+  "order": 26210,
+  "name": "HoVer",
+  "subtitle": "从多篇百科文章提取证据并核验声明",
+  "category": "context",
+  "tags": [
+    "多跳检索",
+    "事实核查",
+    "证据定位"
+  ],
+  "publisher": "UNC Chapel Hill / Verisk Analytics",
+  "brandIds": [],
+  "year": 2020,
+  "releaseDate": "2020-11-05",
+  "version": "公开数据 · dev v1.1",
+  "kind": "original",
+  "aliases": [
+    "HOppy VERification",
+    "HoVer Fact Verification",
+    "HoVer Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "给定一条自然语言声明，从多篇英语 Wikipedia 文章找出证据，再判断证据是否支持它。日期采用可核实的论文 v1 公开日。",
+    "task": "定位各相关文档的支持句，再给出 SUPPORTED 或 NOT_SUPPORTED 分类。",
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://arxiv.org/abs/2011.03088v1"
+    ]
+  },
+  "taskContract": {
+    "input": "待核查的原始声明，以及用于检索的 HotpotQA 预处理 Wikipedia 语料。",
+    "output": "排序后的证据句位置（文档标题及句索引）和支持性标签。",
+    "environment": "官方评测采用指定语料快照；当前 Wikipedia 页面及段落位置可能不同。",
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://aclanthology.org/2020.findings-emnlp.309/"
+    ]
+  },
+  "dataProfile": {
+    "summary": "原论文统计 26,171 条声明，每条需 2–4 跳推理；部分两跳声明由 HotpotQA 改写。",
+    "disclosure": "partial",
+    "scale": [
+      "原论文表 2：train 18,171、dev 4,000、test 4,000。本站核对了 dev v1.1 的 4,000 行。"
+    ],
+    "splits": [
+      "公开训练及开发数据有证据和标签；公开测试文件只含待判声明。本站样例来自开发集，不是公开测试答案。"
+    ],
+    "fields": [
+      "uid",
+      "claim",
+      "supporting_facts",
+      "label",
+      "num_hops",
+      "hpqa_id（有对应记录时）"
+    ],
+    "files": [
+      "官方项目页分别链接训练、开发和测试 JSON；原论文指定的预处理 Wikipedia 语料另有下载说明。"
+    ],
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://aclanthology.org/2020.findings-emnlp.309/",
+      "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "requirements": [
+      "项目页提供各划分；测试金标未随公开测试文件提供。"
+    ],
+    "url": "https://hover-nlp.github.io/",
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CC BY-SA 4.0（HoVer 数据集）",
+    "scope": "保留一条上游原始开发记录；中文说明另列，未复制整套语料或 Wikipedia 正文。",
+    "boundaries": [
+      "原始记录仍按 CC BY-SA 4.0 提供。该许可不推定覆盖项目标识或外部媒体。"
+    ],
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认视图展示固定 v1.1 开发记录的英文声明和两条官方证据定位；可展开核对原始字段。",
+    "url": "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json",
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json"
+    ]
+  },
+  "metric": {
+    "name": "HoVer Score / 证据提取 EM 与 F1",
+    "description": "HoVer Score 要求预测标签正确且每份金标支持文档至少命中一句。按每题跳数，只考虑前 k+1 个检索文档，每个文档的前两条所选句。另报告事实提取 EM 与 F1。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://hover-nlp.github.io/",
+      "https://aclanthology.org/2020.findings-emnlp.309/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "仅知道声明的标签并不能达成完整 HoVer；ReAPO 使用过该数据，但其报告中的文档标题召回判定不等同于 HoVer 官方联合得分。",
+      "sourceUrls": [
+        "https://hover-nlp.github.io/",
+        "https://arxiv.org/abs/2611.36061"
+      ]
+    },
+    {
+      "text": "开发例给出的是官方语料中的句索引；此页不把现在的 Wikipedia 内容当作官方快照。",
+      "sourceUrls": [
+        "https://hover-nlp.github.io/",
+        "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "HoVer 项目与官方评分",
+      "url": "https://hover-nlp.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "预印本 v1",
+      "url": "https://arxiv.org/abs/2011.03088v1",
+      "role": "paper"
+    },
+    {
+      "label": "EMNLP 论文与规模表",
+      "url": "https://aclanthology.org/2020.findings-emnlp.309/",
+      "role": "paper"
+    },
+    {
+      "label": "固定 dev v1.1 数据",
+      "url": "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json",
+      "role": "data"
+    },
+    {
+      "label": "独立采用：UiPath ReAPO 论文",
+      "url": "https://arxiv.org/abs/2611.36061",
+      "role": "definition"
+    },
+    {
+      "label": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "role": "access"
+    }
+  ],
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "hover-dev-clydebuilt",
+        "title": "从两篇百科文章找证据：Clydebuilt 在哪一侧？",
+        "type": "text",
+        "prompt": "\"Clydebuilt\" is on the south bank of the River Clyde.",
+        "explanation": "待核查的是上方原始声明。交付支持性标签和语料中的证据句。官方标注定位到 Scottish Maritime Museum（句索引 2）与 Braehead（句索引 0）；索引按各文档从 0 开始，不是现代网页的行号。",
+        "answer": "SUPPORTED。应在这两份文档中各命中至少一条官方支持句。",
+        "raw": {
+          "uid": "5d7408eb-8fb9-47ab-b36a-52597d85f5b0",
+          "claim": "\"Clydebuilt\" is on the south bank of the River Clyde.",
+          "supporting_facts": [
+            [
+              "Scottish Maritime Museum",
+              2
+            ],
+            [
+              "Braehead",
+              0
+            ]
+          ],
+          "label": "SUPPORTED",
+          "num_hops": 2,
+          "hpqa_id": "5abe7e1d55429976d4830b36"
+        },
+        "source": "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json",
+        "license": "CC BY-SA 4.0 · HoVer 团队（Yichen Jiang 等）",
+        "split": "HoVer dev v1.1 · 固定文件数组下标 10 · 5d7408eb-8fb9-47ab-b36a-52597d85f5b0",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "作者的开发集 v1.1（固定提交）",
+            "url": "https://raw.githubusercontent.com/hover-nlp/hover/39b84697f196308f398a251a7aea9b82ae0f0562/data/hover/hover_dev_release_v1.1.json"
+          },
+          {
+            "label": "官方语料与评分入口",
+            "url": "https://hover-nlp.github.io/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -9,17 +9,17 @@
     "黑盒重建",
     "长程开发"
   ],
-  "publisher": "Epoch AI and METR",
+  "publisher": "Epoch AI / METR",
   "brandIds": [
     "epoch-ai"
   ],
   "year": 2026,
-  "version": "ML +Private 2L榜单配置；2026-10快照",
+  "version": "MirrorCode（公开任务集；ML +Private 2L 榜单）",
   "kind": "original",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估智能体在无法读取原始源码的条件下，端到端重建完整程序的长程编程能力；可通过执行目标程序探索行为，重建结果须在包括留出测试的端到端检查中精确匹配输出。",
+    "summary": "评估智能体能否通过执行参考程序了解其行为，并重建能在端到端测试中精确复现该行为的完整程序。",
     "task": "在无法读取原始实现源码的条件下，根据程序行为和规格重建完整目标程序。",
     "sourceUrls": [
       "https://epoch.ai/benchmarks/mirrorcode"
@@ -27,22 +27,24 @@
   },
   "taskContract": {
     "input": "仅可执行的参考程序、程序文档和可见测试输入；可用任意参数观察原程序输出，但不能读取原源码或上网找实现。",
-    "output": "指定语言的完整程序；候选实现在独立评分环境中须精确匹配参考程序的stdout和stderr。",
-    "environment": "Inspect ReAct脚手架提供shell、text_editor、evaluate_testcases与submit；可见测试反馈可迭代，隐藏测试不暴露。当前ML+Private 2L每项3次、每次100亿tokens和7天，Docker中无网络。",
+    "output": "提交指定语言的完整程序。独立评分时，每条用例的标准输出、标准错误和退出状态都须与参考程序一致。",
+    "environment": "初始任务在断网容器内用 Inspect 工具编写并提交实现。当前榜单每项运行三次，每次上限 100 亿 token 与七天；这不是论文所有运行的统一预算。",
     "sourceUrls": [
       "https://epoch.ai/benchmarks/mirrorcode",
-      "https://github.com/epoch-research/MirrorCode"
+      "https://github.com/epoch-research/MirrorCode",
+      "https://arxiv.org/html/2606.30182v2#A4.SS2"
     ]
   },
   "dataProfile": {
     "summary": "公开22个目标程序的材料与运行仓库，另外3个目标保留为私有测试。",
     "disclosure": "partial",
     "scale": [
-      "完整集合：25个目标程序，其中22个公开、3个私有。",
-      "当前ML +Private 2L榜单：15个目标、2种实现语言，共30项任务。"
+      "论文：25 个程序，22 个公开、3 个私有。公开程序在六种语言下共 132 个程序语言组合。",
+      "独立榜单：选择 Medium 与 Large 的 15 个程序，每个采用两种语言，共 30 个任务组合。"
     ],
     "splits": [
-      "公开22个目标与私有3个目标；榜单另筛选Medium/Large档位。"
+      "公开/私有目标程序是第一层；每个程序的可见/留出测试是第二层。官网报告平均约 34% 留出测试。",
+      "当前榜单按 Medium/Large 另筛目标；cal 为公开 Small 样例，不属于该榜单。"
     ],
     "fields": [],
     "files": [
@@ -50,7 +52,8 @@
     ],
     "sourceUrls": [
       "https://epoch.ai/benchmarks/mirrorcode",
-      "https://github.com/epoch-research/MirrorCode"
+      "https://arxiv.org/abs/2606.30182",
+      "https://arxiv.org/html/2606.30182v2#A6.F13"
     ]
   },
   "dataAccess": {
@@ -66,24 +69,27 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "MIT · 固定MirrorCode根LICENSE；作者发布的输入fixture。",
-    "scope": "四条cal真实命令输入及原元数据，不包含目标程序或模型输出。",
+    "license": "评测工具根许可证为 MIT；cal 输入记录由作者从 util-linux 测试提取，且参考程序代码另有许可。",
+    "scope": "四条可定位的测试输入数据和一个论文展示输入、输出片段，不镜像可执行参考程序、测试套件或模型轨迹。",
     "boundaries": [
-      "命令参数作为数据，不执行。",
-      "-j代表年内日序号；未将其误解为儒略历切换。"
+      "出现在公开仓库的输入不等同于在每次评测都对作答方可见。",
+      "未用工具许可替代上游源码授权；没有复制上游实现。"
     ],
     "sourceUrls": [
-      "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE"
+      "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE",
+      "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py",
+      "https://github.com/util-linux/util-linux/tree/82ab7a2b175874c8af845fcbd376ac33b78e30be/tests/ts/cal",
+      "https://arxiv.org/html/2606.30182v2#A6.F13"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "4 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
-    "url": "https://raw.githubusercontent.com/epoch-research/MirrorCode/main/mc/cal/cal_util_linux.jsonl",
+    "reason": "五条记录来自同一个 Small 目标 cal。首条是论文公布的同一输入与输出；另外四条是带定位的真实程序测试输入，源文件不含输出。不是五个程序任务。",
+    "url": "https://arxiv.org/html/2606.30182v2#A6.F13",
     "sourceUrls": [
-      "https://raw.githubusercontent.com/epoch-research/MirrorCode/main/mc/cal/cal_util_linux.jsonl",
-      "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-      "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE"
+      "https://arxiv.org/html/2606.30182v2#A6.F13",
+      "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
+      "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py"
     ]
   },
   "metric": {
@@ -112,38 +118,19 @@
   ],
   "researchNotes": [
     {
-      "text": "25个程序是完整集合，30项是当前榜单的程序与语言组合，二者不是冲突的题目总数。",
+      "text": "2026-06-29 是论文首版公开日期；2026-04-10 发布的是初步结果。两者不等同于当前独立榜单的启用日期。",
       "sourceUrls": [
-        "https://epoch.ai/benchmarks/mirrorcode",
-        "https://github.com/epoch-research/MirrorCode"
-      ]
-    },
-    {
-      "text": "本轮核对官方公开材料，未实际运行评测或复核某个模型的成绩。",
-      "sourceUrls": [
+        "https://arxiv.org/abs/2606.30182",
+        "https://epoch.ai/publications/mirrorcode-preliminary-results",
         "https://epoch.ai/benchmarks/mirrorcode"
       ]
     },
     {
-      "text": "本轮已核验并展示具体任务事实解读，来源位置为 First row: test_file=bigyear; test_name=1m-month；未镜像底层完整材料。",
+      "text": "固定程序测试文件有 172 行；在本站只展示第 1、31、71、171 行。论文示例命令和输出由图 13 另提供。",
       "sourceUrls": [
-        "https://raw.githubusercontent.com/epoch-research/MirrorCode/main/mc/cal/cal_util_linux.jsonl"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-        "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增3条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“极大跨度的纵向日历”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→4条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/epoch-research/MirrorCode/main/mc/cal/cal_util_linux.jsonl",
-        "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-        "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE",
-        "https://github.com/epoch-research/MirrorCode"
+        "https://arxiv.org/html/2606.30182v2#A6.F13",
+        "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
+        "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py"
       ]
     }
   ],
@@ -164,29 +151,49 @@
       "role": "paper"
     },
     {
-      "label": "已核验的具体任务或公开例题",
-      "url": "https://raw.githubusercontent.com/epoch-research/MirrorCode/main/mc/cal/cal_util_linux.jsonl",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-      "role": "data"
+      "label": "论文 v2 附录 D.2 的逐用例匹配规则",
+      "url": "https://arxiv.org/html/2606.30182v2#A4.SS2",
+      "role": "paper"
     },
     {
       "label": "2026-10-19 核验的官方原始记录",
       "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE",
       "role": "data"
+    },
+    {
+      "url": "https://epoch.ai/publications/mirrorcode-preliminary-results",
+      "label": "Epoch AI 初步结果（2026-04-10）",
+      "role": "release"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.30182v2#A6.F13",
+      "label": "论文 v2：cal 官方示例输入输出",
+      "role": "paper"
+    },
+    {
+      "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
+      "label": "固定版 cal 测试输入文件",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py",
+      "label": "固定版 cal 输入来源说明",
+      "role": "code"
+    },
+    {
+      "url": "https://github.com/util-linux/util-linux/tree/82ab7a2b175874c8af845fcbd376ac33b78e30be/tests/ts/cal",
+      "label": "util-linux 上游测试出处",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-10-20",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "interpretation": {
     "judge": {
-      "text": "在没有参考二进制的评分沙箱重建候选实现；所有端到端测试的stdout/stderr都一致才算100%solve，隐藏测试阻止查表式实现。",
+      "text": "评分器逐条比较候选程序和参考程序的标准输出、标准错误与退出状态。包括留出测试在内，每条用例的三项结果均完全一致才算完全解决。",
       "sourceUrls": [
-        "https://epoch.ai/benchmarks/mirrorcode"
+        "https://arxiv.org/html/2606.30182v2#A4.SS2"
       ]
     },
     "comparison": {
@@ -197,80 +204,128 @@
     }
   },
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-11-30",
     "samples": [
+      {
+        "id": "mirrorcode-cal-paper-figure-13",
+        "title": "cal：生成 2026 年 11 月日历",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "用可执行参考程序和文档重建 cal，不读取原始源码。论文图 13 的同题输入：cal 11 2026。\n\n原始标准输出开头：\n    November 2026\nSu Mo Tu We Th Fr Sa\n 1  2  3  4  5  6  7",
+        "explanation": "原始数据保留图 13 的命令和原程序标准输出前三行。在正式评测中，单条用例的标准输出和标准错误都须逐字节匹配参考程序，退出状态也必须一致。cal 属于 Small，当前 Medium/Large 榜单未纳入它。",
+        "raw": "cal 11 2026\n    November 2026\nSu Mo Tu We Th Fr Sa\n 1  2  3  4  5  6  7",
+        "excerpt": true,
+        "source": "https://arxiv.org/html/2606.30182v2#A6.F13",
+        "split": "论文 v2 · 图 13 · cal 实例展示（非留出测试成绩）",
+        "license": "仅保留公开论文所列的原始命令和前三行非表达性终端数值输出；不复制图像、正文、整页或完整测试。",
+        "references": [
+          {
+            "label": "论文图 13 的同题输入输出",
+            "url": "https://arxiv.org/html/2606.30182v2#A6.F13"
+          },
+          {
+            "label": "正式评测的逐用例匹配规则",
+            "url": "https://arxiv.org/html/2606.30182v2#A4.SS2"
+          }
+        ]
+      },
       {
         "id": "public-case-mirrorcode",
         "title": "cal · 大年份的周一起始月历输入",
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "公开测试记录 test_file=bigyear、test_name=1m-month 的真实命令输入为 cal -1m 12 2147483646：在极大年份生成以周一为起点的十二月月历。被测实现需保持目标程序的命令行为；所选公开记录没有附预期 stdout，本页不补造输出。",
-        "explanation": "据官方公开记录或明确刊载的具体示例整理任务事实；原文只保留必要短引用。未复制参考补丁、隐藏测试、模型输出或完整题库，未运行该评测。 具体记录位置：First row: test_file=bigyear; test_name=1m-month\n原始数据精简说明：保留原生字段 test_file、test_name、description、command；其他记录字段未收录。字段名与所选值已逐项对照官方源记录，未将本站中文任务说明包装成数据。",
+        "explanation": "保留周一开头的单月显示，年份 2147483646；输入文件没有保存此行的参考输出。",
         "raw": {
           "test_file": "bigyear",
           "test_name": "1m-month",
           "description": "Gregorian - Monday-based month",
           "command": "cal -1m 12 2147483646"
         },
-        "source": "https://raw.githubusercontent.com/epoch-research/MirrorCode/main/mc/cal/cal_util_linux.jsonl",
-        "license": "本站原创任务解读与必要来源短引用；底层原题、代码、第三方材料的授权按原数据许可说明分别处理。 原始数据展示范围仅限上述源字段、实际元数据与必要原文节选；不扩展到底层题库、补丁、模型输出或第三方完整材料。",
-        "split": "MirrorCode public cal target input case",
-        "excerpt": true
+        "source": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L1",
+        "license": "仅保留官方文件中的四个输入定位与事实字段；此文件引用 util-linux 测试，仓库工具 MIT 不等于重新许可上游。",
+        "split": "公开 cal 程序输入文件第 1 行（从 1 开始）；非当前榜单 Medium/Large 任务",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "固定原始测试输入 · 第 1 行",
+            "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L1"
+          }
+        ]
       },
       {
         "id": "mirrorcode-month-3mjw",
         "title": "年内日序号、多月视图与周编号",
         "type": "record",
         "prompt": "cal -3mjw 27 09 2006",
-        "explanation": "-j请求Julian日序号（年内第几天），不是切换为儒略历。其余选项结合三个月视图、周一为周首和周编号；实际命令参数保留，未编造stdout。",
+        "explanation": "三个月视图、周一开头、周编号与年内日序号同时启用；-j 不表示切换为儒略历。该文件只提供测试输入。",
         "raw": {
           "test_file": "month",
           "test_name": "3mjw",
           "description": "Julian - Monday-based week with week numbers",
           "command": "cal -3mjw 27 09 2006"
         },
-        "source": "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-        "license": "MIT · MirrorCode作者测试fixture，原许可已附；所选cal命令与元数据原值不变，未执行命令或复制目标程序/模型输出。",
-        "split": "mc/cal/cal_util_linux.jsonl row 30",
+        "source": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L31",
+        "license": "仅保留官方文件中的四个输入定位与事实字段；此文件引用 util-linux 测试，仓库工具 MIT 不等于重新许可上游。",
+        "split": "公开 cal 程序输入文件第 31 行（从 1 开始）；非当前榜单 Medium/Large 任务",
         "excerpt": false,
-        "licensePath": "licenses/mirrorcode-mit.txt"
+        "licensePath": "licenses/mirrorcode-mit.txt",
+        "references": [
+          {
+            "label": "固定原始测试输入 · 第 31 行",
+            "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L31"
+          }
+        ]
       },
       {
         "id": "mirrorcode-colorw-reformation-corner-cases-1-week-numbers",
         "title": "1752 年历法改革边界",
         "type": "record",
         "prompt": "cal --color=always -w 2 9 1752",
-        "explanation": "该输入请求 1752 年 9 月日历并启用颜色与周编号，覆盖历法改革导致的日期缺口边界。",
+        "explanation": "输出需正确处理 1752 年 9 月的历法过渡，并保留颜色与周编号。该文件只提供测试输入。",
         "raw": {
           "test_file": "colorw",
           "test_name": "reformation-corner-cases-1-week-numbers",
           "description": "reformation-corner-cases-1-week-numbers",
           "command": "cal --color=always -w 2 9 1752"
         },
-        "source": "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-        "license": "MIT · MirrorCode作者测试fixture，原许可已附；所选cal命令与元数据原值不变，未执行命令或复制目标程序/模型输出。",
-        "split": "mc/cal/cal_util_linux.jsonl row 70",
+        "source": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L71",
+        "license": "仅保留官方文件中的四个输入定位与事实字段；此文件引用 util-linux 测试，仓库工具 MIT 不等于重新许可上游。",
+        "split": "公开 cal 程序输入文件第 71 行（从 1 开始）；非当前榜单 Medium/Large 任务",
         "excerpt": false,
-        "licensePath": "licenses/mirrorcode-mit.txt"
+        "licensePath": "licenses/mirrorcode-mit.txt",
+        "references": [
+          {
+            "label": "固定原始测试输入 · 第 71 行",
+            "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L71"
+          }
+        ]
       },
       {
         "id": "mirrorcode-vertical-vSn51",
         "title": "极大跨度的纵向日历",
         "type": "record",
         "prompt": "cal -vSn 51 27 09 2006",
-        "explanation": "该条使用 very-large-span 测试名及 `-vSn` 选项，覆盖跨大跨度输出和日期参数的解析。",
+        "explanation": "在纵向布局中按日期居中显示指定跨度；-n 的参数是 51 个月。该文件只提供测试输入。",
         "raw": {
           "test_file": "vertical",
           "test_name": "vSn51",
           "description": "Very Large span",
           "command": "cal -vSn 51 27 09 2006"
         },
-        "source": "https://raw.githubusercontent.com/epoch-research/MirrorCode/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
-        "license": "MIT · MirrorCode作者测试fixture，原许可已附；所选cal命令与元数据原值不变，未执行命令或复制目标程序/模型输出。",
-        "split": "mc/cal/cal_util_linux.jsonl row 170",
+        "source": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L171",
+        "license": "仅保留官方文件中的四个输入定位与事实字段；此文件引用 util-linux 测试，仓库工具 MIT 不等于重新许可上游。",
+        "split": "公开 cal 程序输入文件第 171 行（从 1 开始）；非当前榜单 Medium/Large 任务",
         "excerpt": false,
-        "licensePath": "licenses/mirrorcode-mit.txt"
+        "licensePath": "licenses/mirrorcode-mit.txt",
+        "references": [
+          {
+            "label": "固定原始测试输入 · 第 171 行",
+            "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl#L171"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2026-06-29"
 }

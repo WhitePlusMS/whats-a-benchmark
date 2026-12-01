@@ -55,6 +55,10 @@ const publisherHostedLogos = new Map([
   ],
   ["metr", "https://metr.org/assets/images/logo/logo.svg"],
   ["4dcodebench", "https://4dcodebench.com/logos/bunny/icon-512.png"],
+  ["vibench", "https://vibench.ai/vibench-favicon.svg"],
+  ["factory-ai", "https://factory.com/favicon.svg"],
+  ["chipagents", "https://chipagents.ai/images/chipagents-logo.png"],
+  ["vibeprevisbench", "https://vibeprevisbench.github.io/assets/img/logo.png"],
   ["inclusion-ai", "https://www.inclusion-ai.org/img/favicon.png"],
   [
     "inclusionmed-collaboration",

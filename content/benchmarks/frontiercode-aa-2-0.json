@@ -15,7 +15,7 @@
     "artificial-analysis"
   ],
   "year": 2026,
-  "version": "FrontierCode 2.0",
+  "version": "AA 实施 2.0（Cognition 2.0 任务集）",
   "kind": "derivative",
   "aliases": [
     "FrontierCode 2.0",
@@ -26,7 +26,9 @@
     "summary": "在 132 项真实仓库任务中修改代码，以阻断检查和加权评分衡量是否达到维护者的合并标准。",
     "task": "模型从非完备的需求与现有仓库推断修改范围、兼容性和隐含约束，交付可维护的代码变更。",
     "sourceUrls": [
-      "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://cognition.com/blog/frontier-code-2.0"
     ]
   },
   "taskContract": {
@@ -39,7 +41,7 @@
     ]
   },
   "dataProfile": {
-    "summary": "AA 使用 Cognition FrontierCode 2.0 的同一套 132 项任务、测试、rubric 和轨迹扫描器，另用自己的 harness、裁判和重复次数。",
+    "summary": "AA 与 Cognition 共用 132 项任务及判分规则；AA 智能指数和编程代理指数分别运行，不混用模型分数。",
     "disclosure": "partial",
     "scale": [
       "132 项任务；每题 3 次。"
@@ -76,19 +78,22 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "站内保留公开任务标识与中文概述；原题和轨迹仅链接官方，不在站内转载。",
+    "reason": "公开的是 Cognition 的同任务集示例，不是 AA 的一次运行记录。默认展示真实任务要求与同题阻塞检查，完整私有题集仍未公开。",
     "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "sourceUrls": [
-      "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "https://cognition.com/blog/frontier-code-2.0",
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
     ]
   },
   "metric": {
     "name": "任务平均加权分",
-    "description": "任何 blocking check 失败，或轨迹扫描发现查找参考解答，该次得 0；其余按 rubric 加权。先平均每题 3 次，再对任务等权平均；AA 使用 GPT-6 Luna（medium）裁判。",
+    "description": "AA 智能指数实现以 GPT-6 Luna（medium）判 rubric；阻塞条件未过或完整性检查确认违规，该次为 0，否则逐项加权。先平均每题三次，再等权平均题目。编程代理指数另跑代理配置，不能互换分数。",
     "direction": "higher",
     "sourceUrls": [
       "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
     ]
   },
   "limitations": [
@@ -120,6 +125,16 @@
       "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
       "label": "AA 编程代理指数组成",
       "role": "definition"
+    },
+    {
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#version-history",
+      "label": "AA 智能指数版本历史与 5.0.2 重评",
+      "role": "release"
+    },
+    {
+      "url": "https://x.com/ArtificialAnlys/status/2115265133467635877",
+      "label": "AA 智能指数 v5 首发公告（2026-10-28 UTC）",
+      "role": "release"
     }
   ],
   "related": [
@@ -138,16 +153,25 @@
       "sourceUrls": [
         "https://cognition.com/blog/frontier-code-2.0"
       ]
+    },
+    {
+      "id": "artificial-analysis-coding-agent-index-v2-1",
+      "label": "用于编程代理指数 v2.1",
+      "detail": "使用同任务版本，但运行的是各代理自己的配置。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+      ]
     }
   ],
   "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-11-30",
   "interpretation": {
     "versionChanges": {
-      "text": "Cognition 于 2026-10-27 发布上游 2.0；该日期不是已核实的 AA 实施首发日。2.0 增加任务覆盖与隐含正确性检查，不能沿用 1.1 的 70–100% 评分区间描述。",
+      "text": "Cognition 上游 2.0 发布于 2026-10-27；AA 的 v5 公告于 2026-10-28 UTC 首次明确把它纳入指数。v5.0.2 以更新后的流程重评已有运行，未改题量，也不等于重跑所有模型。",
       "sourceUrls": [
         "https://cognition.com/blog/frontier-code-2.0",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        "https://x.com/ArtificialAnlys/status/2115265133467635877",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#version-history"
       ]
     }
   },
@@ -166,9 +190,36 @@
         },
         "source": "https://cognition.com/blog/frontier-code-2.0",
         "license": "仅保留 Cognition 公开任务标识与本站中文概述；未确认 AA 题目转载许可，不转载其原文、私有题目、参考补丁或完整轨迹。",
-        "split": "官网公开任务展示，不是可下载正式 split",
-        "excerpt": true
+        "split": "Cognition 2.0 公开展示的真实任务；非 AA 运行记录",
+        "excerpt": true,
+        "walkthrough": {
+          "input": "修复 resetHandlers() 未重启生成器 resolver 的问题，同时保持已有用户 finally 清理逻辑可执行。输入是实际 Mock Service Worker 仓库，交付物是兼容既有 API 的修复。",
+          "output": "交付修复补丁，使重置后生成器重新开始，同时保持兼容和原有清理行为。",
+          "checks": [
+            "既要验证重置后的处理器从头开始，也要确认被替换的生成器原有 finally 清理逻辑执行。",
+            "上游展示中，某次改动恢复了重启却没有执行清理，因此没过阻塞检查。这是 Cognition 的观察，不是 AA 的结果。"
+          ],
+          "sourceField": "task",
+          "excerpts": [
+            {
+              "label": "上游公开任务 ID",
+              "text": "msw-fix-reset-generator-state"
+            }
+          ],
+          "note": "仅转述公开任务和预期，不提供参考补丁、隐藏测试或模型轨迹。"
+        },
+        "references": [
+          {
+            "label": "Cognition：同题公开展示",
+            "url": "https://cognition.com/blog/frontier-code-2.0"
+          },
+          {
+            "label": "AA：同任务集与实施规则",
+            "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2026-10-28"
 }

@@ -16,6 +16,7 @@
   ],
   "publisher": "OpenAI",
   "year": 2021,
+  "releaseDate": "2021-07-07",
   "version": "原始 HumanEval",
   "metric": {
     "name": "pass@k",
@@ -37,7 +38,7 @@
     {
       "text": "官方仓库根许可证未将题库、测试、示例和 harness 分别列出许可范围；正式大规模镜像前应按具体文件和许可文本复核。",
       "sourceUrls": [
-        "https://github.com/openai/human-eval"
+        "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE"
       ]
     },
     {
@@ -57,6 +58,11 @@
     }
   ],
   "sources": [
+    {
+      "label": "首版预印本与发布日期",
+      "url": "https://arxiv.org/abs/2107.03374v1",
+      "role": "paper"
+    },
     {
       "label": "原始论文",
       "url": "https://arxiv.org/html/2107.03374#S2.SS2",
@@ -84,7 +90,7 @@
     },
     {
       "label": "官方 evaluation.py",
-      "url": "https://github.com/openai/human-eval/blob/master/human_eval/evaluation.py",
+      "url": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/human_eval/evaluation.py",
       "role": "code"
     },
     {
@@ -93,12 +99,12 @@
       "role": "paper"
     },
     {
-      "label": "官方站内样例记录",
-      "url": "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
+      "label": "官方评测题集（固定版本）",
+      "url": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
       "role": "data"
     },
     {
-      "label": "2026-10-19 核验的官方原始记录",
+      "label": "下载固定版原始题集（JSONL.GZ）",
       "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
       "role": "data"
     },
@@ -116,6 +122,11 @@
       "label": "官方 reliability_guard 安全边界（固定版本）",
       "url": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/human_eval/execution.py#L163-L174",
       "role": "code"
+    },
+    {
+      "label": "官方 MIT 许可证（固定版本）",
+      "url": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE",
+      "role": "readme"
     }
   ],
   "status": "published",
@@ -136,12 +147,12 @@
           "canonical_solution": "    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False\n",
           "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.3) == True\n    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.05) == False\n    assert candidate([1.0, 2.0, 5.9, 4.0, 5.0], 0.95) == True\n    assert candidate([1.0, 2.0, 5.9, 4.0, 5.0], 0.8) == False\n    assert candidate([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.1) == True\n    assert candidate([1.1, 2.2, 3.1, 4.1, 5.1], 1.0) == True\n    assert candidate([1.1, 2.2, 3.1, 4.1, 5.1], 0.5) == False\n\n"
         },
-        "split": "HumanEval 原始集",
+        "split": "官方评测题集（test）",
         "excerpt": false,
         "prompt": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n",
         "answer": "    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False\n",
         "explanation": "补全函数，判断列表中是否存在距离小于阈值的两个数。函数签名和例子约束返回值；完成后由测试检查实际行为。",
-        "source": "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
+        "source": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
         "license": "MIT · OpenAI",
         "licensePath": "licenses/human-eval.txt",
         "type": "code"
@@ -156,12 +167,12 @@
           "canonical_solution": "    result = []\n    current_string = []\n    current_depth = 0\n\n    for c in paren_string:\n        if c == '(':\n            current_depth += 1\n            current_string.append(c)\n        elif c == ')':\n            current_depth -= 1\n            current_string.append(c)\n\n            if current_depth == 0:\n                result.append(''.join(current_string))\n                current_string.clear()\n\n    return result\n",
           "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate('(()()) ((())) () ((())()())') == [\n        '(()())', '((()))', '()', '((())()())'\n    ]\n    assert candidate('() (()) ((())) (((())))') == [\n        '()', '(())', '((()))', '(((())))'\n    ]\n    assert candidate('(()(())((())))') == [\n        '(()(())((())))'\n    ]\n    assert candidate('( ) (( )) (( )( ))') == ['()', '(())', '(()())']\n"
         },
-        "split": "HumanEval 原始集",
+        "split": "官方评测题集（test）",
         "excerpt": false,
         "prompt": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n",
         "answer": "    result = []\n    current_string = []\n    current_depth = 0\n\n    for c in paren_string:\n        if c == '(':\n            current_depth += 1\n            current_string.append(c)\n        elif c == ')':\n            current_depth -= 1\n            current_string.append(c)\n\n            if current_depth == 0:\n                result.append(''.join(current_string))\n                current_string.clear()\n\n    return result\n",
         "explanation": "把平衡括号文本拆成互不嵌套的组，并忽略空格。任务需要返回字符串列表，测试会检查分组边界。",
-        "source": "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
+        "source": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
         "license": "MIT · OpenAI",
         "licensePath": "licenses/human-eval.txt",
         "type": "code"
@@ -176,12 +187,12 @@
           "canonical_solution": "    return number % 1.0\n",
           "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate(3.5) == 0.5\n    assert abs(candidate(1.33) - 0.33) < 1e-6\n    assert abs(candidate(123.456) - 0.456) < 1e-6\n"
         },
-        "split": "official HumanEval.jsonl / HumanEval/2",
+        "split": "官方评测题集（test）",
         "excerpt": false,
         "prompt": "\n\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n",
         "answer": "    return number % 1.0\n",
         "explanation": "取正浮点数的小数部分，函数返回一个小于 1 的数。官方测试用容差比较 1.33 和 123.456 的小数结果，说明不能依赖浮点数的完全相等；参考实现与测试原样保留。",
-        "source": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "source": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
         "license": "MIT · OpenAI",
         "licensePath": "licenses/human-eval.txt",
         "type": "code"
@@ -196,12 +207,12 @@
           "canonical_solution": "    balance = 0\n\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n\n    return False\n",
           "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([]) == False\n    assert candidate([1, 2, -3, 1, 2, -3]) == False\n    assert candidate([1, 2, -4, 5, 6]) == True\n    assert candidate([1, -1, 2, -2, 5, -5, 4, -4]) == False\n    assert candidate([1, -1, 2, -2, 5, -5, 4, -5]) == True\n    assert candidate([1, -2, 2, -2, 5, -5, 4, -4]) == True\n"
         },
-        "split": "official HumanEval.jsonl / HumanEval/3",
+        "split": "官方评测题集（test）",
         "excerpt": false,
         "prompt": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n",
         "answer": "    balance = 0\n\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n\n    return False\n",
         "explanation": "从余额 0 开始依次累计存取款，判断任意中间时刻是否出现负余额；只比较最终余额会漏掉途中透支再补回的情况。raw 同时保留官方参考实现和边界测试。",
-        "source": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "source": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
         "license": "MIT · OpenAI",
         "licensePath": "licenses/human-eval.txt",
         "type": "code"
@@ -216,12 +227,12 @@
           "canonical_solution": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n",
           "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert abs(candidate([1.0, 2.0, 3.0]) - 2.0/3.0) < 1e-6\n    assert abs(candidate([1.0, 2.0, 3.0, 4.0]) - 1.0) < 1e-6\n    assert abs(candidate([1.0, 2.0, 3.0, 4.0, 5.0]) - 6.0/5.0) < 1e-6\n\n"
         },
-        "split": "official HumanEval.jsonl / HumanEval/4",
+        "split": "官方评测题集（test）",
         "excerpt": false,
         "prompt": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n",
         "answer": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n",
         "explanation": "先求列表均值，再计算每个元素与均值的绝对偏差并取平均；这里要求平均绝对偏差，不是方差。原始函数签名、参考实现和浮点误差测试均来自官方记录。",
-        "source": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "source": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
         "license": "MIT · OpenAI",
         "licensePath": "licenses/human-eval.txt",
         "type": "code"
@@ -236,12 +247,12 @@
           "canonical_solution": "    if not numbers:\n        return []\n\n    result = []\n\n    for n in numbers[:-1]:\n        result.append(n)\n        result.append(delimeter)\n\n    result.append(numbers[-1])\n\n    return result\n",
           "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([], 7) == []\n    assert candidate([5, 6, 3, 2], 8) == [5, 8, 6, 8, 3, 8, 2]\n    assert candidate([2, 2, 2], 2) == [2, 2, 2, 2, 2]\n"
         },
-        "split": "official HumanEval.jsonl / HumanEval/5",
+        "split": "官方评测题集（test）",
         "excerpt": false,
         "prompt": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n",
         "answer": "    if not numbers:\n        return []\n\n    result = []\n\n    for n in numbers[:-1]:\n        result.append(n)\n        result.append(delimeter)\n\n    result.append(numbers[-1])\n\n    return result\n",
         "explanation": "在相邻两个元素之间插入分隔数，不能在列表两端多插；空列表仍应返回空列表。原题参数名 delimeter 的拼写和官方实现保持不变。",
-        "source": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "source": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
         "license": "MIT · OpenAI",
         "licensePath": "licenses/human-eval.txt",
         "type": "code"
@@ -250,9 +261,10 @@
   },
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "用164道人工编写的Python编程题评估模型理解功能说明并生成正确代码的能力，覆盖语言理解、算法、推理和基础数学；通过执行单元测试统计pass@k。",
+    "summary": "OpenAI 随 2021-07-07 首版预印本公开 HumanEval，用 164 道人工编写的 Python 函数题评估生成代码的功能正确性；通过单元测试计算 pass@k。",
     "task": "根据函数签名与自然语言功能说明生成Python函数实现，并在整套问题上检验生成代码的功能正确性。",
     "sourceUrls": [
+      "https://arxiv.org/abs/2107.03374v1",
       "https://arxiv.org/html/2107.03374#S2.SS2",
       "https://arxiv.org/html/2107.03374#S2.SS1"
     ]
@@ -308,41 +320,25 @@
       "复用仓库文件时保留适用版权和许可声明并记录 commit；正式大规模镜像前按具体文件核查许可。"
     ],
     "sourceUrls": [
-      "https://github.com/openai/human-eval"
+      "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "6 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "站内六题均取自同一固定版官方评测题集。任务内容显示原始函数签名与说明；可展开官方参考实现，并在原始数据中检查该题的单元测试。",
     "sourceUrls": [
-      "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
+      "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
       "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz"
     ]
   },
   "researchNotes": [
     {
-      "text": "当前任务文件与原始 2021 论文所述数据是否逐字一致，需固定 commit 后比对；上游仓库并无正式语义版本标签。",
+      "text": "首发日期取 arXiv v1。站内案例固定至上游提交 b9453e8，不把后续仓库修订日期当成评测首发日，也不声称该快照与 2021 年首发仓库逐字相同。",
       "sourceUrls": [
-        "https://arxiv.org/html/2107.03374#S2.SS2",
-        "https://github.com/openai/human-eval",
-        "https://arxiv.org/html/2107.03374#S2.SS1",
-        "https://github.com/openai/human-eval#usage"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 4 条，现有 6 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“HumanEval/5 · intersperse”等案例；每条的附件缺口与取样范围单独说明。 展示记录2→6条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
-        "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
-        "https://github.com/openai/human-eval"
+        "https://arxiv.org/abs/2107.03374v1",
+        "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz"
       ]
     }
   ],
-  "updatedAt": "2026-11-12"
+  "updatedAt": "2026-11-30"
 }

@@ -14,7 +14,7 @@
     "autogluon"
   ],
   "year": 2025,
-  "version": "任务配置 v0.7.0；数据快照 d3e7e72",
+  "version": "论文首发 2025-09-30；站内固定任务配置 v0.7.0",
   "kind": "suite",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
@@ -22,152 +22,249 @@
     "summary": "涵盖多个领域和协变量条件的预测基准及评测框架。",
     "task": "针对不同历史目标、已知或未知协变量预测未来值，并比较概率与点预测。",
     "sourceUrls": [
-      "https://arxiv.org/html/2509.26468"
+      "https://arxiv.org/html/2509.26468v5",
+      "https://www.amazon.science/publications/fev-bench-a-realistic-benchmark-for-time-series-forecasting"
     ]
   },
   "taskContract": {
-    "input": "历史目标序列、任务指定的协变量和预测长度。",
-    "output": "指定长度的点预测及多个分位数预测。",
-    "environment": "使用 fev 指定预测窗口和指标；测试任务可包含已知未来及仅历史可用的协变量。",
+    "input": "目标的历史时间序列，以及任务允许提供的协变量。只在预测前已知的协变量才可覆盖未来窗口。",
+    "output": "指定长度的点预测及分位数预测。论文使用 0.1 到 0.9 的九个分位点。",
+    "environment": "用 fev 按同一序列生成多个时间切分。窗口、季节长度与协变量按任务配置读取。",
     "sourceUrls": [
-      "https://arxiv.org/html/2509.26468"
+      "https://arxiv.org/html/2509.26468v5",
+      "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+      "https://github.com/autogluon/fev/blob/v0.7.0/src/fev/task.py#L320-L348"
     ]
   },
   "dataProfile": {
-    "summary": "论文描述 100 个任务，官方任务清单与数据集分开发放。",
+    "summary": "固定版任务清单与时间序列分别公开。",
     "disclosure": "partial",
     "scale": [
-      "论文给出 100 个预测任务、96 个不同数据集、7 个领域，其中 46 个任务含协变量。"
+      "100 项预测任务，基于 96 套不同数据，覆盖 7 个领域；46 项含协变量。",
+      "美国消费年频文件有 31 条序列，每条 64 年；每条评估 10 个五年窗。"
     ],
     "splits": [
-      "数据仓库中的 train 是原序列存储方式，任务评测窗口由任务配置产生。"
+      "文件 train 是发布分组。评测按任务生成历史与未来，不把后续目标值交给模型。"
     ],
     "fields": [
-      "ETT_15T 示例包含 id、timestamp、HUFL、HULL、MUFL、MULL、LUFL、LULL、OT。"
+      "年频美国消费文件包含 id、按年 timestamp 和 target；配置另注明指标、窗口与预测长度。"
     ],
     "files": [
-      "已实际读取 ETT_15T 第 0 行，id 为 ETTm1，时间从 2016-07-01 00:00 开始。",
-      "固定数据快照 d3e7e720f4158eab03ebcb021f1cce779cd92acc；任务清单固定为 fev v0.7.0。"
+      "默认样例来自固定版本的美国消费年频数据；另保留官方 GFC12 负荷预测配置节选。"
     ],
     "sourceUrls": [
-      "https://arxiv.org/html/2509.26468",
+      "https://arxiv.org/html/2509.26468v5",
       "https://huggingface.co/datasets/autogluon/fev_datasets",
-      "https://datasets-server.huggingface.co/rows?dataset=autogluon%2Ffev_datasets&config=ETT_15T&split=train&offset=0&length=1",
-      "https://huggingface.co/datasets/autogluon/fev_datasets/resolve/d3e7e720f4158eab03ebcb021f1cce779cd92acc/ETT/15T/train-00000-of-00001.parquet",
-      "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+      "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+      "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "官方提供数据文件与任务配置；各数据来源另有独立条件。"
+      "可查看固定 Parquet、v0.7.0 任务清单和评测器；完整数据使用条件按各上游来源分别判断。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/autogluon/fev_datasets",
-      "https://huggingface.co/datasets/autogluon/fev_datasets/resolve/d3e7e720f4158eab03ebcb021f1cce779cd92acc/ETT/15T/train-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
       "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
     ],
     "url": "https://huggingface.co/datasets/autogluon/fev_datasets"
   },
   "reusePolicy": {
     "status": "restricted",
-    "license": "fev 代码仓库 Apache-2.0；数据仓库许可标注 other。",
-    "scope": "本地案例仅摘录 Apache-2.0 的公开任务配置，不覆盖底层序列数据许可。",
+    "license": "任务代码 Apache-2.0；汇总数据没有统一再分发许可。站内数值节选的上游为美国经济分析局公开统计。",
+    "scope": "消费窗口按固定版观察值节录并标注 BEA 来源；GFC12 只展示许可明确的任务配置，不转载整个竞赛数据。",
     "boundaries": [
-      "原始序列来自多个第三方，需按各自来源核对再发布许可。",
-      "Apache-2.0 配置节选保留来源和许可文件；不把代码许可扩展到其他数据源。"
+      "公开代码许可不覆盖全部第三方原始序列。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/autogluon/fev_datasets",
       "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE",
-      "https://github.com/autogluon/fev/blob/v0.7.0/NOTICE"
+      "https://github.com/autogluon/fev/blob/v0.7.0/NOTICE",
+      "https://apps.bea.gov/iTable/?reqid=19&step=3&isuri=1&nipa_table_list=2017&categories=underlying",
+      "https://www.bea.gov/help/faq/147"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "展示官方任务配置真实节选；ETTm1 原始序列以官方行接口和固定数据文件供核对。",
+    "reason": "美国消费案例给出真实历史节选与五年留出值；GFC12 说明预测和温度输入要求并链接该数据配置。",
     "sourceUrls": [
+      "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
       "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
-      "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE",
-      "https://datasets-server.huggingface.co/rows?dataset=autogluon%2Ffev_datasets&config=ETT_15T&split=train&offset=0&length=1"
-    ]
+      "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
+    ],
+    "url": "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet"
   },
   "metric": {
-    "name": "SQL、MASE、WAPE、WQL",
-    "description": "v0.7.0 任务配置使用 SQL 和补充指标；具体排行榜聚合及误差解释应参考官方设置。",
+    "name": "MASE（点值）与 SQL（分位数）",
+    "description": "MASE 是按历史季节误差缩放的点预测误差；SQL 是同样缩放的分位数损失。WAPE 和 WQL 为补充指标。论文另外用胜率与相对技能分给出跨任务比较及自助法置信区间。",
     "direction": "lower",
     "sourceUrls": [
-      "https://arxiv.org/html/2509.26468",
-      "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      "https://arxiv.org/html/2509.26468v5",
+      "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+      "https://huggingface.co/spaces/autogluon/fev-bench"
     ]
   },
   "limitations": [
     {
-      "text": "任务来源和协变量不同，不能把 train 存储标签当作最终评估窗口。",
+      "text": "同一任务的多个窗口用的是同一批基础时序，不能当成独立数据集。比较模型时应固定预测长度、协变量、数据修订和聚合口径。",
       "sourceUrls": [
-        "https://arxiv.org/html/2509.26468",
-        "https://huggingface.co/datasets/autogluon/fev_datasets"
-      ]
-    }
-  ],
-  "researchNotes": [
-    {
-      "text": "实读的 ETTm1 序列与站内展示的任务配置属于不同数据配置；前者是原始数据示例，后者是可再发布的任务配置节选。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=autogluon%2Ffev_datasets&config=ETT_15T&split=train&offset=0&length=1",
+        "https://arxiv.org/html/2509.26468v5",
         "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
       ]
     }
   ],
   "sources": [
     {
-      "label": "fev-bench 论文",
-      "url": "https://arxiv.org/html/2509.26468",
+      "label": "首篇预印本（2025-09-30）",
+      "url": "https://arxiv.org/abs/2509.26468v1",
+      "role": "release"
+    },
+    {
+      "label": "fev-bench v5 · 方法与评分",
+      "url": "https://arxiv.org/html/2509.26468v5",
       "role": "paper"
     },
     {
-      "label": "fev 数据仓库",
+      "label": "Amazon Science 官方说明",
+      "url": "https://www.amazon.science/publications/fev-bench-a-realistic-benchmark-for-time-series-forecasting",
+      "role": "definition"
+    },
+    {
+      "label": "fev-bench 榜单",
+      "url": "https://huggingface.co/spaces/autogluon/fev-bench",
+      "role": "leaderboard"
+    },
+    {
+      "label": "fev 公共数据仓库",
       "url": "https://huggingface.co/datasets/autogluon/fev_datasets",
       "role": "data"
     },
     {
-      "label": "ETTm1 原始记录行接口",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=autogluon%2Ffev_datasets&config=ETT_15T&split=train&offset=0&length=1",
+      "label": "美国消费年频固定 Parquet",
+      "url": "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
       "role": "data"
     },
     {
-      "label": "固定版本 ETT 数据文件",
-      "url": "https://huggingface.co/datasets/autogluon/fev_datasets/resolve/d3e7e720f4158eab03ebcb021f1cce779cd92acc/ETT/15T/train-00000-of-00001.parquet",
+      "label": "GFC12 同任务序列入口",
+      "url": "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12",
       "role": "data"
     },
     {
-      "label": "v0.7.0 任务配置",
+      "label": "v0.7.0 官方任务配置",
       "url": "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
       "role": "code"
     },
     {
-      "label": "fev 仓库 Apache 2.0 许可",
-      "url": "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE",
+      "label": "v0.7.0 切分默认值",
+      "url": "https://github.com/autogluon/fev/blob/v0.7.0/src/fev/task.py#L320-L348",
       "role": "code"
     },
     {
-      "label": "fev 仓库版权通知",
+      "label": "fev Apache 2.0 许可",
+      "url": "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "fev 版权通知",
       "url": "https://github.com/autogluon/fev/blob/v0.7.0/NOTICE",
-      "role": "code"
+      "role": "access"
+    },
+    {
+      "label": "美国经济分析局原统计表",
+      "url": "https://apps.bea.gov/iTable/?reqid=19&step=3&isuri=1&nipa_table_list=2017&categories=underlying",
+      "role": "data"
+    },
+    {
+      "label": "BEA 数据使用说明",
+      "url": "https://www.bea.gov/help/faq/147",
+      "role": "access"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-11-29",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
-        "id": "proenfo-gfc12-config",
-        "title": "proenfo_gfc12 官方任务配置节选",
+        "id": "us-consumption-clothing-1y-window-9",
+        "title": "美国服装与鞋类消费 · 预测未来五年",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "查看这个真实任务的预测长度、窗口数量和指标配置。",
-        "explanation": "节选为官方任务配置，不是观测值或模型预测。窗口数为 10，预测长度为 168。",
+        "prompt": "使用截至 2018 年的 59 年历史，预测 2019–2023 年的年频目标值。官方任务批量评估 31 条消费序列，此处展示服装与鞋类这一条。输入节选：\n2016：4705810\n2017：4813013\n2018：4912562",
+        "answer": "2019：4969726\n2020：4416455\n2021：5646945\n2022：5913323\n2023：6121458",
+        "explanation": "参考值是固定版 target 字段中的实际留出观测，按数据原值展示，不自行换算货币单位。",
+        "raw": {
+          "dataset_config": "us_consumption_1Y",
+          "id": "clothing_and_footwear",
+          "window_index": 9,
+          "horizon": 5,
+          "history_length": 59,
+          "history_excerpt": [
+            {
+              "year": 2016,
+              "target": 4705810
+            },
+            {
+              "year": 2017,
+              "target": 4813013
+            },
+            {
+              "year": 2018,
+              "target": 4912562
+            }
+          ],
+          "held_out": [
+            {
+              "year": 2019,
+              "target": 4969726
+            },
+            {
+              "year": 2020,
+              "target": 4416455
+            },
+            {
+              "year": 2021,
+              "target": 5646945
+            },
+            {
+              "year": 2022,
+              "target": 5913323
+            },
+            {
+              "year": 2023,
+              "target": 6121458
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+        "split": "v0.7.0 · 年频消费任务最后一个测试窗（索引 9）",
+        "license": "数据来源：U.S. Bureau of Economic Analysis（公开政府统计）；AutoGluon 整理。本站仅节录一条序列的窗口。",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "美国消费年频固定 Parquet",
+            "url": "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet"
+          },
+          {
+            "label": "v0.7.0 官方任务配置",
+            "url": "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+          },
+          {
+            "label": "BEA 原统计",
+            "url": "https://apps.bea.gov/iTable/?reqid=19&step=3&isuri=1&nipa_table_list=2017&categories=underlying"
+          }
+        ]
+      },
+      {
+        "id": "proenfo-gfc12-config",
+        "title": "GFC12 · 用已知气温预测下一周负荷",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "给定历史每小时负荷和气温，以及预测期可事先提供的 airtemperature，预测接下来的 168 个小时的电力负荷。配置以 10 个滚动窗口评估。",
+        "explanation": "这是同一真实任务的配置节选。站内不转载负荷或气温数值；完整序列见对应数据入口。",
         "raw": {
           "dataset_path": "autogluon/fev_datasets",
           "horizon": 168,
@@ -184,8 +281,30 @@
         "license": "Apache-2.0，Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.",
         "licensePath": "licenses/fev-task-config-apache-2-0.txt",
         "split": "v0.7.0 tasks.yaml 第一个任务配置",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "GFC12 同任务配置",
+            "url": "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+          },
+          {
+            "label": "GFC12 同任务序列入口",
+            "url": "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2025-09-30",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2025-09-30 为预印本首发。站内样例按 v0.7.0 的任务配置和固定数据快照重建，不代表所有历史榜单采用该快照。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2509.26468v1",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+        "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet"
+      ]
+    }
+  },
+  "updatedAt": "2026-11-29"
 }

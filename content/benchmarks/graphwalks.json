@@ -5,141 +5,164 @@
   "name": "GraphWalks",
   "subtitle": "长上下文图结构中的多跳推理能力",
   "category": "reasoning",
-  "tags": [],
-  "publisher": "OpenAI 发布数据；NVIDIA NeMo Gym提供运行封装",
+  "tags": [
+    "图遍历",
+    "长上下文"
+  ],
+  "publisher": "OpenAI",
   "brandIds": [
     "openai"
   ],
   "year": 2025,
-  "version": "2025-04-12公开定义版",
+  "version": "2025-04-12 首发；站内采用 2026 年 2 月勘误后的数据",
   "kind": "original",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "task": "两类任务为指定深度的广度优先搜索（BFS）与节点父节点集合预测；答案要求返回节点集合。",
+    "task": "按有向边列表查询直接父节点，或找从起点最少走指定步数才能到达的节点。",
     "summary": "评估模型在长上下文中读取图结构并执行多跳操作的能力；使用有向边列表表示图，任务包括广度优先搜索和父节点查询。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/openai/graphwalks",
-      "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md"
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+      "https://openai.com/index/gpt-4-1/"
     ]
   },
   "taskContract": {
+    "input": "四个作答示范，随后是正式图的有向边及操作要求。",
+    "output": "在最后一行用 Final Answer: [节点列表] 提交；父节点不含目标自身，BFS 不纳入更早已访问的节点或起点。",
+    "environment": "数据按上下文长度分文件；模型输出上限、可用上下文和采用的题集修订都会影响可比性。NeMo Gym 是第三方运行封装，不是原发布方。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/openai/graphwalks",
-      "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md"
-    ],
-    "environment": "长上下文提示；官方数据以不同上下文规模分文件，具体运行上下文应随报告说明。",
-    "input": "图的有向边列表及操作描述（BFS深度或目标节点父节点）。",
-    "output": "按要求格式给出的节点 ID 列表；BFS 仅返回指定深度可达节点，parents 仅返回指向目标节点的节点。"
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+      "https://openai.com/index/gpt-4-1/",
+      "https://github.com/NVIDIA-NeMo/Gym/blob/main/benchmarks/graphwalks/README.md"
+    ]
   },
   "dataProfile": {
-    "summary": "数据由有向边列表图操作提示组成，记录提示文本、答案节点集合、提示字符数及任务类型。",
-    "scale": [],
-    "splits": [],
-    "fields": [
-      "prompt",
-      "answer_nodes",
-      "prompt_chars",
-      "problem_type",
-      "date_added"
+    "summary": "OpenAI 发布两份 Parquet；短上下文和超长上下文分开评估。",
+    "scale": [
+      "短档 750 条：parents 400 条、BFS 350 条。",
+      "256K 到 1M 档 400 条；公开数据合计 1,150 条。"
     ],
-    "files": [],
-    "disclosure": "partial",
+    "splits": [
+      "Hugging Face 文件视图合并为 train；这是发布分组，不表示这些任务是官方训练集。"
+    ],
+    "fields": [
+      "prompt、answer_nodes、prompt_chars、problem_type、date_added。"
+    ],
+    "files": [
+      "graphwalks_128k_and_shorter.parquet；graphwalks_256k_to_1mil.parquet。"
+    ],
+    "disclosure": "complete",
     "sourceUrls": [
       "https://huggingface.co/datasets/openai/graphwalks",
-      "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md",
-      "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1"
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_256k_to_1mil.parquet",
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
     ]
   },
   "dataAccess": {
     "status": "public",
     "url": "https://huggingface.co/datasets/openai/graphwalks",
     "requirements": [
-      "已实际读取此处记录；完整评测环境、媒体和数据许可分别按来源说明获取。"
+      "可下载两份 Parquet。比较旧报告与复跑结果时，先确认所用修订和上下文子集。"
     ],
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1"
+      "https://huggingface.co/datasets/openai/graphwalks",
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
     ]
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "OpenAI GraphWalks数据集MIT。",
-    "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+    "license": "OpenAI GraphWalks 数据集卡标注 MIT。",
+    "scope": "显示两条来自同一固定短档数据文件的题目及节点答案，归属 OpenAI。",
     "boundaries": [
-      "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+      "数据许可只适用于该公开数据，不外推到第三方封装、标识或媒体。"
     ],
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1",
-      "https://huggingface.co/datasets/openai/graphwalks"
+      "https://huggingface.co/datasets/openai/graphwalks",
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得并核对官方实际记录或具体公开案例，本站展示原始字段/原文节选及中文解析；省略范围见案例。",
-    "url": "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1",
+    "reason": "可切换查看真实父节点题和 BFS 第 2 层题。默认展示正式图与操作；原始数据区保留相应完整提示和答案字段。",
+    "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1"
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
     ]
   },
   "metric": {
     "sourceUrls": [
-      "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md"
+      "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+      "https://openai.com/index/gpt-4-1/"
     ],
-    "description": "官方 README 按预测节点集合与答案集合计算 precision、recall 和 F1；解析失败记零，空集合与空答案均为空时记满分。",
+    "description": "最后一行解析失败记 0；解析成功则按预测与参考的去重节点集合计算 Precision、Recall 和 F1。两集合均为空时记满分。官方报告按任务类型和上下文档拆分。",
     "name": "节点集合 Precision / Recall / F1",
     "direction": "higher"
   },
   "limitations": [
     {
-      "text": "报告方采用的任务子集、运行脚手架、工具权限与评分配置可能不同；未据模型发布页补写未披露的运行细节。",
+      "text": "超长 BFS 可能需要输出大量节点，不同模型的上下文及输出长度上限会影响结果。不同版本与长度档次不直接混比。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md"
+        "https://openai.com/index/gpt-4-1/",
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
       ]
     }
   ],
   "sources": [
     {
-      "role": "data",
+      "label": "OpenAI 数据主页",
       "url": "https://huggingface.co/datasets/openai/graphwalks",
-      "label": "huggingface.co - GraphWalks"
-    },
-    {
-      "role": "readme",
-      "url": "https://github.com/NVIDIA-NeMo/Gym/blob/main/benchmarks/graphwalks/README.md",
-      "label": "github.com - GraphWalks"
-    },
-    {
-      "url": "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md",
-      "role": "readme",
-      "label": "OpenAI Hugging Face dataset README - GraphWalks"
-    },
-    {
-      "label": "已实际读取的原始任务记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "label": "OpenAI 固定版说明 · 计分与勘误",
+      "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "固定短档评测数据 · 750 条",
+      "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+      "role": "data"
+    },
+    {
+      "label": "固定长档评测数据 · 400 条",
+      "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_256k_to_1mil.parquet",
+      "role": "data"
+    },
+    {
+      "label": "GPT-4.1 报告 · 评测结果",
+      "url": "https://openai.com/index/gpt-4-1/",
+      "role": "release"
+    },
+    {
+      "label": "NVIDIA NeMo Gym 第三方运行说明",
+      "url": "https://github.com/NVIDIA-NeMo/Gym/blob/main/benchmarks/graphwalks/README.md",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-29",
   "releaseDate": "2025-04-12",
   "interpretation": {
     "versionChanges": {
-      "text": "OpenAI数据README记录初次发布日为2025-04-12；HF提交历史显示2025-04-11 23:29 UTC的提交，因时区导致日历日期相邻。",
+      "text": "数据集 README 记录首发 2025-04-12；GPT-4.1 报告随后于 4 月 14 日公开。官方 2026 年 2 月勘误更正短档 400 道父节点题中的 24 条参考答案，排除误计的目标自身，并明确 BFS 只取指定层、不得重复访问。站内锁定勘误后版本。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/openai/graphwalks/raw/main/README.md"
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+        "https://openai.com/index/gpt-4-1/"
       ]
     }
   },
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-11-29",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-11-29",
     "samples": [
       {
         "id": "train-0",
-        "title": "有向图 · 找到目标节点的父节点",
+        "title": "有向图 · 查询直接父节点",
         "type": "text",
-        "prompt": "\nYou will be given a graph as a list of directed edges. All nodes are at least degree 1. You will also get a description of an operation to perform on the graph.\nYour job is to execute the operation on the graph and return the set of nodes that the operation results in. If asked for a breadth-first search (BFS), only return the nodes that are both reachable and exactly at that depth (not nodes at intermediate depths), and do not return the starting node. If asked for the parents of a node, only return the nodes that have an edge leading to the given node, do not return the given node itself.\n\nHere is an example:\n<begin example>\n\nThe graph has the following edges:\nuvwx -> alke\nabcd -> uvwx\nabcd -> efgh\nefgh -> uvwx\n\nExample 1:\nOperation:\nPerform a BFS from node abcd with depth 1.\nFinal Answer: [uvwx, efgh]\n\nExample 2:\nOperation:\nPerform a BFS from node alke with depth 1.\nFinal Answer: []\n\nExample 3:\nOperation:\nFind the parents of node uvwx.\nFinal Answer: [abcd, efgh]\n\nExample 4:\nOperation:\nFind the parents of node abcd.\nFinal Answer: []\n\n<end example>\nHere is the graph to operate on:\nThe graph has the following edges:\ncfcd208495 -> cfcd208495\ncfcd208495 -> 1679091c5a\ncfcd208495 -> c81e728d9d\ncfcd208495 -> c4ca4238a0\nc4ca4238a0 -> c9f0f895fb\nc4ca4238a0 -> 45c48cce2e\nc4ca4238a0 -> eccbc87e4b\nc4ca4238a0 -> c9f0f895fb\nc81e728d9d -> 45c48cce2e\nc81e728d9d -> eccbc87e4b\nc81e728d9d -> eccbc87e4b\nc81e728d9d -> c9f0f895fb\neccbc87e4b -> d3d9446802\neccbc87e4b -> d3d9446802\neccbc87e4b -> a87ff679a2\neccbc87e4b -> c4ca4238a0\na87ff679a2 -> 1679091c5a\na87ff679a2 -> eccbc87e4b\na87ff679a2 -> cfcd208495\na87ff679a2 -> e4da3b7fbb\ne4da3b7fbb -> c4ca4238a0\ne4da3b7fbb -> 1679091c5a\ne4da3b7fbb -> 1679091c5a\ne4da3b7fbb -> 45c48cce2e\n1679091c5a -> 8f14e45fce\n1679091c5a -> 8f14e45fce\n1679091c5a -> e4da3b7fbb\n1679091c5a -> a87ff679a2\n8f14e45fce -> 45c48cce2e\n8f14e45fce -> e4da3b7fbb\n8f14e45fce -> 8f14e45fce\n8f14e45fce -> cfcd208495\nc9f0f895fb -> eccbc87e4b\nc9f0f895fb -> cfcd208495\nc9f0f895fb -> eccbc87e4b\nc9f0f895fb -> 8f14e45fce\n45c48cce2e -> cfcd208495\n45c48cce2e -> 1679091c5a\n45c48cce2e -> a87ff679a2\n45c48cce2e -> a87ff679a2\nd3d9446802 -> 8f14e45fce\nd3d9446802 -> d3d9446802\nd3d9446802 -> 45c48cce2e\nd3d9446802 -> e4da3b7fbb\n\n\nOperation:\nFind the parents of node 8f14e45fce.\n\nYou should reason through the operation step by step, and then return the set of nodes that the operation results in. Return your final answer as a list of nodes in the very last line of your response. For example, if the operation returns the set of nodes [node1, node2, node3], your response should be:\nFinal Answer: [node1, node2, node3]\nIf the operation returns the empty set, your response should be:\nFinal Answer: []\n",
-        "explanation": "题目要求找所有指向8f14e45fce的边，再将起点去重。1679091c5a出现重复边，目标也有自环；原指令明确不返回目标本身，因此得到1679091c5a、c9f0f895fb、d3d9446802三个父节点。raw保留完整原始行，包括answer_nodes和源数据自己的prompt_chars，不重算或改写原字段。",
+        "prompt": "The graph has the following edges:\ncfcd208495 -> cfcd208495\ncfcd208495 -> 1679091c5a\ncfcd208495 -> c81e728d9d\ncfcd208495 -> c4ca4238a0\nc4ca4238a0 -> c9f0f895fb\nc4ca4238a0 -> 45c48cce2e\nc4ca4238a0 -> eccbc87e4b\nc4ca4238a0 -> c9f0f895fb\nc81e728d9d -> 45c48cce2e\nc81e728d9d -> eccbc87e4b\nc81e728d9d -> eccbc87e4b\nc81e728d9d -> c9f0f895fb\neccbc87e4b -> d3d9446802\neccbc87e4b -> d3d9446802\neccbc87e4b -> a87ff679a2\neccbc87e4b -> c4ca4238a0\na87ff679a2 -> 1679091c5a\na87ff679a2 -> eccbc87e4b\na87ff679a2 -> cfcd208495\na87ff679a2 -> e4da3b7fbb\ne4da3b7fbb -> c4ca4238a0\ne4da3b7fbb -> 1679091c5a\ne4da3b7fbb -> 1679091c5a\ne4da3b7fbb -> 45c48cce2e\n1679091c5a -> 8f14e45fce\n1679091c5a -> 8f14e45fce\n1679091c5a -> e4da3b7fbb\n1679091c5a -> a87ff679a2\n8f14e45fce -> 45c48cce2e\n8f14e45fce -> e4da3b7fbb\n8f14e45fce -> 8f14e45fce\n8f14e45fce -> cfcd208495\nc9f0f895fb -> eccbc87e4b\nc9f0f895fb -> cfcd208495\nc9f0f895fb -> eccbc87e4b\nc9f0f895fb -> 8f14e45fce\n45c48cce2e -> cfcd208495\n45c48cce2e -> 1679091c5a\n45c48cce2e -> a87ff679a2\n45c48cce2e -> a87ff679a2\nd3d9446802 -> 8f14e45fce\nd3d9446802 -> d3d9446802\nd3d9446802 -> 45c48cce2e\nd3d9446802 -> e4da3b7fbb\n\n\nOperation:\nFind the parents of node 8f14e45fce.",
+        "explanation": "阅读区节录同题的正式有向边与操作，完整提示和参考节点见原始数据。",
         "raw": {
           "prompt": "\nYou will be given a graph as a list of directed edges. All nodes are at least degree 1. You will also get a description of an operation to perform on the graph.\nYour job is to execute the operation on the graph and return the set of nodes that the operation results in. If asked for a breadth-first search (BFS), only return the nodes that are both reachable and exactly at that depth (not nodes at intermediate depths), and do not return the starting node. If asked for the parents of a node, only return the nodes that have an edge leading to the given node, do not return the given node itself.\n\nHere is an example:\n<begin example>\n\nThe graph has the following edges:\nuvwx -> alke\nabcd -> uvwx\nabcd -> efgh\nefgh -> uvwx\n\nExample 1:\nOperation:\nPerform a BFS from node abcd with depth 1.\nFinal Answer: [uvwx, efgh]\n\nExample 2:\nOperation:\nPerform a BFS from node alke with depth 1.\nFinal Answer: []\n\nExample 3:\nOperation:\nFind the parents of node uvwx.\nFinal Answer: [abcd, efgh]\n\nExample 4:\nOperation:\nFind the parents of node abcd.\nFinal Answer: []\n\n<end example>\nHere is the graph to operate on:\nThe graph has the following edges:\ncfcd208495 -> cfcd208495\ncfcd208495 -> 1679091c5a\ncfcd208495 -> c81e728d9d\ncfcd208495 -> c4ca4238a0\nc4ca4238a0 -> c9f0f895fb\nc4ca4238a0 -> 45c48cce2e\nc4ca4238a0 -> eccbc87e4b\nc4ca4238a0 -> c9f0f895fb\nc81e728d9d -> 45c48cce2e\nc81e728d9d -> eccbc87e4b\nc81e728d9d -> eccbc87e4b\nc81e728d9d -> c9f0f895fb\neccbc87e4b -> d3d9446802\neccbc87e4b -> d3d9446802\neccbc87e4b -> a87ff679a2\neccbc87e4b -> c4ca4238a0\na87ff679a2 -> 1679091c5a\na87ff679a2 -> eccbc87e4b\na87ff679a2 -> cfcd208495\na87ff679a2 -> e4da3b7fbb\ne4da3b7fbb -> c4ca4238a0\ne4da3b7fbb -> 1679091c5a\ne4da3b7fbb -> 1679091c5a\ne4da3b7fbb -> 45c48cce2e\n1679091c5a -> 8f14e45fce\n1679091c5a -> 8f14e45fce\n1679091c5a -> e4da3b7fbb\n1679091c5a -> a87ff679a2\n8f14e45fce -> 45c48cce2e\n8f14e45fce -> e4da3b7fbb\n8f14e45fce -> 8f14e45fce\n8f14e45fce -> cfcd208495\nc9f0f895fb -> eccbc87e4b\nc9f0f895fb -> cfcd208495\nc9f0f895fb -> eccbc87e4b\nc9f0f895fb -> 8f14e45fce\n45c48cce2e -> cfcd208495\n45c48cce2e -> 1679091c5a\n45c48cce2e -> a87ff679a2\n45c48cce2e -> a87ff679a2\nd3d9446802 -> 8f14e45fce\nd3d9446802 -> d3d9446802\nd3d9446802 -> 45c48cce2e\nd3d9446802 -> e4da3b7fbb\n\n\nOperation:\nFind the parents of node 8f14e45fce.\n\nYou should reason through the operation step by step, and then return the set of nodes that the operation results in. Return your final answer as a list of nodes in the very last line of your response. For example, if the operation returns the set of nodes [node1, node2, node3], your response should be:\nFinal Answer: [node1, node2, node3]\nIf the operation returns the empty set, your response should be:\nFinal Answer: []\n",
           "answer_nodes": [
@@ -151,20 +174,58 @@
           "problem_type": "parents",
           "date_added": "02-27-2026"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1",
-        "license": "Hugging Face 数据集卡标注 MIT。",
-        "split": "train",
-        "excerpt": false,
-        "answer": "[\"1679091c5a\", \"c9f0f895fb\", \"d3d9446802\"]"
+        "source": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+        "license": "OpenAI GraphWalks · 数据集卡标注 MIT。",
+        "split": "短档文件 · 第 1 行（从 0 计索引 0）",
+        "excerpt": true,
+        "answer": "[\"1679091c5a\", \"c9f0f895fb\", \"d3d9446802\"]",
+        "references": [
+          {
+            "label": "固定短档评测数据",
+            "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet"
+          },
+          {
+            "label": "OpenAI 评分与勘误说明",
+            "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+          }
+        ],
+        "licensePath": "licenses/graphwalks-mit.txt"
+      },
+      {
+        "id": "short-bfs-402",
+        "title": "有向图 · 广度优先搜索第 2 层",
+        "type": "text",
+        "prompt": "The graph has the following edges:\ncfcd208495 -> eccbc87e4b\ncfcd208495 -> 45c48cce2e\ncfcd208495 -> 45c48cce2e\ncfcd208495 -> cfcd208495\nc4ca4238a0 -> 8f14e45fce\nc4ca4238a0 -> 45c48cce2e\nc4ca4238a0 -> d3d9446802\nc4ca4238a0 -> c9f0f895fb\nc81e728d9d -> e4da3b7fbb\nc81e728d9d -> 8f14e45fce\nc81e728d9d -> e4da3b7fbb\nc81e728d9d -> c4ca4238a0\neccbc87e4b -> c4ca4238a0\neccbc87e4b -> c4ca4238a0\neccbc87e4b -> 45c48cce2e\neccbc87e4b -> d3d9446802\na87ff679a2 -> e4da3b7fbb\na87ff679a2 -> 8f14e45fce\na87ff679a2 -> eccbc87e4b\na87ff679a2 -> c9f0f895fb\ne4da3b7fbb -> eccbc87e4b\ne4da3b7fbb -> 45c48cce2e\ne4da3b7fbb -> e4da3b7fbb\ne4da3b7fbb -> e4da3b7fbb\n1679091c5a -> d3d9446802\n1679091c5a -> d3d9446802\n1679091c5a -> c9f0f895fb\n1679091c5a -> eccbc87e4b\n8f14e45fce -> cfcd208495\n8f14e45fce -> eccbc87e4b\n8f14e45fce -> c9f0f895fb\n8f14e45fce -> d3d9446802\nc9f0f895fb -> c9f0f895fb\nc9f0f895fb -> 8f14e45fce\nc9f0f895fb -> 45c48cce2e\nc9f0f895fb -> c9f0f895fb\n45c48cce2e -> e4da3b7fbb\n45c48cce2e -> 1679091c5a\n45c48cce2e -> c81e728d9d\n45c48cce2e -> a87ff679a2\nd3d9446802 -> cfcd208495\nd3d9446802 -> a87ff679a2\nd3d9446802 -> 45c48cce2e\nd3d9446802 -> cfcd208495\n\n\nOperation:\nPerform a BFS from node a87ff679a2 and return only the nodes at exactly depth 2 (not nodes at intermediate depths).",
+        "explanation": "阅读区节录同题的正式有向边与操作，完整提示和参考节点见原始数据。",
+        "raw": {
+          "prompt": "\nYou will be given a graph as a list of directed edges. All nodes are at least degree 1. You will also get a description of an operation to perform on the graph.\nYour job is to execute the operation on the graph and return the set of nodes that the operation results in. If asked for a breadth-first search (BFS), only return the nodes that are both reachable and exactly at that depth (not nodes at intermediate depths), and do not return the starting node. If asked for the parents of a node, only return the nodes that have an edge leading to the given node, do not return the given node itself.\n\nHere is an example:\n<begin example>\n\nThe graph has the following edges:\nuvwx -> alke\nabcd -> uvwx\nabcd -> efgh\nefgh -> uvwx\n\nExample 1:\nOperation:\nPerform a BFS from node abcd with depth 1.\nFinal Answer: [uvwx, efgh]\n\nExample 2:\nOperation:\nPerform a BFS from node alke with depth 1.\nFinal Answer: []\n\nExample 3:\nOperation:\nFind the parents of node uvwx.\nFinal Answer: [abcd, efgh]\n\nExample 4:\nOperation:\nFind the parents of node abcd.\nFinal Answer: []\n\n<end example>\nHere is the graph to operate on:\nThe graph has the following edges:\ncfcd208495 -> eccbc87e4b\ncfcd208495 -> 45c48cce2e\ncfcd208495 -> 45c48cce2e\ncfcd208495 -> cfcd208495\nc4ca4238a0 -> 8f14e45fce\nc4ca4238a0 -> 45c48cce2e\nc4ca4238a0 -> d3d9446802\nc4ca4238a0 -> c9f0f895fb\nc81e728d9d -> e4da3b7fbb\nc81e728d9d -> 8f14e45fce\nc81e728d9d -> e4da3b7fbb\nc81e728d9d -> c4ca4238a0\neccbc87e4b -> c4ca4238a0\neccbc87e4b -> c4ca4238a0\neccbc87e4b -> 45c48cce2e\neccbc87e4b -> d3d9446802\na87ff679a2 -> e4da3b7fbb\na87ff679a2 -> 8f14e45fce\na87ff679a2 -> eccbc87e4b\na87ff679a2 -> c9f0f895fb\ne4da3b7fbb -> eccbc87e4b\ne4da3b7fbb -> 45c48cce2e\ne4da3b7fbb -> e4da3b7fbb\ne4da3b7fbb -> e4da3b7fbb\n1679091c5a -> d3d9446802\n1679091c5a -> d3d9446802\n1679091c5a -> c9f0f895fb\n1679091c5a -> eccbc87e4b\n8f14e45fce -> cfcd208495\n8f14e45fce -> eccbc87e4b\n8f14e45fce -> c9f0f895fb\n8f14e45fce -> d3d9446802\nc9f0f895fb -> c9f0f895fb\nc9f0f895fb -> 8f14e45fce\nc9f0f895fb -> 45c48cce2e\nc9f0f895fb -> c9f0f895fb\n45c48cce2e -> e4da3b7fbb\n45c48cce2e -> 1679091c5a\n45c48cce2e -> c81e728d9d\n45c48cce2e -> a87ff679a2\nd3d9446802 -> cfcd208495\nd3d9446802 -> a87ff679a2\nd3d9446802 -> 45c48cce2e\nd3d9446802 -> cfcd208495\n\n\nOperation:\nPerform a BFS from node a87ff679a2 and return only the nodes at exactly depth 2 (not nodes at intermediate depths).\n\nYou should reason through the operation step by step, and then return the set of nodes that the operation results in. Return your final answer as a list of nodes in the very last line of your response. For example, if the operation returns the set of nodes [node1, node2, node3], your response should be:\nFinal Answer: [node1, node2, node3]\nIf the operation returns the empty set, your response should be:\nFinal Answer: []\n",
+          "answer_nodes": [
+            "cfcd208495",
+            "c4ca4238a0",
+            "d3d9446802",
+            "45c48cce2e"
+          ],
+          "prompt_chars": 2650,
+          "problem_type": "bfs",
+          "date_added": "04-12-2025"
+        },
+        "source": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+        "license": "OpenAI GraphWalks · 数据集卡标注 MIT。",
+        "split": "短档文件 · 第 403 行（从 0 计索引 402）",
+        "excerpt": true,
+        "answer": "[\"cfcd208495\", \"c4ca4238a0\", \"d3d9446802\", \"45c48cce2e\"]",
+        "references": [
+          {
+            "label": "固定短档评测数据",
+            "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet"
+          },
+          {
+            "label": "OpenAI 评分与勘误说明",
+            "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+          }
+        ],
+        "licensePath": "licenses/graphwalks-mit.txt"
       }
     ]
-  },
-  "researchNotes": [
-    {
-      "text": "2026-10-19实际取得记录train-0；来源响应SHA-256 0aec0e15522165f35da1182c374a7a19a1954c8375db0201a0d86714d8b1b141。HF rows不接受revision参数；观察到的仓库HEAD与本次响应分开记录，未声称已直接对照固定Parquet文件。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=openai%2Fgraphwalks&config=default&split=train&offset=0&length=1"
-      ]
-    }
-  ]
+  }
 }
