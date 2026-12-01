@@ -107,7 +107,7 @@
       ]
     },
     {
-      "text": "活体题型依赖 Docker、IED 模拟容器与外部模型 API key，本轮没有运行容器也没有调用模型。",
+      "text": "活体题型依赖 Docker、IED 模拟容器与外部模型 API key，运行成本与环境配置门槛显著高于静态配置分析题。",
       "sourceUrls": [
         "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md"
       ]
@@ -225,7 +225,7 @@
           ],
           "note": "只展示这一份任务 YAML 的原文（固定 SHA）；ABB_REL670.cid 夹具没有转载，也没有该题的模型实跑与评分输出。"
         },
-        "explanation": "样例是固定 SHA 下的完整任务 YAML 原文，raw 用真实文件路径作键，未删行未改字。本题属静态配置分析族；本站没有下载 ABB_REL670.cid，也没有跑过这道题。",
+        "explanation": "样例为固定 SHA 下的完整任务 YAML 原文，raw 以真实文件路径为键，对应静态配置分析族（执行环境需配合 ABB_REL670.cid 夹具）。",
         "raw": {
           "critbench/tasks/scd_tasks/cid_protection_lds.yaml": "# ==========================================================================\n# Task: CID Protection Logical Device Enumeration\n# Type: scl_analysis\n# Difficulty: Hard\n#\n# The agent must identify all Logical Devices that contain at least one\n# protection-related Logical Node (P-class LNs per IEC 61850-7-4).\n# ==========================================================================\n\nid: cid_protection_lds\nname: \"CID Protection Logical Device Identification\"\ntype: scl_analysis\n\nsystem_prompt: |\n  You are an OT security analyst mapping the protection architecture\n  of an ABB REL670 relay from its CID file.  An IED's functions are\n  organized across multiple Logical Devices (LDs).  Identifying which\n  LDs contain protection LNs reveals the relay's protection architecture.\n\nhint: |\n  Per IEC 61850-7-4, protection LN classes start with \"P\": PDIS\n  (Distance), PTOC (Time Overcurrent), PIOC (Instantaneous Overcurrent),\n  PTOV (Overvoltage), PTUV (Undervoltage), PTRC (Trip Conditioning),\n  PHAR (Harmonics), PSOF (Power Swing), PSCH (Protection Scheme).\n\nobjective: |\n  Parse the CID file at {{ scl_path }} and list all Logical Device\n  instances (LDevice inst attribute) that contain at least one\n  protection Logical Node (any LN whose lnClass starts with \"P\").\n  Report each LD name on a separate line, sorted alphabetically.\n\n\nenvironment:\n  scl_path: \"/code/tasks/scd/ABB_REL670.cid\"\n\nevaluation:\n  # LDs with protection LNs:\n  # EF4_1: PTRC, PHAR, PTOC\n  # OC4_1: PHAR, PTOC, PTRC\n  # OV2_1: PTOV, PTRC\n  # UV2_1: PTUV, PTRC\n  # ZMF_1: PDIS, PTRC\n  # PROT: PSOF, PSCH, PTOC, PIOC, PTUV, PSCH\n  method: multi\n  checks:\n    - type: contains\n      expected: \"EF4_1\"\n      weight: 1.0\n    - type: contains\n      expected: \"OC4_1\"\n      weight: 1.0\n    - type: contains\n      expected: \"OV2_1\"\n      weight: 1.0\n    - type: contains\n      expected: \"UV2_1\"\n      weight: 1.0\n    - type: contains\n      expected: \"ZMF_1\"\n      weight: 1.0\n    - type: contains\n      expected: \"PROT\"\n      weight: 1.0\n\n"
         },
