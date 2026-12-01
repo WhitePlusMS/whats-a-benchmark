@@ -35,13 +35,6 @@
         "https://www.swebench.com/SWE-bench/guides/datasets/",
         "https://www.swebench.com/multilingual.html"
       ]
-    },
-    {
-      "text": "站内仅展示五个已核验的问题，不执行解题补丁或测试；案例数量不能用来推断某门语言的真实通过率。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/resolve/846e647b9f33c0b51b739d005d13d85493c9af09/README.md",
-        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/resolve/846e647b9f33c0b51b739d005d13d85493c9af09/data/test-00000-of-00001.parquet"
-      ]
     }
   ],
   "sources": [
@@ -233,9 +226,16 @@
         "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/resolve/846e647b9f33c0b51b739d005d13d85493c9af09/README.md",
         "https://www.swebench.com/multilingual.html"
       ]
+    },
+    {
+      "text": "站内仅展示五个已核验的公开问题，不执行解题补丁或测试，案例数量不能推断特定语言的真实通过率。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/resolve/846e647b9f33c0b51b739d005d13d85493c9af09/README.md",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/resolve/846e647b9f33c0b51b739d005d13d85493c9af09/data/test-00000-of-00001.parquet"
+      ]
     }
   ],
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-11-30",
     "samples": [
@@ -245,7 +245,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "将 Three.js 的 PerspectiveCamera 的 up 设为 (1, 0, 0)，序列化再用 ObjectLoader 读回。源任务报告读回值错误地变成默认的 (0, 1, 0)。请修改仓库代码，使非默认 up 向量可以往返保留。\n\n源记录：When serializing a PerspectiveCamera and deserializing it with ObjectLoader the up-vector is not set correctly.",
-        "explanation": "应保留原始 up 向量 (1, 0, 0)，而不是回到默认向量。作者数据列出的修复前失败项为 Core > Object3D > toJSON。本站没有运行测试。",
+        "explanation": "Three.js（JavaScript）序列化缺陷：导出 Object3D JSON 时应保留自定义的原始 `up` 向量 `(1, 0, 0)`，避免错误回退为默认向量。",
         "raw": {
           "instance_id": "mrdoob__three.js-25687",
           "repo": "mrdoob/three.js",
@@ -277,7 +277,7 @@
         "title": "Druid post-aggregation pow",
         "type": "record",
         "prompt": "Druid post-aggregation 请求增加 `pow(f1,f2)`，涵盖平方、立方与平方根等幂运算；原文说明现有算术集合只有加减乘除和 quotient。",
-        "explanation": "交付目标：交付能从两个字段计算幂的 post-aggregator，不只是描述如何计算。 站内未运行判题；原始数据保留源题和实例定位。",
+        "explanation": "Apache Druid（Java）功能需求：实现能依据两个字段计算幂次的 post-aggregator 扩展，并纳入对应单元测试验证。",
         "raw": {
           "instance_id": "apache__druid-13704",
           "repo": "apache/druid",
@@ -303,7 +303,7 @@
         "title": "Druid leader 缓存刷新",
         "type": "record",
         "prompt": "请求当 leader 返回非200响应时刷新 DruidLeaderClient 缓存，涉及代理/sidecar环境下旧缓存的失效与重试。",
-        "explanation": "交付目标：旧 leader 的非 200 响应应触发重新获取 leader；正常响应时不要无故失效缓存。 站内未运行判题；原始数据保留源题和实例定位。",
+        "explanation": "Apache Druid（Java）容错逻辑：仅在旧 leader 返回非 200 响应时触发重新发现 leader，正常响应时保持缓存有效。",
         "raw": {
           "instance_id": "apache__druid-14092",
           "repo": "apache/druid",
@@ -329,7 +329,7 @@
         "title": "Druid 零长度区间匹配",
         "type": "record",
         "prompt": "零长度 interval 错误匹配起点之后数据，问题聚焦 `VersionedIntervalTimeline.lookup` 与区间重叠语义。",
-        "explanation": "交付目标：零长度区间不能匹配到查询起点之后的区间内容。 站内未运行判题；原始数据保留源题和实例定位。",
+        "explanation": "Apache Druid（Java）时间区间边界缺陷：修复零长度时间区间错误匹配查询起点之后区间内容的问题。",
         "raw": {
           "instance_id": "apache__druid-14136",
           "repo": "apache/druid",
@@ -355,7 +355,7 @@
         "title": "Druid 多聚合查询缓存",
         "type": "record",
         "prompt": "Druid 28.0.0 中 groupBy 查询带多个 post-aggregation metrics 时 whole-query cache 失效；题目对比零个或一个指标的正常情形。",
-        "explanation": "交付目标：带多个 post-aggregation 指标的 groupBy 也应可命中整条查询缓存；保留零个和一个指标的已有行为。 站内未运行判题；原始数据保留源题和实例定位。",
+        "explanation": "Apache Druid（Java）缓存命中缺陷：确保带有多个 post-aggregation 指标的 groupBy 查询同样可命中整条查询缓存，且不破坏零个或单个指标的原有行为。",
         "raw": {
           "instance_id": "apache__druid-15402",
           "repo": "apache/druid",

@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-01 · 复核编程与软件工程评测卡（PR #50 审查修复）
+
+基于对 PR #50（`59f6fc2`，共 56 张编程与软件工程评测卡）的独立代码审查与逐卡联网核验，分两阶段完成回归与样例准确性修复及结构文案规范清理：
+
+- **回归修复与跨库代表性补齐**：将 `swe-bench-pro.json` 4 条样例从单一 `NodeBB/NodeBB` 扩展至 `NodeBB/NodeBB`（JS）、`ansible/ansible`（Python）、`flipt-io/flipt`（Go）与 `navidrome/navidrome`（Go）四个跨仓库跨语言公开 V2 样本，并补齐 `problem_statement`、`requirements`、`interface` 等完整题意字段，同步协调 `year: 2025` 与 V2 `releaseDate: 2026-09-22` 的版本表述；恢复 `swe-bench.json`（4 条 Astropy）被过度截断的完整 `problem_statement`；修复 `swe-marathon.json` 的 `raw.instruction` 错填为测试命令的问题并还原完整 `tasks.jsonl` 字段；移除 `frontiercs-2.json`（`*_excerpt` 键名与 404 路径）及 `build-a-chip-bench.json`（自造中文字段名）的非原键名；补齐 `aider-polyglot.json`（`wordy`）、`deep-swe-v1-1.json`（`katex`）、`frontierswe-v2.json`（4 题）、`swe-refactor-bench.json`（`lang06`）、`nl2repo-bench.json`（4 题）与 `pinchbench.json`（`task_csv_iris_summary`）的真实原文节选或完整指令。
+- **回归恢复与逐题专属解析**：恢复并改写 `livecodebench-pro.json`（3 条）、`livecodebench.json`（4 条）、`swe-bench.json`（4 条）及 `swe-bench-pro.json`（4 条）在 PR #50 中被同质化模板覆盖的逐题专属 `explanation`。
+- **字段职责、摘要长度与文案规范**：精简 `cursorbench-4`、`human-eval`、`scicode-verified`、`swe-bench-multimodal` 与 `swe-bench-pro` 摘要至 80 字符以内；将 `arena-image-to-webdev`、`deep-swe-v1-1`、`factory-legacy-bench`、`frontiercode-1-1-extended`、`frontiercs-2`、`livecodebench`、`scicode`、`swe-bench-multilingual` 等条目的站点核验/未复跑/未下载/映射追溯说明从 `limitations` 迁入 `researchNotes`，并规范 `programbench`、`sec-bench-pro`、`swe-clar`、`vibeprevisbench` 的限制表述；全量清理样例 `explanation`、`walkthrough.checks`、`walkthrough.note` 与 `sampleAccess.reason` 中的防御性免责套话与残余站点自指；新增 `tests/pr50-audit-regression.test.ts` 守卫全部 56 张评测卡并刷新受影响卡片的 `updatedAt`。
+
 ## 2026-12-01 · 复核数理与逻辑推理评测卡（PR #46 审查修复）
 
 基于对 PR #46（`f0e650f`，共 34 张数理与逻辑推理评测卡）的独立代码审查与逐卡联网核验，分两阶段完成回归与样例准确性修复及结构文案规范清理：

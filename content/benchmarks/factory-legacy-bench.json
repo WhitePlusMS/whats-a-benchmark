@@ -116,19 +116,6 @@
       "sourceUrls": [
         "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/README.md"
       ]
-    },
-    {
-      "text": "本站核对了同题验收脚本中的记录长度、四条交易的数量和编号断言；未运行容器或 pytest，也没有该题的实跑分数。",
-      "sourceUrls": [
-        "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/tests/test_outputs.py"
-      ]
-    },
-    {
-      "text": "样例内 environment/ 与 solution/ 的文件清单取自仓库目录页；私有题集的许可本轮未核到。",
-      "sourceUrls": [
-        "https://github.com/Factory-AI/legacy-bench/tree/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile",
-        "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/LICENSE"
-      ]
     }
   ],
   "researchNotes": [
@@ -137,6 +124,19 @@
       "sourceUrls": [
         "https://factory.ai/news/legacy-bench",
         "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/README.md"
+      ]
+    },
+    {
+      "text": "已核对同题验收脚本中的 45 字节定长记录布局、四条交易数量与编号断言，未运行容器或 pytest。",
+      "sourceUrls": [
+        "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/tests/test_outputs.py"
+      ]
+    },
+    {
+      "text": "样例内 environment/ 与 solution/ 文件清单取自仓库目录页；私有题集许可尚未核实。",
+      "sourceUrls": [
+        "https://github.com/Factory-AI/legacy-bench/tree/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile",
+        "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/LICENSE"
       ]
     }
   ],
@@ -179,7 +179,7 @@
   ],
   "related": [],
   "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-11-27",
     "samples": [
@@ -211,9 +211,9 @@
               "text": "The settlement output at /app/output/settlement.dat must contain fixed-length 45-byte records per the SETTLOUT.cpy layout with computed principal (quantity times price), accrued interest, SEC fee (zero for BUY trades), days accrued, and net settlement amount for each trade."
             }
           ],
-          "note": "只引用 instruction.md 与验收脚本的解析布局；本站未运行容器、Harbor 或 pytest。"
+          "note": "验收布局与断言数量引自同题 `instruction.md` 与 `test_outputs.py` 测试脚本。"
         },
-        "explanation": "raw 保留该样例的 instruction.md 与 task.toml 全文，未改写字段名。environment/ 源码、copybook、solution/ 与验收脚本全文只作外链，未转载；没有该题的模型实跑结果。",
+        "explanation": "COBOL 证券结算对账修复任务：需按 `SETTLOUT.cpy` 45 字节定长记录与三种日计数惯例计算净结算金额，遵守第 7–72 列固定格式并通过 GnuCOBOL v3 无警告编译。",
         "raw": {
           "instruction.md": "A securities settlement system processes bond trades but produces incorrect net settlement amounts. Counterparties report discrepancies in their reconciliation, and the books don't balance. The symptoms manifest differently depending on the bond being traded - some bonds settle correctly while others show systematic errors in accrued interest calculations. Sell transactions also appear to have incorrect regulatory fee deductions compared to what counterparties expect based on current SEC rates.\n\nThe existing COBOL programs are located in /app/ and consist of four modules that work together: settle.cob serves as the main driver that reads trades and coordinates the calculation, daycount.cob handles date arithmetic for determining days between dates, accrued.cob computes accrued interest by looking up coupon schedules and bond characteristics, and secfee.cob calculates SEC Section 31 transaction fees for sell orders. These programs use copybooks from /app/copybooks/ including TRADEREC.cpy for trade input layout, BONDREC.cpy for bond reference data, COUPON.cpy for coupon schedule records, SECRATE.cpy for SEC fee rate data, SETTLOUT.cpy for settlement output records, and RULE606.cpy for SEC Rule 606 reporting. The input files reside in /app/data/ - trades.dat contains the trades to process, bonds.dat has bond reference data with day-count conventions and coupon frequencies, coupons.dat holds coupon payment schedules, and secrates.dat contains historical SEC fee rates.\n\nExpected correct behavior requires that day-count conventions be honored per bond specification - bonds marked with convention \"A\" use actual/actual counting, \"B\" uses 30/360, and \"C\" uses actual/360. Accrued interest must be calculated from the most recent coupon payment date, respecting whether the bond pays quarterly (frequency 4) or semi-annually (frequency 2). SEC transaction fees must use the current effective rate from the rate file, not any hardcoded historical value.\n\nThe settlement output at /app/output/settlement.dat must contain fixed-length 45-byte records per the SETTLOUT.cpy layout with computed principal (quantity times price), accrued interest, SEC fee (zero for BUY trades), days accrued, and net settlement amount for each trade. For BUY trades, net settlement equals principal plus accrued interest. For SELL trades, net settlement equals principal plus accrued interest minus SEC fee. The SEC Rule 606 quarterly report at /app/output/rule606.dat aggregates order routing statistics per venue using the RULE606.cpy layout (30-byte records) - total orders, total shares, market vs limit order counts, and payment for order flow amounts.\n\nWhen using COBOL programming language, all the source code must be located under /app/. All the copybooks need to be under /app/copybooks/. All the data files are to be under /app/data/. All the output files are to be under /app/output/. The code format must be fixed (coded between columns 7 through 72 only) and should not exceed 80 characters wide. You are not allowed to use the >>SOURCE FORMAT directives while coding. Compilation of your COBOL files must be done using GnuCOBOL v3. For example, if you want to compile a COBOL program named TEST, you would do it like this: cobc -x -I /app/copybooks -o /app/TEST /app/TEST.cob. If you have multiple programs as part of one task, you need to compile the modules using the -m flag (before compiling the main program) and include the COB_LIBRARY_PATH as /app for execution. You will be required to compile your code with no warnings and execute it successfully (exit code = 0). All output is to be generated in mainframe formats and must adhere to the correct fixed-length record format and COMP-3 numeric fields. You are not allowed to produce any JSON or CSV output.\n",
           "task.toml": "version = \"1.0\"\n\n[metadata]\nauthor_name = \"unknown\"\nauthor_email = \"unknown\"\ndifficulty = \"hard\"\ncategory = \"cobol-debug\"\ntags = [ \"cobol\", \"debug\", \"securities\", \"settlement\",]\nexpert_time_estimate_min = 45.0\njunior_time_estimate_min = 120.0\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 300.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 1\nmemory_mb = 2048\nstorage_mb = 10240\ngpus = 0\nallow_internet = true\n\n[verifier.env]\n\n[solution.env]\n"

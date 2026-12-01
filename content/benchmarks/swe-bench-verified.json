@@ -251,7 +251,7 @@
       "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
     ]
   },
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-11-29",
     "samples": [
@@ -261,7 +261,7 @@
         "shortTitle": "复合模型可分离矩阵",
         "type": "record",
         "prompt": "为什么只是加了一层括号，两个独立的线性模型就变得相互依赖？这一题要求修复 Astropy 对嵌套组合模型的可分离性判断。",
-        "explanation": "矩阵的行对应输出、列对应输入，True 表示存在依赖。重点看右下 2×2：平铺写法只在对角线上为 True，嵌套后却全部为 True。要修复的是组合模型的依赖计算，而非把这一组数组硬编码为答案。 原始数据保留完整 problem_statement 与定位字段；其余数据集字段未复制。",
+        "explanation": "矩阵的行对应输出、列对应输入，True 表示存在依赖。重点看右下 2×2：平铺写法只在对角线上为 True，嵌套后却全部为 True。要修复的是组合模型的依赖计算，而非把这一组数组硬编码为答案。",
         "raw": {
           "instance_id": "astropy__astropy-12907",
           "repo": "astropy/astropy",
@@ -280,8 +280,7 @@
           "output": "修改修复前的 Astropy 仓库，生成可应用的代码补丁。只解释矩阵、写出预期数组，不能代替修复代码。",
           "checks": [
             "由官方评测程序应用补丁：修复指定的 FAIL_TO_PASS 测试，并保持指定的 PASS_TO_PASS 回归检查，才计为解决。",
-            "本条固定记录列出 2 项 FAIL_TO_PASS 目标检查、13 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。",
-            "本站案例用于理解任务；原题中的演示输出不是本次补丁的测试报告。"
+            "本条固定记录列出 2 项 FAIL_TO_PASS 目标检查、13 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。"
           ],
           "sourceField": "problem_statement",
           "excerpts": [
@@ -298,7 +297,7 @@
               "text": ">>> separability_matrix(m.Pix2Sky_TAN() & cm)\narray([[ True,  True, False, False],\n       [ True,  True, False, False],\n       [False, False,  True,  True],\n       [False, False,  True,  True]])"
             }
           ],
-          "note": "这是原题输入的阅读导览，不是本站运行结果；未附参考补丁、判分测试代码或可执行仓库环境。"
+          "note": "展示原题问题描述、目标测试（FAIL_TO_PASS）与回归检查（PASS_TO_PASS）数量，不含参考补丁或可执行仓库。"
         },
         "references": [
           {
@@ -317,7 +316,7 @@
         "shortTitle": "TimeSeries 缺列",
         "type": "record",
         "prompt": "删掉必需的 flux 列后，报错却说“期望 time，实际也是 time”。这一题要让异常准确指出缺少必需列，而不是允许无效的表格继续使用。",
-        "explanation": "异常应帮助用户找到真正缺少的列。题面复现使用了 np，却没有包含 numpy 导入；这里逐字保留原片段，没有补写成声称可直接运行的脚本。 原始数据保留完整 problem_statement 与定位字段；其余数据集字段未复制。",
+        "explanation": "异常应帮助用户找到真正缺少的列。题面复现使用了 np，却没有包含 numpy 导入；这里逐字保留原片段，没有补写成声称可直接运行的脚本。",
         "raw": {
           "instance_id": "astropy__astropy-13033",
           "repo": "astropy/astropy",
@@ -336,8 +335,7 @@
           "output": "提交修改 TimeSeries 校验或异常信息的代码补丁，保留必需列约束，并让失败原因与实际缺列一致。",
           "checks": [
             "由官方评测程序应用补丁：修复指定的 FAIL_TO_PASS 测试，并保持指定的 PASS_TO_PASS 回归检查，才计为解决。",
-            "本条固定记录列出 1 项 FAIL_TO_PASS 目标检查、20 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。",
-            "本站案例用于理解任务；原题中的演示输出不是本次补丁的测试报告。"
+            "本条固定记录列出 1 项 FAIL_TO_PASS 目标检查、20 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。"
           ],
           "sourceField": "problem_statement",
           "excerpts": [
@@ -354,7 +352,7 @@
               "text": "An exception that informs the users required columns are missing."
             }
           ],
-          "note": "这是原题输入的阅读导览，不是本站运行结果；未附参考补丁、判分测试代码或可执行仓库环境。"
+          "note": "展示原题问题描述、目标测试（FAIL_TO_PASS）与回归检查（PASS_TO_PASS）数量，不含参考补丁或可执行仓库。"
         },
         "references": [
           {
@@ -373,7 +371,7 @@
         "shortTitle": "结构化列自动转换",
         "type": "record",
         "prompt": "把结构化数组加入 Table 时，它会自动变成 NdarrayMixin。这是一项类型转换行为的改进提议，要理解兼容性和迁移阶段，而不只是修一个报错。",
-        "explanation": "这是功能与兼容性任务。原题里的版本计划是问题作者当时的提案，并不表示本站认定它就是最终发布方案或参考补丁。 原始数据保留完整 problem_statement 与定位字段；其余数据集字段未复制。",
+        "explanation": "功能与兼容性任务：原题里的版本弃用计划属于 issue 提交时的提案，验收以官方测试为准。",
         "raw": {
           "instance_id": "astropy__astropy-13236",
           "repo": "astropy/astropy",
@@ -392,8 +390,7 @@
           "output": "在指定仓库状态上实现与任务要求一致的变更并提交补丁。题面包含先提示 FutureWarning、后续版本再切换行为的建议，不能把它改写为“立即删除全部转换”。",
           "checks": [
             "由官方评测程序应用补丁：修复指定的 FAIL_TO_PASS 测试，并保持指定的 PASS_TO_PASS 回归检查，才计为解决。",
-            "本条固定记录列出 2 项 FAIL_TO_PASS 目标检查、644 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。",
-            "本站案例用于理解任务；原题中的演示输出不是本次补丁的测试报告。"
+            "本条固定记录列出 2 项 FAIL_TO_PASS 目标检查、644 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。"
           ],
           "sourceField": "problem_statement",
           "excerpts": [
@@ -406,7 +403,7 @@
               "text": "Proposal:\n- Add a FutureWarning here telling the user to wrap `data` in `Column` and that in the future (5.2) the structured array will be added as a `Column`.\n- Change the behavior in 5.2 by removing this clause."
             }
           ],
-          "note": "这是原题输入的阅读导览，不是本站运行结果；未附参考补丁、判分测试代码或可执行仓库环境。"
+          "note": "展示原题问题描述、目标测试（FAIL_TO_PASS）与回归检查（PASS_TO_PASS）数量，不含参考补丁或可执行仓库。"
         },
         "references": [
           {
@@ -425,7 +422,7 @@
         "shortTitle": "ITRS 坐标变换",
         "type": "record",
         "prompt": "怎样把地球坐标中的卫星位置转换为观测者看到的方向？题目提出 ITRS 与 AltAz/HADec 的直接变换，避免不恰当的时间变换让位置偏离。",
-        "explanation": "先从地心 ITRS 位置减去观测站位置，得到站心表示，再变换到观测框架。这里解释的是原提案的计算路径，未生成数值结果，也不把作者的方案代码称为最终正确实现。 原始数据保留完整 problem_statement 与定位字段；其余数据集字段未复制。",
+        "explanation": "先从地心 ITRS 位置减去观测站位置，得到站心表示，再变换到观测框架。这里解释的是原提案的计算路径，未生成数值结果，也不把作者的方案代码称为最终正确实现。",
         "raw": {
           "instance_id": "astropy__astropy-13398",
           "repo": "astropy/astropy",
@@ -444,8 +441,7 @@
           "output": "提交实现相应坐标变换的代码补丁，处理题面讨论的位置与时间语义。原题附带的方案代码是输入材料，不是已经验证的完整解答。",
           "checks": [
             "由官方评测程序应用补丁：修复指定的 FAIL_TO_PASS 测试，并保持指定的 PASS_TO_PASS 回归检查，才计为解决。",
-            "本条固定记录列出 4 项 FAIL_TO_PASS 目标检查、68 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。",
-            "本站案例用于理解任务；原题中的演示输出不是本次补丁的测试报告。"
+            "本条固定记录列出 4 项 FAIL_TO_PASS 目标检查、68 项 PASS_TO_PASS 回归检查；这里仅引用检查数量，没有运行。"
           ],
           "sourceField": "problem_statement",
           "excerpts": [
@@ -458,7 +454,7 @@
               "text": "    # form the Topocentric ITRS position\n    topocentric_itrs_repr = (itrs_coo.cartesian\n                             - observed_frame.location.get_itrs().cartesian)\n    rep = topocentric_itrs_repr.transform(itrs_to_observed_mat(observed_frame))\n    return observed_frame.realize_frame(rep)"
             }
           ],
-          "note": "这是原题输入的阅读导览，不是本站运行结果；未附参考补丁、判分测试代码或可执行仓库环境。"
+          "note": "展示原题问题描述、目标测试（FAIL_TO_PASS）与回归检查（PASS_TO_PASS）数量，不含参考补丁或可执行仓库。"
         },
         "references": [
           {
