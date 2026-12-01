@@ -12,7 +12,9 @@
     "确定性评分"
   ],
   "publisher": "Datalab",
-  "brandIds": [],
+  "brandIds": [
+    "datalab-to"
+  ],
   "year": 2026,
   "releaseDate": "2026-09-16",
   "version": "HF 快照 be82fa4 · 仓库 10e5492 · CLI ≥ 1.0.0",
@@ -88,7 +90,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认显示 manifest 首行的真实文档记录、该行内联 Schema 的说明与必填字段，以及 gold 的标量真值和两条剖面表首行。",
+    "reason": "公开案例从同一文档匹配 PDF、内联 Schema 与标注；参考答案按需打开。",
     "url": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
@@ -128,12 +130,6 @@
       "sourceUrls": [
         "https://www.datalab.to/blog/omni-extract-bench"
       ]
-    },
-    {
-      "text": "本站未运行任何抽取系统，样例只覆盖一条文档，不能代表 620 份的整体表现。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
-      ]
     }
   ],
   "researchNotes": [
@@ -152,6 +148,14 @@
     {
       "text": "gold 文件已下载核对（159,856 字节）；同 id 的 pdf 存在（655,853 字节，HEAD 200），未下载正文，也未安装 omni-extract-bench 跑分。",
       "sourceUrls": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf"
+      ]
+    },
+    {
+      "text": "重新读取固定 manifest 首行、同 id 的 30 页 PDF 及 gold。对照 PDF 的封面和人口表、校验已展示的标注字段及两组首行，未转载 PDF，也未运行实际抽取系统。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
         "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json",
         "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf"
       ]
@@ -221,14 +225,14 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-27",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "omni-extract-bench-micro1-acs-packet",
-        "title": "Census 剖面包：按内联 Schema 抽取 19 个字段与五张表",
+        "title": "人口普查剖面包：从 PDF 抽取表格与元数据",
         "shortTitle": "人口普查剖面包",
         "type": "record",
         "promptOrigin": "editorial",
@@ -236,12 +240,12 @@
         "walkthrough": {
           "summary": "manifest.parquet 第 1 行（offset=0）：doc_id 与 suite=micro1 指向 pdfs/ 下 30 页 PDF，schema 列内联该文档专属 Schema，gt_path 指向 gold JSON。",
           "input": "内联 Schema 标题：Census Profile Packet Full Data Export。description 原文：Schema for migrating a Census profile packet into structured metadata and complete profile-table rows. Use the printed packet as the only source, and apply the field-level normalization rules so independently extracted outputs can be compared cell by cell.\n字段级规则举例（acs_estimate_period 的 description 原文）：Emit the range as printed with a single hyphen between years and no surrounding spaces; collapse other repeated whitespace. Null only if no ACS estimate period is printed.",
-          "output": "gold 的标量真值：cover_geography_label = \"Redmond city, WA\"、packet_title = \"Sample Tables\"、issuing_agency_name = \"U.S. Census Bureau\"、census_reference_year = 2010、acs_estimate_period = \"2009-2013\"、profile_geography_name = \"Redmond city, Washington\"、profile_footer_date = \"10/05/2015\"、census_total_population_number = 54144、acs_total_population_estimate = 55505、acs_total_housing_units_estimate = 24874。\n行级真值举例（acs_demographic_housing_estimate_rows 首行）：section_heading = \"SEX AND AGE\"、subject_label = \"Total population\"、row_order = 1、estimate_value = 55505、estimate_margin_of_error = 62、percent_value = 55505、percent_margin_of_error = \"(X)\"。",
+          "output": "提交遵循内联 Schema 的 JSON，填写封面元数据、剖面索引和五组剖面表。参考值和部分参考数据行见折叠区。",
           "checks": [
             "Schema 共 19 个必填字段且 additionalProperties=false：cover_geography_label、packet_title、issuing_agency_name、contact_name、contact_email、contact_phone_number、census_reference_year、acs_estimate_period、profile_geography_name、profile_footer_date、census_total_population_number、acs_total_population_estimate、acs_total_housing_units_estimate、profile_index_entries，以及五组剖面行数组。",
             "每个剖面行数组的元素要 7 个必填子字段：row_order、section_heading、subject_label、estimate_value、estimate_margin_of_error、percent_value、percent_margin_of_error。",
-            "符号单元格不能丢：本行 percent_margin_of_error 的真值是字符串 \"(X)\"。Schema 原文要求 for nonnumeric parenthesized or symbolic cells, remove spaces immediately inside parentheses and transcribe the symbol as a string.",
-            "评分时 null、空串、空白与缺键等价，所以整列留空不会得分；地址比对由确定性 scorer 完成，不调模型。"
+            "保持数字与符号的类型区分；按 Schema 处理括号内空格，不能把非数字符号当作空值。",
+            "确定性评分器逐个比较字段；若非空真值没有被抽出，记为漏抽。"
           ],
           "sourceField": "/schema/description",
           "excerpts": [
@@ -254,9 +258,9 @@
               "text": "Use the printed packet as the only source, and apply the field-level normalization rules so independently extracted outputs can be compared cell by cell."
             }
           ],
-          "note": "原始数据区保留 manifest 首行的 12 列取值（schema 列只摘顶层五项）与 gold 的部分字段；封面联系人姓名、邮箱、电话未收录，PDF 未转载，该行共 4,546 个标量值其余部分也未转载。"
+          "note": "原始数据保留清单首行、Schema 顶层字段和部分对应真值，省略封面联系信息；没有转载 PDF。"
         },
-        "explanation": "这条样例是 manifest 第 1 行与它 gt_path 指向的 gold 文件的联合投影：manifest 侧省略了 34,136 字节 base64 的 schema 原文，只留 Schema 顶层五项与十项统计列；gold 侧只留封面标量、剖面索引首项和两张表的首行，其余行数与字节数写在说明里。本站没有下载 PDF 正文，也没有安装 omni-extract-bench 跑过任何系统。",
+        "explanation": "难点不是抄出几个数字，而是让每个数字与正确的表、行名和误差列对齐。JSON Schema 约束输出结构，评分器会区分误读、漏抽与编造。",
         "raw": {
           "doc_id": "06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl",
           "doc_path": "pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf",
@@ -348,7 +352,7 @@
         "source": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
         "references": [
           {
-            "label": "同 id 的 gold 标注文件（固定快照）",
+            "label": "同一文档的官方 gold 标注（完整参考答案）",
             "url": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json"
           },
           {
@@ -358,12 +362,17 @@
           {
             "label": "评分规范 METRIC_SPEC.md",
             "url": "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/docs/METRIC_SPEC.md"
+          },
+          {
+            "label": "查看 ACS 人口表（原 PDF 第 27 页）",
+            "url": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf#page=27"
           }
         ],
         "split": "manifest.parquet 第 1 行（offset=0）· suite=micro1 · 无 train/test 划分",
         "license": "MIT（© 2026 Micro1，suite=micro1 的上游许可）；数据集整体标 CC BY 4.0，本行按逐 suite 许可以 MIT 展示。",
         "licensePath": "licenses/omni-extract-bench-micro1-mit.txt",
-        "excerpt": true
+        "excerpt": true,
+        "answer": "{\n  \"packet_title\": \"Sample Tables\",\n  \"acs_estimate_period\": \"2009-2013\",\n  \"acs_total_population_estimate\": 55505,\n  \"acs_demographic_housing_estimate_rows\": [\n    {\n      \"estimate_margin_of_error\": 62,\n      \"estimate_value\": 55505,\n      \"percent_margin_of_error\": \"(X)\",\n      \"percent_value\": 55505,\n      \"row_order\": 1,\n      \"section_heading\": \"SEX AND AGE\",\n      \"subject_label\": \"Total population\"\n    }\n  ]\n}"
       }
     ]
   }
