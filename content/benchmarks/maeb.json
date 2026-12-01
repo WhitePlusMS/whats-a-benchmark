@@ -24,7 +24,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "通过语音、音乐、环境声和音频文本推理等30项任务，评估音频嵌入模型在100多种语言中的表示能力；比较不同任务表现，避免用单一音频任务代表整体能力。",
+    "summary": "用语音、音乐和环境声评估音频嵌入，比较纯音频表示与音频－文本对齐能力。",
     "task": "在音频表示、跨模态音频文本推理及其他嵌入任务上比较模型。",
     "sourceUrls": [
       "https://arxiv.org/abs/2602.16008",
@@ -32,9 +32,9 @@
     ]
   },
   "taskContract": {
-    "input": "音频样本和部分任务对应的文本、标签或查询候选。",
-    "output": "音频/文本嵌入或任务排序结果，由各子任务指标评价。",
-    "environment": "论文与 MTEB 实现提供的统一评测入口；需固定任务和数据版本。",
+    "input": "按子任务输入短录音、标签或文本查询；有些任务只使用音频，有些需要同时编码文本。",
+    "output": "模型输出嵌入向量；探针分类器、聚类或检索流程用这些向量完成各子任务。",
+    "environment": "在 MTEB 中运行 MAEB(v1)。论文将输入最长截到 30 秒，再按模型要求重采样。",
     "sourceUrls": [
       "https://arxiv.org/abs/2602.16008",
       "https://github.com/embeddings-benchmark/mteb"
@@ -46,9 +46,11 @@
     "scale": [
       "MAEB涵盖30个任务和100多种语言；MAEB+为98项任务集合"
     ],
-    "splits": [],
+    "splits": [
+      "各子任务独立划分；BirdCLEF 的 1,000 条数据在 Hugging Face 托管为 train，但 MTEB 用这一分组做交叉验证，不是单独的训练集或固定测试拆分。"
+    ],
     "fields": [
-      "以下仅为本站所选上游mteb/birdclef25-mini记录字段，不是MAEB全部30项任务的统一schema。",
+      "BirdCLEF 子任务示例字段（其他成员的数据结构各不相同）：",
       "primary_label",
       "secondary_labels",
       "type",
@@ -72,13 +74,14 @@
       "https://docs.mteb.org/overview/available_benchmarks/",
       "https://docs.mteb.org/overview/available_tasks/classification/",
       "https://huggingface.co/datasets/mteb/birdclef25-mini",
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
+      "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39"
     ]
   },
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "The suite definition and runner are public; constituent task datasets are hosted upstream and their access/license conditions vary by task."
+      "套件定义与运行器公开；成员数据的访问和许可按各自上游条款。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2602.16008",
@@ -109,7 +112,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得官方成员/版本的真实记录与原始媒体，保留字段、出处、许可及简短解析。",
+    "reason": "可直接听 BirdCLEF 音频分类子任务的一条录音，展开后查看分类标签。这不是 MAEB 的全部任务格式。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
@@ -118,26 +121,25 @@
   },
   "metric": {
     "name": "各音频嵌入子任务指标",
-    "description": "该套件覆盖多类音频任务，评价指标由各子任务定义；没有将不同任务的原始分数折算为单一通用指标。引用结果时应列出任务集合及对应指标。",
+    "description": "各子任务分别计分，例如 BirdCLEF 用分类准确率。论文另报 MAEB 全集与仅音频子集的 Borda 排名；名次和原始任务指标不是同一数值。",
     "direction": "mixed",
     "sourceUrls": [
       "https://arxiv.org/abs/2602.16008",
-      "https://github.com/embeddings-benchmark/mteb"
+      "https://github.com/embeddings-benchmark/mteb",
+      "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39"
     ]
   },
   "limitations": [
     {
-      "text": "MAEB与MAEB+的任务规模不同，不可依据简称将二者等同。",
+      "text": "部分模型不支持跨模态任务；仅音频子集为 19 项，排名不能当作 30 项完整 MAEB 的成绩。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2602.16008",
-        "https://github.com/embeddings-benchmark/mteb"
+        "https://arxiv.org/abs/2602.16008"
       ]
     },
     {
-      "text": "来源数据的许可和可下载状态应分别以每项任务的原始数据说明为准。",
+      "text": "论文的嵌入输入最多 30 秒，且个别模型需要更短；成绩不能直接外推到长录音。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2602.16008",
-        "https://github.com/embeddings-benchmark/mteb"
+        "https://arxiv.org/abs/2602.16008"
       ]
     }
   ],
@@ -163,60 +165,65 @@
       "label": "MTEB - official leaderboard"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "BirdCLEF 官方托管记录 · train 首条",
       "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
       "role": "data"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "MTEB 官方套件及 MAEB(v1) 成员",
       "url": "https://docs.mteb.org/overview/available_benchmarks/",
       "role": "data"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "MTEB BirdCLEF 分类任务定义和指标",
       "url": "https://docs.mteb.org/overview/available_tasks/classification/",
       "role": "data"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "MTEB BirdCLEF 1,000 条数据查看器",
       "url": "https://huggingface.co/datasets/mteb/birdclef25-mini",
       "role": "data"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "iNaturalist 本题声音原文件",
       "url": "https://static.inaturalist.org/sounds/559075.wav",
       "role": "data"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "CC BY-NC 4.0 条款",
       "url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "role": "data"
     },
     {
-      "label": "本轮实际核对的官方资料",
+      "label": "iNaturalist 第 141081033 条观察及录音署名",
       "url": "https://api.inaturalist.org/v1/observations/141081033",
       "role": "data"
+    },
+    {
+      "label": "MTEB 固定版 BirdCLEF 任务定义 · 数据修订、交叉验证与准确率",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
-      "text": "MAEB（30项任务）；MAEB+为更大任务集合，需区分",
+      "text": "2026-02-17 为首版论文提交日。MAEB(v1) 的 30 项来自 98 项 MAEB+；论文还比较了 89 项中间集合，不是同一个榜单范围。",
       "sourceUrls": [
         "https://arxiv.org/abs/2602.16008",
         "https://github.com/embeddings-benchmark/mteb"
       ]
     }
   },
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "samples": [
       {
         "id": "birdclef25-mini-train-0",
-        "title": "BirdCLEF · American Kestrel真实鸟类录音",
+        "title": "BirdCLEF · 听录音识别鸟类",
         "type": "audio",
-        "prompt": "听取这条MAEB(v1)明确成员BirdCLEF中的真实录音，识别其鸟类类别；原始标注为amekes，物种字段给出Falco sparverius / American Kestrel。",
+        "prompt": "试听这段录音，判断它属于哪一种鸟。BirdCLEF 子任务用音频嵌入支持分类，不要求生成文字描述。",
         "promptOrigin": "editorial",
         "raw": {
           "primary_label": "amekes",
@@ -225,12 +232,6 @@
           ],
           "type": [
             ""
-          ],
-          "recording": [
-            {
-              "src": "https://datasets-server.huggingface.co/cached-assets/mteb/birdclef25-mini/--/582215665b247604b555da7ff4e071f82d3617db/--/default/train/0/recording/audio.wav?Expires=1792352626&Signature=q-y7LdXwpGMMrWrLZgrCsnsQO5FcyCuKNeelev~3Ft9L~0PqxthjJNWEgt-oq4WC8LOziHGk7poXklTZ45ht~9ckfrqcCiRv8unwFfio0AnTBDLpdf4wxQpYhiezqx9v3EkeS~2VP75MPetfJf8zLTT2WgWPDR4xD8kSlzicX9EgSYPLWgHfNW~gUdzdul5DUAE3vwjG42RuE~2tEzY~T1EgD3T1qeJm-zatxAuHYdOYuNDKaPuVhkAlYh7Gz650Yn9VgzBjUtoztcJRQ-TM1xjGIif4mQNVl3lIrdkfageQEayK7T0kSDke1n32qv06QDvn3I-da11uNRuIpjWj1g__&Key-Pair-Id=K3C0L9WB6U5DUC",
-              "type": "audio/wav"
-            }
           ],
           "collection": "iNat",
           "rating": 0,
@@ -244,7 +245,7 @@
         },
         "source": "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
         "license": "MTEB 行 license 原值 cc-by-nc 4.0；iNaturalist Observation 141081033 对 sound 559075 的 attribution 原值为“(c) isa_piga, some rights reserved (CC BY-NC)”。MTEB 行 author 仍原样为 Unknown。",
-        "split": "default/train row_idx=0; url=https://static.inaturalist.org/sounds/559075.wav",
+        "split": "default/train · 第 1 行；该分组供 MTEB 交叉验证使用",
         "excerpt": true,
         "assets": [
           {
@@ -254,8 +255,14 @@
             "source": "https://static.inaturalist.org/sounds/559075.wav"
           }
         ],
-        "explanation": "MAEB(v1)官方成员清单明确列出BirdCLEF，任务定义绑定mteb/birdclef25-mini。此真实行的primary_label为amekes，并给出物种名；这里展示录音与原始分类标注，未运行嵌入模型或认证分数。MTEB原行author=Unknown保持不变，另从同一声音559075的iNaturalist观察记录核对到署名isa_piga及CC BY-NC许可；只投影该音频相关字段，省略地理坐标。",
-        "answer": "amekes · Falco sparverius / American Kestrel（原始标注）"
+        "explanation": "保留同一条 BirdCLEF 录音的类别字段与源地址。原始数据省略地理坐标和临时缓存地址；录音按上游声音记录署名。",
+        "answer": "amekes · Falco sparverius / American Kestrel（原始标注）",
+        "references": [
+          {
+            "label": "查看 MTEB 同一任务使用的分组和指标",
+            "url": "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39"
+          }
+        ]
       }
     ],
     "retrievedAt": "2026-10-19"
@@ -267,6 +274,14 @@
         "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
         "https://docs.mteb.org/overview/available_benchmarks/"
       ]
+    },
+    {
+      "text": "站内播放同一声音的已有副本，继续保留官方 MTEB 原记录入口和录音源。原始字段保留 MTEB 行上 author=Unknown；失效的签名缓存地址不再作为读者可用的音频入口，署名取实际录音元数据。未验证其它任务的评分或数据许可。",
+      "sourceUrls": [
+        "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fbirdclef25-mini&config=default&split=train&offset=0&length=1",
+        "https://api.inaturalist.org/v1/observations/141081033"
+      ]
     }
-  ]
+  ],
+  "releaseDate": "2026-02-17"
 }
