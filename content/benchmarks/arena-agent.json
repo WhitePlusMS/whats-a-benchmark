@@ -3,7 +3,7 @@
   "status": "published",
   "order": 600,
   "name": "Agent Arena",
-  "subtitle": "从真实单线程工作记录估计主代理模型的净改善",
+  "subtitle": "根据真实会话衡量代理的任务完成、引导与工具表现",
   "category": "agents",
   "tags": [
     "代理",
@@ -24,7 +24,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "Arena在真实用户工作会话中随机分配主代理模型，用任务与工具反馈估计该模型相对平均模型的改善；不是匿名双答案投票榜。",
+    "summary": "Arena 根据真实用户工作会话中的任务结果、反馈和工具表现评估代理。当前综合指数锚定一组选定模型，不是匿名双答案投票榜。",
     "task": "完成代码、文件、研究等多步委托，接受用户纠正，并正确使用可用工具。",
     "sourceUrls": [
       "https://arena.ai/blog/agent-arena-methodology",
@@ -44,7 +44,8 @@
     "summary": "持续产生真实会话；公开HF提供模型级汇总及历史快照，不是完整原始会话集。",
     "disclosure": "partial",
     "scale": [
-      "当前五信号：Confirmed Success、Praise vs Complaint、Steerability、Bash Reliability、Tool Hallucinations。"
+      "现行综合指数采用 Task Completion、Praise vs Complaint、Steerability、Bash Reliability 四项信号。",
+      "固定数据文件包含发布日期为 2026-11-22 的 69 条 overall 模型汇总记录，不是 69 条原始会话。"
     ],
     "splits": [
       "leaderboard-dataset的agent与分信号配置有latest/full，表示汇总快照而非训练/测试题。"
@@ -52,10 +53,13 @@
     "fields": [
       "score、score_ci_lower/upper、session_count、observation_count、leaderboard_publish_date。"
     ],
-    "files": [],
+    "files": [
+      "官方数据集提供按榜单和信号组织的 Parquet 快照，不含完整会话或附件。"
+    ],
     "sourceUrls": [
       "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
-      "https://arena.ai/resources/agent-arena-signals"
+      "https://arena.ai/resources/agent-arena-signals",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet"
     ]
   },
   "dataAccess": {
@@ -91,20 +95,22 @@
     ]
   },
   "metric": {
-    "name": "Net Improvement（因果净改善）",
-    "description": "按随机分配概率作自归一化逆概率加权，估计各信号相对基线的百分点差异，再汇总；有95%置信区间及时间衰减。正值表示高于基线，不是任务通过率，也不是Bradley–Terry评分。",
+    "name": "Agent Arena Index（锚定模型的综合指数）",
+    "description": "2026-11-18 官方说明：综合指数和信号分锚定一组已确立的模型；信号可切换为原始成功率。综合指数不是单题通过率，也不是 Bradley–Terry 评分。历史首发方法的净改善分与当前显示口径需分别引用。",
     "direction": "higher",
     "sourceUrls": [
+      "https://arena.ai/resources/agent-arena-signals",
       "https://arena.ai/blog/agent-arena-methodology",
-      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet"
     ]
   },
   "limitations": [
     {
-      "text": "比较基线、模型集合和真实任务分布随时间变化；同一模型净改善改变不必然意味着模型权重改变。",
+      "text": "主题、流量和模型样本会随时间变化。引用榜单请注明发布日期与分数口径，不把早期净改善、当前锚定指数或原始信号率直接互换。",
       "sourceUrls": [
         "https://arena.ai/blog/agent-arena-methodology",
-        "https://help.arena.ai/articles/5432423882-how-to-use-agent-mode"
+        "https://help.arena.ai/articles/5432423882-how-to-use-agent-mode",
+        "https://arena.ai/resources/agent-arena-signals"
       ]
     }
   ],
@@ -121,7 +127,7 @@
     },
     {
       "url": "https://arena.ai/resources/agent-arena-signals",
-      "label": "当前五信号权威定义",
+      "label": "2026-11-18 官方指数与信号定义",
       "role": "definition"
     },
     {
@@ -143,21 +149,26 @@
       "url": "https://arena.ai/company/leaderboard-changelog",
       "label": "Bash信号变更记录",
       "role": "release"
+    },
+    {
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet",
+      "label": "固定汇总快照：Agent Overall（2026-11-22）",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "releaseDate": "2026-06-04",
   "interpretation": {
     "judge": {
-      "text": "以当前信号定义为准：Confirmed Success只认专门确认弹窗的yes；日常感谢属于Praise而非该确认。Steerability考察纠正负担；工具幻觉考察不存在的工具调用。",
+      "text": "Task Completion（旧称 Confirmed Success）来自任务完成确认弹窗，不等于日常感谢。Praise vs Complaint 是另一种反馈；Steerability 衡量引导与纠正，Bash Reliability 衡量工具调用可靠性。",
       "sourceUrls": [
         "https://arena.ai/resources/agent-arena-signals"
       ]
     },
     "versionChanges": {
-      "text": "2026-10-12将Bash Recovery改为Bash Reliability：按非豁免调用的模型原因失败率，不再数失败后的恢复步数。旧方法文章/帮助页仍有旧名，不能当作现行规则。",
+      "text": "2026-10-12，Bash Reliability 取代 Bash Recovery。2026-11-18 官方公布当前综合指数的四项输入和锚定模型口径；历史汇总仍可能保留旧信号字段，不等于当前参与总分。",
       "sourceUrls": [
         "https://arena.ai/resources/agent-arena-signals",
         "https://arena.ai/company/leaderboard-changelog"
