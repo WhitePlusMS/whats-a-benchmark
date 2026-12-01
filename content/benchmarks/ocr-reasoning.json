@@ -3,10 +3,10 @@
   "status": "published",
   "order": 2206,
   "name": "OCR-Reasoning",
-  "subtitle": "评测模型对富文本图像的识别和推理。",
+  "subtitle": "富文本图像上的识别、推理和答案评估",
   "category": "multimodal",
   "tags": [],
-  "publisher": "华南理工大学等研究团队",
+  "publisher": "华南理工大学与华为研究团队",
   "brandIds": [
     "scut-dlvclab"
   ],
@@ -16,34 +16,42 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评测模型对富文本图像的识别和推理。",
+    "summary": "用图表、文档等富文本图像考查视觉推理，同时提供步骤标注和最终答案。",
     "task": "理解图片并给出推理与答案。",
     "sourceUrls": [
-      "https://github.com/SCUT-DLVCLab/OCR-Reasoning"
+      "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+      "https://arxiv.org/abs/2505.17163"
     ]
   },
   "taskContract": {
     "input": "包含文字或图表的图像及相关问题，需要结合文字内容与视觉布局。",
-    "output": "给出问题答案及推理过程；题目覆盖空间、数值、数学、枚举、逻辑与跨学科知识等推理。",
-    "environment": "作者提供集成 VLMEvalKit 的评测脚本；运行时需取得图片和标注，记录模型及评分配置。",
+    "output": "先给出推理，再按题目指定格式提交最终答案；具体格式由标注的 format 字段给出。",
+    "environment": "作者支持 VLMEvalKit。论文把图像输入和只用 OCR 转写的对照实验分开。",
     "sourceUrls": [
-      "https://github.com/SCUT-DLVCLab/OCR-Reasoning"
+      "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+      "https://arxiv.org/html/2505.17163"
     ]
   },
   "dataProfile": {
-    "summary": "评测模型对富文本图像的识别和推理。",
+    "summary": "每条标注关联图像、问题和含步骤的参考答案；另给任务类型、语言及答案格式。",
     "disclosure": "partial",
     "scale": [
       "1069 例、6 类核心推理能力、18 类任务。"
     ],
-    "splits": [],
+    "splits": [
+      "官方 Hugging Face 配置将 annotations.json 定义为 test。原生问答共中文 452 条、英文 617 条。"
+    ],
     "fields": [
       "image",
       "question",
-      "answer"
+      "answer",
+      "type",
+      "format",
+      "language"
     ],
     "files": [
-      "annotations.json，固定版本 df6bc7b799fde39b6bcffcd5c4205343ce985aa5，共 1,069 条。"
+      "annotations.json，固定版本 df6bc7b799fde39b6bcffcd5c4205343ce985aa5，共 1,069 条。",
+      "images.zip：原图包，下载和再分发条件不同。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/mx262/OCR-Reasoning",
@@ -53,7 +61,7 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "请按作者入口及其访问条件获取。"
+      "标注公开可下载；原图在单独的 ZIP 中，图像版权仍属原提供者。"
     ],
     "url": "https://huggingface.co/datasets/mx262/OCR-Reasoning",
     "sourceUrls": [
@@ -63,36 +71,40 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "CC BY-NC-SA 4.0，限非商业；原始素材版权归各原始提供者。",
-    "scope": "原始数据及权利以官方文件与各来源授权为准。",
+    "scope": "展示作者标注的短节选与独立中文说明，遵守非商业、署名与相同方式共享；原图只给作者入口。",
     "boundaries": [
       "开放下载和允许转载为不同事项。"
     ],
     "sourceUrls": [
       "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
-      "https://huggingface.co/datasets/mx262/OCR-Reasoning"
+      "https://huggingface.co/datasets/mx262/OCR-Reasoning",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已实际下载官方标注；只对一条数据作必要短引及中文解读，原图和完整推理未转载。",
+    "reason": "保留 CPU 性能图计数题，另补日历推理题。两题可查看原始标注字段；日历题可到作者页查看同题图和原解析。站内不转载图片。",
     "url": "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
     "sourceUrls": [
-      "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json"
+      "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
+      "https://ocr-reasoning.github.io/#examples",
+      "https://ocr-reasoning.github.io/static/images/examples/3.png"
     ]
   },
   "metric": {
-    "name": "答案及推理评估",
-    "description": "答案及推理评估；比较时需记录数据子集、版本及运行条件。",
+    "name": "答案准确率与独立推理评分",
+    "description": "用语言模型提取最终答案，按各题格式归一化，再算准确率。推理过程另由模型裁判对照人工步骤标注评分，两项不能互换。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/SCUT-DLVCLab/OCR-Reasoning"
+      "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+      "https://arxiv.org/html/2505.17163"
     ]
   },
   "limitations": [
     {
-      "text": "本站未复跑模型，实际结果受数据版本、工具与评估配置影响。",
+      "text": "仅输入 OCR 转写会丢失文字空间关系和图表布局；这类对照结果不能当作视觉输入成绩。推理评分还取决于所用裁判。",
       "sourceUrls": [
-        "https://github.com/SCUT-DLVCLab/OCR-Reasoning"
+        "https://arxiv.org/html/2505.17163"
       ]
     }
   ],
@@ -107,6 +119,13 @@
       "text": "固定版 annotations.json 实际取得 954,047 字节，SHA-256 5522a600dad96af367b3f834b595af8c4f22e3218e7bb8f6204a779abeffa2b0；sample image=99.png 的问题与答案已逐字段核对。",
       "sourceUrls": [
         "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json"
+      ]
+    },
+    {
+      "text": "重新读取固定标注，哈希与旧记录一致。CPU 枚举与日历逻辑属于不同题型；日历题与项目展示的输入、问题及最终答案交叉核对，不用展示图替代全部测试集。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
+        "https://ocr-reasoning.github.io/static/images/examples/3.png"
       ]
     }
   ],
@@ -125,12 +144,37 @@
       "label": "固定版本官方 annotations.json",
       "url": "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
       "role": "data"
+    },
+    {
+      "label": "OCR-Reasoning 首版论文与修订记录",
+      "url": "https://arxiv.org/abs/2505.17163",
+      "role": "paper"
+    },
+    {
+      "label": "论文评估协议 · 答案抽取与推理裁判",
+      "url": "https://arxiv.org/html/2505.17163",
+      "role": "paper"
+    },
+    {
+      "label": "作者官网 · 各任务真实案例",
+      "url": "https://ocr-reasoning.github.io/#examples",
+      "role": "data"
+    },
+    {
+      "label": "作者展示的同一日历题（含答案）",
+      "url": "https://ocr-reasoning.github.io/static/images/examples/3.png",
+      "role": "data"
+    },
+    {
+      "label": "CC BY-NC-SA 4.0 · 数据标注许可",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "role": "access"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "image-99-cpu",
@@ -138,15 +182,73 @@
         "type": "record",
         "prompt": "比较性能图中 AMD CPU 与 Intel I7-13700K，统计高于后者的 AMD 型号数量。",
         "promptOrigin": "editorial",
-        "raw": "I7-13700K",
-        "explanation": "来源记录 type 为 enumerative reasoning，参考推理列出三种 AMD CPU；本站没有转载图片或整段推理。",
+        "raw": {
+          "image": [
+            "99.png"
+          ],
+          "question": "图中性能比I7-13700K好的AMD CPU有几个？",
+          "answer": "最终的回答是: 3个",
+          "type": "enumerative reasoning",
+          "format": "整数 + 个",
+          "language": "Chinese"
+        },
+        "explanation": "在天梯图左右两列中按高度比较型号，不按品牌名排序。原始数据的 answer 仅保留最终一行，省略原参考推理。",
         "source": "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
         "license": "CC BY-NC-SA 4.0；仅保留必要短引和原创解读，原图素材另须核权。",
-        "split": "官方 annotations.json / image=99.png",
+        "split": "官方 test · annotations.json 数组索引 99 · 99.png",
         "excerpt": true,
-        "answer": "3 个"
+        "answer": "3 个",
+        "references": [
+          {
+            "label": "获取作者原标注及图片包（图像 99.png）",
+            "url": "https://huggingface.co/datasets/mx262/OCR-Reasoning"
+          }
+        ]
+      },
+      {
+        "id": "image-22-calendar",
+        "title": "日历图中的赛事日期推理",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "查看活动海报，找到比赛日期，再推算比赛之后的第一个星期一。用英文给出日期。",
+        "answer": "December 22nd",
+        "explanation": "需要先从海报辨认日期，再按星期关系推算。原始数据的 answer 只保留最终一行；作者展示图有完整参考步骤。",
+        "raw": {
+          "image": [
+            "22.png"
+          ],
+          "question": "What's the date of the first Monday after the game?",
+          "answer": "The final answer is: December 22nd",
+          "type": "logical reasoning",
+          "format": "Answer in English.",
+          "language": "English"
+        },
+        "source": "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
+        "license": "OCR-Reasoning 作者标注 CC BY-NC-SA 4.0；第三方原图不复制，仅链接作者的展示图。",
+        "split": "官方 test · annotations.json 数组索引 22 · 22.png",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "查看作者展示的同题图及解析（含答案）",
+            "url": "https://ocr-reasoning.github.io/static/images/examples/3.png"
+          },
+          {
+            "label": "查看作者的其他任务例子",
+            "url": "https://ocr-reasoning.github.io/#examples"
+          }
+        ]
       }
     ]
   },
-  "releaseDate": "2025-05-18"
+  "releaseDate": "2025-05-18",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2025-05-18 发布数据与脚本，2025-05-22 公开首版预印本，2026 年入选 ICLR。卡片日期采用数据发布日。",
+      "sourceUrls": [
+        "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+        "https://arxiv.org/abs/2505.17163"
+      ]
+    }
+  },
+  "updatedAt": "2026-12-01"
 }

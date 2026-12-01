@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-01 · 复核图像、文档与音视频评测卡（PR #59）
+
+本批完成 PR #59（`codex/catalog-audit-multimodal`）涉及的 54 张图像、文档与音视频评测卡全线复核与收尾优化：
+
+- **摘要与职责边界收敛**：全部 54 张卡片的 `officialDefinition.summary` 控制在 80 字符以内；将 `extractbench` 等条目中误放在 `limitations` 的站点展示范围迁回 `researchNotes`，并清除 12 张卡 `researchNotes` 中早期的“全量补核/展示记录1→N条”内部流水账。
+- **样例准确性、防剧透与交互统一**：清除 `mmmu`、`mmmu-pro`、`mathvista`、`small-overlapping-speech-bench` 等样例解析及图片 `alt` 中的答案剧透与重复模板文案；补充 `mathvista` `FunctionQA`（`pid=23`）、`charxiv`、`bhl-ocr-eval`、`omniparsebench`、`olmocr-bench`、`blenderworld` 等真实同题案例与素材；将 `mathvision`（`testmini-46`）、`mathvista`（`pid=3`、`pid=23`）、`mmmu`（`dev_Accounting_2`、`dev_Accounting_3`）带选项记录统一转为 `choice` 交互题型。
+
 ## 2026-12-01 · 升级双层结构化页脚
 
 - `src/content/interactivePilots.ts`、`src/views/DetailView.vue`、`src/views/AboutView.vue`：抽取深度互动图解评测 ID 为单一数据源常量（`INTERACTIVE_PILOT_IDS`），并用 TypeScript `Record<InteractivePilotId, Component>` 约束映射完整，确保关于页全部统计数字均为动态计算、无硬编码。

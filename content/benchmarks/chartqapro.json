@@ -19,7 +19,7 @@
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "task": "根据图表回答选择、对话、假设或不可回答类问题。",
-    "summary": "评估模型在多来源、多类型真实图表上的理解与分析推理能力，涵盖选择题、对话、假设条件及不可回答问题，包含信息图和仪表盘等复杂图表。",
+    "summary": "让模型读真实图表回答问题，兼考多轮对话、假设推理和识别无法作答的情况。",
     "sourceUrls": [
       "https://arxiv.org/abs/2504.05506"
     ]
@@ -28,55 +28,61 @@
     "sourceUrls": [
       "https://arxiv.org/abs/2504.05506"
     ],
-    "environment": "视觉语言模型结合图表和题目作答；论文分别测试 direct、chain-of-thought 与 program-of-thought 提示。",
-    "input": "图表图像、问题，以及部分题目附带的上下文段落；问题包括事实查询、选择、对话和假设情景。",
-    "output": "依据图表回答；答案可能是数值、年份、文本、选项或列表，形式依题目而定。"
+    "environment": "离线图表问答。论文分别报告直接作答、思维链提示及程序辅助推理三种设置。",
+    "input": "一张图表截图及题目；部分记录带配套段落，或同图多轮问答。",
+    "output": "按题目要求返回数值、年份、文字、选项或逐轮答案；图中证据不足时标明无法作答。"
   },
   "dataProfile": {
-    "summary": "基准含1,341张来自157个来源的图表和1,948个问题；样本由图表、问题、答案及可选上下文段组成。",
+    "summary": "基准含 1,341 张图表和 1,948 个问题；预印本写 157 个来源，ACL 正式出版版写 99 个来源。",
     "scale": [
-      "1,341张图表，来自157个来源；1,948个问题"
+      "1,341 张图表，1,948 个问题。图表来源数依论文版本分别为 157、99。"
     ],
-    "splits": [],
+    "splits": [
+      "Hugging Face 发布包为单一 test 分组，1,948 行。"
+    ],
     "fields": [
       "Question",
       "Answer",
       "Question Type",
+      "image",
       "Year",
       "Paragraph"
     ],
-    "files": [],
+    "files": [
+      "data/test-00000-of-00001.parquet：题目、图像和参考答案。"
+    ],
     "disclosure": "partial",
     "sourceUrls": [
       "https://arxiv.org/abs/2504.05506",
-      "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
+      "https://aclanthology.org/2025.findings-acl.978/"
     ]
   },
   "dataAccess": {
     "status": "public",
     "url": "https://huggingface.co/datasets/ahmed-masry/ChartQAPro",
-    "requirements": [
-      "已实际读取此处记录；完整评测环境、媒体和数据许可分别按来源说明获取。"
-    ],
+    "requirements": [],
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
     ]
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "ChartQAPro数据集卡标注MIT；仅展示此记录随数据发布的原始图像与标注，保留作者及来源。",
-    "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+    "license": "ChartQAPro 数据集卡标注 MIT；本题图表另按 AEMO 规定署名，不把 MIT 套用于来源图表。",
+    "scope": "首题展示官方题目字段和已署名的 AEMO 原图；第二题只展示题目字段并链接作者托管的图表。",
     "boundaries": [
       "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
     ],
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
-      "https://huggingface.co/datasets/ahmed-masry/ChartQAPro"
+      "https://huggingface.co/datasets/ahmed-masry/ChartQAPro",
+      "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2023/draft-2023-general-power-system-risk-review/2023-gpsrr.pdf#page=27",
+      "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得并核对官方实际记录或具体公开案例，本站展示原始字段/原文节选及中文解析；省略范围见案例。",
+    "reason": "可在站内看风电容量原图，或打开作者数据查看器读航空排放折线图；两题均保留官方参考标注。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
@@ -87,14 +93,16 @@
     "description": "论文对选择及事实判断题和年份使用精确匹配，其他数值允许 5% 相对误差，文字使用 ANLS；列表逐项计分后求平均。按提示和问题类型分别报告。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/abs/2504.05506"
+      "https://arxiv.org/abs/2504.05506",
+      "https://aclanthology.org/2025.findings-acl.978/",
+      "https://github.com/vis-nlp/ChartQAPro/blob/f0c861b695adce63ffc76e247a49919d2dcaed8b/evaluate_predictions.py"
     ]
   },
   "limitations": [
     {
-      "text": "报告方采用的任务子集、运行脚手架、工具权限与评分配置可能不同；未据模型发布页补写未披露的运行细节。",
+      "text": "只测试静态图表截图，不能用来判断模型操作可筛选、可下钻的交互式仪表盘的能力。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2504.05506"
+        "https://aclanthology.org/2025.findings-acl.978/"
       ]
     }
   ],
@@ -118,29 +126,66 @@
       "label": "已实际读取的原始任务记录",
       "url": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "label": "ACL 正式出版版 · 数据统计",
+      "url": "https://aclanthology.org/2025.findings-acl.978/",
+      "role": "paper"
+    },
+    {
+      "label": "AEMO 2023 风险审查图 3 · Step Change 装机容量",
+      "url": "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2023/draft-2023-general-power-system-risk-review/2023-gpsrr.pdf#page=27",
+      "role": "data"
+    },
+    {
+      "label": "AEMO 图表使用及署名说明",
+      "url": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
+      "role": "access"
+    },
+    {
+      "label": "作者评分脚本（固定修订）",
+      "role": "code",
+      "url": "https://github.com/vis-nlp/ChartQAPro/blob/f0c861b695adce63ffc76e247a49919d2dcaed8b/evaluate_predictions.py"
+    },
+    {
+      "label": "官方测试集第 2 行 · 原始记录",
+      "role": "data",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=1&length=1"
+    },
+    {
+      "label": "官方测试集第 2 行 · 同题图表",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/ahmed-masry/ChartQAPro/viewer/default/test?row=1"
+    },
+    {
+      "label": "ACL 正式版图 12(a) · 同题误读分析",
+      "role": "paper",
+      "url": "https://aclanthology.org/2025.findings-acl.978.pdf#page=28"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-12-01",
   "releaseDate": "2025-04-07",
   "interpretation": {
     "versionChanges": {
-      "text": "日期依据：2025-04-07，arXiv v1首次提交日（论文公开日期；不等同数据开放日）。",
+      "text": "2025-04-07 为 arXiv v1 提交日期。作者的 Hugging Face 数据仓库创建于 2025-04-18；2025-07 ACL Findings 正式版将图表来源数写为 99，不能与预印本的 157 混用。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2504.05506"
+        "https://arxiv.org/abs/2504.05506",
+        "https://huggingface.co/datasets/ahmed-masry/ChartQAPro",
+        "https://aclanthology.org/2025.findings-acl.978/"
       ]
     }
   },
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "test-0",
         "title": "读取原图 · 风电容量超过100 GW",
         "type": "image",
         "prompt": "根据随附的原始图表，估计风电装机容量首次超过 100 GW 的年份。",
-        "explanation": "原图为堆叠柱状图，问题要求估计绿色 Wind 部分何时首次超过 100 GW；原始标注答案是 2037-38。本站观察图中绿色柱段时未能确认该答案，图表读数与标注是否一致需要进一步复核；此处保留原始标注，不将其作为本站验证结论。raw 保留题目和标注字段。",
+        "explanation": "这张图是堆叠柱。要读风电本身，量绿色段的厚度，不读绿色段顶端距零线的高度。数据集的参考标注与按独立色段读图的结果不一致；原标注保留在答案区。原始数据未内嵌 JPEG 字节，图像已单独展示。",
         "raw": {
           "Question": [
             "estimate the year in which wind capacity first exceeds 100 gw based on the trend shown in the chart."
@@ -155,21 +200,68 @@
           "Paragraph": ""
         },
         "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
-        "license": "Hugging Face 数据集卡标注 MIT；图表来源素材的权利另未逐项核验。",
+        "license": "ChartQAPro 题目与原标注：作者数据卡标注 MIT。图表：Australian Energy Market Operator (AEMO)，按其公开作品许可署名。",
         "split": "test",
         "excerpt": true,
         "assets": [
           {
             "kind": "image",
             "path": "images/chartqapro-test-0.jpg",
-            "alt": "ChartQAPro 原始题目图像",
+            "alt": "AEMO 图 3：2023–24 至 2049–50 的装机容量堆叠柱，绿色区段为风电",
             "width": 627,
             "height": 442,
-            "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
+            "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
+            "caption": "图表：Australian Energy Market Operator（AEMO），2023 General Power System Risk Review，图 3；本站展示 ChartQAPro 发布的同题图。"
           }
         ],
         "answer": "2037-38",
-        "promptOrigin": "editorial"
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "AEMO 原报告 · 图 3",
+            "url": "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2023/draft-2023-general-power-system-risk-review/2023-gpsrr.pdf#page=27"
+          },
+          {
+            "label": "AEMO 图表使用条款",
+            "url": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions"
+          }
+        ]
+      },
+      {
+        "id": "test-1",
+        "title": "比较航空公司两年的温室气体排放增量",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "打开本题的官方图表，比较各航空公司 2008 年与 2014 年的温室气体排放量，回答哪家的增量最大。",
+        "explanation": "按同一条折线比较两个年份。遇到断线，要先确认两端是否都有读数，不能用后一年绝对值或其他年份填补。原始数据省略 JPEG 字节，可在作者数据查看器看同题图表。",
+        "answer": "United Airlines",
+        "raw": {
+          "Question": [
+            "determine the airline with the highest increase in ghg emissions from 2008 to 2014"
+          ],
+          "Answer": [
+            "United Airlines"
+          ],
+          "Question Type": "Factoid",
+          "Year": [
+            "NO"
+          ],
+          "Paragraph": ""
+        },
+        "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=1&length=1",
+        "split": "test · row_idx=1（从 0 起算）",
+        "excerpt": true,
+        "license": "题目字段来自作者标注 MIT 的数据集；图表仅提供作者托管入口，不转载。",
+        "references": [
+          {
+            "label": "打开同题折线图（作者数据查看器）",
+            "url": "https://huggingface.co/datasets/ahmed-masry/ChartQAPro/viewer/default/test?row=1"
+          },
+          {
+            "label": "论文图 12(a) · 同题及模型错误（含答案）",
+            "url": "https://aclanthology.org/2025.findings-acl.978.pdf#page=28"
+          }
+        ]
       }
     ]
   },
@@ -178,6 +270,14 @@
       "text": "2026-10-19实际取得记录test-0；来源响应SHA-256 e2450221d9234f6ca29277005ca1eacb048bc531580796b3ec68ebd1ab71ca52。HF rows不接受revision参数；观察到的仓库HEAD与本次响应分开记录，未声称已直接对照固定Parquet文件。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
       "sourceUrls": [
         "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
+      ]
+    },
+    {
+      "text": "复核公开 test 接口，共 1,948 行。首题图像和现有附件字节一致（627 × 442）；第二题保留接口原始字段并与正式论文的同题标注交叉核对。接口返回不是固定 Parquet 的逐行复核。",
+      "sourceUrls": [
+        "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=1&length=1",
+        "https://aclanthology.org/2025.findings-acl.978.pdf#page=28"
       ]
     }
   ]

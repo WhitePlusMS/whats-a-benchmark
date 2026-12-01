@@ -25,7 +25,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "真实普通话会议的多通道语料，用于语音增强、分离、识别和说话人区分（谁在何时发言）等任务。本页展示语音活动检测。",
+    "summary": "用真实普通话会议录音评估语音处理；本站用同场标注展示何时有人说话。",
     "task": "听取会议录音，预测何时有人说话。",
     "sourceUrls": [
       "https://www.aishelltech.com/aishell_4",
@@ -36,7 +36,7 @@
   "taskContract": {
     "input": "会议音频。原始语料记录 8 通道；站内试听选取其中 1 个通道。",
     "output": "每个评估时间窗是否有人说话，或等价的语音起止区间。",
-    "environment": "下方 14 秒案例由真实测试录音与同一会议的原标注制成，不是重新运行的模型预测。",
+    "environment": "原始会议按 8 通道录制并附 RTTM；此处仅用 14 秒单通道片段与原标注说明任务，不复跑模型。",
     "sourceUrls": [
       "https://www.openslr.org/111/",
       "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md"
@@ -46,17 +46,19 @@
     "summary": "211 场真实录制会议，约 120 小时；提供音频、时间标注和转录。",
     "disclosure": "complete",
     "splits": [
-      "官方有大型、中型、小型会议室训练档案和单独的 test 档案；此案例取自 test。"
+      "官方有大型、中型、小型会议室训练档案和单独的 test 档案；此案例取自 test。",
+      "发布方规格注明训练与测试没有共同录音场地，但有一位说话人出现在两边，不能称为完全说话人隔离。"
     ],
     "fields": [
       "此案例使用 FLAC 和 RTTM 的起点、时长字段。"
     ],
     "sourceUrls": [
       "https://www.openslr.org/111/",
-      "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf"
+      "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf",
+      "https://aishell-4.oss-cn-hangzhou.aliyuncs.com/AISHELL-4%20Data-Specification.pdf#page=1"
     ],
     "scale": [
-      "211 场会议，约 120 小时。"
+      "211 场会议，约 120 小时：191 场训练会议（107.50 小时），20 场测试会议（12.72 小时）。"
     ],
     "files": [
       "原测试档案为 test.tar.gz；此条固定为 S_R004S03C01 的 FLAC 和 RTTM。"
@@ -75,14 +77,15 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "按原始发布页的 CC BY-SA 4.0。",
-    "scope": "只展示同一测试会议前 14 秒的第 1 通道及覆盖片段的两条 RTTM 标注；裁切、单通道提取与 MP3 转码遵守同许可。",
+    "license": "OpenSLR SLR111 标为 CC BY-SA 4.0；AISHELL 公司介绍页标为 CC BY-NC-SA 4.0。两个入口的许可标注不同，本站仅作非商业学习展示，不据此确认商业复用权。",
+    "scope": "只展示同一测试会议前 14 秒的第 1 通道以及片段内的两条 RTTM 标注；声明裁切、单通道提取与 MP3 转码，保留署名与相同方式共享的要求。",
     "boundaries": [
       "不发布整场录音或转录。"
     ],
     "sourceUrls": [
       "https://www.openslr.org/111/",
-      "https://creativecommons.org/licenses/by-sa/4.0/"
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://www.aishelltech.com/aishell_4"
     ]
   },
   "sampleAccess": {
@@ -96,7 +99,7 @@
   "metric": {
     "name": "VAD 的 F1、召回率等",
     "direction": "higher",
-    "description": "在固定时间窗上将活动预测与人声标注比较；Qwen-Audio-Jev 报告 F1、召回率、准确率、ROC AUC 和 EER，其中 EER 越低越好。",
+    "description": "Qwen-Audio-Jev-Tiny 的流式 VAD 每 160 毫秒的音频步长输出一次因果判断，报告 F1、召回率、准确率、ROC AUC 和 EER（越低越好）。160 毫秒是音频步长，不是实测推理延迟；这也不是 AISHELL-4 全部任务的综合分。",
     "sourceUrls": [
       "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
       "https://arxiv.org/abs/2104.03603v1"
@@ -138,7 +141,7 @@
       "role": "data"
     },
     {
-      "label": "首版预印本",
+      "label": "首版预印本（2021-04-08，UTC）",
       "url": "https://arxiv.org/abs/2104.03603v1",
       "role": "paper"
     },
@@ -151,13 +154,18 @@
       "label": "Creative Commons 许可",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "role": "access"
+    },
+    {
+      "label": "发布方语料规格：划分、时长与说话人重叠",
+      "url": "https://aishell-4.oss-cn-hangzhou.aliyuncs.com/AISHELL-4%20Data-Specification.pdf#page=1",
+      "role": "definition"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-30",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "aishell-4-test-r004s03c01-vad",
@@ -166,14 +174,10 @@
         "promptOrigin": "editorial",
         "prompt": "试听这段 14 秒的普通话会议录音。找出有人说话的时间区间，标出每段的起止秒数，不需要辨认说话者或转写。",
         "answer": "6.1039–8.1088 秒、12.2624–13.7223 秒。",
-        "explanation": "按同场会议的 RTTM 标注，用「起点＋时长」计算终点。站内只展示原标注覆盖在试听片段内的两段。",
-        "raw": {
-          "recording": "S_R004S03C01",
-          "mediaPath": "test/wav/S_R004S03C01.flac",
-          "RTTM": "SPEAKER S_R004S03C01 1 6.1039 2.0049 <NA> <NA> 001-M <NA> <NA>\nSPEAKER S_R004S03C01 1 12.2624 1.4599 <NA> <NA> 002-F <NA> <NA>"
-        },
+        "explanation": "原始数据保留同场 RTTM 中覆盖 0–14 秒的两行（按时间排列）。第四列是起点，第五列是时长；相加得到终点。音频是原会议第 1 通道的 0–14 秒片段。",
+        "raw": "SPEAKER S_R004S03C01 1 6.1039 2.0049 <NA> <NA> 001-M <NA> <NA>\nSPEAKER S_R004S03C01 1 12.2624 1.4599 <NA> <NA> 002-F <NA> <NA>",
         "source": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
-        "license": "北京希尔贝壳科技有限公司 / AISHELL-4，CC BY-SA 4.0。片段经过裁切、单通道提取和 MP3 转码。",
+        "license": "北京希尔贝壳科技有限公司 / AISHELL-4。OpenSLR 标注 CC BY-SA 4.0，公司介绍页标注 CC BY-NC-SA 4.0；仅作非商业展示。音频经过裁切、单通道提取和 MP3 转码。",
         "licensePath": "licenses/aishell4-r004s03c01.txt",
         "split": "test / S_R004S03C01",
         "excerpt": true,
@@ -197,5 +201,15 @@
         ]
       }
     ]
+  },
+  "interpretation": {
+    "versionChanges": {
+      "text": "发布方将语料开源时间记为 2021 年 1 月，未给具体日。首版预印本提交于 2021-04-08；其摘要写 118 小时，现行数据规格按 107.50 小时训练与 12.72 小时测试列出约 120 小时。本站规模以现行档案为准。",
+      "sourceUrls": [
+        "https://www.aishelltech.com/aishell_4",
+        "https://arxiv.org/abs/2104.03603v1",
+        "https://aishell-4.oss-cn-hangzhou.aliyuncs.com/AISHELL-4%20Data-Specification.pdf#page=1"
+      ]
+    }
   }
 }

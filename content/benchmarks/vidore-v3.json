@@ -22,7 +22,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "ILLUIN Technology 发布、NVIDIA 参与开发的多语言视觉文档检索评测，用于衡量能否从多页专业文档中找到与问题相关的页面。",
+    "summary": "在多语言专业文档中按查询排序页面，评估相关页能否排到前列。",
     "task": "给定查询，对文档页语料排序；可使用原始页面图像。",
     "sourceUrls": [
       "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
@@ -30,9 +30,9 @@
     ]
   },
   "taskContract": {
-    "input": "原始查询与候选页面语料。附图是其一个相关页，不是唯一输入页。",
+    "input": "原始查询与供检索的候选文档页。",
     "output": "按相关性由高到低排列的页面 ID。",
-    "environment": "公开与私有领域分开；此卡聚焦页面检索，不是生成问答或 OCR。",
+    "environment": "面向页面级相关性排序；公开与私有领域分开报告，不以生成问答或 OCR 成绩代替。",
     "sourceUrls": [
       "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
       "https://arxiv.org/html/2601.08620"
@@ -45,7 +45,7 @@
       "论文规模约 2.6 万页、3,099 个经人工核验的问题，含未公开领域。"
     ],
     "splits": [
-      "站内样例来自 HR 公开测试集。"
+      "公开 HR 测试集分别提供查询、相关性标注和检索语料；该固定修订有 1,908 条查询及 10,386 条查询—页面相关性记录。"
     ],
     "fields": [
       "query_id",
@@ -58,7 +58,8 @@
     ],
     "sourceUrls": [
       "https://arxiv.org/html/2601.08620",
-      "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3"
+      "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+      "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet"
     ]
   },
   "dataAccess": {
@@ -106,16 +107,10 @@
   },
   "limitations": [
     {
-      "text": "Mixedbread 与 IBM 实际采用 ViDoRe V3；分别注明图像检索、模型输入和语言分组。",
+      "text": "私有领域不在公开 HR 测试集内；公开子集结果不能当作十个领域的总体结果。",
       "sourceUrls": [
-        "https://www.mixedbread.com/evals/vidore-v3-images",
-        "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2"
-      ]
-    },
-    {
-      "text": "本站只展示 17 个相关页之一，不是唯一正确页或模型检索轨迹。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3"
+        "https://arxiv.org/html/2601.08620",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr"
       ]
     }
   ],
@@ -169,6 +164,16 @@
       "label": "IBM Granite Embedding 模型卡",
       "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
       "role": "definition"
+    },
+    {
+      "label": "同题官方查询（test 第 85 行）",
+      "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/queries/test?row=85",
+      "role": "data"
+    },
+    {
+      "label": "固定 HR 查询与页面相关性标注",
+      "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet",
+      "role": "data"
     }
   ],
   "related": [],
@@ -182,8 +187,8 @@
         "title": "HR 测试：按原始英文问题检索相关文档页",
         "type": "image",
         "prompt": "Explain how labour market transitions can support the green transition in the EU, considering sectoral changes and skill demands.",
-        "explanation": "这是原始查询。请对候选页排序；官方标注 corpus_id=4 为 1（相关），它是 17 个相关页之一。图是语料原页，并非模型预测。",
-        "answer": "以 NDCG@10 评估前十位页面排序；示例中的 corpus_id=4 是官方标为相关的页面之一。",
+        "explanation": "请按查询与内容的相关性对候选文档页排序。下图是公开检索语料中的一页，用来展示输入格式，不是模型输出。",
+        "answer": "相关性标注将 corpus_id=4 记为 1；这个查询共有 17 个标为相关的页面。前十位的整体排序用 NDCG@10 评分。",
         "raw": {
           "query": {
             "query_id": 85,
@@ -232,7 +237,7 @@
             "width": 1654,
             "height": 2339,
             "alt": "欧盟报告的一页，含行业及成员国就业图表。",
-            "caption": "官方标注相关的第 4 号语料页；© European Union, 2025，未裁切。",
+            "caption": "第 4 号候选语料页；© European Union, 2025，未裁切。",
             "source": "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/corpus/test?row=4"
           }
         ],
@@ -244,9 +249,36 @@
           {
             "label": "欧盟原始报告",
             "url": "https://op.europa.eu/en/publication-detail/-/publication/4826f429-0545-11f0-b1a3-01aa75ed71a1/language-en"
+          },
+          {
+            "label": "同题官方查询（test 第 85 行）",
+            "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/queries/test?row=85"
+          },
+          {
+            "label": "固定 HR 查询与页面相关性标注",
+            "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet"
           }
         ]
       }
     ]
-  }
+  },
+  "interpretation": {
+    "comparison": {
+      "text": "Mixedbread 与 IBM 实际采用 ViDoRe V3；分别注明图像检索、模型输入和语言分组。",
+      "sourceUrls": [
+        "https://www.mixedbread.com/evals/vidore-v3-images",
+        "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "固定公开 HR 数据实际核对 query_id=85、corpus_id=4 和对应 qrels；该查询有 17 个相关页，站内图只取其中一页，不是模型输出。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/queries/test?row=85",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/corpus/test?row=4"
+      ]
+    }
+  ]
 }

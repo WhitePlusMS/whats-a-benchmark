@@ -3,7 +3,7 @@
   "status": "published",
   "order": 2201,
   "name": "Video-MME v2",
-  "subtitle": "通过关联问题评测视频理解与跨问题推理。",
+  "subtitle": "长视频理解与四题成组评分",
   "category": "multimodal",
   "tags": [],
   "publisher": "Video-MME 研究团队",
@@ -16,27 +16,31 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "通过关联问题评测视频理解与跨问题推理。",
+    "summary": "每段视频配四道关联选择题，除单题准确率外，还评估同组答案的一致性和推理连贯性。",
     "task": "观看视频回答一组相关选择题。",
     "sourceUrls": [
-      "https://github.com/MME-Benchmarks/Video-MME-v2"
+      "https://github.com/MME-Benchmarks/Video-MME-v2",
+      "https://arxiv.org/html/2604.05015"
     ]
   },
   "taskContract": {
-    "input": "视频采样帧及同一视频的关联选择题；字幕设置下还提供字幕文本。",
-    "output": "对各问题选择答案；默认提示要求输出选项字母，推理设置另要求给出推理与最终选项。",
-    "environment": "作者分别提供有字幕、无字幕和推理设置；比较时记录视频采样方式、提示词和题组评分协议。",
+    "input": "同一视频的采样帧和四道关联选择题；有字幕设置另给词级时间字幕。部分支持原始音频的模型以音频作输入。",
+    "output": "逐题选择 A–H；推理设置另要求输出推理以及可提取的最终选项。",
+    "environment": "区分只用视频帧、拼接字幕、按时间穿插字幕、直接音频和是否启用推理。不同设置的成绩不宜混比。",
     "sourceUrls": [
       "https://github.com/MME-Benchmarks/Video-MME-v2"
     ]
   },
   "dataProfile": {
-    "summary": "通过关联问题评测视频理解与跨问题推理。",
+    "summary": "一段视频对应一个四题组；数据包括问答表、原视频归档和词级带时间戳字幕。",
     "disclosure": "partial",
     "scale": [
-      "800 段视频，3200 条问答。"
+      "800 段视频、800 个四题组、3,200 条人工标注问答。",
+      "800 个字幕文件；视频分装在 40 个压缩包。"
     ],
-    "splits": [],
+    "splits": [
+      "官方发布评测用 test 分组；没有从公开视频文件推断训练或验证划分。"
+    ],
     "fields": [
       "video_id",
       "url",
@@ -50,19 +54,24 @@
       "second_head",
       "third_head"
     ],
-    "files": [],
+    "files": [
+      "test.parquet：题组、问题、候选项与答案。",
+      "每段视频对应一个词级时间字幕 JSONL。"
+    ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64"
+      "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
+      "https://github.com/MME-Benchmarks/Video-MME-v2"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "请按作者入口及其访问条件获取。"
+      "官方数据可下载供学术研究；再分发或改编须按作者条件取得许可。"
     ],
     "url": "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
     "sourceUrls": [
-      "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64"
+      "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
+      "https://github.com/MME-Benchmarks/Video-MME-v2"
     ]
   },
   "reusePolicy": {
@@ -79,11 +88,13 @@
   },
   "sampleAccess": {
     "status": "restricted",
-    "reason": "作者论文 Figure 9–11 公开三组真实案例，可直接查看；HF 标记 MIT 与作者仓库禁止复制数据的条款冲突，本站不转载题文、答案或视频。",
+    "reason": "官方项目页可浏览三个难度层级的公开案例；论文图 10 有篮球比赛的时序推理四题组。保留作者入口，不转载题文、答案、图或视频。",
     "url": "https://arxiv.org/html/2604.05015",
     "sourceUrls": [
       "https://arxiv.org/html/2604.05015",
-      "https://github.com/MME-Benchmarks/Video-MME-v2"
+      "https://github.com/MME-Benchmarks/Video-MME-v2",
+      "https://video-mme-v2.netlify.app/#examples",
+      "https://arxiv.org/html/2604.05015#A0.F10"
     ]
   },
   "metric": {
@@ -96,9 +107,10 @@
   },
   "limitations": [
     {
-      "text": "本站未复跑模型，实际结果受数据版本、工具与评估配置影响。",
+      "text": "四题非线性得分衡量组内稳定性，不等同于把单题准确率平均；字幕或原始音频会改变模型可用的证据。",
       "sourceUrls": [
-        "https://github.com/MME-Benchmarks/Video-MME-v2"
+        "https://github.com/MME-Benchmarks/Video-MME-v2",
+        "https://arxiv.org/html/2604.05015"
       ]
     }
   ],
@@ -113,6 +125,14 @@
       "text": "论文 Figure 9–11 分别展示视觉识别、时间推理和实体持续跟踪的真实问题组；这些公开图例可在作者论文中阅读，但数据集条款冲突仍未澄清。",
       "sourceUrls": [
         "https://arxiv.org/html/2604.05015"
+      ]
+    },
+    {
+      "text": "核对官方项目页案例和论文图 10 的定位。保留原固定数据入口；受再分发条款约束，不在站内复刻案例，也未重跑评测。",
+      "sourceUrls": [
+        "https://video-mme-v2.netlify.app/#examples",
+        "https://arxiv.org/html/2604.05015#A0.F10",
+        "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64"
       ]
     }
   ],
@@ -131,6 +151,16 @@
       "label": "作者论文公开 Figure 9–11 题组",
       "url": "https://arxiv.org/html/2604.05015",
       "role": "paper"
+    },
+    {
+      "label": "官方项目页 · 可互动的三个层级案例",
+      "url": "https://video-mme-v2.netlify.app/#examples",
+      "role": "data"
+    },
+    {
+      "label": "论文图 10 · 篮球比赛时间推理题组",
+      "url": "https://arxiv.org/html/2604.05015#A0.F10",
+      "role": "paper"
     }
   ],
   "related": [
@@ -143,6 +173,15 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-28",
-  "releaseDate": "2026-04-07"
+  "verifiedAt": "2026-12-01",
+  "releaseDate": "2026-04-07",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-04-07 首发 v2。作者于 2026-05-22 更新独立评分脚本，同时报告成组得分和单题准确率；v1 结果不与 v2 混记。",
+      "sourceUrls": [
+        "https://github.com/MME-Benchmarks/Video-MME-v2"
+      ]
+    }
+  },
+  "updatedAt": "2026-12-01"
 }

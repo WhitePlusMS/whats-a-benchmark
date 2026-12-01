@@ -25,7 +25,7 @@
   "researchStatus": "pass-with-limitations",
   "related": [],
   "officialDefinition": {
-    "summary": "以真实照片和人工撰写的英文长描述成对评测，关注空间关系、数量、材质和其他能区分相似图像的细节。日期为论文 v1 公开日。",
+    "summary": "用真实照片和人工英文长描述评估图文生成，重点考查能区分相似图像的空间关系、数量和材质。",
     "task": "图生文时输入照片并生成详细描述；文生图时输入人工原文并生成符合描述的图像。",
     "sourceUrls": [
       "https://google.github.io/docci/",
@@ -33,7 +33,7 @@
     ]
   },
   "taskContract": {
-    "input": "图生文：原图。文生图：同一记录的英文长描述。默认样例直接展示后者的真实提示与同题参考图。",
+    "input": "图生文以照片为输入；文生图以同一记录的人工英文长描述为输入。",
     "output": "图生文输出自然语言；文生图输出图像，不要求和参考照片逐像素一致。",
     "environment": "原论文的图生文模型采用各自的提示设置，不存在作者给所有图统一的自然语言题干。检索是后续研究的独立用法。",
     "sourceUrls": [
@@ -48,7 +48,7 @@
       "14,847 条有描述的公开记录。另有未标注的任意宽高比照片，不计入这 14,847 条。"
     ],
     "splits": [
-      "train 9,647；test 5,000；qual_dev 100；qual_test 100。本站样例来自普通 test，不是 qual_test。"
+      "train 9,647；test 5,000；qual_dev 100；qual_test 100。"
     ],
     "fields": [
       "example_id",
@@ -109,16 +109,9 @@
   },
   "limitations": [
     {
-      "text": "Mistral 的 Clipstral 技术报告另用 DOCCI 做双向图文检索；本站展示的是原始图文记录，没有证明这条记录进入该复测的候选池。",
+      "text": "参考描述指标整体重叠得分不能单独衡量细节遗漏和事实误述；原论文另用人工并排评价。",
       "sourceUrls": [
-        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed"
-      ]
-    },
-    {
-      "text": "站内照片是官方缩略图，不能用它代替全分辨率评测，也不是参评模型的实跑结果。",
-      "sourceUrls": [
-        "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg",
-        "https://google.github.io/docci/#downloads"
+        "https://arxiv.org/html/2404.19753v1#S4"
       ]
     }
   ],
@@ -177,6 +170,11 @@
       "label": "同题 test_00001 官方缩略图",
       "url": "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg",
       "role": "data"
+    },
+    {
+      "label": "Clipstral 论文：表 2 双向检索",
+      "url": "https://arxiv.org/abs/2611.40240",
+      "role": "paper"
     }
   ],
   "verifiedAt": "2026-12-01",
@@ -225,5 +223,24 @@
         ]
       }
     ]
-  }
+  },
+  "interpretation": {
+    "comparison": {
+      "text": "Clipstral 把 DOCCI 用于双向图文检索，报告 Recall@1；其检索成绩不能和原论文的图生文或文生图指标互换。",
+      "sourceUrls": [
+        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed",
+        "https://arxiv.org/abs/2611.40240"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "发布日期采用论文 v1 公开日。现有样例是原版 test_00001 的图文对，照片为作者提供的缩略图，不是模型输出；未确认这一条进入 Clipstral 的检索候选池。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2404.19753v1",
+        "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg",
+        "https://arxiv.org/abs/2611.40240"
+      ]
+    }
+  ]
 }

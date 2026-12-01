@@ -22,7 +22,7 @@
     "BenchCAD 1.0"
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchStatus": "pass",
   "officialDefinition": {
     "summary": "评估模型理解和编写生成机械零件的参数化CadQuery程序的能力，覆盖视觉到代码、代码编辑、视觉问答与代码问答；以执行后的几何结果或数值答案评分。",
@@ -33,12 +33,13 @@
     ]
   },
   "taskContract": {
-    "input": "按任务模式提供工程图像、CadQuery 源码或工程问题。",
+    "input": "Vision2Code 从参考 STEP 渲染四张 256×256 图并拼成 524×524 图片；其他任务按模式提供多视图、CadQuery 源码或工程问题。",
     "output": "生成或修改后的 CadQuery 程序，或 QA 文本答案；代码任务可通过执行与几何检查评分。",
     "environment": "官方实现使用 Python 3.11 与 uv；数据分为 code_gen、edit-bench、QA 配置，静态视觉/代码任务无交互式仿真器。",
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main#installation",
-      "https://github.com/BenchCAD/BenchCAD-main#dataset"
+      "https://github.com/BenchCAD/BenchCAD-main#dataset",
+      "https://github.com/BenchCAD/BenchCAD-main/issues/54"
     ]
   },
   "dataProfile": {
@@ -51,7 +52,7 @@
     ],
     "splits": [
       "Hugging Face 分为 code_gen、edit-bench、QA 三个配置。",
-      "当前 QA 配置显示一个 split；官方没有统一声明跨配置的 train/test 划分。"
+      "QA 配置的划分名为 QA，含 2,400 个问答；仓库另附供快速跑通流程的小样例，不能用仓库文件名推断正式划分。"
     ],
     "fields": [
       "记录字段包括 record_id、stem、family、CadQuery code 与视图信息。",
@@ -64,7 +65,8 @@
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main#dataset",
       "https://huggingface.co/datasets/BenchCAD/BenchCAD",
-      "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl"
+      "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
+      "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
     ]
   },
   "dataAccess": {
@@ -81,7 +83,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Hugging Face 数据集标注 CC BY 4.0；评测代码仓库另标 MIT，二者适用范围不同。",
-    "scope": "QA标注按官方CC BY 4.0数据许可，配对代码文本按仓库MIT声明，分别保留归属与许可。没有复制第三方图片、STEP模型或完整评分数据集。",
+    "scope": "正式 Vision-QA 展示作者数据集的合成渲染图与标注（CC BY 4.0）；仓库小样例配对代码按 MIT 许可。未复制第三方工程图片、STEP 模型或完整数据集。",
     "boundaries": [
       "外部工程图像的逐项权利仍需核对；不得将代码许可证视为图像数据许可证。"
     ],
@@ -89,19 +91,62 @@
       "https://github.com/BenchCAD/BenchCAD-main/blob/main/LICENSE",
       "https://huggingface.co/datasets/BenchCAD/BenchCAD",
       "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/README.md",
-      "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE"
+      "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE",
+      "https://benchcad.com/benchcad-1"
     ]
   },
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
+      {
+        "id": "aacbc37ec1cf4ba2",
+        "title": "椅子：椅腿高度与座板厚度之比",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "只根据同一零件的多视图，估计椅腿高度与座板厚度的比值。",
+        "answer": "9.5",
+        "explanation": "来自正式 Vision-QA 数据。图是同一把椅子的多视图，不是 Vision2Code 的渲染输入；参考比值可展开查看。",
+        "raw": {
+          "stem": "chair_000109_s4420",
+          "family": "chair",
+          "qa": "{\"question\": \"What is the leg height to seat thickness ratio?\", \"answer\": 9.5, \"type\": \"ratio\", \"source\": \"ORIG\", \"level\": \"L3\"}",
+          "qa_level": "L3",
+          "qa_id": "aacbc37ec1cf4ba2"
+        },
+        "source": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9",
+        "split": "BenchCAD 1.0 / QA / QA / row index 9",
+        "license": "BenchCAD 作者团队，CC BY 4.0；中文题面由本站整理。",
+        "licensePath": "licenses/benchcad-qa-chair.txt",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/benchcad-qa-chair.jpg",
+            "caption": "作者数据中同一把椅子的合成视图，数据查看器 JPEG 版本。",
+            "width": 268,
+            "height": 268,
+            "alt": "同一把椅子的多视图组合。",
+            "source": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
+          }
+        ],
+        "references": [
+          {
+            "label": "作者正式题目、图与参考值",
+            "url": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
+          },
+          {
+            "label": "官方 QA 规则",
+            "url": "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA"
+          }
+        ]
+      },
       {
         "id": "threaded_adapter_000240_s4420",
         "title": "螺纹转接件：最大倒角",
         "type": "record",
         "prompt": "What is the size of the largest chamfer in this part?",
         "answer": "0.8",
-        "explanation": "该任务组选自 smoke fixture 中的完整记录；提示对应 qa_pairs[3]，问最大倒角尺寸，官方答案 0.8（dim）。raw 同时保留该零件全部 12 个问答对及原始 code_path，而不把单题当成整条记录。下方附对应原始 CadQuery 代码文本，可对照12个问答，未执行代码。",
+        "explanation": "本页对应快速验证文件中该零件的 qa_pairs[3]；原始数据保留该零件的 12 个问答及代码路径，也可打开配对的 CadQuery 文本。",
         "raw": {
           "record_id": "threaded_adapter_000240_s4420",
           "family": "threaded_adapter",
@@ -190,7 +235,7 @@
         "type": "record",
         "prompt": "What is the outer to shaft diameter ratio?",
         "answer": "3.5886",
-        "explanation": "提示对应 qa_pairs[3]，要求计算外径与轴径比，官方标注为 3.5886（ratio）。raw 保留该端盖的完整 12 个 QA pair 和 code_path；此文件是仓库 QA/test_data smoke fixture，不代表评分 test split。下方附对应原始 CadQuery 代码文本，可核对完整几何输入，未执行代码。",
+        "explanation": "本页对应快速验证文件中该端盖的 qa_pairs[3]；原始数据保留 12 个问答及代码路径。这不是正式测试划分。",
         "raw": {
           "record_id": "motor_end_cap_000500_s4420",
           "family": "motor_end_cap",
@@ -279,7 +324,7 @@
         "type": "record",
         "prompt": "What is the keyhole to slot width ratio?",
         "answer": "1.7922",
-        "explanation": "提示对应 qa_pairs[6]，比较钥匙孔宽与槽宽，官方标注答案 1.7922（ratio）。raw 包含整组 12 个问答对及 code_path；没有复制任何图像/导出模型，也未运行 CadQuery。 下方附对应原始 CadQuery 代码文本。",
+        "explanation": "本页对应快速验证文件中该零件的 qa_pairs[6]；原始数据保留 12 个问答及代码路径，下方可查看配对源码文本。",
         "raw": {
           "record_id": "keyhole_plate_000358_s4420",
           "family": "keyhole_plate",
@@ -368,7 +413,7 @@
         "type": "record",
         "prompt": "How many union (boolean-add) operations are used?",
         "answer": "1",
-        "explanation": "提示对应 qa_pairs[2]，询问 .union() 加并操作数量，官方标注为 1（integer）。raw 保留完整 12 题记录和 code_path；下方附对应原始 CadQuery 代码文本，未运行。",
+        "explanation": "本页对应快速验证文件中该螺母的 qa_pairs[2]；原始数据保留 12 个问答及代码路径，下方可查看配对源码文本。",
         "raw": {
           "record_id": "tee_nut_000282_s4420",
           "family": "tee_nut",
@@ -455,21 +500,24 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "4条官方 smoke fixture 零件记录，每条完整保留12个QA，共48个问答，并提供各自的原始CadQuery代码文本；它们不是正式计分test split，本站没有执行代码或导出模型。",
+    "reason": "首例来自正式 Vision-QA 数据，提供同题图和比例答案。另保留仓库四条用于快速验证流程的零件记录、48 个原问答和配对代码文本。",
     "url": "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
       "https://huggingface.co/datasets/BenchCAD/BenchCAD",
-      "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl"
+      "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl",
+      "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
     ]
   },
   "metric": {
     "name": "几何 IoU / 对称比例准确率",
-    "description": "Vision2Code 的 IoU 基于模型生成并执行后的 STEP 几何体与 GT STEP 的 voxel 比较；官方榜还同时展示 execution rate 与 composite total。CodeEdit 的 accuracy 是原始到目标 IoU 间隙被关闭的归一化比例。QA 计 symmetric ratio accuracy，整数要求精确命中，比例题有容差；不同任务的指标不应横向合并。（行 200–206）；（行 190–201、221–258）",
+    "description": "Vision2Code 按执行后的 STEP 几何与参考 STEP 的体素 IoU 评分，并报告执行率；失败计入 IoU-score 为零。CodeEdit 衡量编辑后的结果填补了原始几何与目标的多少 IoU 差距。QA 的整数、计数和布尔须精确匹配；正数尺寸和比例按较小值÷较大值连续给分，不是按容差判对。不同任务的分数不能直接混算。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/BenchCAD/BenchCAD-main#tasks",
-      "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md"
+      "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md",
+      "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA",
+      "https://benchcad.com/benchcad-1"
     ]
   },
   "limitations": [
@@ -485,6 +533,13 @@
       "sourceUrls": [
         "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md",
         "https://github.com/BenchCAD/BenchCAD-main#tasks"
+      ]
+    },
+    {
+      "text": "Hugging Face 的 code_gen 视图是每张 128 像素的预览，不能替代 Vision2Code 正式渲染输入或直接比较两种输入下的成绩；站内椅子案例属于 Vision-QA。",
+      "sourceUrls": [
+        "https://github.com/BenchCAD/BenchCAD-main/issues/54",
+        "https://huggingface.co/datasets/BenchCAD/BenchCAD"
       ]
     }
   ],
@@ -540,7 +595,7 @@
       "role": "readme"
     },
     {
-      "label": "arXiv:2605.10865",
+      "label": "BenchCAD 首版预印本（2026-05-11，UTC）",
       "url": "https://arxiv.org/abs/2605.10865",
       "role": "paper"
     },
@@ -583,6 +638,31 @@
       "label": "BenchCAD 固定版本代码/数据许可",
       "url": "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE",
       "role": "access"
+    },
+    {
+      "url": "https://benchcad.com/benchcad-1",
+      "role": "definition",
+      "label": "作者 BenchCAD 1.0 项目页与版本许可"
+    },
+    {
+      "url": "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9",
+      "role": "data",
+      "label": "正式 Vision-QA 椅子题：图与标注"
+    },
+    {
+      "url": "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA",
+      "role": "code",
+      "label": "官方 QA 评分规则与正式图像输入"
+    },
+    {
+      "label": "作者勘误：Vision2Code 正式输入与 HF 预览的区别",
+      "url": "https://github.com/BenchCAD/BenchCAD-main/issues/54",
+      "role": "definition"
+    },
+    {
+      "label": "BenchCAD 首次公开提交（2026-05-07）",
+      "url": "https://github.com/BenchCAD/BenchCAD-main/commit/483b8dfbc09c395b3824ab70c53715d933d1ae7a",
+      "role": "release"
     }
   ],
   "researchNotes": [
@@ -592,22 +672,19 @@
         "https://github.com/BenchCAD/BenchCAD-main/blob/main/LICENSE",
         "https://huggingface.co/datasets/BenchCAD/BenchCAD"
       ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 2 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：四个完整零件记录共48个原QA和四份原CadQuery文本按MIT保留；只提供源码文本，不执行。 展示记录2→4条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl",
-        "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
-        "https://huggingface.co/datasets/BenchCAD/BenchCAD",
-        "https://github.com/BenchCAD/BenchCAD-main#installation"
-      ]
     }
   ],
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-01",
+  "releaseDate": "2026-05-07",
+  "interpretation": {
+    "versionChanges": {
+      "text": "BenchCAD 代码与数据仓库于 2026-05-07 首次公开，首版预印本于 2026-05-11 发布。两个日期分别表示发布代码与发布论文。",
+      "sourceUrls": [
+        "https://github.com/BenchCAD/BenchCAD-main/issues/54",
+        "https://github.com/BenchCAD/BenchCAD-main/commit/483b8dfbc09c395b3824ab70c53715d933d1ae7a",
+        "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+        "https://arxiv.org/abs/2605.10865"
+      ]
+    }
+  }
 }
