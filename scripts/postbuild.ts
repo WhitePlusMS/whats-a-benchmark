@@ -16,6 +16,7 @@ const routes = [
   "compare/",
   "releases/",
   "guide/",
+  "changelog/",
   "about/",
   ...benchmarks.map((b) => `benchmarks/${b.id}/`),
 ];

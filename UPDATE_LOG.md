@@ -1,5 +1,49 @@
 # 更新说明
 
+## 2026-12-01 · 升级双层结构化页脚
+
+- `src/content/interactivePilots.ts`、`src/views/DetailView.vue`、`src/views/AboutView.vue`：抽取深度互动图解评测 ID 为单一数据源常量（`INTERACTIVE_PILOT_IDS`），并用 TypeScript `Record<InteractivePilotId, Component>` 约束映射完整，确保关于页全部统计数字均为动态计算、无硬编码。
+- `src/App.vue`、`src/styles/layout.css`：将原先两行纯文字页脚重构为双层结构化页脚（方案 1）——上层展示品牌小标、一句话定位、实时收录/开源标签与两列精简目录（浏览目录 / 站点信息）；下层以 1px 细线分隔版权信息、纠错链接与 GitHub 胶囊按钮，并完善窄屏堆叠布局。
+
+## 2026-12-01 · 精简主界面防御性文案
+
+- `src/views/ExploreView.vue`、`src/styles/catalog.css`：移除目录页底部重复的案例覆盖说明脚注（`.catalog-footnote`）及未使用的 `localCount` 变量。
+- `src/views/DetailView.vue`：仅在官方未公开时展示数据缺项提示，移除“本站尚未整理”的自我辩解；精简参考资料导语与折叠核验记录说明。
+- `src/views/ReleasesView.vue`、`src/styles/reading.css`：将底部大号 `.info-banner` 降级为轻量的灰字小注（`.releases-footnote`）。
+
+## 2026-12-01 · 侧栏辅助入口、详情复制摘要、关于页与更新日志页
+
+- `src/styles/benchmark-card.css`：为 `.benchmark-card:hover` 增加克制的 `1px` 悬停微抬与平滑过渡。
+- `src/components/Icon.vue`、`src/components/BenchmarkDetailHeader.vue`：注册 `plug`、`heart`、`copy` 图标；详情页操作区新增「复制 Markdown 摘要」按钮，支持一键复制结构化 Markdown 摘要并展示即时复制状态。
+- `src/views/ExploreView.vue`、`src/styles/catalog.css`、`src/App.vue`：在桌面端左侧分类栏底部以细分隔线新增 3 个轻量图标入口——`Agent 接入`（不可选择，悬停显示「开发中」标签）、`关于`与`更新日志`；页脚同步补充「更新日志」链接。
+- `src/views/AboutView.vue`：重构关于页，新增双色杂志感标题、4 步量化核验管线数字卡（实时汇总全站评测数、真实样例数、深度图解数与模型发布资料数）、双栏收录规范卡片及维护纠错入口。
+- `content/changelog.json`、`src/content/changelog.ts`、`src/views/ChangelogView.vue`、`src/main.ts`、`scripts/postbuild.ts`：新增面向读者的独立精简 `content/changelog.json`（提炼核心里程碑，避免打包开发流水账），上线 `/changelog/` 路由与更新日志页，默认仅展示「标题 + 一句话摘要」，细节要点默认折叠按需展开。
+
+## 2026-12-01 · 目录筛选与排序综合布局重构
+
+- 新增 `src/components/UiSelectMenu.vue`：实现站内统一的轻量自定义下拉菜单组件（复用 `motion-menu` 动效与深浅色令牌、支持内置搜索过滤与就地清除 `×`），替代系统原生 `<select>`。
+- 修改 `src/lib/catalogQuery.ts`、`src/components/CatalogFilters.vue`、`src/views/ExploreView.vue`、`src/styles/catalog.css`、`tests/catalog-query.test.ts`：
+  - 首屏 Hero 升级为左右平衡的编辑问句结构（方案 C）：左侧展示主题色 Kicker 统计、`大模型评测，到底测什么？` / `具身评测，到底测什么？` 对仗标题与说明；右侧搜索框垂直居中并收拢至 `440px` 宽，同时区分模型/具身搜索占位符。
+  - 移除顶部搜索框右侧的 `有站内案例` 快捷按钮及相关样式，搜索区保持纯粹。
+  - 桌面端左侧边栏收敛为纯目录导航（仅保留能力/任务分类），手机端抽屉继续复用细分筛选。
+  - 在右侧结果列表正上方整合排序菜单（`UiSelectMenu`）与紧凑筛选条（评测类型、支持搜索的发布方、案例方式、收录月份），**模型评测与具身评测双目录完全统一**，选中态就地高亮并可一键清除，桌面端不再额外插入整行 `.active-filters` 造成页面跳动。
+
+## 2026-12-01 · 界面深度精修（方案 B）
+
+- `src/styles/tokens.css`、`src/styles/base.css`、`src/styles/shared.css`：
+  - 补齐 `:root[data-color-mode="dark"]` 下遗漏的 `--status-ok`、`--status-warn`、`--status-bad` 状态令牌，解决浅色系统手动切深色时状态点对比度不足的问题。
+  - 将 `--muted-tint`、`--border-strong`、`--brand-text`、`--dock-shadow`、`--notice-bg` 及 `-webkit-tap-highlight-color` 中的旧版紫灰残留改为中性灰或由 `--theme-brand` 极低比例派生，避免非蓝紫主题下色相冲突。
+  - 新增 `--card-shadow`、`--card-shadow-hover`、`--surface-highlight` 表面层次令牌，并在中文与等宽字体栈前补充 `"PingFang SC"`、`"Hiragino Sans GB"`、`"Noto Sans SC"` 及 `"JetBrains Mono"`。
+- `src/styles/layout.css`、`src/components/ThemeSwitcher.vue`：
+  - 为 `.site-header` 增加 `border-bottom: 1px solid var(--border)` 与半透明毛玻璃背景，消除滚动后页眉与卡片粘连。
+  - 为 `.compare-dock` 补充内高光与投影，已选条目按钮 hover 时显示柔和红色移除提示。
+  - 为 `ThemeSwitcher.vue` 色板新增底部实时预览名称栏，鼠标悬停或键盘聚焦色点即可即时显示中文主题名。
+- `src/views/ExploreView.vue`、`src/styles/catalog.css`、`src/styles/benchmark-card.css`：
+  - `.view-toggle` 接入全站共用的 `.motion-segments` 滑动底色交互；`.catalog-stats` 增加竖线分隔；筛选与排序 `<select>` 保持原生单箭头，避免部分浏览器视图下自定义箭头叠加成双箭头。
+  - `.benchmark-card` 增加轻量双层阴影与悬停抬升；移除 `.tags > span` 外边框实现去框降噪；通过 `.card-title::after` 实现整卡主体点击直达详情（保持底栏“查看案例”与“加入对比”独立可点）。
+- `src/views/DetailView.vue`、`src/styles/detail.css`：
+  - 新增客户端 `IntersectionObserver` Scroll Spy，随滚动实时高亮 `.detail-nav` 当前章节并显示底部 2px 主题色指示条；`.detail-nav` 增加半透明毛玻璃背景。
+
 ## 2026-12-01 · 复核编程与软件工程评测卡（PR #50 审查修复）
 
 基于对 PR #50（`59f6fc2`，共 56 张编程与软件工程评测卡）的独立代码审查与逐卡联网核验，分两阶段完成回归与样例准确性修复及结构文案规范清理：
@@ -89,6 +133,10 @@
 
 ## 2026-11-25 · 补充保护案例练习状态
 
+- 最终验证：42 项相关回归及 TypeScript 检查通过，正式 CI 全部 214 项通过，生产构建核验 383 页。亲手验证 IFEval 草稿/撤销、ARC 绘色/历史在模式切换后保留，LIBERO 隐藏时暂停并保留进度；独立 GPT 复审及仓库自动代码审查无已确认阻塞问题。
+- 已通过 [PR #25](https://github.com/WhitePlusMS/whats-a-benchmark/pull/25) 合并，提交 `47123f1`；[Pages 构建与部署](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/45533774732) 成功。线上首页 HTTP 200，实际引用的 SampleViewer 资源已包含状态保留与媒体暂停逻辑。浏览器线上操作连接超时，未冒称线上手工交互已完成。
+- 普通 Git 网络失败后通过 GitHub 连接工具提交，远端文件树与本地测试版本 SHA 精确一致；本地保留补发工作分支，用户原有未提交日志未纳入发布。最终部署状态及验收边界同步写入 `docs/reviews/2026-11-25-system-first-ux.md`。
+- 收尾确认：本项目 5173 开发服务和 4173 临时生产预览已停止，两个端口均无监听；其他项目服务未动。最终部署与收尾记录保留在本地 Markdown 文件中。
 - 修改 `src/components/SampleViewer.vue`：同一案例在“任务内容/原始数据”之间切换时用隐藏保留阅读子树，不再卸载互动组件；IFEval 草稿、ARC 画板及撤销历史不会因核对原始数据而丢失。换题仍由原有题目 key 和 watcher 重置，参考答案保持原有显式展开规则。
 - 修改 `src/styles/sample-viewer.css`：保留新增阅读容器内说明段落的既有间距，不改变样例布局。
 - 阅读区隐藏时暂停音视频并保留播放进度，避免切到原始数据后仍在后台播放；返回任务内容由读者按需继续播放。
@@ -118,6 +166,12 @@
 - 最终内容复查覆盖远端新增 18 项、26 条样例，当前为 377 项/775 条样例/19 份报告；医疗筛选 10 项完整。移除目录页首非必要的能力分类数量，避免它与额外医疗专题的侧栏选项数产生理解歧义。213 项全量测试通过，生产构建核验 383 个静态页面及 Pages 404；正式路径、医疗筛选、单案例切换和 320px 主题菜单已实测。
 - 新增 `docs/reviews/2026-11-25-system-first-ux.md`：按八条体验原则记录全站覆盖、修复及验收清单。目标是由系统处理可判断的信息、减少无关操作，并保留可撤回的状态。
 - GitHub Pages 由 main 推送触发。首轮 Chrome 工具失败后改用内置浏览器完成主流程验证；用户取消 Gemini，GPT 源码独立复审及复制竞态复验完成，最终发布将跟进 PR CI 和 Pages 流水线。
+
+## 2026-11-23 · 核对 LingSante-3.1-flash 评测覆盖
+
+- 对照[蚂蚁百灵发布成绩表](https://mdn.alipayobjects.com/huamei_g4rnwn/afts/img/Iuc1TJRM8CsAAAAAgCAAAAgADly4AQFr/original)核对本地目录。32 行中，12 行有对应评测条目，4 行已有主条目但本次评测子集或运行条件未单独记录，9 行无对应条目，7 行为目录未收录的厂商内部评测。
+- 9 个缺项为 MedQA-USMLE、MedMCQA、DiagnosisArena-MCQ、ReDisQA、MedXpertQA-Text、CHI-Bench、EHR-Complex、PatientAgentBench 和 ALE-CLI-Med。医疗专业行为综合图另有一项未收录的内部评测 AFUMED-Behavior。
+- 本次仅更新 `UPDATE_LOG.md`，记录目录覆盖差异，未新增评测或录入 LingSante-3.1-flash 成绩。
 
 ## 2026-11-19 · 忽略工作区临时文件
 

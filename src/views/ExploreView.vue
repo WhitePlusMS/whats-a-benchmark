@@ -16,6 +16,7 @@ import {
 import BenchmarkCard from "../components/BenchmarkCard.vue";
 import CatalogFilters from "../components/CatalogFilters.vue";
 import UiDialog from "../components/UiDialog.vue";
+import UiSelectMenu from "../components/UiSelectMenu.vue";
 import Icon from "../components/Icon.vue";
 import { formatCount } from "../lib/displayFormats";
 import {
@@ -91,10 +92,9 @@ watch(groupedResults, (groups) => {
   cachedSort = query.value.sort;
   cachedGroups.value = groups;
 });
-const localCount = computed(() => stats.value.localCount);
 const sampleCount = computed(() => stats.value.sampleCount);
 const facets = computed(() =>
-  isEmbodied.value ? undefined : catalogFacetOptions(query.value),
+  catalogFacetOptions(query.value, isEmbodied.value),
 );
 const otherCatalog = computed(() => {
   const q = query.value.q.trim();
@@ -185,6 +185,73 @@ const activeFilters = computed(() =>
   ].filter((item) => item.value),
 );
 const filterCount = computed(() => activeFilters.value.length);
+const sortOptions = computed(() => [
+  { value: "featured", label: "编辑精选" },
+  { value: "name", label: "名称 A–Z" },
+  { value: "year", label: "发布年份" },
+  ...(inclusionMonths.value.length || query.value.sort === "included"
+    ? [{ value: "included", label: "最新收录" }]
+    : []),
+]);
+const filterFields = computed(() => {
+  const months = [
+    ...new Set([
+      ...inclusionMonths.value,
+      ...(query.value.included ? [query.value.included] : []),
+    ]),
+  ]
+    .sort()
+    .reverse();
+  const facet = facets.value;
+  const list = [
+    ...(facet
+      ? [
+          {
+            key: "kind" as const,
+            label: "评测类型",
+            allLabel: "全部类型",
+            searchable: false,
+            options: [...facet.kinds].map((value) => ({
+              value,
+              label: kindLabels[value as keyof typeof kindLabels] ?? value,
+            })),
+          },
+          {
+            key: "publisher" as const,
+            label: "发布方",
+            allLabel: "全部发布方",
+            searchable: true,
+            options: [...facet.publishers]
+              .sort((a, b) => a.localeCompare(b, "zh"))
+              .map((value) => ({ value, label: value })),
+          },
+          {
+            key: "sample" as const,
+            label: "案例方式",
+            allLabel: "全部方式",
+            searchable: false,
+            options: [...facet.sampleTypes].map((value) => ({
+              value,
+              label:
+                sampleAccessLabels[value as keyof typeof sampleAccessLabels] ??
+                value,
+            })),
+          },
+        ]
+      : []),
+    {
+      key: "included" as const,
+      label: "收录月份",
+      allLabel: "不限月份",
+      searchable: false,
+      options: months.map((value) => ({
+        value,
+        label: formatInclusionMonth(value),
+      })),
+    },
+  ];
+  return list.filter((field) => field.options.length > 0 || query.value[field.key]);
+});
 function setFilter(key: CatalogFilterKey, value: string) {
   void updateFilter(key, value);
 }
@@ -194,68 +261,60 @@ function setFilter(key: CatalogFilterKey, value: string) {
   <div class="hero">
     <section class="catalog-header container">
       <div class="catalog-intro">
-        <h1>{{ isEmbodied ? "具身智能" : "到底测什么？" }}</h1>
-        <p>
+        <p class="catalog-kicker" aria-label="目录收录情况">
+          {{ isEmbodied ? "具身评测" : "模型评测" }} ·
+          {{ formatCount(visibleBenchmarks.length) }} 个评测 ·
+          {{ formatCount(sampleCount) }} 条真实案例
+        </p>
+        <h1>
+          {{ isEmbodied ? "具身评测，" : "大模型评测，" }}<em>到底测什么？</em>
+        </h1>
+        <p class="catalog-desc">
           {{
             isEmbodied
-              ? "机器人与物理交互的任务、数据与评测方法。"
-              : "评测任务、真实案例、评分方法与版本关系。"
+              ? "按任务查看机器人与物理交互基准的数据来源、真实样例与评估方法。"
+              : "按能力查看每项基准的任务定义、真实样例、评分方式与版本关系。"
           }}
         </p>
       </div>
-      <div class="catalog-stats" aria-label="目录收录情况">
-        <span
-          ><b>{{ formatCount(visibleBenchmarks.length) }}</b> 个评测</span
-        ><span
-          ><b>{{ formatCount(sampleCount) }}</b> 条真实案例</span
+      <div class="search-section" role="search" aria-label="搜索评测">
+        <div class="search-box">
+          <Icon name="search" :size="19" /><input
+            ref="searchInput"
+            aria-label="搜索评测"
+            type="search"
+            name="benchmark-search"
+            autocomplete="off"
+            :value="query.q"
+            @input="search"
+            @compositionend="search"
+            :placeholder="
+              isEmbodied
+                ? '搜索具身评测、任务或发布方…'
+                : '搜索评测、能力或发布方…'
+            "
+          /><button
+            v-if="query.q"
+            class="icon-button"
+            aria-label="清空搜索"
+            @click="clearSearch"
+          >
+            <Icon name="close" :size="18" /></button
+          ><kbd v-else class="search-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
+        </div>
+        <button
+          class="mobile-filter-button"
+          aria-haspopup="dialog"
+          :aria-expanded="showFilters"
+          @click="showFilters = true"
         >
+          <Icon name="filter" :size="17" />筛选<span
+            v-if="filterCount"
+            class="selection-count"
+            >{{ filterCount }}</span
+          ><Icon name="down" :size="15" />
+        </button>
       </div>
-    </section>
-    <section class="container search-section" aria-label="搜索评测">
-      <div class="search-box">
-        <Icon name="search" :size="19" /><input
-          ref="searchInput"
-          aria-label="搜索评测"
-          type="search"
-          name="benchmark-search"
-          autocomplete="off"
-          :value="query.q"
-          @input="search"
-          @compositionend="search"
-          placeholder="搜索评测、能力或发布方…"
-        /><button
-          v-if="query.q"
-          class="icon-button"
-          aria-label="清空搜索"
-          @click="clearSearch"
-        >
-          <Icon name="close" :size="18" /></button
-        ><kbd v-else class="search-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
-      </div>
-      <button
-        v-if="facets && (facets.localMatches || query.sample === 'local')"
-        class="sample-shortcut"
-        :class="{ active: query.sample === 'local' }"
-        :aria-pressed="query.sample === 'local'"
-        @click="setFilter('sample', query.sample === 'local' ? '' : 'local')"
-      >
-        <Icon
-          :name="query.sample === 'local' ? 'tick' : 'book'"
-          :size="17"
-        />有站内案例<span>{{ facets.localMatches }} 项</span>
-      </button>
-      <button
-        class="mobile-filter-button"
-        aria-haspopup="dialog"
-        :aria-expanded="showFilters"
-        @click="showFilters = true"
-      >
-        <Icon name="filter" :size="17" />筛选<span
-          v-if="filterCount"
-          class="selection-count"
-          >{{ filterCount }}</span
-        ><Icon name="down" :size="15" />
-      </button>
     </section>
   </div>
   <div id="catalog" class="container atlas-layout">
@@ -270,6 +329,25 @@ function setFilter(key: CatalogFilterKey, value: string) {
         :task-only="isEmbodied"
         @change="setFilter"
       />
+      <nav class="sidebar-links" aria-label="站点入口">
+        <span
+          class="sidebar-link is-disabled"
+          aria-disabled="true"
+          title="开发中"
+        >
+          <Icon name="plug" :size="16" />
+          <span>Agent 接入</span>
+          <small class="sidebar-dev-tag">开发中</small>
+        </span>
+        <RouterLink to="/about/" class="sidebar-link">
+          <Icon name="heart" :size="16" />
+          <span>关于</span>
+        </RouterLink>
+        <RouterLink to="/changelog/" class="sidebar-link">
+          <Icon name="sparkle" :size="16" />
+          <span>更新日志</span>
+        </RouterLink>
+      </nav>
     </aside>
     <section class="results-section">
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
@@ -286,27 +364,19 @@ function setFilter(key: CatalogFilterKey, value: string) {
           <p v-if="query.category">{{ currentCategory?.description }}</p>
         </div>
         <div class="result-controls">
-          <label class="sr-only" for="sort">排序方式</label
-          ><select
-            id="sort"
-            name="sort"
-            autocomplete="off"
-            :value="query.sort"
-            @change="
-              setFilter('sort', ($event.target as HTMLSelectElement).value)
-            "
+          <UiSelectMenu
+            :model-value="query.sort"
+            :options="sortOptions"
+            label="排序方式"
+            align="right"
+            variant="subtle"
+            @update:model-value="setFilter('sort', $event)"
+          />
+          <div
+            class="view-toggle motion-segments"
+            role="group"
+            aria-label="目录显示方式"
           >
-            <option value="featured">编辑精选</option>
-            <option value="name">名称 A–Z</option>
-            <option value="year">发布年份</option>
-            <option
-              v-if="inclusionMonths.length || query.sort === 'included'"
-              value="included"
-            >
-              最新收录
-            </option>
-          </select>
-          <div class="view-toggle" role="group" aria-label="目录显示方式">
             <button
               :class="{ active: query.view === 'grid' }"
               aria-label="卡片视图"
@@ -325,10 +395,40 @@ function setFilter(key: CatalogFilterKey, value: string) {
           </div>
         </div>
       </div>
+      <div
+        v-if="!isMobile && filterFields.length"
+        class="catalog-filter-bar"
+        aria-label="结果筛选"
+      >
+        <UiSelectMenu
+          v-for="field in filterFields"
+          :key="field.key"
+          :model-value="query[field.key]"
+          :options="field.options"
+          :label="field.label"
+          :placeholder="field.label"
+          :all-label="field.allLabel"
+          :searchable="field.searchable"
+          clearable
+          @update:model-value="setFilter(field.key, $event)"
+        />
+        <button
+          v-if="filterCount"
+          type="button"
+          class="clear-all"
+          @click="relaxFilters"
+        >
+          清除筛选
+        </button>
+      </div>
       <RouterLink v-if="otherCatalog && results.length" :to="otherCatalog.to" class="text-link catalog-other-results">
         在{{ otherCatalog.name }}中查找 <Icon name="up" :size="15" />
       </RouterLink>
-      <div v-if="filterCount" class="active-filters" aria-label="当前筛选条件">
+      <div
+        v-if="isMobile && filterCount"
+        class="active-filters"
+        aria-label="当前筛选条件"
+      >
         <button
           v-for="filter in activeFilters"
           :key="filter.key"
@@ -407,10 +507,6 @@ function setFilter(key: CatalogFilterKey, value: string) {
           </button>
         </div>
       </div>
-      <p class="catalog-footnote">
-        {{ sampleCount }} 条真实案例，覆盖
-        {{ localCount }} 个评测；其余条目保留获取方式与官方说明。
-      </p>
     </section>
   </div>
   <UiDialog
@@ -429,6 +525,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
       :total="categoryCandidates.length"
       :categories="filterCategories"
       :task-only="isEmbodied"
+      show-fields
       @change="setFilter" /><template #footer
       ><button v-if="filterCount" class="clear-all" @click="relaxFilters">
         清除筛选</button

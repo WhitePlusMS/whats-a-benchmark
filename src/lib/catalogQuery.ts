@@ -36,12 +36,9 @@ export function createCatalogQuery(router: Router) {
   const isEmbodied = computed(
     () => router.currentRoute.value.path === "/embodied/",
   );
-  const query = computed(() => {
-    const parsed = parseCatalogQuery(router.currentRoute.value.query);
-    return isEmbodied.value
-      ? { ...parsed, publisher: "", sample: "", kind: "" }
-      : parsed;
-  });
+  const query = computed(() =>
+    parseCatalogQuery(router.currentRoute.value.query),
+  );
   const results = computed(() => filterCatalog(query.value, isEmbodied.value));
   const hasFilters = computed(() => hasCatalogFilters(query.value));
   const groupedResults = computed(() => {
@@ -228,12 +225,15 @@ export function catalogInclusionMonths(items: readonly Benchmark[]): string[] {
 }
 
 /** 每个筛选项只忽略自己的条件，始终保留当前值以便清除无效的分享条件。 */
-export function catalogFacetOptions(query: CatalogQuery) {
+export function catalogFacetOptions(query: CatalogQuery, embodied = false) {
   function choices(
     key: "publisher" | "sample" | "kind",
     valueOf: (item: Benchmark) => string,
   ) {
-    const candidates = filterCatalog({ ...query, [key]: "", sort: "featured" });
+    const candidates = filterCatalog(
+      { ...query, [key]: "", sort: "featured" },
+      embodied,
+    );
     const values = new Set(candidates.map(valueOf));
     if (query[key]) values.add(query[key]);
     return values;
@@ -242,8 +242,10 @@ export function catalogFacetOptions(query: CatalogQuery) {
     publishers: choices("publisher", (item) => item.publisher),
     sampleTypes: choices("sample", (item) => item.sampleAccess.status),
     kinds: choices("kind", (item) => item.kind),
-    localMatches: filterCatalog({ ...query, sample: "local", sort: "featured" })
-      .length,
+    localMatches: filterCatalog(
+      { ...query, sample: "local", sort: "featured" },
+      embodied,
+    ).length,
   };
 }
 
