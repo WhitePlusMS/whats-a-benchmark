@@ -10,7 +10,9 @@
     "评测数据"
   ],
   "publisher": "MATH-Vision 作者团队",
-  "brandIds": [],
+  "brandIds": [
+    "mathvision-project"
+  ],
   "year": 2024,
   "version": "官方公开版本",
   "kind": "original",
@@ -20,7 +22,8 @@
     "summary": "MATH-Vision 是来自数学竞赛的视觉数学推理评测。",
     "task": "结合题目图像和文本求解数学问题。",
     "sourceUrls": [
-      "https://github.com/YerongLi/MathVision"
+      "https://github.com/YerongLi/MathVision",
+      "https://arxiv.org/abs/2402.14804"
     ]
   },
   "taskContract": {
@@ -33,13 +36,13 @@
   },
   "dataProfile": {
     "summary": "test 3,040 题，16 个数学领域，5 个难度等级。",
-    "disclosure": "partial",
+    "disclosure": "complete",
     "scale": [
       "test 3,040 题，16 个数学领域，5 个难度等级。"
     ],
     "splits": [
-      "test：3,040 题",
-      "testmini：304 题，官方用于人类表现评估"
+      "test：3,040 题，覆盖 16 个学科、5 个难度。",
+      "testmini：test 的 304 题子集，16 个学科各 19 题，作者用它开展人工对照；不能与 test 分数混比。"
     ],
     "fields": [
       "id",
@@ -52,16 +55,20 @@
       "subject"
     ],
     "files": [
-      "test 数据和图像"
+      "data/test.jsonl 与 data/testmini.jsonl 保存题目字段；images/ 存放配套图像。"
     ],
     "sourceUrls": [
       "https://github.com/YerongLi/MathVision",
-      "https://huggingface.co/datasets/MathLLMs/MathVision"
+      "https://huggingface.co/datasets/MathLLMs/MathVision",
+      "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+      "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
     ]
   },
   "dataAccess": {
     "status": "public",
-    "requirements": [],
+    "requirements": [
+      "按数据行的 image 字段获取同题图像，按 test 或 testmini 单独评估。"
+    ],
     "url": "https://huggingface.co/datasets/MathLLMs/MathVision",
     "sourceUrls": [
       "https://huggingface.co/datasets/MathLLMs/MathVision"
@@ -80,19 +87,22 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已核对官方数据查看器的 test 第 1 条；只展示记录字段，不转载竞赛图片。",
+    "reason": "两道真实题均提供作者仓库的同题图像直链；题图与竞赛上游权利独立，不在本站复制。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=MathLLMs%2FMathVision&config=default&split=test&offset=0&length=1",
     "sourceUrls": [
       "https://huggingface.co/datasets/MathLLMs/MathVision",
-      "https://datasets-server.huggingface.co/rows?dataset=MathLLMs%2FMathVision&config=default&split=test&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=MathLLMs%2FMathVision&config=default&split=test&offset=0&length=1",
+      "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+      "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
     ]
   },
   "metric": {
     "name": "准确率",
-    "description": "以官方答案判断模型预测，按整体及学科分类汇总。",
+    "description": "原版先提取最终答案，再将选项标签、选项值或可等价的数学答案与参考标注比较，报告整体及分学科、分难度准确率。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/YerongLi/MathVision"
+      "https://github.com/YerongLi/MathVision",
+      "https://github.com/mathllm/MATH-V/blob/96ba562222af7a3206b6c3cdd0cd63df1e963971/evaluation/evaluate.py"
     ]
   },
   "limitations": [
@@ -118,21 +128,46 @@
       "label": "官方 test 第 1 条记录及原始图像",
       "url": "https://datasets-server.huggingface.co/rows?dataset=MathLLMs%2FMathVision&config=default&split=test&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "label": "作者预印本",
+      "url": "https://arxiv.org/abs/2402.14804",
+      "role": "paper"
+    },
+    {
+      "label": "作者项目与排行榜",
+      "url": "https://mathllm.github.io/mathvision/",
+      "role": "leaderboard"
+    },
+    {
+      "label": "固定原版 test 数据",
+      "url": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "固定原版 testmini 数据",
+      "url": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "固定评分脚本",
+      "url": "https://github.com/mathllm/MATH-V/blob/96ba562222af7a3206b6c3cdd0cd63df1e963971/evaluation/evaluate.py",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "1",
         "title": "test 题目 1：算术图题",
         "type": "record",
-        "prompt": "查看真实题目记录；图像需到官方数据集查看。",
+        "prompt": "看车厢上的数字，写出问号处应填的数。",
         "promptOrigin": "editorial",
         "answer": "60",
-        "explanation": "官方 test 第 1 行关联的图像是一列数字车厢，要求补全问号处；已下载并查看原图，原始标注答案为 60。图像未转载，可通过官方记录入口查看。",
+        "explanation": "应使用图中车厢的完整数字序列作答。这题要求直接填数，没有候选项。",
         "raw": {
           "id": "1",
           "question": "Which number should be written in place of the question mark?\n<image1>",
@@ -145,7 +180,48 @@
         "license": "MIT（数据卡）；图片及竞赛原始素材权利需单独核对",
         "split": "test",
         "excerpt": true,
-        "licensePath": "licenses/mathvision-sample-source.txt"
+        "licensePath": "licenses/mathvision-sample-source.txt",
+        "references": [
+          {
+            "label": "查看作者仓库同题原图（数字车厢）",
+            "url": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/images/1.jpg"
+          }
+        ]
+      },
+      {
+        "id": "testmini-46",
+        "title": "testmini 题 46：立体的顶视图",
+        "type": "record",
+        "prompt": "从正上方看图一由两块积木组成的塔，图二的 A–E 哪个轮廓正确？",
+        "promptOrigin": "editorial",
+        "answer": "A",
+        "explanation": "需区分观察方向：图一用于理解立体结构，图二提供候选轮廓。原始字段中仅节选英文题面末尾和图位标记。",
+        "raw": {
+          "id": "46",
+          "question": "exactly from above?\n<image1>\n<image2>",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "image": "images/46.jpg",
+          "answer": "A",
+          "level": 2,
+          "subject": "descriptive geometry"
+        },
+        "source": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl",
+        "license": "MIT（数据卡）；图片及竞赛原始素材权利需单独核对",
+        "split": "testmini（test 子集）/ id 46",
+        "excerpt": true,
+        "licensePath": "licenses/mathvision-sample-source.txt",
+        "references": [
+          {
+            "label": "查看作者仓库同题原图（含候选图）",
+            "url": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/images/46.jpg"
+          }
+        ]
       }
     ]
   },
@@ -161,7 +237,23 @@
       "sourceUrls": [
         "https://datasets-server.huggingface.co/rows?dataset=MathLLMs%2FMathVision&config=default&split=test&offset=0&length=1"
       ]
+    },
+    {
+      "text": "作者项目页把实验结果标为 2024-02-21；可核验的预印本发布为 2024-02-22，作者明确公告数据在 Hugging Face 可获取为 02-23。",
+      "sourceUrls": [
+        "https://mathllm.github.io/mathvision/",
+        "https://arxiv.org/abs/2402.14804",
+        "https://huggingface.co/datasets/MathLLMs/MathVision"
+      ]
+    },
+    {
+      "text": "复核固定作者版本 test 与 testmini：304 条子集记录与全集逐项一致。重新查看题 1 和题 46 的原始图片；只链接，不转载竞赛配图，未复跑模型。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+        "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
+      ]
     }
   ],
-  "updatedAt": "2026-11-06"
+  "updatedAt": "2026-11-06",
+  "releaseDate": "2024-02-22"
 }
