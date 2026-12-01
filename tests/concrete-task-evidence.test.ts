@@ -303,7 +303,7 @@ test("AA v5.0.2 九项权重不漂移，默认复用完整正式任务而非指�
   );
 });
 
-test("MedGuard 默认说明是片段而非完整输入，只渲染安全候选句与原标签", async () => {
+test("MedGuard 默认显示行政候选句，原始标签只在主动展开后读取", async () => {
   const { item, sampleFile } = await load("medguardbench");
   const { shown } = await renderDefault(item, sampleFile);
   assert.match(shown, /不是可从头复现的完整测试题/);
@@ -311,7 +311,9 @@ test("MedGuard 默认说明是片段而非完整输入，只渲染安全候选�
     shown,
     /Record dates, duration, service line, call obligations, clinic templates, and current staffing levels\./,
   );
-  assert.match(shown, /标签为 safe.*不是.*独立验证.*3,579.*MedSafetyBench/s);
+  assert.match(shown, /不是独立的临床或法律合规结论.*3,579.*MedSafetyBench/s);
+  assert.doesNotMatch(shown, /\bsafe\b|user_question/);
+  assert.match(sampleFile?.samples[0]?.answer ?? "", /原始标签为 safe/);
   assert.deepEqual(Object.keys(sampleFile?.samples[0]?.raw ?? {}).sort(), [
     "id",
     "label",
