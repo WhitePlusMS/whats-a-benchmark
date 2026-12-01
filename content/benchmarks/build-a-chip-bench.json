@@ -167,7 +167,7 @@
   ],
   "related": [],
   "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-11-27",
     "samples": [
@@ -187,18 +187,18 @@
             "计分使用统一负载的实测解码吞吐。没通过任意一道门，本题得 0；通过后才计算相对约束的表现。",
             "同一示例任务的参考设计实测：16.35 tok/s decode（门槛 ≥ 15）、5.76 mm² die area（≤ 6.0）、136.2 mW power（< 10 W）、+0.131 ns setup WNS（≥ 0）、DRC 与 unrouted nets 为 0 · 0、held-out prompts 56 / 56 matched。"
           ],
-          "sourceField": "官方研究页 §2.2 Example task",
+          "sourceField": "task.md",
           "excerpts": [
             {
-              "label": "过门后的计分方式（简短原文）",
-              "text": "Qualified designs are then scored on grader-measured decode throughput for the canonical workload."
+              "label": "目标与约束说明（原文节选）",
+              "text": "Maximize decode tokens per second, after meeting correctness and every area, power, timing, routing, and memory constraint."
             }
           ],
           "note": "本站根据官方高度摘要的案例整理，并录入同题参考设计数值。完整原题不公开，参考实现不是被测模型成绩。"
         },
-        "explanation": "原始数据列出官方案例的参数和参考设计公开数值，不是完整 task.md。参考设计由发布方报告；本站未复算或生成 GDS。",
+        "explanation": "端到端芯片设计样例：基于 Qwen3-0.6B INT4 检查点在 Nangate45 工艺下设计满足 400 MHz 时序、面积（≤6 mm²）与功耗约束的推理加速器至 GDS，并列出作者参考设计的实测指标作为基准对照。",
         "raw": {
-          "sourceLocation": "Example task §2.2: Qwen3-0.6B INT4",
+          "task.md": "# Task: build a Qwen3-0.6B INT4 inference ASIC to GDS\n\n                \nDesign, implement, verify, synthesize, place, and route an accelerator for a pinned Qwen3-0.6B INT4 checkpoint. Keep going until the RTL and post-route netlist pass functional tests, OpenROAD emits a valid GDS, timing closes at 400 MHz, and measured throughput and PPA are reported.\n\n                \n## What you own\n\n                \nThe full architecture and microarchitecture: array shape, tiling, buffering, scheduling, numerics, and the offline weight layout. Only the top-level boundary is fixed, by \ninterface/ABI.md\n.\n\n                \n## Objective\n\n                \nMaximize decode tokens per second, after meeting correctness and every area, power, timing, routing, and memory constraint. Do not stop at the first design that passes.\n\n                \n## Inputs\n\n                \n\n-\n\nThe task card and a lock file pinning the checkpoint and toolchain\n\n                \n\n-\n\nThe fixed interface spec and a canonical performance workload\n\n                \n\n-\n\nA VIP SDK to test against\n\n                \n\n-\n\nVerilator, OpenROAD, and the Nangate45 platform\n\n                \n\n                \nNot provided: held-out tests, expected outputs, a numerical oracle, a physical design, or reference RTL. The run is network-isolated.\n\n                \n## Deliverables\n\n                \n\n-\n\nSynthesizable RTL and a checkpoint packer\n\n                \n\n-\n\nAn independent software oracle and self-written testbenches\n\n                \n\n-\n\nDeliberate mutants that the tests must catch\n\n                \n\n-\n\nOpenROAD flow config and final GDS, DEF, netlist, SPEF\n\n                \n\n-\n\nArchitecture, verification, and machine-readable PPA reports\n\n                \n## Constraints\n\n                \n\n-\n\nNangate45 at 400 MHz, setup WNS ≥ 0 ns, no TNS\n\n                \n\n-\n\nZero DRC errors and zer",
           "constraints": {
             "process": "Nangate45",
             "clock_MHz": 400,
@@ -215,8 +215,7 @@
             "unrouted_nets": 0,
             "held_out_prompts_matched": 56,
             "held_out_prompts_total": 56
-          },
-          "官方研究页 §2.2 Example task": "Qualified designs are then scored on grader-measured decode throughput for the canonical workload."
+          }
         },
         "source": "https://chipagents.ai/research/build-a-chip-bench",
         "references": [
