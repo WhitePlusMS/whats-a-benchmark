@@ -88,7 +88,7 @@ function readBenchmark(id: string): BenchmarkDoc {
 
 test("PR #50 56 张评测卡满足摘要长度、limitations 边界、固定来源与真实 raw 键名约束", () => {
   const siteVoiceInLimitations =
-    /本站|本页|本轮|站内未|未复跑|未运行|未下载|不把它们相加|不作独立法律/;
+    /本站|本页|本轮|站内|未复跑|未运行|未下载|不把它们相加|不作独立法律|不代表完整重建|不能仅由总体/;
   const unpinnedUrl =
     /\/(blob|tree|raw|resolve)\/(main|master)\/|datasets-server\.huggingface\.co\/(rows|first-rows)/;
 
@@ -177,8 +177,9 @@ test("PR #50 多样例卡片无复制粘贴样板解析且无防御性套话", (
       }
       if (s.walkthrough?.note) {
         assert.ok(
-          !defensivePattern.test(s.walkthrough.note),
-          `${id}/${s.id} walkthrough.note 含防御性套话`,
+          !defensivePattern.test(s.walkthrough.note) &&
+            !/本站|本页/.test(s.walkthrough.note),
+          `${id}/${s.id} walkthrough.note 含防御性套话或站点自指`,
         );
       }
     }
