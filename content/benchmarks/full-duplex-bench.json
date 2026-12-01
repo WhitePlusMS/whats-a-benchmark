@@ -16,7 +16,7 @@
     "full-duplex-bench"
   ],
   "year": 2025,
-  "version": "原始论文v1；另有v1.5、v2、v3后续版本，任务与协议有变化",
+  "version": "v1 首发（2025-03-06 预印本）；v1.5、v2、v3 另用各自协议。",
   "kind": "original",
   "aliases": [
     "Full Duplex Bench",
@@ -27,7 +27,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估全双工口语对话模型处理对话时序与轮次协调的能力。",
+    "summary": "用同步的用户与模型语音评估何时接话、何时等待，以及如何处理附和和打断。",
     "task": "在可重叠的双向语音互动中评估暂停、反馈、轮次转换及用户打断等行为。",
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
@@ -35,9 +35,9 @@
     ]
   },
   "taskContract": {
-    "input": "模拟用户语音和对话上下文；具体样本集与运行协议随论文版本而异。",
-    "output": "模型的流式语音响应及轮次行为。",
-    "environment": "作者论文与官方代码所定义的全双工语音模型交互环境；版本需固定。",
+    "input": "v1 播放预录用户语音，包括半句停顿、自然结束、供模型附和的发言和合成打断。",
+    "output": "输出与输入时间同步的模型语音；判分读取接话行为、回应起点和打断后回答。",
+    "environment": "v1 和 v1.5 为固定录音驱动的静态评测，用时间对齐的转写判断说话事件；v2 的实时多轮协议不是本版。",
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
       "https://github.com/DanielLin94144/Full-Duplex-Bench"
@@ -46,14 +46,22 @@
   "dataProfile": {
     "summary": "作者仓库区分离线静态 v1/v1.5 数据评测与实时 v2、含真实口语不流畅语音的 v3；后续版在任务和协议上有扩展。数据入口与论文 v1 首发日期不是同一版本锚点。",
     "disclosure": "partial",
-    "scale": [],
+    "scale": [
+      "v1 现行清单：CANDOR 停顿 216 段、平滑接话 119 段；ICC 附和 55 段；合成打断 200 段、合成停顿 137 段。首版论文的 CANDOR 抽样数不同。"
+    ],
     "splits": [
       "官方仓库列出 v1/v1.5 离线数据目录，另记录 v1.5 数据发布。",
       "官方仓库称 v3 代码及数据于 2026-05-20 公开；v3 不是原论文 v1 数据。",
       "v1 当前发布的 CANDOR 停顿处理 216 段、平滑接话 119 段；此处是现行可申请子集数量，不是首版论文最初抽样数。"
     ],
-    "fields": [],
-    "files": [],
+    "fields": [
+      "input.wav：用户语音输入",
+      "output.wav：评测时生成、与输入同步的模型输出",
+      "output.json：模型输出的时间戳转写"
+    ],
+    "files": [
+      "各 v1 子集分目录保存 input.wav 与任务对应的 JSON 标注；合成打断另有 interrupt.wav。"
+    ],
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
       "https://github.com/DanielLin94144/Full-Duplex-Bench",
@@ -64,7 +72,7 @@
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "公开数据按版本分别发布；引用结果时需注明采用 v1、v1.5 或 v3 任务与评分实现。",
+      "非 CANDOR 子集由作者网盘提供；引用结果需注明版本、子集和评分协议。",
       "v1 的 CANDOR 停顿和接话子集现须向 BetterUp 申请，其他子集及版本仍按作者目录取用。"
     ],
     "sourceUrls": [
@@ -79,7 +87,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "作者仓库 CC BY-NC 4.0 不适用于 CANDOR 子集；CANDOR 按 BetterUp 条款授权，未经其书面许可不得再分发。",
-    "scope": "本站仅保留作者描述的任务和评价方式，原示例音频、转写及标注已从作者当前仓库撤下。",
+    "scope": "仅展示任务、评分口径和公开来源链接，不转载 CANDOR 原音频、转写及标注。",
     "boundaries": [
       "不使用仓库历史文件来替代 BetterUp 的授权入口；不据仓库代码或论文许可推定 CANDOR 音频可转载。",
       "CANDOR 边界不覆盖其他合法分发的独立子集；使用其他子集须查各自许可。"
@@ -94,17 +102,19 @@
   },
   "sampleAccess": {
     "status": "gated",
-    "reason": "停顿处理任务：模型先听用户的话。用户在同一轮中短暂停顿但尚未说完时，模型不应抢话；评测观察停顿内的抢话情况。原站内示例的音频和标注已从作者当前仓库撤下，CANDOR 题目请从 BetterUp 申请。此处不是一条完整可运行案例。",
+    "reason": "CANDOR 停顿和接话录音须通过 BetterUp 申请，本站不转载。也可从下方来源打开 Kyutai 公布的 v1 合成停顿试听目录，这是独立复测，不是 AA 榜单的计分记录。",
     "url": "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
     "sourceUrls": [
       "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
       "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
-      "https://arxiv.org/abs/2503.04721"
+      "https://arxiv.org/abs/2503.04721",
+      "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling",
+      "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples"
     ]
   },
   "metric": {
     "name": "轮次协调与重叠处理指标",
-    "description": "v1衡量停顿处理、附和反馈、平滑轮次转换和用户打断；v1.5扩展重叠场景，v2/v3又改变交互/评分协议。各版结果须分别按对应论文和代码解释。",
+    "description": "v1 按四类行为分开报分：停顿看抢话率，附和看出现频率与时序分布，接话看接管率及回应延迟，打断看能否重新接管、多久回应及回应是否贴题。后续版本另用各自指标。",
     "direction": "mixed",
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
@@ -113,14 +123,14 @@
   },
   "limitations": [
     {
-      "text": "v1、v1.5、v2和v3是演进版本，后续版任务和协议有实质变化，不能仅以简称认定同一配置。",
+      "text": "v1 固定用户录音，不能评价用户会随模型回答改变下一轮内容的实时互动；v2 才引入动态多轮协议。",
       "sourceUrls": [
         "https://arxiv.org/abs/2503.04721",
         "https://github.com/DanielLin94144/Full-Duplex-Bench"
       ]
     },
     {
-      "text": "本站不把上游停顿处理示例或任何 CANDOR 记录当作 AA 实际计分成员；AA 未列出逐题成员表。",
+      "text": "AA 对话动态只取 v1/v1.5 的部分任务，方法页不提供逐题成员清单；其得分不能当作完整上游基准成绩。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
       ]
@@ -176,6 +186,16 @@
       "label": "BetterUp · v1 CANDOR 子集（需要申请）",
       "url": "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
       "role": "access"
+    },
+    {
+      "label": "Kyutai 独立复测 · v1 合成停顿样例目录",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling"
+    },
+    {
+      "label": "Kyutai 复测数据说明 · 用户与模型双轨音频",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples"
     }
   ],
   "related": [
@@ -188,10 +208,10 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
-      "text": "原始论文v1；另有v1.5、v2、v3后续版本，任务与协议有变化。AA 指数 v1.0（2026 年 6–8 月）纳入该子集；v1.1（8 月）加入 Arena；v2.0（8 月起）将对话动态换成 Arena Task Success Rate。AA 方法页仍说明对话动态，不意味着它仍计入现行指数。",
+      "text": "2025-03-06 首发 v1 预印本；v1.5 数据于 2025-08-15 发布，v2 实时框架于 2026-02-23 发布，v3 代码和数据于 2026-05-20 发布。AA 指数 v1.0（2026 年 6–8 月）纳入对话动态；8 月的 v1.1 加入 Arena，v2.0 则改用 Arena Task Success Rate。方法页保留对话动态说明，不代表它仍计入现行指数。",
       "sourceUrls": [
         "https://arxiv.org/abs/2503.04721",
         "https://github.com/DanielLin94144/Full-Duplex-Bench",
@@ -220,7 +240,14 @@
         "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
         "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
       ]
+    },
+    {
+      "text": "Kyutai 公开复测区分双通道合成任务音频与仅保留模型输出的 CANDOR 任务；不将后者当作可公开试听的完整输入。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples",
+        "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling"
+      ]
     }
   ],
-  "updatedAt": "2026-11-13"
+  "updatedAt": "2026-12-01"
 }
