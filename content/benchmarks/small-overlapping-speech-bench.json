@@ -21,12 +21,13 @@
   "aliases": [],
   "metric": {
     "name": "内容词召回率 / 说话人数误差",
-    "description": "官方指标包括参考转写中至少 3 个字母的内容词在识别文本中的召回率、捕获说话人数（单人召回率达到 30% 即计入）及说话人数量预测统计；不使用普通 WER，因为不同语言的并发发言没有定义唯一词序。结果材料应按作者 RESULTS.md/metrics.json 的精确定义报告各语言和人数统计，不能将“识别率”简化成 WER 或直接视作常规分轨 diarization 分数。",
+    "description": "主分是 300 条说话人参考句的内容词召回率均值，按作者定义统计长度至少 3 的词，不依赖全局词序。单人达到 30% 计为捕获；捕获人数与模型实际报出的人数分开统计。",
     "direction": "mixed",
     "sourceUrls": [
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
-      "https://arxiv.org/abs/2012.03411"
+      "https://arxiv.org/abs/2012.03411",
+      "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/RESULTS.md"
     ]
   },
   "limitations": [
@@ -36,6 +37,12 @@
         "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
         "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
         "https://arxiv.org/abs/2012.03411"
+      ]
+    },
+    {
+      "text": "主分衡量找回了多少参考词，不能代表时间定位、说话人分离正确率，或直接与常规词错误率比较。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/RESULTS.md"
       ]
     }
   ],
@@ -87,17 +94,17 @@
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "clip_000",
-        "title": "三语重叠音频 · clip_000",
+        "title": "三路朗读混音 · clip_000",
         "type": "audio",
-        "prompt": "Each of the 100 clips contains three people speaking at the same time, each in a different European language, with ground-truth per-speaker timestamps, languages, and transcripts.",
+        "prompt": "听完混音，尽量转写各路朗读中听到的内容。参考答案按语种和说话人列出；时间段是标注，不是内容词主分要求。",
         "answer": "S1 · Italian · 0.000–12.980 s\nchiamando buon vulcano aiuta aiuta sì com'el fece alla pugna di flegra e me saetti con tutta sua forza non ne potrebbe aver vendetta allegra\n\nS2 · Portuguese · 6.717–17.097 s\nconstituíam uma destas fisionomias que se sente que vão ficar na galeria da história e que servirão a futuros historiadores para explicar um destino e um gênio em novo\n\nS3 · French · 12.590–26.180 s\ns'écria d'abord le génie salomon grand prophète de dieu pardon pardon jamais je ne m'opposerai à vos volontés j'obéirai à tous vos commandements scheherazade apercevant le jour interrompit là son conte",
-        "explanation": "三名说话人同时使用不同语言朗读。需要分辨并恢复各自的内容；参考转写按说话人保留语言与时间区间，可对照听辨。",
+        "explanation": "原始数据是同一混音的完整官方记录。各路的语言、时间区间和参考转写可展开查看；播放器时长与标注端点可能略有差别。",
         "raw": {
           "clip_id": "clip_000",
           "duration": 26.18,
@@ -142,7 +149,7 @@
         "license": "CC BY 4.0 · Small Overlapping Speech Bench / Multilingual LibriSpeech",
         "licensePath": "licenses/small-overlapping-speech-bench.txt",
         "split": "test",
-        "excerpt": false,
+        "excerpt": true,
         "assets": [
           {
             "kind": "audio",
@@ -150,15 +157,16 @@
             "caption": "官方 clip_000.mp3 · 26.18 秒 · 意大利语、葡萄牙语、法语",
             "source": "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/main/data/clip_000.mp3"
           }
-        ]
+        ],
+        "promptOrigin": "editorial"
       },
       {
         "id": "clip_001",
-        "title": "三语重叠音频 · clip_001",
+        "title": "三路朗读混音 · clip_001",
         "type": "audio",
-        "prompt": "Each of the 100 clips contains three people speaking at the same time, each in a different European language, with ground-truth per-speaker timestamps, languages, and transcripts.",
+        "prompt": "听完混音，尽量转写各路朗读中听到的内容。参考答案按语种和说话人列出；时间段是标注，不是内容词主分要求。",
         "answer": "S1 · Portuguese · 0.000–12.060 s\namor fero cruel fortuna dura bem tendes vossa força experimentada assolai destruí não fique nada vingai-vos desta vida quinda dura\n\nS2 · German · 4.893–14.993 s\nsprechen kann man mit den nomaden nicht unsere sprache kennen sie nicht ja sie haben kaum eine eigene untereinander verständigen sie sich ähnlich wie dohlen\n\nS3 · Spanish · 8.444–20.764 s\nsabes lo que es sentir tus pensamientos agitarse en la sombra por debajo y no verles los ojos ni de su voz sentir el dulce llanto",
-        "explanation": "这段混音同样包含三种语言的并发语音。可以对照逐说话人的参考转写，观察模型能否在重叠声部中恢复文本。",
+        "explanation": "原始数据是同一混音的完整官方记录。各路的语言、时间区间和参考转写可展开查看；播放器时长与标注端点可能略有差别。",
         "raw": {
           "clip_id": "clip_001",
           "duration": 20.764,
@@ -203,7 +211,7 @@
         "license": "CC BY 4.0 · Small Overlapping Speech Bench / Multilingual LibriSpeech",
         "licensePath": "licenses/small-overlapping-speech-bench.txt",
         "split": "test",
-        "excerpt": false,
+        "excerpt": true,
         "assets": [
           {
             "kind": "audio",
@@ -211,14 +219,15 @@
             "caption": "官方 clip_001.mp3 · 20.764 秒 · 葡萄牙语、德语、西班牙语",
             "source": "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/main/data/clip_001.mp3"
           }
-        ]
+        ],
+        "promptOrigin": "editorial"
       },
       {
         "id": "clip_002",
-        "title": "重叠语音 clip_002 · dutch, italian, portuguese",
+        "title": "三路朗读混音 · clip_002",
         "type": "audio",
         "promptOrigin": "editorial",
-        "prompt": "听取三语重叠音频，区分荷兰语、意大利语和葡萄牙语三名说话人，并恢复各自的时间段和转写。",
+        "prompt": "听完混音，尽量转写各路朗读中听到的内容。参考答案按语种和说话人列出；时间段是标注，不是内容词主分要求。",
         "raw": {
           "clip_id": "clip_002",
           "duration": 21.792,
@@ -259,7 +268,7 @@
           ],
           "audio_file": "data/clip_002.mp3"
         },
-        "explanation": "21.792秒混音包含三名说话人，S2于4.974秒加入、S3于8.452秒加入，因此存在三人同时发声区间。原ground_truth所有字段、逐人转写与实际音频字节保留；不是生成音频或本站运行结果。",
+        "explanation": "原始数据是同一混音的完整官方记录。各路的语言、时间区间和参考转写可展开查看；播放器时长与标注端点可能略有差别。",
         "source": "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/ff83755c3dc4967732956337e4c5036070a5f68e/ground_truth.jsonl",
         "license": "CC BY 4.0 · LAION Small Overlapping Speech Bench / Multilingual LibriSpeech，官方README声明继承MLS许可。原ground_truth记录与关联音频，未改写转写。",
         "split": "test row_idx=2 / clip_id=clip_002 / observed HEAD ff83755c3dc4967732956337e4c5036070a5f68e",
@@ -279,7 +288,7 @@
   },
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "转写三名说话人以不同语言同时朗读的混音，观察重叠语音识别能力。",
+    "summary": "转写三种语言的重叠朗读混音，按人、按语种检查识别出了多少内容。",
     "task": "转写由三名说话人以不同语言同时朗读形成的混音语音，并评估重叠语音识别表现。",
     "sourceUrls": [
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
@@ -289,7 +298,7 @@
   },
   "taskContract": {
     "input": "单声道、16 kHz 的 MP3 重叠语音片段。",
-    "output": "逐说话人/语言的转录；如系统支持，可另报告说话人数预测。",
+    "output": "识别文本；支持分轨的系统可提交逐说话人文本，支持报人数的系统可另报告人数。参考时间区间不直接用作内容词主分。",
     "environment": "三路 MLS 有声书朗读混音，不是自然多人对话；按官方脚本和语言/说话人指标评分。",
     "sourceUrls": [
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
@@ -301,7 +310,8 @@
     "summary": "数据卡公开 test 音频、元数据、参考转写和评测文件。",
     "disclosure": "complete",
     "scale": [
-      "100 段；每段 3 名说话人、3 种语言，参考标注时长约 14.19–27.68 秒，播放器显示的是 MP3 容器时长。"
+      "100 段；每段 3 名说话人、3 种语言，参考标注时长约 14.19–27.68 秒，播放器显示的是 MP3 容器时长。",
+      "100 条标注中，89 条的三路时间区间同时有交集；并非每段从头到尾都三人同时朗读。"
     ],
     "splits": [
       "test。"
@@ -314,7 +324,8 @@
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
-      "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+      "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+      "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/ff83755c3dc4967732956337e4c5036070a5f68e/ground_truth.jsonl"
     ]
   },
   "dataAccess": {
@@ -343,7 +354,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "3段真实三语重叠音频及完整ground_truth可切换；旧两条连同audio_file已逐对象核对为官方原行，新增clip_002配实际源音频。",
+    "reason": "三段官方三语混音可切换播放。参考语言、区间和逐人转写默认折叠，原始记录保留完整官方字段。",
     "sourceUrls": [
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
       "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/ff83755c3dc4967732956337e4c5036070a5f68e/ground_truth.jsonl",
@@ -408,5 +419,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-01"
 }
