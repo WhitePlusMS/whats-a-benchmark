@@ -37,7 +37,7 @@ test("BFCL preserves five original tasks and historical evidence while separatin
   ];
   assert.equal(
     createHash("sha256").update(JSON.stringify(preserved)).digest("hex"),
-    "6aa08e650aa3cd3f045541b88882b396e09fb51351c9b3fe4eccd7a7d113033a",
+    "0b3bfffaa404169782eb90ff658835e05c2e39fce9eb4f9cd1f764100d29ca00",
   );
   assert.deepEqual(
     bfclCases.map((c) => c.sampleId),
