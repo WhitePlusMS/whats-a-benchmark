@@ -49,7 +49,7 @@
       "腾讯 WeMM-Ecom 另报告用 20,570 条实例复测，不将该数字当作本站实读数。"
     ],
     "splits": [
-      "样例可准确定位到作者归档 CSV 第 1 个数据行。未证实它对应 KDD Cup 某一特定阶段，不用比赛 dev 或决赛标签冒充。"
+      "样例分别来自归档 multiple_choice 与 generation 目录的首条数据行。未证实它们对应 KDD Cup 某一特定阶段，不用比赛 dev 或决赛标签冒充。"
     ],
     "fields": [
       "样例 CSV 原字段 question、choices、answer；answer 是从 0 开始的选项下标。"
@@ -77,7 +77,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Apache License 2.0（论文附录 A.1 明示数据集）",
-    "scope": "只展示作者归档一条公开文字题和参考选项。",
+    "scope": "按 Apache-2.0 展示归档中一道多选题与一道查询改写生成题的原文及参考答案。",
     "boundaries": [
       "不转载比赛额外资源、产品图或商标；原 CSV 的选项字符串在阅读区拆成列表。"
     ],
@@ -88,7 +88,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "固定归档中的属性值同义选择第一条数据。",
+    "reason": "可切换查看归档中的属性同义多选题和搜索改写生成题，展示不同题型与原始参考答案。",
     "url": "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip",
     "sourceUrls": [
       "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip"
@@ -104,14 +104,7 @@
   },
   "limitations": [
     {
-      "text": "目录发布日期用竞赛规则的一阶段启动日（UTC）；论文于 2024-10-28 提交预印本，两者不同。",
-      "sourceUrls": [
-        "https://www.aicrowd.com/challenges/amazon-kdd-cup-2024-multi-task-online-shopping-challenge-for-llms/challenge_rules",
-        "https://arxiv.org/abs/2410.20745v1"
-      ]
-    },
-    {
-      "text": "作者的公开归档、比赛设定、腾讯 WeMM-Ecom 的子任务均分须分别看。本页未运行模型，且未确认这条记录在外部结果中的逐题得分。",
+      "text": "作者公开归档、KDD Cup 赛制与腾讯 WeMM-Ecom 外部复测采用不同的抽样与评测设置，成绩不能直接互换。",
       "sourceUrls": [
         "https://amazon-kddcup24.github.io/",
         "https://arxiv.org/html/2611.30662v1#S4"
@@ -176,9 +169,9 @@
     }
   ],
   "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-30",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "attribute-synonym-row-1",
@@ -192,7 +185,7 @@
           "water hyacinth"
         ],
         "answer": "B. polyethylene",
-        "explanation": "作者把选择题答键存为零基索引；展开可查看本题对应的参考选项。本站未运行模型。",
+        "explanation": "考察商品类目与材质属性缩写（如 'pe'）的语义匹配；作者将参考答案存为零基选项索引。",
         "raw": {
           "question": "Which of the following attribute values has the most similar meaning to 'pe' for a(n) 'coin purse pouch' product and 'material' attribute?",
           "choices": "['chromium', 'polyethylene', 'polytetrafluoroethylene (ptfe)', 'water hyacinth']",
@@ -213,7 +206,40 @@
             "url": "https://arxiv.org/html/2410.20745v2"
           }
         ]
+      },
+      {
+        "id": "generation-query-rewriting-row-1",
+        "title": "搜索改写生成 · 补全车载香薰属性",
+        "type": "text",
+        "prompt": "Re-write the given query by specifying it according to the given aspect and value. Do not give explanations.\nPrevious query: disneys cars accessories for women interior cute\nAspect: subcategories\nValue: area deodorizer\nRewritten query: ",
+        "answer": "disneys cars area deodorizer for women interior cute",
+        "explanation": "展示非选择题形式的生成子任务：要求按指定属性与值改写电商搜索查询并直接输出结果。",
+        "raw": {
+          "input_field": "Re-write the given query by specifying it according to the given aspect and value. Do not give explanations.\nPrevious query: disneys cars accessories for women interior cute\nAspect: subcategories\nValue: area deodorizer\nRewritten query: ",
+          "target_field": "disneys cars area deodorizer for women interior cute"
+        },
+        "source": "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip",
+        "license": "Apache-2.0 · Shopping MMLU 作者仓库",
+        "licensePath": "licenses/shopping-mmlu-apache-2-0.txt",
+        "split": "作者公开归档 · generation/query_rewriting_dataset.json · 第 1 个数据行",
+        "excerpt": true
       }
     ]
-  }
+  },
+  "researchNotes": [
+    {
+      "text": "目录发布日期采用 KDD Cup 竞赛规则一阶段启动日（UTC）；论文预印本于 2024-10-28 提交。",
+      "sourceUrls": [
+        "https://www.aicrowd.com/challenges/amazon-kdd-cup-2024-multi-task-online-shopping-challenge-for-llms/challenge_rules",
+        "https://arxiv.org/abs/2410.20745v1"
+      ]
+    },
+    {
+      "text": "样例取自作者公开归档的两条首行记录，未核实外部复测是否包含该具体条目。",
+      "sourceUrls": [
+        "https://amazon-kddcup24.github.io/",
+        "https://arxiv.org/html/2611.30662v1#S4"
+      ]
+    }
+  ]
 }

@@ -36,8 +36,8 @@ const hashes = [
   "a7721947bec8c5dc2ab45022cc58e08a68f62c2b521cf10a6c1e657d0fffa3a1",
 ];
 test("MMMLU preserves four source records, options, answers and original dates", () => {
-  assert.equal(source.verifiedAt, "2026-10-19");
-  assert.equal(source.sampleSet.retrievedAt, "2026-10-19");
+  assert.equal(source.verifiedAt, "2026-11-30");
+  assert.equal(source.sampleSet.retrievedAt, "2026-11-30");
   assert.deepEqual(
     fixture.samples.map((s) => s.id),
     mmmluCases.map((c) => c.sampleId),

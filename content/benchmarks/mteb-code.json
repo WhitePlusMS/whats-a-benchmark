@@ -50,7 +50,7 @@
     "summary": "MTEB(Code, v1) 官方清单有 12 个检索任务，包含代码续段、代码搜索、代码反馈和文本到 SQL。",
     "disclosure": "partial",
     "scale": [
-      "12 个成员任务；样例来自具名成员 CodeSearchNetCCRetrieval，不当作全套的数据行。"
+      "12 个成员任务；站内展示 CodeSearchNetCCRetrieval 与 CodeSearchNetRetrieval 两个成员各一条样例，不当作全套规模。"
     ],
     "splits": [
       "样例的 python-queries、python-corpus 与 python-qrels 均从官方 test 读取；每个成员任务单独定义划分。"
@@ -97,7 +97,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认展示 CodeSearchNetCCRetrieval 的真实代码前缀；可展开同题正确续段，并核对三张来源表和相关性标签。该案例只代表一个成员任务。",
+    "reason": "可切换查看 CodeSearchNetCCRetrieval（代码续段检索）与 CodeSearchNetRetrieval（自然语言搜函数）两个成员任务的真实配对记录。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-queries&split=test&offset=0&length=1",
@@ -206,6 +206,21 @@
       "url": "https://arxiv.org/abs/2502.13595v1",
       "label": "首版论文（2025-02-19）",
       "role": "paper"
+    },
+    {
+      "label": "CodeSearchNetRetrieval 固定 Python 查询",
+      "url": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-queries/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "CodeSearchNetRetrieval 固定 Python 语料",
+      "url": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-corpus/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "CodeSearchNetRetrieval 固定 Python 相关性标签",
+      "url": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-qrels/test-00000-of-00001.parquet",
+      "role": "data"
     }
   ],
   "related": [],
@@ -223,7 +238,7 @@
     }
   },
   "releaseDate": "2025-02-19",
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "samples": [
       {
@@ -253,9 +268,37 @@
             "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FCodeSearchNetCCRetrieval&config=python-qrels&split=test&offset=0&length=1"
           }
         ]
+      },
+      {
+        "id": "csn-python-test-q0",
+        "title": "Python：自然语言文档串检索对应函数",
+        "type": "text",
+        "prompt": "Downloads a Sina video by its unique vid.\n    http://video.sina.com.cn/",
+        "answer": "def sina_download_by_vid(vid, title=None, output_dir='.', merge=True, info_only=False):\n    \"\"\"\n    \"\"\"\n    xml = api_req(vid)\n    urls, name, size = video_info(xml)\n    if urls is None:\n        log.wtf(name)\n    title = name\n    print_info(site_info, title, 'flv', size)\n    if not info_only:\n        download_urls(urls, title, 'flv', size, output_dir = output_dir, merge = merge)",
+        "explanation": "来自 MTEB(Code, v1) 另一成员任务 CodeSearchNetRetrieval：输入是自然语言功能描述，须从候选函数库中检索对应的 Python 函数实现，官方相关性 score=1。",
+        "raw": "{\n  \"id\": \"0\",\n  \"text\": \"Downloads a Sina video by its unique vid.\\n    http://video.sina.com.cn/\"\n}\n\n{\n  \"id\": \"https://github.com/soimort/you-get/blob/b746ac01c9f39de94cac2d56f665285b0523b974/src/you_get/extractors/sina.py#L41-L52\",\n  \"text\": \"def sina_download_by_vid(vid, title=None, output_dir='.', merge=True, info_only=False):\\n    \\\"\\\"\\\"\\n    \\\"\\\"\\\"\\n    xml = api_req(vid)\\n    urls, name, size = video_info(xml)\\n    if urls is None:\\n        log.wtf(name)\\n    title = name\\n    print_info(site_info, title, 'flv', size)\\n    if not info_only:\\n        download_urls(urls, title, 'flv', size, output_dir = output_dir, merge = merge)\",\n  \"title\": \"\"\n}\n\n{\n  \"query-id\": \"0\",\n  \"corpus-id\": \"https://github.com/soimort/you-get/blob/b746ac01c9f39de94cac2d56f665285b0523b974/src/you_get/extractors/sina.py#L41-L52\",\n  \"score\": 1\n}",
+        "source": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-queries/test-00000-of-00001.parquet",
+        "references": [
+          {
+            "label": "固定查询文件（id=0）",
+            "url": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-queries/test-00000-of-00001.parquet"
+          },
+          {
+            "label": "固定语料文件（you-get sina.py）",
+            "url": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-corpus/test-00000-of-00001.parquet"
+          },
+          {
+            "label": "固定相关性标签（score=1）",
+            "url": "https://huggingface.co/datasets/mteb/CodeSearchNetRetrieval/resolve/68e8f0731a656fa4bd5b7c81936d95ad48a39bfe/python-qrels/test-00000-of-00001.parquet"
+          }
+        ],
+        "license": "数据集声明 MIT；所选函数来自 you-get 固定版本（MIT），版权归 Mort Yao、Boyu Guo。",
+        "licensePath": "licenses/mteb-code-you-get-mit.txt",
+        "split": "CodeSearchNetRetrieval / Python test / q0 → sina_download_by_vid",
+        "excerpt": true
       }
     ],
-    "retrievedAt": "2026-11-30"
+    "retrievedAt": "2026-12-01"
   },
   "researchNotes": [
     {
