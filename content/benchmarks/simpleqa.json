@@ -4,14 +4,14 @@
     {
       "id": "simpleqa-verified",
       "label": "经修订的 Verified",
-      "detail": "Google 修订原始 SimpleQA 的题目与答案，须区分数据和评分协议。 原始 CSV row 5 与 Verified original_index=5 问题逐字相同，后者答案仅补充 euros 单位；本站仅在 Verified 展示此题，不将其计为两道独立原创题。",
+      "detail": "Google 对原始 SimpleQA 进行校订，题集和评分协议不等同。原始数据行 5 与 Verified original_index=5 是同一道题，Verified 的答案补上欧元单位；本站仅在 Verified 展示。",
       "sourceUrls": [
         "https://huggingface.co/datasets/google/simpleqa-verified"
       ]
     }
   ],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "id": "simpleqa",
   "name": "SimpleQA",
   "subtitle": "短事实问答的准确性与知识校准",
@@ -26,9 +26,9 @@
   "metric": {
     "name": "正确率 / 错误率 / 不作答率",
     "direction": "mixed",
-    "description": "官方代码把答案交由 grader 判断为正确、错误或未作答，并输出相应比例；单题布尔 score 只在标签为正确时为真。准确、错误和弃答指标应一起报告。官方文章还讨论答案频率与准确性/一致性等分析，这些不能与上述 SimpleQA grader 计分混成一个指标。",
+    "description": "参考脚本用模型 grader 将回答判为正确、错误或未作答，三类比例都以全部测试题为分母。已作答正确率只以正确和错误的题数之和为分母；F1 是全题正确率与已作答正确率的调和平均。不要将这些指标与校准分析或 Verified 的成绩混用。",
     "sourceUrls": [
-      "https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py",
       "https://openai.com/index/introducing-simpleqa/",
       "https://cdn.openai.com/papers/simpleqa.pdf"
     ]
@@ -54,17 +54,17 @@
     },
     {
       "label": "官方 `simpleqa_eval.py`",
-      "url": "https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py",
+      "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py",
       "role": "code"
     },
     {
-      "label": "官方 README",
-      "url": "https://github.com/openai/simple-evals/blob/main/README.md",
+      "label": "官方项目说明与 SimpleQA 许可声明（固定修订）",
+      "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md",
       "role": "readme"
     },
     {
-      "label": "官方 LICENSE",
-      "url": "https://github.com/openai/simple-evals/blob/main/LICENSE",
+      "label": "MIT 许可原文（固定修订）",
+      "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/LICENSE",
       "role": "code"
     },
     {
@@ -83,19 +83,14 @@
       "role": "data"
     },
     {
-      "label": "固定数据快照与许可声明",
-      "url": "https://raw.githubusercontent.com/openai/simple-evals/main/README.md",
-      "role": "access"
-    },
-    {
-      "label": "MIT 许可原文",
-      "url": "https://raw.githubusercontent.com/openai/simple-evals/main/LICENSE",
-      "role": "access"
-    },
-    {
       "label": "去重对照：Verified 固定数据",
       "url": "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv",
       "role": "data"
+    },
+    {
+      "label": "arXiv 预印本首版（2024-11-07）",
+      "url": "https://arxiv.org/abs/2411.04368v1",
+      "role": "paper"
     }
   ],
   "status": "published",
@@ -116,18 +111,18 @@
     "output": "对问题作答；grader 将结果分类为 CORRECT、INCORRECT 或 NOT_ATTEMPTED。",
     "environment": "官方实现使用模型 grader；记录回答模型、grader、提示和联网检索设置，三类结果应分别报告。",
     "sourceUrls": [
-      "https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py",
       "https://cdn.openai.com/papers/simpleqa.pdf"
     ]
   },
   "dataProfile": {
-    "summary": "本轮直接读取 OpenAI 官方 CSV，确认 4,326 条记录及 metadata、problem、answer 三个原字段。",
+    "summary": "OpenAI 原始公开测试集包含 4,326 题；题目、参考答案和题目作者的来源元数据保留在官方 CSV 中。",
     "disclosure": "complete",
     "scale": [
-      "2026-10-08 读取官方 CSV：4,326 个问题。"
+      "4,326 个原始测试问题；Google 后续校订的 SimpleQA Verified 是独立记录的 1,000 题子集。"
     ],
     "splits": [
-      "simple_qa_test_set.csv：test；本页取第 0 条数据记录。"
+      "官方公开文件是测试集。本站展示数据行 0–4 和 6，索引从 0 计且不含表头。"
     ],
     "fields": [
       "metadata（原字符串，包含 topic、answer_type、urls）、problem、answer。"
@@ -137,7 +132,7 @@
     ],
     "sourceUrls": [
       "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
-      "https://raw.githubusercontent.com/openai/simple-evals/main/README.md"
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md"
     ]
   },
   "dataAccess": {
@@ -147,64 +142,42 @@
     ],
     "sourceUrls": [
       "https://openai.com/index/introducing-simpleqa/",
-      "https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py",
       "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
     ],
     "url": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "MIT（固定公开数据快照的许可声明）",
-    "scope": "仅展示此官方公开数据快照中的 多条记录；许可说明不延伸至其它第三方材料或未公开题集。",
+    "license": "MIT（OpenAI 官方 SimpleQA 许可）",
+    "scope": "本站仅展示官方公开测试集的六条原始记录，不转载其引用网页。",
     "boundaries": [
-      "保留发布方、记录位置和许可原文；中文解读由本站撰写。"
+      "数据里的参考链接随原字段保留。它们不属于另行核验过的第三方数据或站内答案。"
     ],
     "sourceUrls": [
-      "https://raw.githubusercontent.com/openai/simple-evals/main/README.md",
-      "https://raw.githubusercontent.com/openai/simple-evals/main/LICENSE"
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md",
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/LICENSE"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "6 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。 与 Verified original_index=5 同源的一题仅在该衍生集展示。",
+    "reason": "可切换查看六条真实测试记录的题面、参考答案和原始字段。与 Google Verified 重复的原始第 5 行只在 Verified 卡片展示。",
     "url": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
     "sourceUrls": [
       "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
-      "https://raw.githubusercontent.com/openai/simple-evals/main/README.md"
+      "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md"
     ]
   },
   "researchNotes": [
     {
-      "text": "已读取固定原文件：test CSV data row 0；SHA-256 feee3f7e7db3617e94e8fcf1977b756ec420ef8568f4e0fcbbe0e92e9d5fc032。未运行模型评测，也未核验全部上游题目的逐题来源。",
+      "text": "本站收录的六条记录均按参考实现指向的原始 CSV 核对。此处展示的是参考答案，不是模型输出；未重跑模型评测。",
       "sourceUrls": [
         "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
-        "https://raw.githubusercontent.com/openai/simple-evals/main/README.md"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 6 条，现有 7 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增6条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“访谈引语对应的年月”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→7条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
-        "https://raw.githubusercontent.com/openai/simple-evals/main/README.md",
-        "https://openai.com/index/introducing-simpleqa/",
-        "https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py"
-      ]
-    },
-    {
-      "text": "2026-11-06 实读并对比原始 CSV row 5 与 Verified original_index=5：问题逐字相同，原答案120,000在 Verified 补为120,000 euros，原问题已明确询问欧元；新增校订标签和来源清理没有构成新任务。移除本条重复卡，在 Verified 保留带显式单位的记录；不声称完整 raw 相同，也不将两个评测协议等同。",
-      "sourceUrls": [
-        "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
-        "https://huggingface.co/datasets/google/simpleqa-verified/resolve/0dc97e0d28d8233463e005cdc4475cc2a13ba2dc/simpleqa_verified.csv"
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py"
       ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-10-19",
     "samples": [
@@ -223,7 +196,7 @@
         "source": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
         "license": "OpenAI · MIT",
         "licensePath": "licenses/simpleqa-sample-source.txt",
-        "split": "test / simple_qa_test_set.csv",
+        "split": "test / simple_qa_test_set.csv / data row 0（从 0 计，不含表头）",
         "excerpt": false
       },
       {
@@ -241,7 +214,7 @@
         "source": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
         "license": "OpenAI · MIT",
         "licensePath": "licenses/simpleqa-sample-source.txt",
-        "split": "test / CSV record",
+        "split": "test / simple_qa_test_set.csv / data row 1（从 0 计，不含表头）",
         "excerpt": false
       },
       {
@@ -259,7 +232,7 @@
         "source": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
         "license": "OpenAI · MIT",
         "licensePath": "licenses/simpleqa-sample-source.txt",
-        "split": "test / CSV record",
+        "split": "test / simple_qa_test_set.csv / data row 2（从 0 计，不含表头）",
         "excerpt": false
       },
       {
@@ -277,7 +250,7 @@
         "source": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
         "license": "OpenAI · MIT",
         "licensePath": "licenses/simpleqa-sample-source.txt",
-        "split": "test / CSV record",
+        "split": "test / simple_qa_test_set.csv / data row 3（从 0 计，不含表头）",
         "excerpt": false
       },
       {
@@ -295,7 +268,7 @@
         "source": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
         "license": "OpenAI · MIT",
         "licensePath": "licenses/simpleqa-sample-source.txt",
-        "split": "test / CSV record",
+        "split": "test / simple_qa_test_set.csv / data row 4（从 0 计，不含表头）",
         "excerpt": false
       },
       {
@@ -304,7 +277,7 @@
         "type": "text",
         "prompt": "What were the month and year when Obama told Christianity Today, \"I am a Christian, and I am a devout Christian. I believe in the redemptive death and resurrection of Jesus Christ\"?",
         "answer": "January 2008",
-        "explanation": "需要根据指定媒体和引语定位月份及年份，而不是只答年份。官方答案字段保留 January 2008；这展示了短事实题对时间粒度的要求。",
+        "explanation": "这道题要求同时给出月份和年份，不能只答年份。参考答案来自官方 CSV。",
         "raw": {
           "metadata": "{'topic': 'Politics', 'answer_type': 'Date', 'urls': ['https://en.wikipedia.org/wiki/Barack_Obama', 'https://will-lover-32-wikia.fandom.com/wiki/Barack_obama', 'https://people.wikimedia.org/~ori/mod_pagespeed_tests/obama-modpagespeed.html', 'https://www.dreame.com/story/2723094784-beyond-the-crust/0196694272-a-new-passenger.html']}",
           "problem": "What were the month and year when Obama told Christianity Today, \"I am a Christian, and I am a devout Christian. I believe in the redemptive death and resurrection of Jesus Christ\"?",
@@ -313,7 +286,7 @@
         "source": "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv",
         "license": "OpenAI · MIT",
         "licensePath": "licenses/simpleqa-sample-source.txt",
-        "split": "test / CSV record",
+        "split": "test / simple_qa_test_set.csv / data row 6（从 0 计，不含表头）",
         "excerpt": false
       }
     ]

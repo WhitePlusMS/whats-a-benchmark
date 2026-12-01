@@ -14,7 +14,7 @@
     }
   ],
   "kind": "derivative",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "id": "mmlu-pro",
   "name": "MMLU-Pro",
   "subtitle": "更高推理要求的跨学科知识与问题求解能力",
@@ -28,11 +28,12 @@
   "version": "MMLU-Pro 公开集",
   "metric": {
     "name": "正确率",
-    "description": "主要指标是选择题准确率，官方论文报告总分及 14 学科分项，实验通常 5-shot CoT；一部分基线使用 zero-shot。公开榜单分数不一定共享 prompt、shot 数或模型时点。重现需说明 direct/CoT、shot 数、validation exemplar、答案解析和采用的 micro/macro 汇总口径；不要将多个 setup 的数字直比。",
+    "description": "主要指标为选择题准确率。固定作者本地脚本默认按同科取 5 道 validation 示例，用 A–J 提取答案失败时再用备用解析规则，并把各科正确数、错误数累加求总体正确率（不是各科等权）。不同模型报告的提示、示例数和解析器需单独核对。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2406.01574",
-      "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+      "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+      "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py"
     ]
   },
   "limitations": [],
@@ -106,6 +107,16 @@
       "label": "国际法院专案法官说明",
       "url": "https://icj-web.leman.un-icc.cloud/judges-ad-hoc",
       "role": "access"
+    },
+    {
+      "label": "论文预印本首版（2024-06-03）",
+      "url": "https://arxiv.org/abs/2406.01574v1",
+      "role": "paper"
+    },
+    {
+      "label": "固定 test Parquet（12,032 行）",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+      "role": "data"
     }
   ],
   "status": "published",
@@ -576,23 +587,27 @@
     ]
   },
   "dataProfile": {
-    "summary": "官方数据卡描述 12,032 题、14 个学科；其中 6,810 题来自 MMLU、5,222 题为新增。",
+    "summary": "固定作者发布版：test 12,032 题，validation 70 题；两个集合用途不同。论文的 6,810 道 MMLU 来源题与 5,222 道新增题是测试集构成。",
     "disclosure": "complete",
     "scale": [
-      "12,032 题、14 个学科；6,810 题来自 MMLU，5,222 题为新增。"
+      "test 12,032 题，14 学科；论文将来源分为 6,810 道 MMLU 题和 5,222 道新收录题。",
+      "validation 70 题，14 个学科各 5 道；本站 10 条均来自这一划分。"
     ],
     "splits": [
-      "作者数据卡提供 validation 和 test；论文的 5-shot 示例取自 validation。当前具体 test 行数需按固定 revision 查看。"
+      "validation 用于构造同科 5-shot 提示，test 用于打分。两份固定 Parquet 分别有 70 和 12,032 行，不把 validation 计入测试分母。"
     ],
     "fields": [
-      "question_id、question、options、answer、answer_index、cot_content、category、src。options 通常有 10 项，但并非固定。"
+      "question_id、question、options、answer、answer_index、cot_content、category、src。原字段可能以 N/A 补位；作者脚本过滤这些占位，页面做同样处理，原始数据仍保留。"
     ],
     "files": [
       "HF Parquet 数据集，包含 validation 与 test 配置/切分。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
-      "https://arxiv.org/abs/2406.01574"
+      "https://arxiv.org/abs/2406.01574",
+      "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+      "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py"
     ]
   },
   "dataAccess": {
@@ -630,40 +645,27 @@
   },
   "researchNotes": [
     {
-      "text": "HF 页面总行数和 split 计数随数据修订变化，本次未下载 Parquet 对所有 test 记录逐项计数。",
+      "text": "2024-06-03 是已核实的作者预印本首版日期。两份固定 Parquet 的切分和数量与该快照数据卡一致。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+        "https://arxiv.org/abs/2406.01574v1",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet"
       ]
     },
     {
-      "text": "论文称题目来源及整体 MIT 条款，但 STEM Website 具体站点授权的逐条清单本次未追溯；需复用具体来源文本时应进一步核验。",
+      "text": "十条站内样例均用 question_id 在同一固定 validation 文件中核过。答案标注与上游字段一致；源 cot 的表述有误时仍保留原文，只在本站说明勘误。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
-        "https://arxiv.org/abs/2406.01574"
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet"
       ]
     },
     {
-      "text": "已保存的 validation 样例字段和答案映射可从现有快照复核；此轮未逐条从全量 Parquet 重载，以验证该快照仍与最新 commit 一致。",
+      "text": "作者声明数据集为 MIT，代码仓库固定版为 Apache-2.0；没有据此断言所有第三方题料均由这两个许可证覆盖。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
-        "https://arxiv.org/abs/2406.01574"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 8 条，现有 10 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=TIGER-Lab%2FMMLU-Pro&config=default&split=validation&offset=0&length=100"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：多领域真实行可切换；源cot中的50mm/50cm、寄存器等错误原样保留并在解析指出，不擅自改原标注。 展示记录2→10条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/viewer/default/validation",
-        "https://datasets-server.huggingface.co/rows?dataset=TIGER-Lab%2FMMLU-Pro&config=default&split=validation&offset=0&length=100",
-        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
-        "https://arxiv.org/abs/2406.01574"
+        "https://arxiv.org/html/2406.01574v6#A1.SS5",
+        "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/LICENSE"
       ]
     }
   ],
-  "updatedAt": "2026-11-12"
+  "updatedAt": "2026-12-01",
+  "releaseDate": "2024-06-03"
 }

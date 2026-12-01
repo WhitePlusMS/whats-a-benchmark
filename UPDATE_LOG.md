@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-01 · 复核知识与专业问答评测卡（PR #51 审查修复）
+
+基于对 PR #51（`codex/catalog-audit-knowledge`，共 33 个提交、31 张评测卡）的逐条联网复核，分两批完成回归修复、样例增补与文本规范清理：
+
+- **回归与测试同步**：恢复 `mmlu-pro.json` 的 `2026-11-30` 核验日期与精简 `researchNotes`（消除 Commit 32 回退造成的 `dataProfile` 与 `researchNotes` 矛盾），同步更新 `tests/mmlu-pro-experience.test.ts` 校验哈希；更新 `mmmlu.json` 的 `verifiedAt`、`retrievedAt` 与 `tests/mmmlu-experience.test.ts` 日期断言；恢复 `bullshitbench-v2.json` 4 条样例各自的专属谬误解析。
+- **样例准确性与充足性增强**：修复 `epiq-corporatebench.json` 中 `walkthrough.input` 引用已裁邮件头的问题，并从同修订新增 `ecb2-zenith-kb-qa-records-b01` 参考库问答样例（同步更新 `licenses/epiq-corporatebench-apache-2-0.txt`）；补全 `hle.json` 生态学与古典学公开短引并新增纯文本数学官网展示样例；补全 `bright.json` 原生物提问上下文，新增 `biology id=1` 与 `economics id=6`（CC BY-SA 4.0）；`wmt24pp.json` 新增 `en-zh_CN.jsonl` 社交口语英译简中样例（同步更新 `licenses/wmt24pp-apache-2.txt`）；`chinese-ecomqa.json` 新增 `IC`、`RVC` 子任务样例；`shopping-mmlu.json` 新增 `query_rewriting` 生成任务样例；`mmlu-prox.json` 新增 `zh/test` 经济学样例；`mteb-code.json` 新增 `CodeSearchNetRetrieval` 自然语言搜函数样例（复用 `you-get` MIT 许可）。
+- **结构规范与文案清理**：将 `cmmlu`、`shopping-mmlu`、`epiq-corporatebench`、`culturalcrosswords`、`culturalriddles`、`ceval` 等条目中错放在 `limitations` 的站点取样/未重跑/日期说明迁入 `researchNotes`（并将 `gpqa-diamond` 的人类筛选偏差迁回 `limitations`）；精简 `simpleqa-verified`、`gpqa-diamond`、`mmmlu`、`truthfulqa` 摘要至 80 字符以内；清除 `mmlu`、`cmmlu`、`ceval`、`mmlu-prox` 等样例解析中的答案剧透及 `aa-omniscience` 等条目的防御性免责套话；统一刷新受影响卡片的 `updatedAt`。
+
 ## 2026-11-30 · 复核编程与软件工程评测卡（PR #50）
 
 本批核对 56 张评测卡的任务定义、版本、判分、样例出处和公开边界。下列评测文件均位于 `content/benchmarks/`。
