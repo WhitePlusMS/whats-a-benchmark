@@ -17,27 +17,32 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "从 Humanity’s Last Exam 整理出的专家级问题子集，分别衡量推理与专业知识。",
+    "summary": "CAIS 与 Scale AI 对 Humanity’s Last Exam 题目进行清理和修订后发布的固定子集，分别测专家知识和推理。",
     "task": "回答专家知识与推理问题。",
     "sourceUrls": [
-      "https://agi.safe.ai/blog/hle-diamond"
+      "https://lastexam.ai/blog/hle-diamond",
+      "https://labs.scale.com/leaderboard/hle-diamond"
     ]
   },
   "taskContract": {
-    "input": "跨学科专家级问题，部分题目包含图像；数据另标记推理或知识分区。",
-    "output": "针对问题给出答案，答案类型依题目而定；按准确率统计，并可分别报告推理与知识两部分。",
-    "environment": "作者发布的主要比较采用不使用工具的设置；其他运行方式应明确报告，避免混比。数据访问需要申请。",
+    "input": "一条跨学科的专家级问题，部分题目附图；题目有知识或推理分区。",
+    "output": "给出可与参考答案比对的最终答案。Scale 另要求报告置信度，用于计算校准误差。",
+    "environment": "作者主结果为闭卷、无工具，高推理设置、最多 128k 输出 token。启用网页和代码工具时需另报口径，不与闭卷分数直接混比。",
     "sourceUrls": [
-      "https://agi.safe.ai/blog/hle-diamond"
+      "https://lastexam.ai/blog/hle-diamond",
+      "https://labs.scale.com/leaderboard/hle-diamond",
+      "https://github.com/centerforaisafety/hle/blob/main/docs/evaluation-with-tools.md"
     ]
   },
   "dataProfile": {
-    "summary": "经整理的 Humanity’s Last Exam 专家级问题子集。",
+    "summary": "官方报告 1,000 题；推理和知识各 500 题，使用同一 test 文件中的 partition 字段区分。",
     "disclosure": "partial",
     "scale": [
-      "1000 题：500 推理题和 500 知识题。"
+      "两部分各 500 题。Artificial Analysis 的独立评测说明其中 272 题含图像。"
     ],
-    "splits": [],
+    "splits": [
+      "test：1,000 题。Reasoning / Knowledge 是 test 内的分区，不是训练／测试切分。"
+    ],
     "fields": [
       "id",
       "question",
@@ -47,78 +52,118 @@
       "category",
       "partition"
     ],
-    "files": [],
+    "files": [
+      "data/test-00000-of-00001.parquet（仓库公开文件元数据可见；内容需要授权）。"
+    ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/cais/hle-diamond"
+      "https://huggingface.co/datasets/cais/hle-diamond/blob/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/README.md",
+      "https://lastexam.ai/blog/hle-diamond",
+      "https://artificialanalysis.ai/evaluations/hle-diamond"
     ]
   },
   "dataAccess": {
     "status": "gated",
     "requirements": [
-      "请按作者入口及其访问条件获取。"
+      "在 Hugging Face 登录并接受作者访问条件。"
     ],
     "url": "https://huggingface.co/datasets/cais/hle-diamond",
     "sourceUrls": [
-      "https://huggingface.co/datasets/cais/hle-diamond"
+      "https://huggingface.co/datasets/cais/hle-diamond",
+      "https://huggingface.co/datasets/cais/hle-diamond/blob/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/README.md"
     ]
   },
   "reusePolicy": {
     "status": "restricted",
-    "license": "数据卡标 MIT，同时明确请求不要公开分享、上传或分发数据；数据下载需申请。",
-    "scope": "原始数据及权利以官方文件与各来源授权为准。",
+    "license": "数据卡标注 MIT，同时作者明确要求不要公开分享、转载或分发题库。",
+    "scope": "本站展示协议、规模和榜单入口，不展示题面、图片或答案。",
     "boundaries": [
-      "开放下载和允许转载为不同事项。"
+      "不把原版 HLE 的公开示例当作 HLE-Diamond 的题目。"
     ],
     "sourceUrls": [
-      "https://agi.safe.ai/blog/hle-diamond",
-      "https://huggingface.co/datasets/cais/hle-diamond"
+      "https://huggingface.co/datasets/cais/hle-diamond/blob/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/README.md",
+      "https://lastexam.ai/blog/hle-diamond"
     ]
   },
   "sampleAccess": {
     "status": "gated",
-    "reason": "本地未转载题目或媒体；可查看作者数据入口与访问条件。",
+    "reason": "题目文件须授权，作者要求不公开转发。本站仅提供官方数据入口，不转载题面、答案或图片。",
     "url": "https://huggingface.co/datasets/cais/hle-diamond",
     "sourceUrls": [
-      "https://huggingface.co/datasets/cais/hle-diamond"
+      "https://huggingface.co/datasets/cais/hle-diamond",
+      "https://huggingface.co/datasets/cais/hle-diamond/blob/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/README.md"
     ]
   },
   "metric": {
     "name": "准确率",
-    "description": "准确率；比较时需记录数据子集、版本及运行条件。",
+    "description": "Scale 用模型评委提取并核对最终答案，按 1,000 题总准确率排名，同时列出两分区准确率和基于置信度的 RMS 校准误差。Artificial Analysis 独立运行无工具 pass@1，评分口径以各自方法为准。",
     "direction": "higher",
     "sourceUrls": [
-      "https://agi.safe.ai/blog/hle-diamond"
+      "https://labs.scale.com/leaderboard/hle-diamond",
+      "https://artificialanalysis.ai/evaluations/hle-diamond"
     ]
   },
   "limitations": [
     {
-      "text": "本站未复跑模型，实际结果受数据版本、工具与评估配置影响。",
+      "text": "闭卷与有工具设置、不同机构的评委配置、推理预算及图像输入支持均有差异，不同运行结果不可直接混比。",
       "sourceUrls": [
-        "https://agi.safe.ai/blog/hle-diamond"
+        "https://lastexam.ai/blog/hle-diamond",
+        "https://labs.scale.com/leaderboard/hle-diamond",
+        "https://artificialanalysis.ai/evaluations/hle-diamond"
       ]
     }
   ],
   "researchNotes": [
     {
-      "text": "尝试下载固定版本 04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23 的 test parquet，HTTP 401；未取得或转载题目。",
+      "text": "官方公告确认 2026-09-22 首发。固定数据版本的 test 文件匿名请求返回 401，本站未读取题库。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/cais/hle-diamond"
+        "https://lastexam.ai/blog/hle-diamond",
+        "https://huggingface.co/datasets/cais/hle-diamond/blob/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/README.md"
       ]
     }
   ],
   "sources": [
     {
-      "label": "官方资料",
-      "url": "https://agi.safe.ai/blog/hle-diamond",
-      "role": "definition"
+      "label": "作者首发公告",
+      "url": "https://lastexam.ai/blog/hle-diamond",
+      "role": "release"
     },
     {
-      "label": "作者数据入口",
+      "label": "申请访问题库",
       "url": "https://huggingface.co/datasets/cais/hle-diamond",
+      "role": "access"
+    },
+    {
+      "label": "固定版数据卡与转载说明",
+      "url": "https://huggingface.co/datasets/cais/hle-diamond/blob/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/README.md",
       "role": "data"
+    },
+    {
+      "label": "Scale Labs 榜单及判分方法",
+      "url": "https://labs.scale.com/leaderboard/hle-diamond",
+      "role": "leaderboard"
+    },
+    {
+      "label": "作者的有工具评测设置",
+      "url": "https://github.com/centerforaisafety/hle/blob/main/docs/evaluation-with-tools.md",
+      "role": "code"
+    },
+    {
+      "label": "Artificial Analysis 独立评测",
+      "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+      "role": "leaderboard"
     }
   ],
-  "related": [],
-  "verifiedAt": "2026-10-28",
-  "releaseDate": "2026-09-22"
+  "related": [
+    {
+      "id": "hle",
+      "label": "原版 Humanity’s Last Exam",
+      "detail": "HLE-Diamond 来自原版题目集合的复核和修订，按知识和推理分区；不直接混用样例或分数。",
+      "sourceUrls": [
+        "https://lastexam.ai/blog/hle-diamond"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-11-30",
+  "releaseDate": "2026-09-22",
+  "updatedAt": "2026-12-01"
 }

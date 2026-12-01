@@ -18,6 +18,7 @@ const props = defineProps<{
   total: number;
   categories: readonly Category[];
   taskOnly?: boolean;
+  showFields?: boolean;
 }>();
 const emit = defineEmits<{ change: [key: CatalogFilterKey, value: string] }>();
 // 桌面和手机复用同一套控件，各实例仍有唯一的 label/id。
@@ -93,7 +94,7 @@ const fields = computed(() => {
         ><small>{{ categoryCounts.get(cat.id) || 0 }}</small>
       </button>
     </div>
-    <div v-if="fields.length" class="filter-more">
+    <div v-if="showFields && fields.length" class="filter-more">
       <template v-for="field in fields" :key="field.key">
         <label
           :for="`${id}-${field.key}`"

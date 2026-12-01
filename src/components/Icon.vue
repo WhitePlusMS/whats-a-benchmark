@@ -30,6 +30,9 @@ import {
   ZoomIn,
   ZoomOut,
   Maximize,
+  Plug,
+  Heart,
+  Copy,
 } from "@lucide/vue";
 const props = withDefaults(defineProps<{ name: string; size?: number }>(), {
   size: 20,
@@ -64,6 +67,9 @@ const icons = {
   zoomin: ZoomIn,
   zoomout: ZoomOut,
   fit: Maximize,
+  plug: Plug,
+  heart: Heart,
+  copy: Copy,
 };
 // 未注册的图标名立刻暴露，不再静默渲染成问号圈。
 const resolved = computed(() => {

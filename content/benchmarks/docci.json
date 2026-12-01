@@ -1,0 +1,246 @@
+{
+  "id": "docci",
+  "status": "published",
+  "order": 26110,
+  "name": "DOCCI",
+  "subtitle": "细粒度图像描述与按长描述生成图像",
+  "category": "multimodal",
+  "tags": [
+    "图像描述",
+    "视觉语言",
+    "图文生成"
+  ],
+  "publisher": "Google Research",
+  "brandIds": [
+    "google-research"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-04-30",
+  "version": "原版 · 公开 test",
+  "kind": "original",
+  "aliases": [
+    "Descriptions of Connected and Contrasting Images",
+    "Google DOCCI"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "用真实照片和人工英文长描述评估图文生成，重点考查能区分相似图像的空间关系、数量和材质。",
+    "task": "图生文时输入照片并生成详细描述；文生图时输入人工原文并生成符合描述的图像。",
+    "sourceUrls": [
+      "https://google.github.io/docci/",
+      "https://arxiv.org/abs/2404.19753v1"
+    ]
+  },
+  "taskContract": {
+    "input": "图生文以照片为输入；文生图以同一记录的人工英文长描述为输入。",
+    "output": "图生文输出自然语言；文生图输出图像，不要求和参考照片逐像素一致。",
+    "environment": "原论文的图生文模型采用各自的提示设置，不存在作者给所有图统一的自然语言题干。检索是后续研究的独立用法。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2404.19753v1#S4",
+      "https://arxiv.org/html/2404.19753v1#S5"
+    ]
+  },
+  "dataProfile": {
+    "summary": "作者发布的描述 JSONL 实测 14,847 行，照片与人工长描述以 example_id 对应。",
+    "disclosure": "complete",
+    "scale": [
+      "14,847 条有描述的公开记录。另有未标注的任意宽高比照片，不计入这 14,847 条。"
+    ],
+    "splits": [
+      "train 9,647；test 5,000；qual_dev 100；qual_test 100。"
+    ],
+    "fields": [
+      "example_id",
+      "split",
+      "image_file",
+      "description"
+    ],
+    "files": [
+      "作者分别提供描述 JSONL、完整图集、元数据及在线缩略图。"
+    ],
+    "sourceUrls": [
+      "https://google.github.io/docci/#downloads",
+      "https://storage.googleapis.com/docci/data/docci_descriptions.jsonlines",
+      "https://arxiv.org/html/2404.19753v1"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "可从作者项目页下载描述及图像，或在线浏览。本站仅展示一条测试记录和其原始缩略图。"
+    ],
+    "url": "https://google.github.io/docci/#downloads",
+    "sourceUrls": [
+      "https://google.github.io/docci/#downloads",
+      "https://storage.googleapis.com/docci/data/docci_descriptions.jsonlines"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CC BY 4.0（Google LLC 与 DOCCI 作者；图片、描述）",
+    "scope": "保留原始英文描述和作者提供的同题缩略图，附出处和署名，不分发完整图集。",
+    "boundaries": [
+      "此许可对应 DOCCI 图像与标注，不覆盖论文中其他材料或模型生成结果的再发布。"
+    ],
+    "sourceUrls": [
+      "https://google.github.io/docci/#downloads",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认样例展示同一条正式 test 的完整英文描述及作者 1024×768 缩略图，未裁切、未转码；不是模型输出。",
+    "url": "https://storage.googleapis.com/docci/data/docci_descriptions.jsonlines",
+    "sourceUrls": [
+      "https://storage.googleapis.com/docci/data/docci_descriptions.jsonlines",
+      "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg",
+      "https://google.github.io/docci/#downloads"
+    ]
+  },
+  "metric": {
+    "name": "参考描述指标 / 人评 / 图文对齐（分方向）",
+    "description": "图生文报告 BLEU@4、ROUGE-L、METEOR、CIDEr，并用人工并排比较评估遗漏和误述。文生图分别报告图像分布相似性和图文一致性，包括 FID、CMMD、CLIPScore 及按描述分解问题的 DSG；没有把这些量合成一个分数。",
+    "direction": "mixed",
+    "sourceUrls": [
+      "https://arxiv.org/html/2404.19753v1#S4",
+      "https://arxiv.org/html/2404.19753v1#S5"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "参考描述指标整体重叠得分不能单独衡量细节遗漏和事实误述；原论文另用人工并排评价。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2404.19753v1#S4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "DOCCI 项目及授权",
+      "url": "https://google.github.io/docci/#downloads",
+      "role": "definition"
+    },
+    {
+      "label": "论文 v1（2024-04-30）",
+      "url": "https://arxiv.org/abs/2404.19753v1",
+      "role": "paper"
+    },
+    {
+      "label": "Google Research 论文页",
+      "url": "https://research.google/pubs/docci-descriptions-of-connected-and-contrasting-images/",
+      "role": "release"
+    },
+    {
+      "label": "作者原始描述 JSONL",
+      "url": "https://storage.googleapis.com/docci/data/docci_descriptions.jsonlines",
+      "role": "data"
+    },
+    {
+      "label": "Mistral 的独立检索评测",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed",
+      "role": "definition"
+    },
+    {
+      "label": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    },
+    {
+      "label": "DOCCI 项目主页",
+      "url": "https://google.github.io/docci/",
+      "role": "definition"
+    },
+    {
+      "label": "论文全文与数据划分",
+      "url": "https://arxiv.org/html/2404.19753v1",
+      "role": "paper"
+    },
+    {
+      "label": "论文第 4 节：图生文评测",
+      "url": "https://arxiv.org/html/2404.19753v1#S4",
+      "role": "paper"
+    },
+    {
+      "label": "论文第 5 节：文生图评测",
+      "url": "https://arxiv.org/html/2404.19753v1#S5",
+      "role": "paper"
+    },
+    {
+      "label": "同题 test_00001 官方缩略图",
+      "url": "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg",
+      "role": "data"
+    },
+    {
+      "label": "Clipstral 论文：表 2 双向检索",
+      "url": "https://arxiv.org/abs/2611.40240",
+      "role": "paper"
+    }
+  ],
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "docci-test-00001",
+        "title": "正式测试图文对：浮木上的乌龟",
+        "type": "image",
+        "prompt": "An outdoor front view of a turtle that is sitting on a floating tree trunk that has moss growing at the front of it. The turtle is yellow and green and has a dark green shell. The turtle is pointing his head up and soaking up the sun. On the water, there are a couple pieces of foam floating in the swamp. In the far background, there are multiple dried pieces of grass. On the far left side of the swamp, there is a fallen tree trunk that has moss on it.",
+        "explanation": "这段英文是作者原始标注：文生图时它是实际输入，随附照片是同题参考；反过来做图生文时，照片是实际输入，英文是人工参考描述。",
+        "answer": "生成结果应与长描述的细节对齐，例如浮木、苔藓及乌龟的位置关系。随附的是作者的参考照片，不是要求逐像素复现的唯一答案。",
+        "raw": {
+          "example_id": "test_00001",
+          "split": "test",
+          "image_file": "test_00001.jpg",
+          "description": "An outdoor front view of a turtle that is sitting on a floating tree trunk that has moss growing at the front of it. The turtle is yellow and green and has a dark green shell. The turtle is pointing his head up and soaking up the sun. On the water, there are a couple pieces of foam floating in the swamp. In the far background, there are multiple dried pieces of grass. On the far left side of the swamp, there is a fallen tree trunk that has moss on it."
+        },
+        "source": "https://storage.googleapis.com/docci/data/docci_descriptions.jsonlines",
+        "license": "CC BY 4.0 · Google LLC / DOCCI 作者",
+        "licensePath": "licenses/docci-test-00001-attribution.txt",
+        "split": "DOCCI 原版 · test · test_00001（官方 JSONL 第 202 行）",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/docci-test-00001.jpg",
+            "width": 1024,
+            "height": 768,
+            "alt": "一只乌龟趴在水面漂浮的长木上，木头靠近镜头的一端长有绿色苔藓。",
+            "caption": "同题参考照片：作者原版缩略图，© Google LLC / DOCCI，CC BY 4.0。",
+            "source": "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg"
+          }
+        ],
+        "references": [
+          {
+            "label": "查看同题官方缩略图",
+            "url": "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg"
+          },
+          {
+            "label": "下载作者描述与图集",
+            "url": "https://google.github.io/docci/#downloads"
+          }
+        ]
+      }
+    ]
+  },
+  "interpretation": {
+    "comparison": {
+      "text": "Clipstral 把 DOCCI 用于双向图文检索，报告 Recall@1；其检索成绩不能和原论文的图生文或文生图指标互换。",
+      "sourceUrls": [
+        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed",
+        "https://arxiv.org/abs/2611.40240"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "发布日期采用论文 v1 公开日。现有样例是原版 test_00001 的图文对，照片为作者提供的缩略图，不是模型输出；未确认这一条进入 Clipstral 的检索候选池。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2404.19753v1",
+        "https://storage.googleapis.com/docci/thumbnails/test_00001.jpg",
+        "https://arxiv.org/abs/2611.40240"
+      ]
+    }
+  ]
+}

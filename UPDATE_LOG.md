@@ -1,5 +1,73 @@
 # 更新说明
 
+## 2026-12-01 · 升级双层结构化页脚
+
+- `src/content/interactivePilots.ts`、`src/views/DetailView.vue`、`src/views/AboutView.vue`：抽取深度互动图解评测 ID 为单一数据源常量（`INTERACTIVE_PILOT_IDS`），并用 TypeScript `Record<InteractivePilotId, Component>` 约束映射完整，确保关于页全部统计数字均为动态计算、无硬编码。
+- `src/App.vue`、`src/styles/layout.css`：将原先两行纯文字页脚重构为双层结构化页脚（方案 1）——上层展示品牌小标、一句话定位、实时收录/开源标签与两列精简目录（浏览目录 / 站点信息）；下层以 1px 细线分隔版权信息、纠错链接与 GitHub 胶囊按钮，并完善窄屏堆叠布局。
+
+## 2026-12-01 · 精简主界面防御性文案
+
+- `src/views/ExploreView.vue`、`src/styles/catalog.css`：移除目录页底部重复的案例覆盖说明脚注（`.catalog-footnote`）及未使用的 `localCount` 变量。
+- `src/views/DetailView.vue`：仅在官方未公开时展示数据缺项提示，移除“本站尚未整理”的自我辩解；精简参考资料导语与折叠核验记录说明。
+- `src/views/ReleasesView.vue`、`src/styles/reading.css`：将底部大号 `.info-banner` 降级为轻量的灰字小注（`.releases-footnote`）。
+
+## 2026-12-01 · 侧栏辅助入口、详情复制摘要、关于页与更新日志页
+
+- `src/styles/benchmark-card.css`：为 `.benchmark-card:hover` 增加克制的 `1px` 悬停微抬与平滑过渡。
+- `src/components/Icon.vue`、`src/components/BenchmarkDetailHeader.vue`：注册 `plug`、`heart`、`copy` 图标；详情页操作区新增「复制 Markdown 摘要」按钮，支持一键复制结构化 Markdown 摘要并展示即时复制状态。
+- `src/views/ExploreView.vue`、`src/styles/catalog.css`、`src/App.vue`：在桌面端左侧分类栏底部以细分隔线新增 3 个轻量图标入口——`Agent 接入`（不可选择，悬停显示「开发中」标签）、`关于`与`更新日志`；页脚同步补充「更新日志」链接。
+- `src/views/AboutView.vue`：重构关于页，新增双色杂志感标题、4 步量化核验管线数字卡（实时汇总全站评测数、真实样例数、深度图解数与模型发布资料数）、双栏收录规范卡片及维护纠错入口。
+- `content/changelog.json`、`src/content/changelog.ts`、`src/views/ChangelogView.vue`、`src/main.ts`、`scripts/postbuild.ts`：新增面向读者的独立精简 `content/changelog.json`（提炼核心里程碑，避免打包开发流水账），上线 `/changelog/` 路由与更新日志页，默认仅展示「标题 + 一句话摘要」，细节要点默认折叠按需展开。
+
+## 2026-12-01 · 目录筛选与排序综合布局重构
+
+- 新增 `src/components/UiSelectMenu.vue`：实现站内统一的轻量自定义下拉菜单组件（复用 `motion-menu` 动效与深浅色令牌、支持内置搜索过滤与就地清除 `×`），替代系统原生 `<select>`。
+- 修改 `src/lib/catalogQuery.ts`、`src/components/CatalogFilters.vue`、`src/views/ExploreView.vue`、`src/styles/catalog.css`、`tests/catalog-query.test.ts`：
+  - 首屏 Hero 升级为左右平衡的编辑问句结构（方案 C）：左侧展示主题色 Kicker 统计、`大模型评测，到底测什么？` / `具身评测，到底测什么？` 对仗标题与说明；右侧搜索框垂直居中并收拢至 `440px` 宽，同时区分模型/具身搜索占位符。
+  - 移除顶部搜索框右侧的 `有站内案例` 快捷按钮及相关样式，搜索区保持纯粹。
+  - 桌面端左侧边栏收敛为纯目录导航（仅保留能力/任务分类），手机端抽屉继续复用细分筛选。
+  - 在右侧结果列表正上方整合排序菜单（`UiSelectMenu`）与紧凑筛选条（评测类型、支持搜索的发布方、案例方式、收录月份），**模型评测与具身评测双目录完全统一**，选中态就地高亮并可一键清除，桌面端不再额外插入整行 `.active-filters` 造成页面跳动。
+
+## 2026-12-01 · 界面深度精修（方案 B）
+
+- `src/styles/tokens.css`、`src/styles/base.css`、`src/styles/shared.css`：
+  - 补齐 `:root[data-color-mode="dark"]` 下遗漏的 `--status-ok`、`--status-warn`、`--status-bad` 状态令牌，解决浅色系统手动切深色时状态点对比度不足的问题。
+  - 将 `--muted-tint`、`--border-strong`、`--brand-text`、`--dock-shadow`、`--notice-bg` 及 `-webkit-tap-highlight-color` 中的旧版紫灰残留改为中性灰或由 `--theme-brand` 极低比例派生，避免非蓝紫主题下色相冲突。
+  - 新增 `--card-shadow`、`--card-shadow-hover`、`--surface-highlight` 表面层次令牌，并在中文与等宽字体栈前补充 `"PingFang SC"`、`"Hiragino Sans GB"`、`"Noto Sans SC"` 及 `"JetBrains Mono"`。
+- `src/styles/layout.css`、`src/components/ThemeSwitcher.vue`：
+  - 为 `.site-header` 增加 `border-bottom: 1px solid var(--border)` 与半透明毛玻璃背景，消除滚动后页眉与卡片粘连。
+  - 为 `.compare-dock` 补充内高光与投影，已选条目按钮 hover 时显示柔和红色移除提示。
+  - 为 `ThemeSwitcher.vue` 色板新增底部实时预览名称栏，鼠标悬停或键盘聚焦色点即可即时显示中文主题名。
+- `src/views/ExploreView.vue`、`src/styles/catalog.css`、`src/styles/benchmark-card.css`：
+  - `.view-toggle` 接入全站共用的 `.motion-segments` 滑动底色交互；`.catalog-stats` 增加竖线分隔；筛选与排序 `<select>` 保持原生单箭头，避免部分浏览器视图下自定义箭头叠加成双箭头。
+  - `.benchmark-card` 增加轻量双层阴影与悬停抬升；移除 `.tags > span` 外边框实现去框降噪；通过 `.card-title::after` 实现整卡主体点击直达详情（保持底栏“查看案例”与“加入对比”独立可点）。
+- `src/views/DetailView.vue`、`src/styles/detail.css`：
+  - 新增客户端 `IntersectionObserver` Scroll Spy，随滚动实时高亮 `.detail-nav` 当前章节并显示底部 2px 主题色指示条；`.detail-nav` 增加半透明毛玻璃背景。
+
+## 2026-12-01 · 复核编程与软件工程评测卡（PR #50 审查修复）
+
+基于对 PR #50（`59f6fc2`，共 56 张编程与软件工程评测卡）的独立代码审查与逐卡联网核验，分两阶段完成回归与样例准确性修复及结构文案规范清理：
+
+- **回归修复与跨库代表性补齐**：将 `swe-bench-pro.json` 4 条样例从单一 `NodeBB/NodeBB` 扩展至 `NodeBB/NodeBB`（JS）、`ansible/ansible`（Python）、`flipt-io/flipt`（Go）与 `navidrome/navidrome`（Go）四个跨仓库跨语言公开 V2 样本，并补齐 `problem_statement`、`requirements`、`interface` 等完整题意字段，同步协调 `year: 2025` 与 V2 `releaseDate: 2026-09-22` 的版本表述；恢复 `swe-bench.json`（4 条 Astropy）被过度截断的完整 `problem_statement`；修复 `swe-marathon.json` 的 `raw.instruction` 错填为测试命令的问题并还原完整 `tasks.jsonl` 字段；移除 `frontiercs-2.json`（`*_excerpt` 键名与 404 路径）及 `build-a-chip-bench.json`（自造中文字段名）的非原键名；补齐 `aider-polyglot.json`（`wordy`）、`deep-swe-v1-1.json`（`katex`）、`frontierswe-v2.json`（4 题）、`swe-refactor-bench.json`（`lang06`）、`nl2repo-bench.json`（4 题）与 `pinchbench.json`（`task_csv_iris_summary`）的真实原文节选或完整指令。
+- **回归恢复与逐题专属解析**：恢复并改写 `livecodebench-pro.json`（3 条）、`livecodebench.json`（4 条）、`swe-bench.json`（4 条）及 `swe-bench-pro.json`（4 条）在 PR #50 中被同质化模板覆盖的逐题专属 `explanation`。
+- **字段职责、摘要长度与文案规范**：精简 `cursorbench-4`、`human-eval`、`scicode-verified`、`swe-bench-multimodal` 与 `swe-bench-pro` 摘要至 80 字符以内；将 `arena-image-to-webdev`、`deep-swe-v1-1`、`factory-legacy-bench`、`frontiercode-1-1-extended`、`frontiercs-2`、`livecodebench`、`scicode`、`swe-bench-multilingual` 等条目的站点核验/未复跑/未下载/映射追溯说明从 `limitations` 迁入 `researchNotes`，并规范 `programbench`、`sec-bench-pro`、`swe-clar`、`vibeprevisbench` 的限制表述；全量清理样例 `explanation`、`walkthrough.checks`、`walkthrough.note` 与 `sampleAccess.reason` 中的防御性免责套话与残余站点自指；新增 `tests/pr50-audit-regression.test.ts` 守卫全部 56 张评测卡并刷新受影响卡片的 `updatedAt`。
+
+## 2026-12-01 · 复核数理与逻辑推理评测卡（PR #46 审查修复）
+
+基于对 PR #46（`f0e650f`，共 34 张数理与逻辑推理评测卡）的独立代码审查与逐卡联网核验，分两阶段完成回归与样例准确性修复及结构文案规范清理：
+
+- **回归恢复与真实字段修复**：恢复 `simplebench.json`（7 条）、`critpt.json`（4 条）及 `matharena-arxivlean.json`（5 条）在 PR #46 中被同质化模板覆盖的逐题解析；为 `critpt.json` 第 1 题补齐缺失的 `problem_index`、`code_template`、`metadata_problem_setup` 与 `metadata_tag`；将 `critpt-v2.json`、`horizonmath.json`、`fev-bench.json`、`gift-eval-ctx.json`、`time-series-time.json` 样例 `raw` 中的自造或 `*_excerpt` 键名替换为上游真实字段（并清理 `frontiermath*` `raw` 中的答案混写与中文前缀）；将 `gift-eval.json` 样例 2 的 `/rows` 接口与 `aime-2025.json`、`graphwalks.json`、`matharena-*`、`gift-eval-ctx.json` 中的 `/blob/main/` 链接全部固定到具体 commit SHA；将 `gift-eval-ctx.json` 误用的 `licenses/lhtb-apache-2-0.txt` 替换为专用 `licenses/giftevalctx-apache-2-0.txt`。
+- **学科与题型覆盖补齐**：`horizonmath.json` 新增 `benchmark_best_known`（`schur_6`）与 `new_construction`（`sum_three_cubes_627`）真实记录并补充 `licenses/horizonmath-mit.txt`；`frontierscience.json` 补齐化学（`C4H6` 异构体）与生物（`cGAS-STING`）公开样题，修复此前仅剩物理题的覆盖回退；`arc-challenge.json` 新增数字标签（`1–4`）样题 `NYSEDREGENTS_2015_8_9` 并同步 `licenses/arc-challenge-sample.txt`；`opendecisions.json` 新增 `noul`（`jb16-jaggedness-e35296cd92`）与 `score`（`jb16-jaggedness-857263ea45`）题型样例并更新 `licenses/opendecisions-cc-by-sa-4-0.txt`。
+- **字段职责、防剧透与文案规范**：将 `aime-2024`、`aime-2025`、`gsm8k`（保留 `2026-04-08` 归档区分说明）、`arc-agi-2`、`arc-challenge`、`critpt`、`critpt-v2`、`frontiermath-v2-tiers-1-3`、`frontiermath-v2-tier-4` 中错置于 `limitations` 的站点取样/日期选取/未复制材料说明迁入 `researchNotes`；清除 `aime-2026`、`graphwalks`、`matharena-arxivmath`、`matharena-brokenarxiv` 非选择题 `explanation` 中的答案或扰动剧透；将 `aime-2024`、`aime-2025`、`math-500`、`chess-puzzles`、`graphwalks`、`matharena-*`、`frontierscience-research` 的复制粘贴模板解析改写为逐题专属解析，清理 `arc-agi-2`、`arc-agi-3`、`frontierscience`、`autoformbench`、`autoform-hard`、`gift-eval` 中的 GPT 防御性免责套话，并统一刷新受影响卡片的 `updatedAt`。
+
+## 2026-12-01 · 复核知识与专业问答评测卡（PR #51 审查修复）
+
+基于对 PR #51（`codex/catalog-audit-knowledge`，共 33 个提交、31 张评测卡）的逐条联网复核，分两批完成回归修复、样例增补与文本规范清理：
+
+- **回归与测试同步**：恢复 `mmlu-pro.json` 的 `2026-11-30` 核验日期与精简 `researchNotes`（消除 Commit 32 回退造成的 `dataProfile` 与 `researchNotes` 矛盾），同步更新 `tests/mmlu-pro-experience.test.ts` 校验哈希；更新 `mmmlu.json` 的 `verifiedAt`、`retrievedAt` 与 `tests/mmmlu-experience.test.ts` 日期断言；恢复 `bullshitbench-v2.json` 4 条样例各自的专属谬误解析。
+- **样例准确性与充足性增强**：修复 `epiq-corporatebench.json` 中 `walkthrough.input` 引用已裁邮件头的问题，并从同修订新增 `ecb2-zenith-kb-qa-records-b01` 参考库问答样例（同步更新 `licenses/epiq-corporatebench-apache-2-0.txt`）；补全 `hle.json` 生态学与古典学公开短引并新增纯文本数学官网展示样例；补全 `bright.json` 原生物提问上下文，新增 `biology id=1` 与 `economics id=6`（CC BY-SA 4.0）；`wmt24pp.json` 新增 `en-zh_CN.jsonl` 社交口语英译简中样例（同步更新 `licenses/wmt24pp-apache-2.txt`）；`chinese-ecomqa.json` 新增 `IC`、`RVC` 子任务样例；`shopping-mmlu.json` 新增 `query_rewriting` 生成任务样例；`mmlu-prox.json` 新增 `zh/test` 经济学样例；`mteb-code.json` 新增 `CodeSearchNetRetrieval` 自然语言搜函数样例（复用 `you-get` MIT 许可）。
+- **结构规范与文案清理**：将 `cmmlu`、`shopping-mmlu`、`epiq-corporatebench`、`culturalcrosswords`、`culturalriddles`、`ceval` 等条目中错放在 `limitations` 的站点取样/未重跑/日期说明迁入 `researchNotes`（并将 `gpqa-diamond` 的人类筛选偏差迁回 `limitations`）；精简 `simpleqa-verified`、`gpqa-diamond`、`mmmlu`、`truthfulqa` 摘要至 80 字符以内；清除 `mmlu`、`cmmlu`、`ceval`、`mmlu-prox` 等样例解析中的答案剧透及 `aa-omniscience` 等条目的防御性免责套话；统一刷新受影响卡片的 `updatedAt`。
+
 ## 2026-11-30 · 复核编程与软件工程评测卡（PR #50）
 
 本批核对 56 张评测卡的任务定义、版本、判分、样例出处和公开边界。下列评测文件均位于 `content/benchmarks/`。
@@ -65,6 +133,10 @@
 
 ## 2026-11-25 · 补充保护案例练习状态
 
+- 最终验证：42 项相关回归及 TypeScript 检查通过，正式 CI 全部 214 项通过，生产构建核验 383 页。亲手验证 IFEval 草稿/撤销、ARC 绘色/历史在模式切换后保留，LIBERO 隐藏时暂停并保留进度；独立 GPT 复审及仓库自动代码审查无已确认阻塞问题。
+- 已通过 [PR #25](https://github.com/WhitePlusMS/whats-a-benchmark/pull/25) 合并，提交 `47123f1`；[Pages 构建与部署](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/45533774732) 成功。线上首页 HTTP 200，实际引用的 SampleViewer 资源已包含状态保留与媒体暂停逻辑。浏览器线上操作连接超时，未冒称线上手工交互已完成。
+- 普通 Git 网络失败后通过 GitHub 连接工具提交，远端文件树与本地测试版本 SHA 精确一致；本地保留补发工作分支，用户原有未提交日志未纳入发布。最终部署状态及验收边界同步写入 `docs/reviews/2026-11-25-system-first-ux.md`。
+- 收尾确认：本项目 5173 开发服务和 4173 临时生产预览已停止，两个端口均无监听；其他项目服务未动。最终部署与收尾记录保留在本地 Markdown 文件中。
 - 修改 `src/components/SampleViewer.vue`：同一案例在“任务内容/原始数据”之间切换时用隐藏保留阅读子树，不再卸载互动组件；IFEval 草稿、ARC 画板及撤销历史不会因核对原始数据而丢失。换题仍由原有题目 key 和 watcher 重置，参考答案保持原有显式展开规则。
 - 修改 `src/styles/sample-viewer.css`：保留新增阅读容器内说明段落的既有间距，不改变样例布局。
 - 阅读区隐藏时暂停音视频并保留播放进度，避免切到原始数据后仍在后台播放；返回任务内容由读者按需继续播放。
@@ -94,6 +166,12 @@
 - 最终内容复查覆盖远端新增 18 项、26 条样例，当前为 377 项/775 条样例/19 份报告；医疗筛选 10 项完整。移除目录页首非必要的能力分类数量，避免它与额外医疗专题的侧栏选项数产生理解歧义。213 项全量测试通过，生产构建核验 383 个静态页面及 Pages 404；正式路径、医疗筛选、单案例切换和 320px 主题菜单已实测。
 - 新增 `docs/reviews/2026-11-25-system-first-ux.md`：按八条体验原则记录全站覆盖、修复及验收清单。目标是由系统处理可判断的信息、减少无关操作，并保留可撤回的状态。
 - GitHub Pages 由 main 推送触发。首轮 Chrome 工具失败后改用内置浏览器完成主流程验证；用户取消 Gemini，GPT 源码独立复审及复制竞态复验完成，最终发布将跟进 PR CI 和 Pages 流水线。
+
+## 2026-11-23 · 核对 LingSante-3.1-flash 评测覆盖
+
+- 对照[蚂蚁百灵发布成绩表](https://mdn.alipayobjects.com/huamei_g4rnwn/afts/img/Iuc1TJRM8CsAAAAAgCAAAAgADly4AQFr/original)核对本地目录。32 行中，12 行有对应评测条目，4 行已有主条目但本次评测子集或运行条件未单独记录，9 行无对应条目，7 行为目录未收录的厂商内部评测。
+- 9 个缺项为 MedQA-USMLE、MedMCQA、DiagnosisArena-MCQ、ReDisQA、MedXpertQA-Text、CHI-Bench、EHR-Complex、PatientAgentBench 和 ALE-CLI-Med。医疗专业行为综合图另有一项未收录的内部评测 AFUMED-Behavior。
+- 本次仅更新 `UPDATE_LOG.md`，记录目录覆盖差异，未新增评测或录入 LingSante-3.1-flash 成绩。
 
 ## 2026-11-19 · 忽略工作区临时文件
 

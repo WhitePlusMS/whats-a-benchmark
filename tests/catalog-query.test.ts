@@ -112,7 +112,7 @@ test("收录月份可叠加搜索、与发布日期分开，能清空且保留�
   );
 });
 
-test("收录月份和动态选项一起生效，具身目录保留月份", async (t) => {
+test("收录月份和动态选项一起生效，具身目录与模型目录共用完整筛选", async (t) => {
   const [month] = catalogInclusionMonths(benchmarks);
   const [embodiedMonth] = catalogInclusionMonths(embodiedBenchmarks);
   if (!month || !embodiedMonth) return t.skip("无 Git 历史时没有收录月份");
@@ -125,17 +125,26 @@ test("收录月份和动态选项一起生效，具身目录保留月份", async
     query.publisher,
   ]));
   assert.equal(facets.localMatches, 0);
+  const embodiedTarget = embodiedBenchmarks.find(
+    (item) => item.includedOn?.slice(0, 7) === embodiedMonth,
+  )!;
   const router = createTestRouter();
   await router.push({ path: "/embodied/", query: {
-    included: embodiedMonth, publisher: query.publisher, sort: "included",
+    included: embodiedMonth,
+    publisher: embodiedTarget.publisher,
+    sort: "included",
   } });
   const catalog = createCatalogQuery(router);
-  assert.equal(catalog.query.value.publisher, "");
+  assert.equal(catalog.query.value.publisher, embodiedTarget.publisher);
   assert.equal(catalog.query.value.included, embodiedMonth);
   assert.ok(catalog.results.value.length);
   assert.ok(catalog.results.value.every(
-    (item) => item.includedOn?.slice(0, 7) === embodiedMonth,
+    (item) =>
+      item.includedOn?.slice(0, 7) === embodiedMonth &&
+      item.publisher === embodiedTarget.publisher,
   ));
+  const embodiedFacets = catalogFacetOptions(catalog.query.value, true);
+  assert.ok(embodiedFacets.publishers.has(embodiedTarget.publisher));
 });
 
 test("catalog filters intersect, sort without mutating content, and preserve unknown-filter empty results", () => {

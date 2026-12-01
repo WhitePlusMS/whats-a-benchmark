@@ -1,8 +1,10 @@
 /* 卡片保留任务定义与来源信息；列表按快速扫描的节奏组织。 */
 .benchmark-card {
+  position: relative;
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: var(--ui-card-radius);
+  box-shadow: var(--card-shadow);
   padding: var(--ui-space) var(--ui-space) 0;
   display: flex;
   flex-direction: column;
@@ -72,6 +74,13 @@
 .card-title {
   display: block;
 }
+.card-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
 .card-title h3 {
   font-size: 17px;
   letter-spacing: -0.3px;
@@ -79,6 +88,7 @@
   overflow-wrap: anywhere;
   line-height: 1.45;
 }
+.benchmark-card:hover .card-title h3,
 .card-title:hover h3 {
   color: var(--accent-text);
 }
@@ -106,8 +116,11 @@
 }
 .benchmark-card > .tags > span {
   font-size: 11px;
-  padding: 2px 5px;
-  background: var(--surface-subtle);
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
 }
 .card-meta {
   display: flex;
@@ -131,6 +144,8 @@
   flex-shrink: 0;
 }
 .card-actions {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -187,8 +202,16 @@
   border-color: var(--accent-border-strong);
 }
 @media (hover: hover) and (pointer: fine) {
+  .benchmark-card {
+    transition:
+      border-color var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-fast) var(--motion-ease),
+      translate var(--motion-fast) var(--motion-ease);
+  }
   .benchmark-card:hover {
     border-color: var(--accent-border-strong);
+    box-shadow: var(--card-shadow-hover);
+    translate: 0 -1px;
   }
 }
 .list-view .benchmark-card {

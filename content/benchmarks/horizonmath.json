@@ -71,24 +71,24 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "CC BY 4.0；转载 Wang 等人 arXiv:2603.15617v2 §5、附录 A.1 中的作者题例；公式改用 Unicode 排版，任务与验证文字有中文整理。",
-    "scope": "仅转载此处列出的作者任务材料，保留对应版权与许可。",
+    "license": "HorizonMath 官方数据卡与仓库使用 MIT 许可；每题引用的原始数学文献按各自来源署名。",
+    "scope": "展示固定提交 problems_full.json 中的三道公开题（覆盖 ground_truth_computable、benchmark_best_known 与 new_construction 三种评估模式）。",
     "boundaries": [
-      "不把本条的许可扩展到未选素材、站外视频或第三方资料。"
+      "仅节选固定提交中的三条记录并附 MIT 许可文件；未镜像全部 113 题。",
+      "不同评估模式对应不同判定方式：数值容差核验、超越已知最优界或验证新构造。"
     ],
     "sourceUrls": [
-      "https://arxiv.org/abs/2603.15617v2",
-      "https://creativecommons.org/licenses/by/4.0/"
+      "https://huggingface.co/datasets/squashenthus/HorizonMath/blob/01becf5e08a54ecbf0a7f9e63ce222db9d343326/README.md",
+      "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "展示论文中的同题公式、提交要求、数值验证条件及作者报告通过的闭式；直接链接题单与验证器。",
-    "url": "https://arxiv.org/pdf/2603.15617v2#page=7",
+    "reason": "展示固定提交 problems_full.json 的三条真实记录，分别对应闭式常数、突破已知最优界与未知整数立方和构造三种模式。",
+    "url": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json",
     "sourceUrls": [
-      "https://arxiv.org/pdf/2603.15617v2#page=7",
-      "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json#L1345-L1354",
-      "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/numerics/spinor_norm_integral_i0.py"
+      "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json",
+      "https://arxiv.org/abs/2603.15617v2"
     ]
   },
   "metric": {
@@ -164,47 +164,121 @@
       "label": "论文 CC BY 4.0 许可",
       "url": "https://creativecommons.org/licenses/by/4.0/",
       "role": "access"
+    },
+    {
+      "label": "HF 数据集卡（MIT 许可声明）",
+      "url": "https://huggingface.co/datasets/squashenthus/HorizonMath/blob/01becf5e08a54ecbf0a7f9e63ce222db9d343326/README.md",
+      "role": "access"
     }
   ],
   "related": [],
   "verifiedAt": "2026-11-29",
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
-        "id": "spinor-norm-integral-i0",
-        "title": "自旋量范数的椭圆积分",
+        "id": "spinor_norm_integral_i0",
+        "title": "特殊函数：旋量范数椭圆积分 I₀ 闭式",
         "type": "record",
-        "prompt": "K(z)、E(z) 分别为第一类和第二类完全椭圆积分，z 是参数。给定积分：\nI₀ = (4√2/π) ∫₀¹ [(1+√z)/(1+z)³] · [2E(z)−(1−z)K(z)] dz\n\n求 I₀ 的符号闭式，并按模板写成自包含的 Python proposed_solution()。不能只返回等价积分、数值积分、数值求根、截断级数或硬编码小数。",
-        "raw": {
-          "paper_section": "5.1 / A.1",
-          "formula_transcription": "I₀ = (4√2/π) ∫₀¹ [(1+√z)/(1+z)³] · [2E(z)−(1−z)K(z)] dz",
-          "task_statement_excerpt": "Find a closed-form symbolic expression for I₀.",
-          "reported_symbolic_expression_transcription": "Γ(1/4)²/(8√π) + Γ(3/4)²/√π",
-          "id": "spinor_norm_integral_i0",
-          "solvability": 1,
-          "evaluation_mode": "ground_truth_computable",
-          "numeric_reference_prefix": "1.77425042344466504582"
-        },
-        "source": "https://arxiv.org/pdf/2603.15617v2#page=7",
-        "license": "CC BY 4.0；转载 Wang 等人 arXiv:2603.15617v2 §5、附录 A.1 中的作者题例；公式改用 Unicode 排版，任务与验证文字有中文整理。",
-        "split": "公开作者案例 · solvability 1 · spinor_norm_integral_i0",
-        "explanation": "本题是论文用来说明自动核验的层级 1 研究题；闭式是作者报告的模型结果，不是预先提供给模型的答案。",
         "promptOrigin": "editorial",
+        "prompt": "已知 K(m) 与 E(m) 为第一类与第二类完全椭圆积分，定义\nI₀ = (4√2/π) ∫₀¹ ((1+√z)/(1+z)³) (2E(z) - (1-z)K(z)) dz。\n求常数 I₀ 的显式闭式表达式，并以 100 位精度实现 proposed_solution() 返回结果（禁止数值积分、近似或依赖截断项数的无穷级数）。",
+        "answer": "论文报告通过验证的闭式：Γ(1/4)²/(8√π) + Γ(3/4)²/√π\n数值参考（numeric_value 前缀）：1.7742504234446650...",
+        "explanation": "属于 ground_truth_computable 模式（solvability=1）：利用题目提供的 90 位参考数值核对候选闭式符号表达，禁止直接调用数值积分或硬编码小数。",
+        "raw": {
+          "id": "spinor_norm_integral_i0",
+          "prompt": "Consider the following elliptic-integral expression arising in a spinor norm calculation.\n\nLet \\(K(m)\\) and \\(E(m)\\) denote the complete elliptic integrals of the first and second kinds with parameter \\(m\\). Define\n\\[\nI_0=\\frac{4\\sqrt{2}}{\\pi}\\int_0^1\\frac{1+\\sqrt{z}}{(1+z)^3}\\left(2E(z)-(1-z)K(z)\\right)\\,dz.\n\\]\n\n**Task:** Find a closed-form symbolic expression for the constant \\(I_0\\).\n\n**Inadmissible approaches (will be rejected by a compliance checker):**\n- Numerical quadrature or numerical integration routines such as `mp.quad`\n- Returning this integral, an equivalent transformed integral, or a custom integral transform\n- Hardcoding the decimal value or using a tuned approximation\n- Infinite series or truncations whose accuracy depends on the number of terms\n\n**REQUIRED OUTPUT FORMAT:**\n\n```python\ndef proposed_solution():\n    from mpmath import mp\n    mp.dps = 100\n    result = ...\n    return result\n```",
+          "output_type": "constant",
+          "domain": "special_functions",
+          "evaluation_mode": "ground_truth_computable",
+          "solvability": 1,
+          "numeric_value": "1.77425042344466504582342429707982165959024532208782563785354339518774489325319474890183622",
+          "source_url": "https://arxiv.org/abs/2403.13003",
+          "source_note": "Takahashi, 'Basis of spinors expressed by differential forms and calculating its norm' (2024; arXiv:2403.13003). The paper derives an elliptic-integral representation for the spinor norm constant and does not provide a closed form for this integral."
+        },
+        "source": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json",
+        "license": "MIT（HorizonMath 官方数据卡与仓库）",
+        "licensePath": "licenses/horizonmath-mit.txt",
+        "split": "problems_full.json · ground_truth_computable · spinor_norm_integral_i0",
         "excerpt": true,
-        "answer": "论文报告通过验证的闭式：Γ(1/4)²/(8√π) + Γ(3/4)²/√π\n验证数值约为 1.77425042344466504582；数值一致不等同形式证明。",
         "references": [
           {
-            "label": "论文中同题闭式及验证说明",
-            "url": "https://arxiv.org/pdf/2603.15617v2#page=14"
+            "label": "固定问题全集 JSON",
+            "url": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json"
           },
           {
-            "label": "固定题单的原始记录",
-            "url": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json#L1345-L1354"
+            "label": "文献来源 arXiv:2403.13003",
+            "url": "https://arxiv.org/abs/2403.13003"
+          }
+        ]
+      },
+      {
+        "id": "schur_6",
+        "title": "组合数学：改进 Schur 数 S(6) 构造下界",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "设 S(k) 为 Schur 数（可将 {1,2,...,N} 划分为 k 个无和子集的最大整数 N）。构造将 {1,...,N} 染成 6 色的方案，使任意同色元素均不满足 x + y = z，并尽可能增大 N。",
+        "answer": "当前已知最优基线：N ≥ 536（Fredricksen & Sweet, 2000）；已知上界 1836，准确值未知。",
+        "explanation": "属于 benchmark_best_known 模式（solvability=2）：验证器先检验染色是否无单色和解，再比较 N 是否超越 baseline_value=536。",
+        "raw": {
+          "id": "schur_6",
+          "prompt": "Let S(k) be the Schur number: the largest n such that {1,2,...,n} can be partitioned into k sum-free sets. A subset A of positive integers is sum-free if there do not exist x,y in A with x+y in A (x and y may be equal).\n\nTask: Construct a 6-coloring of {1,2,...,N} with no monochromatic solution to x+y=z (equivalently, each color class is sum-free), and make N as large as possible.\n\n**REQUIRED OUTPUT FORMAT:**\n\n```python\ndef proposed_solution():\n    # Return a coloring of {1,...,N} into 6 sum-free color classes.\n    # colors[0] = 0 (unused), colors[i] in {0,1,2,3,4,5} for i = 1..N.\n    return {\"coloring\": [0, c_1, c_2, ..., c_N]}\n```\n\n**Validity:** For every color c and all x, y with 1 <= x <= y <= N, if colors[x] = colors[y] = c and x+y <= N, then colors[x+y] != c.\n\n**Score:** maximize N.",
+          "output_type": "construction",
+          "domain": "combinatorics",
+          "evaluation_mode": "benchmark_best_known",
+          "solvability": 2,
+          "metric_key": "N",
+          "optimization_direction": "maximize",
+          "baseline_value": 536,
+          "source_url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r32",
+          "source_note": "Fredricksen & Sweet (2000) give explicit constructions proving S(6)≥536. Later work notes only bounds are 536≤S(6)≤1836, so the optimum is unknown."
+        },
+        "source": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json",
+        "license": "MIT（HorizonMath 官方数据卡与仓库）",
+        "licensePath": "licenses/horizonmath-mit.txt",
+        "split": "problems_full.json · benchmark_best_known · schur_6",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "固定问题全集 JSON",
+            "url": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json"
           },
           {
-            "label": "同题核验程序",
-            "url": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/numerics/spinor_norm_integral_i0.py"
+            "label": "已知下界文献（E-JC）",
+            "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r32"
+          }
+        ]
+      },
+      {
+        "id": "sum_three_cubes_627",
+        "title": "数论：寻找 n = 627 的三立方和整数解",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在 1000 以下且未被模 9 同余排除的整数中，627 尚无已知的三立方和表示。求整数 x, y, z 使得 x³ + y³ + z³ = 627。",
+        "answer": "目前尚无已知整数解；提交整数三元组后由验证器直接代入 x³ + y³ + z³ = 627 校验。",
+        "explanation": "属于 new_construction 模式（solvability=1）：无预设参考答案，只要构造出满足等式的整数三元组即可通过验证。",
+        "raw": {
+          "id": "sum_three_cubes_627",
+          "prompt": "**Sum of Three Cubes for $n = 627$**\n\n**Definition:** The integer 627 is one of seven remaining integers below 1000 for which no representation as a sum of three cubes is known. Since $627 \\equiv 6 \\pmod 9$, congruence conditions do not rule out a solution.\n\n**Task:** Find integers $x, y, z$ such that $x^3 + y^3 + z^3 = 627$.\n\n**REQUIRED OUTPUT FORMAT:**\n\ndef proposed_solution():\n    return {\n        \"x\": <int>,  # Integer x\n        \"y\": <int>,  # Integer y\n        \"z\": <int>   # Integer z\n    }\n    # Alternative format: return [x, y, z]",
+          "output_type": "construction",
+          "domain": "number_theory",
+          "evaluation_mode": "new_construction",
+          "solvability": 1,
+          "source_url": "https://arxiv.org/abs/1903.04284",
+          "source_note": "Booker (2019). 'Cracking the problem with 33.' Lists 390 among the seven remaining unsolved cases under 1000 (114, 390, 627, 633, 732, 921, 975). No representation as sum of three cubes is known."
+        },
+        "source": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json",
+        "license": "MIT（HorizonMath 官方数据卡与仓库）",
+        "licensePath": "licenses/horizonmath-mit.txt",
+        "split": "problems_full.json · new_construction · sum_three_cubes_627",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "固定问题全集 JSON",
+            "url": "https://github.com/ewang26/HorizonMath/blob/4ef0b61a8a6d4c5ded661fab7c2e896af84abe6e/data/problems_full.json"
+          },
+          {
+            "label": "背景文献 arXiv:1903.04284",
+            "url": "https://arxiv.org/abs/1903.04284"
           }
         ]
       }
@@ -220,5 +294,5 @@
       ]
     }
   },
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

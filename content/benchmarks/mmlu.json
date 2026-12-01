@@ -12,7 +12,7 @@
     }
   ],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-11-30",
   "id": "mmlu",
   "name": "MMLU",
   "subtitle": "跨57个学科的知识与问题求解能力",
@@ -23,19 +23,20 @@
   ],
   "publisher": "Dan Hendrycks 等研究者",
   "year": 2020,
-  "version": "原始 MMLU",
+  "version": "原始 MMLU（论文口径；站内案例用固定 CAIS 快照）",
   "metric": {
     "name": "正确率",
-    "description": "原始指标为选择题 accuracy，按 57 科和 Humanities、Social Sciences、STEM、Other 分组，并计算平均。引用对照结果时需报告 zero/few-shot、logit 选择或文本解析策略及汇总方法。原始论文数值为历史快照上的基准结果，不代表当前排行榜。",
+    "description": "正确选项计 1，否则计 0。作者脚本从 A–D 的概率选出答案，默认每科使用 5 条 dev 示例；除每科正确率外，总体是把全部题的对错拼接后取均值（每题等权，不是每科等权）。生成式答题、不同提示或不同汇总应注明运行协议。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2009.03300",
-      "https://github.com/hendrycks/test"
+      "https://github.com/hendrycks/test",
+      "https://github.com/hendrycks/test/blob/master/evaluate.py"
     ]
   },
   "limitations": [
     {
-      "text": "官方原始资料没有污染豁免保证，也没有专门要求的 anti-training canary；全量测试数据公开会带来暴露风险，但不能仅据此断言任何具体模型受到了污染。",
+      "text": "原始题目与答案全部公开且未设防训练 canary，存在预训练语料污染风险。",
       "sourceUrls": [
         "https://arxiv.org/abs/2009.03300",
         "https://github.com/hendrycks/test"
@@ -84,13 +85,13 @@
       "role": "access"
     },
     {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5",
-      "role": "data"
-    },
-    {
       "label": "Measuring Massive MultitaskLanguage Understanding",
       "url": "https://arxiv.org/html/2009.03300",
+      "role": "paper"
+    },
+    {
+      "label": "MMLU 预印本首版（2020-09-07）",
+      "url": "https://arxiv.org/abs/2009.03300v1",
       "role": "paper"
     }
   ],
@@ -118,13 +119,15 @@
     ]
   },
   "dataProfile": {
-    "summary": "原始 MMLU 有 15,908 题、57 个学科；test 每科至少 100 题。",
+    "summary": "MMLU 覆盖 57 科。原论文报告的样本数和 CAIS 的固定公开快照不是同一统计口径；本站案例来自后者。",
     "disclosure": "complete",
     "scale": [
-      "总计 15,908 题；57 个学科，每科 test 至少 100 题。"
+      "原论文报告收集 15,908 题、覆盖 57 个学科。",
+      "固定 CAIS 公布的 all 配置：dev 285、validation 1,531、test 14,042。"
     ],
     "splits": [
-      "development：每科 5 题；validation：1,540 题；test：14,079 题。"
+      "原论文 §2.2 分别报 dev 每科 5 题、validation 1,540、test 14,079；这些是论文原文数值，不用于推算 CAIS 公开镜像或临时拼出新的总数。",
+      "本卡 4 道题是固定 CAIS Anatomy test 的零基行 0–3；该文件实际共 135 条。"
     ],
     "fields": [
       "官方按学科 CSV 行包含 question、四个 choices 和 answer；subject 由所属学科文件识别，不保证有稳定全局题目 ID。"
@@ -137,7 +140,8 @@
       "https://arxiv.org/abs/2009.03300",
       "https://github.com/hendrycks/test",
       "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
-      "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md"
+      "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
+      "https://arxiv.org/html/2009.03300"
     ]
   },
   "dataAccess": {
@@ -153,7 +157,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "MIT（固定公开数据快照的许可声明）",
-    "scope": "仅展示此官方公开数据快照中的 多条记录；许可说明不延伸至其它第三方材料或未公开题集。",
+    "scope": "仅展示固定公开数据快照的 4 条记录；许可说明不延伸至其他第三方材料或未公开题集。",
     "boundaries": [
       "保留发布方、记录位置和许可原文；中文解读由本站撰写。"
     ],
@@ -164,39 +168,29 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "4 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "4 道真题全部固定到同一个 Anatomy test 的 Parquet 快照，可切换查看题干、选项、参考答案和原始行。",
     "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
-      "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
-      "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5"
+      "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md"
     ]
   },
   "researchNotes": [
     {
-      "text": "已读取固定原文件：anatomy/test, row 0；SHA-256 cb88f5920b67ab290dd23a825f8e3826d01d8f48d99ad4931a8b0003a952a211。未运行模型评测，也未核验全部上游题目的逐题来源。",
+      "text": "发布日期取预印本首版 2020-09-07，区别于 2021 年会议发表。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2009.03300v1"
+      ]
+    },
+    {
+      "text": "4 道解剖学题的题干、选项、零基答案索引和学科与同一固定 Parquet 快照逐条一致；原作者按学科 CSV 与这一 Parquet 不是同一文件格式。",
       "sourceUrls": [
         "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
         "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md"
       ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增3条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“解剖学 · 外胚间充质来源”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→4条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
-        "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5",
-        "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
-        "https://github.com/hendrycks/test"
-      ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-10-19",
     "samples": [
@@ -206,7 +200,7 @@
         "type": "choice",
         "prompt": "A lesion causing compression of the facial nerve at the stylomastoid foramen will cause ipsilateral",
         "answer": "A",
-        "explanation": "根据面神经受压的位置判断受影响功能。选项和答案保留官方公开行；raw 的 answer=0 对应选项 A。来源格式是 CAIS 发布的 Parquet，不冒称作者原始 CSV 的字段结构。",
+        "explanation": "考察面神经在不同解剖部位受压时的功能障碍表现；保留 CAIS Parquet 固定快照的题面、四选项与零基参考索引。",
         "raw": {
           "question": "A lesion causing compression of the facial nerve at the stylomastoid foramen will cause ipsilateral",
           "subject": "anatomy",
@@ -221,7 +215,7 @@
         "source": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
         "license": "Dan Hendrycks 等研究者 · MIT",
         "licensePath": "licenses/mmlu-sample-source.txt",
-        "split": "anatomy / test（CAIS 官方 Parquet 发布）",
+        "split": "anatomy / test / row_idx=0（CAIS 固定快照）",
         "excerpt": false,
         "options": [
           "paralysis of the facial muscles.",
@@ -236,7 +230,7 @@
         "type": "choice",
         "prompt": "A \"dished face\" profile is often associated with",
         "answer": "B. a recessive maxilla due to failure of elongation of the cranial base.",
-        "explanation": "根据侧貌描述区分下颌突出、上颌后缩、额骨增大及上颌窦发育异常。raw.answer=1 是从0开始的选项索引，对应展示选项 B；这是数据集的标注。",
+        "explanation": "根据侧貌特征区分下颌前突、上颌后缩、额骨增大与上颌窦发育异常；保留 CAIS Parquet 固定快照原字段。",
         "raw": {
           "question": "A \"dished face\" profile is often associated with",
           "subject": "anatomy",
@@ -248,10 +242,10 @@
           ],
           "answer": 1
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5",
+        "source": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
         "license": "Dan Hendrycks 等研究者 · MIT",
         "licensePath": "licenses/mmlu-sample-source.txt",
-        "split": "anatomy / test / row_idx=1",
+        "split": "anatomy / test / row_idx=1（CAIS 固定快照）",
         "excerpt": false,
         "options": [
           "a protruding mandible due to reactivation of the condylar cartilage by acromegaly.",
@@ -266,7 +260,7 @@
         "type": "choice",
         "prompt": "Which of the following best describes the structure that collects urine in the body?",
         "answer": "A. Bladder",
-        "explanation": "题目在膀胱、肾、输尿管和尿道之间区分储存与输送功能。原始 answer=0 对应 A，原 choices 的顺序保持不变。",
+        "explanation": "考察泌尿系统中膀胱、肾、输尿管与尿道的储存与输送功能区分；保留固定快照选项顺序与参考索引。",
         "raw": {
           "question": "Which of the following best describes the structure that collects urine in the body?",
           "subject": "anatomy",
@@ -278,10 +272,10 @@
           ],
           "answer": 0
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5",
+        "source": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
         "license": "Dan Hendrycks 等研究者 · MIT",
         "licensePath": "licenses/mmlu-sample-source.txt",
-        "split": "anatomy / test / row_idx=2",
+        "split": "anatomy / test / row_idx=2（CAIS 固定快照）",
         "excerpt": false,
         "options": [
           "Bladder",
@@ -296,7 +290,7 @@
         "type": "choice",
         "prompt": "Which of the following structures is derived from ectomesenchyme?",
         "answer": "C. Melanocytes",
-        "explanation": "要按胚胎组织来源区分运动神经元、骨骼肌、黑素细胞与汗腺。官方 answer=2 对应 C；此处说明如何读原索引，没有另造医学题或参考答案。",
+        "explanation": "要求按胚胎组织来源区分运动神经元、骨骼肌、黑素细胞与汗腺；保留 CAIS Parquet 固定快照原字段。",
         "raw": {
           "question": "Which of the following structures is derived from ectomesenchyme?",
           "subject": "anatomy",
@@ -308,10 +302,10 @@
           ],
           "answer": 2
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=cais%2Fmmlu&config=anatomy&split=test&offset=0&length=5",
+        "source": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
         "license": "Dan Hendrycks 等研究者 · MIT",
         "licensePath": "licenses/mmlu-sample-source.txt",
-        "split": "anatomy / test / row_idx=3",
+        "split": "anatomy / test / row_idx=3（CAIS 固定快照）",
         "excerpt": false,
         "options": [
           "Motor neurons",
@@ -321,5 +315,6 @@
         ]
       }
     ]
-  }
+  },
+  "releaseDate": "2020-09-07"
 }

@@ -5,18 +5,21 @@ import Icon from "./Icon.vue";
 
 const { presets, activeId, applyTheme } = useTheme();
 const open = ref(false);
+const hoveredPreset = ref<ThemePreset | null>(null);
 const root = ref<HTMLElement>();
 const trigger = ref<HTMLButtonElement>();
 const menuId = useId();
 const activePreset = computed(
   () => presets.find((preset) => preset.id === activeId.value) ?? presets[0],
 );
+const previewPreset = computed(() => hoveredPreset.value ?? activePreset.value);
 
 function onDocClick(event: MouseEvent) {
   if (!root.value?.contains(event.target as Node)) close();
 }
 function close() {
   open.value = false;
+  hoveredPreset.value = null;
   document.removeEventListener("click", onDocClick);
 }
 function toggle() {
@@ -69,27 +72,42 @@ onBeforeUnmount(() => document.removeEventListener("click", onDocClick));
         class="theme-menu"
         role="group"
         aria-label="主题色"
+        @mouseleave="hoveredPreset = null"
       >
-        <button
-          v-for="preset in presets"
-          :key="preset.id"
-          type="button"
-          class="theme-choice"
-          :aria-label="preset.name"
-          :aria-pressed="preset.id === activeId"
-          @click="choose(preset)"
-        >
-          <span
-            class="theme-dot"
-            :style="{
-              '--swatch-light': preset.brand,
-              '--swatch-dark': preset.darkBrand,
-            }"
-            aria-hidden="true"
+        <div class="theme-grid">
+          <button
+            v-for="preset in presets"
+            :key="preset.id"
+            type="button"
+            class="theme-choice"
+            :aria-label="preset.name"
+            :aria-pressed="preset.id === activeId"
+            @mouseenter="hoveredPreset = preset"
+            @focus="hoveredPreset = preset"
+            @click="choose(preset)"
           >
-            <Icon v-if="preset.id === activeId" name="tick" :size="13" />
-          </span>
-        </button>
+            <span
+              class="theme-dot"
+              :style="{
+                '--swatch-light': preset.brand,
+                '--swatch-dark': preset.darkBrand,
+              }"
+              aria-hidden="true"
+            >
+              <Icon v-if="preset.id === activeId" name="tick" :size="13" />
+            </span>
+          </button>
+        </div>
+        <div class="theme-preview-label" aria-hidden="true">
+          <span
+            class="theme-preview-swatch"
+            :style="{
+              '--swatch-light': previewPreset.brand,
+              '--swatch-dark': previewPreset.darkBrand,
+            }"
+          />
+          <span>{{ previewPreset.name }}</span>
+        </div>
       </div>
     </Transition>
   </div>
@@ -128,9 +146,8 @@ onBeforeUnmount(() => document.removeEventListener("click", onDocClick));
   top: calc(100% + 10px);
   right: 0;
   z-index: 60;
-  display: grid;
-  grid-template-columns: repeat(6, var(--ui-touch-target));
-  gap: 2px;
+  display: flex;
+  flex-direction: column;
   width: max-content;
   max-height: calc(100dvh - 108px);
   padding: 6px;
@@ -139,7 +156,36 @@ onBeforeUnmount(() => document.removeEventListener("click", onDocClick));
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--ui-card-radius);
-  box-shadow: 0 8px 28px var(--dock-shadow);
+  box-shadow:
+    0 8px 28px var(--dock-shadow),
+    var(--surface-highlight);
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(6, var(--ui-touch-target));
+  gap: 2px;
+}
+.theme-preview-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 8px 2px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+.theme-preview-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: light-dark(
+    var(--swatch-light, var(--theme-brand)),
+    var(--swatch-dark, var(--theme-dark-brand))
+  );
+  forced-color-adjust: none;
 }
 .theme-choice {
   display: grid;
@@ -177,7 +223,7 @@ onBeforeUnmount(() => document.removeEventListener("click", onDocClick));
   }
 }
 @media (max-width: 420px) {
-  .theme-menu {
+  .theme-grid {
     grid-template-columns: repeat(4, var(--ui-touch-target));
   }
 }
