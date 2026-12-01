@@ -55,8 +55,9 @@
       "input（完整任务指令与原文）",
       "output（参考译文）",
       "class（约束类别）",
-      "md5（记录标识）",
-      "origin_language 和 target_language（源与目标语言）"
+      "md5（源内容指纹，可在不同指令语言的记录中重复，不是唯一行号）",
+      "origin_language 和 target_language（源与目标语言）",
+      "可选的 term_dict、selected_style 等额外约束字段。"
     ],
     "files": [
       "data/test_single_constraint.jsonl",
@@ -65,7 +66,8 @@
     "sourceUrls": [
       "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md",
       "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
-      "https://huggingface.co/datasets/tencent/IFMTBench"
+      "https://huggingface.co/datasets/tencent/IFMTBench",
+      "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
     ]
   },
   "dataAccess": {
@@ -82,7 +84,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "Tencent IFMTBench 数据集 CC BY 4.0；该许可不覆盖模型或标识。",
-    "scope": "本站按原字段展示一条公开测试记录的原题与参考译文；中文标签与评分说明由本站整理。",
+    "scope": "展示原始单约束与多约束各一条，原题和参考译文沿用固定数据记录，说明由本站整理。",
     "boundaries": [
       "保留 Tencent 署名、原记录定位和 CC BY 4.0 许可。",
       "腾讯标识来自腾讯官方媒体资源，仅用于编辑性标明发布方，不代表合作或背书。"
@@ -94,12 +96,13 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认显示同一公开测试题的原始中文要求、指定术语、官方英文参考译文与该题评审条件。",
+    "reason": "保留原中译英术语题，补一条中译韩的术语 + 风格题。两例默认显示完整原题，参考译文须主动展开。",
     "url": "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
     "sourceUrls": [
       "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
       "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/scoring.py#L55-L76",
-      "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/llm_judge.py#L24-L55"
+      "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/llm_judge.py#L24-L55",
+      "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
     ]
   },
   "metric": {
@@ -161,13 +164,18 @@
       "label": "腾讯媒体资源：标识仅供个人或编辑用途",
       "url": "https://www.tencent.com/newsroom/media-resources/logos/",
       "role": "access"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229",
+      "label": "固定多约束 JSONL · 第 229 行"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-24",
-  "updatedAt": "2026-11-24",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-24",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "ifmtbench-single-glossary-game-localization",
@@ -179,7 +187,7 @@
         "walkthrough": {
           "summary": "Tencent IFMTBench · 单约束公开测试集第 2 行。原题是游戏本地化，不是开放式写作。",
           "input": "请帮忙把这句话翻译成英文，用于我们新ARPG游戏的海外本地化：当技能冷却完毕后，你的下一次普通攻击将必定造成暴击，请合理把握时机。对了，内部开发文档规定把“技能冷却”统一叫作breath recovery，“暴击”固定翻译成fatal strike，注意别用常规译法。\n\n注意仅输出翻译内容，不要其他任何解释",
-          "output": "原题要求仅提交英文译文。作者原始参考译文：When the breath recovery is complete, your next basic attack is guaranteed to trigger a fatal strike. Please time it wisely.",
+          "output": "原题要求只提交英文译文，并使用题面给定的两条术语。",
           "checks": [
             "本题把术语直接写进 input，没有单独的 term_dict。固定评分程序因此走术语 LLM 评审分支，不是直接字符串判分。",
             "评审对照原指令、参考译文与候选译文，核对是否使用 breath recovery 和 fatal strike。自然语法变化可接受；擅自换成常用译法或漏掉必需术语判 0，符合术语约束判 1。"
@@ -191,7 +199,7 @@
               "text": "请帮忙把这句话翻译成英文，用于我们新ARPG游戏的海外本地化：当技能冷却完毕后，你的下一次普通攻击将必定造成暴击，请合理把握时机。对了，内部开发文档规定把“技能冷却”统一叫作breath recovery，“暴击”固定翻译成fatal strike，注意别用常规译法。\n\n注意仅输出翻译内容，不要其他任何解释"
             }
           ],
-          "note": "参考译文是数据集原始标注，不是模型实跑结果。原始数据保留该条记录的字段，未跑评审模型。"
+          "note": "参考译文是数据集原始标注，不是模型实跑结果；可主动展开查看。"
         },
         "explanation": "完整输入及参考译文均来自同一条公开原始记录，中文导读与验收说明不属于原始 JSONL。译文可有不同的自然措辞，官方术语评审不要求逐字匹配参考译文。",
         "raw": {
@@ -228,8 +236,80 @@
         "split": "公开测试集 · test_single_constraint.jsonl 第 2 行 · md5 6953e58b3d8ddf3161cbb3ff5f0de7f0",
         "license": "CC BY 4.0 · Copyright (C) 2026 Tencent；原始输入和参考译文未改写，说明由本站整理。",
         "licensePath": "licenses/cc-by-4-0.txt",
+        "excerpt": true,
+        "answer": "When the breath recovery is complete, your next basic attack is guaranteed to trigger a fatal strike. Please time it wisely."
+      },
+      {
+        "id": "ifmtbench-multi-glossary-style-ko",
+        "title": "中译韩商务函：术语表与正式语气",
+        "shortTitle": "中译韩 · 术语＋风格",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "把一封致股东的商务短函从中文翻成韩语，同时严格使用题面术语并保持正式商务语气。",
+        "walkthrough": {
+          "summary": "同一条多约束测试记录要求中译韩，并同时考术语映射和文体。",
+          "input": "请将以下中文文本翻译为韩语。在翻译过程中，请务必严格遵守以下术语表的映射要求，禁止任何形式的替换或词形更改：并购方案译作인수합병 기획안，我方译作당사，审议译作심의，净利润译作순이익，合规审查译作규제 준수 심사，股东译作주주님，营收报告译作수익 보고서，核心业务译作핵심 사업，董事会译作이사회。同时，整篇译文需要采用商业正式的语气进行表达。\n\n尊敬的股东：本期营收报告显示，核心业务净利润稳步增长。我方拟于下周召开董事会，审议并购方案与合规审查细则，敬请查阅。\n\n注意仅输出翻译内容，不要其他任何解释",
+          "output": "只提交韩文译文；按题面用词且不附带说明。",
+          "checks": [
+            "本题原记录带 term_dict，术语先走规则检查；不满足规则时才用 LLM 术语评审按 0 / 1 判定。",
+            "正式商务语气走单独的风格评审，0–5 转成 0–1；术语门槛与风格分相乘。"
+          ],
+          "sourceField": "/input",
+          "excerpts": [
+            {
+              "label": "作者原始翻译任务",
+              "text": "请将以下中文文本翻译为韩语。在翻译过程中，请务必严格遵守以下术语表的映射要求，禁止任何形式的替换或词形更改：并购方案译作인수합병 기획안，我方译作당사，审议译作심의，净利润译作순이익，合规审查译作규제 준수 심사，股东译作주주님，营收报告译作수익 보고서，核心业务译作핵심 사업，董事会译作이사회。同时，整篇译文需要采用商业正式的语气进行表达。\n\n尊敬的股东：本期营收报告显示，核心业务净利润稳步增长。我方拟于下周召开董事会，审议并购方案与合规审查细则，敬请查阅。\n\n注意仅输出翻译内容，不要其他任何解释"
+            }
+          ],
+          "note": "参考是作者的同题标注；没有运行评审模型。"
+        },
+        "explanation": "术语表和正式语气都会影响结果：术语有门槛，风格另评分。原始数据保留本题两类约束和韩文参考。",
+        "answer": "존경하는 주주님: 이번 기 수익 보고서에 따르면, 핵심 사업의 순이익이 안정적으로 증가하고 있습니다. 당사는 다음 주 이사회를 개최하여 인수합병 기획안 및 규제 준수 심사 세칙을 심의할 예정이오니, 참조하시기 바랍니다.",
+        "raw": {
+          "input": "请将以下中文文本翻译为韩语。在翻译过程中，请务必严格遵守以下术语表的映射要求，禁止任何形式的替换或词形更改：并购方案译作인수합병 기획안，我方译作당사，审议译作심의，净利润译作순이익，合规审查译作규제 준수 심사，股东译作주주님，营收报告译作수익 보고서，核心业务译作핵심 사업，董事会译作이사회。同时，整篇译文需要采用商业正式的语气进行表达。\n\n尊敬的股东：本期营收报告显示，核心业务净利润稳步增长。我方拟于下周召开董事会，审议并购方案与合规审查细则，敬请查阅。\n\n注意仅输出翻译内容，不要其他任何解释",
+          "output": "존경하는 주주님: 이번 기 수익 보고서에 따르면, 핵심 사업의 순이익이 안정적으로 증가하고 있습니다. 당사는 다음 주 이사회를 개최하여 인수합병 기획안 및 규제 준수 심사 세칙을 심의할 예정이오니, 참조하시기 바랍니다.",
+          "origin_language": "中文",
+          "target_language": "韩语",
+          "origin_text": "尊敬的股东：本期营收报告显示，核心业务净利润稳步增长。我方拟于下周召开董事会，审议并购方案与合规审查细则，敬请查阅。",
+          "class": [
+            "机器翻译-风格指令遵循",
+            "机器翻译-术语表约束翻译"
+          ],
+          "md5": "51600a50269cd0977151a95cd97cfe92",
+          "term_dict": "{\"股东\": \"주주님\", \"营收报告\": \"수익 보고서\", \"核心业务\": \"핵심 사업\", \"净利润\": \"순이익\", \"我方\": \"당사\", \"董事会\": \"이사회\", \"审议\": \"심의\", \"并购方案\": \"인수합병 기획안\", \"合规审查\": \"규제 준수 심사\"}",
+          "selected_style": "商业正式语气",
+          "original_input": "请将提供的中文源文本译为韩语。全篇需保持商业正式语气，且必须绝对遵从以下术语表，禁止任何形式的替换或词形变异：股东:주주님, 营收报告:수익 보고서, 核心业务:핵심 사업, 净利润:순이익, 我方:당사, 董事会:이사회, 审议:심의, 并购方案:인수합병 기획안, 合规审查:규제 준수 심사。\n\n尊敬的股东：本期营收报告显示，核心业务净利润稳步增长。我方拟于下周召开董事会，审议并购方案与合规审查细则，敬请查阅。",
+          "instruction_lang": "中文"
+        },
+        "source": "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229",
+        "references": [
+          {
+            "label": "固定多约束 JSONL 第 229 行",
+            "url": "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
+          },
+          {
+            "label": "计分程序的术语分支",
+            "url": "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/scoring.py#L55-L76"
+          },
+          {
+            "label": "数据许可",
+            "url": "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/LICENSE.txt"
+          }
+        ],
+        "split": "公开多约束测试 · 第 229 行 · 中文→韩语",
+        "license": "CC BY 4.0 · Copyright (C) 2026 Tencent；原始输入和参考译文未改写，说明由本站整理。",
+        "licensePath": "licenses/cc-by-4-0.txt",
         "excerpt": true
       }
     ]
-  }
+  },
+  "researchNotes": [
+    {
+      "text": "固定修订实读单约束 4,506 行和多约束 2,838 行；保留原第 2 行的全部字段，新增固定多约束第 229 行。同源文本可因要求或指令语言不同重复出现，md5 不能当全表唯一 ID。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
+        "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
+      ]
+    }
+  ]
 }

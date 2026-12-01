@@ -338,7 +338,7 @@ test("RCTBench 默认仅描述同一个外部真实动作，不把它当作原�
   );
 });
 
-test("IFMTBench 默认展示同一固定公开记录的原题、参考和实际评分分支", async () => {
+test("IFMTBench 默认展示原题和评分分支，参考译文主动展开", async () => {
   const { item, sampleFile } = await load("ifmtbench");
   const sample = sampleFile?.samples[0];
   assert.ok(sample);
@@ -353,7 +353,13 @@ test("IFMTBench 默认展示同一固定公开记录的原题、参考和实际�
   const { shown } = await renderDefault(item, sampleFile);
   const plainText = (value: string) => value.replace(/\s+/g, " ");
   assert.ok(plainText(shown).includes(plainText(String(sample.raw.input))));
-  assert.ok(plainText(shown).includes(plainText(String(sample.raw.output))));
+  assert.ok(!plainText(shown).includes(plainText(String(sample.raw.output))));
+  assert.equal(sample.answer, sample.raw.output);
+  const multi = sampleFile?.samples[1];
+  assert.ok(multi && typeof multi.raw === "object");
+  assert.deepEqual(multi.raw.class, ["机器翻译-风格指令遵循", "机器翻译-术语表约束翻译"]);
+  assert.equal(multi.raw.md5, "51600a50269cd0977151a95cd97cfe92");
+  assert.equal(multi.answer, multi.raw.output);
   assert.match(
     shown,
     /没有单独的 term_dict.*LLM 评审.*breath recovery 和 fatal strike.*判 0.*判 1/s,
