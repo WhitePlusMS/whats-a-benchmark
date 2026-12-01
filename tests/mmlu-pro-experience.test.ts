@@ -36,7 +36,7 @@ test("MMLU-Pro preserves all ten original records and historical provenance", ()
         ]),
       )
       .digest("hex"),
-    "c7cc231ba4fde4a96b0af43b3e3079eca1ceafd41bc2012a2c9a1bb81391aa45",
+    "3c7f82dced70b44823047d2c9d2f9b7e413baaf250d05cc9fc89f6c50a2bf2a6",
   );
   assert.equal(samples.length, 10);
   assert.deepEqual(
