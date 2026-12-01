@@ -31,7 +31,7 @@
   },
   "taskContract": {
     "input": "一段录音及相关自然语言问题。",
-    "output": "简短答案；可包含是或否。",
+    "output": "一个简短答案。每段录音对应六题：四题设计为是非题，另外两题用一个单词作答。",
     "environment": "离线音频问答；不同模型报告可采用不同任务筛选与计分口径。",
     "sourceUrls": [
       "https://zenodo.org/records/6473207",
@@ -42,10 +42,11 @@
     "summary": "原档提供 1,991 段录音的问答与来源元数据，按 train、val 和 test 保存标注。",
     "disclosure": "complete",
     "scale": [
-      "源录音共 1,991 段；同一个问题可以有多位标注者。"
+      "源录音共 1,991 段；每题收集三份人工答案，三个 CSV 共 35,838 条标注，不是 35,838 道不同题。"
     ],
     "splits": [
-      "本站案例来自作者 test CSV；不把原 CSV 的标注行数当作不同题数。"
+      "本站案例来自作者 test CSV；不把原 CSV 的标注行数当作不同题数。",
+      "原档 CSV 分别含：训练 1,174 段 / 21,132 条标注；验证 344 段 / 6,192 条；测试 473 段 / 8,514 条。"
     ],
     "fields": [
       "file_name、QuestionText、answer、confidence；音频来源和逐文件许可在 clotho_aqa_metadata.csv。"
@@ -92,10 +93,11 @@
   "metric": {
     "name": "按所用协议报告问答正确性",
     "direction": "higher",
-    "description": "参考答案由人工提供。模型报告应注明是原始问答还是其子协议；Qwen-Audio-Jev 将其中一部分作为 Noul 二元概率评测，报告的准确率和 AUC 不是整个原始问答任务统一分数。",
+    "description": "原论文将是非题与单词回答分开。是非题分别报告未筛选标注、三人一致和多数票三种口径的准确率；单词分类报告 Top-1、Top-5 和 Top-10。Qwen-Audio-Jev 的 Noul 是另外的二元概率评测，不能与原论文的分数直接比较。",
     "sourceUrls": [
       "https://github.com/partha2409/AquaNet",
-      "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md"
+      "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+      "https://eurasip.org/Proceedings/Eusipco/Eusipco2022/pdfs/0001140.pdf"
     ]
   },
   "limitations": [
@@ -137,6 +139,11 @@
       "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
       "label": "Qwen-Audio-Jev 独立采用与 Noul 协议",
       "role": "vendor-report"
+    },
+    {
+      "label": "原论文：数据划分和两类问答的评估口径",
+      "url": "https://eurasip.org/Proceedings/Eusipco/Eusipco2022/pdfs/0001140.pdf",
+      "role": "paper"
     }
   ],
   "related": [],
