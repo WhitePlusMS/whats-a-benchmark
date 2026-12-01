@@ -35,7 +35,7 @@
   "taskContract": {
     "input": "一整页真实书籍扫描，可能含插图、页眉页码或历史字形。",
     "output": "提交识别文字；以页为单位与人工校正转录对照。",
-    "environment": "FineBooks 提供评分器和可追溯的榜单配置；两行图为本站展示节选，不是单独计分任务。",
+    "environment": "按整页与参考文本比较；严格字形和阅读规范化的分数分别报告。",
     "sourceUrls": [
       "https://huggingface.co/blog/finebooks/historical-books-ocr-leaderboard",
       "https://github.com/finebooks/bhl-ocr-eval/blob/08ca2acd72523dcc52cfa87056c0713e29afe6ff/RESULTS.md",
@@ -49,7 +49,7 @@
       "2,165 个公开评测页面。"
     ],
     "splits": [
-      "本站记录属于公开全量评测页集；不把文件组织形式称为模型训练集。"
+      "FineBooks 榜单在 2,165 页全量集上评测；数据加载器的 train 文件分组不表示榜单使用训练集。"
     ],
     "fields": [
       "PageID、BarCode、file_name、PAGE XML 区域与行级转录。"
@@ -63,7 +63,9 @@
       "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/README.md",
       "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/metadata.parquet",
       "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/birdsofgreatbrit02butl/birdsofgreatbrit02butl_0057_full.webp",
-      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/birdsofgreatbrit02butl_XML/pc-00667871.xml"
+      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/birdsofgreatbrit02butl_XML/pc-00667871.xml",
+      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/histoirenaturell10cuvi/histoirenaturell10cuvi_0009_full.webp",
+      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/histoirenaturell10cuvi_XML/pc-00668913.xml"
     ]
   },
   "dataAccess": {
@@ -81,7 +83,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "本例扫描图为公有领域；IMPACT / BHL-Europe 参考标注为 CC BY 3.0。",
-    "scope": "仅展示该页局部裁切与一行参考转录。",
+    "scope": "仅展示两份公有领域扫描的局部裁切和各一行参考转录。",
     "boundaries": [
       "其他页图须按对应书目核实；BHL 标识用于注明馆藏及原标注协作方，不表示其赞助或背书。"
     ],
@@ -89,17 +91,20 @@
       "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/README.md",
       "https://archive.org/details/birdsofgreatbrit02butl",
       "https://creativecommons.org/licenses/by/3.0/",
-      "https://about.biodiversitylibrary.org/about/press-room/bhl-logo/"
+      "https://about.biodiversitylibrary.org/about/press-room/bhl-logo/",
+      "https://www.biodiversitylibrary.org/item/25923"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "同页实际扫描局部、对应原始参考转录和官方完整源文件。",
+    "reason": "英语鸟类志与法语鱼类志两条原扫描节选，均可打开整页及对应 PAGE XML。",
     "url": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/birdsofgreatbrit02butl_XML/pc-00667871.xml",
     "sourceUrls": [
       "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/birdsofgreatbrit02butl/birdsofgreatbrit02butl_0057_full.webp",
       "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/birdsofgreatbrit02butl_XML/pc-00667871.xml",
-      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/metadata.parquet"
+      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/metadata.parquet",
+      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/histoirenaturell10cuvi/histoirenaturell10cuvi_0009_full.webp",
+      "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/histoirenaturell10cuvi_XML/pc-00668913.xml"
     ]
   },
   "metric": {
@@ -113,9 +118,9 @@
   },
   "limitations": [
     {
-      "text": "LlamaIndex 的 OCRia-nano-1 报告以 BHL IMPACT 作外部对比；本站没有复跑，也没有为这一裁切单独计算模型分数。",
+      "text": "六个卷册都是罗马体印刷，没有德语 Fraktur 等哥特体。阅读规范化 CER 与保留历史字形的严格 CER 不可混读。",
       "sourceUrls": [
-        "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf#page=14",
+        "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/README.md",
         "https://github.com/finebooks/bhl-ocr-eval/blob/08ca2acd72523dcc52cfa87056c0713e29afe6ff/RESULTS.md"
       ]
     }
@@ -195,10 +200,25 @@
       "label": "LlamaIndex 外部采用 · 表 8",
       "url": "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf#page=14",
       "role": "vendor-report"
+    },
+    {
+      "label": "法语同题原始扫描",
+      "url": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/histoirenaturell10cuvi/histoirenaturell10cuvi_0009_full.webp",
+      "role": "data"
+    },
+    {
+      "label": "法语同题原始 PAGE XML",
+      "url": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/histoirenaturell10cuvi_XML/pc-00668913.xml",
+      "role": "data"
+    },
+    {
+      "label": "BHL 法语卷书目与公有领域声明",
+      "url": "https://www.biodiversitylibrary.org/item/25923",
+      "role": "access"
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "bhl-8992373-r7",
@@ -217,7 +237,7 @@
         "licensePath": "licenses/bhl-ocr-eval-sample.txt",
         "split": "2,165 页公开评测页集 · PageID 8992373 · r7",
         "excerpt": true,
-        "explanation": "以原页输出计算 CER。这里展示人工转录的一行，同页局部用于辨认字形，未将裁切说成完整输入或实跑。",
+        "explanation": "原评测对整页文字计算字符错误率；图中节选只便于辨认字形，不单独评分。",
         "assets": [
           {
             "kind": "image",
@@ -243,25 +263,67 @@
             "url": "https://archive.org/details/birdsofgreatbrit02butl"
           }
         ],
-        "walkthrough": {
-          "input": "整页历史书籍扫描。下方图片区是同页正文节选。",
-          "output": "输出英文转录，保留正确的字符和阅读顺序。",
-          "checks": [
-            "按整页内容对照人工校正参考，统计字符错误率。",
-            "同页原始人工参考（节选）：In Great Britain this species is far rarer, and much more local than the"
-          ],
-          "sourceField": "Unicode",
-          "excerpts": [
-            {
-              "label": "同页原始参考 · 第 1 行节选",
-              "text": "In Great Britain this species is far rarer, and much more local than the"
-            }
-          ],
-          "note": "图为原扫描裁切，不是模型输出；未对裁切单独评分。"
-        }
+        "answer": "In Great Britain this species is far rarer, and much more local than the"
+      },
+      {
+        "id": "bhl-4443519-r2",
+        "title": "法语鱼类志 · 序言连字转录",
+        "type": "record",
+        "prompt": "转录法语书页，保留印刷文字和阅读顺序。下方图片区只展示序言中的一行。",
+        "promptOrigin": "editorial",
+        "explanation": "法语旧印刷体常把相邻字母排成连字。严格字形与阅读规范化两种指标会区别处理；整页才是正式计分单位。",
+        "answer": "oﬀrons au public, la description des poissons",
+        "raw": {
+          "PageID": 4443519,
+          "BarCode": "histoirenaturell10cuvi",
+          "TextRegion": "r2",
+          "Unicode": "oﬀrons au public, la description des poissons"
+        },
+        "source": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/histoirenaturell10cuvi_XML/pc-00668913.xml",
+        "references": [
+          {
+            "label": "查看完整原始扫描",
+            "url": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/histoirenaturell10cuvi/histoirenaturell10cuvi_0009_full.webp"
+          },
+          {
+            "label": "同页原始 PAGE XML",
+            "url": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/histoirenaturell10cuvi_XML/pc-00668913.xml"
+          },
+          {
+            "label": "BHL 馆藏权利声明",
+            "url": "https://www.biodiversitylibrary.org/item/25923"
+          }
+        ],
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/bhl-impact-page-4443519.webp",
+            "caption": "1835 年法语卷原页裁切并缩放，出自 BHL 馆藏。",
+            "alt": "历史法语鱼类志书页正文一行，含旧印刷连字",
+            "source": "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/images/histoirenaturell10cuvi/histoirenaturell10cuvi_0009_full.webp",
+            "width": 1100,
+            "height": 72
+          }
+        ],
+        "license": "扫描为公有领域；原参考转录 © IMPACT Centre of Competence / BHL-Europe，CC BY 3.0。",
+        "licensePath": "licenses/bhl-ocr-eval-sample.txt",
+        "split": "公开全量评测 / PageID 4443519 / r2 第 2 行",
+        "excerpt": true
       }
     ]
   },
-  "verifiedAt": "2026-11-29",
-  "related": []
+  "verifiedAt": "2026-12-01",
+  "related": [],
+  "researchNotes": [
+    {
+      "text": "固定快照核对 2,165 页和六个 BarCode，原英语页 r7 与法语页 r2 精确定位到 PAGE XML。法语页新增原书裁切，未重跑模型。外部 OCRia 报告仍作独立采用证据。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/metadata.parquet",
+        "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/birdsofgreatbrit02butl_XML/pc-00667871.xml",
+        "https://huggingface.co/datasets/finebooks/bhl-impact-gt/blob/b7bda5fac0471d6d2237360abc799c6d13559465/source/groundtruth-bhl/histoirenaturell10cuvi_XML/pc-00668913.xml",
+        "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf#page=14"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01"
 }
