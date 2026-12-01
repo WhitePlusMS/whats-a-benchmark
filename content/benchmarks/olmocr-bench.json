@@ -10,7 +10,9 @@
     "文档解析"
   ],
   "publisher": "Ai2",
-  "brandIds": [],
+  "brandIds": [
+    "ai2"
+  ],
   "year": 2025,
   "releaseDate": "2025-05-19",
   "version": "Ai2 公开评测数据",
@@ -31,7 +33,7 @@
   "taskContract": {
     "input": "含文字、公式和表格的 PDF 页面。",
     "output": "保留原有内容与结构的 OCR 输出。",
-    "environment": "按页面定义单项内容检查；本站展示其中一项公式检查。",
+    "environment": "按页面运行已登记的单元检查，公式和表格分别按各自的规则判定。",
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
       "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py"
@@ -44,7 +46,7 @@
       "1,403 个 PDF、7,010 项单元检查。"
     ],
     "splits": [
-      "arxiv_math · 公式检查 2502.15977_pg21_math_003"
+      "公开评测用例按文档难点分组，例如 arxiv_math、table_tests；不是训练／验证划分。"
     ],
     "fields": [
       "pdf",
@@ -56,12 +58,14 @@
     ],
     "files": [
       "bench_data/arxiv_math.jsonl",
-      "bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf"
+      "bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+      "bench_data/table_tests.jsonl：表格单元格、相邻位置和可选标题关系。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
       "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
-      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf"
+      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl"
     ]
   },
   "dataAccess": {
@@ -76,7 +80,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "页面 CC BY 4.0；标注 ODC BY 1.0",
-    "scope": "仅展示同题论文页面的裁切图和一条 Ai2 单元检查。",
+    "scope": "保留 CC BY 4.0 的公式裁切；两条单元检查按 ODC BY 1.0 标注来源。新增表格 PDF 只外链。",
     "boundaries": [
       "不将这一页的许可推及其他 PDF。"
     ],
@@ -89,16 +93,18 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "固定版官方数据的一条原始验收记录及同页输入节选。",
+    "reason": "两条真实验收记录可分别对照完整输入 PDF，展示公式保留和表格布局检查。",
     "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
-      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf"
+      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
+      "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf"
     ]
   },
   "metric": {
     "name": "单元检查通过率",
-    "description": "公式检查先判断数学内容是否字面匹配，再比较公式渲染；不是求解该式，也不应以此单条推出全套成绩。",
+    "description": "按原始验收记录逐条判通过。公式在文本匹配后可用渲染匹配回退；表格按 Markdown 或 HTML 的单元格与邻接关系判定，不要求输出与参考文件逐字一致。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py",
@@ -107,10 +113,9 @@
   },
   "limitations": [
     {
-      "text": "Nanonets 榜单和 LlamaIndex 技术报告均把它用作独立指标；本站未运行模型。",
+      "text": "单元检查覆盖了特定关系或内容，不比较全页文本的所有差异；通过一条检查不等于整页 OCR 正确。",
       "sourceUrls": [
-        "https://benchmarking.nanonets.com/benchmarks",
-        "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf"
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md"
       ]
     }
   ],
@@ -169,18 +174,28 @@
       "label": "Ai2 公开数据及榜单",
       "url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
       "role": "data"
+    },
+    {
+      "label": "固定版表格测试记录（第 2 行）",
+      "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "同题表格输入 PDF",
+      "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-29",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "2502.15977_pg21_math_003",
         "title": "论文公式 OCR",
         "type": "record",
-        "prompt": "把这页 PDF 转成文本或 Markdown，并保留公式。本站的图片仅展示这条检查对应的局部。",
+        "prompt": "把完整 PDF 转成文本或 Markdown，保留页面中的公式。下方原图节选对应这条验收记录。",
         "promptOrigin": "editorial",
         "raw": {
           "pdf": "arxiv_math/2502.15977_pg21.pdf",
@@ -209,24 +224,61 @@
             "height": 51
           }
         ],
-        "walkthrough": {
-          "summary": "同页看印刷公式与原始验收值：这里考查转录，不要求做数学推导。",
-          "input": "固定版作者 PDF 的第 1 页，对应 Eric Jankowski 论文第 21 页。下方是该页原图节选。",
-          "output": "输出包含正确公式的 OCR 文本，可用 Markdown 数学分隔符保留 LaTeX。",
-          "checks": [
-            "\\theta_1 + ... + \\theta_n"
-          ],
-          "sourceField": "/math",
-          "excerpts": [
-            {
-              "label": "同题原始验收",
-              "text": "\\theta_1 + ... + \\theta_n"
-            }
-          ],
-          "note": "这是原页面的局部，不是完整 OCR 输出或本站实跑。"
+        "explanation": "这条检查只核指定公式有无被正确保留，不要求解式，也不代表整页转录都正确。",
+        "references": [
+          {
+            "label": "查看完整输入页（作者数据）",
+            "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf"
+          }
+        ]
+      },
+      {
+        "id": "b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4_table_03",
+        "title": "表格 OCR：保留相邻单元格",
+        "type": "record",
+        "prompt": "把同题 PDF 的表格识别为 Markdown 或 HTML。保留 IM 行的数字及它们的左右顺序，星号等附注标记不要丢。",
+        "promptOrigin": "editorial",
+        "explanation": "检查器要在解析出的同一张表里找到指定单元格及其右邻；只有两个数字但排错列，不算通过这条。",
+        "raw": {
+          "pdf": "tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf",
+          "page": 1,
+          "id": "b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4_table_03",
+          "type": "table",
+          "max_diffs": 0,
+          "checked": "verified",
+          "cell": "4.11",
+          "up": null,
+          "down": null,
+          "left": null,
+          "right": "0.31*",
+          "top_heading": null,
+          "left_heading": null,
+          "url": "http://www.aensiweb.com/old/jasa/rjfh/2014/995-1001.pdf"
         },
-        "explanation": "这是原页面的局部，不是完整 OCR 输出或本站实跑。"
+        "answer": "应保留相邻单元格：4.11 右侧紧邻 0.31*。这是验收条件，不是完整页面的参考转写。",
+        "source": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
+        "references": [
+          {
+            "label": "查看本题完整输入 PDF（作者数据）",
+            "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf"
+          }
+        ],
+        "license": "ODC BY 1.0（作者验收记录）；原 PDF 只链接，不转载。",
+        "split": "公开评测 / table_tests / 第 2 行",
+        "excerpt": true
       }
     ]
-  }
+  },
+  "researchNotes": [
+    {
+      "text": "固定版复核公式第 397 行与表格第 2 行，两者均对照原 PDF。公式保留原有裁切，新增表格只链接原文件；未运行模型。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01"
 }
