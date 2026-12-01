@@ -33,11 +33,13 @@
     "output": "依据图表回答；答案可能是数值、年份、文本、选项或列表，形式依题目而定。"
   },
   "dataProfile": {
-    "summary": "基准含1,341张来自157个来源的图表和1,948个问题；样本由图表、问题、答案及可选上下文段组成。",
+    "summary": "基准含 1,341 张图表和 1,948 个问题；预印本写 157 个来源，ACL 正式出版版写 99 个来源。",
     "scale": [
-      "1,341张图表，来自157个来源；1,948个问题"
+      "1,341 张图表，1,948 个问题。图表来源数依论文版本分别为 157、99。"
     ],
-    "splits": [],
+    "splits": [
+      "Hugging Face 发布包为单一 test 分组，1,948 行。"
+    ],
     "fields": [
       "Question",
       "Answer",
@@ -45,11 +47,14 @@
       "Year",
       "Paragraph"
     ],
-    "files": [],
+    "files": [
+      "data/test-00000-of-00001.parquet：题目、图像和参考答案。"
+    ],
     "disclosure": "partial",
     "sourceUrls": [
       "https://arxiv.org/abs/2504.05506",
-      "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
+      "https://aclanthology.org/2025.findings-acl.978/"
     ]
   },
   "dataAccess": {
@@ -64,14 +69,16 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "ChartQAPro数据集卡标注MIT；仅展示此记录随数据发布的原始图像与标注，保留作者及来源。",
+    "license": "ChartQAPro 数据集卡标注 MIT；本题图表另按 AEMO 规定署名，不把 MIT 套用于来源图表。",
     "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
     "boundaries": [
       "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
     ],
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
-      "https://huggingface.co/datasets/ahmed-masry/ChartQAPro"
+      "https://huggingface.co/datasets/ahmed-masry/ChartQAPro",
+      "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2023/draft-2023-general-power-system-risk-review/2023-gpsrr.pdf#page=27",
+      "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions"
     ]
   },
   "sampleAccess": {
@@ -118,6 +125,21 @@
       "label": "已实际读取的原始任务记录",
       "url": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "label": "ACL 正式出版版 · 数据统计",
+      "url": "https://aclanthology.org/2025.findings-acl.978/",
+      "role": "paper"
+    },
+    {
+      "label": "AEMO 2023 风险审查图 3 · Step Change 装机容量",
+      "url": "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2023/draft-2023-general-power-system-risk-review/2023-gpsrr.pdf#page=27",
+      "role": "data"
+    },
+    {
+      "label": "AEMO 图表使用及署名说明",
+      "url": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
+      "role": "access"
     }
   ],
   "related": [],
@@ -140,7 +162,7 @@
         "title": "读取原图 · 风电容量超过100 GW",
         "type": "image",
         "prompt": "根据随附的原始图表，估计风电装机容量首次超过 100 GW 的年份。",
-        "explanation": "原图为堆叠柱状图，问题要求估计绿色 Wind 部分何时首次超过 100 GW；原始标注答案是 2037-38。本站观察图中绿色柱段时未能确认该答案，图表读数与标注是否一致需要进一步复核；此处保留原始标注，不将其作为本站验证结论。raw 保留题目和标注字段。",
+        "explanation": "原始参考标注是 2037-38，本站原样保留。按堆叠柱读法，风电容量应读绿色段的厚度，而不是绿色段顶端距零线的高度。对照 AEMO 图 3，图中绿色段目测并未达到 100 GW；不把参考标注当作本站确认的读图结果。",
         "raw": {
           "Question": [
             "estimate the year in which wind capacity first exceeds 100 gw based on the trend shown in the chart."
@@ -155,7 +177,7 @@
           "Paragraph": ""
         },
         "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
-        "license": "Hugging Face 数据集卡标注 MIT；图表来源素材的权利另未逐项核验。",
+        "license": "ChartQAPro 题目与原标注：作者数据卡标注 MIT。图表：Australian Energy Market Operator (AEMO)，按其公开作品许可署名。",
         "split": "test",
         "excerpt": true,
         "assets": [
@@ -165,11 +187,22 @@
             "alt": "ChartQAPro 原始题目图像",
             "width": 627,
             "height": 442,
-            "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1"
+            "source": "https://datasets-server.huggingface.co/rows?dataset=ahmed-masry%2FChartQAPro&config=default&split=test&offset=0&length=1",
+            "caption": "图表：Australian Energy Market Operator（AEMO），2023 General Power System Risk Review，图 3；本站展示 ChartQAPro 发布的同题图。"
           }
         ],
         "answer": "2037-38",
-        "promptOrigin": "editorial"
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "AEMO 原报告 · 图 3",
+            "url": "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2023/draft-2023-general-power-system-risk-review/2023-gpsrr.pdf#page=27"
+          },
+          {
+            "label": "AEMO 图表使用条款",
+            "url": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions"
+          }
+        ]
       }
     ]
   },
