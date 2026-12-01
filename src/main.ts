@@ -42,6 +42,10 @@ export const createApp = ViteSSG(
         component: () => import("./views/ReleasesView.vue"),
       },
       { path: "/guide/", component: () => import("./views/GuideView.vue") },
+      {
+        path: "/changelog/",
+        component: () => import("./views/ChangelogView.vue"),
+      },
       { path: "/about/", component: () => import("./views/AboutView.vue") },
       { path: "/404/", component: () => import("./views/NotFoundView.vue") },
       {

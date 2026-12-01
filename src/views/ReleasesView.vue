@@ -87,11 +87,8 @@ const groups = [...grouped.values()];
         </article>
       </div>
     </section>
-    <div class="info-banner">
-      <Icon name="help" />
-      <p>
-        本页收录历史发布资料，保留发布日期。最新模型成绩请查阅相应的官方榜单。
-      </p>
-    </div>
+    <p class="releases-footnote">
+      本页收录历史发布资料并保留发布日期；最新模型成绩请查阅官方榜单。
+    </p>
   </div>
 </template>

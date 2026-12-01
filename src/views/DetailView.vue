@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { computed, type Component } from "vue";
+import {
+  computed,
+  nextTick,
+  onMounted,
+  onUnmounted,
+  ref,
+  watch,
+  type Component,
+} from "vue";
 import { useRoute } from "vue-router";
 import { useHead } from "@unhead/vue";
 import { byId, categoryById, embodiedCategories } from "../content/catalog";
@@ -33,12 +41,13 @@ import LiberoPilot from "../components/LiberoPilot.vue";
 import Gsm8kPilot from "../components/Gsm8kPilot.vue";
 import HumanEvalPilot from "../components/HumanEvalPilot.vue";
 import { humanEvalInitialAnchor } from "../lib/deferredDetailAnchor";
+import type { InteractivePilotId } from "../content/interactivePilots";
 
 const route = useRoute();
 const item = computed(() =>
   byId.get(String(route.meta.benchmarkId || route.params.id)),
 );
-const caseVisuals: Partial<Record<string, Component>> = {
+const caseVisuals: Record<InteractivePilotId, Component> = {
   "terminal-bench-4": TerminalBenchPilot,
   "swe-bench-verified": SweBenchPilot,
   roboquest: RoboQuestPilot,
@@ -51,7 +60,9 @@ const caseVisuals: Partial<Record<string, Component>> = {
   ifeval: IfevalPilot,
   mmmlu: MmmluPilot,
 };
-const caseVisual = computed(() => item.value && caseVisuals[item.value.id]);
+const caseVisual = computed(
+  () => item.value && caseVisuals[item.value.id as InteractivePilotId],
+);
 // 只保留可编辑的练习。带视频等媒体的图解换题后正常卸载。
 const editablePractice = ["ArcAgiPilot", "IfevalPilot"];
 function reportSamplesReady() {
@@ -90,6 +101,42 @@ const featuredIn = computed(() =>
 );
 const { selected, toggle } = useComparison();
 const { catalogLocation, embodiedLocation } = useCatalogNavigation();
+const activeSection = ref("samples");
+let sectionObserver: IntersectionObserver | undefined;
+function observeSections() {
+  sectionObserver?.disconnect();
+  if (typeof IntersectionObserver === "undefined") return;
+  const sections = document.querySelectorAll<HTMLElement>(
+    ".detail-page > .detail-section[id]",
+  );
+  if (!sections.length) return;
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          activeSection.value = entry.target.id;
+          break;
+        }
+      }
+    },
+    { rootMargin: "-148px 0px -60% 0px", threshold: 0 },
+  );
+  sections.forEach((section) => sectionObserver?.observe(section));
+}
+onMounted(() => {
+  observeSections();
+});
+watch(
+  () => item.value?.id,
+  async () => {
+    activeSection.value = "samples";
+    await nextTick();
+    observeSections();
+  },
+);
+onUnmounted(() => {
+  sectionObserver?.disconnect();
+});
 const sourceGroups = computed(() =>
   groupSourceReferences(item.value?.sources || []),
 );
@@ -218,15 +265,61 @@ useHead(() => ({
       </div>
     </dl>
     <nav class="detail-nav" aria-label="详情导航">
-      <a href="#samples">{{ sampleTitle }}</a>
-      <a href="#definition">测什么</a><a href="#task">具体任务</a>
-      <a v-if="item.composition" href="#composition">指数组成</a>
-      <a href="#score">评分与比较</a><a href="#data">数据与许可</a>
+      <a
+        href="#samples"
+        :class="{ active: activeSection === 'samples' }"
+        :aria-current="activeSection === 'samples' ? 'location' : undefined"
+        @click="activeSection = 'samples'"
+        >{{ sampleTitle }}</a
+      >
+      <a
+        href="#definition"
+        :class="{ active: activeSection === 'definition' }"
+        :aria-current="activeSection === 'definition' ? 'location' : undefined"
+        @click="activeSection = 'definition'"
+        >测什么</a
+      ><a
+        href="#task"
+        :class="{ active: activeSection === 'task' }"
+        :aria-current="activeSection === 'task' ? 'location' : undefined"
+        @click="activeSection = 'task'"
+        >具体任务</a
+      >
+      <a
+        v-if="item.composition"
+        href="#composition"
+        :class="{ active: activeSection === 'composition' }"
+        :aria-current="activeSection === 'composition' ? 'location' : undefined"
+        @click="activeSection = 'composition'"
+        >指数组成</a
+      >
+      <a
+        href="#score"
+        :class="{ active: activeSection === 'score' }"
+        :aria-current="activeSection === 'score' ? 'location' : undefined"
+        @click="activeSection = 'score'"
+        >评分与比较</a
+      ><a
+        href="#data"
+        :class="{ active: activeSection === 'data' }"
+        :aria-current="activeSection === 'data' ? 'location' : undefined"
+        @click="activeSection = 'data'"
+        >数据与许可</a
+      >
       <a
         v-if="item.related.length || item.interpretation?.versionChanges"
         href="#relations"
+        :class="{ active: activeSection === 'relations' }"
+        :aria-current="activeSection === 'relations' ? 'location' : undefined"
+        @click="activeSection = 'relations'"
         >版本关系</a
-      ><a href="#sources">参考资料</a>
+      ><a
+        href="#sources"
+        :class="{ active: activeSection === 'sources' }"
+        :aria-current="activeSection === 'sources' ? 'location' : undefined"
+        @click="activeSection = 'sources'"
+        >参考资料</a
+      >
     </nav>
 
     <section id="samples" class="detail-section">
@@ -461,14 +554,14 @@ useHead(() => ({
         </article>
       </div>
       <p
-        v-if="missingProfileLabels.length && !item.composition"
+        v-if="
+          missingProfileLabels.length &&
+          !item.composition &&
+          item.dataProfile.disclosure === 'not-public'
+        "
         class="profile-missing"
       >
-        {{
-          item.dataProfile.disclosure === "not-public"
-            ? "官方未公开"
-            : "本站尚未整理"
-        }}：{{ missingProfileLabels.join("、") }}。可通过下方官方资料核对。
+        官方未公开：{{ missingProfileLabels.join("、") }}。可通过下方官方资料核对。
       </p>
       <div v-if="item.interpretation?.disclosure" class="data-disclosure">
         <h3>公开核验范围</h3>
@@ -601,9 +694,7 @@ useHead(() => ({
 
     <section id="sources" class="detail-section">
       <h2>参考资料</h2>
-      <p class="section-intro">
-        正文编号对应下列原始资料。同页不同段落可展开查看。
-      </p>
+      <p class="section-intro">正文引用编号对应以下原始资料。</p>
       <SourceList :groups="officialSources" />
       <template v-if="vendorReports.length">
         <div class="source-subheading">
@@ -627,7 +718,7 @@ useHead(() => ({
         class="research-notes"
       >
         <summary>资料核验记录 · {{ item.researchNotes.length }} 项</summary>
-        <p>以下说明本站核对资料的范围，不表示已独立运行评测或核实全部数据。</p>
+        <p>仅记录资料核对范围与来源依据。</p>
         <ul>
           <li v-for="note in item.researchNotes" :key="note.text">
             <p>

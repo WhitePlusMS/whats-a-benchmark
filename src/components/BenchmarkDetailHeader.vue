@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import { kindLabels } from "../content/catalog";
 import { benchmarkDetailIntros } from "../content/benchmarkDetailIntros";
 import { sampleAction } from "../lib/sampleAccess";
@@ -13,6 +13,9 @@ const props = defineProps<{
   selected: boolean;
 }>();
 defineEmits<{ toggle: [] }>();
+
+const copyState = ref<"idle" | "copied" | "failed">("idle");
+let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 const intro = computed(() => benchmarkDetailIntros[props.item.id]);
 const context = computed(
@@ -36,6 +39,58 @@ const lead = computed(() => intro.value?.lead ?? props.item.subtitle);
 const summary = computed(
   () => intro.value?.summary ?? props.item.officialDefinition.summary,
 );
+
+function buildMarkdownSummary(): string {
+  const b = props.item;
+  const pageUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}${window.location.pathname}`
+      : "";
+  const primarySource = b.sources[0]?.url;
+  const lines = [
+    `# ${b.name}`,
+    "",
+    `> ${lead.value}`,
+    "",
+    `- **发布方**：${b.publisher}`,
+    `- **类型与分类**：${[kindLabels[b.kind], props.categoryName].filter(Boolean).join(" · ")}`,
+    `- **版本**：${b.version}`,
+    `- **主要指标**：${b.metric.name} — ${b.metric.description}`,
+    `- **测什么**：${b.officialDefinition.task}`,
+    ...(primarySource ? [`- **官方来源**：${primarySource}`] : []),
+    ...(pageUrl ? [`- **站内详情**：${pageUrl}`] : []),
+  ];
+  return lines.join("\n");
+}
+
+async function copyMarkdown() {
+  if (copyTimer) clearTimeout(copyTimer);
+  const text = buildMarkdownSummary();
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+    copyState.value = "copied";
+  } catch {
+    copyState.value = "failed";
+  }
+  copyTimer = setTimeout(() => {
+    copyState.value = "idle";
+  }, 2400);
+}
+
+onBeforeUnmount(() => {
+  if (copyTimer) clearTimeout(copyTimer);
+});
 </script>
 
 <template>
@@ -72,6 +127,21 @@ const summary = computed(
       >
         <Icon name="compare" :size="17" />
         {{ selected ? "已加入对比" : "加入对比" }}
+      </button>
+      <button
+        type="button"
+        class="benchmark-header-copy"
+        :class="{ copied: copyState === 'copied' }"
+        @click="copyMarkdown"
+      >
+        <Icon :name="copyState === 'copied' ? 'tick' : 'copy'" :size="15" />
+        {{
+          copyState === "copied"
+            ? "已复制 Markdown"
+            : copyState === "failed"
+              ? "复制失败"
+              : "复制 Markdown 摘要"
+        }}
       </button>
     </div>
     <p v-if="item.id === 'human-eval'" class="benchmark-header-note">
@@ -138,7 +208,8 @@ const summary = computed(
   gap: 8px;
 }
 .benchmark-header-link,
-.benchmark-header-compare {
+.benchmark-header-compare,
+.benchmark-header-copy {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -147,14 +218,17 @@ const summary = computed(
   font-weight: 600;
 }
 .benchmark-header-link,
-.benchmark-header-compare[aria-pressed="true"] {
+.benchmark-header-compare[aria-pressed="true"],
+.benchmark-header-copy.copied {
   color: var(--accent-text);
 }
-.benchmark-header-compare {
+.benchmark-header-compare,
+.benchmark-header-copy {
   color: var(--text-secondary);
 }
 .benchmark-header-link:hover,
-.benchmark-header-compare:hover {
+.benchmark-header-compare:hover,
+.benchmark-header-copy:hover {
   color: var(--text-strong);
 }
 .benchmark-header-note {
