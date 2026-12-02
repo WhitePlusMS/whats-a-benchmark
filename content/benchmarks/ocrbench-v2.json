@@ -20,7 +20,8 @@
     "summary": "双语视觉文字评测，考查模型识别、定位和理解图像中文字，并据此完成推理。",
     "task": "理解图像文字、定位、解析并回答问题。",
     "sourceUrls": [
-      "https://github.com/Yuliang-Liu/MultimodalOCR"
+      "https://github.com/Yuliang-Liu/MultimodalOCR",
+      "https://arxiv.org/abs/2501.00321"
     ]
   },
   "taskContract": {
@@ -37,7 +38,9 @@
     "scale": [
       "10,000 个人工验证问答对，覆盖 31 类场景。"
     ],
-    "splits": [],
+    "splits": [
+      "作者固定评测输出含 7,400 条 en 任务、2,600 条 cn 任务；这是公开文件中按任务标签计数，不当作训练和验证划分。"
+    ],
     "fields": [
       "dataset_name",
       "type",
@@ -48,12 +51,14 @@
       "bbox"
     ],
     "files": [
-      "按语言和任务分类的数据"
+      "OCRBench_v2.json：任务标注。",
+      "EN_part/ 与 CN_part/：按任务组织的图像目录。"
     ],
     "sourceUrls": [
       "https://github.com/Yuliang-Liu/MultimodalOCR",
       "https://huggingface.co/datasets/morpheushoc/OCRBenchv2",
-      "https://huggingface.co/datasets/ling99/OCRBench_v2"
+      "https://huggingface.co/datasets/ling99/OCRBench_v2",
+      "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/pred_folder/internvl2_5_26b.json"
     ]
   },
   "dataAccess": {
@@ -81,18 +86,20 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "作者论文 Figure 10 公开一个方向判断例题；仅保留短引和答案，图片与题集整体不转载。",
+    "reason": "论文 Figure 10 可查看两道题的同题图像；该图也公开了参考答案。题卡默认不显示答案，也不转载图片。",
     "url": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
     "sourceUrls": [
       "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf"
     ]
   },
   "metric": {
-    "name": "综合得分",
-    "description": "官方按任务及语言汇总成绩，总分口径应与所报告版本一致。",
+    "name": "任务指标与分语种综合得分",
+    "description": "逐任务用对应指标评分，例如定位用 IoU、表格结构可用 TEDS。固定脚本先求各能力组题均值，再对组取等权平均，分别报告 en 和 cn。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/Yuliang-Liu/MultimodalOCR"
+      "https://github.com/Yuliang-Liu/MultimodalOCR",
+      "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/eval_scripts/get_score.py"
     ]
   },
   "limitations": [
@@ -101,6 +108,12 @@
       "sourceUrls": [
         "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/README.md",
         "https://huggingface.co/datasets/ling99/OCRBench_v2/raw/c7e7cdf23bdb6774661e9b0caf0d9935a42feb8b/README.md"
+      ]
+    },
+    {
+      "text": "模型不遵循答案格式时，提取与评分可能受影响；不同任务指标不能当作同一准确率比较。",
+      "sourceUrls": [
+        "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf"
       ]
     }
   ],
@@ -149,35 +162,102 @@
       "label": "作者固定评测输出记录（含题文与参考标注）",
       "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/pred_folder/internvl2_5_26b.json",
       "role": "data"
+    },
+    {
+      "label": "Figure 10 同题公开图例（含参考答案）",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf#page=41",
+      "role": "paper"
+    },
+    {
+      "label": "固定版本计分汇总脚本",
+      "url": "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/eval_scripts/get_score.py",
+      "role": "code"
+    },
+    {
+      "label": "作者 OCRBench v2 榜单",
+      "url": "https://huggingface.co/spaces/ling99/OCRBench-v2-leaderboard",
+      "role": "leaderboard"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "paper-figure10-museum",
-        "title": "论文公开例题：方向理解",
+        "title": "路牌照片 · 判断博物馆方向",
         "type": "record",
         "prompt": "根据图像判断去博物馆的方向。",
         "promptOrigin": "editorial",
-        "raw": "Which way is it to the museum?",
-        "explanation": "作者论文 Figure 10 的参考答案为 right；官方固定评测输出文件中 id=6010（textVQA / reasoning VQA en）的 question 与此短引仅首字母大小写不同，answers 同为 right。本站仍按论文图例定位，未展示图片，不能独立完成视觉评测；不将模型 predict 字段当作参考答案，也未证明论文图与数据图字节一致。",
+        "raw": {
+          "dataset_name": "textVQA",
+          "type": "reasoning VQA en",
+          "id": 6010,
+          "question": "which way is it to the museum?",
+          "answers": [
+            "right"
+          ]
+        },
+        "explanation": "在照片中定位指向博物馆的路牌，再读其箭头方向；不要把旁边的信号灯当成方向提示。",
         "source": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
         "license": "仅保留作者论文的必要短引及答案事实说明，不转载图片；官方仓库研究用途限制与官方数据卡 MIT 声明存在差异，未据此推定图像或完整题集可再发布。",
-        "split": "NeurIPS 2025 论文 / Figure 10 / Reasoning VQA",
+        "split": "论文 Figure 10 / 公开评测记录 id 6010",
         "excerpt": true,
-        "answer": "right（右）"
+        "answer": "right（右）",
+        "references": [
+          {
+            "label": "查看论文第 41 页的同题图（含参考答案）",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf#page=41"
+          }
+        ]
+      },
+      {
+        "id": "paper-figure10-translation",
+        "title": "场景文字 · 将招牌译成中文",
+        "type": "record",
+        "prompt": "读取图中招牌的英文，把识别到的内容译成中文，只返回译文。",
+        "promptOrigin": "editorial",
+        "raw": {
+          "dataset_name": "IC15_1811",
+          "type": "text translation cn",
+          "id": 9914,
+          "question": "Please translate the text shown in the image to Chinese.",
+          "answers": [
+            "创造力"
+          ]
+        },
+        "explanation": "这一例需要先辨认图中大写字母，再给出对应的中文词；只转写英文不满足任务要求。原始数据节选题面第一句及参考标注。",
+        "source": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "license": "仅保留作者论文的必要短引及答案事实说明，不转载图片；官方仓库研究用途限制与官方数据卡 MIT 声明存在差异，未据此推定图像或完整题集可再发布。",
+        "split": "论文 Figure 10 / 公开评测记录 id 9914",
+        "excerpt": true,
+        "answer": "创造力",
+        "references": [
+          {
+            "label": "查看论文第 41 页的同题图（含参考答案）",
+            "url": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf#page=41"
+          }
+        ]
       }
     ]
   },
   "researchNotes": [
     {
-      "text": "重新核对论文 PDF 第 41 页 Figure 10，确认 Reasoning VQA 题面和答案；该公开图例不是完整数据的再分发许可。",
+      "text": "复查 NeurIPS 2025 定稿第 41 页 Figure 10，核对方向与图中文字翻译两例。固定输出文件的参考标注分别为 id 6010、9914；predict 不作真值。未核图例与压缩数据包的图像字节是否相同。",
       "sourceUrls": [
+        "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/pred_folder/internvl2_5_26b.json"
+      ]
+    },
+    {
+      "text": "作者于 2024-12-31 发布，预印本首版同日提交；会议定稿发表于 NeurIPS 2025。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2501.00321",
+        "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/README.md",
         "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf"
       ]
     }
-  ]
+  ],
+  "releaseDate": "2024-12-31"
 }

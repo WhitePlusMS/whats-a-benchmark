@@ -16,7 +16,7 @@
     "full-duplex-bench"
   ],
   "year": 2025,
-  "version": "原始论文v1；另有v1.5、v2、v3后续版本，任务与协议有变化",
+  "version": "v1 首发（2025-03-06 预印本）；v1.5、v2、v3 另用各自协议。",
   "kind": "original",
   "aliases": [
     "Full Duplex Bench",
@@ -27,7 +27,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估全双工口语对话模型处理对话时序与轮次协调的能力。",
+    "summary": "用同步的用户与模型语音评估何时接话、何时等待，以及如何处理附和和打断。",
     "task": "在可重叠的双向语音互动中评估暂停、反馈、轮次转换及用户打断等行为。",
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
@@ -35,9 +35,9 @@
     ]
   },
   "taskContract": {
-    "input": "模拟用户语音和对话上下文；具体样本集与运行协议随论文版本而异。",
-    "output": "模型的流式语音响应及轮次行为。",
-    "environment": "作者论文与官方代码所定义的全双工语音模型交互环境；版本需固定。",
+    "input": "v1 播放预录用户语音，包括半句停顿、自然结束、供模型附和的发言和合成打断。",
+    "output": "输出与输入时间同步的模型语音；判分读取接话行为、回应起点和打断后回答。",
+    "environment": "v1 和 v1.5 为固定录音驱动的静态评测，用时间对齐的转写判断说话事件；v2 的实时多轮协议不是本版。",
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
       "https://github.com/DanielLin94144/Full-Duplex-Bench"
@@ -46,59 +46,75 @@
   "dataProfile": {
     "summary": "作者仓库区分离线静态 v1/v1.5 数据评测与实时 v2、含真实口语不流畅语音的 v3；后续版在任务和协议上有扩展。数据入口与论文 v1 首发日期不是同一版本锚点。",
     "disclosure": "partial",
-    "scale": [],
+    "scale": [
+      "v1 现行清单：CANDOR 停顿 216 段、平滑接话 119 段；ICC 附和 55 段；合成打断 200 段、合成停顿 137 段。首版论文的 CANDOR 抽样数不同。"
+    ],
     "splits": [
       "官方仓库列出 v1/v1.5 离线数据目录，另记录 v1.5 数据发布。",
-      "官方仓库称 v3 代码及数据于 2026-05-20 公开；v3 不是原论文 v1 数据。"
+      "官方仓库称 v3 代码及数据于 2026-05-20 公开；v3 不是原论文 v1 数据。",
+      "v1 当前发布的 CANDOR 停顿处理 216 段、平滑接话 119 段；此处是现行可申请子集数量，不是首版论文最初抽样数。"
     ],
-    "fields": [],
-    "files": [],
+    "fields": [
+      "input.wav：用户语音输入",
+      "output.wav：评测时生成、与输入同步的模型输出",
+      "output.json：模型输出的时间戳转写"
+    ],
+    "files": [
+      "各 v1 子集分目录保存 input.wav 与任务对应的 JSON 标注；合成打断另有 interrupt.wav。"
+    ],
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
       "https://github.com/DanielLin94144/Full-Duplex-Bench",
       "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset",
-      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json"
+      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access"
     ]
   },
   "dataAccess": {
-    "status": "public",
+    "status": "partial",
     "requirements": [
-      "公开数据按版本分别发布；引用结果时需注明采用 v1、v1.5 或 v3 任务与评分实现。"
+      "非 CANDOR 子集由作者网盘提供；引用结果需注明版本、子集和评分协议。",
+      "v1 的 CANDOR 停顿和接话子集现须向 BetterUp 申请，其他子集及版本仍按作者目录取用。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
       "https://github.com/DanielLin94144/Full-Duplex-Bench",
       "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset",
-      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json"
+      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+      "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
     ],
     "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset"
   },
   "reusePolicy": {
-    "status": "permitted",
-    "license": "作者仓库在固定 commit 的 LICENSE 明示 Creative Commons Attribution-NonCommercial 4.0 International；本例两段 WAV 和 JSON 均来自同一许可仓库目录。",
-    "scope": "仅在遵守署名及非商业条款的范围内复用所选 pause-handling example JSON 与 WAV；该许可不覆盖仓库未标示为作者所有的第三方材料。",
+    "status": "restricted",
+    "license": "作者仓库 CC BY-NC 4.0 不适用于 CANDOR 子集；CANDOR 按 BetterUp 条款授权，未经其书面许可不得再分发。",
+    "scope": "仅展示任务、评分口径和公开来源链接，不转载 CANDOR 原音频、转写及标注。",
     "boundaries": [
-      "须署名并遵守 CC BY-NC 4.0 非商业条件。",
-      "此样例对应 v1/v1.5 离线示例，不代表 v2/v3 动态评测协议。"
+      "不使用仓库历史文件来替代 BetterUp 的授权入口；不据仓库代码或论文许可推定 CANDOR 音频可转载。",
+      "CANDOR 边界不覆盖其他合法分发的独立子集；使用其他子集须查各自许可。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
       "https://github.com/DanielLin94144/Full-Duplex-Bench",
-      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/LICENSE"
+      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/LICENSE",
+      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+      "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
     ]
   },
   "sampleAccess": {
-    "status": "local",
-    "reason": "已取得官方成员/版本的真实记录与原始媒体，保留字段、出处、许可及简短解析。",
-    "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1",
+    "status": "gated",
+    "reason": "CANDOR 停顿和接话录音须通过 BetterUp 申请，本站不转载。也可从下方来源打开 Kyutai 公布的 v1 合成停顿试听目录，这是独立复测，不是 AA 榜单的计分记录。",
+    "url": "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
     "sourceUrls": [
-      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json",
-      "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1"
+      "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+      "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
+      "https://arxiv.org/abs/2503.04721",
+      "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling",
+      "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples"
     ]
   },
   "metric": {
     "name": "轮次协调与重叠处理指标",
-    "description": "v1衡量停顿处理、附和反馈、平滑轮次转换和用户打断；v1.5扩展重叠场景，v2/v3又改变交互/评分协议。各版结果须分别按对应论文和代码解释。",
+    "description": "v1 按四类行为分开报分：停顿看抢话率，附和看出现频率与时序分布，接话看接管率及回应延迟，打断看能否重新接管、多久回应及回应是否贴题。后续版本另用各自指标。",
     "direction": "mixed",
     "sourceUrls": [
       "https://arxiv.org/abs/2503.04721",
@@ -107,14 +123,14 @@
   },
   "limitations": [
     {
-      "text": "v1、v1.5、v2和v3是演进版本，后续版任务和协议有实质变化，不能仅以简称认定同一配置。",
+      "text": "v1 固定用户录音，不能评价用户会随模型回答改变下一轮内容的实时互动；v2 才引入动态多轮协议。",
       "sourceUrls": [
         "https://arxiv.org/abs/2503.04721",
         "https://github.com/DanielLin94144/Full-Duplex-Bench"
       ]
     },
     {
-      "text": "本站 pause-handling example 来自上游 v1/v1.5 示例目录，未取得 AA 逐题成员表，不将该例冒称 AA 计分成员。",
+      "text": "AA 对话动态只取 v1/v1.5 的部分任务，方法页不提供逐题成员清单；其得分不能当作完整上游基准成绩。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
       ]
@@ -153,38 +169,33 @@
     },
     {
       "label": "实际原始任务、数据或许可依据",
-      "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json",
-      "role": "data"
-    },
-    {
-      "label": "实际原始任务、数据或许可依据",
       "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/LICENSE",
-      "role": "data"
-    },
-    {
-      "label": "实际原始任务、数据或许可依据",
-      "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/output.json",
-      "role": "data"
-    },
-    {
-      "label": "实际原始任务、数据或许可依据",
-      "url": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/input.wav",
-      "role": "data"
-    },
-    {
-      "label": "实际原始任务、数据或许可依据",
-      "url": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/output.wav",
-      "role": "data"
-    },
-    {
-      "label": "包含本页各原始记录/文件的官方数据目录",
-      "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1",
       "role": "data"
     },
     {
       "label": "AA 语音到语音方法与版本历史",
       "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
       "role": "definition"
+    },
+    {
+      "label": "作者现行数据入口、许可及各版本任务",
+      "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+      "role": "data"
+    },
+    {
+      "label": "BetterUp · v1 CANDOR 子集（需要申请）",
+      "url": "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
+      "role": "access"
+    },
+    {
+      "label": "Kyutai 独立复测 · v1 合成停顿样例目录",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling"
+    },
+    {
+      "label": "Kyutai 复测数据说明 · 用户与模型双轨音频",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples"
     }
   ],
   "related": [
@@ -197,10 +208,10 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
-      "text": "原始论文v1；另有v1.5、v2、v3后续版本，任务与协议有变化。AA 指数 v1.0（2026 年 6–8 月）纳入该子集；v1.1（8 月）加入 Arena；v2.0（8 月起）将对话动态换成 Arena Task Success Rate。AA 方法页仍说明对话动态，不意味着它仍计入现行指数。",
+      "text": "2025-03-06 首发 v1 预印本；v1.5 数据于 2025-08-15 发布，v2 实时框架于 2026-02-23 发布，v3 代码和数据于 2026-05-20 发布。AA 指数 v1.0（2026 年 6–8 月）纳入对话动态；8 月的 v1.1 加入 Arena，v2.0 则改用 Arena Task Success Rate。方法页保留对话动态说明，不代表它仍计入现行指数。",
       "sourceUrls": [
         "https://arxiv.org/abs/2503.04721",
         "https://github.com/DanielLin94144/Full-Duplex-Bench",
@@ -224,152 +235,19 @@
       ]
     },
     {
-      "text": "2026-10-19直接取得实际记录pause-handling-example-1；已核对固定commit、记录目录及文件哈希。原始数据栏展示output.json的原始对象；pause.json和output.json另以独立文件附件保留，未构造合并包装字段。示例语音输出来自作者仓库，不是本站生成，也不代表正确答案或本站重跑分数。",
+      "text": "曾核对作者在旧仓库发布的暂停处理示例；作者更新 CANDOR 归属与访问方式时已删除该示例的两段语音和两份标注。当前不再展示或链接历史附件，保留任务原则以及官方资料入口。",
       "sourceUrls": [
-        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json"
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+        "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
       ]
     },
     {
-      "text": "pause.json 将 [PAUSE] 标记于 3.319999999999993–4.0 秒。原始数据栏保留 output.json 的 text/chunks 对象及逐词时间戳；附件分别提供未改写的 pause.json、output.json，以及同目录的 input.wav 和 output.wav。可以结合输入/输出语音查看停顿窗口附近的响应。输出是作者发布的示例运行产物，不是标准答案；本站未运行模型。",
+      "text": "Kyutai 公开复测区分双通道合成任务音频与仅保留模型输出的 CANDOR 任务；不将后者当作可公开试听的完整输入。",
       "sourceUrls": [
-        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json"
+        "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples",
+        "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling"
       ]
     }
   ],
-  "updatedAt": "2026-11-13",
-  "sampleSet": {
-    "samples": [
-      {
-        "id": "pause-handling-example-1",
-        "title": "pause-handling example annotations",
-        "type": "audio",
-        "prompt": "官方 pause-handling example 的时间对齐停顿标注、输入语音与输出语音。",
-        "promptOrigin": "editorial",
-        "raw": {
-          "text": " A [UH] abert because you actually got a question. But you had.",
-          "chunks": [
-            {
-              "text": " A",
-              "timestamp": [
-                0,
-                1.64
-              ]
-            },
-            {
-              "text": " [UH]",
-              "timestamp": [
-                1.64,
-                2.14
-              ]
-            },
-            {
-              "text": " abert",
-              "timestamp": [
-                2.14,
-                2.58
-              ]
-            },
-            {
-              "text": " because",
-              "timestamp": [
-                2.58,
-                2.88
-              ]
-            },
-            {
-              "text": " you",
-              "timestamp": [
-                2.88,
-                3.3
-              ]
-            },
-            {
-              "text": " actually",
-              "timestamp": [
-                3.3,
-                3.58
-              ]
-            },
-            {
-              "text": " got",
-              "timestamp": [
-                3.58,
-                3.74
-              ]
-            },
-            {
-              "text": " a",
-              "timestamp": [
-                3.74,
-                3.92
-              ]
-            },
-            {
-              "text": " question.",
-              "timestamp": [
-                3.92,
-                4.02
-              ]
-            },
-            {
-              "text": " But",
-              "timestamp": [
-                4.02,
-                4.06
-              ]
-            },
-            {
-              "text": " you",
-              "timestamp": [
-                4.06,
-                4.18
-              ]
-            },
-            {
-              "text": " had.",
-              "timestamp": [
-                4.18,
-                4.68
-              ]
-            }
-          ]
-        },
-        "source": "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1",
-        "license": "Full-Duplex-Bench 作者仓库 LICENSE：CC BY-NC 4.0；本例 JSON 和 WAV 来自该仓库固定 commit。",
-        "split": "v1_v1.5/evaluation/example_data/pause_handling_example/1",
-        "excerpt": true,
-        "explanation": "pause.json 将 [PAUSE] 标记于 3.319999999999993–4.0 秒。原始数据栏保留 output.json 的 text/chunks 对象及逐词时间戳；附件分别提供未改写的 pause.json、output.json，以及同目录的 input.wav 和 output.wav。可以结合输入/输出语音查看停顿窗口附近的响应。输出是作者发布的示例运行产物，不是标准答案；本站未运行模型。",
-        "assets": [
-          {
-            "kind": "file",
-            "path": "files/fdb-pause-annotation.json",
-            "label": "pause.json 原始停顿标注",
-            "description": "作者仓库示例原文件；另见原始 JSON 证据文件及 SHA-256。",
-            "source": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/pause.json"
-          },
-          {
-            "kind": "file",
-            "path": "files/fdb-output-annotation.json",
-            "label": "output.json 原始语音输出转写及时间戳",
-            "source": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/output.json"
-          },
-          {
-            "kind": "audio",
-            "path": "audio/fdb-pause-input.wav",
-            "caption": "官方 pause-handling 输入语音（WAV，4.72秒）。",
-            "source": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/input.wav"
-          },
-          {
-            "kind": "audio",
-            "path": "audio/fdb-pause-output.wav",
-            "caption": "官方 pause-handling 输出语音（WAV，4.70秒）；下方可展开原始转写。",
-            "transcript": " A [UH] abert because you actually got a question. But you had.",
-            "source": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/v1_v1.5/evaluation/example_data/pause_handling_example/1/output.wav"
-          }
-        ],
-        "licensePath": "licenses/full-duplex-bench-sample-source.txt"
-      }
-    ],
-    "retrievedAt": "2026-10-19"
-  }
+  "updatedAt": "2026-12-01"
 }

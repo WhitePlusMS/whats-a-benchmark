@@ -12,7 +12,9 @@
     "空间记忆"
   ],
   "publisher": "腾讯混元视觉生成团队",
-  "brandIds": [],
+  "brandIds": [
+    "tencent-editorial"
+  ],
   "year": 2026,
   "releaseDate": "2026-10-23",
   "version": "官方公开测试集",
@@ -74,7 +76,7 @@
     "license": "Apache-2.0（腾讯发布的评测数据集）。",
     "scope": "本站展示四个公开 test 记录的字段节选，保留原始键、结构及字段值。",
     "boundaries": [
-      "不转载演示视频、模型生成结果或其他来源素材；相对 NPZ 路径只是原始记录字段。"
+      "不转载演示视频或模型输出。同题 NPZ 通过作者固定链接下载，文件是参考相机轨迹，不是生成视频或评审记录。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
@@ -83,7 +85,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认展示真实 B3 测试记录的三段指令、相机按键和时轴；仍可切换其余三组。官方交互视频另列，未确认是该记录输出。",
+    "reason": "默认展示 B3-0007 三段连续控制的原始指令和时轴。B2、B3、B4 各可下载同题参考轨迹；官方演示视频是另一个案例。",
     "url": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
     "sourceUrls": [
       "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
@@ -96,7 +98,7 @@
   },
   "metric": {
     "name": "人工成对比较的净胜率",
-    "description": "分别按各组涉及的指令跟随、物理合理性、相机控制和记忆一致性评审；净胜率等于胜率减去负率，以百分点表示。",
+    "description": "按各组分别评审指令跟随、物理合理性、相机控制或记忆一致性。论文从 Hy-Nomas 视角报告与各对手的胜、平、负比例，净胜率等于胜率减负率（百分点）；不把四组混成一个总分。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/html/2610.36729v1#S7"
@@ -122,6 +124,14 @@
       "text": "训练过的标注员按组比较两种模型输出；每组有三名标注员。",
       "sourceUrls": [
         "https://arxiv.org/html/2610.36729v1#S7"
+      ]
+    },
+    "versionChanges": {
+      "text": "官方数据集首次公开提交是 2026-10-23；首份技术报告发布于 2026-10-27。本站案例使用 10-28 的固定数据仓库修订，不能把文档修订日期当作首发。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/commit/562d1e1ed91055d5ed90a03d4af4857f4f39d942",
+        "https://arxiv.org/abs/2610.36729v1",
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md"
       ]
     }
   },
@@ -186,12 +196,17 @@
       "label": "腾讯月球基地交替控制视频（非 B3-0007）",
       "url": "https://hy-nomas.hy.tencent.com/official_website_videos/cam500-0011_overlay.mp4",
       "role": "definition"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.36729v1",
+      "label": "首版报告（2026-10-27，UTC）",
+      "role": "paper"
     }
   ],
-  "verifiedAt": "2026-11-24",
-  "updatedAt": "2026-11-24",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-24",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "hy-nomas-b3-0007",
@@ -291,7 +306,10 @@
               "segment_control": "prompt",
               "keyIntervals": []
             }
-          ]
+          ],
+          "camera_trajectory_spec": {
+            "ground_truth_npz": "trajectories/Hy-Nomas-B3-0007.npz"
+          }
         },
         "source": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/bench3_multiturn_interleaved_control/bench3_multiturn_interleaved_control.json",
         "split": "bench3_multiturn_interleaved_control / test / Hy-Nomas-B3-0007",
@@ -314,7 +332,7 @@
               "text": "Have man uncapping honey frames hold the frame upright over the white crate and scrape the pale wax cappings off with a knife, glancing toward the camera before trimming the top edge. Push in slightly and hold a steadier medium close-up."
             }
           ],
-          "note": "时段和按键源自官方 B3-0007；秒数保留到三位小数。尚未确认同题公开视频，下方官方展示是另例。"
+          "note": "时段和按键源自官方 B3-0007；秒数保留到三位小数。可下载同题参考相机轨迹；下面的公开视频和论文图均为其他场景。"
         },
         "references": [
           {
@@ -324,6 +342,10 @@
           {
             "label": "查看论文图 10 · 海滨抚猫的 Bench-3 输出对比（另例）",
             "url": "https://arxiv.org/html/2610.36729v1/Hy-Nomas-Bench_overview_clear.png"
+          },
+          {
+            "label": "下载同题官方参考轨迹 · 685 帧（NPZ）",
+            "url": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/resolve/d9de365b6cbec9869026709de64c42833062b961/bench3_multiturn_interleaved_control/trajectories/Hy-Nomas-B3-0007.npz"
           }
         ],
         "assets": [
@@ -434,7 +456,13 @@
         "split": "bench2_multiturn_camera_control / test / Hy-Nomas-B2-0001",
         "license": "Apache-2.0 · 腾讯混元视觉生成团队；仅所列记录字段。",
         "licensePath": "licenses/hy-nomas-bench-apache-2-0.txt",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "下载同题官方参考轨迹 · 192 帧（NPZ）",
+            "url": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/resolve/d9de365b6cbec9869026709de64c42833062b961/bench2_multiturn_camera_control/trajectories/Hy-Nomas-B2-0001.npz"
+          }
+        ]
       },
       {
         "id": "hy-nomas-b4-0001",
@@ -529,7 +557,13 @@
         "split": "bench4_spatial_memory / test / Hy-Nomas-B4-0001",
         "license": "Apache-2.0 · 腾讯混元视觉生成团队；仅所列记录字段。",
         "licensePath": "licenses/hy-nomas-bench-apache-2-0.txt",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "下载同题官方参考轨迹 · 384 帧（NPZ）",
+            "url": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/resolve/d9de365b6cbec9869026709de64c42833062b961/bench4_spatial_memory/trajectories/Hy-Nomas-B4-0001.npz"
+          }
+        ]
       }
     ]
   }

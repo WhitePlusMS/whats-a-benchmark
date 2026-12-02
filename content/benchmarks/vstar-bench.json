@@ -11,8 +11,8 @@
   ],
   "publisher": "V*Bench 作者团队",
   "brandIds": [],
-  "year": 2024,
-  "version": "官方公开版本",
+  "year": 2023,
+  "version": "原版 V*Bench（CVPR 2024 定稿）",
   "kind": "original",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
@@ -20,7 +20,8 @@
     "summary": "V*Bench 测试模型在高分辨率图像中定位和理解细小视觉细节的能力。",
     "task": "查找目标细节并回答关于属性或空间关系的问题。",
     "sourceUrls": [
-      "https://github.com/penghao-wu/vstar"
+      "https://github.com/penghao-wu/vstar",
+      "https://vstar-seal.github.io/#Vstarbench"
     ]
   },
   "taskContract": {
@@ -38,7 +39,9 @@
     "scale": [
       "191 张 SA-1B 高分辨率图像，论文给出的平均分辨率约 2246 × 1582。"
     ],
-    "splits": [],
+    "splits": [
+      "test 共 191 题；direct_attributes 115 题、relative_position 76 题。两类是同一测试集的子任务。"
+    ],
     "fields": [
       "image",
       "text",
@@ -47,7 +50,7 @@
       "label"
     ],
     "files": [
-      "作者固定提交 d9ae62c903da0c98336e85c5ee89cd863b04b4da 的 test_questions.jsonl，实际读取 191 行。"
+      "test_questions.jsonl 记录题文、选项、标签及图像文件名；图像按子任务目录组织。"
     ],
     "sourceUrls": [
       "https://github.com/penghao-wu/vstar",
@@ -81,19 +84,21 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已实际下载作者固定版本 test 文件；节选一条论文公开展示的题目文本，不转载图片或完整选项。",
+    "reason": "保留原问和测试选项顺序。每题可单独打开固定版原图（不带答案）；论文图例也可对照，但会标亮答案。",
     "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
-      "https://arxiv.org/html/2312.14135v2"
+      "https://arxiv.org/html/2312.14135v2",
+      "https://arxiv.org/html/2312.14135v2#A2.F8"
     ]
   },
   "metric": {
     "name": "准确率",
-    "description": "按题目预测结果计算准确率。",
+    "description": "按所选选项是否正确计 0 或 1，分别报告两类准确率；总体对所有题等权平均，不是先取两个类别平均数。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/penghao-wu/vstar"
+      "https://github.com/penghao-wu/vstar",
+      "https://github.com/penghao-wu/vstar/blob/4ede6647959cfb59eeabd09286adf6a5f9478da0/vstar_bench_eval.py"
     ]
   },
   "limitations": [
@@ -101,6 +106,12 @@
       "text": "不同来源的模型报告如果只写 V*，需核对其是否采用同一 V*Bench 数据和设置。",
       "sourceUrls": [
         "https://github.com/penghao-wu/vstar"
+      ]
+    },
+    {
+      "text": "图像细节是核心输入；缩小图像可能丢失目标。该套题只覆盖属性和相对位置，不代表全部视觉理解能力。",
+      "sourceUrls": [
+        "https://vstar-seal.github.io/#Vstarbench"
       ]
     }
   ],
@@ -134,26 +145,92 @@
       "label": "V* 论文 v2 与许可说明",
       "url": "https://arxiv.org/abs/2312.14135v2",
       "role": "access"
+    },
+    {
+      "label": "作者项目页与子任务",
+      "url": "https://vstar-seal.github.io/#Vstarbench",
+      "role": "definition"
+    },
+    {
+      "label": "首版预印本",
+      "url": "https://arxiv.org/abs/2312.14135v1",
+      "role": "paper"
+    },
+    {
+      "label": "论文 Figure 8 对照图（含答案）",
+      "url": "https://arxiv.org/html/2312.14135v2#A2.F8",
+      "role": "paper"
+    },
+    {
+      "label": "固定作者计分脚本",
+      "url": "https://github.com/penghao-wu/vstar/blob/4ede6647959cfb59eeabd09286adf6a5f9478da0/vstar_bench_eval.py",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "test-18-stool",
         "title": "测试记录 18：物体材质",
         "type": "record",
-        "prompt": "识别画面中凳子的材质。",
+        "prompt": "看原图，判断凳子由什么材质制成。按原始测试选项回答：A 竹、B 钢、C 塑料、D 木。",
         "promptOrigin": "editorial",
-        "raw": "What is the material of the stool?",
-        "explanation": "作者固定版测试记录 18 的 label 为 C，对应选项 plastic；图片 direct_attributes/sa_9611.jpg 未复制，仅供原始入口查看。",
+        "raw": {
+          "image": "direct_attributes/sa_9611.jpg",
+          "text": "What is the material of the stool?",
+          "category": "direct_attributes",
+          "question_id": "18",
+          "label": "C"
+        },
+        "explanation": "需要先在复杂场景里找到凳子，再依据物体表面的视觉特征判断材质。原始数据节选问题首句及对应标签。",
         "source": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
         "license": "论文 v2 Figure 8 中同一问题文本 CC BY 4.0；作者测试文件的独立许可未明确；图像另受 SA-1B 数据使用条件约束，本站不转载图片。",
-        "split": "作者 test_questions.jsonl / question_id=18",
+        "split": "test / direct_attributes / question_id=18",
         "excerpt": true,
-        "answer": "C（plastic，塑料）"
+        "answer": "C（plastic，塑料）",
+        "references": [
+          {
+            "label": "打开同题原图（不含答案）",
+            "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/direct_attributes/sa_9611.jpg"
+          },
+          {
+            "label": "对照论文 Figure 8（含答案）",
+            "url": "https://arxiv.org/html/2312.14135v2#A2.F8"
+          }
+        ]
+      },
+      {
+        "id": "test-176-broom",
+        "title": "测试记录 176：扫把与折叠椅",
+        "type": "record",
+        "prompt": "看原图，判断扫把在折叠椅的哪一侧。按原始测试选项回答：A 右、B 左。",
+        "promptOrigin": "editorial",
+        "raw": {
+          "image": "relative_position/sa_71151.jpg",
+          "text": "Is the broom on the left or right side of the folded chair?",
+          "category": "relative_position",
+          "question_id": "176",
+          "label": "B"
+        },
+        "explanation": "要先在街景中分别定位扫把和折叠椅，再从观察者视角判断两者的相对位置。",
+        "source": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
+        "license": "论文 v2 Figure 8 中同一问题文本 CC BY 4.0；作者测试文件的独立许可未明确；图像另受 SA-1B 数据使用条件约束，本站不转载图片。",
+        "split": "test / relative_position / question_id=176",
+        "excerpt": true,
+        "answer": "B（left，左侧）",
+        "references": [
+          {
+            "label": "打开同题原图（不含答案）",
+            "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/relative_position/sa_71151.jpg"
+          },
+          {
+            "label": "对照论文 Figure 8（含答案）",
+            "url": "https://arxiv.org/html/2312.14135v2#A2.F8"
+          }
+        ]
       }
     ]
   },
@@ -164,6 +241,16 @@
         "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
         "https://arxiv.org/html/2312.14135v2"
       ]
+    },
+    {
+      "text": "预印本与项目页首发为 2023-12-21；会议定稿为 CVPR 2024。固定版题号 18 和 176 的原始图与 Figure 8 肉眼核对为同场景；图例选项展示顺序与数据标签不同，以测试文件顺序为准。未复制图片或重跑模型。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2312.14135v1",
+        "https://vstar-seal.github.io/#Vstarbench",
+        "https://arxiv.org/html/2312.14135v2#A2.F8",
+        "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+      ]
     }
-  ]
+  ],
+  "releaseDate": "2023-12-21"
 }

@@ -14,7 +14,7 @@
     }
   ],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "id": "mmmu",
   "name": "MMMU",
   "subtitle": "大学层次的多学科多模态理解与推理",
@@ -25,6 +25,7 @@
   ],
   "publisher": "MMMU 研究团队",
   "year": 2023,
+  "releaseDate": "2023-11-27",
   "version": "MMMU 原版",
   "metric": {
     "name": "正确率",
@@ -36,7 +37,15 @@
       "https://github.com/MMMU-Benchmark/MMMU#introduction"
     ]
   },
-  "limitations": [],
+  "limitations": [
+    {
+      "text": "原版 4 选 1 题型存在仅凭文本先验猜中的捷径偏差，且公开验证集长期暴露存在数据污染可能，后续常与 MMMU-Pro 区分报告。",
+      "sourceUrls": [
+        "https://github.com/MMMU-Benchmark/MMMU",
+        "https://arxiv.org/abs/2311.16502"
+      ]
+    }
+  ],
   "sources": [
     {
       "label": "MMMU 作者仓库",
@@ -95,7 +104,17 @@
     },
     {
       "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "官方开发集 · 物理 · 匀速圆周运动",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU/viewer/Physics/dev?row=0",
+      "role": "data"
+    },
+    {
+      "label": "官方开发集 · 数学 · 考试排程",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU/viewer/Math/dev?row=0",
       "role": "data"
     }
   ],
@@ -106,7 +125,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估模型结合大学层次学科知识理解图像并进行专业推理的能力；覆盖六大学科领域、30个学科及图表、地图、乐谱、化学结构等多种图像形式。",
+    "summary": "以大学专业题评测模型的多模态推理，区别在于跨 30 个学科使用多种视觉材料。",
     "task": "结合图像、题目和学科知识回答多学科问题，依具体题型提交选项或开放式答案。",
     "sourceUrls": [
       "https://github.com/MMMU-Benchmark/MMMU#introduction",
@@ -116,7 +135,7 @@
   },
   "taskContract": {
     "input": "英文专业问题、候选选项及零个或多个图像字段；图片可能包含解题所需信息。",
-    "output": "选择题答案，由官方评测解析并判定正误。",
+    "output": "按题型提交选项或简短开放式答案，由官方按题型解析并判定。",
     "environment": "静态多学科视觉问答；比较结果时记录 split、视觉处理、提示和工具设置。",
     "sourceUrls": [
       "https://huggingface.co/datasets/MMMU/MMMU",
@@ -147,7 +166,7 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "作者 GitHub 和 Hugging Face 数据集公开。数据卡当前列出 30 个子集和 3 个 split；仓库记录显示 2026-02 已发布 test set 答案，使本地评分成为可能。这个发布状态与论文初版“答案保留、通过 EvalAI 提交”的时期不同，应以当前数据 revision 为准。"
+      "作者 GitHub 和 Hugging Face 数据集公开。数据卡当前列出 30 个子集和 3 个 split；仓库记录显示 2026-02-12 已发布 test set 答案，使本地评分成为可能。这个发布状态与论文初版“答案保留、通过 EvalAI 提交”的时期不同，应以当前数据 revision 为准。"
     ],
     "url": "https://github.com/MMMU-Benchmark/MMMU#news",
     "sourceUrls": [
@@ -158,7 +177,7 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "Apache-2.0 · MMMU 数据卡对该数据集的声明；本页展示固定 revision 中的一条真实记录。",
+    "license": "Apache-2.0 · MMMU 数据卡对该数据集的声明；本页展示固定 revision 中的三条真实开发集记录及对应图片。",
     "scope": "所选 Accounting/dev 三条公开题目字段及明确关联的 image_1；原数据许可与上游图表版权声明并列保留，未外推到全题集素材。",
     "boundaries": [
       "数据卡要求标注遵守初始数据来源的版权和许可规则，并避免来自禁止复制与再分发网站的材料；如发现可能违规样本，核实后会移除。",
@@ -171,12 +190,14 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "3 条 Accounting/dev 真实题目均配关联的官方原始表格图，可切换查看题目、选项、答案、原始字段和逐题解析；没有用编辑绘制的图代替源数据。",
+    "reason": "站内三题为会计开发集，分别考查表格补项、月末资本与现金流。物理受力图和数学排程可在下方两个官方开发集入口查看。",
     "sourceUrls": [
       "https://huggingface.co/datasets/MMMU/MMMU",
       "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
       "https://huggingface.co/datasets/MMMU/MMMU/viewer/Accounting/dev?row=0",
-      "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3"
+      "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/MMMU/MMMU/viewer/Physics/dev?row=0",
+      "https://huggingface.co/datasets/MMMU/MMMU/viewer/Math/dev?row=0"
     ]
   },
   "researchNotes": [
@@ -189,7 +210,7 @@
       ]
     },
     {
-      "text": "未复跑基准或校准第三方/厂商分数。",
+      "text": "Hugging Face 仓库可能持续更新；",
       "sourceUrls": [
         "https://github.com/MMMU-Benchmark/MMMU#evaluation",
         "https://huggingface.co/datasets/MMMU/MMMU",
@@ -197,35 +218,15 @@
       ]
     },
     {
-      "text": "Hugging Face 仓库可能持续更新；本轮未固定 revision 或逐文件哈希。",
+      "text": "本轮对照固定开发集核实三道会计题、选项与图像；补充核实物理 dev_Physics_1、数学 dev_Math_1。后两者仅链接官方原题，未确认题图可转载。",
       "sourceUrls": [
-        "https://github.com/MMMU-Benchmark/MMMU#evaluation",
-        "https://huggingface.co/datasets/MMMU/MMMU",
-        "https://github.com/MMMU-Benchmark/MMMU#news"
-      ]
-    },
-    {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 2 条，现有 3 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Accounting/dev?row=0",
-        "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3",
-        "https://huggingface.co/datasets/MMMU/MMMU",
-        "https://github.com/MMMU-Benchmark/MMMU#disclaimers"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增2条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“MMMU Accounting · 现金流三项计算”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→3条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Accounting/dev?row=0",
-        "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3",
-        "https://huggingface.co/datasets/MMMU/MMMU",
-        "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
-        "https://github.com/MMMU-Benchmark/MMMU#news",
-        "https://github.com/MMMU-Benchmark/MMMU#evaluation"
+        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Physics/dev?row=0",
+        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Math/dev?row=0",
+        "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet"
       ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-10-19",
     "samples": [
@@ -241,7 +242,7 @@
           "$77,490"
         ],
         "answer": "D",
-        "explanation": "根据表格补全公司B的金额，原始 explanation 为空，官方答案为D。本轮发现旧raw.options漏了美元符号和金额前缀，已恢复为完整原选项；表格图和答案均保持官方值，中文解析不冒充源解题过程。",
+        "explanation": "根据同一列收入、费用、利得、损失与净收入的关系补全缺项；按表格列读取，不要把其他公司的数据混入。",
         "raw": {
           "id": "dev_Accounting_1",
           "question": "Each of the following situations relates to a different company. <image 1> For company B, find the missing amounts.",
@@ -268,16 +269,26 @@
             "caption": "原记录 image_1（Tables）；按公开 rows API 返回的 PNG 字节保存。",
             "source": "https://huggingface.co/datasets/MMMU/MMMU/viewer/Accounting/dev?row=0"
           }
+        ],
+        "references": [
+          {
+            "label": "另一个官方开发集案例 · 物理 · 匀速圆周运动",
+            "url": "https://huggingface.co/datasets/MMMU/MMMU/viewer/Physics/dev?row=0"
+          },
+          {
+            "label": "另一个官方开发集案例 · 数学 · 考试排程",
+            "url": "https://huggingface.co/datasets/MMMU/MMMU/viewer/Math/dev?row=0"
+          }
         ]
       },
       {
         "id": "official-case-mmmu-accounting-dev-2",
         "title": "MMMU Accounting · Hudson Roofing业主资本余额",
-        "type": "record",
+        "type": "choice",
         "promptOrigin": "editorial",
         "prompt": "Here are facts for the Hudson Roofing Company for December. <image 1> Assuming no investments or withdrawals, what is the ending balance in the owners' capital account?\nOptions (official string): ['$171,900', '$170,000', '$172,500', '$181,900']",
         "answer": "A",
-        "explanation": "需要用月初资本加本月收入、减本月费用得到月末资本。原图给出175,300、56,400和59,800，计算得到171,900，对应官方A；题面称 Hudson Roofing，图中写 Hudson Alexander，两处源文本均保持原样。完整原图、问题、选项和答案均保留。",
+        "explanation": "把月初资本与当月损益对齐：收入增加资本，费用减少资本。题面与原图对公司名称的写法不同，读取同一张表的三个金额。",
         "raw": {
           "id": "dev_Accounting_2",
           "question": "Here are facts for the Hudson Roofing Company for December. <image 1> Assuming no investments or withdrawals, what is the ending balance in the owners' capital account?",
@@ -289,7 +300,7 @@
           "question_type": "multiple-choice",
           "subfield": "Financial Accounting"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3",
+        "source": "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet",
         "license": "Apache-2.0 · MMMU 官方数据卡；所选原题及关联 image_1 原图，沿用数据卡的上游版权声明。来源响应与原PNG字节已核对，未重画。",
         "split": "config=Accounting / split=dev / row_idx=1 / id=dev_Accounting_2",
         "excerpt": true,
@@ -302,18 +313,24 @@
             "width": 694,
             "height": 139,
             "caption": "dev_Accounting_2 的官方 image_1 原图；未重画或改写数值。",
-            "source": "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3"
+            "source": "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet"
           }
+        ],
+        "options": [
+          "$171,900",
+          "$170,000",
+          "$172,500",
+          "$181,900"
         ]
       },
       {
         "id": "official-case-mmmu-accounting-dev-3",
         "title": "MMMU Accounting · 现金流三项计算",
-        "type": "record",
+        "type": "choice",
         "promptOrigin": "editorial",
         "prompt": "For 2015, calculate the cash flow from assets(1) ________, cash flow to creditors(2) ________, and cash flow to stockholders(3) ________.<image 1>\nOptions (official string): ['1): -$493.02 (2):-$2,384 (3):$1,890.98', '1): $1843.98 (2): -$2,384 (3):$493.02', '1): -$493.02 (2):  -$2,384 (3):-$1,890.98']",
         "answer": "C",
-        "explanation": "需要结合两年财务表区分经营现金流、净资本支出和营运资本变动，再推导债权人与股东的现金流。原始三个数值组合选项及官方C保持原值，负号和不同现金流方向不能省略；实际图表已附带，未另造报表或官方解题过程。",
+        "explanation": "用两年资产负债数据求变动，分别计算经营现金流、净资本支出和营运资本变动；区分向债权人与向股东的现金流。",
         "raw": {
           "id": "dev_Accounting_3",
           "question": "For 2015, calculate the cash flow from assets(1) ________, cash flow to creditors(2) ________, and cash flow to stockholders(3) ________.<image 1>",
@@ -325,7 +342,7 @@
           "question_type": "multiple-choice",
           "subfield": "Financial Accounting"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3",
+        "source": "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet",
         "license": "Apache-2.0 · MMMU 官方数据卡；所选原题及关联 image_1 原图，沿用数据卡的上游版权声明。来源响应与原PNG字节已核对，未重画。",
         "split": "config=Accounting / split=dev / row_idx=2 / id=dev_Accounting_3",
         "excerpt": true,
@@ -338,8 +355,13 @@
             "width": 451,
             "height": 415,
             "caption": "dev_Accounting_3 的官方 image_1 原图；未重画或改写数值。",
-            "source": "https://datasets-server.huggingface.co/rows?dataset=MMMU%2FMMMU&config=Accounting&split=dev&offset=0&length=3"
+            "source": "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet"
           }
+        ],
+        "options": [
+          "1): -$493.02 (2):-$2,384 (3):$1,890.98",
+          "1): $1843.98 (2): -$2,384 (3):$493.02",
+          "1): -$493.02 (2):  -$2,384 (3):-$1,890.98"
         ]
       }
     ]

@@ -4,7 +4,7 @@
   ],
   "related": [],
   "kind": "original",
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-12-01",
   "id": "screenspot-pro",
   "name": "ScreenSpot-Pro",
   "subtitle": "高分辨率专业界面中的GUI元素定位能力",
@@ -15,18 +15,34 @@
   ],
   "publisher": "ScreenSpot-Pro 研究团队",
   "year": 2025,
+  "releaseDate": "2025-01-03",
   "version": "ScreenSpot-Pro",
   "metric": {
     "name": "定位准确率",
     "direction": "higher",
-    "description": "官方榜单注明结果使用 greedy decoding，并报告 micro-average。指标为目标 UI 元素 grounding accuracy；官方表格按软件和元素类型展示。复现结果应标出输入分辨率、缩放、坐标映射/判定实现、greedy decoding、微平均方式和各类子分数，不把定位准确率解释为整套界面任务成功率。",
+    "description": "以目标框内命中率计分；预测为边界框时，以预测框中心作定位点。官方榜单使用贪心解码，并按样例做微平均。",
     "sourceUrls": [
       "https://gui-agent.github.io/grounding-leaderboard/",
       "https://arxiv.org/abs/2504.07981",
-      "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro"
+      "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
+      "https://arxiv.org/html/2504.07981v1"
     ]
   },
-  "limitations": [],
+  "limitations": [
+    {
+      "text": "只测一张静态截图中的单个元素定位，不衡量实际点击后的状态变化或多步软件任务是否完成。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2504.07981v1"
+      ]
+    },
+    {
+      "text": "目标越小，定位通常越难。输入缩放、裁剪和坐标回映射会影响命中率，比较时应注明这些设置。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2504.07981v1",
+        "https://gui-agent.github.io/grounding-leaderboard/"
+      ]
+    }
+  ],
   "sources": [
     {
       "label": "ScreenSpot-Pro 作者论文",
@@ -72,6 +88,21 @@
       "label": "已核对的数据结构与版本来源（2026-10-21）",
       "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/tree/210e78d3844251110bff86c95835ebd37a6930fa/annotations",
       "role": "data"
+    },
+    {
+      "label": "作者首发公告（2025-01-03；早于 arXiv 预印本）",
+      "url": "https://huggingface.co/blog/Ziyang/screenspot-pro",
+      "role": "release"
+    },
+    {
+      "label": "AutoCAD · 插入块固定版原生标注",
+      "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/autocad_windows.json",
+      "role": "data"
+    },
+    {
+      "label": "Linux · 启动应用程序固定版原生标注",
+      "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/linux_common_linux.json",
+      "role": "data"
     }
   ],
   "status": "published",
@@ -91,8 +122,8 @@
   },
   "taskContract": {
     "input": "专业软件截图及描述目标控件的自然语言指令。",
-    "output": "目标元素的屏幕坐标或区域定位。",
-    "environment": "高分辨率、多操作系统的专业桌面软件界面；结果依坐标解码、缩放和命中判定配置。",
+    "output": "返回目标元素的位置。可以输出一个点，也可以输出边界框后以框中心判定。",
+    "environment": "静态截图，不需启动应用。截图来自 macOS、Windows 和 Linux 的专业软件与系统界面。",
     "sourceUrls": [
       "https://gui-agent.github.io/grounding-leaderboard/",
       "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
@@ -100,7 +131,7 @@
     ]
   },
   "dataProfile": {
-    "summary": "ScreenSpot-Pro按应用/平台提供公开截图标注JSON；即使Viewer未配置，也可以从实际文件检查字段和标注条数。",
+    "summary": "作者公开了按应用与平台划分的标注 JSON 和对应原始截图。",
     "disclosure": "partial",
     "scale": [
       "论文/数据卡报告23个应用、5个行业、3种操作系统；对应分组与文件数不是同一个单位。",
@@ -111,7 +142,7 @@
       "固定公开annotations文件的字段并集：application、bbox、group、id、img_filename、img_size、instruction、instruction_cn、platform、ui_type；具体记录的可选字段以原文件为准。"
     ],
     "files": [
-      "annotations/*.json保存应用/平台标注，screenshots/保存关联截图；Dataset Viewer没有配置不会阻止读取这些公开JSON。"
+      "annotations/*.json保存应用/平台标注，images/保存关联截图；Dataset Viewer没有配置不会阻止读取这些公开JSON。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2504.07981",
@@ -124,7 +155,7 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "作者项目页和 Hugging Face 文件列表公开可访问；作者明确说明 viewer 未配置，原因是高分辨率图片加载。公开文件可用不代表其中的截图已取得适用于 本站 再发布的独立授权。"
+      "作者在 Hugging Face 提供标注和截图文件；原始数据集未配置高分辨率截图的在线 Viewer。"
     ],
     "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
     "sourceUrls": [
@@ -137,7 +168,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "作者 Hugging Face 数据卡和代码项目标注 MIT。",
-    "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+    "scope": "只展示选定的公开标注对象与原始任务文字；同题截图通过作者入口查看，不在本站托管。",
     "boundaries": [
       "截图中的第三方 UI、图标、商标和内容权利未逐项核实，不能由 MIT 标签推定可复制托管。",
       "本站只链接作者资料，不镜像截图或摘录界面内容。"
@@ -150,13 +181,15 @@
   "sampleAccess": {
     "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
     "status": "local",
-    "reason": "3条真实native定位标注可切换，bbox/图像尺寸/原文件名保留；第三方软件截图未本地展示。",
+    "reason": "五条真实标注覆盖 macOS、Windows、Linux 的文本控件与图标。可先从每题打开作者截图，再展开参考标注框；不把外链当作站内截图。",
     "sourceUrls": [
       "https://arxiv.org/html/2504.07981v1",
       "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
       "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/vscode_macos.json",
       "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/main/README.md",
-      "https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding/blob/main/LICENSE"
+      "https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding/blob/main/LICENSE",
+      "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/autocad_windows.json",
+      "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/linux_common_linux.json"
     ]
   },
   "researchNotes": [
@@ -179,7 +212,7 @@
       ]
     },
     {
-      "text": "已核对26个annotations JSON的字段并集；本轮未下载截图或新增媒体授权。",
+      "text": "已核对26个annotations JSON的字段并集；",
       "sourceUrls": [
         "https://arxiv.org/abs/2504.07981",
         "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/main/README.md",
@@ -188,17 +221,7 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 2 条，现有 3 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://arxiv.org/html/2504.07981v1",
-        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
-        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/vscode_macos.json",
-        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/main/README.md",
-        "https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding/blob/main/LICENSE"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：保留三条native annotation字段及bbox，旧Blur Dissolve的ui_type纠正为text；第三方软件截图未作为许可已确认媒体发布。 展示记录1→3条；核验日期不是发布日期。",
+      "text": "保留三条native annotation字段及bbox，旧Blur Dissolve的ui_type纠正为text；第三方软件截图未作为许可已确认媒体发布。",
       "sourceUrls": [
         "https://arxiv.org/html/2504.07981v1",
         "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
@@ -215,18 +238,29 @@
       "sourceUrls": [
         "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json"
       ]
+    },
+    {
+      "text": "2026-12-01 复核固定版中三条既有标注及两条新增标注。首发采用作者 2025-01-03 公告，早于 arXiv 预印本。只展示标注；参考答案按钮内的数组是 bbox 原值，依次为左上和右下像素坐标。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/autocad_windows.json",
+        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/linux_common_linux.json",
+        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
+        "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/vscode_macos.json",
+        "https://huggingface.co/blog/Ziyang/screenspot-pro",
+        "https://arxiv.org/html/2504.07981v1"
+      ]
     }
   ],
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "screenspot-pro-davinci-blur-dissolve",
         "title": "DaVinci Resolve 文本控件定位任务",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "ScreenSpot-Pro 的 DaVinci annotation 指令为 “Blur Dissolve”，bbox 和屏幕尺寸按原记录展示；没有把对应截图像素放入本候选，因此缺图时不能完成实际定位任务。",
+        "prompt": "在作者提供的 DaVinci Resolve 截图里，定位名为 Blur Dissolve（模糊溶解）的控件。",
         "raw": {
           "img_filename": "davinci_mac/screenshot_2024-12-05_23-12-15.png",
           "bbox": [
@@ -247,18 +281,25 @@
           "ui_type": "text",
           "group": "Creative"
         },
-        "explanation": "raw 是官方固定修订 210e78d3844251110bff86c95835ebd37a6930fa 的 annotations/davinci_macos.json 中 id=davinci_macos_10 的完整原生对象，逐字段与该记录一致。该记录 ui_type=text，不再沿用论文图例的 icon 标签；图像文件名、bbox 和屏幕尺寸均保留源值。此条是定位标注，不包含对应截图像素，不能单独作为完整视觉输入。",
+        "explanation": "这是按元素名称定位文本控件。作答时标出它在原尺寸截图中的位置。",
         "source": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
         "license": "固定修订的数据卡标注 MIT；本条仅保留所选 annotation 对象，不含截图像素。数据卡标签不自动覆盖第三方软件界面、图标、商标及截图内容的独立转载权，不把论文 CC BY 4.0 当作该标注记录或界面素材的授权依据。",
         "split": "官方 annotations/davinci_macos.json · davinci_macos_10 · application=davinci · platform=macos · ui_type=text；未据此推断 train/dev/test 划分",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "查看作者公开的同题截图（外链）",
+            "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/images/davinci_mac/screenshot_2024-12-05_23-12-15.png"
+          }
+        ],
+        "answer": "[460, 1344, 709, 1375]"
       },
       {
         "id": "screenspot-pro-davinci_macos_0",
         "title": "davinci / linked selection",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "在 davinci macOS 截图中定位“linked selection”，官方标注框为像素坐标。截图原始入口见证据；候选页没有嵌入截图。",
+        "prompt": "在作者提供的 DaVinci Resolve 截图里，定位 linked selection（联动选择）。",
         "raw": {
           "img_filename": "davinci_mac/screenshot_2024-12-01_19-58-24.png",
           "bbox": [
@@ -279,18 +320,25 @@
           "ui_type": "icon",
           "group": "Creative"
         },
-        "explanation": "这是 ScreenSpot-Pro 官方 davinci macOS 标注文件中的实际记录：目标是“linked selection”，bbox=[2042, 1153, 2067, 1182]，图像尺寸=[3456, 2234]，类型=icon，所属组=Creative。原始截图已作为本地取证文件保存并记录 SHA-256；截图含第三方软件界面，故权利待逐项审查，不作为已获准转载的网页媒体。",
+        "explanation": "要求定位联动选择的图标，不是执行一次联动选择操作。",
         "source": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/davinci_macos.json",
         "license": "HF 数据卡在观察 HEAD 210e78d3844251110bff86c95835ebd37a6930fa 标注 license=MIT；具体截图的第三方软件界面权利未据此推定，图像仅本地取证。仅此条实际annotation对象及其ID/坐标字段，不含图像字节。",
         "split": "官方 annotations/davinci_macos.json · davinci_macos_0 · application=davinci · platform=macos",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "查看作者公开的同题截图（外链）",
+            "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/images/davinci_mac/screenshot_2024-12-01_19-58-24.png"
+          }
+        ],
+        "answer": "[2042, 1153, 2067, 1182]"
       },
       {
         "id": "screenspot-pro-vscode_macos_0",
         "title": "vscode / Refresh the file explorer.",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "在 vscode macOS 截图中定位“Refresh the file explorer.”，官方标注框为像素坐标。截图原始入口见证据；候选页没有嵌入截图。",
+        "prompt": "在作者提供的 VS Code 截图里，定位刷新文件资源管理器的控件。",
         "raw": {
           "img_filename": "vscode_mac/screenshot_2024-12-03_15-15-02.png",
           "bbox": [
@@ -311,11 +359,96 @@
           "ui_type": "icon",
           "group": "Dev"
         },
-        "explanation": "这是 ScreenSpot-Pro 官方 vscode macOS 标注文件中的实际记录：目标是“Refresh the file explorer.”，bbox=[473, 183, 503, 219]，图像尺寸=[2560, 1664]，类型=icon，所属组=Dev。原始截图已作为本地取证文件保存并记录 SHA-256；截图含第三方软件界面，故权利待逐项审查，不作为已获准转载的网页媒体。",
+        "explanation": "需要根据控件功能识别图标；这里的目标是刷新资源管理器，不是重新加载整个窗口。",
         "source": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/vscode_macos.json",
         "license": "HF 数据卡在观察 HEAD 210e78d3844251110bff86c95835ebd37a6930fa 标注 license=MIT；具体截图的第三方软件界面权利未据此推定，图像仅本地取证。仅此条实际annotation对象及其ID/坐标字段，不含图像字节。",
         "split": "官方 annotations/vscode_macos.json · vscode_macos_0 · application=vscode · platform=macos",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "查看作者公开的同题截图（外链）",
+            "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/images/vscode_mac/screenshot_2024-12-03_15-15-02.png"
+          }
+        ],
+        "answer": "[473, 183, 503, 219]"
+      },
+      {
+        "id": "screenspot-pro-autocad_windows_1",
+        "title": "AutoCAD · 插入块",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在作者提供的 Windows AutoCAD 截图里，定位 Insert Block（插入块）控件。",
+        "raw": {
+          "img_filename": "autocad_windows/screenshot_2024-11-29_21-08-27.png",
+          "bbox": [
+            4,
+            64,
+            40,
+            132
+          ],
+          "instruction": "Insert Block",
+          "instruction_cn": "插入块",
+          "id": "autocad_windows_1",
+          "application": "autocad",
+          "platform": "windows",
+          "img_size": [
+            3840,
+            1080
+          ],
+          "ui_type": "text",
+          "group": "CAD"
+        },
+        "explanation": "目标是进入插入块功能的控件，不是图纸上已经存在的一个块。",
+        "source": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/autocad_windows.json",
+        "license": "作者数据卡标注 MIT。本条仅展示一个原生标注对象，不包含截图文件。",
+        "split": "官方 annotations/autocad_windows.json · autocad_windows_1 · CAD · windows",
+        "excerpt": true,
+        "answer": "[4, 64, 40, 132]",
+        "references": [
+          {
+            "label": "查看作者公开的同题截图（外链）",
+            "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/images/autocad_windows/screenshot_2024-11-29_21-08-27.png"
+          }
+        ]
+      },
+      {
+        "id": "screenspot-pro-linux_common_linux_1",
+        "title": "Linux · 启动应用程序",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在作者提供的 Linux 桌面截图里，定位用于启动应用程序的图标。",
+        "raw": {
+          "img_filename": "common_linux/Screenshot from 2024-12-06 23-49-38.png",
+          "bbox": [
+            8,
+            2099,
+            57,
+            2146
+          ],
+          "instruction": "i want to launch apps",
+          "instruction_cn": "我想启动应用程序",
+          "id": "linux_common_linux_1",
+          "application": "linux_common",
+          "platform": "linux",
+          "img_size": [
+            3456,
+            2160
+          ],
+          "ui_type": "icon",
+          "group": "OS"
+        },
+        "explanation": "指令描述用户想做什么，而非照抄控件名称；定位入口即可，不用真的启动某个应用。",
+        "source": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/linux_common_linux.json",
+        "license": "作者数据卡标注 MIT。本条仅展示一个原生标注对象，不包含截图文件。",
+        "split": "官方 annotations/linux_common_linux.json · linux_common_linux_1 · OS · linux",
+        "excerpt": true,
+        "answer": "[8, 2099, 57, 2146]",
+        "references": [
+          {
+            "label": "查看作者公开的同题截图（外链）",
+            "url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/images/common_linux/Screenshot%20from%202024-12-06%2023-49-38.png"
+          }
+        ]
       }
     ]
   }

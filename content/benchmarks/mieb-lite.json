@@ -24,7 +24,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "MIEB 的轻量任务子集，用于评估图像嵌入模型的多任务能力。",
+    "summary": "用较小的任务集合评估图像和图文嵌入，保留完整 MIEB 所覆盖的任务类型。",
     "task": "在多个图像表示、跨模态检索及相关视觉任务上比较嵌入模型。",
     "sourceUrls": [
       "https://arxiv.org/abs/2504.10471",
@@ -34,11 +34,12 @@
   },
   "taskContract": {
     "input": "图像、文本或任务规定的跨模态查询/候选集合。",
-    "output": "嵌入向量、相似度或排序结果，按子任务指标评分。",
-    "environment": "论文和 MTEB 任务实现所定义的评估流程；不同实验引用完整MIEB或lite时需区分。",
+    "output": "模型输出嵌入向量，由各任务的分类器、聚类或检索流程使用。",
+    "environment": "按 MTEB 的 MIEB(lite) 定义运行。RESISC45 使用冻结的图像嵌入和线性分类器，不是直接生成场景名称。",
     "sourceUrls": [
       "https://arxiv.org/abs/2504.10471",
-      "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf"
+      "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+      "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
     ]
   },
   "dataProfile": {
@@ -47,9 +48,11 @@
     "scale": [
       "MIEB-lite包括51个任务；完整MIEB包括130个任务"
     ],
-    "splits": [],
+    "splits": [
+      "各成员独立划分；RESISC45 图像分类按任务定义在 test 分组计分。"
+    ],
     "fields": [
-      "以下仅为本站所选上游mteb/resisc45记录字段，不是MIEB-lite全部51项任务的统一schema。",
+      "RESISC45 原生字段示例，并非套件统一格式：",
       "image",
       "label",
       "image_id"
@@ -61,18 +64,20 @@
       "https://docs.mteb.org/api/benchmark/",
       "https://leaderboard.mteb.org/",
       "https://github.com/embeddings-benchmark/mteb",
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1",
-      "https://docs.mteb.org/overview/available_benchmarks/"
+      "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
+      "https://docs.mteb.org/overview/available_benchmarks/",
+      "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/benchmarks/benchmarks/benchmarks.py#L2712-L2772",
+      "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
     ]
   },
   "dataAccess": {
     "status": "public",
     "url": "https://huggingface.co/datasets/mteb/resisc45",
     "requirements": [
-      "数据行和源图已实际取得；本站仅展示标注，原图再分发许可未明确。"
+      "公开查看器可切换到 test 分组。原图再分发许可未明确。"
     ],
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1"
+      "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
     ]
   },
   "reusePolicy": {
@@ -88,25 +93,26 @@
       "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
       "https://huggingface.co/datasets/mteb/resisc45",
       "https://huggingface.co/datasets/mteb/resisc45/raw/main/README.md",
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1"
+      "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已实际取得官方lite成员的真实记录；本站展示标注节选，原图许可未明确，不复制图像。",
-    "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1",
+    "reason": "保留一条正式 RESISC45 测试记录及原始分类标签，可到作者维护的数据查看器看对应图；不在站内嵌入原图。",
+    "url": "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1",
+      "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
       "https://docs.mteb.org/overview/available_benchmarks/"
     ]
   },
   "metric": {
     "name": "各图像嵌入子任务指标",
-    "description": "该套件由不同图像与图文任务组成，评价指标按具体子任务定义；不要把某一子任务指标当作整个 MIEB-lite 的唯一总分。引用模型结果时须报告所跑任务集合与各自指标。",
+    "description": "各成员独立计分：RESISC45 线性分类看准确率，聚类看归一化互信息，视觉语义相似度看 Spearman 相关。单任务分数不是 MIEB-lite 的整体表现。",
     "direction": "mixed",
     "sourceUrls": [
       "https://arxiv.org/abs/2504.10471",
-      "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf"
+      "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+      "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
     ]
   },
   "limitations": [
@@ -118,10 +124,11 @@
       ]
     },
     {
-      "text": "具体任务的数据许可和来源各异；论文公开不自动意味着所有底层图像可再发布。",
+      "text": "RESISC45 的线性分类成绩反映冻结图像嵌入能否支持下游分类，不等同于不训练分类器的零样本表现。",
       "sourceUrls": [
         "https://arxiv.org/abs/2504.10471",
-        "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf"
+        "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
       ]
     }
   ],
@@ -153,11 +160,11 @@
     },
     {
       "label": "实际原始任务、数据或许可依据",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1",
+      "url": "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
       "role": "data"
     },
     {
-      "label": "实际原始任务、数据或许可依据",
+      "label": "旁证：Caltech101 原资料（不是此 lite 样例）",
       "url": "https://data.caltech.edu/records/mzrjq-6wc02",
       "role": "data"
     },
@@ -180,13 +187,23 @@
       "label": "Image-Text, Lite · MTEB Leaderboard",
       "url": "https://leaderboard.mteb.org/benchmark/MIEB%28lite%29",
       "role": "definition"
+    },
+    {
+      "label": "MTEB 固定代码 · MIEB-lite 成员清单",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/benchmarks/benchmarks/benchmarks.py#L2712-L2772",
+      "role": "code"
+    },
+    {
+      "label": "MTEB 固定代码 · RESISC45 线性分类、数据修订及 test 分组",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
-      "text": "MIEB-lite：MIEB论文定义的51项轻量子集",
+      "text": "2025-04-14 是 MIEB 首版论文提交日，其后正式发表于 ICCV 2025。Lite 保留 51 项，不能与 130 项的完整版本互换。",
       "sourceUrls": [
         "https://arxiv.org/abs/2504.10471",
         "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf"
@@ -194,14 +211,14 @@
     }
   },
   "releaseDate": "2025-04-14",
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "samples": [
       {
         "id": "resisc45-test-0",
-        "title": "RESISC45 · rectangular_farmland_124真实标注",
+        "title": "RESISC45 · 遥感场景分类",
         "type": "record",
-        "prompt": "MIEB(lite)官方清单中的RESISC45遥感场景分类任务：实际test记录rectangular_farmland_124的标签为31，原图尺寸256×256。本站展示标注节选，完整图像见官方数据行。",
+        "prompt": "根据遥感图像判断它属于 45 个场景类别中的哪一类。到官方数据查看器选择 test 分组，可看首条对应图像。",
         "promptOrigin": "editorial",
         "raw": {
           "image": {
@@ -211,11 +228,22 @@
           "label": 31,
           "image_id": "rectangular_farmland_124"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1",
+        "source": "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
         "license": "MTEB RESISC45 数据卡 license 原值为 unknown；图像文件仅保存为本地许可核查证据，不在样例媒体中发布。",
-        "split": "default/test row_idx=0; image_id=rectangular_farmland_124",
+        "split": "default/test · 第 1 行（row_idx=0）",
         "excerpt": true,
-        "explanation": "本条实际取回的记录属于RESISC45，官方MIEB(lite)清单明确包含该任务；先前找到的Caltech101属于其他MIEB分支，已排除。raw仅节选原生image的宽高、label和image_id；已省略会过期的签名图片URL，稳定数据行入口保留。原图许可未明确，因此本站不嵌入或再分发图像，这里不能单独完成看图分类；不能把未附图说成官方无数据，也不把较大MIEB分支的案例冒充lite。"
+        "explanation": "这是测试集原标注的节选。原始数据保留图像尺寸、类别字段和图像编号，省略临时签名地址。",
+        "answer": "31（官方类别编号）",
+        "references": [
+          {
+            "label": "查看原图：数据查看器选择 test 第 1 行",
+            "url": "https://huggingface.co/datasets/mteb/resisc45"
+          },
+          {
+            "label": "查看这条记录的原始字段",
+            "url": "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
+          }
+        ]
       }
     ],
     "retrievedAt": "2026-11-06"
@@ -224,20 +252,28 @@
     {
       "text": "历史错误记录（2026-11-06 已更正：300×300和标签43不属于当前这条RESISC45记录，不能作为本条证据）：2026-10-19直接取得实际记录resisc45-test-0；已核对来源文件、版本或响应快照、记录定位与哈希。原图已实际取回，固有尺寸300×300；原行标签为43。当前资料没有此图的逐图授权，本站未复制图片，也没有把数字43猜成类别名，因此这里仅为真实标注节选，不能单独完成看图分类。原始数据保留实际image元信息及label，不能据“本站未附图”说官方没有图像数据。",
       "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1"
+        "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
       ]
     },
     {
       "text": "本条实际取回的记录属于RESISC45，官方MIEB(lite)清单明确包含该任务；先前找到的Caltech101属于其他MIEB分支，已排除。raw仅节选原生image的宽高、label和image_id；已省略会过期的签名图片URL，稳定数据行入口保留。原图许可未明确，因此本站不嵌入或再分发图像，这里不能单独完成看图分类；不能把未附图说成官方无数据，也不把较大MIEB分支的案例冒充lite。",
       "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1",
+        "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
         "https://docs.mteb.org/overview/available_benchmarks/"
       ]
     },
     {
       "text": "2026-11-06 实读 RESISC45 default/test 第0行响应（1567字节，SHA-256 486b7c6e8408bcad8c50bd464c531e1ec10d6dd74c541a91588a740f807d7e8d）：image_id=rectangular_farmland_124，label=31，宽高256×256，与当前样例字段一致。纠正历史备注中的另一记录尺寸/标签，并移除raw的过期签名图片URL；数据卡许可仍unknown，不新增或嵌入原图。该rows是响应快照，未标为不可变修订。",
       "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=mteb%2Fresisc45&config=default&split=test&offset=0&length=1"
+        "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
+      ]
+    },
+    {
+      "text": "固定 MTEB 代码确认 lite 成员 RESISC45 使用 a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259 的 test 分组，和同名数据的 RESISC45ZeroShot 任务不是同一评估流程。之前的 rows 响应仍是公开接口快照，不冒称已逐字比对固定 Parquet。",
+      "sourceUrls": [
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/benchmarks/benchmarks/benchmarks.py#L2712-L2772",
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31",
+        "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
       ]
     }
   ]

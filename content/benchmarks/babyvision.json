@@ -15,6 +15,7 @@
     "babyvision"
   ],
   "year": 2026,
+  "releaseDate": "2026-01-10",
   "version": "BabyVision; BabyVision-Gen; BabyVision-Mini subset",
   "kind": "original",
   "aliases": [
@@ -23,7 +24,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估多模态模型较少依赖语言知识的基础视觉感知与推理能力，涵盖四大类、22个子类的388项任务；另设BabyVision-Gen探索用图形生成作答。",
+    "summary": "看图判断图形差异、运动轨迹、空间关系或规律；Gen 变体改用在图上标注作答。",
     "task": "MLLM 轨回答包含图像的视觉问题；另有 BabyVision-Gen 轨要求图像生成模型以图形标注作答。",
     "sourceUrls": [
       "https://arxiv.org/abs/2601.06521",
@@ -43,14 +44,14 @@
     "disclosure": "partial",
     "scale": [
       "论文：388 个项目；22 个子类；4 类。",
-      "HF Collection Viewer 显示 BabyVision 388 行、BabyVision-Gen 280 行；行数口径未与论文统计核对。",
+      "主轨查看器 388 行、Gen 轨查看器 280 行，和论文报告相符。",
       "BabyVision-Mini 是 20 个视觉任务的 pilot 子集。"
     ],
     "splits": [
-      "所查论文、README 未确认统一的 train/validation/test split 名称。"
+      "两个 Hugging Face 发布包的文件分组均标为 train；这是发布时的 split 名称，不表示这些题是论文用来训练模型的集合。"
     ],
     "fields": [
-      "MLLM 样本包含图像、视觉问题与 ground truth；Gen 轨含指令、生成图及 ground-truth 图；统一完整 schema 未核实。"
+      "主轨含图、题面和参考答案；Gen 查看器发布 image、generationPrompt 与 answerImage，后者是参考图，不是评测模型生成的成绩或答案。"
     ],
     "files": [
       "官方仓库列出 babyvision_data.zip、babyvision_gen_data.zip、mllm_results.zip；HF 有 MLLM 与 Gen Viewer。"
@@ -59,7 +60,9 @@
       "https://arxiv.org/abs/2601.06521",
       "https://github.com/UniPat-AI/BabyVision",
       "https://huggingface.co/collections/UnipatAI/babyvision",
-      "https://unipat.ai/blog/BabyVision"
+      "https://unipat.ai/blog/BabyVision",
+      "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md",
+      "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0"
     ]
   },
   "dataAccess": {
@@ -76,22 +79,26 @@
   },
   "reusePolicy": {
     "status": "restricted",
-    "license": "官方 README 只称 released for research purposes；没有明确标准再分发许可。",
+    "license": "作者 Hugging Face 数据卡标为 MIT；GitHub README 另称用于研究。论文说明部分题图来自网络、筛选标准为可用于学术研究，不能据数据卡推定每张底层图均可公开再发布。",
     "scope": "本站保留公开方法、数据入口与核验事实，不转载题文、答案、题图或结果图；research purposes 声明不等于明确再分发授权。",
     "boundaries": [
-      "未取得明确许可前不复制数据样例、题图、答案或结果图。"
+      "本站不镜像来源权利未单独核实的题图或结果图。"
     ],
     "sourceUrls": [
-      "https://github.com/UniPat-AI/BabyVision"
+      "https://github.com/UniPat-AI/BabyVision",
+      "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md",
+      "https://arxiv.org/html/2601.06521v2#S3.SS1"
     ]
   },
   "sampleAccess": {
     "status": "license-pending",
-    "reason": "作者公开文章的7个视觉示例已实际读取，但未核实题文、答案和图片的再发布许可。为遵守现有不复制边界，本站撤回题文答案及HTML样例；完整示例请查看官方入口，不表示官方没有数据。",
+    "reason": "可在作者数据查看器打开同一题 #445：给一张 7×7 图案阵列，找出唯一不同的图案并输出行列坐标。另可查看 Gen 轨的正式图像任务。两种任务的题图权利未独立核实，本站不复制。",
     "url": "https://www.unipat.ai/blog/BabyVision",
     "sourceUrls": [
       "https://www.unipat.ai/blog/BabyVision",
-      "https://github.com/UniPat-AI/BabyVision"
+      "https://github.com/UniPat-AI/BabyVision",
+      "https://huggingface.co/datasets/UnipatAI/BabyVision/viewer/default/train?row=0",
+      "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0"
     ]
   },
   "metric": {
@@ -105,7 +112,7 @@
   },
   "limitations": [
     {
-      "text": "仓库仅写 research purposes，未确定公开转载许可；数据包可下载不代表可再分发。",
+      "text": "数据卡标注 MIT 不等于第三方图像权利已厘清，另见论文的图像采集说明。",
       "sourceUrls": [
         "https://github.com/UniPat-AI/BabyVision"
       ]
@@ -125,6 +132,21 @@
     }
   ],
   "sources": [
+    {
+      "label": "主轨固定数据卡 · split 与 MIT 标记",
+      "url": "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md",
+      "role": "data"
+    },
+    {
+      "label": "官方数据查看器 · 第 0 行（taskId 445，含图）",
+      "url": "https://huggingface.co/datasets/UnipatAI/BabyVision/viewer/default/train?row=0",
+      "role": "data"
+    },
+    {
+      "label": "作者论文 §3.1 · 图像收集与权利范围",
+      "url": "https://arxiv.org/html/2601.06521v2#S3.SS1",
+      "role": "paper"
+    },
     {
       "label": "BabyVision 作者论文（v1 2026-01-10；v2 2026-07-07）",
       "url": "https://arxiv.org/abs/2601.06521",
@@ -169,10 +191,15 @@
       "label": "UniPat AI BabyVision official gallery article",
       "url": "https://www.unipat.ai/blog/BabyVision",
       "role": "release"
+    },
+    {
+      "label": "作者 Gen 轨查看器：原题图、标注指令和参考图",
+      "url": "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchNotes": [
     {
       "text": "完整任务 split、字段 schema、每个类别/子类项目计数未核实。",
@@ -190,21 +217,6 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 6 条，现有 7 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://www.unipat.ai/blog/BabyVision",
-        "https://github.com/UniPat-AI/BabyVision"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：七个实际公开卡片含题文和作者答案；raw保留源HTML及图像定位，未镜像题图，不冒称完整视觉输入。 展示记录1→7条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://www.unipat.ai/blog/BabyVision",
-        "https://github.com/UniPat-AI/BabyVision",
-        "https://huggingface.co/collections/UnipatAI/babyvision"
-      ]
-    },
-    {
       "text": "2026-11-06 实读官方文章HTML（148234字节，SHA-256 eed23988fc35d4a6b8010b6c62949a585022a375291c02bb361807dd1ef4b2fa）：原七卡在将CDN绝对图像路径还原为源相对路径后均与连续原文匹配，页面重复嵌入不构成更多独立题。旧卡实际包含题文和答案，与本站既有“许可明确前不复制”边界矛盾，因此撤回整个题卡而不是放宽许可；公开可读性与再发布权分开，未新增任何媒体。",
       "sourceUrls": [
         "https://www.unipat.ai/blog/BabyVision",
@@ -212,5 +224,15 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-06"
+  "updatedAt": "2026-12-01",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-01-10 是论文首版；官方发布文章为 01-12，论文 v2 为 07-07。主轨、Gen 图像作答轨与 20 题 Mini pilot 不互换。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2601.06521",
+        "https://unipat.ai/blog/BabyVision",
+        "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0"
+      ]
+    }
+  }
 }

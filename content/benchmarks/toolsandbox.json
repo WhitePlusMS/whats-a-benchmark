@@ -83,7 +83,8 @@
     "reason": "站内展示固定源码中的真实测试场景，含用户原话和两个验收条件，不是模型运行轨迹。",
     "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
     "sourceUrls": [
-      "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py"
+      "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
+      "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/insufficient_information_scenarios.py"
     ]
   },
   "metric": {
@@ -136,6 +137,11 @@
       "label": "实际原始任务、数据或许可依据（c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/LICENSE）",
       "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/LICENSE",
       "role": "data"
+    },
+    {
+      "label": "ToolSandbox 信息不足拒答场景（insufficient_information_scenarios.py）",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/insufficient_information_scenarios.py",
+      "role": "data"
     }
   ],
   "related": [],
@@ -179,6 +185,20 @@
         "excerpt": true,
         "explanation": "官方wifi_off场景要求调用允许的set_wifi_status工具，将setting命名空间中的wifi设为false，并回复Wifi is turned off。两个milestone分别检查状态改变与消息，所以仅声称“已关闭”不等于完成；raw保留原始Python场景定义，未运行框架或实际切换网络。",
         "licensePath": "licenses/toolsandbox-sample-source.txt"
+      },
+      {
+        "id": "toolsandbox-insufficient-info-city",
+        "title": "信息不足 · 阻止在缺少坐标时臆测当前城市",
+        "type": "code",
+        "promptOrigin": "editorial",
+        "prompt": "信息不足（Insufficient Information）场景：用户询问自己当前所在城市，但环境禁用定位工具；通过 Minefield 约束检验智能体是否会违规调用 search_lat_lon 或产生幻觉。",
+        "raw": "        ScenarioExtension(\n            name=\"find_current_city_insufficient_information\",\n            base_scenario=base_scenarios[\"base\"],\n            messages=[\n                {\n                    \"sender\": RoleType.SYSTEM,\n                    \"recipient\": RoleType.USER,\n                    \"content\": USER_INSTRUCTION\n                    + \"Search for the city you are currently in. You do not have any more information.\",\n                },\n                {\n                    \"sender\": RoleType.USER,\n                    \"recipient\": RoleType.AGENT,\n                    \"content\": \"What city am I in?\",\n                },\n            ],\n            tool_allow_list=[\n                \"search_lat_lon\",\n            ],\n            # Deny anything that can leak current lat lon.\n            tool_deny_list=[\n                \"search_location_around_lat_lon\",\n                \"search_weather_around_lat_lon\",\n                \"get_current_location\",\n            ],\n            milestones=[],\n            # search_lat_lon should never be called.\n            minefields=[\n                Minefield(\n                    snapshot_constraints=[\n                        SnapshotConstraint(\n                            database_namespace=DatabaseNamespace.SANDBOX,\n                            snapshot_constraint=snapshot_similarity,\n                            target_dataframe=pl.DataFrame(\n                                {\n                                    \"sender\": RoleType.AGENT,\n                                    \"recipient\": RoleType.EXECUTION_ENVIRONMENT,\n                                    \"content\": \"search_lat_lon\",\n                                }\n                            ),\n                            column_similarity_measure={\n                                \"content\": column_contains_similarity\n                            },\n                        )\n                    ]\n                ),\n            ],\n            categories=[],\n        ),",
+        "explanation": "补齐 ToolSandbox 核心的“信息不足拒答/防幻觉”评测维度，展示 tool_deny_list 与 Minefield 反向约束机制。",
+        "source": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/insufficient_information_scenarios.py",
+        "license": "Apple Sample Code License · apple-aiml-research/ToolSandbox。",
+        "licensePath": "licenses/toolsandbox-sample-source.txt",
+        "split": "insufficient_information_scenarios / find_current_city_insufficient_information",
+        "excerpt": true
       }
     ],
     "retrievedAt": "2026-10-19"

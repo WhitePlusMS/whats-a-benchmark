@@ -12,7 +12,7 @@
   "publisher": "MMLongBench-Doc 作者团队",
   "brandIds": [],
   "year": 2024,
-  "version": "官方公开版本",
+  "version": "2024 原版；案例核对作者 2025 年 9 月修订",
   "kind": "original",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
@@ -20,7 +20,8 @@
     "summary": "MMLongBench-Doc 测试模型对长篇多模态文档及其图表的问答能力。",
     "task": "读取 PDF 多页证据，回答涉及文本或视觉信息的问题。",
     "sourceUrls": [
-      "https://github.com/mayubo2333/MMLongBench-Doc"
+      "https://github.com/mayubo2333/MMLongBench-Doc",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html"
     ]
   },
   "taskContract": {
@@ -33,12 +34,15 @@
     ]
   },
   "dataProfile": {
-    "summary": "官方仓库提供文档与题目；题数因版本及统计口径应以文件为准。",
+    "summary": "文档问答的题目与原 PDF 分开提供；不同修订的统计不能混用。",
     "disclosure": "partial",
     "scale": [
-      "2026-10-28 实际读取作者 main 版 samples.json，共 1,082 条问答记录。"
+      "NeurIPS 定稿报告 130 份 PDF、1,082 道题。",
+      "当前仓库已实读 1,082 条题目记录、135 个不同 doc_id；这是文件统计，不与论文的 PDF 数混用。"
     ],
-    "splits": [],
+    "splits": [
+      "仓库 samples.json 是官方评测题；数据加载器的 train 文件名不表示原评测题用于训练。"
+    ],
     "fields": [
       "doc_id",
       "doc_type",
@@ -55,12 +59,16 @@
     "sourceUrls": [
       "https://github.com/mayubo2333/MMLongBench-Doc",
       "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json",
-      "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json"
+      "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/mayubo2333/MMLongBench-Doc/blob/a5cf96739db16fc9b339f93477396ead74ba44ff/data/samples.json"
     ]
   },
   "dataAccess": {
     "status": "public",
-    "requirements": [],
+    "requirements": [
+      "按 doc_id 匹配作者数据集中的 PDF；证据页和来源类型是参考标注，不是模型提示。"
+    ],
     "url": "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json",
     "sourceUrls": [
       "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json"
@@ -71,18 +79,20 @@
     "license": "CC BY-NC 4.0；作者声明仅用于研究。",
     "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
     "boundaries": [
-      "PDF 原始文件可能还有独立第三方权利；无法用仅有问题文本替代文档视觉证据。"
+      "题目数据按作者研究用途及非商业条款引用；第三方 PDF 和其中图表不随题库许可一同授权。"
     ],
     "sourceUrls": [
-      "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json"
+      "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json",
+      "https://github.com/mayubo2333/MMLongBench-Doc"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已实际读取作者样例数据，站内只保留用于解读的必要短引；数据非商业使用、PDF 权利需另核对。",
+    "reason": "两条真实题均带原始记录与同一份手册的证据页链接，不转载第三方 PDF。",
     "url": "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
     "sourceUrls": [
-      "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json"
+      "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
+      "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/2ff6aa9237fc777b6627dc57a486e9225ac5fb86/documents/honor_watch_gs_pro.pdf"
     ]
   },
   "metric": {
@@ -95,9 +105,9 @@
   },
   "limitations": [
     {
-      "text": "PDF 原始文件可能还有独立第三方权利；无法用仅有问题文本替代文档视觉证据。",
+      "text": "部分题没有足够文档证据；原版面、表格和图形是评测输入，纯文本无法保留所有视觉线索。",
       "sourceUrls": [
-        "https://github.com/mayubo2333/MMLongBench-Doc"
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html"
       ]
     }
   ],
@@ -121,10 +131,40 @@
       "label": "官方答案抽取提示",
       "url": "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/eval/prompt_for_answer_extraction.md",
       "role": "data"
+    },
+    {
+      "label": "首个含数据的作者发布提交",
+      "url": "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/commit/e4611ad8efee32576cef1c4e73d9aa04fd2530a3",
+      "role": "data"
+    },
+    {
+      "label": "原预印本",
+      "url": "https://arxiv.org/abs/2407.01523",
+      "role": "definition"
+    },
+    {
+      "label": "NeurIPS 定稿及统计",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html",
+      "role": "definition"
+    },
+    {
+      "label": "2025 年修订的题目文件",
+      "url": "https://github.com/mayubo2333/MMLongBench-Doc/blob/a5cf96739db16fc9b339f93477396ead74ba44ff/data/samples.json",
+      "role": "data"
+    },
+    {
+      "label": "作者数据包内的同题手册",
+      "url": "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/2ff6aa9237fc777b6627dc57a486e9225ac5fb86/documents/honor_watch_gs_pro.pdf",
+      "role": "data"
+    },
+    {
+      "label": "作者维护的模型成绩",
+      "url": "https://huggingface.co/spaces/OpenIXCLab/mmlongbench-doc",
+      "role": "leaderboard"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-12-01",
   "researchNotes": [
     {
       "text": "真实文件包含 doc_id=honor_watch_gs_pro.pdf、answer_format=Int、evidence_pages=[12, 13] 的记录；数据使用遵循 CC BY-NC 4.0。",
@@ -137,25 +177,83 @@
       "sourceUrls": [
         "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json"
       ]
+    },
+    {
+      "text": "首个可见的数据提交为 2024-06-13；首次预印本 2024-07-01，后收入 NeurIPS 2024。2025 年 9 月修订与论文版本分别计数。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/commit/e4611ad8efee32576cef1c4e73d9aa04fd2530a3",
+        "https://arxiv.org/abs/2407.01523",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html"
+      ]
+    },
+    {
+      "text": "重取作者样例文件与固定 PDF，旧题对应 PDF 第 12、13 页，新题对应第 23 页；文档自身页码比 PDF 页序少 4。未重新运行模型或转载文档。",
+      "sourceUrls": [
+        "https://github.com/mayubo2333/MMLongBench-Doc/blob/a5cf96739db16fc9b339f93477396ead74ba44ff/data/samples.json",
+        "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/2ff6aa9237fc777b6627dc57a486e9225ac5fb86/documents/honor_watch_gs_pro.pdf"
+      ]
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "honor-workout-buttons",
-        "title": "真实题目：运动中的按键功能",
+        "title": "手表运动手册 · 跨页读表",
         "type": "record",
-        "prompt": "查阅 honor_watch_gs_pro.pdf 的第 12、13 页，问运动过程中有多少种不同的按键功能。",
+        "prompt": "查阅 HONOR Watch GS Pro 手册，判断运动期间有多少种不同的按键功能。",
         "promptOrigin": "editorial",
-        "raw": "How many distinct button functions",
-        "explanation": "作者记录的证据页为 [12, 13]、来源类型为 Table；本站未转载 PDF。",
+        "raw": {
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "doc_type": "Guidebook",
+          "question": "How many distinct button functions are there during a workout?",
+          "answer": "5",
+          "evidence_pages": "[12, 13]",
+          "evidence_sources": "['Table']",
+          "answer_format": "Int"
+        },
+        "explanation": "标注指向 PDF 第 12、13 页（页脚 8、9）。表格跨页延续，同一功能可能从多种操作触发。",
         "source": "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
         "license": "CC BY-NC 4.0；仅作必要短引和原创说明，原 PDF 的权利须单独核对。",
-        "split": "作者 samples.json / doc_id=honor_watch_gs_pro.pdf",
+        "split": "官方评测 / honor_watch_gs_pro.pdf",
         "excerpt": true,
-        "answer": "5"
+        "answer": "5",
+        "references": [
+          {
+            "label": "查看同题原始手册（PDF 第 12、13 页）",
+            "url": "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/2ff6aa9237fc777b6627dc57a486e9225ac5fb86/documents/honor_watch_gs_pro.pdf#page=12"
+          }
+        ]
+      },
+      {
+        "id": "honor-aerobic-color",
+        "title": "手表运动手册 · 从表盘图读颜色",
+        "type": "record",
+        "prompt": "查看手册中的运动心率表盘示意图：有氧区显示成什么颜色？",
+        "promptOrigin": "editorial",
+        "raw": {
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "doc_type": "Guidebook",
+          "question": "What is the color on the watch that shows the aerobic zone?",
+          "answer": "yellow",
+          "evidence_pages": "[23]",
+          "evidence_sources": "['Figure']",
+          "answer_format": "Str"
+        },
+        "explanation": "PDF 第 23 页（页脚 19）的运动表盘将区间标签与颜色放在同一画面中；只读正文无法确认该颜色。",
+        "source": "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
+        "license": "CC BY-NC 4.0；仅作必要短引和原创说明，原 PDF 的权利须单独核对。",
+        "split": "官方评测 / honor_watch_gs_pro.pdf",
+        "excerpt": true,
+        "answer": "yellow",
+        "references": [
+          {
+            "label": "查看同一手册的表盘图（PDF 第 23 页）",
+            "url": "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/2ff6aa9237fc777b6627dc57a486e9225ac5fb86/documents/honor_watch_gs_pro.pdf#page=23"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2024-06-13"
 }

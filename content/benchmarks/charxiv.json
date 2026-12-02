@@ -14,16 +14,17 @@
     "princeton-nlp"
   ],
   "year": 2024,
+  "releaseDate": "2024-06-26",
   "version": "descriptive / reasoning 任务",
   "kind": "original",
   "aliases": [
     "CharXiv Reasoning"
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估多模态模型理解科学论文真实图表的能力，分别测试基本图表元素的描述性理解，以及综合复杂视觉元素进行推理的能力；图表和问题均由人工专家筛选核验。",
+    "summary": "用真实科学论文图表提问，分别评测模型能否读出图表元素和综合图中信息作答。",
     "task": "针对论文图表完成描述题或推理题；模型依据图像及关联图表信息作答。",
     "sourceUrls": [
       "https://charxiv.github.io/",
@@ -32,7 +33,7 @@
   },
   "taskContract": {
     "input": "科学论文图表图像和对应的问题；描述题与推理题分开。",
-    "output": "文本描述或答案；test split 的 gold answer 置为 null 以减少泄漏。",
+    "output": "按问题要求返回刻度值、标签、图表描述，或跨图比较得到的结论。",
     "environment": "静态图像问答，不要求交互式 agent 环境；复现实验需固定 split 和任务模式。",
     "sourceUrls": [
       "https://github.com/princeton-nlp/CharXiv",
@@ -43,7 +44,7 @@
     "summary": "项目页报告 2,323 张图表；GitHub README 的图像目录计数为 2,333 张，属于两个不同的统计口径。",
     "disclosure": "partial",
     "scale": [
-      "项目网站称 2,323 张图表。",
+      "项目网站称 2,323 张图表；官方 Hugging Face 数据视图共 2,323 行（validation 1,000，test 1,323）。",
       "README 对图像目录计数为 2,333 张；本记录保留两种口径，不合并为一个总数。"
     ],
     "splits": [
@@ -78,34 +79,31 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "仓库将代码许可标为 Apache-2.0，问答文本标注 CC BY-SA 4.0；科学论文图表图像可能受原论文版权约束。",
-    "scope": "所选题目文本按官方数据卡 CC BY-SA 4.0 署名展示，并保留简短的官方答案标注和图表定位字段；不复制原论文图表、正文或媒体。",
+    "scope": "所选题目文本按官方数据卡 CC BY-SA 4.0 署名展示，并保留简短的官方答案标注和图表定位字段；仅展示其中一张核到原论文 CC BY 4.0 的同题图（2012.06308 的 Fig. S-2）；其他论文图表或正文不复制。",
     "boundaries": [
       "不得把文本许可扩展到论文原始图表图像。",
       "保留题目及图像与其各自来源的关联。"
     ],
     "sourceUrls": [
       "https://github.com/princeton-nlp/CharXiv#license",
-      "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+      "https://huggingface.co/datasets/princeton-nlp/CharXiv",
+      "https://arxiv.org/abs/2012.06308v1"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "5 条官方图表问题及短答案标注可切换查看；图表位置和来源保留，但原论文图像未复制，完整视觉输入需打开官方数据入口。",
+    "reason": "六条官方验证集案例覆盖描述与推理两种任务。论文 2012.06308 的同一张图配有两种题，其余四条可从各自的官方入口查看原图。",
     "sourceUrls": [
       "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1",
       "https://huggingface.co/datasets/princeton-nlp/CharXiv/blob/main/README.md",
-      "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=0&length=1",
-      "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=1&length=1",
-      "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=2&length=1",
-      "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=3&length=1",
-      "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=4&length=1",
+      "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
       "https://huggingface.co/datasets/princeton-nlp/CharXiv/resolve/main/README.md"
     ],
     "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1"
   },
   "metric": {
     "name": "正确率",
-    "description": "官方榜单按 descriptive 与 reasoning 分别报告准确率及子类结果。评测流水线生成模型响应，再由 GPT-4o 对答案评分；作者论文报告其评测数据与人类表现对比，但本记录不把论文发布时模型成绩作为当前榜单值\n",
+    "description": "官方分别报告描述题与推理题的正确率，并按题型细分。评测先生成模型回答，再由 GPT-4o 抽取并判分。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/princeton-nlp/CharXiv",
@@ -114,10 +112,10 @@
   },
   "limitations": [
     {
-      "text": "项目页的 2,323 与 README 的 2,333 图像计数不同，未通过固定 revision 的全量文件重新计数。",
+      "text": "官方正确率由 GPT-4o 对生成答案进行抽取和判定，比较不同来源的结果时，应确认使用同一判分设置和数据划分。",
       "sourceUrls": [
-        "https://charxiv.github.io/",
-        "https://github.com/princeton-nlp/CharXiv"
+        "https://github.com/princeton-nlp/CharXiv",
+        "https://charxiv.github.io/"
       ]
     },
     {
@@ -166,33 +164,33 @@
     },
     {
       "label": "案例原始数据精简字段来源",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=1&length=1",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=0&length=1",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=2&length=1",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=3&length=1",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=4&length=1",
+      "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
       "role": "data"
     },
     {
       "label": "2026-10-19 核验的官方原始记录",
       "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/resolve/main/README.md",
       "role": "data"
+    },
+    {
+      "label": "2012.06308 原论文与 Fig. S-2 许可",
+      "url": "https://arxiv.org/abs/2012.06308v1",
+      "role": "paper"
+    },
+    {
+      "label": "固定版 · 同一图的官方描述题与答案",
+      "url": "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/data/descriptive_val.json#L62-L81",
+      "role": "data"
+    },
+    {
+      "label": "固定版 · 第 5 类描述题的作答规则",
+      "url": "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/src/constants.py#L23-L25",
+      "role": "code"
+    },
+    {
+      "label": "固定版 · 描述题子图定位逻辑",
+      "url": "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/src/descriptive_utils.py#L155-L172",
+      "role": "code"
     }
   ],
   "researchNotes": [
@@ -204,127 +202,27 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-12-01 逐字段复核五条验证集推理题；按作者固定版本及同一张图的官方记录补一条描述题。沿用并核对现有 Fig. S-2 与署名，不复制其余论文图表。",
       "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=0&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=1&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=2&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=3&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=4&length=1",
-        "https://huggingface.co/datasets/princeton-nlp/CharXiv/resolve/main/README.md"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：题目/短答案/图表定位字段保留且去重到旧ID；论文图表未复制，完整视觉输入需访问源。 展示记录1→5条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=1&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=0&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=2&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=3&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=4&length=1",
-        "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1",
-        "https://huggingface.co/datasets/princeton-nlp/CharXiv/blob/main/README.md",
-        "https://huggingface.co/datasets/princeton-nlp/CharXiv/resolve/main/README.md",
-        "https://github.com/princeton-nlp/CharXiv",
-        "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+        "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/data/descriptive_val.json#L62-L81",
+        "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/src/constants.py#L23-L25",
+        "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/src/descriptive_utils.py#L155-L172",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "https://arxiv.org/abs/2012.06308v1"
       ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
-      {
-        "id": "charxiv-validation-row-1-2005-07253",
-        "title": "2005.07253 · 图表推理问题",
-        "type": "record",
-        "prompt": "哪条线相对 W_H 轴的 fi 值离得最远？",
-        "promptOrigin": "editorial",
-        "explanation": "题目要求哪条线相对 W_H 轴的 fi 值离得最远。官方 reasoning_a 标注为 lambda_L = 0.13；原问题、短答案和图表来源/布局字段保持原值。本站未复制图表，需通过官方数据入口查看实际图像，才能独立核对该答案。",
-        "raw": {
-          "original_id": "2005.07253",
-          "category": "cs",
-          "year": "20",
-          "figure_path": "images/2.jpg",
-          "original_figure_path": "arXiv_src_2005_024/2005/2005.07253/plots/plot-pareto-frontiers-2d-c-015-gamma-002-gridN-100.jpg",
-          "num_subplots": 1,
-          "subplot_row": 0,
-          "subplot_col": 0,
-          "subplot_loc": null,
-          "reasoning_q": "What is the name of the line that is the furthest away from its fi value from the W_H axis?",
-          "reasoning_q_source": 3,
-          "reasoning_a": "lambda_L = 0.13",
-          "reasoning_a_type": 1
-        },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=1&length=1",
-        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
-        "split": "config=default / split=validation / row_idx=1 / original_id=2005.07253",
-        "excerpt": true,
-        "answer": "lambda_L = 0.13"
-      },
-      {
-        "id": "session-accuracy-decline",
-        "title": "2004.10956 · 图表推理问题",
-        "type": "record",
-        "prompt": "在 5-way full-shot 设定中，哪种模型从 Session 1 到 Session 9 的准确率下降更多？",
-        "promptOrigin": "editorial",
-        "explanation": "题目要求在 5-way full-shot 设定中，哪种模型从 Session 1 到 Session 9 的准确率下降更多。官方 reasoning_a 标注为 Joint-CNN；原问题、短答案和图表来源/布局字段保持原值。本站未复制图表，需通过官方数据入口查看实际图像，才能独立核对该答案。",
-        "raw": {
-          "original_id": "2004.10956",
-          "category": "cs",
-          "year": "20",
-          "figure_path": "images/0.jpg",
-          "original_figure_path": "arXiv_src_2004_038/2004/2004.10956/figures/overall3.jpg",
-          "num_subplots": 2,
-          "subplot_row": 1,
-          "subplot_col": 2,
-          "subplot_loc": null,
-          "reasoning_q": "Which model shows a greater decline in accuracy from Session 1 to Session 9 in the 5-way full-shot scenario?",
-          "reasoning_q_source": 1,
-          "reasoning_a": "Joint-CNN",
-          "reasoning_a_type": 1
-        },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=0&length=1",
-        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
-        "split": "config=default / split=validation / row_idx=0 / original_id=2004.10956",
-        "excerpt": true,
-        "answer": "Joint-CNN"
-      },
-      {
-        "id": "surface-transition",
-        "title": "2004.04690 · 图表推理问题",
-        "type": "record",
-        "prompt": "哪个子图表面从最高值到最低值的过渡更平滑？",
-        "promptOrigin": "editorial",
-        "explanation": "题目要求哪个子图表面从最高值到最低值的过渡更平滑。官方 reasoning_a 标注为 (b) OPT；原问题、短答案和图表来源/布局字段保持原值。本站未复制图表，需通过官方数据入口查看实际图像，才能独立核对该答案。",
-        "raw": {
-          "original_id": "2004.04690",
-          "category": "cs",
-          "year": "20",
-          "figure_path": "images/3.jpg",
-          "original_figure_path": "arXiv_src_2004_017/2004/2004.04690/cifar10_test_err_normal.jpg",
-          "num_subplots": 2,
-          "subplot_row": 1,
-          "subplot_col": 2,
-          "subplot_loc": null,
-          "reasoning_q": "What is the name of the subplot with a smoother transition on the surface from highest to lowest values?",
-          "reasoning_q_source": 2,
-          "reasoning_a": "(b) OPT",
-          "reasoning_a_type": 1
-        },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=2&length=1",
-        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
-        "split": "config=default / split=validation / row_idx=2 / original_id=2004.04690",
-        "excerpt": true,
-        "answer": "(b) OPT"
-      },
       {
         "id": "blue-green-split-direction",
         "title": "2012.06308 · 图表推理问题",
         "type": "record",
         "prompt": "与其他子图相比，哪个子图中蓝色/绿色点的分割方向不同？",
         "promptOrigin": "editorial",
-        "explanation": "题目要求与其他子图相比，哪个子图中蓝色/绿色点的分割方向不同。官方 reasoning_a 标注为 (c)；原问题、短答案和图表来源/布局字段保持原值。本站未复制图表，需通过官方数据入口查看实际图像，才能独立核对该答案。",
+        "explanation": "这是跨子图的方向比较：观察蓝点和绿点的分界方向，而非哪种颜色位于哪一侧。",
         "raw": {
           "original_id": "2012.06308",
           "category": "cs",
@@ -340,11 +238,183 @@
           "reasoning_a": "(c)",
           "reasoning_a_type": 1
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=3&length=1",
-        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
+        "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "license": "题目与标注 CC BY-SA 4.0（CharXiv / Princeton NLP）；原论文 Fig. S-2 为 CC BY 4.0，图像沿用 CharXiv 的 JPEG 版本。",
         "split": "config=default / split=validation / row_idx=3 / original_id=2012.06308",
         "excerpt": true,
-        "answer": "(c)"
+        "answer": "(c)",
+        "licensePath": "licenses/charxiv-2012-06308-s2.txt",
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/charxiv-2012-06308-s2.jpg",
+            "alt": "2×2 彩色散点图，四个子图标为 (a) 到 (d)，右侧有共同色标。",
+            "width": 1024,
+            "height": 900,
+            "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+            "caption": "CharXiv 官方记录图；原论文 Fig. S-2，Weidi Wang 等，CC BY 4.0。"
+          }
+        ],
+        "references": [
+          {
+            "label": "原论文与图表许可（Fig. S-2）",
+            "url": "https://arxiv.org/abs/2012.06308v1"
+          }
+        ]
+      },
+      {
+        "id": "charxiv-validation-row-3-descriptive-q5",
+        "title": "2012.06308 · 读出横轴刻度",
+        "type": "record",
+        "prompt": "在第 2 行第 2 列的子图中，横轴上最右边的带标签刻度是多少？只写明示的刻度值；若横轴上下均有刻度，以底部为准，不加另标的单位或比例。",
+        "promptOrigin": "editorial",
+        "explanation": "这道描述题只从指定子图读出横轴刻度，不需要比较各子图的颜色分界。原始数据保留该道题的题型编号、短答案及图表定位字段。",
+        "raw": {
+          "category": "cs",
+          "year": "20",
+          "original_figure_path": "arXiv_src_2012_040/2012/2012.06308/neuron4.jpg",
+          "original_id": "2012.06308",
+          "figure_path": "images/5.jpg",
+          "num_subplots": 4,
+          "subplot_row": 2,
+          "subplot_col": 2,
+          "subplot_loc": null,
+          "descriptive_q2": 5,
+          "descriptive_a2": "1.2"
+        },
+        "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "license": "题目与标注 CC BY-SA 4.0（CharXiv / Princeton NLP）；原论文 Fig. S-2 为 CC BY 4.0，图像沿用 CharXiv 的 JPEG 版本。",
+        "split": "config=default / split=validation / row_idx=3 / original_id=2012.06308",
+        "excerpt": true,
+        "answer": "1.2",
+        "licensePath": "licenses/charxiv-2012-06308-s2.txt",
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/charxiv-2012-06308-s2.jpg",
+            "alt": "2×2 彩色散点图，四个子图标为 (a) 到 (d)，右侧有共同色标。",
+            "width": 1024,
+            "height": 900,
+            "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+            "caption": "CharXiv 官方记录图；原论文 Fig. S-2，Weidi Wang 等，CC BY 4.0。"
+          }
+        ],
+        "references": [
+          {
+            "label": "原论文与图表许可（Fig. S-2）",
+            "url": "https://arxiv.org/abs/2012.06308v1"
+          },
+          {
+            "label": "官方描述题和答案",
+            "url": "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/data/descriptive_val.json#L62-L81"
+          },
+          {
+            "label": "官方作答规则",
+            "url": "https://github.com/princeton-nlp/CharXiv/blob/7ebe88f78dee387691551f071abcb2b9e1a8025b/src/constants.py#L23-L25"
+          }
+        ]
+      },
+      {
+        "id": "charxiv-validation-row-1-2005-07253",
+        "title": "2005.07253 · 图表推理问题",
+        "type": "record",
+        "prompt": "哪条线相对 W_H 轴的 fi 值离得最远？",
+        "promptOrigin": "editorial",
+        "explanation": "这是单图中的极值比较：对照标示的参考轴，找出题目所指量在各曲线中离参考轴最远的一条。",
+        "raw": {
+          "original_id": "2005.07253",
+          "category": "cs",
+          "year": "20",
+          "figure_path": "images/2.jpg",
+          "original_figure_path": "arXiv_src_2005_024/2005/2005.07253/plots/plot-pareto-frontiers-2d-c-015-gamma-002-gridN-100.jpg",
+          "num_subplots": 1,
+          "subplot_row": 0,
+          "subplot_col": 0,
+          "subplot_loc": null,
+          "reasoning_q": "What is the name of the line that is the furthest away from its fi value from the W_H axis?",
+          "reasoning_q_source": 3,
+          "reasoning_a": "lambda_L = 0.13",
+          "reasoning_a_type": 1
+        },
+        "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
+        "split": "config=default / split=validation / row_idx=1 / original_id=2005.07253",
+        "excerpt": true,
+        "answer": "lambda_L = 0.13",
+        "references": [
+          {
+            "label": "在官方数据集查看本题原图",
+            "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1"
+          }
+        ]
+      },
+      {
+        "id": "session-accuracy-decline",
+        "title": "2004.10956 · 图表推理问题",
+        "type": "record",
+        "prompt": "在 5-way full-shot 设定中，哪种模型从 Session 1 到 Session 9 的准确率下降更多？",
+        "promptOrigin": "editorial",
+        "explanation": "这是跨时段比较：同一种模型只看第 1 节和第 9 节，再比较各模型准确率的下降幅度。",
+        "raw": {
+          "original_id": "2004.10956",
+          "category": "cs",
+          "year": "20",
+          "figure_path": "images/0.jpg",
+          "original_figure_path": "arXiv_src_2004_038/2004/2004.10956/figures/overall3.jpg",
+          "num_subplots": 2,
+          "subplot_row": 1,
+          "subplot_col": 2,
+          "subplot_loc": null,
+          "reasoning_q": "Which model shows a greater decline in accuracy from Session 1 to Session 9 in the 5-way full-shot scenario?",
+          "reasoning_q_source": 1,
+          "reasoning_a": "Joint-CNN",
+          "reasoning_a_type": 1
+        },
+        "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
+        "split": "config=default / split=validation / row_idx=0 / original_id=2004.10956",
+        "excerpt": true,
+        "answer": "Joint-CNN",
+        "references": [
+          {
+            "label": "在官方数据集查看本题原图",
+            "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=0"
+          }
+        ]
+      },
+      {
+        "id": "surface-transition",
+        "title": "2004.04690 · 图表推理问题",
+        "type": "record",
+        "prompt": "哪个子图表面从最高值到最低值的过渡更平滑？",
+        "promptOrigin": "editorial",
+        "explanation": "这是子图形态比较：对照各表面从高处到低处的变化趋势，不只比较峰值或谷值。",
+        "raw": {
+          "original_id": "2004.04690",
+          "category": "cs",
+          "year": "20",
+          "figure_path": "images/3.jpg",
+          "original_figure_path": "arXiv_src_2004_017/2004/2004.04690/cifar10_test_err_normal.jpg",
+          "num_subplots": 2,
+          "subplot_row": 1,
+          "subplot_col": 2,
+          "subplot_loc": null,
+          "reasoning_q": "What is the name of the subplot with a smoother transition on the surface from highest to lowest values?",
+          "reasoning_q_source": 2,
+          "reasoning_a": "(b) OPT",
+          "reasoning_a_type": 1
+        },
+        "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
+        "split": "config=default / split=validation / row_idx=2 / original_id=2004.04690",
+        "excerpt": true,
+        "answer": "(b) OPT",
+        "references": [
+          {
+            "label": "在官方数据集查看本题原图",
+            "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=2"
+          }
+        ]
       },
       {
         "id": "stay-home-zigzag",
@@ -352,7 +422,7 @@
         "type": "record",
         "prompt": "在居家率与每日新增 COVID-19 确诊数的关系中，哪个城市的变化最呈锯齿状？",
         "promptOrigin": "editorial",
-        "explanation": "题目要求在居家率与每日新增 COVID-19 确诊数的关系中，哪个城市的变化最呈锯齿状。官方 reasoning_a 标注为 Kansas City；原问题、短答案和图表来源/布局字段保持原值。本站未复制图表，需通过官方数据入口查看实际图像，才能独立核对该答案。",
+        "explanation": "这是多城市曲线比较：看居家率随日新增病例数变化时，走势是否反复折返。",
         "raw": {
           "original_id": "2005.06631",
           "category": "cs",
@@ -368,11 +438,17 @@
           "reasoning_a": "Kansas City",
           "reasoning_a_type": 1
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FCharXiv&config=default&split=validation&offset=4&length=1",
+        "source": "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
         "license": "CC BY-SA 4.0 · CharXiv / Princeton NLP；官方数据卡标注该许可，README明确题目按CC BY-SA 4.0发布。仅展示问题、短答案标注和定位元数据，原论文图表版权归原作者，图像未复制。",
         "split": "config=default / split=validation / row_idx=4 / original_id=2005.06631",
         "excerpt": true,
-        "answer": "Kansas City"
+        "answer": "Kansas City",
+        "references": [
+          {
+            "label": "在官方数据集查看本题原图",
+            "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=4"
+          }
+        ]
       }
     ]
   }

@@ -13,9 +13,11 @@
     "空间推理"
   ],
   "publisher": "Scale AI（与 Elorian、加州大学圣克鲁兹分校合作）",
-  "brandIds": [],
+  "brandIds": [
+    "scale"
+  ],
   "year": 2026,
-  "releaseDate": "2026-10-08",
+  "releaseDate": "2026-10-06",
   "version": "v2（arXiv:2610.08966v2）· 数据集快照 9add42c5",
   "kind": "original",
   "aliases": [
@@ -33,11 +35,12 @@
     ]
   },
   "taskContract": {
-    "input": "一张图片或整段短视频，加一条英文问题；media_path 指向仓库内的媒体文件。",
+    "input": "一张图片或一段无音轨的视频，以及一条英文问题；证据时间段属于参考标注，不是任务提示。",
     "output": "一段自然语言回答，没有固定格式要求，由 LLM 裁判对照标准逐条判定。",
     "environment": "离线问答式评测：媒体与问题随数据集提供，模型答案交给 LLM 裁判打分。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+      "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+      "https://labs.scale.com/leaderboard/hss"
     ]
   },
   "dataProfile": {
@@ -73,7 +76,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "MIT（数据卡对 prompt、参考答案、评分标准与分类标注的授权）。",
-    "scope": "只转载本条样例所用的一条任务的 prompt、golden_response 与评分标准原文，连同真实字段名一并展示。",
+    "scope": "展示两条 test 记录的题面、参考答案与评分标准；图片与视频只链接作者的数据入口。",
     "boundaries": [
       "media/ 下的图片与视频仍归原权利人所有，数据卡明确说 MIT 不适用于它们，本站一个媒体文件也没有转载。",
       "数据卡声明这是 test 集并要求不要在其上训练，引用时保留该限制。"
@@ -84,10 +87,12 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认展示数据卡第一条任务的原题、参考答案与评分标准原文，媒体文件未下载也未展示。",
+    "reason": "展示一张图片题和一段视频题，均可打开作者提供的同题媒体；答案与具体评分标准按需展开。",
     "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
     "sourceUrls": [
-      "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl"
+      "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+      "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg",
+      "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4"
     ]
   },
   "metric": {
@@ -112,9 +117,9 @@
       ]
     },
     {
-      "text": "媒体权利不随 MIT 转移，使用 media/ 下的文件需自行遵守原权利人条款。",
+      "text": "视频题不提供音轨或转录，依赖画外声音才能判断的问题不在评测范围。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+        "https://labs.scale.com/leaderboard/hss"
       ]
     }
   ],
@@ -126,16 +131,25 @@
       ]
     },
     {
-      "text": "数据集仓库根目录只有 README.md、data/test.jsonl 与 media/，本轮没有在其中见到评测 harness 或评分脚本文件。",
+      "text": "固定数据集根目录无独立评测脚本。作者排行榜列出评测代码工具包，尚未核到可直接获取的作者代码仓库。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/ScaleAI/HSS"
+        "https://huggingface.co/datasets/ScaleAI/HSS",
+        "https://labs.scale.com/leaderboard/hss"
       ]
     },
     {
-      "text": "releaseDate 取论文 v2 修订日与数据卡 Updates 里的 2026-10-08（补全 234 条视频题的证据时间窗）；数据卡的最后更新时间晚于该日。",
+      "text": "首篇公开预印本为 2026-10-06；v2 在 2026-10-08 修订，补齐 234 条视频题的证据时间窗。卡片案例取固定 v2 数据快照。",
       "sourceUrls": [
         "https://arxiv.org/abs/2610.08966",
         "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+      ]
+    },
+    {
+      "text": "核对同题图片及无音轨的视频：图像 4752×3168，视频 1304×596、约 10.6 秒；视频记录的证据窗口为 0–10 秒。只链接作者媒体，未转载或复跑模型。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg",
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4"
       ]
     }
   ],
@@ -178,43 +192,32 @@
       "label": "样例对应图片（未转载）",
       "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg",
       "role": "data"
+    },
+    {
+      "label": "作者榜单与视频输入说明",
+      "url": "https://labs.scale.com/leaderboard/hss",
+      "role": "leaderboard"
+    },
+    {
+      "label": "第二题同题视频（作者数据）",
+      "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-27",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "6a9e06bce6e80e99fcf1f818",
         "title": "白发的人能不能不移动就碰到灯柱",
         "shortTitle": "空间可达性",
         "type": "text",
-        "prompt": "（此字段是本站整理的中文任务说明，官方原题是英文，见下方导读与原始数据。）看图片回答问题：有多少白发的人能在不移动的情况下碰到那根灯柱？请给出结论并说明判断依据。",
+        "prompt": "看同题图片：有多少白发的人不移动就能碰到灯柱？",
         "promptOrigin": "editorial",
-        "walkthrough": {
-          "summary": "一张街景图片配一道空间可达性问题：要判断画面里的人与灯柱之间的距离是否允许不移动就碰到。本题只有 1 条评分标准。",
-          "input": "官方原题（prompt 原文）：\"How many people with white hair can touch the light pole without moving?\" 对应媒体为一张图片：media_type = \"image\"，media_path = \"media/images/6a9e06bce6e80e99fcf1f818.jpg\"。本题的证据时间窗字段为 null，属于图片题。",
-          "output": "参考答案（golden_response 原文）：\"There is no one with white hair that would be able to touch the light pole without moving. It is evident from the image that they are all sufficiently far away that they would have to move closer to be able to touch the light pole.\"",
-          "checks": [
-            "评分标准唯一一条原文：\"States that no one with white hair would be able to touch the light pole without moving.\"（num_criteria = 1）",
-            "计分口径（数据卡原文，原行有折行，这里合并成一行）：\"a task counts as correct only if every one of its criteria is met\"，所以本题必须满足上面这一条才算答对。"
-          ],
-          "sourceField": "golden_response",
-          "excerpts": [
-            {
-              "label": "参考答案全文（golden_response）",
-              "text": "There is no one with white hair that would be able to touch the light pole without moving. It is evident from the image that they are all sufficiently far away that they would have to move closer to be able to touch the light pole."
-            },
-            {
-              "label": "参考答案第二句",
-              "text": "It is evident from the image that they are all sufficiently far away that they would have to move closer to be able to touch the light pole."
-            }
-          ],
-          "note": "只展示这一条记录，图片没有下载也没有展示；本站没有该题的模型回答，也没有裁判打分结果。"
-        },
-        "explanation": "样例为 data/test.jsonl 第 1 条记录的完整字段原值（该文件共 522 行），未删改任何字段；对应图片属媒体目录，按数据卡的媒体条款未转载，因此展示类型选 text 而非 image。本站没有跑过这道题。",
+        "explanation": "分别观察画面里的人与灯柱的距离，再判断不移动位置时手是否够得到。原始数据保留这道题的完整参考和评分标准。",
         "raw": {
           "task_id": "6a9e06bce6e80e99fcf1f818",
           "domain": "Physical & Spatial Logic",
@@ -238,7 +241,7 @@
         "source": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
         "references": [
           {
-            "label": "本条对应图片（未转载）",
+            "label": "打开同题原始图片（外链）",
             "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg"
           },
           {
@@ -253,7 +256,57 @@
         "license": "MIT（数据集标注）；本条对应的图片不在 MIT 范围内，未转载。",
         "licensePath": "licenses/scaleai-hss-mit.txt",
         "split": "test（数据卡唯一划分）· 第 1 条记录",
-        "excerpt": true
+        "excerpt": true,
+        "answer": "There is no one with white hair that would be able to touch the light pole without moving. It is evident from the image that they are all sufficiently far away that they would have to move closer to be able to touch the light pole."
+      },
+      {
+        "id": "6a9e06bce6e80e99fcf1f746",
+        "title": "小球和倒下的粉色牌块",
+        "shortTitle": "因果链",
+        "type": "record",
+        "prompt": "看原始视频：绿色小球是小粉色牌块倒下的必要条件吗？用片中的动作顺序说明理由。",
+        "promptOrigin": "editorial",
+        "explanation": "按时间顺序区分先发生和真正触发；作者标注的证据时间窗是 0–10 秒，不是额外给模型的提示。",
+        "raw": {
+          "task_id": "6a9e06bce6e80e99fcf1f746",
+          "domain": "Temporal & Causal Dynamics",
+          "subdomain": "Mechanistic Causality",
+          "media_type": "video",
+          "media_path": "media/videos/6a9e06bce6e80e99fcf1f746.mp4",
+          "prompt": "Is the presence of the green ball in this video necessary to make the smaller pink tiles fall? What in the video tells you that?",
+          "golden_response": "The presence of the green ball is necessary to make the smaller pink tiles fall. The green ball knocks over the first smaller red tile when no other tile or ball causes this. The fall of the smaller red tiles it then the only thing that leads to the fall of the first smaller pink tiles.",
+          "rubric_criteria": [
+            {
+              "id": "6c99ef5f-7876-4189-b4ad-4b1e49ddff3a",
+              "title": "States that the green ball is necessary to make the smaller pink tiles fall."
+            },
+            {
+              "id": "15aee6e8-a18a-48ce-ad2c-77dfa2786cda",
+              "title": "States that the green ball is the only thing that hits into the tiles that end up leading to the smaller pink tiles falling over."
+            }
+          ],
+          "num_criteria": 2,
+          "evidence_start": "0:00",
+          "evidence_end": "0:10",
+          "evidence_start_sec": 0.0,
+          "evidence_end_sec": 10.0
+        },
+        "source": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+        "references": [
+          {
+            "label": "打开同题原始视频（外链）",
+            "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4"
+          },
+          {
+            "label": "数据卡字段与计分说明",
+            "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+          }
+        ],
+        "license": "MIT（数据集标注）；原视频不在 MIT 范围内，未转载。",
+        "licensePath": "licenses/scaleai-hss-mit.txt",
+        "split": "test / Mechanistic Causality",
+        "excerpt": true,
+        "answer": "The presence of the green ball is necessary to make the smaller pink tiles fall. The green ball knocks over the first smaller red tile when no other tile or ball causes this. The fall of the smaller red tiles it then the only thing that leads to the fall of the first smaller pink tiles."
       }
     ]
   }

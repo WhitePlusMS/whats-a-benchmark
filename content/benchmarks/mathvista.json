@@ -2,7 +2,7 @@
   "aliases": [],
   "related": [],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "id": "mathvista",
   "name": "MathVista",
   "subtitle": "视觉上下文中的数学推理能力",
@@ -13,6 +13,7 @@
   ],
   "publisher": "MathVista / TIGER-AI-Lab 团队",
   "year": 2023,
+  "releaseDate": "2023-10-03",
   "version": "MathVista；testmini / test 区分",
   "metric": {
     "name": "正确率",
@@ -20,14 +21,16 @@
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/lupantech/MathVista",
-      "https://arxiv.org/abs/2310.02255"
+      "https://arxiv.org/abs/2310.02255",
+      "https://github.com/lupantech/MathVista/blob/main/evaluation/calculate_score.py"
     ]
   },
   "limitations": [
     {
-      "text": "6,141 条中的图像与问题未按 pid 逐项核对原始来源、许可证、授权和署名要求。",
+      "text": "官方评分先将回答标准化再比对答案：选择题可能按编辑距离映射到最近的选项，浮点题先按要求保留小数位。因此得分不是原始输出的逐字匹配，也不检查推理过程。",
       "sourceUrls": [
-        "https://github.com/lupantech/MathVista"
+        "https://github.com/lupantech/MathVista/blob/main/evaluation/calculate_score.py",
+        "https://arxiv.org/abs/2310.02255"
       ]
     }
   ],
@@ -64,12 +67,7 @@
     },
     {
       "label": "案例原始数据精简字段来源",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=1",
-      "role": "data"
-    },
-    {
-      "label": "2026-10-19 核验的官方原始记录",
-      "url": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
+      "url": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
       "role": "data"
     },
     {
@@ -86,6 +84,26 @@
       "label": "2026-10-19 核验的官方原始记录",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "role": "data"
+    },
+    {
+      "label": "官方答案标准化与正确率脚本",
+      "url": "https://github.com/lupantech/MathVista/blob/main/evaluation/calculate_score.py",
+      "role": "code"
+    },
+    {
+      "label": "MathVista 作者新增数据的许可边界",
+      "url": "https://huggingface.co/datasets/AI4Math/MathVista#license",
+      "role": "data"
+    },
+    {
+      "label": "FunctionQA 原题及配图（testmini，pid 23）",
+      "url": "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=22",
+      "role": "data"
+    },
+    {
+      "label": "官方 testmini 固定版数据文件",
+      "url": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/data/testmini-00000-of-00001-725687bf7a18d64b.parquet",
+      "role": "data"
     }
   ],
   "status": "published",
@@ -95,7 +113,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "MathVista 将数学推理与图表、几何图形、教材和其他视觉材料结合，评估模型在视觉上下文中的数学推理能力；它汇集 28 个既有数据集及 3 个新建集合。",
+    "summary": "给定图像和问题评测数学推理，覆盖从合成场景到真实图表的多种视觉输入。",
     "task": "依据图像和问题作答，可为多项选择或自由回答；部分任务提供选项、单位或精度要求。",
     "sourceUrls": [
       "https://mathvista.github.io/",
@@ -104,7 +122,7 @@
   },
   "taskContract": {
     "input": "图像和问题文本；记录可含 choices、unit、precision、question_type、answer_type 及来源元数据。",
-    "output": "多选或自由回答；公开 test 记录不提供标准答案。",
+    "output": "按题目要求提交选项或自由回答，可指定数值精度。",
     "environment": "静态图像问答；官方脚本可选 OCR/图像描述、few-shot 或代码执行，比较成绩时注明所用辅助设置。",
     "sourceUrls": [
       "https://github.com/lupantech/MathVista#data-format",
@@ -134,7 +152,7 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "作者 GitHub、项目页和 Hugging Face 提供数据入口，图像以 JPG 包发布；标准 test 的答案不公开。"
+      "论文预印本于 2023-10-03 首次公开；作者在 2023-10-15 公告数据集已可通过 Hugging Face 访问。作者 GitHub、项目页和 Hugging Face 提供数据入口，图像以 JPG 包发布；标准 test 的答案不公开。"
     ],
     "sourceUrls": [
       "https://github.com/lupantech/MathVista",
@@ -144,36 +162,38 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "MathVista整理和元数据CC BY-SA 4.0；所选CLEVR-Math场景图按上游数据卡CC BY 4.0署名。",
-    "scope": "四条实际公开题目与标注；仅复制pid=4的CLEVR-Math场景图。其余上游媒体不在本次范围。",
+    "license": "MathVista 新增数据及整理贡献为 CC BY-SA 4.0；CLEVR-Math 场景图按上游数据卡的 CC BY 4.0 署名。",
+    "scope": "五条公开题目与标注；同题图限 CLEVR-Math pid 4 及 MathVista 作者新建的 FunctionQA pid 23。",
     "boundaries": [
       "TextVQA行缺少原始OpenImages/Flickr逐图作者映射，GeoQA+未取得明确图像许可，SciBench图片亦未镜像。",
-      "保留原字段、选项及答案，不把所选图像许可扩展到MathVista其他媒体。"
+      "保留原字段、选项及答案，不把所选图像许可扩展到MathVista其他媒体。",
+      "作者许可将 FunctionQA 列为新贡献；仍不得将基准用作训练集，第三方上游图文不自动适用此许可。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/AI4Math/MathVista",
       "https://huggingface.co/datasets/dali-does/clevr-math",
       "https://creativecommons.org/licenses/by/4.0/",
-      "https://creativecommons.org/licenses/by-sa/4.0/"
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://huggingface.co/datasets/AI4Math/MathVista#license"
     ]
   },
   "sampleAccess": {
     "url": "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=0",
     "status": "local",
-    "reason": "4条真实公开题目与标注可切换；旧物理题恢复全文，CLEVR-Math例附原图，TextVQA/GeoQA+/SciBench的上游图片未镜像。题干中的原单位和官方答案保持原值。",
+    "reason": "五条真实 testmini 题目与标注可切换；CLEVR-Math 和 FunctionQA 附同题图。题干和官方答案按原值保留。",
     "sourceUrls": [
       "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=0",
-      "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=1",
-      "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
+      "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
       "https://huggingface.co/datasets/AI4Math/MathVista",
       "https://huggingface.co/datasets/dali-does/clevr-math",
       "https://creativecommons.org/licenses/by/4.0/",
-      "https://creativecommons.org/licenses/by-sa/4.0/"
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=22"
     ]
   },
   "researchNotes": [
     {
-      "text": "本轮未固定 Hugging Face revision、校验图像包哈希或对每张图执行来源归属检查。",
+      "text": "较早的核验未固定 Hugging Face 修订或逐项核对全量图文的来源、许可和署名；本次核对范围见下方。",
       "sourceUrls": [
         "https://mathvista.github.io/",
         "https://github.com/lupantech/MathVista"
@@ -187,21 +207,9 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "原physics题全文/参考值恢复；CLEVR-Math原图逐字节保留，其他上游媒体未获许可时不复制，不补造单位。",
       "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
-        "https://huggingface.co/datasets/AI4Math/MathVista",
-        "https://huggingface.co/datasets/dali-does/clevr-math",
-        "https://creativecommons.org/licenses/by/4.0/",
-        "https://creativecommons.org/licenses/by-sa/4.0/"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：原physics题全文/参考值恢复；CLEVR-Math原图逐字节保留，其他上游媒体未获许可时不复制，不补造单位。 展示记录1→4条；核验日期不是发布日期。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=1",
-        "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
+        "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
         "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=0",
         "https://huggingface.co/datasets/AI4Math/MathVista",
         "https://huggingface.co/datasets/dali-does/clevr-math",
@@ -209,15 +217,74 @@
         "https://creativecommons.org/licenses/by-sa/4.0/",
         "https://github.com/lupantech/MathVista"
       ]
+    },
+    {
+      "text": "2026-12-01 对照固定版 testmini 数据文件，逐字段核对现有 pid 1–4 和新增 pid 23。两张同题图片均对过解码像素；完整图包和每条上游授权不在本次核验范围。保留原四题的原生字段、答案及有效来源。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/data/testmini-00000-of-00001-725687bf7a18d64b.parquet",
+        "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=22",
+        "https://huggingface.co/datasets/AI4Math/MathVista"
+      ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
+        "id": "official-case-mathvista-testmini-pid-4",
+        "title": "MathVista · CLEVR-Math对象计数",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "Hint: Please answer the question requiring an integer answer and provide the final value, e.g., 1, 2, 3, at the end.\nQuestion: Subtract all large rubber spheres. Subtract all big shiny cylinders. How many objects are left?",
+        "answer": "4",
+        "explanation": "按题面给出的两组形状、大小和材质条件从图中排除物体，再提交剩余数量；不改变原场景或标注。",
+        "raw": {
+          "pid": "4",
+          "question": "Subtract all large rubber spheres. Subtract all big shiny cylinders. How many objects are left?",
+          "image": "images/4.jpg",
+          "choices": null,
+          "unit": null,
+          "precision": null,
+          "answer": "4",
+          "question_type": "free_form",
+          "answer_type": "integer",
+          "metadata": {
+            "category": "math-targeted-vqa",
+            "context": "synthetic scene",
+            "grade": "elementary school",
+            "img_height": 240,
+            "img_width": 320,
+            "language": "english",
+            "skills": [
+              "geometry reasoning",
+              "arithmetic reasoning"
+            ],
+            "source": "CLEVR-Math",
+            "split": "testmini",
+            "task": "math word problem"
+          },
+          "query": "Hint: Please answer the question requiring an integer answer and provide the final value, e.g., 1, 2, 3, at the end.\nQuestion: Subtract all large rubber spheres. Subtract all big shiny cylinders. How many objects are left?"
+        },
+        "source": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
+        "license": "CC BY 4.0 · CLEVR-Math上游数据卡；MathVista整理字段及元数据为CC BY-SA 4.0。原始解码场景图保持字节，未重画。",
+        "split": "config=default / split=testmini / row_idx=3 / pid=4 / source=CLEVR-Math",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mathvista-testmini-pid-4.png",
+            "alt": "浅色背景上排列着不同形状、大小、颜色和材质的几何物体。",
+            "width": 320,
+            "height": 240,
+            "caption": "pid=4官方解码原图；CC BY 4.0 · CLEVR-Math，MathVista公开行收录。",
+            "source": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json"
+          }
+        ]
+      },
+      {
         "id": "mathvista-testmini-pid-1",
-        "title": "SciBench 春簧与香料罐视觉题",
+        "title": "SciBench 弹簧与香料罐视觉题",
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "Hint: Please answer the question requiring a floating-point number with one decimal place and provide the final value, e.g., 1.2, 1.3, 1.4, at the end.\nQuestion: When a spring does work on an object, we cannot find the work by simply multiplying the spring force by the object's displacement. The reason is that there is no one value for the force-it changes. However, we can split the displacement up into an infinite number of tiny parts and then approximate the force in each as being constant. Integration sums the work done in all those parts. Here we use the generic result of the integration.\r\n\r\nIn Figure, a cumin canister of mass $m=0.40 \\mathrm{~kg}$ slides across a horizontal frictionless counter with speed $v=0.50 \\mathrm{~m} / \\mathrm{s}$. It then runs into and compresses a spring of spring constant $k=750 \\mathrm{~N} / \\mathrm{m}$. When the canister is momentarily stopped by the spring, by what distance $d$ is the spring compressed?",
@@ -247,8 +314,8 @@
           },
           "query": "Hint: Please answer the question requiring a floating-point number with one decimal place and provide the final value, e.g., 1.2, 1.3, 1.4, at the end.\nQuestion: When a spring does work on an object, we cannot find the work by simply multiplying the spring force by the object's displacement. The reason is that there is no one value for the force-it changes. However, we can split the displacement up into an infinite number of tiny parts and then approximate the force in each as being constant. Integration sums the work done in all those parts. Here we use the generic result of the integration.\r\n\r\nIn Figure, a cumin canister of mass $m=0.40 \\mathrm{~kg}$ slides across a horizontal frictionless counter with speed $v=0.50 \\mathrm{~m} / \\mathrm{s}$. It then runs into and compresses a spring of spring constant $k=750 \\mathrm{~N} / \\mathrm{m}$. When the canister is momentarily stopped by the spring, by what distance $d$ is the spring compressed?"
         },
-        "explanation": "物体以0.50 m/s滑向劲度750 N/m的弹簧，需用动能与弹性势能关系求压缩量；原题质量0.40 kg及官方答案1.2保留。题面未写答案单位，不能擅自补成米；计算对应约1.15厘米。原图未镜像，但文字给出了这次计算的主要条件。",
-        "source": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=1",
+        "explanation": "题目给出香料罐与弹簧的物理条件，要求按指定小数位提交压缩距离。源记录未填单位，本站未补推。原图未镜像。",
+        "source": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
         "license": "MathVista整理与元数据按CC BY-SA 4.0；仅保留这一道公开物理题及标注，SciBench上游原图未复制。",
         "split": "default · testmini · row_idx=0 · pid=1 · source=SciBench",
         "excerpt": true,
@@ -261,7 +328,7 @@
         "promptOrigin": "editorial",
         "prompt": "Hint: Please answer the question requiring an integer answer and provide the final value, e.g., 1, 2, 3, at the end.\nQuestion: what is the total volume of the measuring cup? (Unit: g)",
         "answer": "1000",
-        "explanation": "要求读出量杯总容量，官方答案为1000；原query把体积的单位写为g，这个原值保留，不擅改为mL。原TextVQA图来自OpenImages/Flickr，本行没有足够的逐图归属信息，图像需打开官方来源查看。",
+        "explanation": "题目要求从量杯图读出总容量，原题单位栏是 g；按数据原样保留。可从原始来源查看未镜像的题图。",
         "raw": {
           "pid": "2",
           "question": "what is the total volume of the measuring cup?",
@@ -289,7 +356,7 @@
           },
           "query": "Hint: Please answer the question requiring an integer answer and provide the final value, e.g., 1, 2, 3, at the end.\nQuestion: what is the total volume of the measuring cup? (Unit: g)"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
+        "source": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
         "license": "HF卡片声明CC BY-SA 4.0适用于整理后的benchmark数据；上游原始媒体归属需独立核验，本条不复制媒体。",
         "split": "config=default / split=testmini / row_idx=1 / pid=2 / source=TextVQA",
         "excerpt": true
@@ -297,11 +364,11 @@
       {
         "id": "official-case-mathvista-testmini-pid-3",
         "title": "MathVista · GeoQA+三角形角平分线",
-        "type": "record",
+        "type": "choice",
         "promptOrigin": "editorial",
         "prompt": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: △ABC的两内角平分线OB、OC相交于点O，若∠A＝110°，则∠BOC＝（）\nChoices:\n(A) 135°\n(B) 140°\n(C) 145°\n(D) 150°",
         "answer": "145°",
-        "explanation": "OB、OC是三角形内角平分线，交点为内心。本站解读：∠BOC=90°+∠A/2=145°，与官方答案相同；原四选项保留。GeoQA+配图未镜像，题面文字已列出本次计算条件。",
+        "explanation": "题目给出三角形的一处角度与两条内角平分线，要求从四个备选值中选出它们交于 O 点形成的指定角。原图未镜像。",
         "raw": {
           "pid": "3",
           "question": "△ABC的两内角平分线OB、OC相交于点O，若∠A＝110°，则∠BOC＝（）",
@@ -334,60 +401,73 @@
           },
           "query": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: △ABC的两内角平分线OB、OC相交于点O，若∠A＝110°，则∠BOC＝（）\nChoices:\n(A) 135°\n(B) 140°\n(C) 145°\n(D) 150°"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
+        "source": "https://huggingface.co/datasets/AI4Math/MathVista/blob/2b6ad69445fbb5695c9b165475e8decdbeb97747/annot_testmini.json",
         "license": "HF卡片声明CC BY-SA 4.0适用于整理后的benchmark数据；上游原始媒体归属需独立核验，本条不复制媒体。",
         "split": "config=default / split=testmini / row_idx=2 / pid=3 / source=GeoQA+",
-        "excerpt": true
+        "excerpt": true,
+        "options": [
+          "135°",
+          "140°",
+          "145°",
+          "150°"
+        ]
       },
       {
-        "id": "official-case-mathvista-testmini-pid-4",
-        "title": "MathVista · CLEVR-Math对象计数",
-        "type": "record",
-        "promptOrigin": "editorial",
-        "prompt": "Hint: Please answer the question requiring an integer answer and provide the final value, e.g., 1, 2, 3, at the end.\nQuestion: Subtract all large rubber spheres. Subtract all big shiny cylinders. How many objects are left?",
-        "answer": "4",
-        "explanation": "图中有6个物体：需去掉左侧大绿色橡胶球与右侧大金色圆柱，余下4个，对应官方答案4。原问句、类别、答案、图像路径和真实场景图均保留；这里的计数说明是本站解读。",
+        "id": "official-case-mathvista-testmini-pid-23",
+        "title": "MathVista · FunctionQA 比较两点导数",
+        "type": "choice",
+        "prompt": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: The derivative of f(x) at x=2 is ____ that at x=5\nChoices:\n(A) larger than\n(B) equal to\n(C) smaller than",
+        "answer": "equal to",
+        "explanation": "根据同一函数图比较两个给定横坐标处的导数，而不是比较函数值。原始记录中的解码图以同题附件展示。",
         "raw": {
-          "pid": "4",
-          "question": "Subtract all large rubber spheres. Subtract all big shiny cylinders. How many objects are left?",
-          "image": "images/4.jpg",
-          "choices": null,
+          "pid": "23",
+          "question": "The derivative of f(x) at x=2 is ____ that at x=5",
+          "image": "images/23.jpg",
+          "choices": [
+            "larger than",
+            "equal to",
+            "smaller than"
+          ],
           "unit": null,
           "precision": null,
-          "answer": "4",
-          "question_type": "free_form",
-          "answer_type": "integer",
+          "answer": "equal to",
+          "question_type": "multi_choice",
+          "answer_type": "text",
           "metadata": {
             "category": "math-targeted-vqa",
-            "context": "synthetic scene",
-            "grade": "elementary school",
-            "img_height": 240,
-            "img_width": 320,
+            "context": "function plot",
+            "grade": "college",
+            "img_height": 393,
+            "img_width": 552,
             "language": "english",
             "skills": [
-              "geometry reasoning",
-              "arithmetic reasoning"
+              "algebraic reasoning"
             ],
-            "source": "CLEVR-Math",
+            "source": "FunctionQA",
             "split": "testmini",
-            "task": "math word problem"
+            "task": "textbook question answering"
           },
-          "query": "Hint: Please answer the question requiring an integer answer and provide the final value, e.g., 1, 2, 3, at the end.\nQuestion: Subtract all large rubber spheres. Subtract all big shiny cylinders. How many objects are left?"
+          "query": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: The derivative of f(x) at x=2 is ____ that at x=5\nChoices:\n(A) larger than\n(B) equal to\n(C) smaller than"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4",
-        "license": "CC BY 4.0 · CLEVR-Math上游数据卡；MathVista整理字段及元数据为CC BY-SA 4.0。原始解码场景图保持字节，未重画。",
-        "split": "config=default / split=testmini / row_idx=3 / pid=4 / source=CLEVR-Math",
+        "source": "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=22",
+        "license": "CC BY-SA 4.0 · MathVista / TIGER-AI-Lab 作者新建 FunctionQA；同题图按固定版解码文件展示，未裁改。",
+        "split": "default · testmini · row_idx=22 · pid=23 · source=FunctionQA",
         "excerpt": true,
         "assets": [
           {
             "kind": "image",
-            "path": "images/mathvista-testmini-pid-4.png",
-            "alt": "六个几何物体的CLEVR-Math原始场景，包括大绿色球、大金色圆柱、紫色圆柱和球及两个立方体。",
-            "width": 320,
-            "height": 240,
-            "caption": "pid=4官方解码原图；CC BY 4.0 · CLEVR-Math，MathVista公开行收录。",
-            "source": "https://datasets-server.huggingface.co/rows?dataset=AI4Math%2FMathVista&config=default&split=testmini&offset=0&length=4"
+            "path": "images/mathvista-testmini-pid-23.png",
+            "alt": "函数图 y = |2x − 3| + 1，绘在带刻度的横纵坐标网格上。",
+            "width": 552,
+            "height": 393,
+            "caption": "MathVista 原题图 · FunctionQA · CC BY-SA 4.0",
+            "source": "https://huggingface.co/datasets/AI4Math/MathVista/viewer/default/testmini?row=22"
           }
+        ],
+        "options": [
+          "larger than",
+          "equal to",
+          "smaller than"
         ]
       }
     ]

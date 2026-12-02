@@ -17,26 +17,32 @@
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "summary": "跨语言语音识别与语音理解评测数据集。",
-    "task": "根据输入语音生成对应文本。",
+    "task": "以同一批语义平行句的多语录音评测语音识别、语种识别与跨语言检索；作者也将语料用于语音翻译。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/fleurs"
+      "https://huggingface.co/datasets/google/fleurs",
+      "https://arxiv.org/abs/2205.12446"
     ]
   },
   "taskContract": {
     "input": "指定语言的朗读语音录音；语音识别设置使用录音作为输入，参考转写用于评分。",
     "output": "将听到的语音转为文字；数据也可用于语言识别等任务，任务和指标应分别标明。",
-    "environment": "按语言选择训练、验证或测试划分；报告语音识别结果时注明语言、文本规范化方式及词或字符错误率。",
+    "environment": "按语言与任务指定划分。论文在 test 中使用与训练、开发划分不重叠的说话人；转写以规范化文本为参考。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/fleurs"
+      "https://huggingface.co/datasets/google/fleurs",
+      "https://arxiv.org/abs/2205.12446"
     ]
   },
   "dataProfile": {
     "summary": "跨语言语音识别与语音理解评测数据集。",
-    "disclosure": "partial",
+    "disclosure": "complete",
     "scale": [
-      "覆盖 102 种语言，含训练、验证和测试划分。"
+      "覆盖 102 种语言，含训练、验证和测试划分。",
+      "原论文约每种语言 12 小时语音监督，实际录音规模因语言而异。"
     ],
-    "splits": [],
+    "splits": [
+      "从 FLoRes-101 的开发和开发测试文本重新划分；不使用 FLoRes-101 未公开的测试文本。",
+      "固定版本测试 TSV 含英语（en_us）647 条、普通话（cmn_hans_cn）945 条录音记录；同一句可有不同朗读者。"
+    ],
     "fields": [
       "id",
       "audio",
@@ -44,15 +50,21 @@
       "raw_transcription",
       "language"
     ],
-    "files": [],
+    "files": [
+      "data/<语言配置>/test.tsv：转写和录音文件名。",
+      "data/<语言配置>/audio/test.tar.gz：该语言测试录音。"
+    ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/fleurs"
+      "https://huggingface.co/datasets/google/fleurs",
+      "https://arxiv.org/abs/2205.12446",
+      "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
+      "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "请按作者入口及其访问条件获取。"
+      "在作者数据卡按语言选取数据和训练、验证、测试划分。"
     ],
     "url": "https://huggingface.co/datasets/google/fleurs",
     "sourceUrls": [
@@ -72,32 +84,35 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已核对作者英语测试集中的转写和同名录音，本站提供录音及参考转写。",
+    "reason": "英语和普通话各展示一条公开测试记录，均可播放同题录音，并展开参考转写及原始 TSV 行。",
     "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
     "sourceUrls": [
       "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
-      "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz"
+      "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz",
+      "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv",
+      "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/test.tar.gz"
     ]
   },
   "metric": {
-    "name": "词错误率或字符错误率",
-    "description": "词错误率或字符错误率；比较时需记录数据子集、版本及运行条件。",
+    "name": "字符错误率（CER）",
+    "description": "原论文用规范化字符转写计算各语言的字符错误率。使用 WER 的后续语音识别结果须单独说明；语种识别与检索分数不与 CER 混用。",
     "direction": "lower",
     "sourceUrls": [
-      "https://huggingface.co/datasets/google/fleurs"
+      "https://huggingface.co/datasets/google/fleurs",
+      "https://arxiv.org/abs/2205.12446"
     ]
   },
   "limitations": [
     {
-      "text": "本站未复跑模型，实际结果受数据版本、工具与评估配置影响。",
+      "text": "素材为短段落朗读，不代表自然对话；录音验证后，各语种实际覆盖并不完全对齐。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/google/fleurs"
+        "https://arxiv.org/abs/2205.12446"
       ]
     }
   ],
   "researchNotes": [
     {
-      "text": "固定版本 70bb2e84b976b7e960aa89f1c648e09c59f894dd 的 en_us/test.tsv 已实际读取首条，未获取或展示语音。",
+      "text": "原论文首发 2022-05-25。固定资料修订已核英语和普通话测试 TSV 与对应录音；",
       "sourceUrls": [
         "https://huggingface.co/datasets/google/fleurs"
       ]
@@ -106,6 +121,13 @@
       "text": "从固定版本 en_us/audio/test.tar.gz 中提取 test/12741024238657315067.wav；原文件 SHA-256 3e76cc5728bfd7c24f1039b5c9a47e8d79c7f225605862e977833a4f79249bff，202240 采样点、16 kHz、12.64 秒；本站转换为 16 位 PCM。",
       "sourceUrls": [
         "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz"
+      ]
+    },
+    {
+      "text": "普通话记录 1843 对应 test/14716260585206763911.wav；原文件含 138240 个采样点（16 kHz），约 8.64 秒。展示副本转码为单声道 MP3，未裁切。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv",
+        "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/test.tar.gz"
       ]
     }
   ],
@@ -124,12 +146,27 @@
       "label": "英语测试录音归档（固定版本）",
       "url": "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz",
       "role": "data"
+    },
+    {
+      "label": "FLEURS 原论文",
+      "url": "https://arxiv.org/abs/2205.12446",
+      "role": "definition"
+    },
+    {
+      "label": "普通话测试转写（固定版本）",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv",
+      "role": "data"
+    },
+    {
+      "label": "普通话测试录音归档（固定版本）",
+      "url": "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/test.tar.gz",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "1980",
@@ -154,7 +191,33 @@
             "source": "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz"
           }
         ]
+      },
+      {
+        "id": "cmn_hans_cn-1843",
+        "title": "普通话测试集 · 含英文专名的朗读",
+        "type": "record",
+        "prompt": "听完普通话录音，将这段朗读转写为文本，保留其中读到的英文专名。",
+        "explanation": "这条测试录音同时包含普通话和英文专名，可观察系统在两种文字间切换时能否保留原意。参考转写按照原库的规范化字段展示。",
+        "raw": "1843\t14716260585206763911.wav\t邓迪大学（University of Dundee）的 Pamela Ferguson 教授指出：“记者如果公布嫌疑人的照片等信息的话，似乎确实存在危害性。”\t邓 迪 大 学 university of dundee 的 pamela ferguson 教 授 指 出 记 者 如 果 公 布 嫌 疑 人 的 照 片 等 信 息 的 话 似 乎 确 实 存 在 危 害 性\t邓 | 迪 | 大 | 学 | u n i v e r s i t y | o f | d u n d e e | 的 | p a m e l a | f e r g u s o n | 教 | 授 | 指 | 出 | 记 | 者 | 如 | 果 | 公 | 布 | 嫌 | 疑 | 人 | 的 | 照 | 片 | 等 | 信 | 息 | 的 | 话 | 似 | 乎 | 确 | 实 | 存 | 在 | 危 | 害 | 性 |\t138240\tFEMALE",
+        "source": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv",
+        "license": "CC BY 4.0；Google FLEURS",
+        "split": "cmn_hans_cn / test / id 1843",
+        "excerpt": true,
+        "answer": "邓 迪 大 学 university of dundee 的 pamela ferguson 教 授 指 出 记 者 如 果 公 布 嫌 疑 人 的 照 片 等 信 息 的 话 似 乎 确 实 存 在 危 害 性",
+        "licensePath": "licenses/cc-by-4-0.txt",
+        "promptOrigin": "editorial",
+        "assets": [
+          {
+            "kind": "audio",
+            "path": "audio/fleurs-cmn-hans-cn-test-1843.mp3",
+            "caption": "普通话测试集录音 1843 · 约 8.64 秒",
+            "transcript": "邓迪大学（University of Dundee）的 Pamela Ferguson 教授指出：“记者如果公布嫌疑人的照片等信息的话，似乎确实存在危害性。”",
+            "source": "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/test.tar.gz"
+          }
+        ]
       }
     ]
-  }
+  },
+  "releaseDate": "2022-05-25",
+  "updatedAt": "2026-12-01"
 }

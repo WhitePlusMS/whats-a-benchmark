@@ -10,7 +10,9 @@
     "文档解析"
   ],
   "publisher": "Datalab",
-  "brandIds": [],
+  "brandIds": [
+    "datalab-to"
+  ],
   "year": 2026,
   "releaseDate": "2026-10-08",
   "version": "Datalab 公开测试集 · 评分器 v1.7.0",
@@ -45,7 +47,7 @@
       "2,937 页、16,288 条检查。"
     ],
     "splits": [
-      "test / forms_federal · ff2_faa_337_worn_table_0"
+      "完整公开评测，清单按页面套件与输出格式区分；案例来自 forms_federal 和 synth_copies。"
     ],
     "fields": [
       "page_id",
@@ -57,13 +59,17 @@
     "files": [
       "manifest.parquet",
       "pages/forms_federal-scan_faa_337-p1.png",
-      "gold/forms_federal-scan_faa_337-p1.json"
+      "gold/forms_federal-scan_faa_337-p1.json",
+      "pages/synth_copies-images_sv105f0acb-p1.png",
+      "gold/synth_copies-images_sv105f0acb-p1.json"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/README.md",
       "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/manifest.parquet",
       "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/forms_federal-scan_faa_337-p1.json",
-      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png"
+      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png",
+      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/synth_copies-images_sv105f0acb-p1.png",
+      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/synth_copies-images_sv105f0acb-p1.json"
     ]
   },
   "dataAccess": {
@@ -78,7 +84,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "FAA 联邦空表为公有领域；Datalab 填写、改造和原创检查为 CC BY 4.0",
-    "scope": "只展示同题表格的局部裁切和一项原始验收。",
+    "scope": "原 FAA 表格裁切与验收按标明许可保留；另展示一条原生版式检查，重建页面仅外链。",
     "boundaries": [
       "并非全部页面同许可；由其他评测移植的标注按各自条款，不在此图中。"
     ],
@@ -91,16 +97,18 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "固定版官方数据的一条原始验收记录及同页输入节选。",
+    "reason": "分别展示手写表格和双栏版式区块识别；两条原始验收记录均可对照完整官方输入页。",
     "url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/forms_federal-scan_faa_337-p1.json",
     "sourceUrls": [
       "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/forms_federal-scan_faa_337-p1.json",
-      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png"
+      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png",
+      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/synth_copies-images_sv105f0acb-p1.png",
+      "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/synth_copies-images_sv105f0acb-p1.json"
     ]
   },
   "metric": {
     "name": "文字、表格及版式通过率",
-    "description": "公开总分取文字、表格和版式三项通过率的平均；这个任务只检查一个 HTML 表格单元格。",
+    "description": "总分取文字、表格和版式三个测试族通过率的等权平均；表格可核单元格与表头，版式可核文字块的类别与位置。",
     "direction": "higher",
     "sourceUrls": [
       "https://www.datalab.to/blog/omni-parse-bench",
@@ -109,18 +117,10 @@
   },
   "limitations": [
     {
-      "text": "本站页面是 Datalab 在 FAA Form 337 空表模板上加模拟手写和磨损生成的真实基准测试输入，不是真实提交的航空维修表。",
+      "text": "单元检查只测被标记的文字、表格或版式属性，不能当作全页逐字正确率。部分内容标签由模型组面板建立；评分时不调用裁判模型。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/licenses/us-federal-forms-LICENSE.txt",
-        "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png",
-        "https://www.faa.gov/forms/index.cfm/go/document.information/documentid/185675"
-      ]
-    },
-    {
-      "text": "LlamaIndex 报告使用 v1.7 评分；不推断其具体运行中的样例修订，也无本站同题实跑成绩。",
-      "sourceUrls": [
-        "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf",
-        "https://github.com/datalab-to/omni_parse_bench/tree/d313b90814063d762c91d238a830c700464877f3"
+        "https://www.datalab.to/blog/omni-parse-bench",
+        "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/README.md"
       ]
     }
   ],
@@ -179,6 +179,16 @@
       "label": "Datalab 公开数据集",
       "url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench",
       "role": "data"
+    },
+    {
+      "label": "中文双栏页同题输入",
+      "url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/synth_copies-images_sv105f0acb-p1.png",
+      "role": "data"
+    },
+    {
+      "label": "中文双栏页版式检查",
+      "url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/synth_copies-images_sv105f0acb-p1.json",
+      "role": "data"
     }
   ],
   "related": [
@@ -192,15 +202,15 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-29",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "ff2_faa_337_worn_table_0",
         "title": "FAA Form 337 · 读出动力装置表格",
         "type": "record",
-        "prompt": "把这张表单解析为 HTML，保留行列结构；本站展示这条表格检查对应的局部。",
+        "prompt": "把原输入页面解析成 HTML 表格，保留动力装置对应行、品牌对应列。下方原图节选是这条验收所用区域。",
         "promptOrigin": "editorial",
         "raw": {
           "id": "ff2_faa_337_worn_table_0",
@@ -251,24 +261,76 @@
             "height": 188
           }
         ],
-        "walkthrough": {
-          "summary": "识别字迹还不够；验收会核对品牌是否放在对应的行和列。",
-          "input": "评测原页是经过模拟手写、阴影和磨损的 FAA Form 337；可见 Unit 与 Make 两列。",
-          "output": "输出保留 Unit 与 Make 对应关系的 HTML 表格。",
-          "checks": [
-            "POWERPLANT 行、Make 列：Lycoming"
+        "explanation": "输入的手写和磨损是用于评测的模拟加工；判分同时核对品牌文字和表格里的行列关系。",
+        "references": [
+          {
+            "label": "查看完整同题扫描页（作者数据）",
+            "url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png"
+          }
+        ]
+      },
+      {
+        "id": "synth_copies-images_sv105f0acb-p1_line0_kind",
+        "title": "版式识别：中文双栏页的区块分类",
+        "type": "record",
+        "prompt": "解析同题中文双栏页，返回带文字、类别与位置的块。判断左栏顶部蓝底区域属于哪一类。",
+        "promptOrigin": "editorial",
+        "explanation": "这条验收按区域定位文字块，检查识别到的文字与块类别是否匹配。它不提供整页参考转写。",
+        "answer": "左栏顶部指定文本块应判为 heading；精确文字与区域见原始数据。",
+        "raw": {
+          "id": "synth_copies-images_sv105f0acb-p1_line0_kind",
+          "test_type": "layout_kind",
+          "output_type": "blocks",
+          "derivation": "model_panel",
+          "tags": [
+            "Hani",
+            "Latn",
+            "cmn",
+            "heading",
+            "multi_column"
           ],
-          "sourceField": "/args/cell/text",
-          "excerpts": [
-            {
-              "label": "同题原始验收",
-              "text": "Lycoming"
+          "args": {
+            "content": {
+              "text": "TikTok 用 户 在 西欧 增长 强劲",
+              "max_diffs": 0,
+              "place": [
+                [
+                  0.08345,
+                  0.06933,
+                  0.41773,
+                  0.08833
+                ]
+              ]
             }
-          ],
-          "note": "这是原页面的局部；输入中的手写是评测作者模拟添加的。"
+          },
+          "settings": {
+            "kind": "heading"
+          }
         },
-        "explanation": "这是原页面的局部；输入中的手写是评测作者模拟添加的。"
+        "source": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/synth_copies-images_sv105f0acb-p1.json",
+        "references": [
+          {
+            "label": "查看同题原始输入页（作者数据）",
+            "url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/synth_copies-images_sv105f0acb-p1.png"
+          }
+        ],
+        "license": "展示作者公开验收字段；重建版式的页面只链接，不转载。",
+        "split": "公开 test / synth_copies / layout_kind",
+        "excerpt": true
       }
     ]
-  }
+  },
+  "researchNotes": [
+    {
+      "text": "固定 c7afc687 清单实读 2,937 页。FAA 同题图为在公有领域空表上模拟手写和磨损后的评测输入，不是真实提交。另核到重建双栏页的布局测试。LlamaIndex 报告用 v1.7，不据此推断所用样例修订。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/forms_federal-scan_faa_337-p1.png",
+        "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/pages/synth_copies-images_sv105f0acb-p1.png",
+        "https://huggingface.co/datasets/datalab-to/omni_parse_bench/blob/c7afc687911ff903eb36ca2daa450008629679f1/gold/synth_copies-images_sv105f0acb-p1.json",
+        "https://github.com/datalab-to/omni_parse_bench/tree/d313b90814063d762c91d238a830c700464877f3",
+        "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01"
 }

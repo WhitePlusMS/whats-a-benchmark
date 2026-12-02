@@ -5,9 +5,15 @@
   "name": "ExtractBench",
   "subtitle": "从原始企业文档按 JSON Schema 提取可核对的数据",
   "category": "multimodal",
-  "tags": ["文档理解", "结构化提取", "JSON Schema"],
+  "tags": [
+    "文档理解",
+    "结构化提取",
+    "JSON Schema"
+  ],
   "publisher": "LlamaIndex",
-  "brandIds": ["llamaindex"],
+  "brandIds": [
+    "llamaindex"
+  ],
   "year": 2026,
   "releaseDate": "2026-08-11",
   "version": "LlamaIndex 基础公开版 · 370 条",
@@ -39,10 +45,11 @@
     ]
   },
   "dataProfile": {
-    "summary": "基础版包含 370 组文档与提取结构，按文档页数分三组；固定记录附参考值和评分证据。",
+    "summary": "基础版含 370 组文档与提取结构。short、medium、long 按文档页数划分，三组都是公开评测题，不是训练、验证和测试划分。",
     "disclosure": "complete",
     "scale": [
-      "370 份文档、4,869 页；325 份原始文档、45 份作者标为 synthetic 的长列表。"
+      "370 份文档、4,869 页；325 份原始文档、45 份作者标为 synthetic 的长列表。",
+      "v1.1 增加 103 份原文档的框真值；共 339 / 370 份有定位标注。"
     ],
     "splits": [
       "short：252 条，最多 10 页",
@@ -56,7 +63,11 @@
       "field_rules（评分证据和位置）",
       "repeated_structure（特定数组的匹配配置）"
     ],
-    "files": ["short.jsonl", "medium.jsonl", "long.jsonl"],
+    "files": [
+      "short.jsonl",
+      "medium.jsonl",
+      "long.jsonl"
+    ],
     "sourceUrls": [
       "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
     ]
@@ -96,7 +107,7 @@
   },
   "metric": {
     "name": "统一字段值 F1 与证据定位 F1",
-    "description": "有正确值才能计定位：词级要求返回框与任意有效框 IoU ≥ 0.5；页级核对来源页。只对有核验依据标注的字段评定位，不用模型当裁判。",
+    "description": "字段值用不依赖记录顺序的统一 Value F1，衡量正确值与记录完整性。证据定位单独计分，词级要求值正确且框与有效标注的 IoU ≥ 0.5；页级核对来源页。仅有核验标注的字段进入定位评分。",
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
@@ -105,17 +116,15 @@
   },
   "limitations": [
     {
-      "text": "short / medium / long 是正式公开测试题按长度分组，不是训练、验证和测试三个角色。本页只展示一条公司记录，不能代替整份 213 条付款条目所要求的完整输出。",
+      "text": "只有带有效定位标注的字段进入证据定位评分。定位 F1 不能代表未标注字段的定位能力，也不能代替字段值 F1。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/llamaindex/ExtractBench/resolve/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/short.jsonl?download=true",
         "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
       ]
     },
     {
-      "text": "这是 2026 年 8 月的基础版，不是后来的 ExtractBench Pro。",
+      "text": "按页数的分组反映文档长度，不等于字段或数组的提取难度。长列表还包含作者合成题，不能把各组分数直接解释成对同一来源文档的长短对照。",
       "sourceUrls": [
-        "https://www.llamaindex.ai/blog/introducing-extractbench",
-        "https://www.extractbench.ai/"
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
       ]
     }
   ],
@@ -157,10 +166,10 @@
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-24",
-  "updatedAt": "2026-11-24",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-24",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "extractbench-short-franklin-check-116953",
@@ -168,9 +177,9 @@
         "shortTitle": "付款清单提取",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "从同一份付款登记表提取结构化记录，不遗漏款项，也不要把相邻条目的金额串列。本站仅显示原题的一条公司记录。",
+        "prompt": "从同一份付款登记表提取结构化记录，不遗漏款项，也不要把相邻条目的金额串列。本站仅显示原题的一条公司记录；作者将该文档标为 synthetic，不应把表中金额当作核实过的现实交易。",
         "walkthrough": {
-          "summary": "官方 short 测试文档 short/real_franklin_aug_2025，原题要求整份 PDF 的结构化结果（参考标注有 213 条付款）。",
+          "summary": "官方 short 测试文档 short/real_franklin_aug_2025，原题要求整份 PDF 的结构化结果（参考标注有 213 条付款）；作者将该文档标为 synthetic。",
           "input": "第 1 页原文（仅一行，列间用｜分隔）：116953｜BUTLER CONSTRUCTION COMPANY｜$107,000.00｜$0.00｜$0.00｜BLDGS-CONSTRUCTED",
           "output": "交付符合 JSON Schema 的 JSON，包括组织、报告标题、起止日期和完整 checks 列表。官方该行真值：check_number=\"116953\"，vendor_name=\"BUTLER CONSTRUCTION COMPANY\"，state_fund_amount=\"$107,000.00\"，federal_fund_amount=\"$0.00\"，local_fund_amount=\"$0.00\"，description=\"BLDGS-CONSTRUCTED\"，source_page=1。",
           "checks": [
@@ -219,7 +228,12 @@
               "evidence": [
                 {
                   "page": 1,
-                  "bbox": [0.02664, 0.20194, 0.03249, 0.0108],
+                  "bbox": [
+                    0.02664,
+                    0.20194,
+                    0.03249,
+                    0.0108
+                  ],
                   "quote": "116953",
                   "value": "116953",
                   "coarse": false
@@ -232,7 +246,12 @@
               "evidence": [
                 {
                   "page": 1,
-                  "bbox": [0.1099, 0.20194, 0.17705, 0.0108],
+                  "bbox": [
+                    0.1099,
+                    0.20194,
+                    0.17705,
+                    0.0108
+                  ],
                   "quote": "BUTLER CONSTRUCTION COMPANY",
                   "value": "BUTLER CONSTRUCTION COMPANY",
                   "coarse": false
@@ -245,7 +264,12 @@
               "evidence": [
                 {
                   "page": 1,
-                  "bbox": [0.32202, 0.20194, 0.05612, 0.01307],
+                  "bbox": [
+                    0.32202,
+                    0.20194,
+                    0.05612,
+                    0.01307
+                  ],
                   "quote": "$107,000.00",
                   "value": "$107,000.00",
                   "coarse": false
@@ -258,7 +282,12 @@
               "evidence": [
                 {
                   "page": 1,
-                  "bbox": [0.43348, 0.20194, 0.02527, 0.01307],
+                  "bbox": [
+                    0.43348,
+                    0.20194,
+                    0.02527,
+                    0.01307
+                  ],
                   "quote": "$0.00",
                   "value": "$0.00",
                   "coarse": false
@@ -271,7 +300,12 @@
               "evidence": [
                 {
                   "page": 1,
-                  "bbox": [0.55633, 0.20194, 0.02527, 0.01307],
+                  "bbox": [
+                    0.55633,
+                    0.20194,
+                    0.02527,
+                    0.01307
+                  ],
                   "quote": "$0.00",
                   "value": "$0.00",
                   "coarse": false
@@ -284,7 +318,12 @@
               "evidence": [
                 {
                   "page": 1,
-                  "bbox": [0.6678, 0.20194, 0.11497, 0.0108],
+                  "bbox": [
+                    0.6678,
+                    0.20194,
+                    0.11497,
+                    0.0108
+                  ],
                   "quote": "BLDGS-CONSTRUCTED",
                   "value": "BLDGS-CONSTRUCTED",
                   "coarse": false
@@ -325,5 +364,25 @@
         "excerpt": true
       }
     ]
-  }
+  },
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-07-31 是首版论文，页面日期 2026-08-11 对应 LlamaIndex 发布公告。公开数据 v1.0 标为 2026-08-19，v1.1 于 2026-09-29 更新部分参考值和证据框，文档及 Schema 不变。此处是基础公开版，不是 ExtractBench Pro。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2607.29677v1",
+        "https://www.llamaindex.ai/blog/introducing-extractbench",
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+        "https://www.extractbench.ai/"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "展示案例取自 2026-10-21 固定修订的 short.jsonl 第 229 行，只展示其中一条公司记录及对应评分证据；原题要求提取整份文档，参考输出包含 213 条付款记录。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/resolve/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/short.jsonl?download=true",
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+      ]
+    }
+  ]
 }

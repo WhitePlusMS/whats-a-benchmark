@@ -34,9 +34,12 @@
     "summary": "评测语音识别是否准确恢复代码、号码等结构化实体。",
     "disclosure": "partial",
     "scale": [
-      "300 条英语人声录音、1482 个目标实体、8 个领域。"
+      "300 条英语人声录音、1482 个目标实体、8 个领域。",
+      "固定版本含 85 个匿名说话人 ID；音频合计约 5.587 小时。"
     ],
-    "splits": [],
+    "splits": [
+      "作者将 300 条全部归入 test，不提供训练划分。"
+    ],
     "fields": [
       "file_name",
       "audio_id",
@@ -49,13 +52,14 @@
     ],
     "files": [],
     "sourceUrls": [
-      "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+      "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
+      "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md"
     ]
   },
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "请按作者入口及其访问条件获取。"
+      "公开 test 标注可取自 metadata.jsonl，原始录音位于同版本的 data/audio/。"
     ],
     "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
     "sourceUrls": [
@@ -76,7 +80,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已读取固定版本的真实记录，展示原始字段节选。",
+    "reason": "可按样例链接听作者公开的同题录音，并查看原始元数据与参考转写。",
     "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl"
@@ -84,25 +88,28 @@
   },
   "metric": {
     "name": "CTEM、TSR 与 WER",
-    "description": "CTEM 衡量可从转写恢复的目标实体比例；TSR 要求该录音所有目标实体均恢复；WER 用于辅助衡量转写差异。CTEM、TSR 越高越好，WER 越低越好。",
+    "description": "CTEM 是正确恢复的目标实体占比；TSR 是全部目标实体都正确的录音占比。辅助 WER 接受实体的朗读式或规范式写法，其余词按词级编辑距离计算。CTEM、TSR 越高越好，WER 越低越好。",
     "direction": "mixed",
     "sourceUrls": [
-      "https://besimple.ai/blogs/voice-code-bench/"
+      "https://besimple.ai/blogs/voice-code-bench/",
+      "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md"
     ]
   },
   "limitations": [
     {
-      "text": "本站未复跑模型，实际结果受数据版本、工具与评估配置影响。",
+      "text": "这是英语结构化实体恢复的诊断集，不是通用语音识别质量指标，也不用于说话人识别。",
       "sourceUrls": [
-        "https://besimple.ai/blogs/voice-code-bench/"
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md"
       ]
     }
   ],
   "researchNotes": [
     {
-      "text": "实际读取固定版本 8edfa398aa5575816d940793e4e2b8c6430184da 的 metadata.jsonl；首项 audio_id=contact_routing_001，duration=34.92 秒。本站不转载音频。",
+      "text": "重取并对照固定版本的首条标注与 34.92 秒同题 WAV；音频走作者外链，未镜像，也未重新运行模型。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl",
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/audio/001.wav"
       ]
     }
   ],
@@ -121,19 +128,34 @@
       "label": "固定版本实际读取的记录",
       "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl",
       "role": "data"
+    },
+    {
+      "label": "固定版本数据卡与指标口径",
+      "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md",
+      "role": "data"
+    },
+    {
+      "label": "VoiceCodeBench 论文",
+      "url": "https://arxiv.org/abs/2608.28916",
+      "role": "definition"
+    },
+    {
+      "label": "同题原始录音",
+      "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/audio/001.wav",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-28",
+  "verifiedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-28",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "contact_routing_001",
-        "title": "联系路由 · 实际录音元数据",
+        "title": "联系路由 · 从回拨录音恢复实体",
         "type": "record",
-        "prompt": "该音频用于测试联系路由语音中的结构化实体恢复。",
-        "explanation": "官方记录包含占位模板、朗读文本和规范文本三层转写，以及目标实体。本页展示文本元数据，没有转载或播放实际录音。所有结构化内容为作者数据的真实记录。",
+        "prompt": "听一段请求技术支持回拨的录音，转写原话，准确保留联系团队、回拨号码和请求者姓名拼写。",
+        "explanation": "正式设置只给语音，不给字段候选；对照参考转写可检查朗读数字和拼读字母是否被还原为可用的值。原始数据节选了对应录音的三层文本和目标实体。",
         "raw": {
           "file_name": "audio/001.wav",
           "audio_id": "contact_routing_001",
@@ -173,11 +195,17 @@
         },
         "source": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl",
         "license": "非音频元数据 MIT；BeSimple AI VoiceCodeBench",
-        "split": "作者公开数据的所示划分",
+        "split": "test / contact_routing_001",
         "excerpt": true,
         "licensePath": "licenses/voice-code-bench.txt",
         "promptOrigin": "editorial",
-        "answer": "Hi, I need someone from GitHub Support to call me back when they can. I have a code issue that is blocking the work I was trying to finish this morning, and I would rather talk it through than keep trading messages. The best number to reach me at is 212-555-0100. This is Rina Kell, and the spelling is R I N A K E L L. I am near my laptop for the next hour today. If you reach voicemail, just leave me the direct case number and I will call right back."
+        "answer": "Hi, I need someone from GitHub Support to call me back when they can. I have a code issue that is blocking the work I was trying to finish this morning, and I would rather talk it through than keep trading messages. The best number to reach me at is 212-555-0100. This is Rina Kell, and the spelling is R I N A K E L L. I am near my laptop for the next hour today. If you reach voicemail, just leave me the direct case number and I will call right back.",
+        "references": [
+          {
+            "label": "听作者发布的同题录音（34.92 秒，外链）",
+            "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/audio/001.wav"
+          }
+        ]
       }
     ]
   },

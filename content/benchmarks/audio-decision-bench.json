@@ -12,7 +12,9 @@
     "事件计时"
   ],
   "publisher": "Decagon Labs",
-  "brandIds": [],
+  "brandIds": [
+    "decagon-ai"
+  ],
   "year": 2026,
   "releaseDate": "2026-11-24",
   "version": "public-v0（HF revision 18925e0；评分脚本 benchmark_protocol_v13.py）",
@@ -27,12 +29,13 @@
     "summary": "在真实录音上按选项输出概率分布，考察音频内容与时长的判断。",
     "task": "全量 9,989 条决策题，每条给一段音频、一句问题、可空的上下文文本和一张选项表，模型只看到这些输入，需返回每个选项的概率；发布方公开其中 1,989 条，含答案键与评分脚本。",
     "sourceUrls": [
-      "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+      "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+      "https://decagon.ai/blog/audiodecisionbench-and-decibel"
     ]
   },
   "taskContract": {
-    "input": "30 秒以内的音频、一句 instruction、可能为空的 context，以及带 id 的选项表。本例 instruction 原文为 “Comparing cutlery dishes with running water, which is audible for more total time in the first half of the recording? Include overlapping portions.”，选项是 c0 = “Something else: the supported answer is not among the named choices.” 与 c1 = “running water”。",
-    "output": "每题一行 JSON，给出该行全部选项的概率，发布方给出的行格式为 {\"decision_id\": \"d4_…\", \"probabilities\": {\"c0\": 0.04, \"c1\": 0.93, \"c2\": 0.03}}。概率不能为负且必须合计为 1，缺行或非法行记为答错。",
+    "input": "30 秒以内的录音、一道问题、可能为空的上下文和带 ID 的选项表。",
+    "output": "每题输出一行 JSON，包含 decision_id 与 probabilities；每个选项 ID 都对应非负概率，全部概率合计为 1，缺行或非法行记错。",
     "environment": "数据以 8 个 parquet 分片发布，本例取 data/test-00000-of-00008.parquet 第 1 行；评分在仓库内 eval/benchmark_protocol_v13.py 本地运行，另 8,000 条 held out 需邮件申请由发布方代打分。",
     "sourceUrls": [
       "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
@@ -87,12 +90,13 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认展示公开测试集第 1 行的结构化记录：原始指令、选项表、答案键概率，以及构造答案所用的计时字段；音频按许可边界不转载。",
+    "reason": "公开测试首题可在作者数据查看器播放同一录音。题面与选项默认可见，答案键与原始计时按需展开。",
     "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet",
       "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1",
-      "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+      "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+      "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/viewer/default/test?row=0"
     ]
   },
   "metric": {
@@ -119,12 +123,6 @@
       ]
     },
     {
-      "text": "本站没有运行任何模型，也没有该题的实跑概率输出；页面上的概率与计时数值都直接来自数据文件的公开字段。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1"
-      ]
-    },
-    {
       "text": "名称里的 v0 与单题 metadata 的 construction_version=audio-context-v9、dataset_version=coverage-v9 是不同层级的版本号，评分脚本又有自己的 v13，引用成绩时要说明用的是哪一层。",
       "sourceUrls": [
         "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/eval/benchmark_protocol_v13.py",
@@ -134,7 +132,7 @@
   ],
   "researchNotes": [
     {
-      "text": "样例取自 datasets-server 的 rows API（config=default、split=test、offset=0、length=1）返回的第 1 行；该响应里的音频直链路径带 --/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/--，说明这一行由固定 revision 18925e0 转换而来。record_json 原文是紧凑 JSON 字符串，raw 中按字段展开显示；audio 列（FLAC）整列未下载也未转载。",
+      "text": "复核 rows API 首行与该固定修订的音频链接，已实际取得同题 FLAC（28.948 秒），未转载。record_json 只按字段展开，不改写取值；",
       "sourceUrls": [
         "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1",
         "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet"
@@ -144,6 +142,14 @@
       "text": "8 个分片的字节数逐个取自 HF 固定 revision 的目录列表，相加得 281,747,284 字节；未做抽样统计，也未核对隐藏部分的内容。",
       "sourceUrls": [
         "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet"
+      ]
+    },
+    {
+      "text": "2026-11-24 为作者首发。上游仓库明确 RealDESED 按录音逐条授权；这里保留作者原始数据查看器和音频来源，不复制录音。",
+      "sourceUrls": [
+        "https://decagon.ai/blog/audiodecisionbench-and-decibel",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/viewer/default/test?row=0",
+        "https://github.com/fschmid56/RealDESED#license"
       ]
     }
   ],
@@ -182,29 +188,44 @@
       "label": "Apache-2.0 许可与范围声明（固定 revision）",
       "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/LICENSE",
       "role": "code"
+    },
+    {
+      "label": "Decagon 正式发布公告",
+      "url": "https://decagon.ai/blog/audiodecisionbench-and-decibel",
+      "role": "release"
+    },
+    {
+      "label": "官方数据查看器首行（可试听同题录音）",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/viewer/default/test?row=0",
+      "role": "data"
+    },
+    {
+      "label": "原始 RealDESED 逐录音许可说明",
+      "url": "https://github.com/fschmid56/RealDESED#license",
+      "role": "access"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-11-27",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "d4_74774a95f1f0a47eae850e9f",
         "title": "餐具与流水：前半段哪种声音更久",
         "shortTitle": "餐具 vs 流水",
         "type": "record",
-        "prompt": "听一段室内录音，只回答前半段（0 到 14.474 秒）里餐具声与流水声哪个总时长更长，重叠部分也要计入，然后对选项表给出概率分布。本站展示的是公开测试集第 1 行的结构化字段，不含音频文件。",
+        "prompt": "听同题录音，比较前半段餐具声和流水声的累计可闻时间，重叠也计入。对原始选项给概率：c0 = 其他（正确答案不在具名选项中）；c1 = 流水。",
         "promptOrigin": "editorial",
         "excerpt": true,
         "walkthrough": {
-          "summary": "公开测试集第 1 行（decision_id=d4_74774a95f1f0a47eae850e9f）：题面问前半段里 cutlery dishes 与 running water 谁的累计可闻时间更长，并要求计入重叠部分；答案键把全部权重压在 c0「Something else」。",
-          "input": "原始 instruction：“Comparing cutlery dishes with running water, which is audible for more total time in the first half of the recording? Include overlapping portions.”，context 为空串。选项表是 c0 = “Something else: the supported answer is not among the named choices.”、c1 = “running water”。音频为 RealDESED 片段 004590.wav:0，28.948 秒，本站不转载。",
-          "output": "每题一行 JSON 概率，例如 {\"decision_id\": \"d4_74774a95f1f0a47eae850e9f\", \"probabilities\": {\"c0\": 0.97, \"c1\": 0.03}}；发布方要求概率非负且和为 1，缺行或非法行记错，最终用 Expected accuracy 等指标与本地答案键比对。",
+          "summary": "比较录音前半段两种声音的累计可闻时长，不要求给出转写。",
+          "input": "使用本题外链中完整的 28.948 秒录音。题目只问前半段；原始问题、上下文和选项 ID 都保留在记录中。",
+          "output": "输出同一题的 decision_id，并分别填写 c0 与 c1 的概率，总和为 1。",
           "checks": [
-            "答案键：supervision.probabilities = {\"c0\": 1.0, \"c1\": 0.0}，supervision.status = \"source_supported\"，quality_weight = 1.0。",
-            "构造答案的私有判定：private_oracle.operation = \"first_half\"、interval = [0, 14.474]、values = {\"cutlery_dishes\": 7.394928351694331, \"running_water\": 2.5552865755595864}（秒）。7.39 秒大于 2.56 秒，所以答案是餐具声，而选项 c1 是流水、c0 才是兜底项，答案键因此给 c0 全权重。",
+            "确认比较的是指定时间段内可闻的累计时长，不是出现的次数。",
+            "选项表只给出一个具名答案；还要考虑正确答案是否属于兜底选项。",
             "计分：Expected accuracy 取答案键在模型排名第一选项上的权重并平均；另有整组全对率、Brier 与 Log loss，后两者越低越好。",
             "发布方要求附两项对照：去掉音频再打分的成绩，以及选项逆序后答案变化的比例；置信区间按 component_id 重采样而不是按条目。"
           ],
@@ -215,9 +236,9 @@
               "text": "Comparing cutlery dishes with running water, which is audible for more total time in the first half of the recording? Include overlapping portions."
             }
           ],
-          "note": "只展示 8 个分片中 test-00000-of-00008.parquet 的第 1 行；音频不随本站转载。答案键与 private_oracle 都是该行公开字段，本站没有跑过任何模型，也没有该题的模型概率。"
+          "note": "查看器中可播放同一录音。原始数据保留构造答案的字段；它们不是模型的输入。"
         },
-        "explanation": "这是公开测试集第一行的结构化投影：保留 decision_id、group_id、instruction、context 与展开后的 record_json，省略 audio 列（FLAC）以及 rows API 返回的其它行。record_json 原是紧凑 JSON 字符串，此处按字段展开但不改写取值。没有该题的模型实跑结果，也没有重算分数。",
+        "explanation": "这道题同时检查能否正确比较声音时长，以及正确答案不在具名选项时能否使用兜底选项。",
         "raw": {
           "decision_id": "d4_74774a95f1f0a47eae850e9f",
           "group_id": "pcm:045bb8ec964f02a304c936f0458007523f12a44ed610227404f5b5e8c8005253",
@@ -244,12 +265,12 @@
             },
             "supervision": {
               "probabilities": {
-                "c0": 1.0,
-                "c1": 0.0
+                "c0": 1,
+                "c1": 0
               },
               "status": "source_supported",
               "evidence_id": "a4_3bcf9af91c85dc547e547a86",
-              "quality_weight": 1.0
+              "quality_weight": 1
             },
             "metadata": {
               "source": "RealDESED",
@@ -319,6 +340,10 @@
         "licensePath": "licenses/decagon-audiodecisionbench-apache-2-0.txt",
         "references": [
           {
+            "label": "在作者数据查看器试听同题录音（第 1 行）",
+            "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/viewer/default/test?row=0"
+          },
+          {
             "label": "同一行的 rows API 取数端点",
             "url": "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1"
           },
@@ -330,7 +355,8 @@
             "label": "第三方来源与逐片段许可登记",
             "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/THIRD_PARTY_NOTICES.md"
           }
-        ]
+        ],
+        "answer": "作者答案键：c0 = 1.0，c1 = 0.0。来源时间标注中，餐具声约 7.39 秒、流水约 2.56 秒，因此使用兜底选项。该答案仍待听辨复核，不是模型输出。"
       }
     ]
   }
