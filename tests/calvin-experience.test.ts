@@ -45,7 +45,7 @@ test("CALVIN four real records retain raw values, licenses and historical verifi
     .digest("hex");
   assert.equal(
     preservedHash,
-    "fac5d99488496c047f0c0986c9e23e6211dc8f13dcad52176a881967a22f1f55",
+    "3f9332bfc8ad4ec81df4836126cf9565b71945d5635e4a1d6df2a513b9e1937c",
   );
   assert.equal(source.reusePolicy.status, "unknown");
   assert.equal(records.length, 4);

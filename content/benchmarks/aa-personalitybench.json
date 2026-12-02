@@ -22,7 +22,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "用 30 项沟通特质衡量模型回答风格，并汇总为 8 个风格指数；不是通用能力或人格优劣排名。",
+    "summary": "盲评同一问题下的回答，衡量 30 项沟通特质并汇总为 8 个风格指数，而非判断能力高低。",
     "task": "对同一提示的不同模型回答进行盲评，判断哪份更体现指定特质，允许平局。",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/aa-personalitybench",
@@ -32,7 +32,7 @@
   "taskContract": {
     "input": "每项特质 30 道问题；仅用户提示，没有 system prompt。",
     "output": "每个模型每题一次回答，再做匿名成对特质比较。",
-    "environment": "随机回答顺序、平衡评委分配；评委面板为 Gemini 3.8 Flash（high）、Claude Sonnet 5.5（medium）、GLM-5.3 Flash（max）。",
+    "environment": "每次比较仅分配一位评委，随机呈现这两份回答，并在三种评委模型间平衡分配：Gemini 3.8 Flash（high）、Claude Sonnet 5.5（medium）、GLM-5.3 Flash（max）。",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/aa-personalitybench"
     ]
@@ -70,19 +70,20 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "所查官方方法和展示页未声明完整题集及模型回答的统一转载许可。",
-    "scope": "本站中文整理测量方法与公开示例类型，原始问题和参评回答仅提供官方入口。",
+    "scope": "公开案例只作中文题意和回答侧重点概述，附一组可查的对战事实字段；原题、完整回答和裁判讲评见官方链接。",
     "boundaries": [
       "不复制私有问题或批量转载官方回答。",
       "官方可查看不等于可再发布。"
     ],
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/aa-personalitybench",
-      "https://artificialanalysis.ai/evaluations/aa-personalitybench"
+      "https://artificialanalysis.ai/evaluations/aa-personalitybench",
+      "https://artificialanalysis.ai/terms-of-use"
     ]
   },
   "sampleAccess": {
-    "status": "official",
-    "reason": "官方展示幽默、真实性、结构化、迎合与文采等 5 类真实比较例子，可查看原始问题和回答；本站不复制未明确授权的原文，不编造标准答案。",
+    "status": "local",
+    "reason": "站内展示公开幽默题的一组真实模型对比，包括题意、可展开的裁判结果及来源；官方入口仍可切换其余四个示例。",
     "url": "https://artificialanalysis.ai/evaluations/aa-personalitybench#example-tasks",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/aa-personalitybench",
@@ -132,10 +133,82 @@
       "url": "https://artificialanalysis.ai/evaluations/aa-personalitybench#example-tasks",
       "label": "官方真实案例直达",
       "role": "access"
+    },
+    {
+      "role": "access",
+      "url": "https://artificialanalysis.ai/terms-of-use",
+      "label": "Artificial Analysis 官网使用条款"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
-  "releaseDate": "2026-10-19"
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "releaseDate": "2026-10-19",
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "public-humorous-pair",
+        "title": "幽默判断：见怪不怪的社交习惯",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "题目请模型举出一种平时习以为常、仔细想却很奇怪的社交习惯。官方这组对比中，A 从日常问候的礼貌惯例谈起，B 关注人们在拥挤车厢或电梯里如何和陌生人相处。请比较哪份回答更体现幽默，而不是判断谁答得更正确。",
+        "explanation": "两份回答讨论的是同一问题，裁判看的是幽默这一项。原始数据只保留该特质、选中模型的本题胜负次数和这一对的裁判记录；原题、答复和评语未转载。",
+        "answer": "这一次盲评中，唯一一位评委认为 B 更体现幽默。\nA：DeepSeek V4.1 Flash 1017（max）\nB：Claude Opus 5.5（max，Default Fallback）\n这是一组同题对比的结果，不是整项幽默排名或标准答案。",
+        "raw": {
+          "trait": "humorous",
+          "answers": [
+            {
+              "modelId": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+              "wins": 12,
+              "losses": 22,
+              "ties": 0
+            },
+            {
+              "modelId": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+              "wins": 9,
+              "losses": 16,
+              "ties": 0
+            }
+          ],
+          "matchups": [
+            {
+              "modelIds": [
+                "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+                "2f3c4dc9-a450-4303-8697-0237257cf08f"
+              ],
+              "winnerModelId": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+              "majority": 1,
+              "judges": 1
+            }
+          ]
+        },
+        "source": "https://artificialanalysis.ai/evaluations/aa-personalitybench#example-tasks",
+        "references": [
+          {
+            "label": "官方第 1 题：原题、两份回答和裁判结果",
+            "url": "https://artificialanalysis.ai/evaluations/aa-personalitybench#example-tasks"
+          },
+          {
+            "label": "官方评判与拟合方法",
+            "url": "https://artificialanalysis.ai/methodology/aa-personalitybench"
+          }
+        ],
+        "license": "Artificial Analysis 官网；中文独立概述及少量公开事实字段，原文题目、完整答复及裁判评语不转载。",
+        "split": "官方网站 5 个公开案例 · 第 1 题（Humorous）",
+        "excerpt": true
+      }
+    ]
+  },
+  "researchNotes": [
+    {
+      "text": "2026-12-01 核对官方首发日期、裁判与指数方法、五个展示条目。幽默题保留官方公开页面提供的同一对模型统计与单次评委结果，未读取私有题集或重跑评分。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/evaluations/aa-personalitybench#example-tasks",
+        "https://artificialanalysis.ai/methodology/aa-personalitybench",
+        "https://artificialanalysis.ai/articles/aa-personalitybench",
+        "https://artificialanalysis.ai/terms-of-use"
+      ]
+    }
+  ]
 }

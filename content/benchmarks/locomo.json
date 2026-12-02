@@ -11,15 +11,20 @@
     "snap-research"
   ],
   "year": 2024,
-  "version": "论文定义版（初次公开日；数据修订需另行固定）",
+  "version": "ACL 2024 评测；公开数据为 LoCoMo-10",
   "kind": "original",
-  "aliases": [],
+  "aliases": [
+    "LoCoMo-10",
+    "LoCoMo10",
+    "Long-term Conversational Memory"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "task": "基于跨会话对话回答问题、总结事件或生成多模态对话。",
-    "summary": "基于跨多个会话、包含长期事件演变的开放域对话，评估模型保持、检索和综合长期对话信息的能力，任务包括问答、事件总结与多模态对话生成。",
+    "summary": "从跨多个会话的长期对话检索和整合记忆，通过问答、事件总结和多模态续写分别评估。",
     "sourceUrls": [
-      "https://arxiv.org/abs/2402.17753"
+      "https://arxiv.org/abs/2402.17753",
+      "https://aclanthology.org/2024.acl-long.747/"
     ]
   },
   "taskContract": {
@@ -32,16 +37,18 @@
     "output": "按任务回答关于对话事实和时间的问题、总结说话人的重要事件，或生成后续多模态对话。"
   },
   "dataProfile": {
-    "summary": "数据集包含50段长时多会话对话；每段平均约19.3个会话、约305轮和9,209个token，最多35个会话。",
+    "summary": "ACL 正式论文评测与当前公开包均为 10 段长对话。对话由模型生成并经人工核看，不是真实用户的历史记录。",
     "scale": [
-      "50段对话；平均19.3个会话/段",
-      "平均约305轮、9,209 tokens；最多35个会话"
+      "10 段对话、1,986 条问答（固定公开包实读）。",
+      "正式论文表 5：每段平均 27.2 个会话、约 16,618 tokens。"
     ],
-    "splits": [],
+    "splits": [
+      "locomo10.json：10 段公开评测对话；不等同于论文为多模态续写另行生成的 50 段训练对话。"
+    ],
     "fields": [
       "sample_id",
-      "qa",
-      "conversation"
+      "qa（question、answer 或 adversarial_answer、证据 ID、类别）",
+      "conversation（说话人、会话日期和轮次）"
     ],
     "files": [
       "官方现行公开的 locomo10.json 包含 10 段对话；作者说明它是早期 50 段公开对话中筛选出的子集。数据提供图片网址、描述和检索词，但不发布图片文件。"
@@ -50,7 +57,8 @@
     "sourceUrls": [
       "https://arxiv.org/abs/2402.17753",
       "https://github.com/snap-research/locomo",
-      "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+      "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+      "https://aclanthology.org/2024.acl-long.747/"
     ]
   },
   "dataAccess": {
@@ -78,25 +86,28 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得并核对官方实际记录或具体公开案例，本站展示原始字段/原文节选及中文解析；省略范围见案例。",
+    "reason": "站内展示公开问答的原始记录节选：一道按会话日期推断，另一道汇总不同会话的证据。",
     "url": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
     "sourceUrls": [
       "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
     ]
   },
   "metric": {
-    "name": "QA F1、上下文检索准确率、FactScore与MM-Relevance等分项",
-    "description": "QA使用exact-match/partial-match F1，RAG另报上下文检索准确率；事件摘要报告FactScore precision/recall/F1；多模态对话生成报告MM-Relevance及其他生成指标。",
+    "name": "问答 F1 / 证据召回 / 事件与多模态生成分项",
+    "description": "问答用词项 F1，多跳题可分别匹配子答案，不可回答题另判；检索增强实验另报证据召回。事件总结与多模态续写分别报告 FactScore 和 MM-Relevance 等指标。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/abs/2402.17753"
+      "https://arxiv.org/abs/2402.17753",
+      "https://aclanthology.org/2024.acl-long.747/",
+      "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py"
     ]
   },
   "limitations": [
     {
-      "text": "报告方采用的任务子集、运行脚手架、工具权限与评分配置可能不同；未据模型发布页补写未披露的运行细节。",
+      "text": "对话基于构造的人设与事件，经生成和人工校订；它不等于真实用户对话。不同截断方式和检索单元会改变模型能看到的证据。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2402.17753"
+        "https://arxiv.org/abs/2402.17753",
+        "https://aclanthology.org/2024.acl-long.747/"
       ]
     }
   ],
@@ -120,10 +131,25 @@
       "label": "作者发布的非商业许可条件",
       "url": "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt",
       "role": "readme"
+    },
+    {
+      "label": "ACL 2024 正式论文",
+      "url": "https://aclanthology.org/2024.acl-long.747/",
+      "role": "paper"
+    },
+    {
+      "label": "LoCoMo 官方项目页",
+      "url": "https://snap-research.github.io/locomo/",
+      "role": "definition"
+    },
+    {
+      "label": "固定版本问答计分代码",
+      "url": "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-12-01",
   "releaseDate": "2024-02-27",
   "interpretation": {
     "versionChanges": {
@@ -133,9 +159,9 @@
       ]
     }
   },
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "conv-26-qa-0",
@@ -143,7 +169,7 @@
         "type": "record",
         "prompt": "When did Caroline go to the LGBTQ support group?",
         "answer": "7 May 2023",
-        "explanation": "QA明确引用证据D1:3。该轮的会话日期为2023年5月8日，Caroline说昨天参加了支持小组，所以原始答案是2023年5月7日。raw只保留该问答与session_1；其他会话和样例不纳入本页，也不下载会话内引用的第三方图片。",
+        "explanation": "该题需把发言里的相对时间换算到会话日历。保留证据 D1:3 所在的第一场会话节选，不载入第三方图片。",
         "raw": {
           "sample_id": "conv-26",
           "qa": [
@@ -266,6 +292,50 @@
         "license": "CC BY-NC 4.0；来源及商业使用限制见 https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt；当前仅节选且需保留署名/非商业限制。",
         "split": "locomo10.json / first conversation QA[0]",
         "excerpt": true
+      },
+      {
+        "id": "conv-42-qa-49",
+        "title": "conv-42 · 跨会话统计剧本被拒次数",
+        "type": "record",
+        "prompt": "How many times has Joanna's scripts been rejected?",
+        "answer": "Twice",
+        "explanation": "同一个人隔了多场会话再次谈到投稿结果。需要判断发言对应的是不同事件还是对同一事件的回顾。原始数据保留问题、参考答案和标注的证据轮次，省略了其他发言。",
+        "raw": {
+          "sample_id": "conv-42",
+          "qa": [
+            {
+              "question": "How many times has Joanna's scripts been rejected?",
+              "answer": "Twice",
+              "evidence": [
+                "D14:1",
+                "D24:12"
+              ],
+              "category": 1
+            }
+          ],
+          "conversation": {
+            "session_14_date_time": "5:44 pm on 3 June, 2022",
+            "session_14": [
+              {
+                "speaker": "Joanna",
+                "dia_id": "D14:1",
+                "text": "Nate, after finishing my screenplay I got a rejection letter from a major company. It really bummed me out."
+              }
+            ],
+            "session_24_date_time": "2:01 pm on 21 October, 2022",
+            "session_24": [
+              {
+                "speaker": "Joanna",
+                "dia_id": "D24:12",
+                "text": "Well, I had a bit of a setback recently - another rejection from a production company."
+              }
+            ]
+          }
+        },
+        "source": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+        "license": "Maharana 等与 Snap Research LoCoMo，CC BY-NC 4.0；仅按许可作非商业展示。删除未选中的会话和轮次；所保留字段为原值。许可见 https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt。",
+        "split": "locomo10.json / conv-42 / qa[49] / multi-hop",
+        "excerpt": true
       }
     ]
   },
@@ -274,6 +344,14 @@
       "text": "2026-10-19实际取得记录conv-26-qa-0；来源响应SHA-256 79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4。来源文件commit/revision及原始字节哈希见本轮逐项取证。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
       "sourceUrls": [
         "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+      ]
+    },
+    {
+      "text": "已对照 ACL 论文表 5 与固定 locomo10.json 区分 10 段评测对话和生成实验另用的 50 段训练对话。",
+      "sourceUrls": [
+        "https://aclanthology.org/2024.acl-long.747/",
+        "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+        "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py"
       ]
     }
   ]

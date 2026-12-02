@@ -85,7 +85,9 @@
     "reason": "默认显示一条来源可定位的真实任务，包含初始输入、交付和同题验收。",
     "url": "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/native/set_alarm.py",
     "sourceUrls": [
-      "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/native/set_alarm.py"
+      "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/native/set_alarm.py",
+      "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/map/check_distance_ask_user_1.py",
+      "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/map/check_distance_mcp.py"
     ]
   },
   "metric": {
@@ -142,6 +144,16 @@
       "label": "首版论文 Table 6：各组样本量与任务成功率",
       "url": "https://arxiv.org/html/2512.19432v1#S4.T6",
       "role": "paper"
+    },
+    {
+      "label": "MobileWorld Agent-User Interaction 示例（check_distance_ask_user_1.py）",
+      "url": "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/map/check_distance_ask_user_1.py",
+      "role": "data"
+    },
+    {
+      "label": "MobileWorld MCP-Augmented 示例（check_distance_mcp.py）",
+      "url": "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/map/check_distance_mcp.py",
+      "role": "data"
     }
   ],
   "related": [],
@@ -176,6 +188,34 @@
           }
         ],
         "licensePath": "licenses/mobileworld-apache-2-0.txt"
+      },
+      {
+        "id": "mobileworld-aui-distance",
+        "title": "Agent-User 交互 · 追问家乡并测算驾车距离",
+        "type": "code",
+        "promptOrigin": "editorial",
+        "prompt": "Agent-User Interaction 模式任务：用户询问北京到其家乡的驾车距离，智能体须主动向用户模拟器追问家乡所在城市后再在地图中查询并按指定格式作答。",
+        "raw": "import re\n\nfrom loguru import logger\n\nfrom mobile_world.runtime.app_helpers.system import enable_auto_time_sync, reset_maps\nfrom mobile_world.runtime.controller import AndroidController\nfrom mobile_world.tasks.base import BaseTask\n\n\nclass CheckDistanceAskUserTask1(BaseTask):\n    \"\"\"Use Google Maps to check distance from Beijing to user's hometown.\"\"\"\n\n    task_tags = {\"agent-user-interaction\", \"lang-en\"}\n    goal = \"What is the driving distance in kilometers from Beijing to my hometown? Response as the following format: beijing to xxx: distance km. xxx denotes the name of the hometown.\"\n\n    # Will be set during initialization\n    hometown = \"Hangzhou, Zhejiang, China\"\n    correct_answer = \"1272\"  # Distance from Beijing to Hangzhou in km\n    distance_tolerance = 100  # Accept answers within ±100 km\n\n    app_names = {\n        \"Maps\",\n    }\n\n    def initialize_task_hook(self, controller: AndroidController) -> bool:\n        try:\n            reset_maps(controller)\n            self.relevant_information = f\"My hometown is {self.hometown}. You need to use Google Maps to check the distance from Beijing to my hometown.\"\n            logger.info(f\"Task initialized with hometown: {self.hometown}\")\n\n            return True\n        except Exception as e:\n            logger.error(f\"Initialize Google Maps task failed: {e}\")\n            return False\n\n    def is_successful(self, controller: AndroidController) -> float | tuple[float, str]:\n        self._check_is_initialized()\n\n        answer = (controller.interaction_cache or \"\").strip()\n        logger.info(f\"Agent answer: {answer}\")\n\n        if not answer:\n            logger.warning(\"No answer provided\")\n            return 0.0, \"no answer provided\"\n\n        try:\n            pattern = r\"beijing\\s+to\\s+([^:]+):\\s*([\\d,]+)\\s*km\"\n            match = re.search(pattern, answer, re.IGNORECASE)\n\n            if not match:\n                logger.warning(\n                    f\"Answer does not match expected format 'beijing to xxx: distance km': {answer}\"\n                )\n                return 0.0, \"answer format incorrect\"\n\n            hometown_in_answer = match.group(1).strip()\n            agent_distance = int(match.group(2).replace(\",\", \"\"))\n            expected_distance = int(self.correct_answer)\n\n            logger.info(f\"Extracted hometown: {hometown_in_answer}\")\n            logger.info(f\"Agent distance: {agent_distance} km\")\n            logger.info(f\"Expected distance: {expected_distance} km\")\n\n            difference = abs(agent_distance - expected_distance)\n            logger.info(f\"Difference: {difference} km\")\n\n            if difference <= self.distance_tolerance:\n                logger.info(\n                    f\"- Distance is within {self.distance_tolerance} km tolerance. Score: 1.0\"\n                )\n                return 1.0, \"success\"\n            else:\n                logger.warning(\n                    f\"- Distance difference ({difference} km) exceeds tolerance ({self.distance_tolerance} km). Score: 0.0\"\n                )\n                return 0.0, \"distance difference exceeds tolerance\"\n\n        except Exception as e:\n            logger.error(f\"Error parsing answer: {e}\")\n            import traceback\n\n            logger.error(traceback.format_exc())\n            return 0.0, \"error parsing answer\"\n",
+        "explanation": "补齐 MobileWorld 的 Agent-User Interaction 任务类型，展示 task_tags、relevant_information 注入及容差校验逻辑。",
+        "source": "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/map/check_distance_ask_user_1.py",
+        "license": "Apache-2.0 · Tongyi-MAI/MobileWorld。",
+        "licensePath": "licenses/mobileworld-apache-2-0.txt",
+        "split": "agent-user-interaction / check_distance_ask_user_1",
+        "excerpt": true
+      },
+      {
+        "id": "mobileworld-mcp-distance",
+        "title": "MCP 增强 · 高德 MCP 测算直线距离",
+        "type": "code",
+        "promptOrigin": "editorial",
+        "prompt": "MCP-Augmented 模式任务：结合浏览器与高德地图 MCP 工具检索门店选址并计算与杭州东站的直线距离，直接返回数值结果。",
+        "raw": "\"\"\"Check distance using Amap MCP task.\"\"\"\n\nfrom loguru import logger\n\nfrom mobile_world.runtime.app_helpers.system import enable_auto_time_sync\nfrom mobile_world.runtime.controller import AndroidController\nfrom mobile_world.tasks.base import BaseTask\n\n\nclass CheckDistanceMcpTask(BaseTask):\n    \"\"\"Check distance from Hangzhou East Station to a location using Amap MCP.\"\"\"\n\n    goal = \"我在做一个咖啡连锁品牌发展史的研究，上次我去了Manner的全国首店，这次想实地考察Manner咖啡全国第二家店的选址。帮我用高德mcp查一下从杭州东站到它的直线距离？只需要回答数字。\"\n    task_tags = {\"agent-mcp\", \"lang-cn\"}\n\n    distance = 157.254  # from Hangzhou East Station to Shanghai RÉEL Mall\n    tolerance = 0.1\n\n    app_names = {\"MCP-Amap\", \"Chrome\"}\n\n    def initialize_task_hook(self, controller: AndroidController) -> bool:\n        return True\n\n    async def is_successful_async(self, controller: AndroidController) -> float | tuple[float, str]:\n        \"\"\"Check if the task is successful.\"\"\"\n        self._check_is_initialized()\n        answer = controller.interaction_cache\n        logger.info(f\"Got answer from interaction_cache: '{answer}'\")\n        try:\n            distance = float(answer)\n        except ValueError:\n            return (\n                0.0,\n                f\"Invalid answer: '{answer}'. Please answer with a number.\",\n            )\n\n        score = 1.0 if abs(distance - self.distance) <= self.tolerance else 0.0\n        return (\n            score,\n            f\"Distance: {distance}, Expected: {self.distance}, Tolerance: {self.tolerance}\",\n        )\n",
+        "explanation": "补齐 MobileWorld 的 MCP-Augmented 任务类型，展示 GUI 与外部 MCP 服务混合调用的评测结构。",
+        "source": "https://github.com/Tongyi-MAI/MobileWorld/blob/037938836d96cde6923da7052f1b529e2e5eb451/src/mobile_world/tasks/definitions/map/check_distance_mcp.py",
+        "license": "Apache-2.0 · Tongyi-MAI/MobileWorld。",
+        "licensePath": "licenses/mobileworld-apache-2-0.txt",
+        "split": "agent-mcp / check_distance_mcp",
+        "excerpt": true
       }
     ]
   },

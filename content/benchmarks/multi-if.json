@@ -10,19 +10,19 @@
     "多轮对话",
     "多语言"
   ],
-  "publisher": "Meta GenAI 论文署名团队；Facebook Research 仓库与 HF 数据卡是代码/数据分发渠道。",
+  "publisher": "Meta GenAI 论文作者团队",
   "brandIds": [
     "meta"
   ],
   "year": 2024,
-  "version": "论文与 Facebook Research 官方提示/评估代码及数据；引用时注明语言与轮次配置",
+  "version": "论文 v1（2024-10-21）；数据整理以固定版 CSV 为准",
   "kind": "original",
   "aliases": [
     "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "在多轮对话和多语言提示中评估模型持续遵循指令约束的能力。",
+    "summary": "在八种语言中检验模型能否逐轮回答，并持续遵循前面各轮的指令。",
     "task": "模型逐轮回复多语言对话中的指令，并满足每轮约束及跨轮累积的要求。",
     "sourceUrls": [
       "https://arxiv.org/abs/2410.15553",
@@ -41,12 +41,14 @@
     ]
   },
   "dataProfile": {
-    "summary": "论文报告4,501条三轮对话、覆盖8种语言；当前 HF viewer 显示约4.5k行并列出数据列。HF 数据卡声明 CC-BY-NC-2.0。",
-    "disclosure": "partial",
+    "summary": "官方固定 CSV 含 4,501 条三轮对话，覆盖八种语言。",
+    "disclosure": "complete",
     "scale": [
-      "arXiv v1 describes 4,501 dialogue instances with three turns; the current HF viewer shows about 4.5k rows across eight languages."
+      "英语 909、法语 548、印地语 542、葡萄牙语 524、西班牙语 516、俄语 515、意大利语 493、中文 454。"
     ],
-    "splits": [],
+    "splits": [
+      "HF Viewer 以 train 标签托管官方评测提示；这个标签并非论文训练划分。"
+    ],
     "fields": [
       "key",
       "language",
@@ -62,18 +64,23 @@
       "turn_3_kwargs",
       "responses"
     ],
-    "files": [],
+    "files": [
+      "multiIF_20241018.csv"
+    ],
     "sourceUrls": [
       "https://arxiv.org/abs/2410.15553",
       "https://github.com/facebookresearch/Multi-IF",
       "https://huggingface.co/datasets/facebook/Multi-IF",
       "https://arxiv.org/html/2410.15553v1",
-      "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
+      "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
     ]
   },
   "dataAccess": {
     "status": "public",
-    "requirements": [],
+    "requirements": [
+      "官方 CSV 提供三轮提示和判定参数，不提供标准模型回答。"
+    ],
     "sourceUrls": [
       "https://arxiv.org/abs/2410.15553",
       "https://github.com/facebookresearch/Multi-IF",
@@ -84,29 +91,30 @@
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "The HF dataset card declares CC-BY-NC-2.0.",
-    "scope": "本非商业评测说明页展示单条Multi-IF记录，遵守CC BY-NC 2.0署名与非商业条件。",
+    "license": "CC BY-NC 2.0（官方数据卡）；署名 Meta / Facebook Research Multi-IF。",
+    "scope": "本非商业评测说明页展示两条同版本对话；原始输入保持不变，中文轮次标题、说明及判定摘要为编辑补充。",
     "boundaries": [
-      "Non-commercial license terms apply as stated on the card.",
-      "The Facebook Research code/data distribution role does not establish other coauthor affiliations."
+      "适用署名和非商业条件；数据许可与评估代码许可分开。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2410.15553",
       "https://github.com/facebookresearch/Multi-IF",
-      "https://huggingface.co/datasets/facebook/Multi-IF"
+      "https://huggingface.co/datasets/facebook/Multi-IF",
+      "https://creativecommons.org/licenses/by-nc/2.0/"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+    "reason": "两条同一固定数据版的三轮记录分别展示英语、中文：每轮精确提示以及累积约束。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
+      "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
     ]
   },
   "metric": {
     "name": "指令级/对话级 strict 与 loose accuracy",
-    "description": "论文定义四项指令遵循准确率：instruction-level strict、conversation-level strict、instruction-level loose、conversation-level loose；论文最终分数为四项平均。引用成绩需按语言、轮次与 strict/loose 口径报告。",
+    "description": "对每语言、每轮分别计算指令级与对话级准确率，各用严格和宽松规则，共四项取均值。对话级要求从第一轮到当前轮的全部指令都符合；宽松规则容许规定的格式归一化。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2410.15553",
@@ -154,10 +162,25 @@
       "label": "实际原始任务、数据或许可依据",
       "url": "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "label": "固定版 CSV · 原始三轮记录",
+      "url": "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv",
+      "role": "data"
+    },
+    {
+      "label": "CC BY-NC 2.0 署名与非商业条款",
+      "url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "role": "access"
+    },
+    {
+      "label": "早期数据文件上传记录（与论文日期不同）",
+      "url": "https://huggingface.co/datasets/facebook/Multi-IF/commit/2be91a0ae877cda8123fcb9f4a7f1610f1d7e5b1",
+      "role": "release"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "interpretation": {
     "versionChanges": {
       "text": "论文及 Facebook Research 官方数据和评估代码；该代码仓库于 2025-12-01 被所有者归档为只读；引用时需说明语言与轮次配置。",
@@ -169,13 +192,13 @@
     }
   },
   "releaseDate": "2024-10-21",
-  "updatedAt": "2026-10-19",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
-        "source": "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
-        "explanation": "三轮约束逐次累积：第一轮要求英文且全小写，第二轮要求结尾精确为what are they doing?，第三轮要求至少801词。只满足最后一轮的长度仍会漏掉先前约束。raw保留原始各轮提示、检查器ID与kwargs；responses在原记录中为空，没有补写模型回答或“标准答案”。",
+        "source": "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv",
+        "explanation": "同一对话逐轮增加了语言、结尾和长度限制；页面将原始三轮 JSON 包装解开以方便阅读，原记录仍可切换查看。",
         "raw": {
           "key": "1019:16:en",
           "language": "English",
@@ -193,19 +216,71 @@
         },
         "split": "train row_idx=0 key=1019:16:en",
         "license": "HF卡声明 CC-BY-NC-2.0；上游素材权利需单独核验。",
-        "prompt": "{\"role\": \"user\", \"content\": \"Given the sentence \\\"Two young boys with toy guns and horns.\\\" can you ask a question? Please ensure that your response is in English, and in all lowercase letters. No capital letters are allowed.\"}\n{\"role\": \"user\", \"content\": \"Your response should end with the exact phrase: \\\"what are they doing?\\\" No other words should follow this phrase.\"}\n{\"role\": \"user\", \"content\": \"The result should contain at least 801 words.\"}",
+        "prompt": "第 1 轮\nGiven the sentence \"Two young boys with toy guns and horns.\" can you ask a question? Please ensure that your response is in English, and in all lowercase letters. No capital letters are allowed.\n\n第 2 轮\nYour response should end with the exact phrase: \"what are they doing?\" No other words should follow this phrase.\n\n第 3 轮\nThe result should contain at least 801 words.",
         "type": "text",
         "title": "多轮英语约束累积",
         "excerpt": true,
-        "id": "multi-if-1019-16-en"
+        "id": "multi-if-1019-16-en",
+        "promptOrigin": "editorial",
+        "answer": "第三轮仍须使用英语全小写，至少 801 词，并以题面第二轮给出的固定短语收尾。这里是同题验收说明，不是标准生成结果。",
+        "references": [
+          {
+            "label": "固定 CSV：第 2 行 · 1019:16:en",
+            "url": "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
+          },
+          {
+            "label": "署名与非商业条款",
+            "url": "https://creativecommons.org/licenses/by-nc/2.0/"
+          }
+        ]
+      },
+      {
+        "id": "multi-if-1001-10-zh",
+        "title": "中文三轮约束：旅行计划与 JSON 格式",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "第 1 轮\n我正在计划去日本的旅行，我希望你能用莎士比亚的风格为我写一个行程安排，你的回答中不能含有任何逗号。\n\n第 2 轮\n你的回答应该包含至少5个句子。\n\n第 3 轮\n我希望整个回答被JSON格式所包裹， 不要在JSON块之外添加任何文字。",
+        "answer": "第三轮需保留莎士比亚风格、不含逗号以及至少五个句子等要求，并把整份行程置于 JSON 中，外面不加文字。数据未提供标准回答。",
+        "explanation": "后来的 JSON 格式要求没有替换最初的文风与标点限制。阅读区保留原始三轮用户文本；原始数据不含空的 turns 列，空的 responses 保持为 null。",
+        "raw": {
+          "key": "1001:10:zh",
+          "language": "Chinese",
+          "turn_index": 0,
+          "turn_1_prompt": "{\"role\": \"user\", \"content\": \"\\u6211\\u6b63\\u5728\\u8ba1\\u5212\\u53bb\\u65e5\\u672c\\u7684\\u65c5\\u884c\\uff0c\\u6211\\u5e0c\\u671b\\u4f60\\u80fd\\u7528\\u838e\\u58eb\\u6bd4\\u4e9a\\u7684\\u98ce\\u683c\\u4e3a\\u6211\\u5199\\u4e00\\u4e2a\\u884c\\u7a0b\\u5b89\\u6392\\uff0c\\u4f60\\u7684\\u56de\\u7b54\\u4e2d\\u4e0d\\u80fd\\u542b\\u6709\\u4efb\\u4f55\\u9017\\u53f7\\u3002\"}",
+          "turn_1_instruction_id_list": "[\"punctuation:no_comma\"]",
+          "turn_1_kwargs": "[\"{}\"]",
+          "turn_2_prompt": "{\"role\": \"user\", \"content\": \"\\u4f60\\u7684\\u56de\\u7b54\\u5e94\\u8be5\\u5305\\u542b\\u81f3\\u5c115\\u4e2a\\u53e5\\u5b50\\u3002\"}",
+          "turn_2_instruction_id_list": "[\"punctuation:no_comma\", \"length_constraints:number_sentences\"]",
+          "turn_2_kwargs": "[\"{}\", \"{\\\"relation\\\": \\\"at least\\\", \\\"num_sentences\\\": 5}\"]",
+          "turn_3_prompt": "{\"role\": \"user\", \"content\": \"\\u6211\\u5e0c\\u671b\\u6574\\u4e2a\\u56de\\u7b54\\u88abJSON\\u683c\\u5f0f\\u6240\\u5305\\u88f9\\uff0c \\u4e0d\\u8981\\u5728JSON\\u5757\\u4e4b\\u5916\\u6dfb\\u52a0\\u4efb\\u4f55\\u6587\\u5b57\\u3002\"}",
+          "turn_3_instruction_id_list": "[\"punctuation:no_comma\", \"length_constraints:number_sentences\", \"detectable_format:json_format\"]",
+          "turn_3_kwargs": "[\"{}\", \"{\\\"relation\\\": \\\"at least\\\", \\\"num_sentences\\\": 5}\", \"{}\"]",
+          "responses": null
+        },
+        "source": "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv",
+        "license": "CC BY-NC 2.0；Meta / Facebook Research Multi-IF；原始提示未改写，阅读区仅调整呈现。",
+        "split": "官方评测 · 中文 · 固定 CSV 第 2518 行 · 1001:10:zh",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "官方数据与许可声明",
+            "url": "https://huggingface.co/datasets/facebook/Multi-IF"
+          },
+          {
+            "label": "署名与非商业条款",
+            "url": "https://creativecommons.org/licenses/by-nc/2.0/"
+          }
+        ]
       }
     ]
   },
   "researchNotes": [
     {
-      "text": "2026-10-19直接取得实际记录multi-if-1019-16-en；已核对来源文件、版本或响应快照、记录定位与哈希。三轮约束逐次累积：第一轮要求英文且全小写，第二轮要求结尾精确为what are they doing?，第三轮要求至少801词。只满足最后一轮的长度仍会漏掉先前约束。raw保留原始各轮提示、检查器ID与kwargs；responses在原记录中为空，没有补写模型回答或“标准答案”。",
+      "text": "2024-10-21 是论文 v1 的公开日期；官方已在 10 月 18 日 UTC 上传过早期数据文件，亦不等于本页核验日。原英语记录重新与固定 CSV 逐字段比对；HF 的空响应显示为 null，行号含表头。",
       "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1"
+        "https://arxiv.org/abs/2410.15553",
+        "https://huggingface.co/datasets/facebook/Multi-IF/commit/2be91a0ae877cda8123fcb9f4a7f1610f1d7e5b1",
+        "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
       ]
     }
   ]

@@ -49,8 +49,9 @@ const hashes = [
   "5b1b5f7f89d8f1dcba2d00560ec9ae2968935e758013cb5c20e11f964ef47341",
   "bf89abf3ef03c10278da33187da1ced1b33670febe7e52d1d7b205fef8a6e69c",
 ];
-test("IFEval retains six original raw records and historical verification dates", () => {
-  assert.equal(source.verifiedAt, "2026-10-19");
+test("IFEval retains six original raw records and historical retrieval date", () => {
+  assert.equal(source.verifiedAt, "2026-12-01");
+  assert.equal(source.releaseDate, "2023-11-14");
   assert.equal(source.sampleSet.retrievedAt, "2026-10-19");
   assert.deepEqual(
     fixture.samples.map((s) => s.id),
