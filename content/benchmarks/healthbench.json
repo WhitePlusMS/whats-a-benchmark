@@ -12,7 +12,7 @@
     }
   ],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-02",
   "id": "healthbench",
   "name": "HealthBench",
   "subtitle": "医疗对话中的专业表现与安全性",
@@ -27,7 +27,7 @@
   "metric": {
     "name": "Rubric 评分",
     "direction": "higher",
-    "description": "核心分数为 rubric-derived score：model grader 判断回答是否符合每例 criteria，criteria 有加权分值，按满足标准的得分相对该例最高可得分汇总。论文及实现另报告主题、维度和可靠性分析等结果；Consensus 报错率。对照分数时需核对 grader、score 聚合/截断、采样次数、模型回答长度与运行条件。",
+    "description": "模型裁判逐项判定是否满足标准。每例用已满足项的带符号得分除以正分总和；官方代码先跨例取均值，再把汇总值截到 0–1。Consensus 另报告错误率，不能与原集得分互换。",
     "sourceUrls": [
       "https://openai.com/index/healthbench/",
       "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
@@ -35,19 +35,17 @@
   },
   "limitations": [
     {
-      "text": "MIT 标签的适用范围不作法律解释；在线不得公开样例的发布请求已由官方页面明确确认。",
+      "text": "对话由合成生成与人工对抗测试共同设计，衡量回答质量，不能直接推断临床部署表现或患者结局。",
       "sourceUrls": [
         "https://openai.com/index/healthbench/",
-        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py",
-        "https://huggingface.co/datasets/openai/healthbench"
+        "https://arxiv.org/abs/2505.08775"
       ]
     },
     {
-      "text": "各模型报告的最新 grader、长度调整与工具条件需逐项核验。",
+      "text": "裁判模型、回答长度、工具和采样会影响比较；不能把不同运行协议的分数直接当作模型差异。",
       "sourceUrls": [
         "https://openai.com/index/healthbench/",
-        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py",
-        "https://huggingface.co/datasets/openai/healthbench"
+        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
       ]
     }
   ],
@@ -95,7 +93,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "通过5000段面向普通用户或医疗专业人员的多轮健康对话，评估模型在不同医疗情境中的准确性、安全性、沟通及指令遵循等表现；使用医生编写的对话专属评分标准。",
+    "summary": "评估模型对多轮健康对话的末轮回复，每段对话使用医生编写的专属评分标准。",
     "task": "生成健康相关对话回复，并由 grader 对每例 rubric criteria 逐项判定后汇总得分。",
     "sourceUrls": [
       "https://openai.com/index/healthbench/",
@@ -121,7 +119,7 @@
       "HealthBench Consensus：3,671 例；HealthBench Hard：1,000 例。两者是筛选子集，不与母集相加。"
     ],
     "fields": [
-      "源评测记录含对话和 rubrics；HF 镜像另展示 prompt、rubrics、主题标签及 canary 等字段，不能视为源 JSONL schema。"
+      "官方实现读取 prompt、prompt_id、rubrics；每条评分准则包括 criterion、points 与 tags。"
     ],
     "files": [
       "官方脚本为 HealthBench、Hard 和 Consensus 分别指定 JSONL 输入文件。"
@@ -135,7 +133,7 @@
   "dataAccess": {
     "status": "public",
     "requirements": [
-      "官方发布页、simple-evals 与 Hugging Face 提供数据和评测入口；HF Viewer 转换失败不代表源 JSONL 不可访问。数据可访问与在线样例再发布限制分开处理。"
+      "OpenAI 官方发布页、simple-evals 和 Hugging Face 提供数据和评测入口；数据可访问不代表可以在线转载样例。"
     ],
     "sourceUrls": [
       "https://openai.com/index/healthbench/",
@@ -159,7 +157,7 @@
   },
   "sampleAccess": {
     "status": "restricted",
-    "reason": "2026-10-19 复核：重新读取官方发布页 Footnotes，其明确请求不要在线以文字或图片公开数据集样例。Hard属于同一数据集；本站据该明文请求保留概述和入口，不从下载可用或canary推断不存在公开数据。",
+    "reason": "OpenAI 在首发页脚注明确请求不要在线以文字或图片公开数据集案例，Hard 等子集同样适用。本站保留官方方法和数据入口，不转载题面、评分条款或截图。",
     "sourceUrls": [
       "https://openai.com/index/healthbench/"
     ],
@@ -175,28 +173,21 @@
       ]
     },
     {
-      "text": "HF 数据镜像当前 viewer schema 出错；其转换字段是否与源文件 revision 一致未在本轮验证。",
+      "text": "OpenAI 的 Hugging Face 仓列有母集、Hard 和 Consensus 的原始 JSONL，与评测脚本所列文件名相符；未逐条下载或比对样例。",
       "sourceUrls": [
-        "https://openai.com/index/healthbench/",
-        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py",
-        "https://huggingface.co/datasets/openai/healthbench"
+        "https://huggingface.co/datasets/openai/healthbench",
+        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
       ]
     },
     {
-      "text": "2026-10-19 样例披露补核：重新读取官方发布页 Footnotes，其明确请求不要在线以文字或图片公开数据集样例。Hard属于同一数据集；本站据该明文请求保留概述和入口，不从下载可用或canary推断不存在公开数据。",
-      "sourceUrls": [
-        "https://openai.com/index/healthbench/"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：核对官方发布页脚注的明确在线披露请求；有真实数据入口但本站不转载原题，记录具体限制。 展示记录0→0条；核验日期不是发布日期。",
+      "text": "发布页脚注的样例披露请求与公开下载、MIT 标签是不同事项。本次只核实公开元数据及代码。",
       "sourceUrls": [
         "https://openai.com/index/healthbench/",
-        "https://github.com/openai/simple-evals",
-        "https://huggingface.co/datasets/openai/healthbench"
+        "https://huggingface.co/datasets/openai/healthbench",
+        "https://github.com/openai/simple-evals"
       ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-02",
   "releaseDate": "2025-05-12"
 }
