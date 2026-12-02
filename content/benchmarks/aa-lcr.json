@@ -13,7 +13,7 @@
     "artificial-analysis"
   ],
   "year": 2025,
-  "version": "v1.1",
+  "version": "v1.1（原版于 2025-08-05 发布）",
   "kind": "original",
   "aliases": [
     "AA-LCR",
@@ -22,17 +22,17 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估模型结合多份真实长文档进行跨来源推理和综合回答的能力，问题设计要求超越从单篇文档直接检索答案；不同上下文长度与题集版本应分别说明。",
-    "task": "问题和约十万 token 的文档材料。 → 基于文档的开放答案。",
+    "summary": "用多份真实长文档回答问题，要求结合不同来源推理，而不是从单份材料直接摘取答案。",
+    "task": "依据同题的多份文档，检索、对照并整合证据后回答问题。",
     "sourceUrls": [
       "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
     ]
   },
   "taskContract": {
-    "input": "问题和约十万 token 的文档材料。",
-    "output": "基于文档的开放答案。",
-    "environment": "AA 方法要求至少 128K 上下文窗口；文档长度采用指定 tokenizer 计量。",
+    "input": "自然语言问题与按题配置的一组长文档。",
+    "output": "基于提供的文档作答，答案形式随题目要求而定。",
+    "environment": "AA 按 cl100k_base 计量每题约 10 万输入 token；其榜单要求模型至少支持 128K 上下文。",
     "sourceUrls": [
       "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
@@ -44,17 +44,21 @@
     "scale": [
       "100 题，覆盖 7 类文档。"
     ],
-    "splits": [],
+    "splits": [
+      "default / test：100 道公开测试题。"
+    ],
     "fields": [
       "固定CSV共9列：空表头索引列、document_category、document_set_id、question_id、question、answer、data_source_filenames、data_source_urls、input_tokens。"
     ],
     "files": [
-      "AA-LCR_Dataset.csv：固定修订9a77ef56b717057ade24ceab4d273712a0b4f19e，实际100条记录；原长文档/抽取文本另有资源入口，不能把题目CSV当作完整可运行输入。"
+      "AA-LCR_Dataset.csv：问题、答案与文档定位元数据。",
+      "extracted_text/AA-LCR_extracted-text.zip：评测使用的文档抽取文本，与题目 CSV 分开提供。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-      "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv"
+      "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv",
+      "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
     ]
   },
   "dataAccess": {
@@ -65,7 +69,8 @@
     "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
     "sourceUrls": [
       "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
     ]
   },
   "reusePolicy": {
@@ -90,7 +95,7 @@
   },
   "metric": {
     "name": "pass@1",
-    "description": "按回答与参考答案的语义一致性判分；AA 当前方法每题重复三次并聚合。",
+    "description": "用裁判判断一次作答与参考答案是否语义等价，按 pass@1 汇总正确率。",
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
@@ -99,10 +104,11 @@
   },
   "limitations": [
     {
-      "text": "数据卡的 Apache-2.0 声明不能代替各原始文档的版权许可。",
+      "text": "v1.1 修改了参考答案与裁判提示；即使题目与文档不变，也不宜直接和 v1.0 比分。",
       "sourceUrls": [
         "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/commit/9a77ef56b717057ade24ceab4d273712a0b4f19e"
       ]
     }
   ],
@@ -129,10 +135,12 @@
       ]
     },
     "versionChanges": {
-      "text": "v1.1 增加判分系统提示并修正 16 个答案键；官方明确不能与 v1.0 成绩直接比较。",
+      "text": "原版于 2025-08-05 公布，v1.1 的公开数据修订日期是 2026-09-04。题目与文档集不变，修正 16 个参考答案并增加裁判系统提示；v5.0 起已不列入智能指数。",
       "sourceUrls": [
         "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+        "https://artificialanalysis.ai/articles/announcing-aa-lcr",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/commit/9a77ef56b717057ade24ceab4d273712a0b4f19e"
       ]
     }
   },
@@ -156,10 +164,30 @@
       "label": "数据许可及公开范围声明",
       "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/README.md",
       "role": "access"
+    },
+    {
+      "label": "AA-LCR 原版公告（2025-08-05）",
+      "url": "https://artificialanalysis.ai/articles/announcing-aa-lcr",
+      "role": "release"
+    },
+    {
+      "label": "v1.1 数据发布（2026-09-04）",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/commit/9a77ef56b717057ade24ceab4d273712a0b4f19e",
+      "role": "release"
+    },
+    {
+      "label": "AA-LCR v1.1 单项榜单",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+      "role": "leaderboard"
+    },
+    {
+      "label": "官方抽取文本压缩包",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-12-01",
   "researchNotes": [
     {
       "text": "可查看官方题目、文档和方法说明；本站未逐项审计第三方文档授权。",
@@ -188,9 +216,17 @@
         "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
         "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ]
+    },
+    {
+      "text": "重新核对同一固定修订的 5 条原始 CSV 记录，原字段和值不变；参考答案只在答案区和原始数据中展示。完整长文档入口与题目 CSV 分开。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/commit/9a77ef56b717057ade24ceab4d273712a0b4f19e",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
+      ]
     }
   ],
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
     "retrievedAt": "2026-10-19",
     "samples": [
@@ -199,7 +235,7 @@
         "title": "长文档推理 · 行业违规次数排序",
         "type": "text",
         "prompt": "Based on the provided documents, there appears to be a correlation between industry concentration and the frequency of consumer-related infringements and undertakings issued by the ACCC. Identify and rank the industries explicitly mentioned in the paragraphs, according to the number of infringements over the past three decades. Exclude Broadcasting Industry from the answer.",
-        "explanation": "原题需根据约 94,494 token 的多份文档给行业排序。这里只展示官方问题、参考答案和文档来源元信息，未包含文档正文；不把缺少长输入的页面当作完整可运行题。",
+        "explanation": "先筛出题干要求的行业及违规范围，再从不同材料核对次数并按题目要求排列。",
         "raw": {
           "": "0",
           "document_category": "Academia",
@@ -222,9 +258,9 @@
         "id": "ac-hack-q4",
         "title": "Academia · ac_hack / question_id=4",
         "type": "record",
-        "prompt": "综合多份论文材料：识别 Baum 参与的一篇论文反复讨论的两类 LLM 威胁，并判断 Liu 与 Hu 将它们归入什么术语。",
+        "prompt": "Throughout all the documents, there are two main LLM threats that are discussed recurrently. These issues are clearly stated in a paper where Baum is one of the authors. In a different paper by Liu and Hu, these two threats are categorised under what umbrella term?",
         "promptOrigin": "editorial",
-        "explanation": "官方 CSV 的 question_id=4、document_set_id=ac_hack。问题引用多篇论文，答案字段为“Prompt Hacking”。本站保留 question set 的原始问答和来源定位元数据，不包含列出的论文全文。",
+        "explanation": "需跨论文对照分类：先找 Baum 参与的论文描述了哪些问题，再核实 Liu 和 Hu 如何归纳。",
         "raw": {
           "": "3",
           "document_category": "Academia",
@@ -246,9 +282,9 @@
         "id": "data-center-q9",
         "title": "Company_Documents · co_dc_2Q23 / question_id=9",
         "type": "record",
-        "prompt": "根据多份公司季度披露，求出题目所指公司第二季度利润高于另一公司的金额，并以千美元报告。",
+        "prompt": "How much more profit did the more profitable company make in the second quarter of 2023? Report your answer in thousands of dollars",
         "promptOrigin": "editorial",
-        "explanation": "官方 CSV 的 question_id=9、document_set_id=co_dc_2Q23。答案列原样给出 91366；该题的单位要求保留在原始 question 字段中。季度披露正文未复制。",
+        "explanation": "需比较两家公司 2023 年第二季度的利润，统一为千美元后计算差额。",
         "raw": {
           "": "8",
           "document_category": "Company_Documents",
@@ -270,9 +306,9 @@
         "id": "bnpl-submissions-q69",
         "title": "Government_Consultations · gc_bnpl / question_id=69",
         "type": "record",
-        "prompt": "从澳大利亚财政部公开咨询材料中找出所有提交意见的“先买后付”公司，并按字母顺序列出应阅读的文件。",
+        "prompt": "I am looking to read the submissions made by Buy Now, Pay Later companies. Please provide a list of these companies in alphabetical order of who's documents I should read.",
         "promptOrigin": "editorial",
-        "explanation": "官方 CSV 的 question_id=69、document_set_id=gc_bnpl。答案列原样列出 Afterpay 与 Zip。题目需比对多份咨询提交材料，这些正文未复制。",
+        "explanation": "先从咨询提交材料识别符合条件的公司，再按字母顺序整理。",
         "raw": {
           "": "68",
           "document_category": "Government_Consultations",
@@ -294,9 +330,9 @@
         "id": "construction-outlook-q100",
         "title": "Survey_Reports · sur_con / question_id=100",
         "type": "record",
-        "prompt": "从建筑行业材料中筛选研究范围包括 2022 年展望的文件，并列出完整标题和发布组织。",
+        "prompt": "I am researching construction trends. I am looking for documents that provide outlooks for the year 2022 within their scope. Which documents should I read? Please outline the full title of the document and which organisation it is from.",
         "promptOrigin": "editorial",
-        "explanation": "官方 CSV 的 question_id=100、document_set_id=sur_con。答案列列出两份展望报告。此条未复制报告正文，不能作为独立可运行题。",
+        "explanation": "先用报告覆盖年份筛选材料，再核对完整标题及其发布机构。",
         "raw": {
           "": "99",
           "document_category": "Survey_Reports",
@@ -316,5 +352,5 @@
       }
     ]
   },
-  "releaseDate": "2026-09"
+  "releaseDate": "2026-09-04"
 }

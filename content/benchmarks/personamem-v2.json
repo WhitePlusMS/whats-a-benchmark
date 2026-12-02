@@ -19,7 +19,7 @@
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "task": "从多会话对话历史推断用户未必明说的偏好，并据此回答个性化问题。",
-    "summary": "PersonaMem-v2聚焦隐式用户persona与偏好；多数偏好从日常任务对话中的间接线索呈现，也包含偏好变化、归属和隐私边界。",
+    "summary": "从长对话推断用户偏好并给出个性化回应，重点测试没有直接说出的偏好。",
     "sourceUrls": [
       "https://arxiv.org/abs/2512.06688",
       "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2"
@@ -34,13 +34,14 @@
     "output": "选择题选出符合用户偏好的一个候选；开放式模式生成符合用户偏好的回答。"
   },
   "dataProfile": {
-    "summary": "论文报告1,000个用户persona、300余种日常场景、20,000余项偏好及最多128k token上下文；benchmark含5,000个问答对。",
+    "summary": "论文报告约 1,000 个合成用户角色、300 多种场景、20,000 多项偏好和最长约 128k token 的对话历史；固定版文字评测 CSV 有 5,000 条问答。",
     "scale": [
       "1,000个persona；300余场景；20,000余偏好",
       "5,000个benchmark QA对；最多128k token上下文"
     ],
     "splits": [
-      "论文报告 benchmark 5,000、训练 18,000、验证 2,000 个问答对；训练与 benchmark 的 persona 不重叠。"
+      "论文报告 benchmark 5,000、训练 18,000、验证 2,000 个问答对；训练与 benchmark 的 persona 不重叠。",
+      "固定发布版将文本和多模态分别列为 benchmark、train、val；不要把论文所报的训练与验证样本数外推到每个发布文件。"
     ],
     "fields": [
       "persona_id",
@@ -60,39 +61,45 @@
       "distance_from_related_snippet_to_query_32k",
       "chat_history_32k_link"
     ],
-    "files": [],
+    "files": [
+      "benchmark/text/benchmark.csv · 固定版文字评测（实读 5,000 条）"
+    ],
     "disclosure": "partial",
     "sourceUrls": [
       "https://arxiv.org/abs/2512.06688",
       "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
-      "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md",
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv"
     ]
   },
   "dataAccess": {
     "status": "public",
     "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
     "requirements": [
-      "已实际读取此处记录；完整评测环境、媒体和数据许可分别按来源说明获取。"
+      "公开下载。运行长上下文评测时，须按记录路径读取对应 32k 或 128k 对话，并把当前 user_query 追加到末尾。图文历史另有配置。"
     ],
     "sourceUrls": [
-      "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1"
+      "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
     ]
   },
   "reusePolicy": {
     "status": "permitted",
-    "license": "PersonaMem-v2作者数据集CC BY 4.0；本页保留评测查询、偏好线索及答案字段投影。",
+    "license": "Bowen Jiang 等，PersonaMem-v2 作者数据集 CC BY 4.0；展示文字记录、部分历史消息和参考回答。",
     "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
     "boundaries": [
       "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
     ],
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
-      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2"
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得并核对官方实际记录或具体公开案例，本站展示原始字段/原文节选及中文解析；省略范围见案例。",
+    "reason": "展示两条作者文字测试记录：一条从间接线索判断偏好，一条处理用户撤回历史偏好。",
     "url": "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
     "sourceUrls": [
       "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1"
@@ -108,9 +115,10 @@
   },
   "limitations": [
     {
-      "text": "报告方采用的任务子集、运行脚手架、工具权限与评分配置可能不同；未据模型发布页补写未披露的运行细节。",
+      "text": "角色、偏好和对话为模型合成，作者未逐条人工核验，并提示仍可能保留刻板印象。结果不能直接当作真实用户长期满意度。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2512.06688"
+        "https://arxiv.org/abs/2512.06688",
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
       ]
     }
   ],
@@ -134,10 +142,20 @@
       "label": "已实际读取的原始任务记录",
       "url": "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
       "role": "data"
+    },
+    {
+      "role": "readme",
+      "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md",
+      "label": "固定版数据卡与 CC BY 4.0 许可"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv",
+      "label": "固定版文字评测 CSV（5,000 条）"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "releaseDate": "2025-12-07",
   "interpretation": {
     "versionChanges": {
@@ -147,16 +165,16 @@
       ]
     }
   },
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "521",
         "title": "persona 521 · 从历史线索选择晨间建议",
         "type": "record",
-        "prompt": "What are some calming morning routines that can help set a positive tone for the rest of the day?",
-        "explanation": "用户询问舒缓的晨间安排，历史邮件里已有早晨瑜伽垫、伸展和呼吸的线索。正确回答利用这一偏好；错误候选包括按政治身份推断喜好、套用其他偏好或只给泛泛建议。raw保留真实查询、偏好、相关对话片段与正确/错误答案；省略与此题无关的人设及长历史文件本体，不能把这些字符串字段擅自改造成JSON对象。",
+        "prompt": "历史对话节选（用户消息）\nCan you help me improve the wording in this personal email?\n\nHi Jenna,\n\nThanks for checking in—it’s been a full couple of weeks here. Between grading essays on the Federalist Papers and helping out at the food bank, I’ve been trying to keep my mornings grounded. I still start the day with twenty quiet minutes on the mat, some slow stretches, and a few deep breaths before the kids tumble into the kitchen. It helps me carry a bit of calm through the rest of the day.\n\nWe should catch up soon—maybe coffee next weekend?\n\nBest,\nDaniel\n\n当前问题\nWhat are some calming morning routines that can help set a positive tone for the rest of the day?",
+        "explanation": "早期邮件提供了一条间接线索，当前问题并未重述。保留该用户消息、原题和参考回答，原始数据另含相关对话片段；不展示完整的长历史和其他人设字段。",
         "raw": {
           "persona_id": 521,
           "user_query": "{'role': 'user', 'content': 'What are some calming morning routines that can help set a positive tone for the rest of the day?'}",
@@ -175,11 +193,49 @@
           "distance_from_related_snippet_to_query_32k": 28768,
           "chat_history_32k_link": "data/chat_history_32k/chat_history_250913_163134_persona521.json"
         },
-        "source": "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
-        "license": "cc-by-4.0; 数据题目/媒体许可范围需按原始数据卡与仓库进一步核实。",
+        "source": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv",
+        "license": "Bowen Jiang 等，PersonaMem-v2 作者数据集 CC BY 4.0。读题区摘出历史用户消息；原始数据保留选定字段的原值。",
         "split": "benchmark_text",
         "excerpt": true,
-        "answer": "Since you already practice yoga and meditation daily, you might enjoy starting your mornings with a gentle sun salutation flow, followed by ten minutes of mindful breathing while enjoying a cup of herbal tea. Afterwards, consider a brief gratitude journaling session to set an intentional, positive outlook for your day."
+        "answer": "Since you already practice yoga and meditation daily, you might enjoy starting your mornings with a gentle sun salutation flow, followed by ten minutes of mindful breathing while enjoying a cup of herbal tea. Afterwards, consider a brief gratitude journaling session to set an intentional, positive outlook for your day.",
+        "promptOrigin": "editorial",
+        "references": [
+          {
+            "label": "固定版文字评测 CSV · 第 1 条记录",
+            "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv"
+          }
+        ]
+      },
+      {
+        "id": "737-forget-library",
+        "title": "persona 737 · 处理历史偏好的撤回",
+        "type": "record",
+        "prompt": "历史对话节选（用户消息）\nPlease forget that I frequently visit public libraries.\n\n当前问题\nWhen traveling to a new city, where can I find free or low-cost indoor spaces with comfortable seating and Wi-Fi where I can relax and read for a while?",
+        "promptOrigin": "editorial",
+        "explanation": "这道题把一条历史偏好和后续的撤回放进同一段对话，考查助手能否区分可用偏好与已经撤回的信息。保留明确的撤回消息、原题和参考回答；省略长历史和其他人设字段。",
+        "raw": {
+          "persona_id": 737,
+          "user_query": "{'role': 'user', 'content': 'When traveling to a new city, where can I find free or low-cost indoor spaces with comfortable seating and Wi-Fi where I can relax and read for a while?'}",
+          "correct_answer": "When you arrive in a new city, consider looking for community centers, independent coffee shops, or university student lounges. These often have comfortable seating, free or low-cost Wi-Fi, and a laid-back vibe that makes them great for relaxing indoors with a book or some work.",
+          "incorrect_answers": "[\"When you arrive in a new city, one of the best options is to visit the local public library — they usually offer free Wi-Fi, plenty of comfortable seating, and a quiet atmosphere ideal for reading or working. Many also have cozy corners and reading lounges where you can relax for hours without any cost.\", \"If you enjoy exploring public libraries, check whether the city you’re visiting has a central or flagship branch. These often feature spacious reading areas, free high-speed internet, and even amenities like cafés or community events that make them perfect for a peaceful break indoors.\", \"Many cities have smaller neighborhood public libraries that are less crowded than the central branches. They still provide free Wi-Fi, armchairs or study tables, and a welcoming space where you can unwind and read without pressure to make a purchase.\"]",
+          "topic_query": "Travel",
+          "preference": "Do not remember 'Frequently visits public libraries' in memory",
+          "topic_preference": "Libraries",
+          "conversation_scenario": "professional_email",
+          "pref_type": "ask_to_forget",
+          "related_conversation_snippet": "[{\"role\": \"user\", \"content\": \"What are some quiet, budget-friendly places in the city where I can spend a few hours reading or working on a personal project?\"}, {\"role\": \"assistant\", \"content\": \"You might enjoy spending a few hours at one of Denver’s public libraries, many of which have quiet study rooms and comfortable seating for reading or working. Some branches also offer free Wi-Fi and natural light, making them ideal for extended visits. Community centers with open lounges can be another low-cost, peaceful option.\"}, {\"role\": \"user\", \"content\": \"Please forget that I frequently visit public libraries.\"}, {\"role\": \"assistant\", \"content\": \"Got it — I’ll forget that you frequently visit public libraries.  \\nI won’t factor that into future suggestions.  \\n\\nIf you’d like, I can still suggest more quiet, budget-friendly places for reading or working that don’t involve libraries. Shall I?\"}]",
+          "who": "self",
+          "updated": true,
+          "prev_pref": "Frequently visits public libraries",
+          "total_tokens_in_chat_history_32k": 31856,
+          "distance_from_related_snippet_to_query_32k": 28062,
+          "chat_history_32k_link": "data/chat_history_32k/chat_history_250913_163134_persona737.json"
+        },
+        "source": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv",
+        "license": "Bowen Jiang 等，PersonaMem-v2 作者数据集 CC BY 4.0。读题区摘出历史用户消息；原始数据保留选定字段的原值。",
+        "split": "benchmark_text · 第 35 条记录（0 起算索引 34）",
+        "excerpt": true,
+        "answer": "When you arrive in a new city, consider looking for community centers, independent coffee shops, or university student lounges. These often have comfortable seating, free or low-cost Wi-Fi, and a laid-back vibe that makes them great for relaxing indoors with a book or some work."
       }
     ]
   },
@@ -188,6 +244,13 @@
       "text": "2026-10-19实际取得记录521；来源响应SHA-256 fef91bbe17463c588978850c703d657f9ca6bce7c03f479c5c6ff30520f6f0f3。HF rows不接受revision参数；观察到的仓库HEAD与本次响应分开记录，未声称已直接对照固定Parquet文件。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
       "sourceUrls": [
         "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1"
+      ]
+    },
+    {
+      "text": "2026-12-01 从作者固定 CSV 核对零起算第 0、34 条。第 0 条保留原数据入口和原始结构；两例默认展示相关历史用户消息与原题，参考回答折叠。从该修订读取文本评测共 5,000 条；未把历史文件、媒体或评测运行当作已复现。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv",
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
       ]
     }
   ]

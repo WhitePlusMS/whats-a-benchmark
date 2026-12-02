@@ -17,7 +17,7 @@
     "artificial-analysis"
   ],
   "year": 2026,
-  "version": "AA 私有 expert + compound 60 题实现",
+  "version": "AA 私有 expert + compound 60 题；2026-09-14 已公开用于医疗健康指数 v1.1",
   "kind": "derivative",
   "aliases": [
     "Medical Long Context Reasoning (MLCR-AA)",
@@ -25,7 +25,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "AA使用MLCR的私有高难留出集，评估模型跨长篇、碎片化病历重建时序、理解因果和治疗模式并综合结论的能力；答案需简洁、准确且完整。",
+    "summary": "在合成长病历中重建医疗经过并综合证据；AA 用 MLCR 最难两层的私有留出题评测。",
     "task": "重建时序、分析因果和治疗模式，完整回答跨记录问题。",
     "sourceUrls": [
       "https://artificialanalysis.ai/evaluations/mlcr-aa"
@@ -33,10 +33,11 @@
   },
   "taskContract": {
     "input": "约 25k–64k tokens 的合成医疗记录及专家层或复合问题。",
-    "output": "简洁、准确且完整的文本答案。",
-    "environment": "每题 3 次重复；先检查答案长度和是否有答案，再由三位 LLM 评委判断。",
+    "output": "逐部分回答并引用病历中的支持证据；除非题目另定格式，每部分一段。",
+    "environment": "每题独立运行三次；与 Wisedocs 公开集分开，依据专家参考和源记录评分。",
     "sourceUrls": [
-      "https://artificialanalysis.ai/evaluations/mlcr-aa"
+      "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking#mlcr-aa"
     ]
   },
   "dataProfile": {
@@ -69,7 +70,8 @@
     ],
     "url": "https://huggingface.co/datasets/Wisedocs/mlcr-dataset",
     "sourceUrls": [
-      "https://artificialanalysis.ai/evaluations/mlcr-aa"
+      "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "https://huggingface.co/datasets/Wisedocs/mlcr-dataset"
     ]
   },
   "reusePolicy": {
@@ -88,27 +90,30 @@
   },
   "sampleAccess": {
     "status": "restricted",
-    "reason": "官方页面提供事实检索、治疗时间线与临床推理示例，但官网题文受网站使用条款限制；本站保留任务说明和原始入口，不转载示例题文或未公开病历。",
-    "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+    "reason": "官方示例区能看三类题目的提问方式，但没有完整同题病历和参考答案，不当作公开计分记录。",
+    "url": "https://artificialanalysis.ai/evaluations/mlcr-aa#example-tasks",
     "sourceUrls": [
       "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "https://huggingface.co/datasets/Wisedocs/mlcr-dataset"
+      "https://huggingface.co/datasets/Wisedocs/mlcr-dataset",
+      "https://artificialanalysis.ai/evaluations/mlcr-aa#example-tasks"
     ]
   },
   "metric": {
     "name": "Overall pass rate / pass@1",
-    "description": "超参考答案 5 倍长度或没有答案即失败；其余回答由三评委多数票同时认定准确和完整才计成功，3 次重复汇总为 pass@1。只在已送审回答中计算的准确率、完整率不能代替主分。",
+    "description": "每次作答至少两位评委都判为完整且无陈述与原记录冲突才算通过；空白答案不送审但计失败。三次重复按单次成功汇总为 pass@1，另列准确率和完整率。",
     "direction": "higher",
     "sourceUrls": [
       "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking#mlcr-aa"
     ]
   },
   "limitations": [
     {
-      "text": "公开 MLCR 与 AA 保留集范围不同；答案长度门槛会使内容正确但过长的回答归零。",
+      "text": "准确率与完整率不是主通过率；主分还要求同一评委同时确认两项。该任务衡量合成病历中的证据推理，不衡量临床诊疗能力。",
       "sourceUrls": [
-        "https://artificialanalysis.ai/evaluations/mlcr-aa"
+        "https://artificialanalysis.ai/evaluations/mlcr-aa",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#mlcr-aa"
       ]
     }
   ],
@@ -120,17 +125,23 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 2 条，现有 3 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-10-19 的核对涉及官网展示的三种问题示意，不是 Wisedocs 公开 HF 行或 AA 私有计分行。",
       "sourceUrls": [
         "https://artificialanalysis.ai/evaluations/mlcr-aa",
         "https://huggingface.co/datasets/Wisedocs/mlcr-dataset"
       ]
     },
     {
-      "text": "2026-10-19 全量补核结论：三种官方问题已逐段定位：MRI事实检索、右膝时间线、腰椎因果评议；底层病历/答案未附，未映射AA私有行。 展示记录1→3条；核验日期不是发布日期。",
+      "text": "官网示例不提供同题底层病历和参考答案；未证明三条示例属于私有计分集，也未在本站转载。",
       "sourceUrls": [
         "https://artificialanalysis.ai/evaluations/mlcr-aa",
         "https://huggingface.co/datasets/Wisedocs/mlcr-dataset"
+      ]
+    },
+    {
+      "text": "日期采用可核验的医疗健康指数 v1.1 公开披露日，不代表上游 MLCR 首发或私有评测启用日期。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/articles/artificial-analysis-capability-indices-v1-1"
       ]
     }
   ],
@@ -159,25 +170,35 @@
       "label": "官方内容访问与使用条件",
       "url": "https://artificialanalysis.ai/terms-of-use",
       "role": "access"
+    },
+    {
+      "label": "医疗健康指数 v1.1 · 可核验公开披露日期",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-capability-indices-v1-1",
+      "role": "release"
+    },
+    {
+      "label": "AA 计分方法 · MLCR-AA 条目",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#mlcr-aa",
+      "role": "definition"
+    },
+    {
+      "label": "AA 官方三种题型示例",
+      "url": "https://artificialanalysis.ai/evaluations/mlcr-aa#example-tasks",
+      "role": "definition"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-10-20",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "interpretation": {
-    "judge": {
-      "text": "先用参考答案字符长度的五倍作简洁门槛，再以三裁判多数票分别检查准确和完整；过长/空回答在总体中计失败，而不进入judged-only分项分母。",
+    "comparison": {
+      "text": "AA 计分留出集与 Wisedocs 公开数据范围不同。该项是医疗健康指数成员，不是 Intelligence Index v5.0.2 成员。",
       "sourceUrls": [
         "https://artificialanalysis.ai/evaluations/mlcr-aa",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
-      ]
-    },
-    "comparison": {
-      "text": "AA三次重复的60题保留集与公开Wisedocs filler实验矩阵不同；比较时固定expert/compound范围，不能将公开Tier1–3的结果当AA主榜。",
-      "sourceUrls": [
-        "https://github.com/Wisedocs-AI/medical-long-context-reasoning",
-        "https://artificialanalysis.ai/evaluations/mlcr-aa"
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#mlcr-aa",
+        "https://artificialanalysis.ai/articles/artificial-analysis-capability-indices-v1-1"
       ]
     }
-  }
+  },
+  "releaseDate": "2026-09-14"
 }

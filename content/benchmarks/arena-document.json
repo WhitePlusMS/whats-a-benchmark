@@ -35,10 +35,11 @@
   "taskContract": {
     "input": "用户上传PDF与分析问题。",
     "output": "两个匿名模型的文档回答，供用户比较偏好。",
-    "environment": "Arena对战流程；本轮未独立确认各模型PDF抽取、OCR、截断及最大页数是否完全一致。",
+    "environment": "Arena 对战模式支持上传 PDF；单个文件可上传的上限随模型而异。",
     "sourceUrls": [
       "https://arena.ai/blog/march-2026-arena-updates",
-      "https://arena.ai/how-it-works"
+      "https://arena.ai/how-it-works",
+      "https://help.arena.ai/articles/5595418316-arena-how-to-file-upload"
     ]
   },
   "dataProfile": {
@@ -60,7 +61,7 @@
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "公开榜单及汇总可查；完整原始PDF与任务集没有在本轮确认取得。"
+      "公开数据为模型评分、票数、排名等榜单汇总，不包含原始 PDF、提问和两份回答。"
     ],
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
     "sourceUrls": [
@@ -70,18 +71,19 @@
   },
   "reusePolicy": {
     "status": "unknown",
-    "license": "未核实覆盖用户输入、原始附件和模型输出的统一转载许可。",
+    "license": "官方榜单汇总为 CC BY 4.0；该许可不覆盖未随汇总发布的用户 PDF、提问或模型回答。",
     "scope": "本站仅中文整理方法与公开入口，不复制用户会话、上传文件或模型作品。",
     "boundaries": [
       "公开榜单与汇总数据不等于原始任务已公开；模型许可列也不是评测数据许可。"
     ],
     "sourceUrls": [
-      "https://arena.ai/leaderboard/chat/document"
+      "https://arena.ai/leaderboard/chat/document",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
     ]
   },
   "sampleAccess": {
     "status": "official",
-    "reason": "官方发布页含Document Arena流程演示与入口；不是可转载的真实用户PDF样例包。",
+    "reason": "官方发布页提供 Document Arena 操作演示，可了解上传 PDF、比较回答和投票的过程；演示不等于公开的计分案例。",
     "url": "https://arena.ai/blog/march-2026-arena-updates",
     "sourceUrls": [
       "https://arena.ai/blog/march-2026-arena-updates"
@@ -89,17 +91,18 @@
   },
   "metric": {
     "name": "Arena Score（文档回答偏好）",
-    "description": "按匿名成对人类偏好形成Bradley–Terry相对评分；公开页有style-control开关。评分不是逐页OCR准确率，也不是固定参考答案正确率。",
+    "description": "用 Bradley–Terry 模型把匿名成对投票汇总为相对评分。公开汇总分为普通版和风格校正版；Arena Score 不是 OCR 或固定答案的正确率。",
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
       "https://arena.ai/leaderboard/chat/document",
-      "https://arena.ai/how-it-works"
+      "https://arena.ai/how-it-works",
+      "https://arena.ai/company/leaderboard-changelog"
     ]
   },
   "limitations": [
     {
-      "text": "用户材料和任务分布动态变化；本轮未复核解析管线，不能推断所有文件格式或长度均受相同测试。",
+      "text": "榜单反映实际参与投票的用户及其上传的 PDF；任务分布会变化，不能把排名当作固定文档题集的正确率。",
       "sourceUrls": [
         "https://arena.ai/blog/march-2026-arena-updates",
         "https://arena.ai/leaderboard/chat/document"
@@ -131,11 +134,16 @@
       "url": "https://arena.ai/how-it-works",
       "label": "官方匿名对战流程",
       "role": "definition"
+    },
+    {
+      "url": "https://help.arena.ai/articles/5595418316-arena-how-to-file-upload",
+      "label": "Arena 官方文件上传指南",
+      "role": "definition"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "releaseDate": "2026-03-03",
   "interpretation": {
     "versionChanges": {
@@ -145,5 +153,15 @@
         "https://arena.ai/blog/march-2026-arena-updates"
       ]
     }
-  }
+  },
+  "researchNotes": [
+    {
+      "text": "已核对公开榜单汇总及官方操作演示入口，未取得能确认用于计分的完整同题记录（PDF、提问、两份回答和投票）；也未独立复核各模型的 PDF 解析、OCR 和截断。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+        "https://arena.ai/blog/march-2026-arena-updates",
+        "https://help.arena.ai/articles/5595418316-arena-how-to-file-upload"
+      ]
+    }
+  ]
 }

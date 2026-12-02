@@ -45,10 +45,11 @@
     "summary": "官方文件提供长上下文、问题和参考答案等字段，包含多个来源的数据子集。",
     "disclosure": "complete",
     "scale": [
-      "固定文件含 1,000 条评测记录。"
+      "固定文件中的 1,000 条评测记录分属六个子集；英文 585 条，中文 415 条。",
+      "GovReport、HotpotQA、DuReader 和 MultiFieldQA 中文各 200 条；MultiFieldQA 英文 150 条，LongBench-Chat 50 条。"
     ],
     "splits": [
-      "官方评测文件；样例来自 gov_report 子集，不是训练集。"
+      "LongBench-Cite 的独立评测文件，不是 LongCite-45k 训练数据。"
     ],
     "fields": [
       "idx、dataset、language、query、context、answer、few_shot_scores。"
@@ -83,7 +84,8 @@
     "sourceUrls": [
       "https://www.gao.gov/products/gao-18-319",
       "https://www.gao.gov/copyright",
-      "https://arxiv.org/abs/2409.02897v1"
+      "https://arxiv.org/abs/2409.02897v1",
+      "https://www.gao.gov/assets/gao-18-319.pdf"
     ]
   },
   "sampleAccess": {
@@ -97,19 +99,21 @@
   },
   "metric": {
     "name": "回答正确性与引用 F1",
-    "description": "回答与参考答案比较；引用部分分别衡量已给引用能否支撑对应陈述，以及需要证据的陈述是否得到引用覆盖。",
+    "description": "正确性由 GPT‑4o 对照参考答案判定；引用分别衡量证据能否支持陈述、需要证据的陈述是否被覆盖，并报告引用 F1。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2409.02897v1",
-      "https://aclanthology.org/2025.findings-acl.264/"
+      "https://aclanthology.org/2025.findings-acl.264/",
+      "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_cite.py",
+      "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_correct.py"
     ]
   },
   "limitations": [
     {
-      "text": "本站只展示原文的一小段，用来观察真实输入格式；不把节选当作完整的一页摘要题，也不代跑或公布单题分数。",
+      "text": "固定脚本的最终平均分不含 MultiFieldQA 的中文、英文两组；解读总分时须区分平均分与完整题库的覆盖范围。",
       "sourceUrls": [
-        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
-        "https://www.gao.gov/products/gao-18-319"
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_cite.py",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_correct.py"
       ]
     }
   ],
@@ -148,11 +152,26 @@
       "label": "GAO 著作权说明",
       "url": "https://www.gao.gov/copyright",
       "role": "readme"
+    },
+    {
+      "label": "官方引用评分脚本",
+      "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_cite.py",
+      "role": "code"
+    },
+    {
+      "label": "官方答案正确性评分脚本",
+      "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_correct.py",
+      "role": "code"
+    },
+    {
+      "label": "GAO-18-319 报告原件与版权说明",
+      "url": "https://www.gao.gov/assets/gao-18-319.pdf",
+      "role": "data"
     }
   ],
   "related": [],
   "sampleSet": {
-    "retrievedAt": "2026-11-29",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "gov-report-813",
@@ -160,7 +179,7 @@
         "type": "text",
         "prompt": "Please write a one-page summary of the above government report.\n\n【报告正文节选】\nIn reviewing GSA’s websites, we found that GSA last developed formal guidance on alternative workplace arrangements in 2006 and maintains several separate informational websites on implementing telework and optimizing space utilization. Our review of this guidance and these websites found that they do not provide specific guidance for using telework as a strategic space-planning tool.",
         "answer": "However, GAO found that GSA last developed relevant formal guidance in 2006. This information, and that on GSA's telework and space-planning websites, was neither specific nor detailed and therefore of limited assistance to agencies that would like to use telework as a space-planning tool.",
-        "explanation": "上方任务原文要求写一页摘要；评测还检查引用能否支持对应陈述。参考答案仅显示作者数据所附摘要中对应的结论，并非本站生成。",
+        "explanation": "模型要写一页摘要，并在需要证据的陈述旁引用原文句子。上方保留一段报告正文；折叠答案只收录作者文件里的参考摘要节选，不是评出的模型答案。",
         "source": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
         "split": "官方评测文件 · gov_report · idx 813（从 0 开始）",
         "license": "GAO-18-319 的 GAO 自撰报告文字；题目与选择的字段来自 LongCite 作者评测文件。中文提示和节选标记由本站添加。",
@@ -183,11 +202,31 @@
           {
             "label": "官方评分与数据说明",
             "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
+          },
+          {
+            "label": "同题 GAO 报告 PDF",
+            "url": "https://www.gao.gov/assets/gao-18-319.pdf"
           }
         ]
       }
     ]
   },
-  "verifiedAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchNotes": [
+    {
+      "text": "本站只展示原文的一小段，用来观察真实输入格式；不把节选当作完整的一页摘要题，也不代跑或公布单题分数。",
+      "sourceUrls": [
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "https://www.gao.gov/products/gao-18-319"
+      ]
+    },
+    {
+      "text": "固定版中的 idx 813 属于 gov_report。参考摘要节选是原数据中的参考内容，不是作者标注的唯一证据句编号或模型实跑结果。",
+      "sourceUrls": [
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "https://www.gao.gov/assets/gao-18-319.pdf"
+      ]
+    }
+  ]
 }
