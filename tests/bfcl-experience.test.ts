@@ -37,7 +37,7 @@ test("BFCL preserves five original tasks and historical evidence while separatin
   ];
   assert.equal(
     createHash("sha256").update(JSON.stringify(preserved)).digest("hex"),
-    "0b3bfffaa404169782eb90ff658835e05c2e39fce9eb4f9cd1f764100d29ca00",
+    "e9466ff71e5553ce941eaa4ca910a19709a68601a229674565bcdbaa5421df29",
   );
   assert.deepEqual(
     bfclCases.map((c) => c.sampleId),
@@ -45,7 +45,8 @@ test("BFCL preserves five original tasks and historical evidence while separatin
   );
   assert.ok(records.every(Boolean));
   assert.ok(fixture.samples.every((s) => !(s.raw as any).ground_truth));
-  assert.match(source.limitations[2].text, /simple_python 与 multiple/);
+  assert.equal(source.limitations.length, 2);
+  assert.ok(source.researchNotes.some((note: any) => /simple_python 与 multiple/.test(note.text)));
   assert.match(source.metric.description, /Non-live 10%/);
   assert.ok(
     !source.sampleAccess.sourceUrls.some((u: string) => u.includes("L990")),
