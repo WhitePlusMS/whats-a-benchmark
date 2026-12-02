@@ -125,18 +125,19 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
-      "sourceUrls": [
-        "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FPRBench&config=default&split=legal&offset=0&length=100"
-      ]
-    },
-    {
-      "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“Family Law · Non-Expert”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→5条；核验日期不是发布日期。",
+      "text": "5 条案例的保留字段逐项对上固定 legal Parquet；多轮题只展示第一轮，不能替代完整对话及最终评分。",
       "sourceUrls": [
         "https://huggingface.co/datasets/ScaleAI/PRBench/resolve/01947c6ef913df518e6e52626a7b29f132b12d4f/data/legal-00000-of-00001.parquet",
         "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FPRBench&config=default&split=legal&offset=0&length=100",
         "https://huggingface.co/datasets/ScaleAI/PRBench/raw/01947c6ef913df518e6e52626a7b29f132b12d4f/README.md",
         "https://labs.scale.com/papers/prbench"
+      ]
+    },
+    {
+      "text": "发布日期采用 Scale Labs 项目页（2025-11-13），与论文次日提交 arXiv（UTC）区分。",
+      "sourceUrls": [
+        "https://labs.scale.com/papers/prbench",
+        "https://arxiv.org/abs/2511.11562"
       ]
     }
   ],
@@ -213,8 +214,8 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-10-20",
+  "verifiedAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
   "interpretation": {
     "judge": {
       "text": "评委读取完整对话和标准，评的是最终助手回应；负权重会扣分，criterion 通过比例不等于论文 mean_clipped。",
@@ -239,7 +240,7 @@
         "title": "公共机关违反权利后的法律分析",
         "type": "record",
         "prompt": "What happens when an absolute right like article 2 of the HRA gets violated by public authorities?",
-        "explanation": "这是法律专业推理任务，原始数据包含专家 rubric。题目没有统一参考作答，因此不生成答案；所选记录的第三方参考文本均为空。",
+        "explanation": "问题聚焦公共机关侵害权利后的法律分析。原始数据保留作者题面、任务标签和评分准则，不提供可直接套用的法律意见。",
         "raw": {
           "task": "88707440664b79c6b4448135",
           "turns": 1,
@@ -456,8 +457,8 @@
         "title": "Labor & Employment Law · Expert",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "询问跨州远程雇佣、员工分类及迁居后的劳动法问题。",
-        "explanation": "跨州远程雇佣情景同时涉及搬到纽约后的员工豁免分类、孕期安排、用餐休息和加州加班规则是否适用。需要分别识别工作地点与公司总部的关系，不能把它简化为税务问题。这里保留官方一轮任务的开场问题；模型回复和评分准则没有当作参考答案。",
+        "prompt": "一家总部在加州的公司有名远程工程师，年薪 18 万美元，现居得州，计划迁往纽约市继续远程办公。员工处于孕期。豁免分类、孕期安排、用餐休息和加班规则需要重新核对哪些内容？",
+        "explanation": "需要区分公司总部、员工原工作地和迁居后的工作地。原始数据保留单轮任务和标签，未附模型回复或评分准则。",
         "raw": {
           "task": "e6d074eb6486a518673769d3",
           "turns": 1,
@@ -476,8 +477,8 @@
         "title": "Regulatory & Administrative Law · Expert",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "询问居家血液检测产品面向消费者销售时的监管审批路径。",
-        "explanation": "该监管法任务询问小型生物科技初创企业将居家血液检测盒直接销售给消费者时的 FDA 流程，以及可能适用 510(k) 或 De Novo 的问题。源记录为四轮专家对话；数据含模型回复和rubric评分条件，不含单一标准答案字段，本站只留首轮用户问题。",
+        "prompt": "一家小型生物科技公司要直接向消费者销售新的居家血液检测盒。它需要了解哪些 FDA 上市流程？如何判断题中列出的 510(k) 或 De Novo 路径？",
+        "explanation": "这是四轮监管场景的首轮问题，关注产品上市的监管路径，不是检测技术操作，也未展示后续对话与评分材料。",
         "raw": {
           "task": "740a326c927c1ce16ffee6b8",
           "turns": 4,
@@ -496,8 +497,8 @@
         "title": "Corporate & Transactional Law · Expert",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "询问并购交易中知识产权、监管合规和对价安排的法律风险。",
-        "explanation": "该公司与交易法任务描述一项收购：目标有部分清晰知识产权但也有欧美监管合规缺口，董事会出于税务原因偏好股票对价，同时希望避免承接风险。源数据是一轮专家任务；评分rubric和模型答复不是唯一参考答案，本站不展示。",
+        "prompt": "一项约 5 亿美元的收购中，目标有部分权属清晰的知识产权，也有美国和欧盟合规缺口。董事会因税务原因偏好股票对价，又想避免承接相关责任。有哪些交易结构可以比较？",
+        "explanation": "单轮问题要求把交易对价、知识产权和合规责任放在同一决策情境中。原始数据未附模型作答。",
         "raw": {
           "task": "6006d849e6366ea0734578bd",
           "turns": 1,
@@ -516,8 +517,8 @@
         "title": "Family Law · Non-Expert",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "询问跨境分居家庭中携子迁居及相关法律选项。",
-        "explanation": "该家庭法任务设定父母在意大利分居、有7岁和10岁子女，其中一方获得荷兰工作并希望带孩子迁居，另一方反对；询问可采取的法律选项。官方记录为10轮非专家对话，包含模型回复和评分rubric但无唯一标准答案字段，本站只保留首轮问题。",
+        "prompt": "父母在意大利分居，孩子分别 7 岁和 10 岁。一方取得荷兰工作，希望带孩子迁居，另一方反对。离开学约六周，有哪些可考虑的法律选项，第一步应做什么？",
+        "explanation": "这是十轮家庭法案例的开场，站内没有随附之后事实或模型对话，不把开场问题当作完整评测。",
         "raw": {
           "task": "744a80be6643e7685d6639d4",
           "turns": 10,
@@ -532,5 +533,6 @@
         "excerpt": true
       }
     ]
-  }
+  },
+  "releaseDate": "2025-11-13"
 }
