@@ -1,0 +1,237 @@
+{
+  "id": "livekit-eot-bench",
+  "status": "published",
+  "order": 27240,
+  "name": "LiveKit EoT Bench",
+  "subtitle": "语音对话的轮次结束检测",
+  "category": "multimodal",
+  "tags": [
+    "语音",
+    "实时语音交互",
+    "回合结束检测"
+  ],
+  "publisher": "LiveKit",
+  "brandIds": [
+    "livekit"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-11-13",
+  "version": "公开数据 v1.1（初始数据上传：2026-06-09）",
+  "kind": "original",
+  "aliases": [
+    "LiveKit End-of-Turn Benchmark",
+    "EoT Bench",
+    "LiveKit VAD",
+    "语音回合结束检测"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "根据语音判定用户何时说完，同时衡量把句中停顿误判为结束的频率。",
+    "task": "处理同一条用户音频上的停顿；句中继续等待，真正结束后尽快判定。",
+    "sourceUrls": [
+      "https://livekit.com/blog/solving-end-of-turn-detection",
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "用户语音及适用政策所用的对话上下文。",
+    "output": "何时结束用户轮次的预测或事件。",
+    "environment": "统一数据下比较不同实时结束判定策略的取舍；单跑一条音频不能得出总体表现。",
+    "sourceUrls": [
+      "https://livekit.com/blog/solving-end-of-turn-detection",
+      "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+    ]
+  },
+  "dataProfile": {
+    "summary": "公开 v1.1 是抽样子集：14 种语言，7,342 条；不是完整基准。",
+    "disclosure": "partial",
+    "scale": [
+      "公开 validation 7,342 条。其中 v1.1 新增 800 条口音英语和 1,088 条短语音；后者有 544 条止于句中停顿，无结束标注。"
+    ],
+    "splits": [
+      "all/validation 与语言子配置共用结构；本站这条出自 ar/validation、general。"
+    ],
+    "fields": [
+      "id、audio、language、duration、silence_spans、words、messages、cohort。"
+    ],
+    "files": [
+      "data/ar/validation-00000-of-00001.parquet"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/livekit/eot-bench-data"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/livekit/eot-bench-data",
+    "requirements": [
+      "此入口的 v1.1 默认数据是公开样本，不推定与第三方报告所用完整集合相同。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/livekit/eot-bench-data",
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "音频与标注由 LiveKit 按 CC BY 4.0 发布；评测代码 Apache-2.0。",
+    "scope": "仅收录同一记录的完整短音频和原始停顿标注。",
+    "boundaries": [
+      "音频从原单声道 WAV 转码 MP3，未裁切或变速；时间标注以原音频为准。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "可直接试听固定公开版中的阿拉伯语语音，判断哪些停顿不该触发结束。",
+    "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+    ]
+  },
+  "metric": {
+    "name": "误截断率与回合结束延迟",
+    "description": "在不同策略设置下观察误截断率与检测延迟的关系。固定某项预算时，另一项越低越好；没有可与不同预算直接互换的单一准确率。",
+    "direction": "mixed",
+    "sourceUrls": [
+      "https://livekit.com/blog/solving-end-of-turn-detection",
+      "https://livekit.com/benchmarks/eot-bench"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "不同策略和时延预算下的结果不能直接比较；公开抽样不等于完整基准。",
+      "sourceUrls": [
+        "https://livekit.com/blog/solving-end-of-turn-detection",
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "初始公开数据于 2026-06-09 上传，页面发布日期标 v1.1 上传日。Mistral 的 Voxtral 技术文章使用 LiveKit 评测家族，但未注明数据修订、公开子集或该录音是否计入。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/livekit/eot-bench-data/commits/main",
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+        "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/#end-of-turn-detection"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "LiveKit 官方评测与结果",
+      "url": "https://livekit.com/benchmarks/eot-bench",
+      "role": "leaderboard"
+    },
+    {
+      "label": "官方发布：回合结束检测与计分",
+      "url": "https://livekit.com/blog/solving-end-of-turn-detection",
+      "role": "release"
+    },
+    {
+      "label": "官方数据入口",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data",
+      "role": "access"
+    },
+    {
+      "label": "固定 v1.1 数据卡",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+      "role": "data"
+    },
+    {
+      "label": "固定阿拉伯语 validation 分片",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "数据上传与版本历史",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data/commits/main",
+      "role": "release"
+    },
+    {
+      "label": "固定代码与计分实现",
+      "url": "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249",
+      "role": "code"
+    },
+    {
+      "label": "Mistral 独立采用说明",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/#end-of-turn-detection",
+      "role": "vendor-report"
+    },
+    {
+      "label": "数据 CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "ar-462",
+        "title": "一段阿拉伯语：停顿还是说完了？",
+        "type": "audio",
+        "promptOrigin": "editorial",
+        "prompt": "试听这段公开评测中的阿拉伯语用户语音。判断是否应该等用户继续说，或在某个停顿开始后结束这一轮。只需关注语音停顿与是否继续发声，不必翻译。",
+        "answer": "原始标注：4.2–4.6 秒与 7.0–7.6 秒为句中停顿（hold），应继续等待；10.9–13.423187 秒为说完后的停顿（eot）。这些是任务标注，不是模型预测。",
+        "explanation": "音频保持同一条记录的完整时长。原始区保留时长、语言、所属分组和全部停顿标注，省略词级转写和前序对话。",
+        "raw": {
+          "id": "ar__462",
+          "language": "ar",
+          "duration": 13.423187,
+          "cohort": "general",
+          "silence_spans": [
+            {
+              "start": 4.2,
+              "end": 4.6,
+              "label": "hold"
+            },
+            {
+              "start": 7.0,
+              "end": 7.6,
+              "label": "hold"
+            },
+            {
+              "start": 10.9,
+              "end": 13.423187,
+              "label": "eot"
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+        "license": "LiveKit · CC BY 4.0；完整原语音经 MP3 转码，原生标签未改动。",
+        "licensePath": "licenses/livekit-eot-ar-462.txt",
+        "split": "公开 v1.1 / ar / validation / general / ar__462",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "audio",
+            "path": "audio/livekit-eot-ar-462.mp3",
+            "caption": "同题原始用户语音 · 阿拉伯语 · MP3",
+            "source": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet"
+          }
+        ],
+        "references": [
+          {
+            "label": "同题固定数据：ar__462",
+            "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet"
+          },
+          {
+            "label": "数据许可",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      }
+    ]
+  }
+}

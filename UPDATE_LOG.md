@@ -17,6 +17,19 @@
 - **阶段 4（`codex/fix-all-stage4-quality-gates`）**：
   - 新增 `tests/catalog-quality-gates.test.ts`，在单测中长期锁定全站质量门禁并更新 `UPDATE_LOG.md`。
 
+## 2026-12-01 · 复核 Agent 与工具使用评测卡（PR #54）
+
+本批完成对 PR #54（`bc30a93`）50 张 Agent 与工具使用评测卡的独立联网核验与全量修复，分两段推进并补充回归守卫：
+
+- **回归修复、来源固定与代表性补齐（`codex/fix-pr54-regressions-and-samples`）**：
+  - 修复真实回归与 `raw` 键名/字段完整性：`mls-bench` 去除违规 `*_excerpt` 键并恢复完整 `task_description.md` 与 `score_spec.py`；`posttrainbench` 恢复 `AGENTS.md` 多行 `condor_submit_bid` 原文；`osworld` 样例 0 恢复完整上游 JSON（含 `config` 与 `evaluator.postconfig`）；`paperbench` 样例 0 对齐上游键序；`physicianbench` 补回无 PII 的 `## Deliverables`；`tau2-bench` 样例 2 补回 `known_info`；`terminal-bench-2` 修正 `researchNotes` 中与 3 条样例矛盾的“两份/两项”表述；确认 `b3-agent-security` 依许可禁止非研究再分发而保持受限无样状态。
+  - 将 `osworld`、`paperbench`、`tau-bench`、`toolathlon-verified`、`toolret`、`webvoyager`、`when2call` 与 `mcp-atlas` 等未固定 `/main/` 或 `/rows` 的 `sample.source` 统一固定至对应 Git SHA / Hugging Face revision。
+  - 补齐多子任务与跨域代表性：`api-bank` 新增 Level-2 多轮多工具样本；`mobileworld` 补齐 Agent-User Interaction 与 MCP-Augmented 样本；`toolsandbox` 补齐 `insufficient_information` 拒答防幻觉样本；`tau-bench` 补齐 `airline` 域样本；`tau2-bench` 补齐 `retail` 与 `airline` 域样本；`draco` 补齐 `domain` 字段与 `Finance` 领域样本。
+- **字段边界、80 字摘要、防剧透与守卫测试（`codex/fix-pr54-structure-and-copy`）**：
+  - 将 `toolathlon-verified` 的 `officialDefinition.summary` 收敛至 80 字符以内，全批 50 张卡全部达标。
+  - 清理 `bfcl`、`browsecomp-zh`、`crit-bench`、`grafana-o11y-bench`、`inferencebench`、`lhtb`、`mazebench`、`mcp-atlas`、`osworld`、`osworld-2`、`posttrainbench`、`posttrainbench-1-2`、`sealqa`、`singlecellbench`、`tau-bench`、`b3-agent-security` 的 `limitations` 中混入的站点/抽样/未重跑口吻，迁回 `researchNotes`；为 `wandr` 补齐基于论文 `arXiv:2608.14747` 的真实评测局限。
+  - 清除 `osworld`、`webarena-verified`、`when2call` 非选择题 `explanation` 中的答案剧透，清理 `wandr`、`ebr-bench`、`toolathlon-verified`、`osworld`、`terminal-bench-4-1` 等卡中的编辑流水账与防御性套话；同步更新 `tests/bfcl-experience.test.ts` 并新增 `tests/pr54-audit-regression.test.ts` 锁定 5 项质量门禁。
+
 ## 2026-12-01 · 复核图像、文档与音视频评测卡（PR #59）
 
 本批完成 PR #59（`codex/catalog-audit-multimodal`）涉及的 54 张图像、文档与音视频评测卡全线复核与收尾优化：
