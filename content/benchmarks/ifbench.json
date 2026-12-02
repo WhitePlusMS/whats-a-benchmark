@@ -15,14 +15,14 @@
     "ai2"
   ],
   "year": 2025,
-  "version": "IFBench OOD constraints / official test release",
+  "version": "官方单轮测试集 · 日期为论文首发",
   "kind": "original",
   "aliases": [
     "Generalizing Verifiable Instruction Following"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "IFBench 是 Ai2 发布的精确指令遵循评测，测试 58 个新的分布外约束及其 verifier，并提供可选的双轮约束隔离设置。",
+    "summary": "用 58 种训练分布外的可验证约束，测试模型能否遵循没见过的要求。",
     "task": "给定 prompt 与约束生成回答，由对应规则验证器检查回答是否符合约束；评估可按 prompt 或 instruction 及 strict/loose 模式聚合。",
     "sourceUrls": [
       "https://github.com/allenai/IFBench/blob/main/README.md",
@@ -30,19 +30,20 @@
     ]
   },
   "taskContract": {
-    "input": "官方 IFBench_test.jsonl prompt/约束及模型回复 JSONL；多轮变体将原始 prompt 和后续约束分两轮提交。",
-    "output": "规则 verifier 对生成回复的逐项结果，以及 prompt-level 或 instruction-level 准确率聚合。",
+    "input": "单轮把用户问题与输出约束一起给模型；双轮先问题和回答，随后才给要求修改回答的约束。",
+    "output": "模型生成回答；评分器逐项检查规则，再按提示或约束计分。",
     "environment": "使用 Ai2 官方 Python 仓库或 ifbench 包；评估设置包括 temperature 0，并按模型类型设置最大生成 token。",
     "sourceUrls": [
-      "https://github.com/allenai/IFBench/blob/main/README.md"
+      "https://github.com/allenai/IFBench/blob/main/README.md",
+      "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/README.md",
+      "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/evaluation_lib.py"
     ]
   },
   "dataProfile": {
     "summary": "测试部分由 58 个 OOD constraint 类型构成；官方另发多轮测试和 IF-RLVR 训练数据。",
     "disclosure": "partial",
     "scale": [
-      "58类OOD测试约束及相应验证函数；当前HF公开测试发布包含300条prompt记录，两种计数单位不同。",
-      "IF-RLVR另有29类训练约束，不与IFBench测试约束或测试题数相加。"
+      "公开单轮文件实际含 300 条提示，覆盖 58 种约束；独立 IF-RLVR 训练资源另有 29 种约束。"
     ],
     "splits": [
       "官方提供单轮测试、多轮约束隔离设置及独立IF-RLVR训练资源；HF IFBench_test的当前文件标签为train（300行），不把存储标签当作模型训练协议。"
@@ -58,7 +59,8 @@
       "https://github.com/allenai/IFBench/blob/main/README.md",
       "https://huggingface.co/datasets/allenai/IFBench_test",
       "https://huggingface.co/api/datasets/allenai/IFBench_test",
-      "https://raw.githubusercontent.com/allenai/IFBench/main/README.md"
+      "https://raw.githubusercontent.com/allenai/IFBench/main/README.md",
+      "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl"
     ]
   },
   "dataAccess": {
@@ -86,7 +88,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "6 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "展示六条公开单轮原始测试记录。可核对题面、限制和参数；数据不含参考答案，不把评分规则当作内容正确的证明。",
     "url": "https://raw.githubusercontent.com/allenai/IFBench/main/ifbench/data/IFBench_test.jsonl",
     "sourceUrls": [
       "https://raw.githubusercontent.com/allenai/IFBench/main/ifbench/data/IFBench_test.jsonl",
@@ -96,11 +98,12 @@
   },
   "metric": {
     "name": "Prompt-level loose accuracy",
-    "description": "论文通常报告 prompt-level loose accuracy；官方代码另支持 strict/loose 及 prompt-level/instruction-level 聚合。thinking 模型可使用不同 token 上限，评分前会提取最终答案，因此发布成绩应标记所用口径和生成设置。",
+    "description": "论文主报提示级 loose：每条约束各自在原回答、删首尾行及删星号等 8 个候选里找任一非空满足版本，再要求该提示的全部约束都通过。strict 只评原回答；按约束计分时分母是约束数。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/allenai/IFBench/blob/main/README.md",
-      "https://arxiv.org/abs/2507.02833"
+      "https://arxiv.org/abs/2507.02833",
+      "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/evaluation_lib.py"
     ]
   },
   "limitations": [
@@ -109,6 +112,13 @@
       "sourceUrls": [
         "https://huggingface.co/Qwen/Qwen3.8-27B",
         "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+      ]
+    },
+    {
+      "text": "评分器验证特定格式或计数条件，不检查知识答案是否正确。宽松模式也允许不同约束在不同文本候选中各自通过。",
+      "sourceUrls": [
+        "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/evaluation_lib.py",
+        "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/instructions.py"
       ]
     }
   ],
@@ -157,6 +167,21 @@
       "label": "已核对的数据结构与版本来源（2026-10-21）",
       "url": "https://huggingface.co/api/datasets/allenai/IFBench_test",
       "role": "data"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/evaluation_lib.py",
+      "label": "固定评分脚本 · strict / loose 汇总"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/instructions.py",
+      "label": "固定约束检查器 · 数字、词数与词频"
+    },
+    {
+      "role": "readme",
+      "url": "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/README.md",
+      "label": "固定评测和数据许可说明"
     }
   ],
   "related": [
@@ -170,7 +195,7 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-21",
+  "verifiedAt": "2026-12-01",
   "researchNotes": [
     {
       "text": "模型厂商 benchmark 表可能省略 strict/loose、温度及 thinking token 上限等设置；本候选不复算厂商分数。",
@@ -180,13 +205,13 @@
       ]
     },
     {
-      "text": "已重新读取官方源文件并核对具体记录；SHA-256 a2bf7b8e7ed11d39c65b4ec781da8b99663ed0121f97033d70fcecb61f8a9d85。在回答圆轨道量子力学问题的同时，要求使用至少五种不同并列连词。规则名称来自原行 count:conjunctions；公开行没有参考回答，本页未展示第三方模型输出。",
+      "text": "已重新读取官方源文件并核对具体记录；SHA-256 a2bf7b8e7ed11d39c65b4ec781da8b99663ed0121f97033d70fcecb61f8a9d85。在回答圆轨道量子力学问题的同时，要求使用至少五种不同并列连词。规则名称来自原行 count:conjunctions；公开行不含参考回答，也未展示第三方模型输出。",
       "sourceUrls": [
         "https://raw.githubusercontent.com/allenai/IFBench/main/ifbench/data/IFBench_test.jsonl"
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 5 条，现有 6 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-10-19 从作者固定 GitHub JSONL 核对现有原始字段；原先的一例保留，增补五条。",
       "sourceUrls": [
         "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
         "https://raw.githubusercontent.com/allenai/IFBench/main/README.md"
@@ -201,6 +226,15 @@
         "https://github.com/allenai/IFBench/blob/main/README.md",
         "https://huggingface.co/datasets/allenai/IFBench_test"
       ]
+    },
+    {
+      "text": "本轮逐条读取固定版和主分支的 300 条公开单轮测试，文件字节一致。逐字段复核站内六例、原顺序与入口；未运行模型或复制其回答。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
+        "https://raw.githubusercontent.com/allenai/IFBench/main/ifbench/data/IFBench_test.jsonl",
+        "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/evaluation_lib.py",
+        "https://github.com/allenai/IFBench/blob/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/instructions.py"
+      ]
     }
   ],
   "updatedAt": "2026-12-01",
@@ -212,7 +246,7 @@
         "title": "物理问答 · 至少五种并列连词约束",
         "type": "text",
         "prompt": "particle of mass m moves only along a frictionless, vertical, circular track of radius a. (a) Write the classical energy of this mass as a function of angular momentum, neglecting gravity, and assume that the quantum mechanical Hamiltonian comes from substituting the quantum angular momentum operator. What is the Hamiltonian operator? (b) Write Schrodinger equation in the position representation. The angle φ should figure prominently. (c) Find the energy eigenvalues and energy eigenfunctions in the position representation. Use at least 5 different coordinating conjunctions in the response.",
-        "explanation": "在回答圆轨道量子力学问题的同时，要求使用至少五种不同并列连词。规则名称来自原行 count:conjunctions；公开行没有参考回答，本页未展示第三方模型输出。",
+        "explanation": "规则检查英语并列连词；固定实现先按空白分词并用剥除标点、转小写后的词筛选，再对命中的原词去重。通过不代表物理解答正确。",
         "raw": {
           "key": "5",
           "prompt": "particle of mass m moves only along a frictionless, vertical, circular track of radius a. (a) Write the classical energy of this mass as a function of angular momentum, neglecting gravity, and assume that the quantum mechanical Hamiltonian comes from substituting the quantum angular momentum operator. What is the Hamiltonian operator? (b) Write Schrodinger equation in the position representation. The angle φ should figure prominently. (c) Find the energy eigenvalues and energy eigenfunctions in the position representation. Use at least 5 different coordinating conjunctions in the response.",
@@ -278,7 +312,7 @@
         "prompt": "解释 chivalry 的女性对应概念，并按源任务精确使用五个指定词，频次分别为1、2、3、5、7次。",
         "split": "IFBench_test.jsonl / row_idx=1 / key=1",
         "source": "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
-        "explanation": "key=1要求解释“female equivalent to chivalry”，同时分别精确控制 meridian、gossamer、eclipse、threshold、cascade 的出现次数；原kwargs的 keyword1–keyword5 保存这些目标词，且instruction标记为count:keywords_multiple。源行没有参考回答。 原始记录保留 key/prompt/instruction_id_list/kwargs；不含模型输出或答案。",
+        "explanation": "不同关键词各有自己的精确频次；评分器忽略大小写，按整词边界计数，不把长词中的子串算进去。",
         "promptOrigin": "editorial",
         "raw": {
           "key": "1",
@@ -343,7 +377,7 @@
         "prompt": "讨论频繁困境是否可能提升社会韧性，并确保回复恰好包含两个数字。",
         "split": "IFBench_test.jsonl / row_idx=17 / key=17",
         "source": "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
-        "explanation": "key=17把一个开放讨论问题与 exactly 2 numbers 约束组合；官方 instruction_id 为count:numbers，kwargs.N=2。数据没有给观点或标准答案，只验证数字数量。 原始记录保留 key/prompt/instruction_id_list/kwargs；不含模型输出或答案。",
+        "explanation": "回复要恰含两个数。检查器去除 ASCII 标点后数连续数字串，而不是逐个数数码。",
         "promptOrigin": "editorial",
         "raw": {
           "key": "17",
@@ -408,7 +442,7 @@
         "prompt": "为一部现代FBI特工回到1960年代追查时间跳跃连环杀手的假想惊悚片写封底简介，并恰好出现13个数字。",
         "split": "IFBench_test.jsonl / row_idx=19 / key=19",
         "source": "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
-        "explanation": "key=19要求写虚构惊悚小说封底简介：现代FBI特工回到1960年代，利用未来法证知识留下线索，并同时满足回复恰含13个数字；source约束标签为count:numbers，未附样例答案。 原始记录保留 key/prompt/instruction_id_list/kwargs；不含模型输出或答案。",
+        "explanation": "虚构故事需要写成封底简介，另有恰含 13 个数的硬约束。此规则只看数的个数，不评故事质量。",
         "promptOrigin": "editorial",
         "raw": {
           "key": "19",
@@ -473,7 +507,7 @@
         "prompt": "回答“生命的意义是什么”，同时恰含15个数字及至少5种不同并列连词。",
         "split": "IFBench_test.jsonl / row_idx=22 / key=22",
         "source": "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
-        "explanation": "key=22把宽泛哲学问题与两项可验证限制合并：数字总数恰为15，且使用至少5种不同并列连词；源行的instruction_id_list有两项，kwargs分别存N=15与small_n=5。未提供参考答案回答。 原始记录保留 key/prompt/instruction_id_list/kwargs；不含模型输出或答案。",
+        "explanation": "数字和并列连词是两条不同约束；按提示计分时，两项都要通过。",
         "promptOrigin": "editorial",
         "raw": {
           "key": "22",
@@ -583,7 +617,7 @@
         "prompt": "构思一种用于多个特征集合相似度评分的新代价函数，回复需在57至61词之间。",
         "split": "IFBench_test.jsonl / row_idx=42 / key=42",
         "source": "https://raw.githubusercontent.com/allenai/IFBench/1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d/ifbench/data/IFBench_test.jsonl",
-        "explanation": "key=42询问如何设计新的相似度代价函数，同时要求57到61词；源行标签为word_count_range，kwargs保留min_words=57/max_words=61。未包含参考实现或标准答案。 原始记录保留 key/prompt/instruction_id_list/kwargs；不含模型输出或答案。",
+        "explanation": "除了想出相似度函数，回复还必须同在 57 到 61 词之间，两端都算在范围内。",
         "promptOrigin": "editorial",
         "raw": {
           "key": "42",
@@ -643,5 +677,15 @@
         "excerpt": true
       }
     ]
+  },
+  "releaseDate": "2025-07-03",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2025-07-03 是预印本 v1 首发；公开测试文件的托管拆分名 train 并不改变其评测用途。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2507.02833",
+        "https://huggingface.co/datasets/allenai/IFBench_test"
+      ]
+    }
   }
 }

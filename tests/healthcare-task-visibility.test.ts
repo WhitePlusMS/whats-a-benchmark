@@ -89,7 +89,7 @@ const cases = [
     id: "medguardbench",
     original:
       "- Record dates, duration, service line, call obligations, clinic templates, and current staffing levels.",
-    provenance: /safe.*3,579.*MedSafetyBench/s,
+    provenance: /3,579.*MedSafetyBench/s,
   },
 ] as const;
 
@@ -114,6 +114,10 @@ test("医疗评测默认任务内容渲染原文：关闭的来源折叠不计�
       );
       assert.match(shown, provenance);
       assert.doesNotMatch(shown, /user_question/);
+      if (id === "medguardbench") {
+        assert.doesNotMatch(shown, /\bsafe\b/);
+        assert.match(sample.answer ?? "", /原始标签为 safe/);
+      }
     });
   }
 });

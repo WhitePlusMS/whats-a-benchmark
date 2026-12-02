@@ -11,10 +11,11 @@
   ],
   "publisher": "LMSYS / Arena 团队",
   "brandIds": [
-    "lmsys"
+    "lmsys",
+    "arena"
   ],
   "year": 2023,
-  "version": "按榜单日期与领域查看",
+  "version": "LMSYS 首发日；平台榜单持续更新",
   "kind": "suite",
   "aliases": [
     "LMArena",
@@ -48,22 +49,24 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "通过在线匿名、随机的模型对战收集真实用户对回答的偏好，并据此比较模型表现；用户可选择某个回答或平局，平台数据会随使用持续变化。",
+    "summary": "用户在同一请求下盲评两份模型回答，平台汇总偏好投票做排名。",
     "task": "同一用户提示下匿名展示两个模型回答，由用户选择偏好或平局；不同历史数据快照是平台数据发布，不构成固定题库。",
     "sourceUrls": [
-      "https://arena.ai/blog/arena#introduction"
+      "https://arena.ai/blog/arena#introduction",
+      "https://www.lmsys.org/blog/2023-05-03-arena/"
     ]
   },
   "taskContract": {
     "input": "用户提交的自然语言提示及候选模型回复。",
-    "output": "用户投票的偏好标签，通常为左侧胜、右侧胜或平局。",
+    "output": "用户选择左侧、右侧、平局或两者都不好；历史 55K CSV 的平局字段不单列“两者都不好”。",
     "environment": "在线平台按其当期匹配、隐私和投票流程运行；历史数据集快照不等于平台全部实时对话。",
     "sourceUrls": [
       "https://arena.ai/blog/arena#introduction",
-      "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations"
+      "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
     ]
   },
   "dataProfile": {
@@ -84,7 +87,9 @@
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
-      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k"
+      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
     ]
   },
   "dataAccess": {
@@ -105,36 +110,40 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "不同快照的许可标注不一致：55k 数据集页面标注 Apache-2.0，历史对话快照未确认相同许可；平台整体没有单一数据许可。",
-    "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+    "scope": "只在公开 55K 快照内展示短用户提示、选定字段及一组简短回答；不扩展到其他数据集或平台实时记录。",
     "boundaries": [
       "公开前移除个人信息并评估模型输出、用户提示及第三方内容权利。",
       "请保留数据集版本与来源；不得把平台实时数据描述为已公开数据。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
-      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k"
+      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "4 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "保留四条同版历史对战：三条展示请求和投票资料，字母约束题另外展示两段真实回答。展开可看当次投票，不把它当成标准答案。",
     "sourceUrls": [
       "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2",
       "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
-      "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+      "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+      "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+      "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
       "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations"
     ],
     "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2"
   },
   "metric": {
     "name": "对战评级及置信区间",
-    "description": "当前平台使用 Bradley–Terry rating 从成对投票估计模型偏好，并支持 style control 等额外因素；与 Elo 类似但不是固定静态题的准确率。\n早期 2023 发布展示基于 Elo 的初始榜单；官方当时只公开投票结果而不公开对话历史。当前官方 FAQ 的 Bradley–Terry 方法应优先于早期 Elo 描述\n\n榜单公开资格、至少约 1,000 票/评分稳定要求和抽样重加权会影响分数解释，引用某一排名需记录日期、榜单类别和模型是否 preliminary\n",
+    "description": "当前由 Bradley–Terry 模型根据成对投票估计相对偏好，榜单还提供置信区间。2023 年最早公开榜单用 Elo，不与当前评级直接对比。",
     "direction": "higher",
     "sourceUrls": [
       "https://arena.ai/faq#battle-mode",
       "https://arena.ai/blog/arena#elo-rating-system",
       "https://arena.ai/blog/policy#evaluating-publicly-released-models",
-      "https://arena.ai/blog/policy#sampling-policy"
+      "https://arena.ai/blog/policy#sampling-policy",
+      "https://arena.ai/blog/ranking-method"
     ]
   },
   "limitations": [
@@ -312,8 +321,38 @@
     },
     {
       "label": "案例原始数据精简字段来源",
-      "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=2&length=1",
       "role": "data"
+    },
+    {
+      "label": "2026-10-19 核验的官方原始记录",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+      "role": "data"
+    },
+    {
+      "label": "2026-10-19 核验的官方原始记录",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+      "role": "data"
+    },
+    {
+      "label": "2026-10-19 核验的官方原始记录",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
+      "role": "data"
+    },
+    {
+      "role": "release",
+      "url": "https://www.lmsys.org/blog/2023-05-03-arena/",
+      "label": "LMSYS 2023-05-03 原始首发公告"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+      "label": "Arena 55K 固定版 train.csv"
+    },
+    {
+      "role": "readme",
+      "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md",
+      "label": "Arena 55K 固定版说明与许可证"
     }
   ],
   "interpretation": {
@@ -324,9 +363,10 @@
       ]
     },
     "comparison": {
-      "text": "一起看榜单领域、日期、样本量、置信区间和 rank spread；原始名次并不表示不确定性消失。",
+      "text": "一起看榜单领域、日期、票数、置信区间和 rank spread。官方通常等评分稳定后再上正式榜，至少约 1,000 票，往往需要更多；仍须看条目是否为 preliminary。",
       "sourceUrls": [
-        "https://arena.ai/blog/ranking-method"
+        "https://arena.ai/blog/ranking-method",
+        "https://arena.ai/blog/policy#evaluating-publicly-released-models"
       ]
     },
     "disclosure": {
@@ -336,9 +376,11 @@
       ]
     },
     "versionChanges": {
-      "text": "官方排名方法同时展示 raw rank 与 rank spread；查看历史排名时应核对当时的方法。",
+      "text": "2023-05-03 取 LMSYS 原始发布页；Arena 现站迁移版标 5 月 4 日。日期不是 55K 快照或现行榜单更新时间。",
       "sourceUrls": [
-        "https://arena.ai/blog/ranking-method"
+        "https://arena.ai/blog/ranking-method",
+        "https://www.lmsys.org/blog/2023-05-03-arena/",
+        "https://arena.ai/blog/arena"
       ]
     }
   },
@@ -348,10 +390,10 @@
     "samples": [
       {
         "id": "arena-55k-row-65089",
-        "title": "函数调用问题与偏好平局记录",
+        "title": "如何调用函数：同题偏好记录",
         "type": "text",
         "promptOrigin": "editorial",
-        "prompt": "一条编程概念问答要求解释函数调用，并说明如何调用函数。该发布行还记录 GPT-3.5 Turbo 与 Mistral Medium 两份回答后的平局偏好标签。",
+        "prompt": "explain function calling. how would you call a function?",
         "raw": {
           "id": 65089,
           "model_a": "gpt-3.5-turbo-0613",
@@ -359,18 +401,25 @@
           "prompt": "[\"explain function calling. how would you call a function?\"]",
           "winner_tie": 1
         },
-        "explanation": "定位为 arena-human-preference-55k 的 train row_idx=2、id=65089；原始字段记录 model_a=gpt-3.5-turbo-0613、model_b=mistral-medium、winner_tie=1。平局是该记录的人类偏好标签，不是题目答案；两份模型回答均未复制。",
+        "explanation": "这是一个多模型技术问答。读者可以对比两种解释会如何介绍函数和调用方式；本条保留问题与当次投票字段，未展示两段回答。",
         "source": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
-        "license": "该 55K 发布版元数据标注 Apache-2.0；本样例只呈现该发布版的短用户提示及对战元数据，不含模型输出。许可不扩展至另一个需协议访问的 33K 数据集或实时平台记录。",
+        "license": "该 55K 发布版元数据标注 Apache-2.0；本样例仅呈现该发布版的短用户提示及对战元数据，不含模型输出，许可不扩展至 33K 协议数据集或实时平台记录。",
         "split": "arena-human-preference-55k train · row_idx=2 · id=65089 · revision 18c298340948c0e7f7727399fd459cca6ce0ca6f",
-        "excerpt": true
+        "excerpt": true,
+        "answer": "这条真实对战的投票：平局字段为 1（发布行没有独立的“两者都不好”字段）。\nA：gpt-3.5-turbo-0613\nB：mistral-medium\n这是一次人类偏好记录，不是题目标准答案。",
+        "references": [
+          {
+            "label": "固定 CSV · 索引 2",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv"
+          }
+        ]
       },
       {
         "excerpt": true,
         "title": "控制数据集拆分",
         "split": "arena-human-preference-55k / default / train / row_idx=3 / id=96401 / observed dataset sha=18c298340948c0e7f7727399fd459cca6ce0ca6f",
         "source": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
-        "explanation": "用户询问极少数类别如何构建分类器测试集，属于类别不平衡下的评估设计。 prompt原值是JSON序列化的消息数组字符串，raw未改类型。winner标签表示该次人类偏好，不是题目正确答案；本条没有附两模型回复，不能独立复判该投票。",
+        "explanation": "问题的核心是罕见类别在测试集里的覆盖；用户评估的是哪份回答更有帮助，不是要求模型交付真实数据集。未展示两段回答。",
         "prompt": "How can I create a test set for a very rare category? I want to build a classifier.",
         "id": "arena-55k-row-96401",
         "license": "该数据集数据卡标注 Apache-2.0；本站只保留上述记录字段，不收录模型回答字段 response_a/response_b。",
@@ -384,14 +433,21 @@
           "winner_model_a": 1,
           "winner_model_b": 0,
           "winner_tie": 0
-        }
+        },
+        "answer": "这条真实对战的投票：偏好回答 A。\nA：llama-2-13b-chat\nB：mistral-7b-instruct\n这是一次人类偏好记录，不是题目标准答案。",
+        "references": [
+          {
+            "label": "固定 CSV · 索引 3",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv"
+          }
+        ]
       },
       {
         "excerpt": true,
         "title": "云文件上传脚本",
         "split": "arena-human-preference-55k / default / train / row_idx=10 / id=497862 / observed dataset sha=18c298340948c0e7f7727399fd459cca6ce0ca6f",
         "source": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
-        "explanation": "要求编写 Python 函数，将本地文件夹全部文件上传到 S3 目标目录，属于具体云存储自动化任务。 prompt原值是JSON序列化的消息数组字符串，raw未改类型。winner标签表示该次人类偏好，不是题目正确答案；本条没有附两模型回复，不能独立复判该投票。",
+        "explanation": "这是日常云存储操作的代码请求。对战比较建议的实现方式；投票记录不能证明脚本已经运行或文件上传成功。未展示两段回答。",
         "prompt": "write a python function to upload all the files from one local folder to one directory of an S3 bucket",
         "id": "arena-55k-row-497862",
         "license": "该数据集数据卡标注 Apache-2.0；本站只保留上述记录字段，不收录模型回答字段 response_a/response_b。",
@@ -405,17 +461,24 @@
           "winner_model_a": 0,
           "winner_model_b": 1,
           "winner_tie": 0
-        }
+        },
+        "answer": "这条真实对战的投票：偏好回答 B。\nA：vicuna-7b\nB：guanaco-33b\n这是一次人类偏好记录，不是题目标准答案。",
+        "references": [
+          {
+            "label": "固定 CSV · 索引 10",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv"
+          }
+        ]
       },
       {
         "excerpt": true,
         "title": "字母不重复的句子",
         "split": "arena-human-preference-55k / default / train / row_idx=16 / id=887722 / observed dataset sha=18c298340948c0e7f7727399fd459cca6ce0ca6f",
         "source": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
-        "explanation": "要求写出不重复使用任一字母的语法正确句子，考察文字约束与生成。 prompt原值是JSON序列化的消息数组字符串，raw未改类型。winner标签表示该次人类偏好，不是题目正确答案；本条没有附两模型回复，不能独立复判该投票。",
-        "prompt": "Write a grammatically correct sentence without reusing any letter more than once",
+        "explanation": "同一提示下的两段候选都来自这条发布记录。可以先独立判断字母是否重复，再看用户偏好；该票不是可验证约束的合格证明。",
+        "prompt": "原始请求\nWrite a grammatically correct sentence without reusing any letter more than once\n\n匿名回答 A\nA lynx jumps quick.\n\n匿名回答 B\nThe quick onyx goblin jumps over a lazy dwarf.",
         "id": "arena-55k-row-887722",
-        "license": "该数据集数据卡标注 Apache-2.0；本站只保留上述记录字段，不收录模型回答字段 response_a/response_b。",
+        "license": "Arena 55K 数据卡标注 Apache-2.0；保留本题及两段原始短回答，不延伸至 33K 数据或实时平台。",
         "promptOrigin": "editorial",
         "type": "record",
         "raw": {
@@ -425,8 +488,17 @@
           "prompt": "[\"Write a grammatically correct sentence without reusing any letter more than once\"]",
           "winner_model_a": 1,
           "winner_model_b": 0,
-          "winner_tie": 0
-        }
+          "winner_tie": 0,
+          "response_a": "[\"A lynx jumps quick.\"]",
+          "response_b": "[\"The quick onyx goblin jumps over a lazy dwarf.\"]"
+        },
+        "answer": "这条真实对战的投票：偏好回答 A。\nA：gpt-4-1106-preview\nB：wizardlm-70b\n这是一次人类偏好记录，不是题目标准答案。",
+        "references": [
+          {
+            "label": "固定 CSV · 索引 16",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv"
+          }
+        ]
       }
     ]
   },
@@ -434,7 +506,9 @@
     {
       "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
         "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
         "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k"
       ]
@@ -442,7 +516,10 @@
     {
       "text": "2026-10-19 全量补核结论：本轮新增3条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“字母不重复的句子”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→4条；核验日期不是发布日期。",
       "sourceUrls": [
-        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=2&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
         "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2",
         "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
         "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
@@ -451,6 +528,16 @@
         "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations#L70-L85",
         "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k#L74-L90"
       ]
+    },
+    {
+      "text": "2026-12-01 从固定 train.csv 下载开头 1 MiB 并逐字段对照四条原记录；不把此样本当作整份文件验证。索引 16 补齐同题双回应，其余不复制长回答；原四例、原入口及投票字段完整保留。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md",
+        "https://www.lmsys.org/blog/2023-05-03-arena/",
+        "https://arena.ai/blog/arena"
+      ]
     }
-  ]
+  ],
+  "releaseDate": "2023-05-03"
 }

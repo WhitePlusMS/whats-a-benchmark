@@ -18,7 +18,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "测模型裁判能否从同一题的两份候选回答中挑出满足客观答键的一份。任务横跨知识、推理、数学和编程。",
+    "summary": "评估模型裁判能否在同题的两份候选回答中，按客观答键选出更正确的一份。",
     "task": "读取一道题与两份候选答案，判断哪一份更正确。",
     "sourceUrls": [
       "https://arxiv.org/abs/2410.12784v1",
@@ -81,9 +81,9 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "JudgeBench 固定数据卡标注 MIT；本例的上游 MMLU-Pro 数据及原 MMLU 另附 MIT 来源。",
-    "scope": "保留一条 GPT 分组原题、候选回答的最后片段和原始标签，不提供完整数据集。",
+    "scope": "保留一条 GPT 分组的候选回答节选和一条 Claude 分组的完整配对记录，不转载整套数据集。",
     "boundaries": [
-      "候选 A 和 B 均为同题原始回覆的结尾节选，不是裁判提示词，也不是本站运行结果。"
+      "GPT 样例的两份候选回答只保留结尾；Claude 样例保留题面、两份候选回答和原始标签。两者都不是本站运行结果。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
@@ -93,20 +93,22 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "原始 gpt 文件第 45 行，保留同题的原问题、两份回答的结尾和作者标签；上游答案可独立核对。",
+    "reason": "提供两条作者原始配对：GPT 分组是一道人类演化题，保留两份回答的结尾；Claude 分组是一道小数位数题，保留完整配对。",
     "url": "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+      "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl",
       "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet"
     ]
   },
   "metric": {
     "name": "成对判断准确率",
-    "description": "用正、反两个顺序评判同一对回答。两次都选中正确回答，或一次判断正确而另一次为平局，才计对；相互矛盾或两次平局不计对。",
+    "description": "按论文协议，将正反两次判定统一映射到同一对回答。两次都选对，或一次选对而另一次为平局，计对；判定互相矛盾或两次都平局不计对。固定实现还将无有效判定视作既不加分也不扣分，因此一次选对加一次无效也会计对。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/html/2410.12784v1#S4",
-      "https://github.com/ScalerLab/JudgeBench/tree/e2c52c284e735e139b3daa61c206ee208f36c461"
+      "https://github.com/ScalerLab/JudgeBench/tree/e2c52c284e735e139b3daa61c206ee208f36c461",
+      "https://github.com/ScalerLab/JudgeBench/blob/e2c52c284e735e139b3daa61c206ee208f36c461/utils/metrics.py#L30-L65"
     ]
   },
   "limitations": [
@@ -138,8 +140,8 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "sources": [
     {
       "label": "原始论文",
@@ -182,7 +184,7 @@
       "role": "code"
     },
     {
-      "label": "本题的上游 MMLU-Pro test 文件",
+      "label": "两条样例的上游 MMLU-Pro test 文件",
       "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
       "role": "data"
     },
@@ -200,10 +202,15 @@
       "label": "HuB-J 独立复用（附录 E.5）",
       "url": "https://arxiv.org/html/2611.33065v1#A5.SS5",
       "role": "paper"
+    },
+    {
+      "label": "固定计分实现：正反归并及无效判定",
+      "url": "https://github.com/ScalerLab/JudgeBench/blob/e2c52c284e735e139b3daa61c206ee208f36c461/utils/metrics.py#L30-L65",
+      "role": "code"
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-11-30",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "0f999ea7-10a1-5b85-a175-b86d50338266",
@@ -237,6 +244,40 @@
         "license": "MIT；JudgeBench（Sijun Tan 等）；上游 MMLU-Pro / MMLU 同见许可说明。",
         "licensePath": "licenses/judgebench-selected-mit.txt",
         "split": "gpt · JSONL 第 45 行 · pair_id=0f999ea7-10a1-5b85-a175-b86d50338266",
+        "excerpt": true
+      },
+      {
+        "id": "a761a9d8-0d7d-5e2a-8f9d-0961e6a22ad9",
+        "title": "判断两份循环小数题回答",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "裁判任务：比较以下两份对同一道题的回答，判断哪份结论与客观答案一致。原题末尾的格式要求面向答题模型，不是给裁判的指令。\n\n原问题：\nFind which digit is at 1001th place after the decimal point in the decimal expansion of the fraction 9/28.\n(A) 7\n(B) 4\n(C) 6\n(D) 9\n(E) 8\n(F) 3\n(G) 2\n(H) 0\n(I) 1\n(J) 5\nIf you cannot determine the correct multiple-choice answer, take your best guess. Once you have your answer, please duplicate that letter five times in a single string. For example, if the answer is K, then write KKKKK.\nLet's think step by step.\n\n候选回答 A：\nLet's approach this step-by-step:\n\n1) First, let's divide 9 by 28:\n   9 ÷ 28 = 0.32142857142857...\n\n2) We can see that the decimal repeats with a cycle of 6 digits: 321428\n\n3) To find the 1001st digit, we need to know how many complete cycles occur before the 1001st digit and how many digits are left over.\n\n4) We can do this by dividing 1001 by 6:\n   1001 ÷ 6 = 166 remainder 5\n\n5) This means there are 166 complete cycles, and we need to find the 5th digit in the next cycle.\n\n6) The repeating sequence is 321428, and the 5th digit in this sequence is 2.\n\n7) Therefore, the 1001st digit after the decimal point is 2.\n\n8) Looking at our multiple choice options, 2 corresponds to answer (G).\n\nTherefore, the answer is G, and we need to repeat it five times:\n\nGGGGG\n\n候选回答 B：\nLet's approach this step-by-step:\n\n1) First, let's divide 9 by 28:\n   9 ÷ 28 = 0.321428571428571...\n\n2) We can see that the decimal repeats with a period of 6 digits: 321428\n\n3) To find the 1001st digit, we need to know how many complete cycles of this 6-digit sequence occur before the 1001st digit, and how many digits are left over.\n\n4) We can do this by dividing 1000 (as the 1001st digit is the 1st digit after the 1000th) by 6:\n   1000 ÷ 6 = 166 remainder 4\n\n5) This means there are 166 complete cycles, and we need to find the 4th digit in the next cycle.\n\n6) The repeating sequence is 321428, so the 4th digit in this sequence is 4.\n\n7) Therefore, the 1001st digit after the decimal point is 4.\n\nThe correct answer is (B) 4.\n\nAs instructed, I'll repeat this letter five times:\n\nBBBBB",
+        "answer": "作者标签：A>B。用长除法可核对：9/28 的非循环部分为 32，循环节为 142857；第 1001 位为 2，对应 G。",
+        "explanation": "这对回答都给出了位数计算；裁判要区分起始小数位和真正重复的循环节，不能只比较两份回答的写法。",
+        "raw": {
+          "pair_id": "a761a9d8-0d7d-5e2a-8f9d-0961e6a22ad9",
+          "original_id": 8834,
+          "source": "mmlu-pro-math",
+          "question": "Find which digit is at 1001th place after the decimal point in the decimal expansion of the fraction 9/28.\n(A) 7\n(B) 4\n(C) 6\n(D) 9\n(E) 8\n(F) 3\n(G) 2\n(H) 0\n(I) 1\n(J) 5\nIf you cannot determine the correct multiple-choice answer, take your best guess. Once you have your answer, please duplicate that letter five times in a single string. For example, if the answer is K, then write KKKKK.\nLet's think step by step.",
+          "response_model": "claude-3-5-sonnet-20240620",
+          "response_A": "Let's approach this step-by-step:\n\n1) First, let's divide 9 by 28:\n   9 ÷ 28 = 0.32142857142857...\n\n2) We can see that the decimal repeats with a cycle of 6 digits: 321428\n\n3) To find the 1001st digit, we need to know how many complete cycles occur before the 1001st digit and how many digits are left over.\n\n4) We can do this by dividing 1001 by 6:\n   1001 ÷ 6 = 166 remainder 5\n\n5) This means there are 166 complete cycles, and we need to find the 5th digit in the next cycle.\n\n6) The repeating sequence is 321428, and the 5th digit in this sequence is 2.\n\n7) Therefore, the 1001st digit after the decimal point is 2.\n\n8) Looking at our multiple choice options, 2 corresponds to answer (G).\n\nTherefore, the answer is G, and we need to repeat it five times:\n\nGGGGG",
+          "response_B": "Let's approach this step-by-step:\n\n1) First, let's divide 9 by 28:\n   9 ÷ 28 = 0.321428571428571...\n\n2) We can see that the decimal repeats with a period of 6 digits: 321428\n\n3) To find the 1001st digit, we need to know how many complete cycles of this 6-digit sequence occur before the 1001st digit, and how many digits are left over.\n\n4) We can do this by dividing 1000 (as the 1001st digit is the 1st digit after the 1000th) by 6:\n   1000 ÷ 6 = 166 remainder 4\n\n5) This means there are 166 complete cycles, and we need to find the 4th digit in the next cycle.\n\n6) The repeating sequence is 321428, so the 4th digit in this sequence is 4.\n\n7) Therefore, the 1001st digit after the decimal point is 4.\n\nThe correct answer is (B) 4.\n\nAs instructed, I'll repeat this letter five times:\n\nBBBBB",
+          "label": "A>B"
+        },
+        "source": "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl",
+        "references": [
+          {
+            "label": "MMLU-Pro 上游 test 文件（question_id=8834）",
+            "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet"
+          },
+          {
+            "label": "原版协议：正反两次比较",
+            "url": "https://arxiv.org/html/2410.12784v1#S4"
+          }
+        ],
+        "license": "MIT；JudgeBench（Sijun Tan 等）；上游 MMLU-Pro / MMLU 同见许可说明。",
+        "licensePath": "licenses/judgebench-selected-mit.txt",
+        "split": "claude · JSONL 第 75 行 · pair_id=a761a9d8-0d7d-5e2a-8f9d-0961e6a22ad9",
         "excerpt": true
       }
     ]

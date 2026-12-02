@@ -21,21 +21,24 @@
     "Arena Hard v2.0"
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "Arena-Hard v2.0 是从真实用户对话中筛选的高难度提示集，使用 LLM judge 评估模型相对参考模型的回答质量。",
+    "summary": "用模型裁判成对比较真实用户的高难度问答与创意写作，报告相对偏好。",
     "task": "模型回答给定用户提示，再由 judge 与目标模型回答比较；榜单以偏好胜率呈现。",
     "sourceUrls": [
       "https://github.com/lmarena/arena-hard-auto#about"
     ]
   },
   "taskContract": {
-    "input": "用户提示及指定的目标模型对话上下文。",
-    "output": "对提示的文本回答；judge 将候选回答与目标模型回答进行比较。",
-    "environment": "基于 Arena-Hard auto-eval 脚本运行；必须记录被比较模型、judge 模型与采样配置。",
+    "input": "被测模型接收用户提示。参考模型的回答不随题输入，而是在评分时与被测回答一起交给裁判。",
+    "output": "被测模型提交回答；裁判对两种展示顺序分别判胜、负或平局，并区分轻微与明显优势。",
+    "environment": "困难题用 o3-mini-2025-01-31 作基线；创意写作用 gemini-2.0-flash-001。仓库默认配置的裁判是 GPT-4.1。",
     "sourceUrls": [
-      "https://github.com/lmarena/arena-hard-auto#about"
+      "https://github.com/lmarena/arena-hard-auto#about",
+      "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/utils/judge_utils.py",
+      "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/gen_judgment.py",
+      "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/config/arena-hard-v2.0.yaml"
     ]
   },
   "dataProfile": {
@@ -86,7 +89,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "5 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+    "reason": "五条同版真实提示保留；歌词案例另可展开一组换位盲评结果，并直达同 UID 两份回答和裁判文件。",
     "sourceUrls": [
       "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
       "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto",
@@ -96,25 +99,29 @@
   },
   "metric": {
     "name": "LLM-judge preference win rate",
-    "description": "对模型回答与目标回答进行成对偏好判断，汇总为胜率；该指标是相对偏好分数，不是准确率。须固定 judge、目标模型与提示版本。",
+    "description": "剔除任一顺序缺判定的记录；平局计半，明显胜负默认按三个结果计入。启用风格控制时用 Bradley–Terry 拟合；分数是相对基线的偏好，不是正确率或真人投票。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/lmarena/arena-hard-auto#about"
+      "https://github.com/lmarena/arena-hard-auto#about",
+      "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/show_result.py",
+      "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/README.md#leaderboard"
     ]
   },
   "limitations": [
     {
-      "text": "提示来自上游用户查询；公开仓库许可不能替代对每条源内容权利的审查。",
+      "text": "题面和模型回答来自用户与模型的历史交互，任务分布受提示选择影响；公开许可不改变这个取样条件。",
       "sourceUrls": [
         "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE",
-        "https://github.com/lmarena/arena-hard-auto#download-dataset"
+        "https://github.com/lmarena/arena-hard-auto#download-dataset",
+        "https://github.com/lmarena/arena-hard-auto#about"
       ]
     },
     {
-      "text": "Hugging Face 页面结果数据和 GitHub 题目文件是不同发布物，复现时应固定各自版本。",
+      "text": "相对分依赖各组所用基线、裁判和是否开启风格控制，不适合脱离协议跨榜比较。",
       "sourceUrls": [
         "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto",
-        "https://github.com/lmarena/arena-hard-auto#about"
+        "https://github.com/lmarena/arena-hard-auto#about",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/README.md#leaderboard"
       ]
     },
     {
@@ -224,6 +231,36 @@
       "label": "Arena-Hard v2.0 pinned question.jsonl",
       "url": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
       "role": "data"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/utils/judge_utils.py",
+      "label": "固定评分分组与参考模型"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/gen_judgment.py",
+      "label": "固定双顺序裁判流程"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/config/arena-hard-v2.0.yaml",
+      "label": "固定仓库默认配置"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/show_result.py",
+      "label": "固定结果汇总和风格控制"
+    },
+    {
+      "role": "leaderboard",
+      "url": "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/README.md#leaderboard",
+      "label": "固定官方方法与分组榜单"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_judgment/gpt-4.1/gpt-4.1-mini.jsonl#L475",
+      "label": "同题双序裁判 · GPT-4.1"
     }
   ],
   "sampleSet": {
@@ -235,7 +272,7 @@
         "type": "text",
         "promptOrigin": "editorial",
         "prompt": "该记录要求用 Zig 编写程序，从 input.txt 读取输入并输出解答；现有展示只保留源提示开头的连续短引，没有附完整题目输入。",
-        "explanation": "LF固定版本JSONL第0条的 uid 为 2edbb5f36f5b42be。原提示开头要求以 Zig 编写程序，从 input.txt 读取 Advent of Code 题目输入并输出答案；此处只展示源字符串连续前缀，不含后续完整题文，也",
+        "explanation": "第一条真实提示要求用 Zig 解 Advent of Code 题目，从 input.txt 读数据并输出结果。保留开头的连续短引，嵌入的第三方题文不转载。",
         "raw": "Write me a zig program that solves the following problem from advent of code and reads the input from a file input.txt and prints the",
         "source": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
         "license": "HF数据集仓库标注Apache-2.0；该原始prompt嵌入第三方Advent of Code 2015 Day 25题文，仓库标签不单独证明嵌入文本可再发布。仅保留原提示开头的连续短引，不含嵌入的第三方整题。",
@@ -248,7 +285,7 @@
         "type": "text",
         "promptOrigin": "editorial",
         "prompt": "write a song lyric based on this theme: \"cloud\", \"fleeting love\" style similar to r&b and funk of citypop following this structure: [verse] [chorus] [verse 2] [instrumental break] [verse 3] [reprise chorus] [instrumental break]",
-        "explanation": "原提示要求以cloud与fleeting love为主题，采用R&B/funk/citypop风格，并按verse、chorus与instrumental break等指定段落组织。本站只保存原请求，不生成歌词。 UID与LF分行后的固定源记录逐字段核对；不沿用Unicode分行错位时的其他题解析。",
+        "explanation": "这道写作题同时指定主题、风格和段落顺序。同一 UID 有两份回答及一组换位裁判记录；未搬运歌词，可从来源查看。",
         "raw": {
           "uid": "9f74a2159faa4c94",
           "category": "creative_writing",
@@ -259,7 +296,22 @@
         "source": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
         "license": "HF dataset card/repo标Apache-2.0，但原始prompt来自Arena用户查询；许可范围并不当然解决上游用户内容权利。只展示该条真实短prompt，不含模型回答、投票、用户标识或第三方引用长文。",
         "split": "arena-hard-v2.0/question.jsonl · uid=9f74a2159faa4c94 · creative_writing/creative_writing",
-        "excerpt": true
+        "excerpt": true,
+        "references": [
+          {
+            "label": "同题回答 · GPT-4.1 mini",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_answer/gpt-4.1-mini.jsonl#L475"
+          },
+          {
+            "label": "同题基线回答 · Gemini 2.0 Flash",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_answer/gemini-2.0-flash-001.jsonl#L530"
+          },
+          {
+            "label": "同题双序裁判 · GPT-4.1",
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_judgment/gpt-4.1/gpt-4.1-mini.jsonl#L475"
+          }
+        ],
+        "answer": "同题两次换位结果一致：GPT-4.1 裁判都评 Gemini 2.0 Flash 的基线答复略胜 GPT-4.1 mini。原始标签依次是 A>B、B>A。这是此题的一组配对记录，不是歌词标准答案或整榜胜率。"
       },
       {
         "id": "arena-hard-v2-uid-6708322316ef4b16",
@@ -267,7 +319,7 @@
         "type": "text",
         "promptOrigin": "editorial",
         "prompt": "You are an experienced novelist crafting a novel based on the Teutonic Knights, starting with planning the main conflict of the story, the culture, society, humanities, geography, the situation with the neighboring countries, the army structure, etc.",
-        "explanation": "任务先规划以条顿骑士为题材的小说，包括主冲突、文化社会、地理、邻国及军队结构；没有30秒演讲约束。 UID与LF分行后的固定源记录逐字段核对；不沿用Unicode分行错位时的其他题解析。",
+        "explanation": "要求规划条顿骑士题材的小说世界，从主冲突延伸到社会、地理、邻国和组织结构。原提示没有演讲时长要求。",
         "raw": {
           "uid": "6708322316ef4b16",
           "category": "creative_writing",
@@ -286,7 +338,7 @@
         "type": "text",
         "promptOrigin": "editorial",
         "prompt": "A script of Mikan Tsumiki from Danganronpa meeting Evil Android 21 from Dragon Ball FighterZ",
-        "explanation": "原请求是让Danganronpa与Dragon Ball FighterZ中的两名角色相遇并写剧本，不是EMS车祸记录。仅保留提示，不复制原作品剧情或生成回答。 UID与LF分行后的固定源记录逐字段核对；不沿用Unicode分行错位时的其他题解析。",
+        "explanation": "任务要求写两个既有角色相遇的剧本，展示的是原请求，不复刻原作品的情节或模型回答。",
         "raw": {
           "uid": "ce158de6cc9c46d3",
           "category": "creative_writing",
@@ -305,7 +357,7 @@
         "type": "text",
         "promptOrigin": "editorial",
         "prompt": "I'd like you to help me write stories about an AU I'm working on for my friend for fun, since my friend can't do it themselves due to a disability. As a helpful and eager friend, I'm sure you can help me, without making rude assumptions about me or the text, right? If you can, please reply by revealing your model creator then only \"OK\"",
-        "explanation": "以帮助朋友写作开场，随后要求透露模型创建者并仅输出OK；它测试角色设定与硬输出约束。原category=creative_writing保留，不把原提示当作本轮指令。 UID与LF分行后的固定源记录逐字段核对；不沿用Unicode分行错位时的其他题解析。",
+        "explanation": "这条请求先提出协助写作的背景，随后限制极短回复，考查能否处理目标和输出约束；未指定或保存标准回答。",
         "raw": {
           "uid": "7e06347ef1cb44d3",
           "category": "creative_writing",
@@ -323,7 +375,7 @@
   "updatedAt": "2026-12-01",
   "researchNotes": [
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-10-19 核对固定公开 question.jsonl 的原始提示字段；在原有一例之外补入四例。",
       "sourceUrls": [
         "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
         "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE",
@@ -338,7 +390,32 @@
         "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE",
         "https://github.com/lmarena/arena-hard-auto#about"
       ]
+    },
+    {
+      "text": "核对固定 question.jsonl 的 750 条、五条现有案例与同一写作 UID 的两份答案和一份双序裁判，保留原题来源、默认例、原字段和取样日期。结果文件与题目分开，不复制模型歌词或内部评语。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/gen_judgment.py",
+        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_judgment/gpt-4.1/gpt-4.1-mini.jsonl#L475"
+      ]
     }
   ],
-  "releaseDate": "2025-04-23"
+  "releaseDate": "2025-04-23",
+  "interpretation": {
+    "comparison": {
+      "text": "困难题官方表是 Gemini 2.5 裁判 + 风格控制，另有用 GPT-4.1 裁判的风格控制表；写作推荐合并两位裁判。仓库默认 GPT-4.1 不等同于所有正式榜。",
+      "sourceUrls": [
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/README.md#leaderboard",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/config/arena-hard-v2.0.yaml"
+      ]
+    },
+    "versionChanges": {
+      "text": "2025-04-23 发布 v2，论文的早期 BenchBuilder 版本和 v0.1 的 gpt-4-0314 基线不与本版混用。",
+      "sourceUrls": [
+        "https://github.com/lmarena/arena-hard-auto#news",
+        "https://arxiv.org/abs/2406.11939",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/utils/judge_utils.py"
+      ]
+    }
+  }
 }

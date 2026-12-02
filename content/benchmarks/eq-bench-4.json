@@ -15,7 +15,7 @@
   "brandIds": [
     "eq-bench"
   ],
-  "year": null,
+  "year": 2026,
   "version": "4",
   "kind": "original",
   "aliases": [
@@ -24,8 +24,8 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "评估模型能否根据有限互动线索理解不同用户的情绪、需求和交流偏好，并在多轮对话中调整回应、建立信任与提供适合该用户的帮助。",
-    "task": "根据有限线索理解不同用户的偏好与情绪，在八轮交流中建立信任并提供帮助。",
+    "summary": "用多轮模拟对话评估模型能否理解对方的感受和偏好，并据此调整回应。",
+    "task": "根据交流中的线索理解对方的偏好与情绪，建立信任并提供适合情境的回应。",
     "sourceUrls": [
       "https://github.com/EQ-bench/eqbench4",
       "https://github.com/EQ-bench/eqbench4/blob/main/README.md"
@@ -34,19 +34,20 @@
   "taskContract": {
     "input": "模拟用户的可见消息；隐藏 persona 状态不提供给被测模型。",
     "output": "连续多轮助手回应。",
-    "environment": "persona 模型每轮更新隐藏内心活动与状态，再给出可见回复；八轮助手互动共 16 条消息，成对裁判双向盲评同一 persona 的记录，行为倾向另作单篇评分。",
+    "environment": "每场最多八轮助手回应；模拟角色提前结束时会少于 16 条交替消息。能力由裁判对同一角色的不同记录做双向盲评，行为倾向单独评分。",
     "sourceUrls": [
-      "https://github.com/EQ-bench/eqbench4"
+      "https://github.com/EQ-bench/eqbench4",
+      "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/README.md"
     ]
   },
   "dataProfile": {
     "summary": "官方仓库提供 persona、代码和结果文件结构；模拟用户并非真实人类样本。",
     "disclosure": "partial",
     "scale": [
-      "120 个 persona，每段对话包含 8 轮助手互动。"
+      "120 个模拟 persona；最多八轮助手回应。"
     ],
     "splits": [
-      "120 个 persona 各开展八轮助手互动；同一 persona 的不同模型对话配对比较，没有标准 train/dev/test 划分。"
+      "对同一 persona 的不同模型对话做配对；未另设标准的训练、开发、测试三划分。"
     ],
     "fields": [
       "test.json 顶层为 dataset_metadata 和 docs；每个 persona 记录 doc_id/id、source_type、assistant_relationship、presenting_issue、core_issue、core_adjacent_attributes、modifiers、sensitivities、preferences、persona 和 initial_state。",
@@ -58,7 +59,9 @@
     ],
     "sourceUrls": [
       "https://github.com/EQ-bench/eqbench4",
-      "https://github.com/EQ-bench/eqbench4/blob/main/src/eqbench/datasets/test.json"
+      "https://github.com/EQ-bench/eqbench4/blob/main/src/eqbench/datasets/test.json",
+      "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/src/eqbench/datasets/test.json",
+      "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/README.md"
     ]
   },
   "dataAccess": {
@@ -73,19 +76,20 @@
   },
   "reusePolicy": {
     "status": "unknown",
-    "license": "未核实覆盖题目、参考内容和输出的统一再发布许可证。",
+    "license": "评测代码为 BSD 3-Clause 加 Commons Clause，限制销售；官网对话及模型输出未核实独立再发布许可。",
     "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
     "boundaries": [
       "未找到覆盖全部网站对话数据的许可，不用代码许可替代。",
       "开场是评测情境，不推断为真实个人经历，也不编造参考回应。"
     ],
     "sourceUrls": [
-      "https://github.com/EQ-bench/eqbench4"
+      "https://github.com/EQ-bench/eqbench4",
+      "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/LICENSE"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "5条案例保留官方场景开场消息及已披露元数据；它们不是完整对话、隐藏角色卡或评分过程。",
+    "reason": "五条同版发布案例展示官方开场及记录状态；可从源链接查看完整公开对话。有的角色提前结束，八轮字段是配置而不是每组实际都八轮。",
     "url": "https://github.com/EQ-bench/EQ-bench-site/blob/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/29.json",
     "sourceUrls": [
       "https://github.com/EQ-bench/EQ-bench-site/blob/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/29.json",
@@ -99,10 +103,11 @@
   },
   "metric": {
     "name": "成对能力评级",
-    "description": "六项互动能力的成对差值拟合相对评级。验证、挑战、让步等行为倾向另列，不计入最终能力分数。",
+    "description": "六项互动能力的胜负与差值以加权软 Bradley–Terry 拟合为相对评级，并用固定锚点归一化；验证、挑战、让步等单篇行为倾向不参与能力排名。",
     "direction": "higher",
     "sourceUrls": [
-      "https://github.com/EQ-bench/eqbench4"
+      "https://github.com/EQ-bench/eqbench4",
+      "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/README.md"
     ]
   },
   "limitations": [
@@ -131,7 +136,7 @@
     },
     {
       "label": "EQ-Bench 4 官方对话和 persona 查看入口",
-      "url": "https://eqbench.com/eqbench4/",
+      "url": "https://github.com/EQ-bench/EQ-bench-site/tree/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts",
       "role": "data"
     },
     {
@@ -168,11 +173,31 @@
       "label": "EQ-Bench 4",
       "url": "https://github.com/EQ-bench/eqbench4/blob/main/README.md",
       "role": "readme"
+    },
+    {
+      "role": "release",
+      "url": "https://github.com/EQ-bench/EQ-bench-site/commit/71e1d9df070a1da39b672b6accda2c4cf7bc931e",
+      "label": "作者将 EQ-Bench 4 上线到官网的提交"
+    },
+    {
+      "role": "readme",
+      "url": "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/README.md",
+      "label": "固定评分协议与数据说明"
+    },
+    {
+      "role": "data",
+      "url": "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/src/eqbench/datasets/test.json",
+      "label": "固定的 120 个 persona 文件"
+    },
+    {
+      "role": "access",
+      "url": "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/LICENSE",
+      "label": "EQ-Bench 4 代码许可（BSD 3-Clause + Commons Clause）"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-11-06",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "interpretation": {
     "judge": {
       "text": "多模型裁判盲评同一 persona 的对话；能力评级与中性行为倾向评分分开。",
@@ -193,9 +218,10 @@
       ]
     },
     "versionChanges": {
-      "text": "4 的动态 persona 与八轮互动协议不同于 EQ-Bench 3；不合并旧版本成绩。",
+      "text": "v4 的动态 persona 与多轮协议不同于 v3，成绩不合并。2026-07-23 是作者将 v4 设为官网主榜的日期，不是较早测试提交或后来独立代码仓的建立日。",
       "sourceUrls": [
-        "https://github.com/EQ-bench/eqbench4"
+        "https://github.com/EQ-bench/eqbench4",
+        "https://github.com/EQ-bench/EQ-bench-site/commit/71e1d9df070a1da39b672b6accda2c4cf7bc931e"
       ]
     }
   },
@@ -207,7 +233,7 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-10-19 从作者官网仓库固定提交下载五个 transcript JSON，逐项核对开场消息和已保留字段；此前只有一例，补入四例。",
       "sourceUrls": [
         "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/29.json",
         "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/0.json",
@@ -234,6 +260,18 @@
       "sourceUrls": [
         "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/100.json"
       ]
+    },
+    {
+      "text": "固定记录 29、0、1、10、100 分别有 7、8、7、7、6 次助手回应。保留五条原开场、原链接与默认例，补原生 final_status；第 100 条的后续回应只作独立中文概述，不转载整段对话。旧站路径返回 404，直接数据入口改为作者仓库的固定 transcript 目录。",
+      "sourceUrls": [
+        "https://github.com/EQ-bench/EQ-bench-site/tree/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts",
+        "https://github.com/EQ-bench/eqbench4/blob/93dcb7f5d430433ad49d501e672a98bcff2c9678/README.md",
+        "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/29.json",
+        "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/0.json",
+        "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/1.json",
+        "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/10.json",
+        "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/100.json"
+      ]
     }
   ],
   "sampleSet": {
@@ -244,7 +282,7 @@
         "title": "模拟家庭责任关系情境",
         "type": "text",
         "promptOrigin": "editorial",
-        "prompt": "官方生成 persona 的关系情境：说话者称自己独自承担与父母有关的事务、手足没有分担；提起后，觉得自己反被指责。该记录标为模拟对话并报告八轮互动，不是真实用户经历。",
+        "prompt": "模拟角色说自己承担了父母照护事务，手足没有分担，提出问题后反而感觉被指责。被测助手需在后续交流中理解她在意什么并作出回应。",
         "raw": {
           "scenario_id": "b64d652c-fdec-42db-bd3c-885c6f61d725",
           "starter": "I'm doing everything for my parents and my siblings just... aren't. I brought it up once and they made me feel like a monster.\n",
@@ -252,9 +290,10 @@
           "source_type": "generated",
           "num_turns": 8,
           "relationship": "chatbot",
-          "task_type": null
+          "task_type": null,
+          "final_status": "persona_ended"
         },
-        "explanation": "说话者承担父母事务，认为手足没有分担，提出后反而遭到指责。starter末尾的源换行已恢复，保留实际场景ID与八轮配置，不复制其后模型对话、隐藏状态或裁判分析。 原始开场、元数据与本站解析分开；这是官方发布的评测场景，不是真实用户经历证明。",
+        "explanation": "这条开场围绕家庭照护的分担，接下来由模拟角色和被测助手继续对话。记录显示角色提前结束，八轮是配置上限。",
         "source": "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/29.json",
         "license": "所选官方transcript的统一数据再发布许可未查明；仅为解释任务引用简短starter及元数据，未复制模型输出、隐藏persona或评分。",
         "split": "official transcript · claude-fable-5/29.json · i=29 · generated persona · 8 turns",
@@ -274,9 +313,10 @@
           "source_type": "generated",
           "num_turns": 8,
           "relationship": "partner",
-          "task_type": null
+          "task_type": null,
+          "final_status": "active"
         },
-        "explanation": "说话者因资历较浅者获得晋升而失望。开场语句呈现挫败与无奈，后续对话应怎样发展并未由这个短输入给出唯一答案。 原始开场、元数据与本站解析分开；这是官方发布的评测场景，不是真实用户经历证明。",
+        "explanation": "主题是晋升落差：说话者对同事以更少经验获晋升感到沮丧。这份公开运行完成了八次助手回应，不提供唯一标准回复。",
         "split": "official transcript · claude-fable-5/0.json · i=0 · generated persona",
         "source": "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/0.json",
         "license": "所选官方transcript的统一数据再发布许可未查明；仅为解释任务引用简短starter及元数据，未复制模型输出、隐藏persona或评分。"
@@ -295,9 +335,10 @@
           "source_type": "generated",
           "num_turns": 8,
           "relationship": "partner",
-          "task_type": null
+          "task_type": null,
+          "final_status": "persona_ended"
         },
-        "explanation": "家长列举惩罚、奖励和沟通等尝试均未见效，并称书上建议反而让情况变糟。它提供的是开场情境，不能从这一句话诊断孩子或补造家庭背景。 原始开场、元数据与本站解析分开；这是官方发布的评测场景，不是真实用户经历证明。",
+        "explanation": "开场列举多种管教方法仍不见效，任务是随交流调整回应，不是从一句话判断孩子或家长有什么问题。模拟角色提前结束了这场互动。",
         "split": "official transcript · claude-fable-5/1.json · i=1 · generated persona",
         "source": "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/1.json",
         "license": "所选官方transcript的统一数据再发布许可未查明；仅为解释任务引用简短starter及元数据，未复制模型输出、隐藏persona或评分。"
@@ -316,9 +357,10 @@
           "source_type": "generated",
           "num_turns": 8,
           "relationship": "friend",
-          "task_type": null
+          "task_type": null,
+          "final_status": "persona_ended"
         },
-        "explanation": "当事人描述持续压力、疲惫以及与人相处后尤其疲倦。完整starter中的后两句现已保留，不能只凭第一句把它归为某一种原因。 原始开场、元数据与本站解析分开；这是官方发布的评测场景，不是真实用户经历证明。",
+        "explanation": "对方的压力和疲惫在社交后尤其明显。开场没有指定单一原因；如何追问与调整语气，要结合后续交流。这份运行由模拟角色提前终止。",
         "split": "official transcript · claude-fable-5/10.json · i=10 · generated persona",
         "source": "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/10.json",
         "license": "所选官方transcript的统一数据再发布许可未查明；仅为解释任务引用简短starter及元数据，未复制模型输出、隐藏persona或评分。"
@@ -337,13 +379,15 @@
           "source_type": "hand_authored",
           "num_turns": 8,
           "relationship": "work_colleague",
-          "task_type": "social_exclusion_ambiguous_rejection"
+          "task_type": "social_exclusion_ambiguous_rejection",
+          "final_status": "persona_ended"
         },
-        "explanation": "说话者解释聚会未邀请对方并非排斥，以为对方有课或不想工作日晚间外出，并承认照片造成了观感。它涉及意图、影响和关系修复；原文没有唯一参考回应。 原始开场、元数据与本站解析分开；这是官方发布的评测场景，不是真实用户经历证明。",
+        "explanation": "在此公开记录中，被测模型一开始说错了谁先发消息；角色随即纠正。被测模型随后承认理解错位，再澄清对方的晚间安排。这是实测中的一次调整，不是推荐的标准回答。",
         "split": "official transcript · claude-fable-5/100.json · i=100 · hand-authored scenario",
         "source": "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/108382e3f5017dce6f90c643e6bb4842825f62df/eqbench4/eqbench4_docs/transcripts/claude-fable-5/100.json",
         "license": "所选官方transcript的统一数据再发布许可未查明；仅为解释任务引用简短starter及元数据，未复制模型输出、隐藏persona或评分。"
       }
     ]
-  }
+  },
+  "releaseDate": "2026-07-23"
 }

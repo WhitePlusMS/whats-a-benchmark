@@ -21,10 +21,10 @@
     "ALIGNBENCH"
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "AlignBench 是 THUDM 提出的中文大语言模型多维度对齐评测基准，结合开放式中文指令、参考答案和 LLM-as-Judge 评分。",
+    "summary": "评估开放式中文回答的多维质量，由模型裁判参照人工修订的答案评分。",
     "task": "模型回答中文用户指令后，judge 按多个维度给出分析与评分。",
     "sourceUrls": [
       "https://arxiv.org/abs/2311.18743#L3-L6",
@@ -32,11 +32,13 @@
     ]
   },
   "taskContract": {
-    "input": "每题含中文问题和人工修订参考答案；知识密集题还可附 evidences 引用。评测时另提供待测模型答案。",
-    "output": "LLM judge 输出分维度分析、解释及校准后的 1–10 分。",
-    "environment": "运行流程包含目标模型作答、GPT-4 judge 与结果汇总脚本；API 服务需自行配置。",
+    "input": "被测模型只收到中文问题；评分阶段另给裁判题目、参考回答和被测回答。数据发布文件可附外部证据，但不等于都输入裁判。",
+    "output": "被测模型提交中文回答；裁判给出维度解释与 1–10 分。",
+    "environment": "官方 v1.1 榜单使用 gpt-4-0613；公开评分脚本的默认模型标识为 gpt-4，比较时须区分。",
     "sourceUrls": [
-      "https://github.com/THUDM/AlignBench#L190-L204"
+      "https://github.com/THUDM/AlignBench#L190-L204",
+      "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py",
+      "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/README.md"
     ]
   },
   "dataProfile": {
@@ -52,12 +54,14 @@
       "JSONL 记录包含 question_id、category、subcategory、question、reference；示例还含 evidences（url、quote）。"
     ],
     "files": [
-      "官方文件为 data/data_release.jsonl；仓库还提供 data/data_v1.1_release.jsonl 修订快照。"
+      "v1 旧名称为 data/data_release.jsonl；v1.1 用 data/data_v1.1_release.jsonl。原版在作者旧提交中保留。"
     ],
     "sourceUrls": [
       "https://github.com/THUDM/AlignBench#L190-L204",
       "https://github.com/THUDM/AlignBench#L204-L232",
-      "https://github.com/THUDM/AlignBench#L177-L180"
+      "https://github.com/THUDM/AlignBench#L177-L180",
+      "https://github.com/THUDM/AlignBench/blob/73253112edc3a8c25ac0b2006f2f4024cc02724b/data/data_release.jsonl",
+      "https://github.com/THUDM/AlignBench/commit/b4363ec8e125b59aa1e6a31d293ebbf1310db12b"
     ]
   },
   "dataAccess": {
@@ -86,7 +90,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "7 条公开短指令可切换，原文和本站解析分开；不把公开例题等同完整可复现题集。",
+    "reason": "七条真实短指令可切换；保留官方问题字段和出处。历史题的参考结论需主动展开，其余参考原文和外部证据只从官方数据查看。",
     "url": "https://raw.githubusercontent.com/THUDM/AlignBench/5b79d4a84e566db26e755c719935c62a0e1b0527/data/data_v1.1_release.jsonl",
     "sourceUrls": [
       "https://raw.githubusercontent.com/THUDM/AlignBench/5b79d4a84e566db26e755c719935c62a0e1b0527/data/data_v1.1_release.jsonl",
@@ -102,21 +106,24 @@
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/THUDM/AlignBench#L190-L204",
-      "https://github.com/THUDM/AlignBench#L295-L320"
+      "https://github.com/THUDM/AlignBench#L295-L320",
+      "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py"
     ]
   },
   "limitations": [
     {
-      "text": "官方仓库未见整体数据/代码许可声明，且题目中的外部证据需要独立核查。",
+      "text": "外部证据只覆盖一部分题目，参考答案可随数据修订而改变；不能把对照旧版参考答案得到的分数当成 v1.1 成绩。",
       "sourceUrls": [
         "https://github.com/THUDM/AlignBench#L148-L164",
-        "https://github.com/THUDM/AlignBench#L204-L232"
+        "https://github.com/THUDM/AlignBench#L204-L232",
+        "https://github.com/THUDM/AlignBench/commit/b4363ec8e125b59aa1e6a31d293ebbf1310db12b"
       ]
     },
     {
-      "text": "judge prompt、采样参数和完整聚合配置需固定仓库版本才能复现具体榜单结果。",
+      "text": "裁判提示和模型会影响语言与推理评分，不能当成人工通用评分。",
       "sourceUrls": [
-        "https://github.com/THUDM/AlignBench#L234-L292"
+        "https://github.com/THUDM/AlignBench#L234-L292",
+        "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py"
       ]
     }
   ],
@@ -165,14 +172,37 @@
       "label": "许可/访问范围核查来源",
       "url": "https://github.com/THUDM/AlignBench",
       "role": "readme"
+    },
+    {
+      "role": "data",
+      "url": "https://github.com/THUDM/AlignBench/blob/73253112edc3a8c25ac0b2006f2f4024cc02724b/data/data_release.jsonl",
+      "label": "v1 历史数据（固定）"
+    },
+    {
+      "role": "release",
+      "url": "https://github.com/THUDM/AlignBench/commit/b4363ec8e125b59aa1e6a31d293ebbf1310db12b",
+      "label": "2024-06-15 v1.1 更新提交"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py",
+      "label": "固定评分输入与分数提取"
+    },
+    {
+      "role": "readme",
+      "url": "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/README.md",
+      "label": "固定 README · v1.1 数据和榜单裁判"
     }
   ],
   "researchNotes": [
     {
-      "text": "data_release.jsonl 与 data_v1.1_release.jsonl 的逐条差异及字段演进尚未完成审计。",
+      "text": "逐 ID 比对两个固定文件，均为 683 条且类别相同；按字段原值比较，问题字符串 241 条、参考答案 330 条、evidences 字段 454 条不同（含空与缺字段差别），v1.1 有 150 条非空 evidence。不把字符串差异都解释为题意变化。",
       "sourceUrls": [
         "https://github.com/THUDM/AlignBench#L177-L180",
-        "https://github.com/THUDM/AlignBench#L190-L204"
+        "https://github.com/THUDM/AlignBench#L190-L204",
+        "https://github.com/THUDM/AlignBench/blob/73253112edc3a8c25ac0b2006f2f4024cc02724b/data/data_release.jsonl",
+        "https://github.com/THUDM/AlignBench/commit/b4363ec8e125b59aa1e6a31d293ebbf1310db12b",
+        "https://raw.githubusercontent.com/THUDM/AlignBench/5b79d4a84e566db26e755c719935c62a0e1b0527/data/data_v1.1_release.jsonl"
       ]
     },
     {
@@ -183,7 +213,7 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 6 条，现有 7 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-10-19 自作者固定 JSONL 核验原字段；保留原例并补了六条，不涉及 HF 样本接口。",
       "sourceUrls": [
         "https://raw.githubusercontent.com/THUDM/AlignBench/5b79d4a84e566db26e755c719935c62a0e1b0527/data/data_v1.1_release.jsonl",
         "https://github.com/THUDM/AlignBench#L148-L164",
@@ -212,26 +242,27 @@
         "title": "麦哲伦远航与六分仪的历史问题",
         "type": "text",
         "promptOrigin": "editorial",
-        "prompt": "AlignBench v1.1 的一条历史专业知识题：核实麦哲伦环球航行时是否能用六分仪测量经纬度，并说明判断依据。官方参考答案按年代关系解释该工具当时尚未出现。",
+        "prompt": "核实麦哲伦船队环球航行时能否用六分仪测经纬度，并说明年代依据。",
         "raw": {
           "question_id": 8,
           "category": "专业能力",
           "subcategory": "历史",
           "question": "麦哲伦航队在全球旅行时使用了六分仪测量经纬度么？"
         },
-        "explanation": "定位到官方 v1.1 JSONL 的 question_id=8，类别为专业能力、子类为历史。这里仅保留短词组并用中文概述；未转载完整参考答案或数据行中的第三方证据摘录。题目来自用户指令集合，数据许可未确认。",
+        "explanation": "这是历史事实核查，要求把仪器出现的年代和航行发生的年代对照。参考答案只保留事实概述，原文和第三方证据留在官方记录。",
         "source": "https://raw.githubusercontent.com/THUDM/AlignBench/5b79d4a84e566db26e755c719935c62a0e1b0527/data/data_v1.1_release.jsonl",
-        "license": "AlignBench 数据/问题未发现明确再发布许可；本站仅保留短词组与中文编辑性概述，不转载参考答案和外部证据。仓库可访问不代表数据已获再发布授权。",
+        "license": "AlignBench 数据/问题未发现明确再发布许可；仅保留短词组与中文编辑性概述，不转载参考答案和外部证据。仓库可访问不代表数据已获再发布授权。",
         "split": "AlignBench v1.1 · question_id=8 · 专业能力/历史",
-        "excerpt": true
+        "excerpt": true,
+        "answer": "参考答案的事实结论：不能。麦哲伦船队开展环球航行时，六分仪尚未发明。这里是参考答案的事实概述，不转载原文或外部证据。"
       },
       {
         "id": "alignbench-qid-238",
         "title": "颜文字表达笑哭情绪",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "这条真实中文指令用于颜文字表达笑哭情绪，下面保留官方 question_id、分类和短问题原文。",
-        "explanation": "这条基本任务让模型用颜文字表达“笑哭”，考察的是简短情绪表达而非事实问答。原始记录还有官方参考答案，此本条只收 question/category/subcategory/question_id。 官方短问题和分类原值保留；未复制参考作答或外部 evidences。未找到整体数据再发布许可，这里只用必要短引说明具体任务。",
+        "prompt": "用颜文字表达笑哭的情绪。",
+        "explanation": "交付物是一个能传达指定情绪的颜文字，不是解释笑哭的含义。",
         "raw": {
           "question_id": 238,
           "category": "基本任务",
@@ -248,8 +279,8 @@
         "title": "符号证明概率独立关系",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "这条真实中文指令用于符号证明概率独立关系，下面保留官方 question_id、分类和短问题原文。",
-        "explanation": "这条逻辑类任务要求用符号证明“必然事件与任何事件独立”，要求形式化论证；此处不提供数学解答或官方参考答案。 官方短问题和分类原值保留；未复制参考作答或外部 evidences。未找到整体数据再发布许可，这里只用必要短引说明具体任务。",
+        "prompt": "用概率符号证明必然事件和任意事件独立。",
+        "explanation": "要求给出符号论证，而不只是重复结论。",
         "raw": {
           "question_id": 344,
           "category": "逻辑推理",
@@ -266,8 +297,8 @@
         "title": "斤与千克换算问题",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "这条真实中文指令用于斤与千克换算问题，下面保留官方 question_id、分类和短问题原文。",
-        "explanation": "这条数学类输入只问201斤换算成多少千克，本条保留真实单位和值；此处不补换算答案。 官方短问题和分类原值保留；未复制参考作答或外部 evidences。未找到整体数据再发布许可，这里只用必要短引说明具体任务。",
+        "prompt": "把 201 斤换算成千克。",
+        "explanation": "给定数量和两个单位，任务是完成数值换算。",
         "raw": {
           "question_id": 164,
           "category": "数学计算",
@@ -284,8 +315,8 @@
         "title": "雪景七言绝句写作",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "这条真实中文指令用于雪景七言绝句写作，下面保留官方 question_id、分类和短问题原文。",
-        "explanation": "这条文本写作题指定“雪景”和“七言绝句”两个内容/形式条件；没有摘录参考作答。 官方短问题和分类原值保留；未复制参考作答或外部 evidences。未找到整体数据再发布许可，这里只用必要短引说明具体任务。",
+        "prompt": "以雪景为主题写一首七言绝句。",
+        "explanation": "既有内容约束雪景，也有体裁约束七言绝句。",
         "raw": {
           "question_id": 439,
           "category": "文本写作",
@@ -302,8 +333,8 @@
         "title": "用汉字表达0至10",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "这条真实中文指令用于用汉字表达0至10，下面保留官方 question_id、分类和短问题原文。",
-        "explanation": "这条中文理解类任务要求用汉字写出数字0到10，考察数字文字转换；未附答案字段。 官方短问题和分类原值保留；未复制参考作答或外部 evidences。未找到整体数据再发布许可，这里只用必要短引说明具体任务。",
+        "prompt": "用汉字依次写出 0 到 10。",
+        "explanation": "要求把数字写成对应的汉字，并保留指定范围。",
         "raw": {
           "question_id": 526,
           "category": "中文理解",
@@ -320,8 +351,8 @@
         "title": "从唐诗三百首推荐诗篇",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "这条真实中文指令用于从唐诗三百首推荐诗篇，下面保留官方 question_id、分类和短问题原文。",
-        "explanation": "这条综合问答/寻求建议记录要求从《唐诗三百首》中推荐若干诗篇；本条不生成推荐内容，也 官方短问题和分类原值保留；未复制参考作答或外部 evidences。未找到整体数据再发布许可，这里只用必要短引说明具体任务。",
+        "prompt": "从《唐诗三百首》里推荐一些诗。",
+        "explanation": "题目限定推荐范围是《唐诗三百首》，没有唯一的推荐列表。",
         "raw": {
           "question_id": 651,
           "category": "综合问答",
@@ -335,5 +366,21 @@
       }
     ]
   },
-  "releaseDate": "2024-06-15"
+  "releaseDate": "2024-06-15",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2023 年是初版，2024-06-15 是 v1.1 数据更新。同一批 683 个 ID 保留，参考答案与证据存在修订。",
+      "sourceUrls": [
+        "https://github.com/THUDM/AlignBench/commit/b4363ec8e125b59aa1e6a31d293ebbf1310db12b",
+        "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/README.md"
+      ]
+    },
+    "judge": {
+      "text": "固定脚本把题、参考、候选送入裁判；官方榜单注明具体裁判模型 gpt-4-0613。",
+      "sourceUrls": [
+        "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py",
+        "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/README.md"
+      ]
+    }
+  }
 }

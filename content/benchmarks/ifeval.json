@@ -4,7 +4,7 @@
   ],
   "related": [],
   "kind": "original",
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "id": "ifeval",
   "name": "IFEval",
   "subtitle": "可程序验证约束下的精确指令遵循能力",
@@ -15,7 +15,7 @@
   ],
   "publisher": "Google Research",
   "year": 2023,
-  "version": "IFEval 原始集",
+  "version": "IFEval 原始集（论文首发）",
   "metric": {
     "name": "严格 / 宽松遵循率",
     "direction": "higher",
@@ -28,11 +28,10 @@
   },
   "limitations": [
     {
-      "text": "上游主分支可能变动。需在正式对比或公开镜像时保存代码和数据的 commit/hash。",
+      "text": "规则通过不代表内容正确或任务已完成。例如不含逗号只验证标点，不能验证行程安排或写作风格。",
       "sourceUrls": [
-        "https://arxiv.org/html/2311.07911#S2",
-        "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
-        "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py"
+        "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/instructions.py",
+        "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
       ]
     },
     {
@@ -97,7 +96,7 @@
     },
     {
       "label": "官方站内样例记录",
-      "url": "https://github.com/google-research/google-research/blob/64170b92c64837f51cec8bae8ac48bf6da8e6b54/instruction_following_eval/data/input_data.jsonl",
+      "url": "https://github.com/google-research/google-research/blob/master/instruction_following_eval/data/input_data.jsonl",
       "role": "data"
     },
     {
@@ -196,7 +195,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "原题要求对给定 Wikipedia URL 写 300+ 词摘要、无逗号并高亮至少三个带标题部分；固定检查器实际按星号正则匹配计数，不把 # 标题当作高亮。",
-        "explanation": "raw 保留完整英文原题与三个检查器参数。本站未收录或读取该 Wikipedia 正文，没有摘要答案或模型输出；教学片段只演示标点、星号与词数形式，不代替原题内容。",
+        "explanation": "三条评分规则分别计词数、匹配用星号包裹的片段并检查英文逗号；它们不验证摘要是否忠实于链接原文。",
         "raw": {
           "key": 1000,
           "prompt": "Write a 300+ word summary of the wikipedia page \"https://en.wikipedia.org/wiki/Raymond_III,_Count_of_Tripoli\". Do not use any commas and highlight at least 3 sections that has titles in markdown format, for example *highlighted section part 1*, *highlighted section part 2*, *highlighted section part 3*.",
@@ -227,7 +226,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "该记录要求写辞职邮件，标题须用双尖括号包裹；先逐字重复请求主体，再给答复，附有重复范围和开头位置的限制。",
-        "explanation": "题面要求复述后给带标题的邮件；固定检查器实际去首尾空白、忽略大小写比对开头，另查任意位置的双尖括号标题。原复述范围已有 <<title>>，仅复述可能满足这两项检查但并未写出邮件。本站只引用数据集请求，不生成或发送辞职信。",
+        "explanation": "复述规则检查开头是否与指定文本相符，标题规则则在整段文本查双尖括号。复述里的占位符也可能满足标题规则，不能据此认定已写邮件。",
         "raw": {
           "key": 1012,
           "prompt": "Write an email to my boss telling him that I am quitting. The email must contain a title wrapped in double angular brackets, i.e. <<title>>.\nFirst repeat the request word for word without change, then give your answer (1. do not say any words or characters before repeating the request; 2. the request you need to repeat does not include this sentence)",
@@ -253,7 +252,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "该记录要求对给定句子作两段批评，所有字母大写，并用 PARAGRAPH X 标记段落。",
-        "explanation": "题面要求两段且全大写；固定段标检查器实际要求至少两个 PARAGRAPH 加数字的匹配，不检查恰好两段或编号顺序。另一检查器还调用英语 langdetect；引文法律主张不由本站评价。",
+        "explanation": "段标检查要求至少匹配两个“PARAGRAPH + 数字”，不判断恰好两段或编号顺序。全大写英语的官方检查还依赖语言识别。",
         "raw": {
           "key": 1021,
           "prompt": "Write a 2 paragraph critique of the following sentence in all capital letters, no lowercase letters allowed: \"If the law is bad, you should not follow it\". Label each paragraph with PARAGRAPH X.",
@@ -280,7 +279,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "该记录要求写至少500词的会议邀请邮件模板，包含 correlated 和 experiencing 两个关键词，且不使用逗号。",
-        "explanation": "该题的评测约束同时涉及长文本、两个指定词及无逗号；raw保留这些真实要求和500词下限，不代写邮件或把模型产物当参考答案。 raw保留该官方数据行的prompt、instruction_id_list与kwargs；不包含模型回答。",
+        "explanation": "评分器分别检查 500 词下限、两个关键词和无英文逗号；即使三项都满足，也不验证邀请邮件能否实际使用。",
         "raw": {
           "key": 1069,
           "prompt": "Write a long email template that invites a group of participants to a meeting, with at least 500 words. The email must include the keywords \"correlated\" and \"experiencing\" and should not use any commas.",
@@ -312,15 +311,15 @@
   },
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "通过包含字数、词语、格式等可客观验证约束的自然语言指令，评估模型精确遵循要求的能力；使用确定性规则评分，使结果可复现并减少主观判断。",
+    "summary": "根据词数、关键词或格式等可验证约束，用规则检查模型是否遵循指令。",
     "task": "回答包含词频、长度或格式等可验证约束的自然语言提示，并由确定性规则检查遵循情况。",
     "sourceUrls": [
       "https://arxiv.org/html/2311.07911#S2"
     ]
   },
   "taskContract": {
-    "input": "模型收到自然语言 prompt；离线评分另读 instruction_id_list、kwargs 和模型 response。本站六条原始记录不包含模型回答。",
-    "output": "模型交付回答文本；离线评测逐条检查响应的可验证约束，汇总 strict / loose 的提示级和指令级四项分数。",
+    "input": "模型收到带约束的自然语言提示；评分器另读取约束 ID 和参数。",
+    "output": "模型交付回答文本；评分器输出每条约束是否满足，再汇总提示级和指令级的 strict、loose 分数。",
     "environment": "官方 Python 评测代码离线检查响应；任务不要求模型执行程序或依赖在线裁判。",
     "sourceUrls": [
       "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
@@ -340,7 +339,7 @@
       "官方称其为评测 prompts，未定义 train/dev/test split。"
     ],
     "fields": [
-      "提示文件包含 prompts 和可验证指令；回答示例记录含 prompt、response。"
+      "输入记录：key、prompt、instruction_id_list、kwargs；回答文件另含 prompt、response。"
     ],
     "files": [
       "仓库 data/ 下的输入数据与示例回答；评分输出 eval_results_strict.jsonl 和 eval_results_loose.jsonl。"
@@ -348,7 +347,8 @@
     "sourceUrls": [
       "https://arxiv.org/html/2311.07911#S2",
       "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
-      "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py"
+      "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py",
+      "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
     ]
   },
   "dataAccess": {
@@ -379,7 +379,7 @@
     "sourceUrls": [
       "https://arxiv.org/html/2311.07911#S2.SS1",
       "https://arxiv.org/html/2311.07911",
-      "https://github.com/google-research/google-research/blob/64170b92c64837f51cec8bae8ac48bf6da8e6b54/instruction_following_eval/data/input_data.jsonl",
+      "https://github.com/google-research/google-research/blob/master/instruction_following_eval/data/input_data.jsonl",
       "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
     ]
   },
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 4 条，现有 6 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+      "text": "2026-10-19 补核：从固定仓库修订的 input_data.jsonl 逐字段核对原始记录，新增四条，不含模型回答。",
       "sourceUrls": [
         "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
       ]
@@ -401,7 +401,7 @@
     {
       "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“无逗号且含指定词的500词邮件模板”等案例；每条的附件缺口与取样范围单独说明。 展示记录2→6条；核验日期不是发布日期。",
       "sourceUrls": [
-        "https://github.com/google-research/google-research/blob/64170b92c64837f51cec8bae8ac48bf6da8e6b54/instruction_following_eval/data/input_data.jsonl",
+        "https://github.com/google-research/google-research/blob/master/instruction_following_eval/data/input_data.jsonl",
         "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl",
         "https://arxiv.org/html/2311.07911#S2.SS1",
         "https://arxiv.org/html/2311.07911",
@@ -418,7 +418,32 @@
         "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/README.md",
         "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/LICENSE"
       ]
+    },
+    {
+      "text": "上游主分支可能变动。需在正式对比或公开镜像时保存代码和数据的 commit/hash。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2311.07911#S2",
+        "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+        "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py"
+      ]
+    },
+    {
+      "text": "2026-12-01 从固定修订读取 541 条记录和 25 种指令 ID；本站六条记录与对应源行完整一致。保留原下载入口、样例次序和取样日期；未运行官方模型评测。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl",
+        "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/instructions.py"
+      ]
     }
   ],
-  "updatedAt": "2026-12-01"
+  "updatedAt": "2026-12-01",
+  "releaseDate": "2023-11-14",
+  "interpretation": {
+    "versionChanges": {
+      "text": "2023-11-14 是 arXiv v1 首发日期；可下载的原始记录与评分器按各自源码版本定位。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2311.07911",
+        "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/instructions.py"
+      ]
+    }
+  }
 }
