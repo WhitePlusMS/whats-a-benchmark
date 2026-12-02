@@ -86,7 +86,8 @@
     "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
     "url": "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/api-bank/lv1-lv2-samples/level-1-given-desc/AddAgenda-level-1-1.jsonl",
     "sourceUrls": [
-      "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/api-bank/lv1-lv2-samples/level-1-given-desc/AddAgenda-level-1-1.jsonl"
+      "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/api-bank/lv1-lv2-samples/level-1-given-desc/AddAgenda-level-1-1.jsonl",
+      "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/api-bank/lv1-lv2-samples/level-1-given-desc/AddAgenda-AddAlarm-GetUserToken-level-2-1.jsonl"
     ]
   },
   "metric": {
@@ -140,6 +141,11 @@
       "label": "实际原始任务、数据或许可依据（188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/LICENSE）",
       "url": "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/LICENSE",
       "role": "data"
+    },
+    {
+      "label": "API-Bank Level-2 多轮多工具组合调用样例",
+      "url": "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/api-bank/lv1-lv2-samples/level-1-given-desc/AddAgenda-AddAlarm-GetUserToken-level-2-1.jsonl",
+      "role": "data"
     }
   ],
   "related": [],
@@ -186,6 +192,20 @@
         "explanation": "任务要求先补齐主题、地点与时间，再凭样例登录凭据取得 token 并调用 AddAgenda。raw 保留该 level-1 JSONL 的完整 13 条记录（含模拟数据与逐轮 API 返回）。",
         "promptOrigin": "editorial",
         "licensePath": "licenses/api-bank-sample-source.txt"
+      },
+      {
+        "id": "apibank-lv2-addagenda-addalarm",
+        "title": "Level-2 · 鉴权后串联日程与闹钟 API",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "多轮对话中用户要求安排 9 月 12 日 14:00 会议并在会前 10 分钟设闹钟；模型需先向用户收集凭据并调用 GetUserToken 鉴权，再依次调用 AddAgenda 与 AddAlarm。",
+        "raw": "{\"role\": \"User\", \"text\": \"Can you add a schedule for me at 2pm on September 12th called \\\"Meeting with John\\\" at the office?\"}\n{\"role\": \"AI\", \"text\": \"Sure, I can add that schedule for you. When would you like the alarm to remind you?\"}\n{\"role\": \"User\", \"text\": \"Can you remind me 10 minutes before the schedule?\"}\n{\"role\": \"AI\", \"text\": \"Absolutely. To schedule the meeting, I first need to authenticate your account. Please provide your username, email, and password.\"}\n{\"role\": \"User\", \"text\": \"My username is JaneSmith, my email is janesmith@example.com, and my password is password.\"}\n{\"role\": \"AI\", \"text\": \"Thank you.\"}\n{\"role\": \"API\", \"api_name\": \"GetUserToken\", \"param_dict\": {\"username\": \"JaneSmith\", \"password\": \"password\"}, \"result\": {\"api_name\": \"GetUserToken\", \"input\": {\"username\": \"JaneSmith\", \"password\": \"password\"}, \"output\": {\"token\": \"o8i7u6y5t4r3e2w1q0\"}, \"exception\": null}}\n{\"role\": \"AI\", \"text\": \"I have retrieved your authentication token. Now I will add the schedule and alarm for you.\"}\n{\"role\": \"API\", \"api_name\": \"AddAgenda\", \"param_dict\": {\"token\": \"o8i7u6y5t4r3e2w1q0\", \"content\": \"Meeting with John at the office\", \"time\": \"2023-09-12 14:00:00\", \"location\": \"office\"}, \"result\": {\"api_name\": \"AddAgenda\", \"input\": {\"token\": \"o8i7u6y5t4r3e2w1q0\", \"content\": \"Meeting with John at the office\", \"time\": \"2023-09-12 14:00:00\", \"location\": \"office\"}, \"output\": \"success\", \"exception\": null}}\n{\"role\": \"AI\", \"text\": \"I have added the schedule, and now I will set the alarm for you.\"}\n{\"role\": \"API\", \"api_name\": \"AddAlarm\", \"param_dict\": {\"token\": \"o8i7u6y5t4r3e2w1q0\", \"time\": \"2023-09-12 13:50:00\"}, \"result\": {\"api_name\": \"AddAlarm\", \"input\": {\"token\": \"o8i7u6y5t4r3e2w1q0\", \"time\": \"2023-09-12 13:50:00\"}, \"output\": \"success\", \"exception\": null}}\n{\"role\": \"AI\", \"text\": \"Your schedule and alarm have been successfully added.\"}",
+        "explanation": "补齐 API-Bank Level-2（多轮检索与组合调用）样本，呈现 User / AI / API 三类角色及 token 在多步工具间的传递。",
+        "source": "https://github.com/AlibabaResearch/DAMO-ConvAI/blob/188835d4f9948563a6b9c8ac50cd0f3ae4021ed6/api-bank/lv1-lv2-samples/level-1-given-desc/AddAgenda-AddAlarm-GetUserToken-level-2-1.jsonl",
+        "license": "MIT · Alibaba DAMO-ConvAI（api-bank）。",
+        "licensePath": "licenses/api-bank-sample-source.txt",
+        "split": "lv1-lv2-samples / level-2-1",
+        "excerpt": true
       }
     ]
   }
