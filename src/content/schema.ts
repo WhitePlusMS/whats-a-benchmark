@@ -43,6 +43,8 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["ibm-research", "https://cdn-avatars.huggingface.co/v1/production/uploads/6340651b388c3fa40f9a5bc0/vM3rB17pUNT11MUhYqfFY.png"],
+  ["extend-ai", "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/eT9NLDRHJV2HDpHnD5cVs.png"],
   [
     "stanford-star",
     "https://cdn-avatars.huggingface.co/v1/production/uploads/65d7e5cfa3c18e93161ac80d/d427qXSjGQNlE23sa9Z3I.png",
