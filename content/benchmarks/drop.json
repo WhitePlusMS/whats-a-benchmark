@@ -1,0 +1,255 @@
+{
+  "id": "drop",
+  "status": "published",
+  "order": 24584,
+  "name": "DROP",
+  "subtitle": "从段落抽取事实后进行离散推理",
+  "category": "reasoning",
+  "tags": [
+    "阅读理解",
+    "离散推理",
+    "数值推理"
+  ],
+  "publisher": "Allen Institute for AI（Ai2）与论文作者",
+  "brandIds": [
+    "ai2"
+  ],
+  "year": 2019,
+  "releaseDate": "2019-03-01",
+  "version": "原始 DROP 公开开发数据",
+  "kind": "original",
+  "aliases": [
+    "Discrete Reasoning Over the content of Paragraphs",
+    "DROP Benchmark"
+  ],
+  "researchStatus": "pass",
+  "officialDefinition": {
+    "summary": "先从段落找到与问题相关的事实，再做计数、数值运算或比较，不能只摘取一个答案片段。",
+    "task": "读给定英文段落，回答同一条记录的问题。",
+    "sourceUrls": [
+      "https://registry.opendata.aws/allenai-drop/",
+      "https://arxiv.org/abs/1903.00161"
+    ]
+  },
+  "taskContract": {
+    "input": "作者提供的英文段落和一个对应问题。",
+    "output": "给出题目要求的数值、日期或文本片段。",
+    "environment": "原题按段落问答，参考答案可为数值、日期或一个及多个原文片段；不是后续多选改写。",
+    "sourceUrls": [
+      "https://registry.opendata.aws/allenai-drop/",
+      "https://arxiv.org/abs/1903.00161"
+    ]
+  },
+  "dataProfile": {
+    "summary": "公开训练集与开发集供研究，官方测试与站内开发集案例分开。",
+    "disclosure": "partial",
+    "scale": [
+      "作者 ZIP 实读：训练 77,409 道，开发 9,536 道；官方另有隐藏测试划分。"
+    ],
+    "splits": [
+      "训练、开发、隐藏测试；官方 ZIP 包含训练、开发。"
+    ],
+    "fields": [
+      "按段落 ID 索引；passage、qa_pairs；问答含 query_id、question、answer 的 number/date/spans 和可选 validated_answers。"
+    ],
+    "files": [
+      "官方开发数据见固定下载入口。"
+    ],
+    "sourceUrls": [
+      "https://registry.opendata.aws/allenai-drop/",
+      "https://arxiv.org/abs/1903.00161",
+      "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+    "requirements": [
+      "可读取公开开发集；不把开发集当作官方隐藏测试集。"
+    ],
+    "sourceUrls": [
+      "https://registry.opendata.aws/allenai-drop/",
+      "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "作者数据为 CC BY-SA 4.0；原篇章署名与同许可条件见样例。",
+    "scope": "一条官方 dev 实际段落及同题问答字段，保留原文并注明节选。",
+    "boundaries": [
+      "保留数据作者与原 Wikipedia 文章来源；不重新发布全量文件。"
+    ],
+    "sourceUrls": [
+      "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://en.wikipedia.org/wiki/Demographics_of_Bahrain"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认阅读区直接显示同题的官方原始段落及问题，参考答案可展开。",
+    "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+    "sourceUrls": [
+      "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+      "https://registry.opendata.aws/allenai-drop/"
+    ]
+  },
+  "metric": {
+    "name": "Exact Match 与 F1",
+    "description": "兼顾答案规范化后的完全匹配和 F1；多片段答案先对齐，数值答案须与所对照的参考相符。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/1903.00161",
+      "https://registry.opendata.aws/allenai-drop/",
+      "https://github.com/allenai/allennlp-reading-comprehension/blob/master/allennlp_rc/eval/drop_eval.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "开发集与隐藏测试集不是同一划分；派生协议若改成给定选项的选择题，不能直接比较原始开放问答成绩。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/1903.00161",
+        "https://allenai.org/papers/olmicro"
+      ]
+    }
+  ],
+  "interpretation": {
+    "versionChanges": {
+      "text": "日期为原始论文首版；示例来自作者开发集，不把 Olmicro 的多选改造版与原始离散问答混用。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/1903.00161",
+        "https://registry.opendata.aws/allenai-drop/",
+        "https://allenai.org/papers/olmicro"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "实读作者开发数据并按 DROP dev · history_424 · bffa9823-b220-48d1-a31a-ba54418196c1 核对原段落、问题和答案。固定所取文件 SHA-256：39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6。",
+      "sourceUrls": [
+        "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+      ]
+    },
+    {
+      "text": "history_424 原文件的 wiki_url 误指 Earl’s Court，原始数据保留该值；站内引用为 Wikipedia 上逐句核对的 Demographics of Bahrain。主答案与一条复核标注不一致，未改写作者记录。",
+      "sourceUrls": [
+        "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+        "https://en.wikipedia.org/wiki/Demographics_of_Bahrain"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://registry.opendata.aws/allenai-drop/",
+      "label": "作者项目入口",
+      "role": "definition"
+    },
+    {
+      "url": "https://arxiv.org/abs/1903.00161",
+      "label": "论文与初版日期",
+      "role": "paper"
+    },
+    {
+      "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+      "label": "固定版作者数据与案例定位",
+      "role": "data"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "label": "CC BY-SA 4.0 条款",
+      "role": "access"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Bahrain",
+      "label": "原文 Wikipedia 文章与历史",
+      "role": "readme"
+    },
+    {
+      "url": "https://allenai.org/papers/olmicro",
+      "label": "Olmicro 技术报告采用记录",
+      "role": "vendor-report"
+    },
+    {
+      "url": "https://github.com/allenai/allennlp-reading-comprehension/blob/master/allennlp_rc/eval/drop_eval.py",
+      "label": "Ai2 官方 DROP 评分器",
+      "role": "code"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "sampleSet": {
+    "retrievedAt": "2026-12-01",
+    "samples": [
+      {
+        "id": "bffa9823-b220-48d1-a31a-ba54418196c1",
+        "title": "巴林两类人口登记的间隔",
+        "type": "text",
+        "prompt": "Birth registration of Bahrain is available from 1976, death registration started in 1990. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 to 13 per 1,000. The death rate of Bahrain  is among the lowest in the world.\n\nHow many years between the availability of birth registration and death registration in Bahrain?",
+        "answer": "14",
+        "explanation": "题目要比较两项登记何时开始，须分清段落里的年份、出生率和统计区间；保留本题所有标注及给定段落。 原文件的 wiki_url 指错文章；下方参考链接按段落核回实际出处。参考答案取主标注，复核标注存在分歧，在原始数据中保留。",
+        "raw": {
+          "history_424": {
+            "passage": "Birth registration of Bahrain is available from 1976, death registration started in 1990. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 to 13 per 1,000. The death rate of Bahrain  is among the lowest in the world.",
+            "qa_pairs": [
+              {
+                "question": "How many years between the availability of birth registration and death registration in Bahrain?",
+                "answer": {
+                  "number": "14",
+                  "date": {
+                    "day": "",
+                    "month": "",
+                    "year": ""
+                  },
+                  "spans": []
+                },
+                "query_id": "bffa9823-b220-48d1-a31a-ba54418196c1",
+                "validated_answers": [
+                  {
+                    "number": "24",
+                    "date": {
+                      "day": "",
+                      "month": "",
+                      "year": ""
+                    },
+                    "spans": []
+                  },
+                  {
+                    "number": "14",
+                    "date": {
+                      "day": "",
+                      "month": "",
+                      "year": ""
+                    },
+                    "spans": []
+                  },
+                  {
+                    "number": "14",
+                    "date": {
+                      "day": "",
+                      "month": "",
+                      "year": ""
+                    },
+                    "spans": []
+                  }
+                ]
+              }
+            ],
+            "wiki_url": "https://en.wikipedia.org/wiki/Earl's_Court"
+          }
+        },
+        "source": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+        "license": "原始开发集材料按 CC BY-SA 4.0；以作者下载包内的 license.txt 为准。",
+        "licensePath": "licenses/drop-official-sample-cc-by-sa.txt",
+        "split": "DROP dev · history_424 · bffa9823-b220-48d1-a31a-ba54418196c1",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "Wikipedia 原文章与作者历史入口",
+            "url": "https://en.wikipedia.org/wiki/Demographics_of_Bahrain"
+          }
+        ]
+      }
+    ]
+  }
+}
