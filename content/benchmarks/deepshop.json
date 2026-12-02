@@ -1,0 +1,190 @@
+{
+  "id": "deepshop",
+  "status": "published",
+  "order": 24504,
+  "name": "DeepShop",
+  "subtitle": "在真实购物网站检索、筛选并核实商品",
+  "category": "agents",
+  "tags": ["网页操作", "商品搜索", "多条件筛选"],
+  "publisher": "DeepShop 作者团队",
+  "brandIds": [],
+  "year": 2025,
+  "releaseDate": "2025-06-03",
+  "version": "首版论文与作者公开 150 题",
+  "kind": "original",
+  "aliases": ["Deep Research Shopping Benchmark"],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-02",
+  "related": [],
+  "officialDefinition": {
+    "summary": "在实时购物网站按属性、筛选条件和排序偏好寻找商品，衡量网页智能体的任务完成。",
+    "task": "根据给定购物需求浏览指定站点，找到满足全部关键条件的候选商品。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2506.02839v1",
+      "https://huggingface.co/datasets/DeepShop/DeepShop"
+    ]
+  },
+  "taskContract": {
+    "input": "英文购物查询、目标网站，以及网页智能体逐步看到的页面。",
+    "output": "定位满足约束的商品，按任务要求给出候选或在网页完成指定动作。",
+    "environment": "使用真实网站；目录、价格和页面随地区、时间与账号变化。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2506.02839v1",
+      "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+      "https://allenai.org/papers/molmoweb2"
+    ]
+  },
+  "dataProfile": {
+    "summary": "作者从 600 条候选挑选 150 道公开评测题，使五类商品各有 30 道。",
+    "disclosure": "partial",
+    "scale": ["图书、电子、家居、服装、运动共 5 类，各 30 题。"],
+    "splits": [
+      "本站案例来自作者公开的 150 条评测记录，不是生成种子、训练集或动态定价快照。"
+    ],
+    "fields": [
+      "记录含 id、ques、web、attribute、filter、sort、category 和 difficulty 等。"
+    ],
+    "files": [
+      "作者提供 deepshop.jsonl；Ai2 公开运行代码所用文件与该固定文件字节一致。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2506.02839v1",
+      "https://huggingface.co/datasets/DeepShop/DeepShop",
+      "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+      "https://github.com/allenai/molmoweb/blob/9c1b1c099c1384c049060ebee9edc70fa86801d2/benchmarks/jsons/deepshop.jsonl"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/DeepShop/DeepShop",
+    "requirements": ["以作者公开 JSONL 为题源；在现场网站复跑时环境可能不同。"],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/DeepShop/DeepShop",
+      "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+      "https://arxiv.org/html/2506.02839v1"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "作者 Hugging Face 数据卡标记 CC BY 4.0。",
+    "scope": "本站展示作者 JSONL 的一条原始测试记录并标注中文整理。",
+    "boundaries": [
+      "数据授权不等于商品网站图片、登录内容或私有交易信息可转载。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/DeepShop/DeepShop",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示公开测试题 Amazon--31 的实际查询、过滤规则和原始数据；本站未下单或运行测试。",
+    "url": "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl"
+    ]
+  },
+  "metric": {
+    "name": "总体任务成功率与属性、筛选、排序通过率",
+    "description": "按属性、筛选和排序分别评估，并另判整项是否完成；Ai2 的复现使用 DeepShop 自带口径的 GPT-4o 评委。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2506.02839v1",
+      "https://allenai.org/papers/molmoweb2",
+      "https://github.com/allenai/molmoweb/blob/9c1b1c099c1384c049060ebee9edc70fa86801d2/benchmarks/judges/deepshop_judge.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "同一题在不同时间或地区可出现不同可选商品；研究报告区分单项约束与整题成功，不能以某一筛选正确代替整体成功。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2506.02839v1",
+        "https://allenai.org/papers/molmoweb2"
+      ]
+    }
+  ],
+  "interpretation": {
+    "comparison": {
+      "text": "Ai2 的 MolmoWeb 2 技术报告表 6 中，27B（RL）在 150 道 DeepShop 题上的成功率为 68.4%。这是 Ai2 的复跑配置，不是本站成绩。",
+      "sourceUrls": ["https://allenai.org/papers/molmoweb2"]
+    },
+    "versionChanges": {
+      "text": "发布日期为首版论文公开日。公开数据文件和 Ai2 固定代码中的副本已逐字节核对。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2506.02839v1",
+        "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+        "https://github.com/allenai/molmoweb/blob/9c1b1c099c1384c049060ebee9edc70fa86801d2/benchmarks/jsons/deepshop.jsonl"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "首版预印本",
+      "url": "https://arxiv.org/abs/2506.02839v1",
+      "role": "paper"
+    },
+    {
+      "label": "论文、任务构建与计分",
+      "url": "https://arxiv.org/html/2506.02839v1",
+      "role": "paper"
+    },
+    {
+      "label": "作者公开数据集",
+      "url": "https://huggingface.co/datasets/DeepShop/DeepShop",
+      "role": "data"
+    },
+    {
+      "label": "测试 JSONL 固定版",
+      "url": "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "CC BY 4.0 许可证",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    },
+    {
+      "label": "Ai2 测试文件固定版",
+      "url": "https://github.com/allenai/molmoweb/blob/9c1b1c099c1384c049060ebee9edc70fa86801d2/benchmarks/jsons/deepshop.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "Ai2 判分实现",
+      "url": "https://github.com/allenai/molmoweb/blob/9c1b1c099c1384c049060ebee9edc70fa86801d2/benchmarks/judges/deepshop_judge.py",
+      "role": "code"
+    },
+    {
+      "label": "MolmoWeb 2 技术报告",
+      "url": "https://allenai.org/papers/molmoweb2",
+      "role": "vendor-report"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-02",
+    "samples": [
+      {
+        "id": "amazon-31",
+        "title": "找一台符合预算和评价要求的便携相机",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "输入：在 Amazon 找一台便携式数码相机，至少 10 倍变焦。交付满足以下原题条件的商品：评分至少 4 星，价格 100 至 300 美元。题目没有排序要求，也不要求购买。",
+        "explanation": "这是从题集中选取的一条完整原始记录，未删减字段。属性和筛选字段给出验收约束，没有固定商品型号或示范购买结果。",
+        "raw": {
+          "web_name": "Amazon",
+          "id": "Amazon--31",
+          "ques": "Find a compact digital camera on Amazon with a zoom capability of at least 10x, rated 4 stars or higher, and priced between $100 to $300.",
+          "web": "https://www.amazon.com/?language=en_US&currency=USD",
+          "attribute": "Compact digital camera with a zoom capability of at least 10x",
+          "filter": "Compact digital camera rated 4 stars or higher and priced between $100 to $300",
+          "sort": "None",
+          "category": "Electronics",
+          "difficulty": "easy"
+        },
+        "source": "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+        "license": "DeepShop 作者团队 · CC BY 4.0；题面中文整理。",
+        "split": "作者公开 150 题评测集 / Electronics / Amazon--31",
+        "excerpt": true
+      }
+    ]
+  }
+}

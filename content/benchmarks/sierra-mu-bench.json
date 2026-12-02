@@ -1,0 +1,162 @@
+{
+  "id": "sierra-mu-bench",
+  "status": "published",
+  "order": 27241,
+  "name": "Sierra μ-Bench",
+  "subtitle": "测量真实电话语音的跨语言转写准确率和时延",
+  "category": "multimodal",
+  "tags": ["语音识别", "多语言", "电话转写"],
+  "publisher": "Sierra Research",
+  "brandIds": ["sierra"],
+  "year": 2026,
+  "releaseDate": "2026-04",
+  "version": "Sierra 公布的五语电话转写协议",
+  "kind": "original",
+  "aliases": [
+    "Multilingual Utterances Transcription Benchmark",
+    "Sierra MU-Bench"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-02",
+  "related": [],
+  "officialDefinition": {
+    "summary": "用五种语言的真实客服通话测量语音转写，重点统计改变原意的错误和完成时延。",
+    "task": "转写每段电话来电者话语，同时保留语义；以人工标注的文本为参考。",
+    "sourceUrls": [
+      "https://github.com/sierra-research/mu-bench",
+      "https://research.sierra.ai/mubench/"
+    ]
+  },
+  "taskContract": {
+    "input": "8 kHz 单声道电话录音切分出的来电者话语和所用地区语言。",
+    "output": "转写文本及用于统计完成时延的结果。",
+    "environment": "电话客服语音；可比较批处理或流式转写，但各自的计时起点不同。",
+    "sourceUrls": [
+      "https://github.com/sierra-research/mu-bench",
+      "https://research.sierra.ai/mubench/"
+    ]
+  },
+  "dataProfile": {
+    "summary": "从 250 通真实电话切分出 4,270 段来电者话语。",
+    "disclosure": "partial",
+    "scale": [
+      "250 通电话、约 5.1 小时、4,270 条话语；美式英语、墨西哥西班牙语、土耳其语、越南语、普通话五种地区语言。"
+    ],
+    "splits": [
+      "Sierra 榜单按语言分别评分，综合结果对各语言等权；不是将所有话语按条数混合加权。"
+    ],
+    "fields": ["电话录音、标注文本和话语对应的语种等元数据。"],
+    "files": [
+      "官方 GitHub manifest.json 公开参考转写与话语元数据；完整音频集在 Hugging Face 申请页。公开榜单提供汇总分。"
+    ],
+    "sourceUrls": [
+      "https://github.com/sierra-research/mu-bench",
+      "https://research.sierra.ai/mubench/",
+      "https://huggingface.co/datasets/sierra-research/mu-bench",
+      "https://github.com/sierra-research/mu-bench/blob/main/manifest.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://huggingface.co/datasets/sierra-research/mu-bench",
+    "requirements": [
+      "参考转写在作者仓库公开可查。完整音频需同意数据持有方的转写质量测试、用途与删除条款后获取。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/sierra-research/mu-bench",
+      "https://github.com/sierra-research/mu-bench/blob/main/manifest.json"
+    ]
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "数据卡标注 CC BY-NC 4.0；该下载入口另列禁止共享或再发布的访问条款。",
+    "scope": "本站仅整理公开方法与模型采用信息。",
+    "boundaries": [
+      "作者仓库公开了参考转写，但本站不转载逐条转写、个人信息或受控录音；代码许可不等于数据授权。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/sierra-research/mu-bench",
+      "https://github.com/sierra-research/mu-bench/blob/main/LICENSE",
+      "https://github.com/sierra-research/mu-bench/blob/main/manifest.json"
+    ]
+  },
+  "sampleAccess": {
+    "status": "official",
+    "url": "https://github.com/sierra-research/mu-bench/blob/main/manifest.json",
+    "reason": "作者公开的 manifest.json 可查参考转写；完整录音须申请访问。本站不展示正式录音或逐条转写。",
+    "sourceUrls": [
+      "https://github.com/sierra-research/mu-bench/blob/main/manifest.json",
+      "https://huggingface.co/datasets/sierra-research/mu-bench"
+    ]
+  },
+  "metric": {
+    "name": "语义话语错误率 UER、词错误率 WER、p95 完成时延",
+    "description": "UER 是至少有一处改变原意错误的话语比例；WER 按词级编辑距离计算。语种加权等同，p95 时延单列；流式首段返回时间不是转写完成时间。",
+    "direction": "lower",
+    "sourceUrls": [
+      "https://github.com/sierra-research/mu-bench",
+      "https://research.sierra.ai/mubench/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "电话信道、五种地区语言及客服域决定了覆盖范围。批式和流式延迟口径不同，不能把较低 UER 当作逐词更准确。",
+      "sourceUrls": [
+        "https://github.com/sierra-research/mu-bench",
+        "https://research.sierra.ai/mubench/"
+      ]
+    }
+  ],
+  "interpretation": {
+    "comparison": {
+      "text": "Mistral 的 Voxtral Transcribe 3 技术报告在 Sierra 数据上比较有无历史话轮的语义错误率。报告提供先前话轮的参考转写，并用 GPT-4.1 评审；这是改编设置，不是 Sierra 默认榜单得分。",
+      "sourceUrls": [
+        "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+      ]
+    },
+    "versionChanges": {
+      "text": "发布日期按可核实月份标记：官方仓库和榜单最早可查的评测记录均落在 2026 年 4 月；不把文件创建时间当精确发布日。",
+      "sourceUrls": [
+        "https://api.github.com/repos/sierra-research/mu-bench",
+        "https://research.sierra.ai/mubench/"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Sierra 官方排行榜",
+      "url": "https://research.sierra.ai/mubench/",
+      "role": "leaderboard"
+    },
+    {
+      "label": "源码、任务和评分指标",
+      "url": "https://github.com/sierra-research/mu-bench",
+      "role": "code"
+    },
+    {
+      "label": "仓库公开时间信息",
+      "url": "https://api.github.com/repos/sierra-research/mu-bench",
+      "role": "code"
+    },
+    {
+      "label": "官方数据访问及附加条款",
+      "url": "https://huggingface.co/datasets/sierra-research/mu-bench",
+      "role": "access"
+    },
+    {
+      "label": "数据与代码许可说明",
+      "url": "https://github.com/sierra-research/mu-bench/blob/main/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "Voxtral 3 官方技术报告",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+      "role": "vendor-report"
+    },
+    {
+      "label": "Sierra 公开参考转写清单",
+      "url": "https://github.com/sierra-research/mu-bench/blob/main/manifest.json",
+      "role": "data"
+    }
+  ]
+}
