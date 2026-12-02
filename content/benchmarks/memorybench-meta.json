@@ -17,10 +17,13 @@
   "year": 2026,
   "version": "Muse Wonder披露版",
   "kind": "internal",
-  "aliases": [],
+  "aliases": [
+    "Meta MemoryBench",
+    "Muse Wonder MemoryBench"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "Meta内部长上下文记忆评测，衡量模型在复杂多轮对话中回忆关键事实、处理后续更新并区分冲突或干扰信息的能力；模型卡披露的上下文约为64K至100K token。",
+    "summary": "从含干扰、冲突与更新的长对话中回忆关键事实，由模型裁判按每道题的加权细则评分。",
     "task": "在长对话中回忆事实并处理新旧信息冲突。",
     "sourceUrls": [
       "https://research.meta.ai/static/muse-wonder-model-card"
@@ -29,13 +32,13 @@
   "taskContract": {
     "input": "包含目标事实、干扰对话及相互冲突或更新信息的长多轮对话。",
     "output": "针对提问给出的事实回忆答案。",
-    "environment": "按对应来源公开的任务和运行设置执行；未披露条件不作补充。",
+    "environment": "模型卡披露输入对话长约 64K–100K token；不是 Muse Wonder 模型的 1M 上下文上限。",
     "sourceUrls": [
       "https://research.meta.ai/static/muse-wonder-model-card"
     ]
   },
   "dataProfile": {
-    "summary": "Meta内部长上下文回忆评测，测试多轮事实回忆与更新。",
+    "summary": "输入由长对话、干扰对话和对目标事实作更新或冲突的轮次构成；Meta 未披露题量与数据划分。",
     "disclosure": "not-public",
     "scale": [
       "64K–100K tokens"
@@ -49,7 +52,9 @@
   },
   "dataAccess": {
     "status": "private",
-    "requirements": [],
+    "requirements": [
+      "Meta 将其列为内部评测；未找到公开的原始题库、判分细则或下载入口。"
+    ],
     "sourceUrls": [
       "https://research.meta.ai/static/muse-wonder-model-card"
     ]
@@ -67,16 +72,17 @@
   },
   "sampleAccess": {
     "status": "unverified",
-    "reason": "已检查Meta官方模型卡、研究博客和发布文；确认内部评测定义，但本次未找到可归属此评测的具体题面、输入/答案或稳定任务ID。公开跑步计划、礼物、座位表、保险理赔等能力演示未被官方标成该评测题，不能拿来补位。",
+    "reason": "Meta 公开了方法和得分，但未找到归属于此评测的具体题面、同题输入和判分细则。发布演示并未标成 MemoryBench 题，不作为真题。",
     "sourceUrls": [
       "https://research.meta.ai/static/muse-wonder-model-card",
       "https://research.meta.ai/blog/muse-wonder",
-      "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+      "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+      "https://dev.meta.ai/models/muse-wonder"
     ]
   },
   "metric": {
-    "name": "问题rubric加权判分",
-    "description": "Meta称LLM judge按问题特定加权rubric评分；完整题目和judge协议未公开。",
+    "name": "逐题加权细则得分",
+    "description": "模型裁判按每道题的专属加权细则评分；官方未披露裁判模型、具体权重及如何汇总为总分。",
     "direction": "higher",
     "sourceUrls": [
       "https://research.meta.ai/static/muse-wonder-model-card"
@@ -84,7 +90,7 @@
   },
   "limitations": [
     {
-      "text": "具体题目、评分器和协议未公开。",
+      "text": "总分依赖题目专属权重和所用裁判；未披露这两项，不能把报告值和其他记忆评测准确率直接比较。",
       "sourceUrls": [
         "https://research.meta.ai/static/muse-wonder-model-card"
       ]
@@ -105,10 +111,15 @@
       "label": "本轮实际核对的官方资料",
       "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
       "role": "data"
+    },
+    {
+      "label": "Meta 官方模型得分表",
+      "url": "https://dev.meta.ai/models/muse-wonder",
+      "role": "vendor-report"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "releaseDate": "2026-10-12",
   "interpretation": {
     "versionChanges": {
@@ -116,9 +127,16 @@
       "sourceUrls": [
         "https://research.meta.ai/static/muse-wonder-model-card"
       ]
+    },
+    "comparison": {
+      "text": "官方模型页列出 MemoryBench 汇总分；它不是公开逐题记录，也不代表同名独立 MemoryBench 的结果。",
+      "sourceUrls": [
+        "https://research.meta.ai/static/muse-wonder-model-card",
+        "https://dev.meta.ai/models/muse-wonder"
+      ]
     }
   },
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-12-01",
   "researchNotes": [
     {
       "text": "本轮补查第一方具体演示及题目归属；“未找到”限定于已检查资料，不断言发布者从未公开过。内部全集、能力演示和benchmark真实题目分别记录，不生成对话、rubric或标准答案。",
@@ -126,6 +144,13 @@
         "https://research.meta.ai/static/muse-wonder-model-card",
         "https://research.meta.ai/blog/muse-wonder",
         "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+      ]
+    },
+    {
+      "text": "复核 Meta 模型卡 PDF 第 5 页的方法描述和官方模型比较表。查无可归属同版的完整题面、参考或细则；未将通用演示、其他机构同名评测或 Meta 的 MemProBench 误作本题库。",
+      "sourceUrls": [
+        "https://research.meta.ai/static/muse-wonder-model-card",
+        "https://dev.meta.ai/models/muse-wonder"
       ]
     }
   ]

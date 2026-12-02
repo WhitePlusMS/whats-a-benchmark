@@ -11,13 +11,17 @@
     "tencent"
   ],
   "year": 2024,
-  "version": "论文定义版（初次公开日；数据修订需另行固定）",
+  "version": "原版评测；案例采用 2025 年清理版 Oracle 数据",
   "kind": "original",
-  "aliases": [],
+  "aliases": [
+    "LongMemEval-S",
+    "LongMemEval-M",
+    "LongMemEval Oracle"
+  ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
     "task": "针对长时间交互记录回答记忆相关问题。",
-    "summary": "通过跨会话用户与助手历史中的问题，评估长期记忆的五项能力：信息提取、多会话推理、时间推理、知识更新及在缺乏依据时弃答。",
+    "summary": "从多场用户与助手的历史会话回答问题，区分信息提取、跨会话和时间推理、知识更新及弃答。",
     "sourceUrls": [
       "https://arxiv.org/abs/2410.10813"
     ]
@@ -27,15 +31,16 @@
       "https://arxiv.org/abs/2410.10813",
       "https://github.com/xiaowu0162/LongMemEval"
     ],
-    "environment": "S、M 和 oracle 文件的上下文规模不同；检索与回答配置需单独记录，也不能与 LongMemEval-V2 混用。",
+    "environment": "S、M 提供不同长度的历史；Oracle 只含已标注的证据会话，不保证按时间排列。",
     "input": "多段带日期的用户与助手历史会话，以及针对历史信息的问题；可按具体系统采用检索或直接读取上下文。",
     "output": "根据历史回答问题；对没有足够依据的问题应弃答。评测将回答与参考答案比较。"
   },
   "dataProfile": {
-    "summary": "LongMemEval含500个问题；S与M是不同上下文规模设置，S每题约115k tokens，M每题包含500个会话、约1.5M tokens。",
+    "summary": "使用相同 500 道问题观察不同历史长度下的记忆能力。Oracle 只保留证据会话，不是完整长历史。",
     "scale": [
       "500个问题；LongMemEval-S每题约115k tokens",
-      "LongMemEval-M每题500个会话、约1.5M tokens"
+      "LongMemEval-M每题500个会话、约1.5M tokens",
+      "固定 Oracle 实读 500 条，含 30 道弃答题。"
     ],
     "splits": [
       "S 和 M 为同一评测的不同历史长度配置；oracle 文件只包含证据会话，不是完整长历史。"
@@ -51,17 +56,19 @@
     "sourceUrls": [
       "https://arxiv.org/abs/2410.10813",
       "https://github.com/xiaowu0162/LongMemEval",
-      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
     ]
   },
   "dataAccess": {
     "status": "public",
     "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
     "requirements": [
-      "已实际读取此处记录；完整评测环境、媒体和数据许可分别按来源说明获取。"
+      "原有固定 Oracle JSON 可直接读取；作者的数据卡另列 S/M 清理版。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
     ]
   },
   "reusePolicy": {
@@ -72,30 +79,37 @@
       "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
     ],
     "sourceUrls": [
-      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+      "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "已取得并核对官方实际记录或具体公开案例，本站展示原始字段/原文节选及中文解析；省略范围见案例。",
+    "reason": "展示原版评测的两条 Oracle 记录：按时间回忆最先发生的事，以及在历史说法更新后回答当前状态。",
     "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
     "sourceUrls": [
       "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
     ]
   },
   "metric": {
-    "name": "LLM评审回答质量；可用检索结果时另报Recall@k与NDCG@k",
-    "description": "论文以GPT-4o评审回答质量；检索增强设置另报告Recall@k、NDCG@k，二类指标分别解释。",
+    "name": "问答正确率与弃答准确率；检索另报 Recall@k、NDCG@k",
+    "description": "官方脚本由模型裁判逐题判断回答正确性，弃答题计入问答并另报准确率；检索汇总排除这 30 题。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/abs/2410.10813"
+      "https://arxiv.org/abs/2410.10813",
+      "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py",
+      "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py",
+      "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_retrieval_metrics.py",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf"
     ]
   },
   "limitations": [
     {
-      "text": "不同报告方采用的任务子集、运行脚手架、工具权限与评分配置可能存在差异，跨来源对比须核对运行条件。",
+      "text": "Oracle 已给出证据会话，不能代表含干扰历史的 S/M；跨系统比较还要对齐裁判和可用历史。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2410.10813"
+        "https://arxiv.org/abs/2410.10813",
+        "https://github.com/xiaowu0162/LongMemEval",
+        "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf"
       ]
     }
   ],
@@ -124,22 +138,55 @@
       "label": "已实际读取的原始任务记录",
       "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
       "role": "data"
+    },
+    {
+      "label": "ICLR 2025 正式论文",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf",
+      "role": "paper"
+    },
+    {
+      "label": "作者清理版数据卡与分组",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+      "role": "data"
+    },
+    {
+      "label": "固定版 QA 裁判代码",
+      "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py",
+      "role": "code"
+    },
+    {
+      "label": "固定版 QA 汇总代码",
+      "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py",
+      "role": "code"
+    },
+    {
+      "label": "固定版检索汇总代码",
+      "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_retrieval_metrics.py",
+      "role": "code"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-12-01",
   "releaseDate": "2024-10-14",
   "interpretation": {
     "versionChanges": {
-      "text": "论文v1于2024-10-14提交，作者发布LongMemEval-S与LongMemEval-M两种上下文规模配置；日期不表示两个数据配置各自的公开日期。",
+      "text": "2024-10-14 是 arXiv 初版提交日；作者于 2025 年 9 月清理历史会话。这里展示清理版 Oracle，和独立的 LongMemEval-V2 不混用。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2410.10813"
+        "https://arxiv.org/abs/2410.10813",
+        "https://github.com/xiaowu0162/LongMemEval",
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+      ]
+    },
+    "judge": {
+      "text": "官方脚本将 GPT-4o 裁判映射到 gpt-4o-2024-08-06。",
+      "sourceUrls": [
+        "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py"
       ]
     }
   },
   "updatedAt": "2026-12-01",
   "sampleSet": {
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-01",
     "samples": [
       {
         "id": "gpt4_2655b836",
@@ -147,7 +194,7 @@
         "type": "record",
         "prompt": "What was the first issue I had with my new car after its first service?",
         "answer": "GPS system not functioning correctly",
-        "explanation": "问题强调“首次保养后遇到的第一个问题”，需要同时记住事件内容和先后顺序；原始答案为GPS系统无法正常工作。raw保留oracle记录的三段完整相关会话、问题、答案及answer_session_ids；这不是完整长干扰历史版本，未把oracle子集当作longmemeval_s/m完整评测输入。",
+        "explanation": "需找出保养之后最先出现的问题。Oracle 的会话顺序并不是时间顺序；应先核对会话日期及发言里的时间线索，再确定事件先后。这里保留三段证据会话，不含 S/M 的干扰历史。",
         "raw": {
           "question_id": "gpt4_2655b836",
           "question_type": "temporal-reasoning",
@@ -351,11 +398,63 @@
             "answer_4be1b6b4_2",
             "answer_4be1b6b4_3",
             "answer_4be1b6b4_1"
+          ],
+          "haystack_dates": [
+            "2023/04/10 (Mon) 17:50",
+            "2023/04/10 (Mon) 14:47",
+            "2023/04/10 (Mon) 17:15"
           ]
         },
         "source": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
         "license": "mit",
         "split": "longmemeval_oracle",
+        "excerpt": true
+      },
+      {
+        "id": "cc5ded98",
+        "title": "Oracle · 用户更新每日练习时长",
+        "type": "record",
+        "prompt": "How much time do I dedicate to coding exercises each day?",
+        "answer": "about two hours",
+        "explanation": "两场历史会话记录了不同的日常安排。按会话时间识别后来的更新；仅保留两个标注为证据的原始发言，其余轮次省略。",
+        "raw": {
+          "question_id": "cc5ded98",
+          "question_type": "knowledge-update",
+          "question": "How much time do I dedicate to coding exercises each day?",
+          "answer": "about two hours",
+          "question_date": "2023/06/22 (Thu) 19:41",
+          "haystack_dates": [
+            "2023/05/25 (Thu) 04:18",
+            "2023/05/27 (Sat) 12:58"
+          ],
+          "haystack_session_ids": [
+            "answer_a5b68517_1",
+            "answer_a5b68517_2"
+          ],
+          "haystack_sessions": [
+            [
+              {
+                "role": "user",
+                "content": "I've been dedicating about an hour each day to coding exercises, which has been helpful in making progress. Do you have any recommendations for online resources or courses that can help me improve my Python skills?",
+                "has_answer": true
+              }
+            ],
+            [
+              {
+                "role": "user",
+                "content": "I'm trying to improve my coding skills and I was wondering if you could recommend some resources for learning data structures and algorithms. By the way, I've been dedicating about two hours each day to coding exercises and I'm excited to see progress in my skills over the next few weeks.",
+                "has_answer": true
+              }
+            ]
+          ],
+          "answer_session_ids": [
+            "answer_a5b68517_1",
+            "answer_a5b68517_2"
+          ]
+        },
+        "source": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+        "license": "Di Wu 等发布的 LongMemEval 清理版，数据卡标 MIT。仅节选同题原始记录，说明删减，保留作者署名。",
+        "split": "longmemeval_oracle / knowledge-update",
         "excerpt": true
       }
     ]
@@ -365,6 +464,13 @@
       "text": "2026-10-19实际取得记录gpt4_2655b836；来源响应SHA-256 821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c。来源文件commit/revision及原始字节哈希见本轮逐项取证。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
       "sourceUrls": [
         "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+      ]
+    },
+    {
+      "text": "实读固定 Oracle JSON 的 500 道问题，对照原始日期、各会话索引和证据轮次；保留 Oracle 原数组顺序，不把展示误作一次模型运行。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+        "https://github.com/xiaowu0162/LongMemEval"
       ]
     }
   ]
