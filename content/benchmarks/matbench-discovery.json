@@ -1,0 +1,308 @@
+{
+  "id": "matbench-discovery",
+  "status": "published",
+  "order": 24502,
+  "name": "Matbench Discovery",
+  "subtitle": "比较模型从初始晶体结构预测材料稳定性的表现",
+  "category": "work",
+  "tags": ["科学计算", "材料科学", "晶体稳定性"],
+  "publisher": "Matbench Discovery 作者团队",
+  "brandIds": ["matbench-discovery"],
+  "year": 2023,
+  "releaseDate": "2023-08-28",
+  "version": "2023 首版预印本；当前 WBM 清单含 2026-11-19 数据更新",
+  "kind": "original",
+  "aliases": ["Matbench-Discovery", "Materials Project Matbench Discovery"],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-02",
+  "related": [],
+  "officialDefinition": {
+    "summary": "从未弛豫晶体结构预测形成能和热力学稳定性；扩展榜单另评估几何和热导率等性质。",
+    "task": "模型从候选晶体的初始结构预测弛豫后的能量，以材料能否进入 DFT 参考凸包判断稳定性。",
+    "sourceUrls": [
+      "https://doi.org/10.1038/s42256-025-01055-1",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+    ]
+  },
+  "taskContract": {
+    "input": "晶胞基矢、原子种类和原子位置组成的未弛豫候选晶体结构。",
+    "output": "为测试晶体预测弛豫后的每原子形成能；由评分程序换算出凸包距离并分类。",
+    "environment": "WBM 晶体稳定性主任务使用 DFT 参考凸包。扩展评测的几何、热导率等任务使用独立输入和评分口径。",
+    "sourceUrls": [
+      "https://doi.org/10.1038/s42256-025-01055-1",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "WBM 公布独立的初始结构和 DFT 参考属性，使用 material_id 对应。",
+    "disclosure": "partial",
+    "scale": [
+      "主任务全测试集共 256,963 个候选结构；相关报告的去重原型子集为 215,488 个。"
+    ],
+    "splits": [
+      "WBM 是测试分布；去重原型子集去除与训练集原型重合的条目及测试集内部重复。案例在公开清单标为 unique_prototype=True。"
+    ],
+    "fields": [
+      "初始结构表包含 material_id、formula_from_cse、initial_structure；汇总表另提供形成能、凸包距离和原型子集标记。"
+    ],
+    "files": [
+      "初始结构：wbm-init-structs.jsonl.gz；参考值：2026-11-19-wbm-summary.csv.gz。"
+    ],
+    "sourceUrls": [
+      "https://doi.org/10.1038/s42256-025-01055-1",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml",
+      "https://figshare.com/files/53161835",
+      "https://figshare.com/files/71653870",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/readme.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+    "requirements": [
+      "使用官方清单选择公开 WBM 文件；其他分项如有单独协议，按相应任务入口确认。"
+    ],
+    "sourceUrls": [
+      "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Matbench Discovery Figshare Data Files 声明 CC BY 4.0。",
+    "scope": "站内只展示 WBM 的单条初始晶体结构和同 ID 的参考值。",
+    "boundaries": ["模型权重、预测文件和各分项外部数据遵循各自许可。"],
+    "sourceUrls": [
+      "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "站内展示碳酸钙候选晶体的一条真实输入和同一 material_id 的 DFT 参考值。",
+    "sourceUrls": [
+      "https://figshare.com/files/53161835",
+      "https://figshare.com/files/71653870",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+    ]
+  },
+  "metric": {
+    "name": "晶体稳定性 F1（形成能误差另报）",
+    "description": "候选晶体稳定分类由 DFT 参考凸包定义，报告 F1；形成能和凸包距离相关误差用 eV/atom 或 meV/atom 表示。综合榜单的 CPS 另结合其他分项，不等于本测试的 F1。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://doi.org/10.1038/s42256-025-01055-1",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md",
+      "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/hyff-mat-pro-v1.5.yml"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "稳定性是相对于特定 DFT 参考凸包的判定。稳定性分数不等同于实验合成成功率；全测试集、去重原型子集与综合榜单也不可直接混比。",
+      "sourceUrls": [
+        "https://doi.org/10.1038/s42256-025-01055-1",
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md",
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md"
+      ]
+    }
+  ],
+  "interpretation": {
+    "comparison": {
+      "text": "官方仓库中 HyFF Mat-Pro v1.5 的 WBM 去重原型子集 F1 为 0.941、MAE 为 16 meV/atom；全测试集 F1 为 0.921。这是模型提交记录，不是本站复跑。",
+      "sourceUrls": [
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/hyff-mat-pro-v1.5.yml",
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/readme.md"
+      ]
+    },
+    "versionChanges": {
+      "text": "发布日期取 2023-08-28 首版预印本；期刊版于 2025 年发表。2026-11-19 是此案例参考 CSV 文件的版本日期，不是评测首发日。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2308.14920v1",
+        "https://doi.org/10.1038/s42256-025-01055-1",
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "首版预印本",
+      "url": "https://arxiv.org/abs/2308.14920v1",
+      "role": "paper"
+    },
+    {
+      "label": "期刊论文",
+      "url": "https://doi.org/10.1038/s42256-025-01055-1",
+      "role": "paper"
+    },
+    {
+      "label": "项目仓库",
+      "url": "https://github.com/janosh/matbench-discovery",
+      "role": "code"
+    },
+    {
+      "label": "官网与榜单",
+      "url": "https://matbench-discovery.materialsproject.org/",
+      "role": "leaderboard"
+    },
+    {
+      "label": "凸包与稳定性协议",
+      "url": "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md",
+      "role": "definition"
+    },
+    {
+      "label": "Figshare 数据与许可",
+      "url": "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+      "role": "data"
+    },
+    {
+      "label": "文件清单固定版",
+      "url": "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml",
+      "role": "data"
+    },
+    {
+      "label": "WBM 初始结构",
+      "url": "https://figshare.com/files/53161835",
+      "role": "data"
+    },
+    {
+      "label": "WBM 参考值",
+      "url": "https://figshare.com/files/71653870",
+      "role": "data"
+    },
+    {
+      "label": "HyFF Mat-Pro v1.5 官方提交记录",
+      "url": "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/hyff-mat-pro-v1.5.yml",
+      "role": "vendor-report"
+    },
+    {
+      "label": "项目说明固定版",
+      "url": "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md",
+      "role": "definition"
+    },
+    {
+      "label": "HyFF 提交用评测与数据划分",
+      "url": "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/readme.md",
+      "role": "vendor-report"
+    },
+    {
+      "label": "CC BY 4.0 授权条款",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-02",
+    "samples": [
+      {
+        "id": "wbm-1-7642",
+        "title": "从碳酸钙晶体结构预测形成能",
+        "type": "record",
+        "prompt": "输入：WBM 测试结构 wbm-1-7642，碳酸钙（CaCO₃）。\n未弛豫晶胞基矢（Å）：(4.27994474, 0.0, 1.1496219558)；(0.8815759055, 4.1881679635, 1.1496219602)；(0.0, 0.0, 4.43165405)。\n原子分数坐标：Ca (0.02083, 0.02083, 0.02083)；C (0.468788, 0.468788, 0.468788)；O (0.187525, 0.605429, 0.605429)；O (0.605429, 0.187525, 0.605429)；O (0.605429, 0.605429, 0.187525)。\n模型从该初始结构预测弛豫后的每原子形成能；正式评测据此相对 DFT 参考凸包判定稳定性。",
+        "promptOrigin": "editorial",
+        "answer": "DFT 参考：MP2020 修正形成能 −2.611655 eV/atom；相对 DFT 参考凸包距离 +0.077103 eV/atom，因此在此评测的 0 eV/atom 判定线之上。",
+        "explanation": "初始结构和参考值来自两个公开文件，由 material_id 配对。原始数据保留官方 JSONL 该条记录；参考值来自 2026-11-19 汇总 CSV，而不是初始结构文件的字段。",
+        "raw": {
+          "material_id": "wbm-1-7642",
+          "formula_from_cse": "C1 Ca1 O3",
+          "initial_structure": {
+            "@module": "pymatgen.core.structure",
+            "@class": "Structure",
+            "charge": null,
+            "lattice": {
+              "matrix": [
+                [4.27994474, 0.0, 1.1496219558],
+                [0.8815759055, 4.1881679635, 1.1496219602],
+                [0.0, 0.0, 4.43165405]
+              ],
+              "a": 4.43165405,
+              "b": 4.43165405,
+              "c": 4.43165405,
+              "alpha": 74.96485535,
+              "beta": 74.96485541,
+              "gamma": 74.96485538,
+              "volume": 79.437963641
+            },
+            "sites": [
+              {
+                "species": [
+                  {
+                    "element": "Ca",
+                    "occu": 1.0
+                  }
+                ],
+                "abc": [0.02083, 0.02083, 0.02083],
+                "xyz": [0.107514475, 0.0872395387, 0.1402046046],
+                "label": "Ca",
+                "properties": {}
+              },
+              {
+                "species": [
+                  {
+                    "element": "C",
+                    "occu": 1.0
+                  }
+                ],
+                "abc": [0.468788, 0.468788, 0.468788],
+                "xyz": [2.4196589404, 1.9633628833, 3.1553641957],
+                "label": "C",
+                "properties": {}
+              },
+              {
+                "species": [
+                  {
+                    "element": "O",
+                    "occu": 1.0
+                  }
+                ],
+                "abc": [0.187525, 0.605429, 0.605429],
+                "xyz": [1.3363282563, 2.535638342, 3.5946492109],
+                "label": "O",
+                "properties": {}
+              },
+              {
+                "species": [
+                  {
+                    "element": "O",
+                    "occu": 1.0
+                  }
+                ],
+                "abc": [0.605429, 0.187525, 0.605429],
+                "xyz": [2.7565201857, 0.7853861973, 3.594649209],
+                "label": "O",
+                "properties": {}
+              },
+              {
+                "species": [
+                  {
+                    "element": "O",
+                    "occu": 1.0
+                  }
+                ],
+                "abc": [0.605429, 0.605429, 0.187525],
+                "xyz": [3.1249342829, 2.535638342, 2.2230748705],
+                "label": "O",
+                "properties": {}
+              }
+            ]
+          }
+        },
+        "source": "https://figshare.com/files/53161835",
+        "references": [
+          {
+            "label": "同一晶体的参考属性 CSV，定位 wbm-1-7642",
+            "url": "https://figshare.com/files/71653870"
+          },
+          {
+            "label": "官方评分与参考凸包口径",
+            "url": "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+          }
+        ],
+        "license": "Janosh Riebesell，Matbench Discovery Figshare Data Files · CC BY 4.0。",
+        "split": "WBM 测试集 / unique_prototype=True / wbm-1-7642",
+        "excerpt": true
+      }
+    ]
+  }
+}

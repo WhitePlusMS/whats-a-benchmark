@@ -44,6 +44,14 @@ export const categorySchema = z.strictObject({
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
   [
+    "ebench",
+    "https://sage-physicalai.github.io/EBench-doc/_astro/brand-mark.Bo4bZ3Kx.svg",
+  ],
+  [
+    "matbench-discovery",
+    "https://raw.githubusercontent.com/janosh/matbench-discovery/9eefe6869c6506d942a597a935830d82d4049bb2/site/static/favicon.svg",
+  ],
+  [
     "frontiercs-2",
     "https://huggingface.co/datasets/FrontierCS2/FrontierCS-2-runs/resolve/6bdee2fc94c4e7721ae78543620edc5c2c7a980c/assets/frontiercs-logo-dark.svg",
   ],
