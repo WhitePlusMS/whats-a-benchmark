@@ -44,6 +44,10 @@ export const categorySchema = z.strictObject({
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
   [
+    "stanford-star",
+    "https://cdn-avatars.huggingface.co/v1/production/uploads/65d7e5cfa3c18e93161ac80d/d427qXSjGQNlE23sa9Z3I.png",
+  ],
+  [
     "ebench",
     "https://sage-physicalai.github.io/EBench-doc/_astro/brand-mark.Bo4bZ3Kx.svg",
   ],
