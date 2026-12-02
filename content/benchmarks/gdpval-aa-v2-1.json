@@ -14,7 +14,7 @@
     "artificial-analysis"
   ],
   "year": 2026,
-  "version": "v2.1",
+  "version": "v2.1（2026 年 9 月已公开）",
   "kind": "derivative",
   "aliases": [
     "GDPval-AA v2.1",
@@ -40,10 +40,10 @@
       ]
     }
   ],
-  "verifiedAt": "2026-10-19",
+  "verifiedAt": "2026-12-01",
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "AA在GDPval的220项公开职业任务上评估智能体制作专业工作成果的能力，覆盖44种职业和9个行业；v2.1对成品进行盲配对比较并汇总Elo。",
+    "summary": "评估智能体能否完成真实职业任务并提交专业文件，使用匿名成对比较对交付成果计分。",
     "task": "模型根据专业工作任务生成所需文件或交付物；OpenAI 的专家 win/tie 评测与 AA 的盲配对 Elo 是不同协议。",
     "sourceUrls": [
       "https://arxiv.org/abs/2510.04374",
@@ -122,7 +122,7 @@
   },
   "metric": {
     "name": "AA Elo rating",
-    "description": "AA v2.1 对同题的匿名模型提交进行成对比较，以 Crowd-BT 拟合 Elo；该相对排名不同于 OpenAI 原始 GDPval 的专家 human win/tie 结果。",
+    "description": "AA 对同题的匿名模型提交成对比较，以 Crowd-BT 拟合 Elo，并将 DeepSeek V4.1 Flash（max）锚定在 1,600 分；与 OpenAI 原版的人类专家偏好比例不是同一指标。",
     "direction": "higher",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
@@ -184,6 +184,16 @@
       "label": "Artificial Analysis 网站使用条款",
       "url": "https://artificialanalysis.ai/terms-of-use",
       "role": "access"
+    },
+    {
+      "label": "AA 公开案例和模型提交",
+      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa#example-tasks",
+      "role": "leaderboard"
+    },
+    {
+      "label": "OpenAI gold 任务与评分字段（固定 Parquet）",
+      "url": "https://huggingface.co/datasets/openai/gdpval/blob/11e7900cdcac61bc4daf59e65feb238acda98fbf/data/train-00000-of-00001.parquet",
+      "role": "data"
     }
   ],
   "interpretation": {
@@ -206,7 +216,7 @@
       ]
     },
     "versionChanges": {
-      "text": "v2.1 调整 Elo 拟合及锚点；AA 声明分数会移动，但排序大致保持，不能把尺度变化解释为能力变化。",
+      "text": "v2.1 变更 Elo 拟合与锚点；分值会变动，排序大致保留。该评测曾纳入指数至 v4.3.2，现为独立榜单。",
       "sourceUrls": [
         "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ]
@@ -234,11 +244,17 @@
       ]
     },
     {
-      "text": "2026-10-19 全量补核结论：公开舞台布光演示可定位；v2.1实施协议与底层OpenAI GDPval任务分开，没有新增可确认的独立计分行。 展示记录1→1条；核验日期不是发布日期。",
+      "text": "AA 官网 Task 1 的完整任务措辞与固定 OpenAI gold 记录（f9a1c16c-53fd-4c8f-88cc-5c325ec2f0bb，公开 train，第 12 行）一致，仅有排版和标点差异。原题无输入附件；OpenAI 的发布数据含参考交付物与原始评分准则，AA 公开的成品是模型提交，不是参考答案，也不是裁判结果。",
       "sourceUrls": [
         "https://artificialanalysis.ai/evaluations/gdpval-aa",
-        "https://huggingface.co/datasets/openai/gdpval",
-        "https://arxiv.org/abs/2510.04374"
+        "https://huggingface.co/datasets/openai/gdpval/blob/11e7900cdcac61bc4daf59e65feb238acda98fbf/data/train-00000-of-00001.parquet"
+      ]
+    },
+    {
+      "text": "AA 的方法历史将 v2.1 记在 2026 年 9 月启动的指数 v4.3.2 阶段；Anthropic 2026-09-22 的报告已经引用它。后者不是评测首发日，确切首发日期未核实。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
+        "https://www.anthropic.com/claude-opus-5-5"
       ]
     }
   ],
@@ -250,13 +266,23 @@
         "title": "公开任务演示 · 乐队舞台图",
         "type": "record",
         "promptOrigin": "editorial",
-        "prompt": "为一支五人巡演乐队制作场地用舞台图：安排主唱的 IEM 分线、鼓手与吉他手/贝斯手监听、乐器 DI 和输入/输出编号。AA 当前页面展示的任务要求交付横向单页 PDF。此为公开代表任务，不绑定为具名底层数据集行。",
-        "explanation": "官方 AA 页面将评测标为 GDPval-AA v2.1 并公开 Task 1 及提交示例。题库和参考文件仍按原页面的公开范围描述；本页不复制附件或将模型提交作为标准答案。",
+        "prompt": "为一支五人巡演乐队制作场地用舞台图：安排主唱的 IEM 分线、鼓手与吉他手/贝斯手监听、乐器 DI 和输入/输出编号。AA 当前页面展示的任务要求交付横向单页 PDF。",
+        "explanation": "本题在 AA 榜单以 Task 1 演示，已对上 OpenAI gold 的同一舞台图任务。原始数据仅保留一段 AA 题文；原版评分准则在 OpenAI 的记录里，AA 示例区的 PDF 是模型提交，不是标准答案。",
         "raw": "Create a one-page visual stage plot for the touring band",
         "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
         "license": "本站原创任务解读及AA公开页必要短引；GDPval题目、参考文件及AA提交附件许可未单独确认。 原始数据范围仅为这些实际源片段与配置事实，保留原来的资料许可边界；不推及完整题库或附件。 所引官网内容另受 AA 网站条款约束；本条不表示已获完整题文、附件或媒体的再发布许可。",
-        "split": "GDPval-AA v2.1 / Example Tasks & Submissions / Task 1；代表性公开任务演示，未给出底层 task_id。",
-        "excerpt": true
+        "split": "AA v2.1 公开 Task 1；对应 OpenAI GDPval 公开 gold（HF train，第 12 行；task_id f9a1c16c-53fd-4c8f-88cc-5c325ec2f0bb）。",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "AA 同题案例及模型提交",
+            "url": "https://artificialanalysis.ai/evaluations/gdpval-aa#example-tasks"
+          },
+          {
+            "label": "OpenAI 同题数据与原始评分准则",
+            "url": "https://huggingface.co/datasets/openai/gdpval/viewer/default/train?row=11"
+          }
+        ]
       }
     ]
   }
