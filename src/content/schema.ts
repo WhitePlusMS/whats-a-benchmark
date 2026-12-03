@@ -43,6 +43,8 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["upstage", "https://cdn.prod.website-files.com/6743d5190bb2b52f38e99e37/6761994342af9b1ae6a14b36_upstage%20symbol_social%20profiel(256px).png"],
+  ["deltascience", "https://raw.githubusercontent.com/deepmodeling/DeltaScience/e651f19f41dacb53607b80c31772c00bda07a54a/assets/deltascience-logo.png"],
   ["subquadratic", "https://subq.ai/favicon.svg"],
   ["espnet", "https://raw.githubusercontent.com/espnet/espnet/424e8b5c8891de913e01db590dd0a1f404fe16c0/doc/image/espnet_logo1.png"],
   ["mcif", "https://huggingface.co/datasets/FBK-MT/MCIF/resolve/0ad3f56af5658e7e8f232a372600b86a4b3442ba/mcif_logo.png"],

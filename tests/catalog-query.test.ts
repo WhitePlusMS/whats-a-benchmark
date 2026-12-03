@@ -378,9 +378,11 @@ test("医疗健康分类可检索 MedGuardBench，保留原能力分类和详情
   );
 });
 
-test("AI4S selects exactly the 12 migrated benchmarks without changing routes", () => {
+test("AI4S keeps migrated and newly added science benchmarks discoverable", () => {
   const expected = [
     "biomysterybench",
+    "compmat-bench",
+    "deltascience",
     "frontierphysics",
     "frontierscience-research",
     "genebench-pro",
@@ -394,7 +396,12 @@ test("AI4S selects exactly the 12 migrated benchmarks without changing routes", 
     "terminal-bench-science-0-1",
   ].sort();
   const results = filterCatalog(parseCatalogQuery({ category: "ai4s" }));
-  assert.deepEqual(results.map(({ id }) => id).sort(), expected);
+  const categoryIds = results.map(({ id }) => id).sort();
+  for (const id of expected) assert.ok(categoryIds.includes(id), id);
+  assert.deepEqual(
+    categoryIds,
+    benchmarks.filter(({ category }) => category === "ai4s").map(({ id }) => id).sort(),
+  );
   for (const item of results) {
     assert.equal(benchmarkSearchTarget(item), `/benchmarks/${item.id}/`);
   }
