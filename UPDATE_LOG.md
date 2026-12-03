@@ -1,5 +1,19 @@
 # 更新说明
 
+## 2026-12-03 · Batch 1 待审卡片逐卡联网核验与样例补齐（21 张）
+
+对照《存量卡片审核暂停清单》与上游一手仓库/数据集，完成 Batch 1 全部 **21** 张待审卡片（数理与逻辑推理 13 张、编程与软件工程 4 张、图像/文档/音视频 2 张、知识与专业问答 1 张、Agent 与工具使用 1 张）的联网复核与增强：
+
+- **样例代表性与多子任务补齐**：
+  - `anli`：补齐 R2（`test_r2`）与 R3（`test_r3`）真实对抗样本，完整覆盖 R1–R3 三轮评测。
+  - `cruxeval`：新增 `sample_1` 作为 `CRUXEval-I`（输入推断）样本，与原有 `CRUXEval-O`（输出推断）互补。
+  - `drop`：新增数值计数类样本（`ac6ba235-3024-4f63-a6ab-730a14def4cb`），与原有年份差计算样本互补。
+  - `squad`：新增 `Warsaw` / 居里夫人实体抽取样本（`5733a5f54776f41900660f45`）。
+  - `deepresearch-bench-ii`：新增英文 `Finance & Business` 样本（`tasks_and_rubrics.jsonl#L2`），补全中英双语覆盖。
+  - `swe-sweep`：新增 `swe-sweep__arrow` 公开仓库任务样本，并将 `releaseDate` 精确至 `2026-10-01`。
+- **口吻与门禁对齐**：
+  - 清理 `swe-sweep`、`deeprsi`、`senior-swe-bench` 样例中的“本站未执行/不是本站复跑”等过程性套话；确认 `aime-2024`、`aime-2025`、`frontiermath`、`frontiermath-v2-*`、`frontierscience*`、`arc-challenge`、`winogrande`、`math-500`、`frontierphysics`、`crossmodal-3600`、`livekit-eot-bench` 的现有来源与许可边界准确。
+
 ## 2026-12-01 · 全站存量评测卡全面修复与门禁固化（阶段 1–4）
 
 继 PR #54（50 张 Agent 与工具使用评测卡）单独核修后，完成全站其余 **412** 张存量评测卡的全面核查与分阶段修复：
