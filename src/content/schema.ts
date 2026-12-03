@@ -43,6 +43,7 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["workspace-bench", "https://raw.githubusercontent.com/OpenDataBox/Workspace-Bench/96cff9c883c2cac51ba96ddfa333b4f7acb307e3/assets/Workspace-Bench-icon.png"],
   ["ruc-ai-box", "https://aibox.ruc.edu.cn/images/logo_20.6.4_v1.png"],
   ["claw-eval", "https://raw.githubusercontent.com/claw-eval/claw-eval/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/claw_eval.png"],
   ["upstage", "https://cdn.prod.website-files.com/6743d5190bb2b52f38e99e37/6761994342af9b1ae6a14b36_upstage%20symbol_social%20profiel(256px).png"],
