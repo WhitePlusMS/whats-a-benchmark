@@ -43,6 +43,7 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["subquadratic", "https://subq.ai/favicon.svg"],
   ["espnet", "https://raw.githubusercontent.com/espnet/espnet/424e8b5c8891de913e01db590dd0a1f404fe16c0/doc/image/espnet_logo1.png"],
   ["mcif", "https://huggingface.co/datasets/FBK-MT/MCIF/resolve/0ad3f56af5658e7e8f232a372600b86a4b3442ba/mcif_logo.png"],
   ["ibm-research", "https://cdn-avatars.huggingface.co/v1/production/uploads/6340651b388c3fa40f9a5bc0/vM3rB17pUNT11MUhYqfFY.png"],
