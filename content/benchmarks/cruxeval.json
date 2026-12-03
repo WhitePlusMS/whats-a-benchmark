@@ -24,8 +24,8 @@
     "CRUX Eval"
   ],
   "researchStatus": "pass",
-  "verifiedAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
   "officialDefinition": {
     "summary": "根据短 Python 函数推断未知输入或输出，检验读代码而不是从需求写代码。",
     "task": "给定函数和一端的值，推断另一端。",
@@ -161,7 +161,7 @@
     }
   ],
   "sampleSet": {
-    "retrievedAt": "2026-12-01",
+    "retrievedAt": "2026-12-03",
     "samples": [
       {
         "id": "sample_0",
@@ -182,6 +182,25 @@
         "split": "test · test.jsonl 第 1 行 · sample_0",
         "excerpt": true,
         "licensePath": "licenses/cruxeval-mit.txt"
+      },
+      {
+        "id": "sample_1",
+        "title": "CRUXEval-I · 根据输出反推字典更新输入",
+        "type": "code",
+        "prompt": "给定如下 Python 函数与目标返回值 `output = {1: None, 2: None}`，请推断一组能够产生该输出的合法输入参数：\n\n```python\ndef f(a, b, c):\n    result = {}\n    for d in a, b, c:\n        result.update(dict.fromkeys(d))\n    return result\n```",
+        "promptOrigin": "editorial",
+        "answer": "(1, ), (1, ), (1, 2)",
+        "explanation": "对应 CRUXEval-I（输入推断）子任务：要求模型理解 dict.fromkeys 与循环更新的覆盖逻辑，反向构造满足目标输出的输入元组。",
+        "raw": {
+          "id": "sample_1",
+          "code": "def f(a, b, c):\n    result = {}\n    for d in a, b, c:\n        result.update(dict.fromkeys(d))\n    return result",
+          "input": "(1, ), (1, ), (1, 2)",
+          "output": "{1: None, 2: None}"
+        },
+        "source": "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+        "license": "CRUXEval 作者，MIT；原始函数与参数未改。",
+        "split": "test · test.jsonl 第 2 行 · sample_1",
+        "excerpt": true
       }
     ]
   },
