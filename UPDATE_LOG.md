@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-04 · 重新划分模型评测主类
+
+- content/categories.json 与 content/benchmarks/ 按任务重排十个主类，并保留 AI4S 专题。条目仅更新分类与专题字段。
+- src/、scripts/、tests/catalog-query.test.ts 统一目录、详情、专题筛选、数据校验与测试。docs/CONTENT_MAINTENANCE.md 同步维护规则。
+
 ## 2026-12-03 · Batch 1 待审卡片逐卡联网核验与样例补齐（21 张）
 
 对照《存量卡片审核暂停清单》与上游一手仓库/数据集，完成 Batch 1 全部 **21** 张待审卡片（数理与逻辑推理 13 张、编程与软件工程 4 张、图像/文档/音视频 2 张、知识与专业问答 1 张、Agent 与工具使用 1 张）的联网复核与增强：

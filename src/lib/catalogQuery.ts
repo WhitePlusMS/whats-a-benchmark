@@ -4,19 +4,12 @@ import {
   benchmarks,
   categories,
   categoryById,
+  topicById,
   embodiedBenchmarks,
   embodiedCategories,
 } from "../content/catalog";
 import { searchBenchmarks } from "./search";
 import type { Benchmark } from "../types/benchmark";
-import {
-  healthcareBenchmarks,
-  healthcareCategory,
-  healthcareCategoryByBenchmarkId,
-} from "../content/healthcare";
-
-export const modelFilterCategories = [...categories, healthcareCategory];
-
 export type CatalogSort = "featured" | "name" | "year" | "included";
 export type CatalogView = "grid" | "list";
 export interface CatalogQuery {
@@ -85,9 +78,7 @@ export function createCatalogQuery(router: Router) {
         ? embodiedCategories.find(
             (category) => category.id === query.value.category,
           )
-        : query.value.category === healthcareCategory.id
-          ? healthcareCategory
-          : categoryById.get(query.value.category),
+        : categoryById.get(query.value.category) ?? topicById.get(query.value.category),
     ),
     results,
     groupedResults,
@@ -188,9 +179,7 @@ export function filterCatalog(query: CatalogQuery, embodied = false) {
       (!query.category ||
         (embodied
           ? item.embodied?.tasks.some((task) => task === query.category)
-          : query.category === healthcareCategory.id
-            ? healthcareCategoryByBenchmarkId.has(item.id)
-            : item.category === query.category)) &&
+          : item.category === query.category || item.topic === query.category)) &&
       (!query.publisher || item.publisher === query.publisher) &&
       (!query.sample || item.sampleAccess.status === query.sample) &&
       (!query.kind || item.kind === query.kind) &&
@@ -262,11 +251,6 @@ for (const item of benchmarks) {
     (catalogStats.categoryCounts.get(item.category) || 0) + 1,
   );
 }
-catalogStats.categoryCounts.set(
-  healthcareCategory.id,
-  healthcareBenchmarks.length,
-);
-
 export const embodiedCatalogStats = {
   localCount: embodiedBenchmarks.filter(
     (item) => item.sampleAccess.status === "local",

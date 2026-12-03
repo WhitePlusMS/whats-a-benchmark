@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useId } from "vue";
-import { kindLabels } from "../content/catalog";
+import { kindLabels, topicById } from "../content/catalog";
 import type { Category } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
 import type {
@@ -23,6 +23,7 @@ const props = defineProps<{
 const emit = defineEmits<{ change: [key: CatalogFilterKey, value: string] }>();
 // 桌面和手机复用同一套控件，各实例仍有唯一的 label/id。
 const id = useId();
+const selectedCategory = computed(() => props.taskOnly ? props.query.category : topicById.get(props.query.category)?.parent.id ?? props.query.category);
 function namedOptions(values: Set<string>, labels: Readonly<Record<string, string>>) {
   return [...values].map((value) => ({ value, label: labels[value] ?? value }));
 }
@@ -64,11 +65,11 @@ const fields = computed(() => {
 </script>
 <template>
   <div class="catalog-filter-content">
-    <div class="filter-heading">{{ taskOnly ? "任务分类" : "能力分类" }}</div>
+    <div class="filter-heading">{{ taskOnly ? "任务分类" : "评测分类" }}</div>
     <div
       class="category-filters"
       role="group"
-      :aria-label="taskOnly ? '任务分类' : '能力分类'"
+      :aria-label="taskOnly ? '任务分类' : '评测分类'"
     >
       <button
         class="category-filter"
@@ -83,8 +84,8 @@ const fields = computed(() => {
         v-for="cat in categories"
         :key="cat.id"
         class="category-filter"
-        :class="{ active: query.category === cat.id }"
-        :aria-pressed="query.category === cat.id"
+        :class="{ active: selectedCategory === cat.id }"
+        :aria-pressed="selectedCategory === cat.id"
         :disabled="!categoryCounts.get(cat.id) && query.category !== cat.id"
         @click="
           emit('change', 'category', query.category === cat.id ? '' : cat.id)
