@@ -89,6 +89,18 @@ const publisherHostedLogos = new Map([
     "inclusionmed-collaboration",
     "https://raw.githubusercontent.com/panuvi/inclusionmed/bfa63c526093a38dc1476e4740157fa9145dae57/assets/brand/inclusionmed-favicon.svg",
   ],
+  [
+    "stanford-medagent-team",
+    "https://stanfordmlgroup.github.io/img/stanfordmlgrouplogo.svg",
+  ],
+  [
+    "traversal-orca",
+    "https://cdn.prod.website-files.com/69b7cf82f441917cfe884de9/69e7968ef0fa998cb27f137f_traversal-primary-logo-black.svg",
+  ],
+  [
+    "sjtu-agentehr",
+    "https://global.sjtu.edu.cn/en/assets/images/logo_white_130.png",
+  ],
 ]);
 const brandFields = {
   id: idSchema,
