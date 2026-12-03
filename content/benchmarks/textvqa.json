@@ -1,0 +1,258 @@
+{
+  "id": "textvqa",
+  "status": "published",
+  "order": 27242,
+  "name": "TextVQA",
+  "subtitle": "真实场景文字读图问答",
+  "category": "multimodal",
+  "tags": [
+    "视觉问答",
+    "OCR"
+  ],
+  "publisher": "Facebook AI Research 与 Georgia Tech 作者团队",
+  "brandIds": [
+    "meta"
+  ],
+  "year": 2019,
+  "releaseDate": "2019-04-18",
+  "version": "原始 TextVQA；站内案例用 v0.5.1",
+  "kind": "original",
+  "aliases": [
+    "TextVQA v0.5.1",
+    "Text Visual Question Answering"
+  ],
+  "researchStatus": "pass",
+  "officialDefinition": {
+    "summary": "根据真实照片中的文字回答问题，考查读取标签、招牌和物体上的字并据此作答。",
+    "task": "给定一张照片和自然语言问题，读取相关区域的文字，必要时结合图像和文字推理，再写出答案。",
+    "sourceUrls": [
+      "https://textvqa.org/dataset/",
+      "https://arxiv.org/abs/1904.08920v1"
+    ]
+  },
+  "taskContract": {
+    "input": "自然场景图像与英文问题；作者另供 OCR token 作为可选输入资料。",
+    "output": "一条自由文本答案，不必输出文字位置或识别整张图片。",
+    "environment": "按官方划分评估；模型输出用与 VQA 一致的人工答案共识分计分。",
+    "sourceUrls": [
+      "https://textvqa.org/dataset/",
+      "https://arxiv.org/abs/1904.08920v1",
+      "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "来自 Open Images 的照片问答，训练与验证问题配有人类参考答案；发布方将 OCR token 与问答文件分开。",
+    "disclosure": "partial",
+    "scale": [
+      "论文报告 28,408 张图、45,336 个问题。",
+      "v0.5.1 的验证文件含 5,000 条问题。"
+    ],
+    "splits": [
+      "train / val / test；站内只展示带人工参考的 val，不充当官方测试成绩。"
+    ],
+    "fields": [
+      "question_id",
+      "image_id",
+      "question",
+      "answers",
+      "flickr_300k_url"
+    ],
+    "files": [
+      "TextVQA_0.5.1_val.json：公开验证问答。"
+    ],
+    "sourceUrls": [
+      "https://textvqa.org/dataset/",
+      "https://arxiv.org/abs/1904.08920v1",
+      "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [],
+    "url": "https://textvqa.org/dataset/",
+    "sourceUrls": [
+      "https://textvqa.org/dataset/",
+      "https://huggingface.co/datasets/facebook/textvqa",
+      "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "问答标注：CC BY 4.0；同题照片《Old Light Switches》：Paul Cross，CC BY 2.0。",
+    "scope": "仅对本站展示的这一条问答与这张已核对许可的照片作明确署名。",
+    "boundaries": [
+      "不把问答标注许可套用到 Flickr 照片。这里使用作者验证文件所列的同题 640 像素缩略图，不裁切、不重绘。"
+    ],
+    "sourceUrls": [
+      "https://textvqa.org/dataset/",
+      "https://www.flickr.com/photos/paulcross/4333070249/",
+      "https://creativecommons.org/licenses/by/2.0/",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认案例展示 v0.5.1 验证集第 34612 号题的照片和原题，参考答案可展开。",
+    "url": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+    "sourceUrls": [
+      "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+      "https://www.flickr.com/photos/paulcross/4333070249/"
+    ]
+  },
+  "metric": {
+    "name": "VQA Accuracy（人工答案共识）",
+    "description": "对预测和 10 条人工答案做归一化，逐一留出一个人工答案，用其余答案的匹配数除以 3（最高为 1），对 10 次留出均值再按题平均。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/1904.08920v1",
+      "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "共识分反映与标注者答案的一致程度；同义表达不一定得到同样的分数。",
+      "sourceUrls": [
+        "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+      ]
+    },
+    {
+      "text": "官方问答分数不能单独归因于 OCR 模块；也可能取决于文字定位、理解和答案生成。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/1904.08920v1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/abs/1904.08920v1",
+      "label": "原始论文预印本"
+    },
+    {
+      "role": "data",
+      "url": "https://textvqa.org/dataset/",
+      "label": "作者下载与数据许可"
+    },
+    {
+      "role": "data",
+      "url": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+      "label": "v0.5.1 验证文件 · question_id 34612"
+    },
+    {
+      "role": "data",
+      "url": "https://www.flickr.com/photos/paulcross/4333070249/",
+      "label": "Paul Cross 的同题照片与署名"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py",
+      "label": "Facebook Research MMF · 参考评分实现"
+    },
+    {
+      "role": "readme",
+      "url": "https://huggingface.co/qvac/VisionPsy2-850M#evaluation",
+      "label": "Tether VisionPsy2 评估表 · TextVQA"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/facebook/textvqa",
+      "label": "Facebook TextVQA 数据卡"
+    },
+    {
+      "role": "access",
+      "url": "https://creativecommons.org/licenses/by/2.0/",
+      "label": "照片许可 CC BY 2.0"
+    },
+    {
+      "role": "access",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "label": "问答标注许可 CC BY 4.0"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "interpretation": {
+    "versionChanges": {
+      "text": "发布日期为原始论文 v1 首次公开日，不是 v0.5.1 下载版本的上线时间。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/1904.08920v1",
+        "https://textvqa.org/dataset/"
+      ]
+    }
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-12-03",
+    "samples": [
+      {
+        "id": "textvqa-val-34612",
+        "title": "读开关上的字",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "根据照片判断这几个开关处于打开还是关闭状态，用简短英文回答。\n\n原题：are these switches on or off?",
+        "answer": "off（10 条人工参考答案一致）",
+        "explanation": "需要从同题照片上读取开关的状态文字。计分比较简短英文回答和人工答案，不要求输出文字框。",
+        "raw": {
+          "question": "are these switches on or off?",
+          "image_id": "4dc59c7e57fa8968",
+          "image_classes": [
+            "Food",
+            "Light switch"
+          ],
+          "flickr_original_url": "https://c1.staticflickr.com/3/2686/4333070249_6b317f3a62_o.jpg",
+          "flickr_300k_url": "https://c2.staticflickr.com/3/2686/4333070249_384da2502d_z.jpg",
+          "image_width": 1024,
+          "image_height": 683,
+          "answers": [
+            "off",
+            "off",
+            "off",
+            "off",
+            "off",
+            "off",
+            "off",
+            "off",
+            "off",
+            "off"
+          ],
+          "question_tokens": [
+            "are",
+            "these",
+            "switches",
+            "on",
+            "or",
+            "off"
+          ],
+          "question_id": 34612,
+          "set_name": "val"
+        },
+        "source": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "license": "题目与原始答案 CC BY 4.0；Paul Cross 摄影 CC BY 2.0。",
+        "licensePath": "licenses/textvqa-val-34612.txt",
+        "split": "v0.5.1 · val · question_id 34612",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/textvqa-val-34612.jpg",
+            "width": 640,
+            "height": 427,
+            "alt": "同题原图：木板上的三个旧式开关。",
+            "source": "https://www.flickr.com/photos/paulcross/4333070249/",
+            "caption": "《Old Light Switches》，Paul Cross，CC BY 2.0；作者数据指向的 Flickr 640 px 缩略图，本站未修改。"
+          }
+        ],
+        "references": [
+          {
+            "label": "原始标注文件：检索 question_id 34612",
+            "url": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+          },
+          {
+            "label": "同题原照片及 CC BY 2.0 署名",
+            "url": "https://www.flickr.com/photos/paulcross/4333070249/"
+          }
+        ]
+      }
+    ]
+  }
+}
