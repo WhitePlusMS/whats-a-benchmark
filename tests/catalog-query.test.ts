@@ -378,18 +378,31 @@ test("医疗健康分类可检索 MedGuardBench，保留原能力分类和详情
   );
 });
 
-const frontierPairs = [
-  ["frontierscience", "frontierscience-research"],
-  ["frontiermath-v2-tiers-1-3", "frontiermath-v2-tier-4"],
-] as const;
-
-function assertFrontierPairs(ids: readonly string[]) {
-  for (const [first, second] of frontierPairs) {
-    const i = ids.indexOf(first);
-    assert.notEqual(i, -1);
-    assert.equal(ids[i + 1], second);
+test("AI4S selects exactly the 12 migrated benchmarks without changing routes", () => {
+  const expected = [
+    "biomysterybench",
+    "frontierphysics",
+    "frontierscience-research",
+    "genebench-pro",
+    "labbench2",
+    "lifescibench",
+    "matbench-discovery",
+    "scienceagentbench-verified",
+    "scicode",
+    "scicode-verified",
+    "singlecellbench",
+    "terminal-bench-science-0-1",
+  ].sort();
+  const results = filterCatalog(parseCatalogQuery({ category: "ai4s" }));
+  assert.deepEqual(results.map(({ id }) => id).sort(), expected);
+  for (const item of results) {
+    assert.equal(benchmarkSearchTarget(item), `/benchmarks/${item.id}/`);
   }
-}
+  assert.equal(
+    benchmarks.find(({ id }) => id === "frontierscience")?.category,
+    "reasoning",
+  );
+});
 
 test("default directory and selected category keep the actual Frontier publishers adjacent", async () => {
   const router = createTestRouter();
@@ -426,7 +439,14 @@ test("default directory and selected category keep the actual Frontier publisher
     }
   }
   const reasoning = groups.find(({ category }) => category.id === "reasoning")!;
-  assertFrontierPairs(reasoning.items.map(({ id }) => id));
+  const frontierMathIndex = reasoning.items.findIndex(
+    ({ id }) => id === "frontiermath-v2-tiers-1-3",
+  );
+  assert.notEqual(frontierMathIndex, -1);
+  assert.equal(
+    reasoning.items[frontierMathIndex + 1]?.id,
+    "frontiermath-v2-tier-4",
+  );
   for (const view of ["grid", "list"]) {
     await router.push({ path: "/", query: { category: "reasoning", view } });
     assert.equal(catalog.groupedResults.value.length, 0);
