@@ -1,0 +1,148 @@
+{
+  "id": "clinseek-bench",
+  "status": "published",
+  "order": 472,
+  "name": "ClinSeek-Bench",
+  "subtitle": "从病历及影像中主动查找证据",
+  "category": "work",
+  "tags": [
+    "医疗健康",
+    "电子病历"
+  ],
+  "publisher": "UC Santa Cruz VLAA / NVIDIA",
+  "brandIds": [
+    "nvidia"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-05-19",
+  "kind": "original",
+  "version": "Text / MM；当前授权条件以作者数据卡为准",
+  "aliases": [],
+  "related": [],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-04",
+  "sources": [
+    {
+      "label": "论文首版与修订记录",
+      "url": "https://arxiv.org/abs/2605.20176",
+      "role": "definition"
+    },
+    {
+      "label": "官方项目与评分方式",
+      "url": "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+      "role": "readme"
+    },
+    {
+      "label": "数据卡与受控上游入口",
+      "url": "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench",
+      "role": "data"
+    },
+    {
+      "label": "Google MedGemma 2 正式评测",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "role": "leaderboard"
+    }
+  ],
+  "officialDefinition": {
+    "summary": "比较模型自动查找病历证据和直接得到人工精选证据时的临床任务表现。",
+    "task": "在限定病历时间范围内查找足够的证据，再回答给定问题。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.20176",
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+    ]
+  },
+  "taskContract": {
+    "input": "任务问题与电子病历证据；MM 分支还包含胸部 X 线影像。",
+    "output": "返回与任务定义相符的标签集合。",
+    "environment": "任务可比较人工精选证据与借助作者工具检索原始病历的两种设置。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.20176",
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+    ]
+  },
+  "dataProfile": {
+    "summary": "Text：1,800 题、13 类；MM：989 题、6 类。",
+    "disclosure": "partial",
+    "scale": [
+      "Text：1,800 题、13 类；MM：989 题、6 类。"
+    ],
+    "splits": [
+      "Text 与 MM；同题可分别用精选证据、主动检索两种协议。"
+    ],
+    "fields": [
+      "问题、参考标签、查询时间范围和证据定位。"
+    ],
+    "files": [],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.20176",
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+      "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+    ]
+  },
+  "dataAccess": {
+    "status": "gated",
+    "requirements": [
+      "题目元数据可查；完整执行需要依规取得 MIMIC 系列病历与影像，数据卡不分发底层资料。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.20176",
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+      "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+    ],
+    "url": "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "作者代码或元数据的许可不覆盖受控病历与原始图像。",
+    "scope": "本站只在允许范围内展示任务证据，不提供敏感记录或配置。",
+    "boundaries": [
+      "题目元数据可查；完整执行需要依规取得 MIMIC 系列病历与影像，数据卡不分发底层资料。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.20176",
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+      "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+    ]
+  },
+  "metric": {
+    "name": "逐题 F1 的平均值",
+    "description": "先对每题的预测标签集合与参考标签集合算 F1，再跨题取平均；单标签时等价于准确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.20176",
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "证据输入方式和可查的时间范围影响结果；不能把一种协议的分数当成另一种协议。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2605.20176",
+        "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+      ]
+    }
+  ],
+  "interpretation": {
+    "comparison": {
+      "text": "MedGemma 2 模型卡标注不使用网页搜索，并报 4B 44.0、26B MoE 49.1 F1；不把这条汇总自行拆成 Text 或 MM。",
+      "sourceUrls": [
+        "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "日期指论文首个预印本。后续修订与数据变更见作者记录。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2605.20176"
+      ]
+    }
+  ],
+  "sampleAccess": {
+    "status": "restricted",
+    "reason": "官方公开题目结构和验证协议。完整任务依赖经许可取得的 MIMIC 病历与影像，本站不展示含病例内容的真题或原图。",
+    "sourceUrls": [
+      "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+    ]
+  }
+}
