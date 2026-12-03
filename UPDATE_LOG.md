@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-04 · 补齐 MiniMax-M4 表 2 的 30 项评测
+
+- content/benchmarks/ 新增八项缺失评测与四个明确版本，逐项登记发布方、任务、指标、公开范围与来源。
+- content/releases.json 新增 M4 发布资料并关联 30 个唯一条目。docs/research/2026-12-04-minimax-m4.md 保存五组逐行映射及版本核对依据。已从构建产物核对全部 30 个详情链接，内部评测仅展示报告已披露的协议。
+
 ## 2026-12-04 · 重新划分模型评测主类
 
 - content/categories.json 与 content/benchmarks/ 按任务重排十个主类，并保留 AI4S 专题。条目仅更新分类与专题字段。
