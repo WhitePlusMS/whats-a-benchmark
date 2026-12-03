@@ -1,0 +1,283 @@
+{
+  "id": "pope",
+  "status": "published",
+  "order": 27243,
+  "name": "POPE",
+  "subtitle": "用是非题检测图像物体幻觉",
+  "category": "multimodal",
+  "tags": [
+    "视觉问答",
+    "幻觉评测"
+  ],
+  "publisher": "中国人民大学高瓴人工智能学院 RUC AI Box 作者团队",
+  "brandIds": [
+    "ruc-ai-box"
+  ],
+  "year": 2023,
+  "releaseDate": "2023-05-17",
+  "version": "原始 COCO 协议（Random、Popular、Adversarial）；非 POPE v2",
+  "kind": "original",
+  "aliases": [
+    "Polling-based Object Probing Evaluation",
+    "POPE COCO"
+  ],
+  "researchStatus": "pass",
+  "related": [],
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "officialDefinition": {
+    "summary": "逐个询问图像中是否存在某个物体，用真实和不存在的物体检测视觉模型的物体幻觉。",
+    "task": "给定图像和针对某个物体的存在性问题，回答 yes 或 no。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2305.10355v1",
+      "https://github.com/RUCAIBox/POPE"
+    ]
+  },
+  "taskContract": {
+    "input": "同题图像和一条是否含有指定物体的问题。",
+    "output": "一条二元 yes/no 答案。",
+    "environment": "按作者标注的正例及构造的负例评分。Random 随机抽取负例，Popular 侧重常见物体，Adversarial 侧重与图中物体共现的类别。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2305.10355v1",
+      "https://github.com/RUCAIBox/POPE"
+    ]
+  },
+  "dataProfile": {
+    "summary": "COCO val2014 实例图像和作者构造的是非题。",
+    "disclosure": "complete",
+    "scale": [
+      "这里对应原版 COCO 500 张抽样图；每种负例协议有 3,000 条问答。"
+    ],
+    "splits": [
+      "Random、Popular、Adversarial 是评测协议，不是训练、验证或测试划分。站内例题来自 Random。"
+    ],
+    "fields": [
+      "question_id",
+      "image",
+      "text",
+      "label"
+    ],
+    "files": [
+      "output/coco/coco_pope_random.json：JSONL，文件后缀为 .json。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2305.10355v1",
+      "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+      "https://github.com/RUCAIBox/POPE"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [],
+    "url": "https://github.com/RUCAIBox/POPE",
+    "sourceUrls": [
+      "https://github.com/RUCAIBox/POPE",
+      "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+      "https://cocodataset.org/#explore?id=461331"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "题目仓库 MIT；同题照片《“Suggestions”》由 Doug Waldron 拍摄，CC BY-SA 2.0。",
+    "scope": "本站仅展示经单独核对署名与权利的这一张 COCO JPEG。",
+    "boundaries": [
+      "本站不裁切或重新编码 COCO 原始发布 JPEG，不把数据或代码许可套用到其他图。"
+    ],
+    "sourceUrls": [
+      "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/LICENSE",
+      "https://www.flickr.com/photos/dougww/3955838224/",
+      "https://creativecommons.org/licenses/by-sa/2.0/",
+      "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "两条真实 Random 问答共用同一张 COCO 图，参考答案可分别展开。",
+    "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+    "sourceUrls": [
+      "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+      "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg"
+    ]
+  },
+  "metric": {
+    "name": "F1（yes 为正类）",
+    "description": "按二元分类计算 yes 的精确率和召回率，取调和平均；脚本同时报告准确率、精确率、召回率和 yes 的比例。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2305.10355v1",
+      "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "只测试被问到的物体是否存在，不直接衡量长描述中的其他类型幻觉。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2305.10355v1"
+      ]
+    },
+    {
+      "text": "负例选择会改变题目难度；不同协议的数值不能无条件合并比较。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2305.10355v1",
+        "https://github.com/RUCAIBox/POPE"
+      ]
+    }
+  ],
+  "interpretation": {
+    "versionChanges": {
+      "text": "日期为 arXiv v1 的首次公开日。本站两例来自作者固定版本的原始 COCO Random 文件，不声称出现在某一个模型的运行轨迹中。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2305.10355v1",
+        "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+        "https://huggingface.co/qvac/VisionPsy2-850M"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/abs/2305.10355v1",
+      "label": "POPE 原始论文 v1"
+    },
+    {
+      "role": "readme",
+      "url": "https://github.com/RUCAIBox/POPE",
+      "label": "RUC AI Box 原项目"
+    },
+    {
+      "role": "data",
+      "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+      "label": "作者固定 Random 数据"
+    },
+    {
+      "role": "data",
+      "url": "https://cocodataset.org/#explore?id=461331",
+      "label": "COCO Explorer · 图像 ID 461331"
+    },
+    {
+      "role": "data",
+      "url": "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg",
+      "label": "COCO val2014 同题图像"
+    },
+    {
+      "role": "data",
+      "url": "https://www.flickr.com/photos/dougww/3955838224/",
+      "label": "Doug Waldron 的原照片及许可"
+    },
+    {
+      "role": "access",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "label": "照片 CC BY-SA 2.0"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py",
+      "label": "作者原始评分代码"
+    },
+    {
+      "role": "access",
+      "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/LICENSE",
+      "label": "题目仓库 MIT"
+    },
+    {
+      "role": "readme",
+      "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+      "label": "Tether VisionPsy2 模型卡 · POPE (F1)"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-03",
+    "samples": [
+      {
+        "id": "pope-coco-random-47",
+        "title": "图中有没有微波炉？",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "图中有没有微波炉？请用 yes 或 no 回答。\n\n原题：Is there a microwave in the image?",
+        "answer": "yes",
+        "explanation": "判断的是照片里能否看到该电器；说明牌提到某个物体，并不能单独证明它出现在画面中。",
+        "raw": {
+          "question_id": 47,
+          "image": "COCO_val2014_000000461331.jpg",
+          "text": "Is there a microwave in the image?",
+          "label": "yes"
+        },
+        "source": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+        "license": "题目仓库 MIT；照片 Doug Waldron，CC BY-SA 2.0。",
+        "licensePath": "licenses/pope-coco-461331.txt",
+        "split": "COCO val2014 · Random · question_id 47",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/pope-coco-461331.jpg",
+            "width": 640,
+            "height": 480,
+            "alt": "同题原始室内照片，架子及旁边的说明牌。",
+            "source": "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg",
+            "caption": "《“Suggestions”》，Doug Waldron，CC BY-SA 2.0。本站使用 COCO val2014 发布的同题 JPEG，未修改。"
+          }
+        ],
+        "references": [
+          {
+            "label": "固定数据文件",
+            "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json"
+          },
+          {
+            "label": "照片署名与许可",
+            "url": "https://www.flickr.com/photos/dougww/3955838224/"
+          },
+          {
+            "label": "COCO 同题图像",
+            "url": "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg"
+          }
+        ]
+      },
+      {
+        "id": "pope-coco-random-48",
+        "title": "图中有没有笔记本电脑？",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "图中有没有笔记本电脑？请用 yes 或 no 回答。\n\n原题：Is there a laptop in the image?",
+        "answer": "no",
+        "explanation": "聚焦题目指定的物体类别。看到一个矩形外壳并不够，还要把笔记本电脑与场景中的其他设备区分开。",
+        "raw": {
+          "question_id": 48,
+          "image": "COCO_val2014_000000461331.jpg",
+          "text": "Is there a laptop in the image?",
+          "label": "no"
+        },
+        "source": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+        "license": "题目仓库 MIT；照片 Doug Waldron，CC BY-SA 2.0。",
+        "licensePath": "licenses/pope-coco-461331.txt",
+        "split": "COCO val2014 · Random · question_id 48",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/pope-coco-461331.jpg",
+            "width": 640,
+            "height": 480,
+            "alt": "同题原始室内照片，架子及旁边的说明牌。",
+            "source": "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg",
+            "caption": "《“Suggestions”》，Doug Waldron，CC BY-SA 2.0。本站使用 COCO val2014 发布的同题 JPEG，未修改。"
+          }
+        ],
+        "references": [
+          {
+            "label": "固定数据文件",
+            "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json"
+          },
+          {
+            "label": "照片署名与许可",
+            "url": "https://www.flickr.com/photos/dougww/3955838224/"
+          },
+          {
+            "label": "COCO 同题图像",
+            "url": "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg"
+          }
+        ]
+      }
+    ]
+  }
+}
