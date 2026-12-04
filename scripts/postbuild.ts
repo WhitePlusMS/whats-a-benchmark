@@ -2,7 +2,7 @@ import { readFile, writeFile, copyFile, mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { verifyBuild } from "./verify-public-output";
 import {
-  healthcareCategory,
+  healthcareCategoryId,
   legacyHealthcarePath,
 } from "../src/content/healthcare";
 const { entries: benchmarks } = await verifyBuild();
@@ -32,7 +32,7 @@ for (const route of routes) {
 // Pages has no server redirect rules. The old URL is a forwarder, not a second
 // indexed catalog. Relative URLs work both at / and under the Pages base path.
 const legacyDirectory = `dist${legacyHealthcarePath}`;
-const healthcareDestination = `../?category=${healthcareCategory.id}`;
+const healthcareDestination = `../?category=${healthcareCategoryId}`;
 await mkdir(legacyDirectory, { recursive: true });
 await writeFile(
   `${legacyDirectory}index.html`,

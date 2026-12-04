@@ -4,6 +4,8 @@ import { useHead } from "@unhead/vue";
 import { useRoute } from "vue-router";
 import {
   benchmarks,
+  categories,
+  topicById,
   embodiedBenchmarks,
   embodiedCategories,
   kindLabels,
@@ -24,7 +26,6 @@ import {
   catalogInclusionMonths,
   filterCatalog,
   formatInclusionMonth,
-  modelFilterCategories,
 } from "../lib/catalogQuery";
 import { normalizeName, searchBenchmarks } from "../lib/search";
 
@@ -37,7 +38,7 @@ const inclusionMonths = computed(() =>
   catalogInclusionMonths(visibleBenchmarks.value),
 );
 const filterCategories = computed(() =>
-  isEmbodied.value ? embodiedCategories : modelFilterCategories,
+  isEmbodied.value ? embodiedCategories : categories,
 );
 useHead(() => ({
   title: `${isEmbodied.value ? "具身智能" : "到底测什么？"} · what's a benchmark?`,
@@ -84,6 +85,10 @@ const {
   setFilter: updateFilter,
   relaxFilters,
 } = useCatalogQuery();
+const selectedParent = computed(() =>
+  isEmbodied.value ? undefined : topicById.get(query.value.category)?.parent
+    ?? categories.find((category) => category.id === query.value.category),
+);
 // 清空过滤时复用已渲染的目录，避免重新挂载数百张卡片。
 const cachedGroups = shallowRef(groupedResults.value);
 let cachedSort = cachedGroups.value.length ? query.value.sort : undefined;
@@ -123,7 +128,6 @@ const categoryCounts = computed(
     new Map(
       filterCategories.value.map((category) => [
         category.id,
-        // 专题分类与原能力分类复用同一筛选规则，避免医疗专区被错误计为零。
         filterCatalog(
           { ...query.value, category: category.id },
           isEmbodied.value,
@@ -145,11 +149,11 @@ const activeFilters = computed(() =>
   [
     {
       key: "category",
-      label: isEmbodied.value ? "任务" : "能力",
+      label: isEmbodied.value ? "任务" : "分类",
       value: query.value.category
         ? currentCategory.value?.name || query.value.category
         : "",
-      remove: isEmbodied.value ? "移除任务分类" : "移除能力分类",
+      remove: isEmbodied.value ? "移除任务分类" : "移除评测分类",
     },
     {
       key: "publisher",
@@ -273,7 +277,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
           {{
             isEmbodied
               ? "按任务查看机器人与物理交互基准的数据来源、真实样例与评估方法。"
-              : "按能力查看每项基准的任务定义、真实样例、评分方式与版本关系。"
+              : "按任务领域查看每项基准的任务定义、真实样例、评分方式与版本关系。"
           }}
         </p>
       </div>
@@ -291,7 +295,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
             :placeholder="
               isEmbodied
                 ? '搜索具身评测、任务或发布方…'
-                : '搜索评测、能力或发布方…'
+                : '搜索评测、分类或发布方…'
             "
           /><button
             v-if="query.q"
@@ -361,7 +365,13 @@ function setFilter(key: CatalogFilterKey, value: string) {
               query.category ? currentCategory?.name || "评测目录" : "全部评测"
             }}<span>{{ results.length }} 项</span>
           </h2>
-          <p v-if="query.category">{{ currentCategory?.description }}</p>
+          <p v-if="currentCategory && 'description' in currentCategory">{{ currentCategory.description }}</p>
+          <nav v-if="selectedParent?.topics" aria-label="分类专题" class="catalog-topics">
+            <button v-for="topic in selectedParent.topics" :key="topic.id"
+              :aria-pressed="query.category === topic.id"
+              @click="setFilter('category', query.category === topic.id ? selectedParent.id : topic.id)"
+            >{{ topic.name }}</button>
+          </nav>
         </div>
         <div class="result-controls">
           <UiSelectMenu

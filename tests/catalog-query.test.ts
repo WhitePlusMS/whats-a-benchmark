@@ -9,8 +9,7 @@ import {
 } from "../src/content/catalog";
 import {
   healthcareBenchmarks,
-  healthcareCategory,
-  healthcareCategoryByBenchmarkId,
+  healthcareCategoryId,
   legacyHealthcarePath,
 } from "../src/content/healthcare";
 import { benchmarkSearchTarget, searchBenchmarks } from "../src/lib/search";
@@ -23,7 +22,6 @@ import {
   groupByPublisher,
   hasCatalogFilters,
   parseCatalogQuery,
-  modelFilterCategories,
   resetCatalogQuery,
   updateCatalogQuery,
 } from "../src/lib/catalogQuery";
@@ -39,7 +37,7 @@ function createTestRouter() {
         path: legacyHealthcarePath,
         redirect: (to) => ({
           path: "/",
-          query: { ...to.query, category: healthcareCategory.id },
+          query: { ...to.query, category: healthcareCategoryId },
           hash: to.hash,
         }),
       },
@@ -278,20 +276,37 @@ test("具身目录只包含具身评测，同一评测可按多个任务找到",
   );
 });
 
-test("医疗健康是模型目录的一个筛选项，原能力和详情路径不变", () => {
-  const id = healthcareCategory.id;
-  assert.deepEqual(modelFilterCategories.slice(0, -1), categories);
-  assert.equal(modelFilterCategories.at(-1)?.name, "医疗健康");
-  assert.ok(healthcareBenchmarks.length >= 8);
-  assert.equal(
-    healthcareBenchmarks.length,
-    healthcareCategoryByBenchmarkId.size,
-  );
-  assert.equal(
-    catalogStats.categoryCounts.get(id),
-    healthcareBenchmarks.length,
-  );
+test("任务主类统一同系列版本，且专题只包含所属主类的评测", () => {
+  const cases = {
+    coding: ["artificial-analysis-coding-agent-index", "artificial-analysis-coding-agent-index-v2-0", "artificial-analysis-coding-agent-index-v2-1", "arena-webdev", "terminal-bench-4-1"],
+    research: ["terminal-bench-science-0-1", "frontiercs-2", "posttrainbench-1-2"],
+    agents: ["gdpx", "osworld-2-1", "arena-agent"],
+    work: ["excel-emb", "finance-agent"],
+    chips: ["build-a-chip-bench"],
+    law: ["legalbench"],
+    creation: ["design-arena"],
+    understanding: ["ocrbench-v2"],
+    performance: ["aa-agentperf"],
+    overall: ["livebench"],
+  };
+  for (const [category, expected] of Object.entries(cases)) {
+    const ids = new Set(filterCatalog(parseCatalogQuery({ category })).map((item) => item.id));
+    for (const id of expected) assert.ok(ids.has(id), category + " / " + id);
+  }
+  for (const parent of categories)
+    for (const topic of parent.topics ?? []) {
+      const items = filterCatalog(parseCatalogQuery({ category: topic.id }));
+      assert.ok(items.length);
+      assert.ok(items.every((item) => item.category === parent.id));
+    }
+});
 
+test("医疗健康是模型目录的一个筛选项，归入医疗与法律主类", () => {
+  const id = healthcareCategoryId;
+  assert.equal(categories.length, 10);
+  assert.equal(categories.some((category) => category.id === id), false);
+  assert.ok(healthcareBenchmarks.length >= 10);
+  assert.equal([...catalogStats.categoryCounts.values()].reduce((a, b) => a + b, 0), benchmarks.length);
   const healthcare = filterCatalog(parseCatalogQuery({ category: id }));
   assert.deepEqual(
     healthcare.map((item) => item.id).sort(),
@@ -303,7 +318,7 @@ test("医疗健康是模型目录的一个筛选项，原能力和详情路径�
   );
   assert.equal(filterCatalog(parseCatalogQuery({})).length, benchmarks.length);
   const fromDoctorFilter = filterCatalog(
-    parseCatalogQuery({ category: "agents", q: "PhysicianBench" }),
+    parseCatalogQuery({ category: "medical-legal", q: "PhysicianBench" }),
   )[0];
   const fromHealthFilter = healthcare.find(
     (item) => item.id === "physicianbench",
@@ -324,7 +339,7 @@ test("模型目录医疗健康和搜索叠加，清空回到模型目录，旧�
   const catalog = createCatalogQuery(router);
   assert.equal(router.currentRoute.value.path, "/");
   assert.equal(router.currentRoute.value.hash, "#catalog");
-  assert.equal(catalog.query.value.category, healthcareCategory.id);
+  assert.equal(catalog.query.value.category, healthcareCategoryId);
   assert.equal(catalog.query.value.q, "PhysicianBench");
   assert.equal(catalog.query.value.view, "list");
   assert.equal(catalog.currentCategory.value?.name, "医疗健康");
@@ -342,16 +357,16 @@ test("模型目录医疗健康和搜索叠加，清空回到模型目录，旧�
   assert.ok(catalog.results.value.some((item) => item.id === "terminal-bench-4"));
 });
 
-test("医疗健康分类可检索 InclusionMed，保留原能力分类和详情路径", () => {
+test("医疗健康分类可检索 InclusionMed，与主类共用详情", () => {
   const fromHealthcare = filterCatalog(
-    parseCatalogQuery({ category: healthcareCategory.id, q: "InclusionMed" }),
+    parseCatalogQuery({ category: healthcareCategoryId, q: "InclusionMed" }),
   );
   assert.deepEqual(
     fromHealthcare.map((item) => item.id),
     ["inclusionmed-index"],
   );
   const fromCapability = filterCatalog(
-    parseCatalogQuery({ category: "general", q: "InclusionMed" }),
+    parseCatalogQuery({ category: "medical-legal", q: "InclusionMed" }),
   )[0];
   assert.equal(fromHealthcare[0], fromCapability);
   assert.equal(
@@ -360,16 +375,16 @@ test("医疗健康分类可检索 InclusionMed，保留原能力分类和详情�
   );
 });
 
-test("医疗健康分类可检索 MedGuardBench，保留原能力分类和详情路径", () => {
+test("医疗健康分类可检索 MedGuardBench，与主类共用详情", () => {
   const fromHealthcare = filterCatalog(
-    parseCatalogQuery({ category: healthcareCategory.id, q: "MedGuardBench" }),
+    parseCatalogQuery({ category: healthcareCategoryId, q: "MedGuardBench" }),
   );
   assert.deepEqual(
     fromHealthcare.map((item) => item.id),
     ["medguardbench"],
   );
   const fromCapability = filterCatalog(
-    parseCatalogQuery({ category: "alignment", q: "MedGuardBench" }),
+    parseCatalogQuery({ category: "medical-legal", q: "MedGuardBench" }),
   )[0];
   assert.equal(fromHealthcare[0], fromCapability);
   assert.equal(
@@ -400,7 +415,7 @@ test("AI4S keeps migrated and newly added science benchmarks discoverable", () =
   for (const id of expected) assert.ok(categoryIds.includes(id), id);
   assert.deepEqual(
     categoryIds,
-    benchmarks.filter(({ category }) => category === "ai4s").map(({ id }) => id).sort(),
+    benchmarks.filter(({ topic }) => topic === "ai4s").map(({ id }) => id).sort(),
   );
   for (const item of results) {
     assert.equal(benchmarkSearchTarget(item), `/benchmarks/${item.id}/`);
@@ -462,7 +477,7 @@ test("default directory and selected category keep the actual Frontier publisher
       reasoning.items.map(({ id }) => id),
     );
   }
-  await router.push({ path: "/", query: { category: healthcareCategory.id } });
+  await router.push({ path: "/", query: { category: healthcareCategoryId } });
   assert.deepEqual(
     catalog.results.value.map(({ id }) => id).sort(),
     healthcareBenchmarks.map(({ id }) => id).sort(),

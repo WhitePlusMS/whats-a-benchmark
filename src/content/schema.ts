@@ -26,6 +26,7 @@ export const categorySchema = z.strictObject({
   id: idSchema,
   name: text,
   description: text,
+  topics: z.array(z.strictObject({ id: idSchema, name: text })).optional(),
   glyph: z.enum([
     "code",
     "sigma",
@@ -428,6 +429,7 @@ export const entrySchema = z
     name: text,
     subtitle: text,
     category: idSchema,
+    topic: idSchema.optional(),
     // 具身评测以任务能力多选归类，原目录仍使用原有单一分类。
     embodied: z
       .strictObject({

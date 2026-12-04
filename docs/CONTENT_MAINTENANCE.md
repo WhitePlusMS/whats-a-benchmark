@@ -45,7 +45,7 @@ npm run build
 - `order`：编辑精选顺序，数值越小越靠前；同值按 ID 排列。
 - `name`、`subtitle`：正式名称和辅助描述；`subtitle` 用于检索。
 - `category`、`tags`：共享分类 ID 和能力标签。
-- 主分类按主要测量目标选择：修复或生成可运行程序用 `coding`；专业办公、金融、法律、医疗或科学工作产出用 `work`；通用浏览、终端或多工具执行用 `agents`；跨能力体系和综合指数用 `general`；故事、脚本、视觉设计作品用 `writing`。跨领域信息以现有 `tags` 补充，不新增第二套分类字段。
+- 每项模型评测按主要任务选一个主类，名称与顺序见 `content/categories.json`。金融办公归 work，医疗法律归 medical-legal，科研系统归 research，终端开发归 coding。专项指数跟随所测任务。需要专题时从所属主类的 topics 选择一个 ID 写入 topic。
 - 情绪理解和多轮交流按任务目标归入 `alignment`，不因输出是文字就归为写作。长篇故事生成用 `writing`，长文检索和跨文档推理用 `context`；PDF 文件格式本身不能决定其是否属于多模态。中文、自然语言翻译和编程语言分别写明确标签，避免含糊的“多语言”。
 - `publisher`、`brandIds`：完整发布方文字和标识 ID 数组，联合发布可引用多个 Logo；没有核实 Logo 时用空数组。
 - `year`、`version`、`kind`：首次年份（未知填 `null`）、具体版本、独立/子集/衍生/体系/内部类型。

@@ -1,5 +1,22 @@
 # 更新说明
 
+## 2026-12-04 · 同步合并期间新增的 11 项评测分类
+
+- content/benchmarks/ 下仅改主类或专题，沿用每项已有任务定义与评分资料。
+- medical-legal / healthcare：agentehr-bench.json、clinseek-bench.json、medagentbench.json、medcalc-bench-verified.json。
+- multimodal / understanding：chaos-bench-ocr.json、cmlocrbench.json、dai-asr-i18n.json、real5-omnidocbench.json、wild-omnidocbench.json、wildasr.json。
+- research：orca-bench.json。
+
+## 2026-12-04 · 补齐 MiniMax-M4 表 2 的 30 项评测
+
+- content/benchmarks/ 新增八项缺失评测与四个明确版本，逐项登记发布方、任务、指标、公开范围与来源。
+- content/releases.json 新增 M4 发布资料并关联 30 个唯一条目。docs/research/2026-12-04-minimax-m4.md 保存五组逐行映射及版本核对依据。已从构建产物核对全部 30 个详情链接，内部评测仅展示报告已披露的协议。
+
+## 2026-12-04 · 重新划分模型评测主类
+
+- content/categories.json 与 content/benchmarks/ 按任务重排十个主类，并保留 AI4S 专题。条目仅更新分类与专题字段。
+- src/、scripts/、tests/catalog-query.test.ts 统一目录、详情、专题筛选、数据校验与测试。docs/CONTENT_MAINTENANCE.md 同步维护规则。
+
 ## 2026-12-03 · Batch 1 待审卡片逐卡联网核验与样例补齐（21 张）
 
 对照《存量卡片审核暂停清单》与上游一手仓库/数据集，完成 Batch 1 全部 **21** 张待审卡片（数理与逻辑推理 13 张、编程与软件工程 4 张、图像/文档/音视频 2 张、知识与专业问答 1 张、Agent 与工具使用 1 张）的联网复核与增强：

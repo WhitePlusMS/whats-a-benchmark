@@ -50,6 +50,10 @@ export const embodiedCategories: Category[] = [
 ];
 export const byId = new Map(allBenchmarks.map((item) => [item.id, item]));
 export const categoryById = new Map(categories.map((item) => [item.id, item]));
+// 主类和专题共用 URL 筛选参数；专题只在所属主类中展开。
+export const topicById = new Map(categories.flatMap((parent) =>
+  (parent.topics ?? []).map((topic) => [topic.id, { ...topic, parent }] as const),
+));
 export const kindLabels = {
   original: "独立评测",
   subset: "评测子集",

@@ -91,7 +91,8 @@ export async function loadContent(
     await readJson(join(root, "content/releases.json")),
     "content/releases.json",
   );
-  unique(categories, "content/categories.json");
+  // 主类和专题共用 category 查询参数，ID 必须在两个层级内全局唯一。
+  unique(categories.flatMap((category) => [category, ...(category.topics ?? [])]), "content/categories.json");
   unique(brands, "content/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
@@ -141,8 +142,11 @@ export async function loadContent(
         component.id,
       );
     if (doc.status === "draft") continue;
+    const category = categories.find((cat) => cat.id === doc.category);
+    if (doc.topic)
+      checkReference(category?.topics?.some((topic) => topic.id === doc.topic) ?? false, file, "topic", doc.topic);
     checkReference(
-      categories.some((cat) => cat.id === doc.category),
+      !!category,
       file,
       "category",
       doc.category,

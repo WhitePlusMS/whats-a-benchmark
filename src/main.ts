@@ -9,7 +9,7 @@ import {
 import App from "./App.vue";
 import { allBenchmarks, byId } from "./content/catalog";
 import ExploreView from "./views/ExploreView.vue";
-import { healthcareCategory, legacyHealthcarePath } from "./content/healthcare";
+import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcare";
 import { compositionSample } from "./lib/sampleAccess";
 import { catalogNavigationKey } from "./composables/catalogNavigation";
 import "./styles/main.css";
@@ -27,7 +27,7 @@ export const createApp = ViteSSG(
         path: legacyHealthcarePath,
         redirect: (to) => ({
           path: "/",
-          query: { ...to.query, category: healthcareCategory.id },
+          query: { ...to.query, category: healthcareCategoryId },
           hash: to.hash,
         }),
       },
