@@ -1,0 +1,223 @@
+{
+  "id": "hotpotqa",
+  "status": "published",
+  "order": 605,
+  "name": "HotpotQA",
+  "subtitle": "跨 Wikipedia 段落作答并标注支撑句",
+  "category": "context",
+  "tags": [
+    "多跳问答",
+    "检索",
+    "证据定位"
+  ],
+  "publisher": "HotpotQA 作者团队（Carnegie Mellon、Stanford、Université de Montréal）",
+  "brandIds": [],
+  "year": 2018,
+  "releaseDate": "2018-09-25",
+  "version": "原版 HotpotQA；示例为 distractor 验证集",
+  "kind": "original",
+  "aliases": [
+    "Hotpot QA",
+    "HotpotQA distractor",
+    "HotpotQA fullwiki"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "组合多个 Wikipedia 段落推断答案，并指出真正支撑答案的句子。",
+    "task": "完成跨段落作答，同时返回用于支持答案的句子位置。",
+    "sourceUrls": [
+      "https://hotpotqa.github.io/"
+    ]
+  },
+  "taskContract": {
+    "input": "自然语言问题。distractor 条件给定候选段落；fullwiki 条件要求从 Wikipedia 语料检索。",
+    "output": "答案和证据句位置（文章标题、从 0 开始的句子索引）。",
+    "environment": "distractor 与 fullwiki 是原版两种检索条件，不混报分数。",
+    "sourceUrls": [
+      "https://hotpotqa.github.io/",
+      "https://aclanthology.org/D18-1259/"
+    ]
+  },
+  "dataProfile": {
+    "summary": "题目含 Wikipedia 候选段落与句级支持标注；官方榜单另用隐藏答案的测试集。",
+    "disclosure": "partial",
+    "scale": [
+      "原版论文报告约 113,000 题；此卡样例来自公开 distractor validation。"
+    ],
+    "splits": [
+      "原版 train / dev / test。数据卡的 validation 对应 dev；distractor 与 fullwiki 分开。"
+    ],
+    "fields": [
+      "id",
+      "question",
+      "answer",
+      "context",
+      "supporting_facts",
+      "type",
+      "level"
+    ],
+    "files": [
+      "distractor/validation-00000-of-00001.parquet"
+    ],
+    "sourceUrls": [
+      "https://hotpotqa.github.io/",
+      "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+      "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "公开 train / dev 含参考；测试按官方规则提交预测。"
+    ],
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+    "sourceUrls": [
+      "https://hotpotqa.github.io/",
+      "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "题集及站内节选使用 CC BY-SA 4.0。",
+    "scope": "呈现原题、同题参考及两篇 Wikipedia 文章的各一条证据句，署名原作者团队和 Wikipedia 贡献者。",
+    "boundaries": [
+      "删去其他句子及干扰段落；此节选不能代替完整 distractor 输入复跑。"
+    ],
+    "sourceUrls": [
+      "https://hotpotqa.github.io/",
+      "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认展示作者数据中的原题与同题段落节选；完整条目见固定 Parquet。",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md"
+    ]
+  },
+  "metric": {
+    "name": "答案、证据与联合的 EM / F1",
+    "description": "对规范化答案及支持句分别计分，并报告同时要求答案和证据的联合指标。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://hotpotqa.github.io/",
+      "https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "候选段落已给定与从全库检索的难度不同；比较成绩必须标明检索设置。",
+      "sourceUrls": [
+        "https://hotpotqa.github.io/",
+        "https://aclanthology.org/D18-1259/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://hotpotqa.github.io/",
+      "label": "HotpotQA 项目与官方数据说明",
+      "role": "definition"
+    },
+    {
+      "url": "https://aclanthology.org/D18-1259/",
+      "label": "EMNLP 正式论文",
+      "role": "paper"
+    },
+    {
+      "url": "https://arxiv.org/abs/1809.09600v1",
+      "label": "2018-09-25 首版预印本",
+      "role": "paper"
+    },
+    {
+      "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+      "label": "HotpotQA 固定版数据卡",
+      "role": "data"
+    },
+    {
+      "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+      "label": "固定版 distractor validation 文件",
+      "role": "data"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "label": "CC BY-SA 4.0",
+      "role": "readme"
+    },
+    {
+      "url": "https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py",
+      "label": "官方评分脚本",
+      "role": "code"
+    },
+    {
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "label": "Google Research：Commitment tuning 采用 HotpotQA",
+      "role": "vendor-report"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-04",
+  "updatedAt": "2026-12-04",
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "hotpotqa-distractor-val-5a8b57",
+        "title": "HotpotQA 验证集：交叉比对人物国籍",
+        "type": "text",
+        "prompt": "Were Scott Derrickson and Ed Wood of the same nationality?\n\n官方候选段落节选：\nScott Derrickson\nScott Derrickson (born July 16, 1966) is an American director, screenwriter and producer.\n\nEd Wood\nEdward Davis Wood Jr. (October 10, 1924 – December 10, 1978) was an American filmmaker, actor, writer, producer, and director.",
+        "answer": "yes\n官方支持句：Scott Derrickson，第 0 句；Ed Wood，第 0 句。",
+        "explanation": "真实性判断需要把两个人物各自的生平证据对应起来。同名电影并不是人物条目。站内只保留两句作答证据，省去其余句子及干扰段落。",
+        "raw": {
+          "id": "5a8b57f25542995d1e6f1371",
+          "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+          "answer": "yes",
+          "type": "comparison",
+          "level": "hard",
+          "supporting_facts": {
+            "title": [
+              "Scott Derrickson",
+              "Ed Wood"
+            ],
+            "sent_id": [
+              0,
+              0
+            ]
+          },
+          "context": {
+            "title": [
+              "Scott Derrickson",
+              "Ed Wood"
+            ],
+            "sentences": [
+              [
+                "Scott Derrickson (born July 16, 1966) is an American director, screenwriter and producer."
+              ],
+              [
+                "Edward Davis Wood Jr. (October 10, 1924 – December 10, 1978) was an American filmmaker, actor, writer, producer, and director."
+              ]
+            ]
+          }
+        },
+        "source": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+        "license": "HotpotQA：Yang 等及 Wikipedia 贡献者，CC BY-SA 4.0；原句未改，删去其他段落及句子。",
+        "licensePath": "licenses/cc-by-sa-4.txt",
+        "split": "validation",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "Wikipedia 原文章：Scott Derrickson",
+            "url": "https://en.wikipedia.org/wiki/Scott_Derrickson"
+          },
+          {
+            "label": "Wikipedia 原文章：Ed Wood",
+            "url": "https://en.wikipedia.org/wiki/Ed_Wood"
+          }
+        ]
+      }
+    ]
+  }
+}

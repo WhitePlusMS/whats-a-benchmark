@@ -1,0 +1,204 @@
+{
+  "id": "finqa",
+  "status": "published",
+  "order": 27221,
+  "name": "FinQA",
+  "subtitle": "基于财报文本和表格的数值推理",
+  "category": "work",
+  "tags": [
+    "金融",
+    "财报",
+    "数值推理"
+  ],
+  "publisher": "FinQA 作者团队（UCSB、J.P. Morgan AI Research、Carnegie Mellon、Penn State）",
+  "brandIds": [],
+  "year": 2021,
+  "releaseDate": "2021-09-01",
+  "version": "原版 FinQA；公开 test.json",
+  "kind": "original",
+  "aliases": [
+    "FinQA financial numerical reasoning",
+    "FinQA 财报问答"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "依据财报段落和表格解答数值问题，同时核对计算结果与推理程序。",
+    "task": "从财报材料定位相关依据，写出可执行计算程序并得到数值答案。",
+    "sourceUrls": [
+      "https://aclanthology.org/2021.emnlp-main.300/"
+    ]
+  },
+  "taskContract": {
+    "input": "财报中的表格、前后段落及一条自然语言问题。",
+    "output": "数值答案；程序式系统还可给出由预定义运算组成的推理程序。",
+    "environment": "原版程序执行使用公开代码中的运算与数值归一化规则，区别于只输出自然语言的评测设置。",
+    "sourceUrls": [
+      "https://aclanthology.org/2021.emnlp-main.300/",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "作者公开训练、验证及有参考的测试数据，另有不附参考的私有测试输入。",
+    "disclosure": "partial",
+    "scale": [
+      "论文统计共 8,281 条问答；固定版公开 test.json 含 1,147 条。"
+    ],
+    "splits": [
+      "train / dev / test；此站样例来自有参考的公开 test.json，不是 private_test.json。"
+    ],
+    "fields": [
+      "id",
+      "pre_text",
+      "post_text",
+      "table",
+      "qa.question",
+      "qa.program",
+      "qa.exe_ans"
+    ],
+    "files": [
+      "dataset/test.json"
+    ],
+    "sourceUrls": [
+      "https://aclanthology.org/2021.emnlp-main.300/",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "公开测试集含答案和程序；私有计分集不公开参考。"
+    ],
+    "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+    "sourceUrls": [
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "作者仓库 MIT（Copyright (c) 2021 Zhiyu Chen）。",
+    "scope": "展示作者问答标注、计算程序及同题财报数值表格节选；不复制财报页面或全文。",
+    "boundaries": [
+      "仓库许可不代表原始财报全文或图像使用相同许可。"
+    ],
+    "sourceUrls": [
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "公开测试集同题节选，默认可见英文原题和原始表格行。",
+    "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+    "sourceUrls": [
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+    ]
+  },
+  "metric": {
+    "name": "执行准确率 / 程序准确率",
+    "description": "分别统计预测程序执行到的结果与标准数值一致的比例，以及预测程序按官方等价判断与参考程序一致的比例。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://aclanthology.org/2021.emnlp-main.300/",
+      "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "相同的最终数值不表示推理程序符合官方判分；比较结果时要标明用的是执行结果还是程序等价。",
+      "sourceUrls": [
+        "https://aclanthology.org/2021.emnlp-main.300/",
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://finqasite.github.io/index.html",
+      "label": "FinQA 项目主页",
+      "role": "definition"
+    },
+    {
+      "url": "https://aclanthology.org/2021.emnlp-main.300/",
+      "label": "EMNLP 正式论文",
+      "role": "paper"
+    },
+    {
+      "url": "https://arxiv.org/abs/2109.00122v1",
+      "label": "2021-09-01 首版预印本",
+      "role": "paper"
+    },
+    {
+      "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+      "label": "作者仓库：数据及测试划分",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+      "label": "固定修订的作者公开测试数据",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE",
+      "label": "FinQA 仓库 MIT 许可",
+      "role": "readme"
+    },
+    {
+      "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py",
+      "label": "固定修订的官方评分脚本",
+      "role": "code"
+    },
+    {
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "label": "Google Research：Commitment tuning 采用 FinQA",
+      "role": "vendor-report"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-04",
+  "updatedAt": "2026-12-04",
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "finqa-test-etr-2016-page23-2",
+        "title": "FinQA 公开测试：Entergy 财报中的净收入变动",
+        "type": "text",
+        "prompt": "what is the net change in net revenue during 2015 for entergy corporation?\n\n原表节选（保留原字段）：\n | amount ( in millions )\n2014 net revenue | $ 5735\n2015 net revenue | $ 5829",
+        "answer": "94 million USD\n参考程序：subtract(5829, 5735)",
+        "explanation": "比较表中两个年度的净收入。这里只展现作答所需的两条原始表格行；其余行、财报段落与辅助标注省略。",
+        "raw": {
+          "id": "ETR/2016/page_23.pdf-2",
+          "filename": "ETR/2016/page_23.pdf",
+          "table": [
+            [
+              "",
+              "amount ( in millions )"
+            ],
+            [
+              "2014 net revenue",
+              "$ 5735"
+            ],
+            [
+              "2015 net revenue",
+              "$ 5829"
+            ]
+          ],
+          "qa": {
+            "question": "what is the net change in net revenue during 2015 for entergy corporation?",
+            "answer": "94",
+            "program": "subtract(5829, 5735)",
+            "exe_ans": 94.0
+          }
+        },
+        "source": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+        "license": "FinQA，© 2021 Zhiyu Chen，仓库 MIT。原题、数值和参考程序不改，裁去与展示无关的字段与行。",
+        "licensePath": "licenses/finqa-mit.txt",
+        "split": "test",
+        "excerpt": true
+      }
+    ]
+  }
+}
