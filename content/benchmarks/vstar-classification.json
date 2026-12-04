@@ -1,0 +1,260 @@
+{
+  "id": "vstar-classification",
+  "status": "published",
+  "order": 2859,
+  "name": "V*-classification",
+  "subtitle": "在高分辨率图像中匹配细节描述",
+  "category": "multimodal",
+  "topic": "understanding",
+  "tags": [],
+  "publisher": "Mistral AI",
+  "brandIds": [
+    "mistral-ai"
+  ],
+  "year": 2026,
+  "version": "Clipstral 技术报告 v1 · 191 条测试记录",
+  "kind": "derivative",
+  "aliases": [
+    "V* Classification",
+    "VStar Classification"
+  ],
+  "related": [
+    {
+      "id": "vstar-bench",
+      "label": "V*Bench 原版",
+      "detail": "沿用 191 张原图，改为图文向量匹配。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification"
+      ]
+    }
+  ],
+  "researchStatus": "pass-with-limitations",
+  "releaseDate": "2026-11-30",
+  "verifiedAt": "2026-12-04",
+  "officialDefinition": {
+    "summary": "从多条几乎相同的描述中选出与高分辨率图像细节相符的一条，评估图文编码器。",
+    "task": "用图文相似度区分只在目标属性或相对位置上不同的候选描述。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mistralai/vstar-classification",
+      "https://arxiv.org/html/2611.40240v1"
+    ]
+  },
+  "taskContract": {
+    "input": "一张原始高分辨率图像和 2 或 4 条候选描述。",
+    "output": "按图文向量的相似度排序，选出得分最高的一条描述。",
+    "environment": "主协议输入原分辨率整图；辅助对照直接提供目标裁剪区域，另有纯灰图控制组。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2611.40240v1",
+      "https://huggingface.co/datasets/mistralai/vstar-classification"
+    ]
+  },
+  "dataProfile": {
+    "summary": "源自 V*Bench 的 191 张图；重新编写候选图注，评分不沿用原版选择问答。",
+    "disclosure": "partial",
+    "scale": [
+      "115 条属性、76 条相对位置；84 条有 2 个候选，107 条有 4 个候选。"
+    ],
+    "splits": [
+      "test：191 条；同一批数据比较整图与已知目标裁剪。"
+    ],
+    "fields": [
+      "sample_idx",
+      "image_name",
+      "question_type",
+      "correct_caption",
+      "wrong_caption_1",
+      "wrong_caption_2",
+      "wrong_caption_3",
+      "oracle_crop_xyxy"
+    ],
+    "files": [
+      "Mistral CSV 提供图注和坐标；原图由 V*Bench 单独提供。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv",
+      "https://huggingface.co/datasets/mistralai/vstar-classification"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "CSV 可公开获取。原始图像不在 Mistral 数据集中，查阅同题图像请打开原作者链接。"
+    ],
+    "url": "https://huggingface.co/datasets/mistralai/vstar-classification",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mistralai/vstar-classification",
+      "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Mistral 图注数据标注 Apache-2.0；上游 SA-1B 图像使用条件独立，不在本站转载。",
+    "scope": "本站展示两条原始图注记录，原图仅通过官方数据仓库链接查阅。",
+    "boundaries": [
+      "Apache-2.0 不覆盖上游图像。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mistralai/vstar-classification",
+      "https://ai.meta.com/datasets/segment-anything/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示两条测试记录的原始候选描述；每题均附同题原图链接，默认不显示标签。",
+    "url": "https://huggingface.co/datasets/mistralai/vstar-classification",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mistralai/vstar-classification",
+      "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv"
+    ]
+  },
+  "metric": {
+    "name": "Top-1 准确率",
+    "description": "图像与各候选文本编码后按余弦相似度排序；排名第一的候选与作者正例一致则计对。分别报告整图和已知目标裁剪。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mistralai/vstar-classification",
+      "https://arxiv.org/html/2611.40240v1"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "已知目标裁剪提供目标位置，不等同于模型自主在整图中找到目标。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification",
+        "https://arxiv.org/html/2611.40240v1"
+      ]
+    },
+    {
+      "text": "只衡量属性和相对位置上细微差异的图文匹配，不等同于生成式视觉问答。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Mistral 官方数据卡与评测协议",
+      "url": "https://huggingface.co/datasets/mistralai/vstar-classification",
+      "role": "data"
+    },
+    {
+      "label": "固定图注 CSV",
+      "url": "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv",
+      "role": "data"
+    },
+    {
+      "label": "Clipstral 技术报告 Table 8 与附录 A.6",
+      "url": "https://arxiv.org/html/2611.40240v1",
+      "role": "paper"
+    },
+    {
+      "label": "技术报告 v1 提交日期",
+      "url": "https://arxiv.org/abs/2611.40240v1",
+      "role": "paper"
+    },
+    {
+      "label": "上游 V*Bench 固定测试题",
+      "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "SA-1B 原始图像许可边界",
+      "url": "https://ai.meta.com/datasets/segment-anything/",
+      "role": "access"
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "Mistral 报告中，Clipstral 的整图 Top-1 为 40.3%，直接给定目标区域时为 67.5%；两者是总体成绩，不是本站两条样例的模型实跑结果。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2611.40240v1",
+        "https://huggingface.co/datasets/mistralai/vstar-classification"
+      ]
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "test-112",
+        "title": "样例 112：水上市场里的凳子",
+        "type": "choice",
+        "prompt": "打开同题原图（2169 × 1500 像素），从下列原始图注中选择与图像细节匹配的一条。",
+        "promptOrigin": "editorial",
+        "options": [
+          "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red bamboo stool sits near the rear alongside an outboard motor.",
+          "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red steel stool sits near the rear alongside an outboard motor.",
+          "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red plastic stool sits near the rear alongside an outboard motor.",
+          "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red wood stool sits near the rear alongside an outboard motor."
+        ],
+        "answer": "C。按作者 CSV 的 correct_caption 判定。",
+        "raw": {
+          "sample_idx": "112",
+          "image_name": "direct_attributes/sa_9611.jpg",
+          "question_type": "direct_attributes",
+          "image_width": "2169",
+          "image_height": "1500",
+          "correct_caption": "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red plastic stool sits near the rear alongside an outboard motor.",
+          "wrong_caption_1": "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red wood stool sits near the rear alongside an outboard motor.",
+          "wrong_caption_2": "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red steel stool sits near the rear alongside an outboard motor.",
+          "wrong_caption_3": "Several wooden boats loaded with fresh produce gather on the river in a floating market scene. Vendors wearing conical hats sort through their goods, including leafy vegetables and fruit. On a boat laden with sacks of vegetables, a red bamboo stool sits near the rear alongside an outboard motor.",
+          "oracle_crop_xyxy": "1380,486,1716,822"
+        },
+        "explanation": "候选描述集中在同一只凳子的材质，场景主体没有变化。",
+        "source": "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv",
+        "license": "Mistral 图注 Apache-2.0；原图受 SA-1B 条款约束，本站不转载。",
+        "split": "test / sample_idx=112",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "打开同题原图（不含答案）",
+            "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/direct_attributes/sa_9611.jpg"
+          },
+          {
+            "label": "原版 V*Bench 对应题号 18",
+            "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+          }
+        ]
+      },
+      {
+        "id": "test-178",
+        "title": "样例 178：街边扫把与折叠椅",
+        "type": "choice",
+        "prompt": "打开同题原图（2250 × 1500 像素），从下列原始图注中选择与图像细节匹配的一条。",
+        "promptOrigin": "editorial",
+        "options": [
+          "A pedestrian walks along a paved sidewalk past closed storefronts beneath a sheltered overhang. From the viewer's perspective, outside one of the closed shutters on the left, a broom rests on the right side of a folded chair. The street extends into the distance with telephone wires and urban buildings overhead.",
+          "A pedestrian walks along a paved sidewalk past closed storefronts beneath a sheltered overhang. From the viewer's perspective, outside one of the closed shutters on the left, a broom rests on the left side of a folded chair. The street extends into the distance with telephone wires and urban buildings overhead."
+        ],
+        "answer": "B。按作者 CSV 的 correct_caption 判定。",
+        "raw": {
+          "sample_idx": "178",
+          "image_name": "relative_position/sa_71151.jpg",
+          "question_type": "relative_position",
+          "image_width": "2250",
+          "image_height": "1500",
+          "correct_caption": "A pedestrian walks along a paved sidewalk past closed storefronts beneath a sheltered overhang. From the viewer's perspective, outside one of the closed shutters on the left, a broom rests on the left side of a folded chair. The street extends into the distance with telephone wires and urban buildings overhead.",
+          "wrong_caption_1": "A pedestrian walks along a paved sidewalk past closed storefronts beneath a sheltered overhang. From the viewer's perspective, outside one of the closed shutters on the left, a broom rests on the right side of a folded chair. The street extends into the distance with telephone wires and urban buildings overhead.",
+          "wrong_caption_2": "",
+          "wrong_caption_3": "",
+          "oracle_crop_xyxy": "590,597,932,1101"
+        },
+        "explanation": "两条描述从观察者视角区分扫把和折叠椅的相对位置。",
+        "source": "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv",
+        "license": "Mistral 图注 Apache-2.0；原图受 SA-1B 条款约束，本站不转载。",
+        "split": "test / sample_idx=178",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "打开同题原图（不含答案）",
+            "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/relative_position/sa_71151.jpg"
+          },
+          {
+            "label": "原版 V*Bench 对应题号 176",
+            "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+          }
+        ]
+      }
+    ]
+  }
+}
