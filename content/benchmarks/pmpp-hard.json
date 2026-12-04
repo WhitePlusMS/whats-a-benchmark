@@ -56,19 +56,21 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "MIT（项目仓库）",
-    "scope": "本条介绍评测方法，并链接评测方材料。",
+    "scope": "展示一条公开任务的输入契约和验收门槛的中文节选。",
     "boundaries": [
-      "未在本站复制原题、模型轨迹或测试集。"
+      "未转载核函数、参考实现或整套测试。"
     ],
     "sourceUrls": [
       "https://github.com/SinatrasC/pmpp-hard"
     ]
   },
   "sampleAccess": {
-    "status": "official",
-    "reason": "官方仓库提供任务定义、运行环境和验证方法。",
+    "status": "local",
+    "reason": "本站已展示同版本真实任务和验收；原作者入口保留。",
     "sourceUrls": [
-      "https://github.com/SinatrasC/pmpp-hard"
+      "https://github.com/SinatrasC/pmpp-hard",
+      "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/pool_pipeline_pmpp_hard69.jsonl",
+      "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/bundles/v2-pl-03-onesweep_partition_reduce/test_onesweep_partition_reduce.cu"
     ],
     "url": "https://github.com/SinatrasC/pmpp-hard"
   },
@@ -99,8 +101,55 @@
       "label": "MiniMax-M4 技术报告 · 表 2 与附录 B",
       "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
       "role": "vendor-report"
+    },
+    {
+      "label": "69 题清单与这道 CUDA 题的输入契约",
+      "url": "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/pool_pipeline_pmpp_hard69.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "同题正确性检查",
+      "url": "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/bundles/v2-pl-03-onesweep_partition_reduce/test_onesweep_partition_reduce.cu",
+      "role": "data"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-12-04"
+  "verifiedAt": "2026-12-04",
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "v2-pl-03-onesweep_partition_reduce",
+        "title": "在 GPU 上稳定分桶并做分段归约",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "给定 4,096 到 131,072 对 32 位键和值，按键的高 4 位或高 8 位分桶。交付 solution.cu：桶内保持输入顺序并保留每项原索引；输出各桶计数、桶的起止偏移、各块在桶内的全局偏移，以及每桶的 64 位和、最大值及其最早的原索引。只改这一份提交文件，不改接口和测试。\n\n验收先核对数据、顺序和中间偏移，再比较配对计时；只有耗时比中位数不超过参考实现的 1.25 倍才通过。",
+        "answer": "同题清单将它标为 CUDA 性能门槛任务。正确性不只是最后每桶的总和：桶内的元素顺序和中间块偏移也要通过。这里没有公布或复跑任何模型在本题的成绩。",
+        "explanation": "节选自同一 CUDA 任务契约，省略具体签名、形状分布和测试代码。模型必须提交实现，不是回答分桶公式。",
+        "raw": {
+          "task_id": "v2-pl-03-onesweep_partition_reduce",
+          "student_file": "solution.cu",
+          "runtime_kind": "cuda",
+          "gate_type": "perf",
+          "perf_ratio_target": 1.25,
+          "test_target": "test_student",
+          "bench_target": "bench_student"
+        },
+        "source": "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/pool_pipeline_pmpp_hard69.jsonl",
+        "split": "正式 69 题公开版 · CUDA · v2-pl-03",
+        "license": "作者代码库 MIT；本站中文节选，未复制核函数。",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "原任务清单",
+            "url": "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/pool_pipeline_pmpp_hard69.jsonl"
+          },
+          {
+            "label": "同题正确性检查",
+            "url": "https://github.com/SinatrasC/pmpp-hard/blob/b18e845bf989a71cd62dbf1d74f2c173c205ab23/pmpp_hard/data/bundles/v2-pl-03-onesweep_partition_reduce/test_onesweep_partition_reduce.cu"
+          }
+        ]
+      }
+    ]
+  }
 }
