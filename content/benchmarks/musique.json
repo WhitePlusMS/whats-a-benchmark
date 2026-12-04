@@ -1,0 +1,242 @@
+{
+  "id": "musique",
+  "status": "published",
+  "order": 27256,
+  "name": "MuSiQue",
+  "subtitle": "组合单跳问题，检验跨段落证据推理",
+  "category": "context",
+  "tags": [
+    "多跳问答",
+    "证据定位"
+  ],
+  "publisher": "MuSiQue 作者团队（Stony Brook University、Allen Institute for AI）",
+  "brandIds": ["ai2"],
+  "year": 2021,
+  "releaseDate": "2021-08-02",
+  "version": "v1.0；发布日期为首版预印本，正式论文发表于 2022 年。站内示例来自 Ans 验证集。",
+  "kind": "original",
+  "aliases": [
+    "MuSiQue-Ans",
+    "MuSiQue-Full",
+    "MuSiQue-Answerable"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "用两到四跳问题检验模型能否跨段落串联证据、回答问题并指出支持段落。",
+    "task": "给出问题和候选段落，返回答案和支持段落；Full 还要求判断给定材料是否足以作答。",
+    "sourceUrls": [
+      "https://github.com/StonyBrookNLP/musique",
+      "https://aclanthology.org/2022.tacl-1.31/"
+    ]
+  },
+  "taskContract": {
+    "input": "自然语言问题与带原始编号的候选 Wikipedia 段落。",
+    "output": "简短答案、支持段落编号；Full 另处理不可回答的任务。",
+    "environment": "Ans 只含可回答题；Full 将可回答题与同问、证据不足的对照配对。",
+    "sourceUrls": [
+      "https://aclanthology.org/2022.tacl-1.31/",
+      "https://github.com/StonyBrookNLP/musique/blob/922ac98f19a201998dbdae6d7f2887a5258dbdeb/evaluate_v1.0.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "由单跳问答组合成多跳题，提供候选段落、支持标注、参考答案及问题分解。",
+    "disclosure": "partial",
+    "scale": [
+      "已核对固定版 MuSiQue-Ans 验证镜像的 2,417 条记录；示例原题给 20 个候选段落。"
+    ],
+    "splits": [
+      "作者提供 train、dev、test；站内样例来自 Ans dev，不是榜单 test。"
+    ],
+    "fields": [
+      "id",
+      "paragraphs",
+      "question",
+      "question_decomposition",
+      "answer",
+      "answer_aliases",
+      "answerable"
+    ],
+    "files": [
+      "musique_ans_v1.0_dev.jsonl"
+    ],
+    "sourceUrls": [
+      "https://github.com/StonyBrookNLP/musique",
+      "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "官方仓库列出原始下载、评分和测试提交说明；另可读取下列固定第三方验证集镜像。"
+    ],
+    "url": "https://github.com/StonyBrookNLP/musique#data",
+    "sourceUrls": [
+      "https://github.com/StonyBrookNLP/musique",
+      "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "MuSiQue 原题与标注 CC BY 4.0；所引 Wikipedia 段落分别按 CC BY-SA 4.0 署名。",
+    "scope": "展示同一条验证题及两句候选段落原文，附原作者与 Wikipedia 贡献者来源。",
+    "boundaries": [
+      "其余句子和 18 个候选段落已省略；不能用本站节选复跑原始验证输入。"
+    ],
+    "sourceUrls": [
+      "https://github.com/StonyBrookNLP/musique",
+      "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示 MuSiQue-Ans v1.0 验证集的原题、两段候选文本节选与同题标注。",
+    "url": "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl",
+      "https://github.com/StonyBrookNLP/musique"
+    ]
+  },
+  "metric": {
+    "name": "答案 EM / F1、支持段落 F1",
+    "description": "分别对答案文本及段落编号评分；Full 另报告配对的答案与证据充分性 F1。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/StonyBrookNLP/musique/blob/922ac98f19a201998dbdae6d7f2887a5258dbdeb/evaluate_v1.0.py",
+      "https://aclanthology.org/2022.tacl-1.31/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "Ans 不测证据不足时的拒答；Full 的配对充分性分数不能与 Ans 的答案分数混报。",
+      "sourceUrls": [
+        "https://aclanthology.org/2022.tacl-1.31/",
+        "https://github.com/StonyBrookNLP/musique/blob/922ac98f19a201998dbdae6d7f2887a5258dbdeb/evaluate_v1.0.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/StonyBrookNLP/musique",
+      "label": "作者项目与原始下载",
+      "role": "definition"
+    },
+    {
+      "url": "https://arxiv.org/abs/2108.00573v1",
+      "label": "首版预印本（2021-08-02）",
+      "role": "paper"
+    },
+    {
+      "url": "https://aclanthology.org/2022.tacl-1.31/",
+      "label": "TACL 正式论文",
+      "role": "paper"
+    },
+    {
+      "url": "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl",
+      "label": "Ans 验证集固定镜像：第 23 行",
+      "role": "data"
+    },
+    {
+      "url": "https://github.com/StonyBrookNLP/musique/blob/922ac98f19a201998dbdae6d7f2887a5258dbdeb/evaluate_v1.0.py",
+      "label": "作者官方评分脚本",
+      "role": "code"
+    },
+    {
+      "url": "https://arxiv.org/html/2604.25907v3#A6",
+      "label": "Google Research 公开研究附录 F（采用 MuSiQue；不代表采用本站这道题）",
+      "role": "vendor-report"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "label": "题目、标注许可：CC BY 4.0",
+      "role": "readme"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "label": "Wikipedia 节选许可：CC BY-SA 4.0",
+      "role": "readme"
+    },
+    {
+      "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "label": "Wikipedia 文字使用与署名说明",
+      "role": "readme"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-05",
+  "updatedAt": "2026-12-05",
+  "sampleSet": {
+    "retrievedAt": "2026-12-05",
+    "samples": [
+      {
+        "id": "musique-ans-dev-821197-368148",
+        "title": "MuSiQue-Ans 验证集：从机构所在地追到所属县",
+        "type": "text",
+        "prompt": "In which county is Southern Maryland Electric Cooperative headquartered?\n\n题目所给候选段落节选（保留原编号）：\n3. Southern Maryland Electric Cooperative\nThe Southern Maryland Electric Cooperative (SMECO) is an electric distribution cooperative which is headquartered in Hughesville, Maryland.\n\n7. Hughesville, Maryland\nHughesville is a census-designated place (CDP) in Charles County, Maryland, United States.\n\n交付：回答问题，并返回支持答案的段落编号。",
+        "answer": "Charles County（可接受别名：Charles County, Maryland）\n官方支持段落编号：3、7。",
+        "explanation": "题目要的是县而非机构所在的镇，需要把两个段落里的地理层级接起来。站内仅展示两条候选段落的首句，省略原题其他 18 个段落与后续句子。",
+        "raw": {
+          "id": "2hop__821197_368148",
+          "paragraphs": [
+            {
+              "idx": 3,
+              "title": "Southern Maryland Electric Cooperative",
+              "paragraph_text": "The Southern Maryland Electric Cooperative (SMECO) is an electric distribution cooperative which is headquartered in Hughesville, Maryland.",
+              "is_supporting": true
+            },
+            {
+              "idx": 7,
+              "title": "Hughesville, Maryland",
+              "paragraph_text": "Hughesville is a census-designated place (CDP) in Charles County, Maryland, United States.",
+              "is_supporting": true
+            }
+          ],
+          "question": "In which county is Southern Maryland Electric Cooperative headquartered?",
+          "question_decomposition": [
+            {
+              "id": 821197,
+              "question": "Southern Maryland Electric Cooperative >> headquarters location",
+              "answer": "Hughesville",
+              "paragraph_support_idx": 3
+            },
+            {
+              "id": 368148,
+              "question": "#1 >> located in the administrative territorial entity",
+              "answer": "Charles County",
+              "paragraph_support_idx": 7
+            }
+          ],
+          "answer": "Charles County",
+          "answer_aliases": [
+            "Charles County, Maryland"
+          ],
+          "answerable": true
+        },
+        "source": "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl",
+        "license": "原题与标注：Trivedi 等，CC BY 4.0。两句段落原文：Wikipedia 贡献者，CC BY-SA 4.0；未改原句，删去其余正文。",
+        "licensePath": "licenses/cc-by-sa-4.txt",
+        "split": "validation",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "原始验证镜像（第 23 行，ID 2hop__821197_368148）",
+            "url": "https://huggingface.co/datasets/bdsaglam/musique/blob/22873a405dd809893b22ada0b499299fb612d2df/musique_ans_v1.0_dev.jsonl"
+          },
+          {
+            "label": "Wikipedia 原文章：Southern Maryland Electric Cooperative",
+            "url": "https://en.wikipedia.org/wiki/Southern_Maryland_Electric_Cooperative"
+          },
+          {
+            "label": "Wikipedia 原文章：Hughesville, Maryland",
+            "url": "https://en.wikipedia.org/wiki/Hughesville,_Maryland"
+          },
+          {
+            "label": "MuSiQue 题目与标注许可：CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      }
+    ]
+  }
+}
