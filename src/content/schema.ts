@@ -44,6 +44,9 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["vchitect", "https://avatars.githubusercontent.com/u/145264752?v=4&s=128"],
+  ["prometheus-eval", "https://avatars.githubusercontent.com/u/167460660?v=4&s=128"],
+  ["luminary-shift", "https://cdn-avatars.huggingface.co/v1/production/uploads/67f2bda07c26a18a9719d168/Fjopmq4jV1XzlDnggAdJL.png"],
   ["paddlepaddle-editorial", "https://paddlepaddle-org-cn.cdn.bcebos.com/paddle-site-front/static/media/paddlelogo.0b483fa7.png"],
   ["boson-ai-editorial", "https://cdn-avatars.huggingface.co/v1/production/uploads/64fa072a52e82dd432460767/H6frSQWSUBjT9RfAsZwmU.png"],
   ["david-ai-editorial", "https://cdn-avatars.huggingface.co/v1/production/uploads/6656a77aaaf54eb708249381/LKnb53d34s5FCRy_S_4zm.png"],

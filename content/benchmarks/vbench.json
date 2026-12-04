@@ -1,0 +1,224 @@
+{
+  "id": "vbench",
+  "status": "published",
+  "order": 1421,
+  "name": "VBench",
+  "subtitle": "文本生成视频的质量与语义一致性",
+  "category": "multimodal",
+  "topic": "creation",
+  "tags": [
+    "视频生成",
+    "文本转视频"
+  ],
+  "publisher": "南洋理工大学 S-Lab、上海人工智能实验室、香港中文大学、南京大学作者团队",
+  "brandIds": [
+    "vchitect"
+  ],
+  "year": 2023,
+  "version": "VBench 原版（文本生成视频）",
+  "kind": "original",
+  "aliases": [
+    "VBench Text-to-Video",
+    "VBench T2V"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "releaseDate": "2023-11-29",
+  "verifiedAt": "2026-12-04",
+  "officialDefinition": {
+    "task": "按提示词生成视频并对视频质量和语义一致性分维度评分。",
+    "summary": "用真实评测提示词生成视频，从画面、时间一致性和提示词匹配等 16 个维度计分。",
+    "sourceUrls": [
+      "https://vchitect.github.io/VBench-project/",
+      "https://arxiv.org/abs/2311.17982"
+    ]
+  },
+  "taskContract": {
+    "input": "作者按评测维度设计的英文提示词。",
+    "output": "与提示词相符的视频；各维度分别交给指定的自动评估器。",
+    "environment": "离线生成与评分；每个维度使用指定提示词集合及评测流程。",
+    "sourceUrls": [
+      "https://vchitect.github.io/VBench-project/",
+      "https://arxiv.org/html/2311.17982#A1"
+    ]
+  },
+  "dataProfile": {
+    "summary": "固定原版提示词 JSON 有 946 条记录、944 个不同提示词；同一文本可指向不同维度。",
+    "scale": [
+      "16 个评测维度。"
+    ],
+    "splits": [
+      "本卡使用原版维度提示词集，不使用 VBench++ 或 VBench-2.0 的分组。"
+    ],
+    "fields": [
+      "prompt_en",
+      "dimension",
+      "auxiliary_info"
+    ],
+    "files": [
+      "VBench_full_info.json：提示词、维度及部分维度的判分参数。"
+    ],
+    "disclosure": "partial",
+    "sourceUrls": [
+      "https://vchitect.github.io/VBench-project/",
+      "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+      "https://huggingface.co/datasets/Vchitect/VBench_sampled_video"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://github.com/Vchitect/VBench",
+    "requirements": [
+      "原始提示词公开；Hugging Face 采样视频需要登录并同意访问条件。"
+    ],
+    "sourceUrls": [
+      "https://github.com/Vchitect/VBench",
+      "https://huggingface.co/datasets/Vchitect/VBench_sampled_video"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "原版提示词来自标有 Apache-2.0 的作者仓库。",
+    "scope": "展示一条原始提示词及判分参数。论文中的帧图仅提供原链接，采样视频未转载。",
+    "boundaries": [
+      "代码仓库许可不用于推断采样视频、论文图或模型生成内容的复用权。"
+    ],
+    "sourceUrls": [
+      "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/LICENSE",
+      "https://huggingface.co/datasets/Vchitect/VBench_sampled_video",
+      "https://arxiv.org/html/2311.17982v1/fig_paper_multiple_objects.png"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "站内可读原始提示词和同题评分规则；未附可确定为这条记录的播放文件。",
+    "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+    "sourceUrls": [
+      "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+      "https://arxiv.org/html/2311.17982#A1"
+    ]
+  },
+  "metric": {
+    "name": "VBench 分维度得分及质量、语义汇总",
+    "description": "不同维度以不同方法计分。“多物体”按 GRiT 检测到所需物体同时出现的帧占比计，不是主观整体评分。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2311.17982#A1",
+      "https://vchitect.github.io/VBench-project/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "自动评估器可能误检或漏检；默认分数不是人类对整段视频质量的评分。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2311.17982#A1"
+      ]
+    },
+    {
+      "text": "不同团队的提示词扩写与评分实现可能不同。FastFrames 的延迟是独立速度测量，不是 VBench 分项。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2611.23226",
+        "https://github.com/apple-aiml-research/ml-fastframes/blob/a65c59240e01cf1de86197fa771ca09b38cf592a/docs/inference.md#evaluation"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "role": "definition",
+      "url": "https://vchitect.github.io/VBench-project/",
+      "label": "项目主页、论文与官方榜单"
+    },
+    {
+      "role": "readme",
+      "url": "https://github.com/Vchitect/VBench",
+      "label": "官方代码与数据入口"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/abs/2311.17982",
+      "label": "原版预印本"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2311.17982#A1",
+      "label": "原论文附录 A.1 · 分维度计分"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2311.17982v1/fig_paper_multiple_objects.png",
+      "label": "原论文图 A17 · 判分语义示意帧"
+    },
+    {
+      "role": "data",
+      "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+      "label": "原版提示词集 · 固定记录"
+    },
+    {
+      "role": "access",
+      "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/LICENSE",
+      "label": "作者仓库 Apache-2.0"
+    },
+    {
+      "role": "access",
+      "url": "https://huggingface.co/datasets/Vchitect/VBench_sampled_video",
+      "label": "采样视频访问条件"
+    },
+    {
+      "role": "vendor-report",
+      "url": "https://arxiv.org/html/2611.23226",
+      "label": "Apple FastFrames · 独立采用，表 1"
+    },
+    {
+      "role": "code",
+      "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/a65c59240e01cf1de86197fa771ca09b38cf592a/docs/inference.md#evaluation",
+      "label": "Apple 对比协议与配置"
+    }
+  ],
+  "related": [],
+  "interpretation": {
+    "versionChanges": {
+      "text": "2023-11-29 为原版预印本公开日。此卡不合并 VBench++、VBench-2.0 或其他长视频理解评测。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2311.17982",
+        "https://vchitect.github.io/VBench-project/"
+      ]
+    }
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "original-prompt-77",
+        "title": "让生成视频同帧出现两种动物",
+        "type": "record",
+        "prompt": "原始提示词：a dog and a horse\n交付一段视频。用逐帧检测核对狗和马是否同时出现，以符合条件的帧占比计分。",
+        "excerpt": true,
+        "explanation": "交付一段视频。评估器逐帧检查是否同时检测到狗和马，计算符合条件的帧占比。论文图 A17 用静帧说明判分差异，未与某个采样录像文件或 Apple 逐题结果对齐。",
+        "raw": {
+          "prompt_en": "a dog and a horse",
+          "dimension": [
+            "multiple_objects"
+          ],
+          "auxiliary_info": {
+            "multiple_objects": {
+              "object": "dog and horse"
+            }
+          }
+        },
+        "source": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+        "split": "原版维度提示词集 · multiple_objects · 第 78 条（零起点索引 77）",
+        "license": "作者 VBench 代码与提示词仓库 Apache-2.0；不扩展到采样视频或论文配图。",
+        "references": [
+          {
+            "label": "作者论文图 A17 · 判分示意",
+            "url": "https://arxiv.org/html/2311.17982v1/fig_paper_multiple_objects.png"
+          },
+          {
+            "label": "作者项目与榜单",
+            "url": "https://vchitect.github.io/VBench-project/"
+          }
+        ],
+        "promptOrigin": "editorial"
+      }
+    ]
+  }
+}
