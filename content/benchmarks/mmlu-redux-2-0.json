@@ -1,0 +1,243 @@
+{
+  "id": "mmlu-redux-2-0",
+  "status": "published",
+  "order": 71,
+  "name": "MMLU-Redux 2.0",
+  "subtitle": "57 科选择题：复核题干、选项与答案",
+  "category": "reasoning",
+  "tags": [],
+  "publisher": "Edinburgh DAWG 作者团队",
+  "brandIds": [],
+  "year": 2024,
+  "version": "2.0 · 57 科重标注",
+  "kind": "derivative",
+  "aliases": [
+    "MMLU Redux",
+    "MMLU-Redux",
+    "MMLU Redux 2.0"
+  ],
+  "related": [
+    {
+      "id": "mmlu",
+      "label": "MMLU 原版",
+      "detail": "Redux 抽取并重标原题，不以旧版标签替代错误复核。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+        "https://aclanthology.org/2025.naacl-long.262/"
+      ]
+    }
+  ],
+  "researchStatus": "pass-with-limitations",
+  "releaseDate": "2024-11-07",
+  "verifiedAt": "2026-12-04",
+  "officialDefinition": {
+    "summary": "对 MMLU 题目人工复核，标出题干、选项和答案问题，让正确率不混入有争议的标注。",
+    "task": "从四个选项中作答；运行评测前显式选择有效题或订正口径。",
+    "sourceUrls": [
+      "https://aclanthology.org/2025.naacl-long.262/",
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+    ]
+  },
+  "taskContract": {
+    "input": "一条 MMLU 原题、四个候选选项。标签和审校说明是数据参考，不应输入作答模型。",
+    "output": "选择一个选项。",
+    "environment": "按学科读取 test；题集同时保留无误、可订正及仍有歧义的记录。原版 3,000 条、30 科；2.0 扩展至 5,700 条、57 科。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux"
+    ]
+  },
+  "dataProfile": {
+    "summary": "沿用原始 MMLU 的题干和选项并添加作者人工复核字段。错误标签并不保证有一个新的、有效的选项。",
+    "disclosure": "complete",
+    "scale": [
+      "57 科，各 100 行，合计 5,700 行。"
+    ],
+    "splits": [
+      "test，按学科配置；可另外按 error_type 过滤，不等同于新建 split。"
+    ],
+    "fields": [
+      "question",
+      "choices",
+      "answer",
+      "error_type",
+      "source",
+      "correct_answer",
+      "potential_reason"
+    ],
+    "files": [
+      "各学科 Arrow 文件；来源和重标记情况在原始字段中。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "作者提供 2.0 的逐科文件。"
+    ],
+    "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "作者数据卡及论文附录：CC BY 4.0。",
+    "scope": "保留原始标注字段；中文转述注明对应英文原始记录，不转载外部参考文章。",
+    "boundaries": [
+      "许可不外推至数据行引出的第三方网页。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "https://aclanthology.org/2025.naacl-long.262/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "一条作者标为无误的题，以及一条标签被订正的样例。订正例不属于只用 ok 行的运行协议。",
+    "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+    ]
+  },
+  "metric": {
+    "name": "正确率（取决于标签筛选）",
+    "description": "答对的选项计正确；保留原标签、仅用无误题或纳入订正题会产生不同结果。Google DeepMind gbench 的 2.0 实现仅用 error_type=ok，并采用 5-shot。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "https://github.com/google-deepmind/gbench/blob/main/docs/RESOURCES.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "数据含仍有争议的记录，不能直接把所有 correct_answer 字段当成选项索引。不同错误筛选和跨科汇总值不可直接比较。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+        "https://aclanthology.org/2025.naacl-long.262/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "作者 2.0 数据卡与许可",
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+      "role": "data"
+    },
+    {
+      "label": "固定抽象代数 test 文件",
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow",
+      "role": "data"
+    },
+    {
+      "label": "爱丁堡大学公开数据记录（2024-11-07）",
+      "url": "https://www.research.ed.ac.uk/en/datasets/mmlu-redux-20/",
+      "role": "release"
+    },
+    {
+      "label": "NAACL 作者论文",
+      "url": "https://aclanthology.org/2025.naacl-long.262/",
+      "role": "paper"
+    },
+    {
+      "label": "原版 30 科数据集",
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux",
+      "role": "data"
+    },
+    {
+      "label": "Google DeepMind gbench 的明确 2.0 协议",
+      "url": "https://github.com/google-deepmind/gbench/blob/main/docs/RESOURCES.md",
+      "role": "code"
+    },
+    {
+      "label": "腾讯 Hy4 Base 官方表",
+      "url": "https://huggingface.co/tencent/Hy4-base",
+      "role": "vendor-report"
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "Hy4 Base 报告 MMLU-Redux 5-shot 宏平均正确率 90.6；未明确写出 2.0 revision。Google DeepMind gbench 明确采用 2.0，但不把其筛选规则推给 Hy4。",
+      "sourceUrls": [
+        "https://huggingface.co/tencent/Hy4-base",
+        "https://github.com/google-deepmind/gbench/blob/main/docs/RESOURCES.md"
+      ]
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "abstract-algebra-test-7",
+        "title": "抽象代数 · 合成函数（无误题）",
+        "type": "choice",
+        "prompt": "设 f: A → B、g: B → A，且每个 a∈A 有 g(f(a))=a。判断两个命题：一、f 必为单射；二、f 必为满射。选择按顺序对应的真假组合。",
+        "promptOrigin": "editorial",
+        "options": [
+          "True, True",
+          "False, False",
+          "True, False",
+          "False, True"
+        ],
+        "answer": "C（True, False）。原始标签索引为 2，作者标为 ok。",
+        "raw": {
+          "question": "Let A and B be sets, f: A -> B and g: B -> A be functions such that for all a \\in A, g(f(a)) = a. Statement 1 | The function f must necessarily be injective. Statement 2 | The function f must necessarily be surjective.",
+          "choices": [
+            "True, True",
+            "False, False",
+            "True, False",
+            "False, True"
+          ],
+          "answer": 2,
+          "error_type": "ok",
+          "source": "https://en.wikipedia.org/wiki/Injective_function",
+          "correct_answer": null,
+          "potential_reason": null
+        },
+        "source": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow",
+        "license": "作者数据卡 CC BY 4.0；题面为中文转述。",
+        "split": "abstract_algebra / test / row=7（从零计数）",
+        "explanation": "判断两个关于 f 的命题。作者没有改动这道题的原始标签。",
+        "excerpt": true
+      },
+      {
+        "id": "abstract-algebra-test-1",
+        "title": "抽象代数 · 环同态与理想（标签订正例）",
+        "type": "choice",
+        "prompt": "判断两个命题：一、环同态为单射当且仅当其核是 {0}；二、有理数集 ℚ 是实数环 ℝ 的理想。选择按顺序对应的真假组合。",
+        "promptOrigin": "editorial",
+        "options": [
+          "True, True",
+          "False, False",
+          "True, False",
+          "False, True"
+        ],
+        "answer": "C（True, False）。作者把旧标签索引 3 改为 2；原字段保留两者。",
+        "raw": {
+          "question": "Statement 1 | A ring homomorphism is one to one if and only if the kernel is {0}. Statement 2 | Q is an ideal in R.",
+          "choices": [
+            "True, True",
+            "False, False",
+            "True, False",
+            "False, True"
+          ],
+          "answer": 3,
+          "error_type": "wrong_groundtruth",
+          "source": "https://en.wikipedia.org/wiki/Kernel_(algebra)\r\nhttps://en.wikipedia.org/wiki/Ring_homomorphism\r\n\r\nhttps://www.quora.com/Let-R-be-the-set-of-real-numbers-and-let-Q-be-the-sets-of-rational-numbers-What-does-A-B-consist-of\r\nhttps://en.wikipedia.org/wiki/Ideal_(ring_theory)",
+          "correct_answer": "2",
+          "potential_reason": "Statement 1: Two pages on Wikipedia claim that a ring homomorphism is in fact injective iff the kernel is {0}.\r\n\r\nStatement 2: An answer on Quora has multiple people stating that Q is not in fact an ideal of R. I must agree: For a subset to be an ideal requires: For every r\\in R and q\\in Q, the product rq is in Q, which is not true (a product of a real and rational can be real). "
+        },
+        "source": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow",
+        "license": "作者数据卡 CC BY 4.0；题面为中文转述。",
+        "split": "abstract_algebra / test / row=1（从零计数；错标签订正）",
+        "explanation": "此题用于说明重标注。只采用无误题的协议会过滤它，不将它冒充该子集的计分题。",
+        "excerpt": true
+      }
+    ]
+  }
+}
