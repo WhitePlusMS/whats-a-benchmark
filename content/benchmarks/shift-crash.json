@@ -1,0 +1,255 @@
+{
+  "id": "shift-crash",
+  "status": "published",
+  "order": 1441,
+  "name": "SHIFT-Crash",
+  "subtitle": "汽车正面碰撞有限元仿真的场预测",
+  "category": "research",
+  "topic": "ai4s",
+  "tags": [
+    "有限元",
+    "物理仿真"
+  ],
+  "publisher": "Luminary",
+  "brandIds": [
+    "luminary-shift"
+  ],
+  "year": 2026,
+  "version": "2026 年数据发布；另标 Mistral 的位移评测协议",
+  "kind": "original",
+  "aliases": [
+    "SHIFT Crash"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "releaseDate": "2026-04-14",
+  "verifiedAt": "2026-12-04",
+  "officialDefinition": {
+    "task": "从初始车身网格及条件预测正面碰撞后指定时刻的结构响应。",
+    "summary": "对照有限元仿真检查结构场预测；Mistral 的独立比较只用其中的逐节点位移。",
+    "sourceUrls": [
+      "https://luminary.ai/resources/shift-crash-bringing-physics-ai-to-full-vehicle-crashworthiness-prediction/",
+      "https://arxiv.org/html/2612.04257v1#A8.SS1"
+    ]
+  },
+  "taskContract": {
+    "input": "Mistral 比较使用未变形网格节点坐标、材料编码和查询时刻。",
+    "output": "该时刻每个节点的位移向量；Luminary 原数据还保存应力等其他场。",
+    "environment": "离线有限元参考；公开论文的比较不是现场实车试验。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+      "https://arxiv.org/html/2612.04257v1#A8.SS1"
+    ]
+  },
+  "dataProfile": {
+    "summary": "Luminary 数据卡约有 5,200 条 Toyota Yaris 车型参数化有限元仿真。",
+    "scale": [
+      "每条 13 个已存时刻（含静止帧），Mistral 比较使用 12 个非零查询帧。"
+    ],
+    "splits": [
+      "Mistral 另按 80/5/15 划分，报告 4,156 条训练仿真；验证和测试图不代表公开的逐题划分。",
+      "100 条样本包是最初 100 条，并非 Mistral 测试子集。"
+    ],
+    "fields": [
+      "params.json",
+      "merged_surfaces.stl",
+      "merged_surfaces.vtp"
+    ],
+    "files": [
+      "单例目录含几何、参数及场数据。"
+    ],
+    "disclosure": "partial",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+      "https://arxiv.org/html/2612.04257v1#A8.SS1"
+    ]
+  },
+  "dataAccess": {
+    "status": "gated",
+    "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+    "requirements": [
+      "完整数据与 100 例样本包均需按作者页面登录并同意条件。公开文档可读，本站未取得网格或数值场。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample/tree/main/yaris_x00001"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Luminary 数据包标 CC BY-NC 4.0；Mistral 预印本图 27 为 CC BY 4.0，二者分开。",
+    "scope": "展示 Mistral 论文原图和 Luminary 公开文档中明确列出的少量参数字段，不转载受控原始数据。",
+    "boundaries": [
+      "不能把 Mistral 论文图的许可用于 Luminary 的原始网格与仿真结果。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+      "https://arxiv.org/html/2612.04257v1",
+      "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "默认可看一条未公开编号的论文验证结果；另可查看发布方给出的具名参数文档示例。两者不是同一条记录。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png",
+      "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson"
+    ]
+  },
+  "metric": {
+    "name": "位移 L2 误差与折角误差（Mistral 协议）",
+    "description": "将模型节点位移与有限元参考比较；再用相邻壳单元的折角差检验局部折叠是否吻合。",
+    "direction": "lower",
+    "sourceUrls": [
+      "https://arxiv.org/html/2612.04257v1#A9.SS1",
+      "https://arxiv.org/html/2612.04257v1"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "位移误差小不意味着局部折叠准确；这是与仿真参考的误差，不是实车安全评级或工程验收阈值。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.04257v1",
+        "https://arxiv.org/html/2612.04257v1#A9.SS1"
+      ]
+    },
+    {
+      "text": "论文的 7.00 mm 是 Mistral 测试汇总，不是图 27 验证案例的单题分；作者指出与最相近基线的差异小于种子波动。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.04257v1#A9.SS1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "role": "release",
+      "url": "https://luminary.ai/resources/shift-crash-bringing-physics-ai-to-full-vehicle-crashworthiness-prediction/",
+      "label": "Luminary 数据与模型发布"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+      "label": "完整数据卡与申请入口"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson",
+      "label": "作者公开参数文档"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+      "label": "100 例受控样本包"
+    },
+    {
+      "role": "data",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample/tree/main/yaris_x00001",
+      "label": "样本包 yaris_x00001 目录"
+    },
+    {
+      "role": "vendor-report",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "label": "Mistral Crashtral 发布"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2612.04257v1",
+      "label": "Mistral 论文 · 图像复用依据 CC BY 4.0"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2612.04257v1#A8.SS1",
+      "label": "Mistral 位移比较协议"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2612.04257v1#A9.SS1",
+      "label": "Mistral SHIFT-Crash 实验与图 27"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png",
+      "label": "Mistral 图 27 · 验证结果原图"
+    },
+    {
+      "role": "paper",
+      "url": "https://arxiv.org/html/2612.04257v1/appendix_predictions_parts_yaris.png",
+      "label": "Mistral 图 32 · 同一验证案例的局部图"
+    }
+  ],
+  "related": [],
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-04-14 是 Luminary 发布日期。Mistral 论文于 2026-12-02 公开，同年 12 月 3 日发布 Crashtral 预览。",
+      "sourceUrls": [
+        "https://luminary.ai/resources/shift-crash-bringing-physics-ai-to-full-vehicle-crashworthiness-prediction/",
+        "https://arxiv.org/html/2612.04257v1",
+        "https://mistral.ai/news/mistral-crash-dynamics/"
+      ]
+    }
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "mistral-validation-figure27",
+        "title": "论文验证场景：有限元参考与模型位移误差",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "这张图记录 Mistral 在一条 SHIFT-Crash 验证案例上的位移比较。左侧是有限元参考的位移大小，右侧是各模型与该参考的误差。该案例的网格参数与编号未公开。",
+        "excerpt": true,
+        "explanation": "图 32 给出同一验证案例的两处局部对照。验证图不是实车照片、测试集汇总或可完整重跑的样本。",
+        "raw": "Predicted deformation of one SHIFT-Crash validation crash: our model and the baselines.",
+        "source": "https://arxiv.org/html/2612.04257v1#A9.SS1",
+        "split": "Mistral 验证集 · 图 27（未公开记录编号）",
+        "license": "Mistral Crashtral 论文 v1，图 27，CC BY 4.0。中文说明为本站整理，图未修改。",
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/shift-crash-validation-figure27.png",
+            "alt": "同一辆仿真车：左侧有限元位移，右侧各模型节点误差",
+            "caption": "Mistral 等，Crashtral v1 图 27，CC BY 4.0，原图未裁剪。两组颜色尺不同。",
+            "width": 865,
+            "height": 220,
+            "source": "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png"
+          }
+        ],
+        "references": [
+          {
+            "label": "图 32 · 同一案例的局部折叠",
+            "url": "https://arxiv.org/html/2612.04257v1/appendix_predictions_parts_yaris.png"
+          },
+          {
+            "label": "论文比较协议",
+            "url": "https://arxiv.org/html/2612.04257v1#A8.SS1"
+          }
+        ]
+      },
+      {
+        "id": "luminary-yaris-x00001-doc",
+        "title": "发布方文档示例：碰撞仿真的输入参数",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "Luminary 用 yaris_x00001 说明输入内容：例如前纵梁壳厚 1.2 mm、材料屈服强度 400 MPa。公开文档示范如何查询 60 ms 的节点位移和应力；只公开了示例字段和读取方式，不是图 27 的验证案例。",
+        "explanation": "原始字段保留文档明示的部分 JSON；没有下载同名目录的原始网格或位移字段，不能把文档行说成已复核的独立测试题。",
+        "raw": {
+          "variant_name": "yaris_x00001",
+          "sample_id": 1,
+          "rail_thickness": 1.2,
+          "rail_yield_strength": 400.0
+        },
+        "excerpt": true,
+        "source": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson",
+        "split": "Luminary 公开数据卡文档示例；未确认 Mistral 分组",
+        "license": "文档页注明底层数据 CC BY-NC 4.0；这里只显示公开文档中明确发布的少量字段。",
+        "references": [
+          {
+            "label": "同名受控样本文件目录",
+            "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample/tree/main/yaris_x00001"
+          }
+        ]
+      }
+    ]
+  }
+}
