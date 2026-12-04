@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-04 · 收录 Anthropic Fable / Mythos 5.2 发布表
+
+- content/releases.json 新增发布记录，关联截图涉及的 11 项评测。
+- content/benchmarks/ 新增 cve-rediscovery.json 和 de-novo-binder-design-24h.json，记录任务、计分单位、数据可用范围与第一方依据。
+- 同目录更新 frontiercode-aa-2-0.json、frontierswe-v2.json、automationbench.json、terminal-bench-science-0-1.json、cyscenariobench.json、wandr.json、osworld-2-1.json、robodojo.json、aa-briefcase.json，记录各模型成绩、缺测和原表限定条件；RoboDojo 新增仿真名称搜索别名。
+
 ## 2026-12-04 · 同步合并期间新增的 11 项评测分类
 
 - content/benchmarks/ 下仅改主类或专题，沿用每项已有任务定义与评分资料。
