@@ -44,6 +44,9 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["paddlepaddle-editorial", "https://paddlepaddle-org-cn.cdn.bcebos.com/paddle-site-front/static/media/paddlelogo.0b483fa7.png"],
+  ["boson-ai-editorial", "https://cdn-avatars.huggingface.co/v1/production/uploads/64fa072a52e82dd432460767/H6frSQWSUBjT9RfAsZwmU.png"],
+  ["david-ai-editorial", "https://cdn-avatars.huggingface.co/v1/production/uploads/6656a77aaaf54eb708249381/LKnb53d34s5FCRy_S_4zm.png"],
   ["workspace-bench", "https://raw.githubusercontent.com/OpenDataBox/Workspace-Bench/96cff9c883c2cac51ba96ddfa333b4f7acb307e3/assets/Workspace-Bench-icon.png"],
   ["ruc-ai-box", "https://aibox.ruc.edu.cn/images/logo_20.6.4_v1.png"],
   ["claw-eval", "https://raw.githubusercontent.com/claw-eval/claw-eval/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/claw_eval.png"],
@@ -86,6 +89,18 @@ const publisherHostedLogos = new Map([
   [
     "inclusionmed-collaboration",
     "https://raw.githubusercontent.com/panuvi/inclusionmed/bfa63c526093a38dc1476e4740157fa9145dae57/assets/brand/inclusionmed-favicon.svg",
+  ],
+  [
+    "stanford-medagent-team",
+    "https://stanfordmlgroup.github.io/img/stanfordmlgrouplogo.svg",
+  ],
+  [
+    "traversal-orca",
+    "https://cdn.prod.website-files.com/69b7cf82f441917cfe884de9/69e7968ef0fa998cb27f137f_traversal-primary-logo-black.svg",
+  ],
+  [
+    "sjtu-agentehr",
+    "https://global.sjtu.edu.cn/en/assets/images/logo_white_130.png",
   ],
 ]);
 const brandFields = {

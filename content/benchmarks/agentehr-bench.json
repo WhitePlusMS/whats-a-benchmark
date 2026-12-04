@@ -1,0 +1,150 @@
+{
+  "id": "agentehr-bench",
+  "status": "published",
+  "order": 471,
+  "name": "AgentEHR-Bench",
+  "subtitle": "在电子病历中检索证据并提交标签",
+  "category": "work",
+  "tags": [
+    "医疗健康",
+    "电子病历"
+  ],
+  "publisher": "上海交通大学 / 上海人工智能实验室（论文作者）",
+  "brandIds": [
+    "sjtu-agentehr"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-01-20",
+  "kind": "original",
+  "version": "原论文的 Common、Rare 和 MIMIC-III 设置",
+  "aliases": [
+    "AgentEHR"
+  ],
+  "related": [],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-04",
+  "sources": [
+    {
+      "label": "原始论文与任务划分",
+      "url": "https://arxiv.org/html/2601.13918",
+      "role": "definition"
+    },
+    {
+      "label": "作者配套资料",
+      "url": "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench",
+      "role": "data"
+    },
+    {
+      "label": "评测实现",
+      "url": "https://github.com/BlueZeros/AgentEHR",
+      "role": "readme"
+    },
+    {
+      "label": "Google MedGemma 2 正式评测",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "role": "leaderboard"
+    }
+  ],
+  "officialDefinition": {
+    "summary": "在带噪声的病历数据库中查找支持证据，再按参考标签评估临床任务输出。",
+    "task": "基于数据库检索结果完成一项临床信息决策任务。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918",
+      "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench"
+    ]
+  },
+  "taskContract": {
+    "input": "任务问题和供查询的结构化电子病历环境。",
+    "output": "提交对应任务的诊断、检验或其他目标标签。",
+    "environment": "作者通过 Toolbox MCP 提供数据库查询与检索工具。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918",
+      "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench"
+    ]
+  },
+  "dataProfile": {
+    "summary": "覆盖诊断、检验、微生物、处方、处置和转科六类。",
+    "disclosure": "partial",
+    "scale": [
+      "覆盖诊断、检验、微生物、处方、处置和转科六类。"
+    ],
+    "splits": [
+      "MIMIC-IV-Common、MIMIC-IV-Rare、MIMIC-III；不能混为同一验证划分。"
+    ],
+    "fields": [
+      "问题、目标标签与所关联的病历数据库。"
+    ],
+    "files": [],
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918",
+      "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench",
+      "https://github.com/BlueZeros/AgentEHR"
+    ]
+  },
+  "dataAccess": {
+    "status": "gated",
+    "requirements": [
+      "复现依赖 MIMIC 临床数据的官方授权；公开项目资料不等于底层病历开放转载。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918",
+      "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench",
+      "https://github.com/BlueZeros/AgentEHR"
+    ],
+    "url": "https://physionet.org/content/mimiciv/"
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "配套资料与底层 MIMIC 病历遵循各自条件；不复制病例、标识符或模型的临床建议。",
+    "scope": "本站只在允许范围内展示任务证据，不提供敏感记录或配置。",
+    "boundaries": [
+      "复现依赖 MIMIC 临床数据的官方授权；公开项目资料不等于底层病历开放转载。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918",
+      "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench",
+      "https://github.com/BlueZeros/AgentEHR"
+    ]
+  },
+  "metric": {
+    "name": "F1",
+    "description": "比较提交标签与参考标签；Google 分别报告 Common、Rare 两种设置。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918",
+      "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "跨划分结果不能直接合并：Common 和 Rare 的标签频率不同，MIMIC-III 又具有独立的数据库结构。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2601.13918",
+        "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench"
+      ]
+    }
+  ],
+  "interpretation": {
+    "comparison": {
+      "text": "Google 模型卡报告 Common：4B 27.7、26B MoE 30.7；Rare：23.3、26.5，均为 F1。",
+      "sourceUrls": [
+        "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "日期为论文首个预印本公开日。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2601.13918"
+      ]
+    }
+  ],
+  "sampleAccess": {
+    "status": "restricted",
+    "reason": "模型读取病历数据库并输出任务要求的标签。作者提供配套资料，底层临床记录仍受 MIMIC 访问限制；本站不展示病历题目。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2601.13918"
+    ]
+  }
+}
