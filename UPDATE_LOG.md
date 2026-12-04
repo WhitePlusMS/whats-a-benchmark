@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-04 · 同步合并期间新增的 11 项评测分类
+
+- content/benchmarks/ 下仅改主类或专题，沿用每项已有任务定义与评分资料。
+- medical-legal / healthcare：agentehr-bench.json、clinseek-bench.json、medagentbench.json、medcalc-bench-verified.json。
+- multimodal / understanding：chaos-bench-ocr.json、cmlocrbench.json、dai-asr-i18n.json、real5-omnidocbench.json、wild-omnidocbench.json、wildasr.json。
+- research：orca-bench.json。
+
 ## 2026-12-04 · 补齐 MiniMax-M4 表 2 的 30 项评测
 
 - content/benchmarks/ 新增八项缺失评测与四个明确版本，逐项登记发布方、任务、指标、公开范围与来源。
