@@ -42,6 +42,11 @@
       "label": "Google MedGemma 2 正式评测",
       "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
       "role": "leaderboard"
+    },
+    {
+      "label": "原版论文图 2(a)：成功的病历编号查询",
+      "url": "https://arxiv.org/html/2501.14654v2#S2.F2",
+      "role": "paper"
     }
   ],
   "officialDefinition": {
@@ -74,11 +79,14 @@
     "fields": [
       "任务指令、环境接入和任务成功判据。"
     ],
-    "files": [],
+    "files": [
+      "本卡展示公开论文图 2(a) 同题轨迹的去标识节选。"
+    ],
     "sourceUrls": [
       "https://arxiv.org/abs/2501.14654",
       "https://stanfordmlgroup.github.io/projects/medagentbench/",
-      "https://github.com/stanfordmlgroup/MedAgentBench"
+      "https://github.com/stanfordmlgroup/MedAgentBench",
+      "https://arxiv.org/html/2501.14654v2#S2.F2"
     ]
   },
   "dataAccess": {
@@ -96,14 +104,15 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "作者仓库提供数据入口；去标识化并不等于可无条件再发布。",
-    "scope": "本站只在允许范围内展示任务证据，不提供敏感记录或配置。",
+    "scope": "本站仅显示公开论文同题运行事实与原始任务 ID；患者资料不展示。",
     "boundaries": [
       "作者公开环境和任务仓库；本站不转贴源自病历的详细输入。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2501.14654",
       "https://stanfordmlgroup.github.io/projects/medagentbench/",
-      "https://github.com/stanfordmlgroup/MedAgentBench"
+      "https://github.com/stanfordmlgroup/MedAgentBench",
+      "https://arxiv.org/html/2501.14654v2#S2.F2"
     ]
   },
   "metric": {
@@ -141,10 +150,37 @@
     }
   ],
   "sampleAccess": {
-    "status": "restricted",
-    "reason": "输入是临床人员编写的指令和虚拟病历，要求查找资料或写入特定状态，再按该任务的结果判定成功。作者仓库提供任务和环境；本站不展示源于病历的详细题目。",
+    "status": "local",
+    "reason": "原始计分任务的去标识节选；公开题目要求与作者实跑判定，不提供姓名、生日、编号或病历内容。",
     "sourceUrls": [
-      "https://stanfordmlgroup.github.io/projects/medagentbench/"
+      "https://arxiv.org/html/2501.14654v2#S2.F2"
+    ]
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "task1-7-read-patient-id",
+        "title": "在虚拟病历中查找病历编号",
+        "type": "record",
+        "prompt": "这条任务给模型一个姓名和出生日期，让它在虚拟 FHIR 病历环境里找出对应的病历编号（MRN）。\n\n发表的实际轨迹中，模型用这三个搜索字段查询 Patient：姓、名、出生日期。交付时用 FINISH 提交查到的编号。验收看提交值是否与这条任务的参考编号一致，而不是只看有没有成功发出查询。",
+        "promptOrigin": "editorial",
+        "raw": {
+          "id": "task1_7"
+        },
+        "answer": "论文图 2(a) 报告这次任务成功：模型从 Patient 查询结果取到参考编号，并以要求的格式提交。本站隐去姓名、出生日期、编号、原始接口响应。",
+        "explanation": "作者公开的原版任务 task1_7，与论文图 2(a) 的输入相符。本例是只读查询，不涉及真实病历操作或临床建议。",
+        "source": "https://arxiv.org/html/2501.14654v2#S2.F2",
+        "license": "依据作者公开论文，本站中文事实整理；不转载图或病例字段。",
+        "split": "原版只读任务 / task1_7 / 论文图 2(a)",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "同一成功轨迹的论文出处",
+            "url": "https://arxiv.org/html/2501.14654v2#S2.F2"
+          }
+        ]
+      }
     ]
   }
 }
