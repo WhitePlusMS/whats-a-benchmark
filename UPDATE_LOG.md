@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-06 · 补齐全站无图标评测卡的 Brand / Icon（76 张 + 1 张保留回退测试）
+
+对全站 **555** 张已上线评测卡进行图标全量核查，为此前缺失 `brandIds` 的 **76** 张卡片补齐品牌关联与图标资源（`sweep-bench` 依 `tests/concrete-task-evidence.test.ts` 中 `PublisherMarks.vue` 回退图标单测要求保持 `brandIds: []`）：
+
+- **复用已有品牌（8 张）**：`arc-challenge`（`ai2`）、`armbench`（`amazon-science`）、`atlas-finance`（`handshake-ai-research`）、`doclaynet`（`ibm-research`）、`rsi-bench`（`scale`）、`sudo-l7`（`surge-ai`）、`swe-sweep`（`meta`）、`swe-marathon-v1-2`（`swe-marathon`）。
+- **新增品牌与本地图标（66 个品牌 / 68 张卡片）**：按“官方单位/项目 Logo → GitHub 组织/作者头像 → HuggingFace/官网图标”抓取并保存至 `content/assets/logos/`，同步注册至 `content/brands.json`（均符合 `file: logos/<id>.(png|jpg|webp|svg)` 规范），并同步更新 `tests/concrete-task-evidence.test.ts` 中 `swe-clar` 与 `legalreasonbench` 的 `brandIds` 断言。
+
 ## 2026-12-06 · Batch 5 抓取与操作待审卡片逐卡核验（44 张）
 
 对照《存量卡片审核暂停清单》与上游一手仓库/数据集，完成 Batch 5 全部 **44** 张抓取与操作待审卡片的复核与增强：
@@ -39,6 +46,12 @@
 - **许可边界确认与套话清理**：
   - 确认 `plawbench`（`reusePolicy.status: unknown`）、`healthbench-hard` 与 `healthbench-professional`（OpenAI 首发展示限制）维持原有受限/单样边界。
   - 清理 `finch-finworkbench`、`gdp-xlsx`、`taxcalcbench`、`spreadsheetbench-v2` 样例解析中的过程性/复跑套话。
+
+## 2026-12-04 · 收录 Anthropic Fable / Mythos 5.2 发布表
+
+- content/releases.json 新增发布记录，关联截图涉及的 11 项评测。
+- content/benchmarks/ 新增 cve-rediscovery.json 和 de-novo-binder-design-24h.json，记录任务、计分单位、数据可用范围与第一方依据。
+- 同目录更新 frontiercode-aa-2-0.json、frontierswe-v2.json、automationbench.json、terminal-bench-science-0-1.json、cyscenariobench.json、wandr.json、osworld-2-1.json、robodojo.json、aa-briefcase.json，记录各模型成绩、缺测和原表限定条件；RoboDojo 新增仿真名称搜索别名。
 
 ## 2026-12-04 · 同步合并期间新增的 11 项评测分类
 

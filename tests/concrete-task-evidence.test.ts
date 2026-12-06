@@ -833,7 +833,7 @@ test("SWE-Clar 默认展示同一委托的初始请求与需求单元验收", as
   const sample = sampleFile?.samples[0];
   assert.ok(sample && typeof sample.raw === "object");
   assert.equal(item.releaseDate, "2026-10-22");
-  assert.deepEqual(item.brandIds, []);
+  assert.deepEqual(item.brandIds, ["upwork"]);
   assert.equal(sample.id, "sweclar-013");
   assert.equal(sample.licensePath, "licenses/swe-clar-mit.txt");
   assert.match(sample.source, /6de08a3cf1a2c1e0e8ee4effe75346a92ebef712\/SWE-Clar\/tasks\/SWECLAR-013\/request\.md$/);
@@ -902,7 +902,7 @@ test("LegalReasonBench 默认展示同题案卷输入、交付位置与 rubric �
   assert.ok(sample && typeof sample.raw === "object");
   assert.equal(item.releaseDate, undefined);
   assert.equal(item.year, 2026);
-  assert.deepEqual(item.brandIds, []);
+  assert.deepEqual(item.brandIds, ["micro1"]);
   assert.ok(item.aliases.includes("Legal Reason Bench"));
   // 与 Harvey LAB / LegalBench 是不同的评测，不能混成别名。
   assert.ok(!item.aliases.some((alias) => /Harvey|LegalBench/i.test(alias)));
