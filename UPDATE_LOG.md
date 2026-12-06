@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-06 · Batch 3 综合评测与指数及写作与设计待审卡片核验（44 张）
+
+对照《存量卡片审核暂停清单》与上游一手资料，完成 Batch 3 全部 **44** 张待审卡片（综合评测与指数 25 张、写作与设计 19 张）的复核与清理：
+
+- **复合指数与竞技场边界确认**：
+  - 确认 `aa-intelligence-index*`、`aa-agentperf`、`aa-agentperf-local`、`aa-decision-index-v2-1`、`anthropic-eci`、`vals-index`、`arena-*`（文生图/图编辑/视频/Design Arena）等 26 张指数/众包榜单卡的聚合口径、非题库属性与现有样例边界准确。
+- **口吻与重复套话清理及日期补齐**：
+  - 清理 `creative-writing-v3`、`rapidata-svg`、`svgbench`、`tonebench`、`nc-bench`、`arena-webdev`、`arena-creative-writing`、`metr-time-horizon`、`short-story` 中的重复防御性后缀与站点过程性套话。
+  - 为 `livebench` 补齐 arXiv 首发日期 `2024-06-27`，并更新受影响卡片的 `verifiedAt`/`updatedAt`（`2026-12-06`）。
+
 ## 2026-12-06 · Batch 2 真实工作与专业任务待审卡片逐卡核验（43 张）
 
 对照《存量卡片审核暂停清单》与上游一手仓库/数据集，完成 Batch 2 全部 **43** 张待审卡片（涵盖金融分析、法律实务、税务/电子表格、医疗临床与科研工作流）的联网复核与增强：
