@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-06 · 补齐全站无图标评测卡的 Brand / Icon（76 张 + 1 张保留回退测试）
+
+对全站 **555** 张已上线评测卡进行图标全量核查，为此前缺失 `brandIds` 的 **76** 张卡片补齐品牌关联与图标资源（`sweep-bench` 依 `tests/concrete-task-evidence.test.ts` 中 `PublisherMarks.vue` 回退图标单测要求保持 `brandIds: []`）：
+
+- **复用已有品牌（8 张）**：`arc-challenge`（`ai2`）、`armbench`（`amazon-science`）、`atlas-finance`（`handshake-ai-research`）、`doclaynet`（`ibm-research`）、`rsi-bench`（`scale`）、`sudo-l7`（`surge-ai`）、`swe-sweep`（`meta`）、`swe-marathon-v1-2`（`swe-marathon`）。
+- **新增品牌与本地图标（66 个品牌 / 68 张卡片）**：按“官方单位/项目 Logo → GitHub 组织/作者头像 → HuggingFace/官网图标”抓取并保存至 `content/assets/logos/`，同步注册至 `content/brands.json`（均符合 `file: logos/<id>.(png|jpg|webp|svg)` 规范），并同步更新 `tests/concrete-task-evidence.test.ts` 中 `swe-clar` 与 `legalreasonbench` 的 `brandIds` 断言。
+
 ## 2026-12-06 · Batch 3 综合评测与指数及写作与设计待审卡片核验（44 张）
 
 对照《存量卡片审核暂停清单》与上游一手资料，完成 Batch 3 全部 **44** 张待审卡片（综合评测与指数 25 张、写作与设计 19 张）的复核与清理：
