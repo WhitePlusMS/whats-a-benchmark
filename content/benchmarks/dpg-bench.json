@@ -1,0 +1,196 @@
+{
+  "id": "dpg-bench",
+  "status": "published",
+  "order": 27260,
+  "name": "DPG-Bench",
+  "subtitle": "基于依赖型问答树的长提示细粒度文生图对齐评测",
+  "category": "multimodal",
+  "topic": "creation",
+  "tags": [
+    "图像生成",
+    "长提示词",
+    "细粒度对齐",
+    "VQA评测"
+  ],
+  "publisher": "Tencent QQGYLab（ELLA 作者团队）",
+  "brandIds": [
+    "tencent-editorial"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-04-12",
+  "version": "原版（1,065 条长提示）",
+  "kind": "original",
+  "aliases": [
+    "Dense Prompt Graph Benchmark",
+    "ELLA DPG-Bench"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "用 1,065 条密集长提示和依赖型 VQA 问答树评估文生图的多实体与复杂语义对齐。",
+    "task": "根据包含多对象、属性、空间关系与细节描写的长文本提示生成图像，再由 VQA 模型按前置依赖关系逐题判分。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2404.07771",
+      "https://github.com/TencentQQGYLab/ELLA"
+    ]
+  },
+  "taskContract": {
+    "input": "平均长度显著高于传统短提示的密集英文描述（`prompts/*.txt`），每条对应多条带依赖关系的判定问句。",
+    "output": "对应长提示的多张生成图像，经 mPLUG-large VQA 按依赖链条计算通过率。",
+    "environment": "前置实体问题未通过时，依赖该实体的后续属性/关系子问题自动计为失败。",
+    "sourceUrls": [
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
+    ]
+  },
+  "dataProfile": {
+    "summary": "共 1,065 条密集提示及配套 `dpg_bench.csv` 依赖型问答标注，涵盖全局、实体、属性、关系与其他五大维度。",
+    "disclosure": "complete",
+    "scale": [
+      "1,065 条长提示与对应细粒度 VQA 判定图。"
+    ],
+    "splits": [
+      "全部提示及 CSV 问答表公开位于 `TencentQQGYLab/ELLA/dpg_bench/`。"
+    ],
+    "fields": [
+      "`item_id`、`text`、`question_id`、`dependency`、`category_broad`、`category_detailed`、`question_natural_language`。"
+    ],
+    "files": [
+      "Apache-2.0 仓库直接提供提示文本、CSV 依赖问答与评测脚本。"
+    ],
+    "sourceUrls": [
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "GitHub 公开仓库（Apache-2.0）提供完整提示集、依赖问答 CSV 与评估脚本。"
+    ],
+    "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
+    "sourceUrls": [
+      "https://github.com/TencentQQGYLab/ELLA"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Apache-2.0（TencentQQGYLab/ELLA）。",
+    "scope": "可公开引用与展示提示全文、CSV 依赖问答字段与维度标签。",
+    "boundaries": [
+      "自动评分依赖 mPLUG-large VQA 模型判断，受 VQA 模型自身识别能力限制。"
+    ],
+    "sourceUrls": [
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示仓库固定 `partiprompts97` 与 `partiprompts301` 两条长提示及其依赖问答结构。",
+    "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+    "sourceUrls": [
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
+    ]
+  },
+  "metric": {
+    "name": "DPG-Bench 依赖问答得分（Overall & 5 Sub-scores）",
+    "description": "按 Global、Entity、Attribute、Relation、Other 五个维度统计 VQA 树通过率并汇总总分。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2404.07771"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "采用 VQA 模型自动判定各原子问题，可能存在 VQA 幻觉或细小物体漏检带来的评分偏差。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2404.07771"
+      ]
+    },
+    {
+      "text": "主要衡量提示词语义覆盖，不单独评估图像构图美感或真实感。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2404.07771"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "ELLA / DPG-Bench 论文",
+      "url": "https://arxiv.org/abs/2404.07771",
+      "role": "paper"
+    },
+    {
+      "label": "官方仓库 dpg_bench 目录",
+      "url": "https://github.com/TencentQQGYLab/ELLA/tree/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench",
+      "role": "code"
+    },
+    {
+      "label": "固定提示 partiprompts97.txt",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+      "role": "data"
+    },
+    {
+      "label": "Apple CoRe 论文表 3 / 24 / 32 采用记录",
+      "url": "https://arxiv.org/html/2611.31397",
+      "role": "paper"
+    },
+    {
+      "label": "ELLA / DPG-Bench 官方仓库",
+      "url": "https://github.com/TencentQQGYLab/ELLA",
+      "role": "code"
+    },
+    {
+      "label": "完整依赖问答表 dpg_bench.csv",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
+      "role": "data"
+    },
+    {
+      "label": "仓库开源许可 LICENSE",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE",
+      "role": "code"
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "partiprompts97",
+        "title": "partiprompts97 · 隐形人与客厅细节长提示",
+        "type": "record",
+        "prompt": "An empty space where an invisible man would be, with a pair of horn-rimmed glasses seemingly floating in mid-air, and a pearl bead necklace draped in the space below them. In the space where his hands would be, a smartphone is held, as if being operated by the unseen figure. Around this curious scene, the room appears ordinary, with a couch and a coffee table nearby, upon which rests a scattering of magazines and a remote control.",
+        "explanation": "对应 `partiprompts97.txt` 与 `dpg_bench.csv` 中的 19 条依赖问答：先核查空间/隐形人主体，再逐级检查眼镜、珍珠项链、沙发、茶几、杂志与遥控器。",
+        "raw": {
+          "item_id": "partiprompts97",
+          "prompt": "An empty space where an invisible man would be, with a pair of horn-rimmed glasses seemingly floating in mid-air, and a pearl bead necklace draped in the space below them. In the space where his hands would be, a smartphone is held, as if being operated by the unseen figure. Around this curious scene, the room appears ordinary, with a couch and a coffee table nearby, upon which rests a scattering of magazines and a remote control.",
+          "csv_rows_sample": [
+            "partiprompts97,\"An empty space where an invisible man would be, with a pair of horn-rimmed glasses seemingly floating in mid-air, and a pearl bead necklace draped in the space below them. In the space where his hands would be, a smartphone is held, as if being operated by the unseen figure. Around this curious scene, the room appears ordinary, with a couch and a coffee table nearby, upon which rests a scattering of magazines and a remote control.\",,1,0,entity,whole,entity - whole (space),Is there an empty space?",
+            "partiprompts97,\"An empty space where an invisible man would be, with a pair of horn-rimmed glasses seemingly floating in mid-air, and a pearl bead necklace draped in the space below them. In the space where his hands would be, a smartphone is held, as if being operated by the unseen figure. Around this curious scene, the room appears ordinary, with a couch and a coffee table nearby, upon which rests a scattering of magazines and a remote control.\",,2,1,entity,whole,entity - whole (man),Is there an invisible man?",
+            "partiprompts97,\"An empty space where an invisible man would be, with a pair of horn-rimmed glasses seemingly floating in mid-air, and a pearl bead necklace draped in the space below them. In the space where his hands would be, a smartphone is held, as if being operated by the unseen figure. Around this curious scene, the room appears ordinary, with a couch and a coffee table nearby, upon which rests a scattering of magazines and a remote control.\",,3,1,entity,whole,entity - whole (glasses),Are there glasses?",
+            "partiprompts97,\"An empty space where an invisible man would be, with a pair of horn-rimmed glasses seemingly floating in mid-air, and a pearl bead necklace draped in the space below them. In the space where his hands would be, a smartphone is held, as if being operated by the unseen figure. Around this curious scene, the room appears ordinary, with a couch and a coffee table nearby, upon which rests a scattering of magazines and a remote control.\",,4,1,entity,whole,entity - whole (necklace),Is there a necklace?"
+          ]
+        },
+        "source": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+        "license": "Apache-2.0（TencentQQGYLab/ELLA）。",
+        "split": "dpg_bench · partiprompts97（节选前 4 条 CSV 判定）",
+        "excerpt": true
+      },
+      {
+        "id": "partiprompts301",
+        "title": "partiprompts301 · 窗台紫花盆栽色彩对比",
+        "type": "record",
+        "prompt": "a potted plant with delicate small flowers featuring vibrant purple petals sits on a wooden windowsill. the plant's green leaves are lush and interspersed among the flowers",
+        "explanation": "展示植物、花瓣颜色与木质窗台材质的细粒度属性与空间依赖判定记录。",
+        "raw": {
+          "item_id": "partiprompts301",
+          "csv_row": "partiprompts301,\"a potted plant with delicate small flowers featuring vibrant purple petals sits on a wooden windowsill. the plant's green leaves are lush and interspersed among the flowers, creating a contrast against the light-colored wall behind it. sunlight filters through the window, casting a soft glow on the plant's foliage and petals.\",,1,0,entity,whole,entity - whole (potted plant),Is there a potted plant?"
+        },
+        "source": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
+        "license": "Apache-2.0（TencentQQGYLab/ELLA）。",
+        "split": "dpg_bench.csv · partiprompts301",
+        "excerpt": true
+      }
+    ]
+  }
+}

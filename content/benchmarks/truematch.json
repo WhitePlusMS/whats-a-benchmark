@@ -1,0 +1,164 @@
+{
+  "id": "truematch",
+  "status": "published",
+  "order": 27261,
+  "name": "TrueMatch (3/5/7 图组)",
+  "subtitle": "在高度相似的图像对比组中检验生成描述的辨别力（R@1）",
+  "category": "multimodal",
+  "topic": "understanding",
+  "tags": [
+    "图像描述",
+    "细粒度理解",
+    "对比检索",
+    "R@1"
+  ],
+  "publisher": "NDLB（Manu Gaur 等）",
+  "brandIds": [
+    "truematch"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-10-01",
+  "version": "原版（3 / 5 / 7 图组）",
+  "kind": "original",
+  "aliases": [
+    "NDLB-TrueMatch",
+    "TrueMatch Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "用模型生成的图像描述在相似干扰图组中检索回原图，按 R@1 衡量描述的区分度。",
+    "task": "对图组内每张图像独立生成详细描述，再由文本-图像检索器匹配最符合描述的图像并统计首命中率。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark"
+    ]
+  },
+  "taskContract": {
+    "input": "包含 3、5 或 7 张语义高度相近图像的子图组（源自 COCO 图像 ID）。",
+    "output": "对每张图生成的细粒度文本描述，经 CLIP/SigLIP 等检索器在同组内做图文匹配。",
+    "environment": "组内图像规模（3/5/7）越大、干扰项越相似，对描述细节精准度的要求越高。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "按 3、5、7 张相似图分组组织（`benchmark/3.json` 等），配对测试描述模型区分细微差异的能力。",
+    "disclosure": "complete",
+    "scale": [
+      "提供 3 图组、5 图组、7 图组三档难度的完整分组与图像文件。"
+    ],
+    "splits": [
+      "按每组干扰图像数量划分（3 / 5 / 7）。"
+    ],
+    "fields": [
+      "每组记录对应的 COCO 图像 ID 列表及配对图像文件。"
+    ],
+    "files": [
+      "Hugging Face 数据集包含分组 JSON 与对应 JPEG 图像。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "Hugging Face 公开数据集直接提供分组 JSON 与图像文件。"
+    ],
+    "url": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "数据卡标注 Apache-2.0；底层 COCO 原照片版权与条款单独核实。",
+    "scope": "可公开引用分组 JSON 结构与图像 ID 列表；原图通过官方数据源链接指向。",
+    "boundaries": [
+      "检索器选择（如 CLIP vs SigLIP）会影响 R@1 绝对数值；不同图组规模（3/5/7）不可混比。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示固定版 `benchmark/3.json` 首组三个匹配 COCO 图像 ID 的对比检索任务结构。",
+    "url": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json"
+    ]
+  },
+  "metric": {
+    "name": "组内检索首命中率（R@1）",
+    "description": "统计生成描述在所属 3/5/7 相似图组中将原图排在第一位的比例。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2611.31397#S4.T2"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "评测结果受外部图文检索器（如 CLIP/SigLIP）自身语义编码瓶颈影响，并非纯粹的语言质量分数。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2611.31397#S4.T2"
+      ]
+    },
+    {
+      "text": "不同图组大小（3、5、7）随机基线不同，跨规模分数不可直接比较。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2611.31397#S4.T2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Hugging Face 官方数据集（Apache-2.0）",
+      "url": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark",
+      "role": "data"
+    },
+    {
+      "label": "固定三图组 benchmark/3.json",
+      "url": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json",
+      "role": "data"
+    },
+    {
+      "label": "Apple CoRe 论文表 2 采用记录",
+      "url": "https://arxiv.org/html/2611.31397#S4.T2",
+      "role": "paper"
+    },
+    {
+      "label": "固定版本数据目录",
+      "url": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6",
+      "role": "data"
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "truematch-3-group-0",
+        "title": "3 图对比组 #0 · COCO IDs 94610 / 285742 / 281397",
+        "type": "record",
+        "prompt": "为三张相似场景照片（COCO ID 94610、285742、281397）分别生成具有辨别力的描述，使检索器能将每段描述准确匹配回对应原图（R@1）。",
+        "promptOrigin": "editorial",
+        "explanation": "源自固定版 `benchmark/3.json` 第 1 组：保留三个同组图像 ID（已核对均存在对应 JPEG），用于考察细粒度区分性描述能力。",
+        "raw": {
+          "group_size": 3,
+          "group_index": 0,
+          "image_ids": [
+            94610,
+            285742,
+            281397
+          ]
+        },
+        "source": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json",
+        "license": "Apache-2.0（NDLB-TrueMatch-Benchmark 数据集结构）；底层 COCO 照片按原图条款。",
+        "split": "benchmark/3.json · 第 0 组",
+        "excerpt": true
+      }
+    ]
+  }
+}
