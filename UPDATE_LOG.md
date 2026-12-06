@@ -1,5 +1,19 @@
 # 更新说明
 
+## 2026-12-06 · Batch 1：新增 11 项核心空间理解、操作策略与世界模型评测
+
+在具身 5 主类 + 6 专题分类体系下完成 Batch 1 首批 **11** 项核心基准收录（全站条目 **567 → 578**，具身条目 **62 → 73**），并同步补齐官方品牌与素材许可文件：
+
+- **具身推理 · 空间理解与具身问答（`embodied-reasoning / spatial-vqa`，+8 项）**：
+  - `vsi-bench`（VSI-Bench）、`robovqa`（RoboVQA）、`where2place`（Where2Place）、`cv-bench`（CV-Bench）、`robospatial`（RoboSpatial-Home）、`refspatial-bench`（RefSpatial-Bench）、`mmsi-bench`（MMSI-Bench）、`erqa`（ERQA）。
+- **具身操作（`manipulation`，+2 项）**：
+  - `pusht`（Push-T，归入 `single-arm-general`）、`aloha`（ALOHA，归入 `real-world-datasets`）。
+- **具身世界模型（`world-model`，+1 项）**：
+  - `worldarena`（WorldArena，填补 `world-model` 首项收录）。
+- **品牌与本地素材集成**（[brands.json](content/brands.json)）：
+  - 新增并下载校验 5 个官方品牌图标（`real-stanford`、`stanford-iris-lab`、`worldarena`、`baai`、`nyu-visionx`），连同 19 张真实样例图、6 段演示视频及 13 份上游许可全文一并纳入版本控制。
+- **分布更新**：`manipulation` 49 项（单臂与通用操作 20、双臂与灵巧操作 12、移动操作与家庭场景 7、真机榜与基础数据协议 10）、`embodied-reasoning` 14 项（空间理解与具身问答 9、任务规划与决策 5）、`navigation` 5 项、`locomotion` 4 项、`world-model` 1 项。
+
 ## 2026-12-06 · Batch 0：重构具身智能 5 主类 + 6 专题分类体系并完成存量 62 项迁移
 
 依调研方案（`docs/research/2026-12-06-embodied-assets-and-taxonomy-audit.md` 第 5 节）完成具身频道分类体系与前端筛选机制重构（不保留 `embodied.tasks` 旧格式兼容）：

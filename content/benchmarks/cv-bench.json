@@ -1,0 +1,294 @@
+{
+  "id": "cv-bench",
+  "status": "published",
+  "order": 28004,
+  "name": "CV-Bench",
+  "subtitle": "重整经典 2D 与 3D 视觉标注以评估多模态大模型的视觉中心理解",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "空间推理",
+    "深度感知",
+    "物体计数",
+    "视觉问答",
+    "具身推理"
+  ],
+  "publisher": "NYU Vision-X（Cambrian-1 作者团队）",
+  "brandIds": [
+    "nyu-visionx"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-06",
+  "version": "原版 CV-Bench（2,638 道人工复核多模态选择题）",
+  "kind": "original",
+  "aliases": [
+    "Cambrian Vision-Centric Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "重整经典视觉数据集为多模态选择题，从二维空间关系与三维深度距离评估视觉中心感知。",
+    "task": "结合单张标注图像（含目标颜色高亮框）与自然语言多项选择题，在二维空间关系、二维物体计数、三维相对深度排序与三维相对距离四类任务中选出唯一正确答案。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2406.16860",
+      "https://cambrian-mllm.github.io/",
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "单张室内或街景图像（3D 题目在图上以红/蓝/绿边界框高亮目标物体）及格式化英文选择题文本。",
+    "output": "对应选项字母，如 `(A)`、`(B)`。",
+    "environment": "静态单图视觉问答评测；Hugging Face 数据集按 `default`、`2D`、`3D` 三种配置加载。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
+    ]
+  },
+  "dataProfile": {
+    "summary": "含 2,638 道人工复核选择题，其中 2D 部分 1,438 题、3D 部分 1,200 题。",
+    "disclosure": "complete",
+    "scale": [
+      "总计 2,638 题：2D 来自 COCO 与 ADE20K（Count 788 题、Relation 650 题），3D 来自 Omni3D（Hypersim、SUNRGBD、nuScenes 各 400 题，含 Depth 600 题与 Distance 600 题）。"
+    ],
+    "splits": [
+      "全量为单一 `test` 划分，分别保存在 `test_2d.parquet`（1,438 行）与 `test_3d.parquet`（1,200 行）。"
+    ],
+    "fields": [
+      "idx、type、task、image、question、choices、answer、prompt、filename、source、source_dataset、source_filename、target_class、target_size、bbox。"
+    ],
+    "files": [
+      "Hugging Face 提供 `test_2d.parquet`、`test_3d.parquet`、`test_2d.jsonl`、`test_3d.jsonl` 与图像重构脚本 `build_img.py`。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_2d.jsonl",
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench",
+    "requirements": [
+      "Hugging Face 公开提供全部 Parquet、JSONL 及原图数据，无需额外权限审批。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench",
+      "https://github.com/cambrian-mllm/cambrian"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CV-Bench 数据卡与 Cambrian-1 仓库均声明 Apache-2.0；3D 样例所用 Omni3D_Hypersim 原图来自 Apple Hypersim（CC BY-SA 3.0）。",
+    "scope": "展示固定版本 `test_3d.parquet` 中两道源自 Hypersim（CC BY-SA 3.0）的 3D 相对深度排序选择题原题与对应图像。",
+    "boundaries": [
+      "不打包完整数据集，也不转载 COCO/ADE20K/SUNRGBD 等其他上游子集的第三方图片。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+      "https://raw.githubusercontent.com/cambrian-mllm/cambrian/539ffc3254bba004e5d012b65c0ad6cb308897c5/LICENSE",
+      "https://github.com/apple/ml-hypersim"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+    "reason": "提供两条源自 `Omni3D_Hypersim` 的 3D 深度排序选择题，直接从固定版本 `test_3d.parquet` 解出原图与结构化字段。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
+    ]
+  },
+  "metric": {
+    "name": "加权组合准确率（CV-Bench Accuracy）",
+    "description": "先分别计算 ADE20K、COCO 与 Omni3D 三个来源子集的准确率，再将 2D（ADE20K 与 COCO 的均值）与 3D（Omni3D 准确率）等权平均得到总分，而不是直接对全部 2,638 题算简单平均。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "总分采用先按数据源（ADE20K、COCO、Omni3D）聚合再 2D/3D 等权平均的公式，直接按全量样本数求微平均会改变 2D 与 3D 权重；此外图像源自多个经典视觉集，模型在预训练阶段接触过原始上游图像的风险需结合具体模型训练配方判断。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+        "https://arxiv.org/abs/2406.16860"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Cambrian-1 论文（arXiv:2406.16860）",
+      "url": "https://arxiv.org/abs/2406.16860",
+      "role": "paper"
+    },
+    {
+      "label": "Cambrian-1 官方项目页",
+      "url": "https://cambrian-mllm.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "cambrian-mllm/cambrian 官方仓库",
+      "url": "https://github.com/cambrian-mllm/cambrian",
+      "role": "code"
+    },
+    {
+      "label": "nyu-visionx/CV-Bench 官方数据集",
+      "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench",
+      "role": "data"
+    },
+    {
+      "label": "CV-Bench 固定数据卡与加权指标说明（bc284db5）",
+      "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "CV-Bench 固定 test_3d.parquet（bc284db5）",
+      "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+      "role": "data"
+    },
+    {
+      "label": "CV-Bench 固定 test_2d.jsonl（bc284db5）",
+      "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_2d.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "CV-Bench 固定 test_3d.jsonl（bc284db5）",
+      "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "Cambrian-1 Apache-2.0 许可（539ffc32）",
+      "url": "https://raw.githubusercontent.com/cambrian-mllm/cambrian/539ffc3254bba004e5d012b65c0ad6cb308897c5/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "Apple Hypersim 原图上游仓库（CC BY-SA 3.0）",
+      "url": "https://github.com/apple/ml-hypersim",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "cv-bench-3d-depth-0",
+        "title": "3D Depth：比较桌子与书架距相机的远近",
+        "shortTitle": "3D 相对深度排序",
+        "type": "choice",
+        "prompt": "Which object is closer to the camera taking this photo, the table (highlighted by a red box) or the bookcase (highlighted by a blue box)?\n(A) table\n(B) bookcase",
+        "options": [
+          "(A) table",
+          "(B) bookcase"
+        ],
+        "answer": "(A)",
+        "explanation": "该题来自 `test_3d`（`Omni3D_Hypersim`）第 0 条：模型需根据合成室内场景的透视、遮挡与尺度线索，判断红框标注的桌子与蓝框标注的书架哪一个更靠近相机。",
+        "raw": {
+          "type": "3D",
+          "task": "Depth",
+          "question": "Which object is closer to the camera taking this photo, the table (highlighted by a red box) or the bookcase (highlighted by a blue box)?",
+          "choices": [
+            "table",
+            "bookcase"
+          ],
+          "answer": "(A)",
+          "filename": "img/3D/depth/omni3d_hypersim_0.jpg",
+          "source": "Omni3D",
+          "source_dataset": "Omni3D_Hypersim",
+          "source_filename": "hypersim/ai_037_009/images/scene_cam_00_final_preview/frame.0003.tonemap.jpg",
+          "bbox": [
+            [
+              373.9128723144531,
+              432.7809143066406,
+              670.3211059570312,
+              583.8322143554688
+            ],
+            [
+              177.7924346923828,
+              274.9364013671875,
+              351.6995849609375,
+              343.5498046875
+            ]
+          ]
+        },
+        "source": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+        "license": "标注：Apache-2.0（nyu-visionx/CV-Bench）；底层图像：Apple Hypersim（CC BY-SA 3.0，Omni3D_Hypersim）。",
+        "licensePath": "licenses/cv-bench-apache-2-0.txt",
+        "split": "3D · row[0] · Depth / Omni3D_Hypersim",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/cv-bench-3d-depth-0.jpg",
+            "alt": "带有红框（桌子）与蓝框（书架）高亮标注的 Hypersim 室内客厅场景图。",
+            "width": 1024,
+            "height": 768,
+            "caption": "从 `test_3d.parquet` 第 0 行提取的带框输入图像（1024×768 JPEG）。",
+            "source": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet"
+          }
+        ]
+      },
+      {
+        "id": "cv-bench-3d-depth-1",
+        "title": "3D Depth：比较房门与书籍距相机的远近",
+        "shortTitle": "室内物体深度对比",
+        "type": "choice",
+        "prompt": "Which object is closer to the camera taking this photo, the door (highlighted by a red box) or the books (highlighted by a blue box)?\n(A) door\n(B) books",
+        "options": [
+          "(A) door",
+          "(B) books"
+        ],
+        "answer": "(A)",
+        "explanation": "该题来自 `test_3d`（`Omni3D_Hypersim`）第 1 条：对比前景边缘门框与中景桌面书籍的三维深度前后顺序，考察单目视角下的空间远近分辨能力。",
+        "raw": {
+          "type": "3D",
+          "task": "Depth",
+          "question": "Which object is closer to the camera taking this photo, the door (highlighted by a red box) or the books (highlighted by a blue box)?",
+          "choices": [
+            "door",
+            "books"
+          ],
+          "answer": "(A)",
+          "filename": "img/3D/depth/omni3d_hypersim_1.jpg",
+          "source": "Omni3D",
+          "source_dataset": "Omni3D_Hypersim",
+          "source_filename": "hypersim/ai_048_010/images/scene_cam_03_final_preview/frame.0008.tonemap.jpg",
+          "bbox": [
+            [
+              570.1341552734375,
+              8.176408767700195,
+              699.7853393554688,
+              585.1395263671875
+            ],
+            [
+              268.8543395996094,
+              306.1552429199219,
+              389.81634521484375,
+              490.4823913574219
+            ]
+          ]
+        },
+        "source": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+        "license": "标注：Apache-2.0（nyu-visionx/CV-Bench）；底层图像：Apple Hypersim（CC BY-SA 3.0，Omni3D_Hypersim）。",
+        "licensePath": "licenses/cv-bench-apache-2-0.txt",
+        "split": "3D · row[1] · Depth / Omni3D_Hypersim",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/cv-bench-3d-depth-1.jpg",
+            "alt": "带有红框（房门）与蓝框（书籍）高亮标注的 Hypersim 室内房间场景图。",
+            "width": 1024,
+            "height": 768,
+            "caption": "从 `test_3d.parquet` 第 1 行提取的带框输入图像（1024×768 JPEG）。",
+            "source": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet"
+          }
+        ]
+      }
+    ]
+  }
+}

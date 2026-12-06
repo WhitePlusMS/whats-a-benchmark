@@ -1,0 +1,250 @@
+{
+  "id": "mmsi-bench",
+  "status": "published",
+  "order": 28007,
+  "name": "MMSI-Bench",
+  "subtitle": "跨多视角连续图像序列的空间智能多项选择基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "多图空间推理",
+    "视角变换",
+    "运动感知",
+    "视觉问答",
+    "具身推理"
+  ],
+  "publisher": "上海人工智能实验室（OpenRobotLab）与香港中文大学等",
+  "brandIds": [
+    "internrobotics"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-05-29",
+  "version": "1,000 题测试集（2025-10 补充人类耗时与难度标注）",
+  "kind": "original",
+  "aliases": [
+    "MMSI"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "通过多张视角变化或连续拍摄的图像，评测模型空间运动、位置关系与几何属性推理能力。",
+    "task": "结合同一场景的多张图像与四选一空间问题，追踪相机运动、重建跨帧位置关系或比较物体几何尺寸并选出唯一正确答案。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2505.23764",
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+      "https://github.com/Sage-PhysicalAI/MMSI-Bench"
+    ]
+  },
+  "taskContract": {
+    "input": "多张同一物理场景图像序列（2 张及以上）与带 A/B/C/D 选项的英文空间推理题干。",
+    "output": "四选一字母答案（A / B / C / D）。",
+    "environment": "静态多图视觉问答；可通过 VLMEvalKit 或 LMMs-Eval 进行标准多图推理评测。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+      "https://raw.githubusercontent.com/Sage-PhysicalAI/MMSI-Bench/13e58a2b8b30d880d7e8a1e4a6aa1c0feda94cac/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "6 位 3D 视觉研究者从逾 12 万张图像中人工筛选构造 1,000 道测试题，每题附带推理解析。",
+    "disclosure": "complete",
+    "scale": [
+      "test split 共 1,000 道四选一多图空间推理题。"
+    ],
+    "splits": [
+      "仅含单一 `test` split（1,000 题）；2025-10-23 新增了归一化人类作答耗时与难度分级（easy/medium/hard）。"
+    ],
+    "fields": [
+      "Parquet 含 id、images、question_type、question、answer、thought、mean_normed_duration_seconds、difficulty；TSV 含 index、image、question、answer、category。"
+    ],
+    "files": [
+      "Hugging Face 提供 `MMSI_Bench.parquet` 与 `MMSI_bench.tsv`。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+      "https://arxiv.org/abs/2505.23764"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+    "requirements": [
+      "完整 1,000 题测试集在 Hugging Face 公开下载，评测接入代码在 Sage-PhysicalAI/MMSI-Bench（及 VLMEvalKit）公开。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+      "https://github.com/Sage-PhysicalAI/MMSI-Bench"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "RunsenXu/MMSI-Bench 数据卡声明整体数据发布采用 CC-BY-4.0 许可；上游图像源自公开及自采多源三维数据，仍受各自原始来源条款约束。",
+    "scope": "展示固定版本 `MMSI_bench.tsv` 中两道代表性双图空间选择题的题干、选项、真值及对应输入图像序列。",
+    "boundaries": [
+      "不打包或再分发完整 1,000 题镜像，并提醒上游多源图像各自原始许可条款继续有效。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+    "reason": "提供运动感知（camera）与相机-物体位置关系（cam-object）两道双图多项选择题及成对原图。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv"
+    ]
+  },
+  "metric": {
+    "name": "多项选择准确率（Accuracy）",
+    "description": "使用 VLMEvalKit 标准多图 MCQ 评测管线，比对模型输出选项字母与金标 `answer`，计算 1,000 题总体正确率及各空间子类别正确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+      "https://arxiv.org/abs/2505.23764"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "该基准全部 1,000 题为单一公开测试集，缺乏独立隐藏验证集；模型回答若出现多图输入顺序或答案抽取格式差异（如直接输出字母 vs 思维链后抽取），会影响 VLMEvalKit 评测分数。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+        "https://arxiv.org/abs/2505.23764"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "MMSI-Bench 论文（arXiv:2505.23764）",
+      "url": "https://arxiv.org/abs/2505.23764",
+      "role": "paper"
+    },
+    {
+      "label": "RunsenXu/MMSI-Bench 官方数据集",
+      "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+      "role": "data"
+    },
+    {
+      "label": "MMSI-Bench 固定数据卡（ec7c92bf）",
+      "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "MMSI-Bench 固定 TSV 数据（ec7c92bf）",
+      "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv",
+      "role": "data"
+    },
+    {
+      "label": "Sage-PhysicalAI/MMSI-Bench 官方评测仓库",
+      "url": "https://github.com/Sage-PhysicalAI/MMSI-Bench",
+      "role": "code"
+    },
+    {
+      "label": "MMSI-Bench 仓库 README（13e58a2b）",
+      "url": "https://raw.githubusercontent.com/Sage-PhysicalAI/MMSI-Bench/13e58a2b8b30d880d7e8a1e4a6aa1c0feda94cac/README.md",
+      "role": "definition"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "mmsi-bench-camera-0",
+        "title": "运动感知：连续第一视角相机移动方向",
+        "shortTitle": "双图相机运动",
+        "type": "choice",
+        "prompt": "The images are taken continuously from a first-person perspective. In which direction are you moving?\nOptions: A: Left while moving backward, B: Forward to the left, C: Forward to the right, D: Right while moving backward",
+        "options": [
+          "A: Left while moving backward",
+          "B: Forward to the left",
+          "C: Forward to the right",
+          "D: Right while moving backward"
+        ],
+        "answer": "C",
+        "explanation": "该题属于 `运动感知 camera` 类别：模型需对比两帧连续第一人称室内图像的视差变化与前景尺度放大方向，判断观察者整体是向前右还是向左/向后移动。",
+        "raw": {
+          "index": "0",
+          "category": "运动感知 camera",
+          "question": "The images are taken continuously from a first-person perspective. In which direction are you moving?\nOptions: A: Left while moving backward, B: Forward to the left, C: Forward to the right, D: Right while moving backward",
+          "answer": "C"
+        },
+        "source": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv",
+        "license": "CC-BY-4.0 · RunsenXu/MMSI-Bench（index=0）。",
+        "licensePath": "licenses/mmsi-bench-cc-by-4-0.txt",
+        "split": "test · index=0 · 运动感知 camera",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mmsi-bench-0-0.jpg",
+            "alt": "连续第一视角拍摄的第一帧室内图像。",
+            "width": 1296,
+            "height": 968,
+            "caption": "第 1 帧输入图像（1296×968 JPEG）。",
+            "source": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv"
+          },
+          {
+            "kind": "image",
+            "path": "images/mmsi-bench-0-1.jpg",
+            "alt": "连续第一视角拍摄的第二帧室内图像，呈现相机前移及右偏后的视角变化。",
+            "width": 1296,
+            "height": 968,
+            "caption": "第 2 帧输入图像（1296×968 JPEG）。",
+            "source": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv"
+          }
+        ]
+      },
+      {
+        "id": "mmsi-bench-cam-object-3",
+        "title": "位置关系：跨图判断第二视角下物体相对方位",
+        "shortTitle": "双图相对方位",
+        "type": "choice",
+        "prompt": "When you took the second photo, where was the toilet in relation to you?\nOptions: A: back right, B: front right, C: front left, D: back left",
+        "options": [
+          "A: back right",
+          "B: front right",
+          "C: front left",
+          "D: back left"
+        ],
+        "answer": "D",
+        "explanation": "该题属于 `位置关系 cam-object` 类别：目标物体（马桶）仅在首张或局部视角中以空间线索关联出现，模型必须建立全局场景坐标与两次拍摄朝向的对应关系才能定位其在第二张拍摄时刻的相对象限。",
+        "raw": {
+          "index": "3",
+          "category": "位置关系 cam-object",
+          "question": "When you took the second photo, where was the toilet in relation to you?\nOptions: A: back right, B: front right, C: front left, D: back left",
+          "answer": "D"
+        },
+        "source": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv",
+        "license": "CC-BY-4.0 · RunsenXu/MMSI-Bench（index=3）。",
+        "licensePath": "licenses/mmsi-bench-cc-by-4-0.txt",
+        "split": "test · index=3 · 位置关系 cam-object",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mmsi-bench-3-0.jpg",
+            "alt": "室内卫浴场景第一张拍摄视角图像。",
+            "width": 1280,
+            "height": 1024,
+            "caption": "第 1 张视角图像（1280×1024 JPEG）。",
+            "source": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv"
+          },
+          {
+            "kind": "image",
+            "path": "images/mmsi-bench-3-1.jpg",
+            "alt": "室内卫浴场景第二张拍摄视角图像，用于推算观察者朝向变化。",
+            "width": 1280,
+            "height": 1024,
+            "caption": "第 2 张视角图像（1280×1024 JPEG）。",
+            "source": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv"
+          }
+        ]
+      }
+    ]
+  }
+}

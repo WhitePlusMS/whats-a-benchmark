@@ -1,0 +1,221 @@
+{
+  "id": "robovqa",
+  "status": "published",
+  "order": 28002,
+  "name": "RoboVQA",
+  "subtitle": "面向真实机器人长程操作视频的多模态长程推理与问答基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "具身推理",
+    "长程操作",
+    "视频理解",
+    "视觉问答",
+    "任务规划"
+  ],
+  "publisher": "Google DeepMind",
+  "brandIds": [
+    "google-deepmind"
+  ],
+  "year": 2023,
+  "releaseDate": "2023-11",
+  "version": "初版（arXiv:2311.00899，含 train/val TFRecord 及跨三种形态的长程视频问答）",
+  "kind": "original",
+  "aliases": [
+    "RoboVQA: Multimodal Long-Horizon Reasoning for Robotics"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "面向真实机器人长程操作视频的多模态推理问答基准，涵盖规划、成功判定与因果解释等任务。",
+    "task": "输入机器人或人类操作视角的连续视频帧序列与自然语言问题，完成未来动作预测、过去行为描述、指令达成判定、可供性判断与多轮思维链推理。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2311.00899",
+      "https://robovqa.github.io/",
+      "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "操作场景连续视频帧（如 10 Hz 采样 JPEG 序列或 MP4 片段）与结构化前缀问题文本（`User:` / `<PRED:...>` 标记）。",
+    "output": "对应任务的自然语言回答、二元判定或下一阶段规划动作文本。",
+    "environment": "离线机器人视频视觉问答评测；官方仓库提供 `Task` 切分器与 `val` 集 BLEU 评测示例。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+      "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "跨移动机械臂、人类手部及桌面工具等三种操作形态收集的长程真实视频与人工标注问答对。",
+    "disclosure": "complete",
+    "scale": [
+      "涵盖跨三种操作形态的 10 种细粒度推理任务类型（如 `future_prediction`、`past_description`、`success:discrete`、`planning` 等）。"
+    ],
+    "splits": [
+      "上游公开 `train` 与 `val`（9 个 TFRecord 分片）；外部镜像 `allenai/Molmo2-ER-RoboVQA` 另将视频片段与 JSON 问答重整供多模态大模型训练与评测。"
+    ],
+    "fields": [
+      "上游 TFRecord 含 `images`（JPEG 帧序列）与 `texts`（带任务标签文本）；镜像 JSON 含 `video`、`conversations` 与 `metadata.task_metadata`（`uid`、`split`、`task`、`instruction`、`question`、`answer`）。"
+    ],
+    "files": [
+      "官方指向 `gs://anon_robovqa/tfrecord/{train,val}/`；`allenai/Molmo2-ER-RoboVQA` 公开 `clips/clips_part_*.tar.gz` 与 6 份 JSON 文件。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+      "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
+      "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://github.com/google-deepmind/robovqa",
+    "requirements": [
+      "直接访问上游 GCS 路径需通过 TensorFlow/gsutil 凭据；Hugging Face 公开镜像 `allenai/Molmo2-ER-RoboVQA` 提供免鉴权直接下载的 MP4 片段与 JSON 标注。"
+    ],
+    "sourceUrls": [
+      "https://github.com/google-deepmind/robovqa",
+      "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "代码采用 Apache-2.0（Copyright 2023 DeepMind Technologies Limited），官网视频与数据集内容均采用 CC-BY-4.0。",
+    "scope": "展示官方项目页公开的机器人操作演示视频以及镜像数据集中保留的原始 `task_metadata` 问答记录。",
+    "boundaries": [
+      "不打包或再分发完整视频分片归档；第三方镜像中的模型生成思维链文本仅作参考，不替代上游人工标注真值。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md",
+      "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://robovqa.github.io/",
+    "reason": "提供官方项目页 CC-BY-4.0 机器人操作演示视频与 `robovqa_reasoning_0.json` 中保留的原始 RoboVQA 任务元数据样本。",
+    "sourceUrls": [
+      "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4",
+      "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+    ]
+  },
+  "metric": {
+    "name": "BLEU 与离散/二元准确率",
+    "description": "官方示例脚本 `data_loading_and_eval.ipynb` 对开放式长程规划与描述题采用 `sacrebleu` 句子级 BLEU 评分；后续外部评测普遍按 `task` 区分开放文本 BLEU 与二元/离散题准确率分别汇报。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+      "https://arxiv.org/abs/2311.00899"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "开放文本回答采用 BLEU 匹配难以全面反映语义等价表述，且不同外部机构对 RoboVQA 的切分方式（原版 val TFRecord vs 外部重整子集）及离散/开放题汇总口径并不一致，跨模型横比需核对评测脚本与划分来源。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "RoboVQA 论文（arXiv:2311.00899）",
+      "url": "https://arxiv.org/abs/2311.00899",
+      "role": "paper"
+    },
+    {
+      "label": "RoboVQA 官方项目页",
+      "url": "https://robovqa.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "google-deepmind/robovqa 官方仓库",
+      "url": "https://github.com/google-deepmind/robovqa",
+      "role": "code"
+    },
+    {
+      "label": "robovqa 仓库 README 与许可说明（93f18312）",
+      "url": "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "官方数据加载与 BLEU 评测笔记本（93f18312）",
+      "url": "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+      "role": "code"
+    },
+    {
+      "label": "官方项目页操作演示视频（rate_100.0_c2e3b99b9ce92c7a246f.mp4）",
+      "url": "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4",
+      "role": "data"
+    },
+    {
+      "label": "allenai/Molmo2-ER-RoboVQA 公开镜像数据集",
+      "url": "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA",
+      "role": "data"
+    },
+    {
+      "label": "Molmo2-ER-RoboVQA 固定数据卡（55a87731）",
+      "url": "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "Molmo2-ER-RoboVQA 固定标注文件 robovqa_reasoning_0.json（55a87731）",
+      "url": "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "robovqa-official-demo-c2e3b99b",
+        "title": "官方操作视频演示：多任务连续机器人视觉问答",
+        "shortTitle": "操作视频问答演示",
+        "type": "video",
+        "promptOrigin": "editorial",
+        "prompt": "观察机器人执行桌面长程操作任务的过程视频，结合当前画面与操作历史依次回答计划下一步动作、行动描述及任务是否完成等问题。",
+        "explanation": "该视频来自 RoboVQA 官方项目页（rate_100.0_c2e3b99b9ce92c7a246f.mp4），展示同一操作片段上多轮具身视觉问答与任务状态追踪的交互形态。",
+        "raw": "rate_100.0_c2e3b99b9ce92c7a246f.mp4",
+        "source": "https://robovqa.github.io/",
+        "license": "CC-BY-4.0 · Google DeepMind RoboVQA 官方项目页素材。",
+        "licensePath": "licenses/robovqa-cc-by-4-0.txt",
+        "split": "official project showcase · c2e3b99b9ce92c7a246f",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/robovqa-demo-c2e3b99b.mp4",
+            "caption": "RoboVQA 官方项目页展示的视频样例（2.9 MB MP4，CC-BY-4.0）。",
+            "source": "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4"
+          }
+        ]
+      },
+      {
+        "id": "robovqa-billiard-success-5155567267",
+        "title": "成功判定：台球三角架放入 9 号球任务核验",
+        "shortTitle": "操作成功判定记录",
+        "type": "record",
+        "prompt": "The agent was given the instruction - release the 9 number ball in the billiard triangle. Was the agent successful in following the instruction?",
+        "answer": "yes",
+        "explanation": "该记录摘自固定修订 `robovqa_reasoning_0.json` 中保留的原始 `task_metadata`（`uid: 5155567267780533234`，`task: task:success:discrete:True`）：要求模型结合 100 帧机器人操作片段（`4857681842253668822.mp4`）判断指令是否达成，原始标注与外部生成思维链在球号识别上存在分歧。",
+        "raw": {
+          "uid": "5155567267780533234",
+          "split": "train",
+          "task": "task:success:discrete:True",
+          "video": "4857681842253668822.mp4",
+          "instruction": "Release the 9 number ball in the billiard triangle",
+          "question": "satisfied?",
+          "answer": "yes"
+        },
+        "source": "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
+        "license": "CC-BY-4.0 · Google DeepMind RoboVQA 上游标注（经 Molmo2-ER-RoboVQA 镜像保留）。",
+        "licensePath": "licenses/robovqa-cc-by-4-0.txt",
+        "split": "train · uid=5155567267780533234 · task:success:discrete:True",
+        "excerpt": true
+      }
+    ]
+  }
+}

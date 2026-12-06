@@ -1,0 +1,358 @@
+{
+  "id": "pusht",
+  "status": "published",
+  "order": 28009,
+  "name": "PushT",
+  "subtitle": "二维接触推块与视觉动作策略标准化基准",
+  "category": "agents",
+  "embodied": {
+    "category": "manipulation",
+    "topic": "single-arm-general",
+    "resources": [
+      {
+        "label": "Diffusion Policy 官方代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/real-stanford/diffusion_policy"
+      },
+      {
+        "label": "gym-pusht 仿真环境仓库",
+        "type": "仿真环境",
+        "url": "https://github.com/huggingface/gym-pusht"
+      },
+      {
+        "label": "lerobot/pusht 公开数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/lerobot/pusht"
+      }
+    ],
+    "taskExample": {
+      "title": "PushT-v0 单臂推块任务流程",
+      "steps": [
+        "圆形执行器与 T 形木块分别在 512×512 工作区内按随机位置和朝向初始化。",
+        "策略根据 96×96 RGB 视觉观测或 5 维状态向量输出连续二维目标位置 [x, y]。",
+        "执行器持续推动 T 形木块与目标绿色 T 形区域对齐，覆盖率达到 95% 以上即判定成功并结束回合。"
+      ],
+      "note": "步骤依据 gym-pusht 官方环境规范整理，用于说明单回合交互状态转移与成功判定条件。",
+      "sourceUrl": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md"
+    }
+  },
+  "tags": [
+    "抓取与操作",
+    "具身仿真"
+  ],
+  "publisher": "Columbia AI & Robotics Lab / Stanford REAL Lab",
+  "brandIds": [
+    "real-stanford"
+  ],
+  "year": 2023,
+  "releaseDate": "2023-03-07",
+  "version": "Diffusion Policy (2023-03) · gym-pusht · lerobot/pusht v3.0",
+  "kind": "original",
+  "aliases": [
+    "Push-T",
+    "gym-pusht",
+    "Diffusion Policy PushT"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "通过二维连续推块任务，评测视觉与状态输入策略在非抓持接触操作中的长程规划与收敛表现。",
+    "task": "控制二维平面圆形执行器将随机位姿的 T 形木块推入固定绿色 T 形目标区域，使两者重合覆盖率达到或超过 95%。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2303.04137",
+      "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/README.md",
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "可选状态向量（5 维 [agent_x, agent_y, block_x, block_y, block_angle]，或 16 维 T 形关键点加 2 维末端位置）与 96×96 RGB 图像观测（pixels 或 pixels_agent_pos）。",
+    "output": "连续二维目标位置动作 [x, y]（取值范围 [0, 512]），以 10 Hz 控制频率驱动末端执行器移动。",
+    "environment": "基于 Pymunk 刚体物理与 Pygame 渲染的二维平面仿真环境（gym_pusht/PushT-v0）。",
+    "sourceUrls": [
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md",
+      "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/info.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "lerobot/pusht v3.0 收录 206 条人类遥操作演示回合，共计 25,650 帧（10 fps）。",
+    "disclosure": "complete",
+    "scale": [
+      "训练集含 206 条演示回合、25,650 帧；LeRobot 标准评测协议通常在 500 个随机种子回合上统计表现。"
+    ],
+    "splits": [
+      "lerobot/pusht 公开数据集划分为 train（0:206）；评测时由 gym_pusht 环境按指定随机种子在线生成初始状态。"
+    ],
+    "fields": [
+      "观测 observation.image（96×96×3 视频帧）、observation.state（2 维末端位置）、action（2 维目标位置）、next.reward、next.done 与 next.success。"
+    ],
+    "files": [
+      "data/chunk-000/file-000.parquet、meta/info.json、meta/episodes/chunk-000/file-000.parquet、meta/tasks.parquet 与 videos/observation.image/chunk-000/file-000.mp4。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/info.json",
+      "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/tasks.parquet",
+      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/lerobot/pusht",
+    "requirements": [
+      "演示数据集、Gymnasium 仿真环境与基线检查点均完全公开，可直接下载与本地离线复现。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lerobot/pusht",
+      "https://github.com/huggingface/gym-pusht"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "real-stanford/diffusion_policy 与 lerobot/pusht 均标注 MIT；gym-pusht 与 lerobot/diffusion_pusht 模型卡标注 Apache-2.0。",
+    "scope": "展示 lerobot/pusht 演示回合 0 的 Parquet 抽样帧记录，以及 lerobot/diffusion_pusht 的评测回放视频与单回合结果。",
+    "boundaries": [
+      "MIT 与 Apache-2.0 复用时须保留各自版权与许可声明，不得将单回合评测回放直接视为全量榜单成绩。"
+    ],
+    "sourceUrls": [
+      "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/LICENSE",
+      "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/README.md",
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/LICENSE",
+      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 lerobot/pusht 演示数据集第 0 回合的真实状态动作帧，以及 Diffusion Policy 检查点在 gym-pusht 环境中的单回合评测视频与指标。",
+    "url": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/data/chunk-000/file-000.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/data/chunk-000/file-000.parquet",
+      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json",
+      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/replay.mp4"
+    ]
+  },
+  "metric": {
+    "name": "最大目标覆盖率（max_reward）与回合成功率（pc_success）",
+    "description": "每步奖励为木块在目标区域内的覆盖面积比例（[0, 1]），单回合覆盖率达到 0.95 即判定为成功；跨回合汇总平均最大覆盖率与 500 回合成功率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md",
+      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "任务局限于二维刚体平面推块，缺乏三维碰撞、深度遮挡与抓放力控复杂度，仅能作为基础视觉运动策略与多模态动作分布建模的诊断基准。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2303.04137",
+        "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md"
+      ]
+    },
+    {
+      "text": "不同实现中的最大步数上限、观测类型（纯像素 vs 关键点状态）及成功终止条件差异会影响最终得分，横向对比需固定种子与步数预算。",
+      "sourceUrls": [
+        "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 解析 lerobot/pusht 固定提交 7628202a2180972f291ba1bc6723834921e72c19 的 data/chunk-000/file-000.parquet（674,393 字节，SHA-256 9abc0431f12d10c33b5b37b1bf1e6e557c8ae1c8c29fb86658969e48fcbbbf01），确认 episode 0 共 161 帧（10 fps）。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/episodes/chunk-000/file-000.parquet"
+      ]
+    },
+    {
+      "text": "2026-12-06 核验 lerobot/diffusion_pusht 固定提交 046fc281b07dcb97b191aaf3d48b457347f3dabe 的 eval_info.json（75,775 字节）与 replay.mp4（53,307 字节），500 回合评测汇总平均最大覆盖率 0.9551、成功率 65.4%。",
+      "sourceUrls": [
+        "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json",
+        "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/replay.mp4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Diffusion Policy 论文",
+      "url": "https://arxiv.org/abs/2303.04137",
+      "role": "paper"
+    },
+    {
+      "label": "Diffusion Policy 官方仓库",
+      "url": "https://github.com/real-stanford/diffusion_policy",
+      "role": "code"
+    },
+    {
+      "label": "Diffusion Policy README（固定提交）",
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "Diffusion Policy MIT 许可（固定提交）",
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "gym-pusht 官方仓库",
+      "url": "https://github.com/huggingface/gym-pusht",
+      "role": "code"
+    },
+    {
+      "label": "gym-pusht 环境规范 README（固定提交）",
+      "url": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "gym-pusht Apache-2.0 许可（固定提交）",
+      "url": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "lerobot/pusht 数据集主页",
+      "url": "https://huggingface.co/datasets/lerobot/pusht",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/pusht 数据卡（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "lerobot/pusht 数据集元信息（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/info.json",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/pusht 任务索引（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/tasks.parquet",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/pusht 回合元数据（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/meta/episodes/chunk-000/file-000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/pusht 轨迹 Parquet（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/data/chunk-000/file-000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/diffusion_pusht 评测说明（固定提交）",
+      "url": "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md",
+      "role": "leaderboard"
+    },
+    {
+      "label": "lerobot/diffusion_pusht 评测明细（固定提交）",
+      "url": "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/diffusion_pusht 评测回放视频（固定提交）",
+      "url": "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/replay.mp4",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "pusht-lerobot-ep0-trajectory",
+        "title": "训练示范轨迹 0：推 T 形木块入位",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务指令：Push the T-shaped block onto the T-shaped target.\n圆形执行器从初始坐标 [222.0, 97.0] 出发，在 10 Hz 控制下推动 T 形木块向目标区域对齐，该示范回合共 161 帧（16.0 秒）。",
+        "explanation": "取自 lerobot/pusht 训练集 episode 0 的首、中、末三帧状态与动作记录，覆盖奖励从 0.1903 逐步提升至 0.8733 的推进过程，不含外部策略评分。",
+        "raw": {
+          "dataset": "lerobot/pusht",
+          "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+          "file_sha256": "9abc0431f12d10c33b5b37b1bf1e6e557c8ae1c8c29fb86658969e48fcbbbf01",
+          "task": "Push the T-shaped block onto the T-shaped target.",
+          "episode_index": 0,
+          "episode_length": 161,
+          "frames": [
+            {
+              "frame_index": 0,
+              "timestamp": 0.0,
+              "observation.state": [222.0, 97.0],
+              "action": [233.0, 71.0],
+              "next.reward": 0.19029748439788818,
+              "next.done": false,
+              "next.success": false
+            },
+            {
+              "frame_index": 80,
+              "timestamp": 8.0,
+              "observation.state": [254.119140625, 216.7681884765625],
+              "action": [260.0, 191.0],
+              "next.reward": 0.3602464199066162,
+              "next.done": false,
+              "next.success": false
+            },
+            {
+              "frame_index": 160,
+              "timestamp": 16.0,
+              "observation.state": [158.33016967773438, 360.7481994628906],
+              "action": [164.0, 355.0],
+              "next.reward": 0.8732566833496094,
+              "next.done": true,
+              "next.success": false
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/data/chunk-000/file-000.parquet",
+        "license": "MIT · Columbia AI & Robotics Lab / lerobot/pusht。",
+        "licensePath": "licenses/pusht-mit.txt",
+        "split": "train（0:206）/ episode 0",
+        "excerpt": true
+      },
+      {
+        "id": "pusht-diffusion-eval-ep0",
+        "title": "评测回放：Diffusion Policy（seed 1000）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在 gym_pusht/PushT-v0 评测环境中运行 175k 步 Diffusion Policy 检查点（随机种子 1000），观察闭环视觉控制与目标区域对齐效果。",
+        "explanation": "来自 lerobot/diffusion_pusht 官方 500 回合评测的 replay.mp4 及 eval_info.json 记录：episode_ix 0 在 seed 1000 下最大重叠率为 0.9812、累计奖励 191.17，整体 500 回合平均成功率为 65.4%。",
+        "raw": {
+          "model": "lerobot/diffusion_pusht",
+          "revision": "046fc281b07dcb97b191aaf3d48b457347f3dabe",
+          "eval_info_sha256": "94ec32a9c500e284dc7cdf13fc9b5a3f1a86fd25f898098f799ef254ee917613",
+          "aggregated": {
+            "avg_sum_reward": 104.83847404039778,
+            "avg_max_reward": 0.9551318575760519,
+            "pc_success": 65.4
+          },
+          "per_episode_sample": [
+            {
+              "episode_ix": 0,
+              "sum_reward": 191.17122882877544,
+              "max_reward": 0.9811985501145557,
+              "success": false,
+              "seed": 1000
+            },
+            {
+              "episode_ix": 1,
+              "sum_reward": 21.16792104246807,
+              "max_reward": 1.0,
+              "success": true,
+              "seed": 1001
+            }
+          ]
+        },
+        "source": "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json",
+        "license": "Apache-2.0 · lerobot/diffusion_pusht / gym-pusht。",
+        "licensePath": "licenses/pusht-diffusion-apache-2-0.txt",
+        "split": "eval（gym-pusht 500 回合测试）/ episode 0–1",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/pusht-diffusion-replay.mp4",
+            "caption": "Diffusion Policy 在 gym-pusht 环境中的官方评测回放录像（lerobot/diffusion_pusht）。",
+            "source": "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/replay.mp4"
+          }
+        ]
+      }
+    ]
+  }
+}

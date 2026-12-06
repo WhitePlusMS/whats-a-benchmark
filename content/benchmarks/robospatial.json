@@ -1,0 +1,258 @@
+{
+  "id": "robospatial",
+  "status": "published",
+  "order": 28005,
+  "name": "RoboSpatial",
+  "subtitle": "面向机器人空间配置、上下文与兼容性的 2D/3D 空间理解评测",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "空间理解",
+    "空间指代",
+    "自由空间定位",
+    "视觉问答",
+    "具身推理"
+  ],
+  "publisher": "NVIDIA 与俄亥俄州立大学（OSU）",
+  "brandIds": [
+    "nvidia"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-11-25",
+  "version": "RoboSpatial-Home（CVPR 2025 Oral；含 2026-05 标注勘误）",
+  "kind": "original",
+  "aliases": [
+    "RoboSpatial-Home"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "在室内三维扫描场景中评测机器人空间配置、可用空位与物体放置兼容性。",
+    "task": "结合室内 RGB（或可选深度）图像与空间问题，回答相对关系、判断物体可否放入空位，或输出满足空间约束的归一化二维点坐标。",
+    "sourceUrls": [
+      "https://chanh.ee/RoboSpatial/",
+      "https://arxiv.org/abs/2411.16537",
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home"
+    ]
+  },
+  "taskContract": {
+    "input": "室内场景图像（含 RGB 图 `img` 与可选深度图 `depth_image`）以及英文空间问题。",
+    "output": "`configuration` 与 `compatibility` 题输出 Yes/No 判断；`context` 题输出归一化到 `[0, 1]` 的 `(x, y)` 坐标点列表。",
+    "environment": "静态图像问答与掩码命中评测；官方评测脚本支持只读 RGB 或结合深度输入。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md",
+      "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "RoboSpatial-Home 共 350 道室内评测题，拆分为 context、compatibility 与 configuration 三个 split。",
+    "disclosure": "complete",
+    "scale": [
+      "共 350 条评测样本：context 122 条、compatibility 105 条、configuration 123 条。"
+    ],
+    "splits": [
+      "默认 `main` 修订与 `v1` 修订均包含 3 个评测 split；`v1` 更新了 `context` 子集提示词模板以更明确表达物体放置意图。"
+    ],
+    "fields": [
+      "category、question、answer、img、depth_image、mask（`compatibility` 与 `configuration` 中 mask 为空）。"
+    ],
+    "files": [
+      "Hugging Face 提供 `data/context-00000-of-00001.parquet`、`data/compatibility-00000-of-00001.parquet` 与 `data/configuration-00000-of-00001.parquet`。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+    "requirements": [
+      "RoboSpatial-Home 评测数据集在 Hugging Face 公开下载，评测代码在 RoboSpatial-Eval 仓库公开。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+      "https://github.com/chanhee-luke/RoboSpatial-Eval"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "RoboSpatial-Home 数据集与 RoboSpatial-Eval 评测代码均为 Apache-2.0；另注数据生成仓库 NVlabs/RoboSpatial 采用 NVIDIA 非商用源码许可。",
+    "scope": "保留两条固定 commit 下的真实 RoboSpatial-Home 评测题原文、原始 RGB 图像及 `context` 真值掩码图。",
+    "boundaries": [
+      "不从非商用数据生成仓库 NVlabs/RoboSpatial 搬运额外生成资产；样例仅用于展示 RoboSpatial-Home 评测输入与真值结构。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md",
+      "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/LICENSE",
+      "https://raw.githubusercontent.com/NVlabs/RoboSpatial/7a1b901cd86ad980ff6d14c0c1fc9d556ccabb19/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+    "reason": "提供 `context` 空位指向题（含原始 RGB 图与真值二值掩码）及 `compatibility` 空间兼容性二分类选择题。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/context-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/compatibility-00000-of-00001.parquet"
+    ]
+  },
+  "metric": {
+    "name": "分类准确率（Accuracy）",
+    "description": "`configuration` 与 `compatibility` 按 yes/no 前缀匹配判对错；`context` 解析模型输出的前 `num_points_to_match`（默认 2）个归一化坐标点，若任一点落入真值掩码非零像素即算命中；报告 VQA 均分（Configuration 与 Compatibility 平均）与三类总均分。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py",
+      "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "2025-08-14 与 2026-05-13 官方曾先后修正 context 微波炉题与 configuration 音箱/水杯题标签，且 dataset 存在 main 与 v1 两版提示词；跨报告对比成绩时需确认所用修订与 `num_points_to_match` 设置一致。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md",
+        "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "RoboSpatial 官方项目主页",
+      "url": "https://chanh.ee/RoboSpatial/",
+      "role": "definition"
+    },
+    {
+      "label": "RoboSpatial 论文（arXiv:2411.16537）",
+      "url": "https://arxiv.org/abs/2411.16537",
+      "role": "paper"
+    },
+    {
+      "label": "RoboSpatial-Home 官方数据集",
+      "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+      "role": "data"
+    },
+    {
+      "label": "RoboSpatial-Home 固定数据卡（7ef1b43b）",
+      "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "RoboSpatial-Home context 分片 Parquet",
+      "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/context-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "RoboSpatial-Home compatibility 分片 Parquet",
+      "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/compatibility-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "RoboSpatial-Eval 官方评测仓库",
+      "url": "https://github.com/chanhee-luke/RoboSpatial-Eval",
+      "role": "code"
+    },
+    {
+      "label": "RoboSpatial-Eval 评分逻辑（c0095be6）",
+      "url": "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py",
+      "role": "code"
+    },
+    {
+      "label": "RoboSpatial-Eval README 与基线榜（c0095be6）",
+      "url": "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/README.md",
+      "role": "leaderboard"
+    },
+    {
+      "label": "RoboSpatial-Eval Apache-2.0 许可（c0095be6）",
+      "url": "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "NVlabs/RoboSpatial 数据生成许可（7a1b901c）",
+      "url": "https://raw.githubusercontent.com/NVlabs/RoboSpatial/7a1b901cd86ad980ff6d14c0c1fc9d556ccabb19/LICENSE",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "robospatial-context-0",
+        "title": "Context：定位碗左侧可用空位坐标",
+        "shortTitle": "Context 空位指向",
+        "type": "image",
+        "prompt": "In the image, there is a bowl. Pinpoint several points within the vacant space situated to the left of the bowl. Your answer should be formatted as a list of tuples, i.e. [(x1, y1), ...], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points.",
+        "answer": "[(0.383, 0.873), (0.390, 0.990), (0.237, 0.993), (0.250, 0.919), (0.324, 0.899), (0.307, 0.991), (0.394, 0.929), (0.250, 0.948), (0.330, 0.941)]",
+        "explanation": "该题属于 `context` 空位指向子集：模型需结合参照物体（碗）的相对位置与桌面可放置空域，输出归一化二维点坐标；官方评分脚本将预测点映射回真值二值掩码像素并判定是否命中。",
+        "raw": {
+          "category": "context",
+          "question": "In the image, there is a bowl. Pinpoint several points within the vacant space situated to the left of the bowl. Your answer should be formatted as a list of tuples, i.e. [(x1, y1), ...], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points.",
+          "answer": "[(0.383, 0.873), (0.390, 0.990), (0.237, 0.993), (0.250, 0.919), (0.324, 0.899), (0.307, 0.991), (0.394, 0.929), (0.250, 0.948), (0.330, 0.941)]"
+        },
+        "source": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/context-00000-of-00001.parquet",
+        "license": "Apache-2.0 · chanhee-luke/RoboSpatial-Home（context 第 0 条）。",
+        "licensePath": "licenses/robospatial-apache-2-0.txt",
+        "split": "context · 第 0 条",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/robospatial-context-0.jpg",
+            "alt": "室内桌面 RGB 视角图像，包含碗与周边可放置区域。",
+            "width": 1440,
+            "height": 1920,
+            "caption": "原始输入图像 `img`（1440×1920 JPEG）。",
+            "source": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/context-00000-of-00001.parquet"
+          },
+          {
+            "kind": "image",
+            "path": "images/robospatial-context-0-mask.png",
+            "alt": "对应桌面场景的真值二值掩码图，白色区域标注目标空位。",
+            "width": 1440,
+            "height": 1920,
+            "caption": "官方评分真值掩码 `mask`（1440×1920 PNG）；模型推理时不可见。",
+            "source": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/context-00000-of-00001.parquet"
+          }
+        ]
+      },
+      {
+        "id": "robospatial-compatibility-4",
+        "title": "Compatibility：判断音箱能否放入水杯左侧空位",
+        "shortTitle": "Compatibility 兼容性",
+        "type": "choice",
+        "prompt": "Can the speaker fit left of the cup? Answer yes or no.",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "explanation": "该题属于 `compatibility` 空间兼容性子集：不仅考察水杯左侧是否存在空余桌面，还需结合场景三维尺度判断目标物体（音箱）尺寸是否足以容纳。",
+        "raw": {
+          "category": "compatibility",
+          "question": "Can the speaker fit left of the cup? Answer yes or no.",
+          "answer": "Yes"
+        },
+        "source": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/compatibility-00000-of-00001.parquet",
+        "license": "Apache-2.0 · chanhee-luke/RoboSpatial-Home（compatibility 第 4 条）。",
+        "licensePath": "licenses/robospatial-apache-2-0.txt",
+        "split": "compatibility · 第 4 条",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/robospatial-compatibility-4.jpg",
+            "alt": "包含水杯、音箱及周围桌面环境的室内 RGB 图像。",
+            "width": 1440,
+            "height": 1920,
+            "caption": "原始输入图像 `img`（1440×1920 JPEG）。",
+            "source": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/compatibility-00000-of-00001.parquet"
+          }
+        ]
+      }
+    ]
+  }
+}
