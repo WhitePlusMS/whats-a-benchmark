@@ -1,0 +1,237 @@
+{
+  "id": "geneval",
+  "status": "published",
+  "order": 27259,
+  "name": "GenEval",
+  "subtitle": "基于目标检测器的文生图对象级指令遵循评测",
+  "category": "multimodal",
+  "topic": "creation",
+  "tags": [
+    "图像生成",
+    "对象计数",
+    "属性绑定",
+    "空间关系"
+  ],
+  "publisher": "UC Berkeley / AllenAI（Dhruba Ghosh 等）",
+  "brandIds": [
+    "geneval"
+  ],
+  "year": 2023,
+  "releaseDate": "2023-10-17",
+  "version": "原版（553 条提示）",
+  "kind": "original",
+  "aliases": [
+    "GenEval Object-Focused T2I",
+    "GenEval 553"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "用 553 条结构化提示评估文生图在对象共现、计数、颜色、位置与属性绑定上的对齐能力。",
+    "task": "根据受控模板生成的文本提示生成图像，再由目标检测与分类模型自动校验对象类别、数量、颜色与空间方位。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2310.11513",
+      "https://github.com/djghosh13/geneval"
+    ]
+  },
+  "taskContract": {
+    "input": "包含 1–2 个 COCO 类别及其数量、颜色或相对位置约束的简短英文提示。",
+    "output": "对应提示的生成图像，由 Mask2Former / CLIP 颜色分类器与几何规则逐项检查是否全部满足条件。",
+    "environment": "固定 553 条 `evaluation_metadata.jsonl`，每条通常生成多张候选图后按全条件通过率统计。",
+    "sourceUrls": [
+      "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+    ]
+  },
+  "dataProfile": {
+    "summary": "共 553 条提示，涵盖单对象、双对象、计数、颜色、空间位置与属性绑定 6 类任务。",
+    "disclosure": "complete",
+    "scale": [
+      "553 条结构化提示与对应检测规则。"
+    ],
+    "splits": [
+      "全部 553 条位于 `prompts/evaluation_metadata.jsonl`。"
+    ],
+    "fields": [
+      "每行包含 `tag`、`include`（及可选 `exclude`）约束与 `prompt`。"
+    ],
+    "files": [
+      "MIT 开源仓库直接提供完整提示集与自动评测脚本。"
+    ],
+    "sourceUrls": [
+      "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "GitHub 公开仓库（MIT）提供全部 553 条提示元数据与检测评测代码。"
+    ],
+    "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+    "sourceUrls": [
+      "https://github.com/djghosh13/geneval"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "MIT（官方代码仓库与 `evaluation_metadata.jsonl`）。",
+    "scope": "可公开引用与展示全部提示文本及结构化约束字段。",
+    "boundaries": [
+      "自动判分依赖固定 Mask2Former 检测器与颜色分类器权重，更换检测器会影响绝对分数。"
+    ],
+    "sourceUrls": [
+      "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示仓库固定 `evaluation_metadata.jsonl` 中计数、空间位置与颜色属性绑定三类真实提示与约束结构。",
+    "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+    "sourceUrls": [
+      "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+    ]
+  },
+  "metric": {
+    "name": "全条件通过率（Overall / Per-task Accuracy）",
+    "description": "检测图像中出现的目标类别、数量、颜色与相对位置是否同时满足 `include` 且不触发 `exclude`。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2310.11513"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "依赖预训练目标检测器与规则阈值判定，受限于 COCO 80 类词汇且容易受检测器漏检/误检影响。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2310.11513"
+      ]
+    },
+    {
+      "text": "提示为模板化短句，主要反映基础对象组合能力，不衡量长文本叙事或美学品质。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2310.11513"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "GenEval NeurIPS/arXiv 论文",
+      "url": "https://arxiv.org/abs/2310.11513",
+      "role": "paper"
+    },
+    {
+      "label": "官方仓库（MIT）",
+      "url": "https://github.com/djghosh13/geneval",
+      "role": "code"
+    },
+    {
+      "label": "固定提示元数据第 180 行",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl#L180",
+      "role": "data"
+    },
+    {
+      "label": "Apple CoRe 论文表 3 / 表 24 采用记录",
+      "url": "https://arxiv.org/html/2611.31397",
+      "role": "paper"
+    },
+    {
+      "label": "完整提示元数据 evaluation_metadata.jsonl",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "仓库开源许可 LICENSE",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE",
+      "role": "code"
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "geneval-line-180-counting",
+        "title": "计数任务（counting）· 生成两个时钟",
+        "type": "record",
+        "prompt": "a photo of two clocks",
+        "explanation": "对应 `evaluation_metadata.jsonl` 第 180 行：要求精确包含 2 个 `clock` 且排除 3 个以上同类别对象，检验对象计数控制。",
+        "raw": {
+          "tag": "counting",
+          "include": [
+            {
+              "class": "clock",
+              "count": 2
+            }
+          ],
+          "exclude": [
+            {
+              "class": "clock",
+              "count": 3
+            }
+          ],
+          "prompt": "a photo of two clocks"
+        },
+        "source": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl#L180",
+        "license": "MIT（djghosh13/geneval）。",
+        "split": "evaluation_metadata.jsonl · 第 180 行 · counting",
+        "excerpt": false
+      },
+      {
+        "id": "geneval-position",
+        "title": "空间关系（position）· 狗在泰迪熊右侧",
+        "type": "record",
+        "prompt": "a photo of a dog right of a teddy bear",
+        "explanation": "要求在画面中同时出现泰迪熊与狗，且检测框满足 `right of` 相对坐标约束。",
+        "raw": {
+          "tag": "position",
+          "include": [
+            {
+              "class": "teddy bear",
+              "count": 1
+            },
+            {
+              "class": "dog",
+              "count": 1,
+              "position": [
+                "right of",
+                0
+              ]
+            }
+          ],
+          "prompt": "a photo of a dog right of a teddy bear"
+        },
+        "source": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+        "license": "MIT（djghosh13/geneval）。",
+        "split": "evaluation_metadata.jsonl · position",
+        "excerpt": false
+      },
+      {
+        "id": "geneval-color-attr",
+        "title": "属性绑定（color_attr）· 紫色酒杯与黑色苹果",
+        "type": "record",
+        "prompt": "a photo of a purple wine glass and a black apple",
+        "explanation": "检验多对象场景下的颜色属性绑定准确性，防止紫色与黑色在两个物体之间发生属性错配。",
+        "raw": {
+          "tag": "color_attr",
+          "include": [
+            {
+              "class": "wine glass",
+              "count": 1,
+              "color": "purple"
+            },
+            {
+              "class": "apple",
+              "count": 1,
+              "color": "black"
+            }
+          ],
+          "prompt": "a photo of a purple wine glass and a black apple"
+        },
+        "source": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+        "license": "MIT（djghosh13/geneval）。",
+        "split": "evaluation_metadata.jsonl · color_attr",
+        "excerpt": false
+      }
+    ]
+  }
+}
