@@ -7,6 +7,8 @@ import {
   topicById,
   embodiedBenchmarks,
   embodiedCategories,
+  embodiedCategoryById,
+  embodiedTopicById,
 } from "../content/catalog";
 import { searchBenchmarks } from "./search";
 import type { Benchmark } from "../types/benchmark";
@@ -46,7 +48,7 @@ export function createCatalogQuery(router: Router) {
       .map((category) => {
         const items = results.value.filter((item) =>
           isEmbodied.value
-            ? item.embodied?.tasks.some((task) => task === category.id)
+            ? item.embodied?.category === category.id
             : item.category === category.id,
         );
         return {
@@ -75,10 +77,10 @@ export function createCatalogQuery(router: Router) {
     query,
     currentCategory: computed(() =>
       isEmbodied.value
-        ? embodiedCategories.find(
-            (category) => category.id === query.value.category,
-          )
-        : categoryById.get(query.value.category) ?? topicById.get(query.value.category),
+        ? embodiedCategoryById.get(query.value.category) ??
+          embodiedTopicById.get(query.value.category)
+        : categoryById.get(query.value.category) ??
+          topicById.get(query.value.category),
     ),
     results,
     groupedResults,
@@ -178,7 +180,8 @@ export function filterCatalog(query: CatalogQuery, embodied = false) {
     (item) =>
       (!query.category ||
         (embodied
-          ? item.embodied?.tasks.some((task) => task === query.category)
+          ? item.embodied?.category === query.category ||
+            item.embodied?.topic === query.category
           : item.category === query.category || item.topic === query.category)) &&
       (!query.publisher || item.publisher === query.publisher) &&
       (!query.sample || item.sampleAccess.status === query.sample) &&
@@ -262,8 +265,8 @@ export const embodiedCatalogStats = {
   categoryCounts: new Map(
     embodiedCategories.map((category) => [
       category.id,
-      embodiedBenchmarks.filter((item) =>
-        item.embodied?.tasks.some((task) => task === category.id),
+      embodiedBenchmarks.filter(
+        (item) => item.embodied?.category === category.id,
       ).length,
     ]),
   ),

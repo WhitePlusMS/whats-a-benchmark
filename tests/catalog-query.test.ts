@@ -15,6 +15,7 @@ import {
 import { benchmarkSearchTarget, searchBenchmarks } from "../src/lib/search";
 import {
   catalogStats,
+  embodiedCatalogStats,
   catalogFacetOptions,
   catalogInclusionMonths,
   createCatalogQuery,
@@ -251,22 +252,56 @@ test("leaving the catalog cancels pending filter replacements", async () => {
   assert.equal(router.currentRoute.value.path, "/other");
 });
 
-test("具身目录只包含具身评测，同一评测可按多个任务找到", async () => {
+test("具身目录只包含具身评测，按单一主类与二级专题互斥归类并支持专题下钻", async () => {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [{ path: "/embodied/", component: { template: "<div />" } }],
   });
   await router.push("/embodied/");
   const catalog = createCatalogQuery(router);
+  assert.equal(embodiedCategories.length, 5);
+  assert.equal(
+    embodiedCategories.flatMap((category) => category.topics ?? []).length,
+    6,
+  );
   assert.equal(catalog.results.value.length, embodiedBenchmarks.length);
-  assert.ok(!benchmarks.some((item) => item.id === "robotwin-2"));
-  await catalog.setFilter("category", "bimanual");
+  assert.equal(
+    embodiedCategories.reduce(
+      (sum, category) =>
+        sum + (embodiedCatalogStats.categoryCounts.get(category.id) ?? 0),
+      0,
+    ),
+    embodiedBenchmarks.length,
+  );
+  for (const id of ["robotwin-2", "robolab-120", "robotrack-bench", "embodiedx"]) {
+    assert.ok(!benchmarks.some((item) => item.id === id), id);
+  }
+  await catalog.setFilter("category", "bimanual-dexterous");
+  assert.equal(catalog.currentCategory.value?.name, "双臂与灵巧操作");
   assert.ok(catalog.results.value.some((item) => item.id === "robotwin-2"));
+  assert.ok(
+    catalog.results.value.every(
+      (item) =>
+        item.embodied?.category === "manipulation" &&
+        item.embodied?.topic === "bimanual-dexterous",
+    ),
+  );
   await catalog.setFilter("category", "manipulation");
+  assert.equal(catalog.currentCategory.value?.name, "抓取与操作");
   assert.ok(catalog.results.value.some((item) => item.id === "robotwin-2"));
+  assert.ok(catalog.results.value.some((item) => item.id === "robolab-120"));
+  await catalog.setFilter("category", "spatial-vqa");
+  assert.ok(catalog.results.value.some((item) => item.id === "robotrack-bench"));
+  await catalog.setFilter("category", "real-world-datasets");
+  assert.ok(catalog.results.value.some((item) => item.id === "embodiedx"));
   assert.equal(router.currentRoute.value.path, "/embodied/");
   assert.ok(
-    filterCatalog(parseCatalogQuery({ q: "bimanual" }), true).some(
+    filterCatalog(parseCatalogQuery({ q: "bimanual-dexterous" }), true).some(
+      (item) => item.id === "robotwin-2",
+    ),
+  );
+  assert.ok(
+    filterCatalog(parseCatalogQuery({ q: "双臂协作" }), true).some(
       (item) => item.id === "robotwin-2",
     ),
   );
@@ -484,17 +519,23 @@ test("default directory and selected category keep the actual Frontier publisher
   );
 
   await router.push("/embodied/");
+  const expectedEmbodiedGroups = embodiedCategories.filter((category) =>
+    embodiedBenchmarks.some((item) => item.embodied?.category === category.id),
+  );
   assert.deepEqual(
     catalog.groupedResults.value.map(({ category }) => category.id),
-    embodiedCategories.map(({ id }) => id),
+    expectedEmbodiedGroups.map(({ id }) => id),
   );
+  const groupedEmbodiedIds = catalog.groupedResults.value.flatMap(({ items }) =>
+    items.map(({ id }) => id),
+  );
+  assert.equal(groupedEmbodiedIds.length, embodiedBenchmarks.length);
+  assert.equal(new Set(groupedEmbodiedIds).size, embodiedBenchmarks.length);
   for (const { category, items } of catalog.groupedResults.value) {
     assert.deepEqual(
       items.map(({ id }) => id).sort(),
       embodiedBenchmarks
-        .filter((item) =>
-          item.embodied?.tasks.some((task) => task === category.id),
-        )
+        .filter((item) => item.embodied?.category === category.id)
         .map(({ id }) => id)
         .sort(),
     );

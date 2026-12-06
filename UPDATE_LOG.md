@@ -1,5 +1,21 @@
 # 更新说明
 
+## 2026-12-06 · Batch 0：重构具身智能 5 主类 + 6 专题分类体系并完成存量 62 项迁移
+
+依调研方案（`docs/research/2026-12-06-embodied-assets-and-taxonomy-audit.md` 第 5 节）完成具身频道分类体系与前端筛选机制重构（不保留 `embodied.tasks` 旧格式兼容）：
+
+- **Schema 与目录定义升级**（[schema.ts](src/content/schema.ts)、[catalog.ts](src/content/catalog.ts)）：
+  - 将 `entrySchema.embodied` 从多选 `tasks` 重构为单一主分类 `category`（`manipulation` / `embodied-reasoning` / `navigation` / `locomotion` / `world-model`）与受约束二级专题 `topic`（`manipulation` 下设 `single-arm-general`、`bimanual-dexterous`、`mobile-manipulation`、`real-world-datasets`；`embodied-reasoning` 下设 `spatial-vqa`、`task-planning`；其余 3 个主类为扁平分类禁止设置 `topic`），并在 `superRefine` 中严格校验。
+  - 更新 `embodiedCategories` 为 5 主类 + 6 专题，并导出 `embodiedCategoryById` 与 `embodiedTopicById`。
+- **前后端查询、检索与 UI 统一**（[catalogQuery.ts](src/lib/catalogQuery.ts)、[ExploreView.vue](src/views/ExploreView.vue)、[CatalogFilters.vue](src/components/CatalogFilters.vue)、[DetailView.vue](src/views/DetailView.vue)、[CompareView.vue](src/views/CompareView.vue)、[search.ts](src/lib/search.ts)）：
+  - 移除 `/embodied/` 对 `topics` 的 `taskOnly` 屏蔽分支，使具身频道与模型主目录共用同一套侧栏主类 + 工具栏横向专题胶囊下钻交互。
+  - `groupedResults` 改为按 `embodied.category` 单一主类分组，彻底消除默认网格页卡片重复渲染与计数失真。
+- **全量迁移 62 项具身条目（59 项存量 + 3 项补标）**（`content/benchmarks/*.json`）：
+  - 全部 59 项既有具身 JSON（含 `ebench` 归入 `manipulation / mobile-manipulation`）及 3 项补标条目（`robolab-120` → `manipulation / single-arm-general`、`robotrack-bench` → `embodied-reasoning / spatial-vqa`、`embodiedx` → `manipulation / real-world-datasets`）完成迁移；并将原交叉标签（`双臂协作`、`长步骤任务`、`具身推理`、`导航与移动`）无重复沉淀至 `tags`。
+  - 迁移后分布：`manipulation` 47 项（单臂与通用操作 19、双臂与灵巧操作 12、移动操作与家庭场景 7、真机榜与基础数据协议 9）、`embodied-reasoning` 6 项（空间理解与具身问答 1、任务规划与决策 5）、`navigation` 5 项、`locomotion` 4 项、`world-model` 0 项（待后续批次扩充）。
+- **测试同步更新**（[catalog-query.test.ts](tests/catalog-query.test.ts)、[concrete-task-evidence.test.ts](tests/concrete-task-evidence.test.ts)）：
+  - 新增 5 主类 + 6 专题互斥计数、`/embodied/` 专题 URL 筛选与 `groupedResults` 零重复断言。
+
 ## 2026-12-06 · 清理个人头像与默认像素图，替换为高校/机构官方 Logo 或回退图标
 
 继 PR #133 随 #134 合入后，按“仅保留高校/实验室/公司/官方网站正式标识，无官方 Logo 则留空走内置回退图标”的原则完成全量替换与清理：

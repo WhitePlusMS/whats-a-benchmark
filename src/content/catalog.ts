@@ -15,37 +15,47 @@ export const embodiedCategories: Category[] = [
   {
     id: "manipulation",
     name: "抓取与操作",
-    description: "抓取物体、放置与操作工具",
+    description: "机械臂、夹爪或灵巧手的抓取、放置、装配、移动操作及真机数据协议",
+    topics: [
+      { id: "single-arm-general", name: "单臂与通用操作" },
+      { id: "bimanual-dexterous", name: "双臂与灵巧操作" },
+      { id: "mobile-manipulation", name: "移动操作与家庭场景" },
+      { id: "real-world-datasets", name: "真机榜与基础数据协议" },
+    ],
     glyph: "workflow",
     color: "#c88743",
   },
   {
+    id: "embodied-reasoning",
+    name: "具身认知与规划",
+    description: "结合环境感知进行空间理解、具身问答、可供性定位与高层任务规划",
+    topics: [
+      { id: "spatial-vqa", name: "空间理解与具身问答" },
+      { id: "task-planning", name: "任务规划与决策" },
+    ],
+    glyph: "sigma",
+    color: "#5575d7",
+  },
+  {
     id: "navigation",
     name: "导航与移动",
-    description: "在物理环境中定位、移动与寻找目标",
+    description: "在物理或仿真环境中完成定位、寻路、探索与主动目标追踪",
     glyph: "grid",
     color: "#587d91",
   },
   {
-    id: "bimanual",
-    name: "双臂协作",
-    description: "协调双臂完成物体操作",
+    id: "locomotion",
+    name: "人形与全身运控",
+    description: "面向人形与足式机器人的步态平衡、动作追踪与全身移动控制",
     glyph: "workflow",
     color: "#9560bf",
   },
   {
-    id: "long-horizon",
-    name: "长步骤任务",
-    description: "连接多个动作完成较长任务",
+    id: "world-model",
+    name: "具身世界模型",
+    description: "评估动作条件视频/状态预测、物理规律一致性与闭环模拟能力",
     glyph: "files",
     color: "#708847",
-  },
-  {
-    id: "reasoning",
-    name: "具身推理",
-    description: "结合环境与任务指令作出决策",
-    glyph: "sigma",
-    color: "#5575d7",
   },
 ];
 export const byId = new Map(allBenchmarks.map((item) => [item.id, item]));
@@ -54,6 +64,14 @@ export const categoryById = new Map(categories.map((item) => [item.id, item]));
 export const topicById = new Map(categories.flatMap((parent) =>
   (parent.topics ?? []).map((topic) => [topic.id, { ...topic, parent }] as const),
 ));
+export const embodiedCategoryById = new Map(
+  embodiedCategories.map((item) => [item.id, item]),
+);
+export const embodiedTopicById = new Map(
+  embodiedCategories.flatMap((parent) =>
+    (parent.topics ?? []).map((topic) => [topic.id, { ...topic, parent }] as const),
+  ),
+);
 export const kindLabels = {
   original: "独立评测",
   subset: "评测子集",

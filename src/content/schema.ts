@@ -436,24 +436,26 @@ export const entrySchema = z
     subtitle: text,
     category: idSchema,
     topic: idSchema.optional(),
-    // 具身评测以任务能力多选归类，原目录仍使用原有单一分类。
+    // 具身评测采用单一一级能力分类与可选二级专题，原目录仍保留各自的主分类。
     embodied: z
       .strictObject({
-        tasks: z
-          .array(
-            z.enum([
-              "manipulation",
-              "navigation",
-              "bimanual",
-              "long-horizon",
-              "reasoning",
-            ]),
-          )
-          .min(1)
-          .refine(
-            (items) => new Set(items).size === items.length,
-            "任务分类不能重复",
-          ),
+        category: z.enum([
+          "manipulation",
+          "embodied-reasoning",
+          "navigation",
+          "locomotion",
+          "world-model",
+        ]),
+        topic: z
+          .enum([
+            "single-arm-general",
+            "bimanual-dexterous",
+            "mobile-manipulation",
+            "real-world-datasets",
+            "spatial-vqa",
+            "task-planning",
+          ])
+          .optional(),
         resources: z
           .array(z.strictObject({ label: text, type: text, url: https }))
           .optional(),
@@ -554,6 +556,41 @@ export const entrySchema = z
         ["embodied", "taskExample", "sourceUrl"],
         [entry.embodied.taskExample.sourceUrl],
       );
+    if (entry.embodied) {
+      const allowedEmbodiedTopics: Record<
+        NonNullable<typeof entry.embodied>["category"],
+        readonly string[] | null
+      > = {
+        manipulation: [
+          "single-arm-general",
+          "bimanual-dexterous",
+          "mobile-manipulation",
+          "real-world-datasets",
+        ],
+        "embodied-reasoning": ["spatial-vqa", "task-planning"],
+        navigation: null,
+        locomotion: null,
+        "world-model": null,
+      };
+      const allowedTopics = allowedEmbodiedTopics[entry.embodied.category];
+      if (allowedTopics) {
+        if (
+          !entry.embodied.topic ||
+          !allowedTopics.includes(entry.embodied.topic)
+        )
+          ctx.addIssue({
+            code: "custom",
+            path: ["embodied", "topic"],
+            message: `${entry.embodied.category} 必须指定所属专题（${allowedTopics.join(" / ")}）`,
+          });
+      } else if (entry.embodied.topic) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["embodied", "topic"],
+          message: `${entry.embodied.category} 为扁平分类，不能设置 topic`,
+        });
+      }
+    }
     checkUrls(["metric", "sourceUrls"], entry.metric.sourceUrls);
     entry.limitations.forEach((item, index) =>
       checkUrls(["limitations", index, "sourceUrls"], item.sourceUrls),

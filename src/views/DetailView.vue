@@ -10,7 +10,7 @@ import {
 } from "vue";
 import { useRoute } from "vue-router";
 import { useHead } from "@unhead/vue";
-import { byId, categoryById, embodiedCategories } from "../content/catalog";
+import { byId, categoryById, embodiedCategoryById } from "../content/catalog";
 import {
   dataAccessLabels,
   disclosureLabels,
@@ -72,9 +72,7 @@ const categoryName = computed(() => {
   const benchmark = item.value;
   if (!benchmark) return;
   return benchmark.embodied
-    ? embodiedCategories.find(
-        (entry) => entry.id === benchmark.embodied?.tasks[0],
-      )?.name
+    ? embodiedCategoryById.get(benchmark.embodied.category)?.name
     : categoryById.get(benchmark.category)?.name;
 });
 const statusTone = computed(() => {
@@ -211,7 +209,7 @@ useHead(() => ({
       <RouterLink
         :to="{
           path: item.embodied ? '/embodied/' : '/',
-          query: { category: item.embodied?.tasks[0] || item.category },
+          query: { category: item.embodied?.category || item.category },
         }"
         >{{ categoryName }}</RouterLink
       >
