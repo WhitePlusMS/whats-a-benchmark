@@ -1,0 +1,170 @@
+{
+  "id": "fev-text",
+  "status": "published",
+  "order": 27267,
+  "name": "fev-text",
+  "subtitle": "结合自然语言上下文条件的时间序列预测基准",
+  "category": "reasoning",
+  "tags": [
+    "时间序列",
+    "多模态预测",
+    "文本条件",
+    "AutoGluon"
+  ],
+  "publisher": "AutoGluon / Amazon Science",
+  "brandIds": [
+    "autogluon"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-10-01",
+  "version": "原版（区别于 fev-bench）",
+  "kind": "original",
+  "aliases": [
+    "fev_text",
+    "AutoGluon fev-text"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "以历史时间序列叠加事件/节假日文本条件评估预测模型的 MQL 与 MAE 误差。",
+    "task": "输入历史数值序列及自然语言上下文提示（如节假日客流说明），预测未来留出时间窗口的数值分布。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/autogluon/fev_text_datasets/tree/69b560070eafad69b96b634637425501f113ccb0",
+      "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+    ]
+  },
+  "taskContract": {
+    "input": "时间序列历史观测值、预测步长窗口以及对应的自然语言事件/外部条件文本。",
+    "output": "未来预测窗口的点估计与分位数预测，按 MQL（Mean Quantile Loss）与 MAE 计分。",
+    "environment": "与站内 `fev-bench`、`GIFT-Eval` 属不同基准；支持对照有文本与无文本条件下的误差变化。",
+    "sourceUrls": [
+      "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv"
+    ]
+  },
+  "dataProfile": {
+    "summary": "Hugging Face 托管固定数据集，并在 `autogluon/fev` 仓库公开逐题预测误差 CSV。",
+    "disclosure": "complete",
+    "scale": [
+      "包含航空客流等多场景文本条件时间序列任务与逐项误差结果表。"
+    ],
+    "splits": [
+      "按场景任务与预测窗口（`window`）组织。"
+    ],
+    "fields": [
+      "`model_name`、`task_name`、`item_id`、`window`、`target`、`MQL`、`MAE`。"
+    ],
+    "files": [
+      "Apache-2.0 仓库 `autogluon/fev` 直接保存各基线模型的逐题结果 CSV。"
+    ],
+    "sourceUrls": [
+      "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "Hugging Face 数据集与 GitHub `autogluon/fev` 仓库公开提供任务数据与结果 CSV。"
+    ],
+    "url": "https://huggingface.co/datasets/autogluon/fev_text_datasets/tree/69b560070eafad69b96b634637425501f113ccb0",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/autogluon/fev_text_datasets/tree/69b560070eafad69b96b634637425501f113ccb0"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Apache-2.0（`autogluon/fev` 仓库代码与公开结果 CSV）；原始客流等外部源数据许可另核。",
+    "scope": "可公开引用任务 ID、预测窗口与基线模型的逐题误差记录。",
+    "boundaries": [
+      "目前主要核到 Amazon Chronos-3 自家采用，独立第三方团队复测记录较少。"
+    ],
+    "sourceUrls": [
+      "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示固定版 `chronos-2_items.csv` 第 200 行的机场节假日客流预测记录及同窗口季节朴素基线对照。",
+    "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv#L200",
+    "sourceUrls": [
+      "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv#L200"
+    ]
+  },
+  "metric": {
+    "name": "MQL / MAE（越低越好）",
+    "description": "统计预测序列在留出窗口上的平均分位数损失（MQL）与平均绝对误差（MAE）。",
+    "direction": "lower",
+    "sourceUrls": [
+      "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "目前公开结果以 Amazon Science 自家 Chronos 系列为主，独立第三方团队同协议复测较少。",
+      "sourceUrls": [
+        "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+      ]
+    },
+    {
+      "text": "与 `fev-bench`、`GIFT-Eval`、`TIME` 口径不同，误差数值不可跨基准混比。",
+      "sourceUrls": [
+        "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Amazon Chronos-3 官方发布文",
+      "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "role": "release"
+    },
+    {
+      "label": "Hugging Face 固定数据集 fev_text_datasets",
+      "url": "https://huggingface.co/datasets/autogluon/fev_text_datasets/tree/69b560070eafad69b96b634637425501f113ccb0",
+      "role": "data"
+    },
+    {
+      "label": "chronos-2 逐题误差第 200 行",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv#L200",
+      "role": "data"
+    },
+    {
+      "label": "seasonal_naive 基线第 200 行",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/seasonal_naive_items.csv#L200",
+      "role": "data"
+    },
+    {
+      "label": "chronos-2_items.csv",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv",
+      "role": "data"
+    },
+    {
+      "label": "LICENSE",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/LICENSE",
+      "role": "code"
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "s2-air-holiday-travel-1d-001",
+        "title": "S2_air_holiday_travel_1D · 机场节假日客流文本条件预测",
+        "type": "record",
+        "prompt": "依据历史每日机场客流量序列及对应节假日上下文文本，预测 `S2_air_holiday_travel_1D-001` 第 0 窗口的未来 `travelers` 数量分布。",
+        "promptOrigin": "editorial",
+        "explanation": "源自固定版 `chronos-2_items.csv` 第 200 行与 `seasonal_naive_items.csv` 第 200 行同窗口基线对照（Chronos-2 实测 MQL 为 158,966.04，季节朴素基线为 154,739.05）。",
+        "raw": {
+          "header": "model_name,task_name,item_id,window,target,MQL,MAE",
+          "chronos_2_row_200": "chronos-2,S2_air_holiday_travel_1D,S2_air_holiday_travel_1D-001,0,travelers,158966.04037698417,210466.23660714287",
+          "seasonal_naive_row_200": "seasonal_naive,S2_air_holiday_travel_1D,S2_air_holiday_travel_1D-001,0,travelers,154739.053635037,209589.7142857143"
+        },
+        "source": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv#L200",
+        "license": "Apache-2.0（autogluon/fev 仓库结果记录）。",
+        "split": "fev_text/results · 第 200 行 · S2_air_holiday_travel_1D-001",
+        "excerpt": true
+      }
+    ]
+  }
+}
