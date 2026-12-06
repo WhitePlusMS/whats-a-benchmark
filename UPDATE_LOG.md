@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-06 · 清理个人头像与默认像素图，替换为高校/机构官方 Logo 或回退图标
+
+继 PR #133 随 #134 合入后，按“仅保留高校/实验室/公司/官方网站正式标识，无官方 Logo 则留空走内置回退图标”的原则完成全量替换与清理：
+
+- **替换为高校 / 实验室 / 公司官方 Logo（13 个品牌 / 14 张卡片）**：
+  - 高校 / 实验室：`uni-freiburg`（`calvin`）、`tampere-university`（`clotho-aqa`）、`rice-university`（`compmat-bench`）、`hust-vl`（`mdpbench`、`ocrbench-v2`）、`tu-berlin`（`nisqa-speech-quality-corpus`）、`cmu`（`odysseys`）、`peking-university`（`proactivevideoqa`）、`imperial-college-london`（`rlbench`）、`open-mmlab`（`omniinteract`）、`virginia-tech`（`sealqa`）。
+  - 公司 / 官方项目：`bytedance`（`realsi`）、`uniphore`（`warc-bench`）、`voice-arena`（`voice-arena-dictation-bench`）。
+- **无官方 Logo 恢复内置回退图标（27 张卡片）**：将 `analog-design-bench`、`razavi-bench`、`crit-bench`、`finqa`、`horizonmath`、`humanoidbench`、`libero-dynamic`、`libero-plus`、`medcalc-bench-verified`、`memharmbench`、`mmlongbench-doc`、`pmpp-hard`、`r2r`、`r2r-vlnce`、`robotarena-infinity`、`rtaste`、`truthfulqa`、`vstar-bench`、`hotpotqa`、`robopro`、`browsecomp-plus`、`embodiedx`、`judgebench`、`simpler`、`toto`、`deepshop`、`opendecisions` 恢复为 `brandIds: []`。
+- **移除多余品牌与本地文件（38 个旧品牌 ID）**：删除 `content/brands.json` 及 `content/assets/logos/` 中对应的全部个人头像、GitHub 默认像素 Identicon 与通用平台 Favicon，确保 **0 个人头像、0 默认像素图**。
+
 ## 2026-12-06 · 补齐全站无图标评测卡的 Brand / Icon（76 张 + 1 张保留回退测试）
 
 对全站 **555** 张已上线评测卡进行图标全量核查，为此前缺失 `brandIds` 的 **76** 张卡片补齐品牌关联与图标资源（`sweep-bench` 依 `tests/concrete-task-evidence.test.ts` 中 `PublisherMarks.vue` 回退图标单测要求保持 `brandIds: []`）：
