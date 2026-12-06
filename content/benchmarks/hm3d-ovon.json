@@ -1,0 +1,330 @@
+{
+  "id": "hm3d-ovon",
+  "status": "published",
+  "order": 28021,
+  "name": "HM3D-OVON",
+  "subtitle": "基于 HM3DSem 的开放词汇室内目标导航基准",
+  "category": "agents",
+  "embodied": {
+    "category": "navigation",
+    "resources": [
+      {
+        "label": "原始论文（arXiv:2409.14296）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2409.14296"
+      },
+      {
+        "label": "HM3D-OVON 官方项目主页",
+        "type": "项目主页",
+        "url": "https://naoki.io/portfolio/ovon.html"
+      },
+      {
+        "label": "naokiyokoyama/ovon 官方代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/naokiyokoyama/ovon"
+      },
+      {
+        "label": "nyokoyama/hm3d_ovon Episode 数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon"
+      }
+    ],
+    "taskExample": {
+      "title": "HM3D-OVON 开放词汇目标导航回合流程",
+      "steps": [
+        "从 episode JSON 读取自由文本目标类别（如 window curtain、armchair）、HM3D 场景标识及初始位姿 start_position / start_rotation。",
+        "智能体在 HM3DSem 三维扫描环境中接收第一人称 RGB 与传感读数，执行离散导航动作（最多 500 步）。",
+        "当智能体进入目标类别或兼容子类别的有效视点（VIEW_POINTS）0.1 米范围并调用 stop 动作时判定成功，计算 SR 与 SPL。"
+      ],
+      "note": "步骤依据 naokiyokoyama/ovon 固定提交的 objectnav_stretch_hm3d.yaml 与 nav.py 测量实现整理。",
+      "sourceUrl": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_stretch_hm3d.yaml"
+    }
+  },
+  "tags": [
+    "导航与移动",
+    "目标导航",
+    "开放词汇"
+  ],
+  "publisher": "Georgia Tech / Meta FAIR / CMU",
+  "brandIds": [
+    "meta"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-09",
+  "version": "HM3D-OVON v1（arXiv:2409.14296，379 类开放词汇目标）",
+  "kind": "original",
+  "aliases": [
+    "OVON",
+    "Open-Vocabulary ObjectNav",
+    "Habitat-Matterport 3D OVON"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "在照片级真实室内三维扫描中评估智能体按自由文本开放词汇类别搜寻并导航至家居目标的能力。",
+    "task": "给定任意自由文本指定的物体类别名称，智能体在未见过的室内三维家庭场景中仅依赖第一人称视觉观察探索环境并停在目标有效视点附近。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2409.14296",
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "自由文本目标类别（object_category）与智能体第一人称 RGB 视觉观察及里程计位姿（支持 Stretch 360×640 / HFOV 42° 与 LoCoBot 640×480 / HFOV 79° 配置）。",
+    "output": "Habitat 离散导航动作序列（move_forward、turn_left、turn_right、look_up、look_down、stop），单回合上限 500 步，转向与俯仰步长均为 30°。",
+    "environment": "基于 HM3DSem v0.2 语义室内三维扫描的 Habitat 仿真环境，禁止沿墙碰撞滑动（allow_sliding: False）。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_stretch_hm3d.yaml",
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_locobot_hm3d.yaml"
+    ]
+  },
+  "dataProfile": {
+    "summary": "基于 HM3DSem 语义标注构建的开放词汇目标导航集，涵盖 379 个独特家居物体类别与逾 15,000 个标注物体实例。",
+    "disclosure": "partial",
+    "scale": [
+      "官方 README 披露收录 379 个独立物体类别与 15,000+ 标注家居实例，将目标范围从传统 6–21 类闭集扩展到自由文本开放词汇。"
+    ],
+    "splits": [
+      "hm3d.tar.gz 归档包含 train、val_seen、val_seen_synonyms 与 val_unseen 四类划分，分别考察已见类别、同义表达及未见类别泛化。"
+    ],
+    "fields": [
+      "每个 episode JSON 包含 episode_id、scene_id、start_position、start_rotation、object_category、children_object_categories 与 info（geodesic_distance / euclidean_distance）。"
+    ],
+    "files": [
+      "nyokoyama/hm3d_ovon 托管 hm3d.tar.gz（165.7 MB）；完整仿真另需按 Matterport 凭据下载 HM3D v0.2 场景网格。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md",
+      "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon",
+    "requirements": [
+      "Episode 导航标注归档 hm3d.tar.gz 可在 Hugging Face 公开下载；运行三维仿真所依赖的 HM3D v0.2 场景网格须凭 Matterport 学术账号单独获取。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyokoyama/hm3d_ovon",
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "nyokoyama/hm3d_ovon 数据集卡标注 MIT；项目任务示意图 docs/ovon_task.jpg 随官方仓库公开；底层 HM3D 网格资产遵循 Matterport 独立非商业学术许可。",
+    "scope": "展示官方任务示意图 ovon_task.jpg 及 MIT 许可的 val_seen_synonyms 回合元数据，不复制或再分发任何 HM3D 三维场景网格。",
+    "boundaries": [
+      "获取或渲染 HM3D 三维扫描网格须遵守 Matterport 学术使用协议。",
+      "引用或复用 episode 标注需保留 MIT 许可声明。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/README.md",
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz",
+    "reason": "展示官方任务示意图及从 nyokoyama/hm3d_ovon 固定提交 hm3d.tar.gz 提取的 val_seen_synonyms 回合元数据；HM3D 场景网格保留在官方受控通道。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg",
+      "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz"
+    ]
+  },
+  "metric": {
+    "name": "导航成功率（Success）与路径长度加权成功率（SPL）",
+    "description": "依据 ovon/measurements/nav.py 实现，距离目标类别及其 children_object_categories 有效视点（VIEW_POINTS）小于 0.1 米时执行 stop 计为成功，并结合最短测地路径计算 SPL。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/ovon/measurements/nav.py",
+      "https://arxiv.org/abs/2409.14296"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "Stretch 与 LoCoBot 两种智能体配置的机身高度（1.41 米 vs 0.88 米）、相机内参与分辨率并不一致，且 val_seen、val_seen_synonyms 与 val_unseen 考察不同泛化维度，横向比较须严格对齐机器人配置与划分。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_stretch_hm3d.yaml",
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_locobot_hm3d.yaml"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 流式解析 nyokoyama/hm3d_ovon 固定修订 f04c75812660b9464bc62ce5d50912cdd8c5ffcd 的 hm3d.tar.gz，确认包含 val_unseen、val_seen、train 与 val_seen_synonyms 四个目录，并核对 DYehNKdT76V（81 条）与 TEEsavR23oF（106 条）回合结构。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "HM3D-OVON 论文（arXiv:2409.14296）",
+      "url": "https://arxiv.org/abs/2409.14296",
+      "role": "paper"
+    },
+    {
+      "label": "HM3D-OVON 官方项目页",
+      "url": "https://naoki.io/portfolio/ovon.html",
+      "role": "definition"
+    },
+    {
+      "label": "naokiyokoyama/ovon 官方代码仓库",
+      "url": "https://github.com/naokiyokoyama/ovon",
+      "role": "code"
+    },
+    {
+      "label": "ovon 仓库 README（固定提交 8300fcc9）",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "ovon Stretch 任务配置（固定提交 8300fcc9）",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_stretch_hm3d.yaml",
+      "role": "code"
+    },
+    {
+      "label": "ovon LoCoBot 任务配置（固定提交 8300fcc9）",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_locobot_hm3d.yaml",
+      "role": "code"
+    },
+    {
+      "label": "ovon 导航测量实现 nav.py（固定提交 8300fcc9）",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/ovon/measurements/nav.py",
+      "role": "code"
+    },
+    {
+      "label": "HM3D-OVON 任务示意图 ovon_task.jpg（固定提交 8300fcc9）",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg",
+      "role": "definition"
+    },
+    {
+      "label": "nyokoyama/hm3d_ovon 数据集主页",
+      "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon",
+      "role": "data"
+    },
+    {
+      "label": "hm3d_ovon 数据集卡与 MIT 声明（固定提交 f04c7581）",
+      "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/README.md",
+      "role": "access"
+    },
+    {
+      "label": "hm3d_ovon Episode 归档 hm3d.tar.gz（固定提交 f04c7581）",
+      "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz",
+      "role": "data"
+    }
+  ],
+  "related": [
+    {
+      "id": "objectnav",
+      "label": "闭集前序基准",
+      "detail": "HM3D-OVON 将闭集 6 类 ObjectNav 扩展至 379 个自由文本开放词汇家居物体类别。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2409.14296",
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "hm3d-ovon-task-overview",
+        "title": "HM3D-OVON 开放词汇目标导航任务示意图",
+        "shortTitle": "开放词汇导航任务图解",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "智能体在三维室内家庭场景中接收自由文本目标物体描述，从起点出发搜索并导航至目标实例视点附近。",
+        "explanation": "来自 naokiyokoyama/ovon 官方仓库固定提交的 docs/ovon_task.jpg（1456×1044 JPEG），对比传统闭集导航与自由文本开放词汇导航设定。",
+        "raw": "docs/ovon_task.jpg",
+        "source": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg",
+        "license": "MIT · naokiyokoyama/ovon 官方项目图示。",
+        "licensePath": "licenses/hm3d-ovon-mit.txt",
+        "split": "official project diagram",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/hm3d-ovon-task.jpg",
+            "alt": "HM3D-OVON 开放词汇室内目标导航任务示意图，展示智能体依据自由文本目标在三维家庭场景中搜索目标物体",
+            "width": 1456,
+            "height": 1044,
+            "caption": "HM3D-OVON 官方项目任务示意图（ovon_task.jpg，1456×1044）。",
+            "source": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg"
+          }
+        ]
+      },
+      {
+        "id": "hm3d-ovon-val-seen-synonyms-216",
+        "title": "val_seen_synonyms：导航至窗帘（window curtain）",
+        "shortTitle": "窗帘开放词汇导航回合",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在室内场景 00843-DYehNKdT76V 中搜索目标物体“window curtain”，从起点坐标 [-1.522, 0.037, -2.636] 出发并在目标视点附近停止。",
+        "explanation": "取自 hm3d.tar.gz 中 hm3d/val_seen_synonyms/content/DYehNKdT76V.json.gz 的第 0 条 episode（episode_id 216），目标类别为 window curtain，起点到目标的最短测地距离为 11.91 米（欧氏距离 5.75 米）。",
+        "raw": {
+          "episode_id": "216",
+          "scene_id": "hm3d/val//00843-DYehNKdT76V/DYehNKdT76V.basis.glb",
+          "scene_dataset_config": "./data/scene_datasets/hm3d/hm3d_annotated_basis.scene_dataset_config.json",
+          "start_position": [
+            -1.52234,
+            0.03651,
+            -2.63556
+          ],
+          "start_rotation": [
+            0,
+            0.99754,
+            0,
+            -0.07011
+          ],
+          "info": {
+            "geodesic_distance": 11.907073020935059,
+            "euclidean_distance": 5.748927750641352
+          },
+          "object_category": "window curtain",
+          "children_object_categories": []
+        },
+        "source": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz",
+        "license": "MIT · nyokoyama/hm3d_ovon Episode 元数据（不含 HM3D 场景网格）。",
+        "licensePath": "licenses/hm3d-ovon-mit.txt",
+        "split": "val_seen_synonyms · DYehNKdT76V · episode_id 216",
+        "excerpt": true
+      },
+      {
+        "id": "hm3d-ovon-val-seen-synonyms-181",
+        "title": "val_seen_synonyms：导航至扶手椅（armchair）",
+        "shortTitle": "扶手椅开放词汇导航回合",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在室内场景 00800-TEEsavR23oF 中搜索目标物体“armchair”，从起点坐标 [-5.342, 3.113, -2.428] 出发并到达目标有效视点。",
+        "explanation": "取自 hm3d.tar.gz 中 hm3d/val_seen_synonyms/content/TEEsavR23oF.json.gz 的第 0 条 episode（episode_id 181），目标为 armchair，起始楼层高度约 3.11 米，测地距离 8.17 米。",
+        "raw": {
+          "episode_id": "181",
+          "scene_id": "hm3d/val//00800-TEEsavR23oF/TEEsavR23oF.basis.glb",
+          "scene_dataset_config": "./data/scene_datasets/hm3d/hm3d_annotated_basis.scene_dataset_config.json",
+          "start_position": [
+            -5.34238,
+            3.11338,
+            -2.42828
+          ],
+          "start_rotation": [
+            0,
+            0.77897,
+            0,
+            0.62707
+          ],
+          "info": {
+            "geodesic_distance": 8.169120788574219,
+            "euclidean_distance": 5.821806342074615
+          },
+          "object_category": "armchair",
+          "children_object_categories": []
+        },
+        "source": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz",
+        "license": "MIT · nyokoyama/hm3d_ovon Episode 元数据（不含 HM3D 场景网格）。",
+        "licensePath": "licenses/hm3d-ovon-mit.txt",
+        "split": "val_seen_synonyms · TEEsavR23oF · episode_id 181",
+        "excerpt": true
+      }
+    ]
+  }
+}

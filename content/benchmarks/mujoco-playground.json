@@ -1,0 +1,343 @@
+{
+  "id": "mujoco-playground",
+  "status": "published",
+  "order": 28015,
+  "name": "MuJoCo Playground",
+  "subtitle": "基于 MJX 与 MuJoCo Warp 的 GPU 加速机器人运控与 Sim-to-Real 评测套件",
+  "category": "agents",
+  "embodied": {
+    "category": "locomotion",
+    "resources": [
+      {
+        "label": "MuJoCo Playground 官方项目主页",
+        "type": "项目主页",
+        "url": "https://playground.mujoco.org/"
+      },
+      {
+        "label": "google-deepmind/mujoco_playground 官方仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/google-deepmind/mujoco_playground"
+      },
+      {
+        "label": "MuJoCo Playground RSS 2025 论文（arXiv:2502.08844）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2502.08844"
+      },
+      {
+        "label": "MuJoCo Playground 官方文档（ReadTheDocs）",
+        "type": "文档",
+        "url": "https://reaf-sim.readthedocs.io/en/latest/playground/index.html"
+      }
+    ],
+    "taskExample": {
+      "title": "Unitree G1 全身运动追踪与速度指令控制（MJX / MuJoCo Warp）",
+      "steps": [
+        "加载目标机器人环境（如 RSS 2025 JAX/MJX 套件的 G1JoystickFlatTerrain，或新版 REAF 全身追踪 g1_env），按 50 Hz 控制步长（ctrl_dt = 0.02 s）初始化关节位姿与速度扰动状态。",
+        "策略每步读取本体 IMU 陀螺仪、投影重力、关节相对角速度及上一步动作（全身追踪另含参考关节位置与锚点偏差），输出各驱动关节目标偏移量。",
+        "物理引擎计算步态相位、足部腾空时间、速度追踪误差或参考姿态偏差等加权奖励，并在躯干倾覆、自碰撞或锚点偏离超阈值时提前终止回合。"
+      ],
+      "note": "步骤依据 google-deepmind/mujoco_playground 仓库 rss2025/mujoco_playground/_src/locomotion/g1/joystick.py 与 tasks/whole_body/tracking/task.py 整理。",
+      "sourceUrl": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py"
+    }
+  },
+  "tags": [
+    "人形与全身运控",
+    "仿真环境",
+    "强化学习",
+    "真机迁移"
+  ],
+  "publisher": "Google DeepMind & UC Berkeley",
+  "brandIds": [
+    "google-deepmind"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-02-12",
+  "version": "RSS 2025 (JAX/MJX 54 任务) · v1.1+ (REAF / MuJoCo Warp)",
+  "kind": "original",
+  "aliases": [
+    "playground",
+    "MuJoCo Playground RSS 2025"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "依托 MuJoCo MJX 与 Warp 批量仿真，统一评测四足、人形运控与灵巧操作的策略训练及 Sim-to-Real 迁移。",
+    "task": "提供从经典控制、四足/双足/人形速度追踪与全身动作模仿，到双臂/灵巧手操作及系统辨识的标准化 GPU 加速强化学习环境与零样本真机部署链路。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2502.08844",
+      "https://playground.mujoco.org/",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "状态向量观测（含机身线速度/角速度、IMU 投影重力、相对默认姿态的关节位置与速度、上一帧动作及步态相位或参考动作指令；非对称 Critic 另含无噪特权状态），视觉任务支持批量像素渲染输入。",
+    "output": "归一化关节目标位置偏移动作（如 G1 29 自由度全身关节目标 = _default_pose + action * action_scale），以 50 Hz（ctrl_dt=0.02 s）驱动 PD 控制器执行。",
+    "environment": "RSS 2025 冻结套件基于 JAX/MJX（支持 54 个经典控制、运控与操作环境）；主分支 v1.1+ 基于 REAF 与 MuJoCo Warp（支持单 GPU 并行数千仿真实例与 SO-101/G1 真机部署）。",
+    "sourceUrls": [
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "RSS 2025 基准包含 54 个 JAX/MJX 任务（25 项 DM Control Suite、19 项运控、10 项操作），主线 v1.1+ 新增 REAF 全身动作追踪与真机部署任务。",
+    "disclosure": "complete",
+    "scale": [
+      "RSS 2025 目录共注册 54 个环境：dm_control_suite 25 项、locomotion 19 项（覆盖 Unitree G1/Go1/H1、Boston Dynamics Spot、Booster T1、Berkeley Humanoid、OP3、Apollo、Barkour）、manipulation 10 项（覆盖 ALOHA、Franka Panda、LEAP/Aero Hand）。"
+    ],
+    "splits": [
+      "纯在线仿真与真机验证环境（无静态离线训练集）；运控任务区分 flat_terrain 与 rough_terrain 地形设定，并内置域随机化器（domain_randomize）与外力推搡扰动。"
+    ],
+    "fields": [
+      "各环境模块以 default_config() 显式定义仿真步长、控制步长、观测噪声尺度、域随机化区间、奖励权重表及终止条件，同时记录细分奖励项与追踪误差指标。"
+    ],
+    "files": [
+      "通过 PyPI playground 安装或从源码运行 rss2025/ 与 mujoco_playground/tasks/；机器人 MJCF 模型首次加载时自动从 mujoco_menagerie 拉取。"
+    ],
+    "sourceUrls": [
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/__init__.py",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/dm_control_suite/__init__.py",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/manipulation/__init__.py"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://github.com/google-deepmind/mujoco_playground",
+    "requirements": [
+      "全套环境代码、训练脚本、Quickstart Colab 与 Web 演示均完全开源，可直接通过 pip install playground 或 uvx 运行。"
+    ],
+    "sourceUrls": [
+      "https://github.com/google-deepmind/mujoco_playground",
+      "https://playground.mujoco.org/"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "google-deepmind/mujoco_playground 仓库与官方演示素材均采用 Apache-2.0 许可证（RSS 2025 粗糙地形岩石纹理引用 Polyhaven CC0）。",
+    "scope": "展示 Apache-2.0 官方 Unitree G1 全身舞蹈追踪 WebP 演示、套件横幅图及源码中公开的环境与奖励配置参数。",
+    "boundaries": [
+      "Apache-2.0 复用须保留原作者版权与许可文本；演示动图与配置参数反映标准任务设定，实际训练收敛表现取决于算法、随机种子与 GPU 矩阵精度配置。"
+    ],
+    "sourceUrls": [
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/LICENSE",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 Unitree G1 全身运动追踪（LAFAN 舞蹈）官方 WebP 演示与 REAF 奖励/终止配置，以及 RSS 2025 JAX/MJX G1JoystickFlatTerrain 奖励权重表与套件横幅图。",
+    "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py",
+    "sourceUrls": [
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py"
+    ]
+  },
+  "metric": {
+    "name": "复合任务回报（Episode Return）与全身追踪误差",
+    "description": "按控制步长累加多目标加权奖励（速度/姿态追踪、步态相位与腾空时间、能量与动作平滑惩罚、跌倒终止惩罚）；全身运动追踪同时报告锚点与身体位姿/速度误差（error_anchor_pos、error_body_pos、error_joint_pos 等）。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+      "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "RSS 2025 原版 JAX/MJX 环境已冻结于 rss2025/ 目录（playground==0.2.0 之后不再随 PyPI 主包分发），而 v1.1+ 主线迁移至 REAF 与 MuJoCo Warp；两代实现在时间步长、奖励定义与物理引擎后端上存在差异，横向对比需注明具体版本。",
+      "sourceUrls": [
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md",
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md"
+      ]
+    },
+    {
+      "text": "NVIDIA Ampere 架构 GPU 默认启用 TF32 矩阵乘可能导致 RL 训练不稳定，官方建议设置 JAX_DEFAULT_MATMUL_PRECISION=highest 保证 float32 复现精度；且部分冻结环境保留了已知奖励广播差异（如 G1 _cost_joint_deviation_hip）。",
+      "sourceUrls": [
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md",
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 google-deepmind/mujoco_playground 固定提交 380e5bdc05fd9b5cbb8df3067e888b00f0f79c02：确认 rss2025 注册表共 54 项任务（25 DM Control + 19 Locomotion + 10 Manipulation），并校验 g1_lafan_dance.webp（540×304，180 帧）与 banner.png（1600×400）。",
+      "sourceUrls": [
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/__init__.py",
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "MuJoCo Playground 论文（arXiv:2502.08844）",
+      "url": "https://arxiv.org/abs/2502.08844",
+      "role": "paper"
+    },
+    {
+      "label": "MuJoCo Playground 官方项目主页",
+      "url": "https://playground.mujoco.org/",
+      "role": "definition"
+    },
+    {
+      "label": "MuJoCo Playground 官方 GitHub 仓库",
+      "url": "https://github.com/google-deepmind/mujoco_playground",
+      "role": "code"
+    },
+    {
+      "label": "MuJoCo Playground ReadTheDocs 文档",
+      "url": "https://reaf-sim.readthedocs.io/en/latest/playground/index.html",
+      "role": "readme"
+    },
+    {
+      "label": "MuJoCo Playground README（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "MuJoCo Playground Apache-2.0 许可（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "RSS 2025 JAX/MJX 套件说明（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "RSS 2025 运控任务注册表（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/__init__.py",
+      "role": "code"
+    },
+    {
+      "label": "RSS 2025 DM Control Suite 注册表（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/dm_control_suite/__init__.py",
+      "role": "code"
+    },
+    {
+      "label": "RSS 2025 操作任务注册表（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/manipulation/__init__.py",
+      "role": "code"
+    },
+    {
+      "label": "Unitree G1 速度追踪任务源码（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+      "role": "code"
+    },
+    {
+      "label": "Unitree G1 全身运动追踪任务源码（固定提交）",
+      "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py",
+      "role": "code"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "mujoco-playground-g1-whole-body-tracking",
+        "title": "Unitree G1 全身运动追踪任务（LAFAN 舞蹈演示）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "29 自由度 Unitree G1 人形机器人在 50 Hz 控制步长（ctrl_dt = 0.02 s，sim_dt = 0.005 s）下模仿参考人体动作序列（10 秒回合上限），综合跟踪全局锚点位姿、相对身体位置/朝向与关节速度。",
+        "explanation": "摘录 mujoco_playground/tasks/whole_body/tracking/task.py 的奖励项权重与终止阈值配置，并附官方 G1 LAFAN 舞蹈追踪 WebP 动图演示。",
+        "raw": {
+          "repo": "google-deepmind/mujoco_playground",
+          "revision": "380e5bdc05fd9b5cbb8df3067e888b00f0f79c02",
+          "task": "mujoco_playground/tasks/whole_body/tracking",
+          "anchor_body": "torso_link",
+          "control_timestep": 0.02,
+          "simulation_timestep": 0.005,
+          "episode_length_secs": 10.0,
+          "reward_weights": {
+            "motion_global_anchor_pos": 0.5,
+            "motion_global_anchor_ori": 0.5,
+            "motion_body_pos": 1.0,
+            "motion_body_ori": 1.0,
+            "motion_body_lin_vel": 1.0,
+            "motion_body_ang_vel": 1.0,
+            "action_rate_l2": -0.1,
+            "joint_limit": -10.0,
+            "self_collisions": -10.0
+          },
+          "terminations": {
+            "bad_anchor_pos_z": 0.25,
+            "bad_anchor_ori": 0.8,
+            "bad_motion_body_pos_z": 0.25
+          }
+        },
+        "source": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py",
+        "license": "Apache-2.0 · Google DeepMind (google-deepmind/mujoco_playground)。",
+        "licensePath": "licenses/mujoco-playground-apache-2-0.txt",
+        "split": "whole_body/tracking · REAF / MuJoCo Warp",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mujoco-playground-g1-dance.webp",
+            "alt": "Unitree G1 人形机器人在 MuJoCo Playground 中执行全身 LAFAN 舞蹈动作追踪演示",
+            "width": 540,
+            "height": 304,
+            "caption": "MuJoCo Playground 官方 Unitree G1 全身动作追踪演示（g1_lafan_dance.webp）。",
+            "source": "https://www.gstatic.com/reaf-sim/demos/g1_lafan_dance/0/g1_lafan_dance.webp"
+          }
+        ]
+      },
+      {
+        "id": "mujoco-playground-rss2025-g1-joystick",
+        "title": "RSS 2025 JAX/MJX 人形速度追踪（G1JoystickFlatTerrain）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "控制 Unitree G1 跟踪随机采样的三维速度指令 [vx, vy, yaw_rate]，每 5–10 秒施加 0.1–2.0 m/s 水平外力推搡扰动，回合长度 1,000 步（ctrl_dt = 0.02 s，sim_dt = 0.002 s）。",
+        "explanation": "摘录 rss2025/mujoco_playground/_src/locomotion/g1/joystick.py 的默认控制参数、速度采样范围与主要奖励权重配置，并附官方多任务横幅图。",
+        "raw": {
+          "repo": "google-deepmind/mujoco_playground",
+          "revision": "380e5bdc05fd9b5cbb8df3067e888b00f0f79c02",
+          "env_name": "G1JoystickFlatTerrain",
+          "ctrl_dt": 0.02,
+          "sim_dt": 0.002,
+          "episode_length": 1000,
+          "action_scale": 0.5,
+          "command_ranges": {
+            "lin_vel_x": [-1.0, 1.0],
+            "lin_vel_y": [-0.5, 0.5],
+            "ang_vel_yaw": [-1.0, 1.0]
+          },
+          "push_config": {
+            "enable": true,
+            "interval_range": [5.0, 10.0],
+            "magnitude_range": [0.1, 2.0]
+          },
+          "reward_scales": {
+            "tracking_lin_vel": 1.0,
+            "tracking_ang_vel": 0.75,
+            "ang_vel_xy": -0.15,
+            "orientation": -2.0,
+            "feet_air_time": 2.0,
+            "feet_slip": -0.25,
+            "feet_phase": 1.0,
+            "stand_still": -1.0,
+            "termination": -100.0,
+            "dof_pos_limits": -1.0
+          }
+        },
+        "source": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+        "license": "Apache-2.0 · Google DeepMind (google-deepmind/mujoco_playground)。",
+        "licensePath": "licenses/mujoco-playground-apache-2-0.txt",
+        "split": "rss2025/locomotion · JAX/MJX",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mujoco-playground-banner.png",
+            "alt": "MuJoCo Playground 涵盖经典控制、四足与人形运控以及灵巧操作环境的官方全景横幅",
+            "width": 1600,
+            "height": 400,
+            "caption": "MuJoCo Playground 多形态机器人仿真与 Sim-to-Real 套件横幅。",
+            "source": "https://www.gstatic.com/reaf-sim/banner/0/banner.png"
+          }
+        ]
+      }
+    ]
+  }
+}

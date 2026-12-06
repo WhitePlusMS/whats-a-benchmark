@@ -1,5 +1,24 @@
 # 更新说明
 
+## 2026-12-06 · Batch 2：新增 12 项具身操作、空间问答、导航、运动控制与世界模型评测
+
+在具身 5 主类 + 6 专题分类体系下完成 Batch 2 **12** 项核心基准收录（全站条目 **578 → 590**，具身条目 **73 → 85**），并同步补齐官方品牌与素材许可文件：
+
+- **具身操作（`manipulation`，+2 项）**：
+  - `robomimic`（robomimic，归入 `single-arm-general`）、`molmospaces`（MolmoSpaces，归入 `mobile-manipulation`）。
+- **具身推理（`embodied-reasoning`，+4 项）**：
+  - 空间理解与具身问答（`spatial-vqa`，+3 项）：`openeqa`（OpenEQA）、`mindcube`（MindCube）、`3dsrbench`（3DSRBench）。
+  - 任务规划与决策（`task-planning`，+1 项）：`egoplan-bench2`（EgoPlan-Bench2）。
+- **具身导航（`navigation`，+3 项）**：
+  - `rxr`（RxR）、`hm3d-ovon`（HM3D-OVON）、`objectnav`（Habitat ObjectNav）。
+- **运动控制与全身移动（`locomotion`，+2 项）**：
+  - `mujoco-playground`（MuJoCo Playground）、`locomujoco`（LocoMuJoCo）。
+- **具身世界模型（`world-model`，+1 项）**：
+  - `ewmbench`（EWMBench）。
+- **品牌与本地素材集成**（[brands.json](content/brands.json)）：
+  - 新增并下载校验 5 个官方品牌图标（`arise-lab`、`agibot`、`locomujoco`、`mindcube`、`ccvl-jhu`），连同 17 张样例/示意图、4 段演示视频及 10 份上游许可全文一并纳入版本控制。
+- **分布更新**：`manipulation` 51 项（单臂与通用操作 21、双臂与灵巧操作 12、移动操作与家庭场景 8、真机榜与基础数据协议 10）、`embodied-reasoning` 18 项（空间理解与具身问答 12、任务规划与决策 6）、`navigation` 8 项、`locomotion` 6 项、`world-model` 2 项。
+
 ## 2026-12-06 · Batch 1：新增 11 项核心空间理解、操作策略与世界模型评测
 
 在具身 5 主类 + 6 专题分类体系下完成 Batch 1 首批 **11** 项核心基准收录（全站条目 **567 → 578**，具身条目 **62 → 73**），并同步补齐官方品牌与素材许可文件：

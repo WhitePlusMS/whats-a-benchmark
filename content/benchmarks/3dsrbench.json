@@ -1,0 +1,279 @@
+{
+  "id": "3dsrbench",
+  "status": "published",
+  "order": 28018,
+  "name": "3DSRBench",
+  "subtitle": "配备互补均衡与水平翻转校验的三维空间推理基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa",
+    "resources": [
+      {
+        "label": "3DSRBench 官方项目页",
+        "type": "项目主页",
+        "url": "https://3dsrbench.github.io/"
+      },
+      {
+        "label": "3DSRBench 论文（ICCV 2025 / arXiv:2412.07825）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2412.07825"
+      },
+      {
+        "label": "ccvl/3DSRBench Hugging Face 数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/ccvl/3DSRBench"
+      }
+    ],
+    "taskExample": {
+      "title": "CircularEval 与 FlipEval 协同评测流程（3DSRBench v1）",
+      "steps": [
+        "对每道原始选择题同时构造选项循环置换变体（CircularEval）与图像水平镜像翻转伴随左右关系反转的 FlipEval 变体（如 VIN6MS3J 与 VIN6MS3J-flip）。",
+        "模型分别在原图与翻转/置换变体上作答并输出单个选项字母（A–D）。",
+        "compute_3drbench_results_circular.py 将同一题号（去掉 `-flip` 后缀）下的全部变体得分相乘，全部答对才计为通过，并按高度、位置、朝向与多物体 4 大类汇总。"
+      ],
+      "note": "Hugging Face 公开 Parquet 含 5,157 行含翻转增广的 MS-COCO 题项；官方项目页另展示基于 HSSD 渲染的常见与非常见相机 6D 视角对比定性示例。",
+      "sourceUrl": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py"
+    }
+  },
+  "tags": [
+    "3D空间推理",
+    "视角变换",
+    "视觉问答",
+    "鲁棒性评测",
+    "具身推理"
+  ],
+  "publisher": "Johns Hopkins University（CCVL）等",
+  "brandIds": [
+    "ccvl-jhu"
+  ],
+  "year": 2025,
+  "releaseDate": "2024-12-10",
+  "version": "3DSRBench v1（Parquet 5,157 行含翻转增广；论文含 2,100 真实 + 672 合成题）",
+  "kind": "original",
+  "aliases": [
+    "3D Spatial Reasoning Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "通过互补样本对与水平翻转校验，全面评估模型在高度、位置、朝向与多物体关系上的三维空间推理。",
+    "task": "结合单张真实场景图像或不同相机 6D 视角渲染的合成室内图像，回答涵盖高度、位置、朝向及多物体三维关系的 12 类细分选择题，并以 CircularEval 与 FlipEval 检验答案一致性。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2412.07825",
+      "https://3dsrbench.github.io/",
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "单张场景图像（实拍 MS-COCO 图像或 HSSD 多视角合成图像）以及二选一或四选一英文三维空间推理选择题。",
+    "output": "单个正确选项字母（A、B、C 或 D）。",
+    "environment": "静态单图视觉问答评测；官方提供兼容 VLMEvalKit 的 `3dsrbench_v1_vlmevalkit_circular.tsv` 与 `compute_3drbench_results_circular.py` 评测脚本。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md",
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "论文包含 2,100 道 MS-COCO 人工标注题与 672 道 HSSD 多视角合成题；HF Parquet 公开 5,157 行含翻转增广评测数据。",
+    "disclosure": "complete",
+    "scale": [
+      "HF 公开 `3dsrbench_v1-00000-of-00001.parquet` 共 5,157 行（含 2,532 条 `-flip` 增广行），覆盖 height（1 类）、location（3 类）、orientation（3 类）与 multi_object（5 类）共 12 个细分 `category`。"
+    ],
+    "splits": [
+      "HF 公开单一 `test` split（`3dsrbench_v1-00000-of-00001.parquet`）；官方项目页另阐述 3DSRBench-real（MS-COCO）与常见/非常见相机 6D 视角两套 HSSD 合成评测切分。"
+    ],
+    "fields": [
+      "index、question、A、B、C、D、answer、category、image_source、image_url。"
+    ],
+    "files": [
+      "ccvl/3DSRBench 提供 Parquet、CSV、VLMEvalKit TSV、CircularEval TSV、coco_images.zip 与结果汇总脚本。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md",
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+      "https://3dsrbench.github.io/"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/ccvl/3DSRBench",
+    "requirements": [
+      "Hugging Face 数据集 ccvl/3DSRBench 公开提供全部标注文件、VLMEvalKit 评测 TSV 与评估脚本，无需审批即可下载。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ccvl/3DSRBench",
+      "https://3dsrbench.github.io/"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CC-BY-4.0 · ccvl/3DSRBench 数据卡声明基准标注采用 Creative Commons Attribution 4.0 International；真实图像索引指向 MS-COCO（原始 Flickr 图像各自许可）。",
+    "scope": "展示官方项目页发布的 HSSD 合成多视角对比示例图，以及固定修订 Parquet 中的两条 CC-BY-4.0 选择题文本记录。",
+    "boundaries": [
+      "不本地转存或再分发未逐张核实原始摄影许可的 MS-COCO / Flickr 实拍图片，实拍原图仅通过原始 `image_url` 引用。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+    "reason": "提供官方项目页 HSSD 合成视角对比示意图，以及来自固定版本 Parquet 的二元高度比较与四选一朝向判断两条 CC-BY-4.0 原题。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+      "https://3dsrbench.github.io/assets/images/hssd_eg2.png"
+    ]
+  },
+  "metric": {
+    "name": "CircularEval 与 FlipEval 联合准确率",
+    "description": "compute_3drbench_results_circular.py 将每道题及其选项循环置换与水平翻转（`-flip`）配对样本的正确结果相乘（全对才计 1 分），再分别计算 overall、4 大类别与 12 个细分小类的百分比准确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py",
+      "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "Hugging Face 公开 Parquet 仅包含基于 MS-COCO 图像的 5,157 行评测题项，未将 HSSD 多视角合成切分一并打包进该 Parquet；此外采用 CircularEval 与 FlipEval 连乘判定严格度明显高于单轮直接问答准确率，对比不同榜单成绩时须核对是否启用联合一致校验。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "3DSRBench 论文（ICCV 2025 / arXiv:2412.07825）",
+      "url": "https://arxiv.org/abs/2412.07825",
+      "role": "paper"
+    },
+    {
+      "label": "3DSRBench 官方项目页",
+      "url": "https://3dsrbench.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "3DSRBench 官方 HSSD 合成视角对比图（Figure 2）",
+      "url": "https://3dsrbench.github.io/assets/images/hssd_eg2.png",
+      "role": "data"
+    },
+    {
+      "label": "ccvl/3DSRBench Hugging Face 数据集",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench",
+      "role": "data"
+    },
+    {
+      "label": "3DSRBench 固定数据卡与 CC-BY-4.0 声明（5c90e422）",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "3DSRBench 固定 Parquet 数据文件（5c90e422）",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "3DSRBench CircularEval 汇总脚本（5c90e422）",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py",
+      "role": "code"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "3dsrbench-hssd-viewpoints-fig2",
+        "title": "HSSD 合成切分定性对比：常见视角与非常见 6D 视角",
+        "shortTitle": "HSSD 合成多视角示例",
+        "type": "image",
+        "promptOrigin": "editorial",
+        "prompt": "对比同一 HSSD 合成客厅场景在常见（平视眼高）与非常见（低仰角仰拍）相机 6D 视角下的图像，站到扶手椅所在位置并沿扶手椅朝向面向前方时，判断落地灯位于观察者左侧还是右侧。",
+        "explanation": "该官方 Figure 2 展示了 3DSRBench 合成视角鲁棒性评测的设计核心：两幅图像来自同一 3D 场景与相同朝向问答，但仰拍视角改变二维图像中物体的左右投影关系，促使模型必须还原真实三维空间坐标系。",
+        "raw": "https://3dsrbench.github.io/assets/images/hssd_eg2.png",
+        "source": "https://3dsrbench.github.io/assets/images/hssd_eg2.png",
+        "license": "3DSRBench 官方项目页 Figure 2（CC-BY-4.0 论文/数据集配图；HSSD 合成场景渲染图）。",
+        "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+        "split": "synthetic · Figure 2 · common vs uncommon viewpoints",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/3dsrbench-hssd-viewpoints.webp",
+            "alt": "3DSRBench 官方项目页 Figure 2：左右对比同一 HSSD 合成客厅场景在常见视角与非常见仰拍视角下的问答与 GPT-4o 作答表现。",
+            "width": 2400,
+            "height": 335,
+            "caption": "官方项目页 HSSD 合成场景常见/非常见相机视角对比图（2400×335 WebP，白底无损合成自 hssd_eg2.png）。",
+            "source": "https://3dsrbench.github.io/assets/images/hssd_eg2.png"
+          }
+        ]
+      },
+      {
+        "id": "3dsrbench-height-vin6ms3j",
+        "title": "Height Higher：比较三维空间中物体的高度位置",
+        "shortTitle": "三维高度比较选择题",
+        "type": "choice",
+        "prompt": "Consider the real-world 3D locations of the objects. Which object has a higher location?\nA. baseball glove\nB. red hat of the person in red in the back",
+        "options": [
+          "A. baseball glove",
+          "B. red hat of the person in red in the back"
+        ],
+        "answer": "B",
+        "explanation": "该题属于 `height_higher` 类别（Parquet 第 0 行 `VIN6MS3J`，配对翻转题为 `VIN6MS3J-flip`）：要求模型忽略近景大、远景小的二维透视错觉，在真实三维世界重力高度轴上比较前景棒球手套与后排人物红帽的相对高度。",
+        "raw": {
+          "index": "VIN6MS3J",
+          "question": "Consider the real-world 3D locations of the objects. Which object has a higher location?",
+          "A": "baseball glove",
+          "B": "red hat of the person in red in the back",
+          "C": null,
+          "D": null,
+          "answer": "B",
+          "category": "height_higher",
+          "image_source": "MS-COCO",
+          "image_url": "http://images.cocodataset.org/train2017/000000557944.jpg"
+        },
+        "source": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+        "license": "CC-BY-4.0 · ccvl/3DSRBench（问答文本与标签）；上游 MS-COCO 实拍图像未在本地转载。",
+        "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+        "split": "test · row[0] · height_higher",
+        "excerpt": true
+      },
+      {
+        "id": "3dsrbench-orientation-dhql175b",
+        "title": "Orientation Viewpoint：判定泰迪熊面向相机的一侧",
+        "shortTitle": "三维朝向判断选择题",
+        "type": "choice",
+        "prompt": "Consider the real-world 3D locations and orientations of the objects. Which side of the teddy bear is facing the camera?\nA. front\nB. left\nC. back\nD. right",
+        "options": [
+          "A. front",
+          "B. left",
+          "C. back",
+          "D. right"
+        ],
+        "answer": "D",
+        "explanation": "该题属于 `orientation_viewpoint` 四选一类别（Parquet 第 3092 行 `DHQL175B`）：要求结合物体自身前后左右固有局部坐标系与相机观察视线，判断目标物体哪一侧正朝向相机。",
+        "raw": {
+          "index": "DHQL175B",
+          "question": "Consider the real-world 3D locations and orientations of the objects. Which side of the teddy bear is facing the camera?",
+          "A": "front",
+          "B": "left",
+          "C": "back",
+          "D": "right",
+          "answer": "D",
+          "category": "orientation_viewpoint",
+          "image_source": "MS-COCO",
+          "image_url": "http://images.cocodataset.org/train2017/000000468659.jpg"
+        },
+        "source": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+        "license": "CC-BY-4.0 · ccvl/3DSRBench（问答文本与标签）；上游 MS-COCO 实拍图像未在本地转载。",
+        "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+        "split": "test · row[3092] · orientation_viewpoint",
+        "excerpt": true
+      }
+    ]
+  }
+}

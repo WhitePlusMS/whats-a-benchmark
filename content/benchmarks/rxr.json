@@ -1,0 +1,297 @@
+{
+  "id": "rxr",
+  "status": "published",
+  "order": 28020,
+  "name": "Room-Across-Room (RxR)",
+  "subtitle": "面向长程室内路径的多语时空对齐视觉语言导航基准",
+  "category": "agents",
+  "embodied": {
+    "category": "navigation",
+    "resources": [
+      {
+        "label": "原始论文（arXiv:2010.07954）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2010.07954"
+      },
+      {
+        "label": "google-research-datasets/RxR 官方仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/google-research-datasets/RxR"
+      },
+      {
+        "label": "RxR 官方轨迹可视化动图（merged.gif）",
+        "type": "官方演示",
+        "url": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/merged.gif"
+      },
+      {
+        "label": "RxR val_seen 引导标注（rxr_val_seen_guide.jsonl.gz）",
+        "type": "数据集",
+        "url": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz"
+      }
+    ],
+    "taskExample": {
+      "title": "RxR 多语言引导导航回合流程",
+      "steps": [
+        "从指定 Matterport3D 场景 scan 与初始朝向 heading 出发，读取对应语言（en-IN / en-US / hi-IN / te-IN）的路线指令。",
+        "结合当前全景视点视觉观察，沿多语言地标提示在离散全景视点之间逐步移动并调整朝向。",
+        "到达目标地标并触发停止动作后，对照参考视点序列评估测地误差（NE < 3 米）、SPL 与 nDTW / sDTW 时空对齐度。"
+      ],
+      "note": "步骤依据 google-research-datasets/RxR 固定提交 README 中的数据字段与指标定义整理。",
+      "sourceUrl": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+    }
+  },
+  "tags": [
+    "导航与移动",
+    "视觉语言导航",
+    "多语言"
+  ],
+  "publisher": "Google Research",
+  "brandIds": [
+    "google-research"
+  ],
+  "year": 2020,
+  "releaseDate": "2020-10",
+  "version": "RxR v1（EMNLP 2020，含 guide / follower / pose_trace 与 marky-mT5 扩展）",
+  "kind": "original",
+  "aliases": [
+    "Room-Across-Room",
+    "RxR-VLN",
+    "RxR-CE"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "评估导航智能体在室内建筑扫描环境中遵循英语、印地语和泰卢固语长程路线指令到达目标。",
+    "task": "智能体根据人类录制并转写的多语言路线指令及沿途全景视觉观察，在 Matterport3D 室内导航图中移动并在目标附近停止。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2010.07954",
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "多语言导航指令（en-IN、en-US、hi-IN、te-IN）、起始全景视点、初始朝向 heading（弧度），以及当前视点视觉观察。",
+    "output": "在 Matterport3D 离散视点导航图中选择下一视点并决定何时停止，生成完整导航路径。",
+    "environment": "基于 Matterport3D 真实室内扫描的离散全景视点仿真环境；扩展数据另附引导者与跟随者相机位姿轨迹。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+      "https://arxiv.org/abs/2010.07954"
+    ]
+  },
+  "dataProfile": {
+    "summary": "包含引导标注、跟随标注、位姿轨迹与文本特征四类组件，覆盖英语、印地语与泰卢固语长程导航路线。",
+    "disclosure": "partial",
+    "scale": [
+      "官方完整数据集包约 161 GB（含 18.6 GB 位姿轨迹与 142.5 GB 多语言 BERT 特征）；rxr_val_seen_guide.jsonl.gz 实测包含 8,813 条引导标注。"
+    ],
+    "splits": [
+      "官方引导标注划分为 train、val_seen、val_unseen、test_standard 与 test_challenge；val_seen 实测含 en-IN 1,960 条、en-US 979 条、hi-IN 2,898 条与 te-IN 2,976 条。"
+    ],
+    "fields": [
+      "引导记录包含 split、instruction_id、annotator_id、language、path_id、scan、path、heading、instruction、timed_instruction 与 edit_distance。"
+    ],
+    "files": [
+      "官方存储桶提供 rxr_*_guide.jsonl.gz、rxr_*_follower.jsonl.gz 及 pose_traces / text_features 压缩包；Matterport3D 场景须按原条款单独获取。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+      "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://github.com/google-research-datasets/RxR",
+    "requirements": [
+      "RxR 多语言标注与轨迹 JSONL 可公开下载；底层 Matterport3D 三维扫描环境须依据 Matterport3D Terms of Use 单独申请。"
+    ],
+    "sourceUrls": [
+      "https://github.com/google-research-datasets/RxR",
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "RxR 标注数据采用 CC-BY-4.0（google-research-datasets/RxR LICENSE）；底层 Matterport3D 场景遵循独立非商业条款。",
+    "scope": "展示 CC-BY-4.0 协议下的多语言引导指令文本、视点路径 ID 与初始朝向字段，不复制或再分发 Matterport3D 扫描图像或网格。",
+    "boundaries": [
+      "使用 Matterport3D 视觉渲染或全景画面时须单独遵守 Matterport3D Terms of Use。",
+      "复用 RxR 文本标注须保留 CC-BY-4.0 署名与许可文本。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/LICENSE",
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+    "reason": "提供官方 CC-BY-4.0 rxr_val_seen_guide.jsonl.gz 中的英语、印地语与泰卢固语真实引导路径样本；Matterport3D 场景画面保留在官方渠道。",
+    "sourceUrls": [
+      "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+    ]
+  },
+  "metric": {
+    "name": "导航成功率（SR）、路径加权成功率（SPL）与轨迹对齐度（nDTW / sDTW）",
+    "description": "除最终测地误差（NE < 3 米计为 SR）与路径效率（SPL）外，RxR 针对非最短路径和长程指令特点引入动态时间规整指标 DTW、nDTW 与 sDTW 衡量实际轨迹与参考路径的时空一致性。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2010.07954",
+      "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "引导路径常包含绕行与地标指引，单纯依赖最短路径指标 SPL 无法充分衡量指令遵循过程，需结合 nDTW 与 sDTW 联合评估；此外离散视点（RxR）与连续环境（RxR-CE）的结果不可直接混比。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2010.07954",
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 下载并解压核验 rxr_val_seen_guide.jsonl.gz（8,347,604 字节，SHA-256 69f0e5c91183a1f39849b26366c9ca4b2983c6f78a7ca06ca0ecce9eabe167ab），实测共 8,813 条记录（en-IN 1,960、en-US 979、hi-IN 2,898、te-IN 2,976）。",
+      "sourceUrls": [
+        "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "RxR 论文（EMNLP 2020, arXiv:2010.07954）",
+      "url": "https://arxiv.org/abs/2010.07954",
+      "role": "paper"
+    },
+    {
+      "label": "google-research-datasets/RxR 官方仓库",
+      "url": "https://github.com/google-research-datasets/RxR",
+      "role": "code"
+    },
+    {
+      "label": "RxR 官方 README（固定提交 d22df594）",
+      "url": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "RxR CC-BY-4.0 许可文件（固定提交 d22df594）",
+      "url": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "RxR val_seen 引导标注（rxr_val_seen_guide.jsonl.gz）",
+      "url": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+      "role": "data"
+    }
+  ],
+  "related": [
+    {
+      "id": "r2r",
+      "label": "前序基准",
+      "detail": "相比 R2R，RxR 扩充约十倍规模并引入英语、印地语和泰卢固语指令及词级时空对齐。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "rxr-val-seen-en-in-26",
+        "title": "英语（en-IN）引导路径：经双浴缸至台阶终点",
+        "shortTitle": "英语室内导航指令",
+        "type": "record",
+        "prompt": "Okay, now you are in a room facing towards two bathtubs, one on the right side and the other on the left side. Now turn to your left and slightly move forward. Now slightly turn to your right and go straight and stand next to the white bathtub, which is on the left side. Now in front of you there are two steps, go straight and stand on the second step. Now you are standing on the second step with white bathtub on the left side and this is the end point.",
+        "explanation": "摘自 rxr_val_seen_guide.jsonl.gz 的 en-IN 语言样本（instruction_id 26、path_id 11、场景 2n8kARJN3HM），路径跨越 5 个全景视点，初始朝向 3.105 弧度。",
+        "raw": {
+          "split": "val_seen",
+          "instruction_id": 26,
+          "annotator_id": 19,
+          "language": "en-IN",
+          "path_id": 11,
+          "scan": "2n8kARJN3HM",
+          "heading": 3.105381634905035,
+          "path": [
+            "d38a4c31821c48ac9082d896e628c128",
+            "1d6a100cf3d34326936ef7d0a50840d9",
+            "87998608d4844fcfaca266bd5aba6516",
+            "5248918af65645a28a65f59d3424598a",
+            "e0b2917ecb6d4e31846957451348f80a"
+          ],
+          "instruction": "Okay, now you are in a room facing towards two bathtubs, one on the right side and the other on the left side. Now turn to your left and slightly move forward. Now slightly turn to your right and go straight and stand next to the white bathtub, which is on the left side. Now in front of you there are two steps, go straight and stand on the second step. Now you are standing on the second step with white bathtub on the left side and this is the end point.",
+          "edit_distance": 0.11137440758293839
+        },
+        "source": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+        "license": "CC-BY-4.0 · Google Research RxR。",
+        "licensePath": "licenses/rxr-cc-by-4-0.txt",
+        "split": "val_seen · en-IN · path_id 11",
+        "excerpt": true
+      },
+      {
+        "id": "rxr-val-seen-hi-in-337",
+        "title": "印地语（hi-IN）引导路径：穿过白色门框停于门口",
+        "shortTitle": "印地语室内导航指令",
+        "type": "record",
+        "prompt": "बाए मुड़े और सीधे खुले सफेद दरवाजे से बाहर निकल कर बाए और के खुले सफेद दरवाजे के पास जाए,दरवाजे से बाहर निकले बाए और के दीवार के चित्र से सीधे खुले सफेद दरवाजे के पास जाकर रुक जाए। ",
+        "explanation": "摘自 rxr_val_seen_guide.jsonl.gz 的 hi-IN 语言样本（instruction_id 337、path_id 148、场景 S9hNv5qa7GM），引导智能体经 7 个视点穿过门洞并沿墙画转向白色敞开房门。",
+        "raw": {
+          "split": "val_seen",
+          "instruction_id": 337,
+          "annotator_id": 13,
+          "language": "hi-IN",
+          "path_id": 148,
+          "scan": "S9hNv5qa7GM",
+          "heading": 3.356569681719072,
+          "path": [
+            "6fbfaa4207454c288739caceb9512fb5",
+            "90ec6d25cc584b50ad6c56ec683eeb6b",
+            "584c7c4b1e5a4b2aa4f6c0457d8336e8",
+            "625eb179629b45f280c01d3f6ec74b4f",
+            "b8e48c0381644e26bee60d15b8afb47e",
+            "d8b7a6a6205f4e72b6ce4bd31d296660",
+            "5f4fd3bd58144211a8617caa5570e40c"
+          ],
+          "instruction": "बाए मुड़े और सीधे खुले सफेद दरवाजे से बाहर निकल कर बाए और के खुले सफेद दरवाजे के पास जाए,दरवाजे से बाहर निकले बाए और के दीवार के चित्र से सीधे खुले सफेद दरवाजे के पास जाकर रुक जाए। ",
+          "edit_distance": 0.10614525139664804
+        },
+        "source": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+        "license": "CC-BY-4.0 · Google Research RxR。",
+        "licensePath": "licenses/rxr-cc-by-4-0.txt",
+        "split": "val_seen · hi-IN · path_id 148",
+        "excerpt": true
+      },
+      {
+        "id": "rxr-val-seen-te-in-601",
+        "title": "泰卢固语（te-IN）引导路径：经书架过门停于棕门前",
+        "shortTitle": "泰卢固语室内导航指令",
+        "type": "record",
+        "prompt": "మీరు నిల్చున్న చోటు నుంచి కొద్దిగా ఎడమవైపు తిరిగి, పుస్తకాల అల్మరా ముందు చేరుకొని, దాని పక్కన ఉన్న ద్వారము నుంచి నేరుగా వెళ్లి, మీ ఎదురుగా ఉన్న గోధుమ రంగు మూసినా తలుపు ముందు ఆగండి.  \n",
+        "explanation": "摘自 rxr_val_seen_guide.jsonl.gz 的 te-IN 语言样本（instruction_id 601、path_id 261、场景 gTV8FGcVJC9），路径包含 5 个全景视点，指示在书架旁穿门后停在关闭的棕色木门前。",
+        "raw": {
+          "split": "val_seen",
+          "instruction_id": 601,
+          "annotator_id": 24,
+          "language": "te-IN",
+          "path_id": 261,
+          "scan": "gTV8FGcVJC9",
+          "heading": 0.7274211062545177,
+          "path": [
+            "893dc334980a41fb80d18d0e44f53e29",
+            "415e580b07194f469491203548891d84",
+            "f2bad4dbecda444eab1d7353498ecbe1",
+            "436f1b9382d34d758b60d5dc4bbccce4",
+            "b14156253d544c129d46aa3685906e92"
+          ],
+          "instruction": "మీరు నిల్చున్న చోటు నుంచి కొద్దిగా ఎడమవైపు తిరిగి, పుస్తకాల అల్మరా ముందు చేరుకొని, దాని పక్కన ఉన్న ద్వారము నుంచి నేరుగా వెళ్లి, మీ ఎదురుగా ఉన్న గోధుమ రంగు మూసినా తలుపు ముందు ఆగండి.  \n",
+          "edit_distance": 0.12280701754385964
+        },
+        "source": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+        "license": "CC-BY-4.0 · Google Research RxR。",
+        "licensePath": "licenses/rxr-cc-by-4-0.txt",
+        "split": "val_seen · te-IN · path_id 261",
+        "excerpt": true
+      }
+    ]
+  }
+}

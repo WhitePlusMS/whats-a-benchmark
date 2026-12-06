@@ -1,0 +1,314 @@
+{
+  "id": "mindcube",
+  "status": "published",
+  "order": 28017,
+  "name": "MindCube",
+  "subtitle": "面向有限多视角图像的空间心智建模与认知地图推理基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "空间推理",
+    "视角变换",
+    "认知地图",
+    "多图空间推理",
+    "具身推理"
+  ],
+  "publisher": "Northwestern University（MLL Lab）等",
+  "brandIds": [
+    "mindcube"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-06-26",
+  "version": "MindCube 全量 21,154 题（含 MindCube-tinybench 1,050 题评测子集，2026-03 修订）",
+  "kind": "original",
+  "aliases": [
+    "MindCube: Spatial Mental Modeling from Limited Views"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "评测多模态大模型仅凭有限多视角图像构建全局空间心智模型与跨视角推理的能力。",
+    "task": "输入同一真实场景的 2 至 4 张局部离散视角图像与空间选择题，考察模型对物体空间位置（认知地图）、观察者朝向变换（视角采择）与假设移动后果（心理仿真）的推理能力。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2506.21458",
+      "https://mind-cube.github.io/",
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "同一场景的 2 至 4 张有序多视角 RGB 图像（如 front/left/back/right 或多角度环拍）及英文多项选择问题文本。",
+    "output": "对应选项字母（如 A、B、C、D）；若采用 CogMap 脚手架评测，则先输出 10×10 网格认知地图与推理链再给出最终选项字母。",
+    "environment": "静态多图视觉问答评测；官方提供 Raw-QA 基础评测与基于认知地图同构率/相似度的完整 CogMap 评测流程。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md",
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "全量包含 21,154 道问题与 3,268 张多视角图像，并附带 1,050 题规模的 MindCube-tinybench 快速评测子集。",
+    "disclosure": "complete",
+    "scale": [
+      "全量 21,154 题跨 3,268 张图像；官方 MindCube_tinybench.jsonl 包含 1,050 道多选题（among 600 题、around 250 题、rotation 200 题）。"
+    ],
+    "splits": [
+      "公开压缩包 data.zip 包含全量 MindCube.jsonl、训练集 MindCube_train.jsonl 与轻量评测子集 MindCube_tinybench.jsonl。"
+    ],
+    "fields": [
+      "id、category、type、meta_info、question、images、gt_answer、grounded_cogmap、reasoning_chain。"
+    ],
+    "files": [
+      "MLL-Lab/MindCube 仓库提供 data.zip（含 raw/*.jsonl 与 other_all_image/ 多视角图组）；官网 data_viewer 同步托管 MindCube_tinybench.jsonl。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md",
+      "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/MLL-Lab/MindCube",
+    "requirements": [
+      "Hugging Face 仓库 MLL-Lab/MindCube 公开提供 data.zip 下载，官网交互浏览端亦直接提供 MindCube_tinybench.jsonl 及配图。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/MLL-Lab/MindCube",
+      "https://github.com/mll-lab-nu/MindCube"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "MIT · MLL-Lab/MindCube 数据卡与 mll-lab-nu/MindCube 仓库 README 均声明采用 MIT 许可。",
+    "scope": "从官方 MindCube_tinybench.jsonl 选取 `among`（四视角）与 `around`（三视角）两道多图选择题原题、选项、真值及配套图像展示。",
+    "boundaries": [
+      "不打包或镜像完整 644 MB data.zip 归档，也未收录源自 ScanNet 片段的 `rotation` 子集图像。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md",
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
+    "reason": "提供 MindCube_tinybench.jsonl 中 `among` 四视角室内场景与 `around` 三视角户外场景两道多图空间选择题及全部本地视角图像。",
+    "sourceUrls": [
+      "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl"
+    ]
+  },
+  "metric": {
+    "name": "选择题准确率与 CogMap 空间图结构指标",
+    "description": "官方 run_evaluation.py 在 basic 模式下提取选项字母与 `gt_answer` 计算总体及分设定（among/around/rotation）准确率；cogmap 模式下同时评估生成 10×10 网格认知地图的整体相似度与同构率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/scripts/run_evaluation.py",
+      "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "2026 年 3 月官方代码与数据修正了部分早期数据缺陷，导致新旧版本复现得分存在差异；此外评测结果受是否启用显式认知地图与推理链提示模板影响显著，跨模型对比须对齐提示词设定与数据集版本。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md",
+        "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "MindCube 论文（arXiv:2506.21458）",
+      "url": "https://arxiv.org/abs/2506.21458",
+      "role": "paper"
+    },
+    {
+      "label": "MindCube 官方项目页",
+      "url": "https://mind-cube.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "mll-lab-nu/MindCube 官方仓库",
+      "url": "https://github.com/mll-lab-nu/MindCube",
+      "role": "code"
+    },
+    {
+      "label": "MindCube 仓库 README 与 MIT 声明（b8b7062a）",
+      "url": "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "MLL-Lab/MindCube Hugging Face 数据集",
+      "url": "https://huggingface.co/datasets/MLL-Lab/MindCube",
+      "role": "data"
+    },
+    {
+      "label": "MindCube HF 数据卡与 MIT 声明（9c941b46）",
+      "url": "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "MindCube-tinybench 官方数据 JSONL",
+      "url": "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "MindCube 官方评测入口脚本（b8b7062a）",
+      "url": "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/scripts/run_evaluation.py",
+      "role": "code"
+    },
+    {
+      "label": "MindCube 评估器实现（b8b7062a）",
+      "url": "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py",
+      "role": "code"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "mindcube-among-693",
+        "title": "Among 四视角：切换至第 2 视角判断运动鞋右侧物体",
+        "shortTitle": "四视角相对方位",
+        "type": "choice",
+        "prompt": "Based on these four images (image 1, 2, 3, and 4) showing the black sneaker from different viewpoints (front, left, back, and right), with each camera aligned with room walls and partially capturing the surroundings: From the viewpoint presented in image 2, what is to the right of the black sneaker? A. TV B. Wooden dining table C. Light purple sofa D. Brown curtains and windows",
+        "options": [
+          "A. TV",
+          "B. Wooden dining table",
+          "C. Light purple sofa",
+          "D. Brown curtains and windows"
+        ],
+        "answer": "C",
+        "explanation": "该题属于 `among`（O-O / perpendicular）设定：四张图像分别从前、左、后、右围绕桌面上的黑色运动鞋拍摄，但局部背景相互分离。模型必须将四组背景物体拼接到同一室内拓扑地图中，再切换到第 2 视角朝向判断运动鞋右侧对应的家具。",
+        "raw": {
+          "id": "among_group693_q1_5_2",
+          "category": [
+            "perpendicular",
+            "O-O",
+            "meanwhile",
+            "self"
+          ],
+          "type": "1_frame",
+          "images": [
+            "other_all_image/among/shoe_216/front_007.jpg",
+            "other_all_image/among/shoe_216/left_084.jpg",
+            "other_all_image/among/shoe_216/back_157.jpg",
+            "other_all_image/among/shoe_216/right_246.jpg"
+          ],
+          "question": "Based on these four images (image 1, 2, 3, and 4) showing the black sneaker from different viewpoints (front, left, back, and right), with each camera aligned with room walls and partially capturing the surroundings: From the viewpoint presented in image 2, what is to the right of the black sneaker? A. TV B. Wooden dining table C. Light purple sofa D. Brown curtains and windows",
+          "gt_answer": "C"
+        },
+        "source": "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
+        "license": "MIT · MindCube（MindCube_tinybench.jsonl / among_group693_q1_5_2）。",
+        "licensePath": "licenses/mindcube-mit.txt",
+        "split": "tinybench · among · among_group693_q1_5_2",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mindcube-among-693-1.jpg",
+            "alt": "围绕黑色运动鞋拍摄的第 1 视角（front）室内图像，背景可见墙上电视与花瓶。",
+            "width": 480,
+            "height": 640,
+            "caption": "第 1 视角（front_007.jpg，480×640 JPEG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/among/shoe_216/front_007.jpg"
+          },
+          {
+            "kind": "image",
+            "path": "images/mindcube-among-693-2.jpg",
+            "alt": "围绕黑色运动鞋拍摄的第 2 视角（left）室内图像，背景可见棕色窗帘与窗户。",
+            "width": 480,
+            "height": 640,
+            "caption": "第 2 视角（left_084.jpg，480×640 JPEG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/among/shoe_216/left_084.jpg"
+          },
+          {
+            "kind": "image",
+            "path": "images/mindcube-among-693-3.jpg",
+            "alt": "围绕黑色运动鞋拍摄的第 3 视角（back）室内图像，背景可见浅紫色沙发。",
+            "width": 480,
+            "height": 640,
+            "caption": "第 3 视角（back_157.jpg，480×640 JPEG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/among/shoe_216/back_157.jpg"
+          },
+          {
+            "kind": "image",
+            "path": "images/mindcube-among-693-4.jpg",
+            "alt": "围绕黑色运动鞋拍摄的第 4 视角（right）室内图像，背景可见木质餐桌。",
+            "width": 480,
+            "height": 640,
+            "caption": "第 4 视角（right_246.jpg，480×640 JPEG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/among/shoe_216/right_246.jpg"
+          }
+        ]
+      },
+      {
+        "id": "mindcube-around-c32c",
+        "title": "Around 三视角：判断大小蓝色回收箱前后关系",
+        "shortTitle": "三视角遮挡前后关系",
+        "type": "choice",
+        "prompt": "Based on these three images (image 1, 2, and 3) showing the same scene from different viewpoints (back, left, and right): From the viewpoint presented in image 2, is there a large blue recycling bin behind the small blue recycling bin? A. Yes B. No.",
+        "options": [
+          "A. Yes",
+          "B. No."
+        ],
+        "answer": "A",
+        "explanation": "该题属于 `around`（linear / O-O）设定：三张户外视角分别从后、左、右观察一大一小两个蓝色回收箱。在第 2 视角中大型回收箱处于近景或遮挡一侧，模型须结合第 1、3 视角的相对位置还原前后深度顺序。",
+        "raw": {
+          "id": "around_c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946_q2_7",
+          "category": [
+            "linear",
+            "O-O",
+            "meanwhile",
+            "self"
+          ],
+          "type": "2",
+          "images": [
+            "other_all_image/around/c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946/4_frame_00029.png",
+            "other_all_image/around/c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946/2_frame_00010.png",
+            "other_all_image/around/c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946/3_frame_00056.png"
+          ],
+          "question": "Based on these three images (image 1, 2, and 3) showing the same scene from different viewpoints (back, left, and right): From the viewpoint presented in image 2, is there a large blue recycling bin behind the small blue recycling bin? A. Yes B. No.",
+          "gt_answer": "A"
+        },
+        "source": "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
+        "license": "MIT · MindCube（MindCube_tinybench.jsonl / around_c32c..._q2_7）。",
+        "licensePath": "licenses/mindcube-mit.txt",
+        "split": "tinybench · around · q2_7",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/mindcube-around-c32c-1.png",
+            "alt": "户外广场一大一小两个蓝色回收箱的第 1 视角（back）图像。",
+            "width": 480,
+            "height": 270,
+            "caption": "第 1 视角（4_frame_00029.png，480×270 PNG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/around/c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946/4_frame_00029.png"
+          },
+          {
+            "kind": "image",
+            "path": "images/mindcube-around-c32c-2.png",
+            "alt": "户外广场两个蓝色回收箱的第 2 视角（left）图像。",
+            "width": 480,
+            "height": 270,
+            "caption": "第 2 视角（2_frame_00010.png，480×270 PNG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/around/c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946/2_frame_00010.png"
+          },
+          {
+            "kind": "image",
+            "path": "images/mindcube-around-c32c-3.png",
+            "alt": "户外广场两个蓝色回收箱的第 3 视角（right）图像。",
+            "width": 480,
+            "height": 270,
+            "caption": "第 3 视角（3_frame_00056.png，480×270 PNG）。",
+            "source": "https://mind-cube.github.io/data_viewer/other_all_image/around/c32c13c8455d9b32459aab668bfce2bbebb08306e8f982a66d791299c1120946/3_frame_00056.png"
+          }
+        ]
+      }
+    ]
+  }
+}
