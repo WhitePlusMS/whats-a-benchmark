@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-06 · 收录 AIHOT 第一梯队 5 项评测（Finance Last Exam、GenEval、DPG-Bench、TrueMatch、CompreCap）
+
+对照上游一手论文、GitHub 仓库与 Hugging Face 数据集完成逐卡核验与品牌图标补齐，新增 5 张评测卡：
+
+- **`finance-last-exam`（Finance Last Exam / FLE v1.0）**：归入 `work`（金融、商业与办公），复用 `minimax` 品牌图标；收录官网 28 题双题面体系与固定脱敏案例 `lbo-model`（116 份材料、42 项评分）。
+- **`geneval`（GenEval）**：归入 `multimodal / creation`，新增 `geneval` 品牌与本地头像；收录 MIT 仓库 553 条提示中的计数（第 180 行）、空间关系与属性绑定三类真实记录。
+- **`dpg-bench`（DPG-Bench）**：归入 `multimodal / creation`，复用 `tencent-editorial` 品牌图标；收录 Apache-2.0 仓库 `partiprompts97` 与 `partiprompts301` 密集长提示及依赖问答树。
+- **`truematch`（TrueMatch 3/5/7 图组）**：归入 `multimodal / understanding`，新增 `truematch` 品牌与本地头像；收录 `benchmark/3.json` 首组相似对比检索记录。
+- **`comprecap`（CompreCap 560 图）**：归入 `multimodal / understanding`，新增 `comprecap` 品牌与本地头像；收录 `anno.json` 中 `000000000802.jpg` 的 8 对象细粒度标注摘要。
+
 ## 2026-12-06 · 补齐全站无图标评测卡的 Brand / Icon（76 张 + 1 张保留回退测试）
 
 对全站 **555** 张已上线评测卡进行图标全量核查，为此前缺失 `brandIds` 的 **76** 张卡片补齐品牌关联与图标资源（`sweep-bench` 依 `tests/concrete-task-evidence.test.ts` 中 `PublisherMarks.vue` 回退图标单测要求保持 `brandIds: []`）：
