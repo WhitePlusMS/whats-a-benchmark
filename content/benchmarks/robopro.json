@@ -240,10 +240,10 @@
       ]
     }
   ],
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
   "sampleSet": {
-    "retrievedAt": "2026-11-27",
+    "retrievedAt": "2026-12-06",
     "samples": [
       {
         "id": "office-put-mouse-on-pad",
@@ -302,6 +302,21 @@
         "license": "MIT · RoboPRO 作者团队（© 2025-2026）；演示数据另为 CC BY 4.0。",
         "licensePath": "licenses/robopro-mit.txt",
         "split": "Office #6 · bench_demo_office_clean（100 episodes）",
+        "excerpt": true
+      },
+      {
+        "id": "kitchenl-pick-bottle-from-fridge",
+        "title": "KitchenL：打开冰箱并取出瓶子（铰接体+抓取）",
+        "type": "record",
+        "prompt": "在大型厨房场景中操作冰箱门铰接结构并从中取出目标瓶子，检验长程序列中的开合与抓取协同。",
+        "promptOrigin": "editorial",
+        "explanation": "补充 KitchenL 场景任务（pick_bottle_from_fridge.py），与原有 Office 桌面放置任务互补，覆盖铰接物体交互。",
+        "raw": {
+          "benchmark/bench_envs/kitchenl/pick_bottle_from_fridge.py": "from bench_envs.kitchenl._kitchen_base_large import Kitchen_base_large\nfrom bench_envs.utils.scene_gen_utils import get_random_place_pose, get_actor_boundingbox, print_c\nfrom envs.utils import *\nimport math\nimport numpy as np\nimport sapien\nimport transforms3d as t3d\nimport os\nimport yaml\n\nclass pick_bottle_from_fridge(Kitchen_base_large):\n    BOTTLE_MASS = 0.1\n    FRIDGE_WORLD_XY_JITTER = 0.025\n\n    # Bottle spawn anchor in fridge base-link local coordinates.\n    # Note: local axes map to world via world = base_p + base_R @ local.\n    FRIDGE_BOTTLE_LOCAL = np.array([0.125, -0.17, 0.00], dtype=float)\n\n    # Fridge interior bounds in fridge base-link local frame\n    FRIDGE_X_BOUNDS = (-0.33, 0.16)\n    FRIDGE_Y_BOUNDS = (-0.22, 0.22)\n    FRIDGE_Z_BOUNDS = (-0.34, 0.24)\n    IN_HAND_TCP_DIST_THRESHOLD = 0.18\n    # Retrieval trajectory tuning\n    APPROACH_DELTA = dict(x=0.1, y=0.10, z=-0.05)\n    LIFT_DELTA = dict(z=0.05)\n    RETREAT_DELTA = dict(y=-0.1)\n    GRASP_PRE_DIS = 0.07\n    GRASP_DIS = 0.01\n    GRASP_CONTACT_POINT_ID = 1\n    GRASP_CLOSE_POS = 0.0\n\n    def _close_microwave_if_present(self) -> None:\n        if getattr(self, \"microwave_left\", None) is None:\n            return\n        try:\n            mw_qpos = np.array(self.microwave_left.get_qpos(), dtype=float)\n            if mw_qpos.size > 0:\n                mw_qpos[:] = 0.0\n                self.microwave_left.set_qpos(mw_qpos)\n        except Exception:\n            pass\n\n    def _get_target_object_names(self) -> set[str]:\n        return {self.bottle.get_name()}\n\n    def setup_demo(self, is_test: bool = False, **kwargs):\n        self.bottle_modelname = \"001_bottle\"\n        self.bottle_spawn_rot_deg = [0.0, 0.0, 90.0]\n        rot_cfg = kwargs.pop(\"bottle_spawn_rot_deg\", None)\n        if rot_cfg is not None:\n            "
+        },
+        "source": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/bench_envs/kitchenl/pick_bottle_from_fridge.py",
+        "license": "MIT · RoboPRO 作者团队（© 2025-2026）；演示数据另为 CC BY 4.0。",
+        "split": "benchmark/bench_envs/kitchenl/pick_bottle_from_fridge.py",
         "excerpt": true
       }
     ]
