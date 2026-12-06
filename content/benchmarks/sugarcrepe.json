@@ -1,0 +1,211 @@
+{
+  "id": "sugarcrepe",
+  "status": "published",
+  "order": 27263,
+  "name": "SugarCrepe",
+  "subtitle": "去除文本偏差的多模态组合理解硬负样本评测",
+  "category": "multimodal",
+  "topic": "understanding",
+  "tags": [
+    "图文理解",
+    "组合推理",
+    "对比匹配",
+    "硬负样本"
+  ],
+  "publisher": "RAIVNLab（UW / AllenAI，Cheng-Yu Hsieh 等）",
+  "brandIds": [
+    "raivnlab"
+  ],
+  "year": 2023,
+  "releaseDate": "2023-06-26",
+  "version": "原版（7 类组合子集）",
+  "kind": "original",
+  "aliases": [
+    "SugarCrepe Benchmark",
+    "RAIVNLab SugarCrepe"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "related": [],
+  "officialDefinition": {
+    "summary": "在 COCO 图像上用流畅自然的对抗负样本句子检验图文组合理解，消除纯文本捷径。",
+    "task": "给定一张图像与正/负两条仅在对象、属性或关系上存在细微语义差异的英文句子，选出与图像内容相符的描述。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2306.14610",
+      "https://github.com/RAIVNLab/sugar-crepe"
+    ]
+  },
+  "taskContract": {
+    "input": "COCO 2017 val 图像及对应正样本描述与经过对抗过滤的硬负样本描述。",
+    "output": "二选一图文匹配判定（Accuracy），分 Replace / Swap / Add 三大类共 7 个子集。",
+    "environment": "需自行按官方说明下载 COCO 2017 `val2017` 图像目录并与仓库 `data/*.json` 对齐。",
+    "sourceUrls": [
+      "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "包含 `replace_obj`（1,652 条）、`replace_att`、`replace_rel`、`swap_obj`、`swap_att`、`add_obj`、`add_att` 共 7 个 JSON 文件。",
+    "disclosure": "complete",
+    "scale": [
+      "7 个细分组合理解子集（如 `replace_obj` 含 1,652 条，基于 COCO 2017 val）。"
+    ],
+    "splits": [
+      "按 Replace / Swap / Add 三大语义变换类别共 7 个测试集 JSON 组织。"
+    ],
+    "fields": [
+      "`filename`、`caption`（正样本）、`negative_caption`（负样本）。"
+    ],
+    "files": [
+      "MIT 开源仓库提供全部文本 JSON；图像需关联 COCO 2017 `val2017`。"
+    ],
+    "sourceUrls": [
+      "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "GitHub 公开仓库（MIT）提供全部 7 个文本负样本 JSON；COCO `val2017` 图像需单独获取。"
+    ],
+    "url": "https://github.com/RAIVNLab/sugar-crepe",
+    "sourceUrls": [
+      "https://github.com/RAIVNLab/sugar-crepe"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "MIT（RAIVNLab/sugar-crepe 仓库文本数据与代码）；底层 COCO 图像遵循原数据集条款。",
+    "scope": "可公开引用与展示全部正/负样本句对及对应 COCO 文件名。",
+    "boundaries": [
+      "二选一图文匹配准确率无法直接衡量长段生成或开放问答能力。"
+    ],
+    "sourceUrls": [
+      "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "展示 `replace_obj`、`swap_att`、`add_obj` 三个核心子集的首条真实句对与 COCO 图像编号。",
+    "url": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json",
+    "sourceUrls": [
+      "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json"
+    ]
+  },
+  "metric": {
+    "name": "图文匹配准确率（Accuracy）",
+    "description": "统计模型对正样本描述给出高于硬负样本描述相似度的比例，按 7 个子集分别报告。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2306.14610"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "仅覆盖单句正负对比匹配，主要反映 CLIP/VLM 的局部组合辨别力，不等同于复杂视觉问答。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2306.14610"
+      ]
+    },
+    {
+      "text": "测试图像全部源自 COCO 2017 val，存在对 COCO 常见日常场景的分布偏好。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2306.14610"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "NeurIPS / arXiv 论文",
+      "url": "https://arxiv.org/abs/2306.14610",
+      "role": "paper"
+    },
+    {
+      "label": "官方仓库（MIT）",
+      "url": "https://github.com/RAIVNLab/sugar-crepe",
+      "role": "code"
+    },
+    {
+      "label": "replace_obj.json（固定 commit）",
+      "url": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json",
+      "role": "data"
+    },
+    {
+      "label": "Apple CoRe 论文表 1 / 附录表 22 采用记录",
+      "url": "https://arxiv.org/html/2611.31397#S11.T22",
+      "role": "paper"
+    },
+    {
+      "label": "README.md",
+      "url": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/README.md",
+      "role": "code"
+    },
+    {
+      "label": "LICENSE",
+      "url": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/LICENSE",
+      "role": "code"
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "replace-obj-0",
+        "title": "replace_obj #0 · 替换动物实体（deer vs snake）",
+        "type": "record",
+        "prompt": "图像文件：000000289393.jpg\n\n候选 A：Several toy animals - a bull, giraffe, deer and parakeet.\n候选 B：Several toy animals - a bull, giraffe, snake and parakeet.\n\n请选择与图像实际内容相符的句子。",
+        "promptOrigin": "editorial",
+        "answer": "Several toy animals - a bull, giraffe, deer and parakeet.",
+        "explanation": "替换对象（replace_obj）子集：负样本仅将 `deer` 替换为 `snake` 且保持语法自然流畅，检验模型是否真正识别画面中的实体。",
+        "raw": {
+          "id": "0",
+          "filename": "000000289393.jpg",
+          "caption": "Several toy animals - a bull, giraffe, deer and parakeet.",
+          "negative_caption": "Several toy animals - a bull, giraffe, snake and parakeet."
+        },
+        "source": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json",
+        "license": "MIT（RAIVNLab/sugar-crepe）；COCO 原图按各自条款。",
+        "split": "replace_obj.json · 第 0 条",
+        "excerpt": true
+      },
+      {
+        "id": "swap-att-0",
+        "title": "swap_att #0 · 对调颜色属性（Blue vs White）",
+        "type": "record",
+        "prompt": "图像文件：000000565045.jpg\n\n候选 A：Blue bathroom with two white towels hanging by the shower.\n候选 B：White bathroom with two blue towels hanging by the shower.\n\n请选择与图像实际内容相符的句子。",
+        "promptOrigin": "editorial",
+        "answer": "Blue bathroom with two white towels hanging by the shower.",
+        "explanation": "对调属性（swap_att）子集：在完全相同的词汇集合下对调 `Blue` 与 `White` 的修饰对象，检验属性绑定能力。",
+        "raw": {
+          "id": "0",
+          "filename": "000000565045.jpg",
+          "caption": "Blue bathroom with two white towels hanging by the shower.",
+          "negative_caption": "White bathroom with two blue towels hanging by the shower."
+        },
+        "source": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/swap_att.json",
+        "license": "MIT（RAIVNLab/sugar-crepe）；COCO 原图按各自条款。",
+        "split": "swap_att.json · 第 0 条",
+        "excerpt": true
+      },
+      {
+        "id": "add-obj-0",
+        "title": "add_obj #0 · 增补虚构实体",
+        "type": "record",
+        "prompt": "图像文件：000000219578.jpg\n\n候选 A：A cat and dog napping together on the couch.\n候选 B：A cat and a dog napping together under a blanket on the couch.\n\n请选择与图像实际内容相符的句子。",
+        "promptOrigin": "editorial",
+        "answer": "A cat and dog napping together on the couch.",
+        "explanation": "新增对象（add_obj）子集：在真实描述基础上自然插入画面中不存在的物体，检验模型对幻觉对象的拒识能力。",
+        "raw": {
+          "id": "0",
+          "filename": "000000219578.jpg",
+          "caption": "A cat and dog napping together on the couch.",
+          "negative_caption": "A cat and a dog napping together under a blanket on the couch."
+        },
+        "source": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/add_obj.json",
+        "license": "MIT（RAIVNLab/sugar-crepe）；COCO 原图按各自条款。",
+        "split": "add_obj.json · 第 0 条",
+        "excerpt": true
+      }
+    ]
+  }
+}

@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-06 · 收录 AIHOT 第二批 5 项评测（SugarCrepe、DetailCaps-4870、ECI、BALROG、fev-text）
+
+对照上游一手论文、GitHub 仓库与 Hugging Face 数据集完成核验与品牌图标补齐，新增 5 张评测卡：
+
+- **`sugarcrepe`（SugarCrepe）**：归入 `multimodal / understanding`，新增 `raivnlab` 品牌图标；收录 MIT 仓库 `replace_obj`、`swap_att`、`add_obj` 三个子集的首条对抗句对。
+- **`detailcaps-4870`（DetailCaps-4870）**：归入 `multimodal / understanding`，新增 `fmm-capture` 品牌图标；收录 `arXiv:2405.19092`、CAPTURE 代码与 4,870 图 Parquet 入口。
+- **`epoch-capabilities-index`（Epoch Capabilities Index / ECI）**：归入 `general / overall`，复用 `epoch-ai` 品牌图标，区分公开 ECI 与 Anthropic 内部 `anthropic-eci`。
+- **`balrog-nethack`（BALROG · NetHack 原生协议）**：归入 `agents`，新增 `balrog-ai` 品牌图标；关联官方榜单与固定 `NetHackChallenge-v0` 提交轨迹入口。
+- **`fev-text`（fev-text）**：归入 `reasoning`，复用 `autogluon` 品牌图标；收录 `S2_air_holiday_travel_1D-001` 第 200 行误差对照记录。
+
 ## 2026-12-06 · 收录 AIHOT 第一梯队 5 项评测（Finance Last Exam、GenEval、DPG-Bench、TrueMatch、CompreCap）
 
 对照上游一手论文、GitHub 仓库与 Hugging Face 数据集完成逐卡核验与品牌图标补齐，新增 5 张评测卡：
