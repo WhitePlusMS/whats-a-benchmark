@@ -1,5 +1,17 @@
 # 更新说明
 
+## 2026-12-06 · Batch 2 真实工作与专业任务待审卡片逐卡核验（43 张）
+
+对照《存量卡片审核暂停清单》与上游一手仓库/数据集，完成 Batch 2 全部 **43** 张待审卡片（涵盖金融分析、法律实务、税务/电子表格、医疗临床与科研工作流）的联网复核与增强：
+
+- **公开单样例卡片代表性与子任务补齐**：
+  - `banking77`：新增 `exchange_rate` 与 `lost_or_stolen_card` 两条样本，补足多意图分类覆盖。
+  - `legalbench`：新增 `contract_qa` 子任务样本（`contract-qa-0`），与原有 `hearsay` 互补。
+  - `bankertoolbench`、`atlas-finance`、`finsearchcomp`、`hscodecomp`：各补充第 2 条固定 commit 真实记录，覆盖不同工作流与品类。
+- **许可边界确认与套话清理**：
+  - 确认 `plawbench`（`reusePolicy.status: unknown`）、`healthbench-hard` 与 `healthbench-professional`（OpenAI 首发展示限制）维持原有受限/单样边界。
+  - 清理 `finch-finworkbench`、`gdp-xlsx`、`taxcalcbench`、`spreadsheetbench-v2` 样例解析中的过程性/复跑套话。
+
 ## 2026-12-04 · 同步合并期间新增的 11 项评测分类
 
 - content/benchmarks/ 下仅改主类或专题，沿用每项已有任务定义与评分资料。
