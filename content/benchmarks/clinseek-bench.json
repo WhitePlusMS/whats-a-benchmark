@@ -42,6 +42,16 @@
       "label": "Google MedGemma 2 正式评测",
       "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
       "role": "leaderboard"
+    },
+    {
+      "label": "论文图 11：住院时长预测的任务与轨迹",
+      "url": "https://arxiv.org/html/2605.20176v1#A6.F11",
+      "role": "paper"
+    },
+    {
+      "label": "论文图 12：同题答案及与参考对照",
+      "url": "https://arxiv.org/html/2605.20176v1#A6.F12",
+      "role": "paper"
     }
   ],
   "officialDefinition": {
@@ -95,14 +105,16 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "作者代码或元数据的许可不覆盖受控病历与原始图像。",
-    "scope": "本站只在允许范围内展示任务证据，不提供敏感记录或配置。",
+    "scope": "本站保留可公开的同题任务、出参和核验事实，不提供患者资料。",
     "boundaries": [
       "题目元数据可查；完整执行需要依规取得 MIMIC 系列病历与影像，数据卡不分发底层资料。"
     ],
     "sourceUrls": [
       "https://arxiv.org/abs/2605.20176",
       "https://ucsc-vlaa.github.io/ClinSeekAgent/",
-      "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+      "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench",
+      "https://arxiv.org/html/2605.20176v1#A6.F11",
+      "https://arxiv.org/html/2605.20176v1#A6.F12"
     ]
   },
   "metric": {
@@ -140,10 +152,44 @@
     }
   ],
   "sampleAccess": {
-    "status": "restricted",
-    "reason": "官方公开题目结构和验证协议。完整任务依赖经许可取得的 MIMIC 病历与影像，本站不展示含病例内容的真题或原图。",
+    "status": "local",
+    "reason": "展示作者论文同一条住院时长测试轨迹的去标识节选；病例与原图不转载。",
     "sourceUrls": [
-      "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+      "https://arxiv.org/html/2605.20176v1#A6.F11",
+      "https://arxiv.org/html/2605.20176v1#A6.F12"
+    ]
+  },
+  "sampleSet": {
+    "retrievedAt": "2026-12-04",
+    "samples": [
+      {
+        "id": "paper-fig11-12-los",
+        "title": "从虚拟病历判断住院是否会超过 3 天",
+        "type": "record",
+        "prompt": "这条真实测试要求从评测允许查询的记录判断：该次住院是否会超过 3 天。模型收到问题和虚拟病历的查询工具，而不是已经摘好的证据。\n\n论文的同题轨迹记录了智能体主动查找住院资料，最后向 finish 工具提交一个 yes/no 标签。将提交值与同题参考标签比对。",
+        "promptOrigin": "editorial",
+        "raw": {
+          "response": [
+            "yes"
+          ]
+        },
+        "answer": "作者的同题轨迹最终提交 yes。论文图 12 标注它与参考标签匹配。这里不是临床判断建议，也未展示含病历信息的输入记录。",
+        "explanation": "前后两图是同一条 Length of Stay 案例。保留题面结构和运行结果，患者资料不展示。",
+        "source": "https://arxiv.org/html/2605.20176v1#A6.F11",
+        "license": "论文 CC BY 4.0，本站仅整理同题事实、节选最终标签；不转载受控病历。",
+        "split": "论文附录 F.2，Figures 11–12 / Length of Stay / 主动取证",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "同题披露的任务出处",
+            "url": "https://arxiv.org/html/2605.20176v1#A6.F11"
+          },
+          {
+            "label": "同题标签和运行结果出处",
+            "url": "https://arxiv.org/html/2605.20176v1#A6.F12"
+          }
+        ]
+      }
     ]
   }
 }
