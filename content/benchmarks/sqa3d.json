@@ -1,0 +1,310 @@
+{
+  "id": "sqa3d",
+  "status": "published",
+  "order": 28030,
+  "name": "SQA3D",
+  "subtitle": "融合三维情境理解、位姿定位与空间推理的具身问答基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa",
+    "resources": [
+      {
+        "label": "SQA3D 官方项目页",
+        "type": "项目主页",
+        "url": "https://sqa3d.github.io/"
+      },
+      {
+        "label": "SQA3D 论文（ICLR 2023 / arXiv:2210.07474）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2210.07474"
+      },
+      {
+        "label": "SilongYong/SQA3D 官方仓库",
+        "type": "GitHub 仓库",
+        "url": "https://github.com/SilongYong/SQA3D"
+      },
+      {
+        "label": "Zenodo 官方数据集（sqa_task.zip）",
+        "type": "数据集",
+        "url": "https://zenodo.org/records/7792397"
+      }
+    ],
+    "taskExample": {
+      "title": "三维情境定位与第一人称具身推理流程（SQA3D Balanced）",
+      "steps": [
+        "读取 ScanNet 室内场景（点云、第一视角视频或俯视 BEV 图像）及自然语言情境描述（`situation`，例如 `I am wiping a table that has a trash can next to it...`）。",
+        "在辅助情境理解任务（localization）中，根据情境文本预测智能体在场景中的三维位置（`position` xyz 米制坐标）与朝向四元数（`rotation` xyzw）；在问答主任务（QA）中确定自我朝向与周围物体的相对空间关系。",
+        "针对情境下的提问输出简洁回答，并与 `annotations` 中标注答案（706 类封闭词表或 LLM 开放匹配）比对计算准确率。"
+      ],
+      "note": "Zenodo 记录 7792397 托管的 sqa_task.zip 标注采用 CC-BY-4.0 许可，评测代码采用 Apache-2.0 许可；ScanNet v2 原始三维扫描与视频帧须按原数据集条款单独获取。",
+      "sourceUrl": "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1"
+    }
+  },
+  "tags": [
+    "3D问答",
+    "情境理解",
+    "视角变换",
+    "空间推理",
+    "具身推理"
+  ],
+  "publisher": "北京通用人工智能研究院（BIGAI）与 UCLA 等",
+  "brandIds": [
+    "bigai"
+  ],
+  "year": 2023,
+  "releaseDate": "2022-10-14",
+  "version": "SQA3D v1 Balanced（33,403 道三维情境问答 / 6,825 个情境）",
+  "kind": "original",
+  "aliases": [
+    "Situated Question Answering in 3D Scenes"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "评估具身智能体在三维室内场景中先理解自身情境位姿再进行空间与常识推理的问答能力。",
+    "task": "给定 ScanNet 三维室内场景与一段描述智能体当前位置及朝向的自然语言情境（`situation`），要求智能体先推断自身在三维空间中的位姿视角，再据此回答关于周围环境的空间关系、导航、常识与多跳推理问题。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2210.07474",
+      "https://sqa3d.github.io/",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "ScanNet 三维室内场景上下文（3D 点云、第一视角视频或 BEV 俯视图）、第一人称情境描述（`situation`）以及情境相关英文问题（`question`）。",
+    "output": "问答轨道输出对应问题答案文本；情境定位轨道输出智能体三维坐标 `position`（x/y/z 米）与旋转四元数 `rotation`（x/y/z/w）。",
+    "environment": "支持 3D 点云（ScanQA 基线）、视频（ClipBERT）、俯视图（MCAN）及纯文本场景描述（LLM 零样本）多模态评测；问答与情境定位均已纳入官方排行榜。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/localization.md",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/benchmarking_leaderboard.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "Zenodo sqa_task.zip（v1_balanced）包含 33,403 道情境问答与 6,825 个唯一情境，基于 650 个 ScanNet 室内场景构建。",
+    "disclosure": "complete",
+    "scale": [
+      "v1 Balanced 全集实测共 33,403 道问答（6,825 个唯一情境、约 20.4k 条含改写情境描述），覆盖 650 个 ScanNet 室内场景与 706 个标准答案类别（answer_dict.json）。"
+    ],
+    "splits": [
+      "train（26,623 题）、val（3,261 题）与 test（3,519 题），每个划分均配对提供 `v1_balanced_questions_*_scannetv2.json` 与 `v1_balanced_sqa_annotations_*_scannetv2.json`。"
+    ],
+    "fields": [
+      "question 文件含 scene_id、situation、alternative_situation、question、question_id；annotation 文件含 question_id、scene_id、answer_type、answers、position（x/y/z）、rotation（_x/_y/_z/_w）。"
+    ],
+    "files": [
+      "Zenodo 7792397 提供 sqa_task.zip（含 balanced 问答及 answer_dict.json）、localization_task.zip、ScanQA_format.zip 与 answer_counter.json。"
+    ],
+    "sourceUrls": [
+      "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://zenodo.org/records/7792397",
+    "requirements": [
+      "sqa_task.zip 等全部情境文本、位姿与问答标注已在 Zenodo 公开直链下载；对应 650 个场景的 ScanNet v2 原始三维点云、视频与扫描网格须按 ScanNet 官方条款申请授权后获取。"
+    ],
+    "sourceUrls": [
+      "https://zenodo.org/records/7792397",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CC-BY-4.0（数据）+ Apache-2.0（代码）· SilongYong/SQA3D README 与 Zenodo 7792397 声明 sqa_task 标注采用 CC-BY-4.0，仓库代码采用 Apache-2.0；ScanNet 底层场景另受其原条款约束。",
+    "scope": "从 Zenodo sqa_task.zip 提取 val 与 test 划分各 1 条 CC-BY-4.0 情境描述、三维位姿（position/rotation）与问答 JSON 记录进行展示。",
+    "boundaries": [
+      "不转存或再分发任何 ScanNet 原始三维点云（.ply）、视频或渲染图像文件。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LICENSE",
+      "https://zenodo.org/records/7792397"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+    "reason": "提供从 Zenodo sqa_task.zip 解包提取的 val 与 test 两条合并后的 CC-BY-4.0 情境问答记录（含 situation、position、rotation 与答案标注），三维场景扫描留待 ScanNet 官方路径加载。",
+    "sourceUrls": [
+      "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1"
+    ]
+  },
+  "metric": {
+    "name": "问答 Top-1 准确率（EM / GPT-Match）与情境定位阈值准确率",
+    "description": "QA 轨道报告 test 集 Top-1 分类/精确匹配准确率（`Acc (top-1)`，原论文最佳 3D 基线 47.20%、人类 90.06%），零样本 LLM 评测脚本另支持字符串规范化匹配与 `--use_gpt_metric`；定位轨道报告水平面距离 `Acc@0.5m`、`Acc@1.0m` 与 z 轴朝向角 `Acc@15°`、`Acc@30°`。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/benchmarking_leaderboard.md",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LLM/eval_sqa3d_llm.py",
+      "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/utils/localization_metric.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "`alternative_situation` 由额外众包标注员重写同一场景位姿，官方文档提示部分替代描述存在方位歧义风险；此外问答评测存在闭集 706 类精确匹配（ScanQA/MCAN）与零样本生成式字符串包含/GPT 裁判两套口径，跨工作对比成绩须区分评测脚本与是否注入真值位姿。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/localization.md",
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LLM/eval_sqa3d_llm.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "SQA3D 论文（ICLR 2023 / arXiv:2210.07474）",
+      "url": "https://arxiv.org/abs/2210.07474",
+      "role": "paper"
+    },
+    {
+      "label": "SQA3D 官方项目页",
+      "url": "https://sqa3d.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "SilongYong/SQA3D 官方仓库",
+      "url": "https://github.com/SilongYong/SQA3D",
+      "role": "code"
+    },
+    {
+      "label": "SQA3D 仓库 README（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "SQA3D Apache-2.0 代码许可（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "SQA3D 数据格式说明 assets/dataset.md（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md",
+      "role": "readme"
+    },
+    {
+      "label": "SQA3D 情境定位任务说明 assets/localization.md（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/localization.md",
+      "role": "readme"
+    },
+    {
+      "label": "SQA3D 官方排行榜与提交说明（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/benchmarking_leaderboard.md",
+      "role": "leaderboard"
+    },
+    {
+      "label": "SQA3D 零样本 LLM 评测脚本 eval_sqa3d_llm.py（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LLM/eval_sqa3d_llm.py",
+      "role": "code"
+    },
+    {
+      "label": "SQA3D 定位指标计算脚本 localization_metric.py（a98da8fd）",
+      "url": "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/utils/localization_metric.py",
+      "role": "code"
+    },
+    {
+      "label": "Zenodo 记录 7792397（SQA3D 官方数据发布）",
+      "url": "https://zenodo.org/records/7792397",
+      "role": "data"
+    },
+    {
+      "label": "Zenodo sqa_task.zip 官方数据压缩包（CC-BY-4.0）",
+      "url": "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "sqa3d-val-220602000037",
+        "title": "Val 情境推理（scene0249_00）：结合桌子与垃圾桶朝向判断抛掷方向",
+        "shortTitle": "情境方位抛掷判断",
+        "type": "record",
+        "prompt": "Situation: I am wiping a table that has a trash can next to it, while having a large table behind me with lots of chairs.\nQuestion: Which direction should I toss a used napkin?",
+        "answer": "right",
+        "explanation": "该记录来自 `val` 划分第 0 条（`question_id: 220602000037`，`scene0249_00`）：文本仅给出桌旁有垃圾桶、身后有大桌与椅子，未明说垃圾桶在左还是在侧方，模型必须将情境绑定到三维场景点云中的具体桌位与四元数朝向后再做出方向决策。",
+        "raw": {
+          "scene_id": "scene0249_00",
+          "question_id": 220602000037,
+          "situation": "I am wiping a table that has a trash can next to it, while having a large table behind me with lots of chairs.",
+          "alternative_situation": [
+            "I am drawing a floor plan of room on a brown square table while thinking I am going to be a good architect.",
+            "I am standing on a lone table against the wall and tapping on the table with both my hands."
+          ],
+          "question": "Which direction should I toss a used napkin?",
+          "position": {
+            "x": -1.612321909455232,
+            "y": 3.8766019062927524,
+            "z": 0
+          },
+          "rotation": {
+            "_x": 0,
+            "_y": 0,
+            "_z": 0.9436221923009414,
+            "_w": -0.33102440725287985
+          },
+          "answer_type": "other",
+          "answers": [
+            {
+              "answer": "right",
+              "answer_confidence": "yes",
+              "answer_id": 1
+            }
+          ]
+        },
+        "source": "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+        "license": "CC-BY-4.0 · Zenodo 7792397 / SQA3D（sqa_task.zip 情境与问答标注；ScanNet 扫描未在本地转载）。",
+        "licensePath": "licenses/sqa3d-cc-by-4-0.txt",
+        "split": "val · row[0] · scene0249_00",
+        "excerpt": true
+      },
+      {
+        "id": "sqa3d-test-220602000035",
+        "title": "Test 情境推理（scene0300_00）：沿当前坐姿朝向定位正左侧首个物体",
+        "shortTitle": "坐姿左侧物体定位",
+        "type": "record",
+        "prompt": "Situation: I am sitting on a chair facing the table and twiddling my thumbs together of boredom because I don't have a monitor on my table.\nQuestion: What is the first object to my direct left of me?",
+        "answer": "window",
+        "explanation": "该记录来自 `test` 划分（`question_id: 220602000035`，`scene0300_00`）：模型须依据坐姿朝向桌子且桌面无显示器的文本线索，在三维房间几何中定位对应工位椅与朝向四元数，从而识别其正左侧紧邻的建筑或家具实体。",
+        "raw": {
+          "scene_id": "scene0300_00",
+          "question_id": 220602000035,
+          "situation": "I am sitting on a chair facing the table and twiddling my thumbs together of boredom because I don't have a monitor on my table.",
+          "alternative_situation": [
+            "I want to fix a note on the divider in front of the backpack.",
+            "I just pushed the chair back under the table after I finished studying and grabbed my backpack on the table in front of me."
+          ],
+          "question": "What is the first object to my direct left of me?",
+          "position": {
+            "x": 1.032145943047894,
+            "y": 0.7337729723893507,
+            "z": 0
+          },
+          "rotation": {
+            "_x": 0,
+            "_y": 0,
+            "_z": 0.9961646088358381,
+            "_w": 0.08749898343944679
+          },
+          "answer_type": "other",
+          "answers": [
+            {
+              "answer": "window",
+              "answer_confidence": "yes",
+              "answer_id": 1
+            }
+          ]
+        },
+        "source": "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+        "license": "CC-BY-4.0 · Zenodo 7792397 / SQA3D（sqa_task.zip 情境与问答标注；ScanNet 扫描未在本地转载）。",
+        "licensePath": "licenses/sqa3d-cc-by-4-0.txt",
+        "split": "test · row[4] · scene0300_00",
+        "excerpt": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "id": "viewspatial-bench",
+  "status": "published",
+  "order": 28027,
+  "name": "ViewSpatial-Bench",
+  "subtitle": "跨相机与人物双视角的多视图三维空间定位评测基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa",
+    "resources": [
+      {
+        "label": "ViewSpatial-Bench 官方项目页",
+        "type": "项目主页",
+        "url": "https://zju-real.github.io/ViewSpatial-Page/"
+      },
+      {
+        "label": "ViewSpatial-Bench 论文（arXiv:2505.21500）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2505.21500"
+      },
+      {
+        "label": "ZJU-REAL/ViewSpatial-Bench 官方仓库",
+        "type": "GitHub 仓库",
+        "url": "https://github.com/ZJU-REAL/ViewSpatial-Bench"
+      },
+      {
+        "label": "lidingm/ViewSpatial-Bench Hugging Face 数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench"
+      }
+    ],
+    "taskExample": {
+      "title": "人物视角与场景模拟跨视角方向推理流程（ViewSpatial-Bench）",
+      "steps": [
+        "读取单张场景图（Camera/Person 单图任务）或多帧 ScanNet 场景序列（Person perspective - Scene Simulation Relative Direction，如 scene0011_00 的 9 个连续视角帧）。",
+        "模型按题目要求在相机自身坐标系或指定人物/站立朝向坐标系（例如站在 television 前面向 counter）中建立三维参考框架，并在四选一方向选项中判别目标相对方位。",
+        "evaluate.py 拼接 question、choices 与固定后缀指令 `Reply only to the corresponding option.\\nAnswer:`，通过正则提取 A–D 选项字母分别统计 5 类任务与整体准确率。"
+      ],
+      "note": "ViewSpatial-Bench.json 标注文件与评测代码采用 Apache-2.0 许可；其中 scannetv2_val 场景帧与 MS-COCO val2017 图像分别受上游数据集使用条款约束，须从官方渠道获取。",
+      "sourceUrl": "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py"
+    }
+  },
+  "tags": [
+    "空间推理",
+    "视角变换",
+    "多视角定位",
+    "具身推理",
+    "视觉问答"
+  ],
+  "publisher": "浙江大学（ZJU-REAL Lab）等",
+  "brandIds": [
+    "viewspatial"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-05-27",
+  "version": "ViewSpatial-Bench（5,712 道跨视角空间定位多选题，5 类任务）",
+  "kind": "original",
+  "aliases": [
+    "ViewSpatial"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "评估多模态大模型在相机中心与人物中心双视角下完成三维空间方位及朝向推理的能力。",
+    "task": "要求模型结合 ScanNet 三维室内场景图像与 MS-COCO 真实人物图像，跨越自我中心（相机视角）与他者中心（人物朝向与场景想象站位）完成相对方位、物体朝向与场景模拟定位。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2505.21500",
+      "https://zju-real.github.io/ViewSpatial-Page/",
+      "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "单帧或多帧场景 RGB 图像（源自 ScanNet 验证集或 MS-COCO val2017）、`question_type` 类别与四选一空间方位英文问题。",
+    "output": "仅输出对应的单个选项字母（A、B、C 或 D）。",
+    "environment": "离线单图/多图视觉问答评测；官方 evaluate.py 固定附加选项提示后缀并按 5 类子任务汇总，同时已被 EASI 空间智能聚合评测集成。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py",
+      "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "ViewSpatial-Bench.json 收录 5,712 道空间定位选择题，覆盖相机视角 2 类任务与人物视角 3 类任务。",
+    "disclosure": "complete",
+    "scale": [
+      "总计 5,712 道四选一题：Camera perspective - Relative Direction（1,773）、Camera perspective - Object View Orientation（996）、Person perspective - Object View Orientation（996）、Person perspective - Relative Direction（842）与 Person perspective - Scene Simulation Relative Direction（1,105）。"
+    ],
+    "splits": [
+      "单一公开测试文件 ViewSpatial-Bench.json（`test` split），图像索引指向 scannetv2_val（ScanNet 室内验证场景）与 val2017（MS-COCO 人物场景）。"
+    ],
+    "fields": [
+      "question_type、image_path、question、answer、choices。"
+    ],
+    "files": [
+      "lidingm/ViewSpatial-Bench 提供 ViewSpatial-Bench.json、scannetv2_val.zip 与 val2017.zip；ZJU-REAL/ViewSpatial-Bench 提供 evaluate.py 与数据处理脚本。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+      "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md",
+      "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench",
+    "requirements": [
+      "问答标注 ViewSpatial-Bench.json、配套打包图像归档与评测脚本均已在 Hugging Face 和 GitHub 公开，无需申请审批即可下载；使用 ScanNet 原始三维资产须另行遵守 ScanNet 条款。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench",
+      "https://github.com/ZJU-REAL/ViewSpatial-Bench"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Apache-2.0 · ZJU-REAL/ViewSpatial-Bench 仓库 LICENSE 与 Hugging Face 数据卡均声明采用 Apache-2.0 许可；底层的 ScanNet 与 MS-COCO 图像仍各自受原数据集条款约束。",
+    "scope": "从固定修订 ViewSpatial-Bench.json 摘录 3 条覆盖相机视角、人物视角与多帧场景模拟的 Apache-2.0 纯文本问答结构与图像路径索引。",
+    "boundaries": [
+      "不转存或再分发 ScanNet（scannetv2_val）及 MS-COCO 图像文件，仅保留官方 JSON 中的路径索引与题面选项。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/LICENSE",
+      "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+    "reason": "提供固定修订 ViewSpatial-Bench.json 中的相机相对方向、人物视角相对方向与多帧场景模拟 3 条纯文本多选题记录，ScanNet 与 MS-COCO 图像留待官方数据包加载。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json"
+    ]
+  },
+  "metric": {
+    "name": "分任务准确率与总体准确率（Accuracy）",
+    "description": "evaluate.py 从模型末尾行提取 A–D 选项字母并与真值比对，分别统计相机视角（2 类）、人物视角（3 类）及全部 5,712 题的总体百分比准确率；随机基线总体约为 26.33%。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py",
+      "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "人物视角与朝向标注部分依赖 Orient Anything 头部/身体朝向估计与自动化 3D 管线生成，细粒度方向（如 front-left 与 left 边界）仍受视点角度阈值划分影响；同时场景模拟题需一次输入最多十余帧 ScanNet 图像，显存与上下文窗口设置会影响推理表现。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md",
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "ViewSpatial-Bench 论文（arXiv:2505.21500）",
+      "url": "https://arxiv.org/abs/2505.21500",
+      "role": "paper"
+    },
+    {
+      "label": "ViewSpatial-Bench 官方项目页",
+      "url": "https://zju-real.github.io/ViewSpatial-Page/",
+      "role": "definition"
+    },
+    {
+      "label": "ZJU-REAL/ViewSpatial-Bench 官方仓库",
+      "url": "https://github.com/ZJU-REAL/ViewSpatial-Bench",
+      "role": "code"
+    },
+    {
+      "label": "ViewSpatial-Bench 仓库 README（2e85a5e4）",
+      "url": "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "ViewSpatial-Bench Apache-2.0 许可（2e85a5e4）",
+      "url": "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "ViewSpatial-Bench 评测入口脚本 evaluate.py（2e85a5e4）",
+      "url": "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py",
+      "role": "code"
+    },
+    {
+      "label": "lidingm/ViewSpatial-Bench Hugging Face 数据集",
+      "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench",
+      "role": "data"
+    },
+    {
+      "label": "ViewSpatial-Bench HF 数据卡与任务表（95d9ea3a）",
+      "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "ViewSpatial-Bench.json 固定修订标注文件（95d9ea3a）",
+      "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "viewspatial-camera-reldir-0",
+        "title": "相机视角相对方向：比较厨房台面与冰箱空间方位",
+        "shortTitle": "相机视角相对方向",
+        "type": "choice",
+        "prompt": "Could you tell me the location of the counter in comparison to the refrigerator?\nA. right\nB. front-up\nC. back-left\nD. front",
+        "options": [
+          "A. right",
+          "B. front-up",
+          "C. back-left",
+          "D. front"
+        ],
+        "answer": "A",
+        "explanation": "该题属于 `Camera perspective - Relative Direction`（索引 0，对应 ScanNet `scene0011_00/original_images/280.jpg`）：模型以相机当前观测轴为前方，判断厨房台面相对冰箱的三维空间方位。",
+        "raw": {
+          "question_type": "Camera perspective - Relative Direction",
+          "image_path": [
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/280.jpg"
+          ],
+          "question": "Could you tell me the location of the counter in comparison to the refrigerator?",
+          "answer": "A. right",
+          "choices": "A. right\nB. front-up\nC. back-left\nD. front"
+        },
+        "source": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+        "license": "Apache-2.0 · ZJU-REAL/ViewSpatial-Bench（仅展示问答文本与路径索引；ScanNet 图像未在本地转载）。",
+        "licensePath": "licenses/viewspatial-bench-apache-2-0.txt",
+        "split": "test · row[0] · Camera perspective - Relative Direction",
+        "excerpt": true
+      },
+      {
+        "id": "viewspatial-person-reldir-3765",
+        "title": "人物视角相对方向：切换至画中白衣男子朝向判断方位",
+        "shortTitle": "人物视角采择方位",
+        "type": "choice",
+        "prompt": "From the perspective of the man in white, the man in green was in what position relative to him?\nA. front\nB. front-left\nC. back-left\nD. right",
+        "options": [
+          "A. front",
+          "B. front-left",
+          "C. back-left",
+          "D. right"
+        ],
+        "answer": "D",
+        "explanation": "该题属于 `Person perspective - Relative Direction`（索引 3765，对应 MS-COCO `val2017/000000000872.jpg`）：要求放弃相机默认朝向，先估计画面中白衣男子的朝向并切换到其第一视角判断绿衣男子的相对位置。",
+        "raw": {
+          "question_type": "Person perspective - Relative Direction",
+          "image_path": [
+            "ViewSpatial-Bench/val2017/000000000872.jpg"
+          ],
+          "question": "From the perspective of the man in white, the man in green was in what position relative to him?",
+          "answer": "D. right",
+          "choices": "A. front\nB. front-left\nC. back-left\nD. right"
+        },
+        "source": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+        "license": "Apache-2.0 · ZJU-REAL/ViewSpatial-Bench（仅展示问答文本与路径索引；MS-COCO 图像未在本地转载）。",
+        "licensePath": "licenses/viewspatial-bench-apache-2-0.txt",
+        "split": "test · row[3765] · Person perspective - Relative Direction",
+        "excerpt": true
+      },
+      {
+        "id": "viewspatial-person-scenesim-4607",
+        "title": "场景模拟相对方向：多帧重建后假想站位判断水槽方位",
+        "shortTitle": "多帧场景模拟站位",
+        "type": "choice",
+        "prompt": "If you stand at television facing counter, where is sink?\nA. front\nB. back-left\nC. right\nD. back-right",
+        "options": [
+          "A. front",
+          "B. back-left",
+          "C. right",
+          "D. back-right"
+        ],
+        "answer": "A",
+        "explanation": "该题属于 `Person perspective - Scene Simulation Relative Direction`（索引 4607，输入 ScanNet `scene0011_00` 的 9 个离散视角帧）：模型须先整合多帧画面中电视、台面与水槽的全局拓扑布局，再在假想站位于电视前面向台面时判别水槽方位。",
+        "raw": {
+          "question_type": "Person perspective - Scene Simulation Relative Direction",
+          "image_path": [
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/20.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/200.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/240.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/280.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/340.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/400.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/760.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/840.jpg",
+            "ViewSpatial-Bench/scannetv2_val/scene0011_00/original_images/980.jpg"
+          ],
+          "question": "If you stand at television facing counter, where is sink?",
+          "answer": "A. front",
+          "choices": "A. front\nB. back-left\nC. right\nD. back-right"
+        },
+        "source": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+        "license": "Apache-2.0 · ZJU-REAL/ViewSpatial-Bench（仅展示问答文本与多帧路径索引；ScanNet 图像未在本地转载）。",
+        "licensePath": "licenses/viewspatial-bench-apache-2-0.txt",
+        "split": "test · row[4607] · Person perspective - Scene Simulation Relative Direction",
+        "excerpt": true
+      }
+    ]
+  }
+}

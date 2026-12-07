@@ -1,0 +1,328 @@
+{
+  "id": "evt-bench",
+  "status": "published",
+  "order": 28026,
+  "name": "EVT-Bench (TrackVLA)",
+  "subtitle": "面向动态多干扰场景与语义指代的主动具身视觉目标追踪基准",
+  "category": "agents",
+  "embodied": {
+    "category": "navigation",
+    "resources": [
+      {
+        "label": "TrackVLA / EVT-Bench 官方项目主页",
+        "type": "项目主页",
+        "url": "https://pku-epic.github.io/TrackVLA-web/"
+      },
+      {
+        "label": "wsakobe/TrackVLA 官方代码与 EVT-Bench 评测仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/wsakobe/TrackVLA"
+      },
+      {
+        "label": "TrackVLA CoRL 2025 论文（arXiv:2505.23189）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2505.23189"
+      }
+    ],
+    "taskExample": {
+      "title": "EVT-Bench 三难度子集（STT / DT / AT）闭环目标追踪评测流程",
+      "steps": [
+        "准备 Habitat-Sim 0.3.1 与受控 HM3D / MP3D 三维室内场景资产及 download_humanoid_data.py 人物角色模型，加载 STT、DT 或 AT 的 val.json.gz 回合定义（各 1,405 条）。",
+        "依据 track_infer_stt.yaml / track_infer_dt.yaml / track_infer_at.yaml 初始化 Spot 机器狗（agent_1）与行人角色（agent_0 及干扰行人 agent_2..agent_8），向智能体输入第一人称 RGB 图像与自然语言追踪指令。",
+        "智能体在最长 300 步闭环中持续控制底盘线速度与角速度并维持目标在 1.0–3.0 米且正面朝向范围内，由 analyze_results.py 汇总计算成功率（SR）、追踪率（TR）与碰撞率（CR）。"
+      ],
+      "note": "步骤依据 wsakobe/TrackVLA 固定提交的 README.md、track_infer_*.yaml 与 evt_bench/additional_metric.py 整理；HM3D 与 MP3D 场景须自行依协议获取。",
+      "sourceUrl": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_stt.yaml"
+    }
+  },
+  "tags": [
+    "导航与移动",
+    "视觉追踪",
+    "具身仿真",
+    "动态场景"
+  ],
+  "publisher": "PKU-EPIC / Galbot (银河通用) / BAAI",
+  "brandIds": [
+    "pku-epic"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-05-29",
+  "version": "CoRL 2025 · EVT-Bench (STT / DT / AT)",
+  "kind": "original",
+  "aliases": [
+    "EVT-Bench",
+    "Embodied Visual Tracking Benchmark",
+    "TrackVLA EVT-Bench"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "在存在动态行人遮挡与外观指代干扰的室内仿真中评测具身主动视觉目标追踪。",
+    "task": "要求具身智能体在真实三维建筑扫描与可动行人共处的动态环境中，根据自然语言外观指令或初始视线识别并持续跟随移动目标，共划分为 STT（单目标）、DT（多干扰）与 AT（歧义目标）三个递进子集。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2505.23189",
+      "https://pku-epic.github.io/TrackVLA-web/",
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "第一人称机器狗视角 RGB 图像（agent_1_articulated_agent_jaw_rgb 等）与目标追踪自然语言指令（如人物衣着特征描述或视线首位目标指示）。",
+    "output": "机器狗底盘连续或离散运动速度指令（agent_1_base_velocity，含前后线速度、横向移动与角速度控制），实现在避障前提下跟随移动目标。",
+    "environment": "基于 Habitat-Sim 0.3.1 与 RearrangeSim-v2 的多智能体仿真（40 Hz 控制频率，最长 300 步），加载 HM3D / MP3D 室内场景及 SMPL-X 人物角色，含 1 名主目标行人（agent_0）与最多 7 名动态干扰行人（agent_2..agent_8）。",
+    "sourceUrls": [
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_stt.yaml",
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/evt_bench/additional_metric.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "评测集包含 STT、DT、AT 三个验证子集各 1,405 条回合（共 4,215 条），按 HM3D 验证场景组织起止位姿与行人路径。",
+    "disclosure": "partial",
+    "scale": [
+      "wsakobe/TrackVLA 仓库内 data/datasets/track/ 下 STT、DT、AT 三个 val/val.json.gz 文件各自包含 1,405 条评测回合。"
+    ],
+    "splits": [
+      "按任务干扰复杂度划分 STT（Single Target Tracking）、DT（Distracted Tracking）与 AT（Ambiguous Tracking）三组 train / val 压缩 JSON 划分。"
+    ],
+    "fields": [
+      "每条回合 JSON 包含 episode_id、scene_id、start_position、start_rotation、goals 及 info（instruction、episode_mode、main_humanoid_name、extra_humanoid_names、human_1_start_position 与 waypoint）。"
+    ],
+    "files": [
+      "评测脚本 eval_baseline.sh、eval_uninavid.sh 与 analyze_results.py 读取 track_infer_{stt,dt,at}.yaml 及 track_episode_step/ 中的回合步数校准文件。"
+    ],
+    "sourceUrls": [
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/STT/val/val.json.gz",
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/analyze_results.py"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://github.com/wsakobe/TrackVLA",
+    "requirements": [
+      "EVT-Bench 评测代码、YAML 配置与 STT/DT/AT 回合 JSON 可在 GitHub 公开获取；完整闭环仿真运行还需自行申请下载受控 HM3D / MP3D 3D 场景与 Google Drive 托管的 humanoids.zip 人物资产。"
+    ],
+    "sourceUrls": [
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md",
+      "https://github.com/wsakobe/TrackVLA"
+    ]
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "wsakobe/TrackVLA 仓库采用 CC-BY-NC-SA-4.0（知识共享署名—非商业性使用—相同方式共享 4.0）；底层 HM3D 与 MP3D 三维场景资产另有独立非商业学术许可。",
+    "scope": "仅记录 STT/DT/AT 公开 YAML 评测协议、指标定义与回合元数据字段摘录；不复制或再分发 CC-BY-NC-SA-4.0 视频媒体及任何 HM3D/MP3D 三维场景网格。",
+    "boundaries": [
+      "CC-BY-NC-SA-4.0 禁止商业用途，且基于该仓库的衍生分发须保持相同许可。",
+      "HM3D 与 MP3D 场景扫描网格须经原发布方授权下载，不得脱离原始授权单独传播。"
+    ],
+    "sourceUrls": [
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md",
+      "https://pku-epic.github.io/TrackVLA-web/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供从 wsakobe/TrackVLA 固定提交提取的 STT/DT/AT 评测 YAML 配置、指标度量参数与验证回合结构摘录；官方演示视频与受控三维场景保留在官方外部入口。",
+    "url": "https://github.com/wsakobe/TrackVLA",
+    "sourceUrls": [
+      "https://github.com/wsakobe/TrackVLA",
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_stt.yaml"
+    ]
+  },
+  "metric": {
+    "name": "成功率（SR）、追踪率（TR）与碰撞率（CR）",
+    "description": "SR（Success Rate）衡量目标在停止时处于 1.0–3.0 米且满足面向判定（HumanFollowingSuccess）的回合占比；TR（Tracking Rate，对应代码 following_rate）衡量保持 3.0 米内面向跟随的步数占校准总步数比例；CR（Collision Rate）衡量与目标行人距离小于 0.5 米触发碰撞（HumanCollision）的回合占比，越低越好。",
+    "direction": "mixed",
+    "sourceUrls": [
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/evt_bench/additional_metric.py",
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/analyze_results.py",
+      "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "完整评测依赖受控申请的 HM3D/MP3D 室内扫描场景及第三方托管的 SMPL-X 人物模型文件（humanoids.zip）；此外，跟踪成功率受目标行人避障路径（OracleNavCoordActionObstacleForMainHuman）、300 步上限与 1.0–3.0 米判定阈值影响，跨模型对比须固定 STT/DT/AT 配置与步数校准口径。",
+      "sourceUrls": [
+        "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md",
+        "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/evt_bench/additional_metric.py"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 wsakobe/TrackVLA（提交 c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd，原 PKU-EPIC/TrackVLA 迁移后活跃仓库）的 STT/DT/AT 三个 val.json.gz（各 1,405 条回合）、track_infer_*.yaml 与 additional_metric.py 指标实现。",
+      "sourceUrls": [
+        "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md",
+        "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/evt_bench/additional_metric.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "TrackVLA CoRL 2025 论文（arXiv:2505.23189）",
+      "url": "https://arxiv.org/abs/2505.23189",
+      "role": "paper"
+    },
+    {
+      "label": "TrackVLA / EVT-Bench 官方项目主页",
+      "url": "https://pku-epic.github.io/TrackVLA-web/",
+      "role": "definition"
+    },
+    {
+      "label": "wsakobe/TrackVLA 官方代码仓库",
+      "url": "https://github.com/wsakobe/TrackVLA",
+      "role": "code"
+    },
+    {
+      "label": "TrackVLA README 与 CC-BY-NC-SA-4.0 许可声明（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "EVT-Bench STT 推理评测配置 track_infer_stt.yaml（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_stt.yaml",
+      "role": "code"
+    },
+    {
+      "label": "EVT-Bench DT 推理评测配置 track_infer_dt.yaml（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_dt.yaml",
+      "role": "code"
+    },
+    {
+      "label": "EVT-Bench AT 推理评测配置 track_infer_at.yaml（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_at.yaml",
+      "role": "code"
+    },
+    {
+      "label": "EVT-Bench 任务度量实现 additional_metric.py（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/evt_bench/additional_metric.py",
+      "role": "code"
+    },
+    {
+      "label": "EVT-Bench 指标汇总脚本 analyze_results.py（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/analyze_results.py",
+      "role": "code"
+    },
+    {
+      "label": "EVT-Bench STT 验证集 val.json.gz（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/STT/val/val.json.gz",
+      "role": "data"
+    },
+    {
+      "label": "EVT-Bench DT 验证集 val.json.gz（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/DT/val/val.json.gz",
+      "role": "data"
+    },
+    {
+      "label": "EVT-Bench AT 验证集 val.json.gz（固定提交 c69f9d98）",
+      "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/AT/val/val.json.gz",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "evt-bench-stt-dt-at-eval-yaml",
+        "title": "STT / DT / AT 仿真评测 YAML 协议与度量参数",
+        "shortTitle": "追踪评测协议配置",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "EVT-Bench 在 RearrangeSim-v2 仿真器中配置主目标行人（agent_0）、Spot 追踪机器狗（agent_1）及 7 名随机行走干扰行人（agent_2..8），以 300 步上限和 1.0–3.0 米成功距离范围评测 SR、TR 与 CR。",
+        "explanation": "摘自 wsakobe/TrackVLA track_infer_stt.yaml、track_infer_dt.yaml、track_infer_at.yaml 与 evt_bench/additional_metric.py 的真实评测协议与测量阈值参数。",
+        "raw": {
+          "repo": "wsakobe/TrackVLA",
+          "revision": "c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd",
+          "simulator": "RearrangeSim-v2",
+          "ctrl_freq": 40,
+          "max_episode_steps": 300,
+          "agents_order": [
+            "agent_0 (main humanoid)",
+            "agent_1 (spot tracking robot)",
+            "agent_2..agent_8 (distractor humanoids)"
+          ],
+          "metrics": {
+            "HumanFollowing_success_distance_m": 3.0,
+            "HumanFollowingSuccess_range_m": [
+              1.0,
+              3.0
+            ],
+            "HumanCollision_threshold_m": 0.5
+          },
+          "configs": [
+            "track_infer_stt.yaml",
+            "track_infer_dt.yaml",
+            "track_infer_at.yaml"
+          ]
+        },
+        "source": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/habitat-lab/habitat/config/benchmark/nav/track/track_infer_stt.yaml",
+        "license": "CC-BY-NC-SA-4.0 · wsakobe/TrackVLA（仅摘录公开评测配置与指标定义）。",
+        "licensePath": "licenses/evt-bench-cc-by-nc-sa-4-0.txt",
+        "split": "STT / DT / AT · Habitat RearrangeSim-v2 协议",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "TrackVLA / EVT-Bench 官方项目主页",
+            "url": "https://pku-epic.github.io/TrackVLA-web/"
+          }
+        ]
+      },
+      {
+        "id": "evt-bench-val-episodes-stt-dt-at",
+        "title": "STT / DT / AT 三难度验证回合指令与元数据对比",
+        "shortTitle": "三难度验证回合元数据",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "对比同一 HM3D 验证场景（00892-bzCsHPLDztK）中 STT、DT 与 AT 三组首条验证回合的指令差异：STT 与 DT 给出人物衣着属性指代，AT 则要求跟随视线中的首位目标。",
+        "explanation": "摘自 wsakobe/TrackVLA data/datasets/track/{STT,DT,AT}/val/val.json.gz 第 0 条回合元数据（各 1,405 条），未包含受控 HM3D 网格或非商业演示视频。",
+        "raw": {
+          "repo": "wsakobe/TrackVLA",
+          "revision": "c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd",
+          "val_episode_counts": {
+            "STT": 1405,
+            "DT": 1405,
+            "AT": 1405
+          },
+          "sample_episodes": {
+            "STT_ep1": {
+              "episode_id": "1",
+              "scene_id": "hm3d/val/00892-bzCsHPLDztK/bzCsHPLDztK.basis.glb",
+              "episode_mode": "stt",
+              "main_humanoid_name": "male_46",
+              "instruction": "Track the man wearing a black jacket with red accents and a white shirt."
+            },
+            "DT_ep1": {
+              "episode_id": "1",
+              "scene_id": "hm3d/val/00892-bzCsHPLDztK/bzCsHPLDztK.basis.glb",
+              "episode_mode": "dt",
+              "main_humanoid_name": "female_31",
+              "instruction": "Chase the woman in a blue top and sandals."
+            },
+            "AT_ep1": {
+              "episode_id": "1",
+              "scene_id": "hm3d/val/00892-bzCsHPLDztK/bzCsHPLDztK.basis.glb",
+              "episode_mode": "at",
+              "main_humanoid_name": "female_30",
+              "instruction": "Follow the first person in your line of sight."
+            }
+          }
+        },
+        "source": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/STT/val/val.json.gz",
+        "license": "CC-BY-NC-SA-4.0 · wsakobe/TrackVLA（仅摘录验证回合 JSON 元数据字段）。",
+        "licensePath": "licenses/evt-bench-cc-by-nc-sa-4-0.txt",
+        "split": "val · STT / DT / AT（各 1,405 条）",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "DT val.json.gz（GitHub 固定提交）",
+            "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/DT/val/val.json.gz"
+          },
+          {
+            "label": "AT val.json.gz（GitHub 固定提交）",
+            "url": "https://github.com/wsakobe/TrackVLA/blob/c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd/data/datasets/track/AT/val/val.json.gz"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,23 @@
 # 更新说明
 
+## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
+
+完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：
+
+- **具身操作（`manipulation`，+2 项）**：
+  - `vima-bench`（VIMA-Bench，归入 `single-arm-general`）、`bi-dexhands`（Bi-DexHands，归入 `bimanual-dexterous`）。
+- **具身导航（`navigation`，+1 项）**：
+  - `evt-bench`（EVT-Bench，严格保留元数据与 YAML/Task 契约，不本地再分发 `CC-BY-NC-SA-4.0` 视频与 HM3D 资产）。
+- **具身推理 · 空间理解与具身问答（`embodied-reasoning / spatial-vqa`，+4 项）**：
+  - `viewspatial-bench`（ViewSpatial-Bench）、`embspatial-bench`（EmbSpatial-Bench）、`scanqa`（ScanQA，标注 `restricted` 仅摘录问答文本）、`sqa3d`（SQA3D）。
+- **品牌、素材与调研文档归档**（[brands.json](content/brands.json)、`docs/research/`）：
+  - 新增并校验 7 个官方品牌图标（`pku-marl`、`pku-epic`、`vimalabs`、`viewspatial`、`fudan-disc`、`atr-dbi`、`bigai`），连同 3 张样例/示意图、2 段演示视频及 7 份上游许可全文纳入版本控制。
+  - 新增 3 份调研审计文档：`docs/research/2026-12-06-embodied-assets-and-taxonomy-audit.md`、`docs/research/2026-12-06-embodied-benchmark-landscape-gap-analysis.md`、`docs/research/2026-12-06-embodied-strict-curation-and-enrichment-audit.md`。
+- **PR #138 全量四批汇总（62 迁移 + 30 新增 = 92 项具身评测）**：
+  - **具身操作 `manipulation`（53 项）**：单臂与通用操作 `single-arm-general`（22）、双臂与灵巧操作 `bimanual-dexterous`（13）、移动操作与家庭场景 `mobile-manipulation`（8）、真机榜与基础数据协议 `real-world-datasets`（10）。
+  - **具身推理 `embodied-reasoning`（22 项）**：空间理解与具身问答 `spatial-vqa`（16）、任务规划与决策 `task-planning`（6）。
+  - **具身导航 `navigation`（9 项）**、**运动控制与全身移动 `locomotion`（6 项）**、**具身世界模型 `world-model`（2 项）**。
+
 ## 2026-12-06 · Batch 2：新增 12 项具身操作、空间问答、导航、运动控制与世界模型评测
 
 在具身 5 主类 + 6 专题分类体系下完成 Batch 2 **12** 项核心基准收录（全站条目 **578 → 590**，具身条目 **73 → 85**），并同步补齐官方品牌与素材许可文件：
