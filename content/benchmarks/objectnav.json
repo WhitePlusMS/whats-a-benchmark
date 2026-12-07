@@ -1,0 +1,302 @@
+{
+  "id": "objectnav",
+  "status": "published",
+  "order": 28022,
+  "name": "ObjectNav (Habitat ObjectGoal Navigation)",
+  "subtitle": "在逼真三维室内环境中寻找到达指定语义类别物体的标准导航基准",
+  "category": "agents",
+  "embodied": {
+    "category": "navigation",
+    "resources": [
+      {
+        "label": "原始论文（arXiv:2006.13171）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2006.13171"
+      },
+      {
+        "label": "facebookresearch/habitat-lab 官方仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/facebookresearch/habitat-lab"
+      },
+      {
+        "label": "Habitat Challenge 2023 官方评测页面",
+        "type": "项目主页",
+        "url": "https://aihabitat.org/challenge/2023/"
+      },
+      {
+        "label": "ObjectNav 2023 任务规范演示动图（objectnav_spec_2023.gif）",
+        "type": "官方演示",
+        "url": "https://aihabitat.org/static/challenge/objectnav_spec_2023.gif"
+      },
+      {
+        "label": "objectnav_hm3d_v2.zip Episode 数据集",
+        "type": "数据集",
+        "url": "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip"
+      }
+    ],
+    "taskExample": {
+      "title": "ObjectNav-v1 单回合目标物体导航流程",
+      "steps": [
+        "在室内三维场景起点初始化智能体，并通过 objectgoal_sensor 输入目标语义类别（HM3D v2 含 chair、bed、plant、toilet、tv_monitor、sofa 六类）。",
+        "智能体每步接收第一人称视觉观察与 GPS / Compass 传感读数，在离散动作空间中执行前进、左右转向或 30° 上下俯仰观察。",
+        "当智能体判断自身进入目标类别物体任意有效视点（VIEW_POINTS）0.1 米范围时调用 stop 动作结束回合，依据 Success、SPL 与 SoftSPL 计分。"
+      ],
+      "note": "步骤依据 facebookresearch/habitat-lab 固定提交的 task/objectnav.yaml 配置整理。",
+      "sourceUrl": "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/config/habitat/task/objectnav.yaml"
+    }
+  },
+  "tags": [
+    "导航与移动",
+    "目标导航",
+    "具身仿真"
+  ],
+  "publisher": "Meta FAIR / Georgia Tech (AI Habitat)",
+  "brandIds": [
+    "meta"
+  ],
+  "year": 2020,
+  "releaseDate": "2020-06",
+  "version": "ObjectNav-v1 · HM3DSem v0.2（objectnav_hm3d_v2.zip）",
+  "kind": "original",
+  "aliases": [
+    "Habitat ObjectNav",
+    "ObjectGoal Navigation",
+    "ObjectNav HM3D v2"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "评估具身智能体在未知室内三维场景中仅凭语义类别标签搜索并导航至目标物体的能力。",
+    "task": "智能体在未见过的真实室内三维扫描环境中从随机起点出发，结合第一人称视觉与位姿传感寻找指定语义类别的任意物体实例并停在其有效视点附近。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2006.13171",
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/DATASETS.md"
+    ]
+  },
+  "taskContract": {
+    "input": "目标语义类别索引（objectgoal_sensor）、第一人称视觉图像及里程计 GPS / Compass 传感器读数（gps_sensor、compass_sensor）。",
+    "output": "ObjectNav-v1 离散动作空间（stop、move_forward、turn_left、turn_right、look_up 30°、look_down 30°）。",
+    "environment": "AI Habitat 仿真器加载 Matterport3D、HM3DSem（v0.1 / v0.2）、HSSD 或 ProcTHOR-hab 三维室内场景。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/config/habitat/task/objectnav.yaml",
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/DATASETS.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "以官方 habitat-lab DATASETS.md 索引的 objectnav_hm3d_v2.zip 为标准 HM3DSem v0.2 版本，覆盖 6 类室内家具与设施目标。",
+    "disclosure": "partial",
+    "scale": [
+      "objectnav_hm3d_v2.zip（260,304,032 字节）共含 193 个归档条目；其中 val 验证集包含 36 个场景内容文件（如 4ok3usBNeis.json.gz 含 28 个 episode）。"
+    ],
+    "splits": [
+      "公开压缩包划分为 train 与 val 两个场景目录；官方挑战赛隐藏测试集保留在 EvalAI 评测服务器。"
+    ],
+    "fields": [
+      "每个 episode JSON 记录 episode_id、scene_id、start_position、start_rotation、object_category、info（geodesic_distance、euclidean_distance、closest_goal_object_id）及 category_to_task_category_id 映射。"
+    ],
+    "files": [
+      "DATASETS.md 另索引 objectnav_mp3d_v1.zip（170 MB）、objectnav_hm3d_v1.zip（154 MB）、objectnav_hssd_v0.2.3.zip 与 objectnav_procthor-hab.zip；底层场景网格需按原协议另行获取。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/DATASETS.md",
+      "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://github.com/facebookresearch/habitat-lab",
+    "requirements": [
+      "Episode 任务 JSON 压缩包可公开直接下载；运行三维仿真评估所依赖的 Matterport3D 或 HM3D 场景网格须依据对应学术使用条款单独申请。"
+    ],
+    "sourceUrls": [
+      "https://github.com/facebookresearch/habitat-lab",
+      "https://aihabitat.org/datasets/hm3d/"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "facebookresearch/habitat-lab 代码与任务配置采用 MIT 许可；底层 Matterport3D 与 HM3D 场景资产各自遵循独立的非商业学术许可条款。",
+    "scope": "展示 MIT 许可的 habitat-lab 任务配置及 objectnav_hm3d_v2.zip 中的 episode 参数字段，不复制或再分发任何 MP3D / HM3D 三维场景网格。",
+    "boundaries": [
+      "下载或渲染 Matterport3D 与 HM3D 场景资产须遵守各自官方非商业学术许可。",
+      "跨不同场景集（MP3D vs HM3D v1/v2 vs HSSD）的结果不可直接合并对比。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/LICENSE",
+      "https://aihabitat.org/datasets/hm3d/"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+    "reason": "展示从官方 objectnav_hm3d_v2.zip 范围读取提取的验证集 episode 元数据与 objectnav.yaml 任务定义；官方动图与三维场景网格保留在官方链接。",
+    "sourceUrls": [
+      "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/config/habitat/task/objectnav.yaml"
+    ]
+  },
+  "metric": {
+    "name": "成功率（Success）、路径加权成功率（SPL）与 SoftSPL",
+    "description": "依据 task/objectnav.yaml 配置，当智能体距离目标物体有效视点（VIEW_POINTS）小于 0.1 米且调用 stop 时判定成功（Success），并结合最短测地路径计算 SPL 与 SoftSPL。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/config/habitat/task/objectnav.yaml",
+      "https://arxiv.org/abs/2006.13171"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "评估分数对场景数据集版本（MP3D、HM3D v1/v2、HSSD）、机器人物理半径与相机高度、是否允许碰撞滑动以及最大步数预算高度敏感，横向比较须严格对齐任务配置。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2006.13171",
+        "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/config/habitat/task/objectnav.yaml"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 通过 HTTP Range 读取官方 objectnav_hm3d_v2.zip（260,304,032 字节），索引共 193 个归档条目（含 val 目录下 36 个场景内容文件），并解压读取 4ok3usBNeis.json.gz（28 条 episode）。",
+      "sourceUrls": [
+        "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+        "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/DATASETS.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "ObjectNav Revisited 论文（arXiv:2006.13171）",
+      "url": "https://arxiv.org/abs/2006.13171",
+      "role": "paper"
+    },
+    {
+      "label": "facebookresearch/habitat-lab 官方仓库",
+      "url": "https://github.com/facebookresearch/habitat-lab",
+      "role": "code"
+    },
+    {
+      "label": "habitat-lab DATASETS.md（固定提交 0fb6f43f）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/DATASETS.md",
+      "role": "definition"
+    },
+    {
+      "label": "habitat-lab task/objectnav.yaml 配置（固定提交 0fb6f43f）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/config/habitat/task/objectnav.yaml",
+      "role": "code"
+    },
+    {
+      "label": "habitat-lab MIT 许可文件（固定提交 0fb6f43f）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/habitat-lab/0fb6f43ffe806a8088a171b036336c093bcf604e/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "Habitat Challenge 2023 官方页面",
+      "url": "https://aihabitat.org/challenge/2023/",
+      "role": "leaderboard"
+    },
+    {
+      "label": "HM3D 官方数据集与许可入口",
+      "url": "https://aihabitat.org/datasets/hm3d/",
+      "role": "access"
+    },
+    {
+      "label": "objectnav_hm3d_v2.zip 官方 Episode 数据包",
+      "url": "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+      "role": "data"
+    }
+  ],
+  "related": [
+    {
+      "id": "hm3d-ovon",
+      "label": "开放词汇扩展",
+      "detail": "HM3D-OVON 将闭集 6 类 ObjectNav 扩展为 379 类开放词汇自由文本目标导航。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2006.13171"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-12-06",
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "objectnav-hm3d-v2-val-bed-5",
+        "title": "HM3D v2 验证集：寻找床（bed）",
+        "shortTitle": "床目标导航回合",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在 HM3D 验证场景 00877-4ok3usBNeis 中寻找语义类别为“bed”的目标物体，从初始位置 [7.035, 2.064, 2.270] 出发并停在有效视点附近。",
+        "explanation": "取自 objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz 的第 0 条记录（episode_id 5），目标物体类别 id 为 1（bed），最近目标对象 ID 为 417，最短测地距离 5.43 米。",
+        "raw": {
+          "category_to_task_category_id": {
+            "chair": 0,
+            "bed": 1,
+            "plant": 2,
+            "toilet": 3,
+            "tv_monitor": 4,
+            "sofa": 5
+          },
+          "episode_id": "5",
+          "scene_id": "hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb",
+          "scene_dataset_config": "./data/scene_datasets/hm3d_v0.2/hm3d_annotated_basis.scene_dataset_config.json",
+          "start_position": [
+            7.03487,
+            2.06447,
+            2.26951
+          ],
+          "start_rotation": [
+            0,
+            0.73173,
+            0,
+            -0.6816
+          ],
+          "info": {
+            "geodesic_distance": 5.43339,
+            "euclidean_distance": 4.87912,
+            "closest_goal_object_id": 417
+          },
+          "object_category": "bed"
+        },
+        "source": "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+        "license": "MIT · Meta AI Habitat ObjectNav Episode 元数据（不含 HM3D 场景网格）。",
+        "licensePath": "licenses/objectnav-mit.txt",
+        "split": "val · 4ok3usBNeis · episode_id 5",
+        "excerpt": true
+      },
+      {
+        "id": "objectnav-hm3d-v2-val-toilet-0",
+        "title": "HM3D v2 验证集：寻找马桶（toilet）",
+        "shortTitle": "卫浴目标导航回合",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "在 HM3D 验证场景 00877-4ok3usBNeis 中寻找语义类别为“toilet”的目标物体，从初始位置 [1.259, -0.536, 3.301] 出发并导航至目标视点。",
+        "explanation": "取自 objectnav_hm3d_v2/val/content/4ok3usBNeis.json.gz 的第 1 条记录（episode_id 0），目标类别为 toilet（类目索引 3），最近目标对象 ID 为 86，最短测地距离 2.57 米。",
+        "raw": {
+          "episode_id": "0",
+          "scene_id": "hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb",
+          "scene_dataset_config": "./data/scene_datasets/hm3d_v0.2/hm3d_annotated_basis.scene_dataset_config.json",
+          "start_position": [
+            1.25854,
+            -0.53553,
+            3.30085
+          ],
+          "start_rotation": [
+            0,
+            0.35276,
+            0,
+            0.93571
+          ],
+          "info": {
+            "geodesic_distance": 2.57237,
+            "euclidean_distance": 2.4398,
+            "closest_goal_object_id": 86
+          },
+          "object_category": "toilet"
+        },
+        "source": "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+        "license": "MIT · Meta AI Habitat ObjectNav Episode 元数据（不含 HM3D 场景网格）。",
+        "licensePath": "licenses/objectnav-mit.txt",
+        "split": "val · 4ok3usBNeis · episode_id 0",
+        "excerpt": true
+      }
+    ]
+  }
+}

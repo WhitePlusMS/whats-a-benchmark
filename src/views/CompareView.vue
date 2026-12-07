@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
-import { byId, categoryById, embodiedCategories } from "../content/catalog";
+import {
+  byId,
+  categoryById,
+  embodiedCategoryById,
+  embodiedTopicById,
+} from "../content/catalog";
 import {
   dataAccessLabels,
   reusePolicyLabels,
@@ -76,13 +81,16 @@ const overview: Dimension[] = [
     label: "能力方向",
     value: (item) => ({
       text: item.embodied
-        ? item.embodied.tasks
-            .map(
-              (task) =>
-                embodiedCategories.find((category) => category.id === task)
-                  ?.name || task,
-            )
-            .join("、")
+        ? [
+            embodiedCategoryById.get(item.embodied.category)?.name ||
+              item.embodied.category,
+            item.embodied.topic
+              ? embodiedTopicById.get(item.embodied.topic)?.name ||
+                item.embodied.topic
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" · ")
         : categoryById.get(item.category)?.name || "",
     }),
   },

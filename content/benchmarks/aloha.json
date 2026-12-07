@@ -1,0 +1,438 @@
+{
+  "id": "aloha",
+  "status": "published",
+  "order": 28010,
+  "name": "ALOHA / Mobile ALOHA",
+  "subtitle": "双臂精细操作与移动遥操作标准化任务基准",
+  "category": "agents",
+  "embodied": {
+    "category": "manipulation",
+    "topic": "real-world-datasets",
+    "resources": [
+      {
+        "label": "ALOHA / ACT 官方项目页",
+        "type": "项目主页",
+        "url": "https://tonyzhaozh.github.io/aloha/"
+      },
+      {
+        "label": "Mobile ALOHA 官方项目页",
+        "type": "项目主页",
+        "url": "https://mobile-aloha.github.io/"
+      },
+      {
+        "label": "gym-aloha 仿真环境仓库",
+        "type": "仿真环境",
+        "url": "https://github.com/huggingface/gym-aloha"
+      },
+      {
+        "label": "lerobot/aloha_mobile_cabinet 公开数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet"
+      }
+    ],
+    "taskExample": {
+      "title": "gym-aloha 双臂插孔（AlohaInsertion-v0）阶段任务协议",
+      "steps": [
+        "左右双臂 6 自由度机械臂与夹爪按随机桌面初始位姿启动（50 Hz 关节位置控制）。",
+        "左臂夹爪拾取插座（socket），右臂夹爪拾取插头（peg），并同时保持夹持不掉落。",
+        "双臂在空中协同对准插头与插座并完成插接，使插头触及插座内部触针（达成 4 分满分即判定成功）。"
+      ],
+      "note": "步骤与 1–4 分阶段奖励标准源自 gym-aloha 官方文档，用于界定双臂协同仿真评测的成功判定规则。",
+      "sourceUrl": "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md"
+    }
+  },
+  "tags": [
+    "抓取与操作",
+    "双臂协作",
+    "真机数据集"
+  ],
+  "publisher": "Stanford IRIS Lab",
+  "brandIds": [
+    "stanford-iris-lab"
+  ],
+  "year": 2023,
+  "releaseDate": "2023-04-23",
+  "version": "ALOHA / ACT (2023-04) · Mobile ALOHA (2024-01) · gym-aloha",
+  "kind": "original",
+  "aliases": [
+    "ALOHA",
+    "Mobile ALOHA",
+    "gym-aloha",
+    "ALOHA-2"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "基于双臂低成本遥操作与 MuJoCo 仿真任务族，评测精细双臂协同操作及全身移动操作策略。",
+    "task": "覆盖桌面静态双臂任务（如插孔与方块交接）与移动底座全身双臂任务（如开关吊柜、烹饪与取物），评估策略的灵巧控制与长程泛化能力。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2304.13705",
+      "https://arxiv.org/abs/2401.02117",
+      "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "多视角 RGB 相机图像（如顶部视角 cam_high 或 top，以及左右腕部相机 cam_left_wrist / cam_right_wrist）与 14 维双臂关节位置/夹爪状态（部分真机集另含 14 维关节力矩 effort）。",
+    "output": "14 维连续控制动作，分别指定左臂 6 关节 + 夹爪与右臂 6 关节 + 夹爪的目标位置（50 Hz 控制频率；Mobile ALOHA 真机另配底盘线速度与角速度）。",
+    "environment": "仿真环境采用 MuJoCo + DM_Control 封装的 gym-aloha（TransferCube、Insertion 等）；真机平台采用双 ViperX/WidowX 机械臂与 Mobile ALOHA AgileX Tracer 移动底盘。",
+    "sourceUrls": [
+      "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+      "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/README.md",
+      "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/info.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "包含 50 回合（25,000 帧）的 MuJoCo 双臂仿真示教集与 85 回合（127,500 帧）的 Mobile ALOHA 真机移动操作集。",
+    "disclosure": "partial",
+    "scale": [
+      "lerobot/aloha_sim_insertion_human 收录 50 条人类遥操作仿真回合（每回合 500 帧，50 fps）；lerobot/aloha_mobile_cabinet 收录 85 条真机移动操作回合（共 127,500 帧，50 fps）。"
+    ],
+    "splits": [
+      "公开数据集划分为 train（sim_insertion_human 为 0:50，aloha_mobile_cabinet 为 0:85）；评测时在 gym-aloha 随机种子或真机标准化摆放协议下实测。"
+    ],
+    "fields": [
+      "480×640 RGB 视频流（top 或 cam_high / cam_left_wrist / cam_right_wrist）、14 维 observation.state、14 维 action，以及真机集中的 14 维 observation.effort。"
+    ],
+    "files": [
+      "lerobot/aloha_sim_insertion_human 与 lerobot/aloha_mobile_cabinet 仓库提供 data/chunk-000/file-000.parquet、meta/info.json 与对应多机位 MP4。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/meta/info.json",
+      "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/info.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet",
+    "requirements": [
+      "仿真环境 gym-aloha、ACT/Mobile ALOHA 代码及 LeRobot 格式公开示教数据均可免费下载使用；真机复现需配套双臂或移动底盘硬件。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet",
+      "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human",
+      "https://github.com/huggingface/gym-aloha"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "ACT、Mobile ALOHA 代码与 aloha_sim_insertion_human 标注 MIT；gym-aloha 与 aloha_mobile_cabinet 数据集标注 Apache-2.0。",
+    "scope": "展示 aloha_sim_insertion_human 与 aloha_mobile_cabinet 第 0 回合的 14 维关节轨迹抽样帧，以及 Mobile ALOHA 官方项目页吊柜操作演示录像。",
+    "boundaries": [
+      "演示轨迹属于训练示教数据，不代表特定策略在留出测试或真机评测中的成功率。"
+    ],
+    "sourceUrls": [
+      "https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/LICENSE",
+      "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/LICENSE",
+      "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/LICENSE",
+      "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 gym-aloha 双臂插孔仿真与 Mobile ALOHA 真机存放锅具任务第 0 回合的 14 自由度关节轨迹帧及官方移动操作视频。",
+    "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/data/chunk-000/file-000.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/data/chunk-000/file-000.parquet",
+      "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/data/chunk-000/file-000.parquet",
+      "https://mobile-aloha.github.io/resources/skills/use_cabinets.mp4"
+    ]
+  },
+  "metric": {
+    "name": "任务成功率与阶段奖励（1–4 分）",
+    "description": "仿真任务按接触、抓起、转移/对准、完成四个里程碑计 1–4 分，达成最高分 4 记为成功；真机任务通常按子阶段完成率与整项成功率统计。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+      "https://arxiv.org/abs/2304.13705",
+      "https://arxiv.org/abs/2401.02117"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "仿真版 gym-aloha 仅包含 TransferCube 与 Insertion 两项标准任务且缺乏真实触觉/材质形变；不同团队在真机任务上的物体摆放分布与成功判定细则存在差异。",
+      "sourceUrls": [
+        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+        "https://arxiv.org/abs/2401.02117"
+      ]
+    }
+  ],
+  "interpretation": {
+    "versionChanges": {
+      "text": "2023-04 发布初代桌面静态 ALOHA 与 ACT 基线（arXiv:2304.13705）；2024-01 发布加入移动底盘的 Mobile ALOHA（arXiv:2401.02117）；随后社区在 LeRobot 与 ALOHA-2 中形成标准化仿真 gym-aloha 与多任务数据集。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2304.13705",
+        "https://arxiv.org/abs/2401.02117",
+        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 lerobot/aloha_sim_insertion_human（固定提交 cc571a3c661df81b566dbfde3d5c1e85fcdf7884）的 data/chunk-000/file-000.parquet（855,778 字节，SHA-256 b56ca5d5cc69070b753b10578a8a0da6a4ec883e34bf9666b0c51c7c42b5c2b9），确认 episode 0 共 500 帧（50 fps）。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/meta/episodes/chunk-000/file-000.parquet"
+      ]
+    },
+    {
+      "text": "2026-12-06 核验 lerobot/aloha_mobile_cabinet（固定提交 7a752b39f7e69de7e38aee485a6bab07528a061a）的 data/chunk-000/file-000.parquet（9,040,158 字节，SHA-256 a3409d3282b2cf9a94d32b301756fbd15dca5862cc1c32973c7316dd8853c57a），确认 episode 0 共 1,500 帧（50 fps），包含 14 维状态、动作与关节力矩。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/episodes/chunk-000/file-000.parquet"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "ALOHA / ACT 论文",
+      "url": "https://arxiv.org/abs/2304.13705",
+      "role": "paper"
+    },
+    {
+      "label": "Mobile ALOHA 论文",
+      "url": "https://arxiv.org/abs/2401.02117",
+      "role": "paper"
+    },
+    {
+      "label": "ALOHA 官方项目页",
+      "url": "https://tonyzhaozh.github.io/aloha/",
+      "role": "definition"
+    },
+    {
+      "label": "Mobile ALOHA 官方项目页",
+      "url": "https://mobile-aloha.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "ACT MIT 许可（固定提交）",
+      "url": "https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "Mobile ALOHA README（固定提交）",
+      "url": "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/README.md",
+      "role": "code"
+    },
+    {
+      "label": "Mobile ALOHA MIT 许可（固定提交）",
+      "url": "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "gym-aloha 仓库",
+      "url": "https://github.com/huggingface/gym-aloha",
+      "role": "code"
+    },
+    {
+      "label": "gym-aloha 环境规范（固定提交）",
+      "url": "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "gym-aloha Apache-2.0 许可（固定提交）",
+      "url": "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "lerobot/aloha_sim_insertion_human 数据集",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human",
+      "role": "data"
+    },
+    {
+      "label": "aloha_sim_insertion_human 元信息（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/meta/info.json",
+      "role": "data"
+    },
+    {
+      "label": "aloha_sim_insertion_human 回合元数据（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/meta/episodes/chunk-000/file-000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "aloha_sim_insertion_human 轨迹 Parquet（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/data/chunk-000/file-000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "lerobot/aloha_mobile_cabinet 数据集",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet",
+      "role": "data"
+    },
+    {
+      "label": "aloha_mobile_cabinet 数据卡（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "aloha_mobile_cabinet 元信息（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/info.json",
+      "role": "data"
+    },
+    {
+      "label": "aloha_mobile_cabinet 回合元数据（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/episodes/chunk-000/file-000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "aloha_mobile_cabinet 轨迹 Parquet（固定提交）",
+      "url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/data/chunk-000/file-000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Mobile ALOHA 官方吊柜任务演示视频",
+      "url": "https://mobile-aloha.github.io/resources/skills/use_cabinets.mp4",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "aloha-sim-insertion-ep0",
+        "title": "MuJoCo 仿真轨迹 0：双臂插接（AlohaInsertion）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务指令：Insert the peg into the socket.\n左右双臂各自拾取插座与插头并在空中精准对准插接；episode 0 共 500 帧（50 fps，时长 9.98 秒）。",
+        "explanation": "摘录 lerobot/aloha_sim_insertion_human 第 0 回合的首、中、末三帧 14 维双臂关节位置与目标动作（左臂 6 关节+夹爪、右臂 6 关节+夹爪），该数据集划分全部为训练示教轨迹。",
+        "raw": {
+          "dataset": "lerobot/aloha_sim_insertion_human",
+          "revision": "cc571a3c661df81b566dbfde3d5c1e85fcdf7884",
+          "file_sha256": "b56ca5d5cc69070b753b10578a8a0da6a4ec883e34bf9666b0c51c7c42b5c2b9",
+          "task": "Insert the peg into the socket.",
+          "episode_index": 0,
+          "episode_length": 500,
+          "frames": [
+            {
+              "frame_index": 0,
+              "timestamp": 0.0,
+              "observation.state": [
+                0.0, -0.9599999785423279, 1.159999966621399, 0.0, -0.30000001192092896, 0.0, 0.0,
+                0.0, -0.9599999785423279, 1.159999966621399, 0.0, -0.30000001192092896, 0.0, 0.0
+              ],
+              "action": [
+                0.00920388475060463, -0.9341943264007568, 1.1734952926635742, -0.004601942375302315, -0.31139811873435974, -0.006135923322290182, 0.14357444643974304,
+                -0.006135923322290182, -0.9587380290031433, 1.1581555604934692, 0.013805827125906944, -0.2991262674331665, 0.03374757990241051, -0.031241489574313164
+              ],
+              "next.done": false
+            },
+            {
+              "frame_index": 250,
+              "timestamp": 5.0,
+              "observation.state": [
+                -0.00920076947659254, -0.12389619648456573, 0.8394563794136047, -0.0417117103934288, 0.449304461479187, -0.0685824453830719, 0.6751368641853333,
+                -0.3208245038986206, -0.033307697623968124, 0.8020855784416199, 0.33478280901908875, 0.6379629373550415, -0.41907989978790283, 0.7412387728691101
+              ],
+              "action": [
+                -0.00920388475060463, -0.13038836419582367, 0.8390874862670898, -0.04141748324036598, 0.44332045316696167, -0.06902913749217987, 0.12187312543392181,
+                -0.3206019997596741, -0.003067961661145091, 0.8022719621658325, 0.3160000443458557, 0.630466103553772, -0.4218447208404541, 0.7302402257919312
+              ],
+              "next.done": false
+            },
+            {
+              "frame_index": 499,
+              "timestamp": 9.979999542236328,
+              "observation.state": [
+                -0.0561184324324131, -0.0913500115275383, 0.46350082755088806, 0.039114102721214294, 0.6076186895370483, -0.03163297474384308, 0.712959885597229,
+                -0.16789260506629944, 0.10489494353532791, 0.25509583950042725, 0.3762141168117523, 1.0223501920700073, -0.4119676351547241, 0.37895673513412476
+              ],
+              "action": [
+                -0.05675728991627693, -0.09357283264398575, 0.4586602747440338, 0.03988350182771683, 0.5936505794525146, -0.026077674701809883, 0.12248344719409943,
+                -0.16873788833618164, 0.10124273598194122, 0.25003886222839355, 0.3850291967391968, 1.0154953002929688, -0.40957286953926086, -0.03918345645070076
+              ],
+              "next.done": true
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/data/chunk-000/file-000.parquet",
+        "license": "MIT · Tony Z. Zhao / lerobot/aloha_sim_insertion_human。",
+        "licensePath": "licenses/aloha-sim-mit.txt",
+        "split": "train（0:50）/ episode 0",
+        "excerpt": true
+      },
+      {
+        "id": "aloha-mobile-cabinet-ep0",
+        "title": "真机移动操作轨迹 0：打开吊柜存放锅具",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务指令：Open the top cabinet, store the pot inside it then close the cabinet.\nMobile ALOHA 移动双臂平台靠近厨房台面，打开上方吊柜门、将锅具放入柜内并关闭柜门；episode 0 共 1,500 帧（50 fps，29.98 秒）。",
+        "explanation": "摘录 lerobot/aloha_mobile_cabinet 真机数据集第 0 回合的 14 维状态、关节力矩 effort 与动作目标，并附 Mobile ALOHA 官方项目页同类吊柜操作实机演示视频。",
+        "raw": {
+          "dataset": "lerobot/aloha_mobile_cabinet",
+          "revision": "7a752b39f7e69de7e38aee485a6bab07528a061a",
+          "file_sha256": "a3409d3282b2cf9a94d32b301756fbd15dca5862cc1c32973c7316dd8853c57a",
+          "task": "Open the top cabinet, store the pot inside it then close the cabinet.",
+          "episode_index": 0,
+          "episode_length": 1500,
+          "frames": [
+            {
+              "frame_index": 0,
+              "timestamp": 0.0,
+              "observation.state": [
+                -0.0015339808305725455, -0.9648739695549011, 1.1704273223876953, -0.003067961661145091, -0.29452431201934814, 0.0015339808305725455, 0.0002902441192418337,
+                0.0, -0.9648739695549011, 1.1704273223876953, -0.0015339808305725455, -0.2929903268814087, 0.0015339808305725455, 0.0019391276873648167
+              ],
+              "observation.effort": [
+                0.0, 96.84000396728516, -269.0, 21.520000457763672, -145.260009765625, -2.690000057220459, -24.21000099182129,
+                0.0, 104.91000366210938, -309.3500061035156, 16.139999389648438, -193.6800079345703, 0.0, -102.22000122070312
+              ],
+              "action": [
+                -0.010737866163253784, -0.9418642520904541, 1.1888351440429688, 0.006135923322290182, -0.34514567255973816, -0.010737866163253784, -0.011490905657410622,
+                0.015339808538556099, -0.9572040438652039, 1.1688933372497559, -0.0015339808305725455, -0.30833014845848083, 0.0076699042692780495, 0.03723553940653801
+              ],
+              "next.done": false
+            },
+            {
+              "frame_index": 750,
+              "timestamp": 15.0,
+              "observation.state": [
+                -0.3160000443458557, 0.921922504901886, 0.748582661151886, -0.02761165425181389, -1.540116786956787, -1.136679768562317, 0.2784607708454132,
+                0.25617480278015137, 0.9526020884513855, 0.7930681109428406, -0.052155349403619766, -1.5784662961959839, 1.1765632629394531, 0.47657641768455505
+              ],
+              "observation.effort": [
+                -24.21000099182129, -624.0800170898438, 295.8999938964844, -61.87000274658203, 236.72000122070312, 376.6000061035156, -807.0,
+                0.0, -567.5900268554688, 209.82000732421875, 10.760000228881836, 142.57000732421875, -279.760009765625, -804.3099975585938
+              ],
+              "action": [
+                -0.31753402948379517, 0.8897088766098022, 0.771592378616333, -0.030679617077112198, -1.529378890991211, -1.1029322147369385, 0.020993344485759735,
+                0.2577087879180908, 0.9249904155731201, 0.8160778284072876, -0.05522330850362778, -1.5968739986419678, 1.1535536050796509, 0.06250117719173431
+              ],
+              "next.done": false
+            },
+            {
+              "frame_index": 1499,
+              "timestamp": 29.979999542236328,
+              "observation.state": [
+                -0.3037281930446625, -0.23316508531570435, 0.21322333812713623, -0.11198060214519501, -0.003067961661145091, 0.06289321184158325, 0.018834862858057022,
+                0.2853204309940338, -0.5062136650085449, 0.34821364283561707, -0.13192234933376312, 0.3635534644126892, 0.18100973963737488, 0.03825543448328972
+              ],
+              "observation.effort": [
+                -8.069999694824219, -277.07000732421875, -317.4200134277344, 0.0, -182.9199981689453, -2.690000057220459, -16.139999389648438,
+                2.690000057220459, -322.8000183105469, -260.92999267578125, 0.0, -61.87000274658203, 0.0, -56.4900016784668
+              ],
+              "action": [
+                -0.3037281930446625, -0.24390295147895813, 0.20248547196388245, -0.11351457983255386, -0.010737866163253784, 0.06289321184158325, 0.03182147443294525,
+                0.28685441613197327, -0.5184855461120605, 0.33900976181030273, -0.13345633447170258, 0.3574175238609314, 0.18100973963737488, 0.05889180302619934
+              ],
+              "next.done": true
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/data/chunk-000/file-000.parquet",
+        "license": "Apache-2.0 · lerobot/aloha_mobile_cabinet（演示视频来源 Mobile ALOHA 官方项目页）。",
+        "licensePath": "licenses/aloha-mobile-cabinet-apache-2-0.txt",
+        "split": "train（0:85）/ episode 0",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/aloha-mobile-cabinets.mp4",
+            "caption": "Mobile ALOHA 官方项目页吊柜存放锅具实机演示视频（use_cabinets.mp4）。",
+            "source": "https://mobile-aloha.github.io/resources/skills/use_cabinets.mp4"
+          }
+        ]
+      }
+    ]
+  }
+}

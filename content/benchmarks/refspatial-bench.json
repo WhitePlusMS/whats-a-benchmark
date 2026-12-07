@@ -1,0 +1,254 @@
+{
+  "id": "refspatial-bench",
+  "status": "published",
+  "order": 28006,
+  "name": "RefSpatial-Bench",
+  "subtitle": "面向多步推理与空间指代的物体及空位定位基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "空间指代",
+    "多步推理",
+    "自由空间定位",
+    "可供性预测",
+    "具身推理"
+  ],
+  "publisher": "北京智源人工智能研究院（BAAI）与北京大学等",
+  "brandIds": [
+    "baai"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-06-04",
+  "version": "NeurIPS 2025（RoboRefer 配套基准 · 277 题）",
+  "kind": "original",
+  "aliases": [
+    "Spatial Referring Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "通过多步空间关系指令评测模型在杂乱室内场景中定位物体与可用放置空位的能力。",
+    "task": "给定单张室内 RGB 图像与包含 1 至多步空间关系描述的英文指代提示，模型需预测落入目标物体或目标空位真值掩码区域内的二维坐标点。",
+    "sourceUrls": [
+      "https://zhoues.github.io/RoboRefer/",
+      "https://arxiv.org/abs/2506.04308",
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench"
+    ]
+  },
+  "taskContract": {
+    "input": "640×480 室内场景 RGB 图像（`image`）与指代文本指令（`prompt` + `suffix`，不同模型适配各自坐标提示模板）。",
+    "output": "归一化二维点坐标列表 `[(x1, y1), ...]` 或对应模型格式的 XML / JSON 坐标点。",
+    "environment": "静态空间指代点定位评测；按推理步数 `step` 与三大子任务分别统计命中掩码准确率。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+      "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
+      "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "RefSpatial-Bench 共 277 道人工标注测试题，划分为 Location、Placement 与 Unseen 三个 split。",
+    "disclosure": "complete",
+    "scale": [
+      "总计 277 条样本：Location 100 条、Placement 100 条、Unseen 77 条。"
+    ],
+    "splits": [
+      "Location 评测物体定位，Placement 评测物体放置空位定位，Unseen 评测训练期未见过的组合空间关系。"
+    ],
+    "fields": [
+      "id、image、mask、object、prompt、suffix、step（空间推理跳数，如 1 步或 3 步）。"
+    ],
+    "files": [
+      "Hugging Face 提供 Parquet 自动转换分支与按子任务组织的 PNG 图像及掩码文件。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+      "https://arxiv.org/abs/2506.04308"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+    "requirements": [
+      "测试集样本与真值掩码在 Hugging Face 公开获取，评测与汇总脚本托管于 Zhoues/RoboRefer 仓库。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+      "https://github.com/Zhoues/RoboRefer"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "BAAI/RefSpatial-Bench 数据卡与 Zhoues/RoboRefer 仓库均声明为 Apache-2.0 许可。",
+    "scope": "展示 Location 与 Placement 两条固定版本样本的原始指令文本、推理步数元数据、输入 PNG 图像与官方真值掩码图。",
+    "boundaries": [
+      "后续扩展版 RefSpatial-Expand-Bench 为独立发布数据集，与本卡收录的 277 题原版基准区分。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+      "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+    "reason": "提供 Location（单步物体指代）与 Placement（3 步空间组合空位定位）两条真实样本的输入图像与真值掩码。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+      "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet"
+    ]
+  },
+  "metric": {
+    "name": "掩码点命中准确率（Accuracy）",
+    "description": "从模型输出解析预测坐标点（支持 `[0,1]` 归一化坐标、绝对坐标、Molmo XML 或 Gemini `[0,1000]` JSON 格式），计算落入真值二值 `mask` 非零像素区域的点比例（越界点计为 0），再对全部题目取均值。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "不同模型族在官方脚本中使用各自定制的提示模板与坐标解析器（如归一化坐标、像素绝对坐标、XML 与 1000 尺度 JSON）；若跨模型横向比较，需保持各自官方坐标格式一致并核对 Unseen 与整体均分口径。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
+        "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "RoboRefer 与 RefSpatial-Bench 项目主页",
+      "url": "https://zhoues.github.io/RoboRefer/",
+      "role": "definition"
+    },
+    {
+      "label": "RoboRefer 论文（arXiv:2506.04308，NeurIPS 2025）",
+      "url": "https://arxiv.org/abs/2506.04308",
+      "role": "paper"
+    },
+    {
+      "label": "BAAI/RefSpatial-Bench 官方数据集",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+      "role": "data"
+    },
+    {
+      "label": "RefSpatial-Bench Location Parquet（d7fa7ed0）",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "RefSpatial-Bench Placement Parquet（d7fa7ed0）",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet",
+      "role": "data"
+    },
+    {
+      "label": "Zhoues/RoboRefer 官方仓库",
+      "url": "https://github.com/Zhoues/RoboRefer",
+      "role": "code"
+    },
+    {
+      "label": "官方基准推理脚本（d97a995a）",
+      "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
+      "role": "code"
+    },
+    {
+      "label": "官方掩码命中准确率汇总脚本（d97a995a）",
+      "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py",
+      "role": "code"
+    },
+    {
+      "label": "Zhoues/RoboRefer Apache-2.0 许可（d97a995a）",
+      "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "refspatial-location-0",
+        "title": "Location：单步指代定位橙色盒子",
+        "shortTitle": "Location 物体定位",
+        "type": "image",
+        "prompt": "Please point out the orange box. Your answer should be formatted as a list of tuples, i.e. [(x1, y1)], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
+        "explanation": "该样本来自 `location` split（`step = 1`），要求在多盒杂乱桌面中精准指代目标物体；官方评测通过判断模型输出的二维点是否落入对应二值分割掩码区域来计分。",
+        "raw": {
+          "id": 0,
+          "object": "the orange box",
+          "prompt": "Please point out the orange box.",
+          "suffix": "Your answer should be formatted as a list of tuples, i.e. [(x1, y1)], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
+          "step": 1
+        },
+        "source": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+        "license": "Apache-2.0 · BAAI/RefSpatial-Bench（location 第 0 条）。",
+        "licensePath": "licenses/refspatial-apache-2-0.txt",
+        "split": "location · id=0 (step=1)",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/refspatial-location-0.png",
+            "alt": "包含多个包装盒的桌面 RGB 图像，目标为其中的橙色盒子。",
+            "width": 640,
+            "height": 480,
+            "caption": "原始输入图像 `image`（640×480 PNG）。",
+            "source": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet"
+          },
+          {
+            "kind": "image",
+            "path": "images/refspatial-location-0-mask.png",
+            "alt": "橙色盒子对应的官方二值分割掩码图。",
+            "width": 640,
+            "height": 480,
+            "caption": "官方评分真值掩码 `mask`（640×480 PNG）；模型推理时不可见。",
+            "source": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet"
+          }
+        ]
+      },
+      {
+        "id": "refspatial-placement-0",
+        "title": "Placement：3 步组合指代书架顶部相框旁空位",
+        "shortTitle": "Placement 3步空位",
+        "type": "image",
+        "prompt": "Please point out the free space on the top of the wooden shelf and beside the picture frame. Your answer should be formatted as a list of tuples, i.e. [(x1, y1)], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
+        "explanation": "该样本来自 `placement` split（`step = 3`），需依次解析木质书架顶部、相框位置以及其旁侧的可用放置空域，体现 RefSpatial-Bench 的多步组合空间指代难度。",
+        "raw": {
+          "id": 0,
+          "object": "the free space on the top of the wooden shelf and beside the picture frame",
+          "prompt": "Please point out the free space on the top of the wooden shelf and beside the picture frame.",
+          "suffix": "Your answer should be formatted as a list of tuples, i.e. [(x1, y1)], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
+          "step": 3
+        },
+        "source": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet",
+        "license": "Apache-2.0 · BAAI/RefSpatial-Bench（placement 第 0 条）。",
+        "licensePath": "licenses/refspatial-apache-2-0.txt",
+        "split": "placement · id=0 (step=3)",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/refspatial-placement-0.png",
+            "alt": "包含多层木质书架与相框的室内 RGB 图像。",
+            "width": 640,
+            "height": 480,
+            "caption": "原始输入图像 `image`（640×480 PNG）。",
+            "source": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet"
+          },
+          {
+            "kind": "image",
+            "path": "images/refspatial-placement-0-mask.png",
+            "alt": "书架顶部相框旁可用空位的官方二值掩码图。",
+            "width": 640,
+            "height": 480,
+            "caption": "官方评分真值掩码 `mask`（640×480 PNG）；模型推理时不可见。",
+            "source": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet"
+          }
+        ]
+      }
+    ]
+  }
+}

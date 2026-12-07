@@ -656,7 +656,8 @@ test("WorldLeague 默认展示 GF2-1 的真实物理输入与同题轨迹门槛"
   assert.ok(sample && typeof sample.raw === "object");
   assert.equal(item.releaseDate, "2026-11-24");
   assert.deepEqual(item.brandIds, ["worldleague"]);
-  assert.ok(item.embodied?.tasks.includes("manipulation"));
+  assert.equal(item.embodied?.category, "navigation");
+  assert.ok(item.tags.includes("长步骤任务"));
   assert.equal(sample.id, "worldleague-gf2-1");
   assert.equal(sample.raw.id, "wia_household_gf2_1_v1");
   assert.equal(sample.prompt, sample.raw.objective);

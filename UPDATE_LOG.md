@@ -1,5 +1,72 @@
 # 更新说明
 
+## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
+
+完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：
+
+- **具身操作（`manipulation`，+2 项）**：
+  - `vima-bench`（VIMA-Bench，归入 `single-arm-general`）、`bi-dexhands`（Bi-DexHands，归入 `bimanual-dexterous`）。
+- **具身导航（`navigation`，+1 项）**：
+  - `evt-bench`（EVT-Bench，严格保留元数据与 YAML/Task 契约，不本地再分发 `CC-BY-NC-SA-4.0` 视频与 HM3D 资产）。
+- **具身推理 · 空间理解与具身问答（`embodied-reasoning / spatial-vqa`，+4 项）**：
+  - `viewspatial-bench`（ViewSpatial-Bench）、`embspatial-bench`（EmbSpatial-Bench）、`scanqa`（ScanQA，标注 `restricted` 仅摘录问答文本）、`sqa3d`（SQA3D）。
+- **品牌、素材与调研文档归档**（[brands.json](content/brands.json)、`docs/research/`）：
+  - 新增并校验 7 个官方品牌图标（`pku-marl`、`pku-epic`、`vimalabs`、`viewspatial`、`fudan-disc`、`atr-dbi`、`bigai`），连同 3 张样例/示意图、2 段演示视频及 7 份上游许可全文纳入版本控制。
+  - 新增 3 份调研审计文档：`docs/research/2026-12-06-embodied-assets-and-taxonomy-audit.md`、`docs/research/2026-12-06-embodied-benchmark-landscape-gap-analysis.md`、`docs/research/2026-12-06-embodied-strict-curation-and-enrichment-audit.md`。
+- **PR #138 全量四批汇总（62 迁移 + 30 新增 = 92 项具身评测）**：
+  - **具身操作 `manipulation`（53 项）**：单臂与通用操作 `single-arm-general`（22）、双臂与灵巧操作 `bimanual-dexterous`（13）、移动操作与家庭场景 `mobile-manipulation`（8）、真机榜与基础数据协议 `real-world-datasets`（10）。
+  - **具身推理 `embodied-reasoning`（22 项）**：空间理解与具身问答 `spatial-vqa`（16）、任务规划与决策 `task-planning`（6）。
+  - **具身导航 `navigation`（9 项）**、**运动控制与全身移动 `locomotion`（6 项）**、**具身世界模型 `world-model`（2 项）**。
+
+## 2026-12-06 · Batch 2：新增 12 项具身操作、空间问答、导航、运动控制与世界模型评测
+
+在具身 5 主类 + 6 专题分类体系下完成 Batch 2 **12** 项核心基准收录（全站条目 **578 → 590**，具身条目 **73 → 85**），并同步补齐官方品牌与素材许可文件：
+
+- **具身操作（`manipulation`，+2 项）**：
+  - `robomimic`（robomimic，归入 `single-arm-general`）、`molmospaces`（MolmoSpaces，归入 `mobile-manipulation`）。
+- **具身推理（`embodied-reasoning`，+4 项）**：
+  - 空间理解与具身问答（`spatial-vqa`，+3 项）：`openeqa`（OpenEQA）、`mindcube`（MindCube）、`3dsrbench`（3DSRBench）。
+  - 任务规划与决策（`task-planning`，+1 项）：`egoplan-bench2`（EgoPlan-Bench2）。
+- **具身导航（`navigation`，+3 项）**：
+  - `rxr`（RxR）、`hm3d-ovon`（HM3D-OVON）、`objectnav`（Habitat ObjectNav）。
+- **运动控制与全身移动（`locomotion`，+2 项）**：
+  - `mujoco-playground`（MuJoCo Playground）、`locomujoco`（LocoMuJoCo）。
+- **具身世界模型（`world-model`，+1 项）**：
+  - `ewmbench`（EWMBench）。
+- **品牌与本地素材集成**（[brands.json](content/brands.json)）：
+  - 新增并下载校验 5 个官方品牌图标（`arise-lab`、`agibot`、`locomujoco`、`mindcube`、`ccvl-jhu`），连同 17 张样例/示意图、4 段演示视频及 10 份上游许可全文一并纳入版本控制。
+- **分布更新**：`manipulation` 51 项（单臂与通用操作 21、双臂与灵巧操作 12、移动操作与家庭场景 8、真机榜与基础数据协议 10）、`embodied-reasoning` 18 项（空间理解与具身问答 12、任务规划与决策 6）、`navigation` 8 项、`locomotion` 6 项、`world-model` 2 项。
+
+## 2026-12-06 · Batch 1：新增 11 项核心空间理解、操作策略与世界模型评测
+
+在具身 5 主类 + 6 专题分类体系下完成 Batch 1 首批 **11** 项核心基准收录（全站条目 **567 → 578**，具身条目 **62 → 73**），并同步补齐官方品牌与素材许可文件：
+
+- **具身推理 · 空间理解与具身问答（`embodied-reasoning / spatial-vqa`，+8 项）**：
+  - `vsi-bench`（VSI-Bench）、`robovqa`（RoboVQA）、`where2place`（Where2Place）、`cv-bench`（CV-Bench）、`robospatial`（RoboSpatial-Home）、`refspatial-bench`（RefSpatial-Bench）、`mmsi-bench`（MMSI-Bench）、`erqa`（ERQA）。
+- **具身操作（`manipulation`，+2 项）**：
+  - `pusht`（Push-T，归入 `single-arm-general`）、`aloha`（ALOHA，归入 `real-world-datasets`）。
+- **具身世界模型（`world-model`，+1 项）**：
+  - `worldarena`（WorldArena，填补 `world-model` 首项收录）。
+- **品牌与本地素材集成**（[brands.json](content/brands.json)）：
+  - 新增并下载校验 5 个官方品牌图标（`real-stanford`、`stanford-iris-lab`、`worldarena`、`baai`、`nyu-visionx`），连同 19 张真实样例图、6 段演示视频及 13 份上游许可全文一并纳入版本控制。
+- **分布更新**：`manipulation` 49 项（单臂与通用操作 20、双臂与灵巧操作 12、移动操作与家庭场景 7、真机榜与基础数据协议 10）、`embodied-reasoning` 14 项（空间理解与具身问答 9、任务规划与决策 5）、`navigation` 5 项、`locomotion` 4 项、`world-model` 1 项。
+
+## 2026-12-06 · Batch 0：重构具身智能 5 主类 + 6 专题分类体系并完成存量 62 项迁移
+
+依调研方案（`docs/research/2026-12-06-embodied-assets-and-taxonomy-audit.md` 第 5 节）完成具身频道分类体系与前端筛选机制重构（不保留 `embodied.tasks` 旧格式兼容）：
+
+- **Schema 与目录定义升级**（[schema.ts](src/content/schema.ts)、[catalog.ts](src/content/catalog.ts)）：
+  - 将 `entrySchema.embodied` 从多选 `tasks` 重构为单一主分类 `category`（`manipulation` / `embodied-reasoning` / `navigation` / `locomotion` / `world-model`）与受约束二级专题 `topic`（`manipulation` 下设 `single-arm-general`、`bimanual-dexterous`、`mobile-manipulation`、`real-world-datasets`；`embodied-reasoning` 下设 `spatial-vqa`、`task-planning`；其余 3 个主类为扁平分类禁止设置 `topic`），并在 `superRefine` 中严格校验。
+  - 更新 `embodiedCategories` 为 5 主类 + 6 专题，并导出 `embodiedCategoryById` 与 `embodiedTopicById`。
+- **前后端查询、检索与 UI 统一**（[catalogQuery.ts](src/lib/catalogQuery.ts)、[ExploreView.vue](src/views/ExploreView.vue)、[CatalogFilters.vue](src/components/CatalogFilters.vue)、[DetailView.vue](src/views/DetailView.vue)、[CompareView.vue](src/views/CompareView.vue)、[search.ts](src/lib/search.ts)）：
+  - 移除 `/embodied/` 对 `topics` 的 `taskOnly` 屏蔽分支，使具身频道与模型主目录共用同一套侧栏主类 + 工具栏横向专题胶囊下钻交互。
+  - `groupedResults` 改为按 `embodied.category` 单一主类分组，彻底消除默认网格页卡片重复渲染与计数失真。
+- **全量迁移 62 项具身条目（59 项存量 + 3 项补标）**（`content/benchmarks/*.json`）：
+  - 全部 59 项既有具身 JSON（含 `ebench` 归入 `manipulation / mobile-manipulation`）及 3 项补标条目（`robolab-120` → `manipulation / single-arm-general`、`robotrack-bench` → `embodied-reasoning / spatial-vqa`、`embodiedx` → `manipulation / real-world-datasets`）完成迁移；并将原交叉标签（`双臂协作`、`长步骤任务`、`具身推理`、`导航与移动`）无重复沉淀至 `tags`。
+  - 迁移后分布：`manipulation` 47 项（单臂与通用操作 19、双臂与灵巧操作 12、移动操作与家庭场景 7、真机榜与基础数据协议 9）、`embodied-reasoning` 6 项（空间理解与具身问答 1、任务规划与决策 5）、`navigation` 5 项、`locomotion` 4 项、`world-model` 0 项（待后续批次扩充）。
+- **测试同步更新**（[catalog-query.test.ts](tests/catalog-query.test.ts)、[concrete-task-evidence.test.ts](tests/concrete-task-evidence.test.ts)）：
+  - 新增 5 主类 + 6 专题互斥计数、`/embodied/` 专题 URL 筛选与 `groupedResults` 零重复断言。
+
 ## 2026-12-06 · 清理个人头像与默认像素图，替换为高校/机构官方 Logo 或回退图标
 
 继 PR #133 随 #134 合入后，按“仅保留高校/实验室/公司/官方网站正式标识，无官方 Logo 则留空走内置回退图标”的原则完成全量替换与清理：

@@ -1,0 +1,253 @@
+{
+  "id": "where2place",
+  "status": "published",
+  "order": 28003,
+  "name": "Where2Place",
+  "subtitle": "在杂乱真实桌面与室内场景中定位符合空间关系的可用空位",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "空间可供性",
+    "空位指向",
+    "视觉问答",
+    "区域定位",
+    "具身推理"
+  ],
+  "publisher": "University of Washington 与 NVIDIA（RoboPoint 作者团队）",
+  "brandIds": [
+    "nvidia"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-06",
+  "version": "Where2Place 初版（100 张真实场景图及点/框两套测试题）",
+  "kind": "original",
+  "aliases": [
+    "Where2Place Benchmark",
+    "RoboPoint Where2Place"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "基于杂乱真实室内场景图像，评测多模态模型根据空间关系指示预测可用放置空域的能力。",
+    "task": "给定单张真实场景图像与描述空位关系的自然语言指令（支持 seen 与 unseen 两类空间关系），输出落在目标空域内的归一化二维点集或边界框坐标。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2406.10721",
+      "https://robo-point.github.io",
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "真实室内杂乱桌面或房间 RGB 图像（640×480）及空间空位定位问题文本。",
+    "output": "point 题输出归一化点坐标列表 `[(x1, y1), (x2, y2), ...]`；bbox 题输出归一化边界框 `(min_x, max_x, min_y, max_y)`，坐标均位于 `[0, 1]`。",
+    "environment": "静态单图视觉空间可供性评测；通过 `RoboPoint` 仓库 `model_vqa.py` 与 `summarize_vqa.py` 离线解析坐标并对照二值掩码计算命中率。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+      "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "100 张作者实拍杂乱环境图像，每张均配有二值空位掩码与点定位、框定位两份测试题。",
+    "disclosure": "complete",
+    "scale": [
+      "共 100 张真实环境图像，对应 100 条点定位问题与 100 条边界框定位问题，按空间关系是否见于训练分布划分为 `seen` 与 `unseen`。"
+    ],
+    "splits": [
+      "单一测试集（100 张图，含 `seen` 与 `unseen` 两个类别标签），分别以 `point_questions.jsonl` 和 `bbox_questions.jsonl` 提供两种输出格式评测。"
+    ],
+    "fields": [
+      "question_id、image、text、category，以及对应 `masks/` 目录下的真值二值掩码图。"
+    ],
+    "files": [
+      "Hugging Face 仓库包含 `images/00.jpg`–`99.jpg`、`masks/00.png`–`99.png`、`point_questions.jsonl` 与 `bbox_questions.jsonl`。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/wentao-yuan/where2place",
+    "requirements": [
+      "Hugging Face 公开提供全部图像、真值掩码与问题 JSONL，评测代码位于 wentaoyuan/RoboPoint 仓库。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/wentao-yuan/where2place",
+      "https://github.com/wentaoyuan/RoboPoint"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "Apache-2.0 · wentao-yuan/where2place 数据卡与 wentaoyuan/RoboPoint 仓库均声明采用 Apache-2.0。",
+    "scope": "展示固定版本 `point_questions.jsonl`（第 0 条 unseen）与 `bbox_questions.jsonl`（第 1 条 seen）的原题、原始图像及真值二值掩码。",
+    "boundaries": [
+      "不打包或镜像全部 100 张测试图像与掩码集。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+      "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/wentao-yuan/where2place",
+    "reason": "提供 point（unseen）与 bbox（seen）两条原题的输入 RGB 图像、JSONL 原字段及评分用真值二值掩码。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+      "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl"
+    ]
+  },
+  "metric": {
+    "name": "掩码内平均命中率（Mask Point Accuracy）",
+    "description": "官方 `summarize_vqa.py` 用正则提取预测结果中的归一化坐标，按 640×480 图像尺寸投影至像素位置（边界框则展开为框内全像素集合），统计落在真值掩码白色区域内的点占比均值。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "该基准仅含 100 张静态单帧图像且无深度或相机内参输入；官方 `summarize_vqa.py` 依赖正则解析固定元组格式并在代码里默认图像宽高为 640×480，不同模型若输出格式不匹配或未按 `point`/`bbox` 拆分对比，结果会失真。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py",
+        "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "RoboPoint 论文（arXiv:2406.10721）",
+      "url": "https://arxiv.org/abs/2406.10721",
+      "role": "paper"
+    },
+    {
+      "label": "RoboPoint 官方项目页",
+      "url": "https://robo-point.github.io",
+      "role": "definition"
+    },
+    {
+      "label": "RoboPoint 官方仓库",
+      "url": "https://github.com/wentaoyuan/RoboPoint",
+      "role": "code"
+    },
+    {
+      "label": "wentao-yuan/where2place 官方数据集",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place",
+      "role": "data"
+    },
+    {
+      "label": "Where2Place 固定数据卡（54e4be46）",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "Where2Place point_questions.jsonl（97bf68d8）",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "Where2Place bbox_questions.jsonl（97bf68d8）",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "Where2Place 官方评测脚本 summarize_vqa.py（206cb1e0）",
+      "url": "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py",
+      "role": "code"
+    },
+    {
+      "label": "RoboPoint Apache-2.0 许可（206cb1e0）",
+      "url": "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/LICENSE",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "where2place-point-0",
+        "title": "Unseen 点定位：预测两只马克杯之间的可用空位",
+        "shortTitle": "Unseen 空位点定位",
+        "type": "image",
+        "prompt": "Identify several spots within the vacant space that's between the two mugs. Your answer should be formatted as a list of tuples, i.e. [(x1, y1), (x2, y2), ...], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
+        "explanation": "该题来自 `point_questions.jsonl` 第 0 条（`unseen` 空间关系类别），要求模型识别两个马克杯之间的狭窄可用放置点；模型仅接收原始 RGB 图像输入，评分脚本再比对隐藏的二值掩码计算落点命中比例。",
+        "raw": {
+          "question_id": 0,
+          "image": "00.jpg",
+          "text": "Identify several spots within the vacant space that's between the two mugs. Your answer should be formatted as a list of tuples, i.e. [(x1, y1), (x2, y2), ...], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
+          "category": "unseen"
+        },
+        "source": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+        "license": "Apache-2.0 · wentao-yuan/where2place（question_id=0）。",
+        "licensePath": "licenses/where2place-apache-2-0.txt",
+        "split": "point_questions · question_id=0 · unseen",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/where2place-00.jpg",
+            "alt": "桌面摆放两只马克杯及周边杂物的真实场景 RGB 图像。",
+            "width": 640,
+            "height": 480,
+            "caption": "原始输入图像 `images/00.jpg`（640×480 JPEG）。",
+            "source": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/images/00.jpg"
+          },
+          {
+            "kind": "image",
+            "path": "images/where2place-00-mask.png",
+            "alt": "两只马克杯之间可用空位区域的官方真值二值掩码图。",
+            "width": 640,
+            "height": 480,
+            "caption": "官方评分真值掩码 `masks/00.png`（640×480 PNG）；模型推理时不可见。",
+            "source": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/masks/00.png"
+          }
+        ]
+      },
+      {
+        "id": "where2place-bbox-1",
+        "title": "Seen 框定位：预测黄色芥末瓶左侧的空位边界框",
+        "shortTitle": "Seen 空位框定位",
+        "type": "image",
+        "prompt": "Locate the vacant space positioned to the left of the yellow mustard bottle. Your answer should be a tuple (min_x, max_x, min_y, max_y) indicating the bounding box of the target region. min_x, max_x, min_y, max_y are normalized image coordinates between 0 and 1.",
+        "explanation": "该题来自 `bbox_questions.jsonl` 第 1 条（`seen` 空间关系类别），要求以归一化四元组框出黄色芥末瓶左侧可用桌面；官方评分时将边界框覆盖的像素与真值掩码对齐计算准确率。",
+        "raw": {
+          "question_id": 1,
+          "image": "01.jpg",
+          "text": "Locate the vacant space positioned to the left of the yellow mustard bottle. Your answer should be a tuple (min_x, max_x, min_y, max_y) indicating the bounding box of the target region. min_x, max_x, min_y, max_y are normalized image coordinates between 0 and 1.",
+          "category": "seen"
+        },
+        "source": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl",
+        "license": "Apache-2.0 · wentao-yuan/where2place（question_id=1）。",
+        "licensePath": "licenses/where2place-apache-2-0.txt",
+        "split": "bbox_questions · question_id=1 · seen",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/where2place-01.jpg",
+            "alt": "包含黄色芥末瓶及周围物体与空余桌面的真实场景 RGB 图像。",
+            "width": 640,
+            "height": 480,
+            "caption": "原始输入图像 `images/01.jpg`（640×480 JPEG）。",
+            "source": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/images/01.jpg"
+          },
+          {
+            "kind": "image",
+            "path": "images/where2place-01-mask.png",
+            "alt": "黄色芥末瓶左侧可用桌面区域的官方真值二值掩码图。",
+            "width": 640,
+            "height": 480,
+            "caption": "官方评分真值掩码 `masks/01.png`（640×480 PNG）；模型推理时不可见。",
+            "source": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/masks/01.png"
+          }
+        ]
+      }
+    ]
+  }
+}

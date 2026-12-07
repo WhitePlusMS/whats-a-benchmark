@@ -8,6 +8,7 @@ import {
   topicById,
   embodiedBenchmarks,
   embodiedCategories,
+  embodiedTopicById,
   kindLabels,
 } from "../content/catalog";
 import { sampleAccessLabels } from "../content/labels";
@@ -86,8 +87,11 @@ const {
   relaxFilters,
 } = useCatalogQuery();
 const selectedParent = computed(() =>
-  isEmbodied.value ? undefined : topicById.get(query.value.category)?.parent
-    ?? categories.find((category) => category.id === query.value.category),
+  (isEmbodied.value ? embodiedTopicById : topicById).get(query.value.category)
+    ?.parent ??
+  filterCategories.value.find(
+    (category) => category.id === query.value.category,
+  ),
 );
 // 清空过滤时复用已渲染的目录，避免重新挂载数百张卡片。
 const cachedGroups = shallowRef(groupedResults.value);

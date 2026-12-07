@@ -1,0 +1,354 @@
+{
+  "id": "molmospaces",
+  "status": "published",
+  "order": 28013,
+  "name": "MolmoSpaces",
+  "subtitle": "大规模多仿真器室内场景库与机器人移动操作评测套件",
+  "category": "agents",
+  "embodied": {
+    "category": "manipulation",
+    "topic": "mobile-manipulation",
+    "resources": [
+      {
+        "label": "MolmoSpaces 官方项目与互动演示",
+        "type": "项目主页",
+        "url": "https://molmospaces.allen.ai/"
+      },
+      {
+        "label": "MolmoSpaces 官方评测排行榜",
+        "type": "榜单",
+        "url": "https://molmospaces.allen.ai/leaderboard"
+      },
+      {
+        "label": "allenai/molmospaces 官方代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/allenai/molmospaces"
+      },
+      {
+        "label": "allenai/molmospaces Hugging Face 资产集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/allenai/molmospaces"
+      },
+      {
+        "label": "MolmoSpaces 论文（arXiv:2602.11337）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2602.11337"
+      }
+    ],
+    "taskExample": {
+      "title": "MolmoSpaces-Bench JSON 回合评测协议（以 MS-Pick 为例）",
+      "steps": [
+        "通过资源管理器拉取 molmospaces_bench_v1 或 v2 的 MuJoCo 基准 JSON 目录（每个 benchmark.json 内含完整场景、机器人初始位姿、相机参数与自然语言指令）。",
+        "调用 eval_main.py 加载继承自 JsonBenchmarkEvalConfig 的策略评测配置，按回合规范覆盖场景物体位姿并驱动 Franka、RB-Y1 或 G1 等机器人执行策略。",
+        "由任务类（如 PickTask 或 PickAndPlaceTask）的 judge_success() 依据接触与目标位移/支撑判据记录常规及 oracle 成功状态，并用 eval_to_csv.py 聚合汇总。"
+      ],
+      "note": "步骤依据 allenai/molmospaces 评测文档与任务判定源码整理；基准评测与数据生成目前仅官方支持 MuJoCo 引擎。",
+      "sourceUrl": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+    }
+  },
+  "tags": [
+    "移动操作",
+    "抓取与操作",
+    "仿真环境",
+    "多场景泛化"
+  ],
+  "publisher": "Allen Institute for AI (Ai2)",
+  "brandIds": [
+    "ai2"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-02-11",
+  "version": "v0.2.9 · MS-Bench v1 / MB-Bench v2 (2026-03)",
+  "kind": "original",
+  "aliases": [
+    "MolmoSpaces-Bench",
+    "MS-Bench",
+    "MB-Bench"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "基于 23 万+ 室内场景与 13 万物体资产，评测机器人抓取、放置、门柜与跨房间移动操作能力。",
+    "task": "依托 MolmoSpaces-Bench（MS-Bench v1 与扩展的 MB-Bench v2），评测静态操作、门柜关节操作、室内导航及长程移动操作策略在未见场景中的零样本泛化能力。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2602.11337",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "多视角 RGB 相机图像（如腕部相机 wrist_camera 与第三人称 exo_camera_1，或随机化 ZED 相机）、机器人关节状态 qpos 与自然语言任务指令（task_description 及指代表达）。",
+    "output": "按移动组（move group）字典输出控制动作，例如 arm（7 维）与 gripper（1 维）或移动底座与双臂控制指令。",
+    "environment": "资产兼容 MuJoCo、Isaac-Sim 与 ManiSkill；基准评测（eval_main.py）与数据生成现阶段官方支持 MuJoCo 经典渲染器及 Filament 高保真渲染器，支持 Franka DROID/FR3、RB-Y1、Unitree G1 等本体。",
+    "sourceUrls": [
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "生态系统涵盖逾 23 万室内环境与 13 万物体（含 4.8 万可操作物体及 4,200 万稳定抓取），并发布 MS-Bench v1（8 项核心任务家族）与 MB-Bench v2 JSON 基准套件。",
+    "disclosure": "complete",
+    "scale": [
+      "资产规模包含 120 个手工精建 iTHOR 场景、约 12 万个 ProcTHOR 场景、约 11 万个 ProcTHOR-Objaverse 场景与约 11 万个 Holodeck 多房间场景，以及 13 万物体资产。"
+    ],
+    "splits": [
+      "场景与基准按数据来源与 split 组织（如 ithor、procthor-10k-train/val/test、procthor-objaverse-train/val、holodeck-objaverse-train/val）；榜单稳定版本固定为 v0.2.9。"
+    ],
+    "fields": [
+      "单回合 JSON 规范包含 source、house_index、scene_dataset、data_split、robot（init_qpos）、cameras（相机位姿与 fov）、scene_modifications（object_poses）与 task/language 目标描述。"
+    ],
+    "files": [
+      "Hugging Face allenai/molmospaces 与 R2 桶按 mujoco__/isaac__ 分发资产包；基准集包含 molmospaces-bench-v1（Close-v1、Open-v1、Pick-v1.1、PnP-v1 等）与 molmospaces-bench-v2（Pick-v2-classic/filament/rand-cam、PnP-v2、PnP-next-to-v2、PnP-color-v2）。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2602.11337",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/mb-bench.md",
+      "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/allenai/molmospaces",
+    "requirements": [
+      "代码仓库可通过 PyPI（molmo-spaces==0.2.9）或源码安装，场景、物体、抓取与基准 JSON 集通过 Hugging Face 或官方公开 R2 端点自动下载。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/allenai/molmospaces",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "allenai/molmospaces 代码与文档采用 Apache-2.0；非 Objaverse 数据子集采用 CC-BY-4.0；Objaverse 子集采用 ODC-BY-1.0（含部分 CC-BY-NC 物体，可通过 MLSPACES_LICENSE_POLICY=commercial_safe 过滤）。",
+    "scope": "展示 Apache-2.0 仓库文档中的多仿真器渲染图、Franka DROID 与 RB-Y1 机器人示意图，以及公开评测文档中的 JSON 回合规范示例。",
+    "boundaries": [
+      "仅展示 Apache-2.0 仓库内公开图像与回合 JSON 结构规范，不搬运带非商业条款的 Objaverse 网格资产；真机或第三方策略榜单成绩以官方排行榜入口为准。"
+    ],
+    "sourceUrls": [
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/LICENSE",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+      "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供官方评测文档所载 MS-Pick 回合 JSON 规范、PickAndPlaceTask 支撑判定规则以及多仿真器与 Franka DROID / RB-Y1 机器人视觉示意。",
+    "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+    "sourceUrls": [
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_and_place_task.py"
+    ]
+  },
+  "metric": {
+    "name": "任务成功率（终态 Success / Oracle Success）",
+    "description": "eval_to_csv.py 支持同时统计回合终态成功与过程中曾满足成功条件的 oracle 成功（--success-condition both），如 PickTask 要求物体仅与机器人接触且抬升超过 succ_pos_threshold（默认 0.01 m）。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+      "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "当前数据生成与基准评测管线仅在 MuJoCo 中完整受支持（Isaac 与 ManiSkill 主要提供场景与资产渲染）；此外渲染器版本（classic vs filament）、随机相机视角及 oracle 与终态成功口径差异会直接影响分数对比。",
+      "sourceUrls": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/mb-bench.md"
+      ]
+    },
+    {
+      "text": "部分 Objaverse 转换物体带有 CC-BY-NC 或 BY-NC-SA 许可限制，商业安全评测需显式启用 MLSPACES_LICENSE_POLICY=commercial_safe 过滤；且论文验证显示策略对提示词措辞、初始关节角与相机遮挡较为敏感。",
+      "sourceUrls": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+        "https://arxiv.org/abs/2602.11337"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 allenai/molmospaces 固定提交 17182619801e91367d20ae823fb5fec3d311166c 与 HF 数据集 allenai/molmospaces 固定提交 5f802a46816ffc3520e59b5ef49fa8dafee8eeca，确认 MS-Bench v1（Close-v1/Open-v1/Pick-v1.1/PnP-v1）与 MB-Bench v2 评测命令与任务判定代码。",
+      "sourceUrls": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+        "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "MolmoSpaces 论文（arXiv:2602.11337）",
+      "url": "https://arxiv.org/abs/2602.11337",
+      "role": "paper"
+    },
+    {
+      "label": "allenai/molmospaces README（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "MolmoSpaces Apache-2.0 许可（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "MolmoSpaces 评测文档与回合 JSON 示例（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "MS-Bench v1 评测清单（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+      "role": "data"
+    },
+    {
+      "label": "MB-Bench v2 评测清单（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/mb-bench.md",
+      "role": "data"
+    },
+    {
+      "label": "PickTask 成功判定源码（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py",
+      "role": "code"
+    },
+    {
+      "label": "PickAndPlaceTask 成功判定源码（固定提交）",
+      "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_and_place_task.py",
+      "role": "code"
+    },
+    {
+      "label": "allenai/molmospaces Hugging Face 数据集",
+      "url": "https://huggingface.co/datasets/allenai/molmospaces",
+      "role": "data"
+    },
+    {
+      "label": "allenai/molmospaces 数据卡（固定提交）",
+      "url": "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "molmospaces-ms-pick-episode-spec",
+        "title": "MS-Pick 回合规范：procthor-objaverse 抓取任务（house_2115）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务指令：Pick up a white bowl\n在 procthor-objaverse 验证集室内场景（house_index 2115）中，Franka DROID 机械臂依据腕部相机（wrist_camera）与外置视角相机（exo_camera_1）观测，将指定白色碗抬升至目标高度以上且仅与机器人发生接触。",
+        "explanation": "摘录自官方评测文档 Sample Episode Spec（house_index 2115，franka_droid）与 PickTask 判定参数，并附多仿真器同场景渲染对比图与 Franka DROID 模型图。",
+        "raw": {
+          "repo": "allenai/molmospaces",
+          "revision": "17182619801e91367d20ae823fb5fec3d311166c",
+          "house_index": 2115,
+          "scene_dataset": "procthor-objaverse",
+          "data_split": "val",
+          "robot": {
+            "robot_name": "franka_droid",
+            "init_qpos": {
+              "arm": [-0.024, -0.737, -0.007, -2.327, -0.038, 1.59, 0.02],
+              "gripper": [0.003, 0.003]
+            }
+          },
+          "cameras": [
+            {
+              "name": "wrist_camera",
+              "fov": 56.74
+            },
+            {
+              "name": "exo_camera_1",
+              "fov": 71.0
+            }
+          ],
+          "task": {
+            "task_cls": "molmo_spaces.tasks.pick_task.PickTask",
+            "pickup_obj_name": "bowl_f159d8f5528715d01c1bddd6ef86dbcb_1_0_2",
+            "pickup_obj_start_pose": [2.03, 3.97, 0.82, 0.0, 0.0, 0.71, 0.71],
+            "pickup_obj_goal_pose": [2.03, 3.97, 0.87, 0.0, 0.0, 0.71, 0.71],
+            "succ_pos_threshold": 0.01
+          },
+          "language": {
+            "task_description": "Pick up a white bowl",
+            "referral_expressions": {
+              "pickup_obj_name": "white bowl"
+            }
+          }
+        },
+        "source": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+        "license": "Apache-2.0 · Allen Institute for AI (allenai/molmospaces)。",
+        "licensePath": "licenses/molmospaces-apache-2-0.txt",
+        "split": "procthor-objaverse val · Sample Episode Spec",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/molmospaces-multi-sim.jpg",
+            "alt": "同一 MolmoSpaces 室内厨房场景分别在 MuJoCo、Isaac 与 ManiSkill 中的渲染效果对比",
+            "width": 3440,
+            "height": 860,
+            "caption": "MolmoSpaces 同一室内场景在 MuJoCo、Isaac 与 ManiSkill 三个仿真器中的同步渲染视图。",
+            "source": "https://raw.githubusercontent.com/allenai/molmospaces/17182619801e91367d20ae823fb5fec3d311166c/docs/images/Multi_Simulator_Pan.jpg"
+          },
+          {
+            "kind": "image",
+            "path": "images/molmospaces-franka-droid.png",
+            "alt": "MolmoSpaces Franka DROID 机械臂仿真资产视图",
+            "width": 800,
+            "height": 600,
+            "caption": "MS-Bench v1 基准默认使用的 Franka DROID 单臂操作平台资产。",
+            "source": "https://raw.githubusercontent.com/allenai/molmospaces/17182619801e91367d20ae823fb5fec3d311166c/docs/images/robots/img_franka_droid.png"
+          }
+        ]
+      },
+      {
+        "id": "molmospaces-mb-bench-mobile-and-pnp",
+        "title": "MB-Bench 移动操作与多任务评测矩阵（PnP / RB-Y1）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "汇总 MolmoSpaces-Bench v1（Close/Open/Pick/PnP）与 MolmoBot Benchmark v2（classic/filament/rand-cam、NextTo、Color）评测套件目录、控制时序参数以及移动双臂本体 RB-Y1 平台配置。",
+        "explanation": "基于 ms-bench.md、mb-bench.md 与 pick_and_place_task.py 整理多任务套件与放置支撑判定规则，配以 RB-Y1 移动双臂仿真平台图像。",
+        "raw": {
+          "repo": "allenai/molmospaces",
+          "revision": "17182619801e91367d20ae823fb5fec3d311166c",
+          "eval_timing_defaults": {
+            "policy_dt_ms": 66.0,
+            "ctrl_dt_ms": 2.0,
+            "sim_dt_ms": 2.0,
+            "task_horizon": 500
+          },
+          "ms_bench_v1": [
+            "Close-v1 (ithor/FrankaCloseDataGenConfig)",
+            "Open-v1 (ithor/FrankaOpenDataGenConfig)",
+            "Pick-v1.1 (procthor-10k/FrankaPickDroidMiniBench)",
+            "PnP-v1 (procthor-10k/FrankaPickandPlaceDroidMiniBench)"
+          ],
+          "mb_bench_v2": [
+            "Pick-v1.5 (procthor-10k)",
+            "Pick-v2-classic / Pick-v2-filament / Pick-v2-rand-cam (procthor-objaverse/FrankaPickHardBench)",
+            "PnP-v2 / PnP-next-to-v2 / PnP-color-v2"
+          ],
+          "pnp_success_check": "is_object_supported_by_body + relative-pose carry-forward"
+        },
+        "source": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/mb-bench.md",
+        "license": "Apache-2.0 · Allen Institute for AI (allenai/molmospaces)。",
+        "licensePath": "licenses/molmospaces-apache-2-0.txt",
+        "split": "MS-Bench v1 & MB-Bench v2 · 套件与控制时序配置",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/molmospaces-rby1.png",
+            "alt": "MolmoSpaces 支持的 Rainbow Robotics RB-Y1 轮式双臂移动操作机器人模型",
+            "width": 800,
+            "height": 600,
+            "caption": "MolmoSpaces 生态系统内集成的 RB-Y1 移动双臂操作平台（支持 cuRobo 规划）。",
+            "source": "https://raw.githubusercontent.com/allenai/molmospaces/17182619801e91367d20ae823fb5fec3d311166c/docs/images/robots/img_rby1.png"
+          }
+        ]
+      }
+    ]
+  }
+}

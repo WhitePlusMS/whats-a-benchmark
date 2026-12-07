@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useId } from "vue";
-import { kindLabels, topicById } from "../content/catalog";
+import { embodiedTopicById, kindLabels, topicById } from "../content/catalog";
 import type { Category } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
 import type {
@@ -23,7 +23,11 @@ const props = defineProps<{
 const emit = defineEmits<{ change: [key: CatalogFilterKey, value: string] }>();
 // 桌面和手机复用同一套控件，各实例仍有唯一的 label/id。
 const id = useId();
-const selectedCategory = computed(() => props.taskOnly ? props.query.category : topicById.get(props.query.category)?.parent.id ?? props.query.category);
+const selectedCategory = computed(
+  () =>
+    (props.taskOnly ? embodiedTopicById : topicById).get(props.query.category)
+      ?.parent.id ?? props.query.category,
+);
 function namedOptions(values: Set<string>, labels: Readonly<Record<string, string>>) {
   return [...values].map((value) => ({ value, label: labels[value] ?? value }));
 }

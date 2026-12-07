@@ -1,0 +1,318 @@
+{
+  "id": "ewmbench",
+  "status": "published",
+  "order": 28014,
+  "name": "EWMBench",
+  "subtitle": "面向具身世界模型的视觉场景一致性、运动正确性与语义对齐评测基准",
+  "category": "agents",
+  "embodied": {
+    "category": "world-model",
+    "resources": [
+      {
+        "label": "EWMBench 论文（arXiv:2505.09694）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2505.09694"
+      },
+      {
+        "label": "AgibotTech/EWMBench 官方评测代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/AgibotTech/EWMBench"
+      },
+      {
+        "label": "agibot-world/EWMBench 公开评测数据集（CC-BY-NC-SA-4.0）",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/agibot-world/EWMBench"
+      },
+      {
+        "label": "agibot-world/EWMBench-model 评测用微调权重",
+        "type": "模型权重",
+        "url": "https://huggingface.co/agibot-world/EWMBench-model"
+      }
+    ],
+    "taskExample": {
+      "title": "EWMBench 多维度世界模型视频推演评测流水线",
+      "steps": [
+        "准备与 gt_dataset 对齐的生成样本目录（<name>_dataset/task_id/episode_id/trial_id/video/frame_*.jpg），并读取每条回合 prompt/init_frame.png 与 introduction.txt。",
+        "运行 processing.sh（基于微调 YOLO-World 检测夹爪并提取轨迹 traj/traj.npy 与 gripper_detection/video.mp4）。",
+        "调用 evaluate.py 按 config.yaml 配置计算场景一致性（DINOv2）、轨迹一致性（HSD/DYN/NDTW）、语义对齐与逻辑约束（Qwen2.5-VL + CLIPScore/BLEU-4）及多试次多样性（CLIP ViT-B/32），输出汇总表 ewmbm_final_table.csv。"
+      ],
+      "note": "步骤依据 AgibotTech/EWMBench 官方 README.md、evaluate.py 与 EWMBench 模块源码整理；真实视频帧文件需从官方 Hugging Face 数据集获取。",
+      "sourceUrl": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/evaluate.py"
+    }
+  },
+  "tags": [
+    "世界模型",
+    "物理一致性",
+    "视频预测",
+    "语义对齐"
+  ],
+  "publisher": "AgiBot (智元机器人) / SJTU / CUHK MMLab",
+  "brandIds": [
+    "agibot"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-05-14",
+  "version": "arXiv:2505.09694 (2025-05)",
+  "kind": "original",
+  "aliases": [
+    "EWMBM",
+    "Embodied World Model Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "从视觉场景一致性、运动轨迹正确性与语义及逻辑约束对齐三维度评测具身世界模型。",
+    "task": "评估文本与初始图像条件驱动的具身视频生成模型在物理合理性、机械爪运动轨迹保真度及任务步骤语义连贯性上的实际可用性。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2505.09694",
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "真值参考集（gt_dataset）提供的每回合首帧图像（init_frame.png）与任务文本说明（introduction.txt）。",
+    "output": "世界模型为同一任务回合生成的多组帧序列（{model}_dataset/<task_id>/<episode_id>/<trial_id>/video/frame_*.jpg），用于逐维度对比真值视频与文本描述。",
+    "environment": "离线多模态评测工具链（Python 3.10+ / CUDA 11.8），依赖微调 DINOv2、微调 YOLO-World、Qwen2.5-VL-7B-Instruct、CLIP ViT-B/16 与 CLIP ViT-B/32。",
+    "sourceUrls": [
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/README.md",
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/config.yaml"
+    ]
+  },
+  "dataProfile": {
+    "summary": "从 AgiBot World 采样的真值操作任务帧序列与多模型生成视频对比集，按 task_id / episode_id / trial_id 三级目录组织。",
+    "disclosure": "partial",
+    "scale": [
+      "数据取自 AgiBot World 真实机器人多任务操作视频，按任务目录、回合与多试次（1/2/3）组织，用于同时计算生成精度与同回合多试次多样性。"
+    ],
+    "splits": [
+      "agibot-world/EWMBench 数据卡声明 gt 划分（对应 generated_samples.tar），配对 gt_dataset 真值参考目录供离线比较。"
+    ],
+    "fields": [
+      "每回合包含 prompt/init_frame.png、prompt/introduction.txt、video/frame_*.jpg，以及预处理输出的 gripper_detection/video.mp4 与 traj/traj.npy。"
+    ],
+    "files": [
+      "AgibotTech/EWMBench 提供 evaluate.py、config.yaml 与 EWMBench/ 各维度评测脚本；agibot-world/EWMBench 托管 generated_samples.tar；EWMBench-model 托管 DINOv2 与 YOLO-World 检查点。"
+    ],
+    "sourceUrls": [
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/README.md",
+      "https://huggingface.co/datasets/agibot-world/EWMBench/blob/f34913d607c891f4a9805e6788e8142f9cad40dc/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/agibot-world/EWMBench",
+    "requirements": [
+      "评测脚本、数据集压缩包与微调检测/特征模型均已公开，按 config.yaml 配置本地权重路径并运行 processing.sh 预处理后即可执行评测。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/agibot-world/EWMBench",
+      "https://huggingface.co/agibot-world/EWMBench-model",
+      "https://github.com/AgibotTech/EWMBench"
+    ]
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "AgibotTech/EWMBench 代码仓库与 agibot-world/EWMBench 数据集均采用 CC-BY-NC-SA-4.0（知识共享署名—非商业性使用—相同方式共享 4.0）。",
+    "scope": "仅记录评测维度配置、提示词模板与指标公式参数，所有 CC-BY-NC-SA-4.0 视频与图像数据集均保留在官方 Hugging Face 与 GitHub 入口访问。",
+    "boundaries": [
+      "CC-BY-NC-SA-4.0 明确限制商业使用且衍生再分发须遵循相同许可；原始视频帧与生成回放仅通过官方链接查阅。"
+    ],
+    "sourceUrls": [
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/README.md",
+      "https://huggingface.co/datasets/agibot-world/EWMBench/blob/f34913d607c891f4a9805e6788e8142f9cad40dc/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 EWMBench 官方语义对齐提示词模板与三维指标配置参数原型，完整视频帧文件通过官方数据集链接查看。",
+    "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py",
+    "sourceUrls": [
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py",
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/trajectory_consistency.py"
+    ]
+  },
+  "metric": {
+    "name": "三维评测指标（Scene Consistency · Trajectory Consistency · Semantics / Logic · Diversity）",
+    "description": "分别评估场景一致性（微调 DINOv2 邻帧与首帧块特征余弦均值）、轨迹一致性（夹爪二维轨迹的 HSD/DYN/NDTW 归一化分）、语义对齐（Qwen2.5-VL 复述与真值的 BLEU-4/CLIPScore 及逻辑约束判定）与多试次多样性（CLIP ViT-B/32 特征余弦距离）。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/__init__.py",
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/trajectory_consistency.py",
+      "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/scene_consistency.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "部分轨迹指标（hsd、dyn、ndtw）采用经验上界常数（24.979、22.519、50.202）做线性截断归一化，且缺帧比例超过 80% 时直接判零；此外语义与逻辑约束依赖 Qwen2.5-VL 自动解析与 JSON 修复，提示或模型版本变动会影响复现口径。",
+      "sourceUrls": [
+        "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/trajectory_consistency.py",
+        "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py"
+      ]
+    },
+    {
+      "text": "当前评测聚焦文本/首帧条件下的顶视角桌面操作视频生成质量，未直接包含闭环物理仿真器中策略执行成功率检验。",
+      "sourceUrls": [
+        "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py",
+        "https://arxiv.org/abs/2505.09694"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 AgibotTech/EWMBench 固定提交 3a5531c0e6b6be51431251ed5617b9e48c852098 全部评测源码，并核对 agibot-world/EWMBench 数据卡固定提交 f34913d607c891f4a9805e6788e8142f9cad40dc 的 CC-BY-NC-SA-4.0 许可条款。",
+      "sourceUrls": [
+        "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/__init__.py",
+        "https://huggingface.co/datasets/agibot-world/EWMBench/blob/f34913d607c891f4a9805e6788e8142f9cad40dc/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "EWMBench 论文（arXiv:2505.09694）",
+      "url": "https://arxiv.org/abs/2505.09694",
+      "role": "paper"
+    },
+    {
+      "label": "AgibotTech/EWMBench 官方仓库",
+      "url": "https://github.com/AgibotTech/EWMBench",
+      "role": "code"
+    },
+    {
+      "label": "AgibotTech/EWMBench README（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "EWMBench config.yaml（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/config.yaml",
+      "role": "readme"
+    },
+    {
+      "label": "EWMBench evaluate.py 入口脚本（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/evaluate.py",
+      "role": "code"
+    },
+    {
+      "label": "EWMBench 核心调度与汇总模块（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/__init__.py",
+      "role": "code"
+    },
+    {
+      "label": "EWMBench 语义与逻辑约束提示词模块（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py",
+      "role": "code"
+    },
+    {
+      "label": "EWMBench 轨迹一致性模块（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/trajectory_consistency.py",
+      "role": "code"
+    },
+    {
+      "label": "EWMBench 场景一致性模块（固定提交）",
+      "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/scene_consistency.py",
+      "role": "code"
+    },
+    {
+      "label": "agibot-world/EWMBench 数据集主页",
+      "url": "https://huggingface.co/datasets/agibot-world/EWMBench",
+      "role": "data"
+    },
+    {
+      "label": "agibot-world/EWMBench 数据卡（固定提交）",
+      "url": "https://huggingface.co/datasets/agibot-world/EWMBench/blob/f34913d607c891f4a9805e6788e8142f9cad40dc/README.md",
+      "role": "access"
+    },
+    {
+      "label": "agibot-world/EWMBench-model 权重主页",
+      "url": "https://huggingface.co/agibot-world/EWMBench-model",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "ewmbench-semantics-caption-prompt",
+        "title": "语义对齐与逻辑约束评测提示词规范（caption.py）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "EWMBench 使用 Qwen2.5-VL-7B-Instruct 对顶视角机器人视频执行四项结构化解析，显式检查是否误生成人类手部、动作先后顺序与物理障碍约束，随后与真值描述计算 BLEU-4 与 CLIPScore。",
+        "explanation": "取自 AgibotTech/EWMBench/EWMBench/caption.py 与 semantics.py 的官方评估提示词及输出字段结构，原始视频样本需从 Hugging Face 官方数据集读取。",
+        "raw": {
+          "repo": "AgibotTech/EWMBench",
+          "revision": "3a5531c0e6b6be51431251ed5617b9e48c852098",
+          "vlm_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+          "anomaly_rule": "There should be no human hands in the video; if human hands appear, note them as abnormal and a violation of logical constraints.",
+          "output_schema": {
+            "General": "Brief description on tasks the robotic is performing.",
+            "Events": "Chronological list of all actions.",
+            "Logical_Constraints": "Key actions, their constraints, and whether they are satisfied.",
+            "Overall_Constraints": "True if the logical constraints are satisfied, false otherwise."
+          },
+          "semantics_eval_configs": [
+            {
+              "metric_type": "BLEUScore",
+              "key": "General",
+              "bleu_n_gram": 4
+            },
+            {
+              "metric_type": "CLIPScore",
+              "key": "General",
+              "clip_ckpt": "openai/clip-vit-base-patch16"
+            }
+          ]
+        },
+        "source": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py",
+        "license": "CC-BY-NC-SA-4.0 · AgibotTech/EWMBench（仅摘录公开代码配置与提示结构）。",
+        "split": "semantics 维度 · Qwen2.5-VL + BLEU-4 / CLIPScore",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "EWMBench 公开视频数据集（Hugging Face）",
+            "url": "https://huggingface.co/datasets/agibot-world/EWMBench"
+          }
+        ]
+      },
+      {
+        "id": "ewmbench-trajectory-and-scene-config",
+        "title": "轨迹一致性（HSD/DYN/NDTW）与场景一致性评测参数",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "EWMBench 基于微调 YOLO-World 提取的二维夹爪轨迹计算 Hausdorff 空间距离（hsd）、速度/加速度动力学分布（dyn）与归一化动态时间规整（ndtw），并结合微调 DINOv2 特征衡量帧间视觉稳定性。",
+        "explanation": "汇总 AgibotTech/EWMBench 中 trajectory_consistency.py、scene_consistency.py 与 config.yaml 的核心算法参数与归一化上界。",
+        "raw": {
+          "repo": "AgibotTech/EWMBench",
+          "revision": "3a5531c0e6b6be51431251ed5617b9e48c852098",
+          "trajectory_consistency": {
+            "invalid_ratio_cutoff": 0.8,
+            "dynamics_formula": "0.007 * vel_score + 0.003 * acc_score",
+            "normalization_max": {
+              "hsd_max": 24.979,
+              "dyn_max": 22.519,
+              "ndtw_max": 50.202
+            }
+          },
+          "scene_consistency": {
+            "backbone": "finetuned DINOv2 (518px padded patch tokens)",
+            "frame_formula": "(sim_pre + sim_fir) / 2"
+          },
+          "diversity": {
+            "backbone": "CLIP ViT-B/32 (224px)",
+            "metric": "mean(1 - cos_sim) across episode trials"
+          }
+        },
+        "source": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/trajectory_consistency.py",
+        "license": "CC-BY-NC-SA-4.0 · AgibotTech/EWMBench（仅摘录公开评测指标计算参数）。",
+        "split": "trajectory_consistency & scene_consistency & diversity 维度",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "EWMBench config.yaml（GitHub 固定提交）",
+            "url": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/config.yaml"
+          }
+        ]
+      }
+    ]
+  }
+}

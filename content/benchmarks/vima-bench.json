@@ -1,0 +1,346 @@
+{
+  "id": "vima-bench",
+  "status": "published",
+  "order": 28024,
+  "name": "VIMA-Bench",
+  "subtitle": "面向多模态提示通用机器人操作的四级系统性泛化评测基准",
+  "category": "agents",
+  "embodied": {
+    "category": "manipulation",
+    "topic": "single-arm-general",
+    "resources": [
+      {
+        "label": "VIMA 官方项目主页",
+        "type": "项目主页",
+        "url": "https://vimalabs.github.io/"
+      },
+      {
+        "label": "vimalabs/VIMABench 官方基准代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/vimalabs/VIMABench"
+      },
+      {
+        "label": "vimalabs/VIMA 模型与策略代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/vimalabs/VIMA"
+      },
+      {
+        "label": "VIMA ICML 2023 论文（arXiv:2210.03094）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2210.03094"
+      },
+      {
+        "label": "VIMA/VIMA-Data 65 万条专家轨迹数据集（Hugging Face）",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/VIMA/VIMA-Data"
+      }
+    ],
+    "taskExample": {
+      "title": "VIMA-Bench 多模态提示实例化与四级泛化评测流程",
+      "steps": [
+        "从 ALL_PARTITIONS 选定评测泛化层级（placement_generalization、combinatorial_generalization、novel_object_generalization 或 novel_task_generalization），并通过 PARTITION_TO_SPECS 加载对应任务配置与种子。",
+        "调用 env.reset() 获取融合文本模板与图像占位符的多模态提示（env.prompt、env.prompt_assets）以及前视、顶视对齐的 RGB 与实例分割观测。",
+        "策略按自回归或闭环方式输出机械臂抓取位姿（pose0_position、pose0_rotation）与放置位姿（pose1_position、pose1_rotation），在 PyBullet 桌面仿真环境中完成 17 类操作任务并统计任务成功率。"
+      ],
+      "note": "步骤依据 vimalabs/VIMABench 固定提交的 README.md 与 task_suite 任务实现整理。",
+      "sourceUrl": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md"
+    }
+  },
+  "tags": [
+    "抓取与操作",
+    "多模态提示",
+    "模仿学习",
+    "仿真环境"
+  ],
+  "publisher": "Stanford Vision and Learning Lab / NVIDIA / Caltech / UT Austin",
+  "brandIds": [
+    "vimalabs"
+  ],
+  "year": 2023,
+  "releaseDate": "2022-10-06",
+  "version": "ICML 2023 · VIMABench 17 Tasks / 4-Level Protocol",
+  "kind": "original",
+  "aliases": [
+    "VIMA",
+    "VIMABench"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "以图文交错的多模态提示统一描述桌面操作任务，按四级泛化协议评测通用机器人策略。",
+    "task": "覆盖简单物体操控、视觉目标到达、新概念落地、单样本视频模仿、视觉约束满足与视觉推理 6 大类共 17 项 PyBullet 桌面操作任务，通过物体与纹理组合程序化生成数千个任务实例。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2210.03094",
+      "https://vimalabs.github.io/",
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "交错包含自然语言指令模板与目标物体/场景图像占位符的多模态提示（prompt 与 prompt_assets），以及前视与顶视对齐 RGB 图像（rgb）、实例分割图（segm）和末端执行器类型离散标识（ee:吸盘或刮刀）。",
+    "output": "机械臂抓取位姿（pose0_position、pose0_rotation）与放置位姿（pose1_position、pose1_rotation），其中位置为桌面二维坐标（[0.25, -0.5] 至 [0.75, 0.50]），朝向为四元数。",
+    "environment": "基于 PyBullet 的 UR5 机械臂桌面仿真环境（Python >= 3.9），默认设置 hide_arm_rgb=True 以避免机械臂遮挡桌面物体观测。",
+    "sourceUrls": [
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md",
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/instruction_following/simple_manipulation.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "基准包含 17 项程序化任务与 4 级泛化测试划分，配套 VIMA-Data 提供 65 万条专家示教轨迹。",
+    "disclosure": "complete",
+    "scale": [
+      "评测端涵盖 6 大能力组共 17 个任务；训练数据集 VIMA-Data 含 13 项任务的 650,000 条 Oracle 成功轨迹（600K 训练 + 50K 验证）。"
+    ],
+    "splits": [
+      "评测划分四级递进泛化协议：L1 placement_generalization、L2 combinatorial_generalization、L3 novel_object_generalization 与 L4 novel_task_generalization。"
+    ],
+    "fields": [
+      "VIMA-Data 每条轨迹目录包含 rgb_front、rgb_top 帧目录以及 obs.pkl（分割图与末端执行器状态）、action.pkl（Oracle 动作）与 trajectory.pkl（步数、任务与物体元数据）。"
+    ],
+    "files": [
+      "vimalabs/VIMABench 的 partition_files/*.yaml 定义各泛化级别允许的物体、纹理与任务清单；VIMA/VIMA-Data 托管于 Hugging Face 公开仓库。"
+    ],
+    "sourceUrls": [
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/datasheet.md",
+      "https://huggingface.co/datasets/VIMA/VIMA-Data/blob/f35cee89382278b8d63d6d6f9c27cfeda3deb3f5/README.md",
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/partition_files/placement_generalization.yaml"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/VIMA/VIMA-Data",
+    "requirements": [
+      "VIMABench 仿真套件可通过 GitHub 源码安装并直接调用内置 Oracle 生成演示，VIMA-Data 650K 轨迹数据集可在 Hugging Face 公开下载。"
+    ],
+    "sourceUrls": [
+      "https://github.com/vimalabs/VIMABench",
+      "https://huggingface.co/datasets/VIMA/VIMA-Data"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "vimalabs/VIMABench 与 vimalabs/VIMA 代码仓库采用 MIT 许可证；VIMA/VIMA-Data 数据集采用 CC BY 4.0 许可证。",
+    "scope": "允许在保留原作者版权与许可声明的前提下展示 MIT 许可的官方任务演示视频、四级评测协议图解与任务配置结构。",
+    "boundaries": [
+      "MIT 与 CC BY 4.0 许可要求保留原始版权声明与署名。",
+      "单独展示的单任务演示视频仅说明多模态提示任务形式，不代表特定泛化层级的汇总评测分数。"
+    ],
+    "sourceUrls": [
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/LICENSE",
+      "https://huggingface.co/datasets/VIMA/VIMA-Data/blob/f35cee89382278b8d63d6d6f9c27cfeda3deb3f5/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 VIMA-Bench 官方 visual_manipulation 与 rotate 任务演示视频、四级泛化协议示意图，以及源码中任务提示模板与 PARTITION_TO_SPECS 配置摘要。",
+    "url": "https://vimalabs.github.io/",
+    "sourceUrls": [
+      "https://vimalabs.github.io/",
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md"
+    ]
+  },
+  "metric": {
+    "name": "四级泛化任务成功率（Task Success Rate across L1–L4）",
+    "description": "在四个递进泛化划分（Placement、Combinatorial、Novel Object、Novel Task）上分别评估策略在规定 oracle_max_steps 步数内达成目标几何与朝向容差（如 pos_eps=0.1、rot_eps=15°）的回合成功率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2210.03094",
+      "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/instruction_following/rotate.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "桌面抓取与放置采用准静态吸盘/刮刀二维基元（pose0 与 pose1），未覆盖连续六自由度灵巧手接触或真实物理传感器噪声；同时各泛化层级包含的任务子集不同（如 L4 novel_task_generalization 仅含 4 项留出任务），跨层级分数不宜直接混比。",
+      "sourceUrls": [
+        "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md",
+        "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/partition_files/novel_task_generalization.yaml"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 vimalabs/VIMABench（提交 97e0af11e126fd477c9d81eeabfb6c739021c680）的 4 份 partition_files YAML、任务源码、MIT LICENSE 及 VIMA/VIMA-Data（提交 f35cee89382278b8d63d6d6f9c27cfeda3deb3f5）CC BY 4.0 数据卡。",
+      "sourceUrls": [
+        "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md",
+        "https://huggingface.co/datasets/VIMA/VIMA-Data/blob/f35cee89382278b8d63d6d6f9c27cfeda3deb3f5/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "VIMA ICML 2023 论文（arXiv:2210.03094）",
+      "url": "https://arxiv.org/abs/2210.03094",
+      "role": "paper"
+    },
+    {
+      "label": "VIMA 官方项目主页",
+      "url": "https://vimalabs.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "vimalabs/VIMABench 官方仓库",
+      "url": "https://github.com/vimalabs/VIMABench",
+      "role": "code"
+    },
+    {
+      "label": "vimalabs/VIMA 官方模型仓库",
+      "url": "https://github.com/vimalabs/VIMA",
+      "role": "code"
+    },
+    {
+      "label": "VIMABench README（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "VIMABench MIT 许可文件（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "VIMA-Data Datasheet（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/datasheet.md",
+      "role": "data"
+    },
+    {
+      "label": "VIMA-Bench L1 placement_generalization.yaml（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/partition_files/placement_generalization.yaml",
+      "role": "code"
+    },
+    {
+      "label": "VIMA-Bench L4 novel_task_generalization.yaml（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/partition_files/novel_task_generalization.yaml",
+      "role": "code"
+    },
+    {
+      "label": "simple_manipulation.py 任务实现（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/instruction_following/simple_manipulation.py",
+      "role": "code"
+    },
+    {
+      "label": "rotate.py 任务实现（固定提交 97e0af11）",
+      "url": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/instruction_following/rotate.py",
+      "role": "code"
+    },
+    {
+      "label": "VIMA/VIMA-Data 数据集主页",
+      "url": "https://huggingface.co/datasets/VIMA/VIMA-Data",
+      "role": "data"
+    },
+    {
+      "label": "VIMA-Data 数据卡 README（固定提交 f35cee89）",
+      "url": "https://huggingface.co/datasets/VIMA/VIMA-Data/blob/f35cee89382278b8d63d6d6f9c27cfeda3deb3f5/README.md",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "vima-bench-visual-manipulation-protocol",
+        "title": "多模态提示示例与四级泛化评测协议（Visual Manipulation）",
+        "shortTitle": "视觉操作多模态提示",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务提示模板为“Put the {dragged_obj} into the {base_obj}.”，其中物体占位符既可以图像裁剪块也可以颜色形状文本表达，用于评测机械臂跨物体放置与四级递进泛化。",
+        "explanation": "展示 VIMA-Bench 官网 visual_manipulation 演示录像与仓库 eval_protocal.png 四级泛化示意图，并摘录 simple_manipulation.py 与四级 partition_files YAML 任务映射。",
+        "raw": {
+          "repo": "vimalabs/VIMABench",
+          "revision": "97e0af11e126fd477c9d81eeabfb6c739021c680",
+          "task_name": "visual_manipulation",
+          "prompt_template": "Put the {dragged_obj} into the {base_obj}.",
+          "placeholder_express_types": [
+            "image",
+            "name"
+          ],
+          "obs_img_views": [
+            "front",
+            "top"
+          ],
+          "pos_eps": 0.1,
+          "oracle_max_steps": 3,
+          "l4_novel_task_generalization": [
+            "sweep_without_touching",
+            "novel_adj_and_noun",
+            "follow_motion",
+            "same_texture"
+          ]
+        },
+        "source": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/instruction_following/simple_manipulation.py",
+        "license": "MIT · vimalabs/VIMABench（官方代码与示例媒体）。",
+        "licensePath": "licenses/vima-bench-mit.txt",
+        "split": "instruction_following · visual_manipulation / L1–L4",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/vima-bench-visual-manipulation.mp4",
+            "caption": "VIMA-Bench 官方 Visual Manipulation 任务桌面抓取放置演示录像。",
+            "source": "https://vimalabs.github.io/assets/videos/demos/simple_object_manipulation/simple_manipulation/1.mp4"
+          },
+          {
+            "kind": "image",
+            "path": "images/vima-bench-eval-protocol.png",
+            "alt": "VIMA-Bench 训练分布与 Level 1 至 Level 4 递进泛化测试协议示意图",
+            "width": 3610,
+            "height": 914,
+            "caption": "VIMA-Bench 官方 eval_protocal.png：训练集与 L1–L4 多模态提示泛化层级对比。",
+            "source": "https://raw.githubusercontent.com/vimalabs/VIMABench/97e0af11e126fd477c9d81eeabfb6c739021c680/images/eval_protocal.png"
+          }
+        ]
+      },
+      {
+        "id": "vima-bench-rotate-task",
+        "title": "非对称物体旋转指令任务（Rotate）",
+        "shortTitle": "物体旋转角度控制",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务要求识别具有非对称朝向的物体（如字母 A/E/G/M/T/V、心形或 L 形积木）并绕 Z 轴旋转指定角度（30° 至 150°），角度容差 rot_eps 为 15°。",
+        "explanation": "摘自 vimalabs/VIMABench rotate.py 的旋转角度离散化与非对称物体约束参数，并附官方 rotate 演示视频。",
+        "raw": {
+          "repo": "vimalabs/VIMABench",
+          "revision": "97e0af11e126fd477c9d81eeabfb6c739021c680",
+          "task_name": "rotate",
+          "prompt_template": "Rotate the {dragged_obj} {angle_in_degree} degrees.",
+          "possible_angles_degrees": [
+            30,
+            60,
+            90,
+            120,
+            150
+          ],
+          "rot_eps_degrees": 15,
+          "dragged_obj_asymmetric": [
+            "letter A",
+            "letter E",
+            "letter G",
+            "letter M",
+            "letter T",
+            "letter V",
+            "heart",
+            "L-shaped block"
+          ],
+          "difficulty_distractors": {
+            "easy": 1,
+            "medium": 3,
+            "hard": 5
+          }
+        },
+        "source": "https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/instruction_following/rotate.py",
+        "license": "MIT · vimalabs/VIMABench（官方代码与示例视频）。",
+        "licensePath": "licenses/vima-bench-mit.txt",
+        "split": "instruction_following · rotate",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/vima-bench-rotate.mp4",
+            "caption": "VIMA-Bench 官方 Rotate 任务演示录像：按多模态提示将目标物体旋转指定角度。",
+            "source": "https://vimalabs.github.io/assets/videos/demos/simple_object_manipulation/rotate/1.mp4"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 import {
   benchmarks,
   embodiedBenchmarks,
-  embodiedCategories,
+  embodiedCategoryById,
+  embodiedTopicById,
   categoryById,
 } from "../content/catalog";
 import type { Benchmark } from "../types/benchmark";
@@ -59,10 +60,18 @@ const searchIndex = [...benchmarks, ...embodiedBenchmarks].map((item) => ({
       item.publisher,
       ...item.tags,
       item.embodied ? "" : categoryById.get(item.category)?.name || "",
-      ...(item.embodied?.tasks.flatMap((task) => [
-        task,
-        embodiedCategories.find((category) => category.id === task)?.name || "",
-      ]) || []),
+      ...(item.embodied
+        ? [
+            item.embodied.category,
+            embodiedCategoryById.get(item.embodied.category)?.name || "",
+            ...(item.embodied.topic
+              ? [
+                  item.embodied.topic,
+                  embodiedTopicById.get(item.embodied.topic)?.name || "",
+                ]
+              : []),
+          ]
+        : []),
     ].join(" "),
   ),
 }));

@@ -1,0 +1,267 @@
+{
+  "id": "vsi-bench",
+  "status": "published",
+  "order": 28001,
+  "name": "VSI-Bench",
+  "subtitle": "从室内第一视角连续视频评估多模态大模型的视觉空间智能",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa",
+    "resources": [
+      {
+        "label": "VSI-Bench Hugging Face 数据集",
+        "type": "Hugging Face dataset",
+        "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench"
+      },
+      {
+        "label": "Thinking in Space 官方仓库与评测脚本",
+        "type": "GitHub repository",
+        "url": "https://github.com/vision-x-nyu/thinking-in-space"
+      }
+    ],
+    "taskExample": {
+      "title": "第一视角视频中的相对方位判定（arkitscenes / 41069025）",
+      "steps": [
+        "观看室内第一视角连续漫游视频（场景 41069025），在脑海中建立炉灶、沙发与电视的相对空间布局。",
+        "将自身定位至题干指定的参照物与朝向（站在炉灶旁并面向沙发）。",
+        "判断目标物体（电视）位于当前朝向的左侧还是右侧，输出唯一选项字母。"
+      ],
+      "note": "官方 `lmms_eval` 管线将视频帧序列与问题文本一并输入多模态模型；视频本身源自 ARKitScenes（非商业许可），需从官方发布入口获取。",
+      "sourceUrl": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl"
+    }
+  },
+  "tags": [
+    "空间推理",
+    "视觉问答",
+    "视频理解",
+    "认知地图",
+    "具身推理"
+  ],
+  "publisher": "NYU Vision-X（New York University、Yale University、Stanford University）",
+  "brandIds": [
+    "nyu-visionx"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-12-19",
+  "version": "原版 VSI-Bench（5,130 条 QA，2024-12-19 发布）；另附 2025-11 补充的 VSI-Bench-Debiased（2,362 条）试点子集",
+  "kind": "original",
+  "aliases": [
+    "Visual-Spatial Intelligence Benchmark",
+    "Thinking in Space"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "从室内第一视角连续视频出发，评估多模态大模型空间感知、关系推理与布局记忆能力。",
+    "task": "输入完整室内漫游第一视角视频与空间问题，在配置空间推理（相对方向、相对距离、路径规划、物体出现顺序）与数值估计（物体计数、绝对距离、物体尺寸、房间面积）两大类共 8 项任务上作答。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2412.14171",
+      "https://vision-x-nyu.github.io/thinking-in-space.github.io/",
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "室内第一视角连续视频（源自 ScanNet、ScanNet++、ARKitScenes 验证集）与英文空间问题文本；选择题另附选项列表。",
+    "output": "选择题直接输出单个选项字母；数值估计题输出单个数字或短语。",
+    "environment": "离线视频视觉问答评测；官方基于 `lmms-eval` 提供 `vsibench` 与 `vsibench_debiased` 两种评测配置。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py",
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "源自 288 段真实室内视频的 5,130 条 QA，覆盖家居、办公与工业等室内空间。",
+    "disclosure": "complete",
+    "scale": [
+      "全量 `test` 划分包含 5,130 条问答（ScanNet 2,071 条、ARKitScenes 1,601 条、ScanNet++ 1,458 条），涵盖 8 个核心能力子类（方向子题细分为 easy/medium/hard，共 10 个 `question_type`）。"
+    ],
+    "splits": [
+      "提供 `full`（5,130 条）、`debiased`（人工去偏试点留存 2,362 条）与 `pruned`（试点剔除 2,768 条）三个配置；2025-11 调整过行序，按 `id` 字段对齐。"
+    ],
+    "fields": [
+      "id、dataset、scene_name、question_type、question、options、ground_truth（Parquet 另含 `pruned` 布尔标记）。"
+    ],
+    "files": [
+      "Hugging Face 仓库包含 `test.jsonl`、`test_debiased.parquet`、`test_pruned.parquet` 及三个视频压缩包（`arkitscenes.zip`、`scannet.zip`、`scannetpp.zip`）。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md",
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench",
+    "requirements": [
+      "Hugging Face 仓库公开提供标注与视频压缩包下载；上游视频素材受各自原始数据集（ScanNet、ScanNet++、ARKitScenes）的非商业研究条款约束。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench",
+      "https://github.com/vision-x-nyu/thinking-in-space"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "VSI-Bench 数据卡与 `thinking-in-space` 代码库均声明 Apache-2.0；底层视频分别来自 ARKitScenes（Apple 非商业许可）、ScanNet 与 ScanNet++（非商业研究使用条款）。",
+    "scope": "展示固定修订 `test.jsonl` 中两条问答原题、选项与标签，配套视频通过官方项目页外链访问。",
+    "boundaries": [
+      "不转载或镜像 ScanNet、ScanNet++ 及 ARKitScenes 原始室内视频文件，也不打包全量 5,130 条数据集。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/LICENSE",
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+    "reason": "提供 `test.jsonl` 中同一 ARKitScenes 场景（41069025）的多项选择与数值计数两道原题，视频可由官方项目页直链观看。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+      "https://vision-x-nyu.github.io/thinking-in-space.github.io/static/videos/41069025.mp4"
+    ]
+  },
+  "metric": {
+    "name": "Accuracy 与 Mean Relative Accuracy（MRA）",
+    "description": "多项选择类题目采用精确匹配准确率（Accuracy），并将相对方向 easy/medium/hard 平均为单项后参与总均分；数值估计类题目采用 0.50 至 0.95 步长 0.05 共 10 个相对误差阈值下的平均相对准确率（MRA:.5:.95:.05）。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py",
+      "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "部分原题存在仅靠语言或统计先验即可得分的捷径，需明确区分全量 VSI-Bench（5,130 题）与 VSI-Bench-Debiased（2,362 题）两种口径；此外 `lmms-eval` 汇报的是按题型宏平均，而后续 TsT 论文汇报微平均，跨报告对比时不可混用。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md",
+        "https://arxiv.org/abs/2511.04655"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "VSI-Bench 论文（CVPR 2025 Oral，arXiv:2412.14171）",
+      "url": "https://arxiv.org/abs/2412.14171",
+      "role": "paper"
+    },
+    {
+      "label": "VSI-Bench-Debiased 分析论文（arXiv:2511.04655）",
+      "url": "https://arxiv.org/abs/2511.04655",
+      "role": "paper"
+    },
+    {
+      "label": "Thinking in Space 官方项目页",
+      "url": "https://vision-x-nyu.github.io/thinking-in-space.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "thinking-in-space 官方仓库",
+      "url": "https://github.com/vision-x-nyu/thinking-in-space",
+      "role": "code"
+    },
+    {
+      "label": "nyu-visionx/VSI-Bench 官方数据集",
+      "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench",
+      "role": "data"
+    },
+    {
+      "label": "VSI-Bench 固定数据卡（3a6a1cf9）",
+      "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "VSI-Bench 固定 test.jsonl（3a6a1cf9）",
+      "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+      "role": "data"
+    },
+    {
+      "label": "官方项目页同场景示例视频（arkitscenes / 41069025）",
+      "url": "https://vision-x-nyu.github.io/thinking-in-space.github.io/static/videos/41069025.mp4",
+      "role": "data"
+    },
+    {
+      "label": "VSI-Bench 官方评测与指标代码（51e089c3）",
+      "url": "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py",
+      "role": "code"
+    },
+    {
+      "label": "thinking-in-space Apache-2.0 许可（51e089c3）",
+      "url": "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/LICENSE",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "vsi-bench-rel-direction-1236",
+        "title": "相对方向：第一视角视频中的电视相对方位",
+        "shortTitle": "相对方向判断",
+        "type": "choice",
+        "prompt": "If I am standing by the stove and facing the sofa, is the tv to the left or the right of the sofa?\nOptions:\nA. left\nB. right\nAnswer with the option's letter from the given choices directly.",
+        "options": [
+          "A. left",
+          "B. right"
+        ],
+        "answer": "A",
+        "explanation": "该题属于 `object_rel_direction_easy` 类别，取自 ARKitScenes 场景 `41069025`：模型需结合第一视角视频建立炉灶、沙发与电视的全局方位关系，再切换至题干指定的观察视角与朝向作答。",
+        "raw": {
+          "id": 1236,
+          "dataset": "arkitscenes",
+          "scene_name": "41069025",
+          "question_type": "object_rel_direction_easy",
+          "question": "If I am standing by the stove and facing the sofa, is the tv to the left or the right of the sofa?",
+          "ground_truth": "A",
+          "options": [
+            "A. left",
+            "B. right"
+          ]
+        },
+        "source": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+        "references": [
+          {
+            "label": "官方项目页同场景视频（arkitscenes / 41069025）",
+            "url": "https://vision-x-nyu.github.io/thinking-in-space.github.io/static/videos/41069025.mp4"
+          }
+        ],
+        "license": "Apache-2.0 · nyu-visionx/VSI-Bench（test.jsonl id=1236）；配套视频受 ARKitScenes 非商业条款约束，通过官方外链访问。",
+        "licensePath": "licenses/vsi-bench-apache-2-0.txt",
+        "split": "test · id=1236 · object_rel_direction_easy",
+        "excerpt": true
+      },
+      {
+        "id": "vsi-bench-counting-0",
+        "title": "物体计数：统计同一室内场景中的桌子数量",
+        "shortTitle": "视频物体计数",
+        "type": "record",
+        "prompt": "How many table(s) are in this room?\nPlease answer the question using a single word or phrase.",
+        "answer": "4",
+        "explanation": "该题属于 `object_counting` 数值估计类别（同一 ARKitScenes 场景 `41069025`）：模型需在相机连续漫游过程中追踪已出现物体并避免重复计数，官方以 `MRA:.5:.95:.05` 计算相对误差得分。",
+        "raw": {
+          "id": 0,
+          "dataset": "arkitscenes",
+          "scene_name": "41069025",
+          "question_type": "object_counting",
+          "question": "How many table(s) are in this room?",
+          "ground_truth": "4",
+          "options": null
+        },
+        "source": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+        "references": [
+          {
+            "label": "官方项目页同场景视频（arkitscenes / 41069025）",
+            "url": "https://vision-x-nyu.github.io/thinking-in-space.github.io/static/videos/41069025.mp4"
+          }
+        ],
+        "license": "Apache-2.0 · nyu-visionx/VSI-Bench（test.jsonl id=0）；配套视频受 ARKitScenes 非商业条款约束，通过官方外链访问。",
+        "licensePath": "licenses/vsi-bench-apache-2-0.txt",
+        "split": "test · id=0 · object_counting",
+        "excerpt": true
+      }
+    ]
+  }
+}

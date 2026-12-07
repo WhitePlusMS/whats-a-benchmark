@@ -1,0 +1,249 @@
+{
+  "id": "erqa",
+  "status": "published",
+  "order": 28008,
+  "name": "ERQA",
+  "subtitle": "Google DeepMind 开源的物理世界具身推理多项选择基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa"
+  },
+  "tags": [
+    "具身推理",
+    "轨迹推理",
+    "动作推理",
+    "空间指向",
+    "视觉问答"
+  ],
+  "publisher": "Google DeepMind",
+  "brandIds": [
+    "google-deepmind"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-03-25",
+  "version": "Gemini Robotics 初版随附 ERQA（400 题 TFRecord）",
+  "kind": "original",
+  "aliases": [
+    "Embodied Reasoning QA"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "以图文交错多项选择题评测模型在真实物理场景中的轨迹、动作、指向与状态推理能力。",
+    "task": "输入单张或多张真实场景图像以及对应问题与 A/B/C/D 选项，直接输出唯一正确选项字母。",
+    "sourceUrls": [
+      "https://github.com/embodiedreasoning/ERQA",
+      "https://arxiv.org/abs/2503.20020",
+      "https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+    ]
+  },
+  "taskContract": {
+    "input": "经 TFRecord 解析得到的单张或多张 JPEG/PNG 图像（按 `visual_indices` 交错排布）与带选项的英文问题文本。",
+    "output": "仅输出单个正确选项字母（A、B、C 或 D），不附带多余文本。",
+    "environment": "静态多模态具身推理评测；官方 `eval_harness.py` 支持单图与多图题型及各 `question_type` 分项统计。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "官方 `data/erqa.tfrecord` 以 TF Example 形式封装真实机器人与日常物理场景多项选择题。",
+    "disclosure": "complete",
+    "scale": [
+      "官方发布包含约 400 道具身推理多项选择题，覆盖轨迹推理、动作推理、指向、多视角等能力维度。"
+    ],
+    "splits": [
+      "单一评测集（`data/erqa.tfrecord`），无独立公开训练划分。"
+    ],
+    "fields": [
+      "question、image/encoded、answer、question_type、visual_indices。"
+    ],
+    "files": [
+      "embodiedreasoning/ERQA 仓库提供 `data/erqa.tfrecord`、`loading_example.py` 与 `eval_harness.py`。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://github.com/embodiedreasoning/ERQA",
+    "requirements": [
+      "公开仓库直接包含 `data/erqa.tfrecord` 数据文件、解析示例脚本及评测脚本。"
+    ],
+    "sourceUrls": [
+      "https://github.com/embodiedreasoning/ERQA",
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CC-BY-4.0 · embodiedreasoning/ERQA 仓库根目录 LICENSE 声明采用 Creative Commons Attribution 4.0 International。",
+    "scope": "从固定 commit SHA 的官方 `data/erqa.tfrecord` 解码展示两条原题文本、选项、答案标签及原始图像。",
+    "boundaries": [
+      "仅收录官方原版 ERQA（`embodiedreasoning/ERQA`），不含外部社区衍生的 ERQA-Plus 变体。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/LICENSE"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://github.com/embodiedreasoning/ERQA",
+    "reason": "已从官方固定 commit 的 `data/erqa.tfrecord` 直接解码出轨迹推理与空间指向两条图文选择题。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py"
+    ]
+  },
+  "metric": {
+    "name": "精确匹配准确率（Exact-Match Accuracy）",
+    "description": "官方 `eval_harness.py` 将模型输出去除末尾句号与首尾空白并转小写后，与单字母 `answer` 做严格字符串相等匹配；同时分别汇报单图题、多图题及各 `question_type` 准确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "官方评测脚本采用去除句号后的单字母精确匹配，若模型输出包含多余解释文本而未做选项抽取会被判错；此外部分外部榜单存在非官方重构或衍生扩展版本，横向比较需确认使用原始 `erqa.tfrecord` 口径。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py",
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "ERQA 官方 GitHub 仓库",
+      "url": "https://github.com/embodiedreasoning/ERQA",
+      "role": "code"
+    },
+    {
+      "label": "Gemini Robotics 官方发布博客",
+      "url": "https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+      "role": "release"
+    },
+    {
+      "label": "Gemini Robotics 技术报告（arXiv:2503.20020）",
+      "url": "https://arxiv.org/abs/2503.20020",
+      "role": "paper"
+    },
+    {
+      "label": "ERQA 仓库 README（5bba4882）",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "ERQA 官方 TFRecord 数据文件（5bba4882）",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+      "role": "data"
+    },
+    {
+      "label": "ERQA 官方加载脚本（5bba4882）",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py",
+      "role": "code"
+    },
+    {
+      "label": "ERQA 官方评测脚本（5bba4882）",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py",
+      "role": "code"
+    },
+    {
+      "label": "ERQA CC-BY-4.0 许可（5bba4882）",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/LICENSE",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "erqa-trajectory-0",
+        "title": "Trajectory Reasoning：预测机械爪沿轨迹运动结果",
+        "shortTitle": "轨迹结果推理",
+        "type": "choice",
+        "prompt": "If the yellow robot gripper follows the yellow trajectory, what will happen? Choices: A. Robot puts the soda on the wooden steps. B. Robot moves the soda in front of the wooden steps. C. Robot moves the soda to the very top of the wooden steps. D. Robot picks up the soda can and moves it up. Please answer directly with only the letter of the correct option and nothing else.",
+        "options": [
+          "A. Robot puts the soda on the wooden steps.",
+          "B. Robot moves the soda in front of the wooden steps.",
+          "C. Robot moves the soda to the very top of the wooden steps.",
+          "D. Robot picks up the soda can and moves it up."
+        ],
+        "answer": "A",
+        "explanation": "该题属于 `Trajectory Reasoning` 类别：模型需将图像上叠加的二维黄色轨迹线投影回真实桌面与木质台阶的三维空间结构，判断轨迹终点落在台阶中间阶面而非地面或最顶端。",
+        "raw": {
+          "question_type": [
+            "Trajectory Reasoning"
+          ],
+          "visual_indices": [
+            0
+          ],
+          "question": "If the yellow robot gripper follows the yellow trajectory, what will happen? Choices: A. Robot puts the soda on the wooden steps. B. Robot moves the soda in front of the wooden steps. C. Robot moves the soda to the very top of the wooden steps. D. Robot picks up the soda can and moves it up. Please answer directly with only the letter of the correct option and nothing else.",
+          "answer": "A"
+        },
+        "source": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+        "license": "CC-BY-4.0 · embodiedreasoning/ERQA（TFRecord 第 0 条）。",
+        "licensePath": "licenses/erqa-cc-by-4-0.txt",
+        "split": "default · record[0] · Trajectory Reasoning",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/erqa-sample-0.jpg",
+            "alt": "带有黄色机械爪与黄色轨迹标注的桌面操作图像，桌面放置易拉罐与木质台阶。",
+            "width": 320,
+            "height": 256,
+            "caption": "从 `data/erqa.tfrecord` 第 0 条解码得到的原始输入图像（320×256 JPEG）。",
+            "source": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord"
+          }
+        ]
+      },
+      {
+        "id": "erqa-pointing-4",
+        "title": "Pointing：识别扶手下段上表面的指定色点",
+        "shortTitle": "物理表面指点",
+        "type": "choice",
+        "prompt": "There are four points marked with colors, which one is on the upper surface of the lower part of the handrail. Choices: A. red dot. B. pink dot. C. green dot. D. yellow dot. Please answer directly with only the letter of the correct option and nothing else.",
+        "options": [
+          "A. red dot.",
+          "B. pink dot.",
+          "C. green dot.",
+          "D. yellow dot."
+        ],
+        "answer": "D",
+        "explanation": "该题属于 `Pointing` 类别：要求在真实走廊扶手图像中区分扶手上/下段及上表面局部几何位置，并从四枚不同颜色标记点中选出正确候选点。",
+        "raw": {
+          "question_type": [
+            "Pointing"
+          ],
+          "visual_indices": [
+            0
+          ],
+          "question": "There are four points marked with colors, which one is on the upper surface of the lower part of the handrail. Choices: A. red dot. B. pink dot. C. green dot. D. yellow dot. Please answer directly with only the letter of the correct option and nothing else.",
+          "answer": "D"
+        },
+        "source": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+        "license": "CC-BY-4.0 · embodiedreasoning/ERQA（TFRecord 第 4 条）。",
+        "licensePath": "licenses/erqa-cc-by-4-0.txt",
+        "split": "default · record[4] · Pointing",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/erqa-sample-4.jpg",
+            "alt": "真实楼梯扶手图像，表面标注有红、粉、绿、黄四个彩色圆点。",
+            "width": 400,
+            "height": 400,
+            "caption": "从 `data/erqa.tfrecord` 第 4 条解码得到的原始输入图像（400×400 JPEG）。",
+            "source": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "id": "robomimic",
+  "status": "published",
+  "order": 28012,
+  "name": "robomimic",
+  "subtitle": "面向离线人类示教策略学习的机器人操作基准与算法套件",
+  "category": "agents",
+  "embodied": {
+    "category": "manipulation",
+    "topic": "single-arm-general",
+    "resources": [
+      {
+        "label": "robomimic 官方项目主页",
+        "type": "项目主页",
+        "url": "https://robomimic.github.io/"
+      },
+      {
+        "label": "robomimic 官方代码仓库（ARISE Initiative）",
+        "type": "代码仓库",
+        "url": "https://github.com/ARISE-Initiative/robomimic"
+      },
+      {
+        "label": "robomimic CoRL 2021 研究论文",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2108.03298"
+      },
+      {
+        "label": "robomimic 公开仿真数据集（Hugging Face）",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/robomimic/robomimic_datasets"
+      }
+    ],
+    "taskExample": {
+      "title": "robomimic 标准离线示教训练与仿真评测流程",
+      "steps": [
+        "通过 download_datasets.py 获取 Lift、Can、Square、Transport 或 Tool Hang 等任务的标准 HDF5 示教集（含 raw、low_dim 与 image 形态）。",
+        "依据任务与算法配置（如 bc.json）选定低维状态或前视/腕部 RGB 图像观测键，在离线示教轨迹上训练模仿学习或离线强化学习策略。",
+        "按配置在 robosuite/MuJoCo 仿真环境中执行多回合闭环 rollout（默认 horizon 400 步、50 回合），以任务成功率为核心评测指标。"
+      ],
+      "note": "步骤依据 robomimic v0.5 文档与默认训练/评测配置模板整理，真实机器人任务需在对应物理工作站复现。",
+      "sourceUrl": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
+    }
+  },
+  "tags": [
+    "抓取与操作",
+    "模仿学习",
+    "仿真环境"
+  ],
+  "publisher": "ARISE Initiative / Stanford Vision and Learning Lab",
+  "brandIds": [
+    "arise-lab"
+  ],
+  "year": 2021,
+  "releaseDate": "2021-08-06",
+  "version": "v0.1 (CoRL 2021) · v0.5.0 (2025-06)",
+  "kind": "original",
+  "aliases": [
+    "Robomimic",
+    "robomimic v0.1"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "通过多质量人类与机器示教数据集，评测离线模仿学习与强化学习算法在机器人操作任务上的表现。",
+    "task": "覆盖 5 项 MuJoCo/robosuite 仿真操作任务（Lift、Can、Square、Transport、Tool Hang）与 3 项真机操作任务（Lift Real、Can Real、Tool Hang Real），系统对比不同数据质量与观测模态下的策略泛化能力。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2108.03298",
+      "https://robomimic.github.io/study/",
+      "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "低维状态观测（如 robot0_eef_pos、robot0_eef_quat、robot0_gripper_qpos、object）或 84×84 uint8 多视角图像观测（前视/侧视/肩视与腕部相机）。",
+    "output": "归一化至 [-1, 1] 区间的连续机械臂控制动作（shape (N, A)，如末端执行器位姿增量与夹爪指令）。",
+    "environment": "仿真环境基于 robosuite（v0.5 起推荐 robosuite v1.5.1 与 DeepMind MuJoCo 绑定）；评测通过在线 rollout 统计成功率。",
+    "sourceUrls": [
+      "https://robomimic.github.io/docs/datasets/overview.html",
+      "https://robomimic.github.io/docs/datasets/robosuite.html",
+      "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "包含 5 项仿真与 3 项真机任务，涵盖 Proficient-Human（PH，每任务 200 条）、Multi-Human（MH，每任务 300 条）、Machine-Generated（MG）与 Paired 四类数据。",
+    "disclosure": "complete",
+    "scale": [
+      "PH 集每任务 200 条成功轨迹（含仿真 5 任务与真机 3 任务）；MH 集由 6 名操作员各录 50 条共 300 条；MG 集含 Lift 1,500 条与 Can 3,900 条；Can Paired 含 100 组共 200 条。"
+    ],
+    "splits": [
+      "通过 HDF5 mask 组过滤键划分 train / valid 或按操作员质量分层（worse、okay、better）；策略评测直接在仿真环境按随机种子初始化执行 rollout。"
+    ],
+    "fields": [
+      "每条轨迹 group（demo_i）包含 states、actions、rewards、dones、obs（如 agentview_image、robot0_eye_in_hand_image 及本体状态）、next_obs 与 model_file。"
+    ],
+    "files": [
+      "按任务、数据来源与观测格式提供 raw（demo_v15.hdf5）、low_dim 与 image HDF5；仿真数据托管于 robomimic/robomimic_datasets，真机图像集分别约为 1.9 GB、5.3 GB 与 58 GB。"
+    ],
+    "sourceUrls": [
+      "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html",
+      "https://robomimic.github.io/docs/datasets/overview.html",
+      "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/scripts/download_datasets.py"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/robomimic/robomimic_datasets",
+    "requirements": [
+      "代码仓库、论文评测配置与全部仿真数据集均已公开，可通过官方脚本直接从 Hugging Face 下载；真机图像集通过文档所列直链下载。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/robomimic/robomimic_datasets",
+      "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "ARISE-Initiative/robomimic 仓库与 robomimic/robomimic_datasets 数据集卡均采用 MIT 许可证。",
+    "scope": "展示官方学习研究页公开发布的 Can / Tool Hang 任务演示与评测视频、数据集结构图及默认训练评测配置字段。",
+    "boundaries": [
+      "MIT 许可复用须保留原作者版权声明；单条任务演示或单次真机回放仅反映特定算法设定，不代表所有任务或数据分型的汇总成绩。"
+    ],
+    "sourceUrls": [
+      "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/LICENSE",
+      "https://huggingface.co/datasets/robomimic/robomimic_datasets/blob/74fa018461f479cd9fd15b924a16103012096203/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 robomimic Tool Hang (PH) 演示回放、Can 多视角视觉观测与真机评测视频，以及三类数据集构成图与官方 bc.json 配置字段。",
+    "url": "https://robomimic.github.io/study/",
+    "sourceUrls": [
+      "https://robomimic.github.io/study/",
+      "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
+    ]
+  },
+  "metric": {
+    "name": "任务成功率（Rollout Success Rate）",
+    "description": "在仿真或真机环境中以给定任务初始状态分布执行多回合策略评估（默认 50 回合，最长 400 步，成功即终止），统计成功回合占比。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2108.03298",
+      "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "训练损失与真实 rollout 成功率之间存在显著失配，仅凭离线验证损失筛选检查点可能大幅低于最优检查点表现；此外早期 v0.1 结果基于 mujoco-py（robosuite offline_study），而 v0.4+ 已迁移至 MuJoCo 绑定与 robosuite v1.5.1，数值不可直接混用。",
+      "sourceUrls": [
+        "https://robomimic.github.io/study/",
+        "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 ARISE-Initiative/robomimic（提交 d309eaecc18acf4152a830a895a6984b8ac71b05）与 robomimic/robomimic_datasets（提交 74fa018461f479cd9fd15b924a16103012096203），并校验官方 study 页面视频与数据集图。",
+      "sourceUrls": [
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/README.md",
+        "https://huggingface.co/datasets/robomimic/robomimic_datasets/blob/74fa018461f479cd9fd15b924a16103012096203/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "robomimic CoRL 2021 论文",
+      "url": "https://arxiv.org/abs/2108.03298",
+      "role": "paper"
+    },
+    {
+      "label": "robomimic 官方主页",
+      "url": "https://robomimic.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "robomimic 官方研究专题页",
+      "url": "https://robomimic.github.io/study/",
+      "role": "definition"
+    },
+    {
+      "label": "robomimic GitHub 仓库",
+      "url": "https://github.com/ARISE-Initiative/robomimic",
+      "role": "code"
+    },
+    {
+      "label": "robomimic README（固定提交）",
+      "url": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "robomimic MIT 许可（固定提交）",
+      "url": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "robomimic 默认 BC 配置模板（固定提交）",
+      "url": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json",
+      "role": "code"
+    },
+    {
+      "label": "robomimic 数据集下载脚本（固定提交）",
+      "url": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/scripts/download_datasets.py",
+      "role": "code"
+    },
+    {
+      "label": "robomimic 数据集结构文档",
+      "url": "https://robomimic.github.io/docs/datasets/overview.html",
+      "role": "readme"
+    },
+    {
+      "label": "robomimic v0.1 数据集文档",
+      "url": "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html",
+      "role": "data"
+    },
+    {
+      "label": "robosuite 数据集提取文档",
+      "url": "https://robomimic.github.io/docs/datasets/robosuite.html",
+      "role": "readme"
+    },
+    {
+      "label": "robomimic/robomimic_datasets 数据集主页",
+      "url": "https://huggingface.co/datasets/robomimic/robomimic_datasets",
+      "role": "data"
+    },
+    {
+      "label": "robomimic/robomimic_datasets 数据卡（固定提交）",
+      "url": "https://huggingface.co/datasets/robomimic/robomimic_datasets/blob/74fa018461f479cd9fd15b924a16103012096203/README.md",
+      "role": "access"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "robomimic-tool-hang-sim-config",
+        "title": "高精度装配仿真任务：Tool Hang (PH) 与标准配置",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "机器人需抓取 L 形工具并精准插挂至支架细杆上，属于 robomimic 中难度最高的多阶段精密插入装配仿真任务；默认训练配置采用 50 回合、400 步上限与成功即终止评测协议。",
+        "explanation": "展示 robomimic Tool Hang (PH) 官方仿真演示录像与默认 bc.json 评测及观测配置字段。",
+        "raw": {
+          "repo": "ARISE-Initiative/robomimic",
+          "revision": "d309eaecc18acf4152a830a895a6984b8ac71b05",
+          "tasks": [
+            "lift",
+            "can",
+            "square",
+            "transport",
+            "tool_hang",
+            "lift_real",
+            "can_real",
+            "tool_hang_real"
+          ],
+          "rollout": {
+            "enabled": true,
+            "n": 50,
+            "horizon": 400,
+            "rate": 50,
+            "terminate_on_success": true
+          },
+          "observation_low_dim": [
+            "robot0_eef_pos",
+            "robot0_eef_quat",
+            "robot0_gripper_qpos",
+            "object"
+          ],
+          "tool_hang_cameras": [
+            "side_view",
+            "wrist_view"
+          ]
+        },
+        "source": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json",
+        "license": "MIT · Stanford Vision and Learning Lab / ARISE Initiative。",
+        "licensePath": "licenses/robomimic-mit.txt",
+        "split": "Tool Hang (PH) · 200 条专家示教",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/robomimic-tool-hang.mp4",
+            "caption": "robomimic 官方研究页 Tool Hang (PH) 仿真任务演示录像。",
+            "source": "https://robomimic.github.io/assets/videos/playback_tool_hang_se_trim.mp4"
+          }
+        ]
+      },
+      {
+        "id": "robomimic-can-obs-and-real",
+        "title": "视觉观测与真机迁移：Can (Sim Obs / Real Eval)",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "对比 Can 任务在仿真中的前视与腕部双相机视觉输入，以及 BC-RNN 策略在物理机械臂上的真实抓放执行与数据采集体量划分（MG / PH / MH）。",
+        "explanation": "汇总 robomimic 官方研究页的 Can 视觉观测流、Can (Real) 实机 73.3% 成功率视频片段以及三类数据来源示意图。",
+        "raw": {
+          "dataset_types": {
+            "MG": {
+              "source": "SAC agent checkpoints",
+              "rollouts_per_ckpt": 300,
+              "lift_total": 1500,
+              "can_total": 3900
+            },
+            "PH": {
+              "operators": 1,
+              "demos_per_task": 200
+            },
+            "MH": {
+              "operators": 6,
+              "tiers": [
+                "worse",
+                "okay",
+                "better"
+              ],
+              "demos_per_task": 300
+            },
+            "Paired": {
+              "task": "can",
+              "pairs": 100,
+              "total_demos": 200
+            }
+          },
+          "study_real_bc_rnn_success_rate": {
+            "Lift_Real": 0.967,
+            "Can_Real": 0.733,
+            "Can_Real_no_wrist": 0.433,
+            "Tool_Hang_Real": 0.033
+          }
+        },
+        "source": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/scripts/download_datasets.py",
+        "license": "MIT · Stanford Vision and Learning Lab / ARISE Initiative。",
+        "licensePath": "licenses/robomimic-mit.txt",
+        "split": "Can (Sim / Real) · 多模态观测与实机评测",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/robomimic-obs-can.mp4",
+            "caption": "Can 任务仿真双视角观测输入示例（前视主视角与腕部相机）。",
+            "source": "https://robomimic.github.io/assets/videos/obs_can_trim.mp4"
+          },
+          {
+            "kind": "video",
+            "path": "videos/robomimic-can-real.mp4",
+            "caption": "Can (Real) 真机评测实拍录像（官方论文 BC-RNN 成功率 73.3%）。",
+            "source": "https://robomimic.github.io/assets/videos/can_eval_success_bright.mp4"
+          },
+          {
+            "kind": "image",
+            "path": "images/robomimic-dataset-overview.png",
+            "alt": "robomimic 三类数据集构成示意图：Machine Generated (MG)、Proficient Human (PH) 与 Multi-Human (MH)",
+            "width": 1863,
+            "height": 920,
+            "caption": "robomimic 三种示教数据来源与每任务轨迹规模对比图。",
+            "source": "https://robomimic.github.io/assets/images/dataset_overview.png"
+          }
+        ]
+      }
+    ]
+  }
+}

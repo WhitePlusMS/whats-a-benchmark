@@ -1,0 +1,376 @@
+{
+  "id": "worldarena",
+  "status": "published",
+  "order": 28011,
+  "name": "WorldArena",
+  "subtitle": "面向感知质量与具身功能效用的世界模型统一评测基准",
+  "category": "agents",
+  "embodied": {
+    "category": "world-model",
+    "resources": [
+      {
+        "label": "WorldArena 官方网站与榜单入口",
+        "type": "项目主页",
+        "url": "https://world-arena.ai/"
+      },
+      {
+        "label": "WorldArena 官方评测代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/tsinghua-fib-lab/WorldArena"
+      },
+      {
+        "label": "WorldArena 2.0 公开评测数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0"
+      },
+      {
+        "label": "WorldArena 1.0 Hugging Face 排行榜",
+        "type": "榜单",
+        "url": "https://huggingface.co/spaces/WorldArena/WorldArena"
+      }
+    ],
+    "taskExample": {
+      "title": "WorldArena Track 1 动作/文本条件视频推演评测流程",
+      "steps": [
+        "从 test_dataset 读取每条评测回合的初始视觉帧（first_frame），并结合文本指令（instruction.json）或动作轨迹（episode.hdf5）。",
+        "世界模型按 24 fps 推演未来画面序列（文本驱动固定生成 121 帧；动作驱动对齐真实轨迹帧长，建议 640×480 或更高分辨率）。",
+        "分别通过 6 个子维度的 16 项视频感知指标、具身下游功能任务（数据引擎/策略评估/动作规划/在线 RL）及人类盲评汇总 EWMScore。"
+      ],
+      "note": "流程依据 WorldArena 官方评测提交指南整理，反映 1.0 统一感知—功能评测链路及 2.0 扩展。",
+      "sourceUrl": "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md"
+    }
+  },
+  "tags": [
+    "世界模型",
+    "抓取与操作",
+    "具身仿真",
+    "真机数据集"
+  ],
+  "publisher": "Tsinghua FIB Lab",
+  "brandIds": [
+    "worldarena"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-02-09",
+  "version": "WorldArena 1.0 (2026-02) · WorldArena 2.0 (2026-05)",
+  "kind": "original",
+  "aliases": [
+    "WorldArena 1.0",
+    "WorldArena 2.0",
+    "EWMScore"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [
+    {
+      "id": "robotwin-2",
+      "label": "底层仿真数据来源",
+      "detail": "WorldArena 1.0 的 50 项双臂操作基准子集构建于 RoboTwin 2.0 Clean-50 之上。",
+      "sourceUrls": [
+        "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md"
+      ]
+    }
+  ],
+  "officialDefinition": {
+    "summary": "从视频感知质量、具身下游功能效用与人类主观盲评三维度统一评测具身世界模型（含 2.0 视触觉与真机扩展）。",
+    "task": "评估动作或文本条件下的未来状态预测能力，同时检验世界模型作为合成数据引擎、策略评估器、动作规划器及在线强化学习环境时的实际效用。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2602.08971",
+      "https://arxiv.org/abs/2605.17912",
+      "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "初始第一帧观测图像（first_frame）、自然语言任务指令（instruction）及连续机器人动作序列（HDF5 关节角/末端位姿；2.0 另有视触觉夹爪传感器视频）。",
+    "output": "24 fps 条件预测视频序列（文本条件 121 帧，动作条件与真实轨迹等长），以及在下游数据合成、策略评估、规划或在线 RL 闭环中的策略成功率。",
+    "environment": "WorldArena 1.0 基于 RoboTwin 2.0 Clean-50（50 项双臂操作仿真任务）；WorldArena 2.0 进一步扩展到多种真机双臂平台（如 cobot-magic-max、recap 视触觉传感器、AgileX split-ALOHA）及 LIBERO。",
+    "sourceUrls": [
+      "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md",
+      "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md",
+      "https://arxiv.org/abs/2605.17912"
+    ]
+  },
+  "dataProfile": {
+    "summary": "1.0 基于 RoboTwin 2.0 Clean-50 构建（50 任务×50 回合，40 训练/10 测试）；2.0 公开数据仓库包含 10 类真实桌面与视触觉操作任务。",
+    "disclosure": "complete",
+    "scale": [
+      "WorldArena 1.0 涵盖 50 项仿真任务（每任务 40 条训练 + 10 条测试），测试集共 1,000 段评测任务；WorldArena 2.0 数据仓库含 5,820 个文件，覆盖 10 类真实与视触觉任务。"
+    ],
+    "splits": [
+      "WorldArena_Robotwin2.0 公开 val_dataset（Arena 交互对比）与 test_dataset（排行榜统一测试）；WorldArena 2.0 按任务目录与 episode_* 组织。"
+    ],
+    "fields": [
+      "WorldArena2.0 每条回合包含 cam_high.mp4、cam_left_wrist.mp4、cam_right_wrist.mp4、episode.hdf5 与 meta.json；视触觉任务（如 insert）另附 tactile_gripper_left_rectify.mp4。"
+    ],
+    "files": [
+      "WorldArena_Robotwin2.0 提供 test_dataset.tar.gz、val_dataset.tar.gz 与真值包；WorldArena2.0 提供 clean_table_instruction_follow、insert、pour_water 等 10 个任务目录。"
+    ],
+    "sourceUrls": [
+      "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md",
+      "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md",
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+    "requirements": [
+      "评测代码、测试数据集、真值包与 Hugging Face 在线排行榜及 Arena 对战均已公开开放。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+      "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0",
+      "https://huggingface.co/spaces/WorldArena/WorldArena"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "WorldArena_Robotwin2.0 与 WorldArena2.0 公开数据集卡均明确标注 Apache-2.0。",
+    "scope": "展示 WorldArena2.0 真实机器人采样的指令遵循清理桌面与视触觉插接两例回合的 meta.json 与局部相机/触觉视频。",
+    "boundaries": [
+      "单个真实采样回合仅用于展示多视角与视触觉输入格式，不等同于模型在 16 项感知指标或排行榜上的 EWMScore 总分。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/README.md",
+      "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供 WorldArena 2.0 真实机器人指令遵循桌面清理与视触觉插接任务第 0 回合的元数据及实拍视频。",
+    "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/cam_high.mp4",
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/meta.json",
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/cam_high.mp4",
+      "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/tactile_gripper_left_rectify.mp4"
+    ]
+  },
+  "metric": {
+    "name": "EWMScore（综合指标）与 16 项视频感知/功能效用分项分",
+    "description": "整合 6 个子维度共 16 项视频感知指标（0–100 标度）、3 类具身下游功能表现（数据引擎、策略评估、动作规划/在线 RL）与人类主观盲评胜率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2602.08971",
+      "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md",
+      "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "视频生成视觉保真度高并不自动等价于良好的下游控制或物理一致性；1.0 集中于纯视觉仿真评估，2.0 虽扩展至视触觉与真机，但跨平台动作与触觉标定要求模型具备对应模态接口。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2602.08971",
+        "https://arxiv.org/abs/2605.17912"
+      ]
+    },
+    {
+      "text": "Track 1 文本驱动与动作驱动的生成帧长及条件信号不同，且 1.0 榜单与 2.0 视触觉/在线 RL 赛道不可混为一谈。",
+      "sourceUrls": [
+        "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md",
+        "https://arxiv.org/abs/2605.17912"
+      ]
+    }
+  ],
+  "interpretation": {
+    "versionChanges": {
+      "text": "2026-02 发布 WorldArena 1.0（arXiv:2602.08971），首创 EWMScore 并以 RoboTwin 2.0 Clean-50 评测 14 个模型；2026-05 发布 WorldArena 2.0（arXiv:2605.17912，10 月修订 v2），在模态（引入视触觉）、功能（扩展为在线 RL 交互环境）与平台（覆盖真机多本体）三方面全面升级。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2602.08971",
+        "https://arxiv.org/abs/2605.17912"
+      ]
+    }
+  },
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 WorldArena/WorldArena2.0 固定提交 af1ac34d3881f84096345542c631fbb1b9540d50 的 clean_table_instruction_follow/episode_0/cam_high.mp4（4,683,802 字节，SHA-256 37738ffb0d0a23df7d0bfc8b8602fd2a3fbd7a12e0cff9aa362fc3e4ff88abe5）与对应 meta.json。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/cam_high.mp4"
+      ]
+    },
+    {
+      "text": "2026-12-06 核验 WorldArena/WorldArena2.0 固定提交 af1ac34d3881f84096345542c631fbb1b9540d50 的 insert/260707/episode_0/cam_high.mp4（2,757,645 字节）与 tactile_gripper_left_rectify.mp4（1,374,992 字节），确认包含真实视触觉双流传感器数据。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/meta.json",
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/tactile_gripper_left_rectify.mp4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "WorldArena 1.0 论文",
+      "url": "https://arxiv.org/abs/2602.08971",
+      "role": "paper"
+    },
+    {
+      "label": "WorldArena 2.0 论文",
+      "url": "https://arxiv.org/abs/2605.17912",
+      "role": "paper"
+    },
+    {
+      "label": "WorldArena 官方网站",
+      "url": "https://world-arena.ai/",
+      "role": "definition"
+    },
+    {
+      "label": "WorldArena 官方代码仓库",
+      "url": "https://github.com/tsinghua-fib-lab/WorldArena",
+      "role": "code"
+    },
+    {
+      "label": "WorldArena 官方 README（固定提交）",
+      "url": "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md",
+      "role": "definition"
+    },
+    {
+      "label": "WorldArena 评测提交指南（固定提交）",
+      "url": "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md",
+      "role": "readme"
+    },
+    {
+      "label": "WorldArena 1.0 Hugging Face 排行榜",
+      "url": "https://huggingface.co/spaces/WorldArena/WorldArena",
+      "role": "leaderboard"
+    },
+    {
+      "label": "WorldArena_Robotwin2.0 数据集",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0",
+      "role": "data"
+    },
+    {
+      "label": "WorldArena_Robotwin2.0 数据卡（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "WorldArena2.0 公开数据集",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+      "role": "data"
+    },
+    {
+      "label": "WorldArena2.0 数据卡与 Apache-2.0 声明（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/README.md",
+      "role": "access"
+    },
+    {
+      "label": "WorldArena2.0 桌面清理回合元数据（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+      "role": "data"
+    },
+    {
+      "label": "WorldArena2.0 桌面清理顶部相机视频（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/cam_high.mp4",
+      "role": "data"
+    },
+    {
+      "label": "WorldArena2.0 视触觉插接元数据（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/meta.json",
+      "role": "data"
+    },
+    {
+      "label": "WorldArena2.0 视触觉插接顶部相机视频（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/cam_high.mp4",
+      "role": "data"
+    },
+    {
+      "label": "WorldArena2.0 视触觉插接左夹爪触觉视频（固定提交）",
+      "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/tactile_gripper_left_rectify.mp4",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "worldarena2-clean-table-ep0",
+        "title": "指令遵循桌面清理：拾取塑料瓶投入垃圾桶",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务指令：将绿色塑料瓶捡起来，放入浅蓝色垃圾桶。\n基于 cobot-magic-max 真机平台采样的多视角真实轨迹（episode 0，时长 18.73 秒），用于评测世界模型在真实物理交互下的未来视频与状态推演能力。",
+        "explanation": "取自 WorldArena/WorldArena2.0 的 clean_table_instruction_follow/episode_0，包含真实采样元数据与顶部相机视角实拍视频。",
+        "raw": {
+          "dataset": "WorldArena/WorldArena2.0",
+          "revision": "af1ac34d3881f84096345542c631fbb1b9540d50",
+          "episode_id": "MD_cobot-magic-max_0_20260521101526",
+          "task_name": "clean_table_instruction_follow",
+          "device_name": "cobot-magic-max",
+          "device_id": "0",
+          "purpose": "WAM",
+          "source": "Collect",
+          "instruction": "将绿色塑料瓶捡起来，放入浅蓝色垃圾桶",
+          "start_time": "2026-05-21 10:15:26",
+          "end_time": "2026-05-21 10:15:45",
+          "duration": 18.733333333333334
+        },
+        "source": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+        "license": "Apache-2.0 · WorldArena/WorldArena2.0。",
+        "licensePath": "licenses/worldarena-apache-2-0.txt",
+        "split": "WorldArena 2.0 真机集 / clean_table_instruction_follow / episode_0",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/worldarena2-clean-table-ep0.mp4",
+            "caption": "WorldArena 2.0 真实机器人顶部相机视频（cobot-magic-max，18.73 秒）。",
+            "source": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/cam_high.mp4"
+          }
+        ]
+      },
+      {
+        "id": "worldarena2-insert-tactile-ep0",
+        "title": "视触觉双流插接任务（WorldArena 2.0）",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "基于配备视触觉夹爪传感器的 recap 平台执行插接任务（insert，时长 23.17 秒），同步采集外部顶部视角与左夹爪校正触觉视频（rectify_mp4），用于评估世界模型的视触觉动态预测能力。",
+        "explanation": "取自 WorldArena/WorldArena2.0 的 insert/260707/episode_0，展示 2.0 版本新增的视觉+触觉双模态输入结构及可恢复力学输出列表。",
+        "raw": {
+          "dataset": "WorldArena/WorldArena2.0",
+          "revision": "af1ac34d3881f84096345542c631fbb1b9540d50",
+          "episode_id": "MD_recap_0_20260707102112",
+          "task_name": "insert",
+          "device_name": "recap",
+          "duration": 23.166666666666668,
+          "tactile": {
+            "enabled": true,
+            "tactile_arm": "left",
+            "storage_mode": "rectify_mp4",
+            "recoverable_outputs": [
+              "Rectify",
+              "Difference",
+              "Depth",
+              "Force",
+              "ForceNorm",
+              "ForceResultant",
+              "Marker2D",
+              "Mesh3D",
+              "Mesh3DInit",
+              "Mesh3DFlow"
+            ]
+          }
+        },
+        "source": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/meta.json",
+        "license": "Apache-2.0 · WorldArena/WorldArena2.0。",
+        "licensePath": "licenses/worldarena-apache-2-0.txt",
+        "split": "WorldArena 2.0 视触觉真机集 / insert / 260707 / episode_0",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "video",
+            "path": "videos/worldarena2-insert-cam-high.mp4",
+            "caption": "WorldArena 2.0 插接任务外部顶部相机视角（cam_high.mp4）。",
+            "source": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/cam_high.mp4"
+          },
+          {
+            "kind": "video",
+            "path": "videos/worldarena2-insert-tactile.mp4",
+            "caption": "同一回合左夹爪视触觉传感器校正流（tactile_gripper_left_rectify.mp4）。",
+            "source": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/tactile_gripper_left_rectify.mp4"
+          }
+        ]
+      }
+    ]
+  }
+}

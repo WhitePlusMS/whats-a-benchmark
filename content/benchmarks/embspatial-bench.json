@@ -1,0 +1,365 @@
+{
+  "id": "embspatial-bench",
+  "status": "published",
+  "order": 28028,
+  "name": "EmbSpatial-Bench",
+  "subtitle": "面向具身第一视角的六维空间关系多项选择评测基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa",
+    "resources": [
+      {
+        "label": "EmbSpatial-Bench 论文（ACL 2024 / arXiv:2406.05756）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2406.05756"
+      },
+      {
+        "label": "mengfeidu/EmbSpatial-Bench 官方 GitHub 仓库",
+        "type": "GitHub 仓库",
+        "url": "https://github.com/mengfeidu/EmbSpatial-Bench"
+      },
+      {
+        "label": "Phineas476/EmbSpatial-Bench Hugging Face 数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench"
+      }
+    ],
+    "taskExample": {
+      "title": "第一视角六类空间关系识别与距离比较流程（EmbSpatial-Bench）",
+      "steps": [
+        "从 embspatial_bench.json 读取源自 Matterport3D（mp3d）、AI2-THOR（ai2thor）或 ScanNet（scannet）的第一视角场景图像（base64 编码）及四选一英文空间问题。",
+        "问题分为两类结构：判定两物体间相对空间关系（above、under/below、left、right），或以相机当前站位为原点判别最近/最远物体（close、far）。",
+        "模型通过直接生成选项（Generation）或计算候选项生成对数似然（Likelihood）选出唯一最佳选项索引（0–3），统计总体及各关系类别准确率。"
+      ],
+      "note": "Phineas476/EmbSpatial-Bench 数据卡声明标注采用 CC-BY-4.0；原 JSON 中的 `image` 字段包含来自 MP3D、AI2-THOR 与 ScanNet 的 base64 编码图像，须从 Hugging Face 官方文件加载。",
+      "sourceUrl": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md"
+    }
+  },
+  "tags": [
+    "空间推理",
+    "第一视角",
+    "空间关系",
+    "视觉问答",
+    "具身推理"
+  ],
+  "publisher": "复旦大学（Fudan DISC Lab）",
+  "brandIds": [
+    "fudan-disc"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-06-09",
+  "version": "EmbSpatial-Bench（3,640 道具身空间 MCQ / 6 类第一视角关系）",
+  "kind": "original",
+  "aliases": [
+    "EmbSpatial"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "评估多模态大模型从具身第一视角理解室内物体六维空间关系与远近距离的能力。",
+    "task": "基于 Matterport3D、AI2-THOR 与 ScanNet 采集的具身室内视角图像，以四选一问答形式评估模型识别 above、under、left、right、close、far 共 6 种三维空间关系的能力。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2406.05756",
+      "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "单张具身第一视角室内 RGB 图像（源自 MP3D、AI2-THOR 或 ScanNet）、英文空间提问及 4 个候选答案（`answer_options`）。",
+    "output": "选出唯一正确选项（对应 `answer` 索引 0–3）。",
+    "environment": "离线单图多项选择评测；论文采用 Generation（直接生成选项判定）与 Likelihood（对数概率排序）双策略评测，并已被 OpenCompass / VLMEvalKit 集成。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+      "https://arxiv.org/abs/2406.05756"
+    ]
+  },
+  "dataProfile": {
+    "summary": "embspatial_bench.json 收录 3,640 道人工校验的空间选择题，覆盖 2,181 张图像与 294 个物体类别。",
+    "disclosure": "complete",
+    "scale": [
+      "全集 3,640 道四选一问答（2,181 张图像、294 类物体、277 个场景边界统计），均匀覆盖 Matterport3D（1,201 题 / 928 图）、AI2-THOR（1,239 题 / 683 图）与 ScanNet（1,200 题 / 570 图），聚焦 6 类第一视角空间关系。"
+    ],
+    "splits": [
+      "Phineas476/EmbSpatial-Bench 公开评测集 embspatial_bench.json（3,640 题）以及基于 MP3D 训练集单独构建的指令微调集 embspatial_sft.json（约 25k 样本）。"
+    ],
+    "fields": [
+      "data_source、scene_id、question_id、question、relation、image（base64 编码）、answer_options、answer（0-indexed）、objects（含 name 与 bbox）。"
+    ],
+    "files": [
+      "Phineas476/EmbSpatial-Bench 托管 embspatial_bench.json 与 embspatial_sft.json；mengfeidu/EmbSpatial-Bench 托管文档与示例图。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+      "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+      "https://arxiv.org/abs/2406.05756"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench",
+    "requirements": [
+      "embspatial_bench.json 与 embspatial_sft.json 已在 Hugging Face 公开提供直接下载（单文件约 253 MB，内含 base64 编码图像）。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench",
+      "https://github.com/mengfeidu/EmbSpatial-Bench"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "CC-BY-4.0 · Phineas476/EmbSpatial-Bench Hugging Face 数据卡声明标注采用 CC-BY-4.0；内嵌场景图像源自 Matterport3D、AI2-THOR 与 ScanNet。",
+    "scope": "剥离内嵌 base64 图像字段，仅展示固定修订 embspatial_bench.json 中 3 条涵盖 MP3D 与 ScanNet、不同 `relation` 标签的纯文本选择题、选项与物体边界框元数据。",
+    "boundaries": [
+      "不本地转存或再分发从 Matterport3D 与 ScanNet 导出的 base64 图像，完整含图数据从官方 Hugging Face 仓库下载。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+      "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+    "reason": "提供从固定修订 embspatial_bench.json 提取且已剥离 `image` base64 载荷的 3 条纯文本 MCQ（覆盖 above、under、close 关系标签及物体 bbox 元数据）。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json"
+    ]
+  },
+  "metric": {
+    "name": "多项选择准确率（Generation / Likelihood Accuracy）",
+    "description": "分别在 Generation（直接解析模型生成的文本选项）与 Likelihood（比较 4 个候选项生成概率得分）两种协议下计算全集与 6 类空间关系的准确率；原论文人类基线准确率为 90.33%。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+      "https://arxiv.org/abs/2406.05756"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "mengfeidu/EmbSpatial-Bench 仓库未附带独立开源评测脚本与 LICENSE 文件，社区复现需自行解析 `embspatial_bench.json` 中内嵌的 base64 图像并统一 Generation 或 Likelihood 提示模板；此外不同模型在受控场景图像预处理分辨率下结果存在波动。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "EmbSpatial-Bench 论文（ACL 2024 / arXiv:2406.05756）",
+      "url": "https://arxiv.org/abs/2406.05756",
+      "role": "paper"
+    },
+    {
+      "label": "mengfeidu/EmbSpatial-Bench 官方仓库",
+      "url": "https://github.com/mengfeidu/EmbSpatial-Bench",
+      "role": "definition"
+    },
+    {
+      "label": "EmbSpatial-Bench 仓库 README（75792fc5）",
+      "url": "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "Phineas476/EmbSpatial-Bench Hugging Face 数据集",
+      "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench",
+      "role": "data"
+    },
+    {
+      "label": "EmbSpatial-Bench HF 数据卡与 CC-BY-4.0 声明（e2733cac）",
+      "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "embspatial_bench.json 固定修订标注文件（e2733cac）",
+      "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "embspatial-mp3d-1071-above",
+        "title": "MP3D 上下关系（above）：判断微波炉与台面的垂直空间关系",
+        "shortTitle": "MP3D 垂直空间关系",
+        "type": "choice",
+        "prompt": "What is the spatial configuration between microwave and counter in relation to each other within the image?\nA. The microwave is above the counter.\nB. The microwave is connected to the counter.\nC. The microwave is at the right side of the counter.\nD. The microwave is at the left side of the counter.",
+        "options": [
+          "A. The microwave is above the counter.",
+          "B. The microwave is connected to the counter.",
+          "C. The microwave is at the right side of the counter.",
+          "D. The microwave is at the left side of the counter."
+        ],
+        "answer": "A",
+        "explanation": "该题来自 Matterport3D 场景 `pa4otMbVnkk`（`mp3d_1071`，关系标签 `above`）：干扰项包含 `connected to`、`right side` 与 `left side`，要求结合画面中两个物体的检测框相对垂直分布做出准确空间判定。",
+        "raw": {
+          "data_source": "mp3d",
+          "scene_id": "pa4otMbVnkk",
+          "question_id": "mp3d_1071",
+          "question": "What is the spatial configuration between microwave and counter in relation to each other within the image?",
+          "relation": "above",
+          "answer_options": [
+            "The microwave is above the counter.",
+            "The microwave is connected to the counter.",
+            "The microwave is at the right side of the counter.",
+            "The microwave is at the left side of the counter."
+          ],
+          "answer": 0,
+          "objects": [
+            {
+              "name": "microwave",
+              "bbox": [
+                40,
+                190,
+                222,
+                123
+              ]
+            },
+            {
+              "name": "counter",
+              "bbox": [
+                67,
+                357,
+                317,
+                123
+              ]
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+        "license": "CC-BY-4.0 · Phineas476/EmbSpatial-Bench（已剥离 MP3D base64 图像字段，仅保留纯文本 MCQ 与边界框元数据）。",
+        "licensePath": "licenses/embspatial-bench-cc-by-4-0.txt",
+        "split": "test · mp3d · relation=above · mp3d_1071",
+        "excerpt": true
+      },
+      {
+        "id": "embspatial-scannet-171-under",
+        "title": "ScanNet 下方关系（under）：识别书籍与白板的上下交互位置",
+        "shortTitle": "ScanNet 下方空间关系",
+        "type": "choice",
+        "prompt": "In the image, how do the positions of books and whiteboard interact with each other?\nA. The books is at the right side of the whiteboard.\nB. The books is blocking the whiteboard.\nC. The books is touching the whiteboard.\nD. The books is beneath the whiteboard.",
+        "options": [
+          "A. The books is at the right side of the whiteboard.",
+          "B. The books is blocking the whiteboard.",
+          "C. The books is touching the whiteboard.",
+          "D. The books is beneath the whiteboard."
+        ],
+        "answer": "D",
+        "explanation": "该题来自 ScanNet 场景 `scene0643_00`（`scannet_171`，关系标签 `under`）：原始标注使用 `under` 对应选项中的 `beneath` 表述，考察模型对同义空间介词与垂直遮挡关系的对齐能力。",
+        "raw": {
+          "data_source": "scannet",
+          "scene_id": "scene0643_00",
+          "question_id": "scannet_171",
+          "question": "In the image, how do the positions of books and whiteboard interact with each other?",
+          "relation": "under",
+          "answer_options": [
+            "The books is at the right side of the whiteboard.",
+            "The books is blocking the whiteboard.",
+            "The books is touching the whiteboard.",
+            "The books is beneath the whiteboard."
+          ],
+          "answer": 3,
+          "objects": [
+            {
+              "name": "books",
+              "bbox": [
+                287,
+                796,
+                236,
+                164
+              ]
+            },
+            {
+              "name": "whiteboard",
+              "bbox": [
+                583,
+                0,
+                550,
+                382
+              ]
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+        "license": "CC-BY-4.0 · Phineas476/EmbSpatial-Bench（已剥离 ScanNet base64 图像字段，仅保留纯文本 MCQ 与边界框元数据）。",
+        "licensePath": "licenses/embspatial-bench-cc-by-4-0.txt",
+        "split": "test · scannet · relation=under · scannet_171",
+        "excerpt": true
+      },
+      {
+        "id": "embspatial-mp3d-0-close",
+        "title": "MP3D 近距关系（close）：判别距离第一视角站位最近的物体",
+        "shortTitle": "第一视角近距判别",
+        "type": "choice",
+        "prompt": "Among the listed objects, which one is closest to your current location in the image?\nA. table\nB. towel\nC. door\nD. basket",
+        "options": [
+          "A. table",
+          "B. towel",
+          "C. door",
+          "D. basket"
+        ],
+        "answer": "D",
+        "explanation": "该题来自 Matterport3D 场景 `q9vSo1VnCiC`（`mp3d_0`，关系标签 `close`）：在 table、towel、door、basket 四个场景可见物体中要求模型依据深度线索判断哪一物体距离当前相机观察点最近。",
+        "raw": {
+          "data_source": "mp3d",
+          "scene_id": "q9vSo1VnCiC",
+          "question_id": "mp3d_0",
+          "question": "Among the listed objects, which one is closest to your current location in the image?",
+          "relation": "close",
+          "answer_options": [
+            "table",
+            "towel",
+            "door",
+            "basket"
+          ],
+          "answer": 3,
+          "objects": [
+            {
+              "name": "table",
+              "bbox": [
+                103,
+                296,
+                106,
+                52
+              ]
+            },
+            {
+              "name": "towel",
+              "bbox": [
+                83,
+                350,
+                85,
+                69
+              ]
+            },
+            {
+              "name": "door",
+              "bbox": [
+                100,
+                94,
+                178,
+                308
+              ]
+            },
+            {
+              "name": "basket",
+              "bbox": [
+                45,
+                374,
+                170,
+                106
+              ]
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+        "license": "CC-BY-4.0 · Phineas476/EmbSpatial-Bench（已剥离 MP3D base64 图像字段，仅保留纯文本 MCQ 与边界框元数据）。",
+        "licensePath": "licenses/embspatial-bench-cc-by-4-0.txt",
+        "split": "test · mp3d · relation=close · mp3d_0",
+        "excerpt": true
+      }
+    ]
+  }
+}

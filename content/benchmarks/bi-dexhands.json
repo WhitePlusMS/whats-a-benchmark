@@ -1,0 +1,318 @@
+{
+  "id": "bi-dexhands",
+  "status": "published",
+  "order": 28025,
+  "name": "Bi-DexHands",
+  "subtitle": "基于 Isaac Gym 的 20 项双臂多指灵巧手强化学习与多智能体协作基准",
+  "category": "agents",
+  "embodied": {
+    "category": "manipulation",
+    "topic": "bimanual-dexterous",
+    "resources": [
+      {
+        "label": "Bi-DexHands 官方项目主页",
+        "type": "项目主页",
+        "url": "https://pku-marl.github.io/DexterousHands/"
+      },
+      {
+        "label": "PKU-MARL/DexterousHands 官方代码仓库",
+        "type": "代码仓库",
+        "url": "https://github.com/PKU-MARL/DexterousHands"
+      },
+      {
+        "label": "Bi-DexHands NeurIPS 2022 论文（arXiv:2206.08686）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2206.08686"
+      },
+      {
+        "label": "官方双灵巧手任务快速演示动图（quick_demo_v2.gif）",
+        "type": "官方演示",
+        "url": "https://pku-marl.github.io/DexterousHands/assets/images/quick_demo_v2.gif"
+      }
+    ],
+    "taskExample": {
+      "title": "Bi-DexHands 双 ShadowHand 并行仿真与策略评测流程",
+      "steps": [
+        "在 NVIDIA Isaac Gym 环境中通过 python train.py --task=ShadowHandBlockStack --algo=happo（或 bi.make('ShadowHandOver', 'ppo')）启动 2,048 路 GPU 并行仿真。",
+        "双侧 ShadowHand 在 60 Hz 控制频率（episodeLength 250 步）下接收 398+ 维左右手关节、指尖力矩与物体位姿观测（可选深度/点云），输出 40–52 维连续关节与基座控制指令。",
+        "按任务奖励函数与目标容差统计 10 个随机种子、100M 环境步数下的平均回合回报与成功率曲线。"
+      ],
+      "note": "步骤依据 PKU-MARL/DexterousHands 固定提交的 README.md、docs/environments.md 与 ShadowHandBlockStack.yaml 整理。",
+      "sourceUrl": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandBlockStack.yaml"
+    }
+  },
+  "tags": [
+    "抓取与操作",
+    "双臂协作",
+    "强化学习",
+    "仿真环境"
+  ],
+  "publisher": "PKU-MARL (Peking University)",
+  "brandIds": [
+    "pku-marl"
+  ],
+  "year": 2022,
+  "releaseDate": "2022-06-17",
+  "version": "NeurIPS 2022 D&B · 20 Bimanual ShadowHand Tasks",
+  "kind": "original",
+  "aliases": [
+    "DexterousHands",
+    "Bimanual DexHands"
+  ],
+  "researchStatus": "pass",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "在并行物理仿真中评测强化学习与多智能体策略完成 20 项双 ShadowHand 灵巧手协作操作的能力。",
+    "task": "结合人类运动发育心理学划分 20 项双灵巧手操作任务（传递、抛接、开合门、拧瓶盖、堆叠积木、倾倒液体、剪刀与开关操作等），覆盖单智能体 RL、异构多智能体 MARL（MAPPO/HAPPO）、多任务 RL（MT1/MT4/MT20）、元 RL（ML1/ML4/ML20）与离线 RL。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2206.08686",
+      "https://pku-marl.github.io/DexterousHands/",
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "包含左右 ShadowHand 各 24 自由度关节位置/速度/力、5 个指尖的 13 维位姿速度与 6 维力矩、手掌基座位姿及目标物体位姿速度的 398+ 维状态向量；仓库亦支持深度相机渲染与点云观测。",
+    "output": "双侧 ShadowHand 各 20 维主动驱动关节控制量；除固定基座的 ShadowHandOver（40 维）外，其余平移旋转任务还包含每只手 3 维基座平移与 3 维旋转（共 52 维连续动作）。",
+    "environment": "NVIDIA Isaac Gym（Preview Release 3/4，PhysX 引擎），支持单张 RTX 3090 上 2,048 环境并发、30,000–40,000+ FPS 仿真吞吐；包含 YCB 与 SAPIEN 超过 2,000 个物体资产。",
+    "sourceUrls": [
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandOver.yaml"
+    ]
+  },
+  "dataProfile": {
+    "summary": "提供 20 项双臂 ShadowHand YAML 环境配置与 9 项任务的 10 种子 PPO/MAPPO/HAPPO 基准 CSV 学习曲线。",
+    "disclosure": "complete",
+    "scale": [
+      "共包含 20 个核心双 ShadowHand 任务环境及 MT1/MT4/MT20、ML1/ML4/ML20 多任务与元学习配置；标准训练评测为 2,048 并行环境、100M 总环境步数与 10 个随机种子。"
+    ],
+    "splits": [
+      "单任务按 10 个随机种子统计测试回报；多任务与元强化学习配置划分为 MT1/MT4/MT20 与 ML1/ML4/ML20（含 Train/Test 留出物体与任务泛化集合）。"
+    ],
+    "fields": [
+      "ShadowHand YAML 配置包含 env（episodeLength、controlFrequencyInv、distRewardScale、successTolerance、observationType）与 task（randomization_params）及 sim.physx 参数。"
+    ],
+    "files": [
+      "bidexhands/cfg/ 下含 20 个 ShadowHand*.yaml 与 meta_env_cfg/ 下 4 个元学习 YAML；dataset/ 目录存档 9 个任务的 test_rew_10seeds.csv（PPO/MAPPO/HAPPO）。"
+    ],
+    "sourceUrls": [
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/meta_env_cfg/ShadowHandMetaMT20.yaml"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://github.com/PKU-MARL/DexterousHands",
+    "requirements": [
+      "任务源码、YAML 配置、文档与基准训练 CSV 均已在 GitHub 公开；运行在线仿真评测需本地配置 NVIDIA Isaac Gym Preview Release 3/4 与支持 CUDA 的 Linux GPU 环境。"
+    ],
+    "sourceUrls": [
+      "https://github.com/PKU-MARL/DexterousHands",
+      "https://pku-marl.github.io/DexterousHands/"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "PKU-MARL/DexterousHands 仓库与官网资产采用 Apache-2.0 许可证。",
+    "scope": "允许在遵循 Apache-2.0 许可条款的前提下展示官方训练曲线图（block_stack.png）、项目封面图及任务环境配置参数。",
+    "boundaries": [
+      "复用仓库文档、图片与配置须保留原 Apache-2.0 版权与许可声明。",
+      "底层仿真引擎 Isaac Gym 需遵循 NVIDIA 独立授权，且官方已在仓库标注后续由 Isaac Sim / Isaac Lab 生态接替。"
+    ],
+    "sourceUrls": [
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/LICENSE",
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "提供官方 Apache-2.0 许可的 ShadowHandBlockStack 基准曲线图与项目封面图，以及 20 项双臂任务配置与观测/动作空间规格摘录；动态演示动图通过官方项目资源链接查看。",
+    "url": "https://pku-marl.github.io/DexterousHands/",
+    "sourceUrls": [
+      "https://pku-marl.github.io/DexterousHands/",
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandBlockStack.yaml"
+    ]
+  },
+  "metric": {
+    "name": "平均回合奖励与任务成功率（Average Episode Reward / Success）",
+    "description": "依据各任务密集奖励函数（物体与目标位置及四元数姿态误差、双手句柄距离、抓取成功奖励 reachGoalBonus）统计 100M 步内 10 种子测试平均回合奖励与连续成功次数。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+      "https://pku-marl.github.io/DexterousHands/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "基准依赖已停止更新的 NVIDIA Isaac Gym Preview Release 3/4 与特定版本的 rl-games==1.5.2，且官方文档标注部分长时运行环境可能触发 PhysX 碰撞内存异常（CUDA illegal memory access）；多任务（MT20）与元学习（ML20）设定下现有基准算法泛化提升仍有限。",
+      "sourceUrls": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+        "https://pku-marl.github.io/DexterousHands/"
+      ]
+    }
+  ],
+  "researchNotes": [
+    {
+      "text": "2026-12-06 核验 PKU-MARL/DexterousHands（提交 dc41afd134cebfe4d80a5b861f0b8c15d734320a）的 Apache-2.0 LICENSE、20 项 ShadowHand YAML 配置、docs/environments.md 空间定义及官网评测结果表。",
+      "sourceUrls": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/LICENSE",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Bi-DexHands NeurIPS 2022 论文（arXiv:2206.08686）",
+      "url": "https://arxiv.org/abs/2206.08686",
+      "role": "paper"
+    },
+    {
+      "label": "Bi-DexHands 官方项目主页",
+      "url": "https://pku-marl.github.io/DexterousHands/",
+      "role": "definition"
+    },
+    {
+      "label": "PKU-MARL/DexterousHands 官方仓库",
+      "url": "https://github.com/PKU-MARL/DexterousHands",
+      "role": "code"
+    },
+    {
+      "label": "DexterousHands README（固定提交 dc41afd1）",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "DexterousHands Apache-2.0 LICENSE（固定提交 dc41afd1）",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "环境观测动作与奖励文档 environments.md（固定提交 dc41afd1）",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+      "role": "readme"
+    },
+    {
+      "label": "ShadowHandBlockStack.yaml 配置（固定提交 dc41afd1）",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandBlockStack.yaml",
+      "role": "code"
+    },
+    {
+      "label": "ShadowHandOver.yaml 配置（固定提交 dc41afd1）",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandOver.yaml",
+      "role": "code"
+    },
+    {
+      "label": "ShadowHandMetaMT20.yaml 多任务配置（固定提交 dc41afd1）",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/meta_env_cfg/ShadowHandMetaMT20.yaml",
+      "role": "code"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "bi-dexhands-shadow-hand-block-stack",
+        "title": "双臂积木堆叠任务配置与算法对比（ShadowHandBlockStack）",
+        "shortTitle": "双臂积木堆叠任务",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "控制左右两只 ShadowHand 协同抓取并堆叠立方体至目标位置；回合长度 250 步（60 Hz 控制频率），成功容差 0.1，到达目标奖励 250。",
+        "explanation": "展示 PKU-MARL/DexterousHands 官方发布的 block_stack.png 训练曲线对比图与双灵巧手封面图，并摘录 ShadowHandBlockStack.yaml 核心仿真及奖励权重参数。",
+        "raw": {
+          "repo": "PKU-MARL/DexterousHands",
+          "revision": "dc41afd134cebfe4d80a5b861f0b8c15d734320a",
+          "env_name": "shadow_hand_block_stack",
+          "episodeLength": 250,
+          "controlFrequencyInv": 1,
+          "distRewardScale": 20,
+          "rotRewardScale": 1.0,
+          "actionPenaltyScale": -0.0002,
+          "reachGoalBonus": 250,
+          "fallDistance": 0.4,
+          "successTolerance": 0.1,
+          "observationType": "full_state",
+          "sim_substeps": 2,
+          "physx_solver_type": 1
+        },
+        "source": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandBlockStack.yaml",
+        "license": "Apache-2.0 · PKU-MARL/DexterousHands（官方图片与配置文件）。",
+        "licensePath": "licenses/bi-dexhands-apache-2-0.txt",
+        "split": "ShadowHandBlockStack · 100M steps / 10 seeds",
+        "excerpt": true,
+        "assets": [
+          {
+            "kind": "image",
+            "path": "images/bi-dexhands-block-stack.png",
+            "alt": "ShadowHandBlockStack 任务上 HAPPO、MAPPO、PPO 与 SAC 在 100M 环境步数下的平均回合奖励对比曲线",
+            "width": 1091,
+            "height": 1122,
+            "caption": "Bi-DexHands 官方 block_stack.png：HAPPO、MAPPO、PPO 与 SAC 在 100M 步（2,048 并行环境）的回报曲线。",
+            "source": "https://raw.githubusercontent.com/PKU-MARL/DexterousHands/dc41afd134cebfe4d80a5b861f0b8c15d734320a/assets/image_folder/figures/block_stack.png"
+          },
+          {
+            "kind": "image",
+            "path": "images/bi-dexhands-cover.jpg",
+            "alt": "Bi-DexHands 双侧 ShadowHand 灵巧手协作交互官方概念图",
+            "width": 2667,
+            "height": 1181,
+            "caption": "Bi-DexHands 官方项目封面图 coverv3.jpg，展示双灵巧手对向协同操作设定。",
+            "source": "https://raw.githubusercontent.com/PKU-MARL/DexterousHands/dc41afd134cebfe4d80a5b861f0b8c15d734320a/assets/image_folder/coverv3.jpg"
+          }
+        ]
+      },
+      {
+        "id": "bi-dexhands-20-task-suite-and-space",
+        "title": "20 项双臂灵巧手任务集合与状态/动作空间规范",
+        "shortTitle": "20 项任务与观测规范",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "归纳 Bi-DexHands 全部 20 项 ShadowHand 双臂协作任务的 YAML 标识、398 维双灵巧手基础观测结构以及 40/52 维连续动作边界。",
+        "explanation": "摘自 PKU-MARL/DexterousHands bidexhands/cfg 目录与 docs/environments.md 的 20 项任务清单与双手机器人观测/动作索引表。",
+        "raw": {
+          "repo": "PKU-MARL/DexterousHands",
+          "revision": "dc41afd134cebfe4d80a5b861f0b8c15d734320a",
+          "shadow_hand_tasks_20": [
+            "ShadowHandOver",
+            "ShadowHandCatchUnderarm",
+            "ShadowHandCatchOver2Underarm",
+            "ShadowHandCatchAbreast",
+            "ShadowHandTwoCatchUnderarm",
+            "ShadowHandLiftUnderarm",
+            "ShadowHandDoorOpenInward",
+            "ShadowHandDoorOpenOutward",
+            "ShadowHandDoorCloseInward",
+            "ShadowHandDoorCloseOutward",
+            "ShadowHandPushBlock",
+            "ShadowHandPen",
+            "ShadowHandScissors",
+            "ShadowHandSwingCup",
+            "ShadowHandBlockStack",
+            "ShadowHandReOrientation",
+            "ShadowHandPourWater",
+            "ShadowHandSwitch",
+            "ShadowHandGraspAndPlace",
+            "ShadowHandBottleCap",
+            "ShadowHandKettle"
+          ],
+          "dual_hand_base_obs_dim": 398,
+          "action_dims": {
+            "ShadowHandOver_fixed_base": 40,
+            "moving_base_tasks": 52
+          },
+          "meta_and_multitask_cfgs": [
+            "ShadowHandMetaMT1",
+            "ShadowHandMetaMT4",
+            "ShadowHandMetaMT20",
+            "ShadowHandMetaML1"
+          ]
+        },
+        "source": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+        "license": "Apache-2.0 · PKU-MARL/DexterousHands（任务规格与环境文档）。",
+        "licensePath": "licenses/bi-dexhands-apache-2-0.txt",
+        "split": "bidexhands/cfg · 全套 20+ 双臂 ShadowHand 任务",
+        "excerpt": true
+      }
+    ]
+  }
+}

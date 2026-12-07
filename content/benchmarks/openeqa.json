@@ -1,0 +1,258 @@
+{
+  "id": "openeqa",
+  "status": "published",
+  "order": 28016,
+  "name": "OpenEQA",
+  "subtitle": "面向情景记忆与主动探索的开放词汇具身问答基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "spatial-vqa",
+    "resources": [
+      {
+        "label": "OpenEQA 官方项目页",
+        "type": "项目主页",
+        "url": "https://open-eqa.github.io/"
+      },
+      {
+        "label": "OpenEQA 论文（CVPR 2024）",
+        "type": "论文",
+        "url": "https://open-eqa.github.io/assets/pdfs/paper.pdf"
+      },
+      {
+        "label": "facebookresearch/open-eqa 官方仓库",
+        "type": "GitHub 仓库",
+        "url": "https://github.com/facebookresearch/open-eqa"
+      },
+      {
+        "label": "ellisbrown/OpenEQA Hugging Face 数据集",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/ellisbrown/OpenEQA"
+      }
+    ],
+    "taskExample": {
+      "title": "情景记忆具身问答流程（EM-EQA / hm3d-v0）",
+      "steps": [
+        "加载对应真实室内场景的情景记忆观测帧序列（例如 hm3d-v0/000-hm3d-BFRyYbPCCPE 的第一视角漫游视频帧）。",
+        "结合问题所属类别与历史帧中的空间布局、物体属性或功能线索，生成开放词汇自然语言回答。",
+        "由 evaluate-predictions.py 调用 GPT-4 LLM-Match 裁判（prompts/mmbench.txt）输出 1–5 整数评分并换算为百分制得分。"
+      ],
+      "note": "问答 JSON 文件（data/open-eqa-v0.json）与代码采用 MIT 许可；对应情景历史帧源自 HM3D 与 ScanNet，须按官方 data/README.md 指引从原数据集受控入口获取。",
+      "sourceUrl": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json"
+    }
+  },
+  "tags": [
+    "具身问答",
+    "情景记忆",
+    "空间推理",
+    "开放词汇",
+    "具身推理"
+  ],
+  "publisher": "Meta FAIR（Fundamental AI Research）",
+  "brandIds": [
+    "meta"
+  ],
+  "year": 2024,
+  "version": "v0（open-eqa-v0.json，1,636 条开放词汇 EQA 问答）",
+  "kind": "original",
+  "aliases": [
+    "Open-Vocabulary Embodied Question Answering"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "评测具身智能体基于情景记忆或主动探索回答真实室内环境开放词汇问题的能力。",
+    "task": "要求智能体根据真实室内环境的情景记忆观测历史（EM-EQA）或主动探索获得的视觉信息（A-EQA），以自然语言回答涵盖物体识别、定位、属性、状态、空间理解、功能推理与世界知识的开放式问题。",
+    "sourceUrls": [
+      "https://open-eqa.github.io/",
+      "https://open-eqa.github.io/assets/pdfs/paper.pdf",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "真实室内场景的情景记忆帧序列（EM-EQA）或主动探索三维环境观测（A-EQA），配合一条自然语言英文问题。",
+    "output": "自由形式的英文开放词汇答案文本。",
+    "environment": "支持情景记忆问答（EM-EQA，覆盖 ScanNet 与 HM3D）与主动探索问答（A-EQA，基于 Habitat 与 HM3D）双轨评测。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/README.md",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+    ]
+  },
+  "dataProfile": {
+    "summary": "data/open-eqa-v0.json 收录 1,636 条人工编写的开放词汇具身问答，源自 180 余个 ScanNet 与 HM3D 真实室内环境。",
+    "disclosure": "complete",
+    "scale": [
+      "总计 1,636 条问答（scannet-v0 1,079 条、hm3d-v0 557 条），覆盖 object localization（263）、object state recognition（252）、attribute recognition（240）、object recognition（231）、spatial understanding（220）、functional reasoning（217）与 world knowledge（213）共 7 类。"
+    ],
+    "splits": [
+      "单一公开评测文件 open-eqa-v0.json，按场景来源分为 scannet-v0 与 hm3d-v0；EM-EQA 使用全部场景，A-EQA 复用 HM3D 场景。"
+    ],
+    "fields": [
+      "question_id、question、answer、category、episode_history（部分条目附带 extra_answers）。"
+    ],
+    "files": [
+      "facebookresearch/open-eqa 提供 data/open-eqa-v0.json 与帧提取脚本；ellisbrown/OpenEQA 提供 Parquet 索引及帧归档引用。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md",
+      "https://huggingface.co/datasets/ellisbrown/OpenEQA/resolve/440149a0e6f45aa60a0a48dec34c67099132bc1d/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://github.com/facebookresearch/open-eqa",
+    "requirements": [
+      "开放词汇问答 JSON（open-eqa-v0.json）在 GitHub 公开；ScanNet 与 HM3D 原始场景及帧数据需按各自原数据集使用条款申请或依官方脚本下载提取。"
+    ],
+    "sourceUrls": [
+      "https://github.com/facebookresearch/open-eqa",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "MIT · facebookresearch/open-eqa 仓库根目录 LICENSE 声明代码与 open-eqa-v0.json 问答标注采用 MIT 许可；底层视觉帧分别受 HM3D 与 ScanNet 各自非商业研究条款约束。",
+    "scope": "展示 MIT 许可的 open-eqa-v0.json 中两条不同来源与类别的问答元数据摘录，并保留任务步骤原型说明。",
+    "boundaries": [
+      "不转存或再分发 ScanNet 与 HM3D 情景历史图像帧及三维网格文件。"
+    ],
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/LICENSE",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+    "reason": "提供固定 commit SHA 下 open-eqa-v0.json 中的 HM3D 空间理解与 ScanNet 功能推理两条结构化 QA 摘录，视觉帧留待原数据集受控路径加载。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json"
+    ]
+  },
+  "metric": {
+    "name": "LLM-Match 百分制语义匹配分",
+    "description": "官方 evaluate-predictions.py 调用 GPT-4（prompts/mmbench.txt 与 mmbench-extra.txt）按 1–5 整数评分对比预测与参考答案，随后按 100 * (clip(score, 1, 5) - 1) / 4 线性映射为 0–100 分并取全题均值。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/evaluate-predictions.py",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/openeqa/evaluation/llm_match.py",
+      "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/prompts/mmbench.txt"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "开放词汇评测依赖 LLM-Match 自动裁判（默认 gpt-4-1106-preview）输出 1–5 分制语义打分，不同裁判模型版本或温度设置会影响横向复现一致性；且完整视觉历史帧依赖 ScanNet 与 HM3D 受控资产本地提取，部署链路较长。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/openeqa/evaluation/llm_match.py",
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenEQA 官方项目页",
+      "url": "https://open-eqa.github.io/",
+      "role": "definition"
+    },
+    {
+      "label": "OpenEQA 论文（CVPR 2024 PDF）",
+      "url": "https://open-eqa.github.io/assets/pdfs/paper.pdf",
+      "role": "paper"
+    },
+    {
+      "label": "facebookresearch/open-eqa 官方仓库",
+      "url": "https://github.com/facebookresearch/open-eqa",
+      "role": "code"
+    },
+    {
+      "label": "OpenEQA 仓库 README（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "OpenEQA 场景帧下载说明（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md",
+      "role": "access"
+    },
+    {
+      "label": "OpenEQA 问答数据 open-eqa-v0.json（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+      "role": "data"
+    },
+    {
+      "label": "OpenEQA MIT 许可（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/LICENSE",
+      "role": "access"
+    },
+    {
+      "label": "OpenEQA 评测入口脚本（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/evaluate-predictions.py",
+      "role": "code"
+    },
+    {
+      "label": "OpenEQA LLM-Match 评分实现（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/openeqa/evaluation/llm_match.py",
+      "role": "code"
+    },
+    {
+      "label": "OpenEQA LLM-Match 裁判提示词（cfa3fce4）",
+      "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/prompts/mmbench.txt",
+      "role": "code"
+    },
+    {
+      "label": "ellisbrown/OpenEQA Hugging Face 数据卡（440149a0）",
+      "url": "https://huggingface.co/datasets/ellisbrown/OpenEQA/resolve/440149a0e6f45aa60a0a48dec34c67099132bc1d/README.md",
+      "role": "readme"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "openeqa-hm3d-spatial-c841bb52",
+        "title": "空间理解：识别客厅蓝色墙面两幅画框之间的物体",
+        "shortTitle": "HM3D 空间位置问答",
+        "type": "record",
+        "prompt": "What is in between the two picture frames on the blue wall in the living room?",
+        "answer": "The TV",
+        "explanation": "该题属于 `spatial understanding` 类别（HM3D 场景 `000-hm3d-BFRyYbPCCPE`）：智能体需在客厅漫游记忆帧中定位蓝色墙面与成对画框，识别二者之间悬挂的目标设备并用简洁英文作答。",
+        "raw": {
+          "question_id": "c841bb52-1cec-46d7-bb83-8c99b5c66fa8",
+          "category": "spatial understanding",
+          "episode_history": "hm3d-v0/000-hm3d-BFRyYbPCCPE",
+          "question": "What is in between the two picture frames on the blue wall in the living room?",
+          "answer": "The TV"
+        },
+        "source": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+        "license": "MIT · facebookresearch/open-eqa（open-eqa-v0.json 问答文本；HM3D 场景帧需按原数据集协议获取）。",
+        "licensePath": "licenses/openeqa-mit.txt",
+        "split": "v0 · hm3d-v0 · spatial understanding",
+        "excerpt": true
+      },
+      {
+        "id": "openeqa-scannet-functional-48128095",
+        "title": "功能推理：判断如何把室内窗户打开一条缝",
+        "shortTitle": "ScanNet 物体功能推理",
+        "type": "record",
+        "prompt": "How do I crack open the windows?",
+        "answer": "Turn the window knob",
+        "explanation": "该题属于 `functional reasoning` 类别（ScanNet 场景 `002-scannet-scene0709_00`）：模型需结合历史帧中窗户五金构造细节，推理出实现微开操作所需的具体机械部件动作。",
+        "raw": {
+          "question_id": "48128095-6cec-4cf2-a282-bf380146ce0c",
+          "category": "functional reasoning",
+          "episode_history": "scannet-v0/002-scannet-scene0709_00",
+          "question": "How do I crack open the windows?",
+          "answer": "Turn the window knob"
+        },
+        "source": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+        "license": "MIT · facebookresearch/open-eqa（open-eqa-v0.json 问答文本；ScanNet 场景帧需按原数据集协议获取）。",
+        "licensePath": "licenses/openeqa-mit.txt",
+        "split": "v0 · scannet-v0 · functional reasoning",
+        "excerpt": true
+      }
+    ]
+  }
+}

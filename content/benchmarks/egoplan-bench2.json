@@ -1,0 +1,287 @@
+{
+  "id": "egoplan-bench2",
+  "status": "published",
+  "order": 28019,
+  "name": "EgoPlan-Bench2",
+  "subtitle": "面向第一视角真实日常场景的多模态任务动作规划基准",
+  "category": "multimodal",
+  "topic": "understanding",
+  "embodied": {
+    "category": "embodied-reasoning",
+    "topic": "task-planning",
+    "resources": [
+      {
+        "label": "EgoPlan-Bench2 官方项目页",
+        "type": "项目主页",
+        "url": "https://qiulu66.github.io/egoplanbench2/"
+      },
+      {
+        "label": "EgoPlan-Bench2 论文（arXiv:2412.04447）",
+        "type": "论文",
+        "url": "https://arxiv.org/abs/2412.04447"
+      },
+      {
+        "label": "qiulu66/EgoPlan-Bench2 官方 GitHub 仓库",
+        "type": "GitHub 仓库",
+        "url": "https://github.com/qiulu66/EgoPlan-Bench2"
+      },
+      {
+        "label": "qiulu66/EgoPlan-Bench2 Hugging Face 标注文件",
+        "type": "数据集",
+        "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2"
+      }
+    ],
+    "taskExample": {
+      "title": "第一视角任务进度追踪与下一步动作规划（Hobbies / baking）",
+      "steps": [
+        "给定自然语言任务目标（如 `prepare bread`）以及从 `task_start_frame`（23383）至 `current_observation_frame`（23978）的第一视角 Ego4D 历史视频片段。",
+        "模型依据画面中已执行的有序动作进度（如 `scoop dough` → `knead dough` → `place dough on plate` → `add oil` → `turn on sink tap` → `wash hands`）理解当前环境状态。",
+        "从四项候选动作（choice_a 至 choice_d）中选出为完成任务目标下一步最合理的操作选项字母。"
+      ],
+      "note": "EgoPlan-Bench2.json 记录任务目标、历史步骤时间戳与四选一候选动作元数据；对应第一视角原始视频须依据 Ego4D 官方许可协议另行获取。",
+      "sourceUrl": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+    }
+  },
+  "tags": [
+    "任务规划",
+    "第一视角",
+    "长程规划",
+    "视频理解",
+    "具身推理"
+  ],
+  "publisher": "腾讯 PCG ARC Lab 与香港大学（HKU MMLab）",
+  "brandIds": [
+    "tencent"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-12-05",
+  "version": "EgoPlan-Bench2（1,321 道第一视角四选一规划题，4 大领域 / 24 细分场景）",
+  "kind": "original",
+  "aliases": [
+    "EgoPlan2"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "verifiedAt": "2026-12-06",
+  "related": [],
+  "officialDefinition": {
+    "summary": "在真实第一视角长程视频任务中评估多模态大模型理解进度并规划下一步合理动作的能力。",
+    "task": "输入第一视角连续历史任务视频片段、当前末帧观察与自然语言任务目标，要求模型从四项候选动作中选出最契合当前进度与环境约束的下一步合理操作。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2412.04447",
+      "https://qiulu66.github.io/egoplanbench2/",
+      "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "截至当前观察帧的第一视角 Ego4D 任务历史视频片段、自然语言任务目标（`task_goal`）以及 A/B/C/D 四个候选下一步动作。",
+    "output": "仅输出唯一最合理的下一步动作选项字母（A、B、C 或 D）。",
+    "environment": "离线第一视角视频多选动作规划评测；官方提供图像型模型（InternVL-2）与视频型模型（LongVA）评测脚本及多模态 CoT 提示词管线。",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+      "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "EgoPlan-Bench2.json 收录 1,321 道经人工复核的四选一第一视角规划题，涵盖 4 大生活与工作领域共 24 个细分场景。",
+    "disclosure": "complete",
+    "scale": [
+      "共 1,321 道四选一评测题，按领域分布为 Daily life（439）、Work（404）、Hobbies（295）与 Recreation（183），涵盖 24 个细粒度日常与工坊场景。"
+    ],
+    "splits": [
+      "单一公开评测集 EgoPlan-Bench2.json（1,321 题），对应视频索引全部源自 Ego4D。"
+    ],
+    "fields": [
+      "sample_id、domain、scenario、task_goal、choice_a、choice_b、choice_c、choice_d、golden_choice_idx、answer、task_start_frame、current_observation_frame、task_progress_metadata。"
+    ],
+    "files": [
+      "Hugging Face qiulu66/EgoPlan-Bench2 公开 EgoPlan-Bench2.json 标注文件；GitHub 仓库提供 InternVL-2/LongVA 评测与 CoT 提示脚本。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+      "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+    ]
+  },
+  "dataAccess": {
+    "status": "partial",
+    "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+    "requirements": [
+      "EgoPlan-Bench2.json 规划标注文件可在 Hugging Face 公开下载；但配套第一视角原始视频依赖受门禁控制的 Ego4D 数据集，须通过 Ego4D 官方协议申请权限后下载。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+      "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "unknown",
+    "license": "qiulu66/EgoPlan-Bench2 仓库与 Hugging Face 数据卡均未声明独立开源许可证；配套第一视角视频资产受 Ego4D 访问协议约束。",
+    "scope": "按官方文件核实规划任务字段与步骤结构，仅以中文任务说明与帧区间参数摘录形式展示样例，不转载 Ego4D 视频或完整原始题库。",
+    "boundaries": [
+      "严禁本地保存或再分发 Ego4D 视频帧，完整评测与原始选项文本须从官方 Hugging Face 与 Ego4D 授权入口获取。"
+    ],
+    "sourceUrls": [
+      "https://github.com/qiulu66/EgoPlan-Bench2",
+      "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+      "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+    "reason": "展示从固定版本 EgoPlan-Bench2.json 提取的 Hobbies/baking 与 Work/blacksmith 两道规划任务参数与有序历史动作元数据，并附中文任务解读。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+    ]
+  },
+  "metric": {
+    "name": "多项选择准确率（Accuracy）",
+    "description": "模型根据统一提问模板从 A/B/C/D 四个候选动作中输出单个选项字母，与 `golden_choice_idx` 比对计算总体准确率以及 4 大领域（Daily life、Work、Hobbies、Recreation）与 24 个细分场景准确率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+      "https://arxiv.org/abs/2412.04447"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "全部评测视频依托受控 Ego4D 原始数据下载与帧切片；同时 GitHub 与 Hugging Face 仓库均未附带显式开源 LICENSE 文件，二次分发评测子集与衍生标注时需额外核实授权边界。",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+        "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "EgoPlan-Bench2 论文（arXiv:2412.04447）",
+      "url": "https://arxiv.org/abs/2412.04447",
+      "role": "paper"
+    },
+    {
+      "label": "EgoPlan-Bench2 官方项目页",
+      "url": "https://qiulu66.github.io/egoplanbench2/",
+      "role": "definition"
+    },
+    {
+      "label": "qiulu66/EgoPlan-Bench2 官方仓库",
+      "url": "https://github.com/qiulu66/EgoPlan-Bench2",
+      "role": "code"
+    },
+    {
+      "label": "EgoPlan-Bench2 仓库 README（5c75ffff）",
+      "url": "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "qiulu66/EgoPlan-Bench2 Hugging Face 数据集",
+      "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+      "role": "data"
+    },
+    {
+      "label": "EgoPlan-Bench2 固定标注文件 EgoPlan-Bench2.json（21d21960）",
+      "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+      "role": "data"
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-06",
+    "samples": [
+      {
+        "id": "egoplan2-hobbies-baking-0d270946",
+        "title": "Hobbies / baking：揉面与洗手后的下一步规划",
+        "shortTitle": "烘焙进度动作规划",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务目标为准备面包（prepare bread）。从第 23383 帧至第 23978 帧依次完成了舀面团、揉面团、装盘、加油、打开水龙头及洗手共 7 个前置步骤，结合当前末帧画面从 4 个候选动作中选出下一步最合理的操作。",
+        "explanation": "该记录摘自 EgoPlan-Bench2.json 第 0 条（`Hobbies` / `baking`）：考察模型在长程厨房动作链中识别前序步骤刚执行完开水龙头与洗手后，结合当下状态收尾或推进后续制作流程的时序规划能力。",
+        "raw": {
+          "sample_id": "0d270946-95c5-4e71-ae49-b9e802548147_89",
+          "domain": "Hobbies",
+          "scenario": "baking",
+          "task_goal": "prepare bread",
+          "task_start_frame": 23383,
+          "current_observation_frame": 23978,
+          "task_progress_metadata": [
+            {
+              "narration_text": "scoop dough",
+              "start_frame": 23383,
+              "stop_frame": 23421
+            },
+            {
+              "narration_text": "scoop dough",
+              "start_frame": 23438,
+              "stop_frame": 23454
+            },
+            {
+              "narration_text": "knead dough",
+              "start_frame": 23535,
+              "stop_frame": 23551
+            },
+            {
+              "narration_text": "place dough on plate",
+              "start_frame": 23673,
+              "stop_frame": 23689
+            },
+            {
+              "narration_text": "add oil",
+              "start_frame": 23724,
+              "stop_frame": 23740
+            },
+            {
+              "narration_text": "turn on sink tap",
+              "start_frame": 23800,
+              "stop_frame": 23816
+            },
+            {
+              "narration_text": "wash hands",
+              "start_frame": 23831,
+              "stop_frame": 23847
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+        "license": "EgoPlan-Bench2 标注文件的独立再发布许可尚未声明，原始视频受 Ego4D 协议约束；此处展示任务参数与中文解读，完整记录见官方文件。",
+        "split": "test · Hobbies / baking · 0d270946_89",
+        "excerpt": true
+      },
+      {
+        "id": "egoplan2-work-blacksmith-295edd4a",
+        "title": "Work / blacksmith：打磨金属歧管完成后的后续动作",
+        "shortTitle": "工坊打磨动作规划",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "任务目标为打磨歧管（polish manifold）。在铁匠工坊视频第 11452 帧至第 12146 帧之间已完成拿起金属抛光机、开机与打磨歧管 3 个前置动作，需结合当前画面从 4 个候选操作中选出下一步合理动作。",
+        "explanation": "该记录摘自 EgoPlan-Bench2.json 的 `Work` / `blacksmith` 场景：干扰项包含已执行过的拿起工具、开机与打磨步骤，要求模型避免重复已完成的工具使用流程并做出收尾决策。",
+        "raw": {
+          "sample_id": "295edd4a-513a-43aa-932f-1923c6d07028_15",
+          "domain": "Work",
+          "scenario": "blacksmith",
+          "task_goal": "polish manifold",
+          "task_start_frame": 11452,
+          "current_observation_frame": 12146,
+          "task_progress_metadata": [
+            {
+              "narration_text": "pick metal polisher",
+              "start_frame": 11452,
+              "stop_frame": 11493
+            },
+            {
+              "narration_text": "turn on metal polisher",
+              "start_frame": 11494,
+              "stop_frame": 11516
+            },
+            {
+              "narration_text": "polish manifold",
+              "start_frame": 11538,
+              "stop_frame": 11561
+            }
+          ]
+        },
+        "source": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+        "license": "EgoPlan-Bench2 标注文件的独立再发布许可尚未声明，原始视频受 Ego4D 协议约束；此处展示任务参数与中文解读，完整记录见官方文件。",
+        "split": "test · Work / blacksmith · 295edd4a_15",
+        "excerpt": true
+      }
+    ]
+  }
+}
