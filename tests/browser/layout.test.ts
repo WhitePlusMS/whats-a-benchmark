@@ -51,6 +51,10 @@ async function widths(
       fc.integer({ min: bounds[0], max: bounds[1] }),
       async (width) => {
         await page.setViewportSize({ width, height: 800 });
+        // 跨断点时，媒体查询监听器会切换 Vue 侧栏；等布局完成后再量当前宽度。
+        await page.evaluate(() => new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        ));
         await check(width);
       },
     ),
@@ -125,17 +129,21 @@ test("1c39800 / 5fbc1d1：列表图标不会挤入标题，无标识时只出现
       [360, 1440],
       [375, 700, 701, 900, 901, 1280],
       async () => {
-        const title = await card.locator(".card-title").boundingBox();
-        const marks = card.locator(".publisher-marks");
+        // 在同一次布局读取标题和标识，避免两个浏览器往返取到不同帧。
+        const [title, marks] = await card.evaluate((element) =>
+          [".card-title", ".publisher-marks"].map((selector) => {
+            const box = element.querySelector(selector)?.getBoundingClientRect();
+            return box && { left: box.left, right: box.right, width: box.width };
+          }),
+        );
         assert.ok(title && title.width > 0);
         assert.equal(
           await card.locator(".card-meta > span").first().innerText(),
           byId.get(id)!.publisher,
         );
         if (logo) {
-          const box = await marks.boundingBox();
-          assert.ok(box && box.width > 0 && box.x + box.width <= title.x + 1);
-        } else assert.equal(await marks.isVisible(), false);
+          assert.ok(marks && marks.width > 0 && marks.right <= title.left + 1);
+        } else assert.equal(await card.locator(".publisher-marks").isVisible(), false);
         assert.equal(
           await card.locator(".card-top .publisher-name:visible").count(),
           0,

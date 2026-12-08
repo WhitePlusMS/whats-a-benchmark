@@ -5,6 +5,7 @@
 - `scripts/content-pipeline.ts` 将摘要、路由索引、按内容哈希命名的单项详情及紧凑样例写进 `replaceGenerated` 提供的同一临时目录。所有文件写完才替换上一版，附件复制与换入失败恢复沿用主线流程。
 - `scripts/verify-public-output.ts` 对生成目录和发布目录复用详情校验，并把核验过的文件逐个加入公开文件清单。校验同时检查哈希、源数据还原、附件原始字节和多余文件。
 - `tests/content.test.ts` 覆盖多余详情与同名损坏。`tests/browser/layout.test.ts` 和 `tests/catalog-properties.test.ts` 的来源与正文断言读取现有完整测试数据，目录查询断言继续使用客户端摘要。
+- 浏览器布局回归在 700 → 701 px 时曾跨帧比较图标与标题。已实测复现，在媒体查询和 Vue 完成布局后同帧读取两者位置；继续检查原有断点、图标间距及无标识回退。
 - 在独立样例中修改源数据，并让样例写入在临时详情已落盘后报错。旧目录 10 个文件的路径和 SHA-256 全部一致，临时目录已清除；恢复写入后重试生成了新数据。
 
 合并最新主线时，UPDATE_LOG.md 和 tests/content.test.ts 均保留双方新增内容，使两批回归用例一起运行。tests/sample-properties.test.ts 同步使用本次导航令牌，补齐样例采集日期；tests/catalog-properties.test.ts 校验按 URL 生成的来源锚点。
