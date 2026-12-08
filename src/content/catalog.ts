@@ -140,9 +140,9 @@ export const categoriesByTrack: Record<TrackId, Category[]> = {
 export const byId = new Map(allBenchmarks.map((item) => [item.id, item]));
 export const categoryById = new Map(allCategories.map((item) => [item.id, item]));
 // 主类和专题共用 URL 筛选参数；专题只在所属主类中展开。
-export const topicById = new Map(categories.flatMap((parent) =>
-  (parent.topics ?? []).map((topic) => [topic.id, { ...topic, parent }] as const),
-));
+export function parentCategoryId(groups: readonly Category[], id: string) {
+  return groups.find(group => group.topics?.some(topic => topic.id === id))?.id ?? id;
+}
 export const embodiedCategoryById = new Map(
   embodiedCategories.map((item) => [item.id, item]),
 );
