@@ -49,6 +49,20 @@ async function withTempRoot(run: (root: string) => Promise<void>) {
   }
 }
 
+test("重复来源 ID 在请求前失败并使上次成功清单失效", async () => {
+  await withTempRoot(async (root) => {
+    let calls = 0;
+    const options = { root, inputs, logger: quietLogger, fetchImpl: async () => {
+      calls++;
+      return okJson([1]);
+    } };
+    assert.ok(await runResearchBatch(options));
+    assert.equal(await runResearchBatch({ ...options, inputs: [inputs[0], inputs[0]] }), false);
+    assert.equal(calls, inputs.length);
+    await assert.rejects(assertResearchBatchReady(root, ["one"]), /latest successful batch/);
+  });
+});
+
 test("全来源失败时批次失败且旧记录不能进入整理", async () => {
   await withTempRoot(async (root) => {
     const researchDir = join(root, "artifacts", "research");

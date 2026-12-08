@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { allBenchmarks } from "../src/content/catalog";
+import { sourceSchema } from "../src/content/schema";
+
+test("来源标签内的日期在生成前校验，允许真实闰日", () => {
+  const source = allBenchmarks[0].sources[0];
+  for (const label of ["2026-99-99 核验的官方原始记录", "已核对的数据结构与版本来源（2026-02-29）"])
+    assert.equal(sourceSchema.safeParse({ ...source, label }).success, false);
+  assert.ok(sourceSchema.safeParse({ ...source, label: "2024-02-29 公开数据与案例核查入口" }).success);
+});
 import { groupSourceReferences } from "../src/lib/sourceReferences";
 
 test("来源索引按实际文件和记录区分旧核验条目，保留引用号与原始链接", () => {

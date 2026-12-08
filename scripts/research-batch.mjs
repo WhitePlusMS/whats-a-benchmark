@@ -29,6 +29,12 @@ export async function runResearchBatch({
   const startedAt = new Date().toISOString();
   // 先标记本批正在运行，崩溃或采集失败时 prepare 就不会消费目录里的旧记录。
   await writeManifest("running");
+  // 两个来源共用 ID 会互相覆盖记录，整批失败并阻止消费上批数据。
+  if (results.size !== inputs.length) {
+    logger.error("采集来源 ID 重复，请检查本批输入");
+    await writeManifest("failed");
+    return false;
+  }
 
   await Promise.all(
     inputs.map(async ([id, url, format]) => {
