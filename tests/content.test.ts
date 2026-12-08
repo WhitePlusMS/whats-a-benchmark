@@ -649,3 +649,14 @@ test("C13 新产物写入一半失败时旧目录逐字节保留", async (t) => 
   }), /写入中断/);
   assert.deepEqual(await readFile(path), original);
 });
+
+test("C08 等权三分可精确表示，近似满分或份数不匹配均拒绝", async () => {
+  const entry = entrySchema.parse(await readJson("content/benchmarks/artificial-analysis-search-index.json"));
+  const composition = entry.composition!;
+  assert.deepEqual(composition.items.map(item => item.weight), [1, 1, 1]);
+  assert.equal(composition.totalWeight, 3);
+  for (const bad of [
+    { ...composition, totalWeight: 4 },
+    { ...composition, totalWeight: 100, items: [{ ...composition.items[0], weight: 99.9999995 }] },
+  ]) assert.equal(entrySchema.safeParse({ ...entry, composition: bad }).success, false);
+});

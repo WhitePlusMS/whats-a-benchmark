@@ -461,7 +461,7 @@ useHead(() => ({
                   >{{ byId.get(component.id)?.name }}</RouterLink
                 >
               </th>
-              <td>{{ formatPercent(component.weight / 100) }}</td>
+              <td>{{ formatPercent(component.weight / (item.composition.totalWeight ?? 100)) }}</td>
               <td>{{ component.detail }}</td>
             </tr>
           </tbody>
