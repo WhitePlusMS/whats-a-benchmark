@@ -97,6 +97,8 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
   const suite = {
     ...entry,
     id: "suite",
+    sampleSet: undefined,
+    sampleAccess: { ...entry.sampleAccess, status: "unverified" },
     kind: "suite",
     composition: {
       items: [
@@ -141,13 +143,15 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
   }
 });
 
-test("读分解读和指数组成必须有可追溯来源、唯一成员与完整权重", async () => {
+test("C07 读分解读和指数组成必须有可追溯来源、唯一成员与完整权重", async () => {
   const entry = entrySchema.parse(
     await readJson("content/benchmarks/mmlu-pro.json"),
   );
   const sourceUrls = [entry.sources[0]!.url];
   const base = {
     ...entry,
+    sampleSet: undefined,
+    sampleAccess: { ...entry.sampleAccess, status: "unverified" },
     kind: "suite",
     interpretation: { judge: { text: "程序判分", sourceUrls } },
     composition: {
@@ -156,6 +160,8 @@ test("读分解读和指数组成必须有可追溯来源、唯一成员与完�
     },
   };
   assert(entrySchema.safeParse(base).success);
+  const hiddenSamples = entrySchema.safeParse({ ...base, sampleSet: entry.sampleSet, sampleAccess: entry.sampleAccess });
+  assert.ok(!hiddenSamples.success && hiddenSamples.error.issues.some(issue => issue.path[0] === "sampleSet"));
   assert(!entrySchema.safeParse({ ...base, kind: "original" }).success);
   assert(!entrySchema.safeParse({ ...base, interpretation: {} }).success);
   assert(

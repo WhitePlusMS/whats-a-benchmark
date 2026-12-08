@@ -625,6 +625,8 @@ export const entrySchema = z
     for (const [key, value] of Object.entries(entry.interpretation || {}))
       checkUrls(["interpretation", key, "sourceUrls"], value.sourceUrls);
     if (entry.composition) {
+      if (entry.sampleSet)
+        ctx.addIssue({ code: "custom", path: ["sampleSet"], message: "组成指数仅展示成员样例，不能登记自身题集" });
       checkUrls(["composition", "sourceUrls"], entry.composition.sourceUrls);
       if (entry.kind !== "suite")
         ctx.addIssue({
