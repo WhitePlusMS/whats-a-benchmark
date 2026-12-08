@@ -1,4 +1,5 @@
 import test, { type TestContext } from "node:test";
+import * as fc from "fast-check";
 import assert from "node:assert/strict";
 import {
   mkdtemp,
@@ -659,4 +660,51 @@ test("C08 等权三分可精确表示，近似满分或份数不匹配均拒绝"
     { ...composition, totalWeight: 4 },
     { ...composition, totalWeight: 100, items: [{ ...composition.items[0], weight: 99.9999995 }] },
   ]) assert.equal(entrySchema.safeParse({ ...entry, composition: bad }).success, false);
+});
+
+test("F1：撤回再发布保留任意有效的关系来源及其顺序", async t => {
+  const { root, entry, path } = await fixture(t);
+  await writeJson(join(root, "content/benchmarks/second.json"), { ...entry, id: "second" });
+  const urls = entry.sources.map(source => source.url);
+  await fc.assert(fc.asyncProperty(fc.shuffledSubarray(urls, { minLength: 1 }), async sourceUrls => {
+    const related = [{ id: "second", label: "关联", detail: "版本对照", sourceUrls }];
+    await writeJson(path, { ...entry, related });
+    for (const status of ["draft", "published"] as const) {
+      await setStatus(root, entry.id, status);
+      assert.deepEqual(await readJson(path), { ...entry, status, related });
+    }
+  }), { numRuns: 6 });
+});
+
+test("F7：日志不可写时，每个合法草稿仍按顺序完成创建与删除", async t => {
+  const { root } = await fixture(t);
+  await mkdir(join(root, "UPDATE_LOG.md"));
+  const warnings = t.mock.method(console, "warn", () => {});
+  await fc.assert(fc.asyncProperty(fc.nat(), async n => {
+    const id = "draft-" + n;
+    const before = warnings.mock.callCount();
+    const path = await createDraft(root, id);
+    assert.equal(JSON.parse(await readFile(path, "utf8")).status, "draft");
+    await deleteEntry(root, id);
+    await assert.rejects(readFile(path), { code: "ENOENT" });
+    assert.equal(warnings.mock.callCount(), before + 2);
+    for (const warning of warnings.mock.calls.slice(before)) {
+      assert.match(String(warning.arguments[0]), /内容操作已完成/);
+      assert.ok(String(warning.arguments[0]).includes(id));
+    }
+  }), { numRuns: 6 });
+});
+
+test("F8：favicon 输入失败后，已有产物的任意字节都还在", async t => {
+  const { root } = await fixture(t);
+  await generateContent(root);
+  const target = join(root, ".generated/catalog.json");
+  const icon = join(root, "public/favicon.svg");
+  await fc.assert(fc.asyncProperty(fc.uint8Array({ minLength: 1 }), fc.boolean(), async (prior, missing) => {
+    await writeFile(target, prior);
+    await writeFile(icon, "");
+    if (missing) await unlink(icon);
+    await assert.rejects(generateContent(root), /favicon.svg/);
+    assert.deepEqual(await readFile(target), Buffer.from(prior));
+  }), { numRuns: 6 });
 });

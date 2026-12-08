@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import * as fc from "fast-check";
 import { compileScript, parse } from "@vue/compiler-sfc";
 import { createHead } from "@unhead/vue/server";
 import { renderToString } from "@vue/server-renderer";
@@ -178,8 +179,6 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
   }
   await settle();
   assert.equal(mounts, 1);
-  draft.value = "my handwritten answer";
-  history.value = ["previous answer"];
   async function click(label: string) {
     const button = find(
       root,
@@ -204,15 +203,23 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
       },
     },
   ];
-  await click("原始数据");
-  assert.equal(reading.style.display, "none");
-  assert.equal(pauses, 1);
-  assert.equal(unmounts, 0);
-  await click("任务内容");
-  assert.equal(reading.style.display, "");
-  assert.equal(mounts, 1);
-  assert.equal(draft.value, "my handwritten answer");
-  assert.deepEqual(history.value, ["previous answer"]);
+  await fc.assert(fc.asyncProperty(fc.string(), fc.array(fc.string()), fc.integer({ min: 1, max: 4 }),
+    async (answer, previous, rounds) => {
+      draft.value = answer;
+      history.value = [...previous];
+      const initialPauses = pauses;
+      for (let round = 1; round <= rounds; round++) {
+        await click("原始数据");
+        assert.equal(reading.style.display, "none");
+        assert.equal(pauses, initialPauses + round);
+        assert.equal(unmounts, 0);
+        await click("任务内容");
+        assert.equal(reading.style.display, "");
+        assert.equal(mounts, 1);
+        assert.equal(draft.value, answer);
+        assert.deepEqual(history.value, previous);
+      }
+    }), { numRuns: 12, examples: [["my handwritten answer", ["previous answer"], 1]] });
   await router.push({
     path: "/benchmarks/ifeval/",
     query: { sample: source.sampleSet.samples[1].id },

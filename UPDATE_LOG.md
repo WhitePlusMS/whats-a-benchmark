@@ -1,5 +1,7 @@
 # 更新说明
 
+合并最新主线时，UPDATE_LOG.md 和 tests/content.test.ts 均保留双方新增内容，使两批回归用例一起运行。tests/sample-properties.test.ts 同步使用本次导航令牌。
+
 ## C08 · 以整数份额精确校验指数权重
 
 schema 和详情改用整数份额；六份涉及三分或域内均分的内容及维护手册同步更新，保留方法规定的比例。
@@ -43,6 +45,39 @@ content-maintenance 对新建、状态修改、删除统一加工作区写锁，
 ## C05 · 比对发布附件字节并拒绝额外文件
 
 verify-public-output 与内容测试比对原始附件和 favicon，单独识别 SSR 清单和站点构建文件，拒绝清单外文件。
+
+## 2026-12-08 · 精简属性测试及浏览器 CI
+
+- `tests/content-facts-properties.test.ts` 删除 56 项逐卡断言，保留全目录样例归属、数量及来源检查，允许独立调整文案和题量。
+- `.github/workflows/pr-ci.yml` 根据 PR 相对主线的文件差异判断，仅在 src、index.html 或 tests/browser 变更时安装 Chromium 并运行布局测试。纯内容 PR 继续执行常规检查。
+
+## 2026-12-08 · 历史 bug 的属性回归测试
+
+核对主线 `073499e` 可追溯的修复提交、F1–F8 审查、UI 验收、内容复核及既有回归用例。操作顺序、名称变体、题号、输入值和屏宽用 fast-check 生成；有完整清单的内容逐条枚举。固定发布日期、来源和原始标注另有具名事实断言。下表记录可以复查的覆盖范围。
+
+交付分支通过 334 项 Node 测试和 7 项 Chromium 测试，无跳过。内容校验覆盖 597 张卡、1,112 条样例和 21 份发布资料。生产构建通过严格 TypeScript 检查并核验 606 个静态页面及 Pages 404。独立测试进程把 IFBench 来源还原为修复前的值时，全量来源属性按预期报告 `ifbench/test-key-5`。临时预览已关闭。
+
+| 历史缺陷 | 测试检查的行为 | 测试文件 |
+| --- | --- | --- |
+| F1、F7、F8 | 任意有效来源子集按原顺序经历撤回、再发布；日志写失败时操作仍实际落盘；favicon 缺失或为空时保住旧产物字节。 | `tests/content.test.ts` |
+| F2 | 生成整批成功、部分失败、全失败和恢复的来源组合。只有最新批次全部成功，整理才能读取。 | `tests/research-samples.test.ts` |
+| F3 | 原批量识别入口已由 `e456421` 删除。现行普通搜索的空串、空白和纯分隔符返回本赛道公开目录。 | `tests/catalog-properties.test.ts` |
+| F4、来源标题相同、引用编号丢失、重复入口、空画像卡 | 从实际构建页面解析每条关系的目标和引用号，再核对原始 URL；验证厂商/官方分组、片段、行号、样例标题、主入口和数据说明。 | `tests/browser/layout.test.ts`、`tests/catalog-properties.test.ts`、原有 `tests/source-references.test.ts` |
+| F5、旧加载覆盖新题、导航过早或错误复位 | 破坏任意一条记录后整份拒收，重试成功后仍拒收迟到的旧响应；验证同地址取消、复入以及无效或重复的题号。 | `tests/sample-properties.test.ts`、原有 `tests/deferred-detail-anchor.test.ts` |
+| F6、快速清空或删除丢选择、复制权限返回时选择已变 | 从不同初始选择生成连续增删与撤销序列，对照模型检查 URL、存储和顺序；穷举复制成功/失败与选择变化/保持的四种组合。 | `tests/catalog-properties.test.ts`、`tests/browser/layout.test.ts` |
+| 版本串线、分项直达、清除筛选吞掉同轮输入及跨赛道统计 | 检查大小写、分隔符、全半角数字、历史版本、分项锚点，以及四赛道查询、筛选、样例总数、视图和排序。 | `tests/catalog-properties.test.ts` |
+| 分享样例时连续换题和切模式覆盖历史，媒体重试干扰作答，查看原始数据导致练习卸载 | 生成含特殊字符的题号及查询值，核对前进/后退和答案复位；在真实 Vue 查看器中用不同草稿与撤销历史多次往返。 | `tests/sample-properties.test.ts`、`tests/sample-viewer-lifecycle.test.ts` |
+| ARC 参考开合丢草稿或键盘焦点、IFEval 撤销覆盖手写输入、禁用存储时外观失效 | 生成不同网格、作答位置和替换文字，检查焦点、撤销和换题复位；禁用存储时遍历所有配色与外观状态。 | `tests/sample-properties.test.ts`、`tests/practice-properties.test.ts`、`tests/system-first-ux.test.ts` |
+| 练习计算及显示边界 | 验证 HumanEval 阈值两侧、浮点标签、括号分组、负余额早停、同值插入；验证 GSM8K 取首个答案、保留前导零和小数精度。 | `tests/practice-properties.test.ts` |
+| 页眉溢出、吸顶间隙、列表图标挤压或重复发布方、窄屏对比丢维度、低分辨率播放器过小、旧 favicon | 在 Chromium 中测量实际位置，覆盖历史屏宽、断点两侧及生成宽度；比较桌面和手机各维度数据，校验 favicon 的内容版本。 | `tests/browser/layout.test.ts` |
+| Windows 构建清理将其他错误误认为临时目录占用的风险 | 从 `scripts/build-site.ts` 提取实际使用的错误分类到 `scripts/ssg-cleanup.ts`；生成目录层级并组合错误码和系统调用，仅 SSG 临时目录内的 rmdir/EBUSY 可重试。此次验证的是重试判定。 | `tests/ssg-cleanup-properties.test.ts` |
+| 资料纠错、错误版本/许可/标注、漏掉真实任务、默认暴露答案、原始字段被编辑文字替代 | 全量检查样例来源；按卡检查已核对的日期、规模、计分、任务类型、授权、原始矩阵、帧和标注编号。PR #46、#50、#54 及全站摘要、防剧透、重复解析等继续由已有逐卡回归守卫检查。 | `tests/content-facts-properties.test.ts`、`tests/catalog-quality-gates.test.ts`、`tests/pr*-audit-regression.test.ts`、`tests/concrete-task-evidence.test.ts` |
+
+- **属性测试发现的存量问题**。旧规则漏检了 raw.githubusercontent.com 上直接使用 main 的地址。逐条与固定提交核对后，修改 `content/benchmarks/excel-emb.json`、`ifbench.json`、`mmlongbench-doc.json` 和 `short-story.json` 中共 5 条样例的来源定位及卡片更新日。Excel-EMB 的片段和 IFBench、MMLongBench-Doc 的记录字段均匹配，Short-Story 的五行元素分别匹配同一文件的非连续原文，已同步修订 split 说明。
+- **反向验证**。在本地 Chromium 恢复旧页眉入口的文字结构，320px 视口的最右操作超出边界至 328.84px；当前结构为 285px。旧 IFBench 来源也能直接触发新增的浮动分支检查。
+- **执行入口**。`package.json`、`package-lock.json` 登记 fast-check 和 playwright-core 开发依赖。运行 `npm test` 执行 Node 测试。首次运行浏览器测试前执行 `npx playwright-core install --only-shell chromium`，再执行 `npm run build`、`npm run test:layout`。`.github/workflows/pr-ci.yml` 在 PR 构建成功后安装 Chromium 并运行浏览器测试；测试结束时关闭浏览器和临时预览。fast-check 失败时输出 seed、path 及缩减后的反例，可用于复跑对应属性。
+
+交付以合入 PR #140、#141 后的主线 `9deb1d7` 为基线，保留两份共有测试文件中的上游用例。`.gitattributes` 为 `public/favicon.svg` 指定 LF，使 Windows 新检出的文件字节与浏览器版本号使用的 SHA-256 一致。
 
 ## 2026-12-08 · 隐式不变量审计第二批
 
