@@ -470,7 +470,7 @@ test("IFEval integration preserves origins, local-only drafts and async layout r
   const pending = a.wait("/benchmarks/ifeval/#score").then((v) => (ready = v));
   await Promise.resolve();
   assert.equal(ready, false);
-  a.settled("/benchmarks/ifeval/#score");
+  a.settled(a.token("/benchmarks/ifeval/#score"));
   await pending;
   assert.equal(ready, true);
 });

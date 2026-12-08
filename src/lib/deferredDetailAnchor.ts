@@ -25,8 +25,8 @@ export function createDeferredDetailAnchor() {
   function token(key: string) {
     return active?.key === key ? active.token : undefined;
   }
-  function settled(key: string) {
-    if (!active || active.key !== key) return;
+  function settled(entryToken: number | undefined) {
+    if (!active || active.token !== entryToken) return;
     active.ready = true;
     active.resolve?.(true);
   }

@@ -65,8 +65,10 @@ const caseVisual = computed(
 );
 // 只保留可编辑的练习。带视频等媒体的图解换题后正常卸载。
 const editablePractice = ["ArcAgiPilot", "IfevalPilot"];
+// 页面实例持有进入时的令牌，旧实例不能替下一轮导航确认就绪。
+const entryToken = humanEvalInitialAnchor.token(route.fullPath);
 function reportSamplesReady() {
-  humanEvalInitialAnchor.settled(route.fullPath);
+  humanEvalInitialAnchor.settled(entryToken);
 }
 const categoryName = computed(() => {
   const benchmark = item.value;

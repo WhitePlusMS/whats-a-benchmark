@@ -337,7 +337,7 @@ test("MMMLU integration retains deferred layout, source distinction and answer g
     .then((v) => (ready = v));
   await Promise.resolve();
   assert.equal(ready, false);
-  anchor.settled("/benchmarks/mmmlu/#score");
+  anchor.settled(anchor.token("/benchmarks/mmmlu/#score"));
   await pending;
   assert.equal(ready, true);
   assert.ok(source.reusePolicy.license.includes("不含 README"));
