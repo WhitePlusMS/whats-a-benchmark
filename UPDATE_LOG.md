@@ -22,6 +22,10 @@
 - `src/lib/search.ts`、`src/lib/catalogQuery.ts` 将搜索、选项、筛选、统计和 URL 更新限定到当前赛道，保留布尔参数调用。
 - `src/views/AboutView.vue` 汇总四个目录的条目和样例数，避免迁移后全站统计漏算。
 
+- `src/main.ts` 与 `src/composables/catalogNavigation.ts` 注册四个路由，逐赛道保存目录地址与滚动位置。
+- `src/views/DetailView.vue`、`CompareView.vue`、`NotFoundView.vue` 使用对应赛道的返回地址和分类链接。
+- `scripts/postbuild.ts` 检查新增目录的静态首页，并在配置站点地址时将其列入站点地图。
+
 ## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
 
 完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：
