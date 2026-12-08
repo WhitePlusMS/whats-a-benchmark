@@ -17,6 +17,8 @@
   - `embedding-ts`：`mteb-code.json`、`mieb-lite.json`、`maeb.json`、`gift-eval.json`、`gift-eval-ctx.json`、`fev-bench.json`、`time-series-time.json`
   - `infra-perf`：`aa-llm-api-performance.json`、`aa-slt.json`、`aa-agentperf.json`、`aa-agentperf-local.json`、`liquid-ai-pipette.json`、`speed-bench.json`、`embodiedx.json`、`artificial-analysis-search-index.json`
 
+- `src/content/catalog.ts` 集中声明四个目录的路径、文案和图标，按赛道分组已发布条目与分类，供目录、检索及详情页共用。原模型和具身目录导出继续指向各自分组。
+
 ## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
 
 完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：
