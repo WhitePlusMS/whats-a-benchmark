@@ -19,6 +19,11 @@ export interface SourceReferenceGroup {
 const verificationLabel =
   /^(?:(\d{4}-\d{2}-\d{2}) (?:核验的官方原始记录|公开数据与案例核查入口)|已核对的数据结构与版本来源（(\d{4}-\d{2}-\d{2})）)$/;
 
+export function verificationDateFromLabel(label: string) {
+  const match = label.match(verificationLabel);
+  return match?.[1] ?? match?.[2];
+}
+
 function decodeSegment(segment: string) {
   try {
     return decodeURIComponent(segment);
@@ -92,13 +97,13 @@ export function sourceReference(
   source: Source,
   index: number,
 ): SourceReference {
-  const match = source.label.match(verificationLabel);
+  const verifiedAt = verificationDateFromLabel(source.label);
   return {
     source,
     number: index + 1,
     id: "source-" + (index + 1),
-    title: match ? sourceObject(new URL(source.url)) : source.label,
-    verifiedAt: match?.[1] ?? match?.[2],
+    title: verifiedAt ? sourceObject(new URL(source.url)) : source.label,
+    verifiedAt,
   };
 }
 

@@ -52,7 +52,13 @@ export function createComparison(
       return;
     }
     if (isCompare(to.path)) {
-      remember(parseComparisonIds(to.query.ids));
+      const ids = parseComparisonIds(to.query.ids);
+      // 新链接已生效，旧的清空操作不能再覆盖这组选项。
+      if (ids.length && clearedIds.value.length) {
+        clearedIds.value = [];
+        notice.value = "";
+      }
+      remember(ids);
     } else if (isCompare(from.path)) {
       remember(parseComparisonIds(from.query.ids));
       pendingIds = undefined;

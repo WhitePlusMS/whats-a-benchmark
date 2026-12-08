@@ -87,6 +87,7 @@ export function readIfevalRecord(raw: unknown): IfevalRecord | null {
     typeof r.key !== "number" ||
     typeof r.prompt !== "string" ||
     !Array.isArray(r.instruction_id_list) ||
+    r.instruction_id_list.length === 0 ||
     !r.instruction_id_list.every((x) => typeof x === "string") ||
     !Array.isArray(r.kwargs) ||
     r.kwargs.length !== r.instruction_id_list.length ||

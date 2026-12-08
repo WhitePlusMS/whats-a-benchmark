@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { verificationDateFromLabel } from "../lib/sourceReferences";
 import { sampleSourceText } from "../lib/sampleSourceText";
 
 // One definition drives validation and TypeScript types without rewriting original text.
@@ -334,7 +335,10 @@ const researchSourceRoleSchema = z.enum([
   "vendor-report",
 ]);
 export const sourceSchema = z.strictObject({
-  label: text,
+  label: text.refine((label) => {
+    const verifiedAt = verificationDateFromLabel(label);
+    return !verifiedAt || date.safeParse(verifiedAt).success;
+  }, "来源标签中的核验日期无效"),
   url: https,
   role: researchSourceRoleSchema,
 });

@@ -68,6 +68,7 @@ test("IFEval retains six original raw records and historical retrieval date", ()
     null,
     {},
     { key: 1, prompt: "x", instruction_id_list: ["x"], kwargs: [] },
+    { key: 1000, prompt: "x", instruction_id_list: [], kwargs: [] },
   ])
     assert.equal(readIfevalRecord(bad), null);
 });

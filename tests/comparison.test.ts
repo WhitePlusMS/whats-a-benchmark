@@ -27,6 +27,23 @@ function navigated(router: Router): Promise<void> {
     });
   });
 }
+
+test("清空后打开另一组分享选择，旧撤销失效", async () => {
+  const router = setupRouter();
+  await router.push({ path: "/compare/", query: { ids: ids[0] } });
+  const state = createComparison(router);
+  state.activate();
+  const cleared = navigated(router);
+  state.clear();
+  await cleared;
+  assert.ok(state.canUndoClear.value);
+  await router.push({ path: "/compare/", query: { ids: ids[1] } });
+  assert.equal(state.canUndoClear.value, false);
+  assert.equal(state.notice.value, "");
+  state.undoClear();
+  assert.deepEqual(state.selected.value, [ids[1]]);
+  state.dispose();
+});
 function routeSettled(router: Router, matches: () => boolean) {
   if (matches()) return Promise.resolve();
   return new Promise<void>((resolve, reject) => {
