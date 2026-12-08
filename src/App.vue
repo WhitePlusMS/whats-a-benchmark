@@ -52,8 +52,8 @@ onUnmounted(comparison.dispose);
         ></RouterLink
       >
       <div class="header-actions">
-        <RouterLink to="/guide/" class="secondary-button header-guide">
-          <Icon name="book" :size="16" />评测入门
+        <RouterLink to="/guide/" class="secondary-button header-guide" aria-label="评测入门">
+          <Icon name="book" :size="16" /><span>评测入门</span>
         </RouterLink>
         <ThemeSwitcher />
         <button

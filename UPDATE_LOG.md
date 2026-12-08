@@ -33,6 +33,10 @@
 
 - 迁移后模型目录的 `performance` 专题暂为空。`tests/catalog-query.test.ts` 按所属父分类核对每个专题的确切成员，并验证 AA-AgentPerf 只出现在新分类。
 
+- `src/App.vue`、`src/styles/layout.css` 在 380px 及以下以带可访问名称的书本图标显示评测入门，修复实测 320px 页眉溢出。`src/styles/catalog.css` 清理不再渲染的非空结果推荐链接样式。
+
+- 最终验收依次通过 `npm run validate`、`npm run typecheck`、`npm run test`、`npm run build`：597 项评测、1112 条样例、21 份发布资料，246 项测试全部通过，606 个静态页面及 Pages 404 验证成功。Chrome 实测 1280、960、560、390、320px 布局，验证跨赛道搜索、详情返回、分类及滚动位置恢复。
+
 ## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
 
 完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：
