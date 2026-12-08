@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { shallowRef } from "vue";
 import { useHead } from "@unhead/vue";
 import { useRoute } from "vue-router";
 import { byId } from "../content/catalog";
@@ -10,8 +10,8 @@ useHead({ title: "用真实案例看懂 Benchmark · what's a benchmark?" });
 
 // 只选择已收录的评测；题面、答案、原始记录与许可仍由原查看器按需加载。
 // 这里解释各类任务的共同规则，切换集合中的案例不会把首题误当成整个评测。
-const examples = {
-  choice: {
+const examples = [
+  {
     benchmarkId: "cmmlu",
     label: "答一道题",
     icon: "book",
@@ -26,7 +26,7 @@ const examples = {
       "一道农学题只能展示一种题型；整个 CMMLU 覆盖 67 个主题，也不能由选择题成绩直接推断实际工作表现。",
     source: "https://github.com/haonan-li/CMMLU",
   },
-  code: {
+  {
     benchmarkId: "human-eval",
     label: "写一段代码",
     icon: "code",
@@ -42,7 +42,7 @@ const examples = {
       "它考察限定的函数级编程任务。通过这些测试，不能直接说明能维护大型仓库；还要核对 k、采样和运行条件。",
     source: "https://github.com/openai/human-eval",
   },
-  tools: {
+  {
     benchmarkId: "tau-bench",
     label: "完成一次操作",
     icon: "workflow",
@@ -59,10 +59,13 @@ const examples = {
       "本页没有运行代理，也没有真实操作订单。原版任务与后续版本要分开看，模拟客服的表现不能直接等同于生产业务效果。",
     source: "https://github.com/sierra-research/tau-bench",
   },
-} as const;
-const activeKey = ref<keyof typeof examples>("choice");
-const active = computed(() => examples[activeKey.value]);
-const item = computed(() => byId.get(active.value.benchmarkId));
+] as const;
+// 详情路由与指南共用公开目录。撤回案例后，从剩余案例中选择首项。
+const availableExamples = examples.flatMap((example) => {
+  const item = byId.get(example.benchmarkId);
+  return item ? [{ ...example, item }] : [];
+});
+const active = shallowRef(availableExamples[0]);
 const route = useRoute();
 let waitingForInitialSample = true;
 // 首次加载会改变案例区域高度；详情页的评分深链接在最终布局中定位一次。
@@ -102,44 +105,44 @@ function alignInitialScoreAnchor() {
     </section>
 
     <section
+      v-if="active"
       id="samples"
       class="guide-examples"
       aria-labelledby="examples-title"
     >
       <div class="guide-section-heading">
-        <h2 id="examples-title">看三种真实任务</h2>
+        <h2 id="examples-title">看真实任务</h2>
         <a href="#metrics" class="text-link"
           >分数怎么读 <Icon name="down" :size="15"
         /></a>
       </div>
       <div class="guide-task-switch" role="group" aria-label="选择任务类型">
         <button
-          v-for="(example, key) in examples"
-          :key="key"
+          v-for="example in availableExamples"
+          :key="example.benchmarkId"
           type="button"
-          :class="{ active: activeKey === key }"
-          :aria-pressed="activeKey === key"
+          :class="{ active: active === example }"
+          :aria-pressed="active === example"
           aria-controls="guide-example"
-          @click="activeKey = key"
+          @click="active = example"
         >
           <Icon :name="example.icon" :size="18" />{{ example.label }}
         </button>
       </div>
 
-      <div id="guide-example" :key="activeKey" class="guide-example">
+      <div id="guide-example" :key="active.benchmarkId" class="guide-example">
         <div class="guide-example-heading">
           <h3>{{ active.title }}</h3>
           <RouterLink
             :to="`/benchmarks/${active.benchmarkId}/`"
             class="text-link"
           >
-            {{ item?.name }} 详情 <Icon name="up" :size="15" />
+            {{ active.item.name }} 详情 <Icon name="up" :size="15" />
           </RouterLink>
         </div>
         <p class="guide-example-summary">{{ active.summary }}</p>
         <SampleViewer
-          v-if="item"
-          :item="item"
+          :item="active.item"
           @settled="alignInitialScoreAnchor"
         />
 

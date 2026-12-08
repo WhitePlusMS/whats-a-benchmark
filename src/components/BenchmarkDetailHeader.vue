@@ -69,17 +69,21 @@ async function copyMarkdown() {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
+      copyState.value = "copied";
     } else {
       const area = document.createElement("textarea");
       area.value = text;
       area.style.position = "fixed";
       area.style.opacity = "0";
       document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      document.body.removeChild(area);
+      // 旧接口拒绝复制时可能只返回 false；无论结果如何，都要移除临时输入框。
+      try {
+        area.select();
+        copyState.value = document.execCommand("copy") ? "copied" : "failed";
+      } finally {
+        document.body.removeChild(area);
+      }
     }
-    copyState.value = "copied";
   } catch {
     copyState.value = "failed";
   }

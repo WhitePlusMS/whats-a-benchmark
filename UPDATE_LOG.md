@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-08 · 指南撤回、LiveBench 答案提示与复制反馈
+
+- `src/views/GuideView.vue` 按实际生成详情的公开目录筛选指南案例。默认案例撤回时自动选中下一项，全部撤回时仍可阅读评分说明。
+- `content/benchmarks/livebench.json` 将两条记录的官方 `ground_truth` 填入现有答案字段，覆盖 Zebra puzzle 与 Spatial reasoning。读者切换到原始数据前会看到答案提示，也可主动展开参考答案。移除几何题解读中提前透露的数值，更新编辑日期。
+- `src/components/BenchmarkDetailHeader.vue` 根据旧式剪贴板接口的返回值显示复制结果，并在成功、拒绝或异常时清理临时文本框。
+- `tests/sample-viewer-lifecycle.test.ts` 新增三项组件回归测试，分别验证指南预渲染链接与全撤回状态、两条真实记录的提示与展开值，以及旧式复制成功、失败和异常时的反馈及清理。
+- 本地内容校验、TypeScript、249 项测试及生产构建通过，构建核验 606 个静态页面和 Pages 404。Edge 复核三个指南入口、两条 LiveBench 样例及五种模拟剪贴板结果。
+
 ## 2026-12-08 · 目录标识核对
 
 - `content/brands.json` 和 `content/assets/logos/` 登记官方图标，替换 SIMPLE、RoboQuest、WorldArena、LinuxArena 及 Harvey 的字母块，撤下 Finance Benchmark 的 FB 图块。Harvey 四张关联卡沿用同一品牌记录。
