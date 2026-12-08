@@ -16,6 +16,7 @@ import { entrySchema, sampleSchema } from "../src/content/schema";
 import {
   loadContent,
   generateContent,
+  replaceGenerated,
   publicProjection,
   deletionImpact,
   writeJson,
@@ -98,6 +99,8 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
   const suite = {
     ...entry,
     id: "suite",
+    sampleSet: undefined,
+    sampleAccess: { ...entry.sampleAccess, status: "unverified" },
     kind: "suite",
     composition: {
       items: [
@@ -142,13 +145,15 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
   }
 });
 
-test("读分解读和指数组成必须有可追溯来源、唯一成员与完整权重", async () => {
+test("C07 读分解读和指数组成必须有可追溯来源、唯一成员与完整权重", async () => {
   const entry = entrySchema.parse(
     await readJson("content/benchmarks/mmlu-pro.json"),
   );
   const sourceUrls = [entry.sources[0]!.url];
   const base = {
     ...entry,
+    sampleSet: undefined,
+    sampleAccess: { ...entry.sampleAccess, status: "unverified" },
     kind: "suite",
     interpretation: { judge: { text: "程序判分", sourceUrls } },
     composition: {
@@ -157,6 +162,8 @@ test("读分解读和指数组成必须有可追溯来源、唯一成员与完�
     },
   };
   assert(entrySchema.safeParse(base).success);
+  const hiddenSamples = entrySchema.safeParse({ ...base, sampleSet: entry.sampleSet, sampleAccess: entry.sampleAccess });
+  assert.ok(!hiddenSamples.success && hiddenSamples.error.issues.some(issue => issue.path[0] === "sampleSet"));
   assert(!entrySchema.safeParse({ ...base, kind: "original" }).success);
   assert(!entrySchema.safeParse({ ...base, interpretation: {} }).success);
   assert(
@@ -358,7 +365,7 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
       (file) => file.startsWith("samples/") || file.startsWith("licenses/"),
     ),
   );
-  await verifyPublicFiles(join(root, ".generated/public"), workspace);
+  await verifyPublicFiles(join(root, ".generated/public"), workspace, root);
   await setStatus(root, "mmlu-pro", "published");
   assert.equal((await loadContent(root)).entries[0]?.archiveNote, undefined);
 });
@@ -423,7 +430,7 @@ test("删除后重建不遗留样例；共享原始素材保留；产物检查�
   });
   await writeJson(join(root, "dist/samples/mmlu-pro.json"), {});
   await assert.rejects(
-    verifyPublicFiles(join(root, "dist"), workspace),
+    verifyPublicFiles(join(root, "dist"), workspace, root),
     /残留/,
   );
   await unlink(join(root, "dist/samples/mmlu-pro.json"));
@@ -593,6 +600,66 @@ test("流水线拒绝赛道与分类或具身配置冲突的条目", async (t) =
   await assert.rejects(loadContent(root), /track.*embodied 赛道条目必须提供 embodied 配置/);
   await writeJson(path, { ...entry, track: "media", embodied: { category: "navigation" } });
   await assert.rejects(loadContent(root), /track.*包含 embodied 配置的条目赛道只能为 embodied/);
+});
+
+test("C05 同名附件损坏及清单外文件均拒绝", async (t) => {
+  const { root } = await fixture(t);
+  const workspace = await generateContent(root);
+  const dir = join(root, ".generated/public");
+  await writeFile(join(dir, "favicon.svg"), "broken");
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /内容不一致/);
+  await writeFile(join(dir, "extra.txt"), "leftover");
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /残留/);
+});
+
+test("C12 重叠的维护写操作不能同时提交，释放锁后可重试", async (t) => {
+  const { root } = await fixture(t);
+  const outcomes = await Promise.allSettled(["alpha", "beta"].map(id => createDraft(root, id)));
+  assert.equal(outcomes.filter(result => result.status === "fulfilled").length, 1);
+  await createDraft(root, "after");
+});
+
+test("C17 月份锚点与合法报告 ID 不能重合", async () => {
+  const { idSchema } = await import("../src/content/schema");
+  const view = await readFile("src/views/ReleasesView.vue", "utf8");
+  const prefix = /id: `([^`$]+)\$\{month\}`/.exec(view)?.[1];
+  assert.ok(prefix);
+  assert.equal(idSchema.safeParse(prefix + "2026-12").success, false);
+});
+
+test("C06 三节点组成环被拒绝，解除环后可通过", async (t) => {
+  const { root } = await fixture(t);
+  for (const [id, member] of [["a","b"], ["b","c"], ["c","a"]]) {
+    await writeJson(join(root, "content/benchmarks", id + ".json"), {
+      id, status: "draft", composition: { items: [{ id: member, group: "组", weight: 100, detail: "项" }] },
+    });
+  }
+  await assert.rejects(loadContent(root), /composition.items 循环引用/);
+  await writeJson(join(root, "content/benchmarks/c.json"), { id: "c", status: "draft" });
+  await loadContent(root);
+});
+
+test("C13 新产物写入一半失败时旧目录逐字节保留", async (t) => {
+  const { root } = await fixture(t);
+  await generateContent(root);
+  const path = join(root, ".generated/catalog.json");
+  const original = await readFile(path);
+  await assert.rejects(replaceGenerated(root, async next => {
+    await writeFile(join(next, "catalog.json"), "partial");
+    throw new Error("写入中断");
+  }), /写入中断/);
+  assert.deepEqual(await readFile(path), original);
+});
+
+test("C08 等权三分可精确表示，近似满分或份数不匹配均拒绝", async () => {
+  const entry = entrySchema.parse(await readJson("content/benchmarks/artificial-analysis-search-index.json"));
+  const composition = entry.composition!;
+  assert.deepEqual(composition.items.map(item => item.weight), [1, 1, 1]);
+  assert.equal(composition.totalWeight, 3);
+  for (const bad of [
+    { ...composition, totalWeight: 4 },
+    { ...composition, totalWeight: 100, items: [{ ...composition.items[0], weight: 99.9999995 }] },
+  ]) assert.equal(entrySchema.safeParse({ ...entry, composition: bad }).success, false);
 });
 
 test("F1：撤回再发布保留任意有效的关系来源及其顺序", async t => {

@@ -24,6 +24,8 @@ export async function listFiles(root: string): Promise<string[]> {
 export async function verifyPublicFiles(
   directory: string,
   workspace: ContentWorkspace,
+  root: string,
+  build = false,
 ) {
   const expected = [
     "favicon.svg",
@@ -32,16 +34,23 @@ export async function verifyPublicFiles(
       .filter((entry) => entry.sampleSet)
       .map((entry) => `samples/${entry.id}.json`),
   ].sort();
-  const actual = (await listFiles(directory)).filter(
-    (name) =>
-      name === "favicon.svg" ||
-      /^(samples|logos|licenses|images|audio|videos|captions|files)\//.test(name),
-  );
+  const actual = (await listFiles(directory)).filter((name) => {
+    if (!build) return true;
+    // 静态路由与打包器拥有这些位置，其余文件必须来自公开素材清单。
+    return !(name.startsWith("assets/") || /^benchmarks\//.test(name) ||
+      /^(?:(?:about|changelog|compare|embodied|guide|healthcare|media|releases|specialized|404)\/)?index\.html$/.test(name) ||
+      [".vite/ssr-manifest.json", "404.html", ".nojekyll", "robots.txt", "sitemap.xml"].includes(name));
+  });
   assert.deepEqual(
     actual,
     expected,
     "公开样例或附件存在遗漏、删除残留或未审核文件",
   );
+  for (const file of ["favicon.svg", ...referencedAssets(workspace)]) {
+    const source = file === "favicon.svg" ? join(root, "public", file) : join(root, "content/assets", file);
+    const [original, published] = await Promise.all([readFile(source), readFile(join(directory, file))]);
+    assert.ok(original.equals(published), `发布附件内容不一致：${file}`);
+  }
   for (const entry of workspace.entries)
     if (entry.sampleSet) {
       const actual = JSON.parse(
@@ -57,7 +66,7 @@ export async function verifyPublicFiles(
 export async function verifyBuild(root = process.cwd()) {
   const workspace = await loadContent(root);
   const directory = join(root, "dist");
-  await verifyPublicFiles(directory, workspace);
+  await verifyPublicFiles(directory, workspace, root, true);
   const expected = workspace.entries
     .map((entry) => `benchmarks/${entry.id}/index.html`)
     .sort();

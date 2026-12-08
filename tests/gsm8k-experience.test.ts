@@ -169,13 +169,13 @@ test("GSM8K 跨页深链和无hash返回等案例布局，失败亦能完成，�
     const wait = anchor.wait(key).then((v) => (done = v));
     await Promise.resolve();
     assert.equal(done, false);
-    anchor.settled(key);
+    anchor.settled(anchor.token(key));
     await wait;
     assert.equal(done, true);
     anchor.begin(key);
     const canceled = anchor.wait(key);
     anchor.cancel();
-    anchor.settled(key);
+    anchor.settled(anchor.token(key));
     assert.equal(await canceled, false);
   }
   const [detail, viewer] = await Promise.all([

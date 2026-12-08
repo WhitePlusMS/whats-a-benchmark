@@ -81,9 +81,10 @@ test("F5：任一条损坏都拒绝整份样例；重试恢复，旧响应不会
           benchmark.value = "new";
           await nextTick();
           const samples = ids.map((id) => ({ ...first, id }));
+          const valid = { benchmarkId: "new", retrievedAt: "2026-10-08", samples };
           respond(
             Response.json({
-              benchmarkId: "new",
+              ...valid,
               samples: samples.map((s, i) =>
                 i === index % ids.length ? { ...s, [field]: invalid } : s,
               ),
@@ -94,16 +95,16 @@ test("F5：任一条损坏都拒绝整份样例；重试恢复，旧响应不会
           assert.equal(viewer.data.value, null);
           viewer.reload();
           await nextTick();
-          respond(Response.json({ benchmarkId: "new", samples }));
+          respond(Response.json(valid));
           await settle();
           finishOld(
             staleFails
               ? new Response(null, { status: 503 })
-              : Response.json({ benchmarkId: "old", samples }),
+              : Response.json({ ...valid, benchmarkId: "old" }),
           );
           await settle();
           assert.equal(viewer.error.value, false);
-          assert.deepEqual(viewer.data.value, { benchmarkId: "new", samples });
+          assert.deepEqual(viewer.data.value, valid);
         } finally {
           scope.stop();
         }
@@ -234,12 +235,13 @@ test("取消或替换深链后旧等待结束，相同地址的新请求仍独�
         const oldToken = anchor.token(key);
         const old = anchor.wait(key);
         anchor.begin(key);
-        assert.notEqual(anchor.token(key), oldToken);
+        const currentToken = anchor.token(key);
+        assert.notEqual(currentToken, oldToken);
         assert.equal(await old, false);
-        if (early && !cancel) anchor.settled(key);
+        if (early && !cancel) anchor.settled(currentToken);
         const current = anchor.wait(key);
         if (cancel) anchor.cancel();
-        else anchor.settled(key);
+        else anchor.settled(currentToken);
         assert.equal(await current, !cancel);
       },
     ),

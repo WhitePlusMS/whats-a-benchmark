@@ -603,7 +603,7 @@ test("AA 搜索指数默认展示正式 eval 原题、参考答案与 F1 规则"
   assert.equal(native, undefined);
   const items = index.composition!.items;
   assert.deepEqual(
-    items.map(({ id, weight }) => [id, weight]),
+    items.map(({ id, weight }) => [id, 100 * weight / (index.composition!.totalWeight ?? 100)]),
     [
       ["deepsearchqa", 100 / 3],
       ["browsecomp", 100 / 3],

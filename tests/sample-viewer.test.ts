@@ -14,9 +14,9 @@ function fixture(benchmarkId: string): SampleFile {
     samples: ["first", "second"].map((id) => ({
       id,
       title: id,
-      type: "text",
+      type: "choice",
       prompt: "Question",
-      answer: "Answer",
+      answer: "A",
       options: ["A", "B"],
       explanation: "Explanation",
       raw: "Question",
@@ -25,7 +25,7 @@ function fixture(benchmarkId: string): SampleFile {
       split: "test",
       excerpt: false,
       assets: [
-        { kind: "image", path: `${id}.png`, alt: id, width: 100, height: 80 },
+        { kind: "image", path: `images/${id}.png`, alt: id, width: 100, height: 80 },
       ],
     })),
   };
@@ -106,13 +106,13 @@ test("sample viewer preserves interaction across modes and resets when selecting
   await settle();
   viewer.selectedOption.value = 1;
   viewer.showAnswer.value = true;
-  viewer.markAssetFailed("first.png");
-  viewer.markAssetFailed("first.png");
+  viewer.markAssetFailed("images/first.png");
+  viewer.markAssetFailed("images/first.png");
   viewer.markAssetFailed("unrelated.png");
   viewer.mode.value = "raw";
   await nextTick();
   viewer.mode.value = "read";
-  assert.deepEqual([...viewer.failedAssets.value], ["first.png"]);
+  assert.deepEqual([...viewer.failedAssets.value], ["images/first.png"]);
   assert.equal(viewer.selectedOption.value, 1);
   assert.equal(viewer.showAnswer.value, true);
   viewer.mode.value = "raw";
@@ -122,7 +122,7 @@ test("sample viewer preserves interaction across modes and resets when selecting
   assert.equal(viewer.selectedOption.value, null);
   assert.equal(viewer.showAnswer.value, false);
   assert.deepEqual([...viewer.failedAssets.value], []);
-  viewer.markAssetFailed("first.png");
+  viewer.markAssetFailed("images/first.png");
   assert.deepEqual([...viewer.failedAssets.value], []);
   viewer.selectedOption.value = 2;
   viewer.index.value = 0;
@@ -153,7 +153,7 @@ test("sample viewer resets on retry and benchmark changes, and never loads befor
   enabled.value = true;
   await settle();
   viewer.index.value = 1;
-  viewer.markAssetFailed("second.png");
+  viewer.markAssetFailed("images/second.png");
   viewer.showAnswer.value = true;
   viewer.selectedOption.value = 1;
   viewer.mode.value = "raw";
@@ -229,16 +229,16 @@ test("media-only retries preserve the current interaction and remain repeatable 
   viewer.index.value = 1;
   viewer.showAnswer.value = true;
   viewer.selectedOption.value = 1;
-  otherViewer.markAssetFailed("first.png");
+  otherViewer.markAssetFailed("images/first.png");
   const record = viewer.current.value;
   for (let attempt = 0; attempt < 3; attempt++) {
-    viewer.markAssetFailed("second.png");
-    viewer.markAssetFailed("second.png");
-    assert.deepEqual([...viewer.failedAssets.value], ["second.png"]);
+    viewer.markAssetFailed("images/second.png");
+    viewer.markAssetFailed("images/second.png");
+    assert.deepEqual([...viewer.failedAssets.value], ["images/second.png"]);
     viewer.mode.value = "raw";
     await nextTick();
     viewer.mode.value = "read";
-    assert.deepEqual([...viewer.failedAssets.value], ["second.png"]);
+    assert.deepEqual([...viewer.failedAssets.value], ["images/second.png"]);
     // Even a programmatic retry in raw mode must not change the mode.
     viewer.mode.value = "raw";
     viewer.retryMedia();
@@ -249,20 +249,20 @@ test("media-only retries preserve the current interaction and remain repeatable 
     assert.equal(viewer.current.value, record);
     assert.equal(viewer.showAnswer.value, true);
     assert.equal(viewer.selectedOption.value, 1);
-    assert.deepEqual([...otherViewer.failedAssets.value], ["first.png"]);
+    assert.deepEqual([...otherViewer.failedAssets.value], ["images/first.png"]);
     viewer.mode.value = "read";
   }
   assert.equal(requests, 2, "media retry must not refetch sample data");
-  viewer.markAssetFailed("second.png");
+  viewer.markAssetFailed("images/second.png");
   viewer.index.value = 0;
   assert.deepEqual([...viewer.failedAssets.value], []);
-  viewer.markAssetFailed("second.png");
+  viewer.markAssetFailed("images/second.png");
   assert.deepEqual(
     [...viewer.failedAssets.value],
     [],
     "ignore old task failures",
   );
-  viewer.markAssetFailed("first.png");
+  viewer.markAssetFailed("images/first.png");
   viewer.retryMedia();
   viewer.index.value = 1;
   assert.deepEqual(
