@@ -2,21 +2,16 @@
 import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { comparisonKey, createComparison } from "./composables/compare";
-import { allBenchmarks, byId } from "./content/catalog";
+import { allBenchmarks, TRACKS } from "./content/catalog";
 import Icon from "./components/Icon.vue";
 import ComparisonSelectionBar from "./components/ComparisonSelectionBar.vue";
 import ThemeSwitcher from "./components/ThemeSwitcher.vue";
 import { initTheme, useTheme } from "./lib/theme";
-import { useCatalogNavigation } from "./composables/catalogNavigation";
 // 引用同一份 SVG 的图形片段，使页眉可继承主题变量；独立 favicon 使用默认配色。
 const brandLogoUrl = `${import.meta.env.BASE_URL}favicon.svg`;
 const route = useRoute();
 const animateRoute = ref(false);
 watch(() => route.path, () => (animateRoute.value = !route.hash));
-const isEmbodiedDetail = computed(
-  () => !!byId.get(String(route.meta.benchmarkId || ""))?.embodied,
-);
-const { catalogLocation, embodiedLocation } = useCatalogNavigation();
 initTheme();
 const { colorModeIcon, colorModeLabel, cycleColorMode } = useTheme();
 // Own selection state per application and dispose the navigation subscription.
@@ -56,40 +51,9 @@ onUnmounted(comparison.dispose);
           >what's a benchmark?<small>到底测什么？</small></span
         ></RouterLink
       >
-      <nav class="main-nav" aria-label="主导航">
-        <div class="catalog-switch motion-segments">
-          <RouterLink
-            :to="route.path === '/' ? route.fullPath : catalogLocation"
-            :class="{
-              active:
-                route.path === '/' ||
-                (route.path.startsWith('/benchmarks/') && !isEmbodiedDetail),
-            }"
-            :aria-current="
-              route.path === '/' ||
-              (route.path.startsWith('/benchmarks/') && !isEmbodiedDetail)
-                ? 'page'
-                : undefined
-            "
-            ><Icon name="sparkle" :size="16" />模型评测</RouterLink
-          >
-          <RouterLink
-            :to="
-              route.path === '/embodied/' ? route.fullPath : embodiedLocation
-            "
-            :class="{ active: route.path === '/embodied/' || isEmbodiedDetail }"
-            :aria-current="
-              route.path === '/embodied/' || isEmbodiedDetail
-                ? 'page'
-                : undefined
-            "
-            ><Icon name="robot" :size="16" />具身评测</RouterLink
-          >
-        </div>
-      </nav>
       <div class="header-actions">
-        <RouterLink to="/guide/" class="secondary-button header-guide">
-          <Icon name="book" :size="16" />评测入门
+        <RouterLink to="/guide/" class="secondary-button header-guide" aria-label="评测入门">
+          <Icon name="book" :size="16" /><span>评测入门</span>
         </RouterLink>
         <ThemeSwitcher />
         <button
@@ -177,8 +141,9 @@ onUnmounted(comparison.dispose);
           <div class="footer-col">
             <h3>浏览目录</h3>
             <ul>
-              <li><RouterLink to="/">模型评测</RouterLink></li>
-              <li><RouterLink to="/embodied/">具身评测</RouterLink></li>
+              <li v-for="track in TRACKS" :key="track.id">
+                <RouterLink :to="track.path">{{ track.shortName }}</RouterLink>
+              </li>
               <li><RouterLink to="/guide/">评测入门</RouterLink></li>
             </ul>
           </div>

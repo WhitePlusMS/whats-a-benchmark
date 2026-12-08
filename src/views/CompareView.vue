@@ -4,6 +4,8 @@ import { useHead } from "@unhead/vue";
 import {
   byId,
   categoryById,
+  getBenchmarkTrack,
+  type TrackId,
   embodiedCategoryById,
   embodiedTopicById,
 } from "../content/catalog";
@@ -50,21 +52,20 @@ async function copyLink() {
     copying.value = false;
   }
 }
-const { catalogLocation, embodiedLocation, lastCatalog } = useCatalogNavigation();
+const { trackLocations, lastCatalog } = useCatalogNavigation();
 const items = computed(() =>
   selected.value
     .map((id) => byId.get(id))
     .filter((item): item is Benchmark => !!item),
 );
-const inferredCatalog = ref<"model" | "embodied">();
+const inferredCatalog = ref<TrackId>();
 watch(items, (entries) => {
-  if (entries.length && !inferredCatalog.value)
-    inferredCatalog.value = entries.every((item) => item.embodied) ? "embodied" : "model";
+  if (!entries.length || inferredCatalog.value) return;
+  const track = getBenchmarkTrack(entries[0]);
+  inferredCatalog.value = entries.every((item) => getBenchmarkTrack(item) === track) ? track : "llm";
 }, { immediate: true });
 const directory = computed(() =>
-  (lastCatalog.value ?? inferredCatalog.value) === "embodied"
-    ? embodiedLocation.value
-    : catalogLocation.value,
+  trackLocations[lastCatalog.value ?? inferredCatalog.value ?? "llm"].value,
 );
 interface Dimension {
   label: string;

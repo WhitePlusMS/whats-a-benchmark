@@ -1,5 +1,61 @@
 # 更新说明
 
+## 2026-12-08 · 目录标识核对
+
+- `content/brands.json` 和 `content/assets/logos/` 登记官方图标，替换 SIMPLE、RoboQuest、WorldArena、LinuxArena 及 Harvey 的字母块，撤下 Finance Benchmark 的 FB 图块。Harvey 四张关联卡沿用同一品牌记录。
+- `content/benchmarks/` 更新 `simple-embodied.json`, `roboquest.json`, `worldarena.json`, `linuxarena.json`, `finbenchmark.json`, `browsecomp-plus.json`, `r2r-vlnce.json`, `vstar-bench.json`, `memharmbench.json`, `robotarena-infinity.json`, `robopro.json` 的品牌关联。为六项原文字卡增加项目图标；未确认可用标识的条目继续显示发布方。
+- `src/components/PublisherMarks.vue` 移除 SWEEP-Bench 的本站替代图标，`src/components/Icon.vue` 与 `src/styles/benchmark-card.css` 移除专用绘图和选择器。`tests/concrete-task-evidence.test.ts` 校验卡片与详情的纯文字回退。
+- `docs/LOGO_SOURCES.md` 逐一记录来源和原图，以及三项为小尺寸展示进行的等比转换。
+
+## 2026-12-08 · 补齐赛道迁移清单
+
+按任务输入和评分对象核对 PR #139 的补充清单，更新以下 18 个 `content/benchmarks/` 文件的赛道和分类，并移除 15 个原多模态专题字段。
+
+- `image-gen`：`dpg-bench.json`、`geneval.json`。
+- `video-3d-gen`：`vbench.json`。
+- `speech-asr`：`dai-asr-i18n.json`、`floras-50.json`、`sierra-mu-bench.json`、`wildasr.json`、`voice-arena-dictation-bench.json`。
+- `vision-ocr`：`chaos-bench-ocr.json`、`cmlocrbench.json`、`creative-layouts-ibm.json`、`doclaynet-v2-ibm.json`、`real5-omnidocbench.json`、`realdocbench.json`、`wild-omnidocbench.json`。
+- `embedding-ts`：`cref-live.json`、`fev-text.json`、`relarena-alpha.json`。
+
+RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，随专用预测评测归入 `embedding-ts`。四个目录分别收录大模型 437 项、具身 91 项、媒体生成 25 项、专用与性能 44 项，总计 597 项。
+
+## 2026-12-08 · 一级赛道解耦
+
+- `src/content/schema.ts` 定义四种赛道，为分类和条目添加可选的 `track`，并在具身配置和赛道冲突时报告具体字段。
+
+- `content/categories.json` 在原有十类之后追加媒体生成三类和专用与性能四类，提供统一的名称、描述、图标和颜色。
+
+- `scripts/content-pipeline.ts` 在生成目录前校验条目的赛道与分类声明一致，具身条目沿用独立分类，草稿沿用已有处理流程。
+
+- `content/benchmarks/` 按清单将 22 项迁入媒体生成、29 项迁入专用与性能。45 项删除旧专题，`embodiedx.json` 同步移除具身配置。RoboTrack 沿用主线归属。
+  - `image-gen`：`aa-image-t2i.json`、`aa-image-editing.json`、`arena-text-to-image.json`、`arena-image-edit.json`、`svgbench.json`、`rapidata-svg.json`、`docci.json`、`kimi-design-bench.json`
+  - `video-3d-gen`：`aa-video-t2v.json`、`aa-video-i2v.json`、`aa-video-editing.json`、`arena-text-to-video.json`、`arena-image-to-video.json`、`arena-video-edit.json`、`hy-nomas-bench.json`、`blenderworld.json`、`aa-3d.json`
+  - `audio-music-gen`：`aa-music-generation.json`、`open-tts-leaderboard.json`、`aa-tts-controlled-voice.json`、`aa-tts-provider-voice.json`、`pronunciation-robustness.json`
+  - `speech-asr`：`aa-wer.json`、`aishell-4.json`、`nisqa-speech-quality-corpus.json`、`small-overlapping-speech-bench.json`、`fleurs.json`
+  - `vision-ocr`：`dense200.json`、`doclaynet.json`、`roboflow-vision-evals.json`、`olmocr-bench.json`、`omnidocbench.json`、`omniparsebench.json`、`omni-extract-bench.json`、`parsebench-2.json`、`bhl-ocr-eval.json`
+  - `embedding-ts`：`mteb-code.json`、`mieb-lite.json`、`maeb.json`、`gift-eval.json`、`gift-eval-ctx.json`、`fev-bench.json`、`time-series-time.json`
+  - `infra-perf`：`aa-llm-api-performance.json`、`aa-slt.json`、`aa-agentperf.json`、`aa-agentperf-local.json`、`liquid-ai-pipette.json`、`speed-bench.json`、`embodiedx.json`、`artificial-analysis-search-index.json`
+
+- `src/content/catalog.ts` 集中声明四个目录的路径、文案和图标，按赛道分组已发布条目与分类，供目录、检索及详情页共用。原模型和具身目录导出继续指向各自分组。
+
+- `src/lib/search.ts`、`src/lib/catalogQuery.ts` 将搜索、选项、筛选、统计和 URL 更新限定到当前赛道，保留布尔参数调用。
+- `src/views/AboutView.vue` 汇总四个目录的条目和样例数，避免迁移后全站统计漏算。
+
+- `src/main.ts` 与 `src/composables/catalogNavigation.ts` 注册四个路由，逐赛道保存目录地址与滚动位置。
+- `src/views/DetailView.vue`、`CompareView.vue`、`NotFoundView.vue` 使用对应赛道的返回地址和分类链接。
+- `scripts/postbuild.ts` 检查新增目录的静态首页，并在配置站点地址时将其列入站点地图。
+
+- `src/views/ExploreView.vue`、`src/styles/catalog.css` 在搜索区域下方展示四张赛道卡、实时数量及对应目录说明；空结果时推荐命中最多的其他赛道。侧栏组件及其样式保持原样。
+- `src/App.vue`、`src/styles/layout.css` 移除顶栏旧按钮和第二行占位，页脚同步四个目录；`src/styles/detail.css` 移除对应的旧吸顶高度。
+
+- `tests/catalog-query.test.ts` 覆盖四目录总量、分组、筛选后的路径、检索隔离和 EmbodiedX 迁出；`tests/search.test.ts` 在专用赛道验证搜索指数别名；`tests/content.test.ts` 验证三个非法字段组合会被流水线拒绝。
+
+- 迁移后模型目录的 `performance` 专题暂为空。`tests/catalog-query.test.ts` 按所属父分类核对每个专题的确切成员，并验证 AA-AgentPerf 只出现在新分类。
+
+- `src/App.vue`、`src/styles/layout.css` 在 380px 及以下以带可访问名称的书本图标显示评测入门，修复实测 320px 页眉溢出。`src/styles/catalog.css` 清理不再渲染的非空结果推荐链接样式。
+
+- 最终验收依次通过 `npm run validate`、`npm run typecheck`、`npm run test`、`npm run build`：597 项评测、1112 条样例、21 份发布资料，246 项测试全部通过，606 个静态页面及 Pages 404 验证成功。Chrome 实测 1280、960、560、390、320px 布局，验证跨赛道搜索、详情返回、分类及滚动位置恢复。
+
 ## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
 
 完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：

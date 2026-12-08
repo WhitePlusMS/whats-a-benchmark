@@ -22,7 +22,11 @@ const strings = z.array(text);
 const ids = z
   .array(idSchema)
   .refine((values) => new Set(values).size === values.length, "ID 不能重复");
+export const trackIdSchema = z.enum(["llm", "embodied", "media", "specialized"]);
+export type TrackId = z.infer<typeof trackIdSchema>;
+
 export const categorySchema = z.strictObject({
+  track: trackIdSchema.optional(),
   id: idSchema,
   name: text,
   description: text,
@@ -434,6 +438,7 @@ export const entrySchema = z
     order: z.number().int().nonnegative(),
     name: text,
     subtitle: text,
+    track: trackIdSchema.optional(),
     category: idSchema,
     topic: idSchema.optional(),
     // 具身评测采用单一一级能力分类与可选二级专题，原目录仍保留各自的主分类。
@@ -551,6 +556,18 @@ export const entrySchema = z
     checkUrls(["dataAccess", "sourceUrls"], entry.dataAccess.sourceUrls);
     checkUrls(["reusePolicy", "sourceUrls"], entry.reusePolicy.sourceUrls);
     checkUrls(["sampleAccess", "sourceUrls"], entry.sampleAccess.sourceUrls);
+    if (entry.embodied && entry.track && entry.track !== "embodied")
+      ctx.addIssue({
+        code: "custom",
+        path: ["track"],
+        message: "包含 embodied 配置的条目赛道只能为 embodied",
+      });
+    if (!entry.embodied && entry.track === "embodied")
+      ctx.addIssue({
+        code: "custom",
+        path: ["track"],
+        message: "embodied 赛道条目必须提供 embodied 配置",
+      });
     if (entry.embodied?.taskExample)
       checkUrls(
         ["embodied", "taskExample", "sourceUrl"],

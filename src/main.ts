@@ -1,13 +1,13 @@
 import { ViteSSG } from "vite-ssg";
 import "@fontsource-variable/inter";
-import { nextTick, ref } from "vue";
+import { nextTick, ref, type Ref } from "vue";
 import {
   humanEvalInitialAnchor,
   preserveSavedDetailPosition,
   shouldWaitForDetailLayout,
 } from "./lib/deferredDetailAnchor";
 import App from "./App.vue";
-import { allBenchmarks, byId } from "./content/catalog";
+import { allBenchmarks, byId, TRACKS, type TrackId } from "./content/catalog";
 import ExploreView from "./views/ExploreView.vue";
 import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcare";
 import { compositionSample } from "./lib/sampleAccess";
@@ -20,8 +20,7 @@ export const createApp = ViteSSG(
   {
     base: import.meta.env.BASE_URL,
     routes: [
-      { path: "/", component: ExploreView },
-      { path: "/embodied/", component: ExploreView },
+      ...TRACKS.map(({ path }) => ({ path, component: ExploreView })),
       // Keep inbound SPA links working without a second public catalog page.
       {
         path: legacyHealthcarePath,
@@ -61,14 +60,15 @@ export const createApp = ViteSSG(
     },
   },
   ({ app, router, isClient }) => {
-    const catalogLocation = ref("/");
-    const embodiedLocation = ref("/embodied/");
-    const lastCatalog = ref<"model" | "embodied">();
-    let catalogScrollTop = 0;
-    let embodiedScrollTop = 0;
+    const trackLocations = Object.fromEntries(
+      TRACKS.map(({ id, path }) => [id, ref<string>(path)]),
+    ) as Record<TrackId, Ref<string>>;
+    const lastCatalog = ref<TrackId>();
+    const scrollPositions = new Map<TrackId, number>();
     app.provide(catalogNavigationKey, {
-      catalogLocation,
-      embodiedLocation,
+      trackLocations,
+      catalogLocation: trackLocations.llm,
+      embodiedLocation: trackLocations.embodied,
       lastCatalog,
     });
     if (!isClient) return;
@@ -90,19 +90,11 @@ export const createApp = ViteSSG(
       ) {
         humanEvalInitialAnchor.begin(to.fullPath);
       }
-      if (from.path === "/" && from.matched.length && to.path !== "/") {
-        catalogLocation.value = from.fullPath;
-        lastCatalog.value = "model";
-        catalogScrollTop = window.scrollY;
-      }
-      if (
-        from.path === "/embodied/" &&
-        from.matched.length &&
-        to.path !== "/embodied/"
-      ) {
-        embodiedLocation.value = from.fullPath;
-        lastCatalog.value = "embodied";
-        embodiedScrollTop = window.scrollY;
+      const leaving = TRACKS.find(({ path }) => path === from.path);
+      if (leaving && from.matched.length && to.path !== from.path) {
+        trackLocations[leaving.id].value = from.fullPath;
+        lastCatalog.value = leaving.id;
+        scrollPositions.set(leaving.id, window.scrollY);
       }
     });
     router.options.scrollBehavior = async (to, from, saved) => {
@@ -183,10 +175,9 @@ export const createApp = ViteSSG(
         };
       }
       if (to.path === from.path) return false;
-      if (to.fullPath === catalogLocation.value)
-        return { top: catalogScrollTop, behavior: "instant" };
-      if (to.fullPath === embodiedLocation.value)
-        return { top: embodiedScrollTop, behavior: "instant" };
+      const entering = TRACKS.find(({ path }) => path === to.path);
+      if (entering && to.fullPath === trackLocations[entering.id].value)
+        return { top: scrollPositions.get(entering.id) ?? 0, behavior: "instant" };
       return { top: 0, behavior: "instant" };
     };
   },

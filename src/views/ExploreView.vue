@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useHead } from "@unhead/vue";
-import { useRoute } from "vue-router";
 import {
-  benchmarks,
-  categories,
-  topicById,
-  embodiedBenchmarks,
-  embodiedCategories,
-  embodiedTopicById,
+  benchmarksByTrack,
+  categoriesByTrack,
+  TRACKS,
+  TRACK_META_BY_ID,
   kindLabels,
 } from "../content/catalog";
 import { sampleAccessLabels } from "../content/labels";
@@ -28,22 +25,27 @@ import {
   filterCatalog,
   formatInclusionMonth,
 } from "../lib/catalogQuery";
-import { normalizeName, searchBenchmarks } from "../lib/search";
+import { searchBenchmarks } from "../lib/search";
 
-const route = useRoute();
-const isEmbodied = computed(() => route.path === "/embodied/");
-const visibleBenchmarks = computed(() =>
-  isEmbodied.value ? embodiedBenchmarks : benchmarks,
-);
-const inclusionMonths = computed(() =>
-  catalogInclusionMonths(visibleBenchmarks.value),
-);
-const filterCategories = computed(() =>
-  isEmbodied.value ? embodiedCategories : categories,
-);
-useHead(() => ({
-  title: `${isEmbodied.value ? "具身智能" : "到底测什么？"} · what's a benchmark?`,
-}));
+const {
+  currentTrack,
+  isEmbodied,
+  query,
+  results,
+  groupedResults,
+  currentCategory,
+  stats,
+  setFilter: updateFilter,
+  relaxFilters,
+} = useCatalogQuery();
+const trackMeta = computed(() => TRACK_META_BY_ID[currentTrack.value]);
+const visibleBenchmarks = computed(() => benchmarksByTrack[currentTrack.value]);
+const filterCategories = computed(() => categoriesByTrack[currentTrack.value]);
+const selectedParent = computed(() => filterCategories.value.find((category) =>
+  category.id === query.value.category || category.topics?.some((topic) => topic.id === query.value.category),
+));
+const inclusionMonths = computed(() => catalogInclusionMonths(visibleBenchmarks.value));
+useHead(() => ({ title: `${trackMeta.value.name} · what's a benchmark?` }));
 const showFilters = ref(false);
 const isMobile = ref(false);
 const searchInput = ref<HTMLInputElement>();
@@ -77,22 +79,6 @@ onUnmounted(() => {
   mobileQuery?.removeEventListener("change", syncViewport);
   window.removeEventListener("keydown", onGlobalKeydown);
 });
-const {
-  query,
-  results,
-  groupedResults,
-  currentCategory,
-  stats,
-  setFilter: updateFilter,
-  relaxFilters,
-} = useCatalogQuery();
-const selectedParent = computed(() =>
-  (isEmbodied.value ? embodiedTopicById : topicById).get(query.value.category)
-    ?.parent ??
-  filterCategories.value.find(
-    (category) => category.id === query.value.category,
-  ),
-);
 // 清空过滤时复用已渲染的目录，避免重新挂载数百张卡片。
 const cachedGroups = shallowRef(groupedResults.value);
 let cachedSort = cachedGroups.value.length ? query.value.sort : undefined;
@@ -103,29 +89,23 @@ watch(groupedResults, (groups) => {
 });
 const sampleCount = computed(() => stats.value.sampleCount);
 const facets = computed(() =>
-  catalogFacetOptions(query.value, isEmbodied.value),
+  catalogFacetOptions(query.value, currentTrack.value),
 );
 const otherCatalog = computed(() => {
   const q = query.value.q.trim();
-  const needle = normalizeName(q);
-  if (!needle) return;
-  const matches = searchBenchmarks(q, !isEmbodied.value);
-  const isExact = (item: (typeof matches)[number]) =>
-    [item.name, ...item.aliases].some((name) => normalizeName(name) === needle);
-  if (
-    !matches.length ||
-    (results.value.length &&
-      (results.value.some(isExact) || !matches.some(isExact)))
-  ) return;
-  return {
-    to: { path: isEmbodied.value ? "/" : "/embodied/", query: { q } },
-    name: isEmbodied.value ? "模型评测" : "具身评测",
-    count: matches.length,
+  if (!q || results.value.length) return;
+  const [best] = TRACKS.filter(({ id }) => id !== currentTrack.value)
+    .map((track) => ({ track, count: searchBenchmarks(q, track.id).length }))
+    .sort((a, b) => b.count - a.count);
+  if (best?.count) return {
+    to: { path: best.track.path, query: { q } },
+    name: best.track.shortName,
+    count: best.count,
   };
 });
 // 分类数量反映当前搜索和其他筛选，不让读者逐个试出空分类。
 const categoryCandidates = computed(() =>
-  filterCatalog({ ...query.value, category: "" }, isEmbodied.value),
+  filterCatalog({ ...query.value, category: "" }, currentTrack.value),
 );
 const categoryCounts = computed(
   () =>
@@ -134,7 +114,7 @@ const categoryCounts = computed(
         category.id,
         filterCatalog(
           { ...query.value, category: category.id },
-          isEmbodied.value,
+          currentTrack.value,
         ).length,
       ]),
     ),
@@ -270,20 +250,14 @@ function setFilter(key: CatalogFilterKey, value: string) {
     <section class="catalog-header container">
       <div class="catalog-intro">
         <p class="catalog-kicker" aria-label="目录收录情况">
-          {{ isEmbodied ? "具身评测" : "模型评测" }} ·
+          {{ trackMeta.shortName }} ·
           {{ formatCount(visibleBenchmarks.length) }} 个评测 ·
           {{ formatCount(sampleCount) }} 条真实案例
         </p>
         <h1>
-          {{ isEmbodied ? "具身评测，" : "大模型评测，" }}<em>到底测什么？</em>
+          {{ trackMeta.heroTitle }}<em>到底测什么？</em>
         </h1>
-        <p class="catalog-desc">
-          {{
-            isEmbodied
-              ? "按任务查看机器人与物理交互基准的数据来源、真实样例与评估方法。"
-              : "按任务领域查看每项基准的任务定义、真实样例、评分方式与版本关系。"
-          }}
-        </p>
+        <p class="catalog-desc">{{ trackMeta.description }}</p>
       </div>
       <div class="search-section" role="search" aria-label="搜索评测">
         <div class="search-box">
@@ -296,11 +270,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
             :value="query.q"
             @input="search"
             @compositionend="search"
-            :placeholder="
-              isEmbodied
-                ? '搜索具身评测、任务或发布方…'
-                : '搜索评测、分类或发布方…'
-            "
+            :placeholder="`搜索${trackMeta.shortName}、任务或发布方…`"
           /><button
             v-if="query.q"
             class="icon-button"
@@ -323,6 +293,25 @@ function setFilter(key: CatalogFilterKey, value: string) {
           ><Icon name="down" :size="15" />
         </button>
       </div>
+      <nav class="bento-track-bar" aria-label="评测赛道">
+        <RouterLink
+          v-for="track in TRACKS"
+          :key="track.id"
+          :to="track.path"
+          class="bento-track-card"
+          :class="{ active: currentTrack === track.id }"
+          :aria-current="currentTrack === track.id ? 'page' : undefined"
+        >
+          <div class="bento-track-head">
+            <span class="bento-track-title">
+              <Icon :name="track.icon" :size="15" />
+              {{ track.shortName }}
+            </span>
+            <span class="bento-track-count">{{ formatCount(benchmarksByTrack[track.id].length) }}</span>
+          </div>
+          <p class="bento-track-brief">{{ track.brief }}</p>
+        </RouterLink>
+      </nav>
     </section>
   </div>
   <div id="catalog" class="container atlas-layout">
@@ -435,9 +424,6 @@ function setFilter(key: CatalogFilterKey, value: string) {
           清除筛选
         </button>
       </div>
-      <RouterLink v-if="otherCatalog && results.length" :to="otherCatalog.to" class="text-link catalog-other-results">
-        在{{ otherCatalog.name }}中查找 <Icon name="up" :size="15" />
-      </RouterLink>
       <div
         v-if="isMobile && filterCount"
         class="active-filters"

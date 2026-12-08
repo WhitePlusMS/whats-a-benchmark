@@ -13,6 +13,8 @@ await writeFile("dist/.nojekyll", "");
 const routes = [
   "",
   "embodied/",
+  "media/",
+  "specialized/",
   "compare/",
   "releases/",
   "guide/",

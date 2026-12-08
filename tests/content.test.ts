@@ -583,3 +583,13 @@ test("题型结构和转载限制在构建前拦截，不让坏数据进入组�
     false,
   );
 });
+
+test("流水线拒绝赛道与分类或具身配置冲突的条目", async (t) => {
+  const { root, entry, path } = await fixture(t);
+  await writeJson(path, { ...entry, track: "specialized" });
+  await assert.rejects(loadContent(root), /track.*belongs to llm/);
+  await writeJson(path, { ...entry, track: "embodied" });
+  await assert.rejects(loadContent(root), /track.*embodied 赛道条目必须提供 embodied 配置/);
+  await writeJson(path, { ...entry, track: "media", embodied: { category: "navigation" } });
+  await assert.rejects(loadContent(root), /track.*包含 embodied 配置的条目赛道只能为 embodied/);
+});

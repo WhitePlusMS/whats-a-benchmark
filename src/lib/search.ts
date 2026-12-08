@@ -1,6 +1,8 @@
 import {
-  benchmarks,
-  embodiedBenchmarks,
+  allBenchmarks,
+  benchmarksByTrack,
+  getBenchmarkTrack,
+  type TrackId,
   embodiedCategoryById,
   embodiedTopicById,
   categoryById,
@@ -46,7 +48,7 @@ export function profileAnchor(
 }
 
 // 公开目录在本次运行期间不变；名称和全文只标准化一次，输入时仅做匹配。
-const searchIndex = [...benchmarks, ...embodiedBenchmarks].map((item) => ({
+const searchIndex = allBenchmarks.filter((item) => item.status === "published").map((item) => ({
   item,
   names: [item.name, ...item.aliases].map(normalizeName),
   corpus: normalizeName(
@@ -76,12 +78,12 @@ const searchIndex = [...benchmarks, ...embodiedBenchmarks].map((item) => ({
   ),
 }));
 
-export function searchBenchmarks(query: string, embodied = false): Benchmark[] {
-  const collection = embodied ? embodiedBenchmarks : benchmarks;
+export function searchBenchmarks(query: string, target: TrackId | boolean = "llm"): Benchmark[] {
+  const track = typeof target === "boolean" ? (target ? "embodied" : "llm") : target;
   const normalized = normalizeName(query.trim());
-  if (!normalized) return collection;
+  if (!normalized) return benchmarksByTrack[track];
   return searchIndex
-    .filter(({ item }) => !!item.embodied === embodied)
+    .filter(({ item }) => getBenchmarkTrack(item) === track)
     .map(({ item, names, corpus }) => {
       const score = names.includes(normalized)
         ? 3

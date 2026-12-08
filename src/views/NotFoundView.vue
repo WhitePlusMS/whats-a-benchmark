@@ -2,7 +2,7 @@
 import { useHead } from "@unhead/vue";
 import { useCatalogNavigation } from "../composables/catalogNavigation";
 useHead({ title: "页面未找到 · what's a benchmark?" });
-const { catalogLocation, embodiedLocation, lastCatalog } = useCatalogNavigation();
+const { catalogLocation, trackLocations, lastCatalog } = useCatalogNavigation();
 </script>
 <template>
   <div class="container empty-state not-found">
@@ -10,7 +10,7 @@ const { catalogLocation, embodiedLocation, lastCatalog } = useCatalogNavigation(
     <p>返回评测目录，可以按名称搜索。</p>
     <RouterLink
       class="primary-button"
-      :to="lastCatalog === 'embodied' ? embodiedLocation : catalogLocation"
+      :to="lastCatalog ? trackLocations[lastCatalog].value : catalogLocation"
       >返回评测目录</RouterLink
     >
   </div>

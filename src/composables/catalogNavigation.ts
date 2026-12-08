@@ -1,10 +1,13 @@
 import { inject } from "vue";
 import type { InjectionKey, Ref } from "vue";
 
+import type { TrackId } from "../content/catalog";
+
 interface CatalogNavigation {
+  trackLocations: Record<TrackId, Ref<string>>;
   catalogLocation: Ref<string>;
   embodiedLocation: Ref<string>;
-  lastCatalog: Ref<"model" | "embodied" | undefined>;
+  lastCatalog: Ref<TrackId | undefined>;
 }
 
 // 每个应用实例单独提供，避免预生成页面之间共享浏览状态。

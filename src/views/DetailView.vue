@@ -10,7 +10,7 @@ import {
 } from "vue";
 import { useRoute } from "vue-router";
 import { useHead } from "@unhead/vue";
-import { byId, categoryById, embodiedCategoryById } from "../content/catalog";
+import { byId, categoryById, embodiedCategoryById, getBenchmarkTrack, TRACK_META_BY_ID } from "../content/catalog";
 import {
   dataAccessLabels,
   disclosureLabels,
@@ -98,7 +98,7 @@ const featuredIn = computed(() =>
   ),
 );
 const { selected, toggle } = useComparison();
-const { catalogLocation, embodiedLocation } = useCatalogNavigation();
+const { trackLocations } = useCatalogNavigation();
 const activeSection = ref("samples");
 let sectionObserver: IntersectionObserver | undefined;
 function observeSections() {
@@ -203,12 +203,12 @@ useHead(() => ({
 <template>
   <div v-if="item" class="container detail-page">
     <nav class="breadcrumbs" aria-label="面包屑">
-      <RouterLink :to="item.embodied ? embodiedLocation : catalogLocation"
+      <RouterLink :to="trackLocations[getBenchmarkTrack(item)].value"
         >返回目录</RouterLink
       ><span>/</span>
       <RouterLink
         :to="{
-          path: item.embodied ? '/embodied/' : '/',
+          path: TRACK_META_BY_ID[getBenchmarkTrack(item)].path,
           query: { category: item.embodied?.category || item.category },
         }"
         >{{ categoryName }}</RouterLink

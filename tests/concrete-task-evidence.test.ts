@@ -462,7 +462,7 @@ test("SWEEP-Bench 默认显示输入、落碗验收及原作者同场正反配�
   }
 });
 
-test("SWEEP-Bench 的目录和详情只显示明确标注的本站图标和作者署名", async () => {
+test("SWEEP-Bench 缺少官方标识时在目录和详情显示作者署名", async () => {
   const { item } = await load("sweep-bench");
   const Mark = (
     await import(
@@ -480,12 +480,8 @@ test("SWEEP-Bench 的目录和详情只显示明确标注的本站图标和作�
         large,
       }),
     );
-    assert.match(
-      html,
-      /<svg[^>]*aria-hidden="true".*本站图标.*Hiroaki Honda 等作者/s,
-    );
-    assert.match(html, /不是发布方标识/);
-    assert.doesNotMatch(html, /<img|class="publisher-logo/);
+    assert.match(html, /class="publisher-name"[^>]*>Hiroaki Honda 等作者</);
+    assert.doesNotMatch(html, /<img|<svg|本站图标|class="publisher-logo/);
   }
   const fake = await renderToString(
     createSSRApp(Mark, {
