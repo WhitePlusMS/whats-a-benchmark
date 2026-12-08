@@ -5,6 +5,8 @@ import {
   writeFile,
   copyFile,
   rm,
+  rename,
+  mkdtemp,
   lstat,
   stat,
   realpath,
@@ -301,17 +303,39 @@ export async function writeJson(path: string, value: unknown) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(value, null, 2) + "\n");
 }
-/** The only recursive removal target is the explicitly owned .generated directory. */
-async function resetGenerated(root: string) {
+/** 所有写入先落到独占的临时目录。换入失败时恢复旧目录。 */
+export async function replaceGenerated(root: string, write: (next: string) => Promise<void>) {
   const target = resolve(root, ".generated");
-  if (dirname(target) !== resolve(root)) throw new Error("拒绝清理项目外目录");
-  const info = await lstat(target).catch((error: NodeJS.ErrnoException) => {
-    if (error.code !== "ENOENT") throw error;
-    return null;
-  });
-  if (info?.isSymbolicLink()) throw new Error("生成目录不能是符号链接");
-  await rm(target, { recursive: true, force: true });
-  await mkdir(join(target, "public"), { recursive: true });
+  const stage = await mkdtemp(join(root, ".generated-stage-"));
+  const next = join(stage, "next");
+  const previous = join(stage, "previous");
+  let backedUp = false;
+  try {
+    await mkdir(join(next, "public"), { recursive: true });
+    await write(next);
+    const info = await lstat(target).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return null;
+    });
+    if (info && !info.isDirectory()) throw new Error("生成目录必须是普通目录");
+    if (info) {
+      await rename(target, previous);
+      backedUp = true;
+    }
+    try {
+      await rename(next, target);
+    } catch (error) {
+      if (backedUp) {
+        await rename(previous, target);
+        backedUp = false;
+      }
+      throw error;
+    }
+    backedUp = false;
+  } finally {
+    // 恢复本身失败时保留下方 previous 供恢复，避免删除唯一完整副本。
+    if (!backedUp) await rm(stage, { recursive: true, force: true });
+  }
 }
 export async function generateContent(root = process.cwd()) {
   // Complete validation before replacing previously generated output.
@@ -320,20 +344,21 @@ export async function generateContent(root = process.cwd()) {
   // favicon 不属于条目附件，必须同样在清理旧产物前读取并验证。
   const favicon = await readFile(join(root, "public/favicon.svg"));
   if (!favicon.length) throw new Error("public/favicon.svg: 空文件");
-  await resetGenerated(root);
-  for (const [name, value] of Object.entries(projection))
-    await writeJson(join(root, `.generated/${name}.json`), value);
-  for (const entry of workspace.entries)
-    if (entry.sampleSet)
-      await writeJson(
-        join(root, `.generated/public/samples/${entry.id}.json`),
-        { benchmarkId: entry.id, ...entry.sampleSet },
-      );
-  for (const file of referencedAssets(workspace)) {
-    const destination = join(root, ".generated/public", file);
-    await mkdir(dirname(destination), { recursive: true });
-    await copyFile(await sourceAssetPath(root, file), destination);
-  }
-  await writeFile(join(root, ".generated/public/favicon.svg"), favicon);
+  await replaceGenerated(root, async (next) => {
+    for (const [name, value] of Object.entries(projection))
+      await writeJson(join(next, `${name}.json`), value);
+    for (const entry of workspace.entries)
+      if (entry.sampleSet)
+        await writeJson(
+          join(next, `public/samples/${entry.id}.json`),
+          { benchmarkId: entry.id, ...entry.sampleSet },
+        );
+    for (const file of referencedAssets(workspace)) {
+      const destination = join(next, "public", file);
+      await mkdir(dirname(destination), { recursive: true });
+      await copyFile(await sourceAssetPath(root, file), destination);
+    }
+    await writeFile(join(next, "public/favicon.svg"), favicon);
+  });
   return workspace;
 }

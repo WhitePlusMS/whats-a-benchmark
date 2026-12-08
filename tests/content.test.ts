@@ -15,6 +15,7 @@ import { entrySchema, sampleSchema } from "../src/content/schema";
 import {
   loadContent,
   generateContent,
+  replaceGenerated,
   publicProjection,
   deletionImpact,
   writeJson,
@@ -635,4 +636,16 @@ test("C06 三节点组成环被拒绝，解除环后可通过", async (t) => {
   await assert.rejects(loadContent(root), /composition.items 循环引用/);
   await writeJson(join(root, "content/benchmarks/c.json"), { id: "c", status: "draft" });
   await loadContent(root);
+});
+
+test("C13 新产物写入一半失败时旧目录逐字节保留", async (t) => {
+  const { root } = await fixture(t);
+  await generateContent(root);
+  const path = join(root, ".generated/catalog.json");
+  const original = await readFile(path);
+  await assert.rejects(replaceGenerated(root, async next => {
+    await writeFile(join(next, "catalog.json"), "partial");
+    throw new Error("写入中断");
+  }), /写入中断/);
+  assert.deepEqual(await readFile(path), original);
 });
