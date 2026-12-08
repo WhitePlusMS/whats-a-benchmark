@@ -1,14 +1,12 @@
 import { computed } from "vue";
 import type { LocationQuery, LocationQueryRaw, Router } from "vue-router";
 import {
-  benchmarks,
-  categories,
+  benchmarksByTrack,
+  categoriesByTrack,
+  TRACK_META_BY_ID,
+  trackFromPath,
   categoryById,
-  topicById,
-  embodiedBenchmarks,
-  embodiedCategories,
-  embodiedCategoryById,
-  embodiedTopicById,
+  type TrackId,
 } from "../content/catalog";
 import { searchBenchmarks } from "./search";
 import type { Benchmark } from "../types/benchmark";
@@ -28,13 +26,12 @@ export type CatalogFilterKey = keyof CatalogQuery;
 
 /** Build the reader-facing catalog state from the application's real router. */
 export function createCatalogQuery(router: Router) {
-  const isEmbodied = computed(
-    () => router.currentRoute.value.path === "/embodied/",
-  );
+  const currentTrack = computed(() => trackFromPath(router.currentRoute.value.path));
+  const isEmbodied = computed(() => currentTrack.value === "embodied");
   const query = computed(() =>
     parseCatalogQuery(router.currentRoute.value.query),
   );
-  const results = computed(() => filterCatalog(query.value, isEmbodied.value));
+  const results = computed(() => filterCatalog(query.value, currentTrack.value));
   const hasFilters = computed(() => hasCatalogFilters(query.value));
   const groupedResults = computed(() => {
     if (
@@ -43,7 +40,7 @@ export function createCatalogQuery(router: Router) {
       query.value.sort === "included"
     )
       return [];
-    const categoryList = isEmbodied.value ? embodiedCategories : categories;
+    const categoryList = categoriesByTrack[currentTrack.value];
     return categoryList
       .map((category) => {
         const items = results.value.filter((item) =>
@@ -65,7 +62,7 @@ export function createCatalogQuery(router: Router) {
     queuedQuery = nextQuery;
     return router
       .replace({
-        path: isEmbodied.value ? "/embodied/" : "/",
+        path: TRACK_META_BY_ID[currentTrack.value].path,
         query: nextQuery,
       })
       .finally(() => {
@@ -75,19 +72,18 @@ export function createCatalogQuery(router: Router) {
 
   return {
     query,
-    currentCategory: computed(() =>
-      isEmbodied.value
-        ? embodiedCategoryById.get(query.value.category) ??
-          embodiedTopicById.get(query.value.category)
-        : categoryById.get(query.value.category) ??
-          topicById.get(query.value.category),
-    ),
+    currentTrack,
+    isEmbodied,
+    currentCategory: computed(() => {
+      const id = query.value.category;
+      const categories = categoriesByTrack[currentTrack.value];
+      return categories.find((category) => category.id === id) ??
+        categories.flatMap((category) => category.topics ?? []).find((topic) => topic.id === id);
+    }),
     results,
     groupedResults,
     hasFilters,
-    stats: computed(() =>
-      isEmbodied.value ? embodiedCatalogStats : catalogStats,
-    ),
+    stats: computed(() => statsForTrack(currentTrack.value)),
     setFilter(key: CatalogFilterKey, value: string) {
       const current = queuedQuery ?? router.currentRoute.value.query;
       return navigate(updateCatalogQuery(current, key, value));
@@ -175,11 +171,11 @@ export function groupByPublisher(items: readonly Benchmark[]): Benchmark[] {
   return groups.flat();
 }
 
-export function filterCatalog(query: CatalogQuery, embodied = false) {
-  const items = searchBenchmarks(query.q, embodied).filter(
+export function filterCatalog(query: CatalogQuery, target: TrackId | boolean = "llm") {
+  const items = searchBenchmarks(query.q, target).filter(
     (item) =>
       (!query.category ||
-        (embodied
+        (item.embodied
           ? item.embodied?.category === query.category ||
             item.embodied?.topic === query.category
           : item.category === query.category || item.topic === query.category)) &&
@@ -217,14 +213,14 @@ export function catalogInclusionMonths(items: readonly Benchmark[]): string[] {
 }
 
 /** 每个筛选项只忽略自己的条件，始终保留当前值以便清除无效的分享条件。 */
-export function catalogFacetOptions(query: CatalogQuery, embodied = false) {
+export function catalogFacetOptions(query: CatalogQuery, target: TrackId | boolean = "llm") {
   function choices(
     key: "publisher" | "sample" | "kind",
     valueOf: (item: Benchmark) => string,
   ) {
     const candidates = filterCatalog(
       { ...query, [key]: "", sort: "featured" },
-      embodied,
+      target,
     );
     const values = new Set(candidates.map(valueOf));
     if (query[key]) values.add(query[key]);
@@ -236,39 +232,24 @@ export function catalogFacetOptions(query: CatalogQuery, embodied = false) {
     kinds: choices("kind", (item) => item.kind),
     localMatches: filterCatalog(
       { ...query, sample: "local", sort: "featured" },
-      embodied,
+      target,
     ).length,
   };
 }
 
-// Catalog metadata is immutable during an application run, so compute totals once.
-export const catalogStats = {
-  localCount: benchmarks.filter((item) => item.sampleAccess.status === "local")
-    .length,
-  sampleCount: benchmarks.reduce((total, item) => total + item.sampleCount, 0),
-  categoryCounts: new Map(categories.map((category) => [category.id, 0])),
-};
-for (const item of benchmarks) {
-  catalogStats.categoryCounts.set(
-    item.category,
-    (catalogStats.categoryCounts.get(item.category) || 0) + 1,
-  );
+export function statsForTrack(track: TrackId) {
+  const items = benchmarksByTrack[track];
+  const categoryCounts = new Map(categoriesByTrack[track].map((category) => [category.id, 0]));
+  for (const item of items) {
+    const id = item.embodied?.category ?? item.category;
+    categoryCounts.set(id, (categoryCounts.get(id) ?? 0) + 1);
+  }
+  return {
+    localCount: items.filter((item) => item.sampleAccess.status === "local").length,
+    sampleCount: items.reduce((sum, item) => sum + item.sampleCount, 0),
+    categoryCounts,
+  };
 }
-export const embodiedCatalogStats = {
-  localCount: embodiedBenchmarks.filter(
-    (item) => item.sampleAccess.status === "local",
-  ).length,
-  sampleCount: embodiedBenchmarks.reduce(
-    (total, item) => total + item.sampleCount,
-    0,
-  ),
-  categoryCounts: new Map(
-    embodiedCategories.map((category) => [
-      category.id,
-      embodiedBenchmarks.filter(
-        (item) => item.embodied?.category === category.id,
-      ).length,
-    ]),
-  ),
-};
+export const catalogStats = statsForTrack("llm");
+export const embodiedCatalogStats = statsForTrack("embodied");
 export { categoryById };

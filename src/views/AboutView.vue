@@ -1,39 +1,34 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useHead } from "@unhead/vue";
-import { benchmarks, embodiedBenchmarks } from "../content/catalog";
+import { benchmarksByTrack, TRACKS } from "../content/catalog";
 import { INTERACTIVE_PILOT_IDS } from "../content/interactivePilots";
 import { releases } from "../content/releases";
-import { catalogStats, embodiedCatalogStats } from "../lib/catalogQuery";
+import { statsForTrack } from "../lib/catalogQuery";
 import { formatCount } from "../lib/displayFormats";
 import Icon from "../components/Icon.vue";
 
 useHead({ title: "关于与收录规范 · what's a benchmark?" });
 
-const totalBenchmarks = computed(
-  () => benchmarks.length + embodiedBenchmarks.length,
-);
-const totalSamples = computed(
-  () => catalogStats.sampleCount + embodiedCatalogStats.sampleCount,
-);
-const localBenchmarks = computed(
-  () => catalogStats.localCount + embodiedCatalogStats.localCount,
-);
+const totals = TRACKS.map(({ id }) => statsForTrack(id));
+const totalBenchmarks = TRACKS.reduce((sum, { id }) => sum + benchmarksByTrack[id].length, 0);
+const totalSamples = totals.reduce((sum, stats) => sum + stats.sampleCount, 0);
+const localBenchmarks = totals.reduce((sum, stats) => sum + stats.localCount, 0);
 
 const pipelineSteps = computed(() => [
   {
     step: "01",
     label: "收录条目",
-    value: formatCount(totalBenchmarks.value),
+    value: formatCount(totalBenchmarks),
     unit: "个评测",
-    detail: `覆盖 ${formatCount(benchmarks.length)} 项模型评测与 ${formatCount(embodiedBenchmarks.length)} 项具身评测，持续跟进前沿发布。`,
+    detail: TRACKS.map(({ id, shortName }) => `${shortName} ${formatCount(benchmarksByTrack[id].length)} 项`).join("、"),
   },
   {
     step: "02",
     label: "真实样例",
-    value: formatCount(totalSamples.value),
+    value: formatCount(totalSamples),
     unit: "条公开题",
-    detail: `覆盖 ${formatCount(localBenchmarks.value)} 个评测条目，保留原始字段、来源定位与适用许可。`,
+    detail: `覆盖 ${formatCount(localBenchmarks)} 个评测条目，保留原始字段、来源定位与适用许可。`,
   },
   {
     step: "03",
