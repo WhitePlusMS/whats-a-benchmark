@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-08 · 目录标识核对
+
+- `content/brands.json` 和 `content/assets/logos/` 登记官方图标，替换 SIMPLE、RoboQuest、WorldArena、LinuxArena 及 Harvey 的字母块，撤下 Finance Benchmark 的 FB 图块。Harvey 四张关联卡沿用同一品牌记录。
+- `content/benchmarks/` 更新 `simple-embodied.json`, `roboquest.json`, `worldarena.json`, `linuxarena.json`, `finbenchmark.json`, `browsecomp-plus.json`, `r2r-vlnce.json`, `vstar-bench.json`, `memharmbench.json`, `robotarena-infinity.json`, `robopro.json` 的品牌关联。为六项原文字卡增加项目图标；未确认可用标识的条目继续显示发布方。
+- `src/components/PublisherMarks.vue` 移除 SWEEP-Bench 的本站替代图标，`src/components/Icon.vue` 与 `src/styles/benchmark-card.css` 移除专用绘图和选择器。`tests/concrete-task-evidence.test.ts` 校验卡片与详情的纯文字回退。
+- `docs/LOGO_SOURCES.md` 逐一记录来源和原图，以及三项为小尺寸展示进行的等比转换。
+
 ## 2026-12-08 · 补齐赛道迁移清单
 
 按任务输入和评分对象核对 PR #139 的补充清单，更新以下 18 个 `content/benchmarks/` 文件的赛道和分类，并移除 15 个原多模态专题字段。

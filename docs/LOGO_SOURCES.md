@@ -127,3 +127,22 @@
 - CritPt原PNG是浅色透明字标，保持原字节，通过Brand可选HEX背景字段设置 `#101419`，图片本身未改色。横向图继续使用既有wide，详情84px、列表44px；390px小屏无横向溢出。
 - 原始GET状态、类型、尺寸、字节数、SHA-256及26项采纳映射见 [接入审计](../artifacts/candidates/2026-10-09-logo-assets.json)。21份源素材与生成文件SHA逐条相同；26项仅改变brandIds，其他内容和样例哈希逐条保持一致。
 - `typecheck`、内容校验（151项/149样例/17报告）、47/47测试通过；实际浏览器核对卡片、列表、DataCurve和CritPt详情及小屏。没有新增组件、依赖、第二套品牌映射或生产构建。
+
+## 2026-12-08 · 目录标识核对
+
+以下标识取自项目或署名机构。BrowseComp-Plus 的 SVG 等比导出为 PNG，RobotArena ∞ 与 RoboPRO 的原图按比例缩小用于卡片。旧记录中的 Harvey 图标已替换为完整字标，Finance Benchmark 使用发布方文字。
+
+| 条目或发布方 | 使用标识 | 依据 | 原图 |
+|---|---|---|---|
+| simple-embodied | USC Physical Superintelligence Lab | [官方出处](https://psi-lab.ai/) | [原图](https://psi-lab.ai/assets/gvl.svg) |
+| roboquest | DeCLaRe Lab | [官方出处](https://declare-lab.github.io/RoboQuest/) | [原图](https://declare-lab.github.io/RoboQuest/assets/declare-logo.svg) |
+| worldarena | 清华大学 FIB Lab | [官方出处](https://fi.ee.tsinghua.edu.cn/) | [原图](https://fi.ee.tsinghua.edu.cn/static/img/logo/thu-fib-lab.svg) |
+| linuxarena | Redwood Research | [官方出处](https://www.redwoodresearch.org/) | [原图](https://www.redwoodresearch.org/redwood_logo.svg) |
+| linuxarena | EquiStamp | [官方出处](https://equistamp.com/) | [原图](https://equistamp.com/logoBlue.png) |
+| Harvey 系列 | Harvey | [官方出处](https://www.harvey.ai/) | [原图](https://www.harvey.ai/downloadable/press/harvey_logo.svg) |
+| browsecomp-plus | BrowseComp-Plus | [官方出处](https://texttron.github.io/BrowseComp-Plus/) | [原图](https://texttron.github.io/BrowseComp-Plus/static/images/favicon.svg) |
+| r2r-vlnce | VLN-CE | [官方出处](https://jacobkrantz.github.io/vlnce/) | [原图](https://jacobkrantz.github.io/vlnce/static/img/vlnce/favicon2.png) |
+| vstar-bench | V*Bench / SEAL | [官方出处](https://vstar-seal.github.io/) | [原图](https://vstar-seal.github.io/favicon.png) |
+| robotarena-infinity | RobotArena ∞ | [官方出处](https://github.com/offjangir/RobotArena) | [原图](https://raw.githubusercontent.com/offjangir/RobotArena/31ae6000067c120a0060165dc5506145c09c29aa/figs/arena.png) |
+| memharmbench | MemHarmBench | [官方出处](https://kirito14it.github.io/MemHarmBench/) | [原图](https://kirito14it.github.io/MemHarmBench/assets/apple-touch-icon.png) |
+| robopro | RoboPRO | [官方出处](https://github.com/robopro-bench/RoboPRO) | [原图](https://raw.githubusercontent.com/robopro-bench/RoboPRO/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/docs/logo.png) |
