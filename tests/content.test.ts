@@ -624,3 +624,15 @@ test("C17 月份锚点与合法报告 ID 不能重合", async () => {
   assert.ok(prefix);
   assert.equal(idSchema.safeParse(prefix + "2026-12").success, false);
 });
+
+test("C06 三节点组成环被拒绝，解除环后可通过", async (t) => {
+  const { root } = await fixture(t);
+  for (const [id, member] of [["a","b"], ["b","c"], ["c","a"]]) {
+    await writeJson(join(root, "content/benchmarks", id + ".json"), {
+      id, status: "draft", composition: { items: [{ id: member, group: "组", weight: 100, detail: "项" }] },
+    });
+  }
+  await assert.rejects(loadContent(root), /composition.items 循环引用/);
+  await writeJson(join(root, "content/benchmarks/c.json"), { id: "c", status: "draft" });
+  await loadContent(root);
+});

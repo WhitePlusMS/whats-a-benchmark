@@ -162,6 +162,20 @@ export async function loadContent(
       doc.category,
     );
   }
+  // 已验证引用存在；沿当前路径再次遇到同一节点即为环，已完成的共享成员可复用。
+  const members = new Map(documents.map(doc => [doc.id, doc.composition?.items ?? []]));
+  const path = new Set<string>();
+  const completed = new Set<string>();
+  function visit(id: string) {
+    if (completed.has(id)) return;
+    if (path.has(id)) throw new Error(`composition.items 循环引用：${[...path, id].join(" → ")}`);
+    path.add(id);
+    for (const member of members.get(id) ?? []) visit(member.id);
+    path.delete(id);
+    completed.add(id);
+  }
+  for (const id of members.keys()) visit(id);
+
   for (const release of releases)
     for (const id of release.benchmarkIds)
       checkReference(
