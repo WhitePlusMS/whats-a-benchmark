@@ -603,3 +603,10 @@ test("C05 同名附件损坏及清单外文件均拒绝", async (t) => {
   await writeFile(join(dir, "extra.txt"), "leftover");
   await assert.rejects(verifyPublicFiles(dir, workspace, root), /残留/);
 });
+
+test("C12 重叠的维护写操作不能同时提交，释放锁后可重试", async (t) => {
+  const { root } = await fixture(t);
+  const outcomes = await Promise.allSettled(["alpha", "beta"].map(id => createDraft(root, id)));
+  assert.equal(outcomes.filter(result => result.status === "fulfilled").length, 1);
+  await createDraft(root, "after");
+});
