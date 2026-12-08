@@ -26,3 +26,18 @@ jobs:
       - run: npm run validate
       - run: npm test
       - run: npm run build
+      - name: Check for layout changes
+        id: layout
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git diff --quiet "$BASE...$HEAD" -- src index.html tests/browser; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.layout.outputs.changed == 'true'
+        run: npx playwright-core install --with-deps --only-shell chromium
+      - if: steps.layout.outputs.changed == 'true'
+        run: npm run test:layout

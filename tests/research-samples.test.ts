@@ -1,4 +1,5 @@
 import test from "node:test";
+import * as fc from "fast-check";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -23,6 +24,29 @@ const inputs: Array<[string, string, "json"]> = [
   ["two", "https://example.invalid/two", "json"],
 ];
 const quietLogger = { info() {}, error() {} };
+
+test("F2：任何来源失败都会阻止旧记录进入新批次，成功恢复后才允许整理", async () => {
+  await withTempRoot(async root => {
+    await fc.assert(fc.asyncProperty(fc.array(fc.boolean(), { minLength: 1, maxLength: 6 }), async failures => {
+      const sources = failures.map((_, i) => ["item-" + i, "https://example.invalid/" + i, "json"] as const);
+      const ids = sources.map(([id]) => id);
+      const run = (online: boolean) => runResearchBatch({
+        root, inputs: sources, logger: quietLogger,
+        fetchImpl: async url => {
+          if (!online && failures[Number(new URL(url).pathname.slice(1))]) throw new Error("offline");
+          return okJson([{ url }]);
+        },
+      });
+      assert.equal(await run(true), true); // 每个路径现在都有可能被误读的旧文件。
+      assert.equal(await run(false), !failures.includes(true));
+      if (failures.includes(true)) {
+        await assert.rejects(assertResearchBatchReady(root, ids), /latest successful batch/);
+        assert.equal(await run(true), true);
+      }
+      await assertResearchBatchReady(root, ids);
+    }), { numRuns: 16, examples: [[[true]], [[false, true]], [[false, false]]] });
+  });
+});
 const okJson = (value: unknown) => ({
   ok: true,
   text: async () => JSON.stringify(value),
