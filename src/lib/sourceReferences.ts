@@ -101,7 +101,9 @@ export function sourceReference(
   return {
     source,
     number: index + 1,
-    id: "source-" + (index + 1),
+    // URL 在同一条目内唯一；无损编码避免路由对标点及片段的二次解释。
+    id: "source-" + btoa(Array.from(new TextEncoder().encode(source.url), byte => String.fromCharCode(byte)).join(""))
+      .replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, ""),
     title: verifiedAt ? sourceObject(new URL(source.url)) : source.label,
     verifiedAt,
   };
