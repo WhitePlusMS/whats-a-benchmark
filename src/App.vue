@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { comparisonKey, createComparison } from "./composables/compare";
-import { allBenchmarks, TRACKS } from "./content/catalog";
+import { directory, TRACKS } from "./content/directory";
 import Icon from "./components/Icon.vue";
 import ComparisonSelectionBar from "./components/ComparisonSelectionBar.vue";
 import ThemeSwitcher from "./components/ThemeSwitcher.vue";
@@ -132,7 +132,7 @@ onUnmounted(comparison.dispose);
             读懂每个 AI benchmark 的测试任务、真实案例、评分方法与版本脉络。
           </p>
           <div class="footer-meta-pills">
-            <span class="num">{{ allBenchmarks.length }} 项评测</span>
+            <span class="num">{{ directory.length }} 项评测</span>
             <span>开源维护</span>
             <span>纯本地零追踪</span>
           </div>

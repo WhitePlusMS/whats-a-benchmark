@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useHead } from "@unhead/vue";
 import { releases } from "../content/releases";
-import { byId } from "../content/catalog";
+import { directoryById as byId } from "../content/directory";
 import type { Release } from "../types/benchmark";
 import { formatDate, formatMonth } from "../lib/displayFormats";
 import Icon from "../components/Icon.vue";

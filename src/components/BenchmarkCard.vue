@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Benchmark } from "../types/benchmark";
+import type { CatalogSummary } from "../lib/catalogDelivery";
 import { kindLabels } from "../content/catalog";
 import { researchStatusLabels } from "../content/labels";
 import { useComparison } from "../composables/compare";
@@ -9,7 +9,7 @@ import { benchmarkSearchTarget } from "../lib/search";
 import Icon from "./Icon.vue";
 import PublisherMarks from "./PublisherMarks.vue";
 defineProps<{
-  item: Benchmark;
+  item: CatalogSummary;
   searchQuery?: string;
   showInclusionDate?: boolean;
 }>();

@@ -8,7 +8,8 @@ import {
   watch,
   type Component,
 } from "vue";
-import { useRoute } from "vue-router";
+import DetailLoadError from "../components/DetailLoadError.vue";
+import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
 import { byId, categoryById, embodiedCategoryById, getBenchmarkTrack, TRACK_META_BY_ID } from "../content/catalog";
 import {
@@ -44,8 +45,9 @@ import { humanEvalInitialAnchor } from "../lib/deferredDetailAnchor";
 import type { InteractivePilotId } from "../content/interactivePilots";
 
 const route = useRoute();
+const router = useRouter();
 const item = computed(() =>
-  byId.get(String(route.meta.benchmarkId || route.params.id)),
+  route.meta.details?.get(String(route.meta.benchmarkId || route.params.id)),
 );
 const caseVisuals: Record<InteractivePilotId, Component> = {
   "terminal-bench-4": TerminalBenchPilot,
@@ -178,7 +180,7 @@ const sampleTitle = computed(
   () => item.value && sampleSectionTitle(item.value),
 );
 const constituentSample = computed(
-  () => item.value && compositionSample(item.value, byId, route.query.sample),
+  () => item.value && route.meta.details && compositionSample(item.value, route.meta.details, route.query.sample),
 );
 // 数据获取与交叉导航只补充新出处，已在相邻概况/定义/版本说明中注明的来源不重列。
 const accessEvidenceExclusions = computed(() => [
@@ -203,6 +205,8 @@ useHead(() => ({
 </script>
 
 <template>
+  <DetailLoadError v-if="route.meta.failedDetails?.length" :ids="route.meta.failedDetails"
+    @retry="router.replace({ path: route.path, query: route.query, hash: route.hash, force: true })" />
   <div v-if="item" class="container detail-page">
     <nav class="breadcrumbs" aria-label="面包屑">
       <RouterLink :to="trackLocations[getBenchmarkTrack(item)].value"
@@ -733,7 +737,7 @@ useHead(() => ({
       </details>
     </section>
   </div>
-  <div v-else class="container empty-state">
+  <div v-else-if="!route.meta.failedDetails?.length" class="container empty-state">
     <h1>没有找到这个评测</h1>
     <RouterLink to="/" class="primary-button">返回评测目录</RouterLink>
   </div>

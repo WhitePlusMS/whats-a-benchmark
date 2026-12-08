@@ -17,7 +17,7 @@ import {
 } from "vue";
 import type { Component } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { byId } from "../src/content/catalog";
+import { byId } from "./fixtures/fullCatalog";
 import type { SampleFile, TaskSample } from "../src/types/benchmark";
 
 // 用真实查看器的编译结果验证子组件生命周期，不需要浏览器或额外 DOM 依赖。
@@ -233,6 +233,7 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
 test("指南在默认案例撤回后选择仍有详情的案例，全部撤回后仍能阅读评分说明", async (t) => {
   // 草稿在生成阶段已经排除，模拟查看器实际读到的公开目录。
   const guideIds = ["cmmlu", "human-eval", "tau-bench"];
+  const { byId } = await import("../src/content/catalog");
   const saved = new Map(byId);
   const template = byId.get("livebench")!;
   for (const id of guideIds) byId.set(id, { ...template, id, name: id });
@@ -252,6 +253,7 @@ test("指南在默认案例撤回后选择仍有详情的案例，全部撤回�
     })),
   });
   await router.push("/guide/");
+  router.currentRoute.value.meta.details = (await import("./fixtures/fullCatalog")).byId;
   for (const [index, id] of guideIds.entries()) {
     byId.delete(id);
     const app = createSSRApp(Guide).use(router).use(createHead());

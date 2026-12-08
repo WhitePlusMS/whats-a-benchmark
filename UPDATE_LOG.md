@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-08 · PR #143 接入主线的生成失败恢复流程
+
+- `scripts/content-pipeline.ts` 将摘要、路由索引、按内容哈希命名的单项详情及紧凑样例写进 `replaceGenerated` 提供的同一临时目录。所有文件写完才替换上一版，附件复制与换入失败恢复沿用主线流程。
+- `scripts/verify-public-output.ts` 对生成目录和发布目录复用详情校验，并把核验过的文件逐个加入公开文件清单。校验同时检查哈希、源数据还原、附件原始字节和多余文件。
+- `tests/content.test.ts` 覆盖多余详情与同名损坏。`tests/browser/layout.test.ts` 和 `tests/catalog-properties.test.ts` 的来源与正文断言读取现有完整测试数据，目录查询断言继续使用客户端摘要。
+- 浏览器布局回归在 700 → 701 px 时曾跨帧比较图标与标题。已实测复现，在媒体查询和 Vue 完成布局后同帧读取两者位置；继续检查原有断点、图标间距及无标识回退。
+- 在独立样例中修改源数据，并让样例写入在临时详情已落盘后报错。旧目录 10 个文件的路径和 SHA-256 全部一致，临时目录已清除；恢复写入后重试生成了新数据。
+
 合并最新主线时，UPDATE_LOG.md 和 tests/content.test.ts 均保留双方新增内容，使两批回归用例一起运行。tests/sample-properties.test.ts 同步使用本次导航令牌，补齐样例采集日期；tests/catalog-properties.test.ts 校验按 URL 生成的来源锚点。
 
 ## C08 · 以整数份额精确校验指数权重
@@ -110,6 +118,15 @@ verify-public-output 与内容测试比对原始附件和 favicon，单独识别
 - `src/components/BenchmarkDetailHeader.vue` 根据旧式剪贴板接口的返回值显示复制结果，并在成功、拒绝或异常时清理临时文本框。
 - `tests/sample-viewer-lifecycle.test.ts` 新增三项组件回归测试，分别验证指南预渲染链接与全撤回状态、两条真实记录的提示与展开值，以及旧式复制成功、失败和异常时的反馈及清理。
 - 本地内容校验、TypeScript、249 项测试及生产构建通过，构建核验 606 个静态页面和 Pages 404。Edge 复核三个指南入口、两条 LiveBench 样例及五种模拟剪贴板结果。
+
+## 2026-12-08 · 目录摘要和按需加载详情
+
+- `scripts/content-pipeline.ts` 和 `src/lib/catalogDelivery.ts` 将公开条目拆为路由索引、四赛道共享摘要和带内容哈希的单条补充。生成的样例 JSON 去除缩进，构建按原始记录验证样例内容。
+- `src/content/directory.ts`、`catalog.ts`、`healthcareRoute.ts`、`healthcare.ts`、`src/App.vue`、`ComparisonSelectionBar.vue` 和 `ReleasesView.vue` 让路由、页脚、对比栏和发布记录只依赖所需字段。`BenchmarkCard.vue` 及 `src/lib/` 下的 `catalogQuery.ts`、`comparison.ts`、`search.ts`、`sampleAccess.ts` 复用相应索引或摘要。
+- `src/main.ts`、`src/content/detailLoader.ts`、`guideExamples.ts`、`DetailView.vue`、`CompareView.vue`、`GuideView.vue` 和 `DetailLoadError.vue` 提前解析当前所需详情。静态构建从磁盘读取，浏览器通过同源 URL 请求。快速切页取消旧请求；对比按选择顺序显示；指南保留撤回案例后的回退；请求失败可重试。
+- `vite.config.ts` 检查浏览器依赖图并向详情 HTML 写入预加载。`scripts/verify-public-output.ts`、`postbuild.ts` 检查补充文件哈希、597 条逐字段还原、静态正文和预加载。`tests/fixtures/fullCatalog.ts` 为需要全文的测试提供数据；更新 CALVIN、IFEval、LIBERO、MMMLU、延迟锚点、样例获取、查看器生命周期及来源引用测试。
+- 与 `9deb1d7` 在相同 Chrome、10 Mbps 下行、80 ms 延迟和全新浏览器上下文下交错各测 4 次。首页搜索 HumanEval 至首题中位数 2.460 → 1.999 秒；直达详情至首题 1.617 → 1.227 秒。旧目录块 985,362 B；新摘要块和本条补充分别为 196,147 B、2,591 B。路由索引嵌入应用包，单独压缩约 16.1 KB。同一搜索行程全体已完成 JS/JSON 响应体 1,150,552 → 385,644 B（6 → 19 个请求）。 两份公开目录均从完整 Git 历史生成，SHA-256 相同。
+- 内容校验涵盖 597 项、1,112 个样例和 21 份报告；GitHub CI 的 252 项测试通过；构建核验 606 页及 Pages 404。静态产物从 1,837 个文件、161,845,762 B 变为 2,450 个文件、161,529,091 B。 四赛道、搜索、对比、指南切换、原始数据、失败重试和无 JS 正文通过浏览器复核。两版 65 页打印的逐页文字、1,599 个图像实例及其位置相同。
 
 ## 2026-12-08 · 目录标识核对
 

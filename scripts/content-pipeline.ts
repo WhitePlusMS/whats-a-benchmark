@@ -12,6 +12,9 @@ import {
   realpath,
 } from "node:fs/promises";
 import { resolve, relative, dirname, join, sep, isAbsolute } from "node:path";
+import { createHash } from "node:crypto";
+import { splitBenchmark } from "../src/lib/catalogDelivery";
+import { compositionSample } from "../src/lib/sampleAccess";
 import { z } from "zod";
 import { loadCatalogInclusion } from "./catalog-inclusion";
 import {
@@ -337,6 +340,28 @@ export async function replaceGenerated(root: string, write: (next: string) => Pr
     if (!backedUp) await rm(stage, { recursive: true, force: true });
   }
 }
+/** Publish immutable supplements; full catalog.json remains build/test input only. */
+async function writeCatalogDelivery(next: string, catalog: ReturnType<typeof publicProjection>["catalog"]) {
+  const summaries = [];
+  const index = [];
+  const byId = new Map(catalog.map(item => [item.id, item]));
+  const directory = join(next, "public/details");
+  await mkdir(directory, { recursive: true });
+  for (const item of catalog) {
+    const { summary, detail } = splitBenchmark(item);
+    const body = JSON.stringify(detail);
+    const version = createHash("sha256").update(body).digest("hex").slice(0, 16);
+    summaries.push(summary);
+    index.push({
+      id: item.id, name: item.name, version,
+      awaitSample: (item.composition ? !!compositionSample(item, byId) : item.sampleAccess.status === "local") || undefined,
+    });
+    await writeFile(join(directory, `${item.id}.${version}.json`), body);
+  }
+  await writeJson(join(next, "summaries.json"), summaries);
+  await writeJson(join(next, "directory.json"), index);
+}
+
 export async function generateContent(root = process.cwd()) {
   // Complete validation before replacing previously generated output.
   const workspace = await loadContent(root);
@@ -345,14 +370,17 @@ export async function generateContent(root = process.cwd()) {
   const favicon = await readFile(join(root, "public/favicon.svg"));
   if (!favicon.length) throw new Error("public/favicon.svg: 空文件");
   await replaceGenerated(root, async (next) => {
+    await writeCatalogDelivery(next, projection.catalog);
     for (const [name, value] of Object.entries(projection))
       await writeJson(join(next, `${name}.json`), value);
-    for (const entry of workspace.entries)
-      if (entry.sampleSet)
-        await writeJson(
-          join(next, `public/samples/${entry.id}.json`),
-          { benchmarkId: entry.id, ...entry.sampleSet },
-        );
+    const samples = join(next, "public/samples");
+    await mkdir(samples, { recursive: true });
+    for (const entry of workspace.entries) {
+      if (!entry.sampleSet) continue;
+      // Only compact the public copy; authors keep formatted sources.
+      const body = JSON.stringify({ benchmarkId: entry.id, ...entry.sampleSet });
+      await writeFile(join(samples, `${entry.id}.json`), body + "\n");
+    }
     for (const file of referencedAssets(workspace)) {
       const destination = join(next, "public", file);
       await mkdir(dirname(destination), { recursive: true });

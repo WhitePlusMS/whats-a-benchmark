@@ -9,7 +9,7 @@ import {
   type TrackId,
 } from "../content/catalog";
 import { searchBenchmarks } from "./search";
-import type { Benchmark } from "../types/benchmark";
+import type { CatalogSummary } from "./catalogDelivery";
 export type CatalogSort = "featured" | "name" | "year" | "included";
 export type CatalogView = "grid" | "list";
 export interface CatalogQuery {
@@ -146,9 +146,9 @@ export function hasCatalogFilters(query: CatalogQuery): boolean {
  * Group within the caller's existing category only. Exact publisher labels match
  * the publisher filter; joint attribution is not split into separate names.
  */
-export function groupByPublisher(items: readonly Benchmark[]): Benchmark[] {
-  const byPublisher = new Map<string, Benchmark[]>();
-  const groups: Benchmark[][] = [];
+export function groupByPublisher(items: readonly CatalogSummary[]): CatalogSummary[] {
+  const byPublisher = new Map<string, CatalogSummary[]>();
+  const groups: CatalogSummary[][] = [];
   for (const item of items) {
     const publisher = item.publisher;
     if (
@@ -200,7 +200,7 @@ export function formatInclusionMonth(month: string): string {
   return `${month.slice(0, 4)} 年 ${Number(month.slice(5))} 月`;
 }
 
-export function catalogInclusionMonths(items: readonly Benchmark[]): string[] {
+export function catalogInclusionMonths(items: readonly CatalogSummary[]): string[] {
   return [
     ...new Set(
       items.flatMap((item) =>
@@ -216,7 +216,7 @@ export function catalogInclusionMonths(items: readonly Benchmark[]): string[] {
 export function catalogFacetOptions(query: CatalogQuery, target: TrackId | boolean = "llm") {
   function choices(
     key: "publisher" | "sample" | "kind",
-    valueOf: (item: Benchmark) => string,
+    valueOf: (item: CatalogSummary) => string,
   ) {
     const candidates = filterCatalog(
       { ...query, [key]: "", sort: "featured" },

@@ -6,7 +6,8 @@ export function sampleSectionTitle(item: Benchmark) {
 }
 
 /** 按真实动作命名；许可或申请状态先展示获取说明。 */
-export function sampleAction(item: Benchmark) {
+type SampleLink = { composition?: unknown; sampleAccess: Pick<Benchmark["sampleAccess"], "status">; embodied?: { taskExample?: unknown } };
+export function sampleAction(item: SampleLink) {
   if (item.composition) return "查看组成样例";
   if (item.sampleAccess.status === "local") return "查看真实案例";
   if (item.embodied?.taskExample) return "查看任务示例";
@@ -18,9 +19,9 @@ export function sampleExternalUrl(item: Benchmark) {
 }
 
 /** 指数只展示明确组成项的原样例；普通关联、子集和衍生关系不继承题目。 */
-export function compositionSample(
-  item: Benchmark,
-  catalog: ReadonlyMap<string, Benchmark>,
+export function compositionSample<T extends { id: string; sampleCount: number; sampleAccess: Pick<Benchmark["sampleAccess"], "status"> }>(
+  item: { id: string; composition?: { items: { id: string }[] } },
+  catalog: ReadonlyMap<string, T>,
   sampleId?: unknown,
 ) {
   // v2.1 曾默认内嵌此题，原始数据切换会把它写入指数的 URL。

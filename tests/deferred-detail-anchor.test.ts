@@ -76,7 +76,7 @@ test("HumanEval 初次定位仅绑定本页跨页/刷新深链，保留历史和
     read("src/views/DetailView.vue"),
     read("src/components/SampleViewer.vue"),
   ]);
-  assert.match(main, /benchmark\?\.sampleAccess\.status === "local"/);
+  assert.match(main, /benchmark\?\.awaitSample/);
   assert.match(
     main,
     /if \(restoreSaved && saved\) return \{ \.\.\.saved, behavior: "instant" \}/,

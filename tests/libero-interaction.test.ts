@@ -246,7 +246,7 @@ test("LIBERO deferred layout waits for the case viewer, cancels stale navigation
     read("src/views/DetailView.vue"),
     read("src/components/SampleViewer.vue"),
   ]);
-  assert.match(main, /benchmark\?\.sampleAccess\.status === "local"/);
+  assert.match(main, /benchmark\?\.awaitSample/);
   assert.ok(detail.includes("LiberoPilot"));
   assert.ok(viewer.includes('emit("settled")'));
   assert.ok(viewer.includes("loaded || failed"));

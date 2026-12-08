@@ -4,7 +4,8 @@ import { verifyBuild } from "./verify-public-output";
 import {
   healthcareCategoryId,
   legacyHealthcarePath,
-} from "../src/content/healthcare";
+} from "../src/content/healthcareRoute";
+import { detailPath } from "../src/content/directory";
 const { entries: benchmarks } = await verifyBuild();
 
 // Pages needs an actual 404.html; known routes already have their own index.html.
@@ -25,11 +26,18 @@ const routes = [
 for (const route of routes) {
   const html = await readFile(`dist/${route}index.html`, "utf8");
   assert(html.includes("<h1"), `Missing prerendered content: ${route}`);
-  if (route.startsWith("benchmarks/"))
+  if (route.startsWith("benchmarks/")) {
+    const id = route.split("/")[1];
+    const url = (process.env.BASE_PATH || "/") + detailPath(id);
+    const preload = html.match(/<link\b[^>]*>/g)?.some(tag =>
+      tag.includes('rel="preload"') && tag.includes('as="fetch"') && tag.includes(`href="${url}"`),
+    );
+    assert(preload, `Missing detail preload: ${route}`);
     assert(
       html.includes('id="task"') && html.includes('id="samples"'),
       `Missing benchmark body: ${route}`,
     );
+  }
 }
 // Pages has no server redirect rules. The old URL is a forwarder, not a second
 // indexed catalog. Relative URLs work both at / and under the Pages base path.

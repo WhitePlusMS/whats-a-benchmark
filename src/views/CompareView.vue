@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { useRoute, useRouter } from "vue-router";
+import DetailLoadError from "../components/DetailLoadError.vue";
 import { computed, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
 import {
-  byId,
   categoryById,
   getBenchmarkTrack,
   type TrackId,
@@ -53,9 +54,11 @@ async function copyLink() {
   }
 }
 const { trackLocations, lastCatalog } = useCatalogNavigation();
+const route = useRoute();
+const router = useRouter();
 const items = computed(() =>
   selected.value
-    .map((id) => byId.get(id))
+    .map((id) => route.meta.details?.get(id))
     .filter((item): item is Benchmark => !!item),
 );
 const inferredCatalog = ref<TrackId>();
@@ -200,6 +203,8 @@ const grouped = computed(() => [
 </script>
 
 <template>
+  <DetailLoadError v-if="route.meta.failedDetails?.length" :ids="route.meta.failedDetails"
+    @retry="router.replace({ path: route.path, query: route.query, hash: route.hash, force: true })" />
   <div class="container reading-page comparison-page">
     <h1>评测对比</h1>
     <div v-if="items.length" class="comparison-selection" aria-label="已选评测">
@@ -299,7 +304,7 @@ const grouped = computed(() => [
         </component>
       </div>
     </template>
-    <div v-else class="comparison-empty">
+    <div v-else-if="!route.meta.failedDetails?.length" class="comparison-empty">
       <p>
         {{
           items.length

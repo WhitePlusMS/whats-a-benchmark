@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { byId } from "../content/catalog";
+import { directoryById as byId } from "../content/directory";
 import { useComparison } from "../composables/compare";
 import { COMPARISON_LIMIT } from "../lib/comparison";
 import Icon from "./Icon.vue";

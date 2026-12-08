@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as fc from "fast-check";
 import { createMemoryHistory, createRouter } from "vue-router";
+import { allBenchmarks as fullCatalog } from "./fixtures/fullCatalog";
 import { allBenchmarks, byId, TRACKS } from "../src/content/catalog";
 import {
   catalogFacetOptions,
@@ -277,7 +278,7 @@ test("F6 / 窄屏对比修复：任意连续增删、清空、撤销后，选择
 });
 
 test("来源合并仅忽略页内锚点，保留每条记录、编号和厂商身份", () => {
-  const source = allBenchmarks[0].sources[0];
+  const source = fullCatalog[0].sources[0];
   const rows = fc.array(
     fc.record({ row: fc.nat(8), section: fc.nat(3), vendor: fc.boolean() }),
     { minLength: 1 },

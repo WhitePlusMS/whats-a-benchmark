@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { byId } from "../src/content/catalog";
+import { byId } from "./fixtures/fullCatalog";
 import { compositionSample } from "../src/lib/sampleAccess";
 import type { Benchmark } from "../src/types/benchmark";
 

@@ -612,6 +612,21 @@ test("C05 同名附件损坏及清单外文件均拒绝", async (t) => {
   await assert.rejects(verifyPublicFiles(dir, workspace, root), /残留/);
 });
 
+test("详情补充文件必须匹配当前版本，旧版本残留与原位损坏均拒绝", async (t) => {
+  const { root } = await fixture(t);
+  const workspace = await generateContent(root);
+  const dir = join(root, ".generated/public");
+  const [detail] = await listFiles(join(dir, "details"));
+  assert.ok(detail);
+  const current = join(dir, "details", detail);
+  const stale = join(dir, "details", "mmlu-pro.old.json");
+  await cp(current, stale);
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /残留/);
+  await unlink(stale);
+  await writeFile(current, "{}");
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /详情文件哈希不符/);
+});
+
 test("C12 重叠的维护写操作不能同时提交，释放锁后可重试", async (t) => {
   const { root } = await fixture(t);
   const outcomes = await Promise.allSettled(["alpha", "beta"].map(id => createDraft(root, id)));

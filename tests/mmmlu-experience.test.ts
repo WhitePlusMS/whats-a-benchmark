@@ -322,7 +322,7 @@ test("MMMLU integration retains deferred layout, source distinction and answer g
       "src/styles/mmmlu-pilot.css",
     ].map(read),
   );
-  assert.match(main, /benchmark\?\.sampleAccess\.status === "local"/);
+  assert.match(main, /benchmark\?\.awaitSample/);
   assert.match(detail, /mmmlu: MmmluPilot/);
   assert.match(card, /#samples/);
   assert.match(pilot, /v-if="entry && revealed"/);
