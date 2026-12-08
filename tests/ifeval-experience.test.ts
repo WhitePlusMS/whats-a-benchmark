@@ -444,7 +444,7 @@ test("IFEval integration preserves origins, local-only drafts and async layout r
       "src/components/SampleViewer.vue",
     ].map(read),
   );
-  assert.match(main, /benchmark\?\.sampleAccess\.status === "local"/);
+  assert.match(main, /benchmark\?\.awaitSample/);
   assert.match(detail, /ifeval: IfevalPilot/);
   assert.match(viewer, /current.prompt/);
   assert.match(pilot, /record.instruction_id_list/);

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { allBenchmarks } from "../src/content/catalog";
+import { allBenchmarks } from "./fixtures/fullCatalog";
 import { groupSourceReferences } from "../src/lib/sourceReferences";
 
 test("来源索引按实际文件和记录区分旧核验条目，保留引用号与原始链接", () => {

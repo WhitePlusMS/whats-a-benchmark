@@ -1,5 +1,5 @@
 import { benchmarks } from "./catalog";
 
-export const legacyHealthcarePath = "/healthcare/";
-export const healthcareCategoryId = "healthcare";
+import { healthcareCategoryId } from "./healthcareRoute";
+export { legacyHealthcarePath, healthcareCategoryId } from "./healthcareRoute";
 export const healthcareBenchmarks = benchmarks.filter((item) => item.topic === healthcareCategoryId);

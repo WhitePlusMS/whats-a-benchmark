@@ -8,6 +8,15 @@
 - `tests/sample-viewer-lifecycle.test.ts` 新增三项组件回归测试，分别验证指南预渲染链接与全撤回状态、两条真实记录的提示与展开值，以及旧式复制成功、失败和异常时的反馈及清理。
 - 本地内容校验、TypeScript、249 项测试及生产构建通过，构建核验 606 个静态页面和 Pages 404。Edge 复核三个指南入口、两条 LiveBench 样例及五种模拟剪贴板结果。
 
+## 2026-12-08 · 目录摘要和按需加载详情
+
+- `scripts/content-pipeline.ts` 和 `src/lib/catalogDelivery.ts` 将公开条目拆为路由索引、四赛道共享摘要和带内容哈希的单条补充。生成的样例 JSON 去除缩进，构建按原始记录验证样例内容。
+- `src/content/directory.ts`、`catalog.ts`、`healthcareRoute.ts`、`healthcare.ts`、`src/App.vue`、`ComparisonSelectionBar.vue` 和 `ReleasesView.vue` 让路由、页脚、对比栏和发布记录只依赖所需字段。`BenchmarkCard.vue` 及 `src/lib/` 下的 `catalogQuery.ts`、`comparison.ts`、`search.ts`、`sampleAccess.ts` 复用相应索引或摘要。
+- `src/main.ts`、`src/content/detailLoader.ts`、`guideExamples.ts`、`DetailView.vue`、`CompareView.vue`、`GuideView.vue` 和 `DetailLoadError.vue` 提前解析当前所需详情。静态构建从磁盘读取，浏览器通过同源 URL 请求。快速切页取消旧请求；对比按选择顺序显示；指南保留撤回案例后的回退；请求失败可重试。
+- `vite.config.ts` 检查浏览器依赖图并向详情 HTML 写入预加载。`scripts/verify-public-output.ts`、`postbuild.ts` 检查补充文件哈希、597 条逐字段还原、静态正文和预加载。`tests/fixtures/fullCatalog.ts` 为需要全文的测试提供数据；更新 CALVIN、IFEval、LIBERO、MMMLU、延迟锚点、样例获取、查看器生命周期及来源引用测试。
+- 与 `1a98225` 在相同 Chrome、10 Mbps 下行、80 ms 延迟和全新浏览器上下文下交错各测 4 次。首页搜索 HumanEval 至首题中位数 2.359 → 1.808 秒；直达详情至首题 1.575 → 1.133 秒。旧目录块 984,375 B；新摘要块和本条补充分别为 196,147 B、2,591 B。路由索引嵌入应用包，单独压缩约 16.1 KB。另记录同一搜索行程全体已完成 JS/JSON 响应体 1,149,515 → 385,594 B（6 → 19 个请求）。
+- 内容校验涵盖 597 项、1,112 个样例和 21 份报告；本地 249 项测试通过；构建核验 606 页及 Pages 404。静态产物从 1,837 个文件、161,821,704 B 变为 2,450 个文件、161,528,952 B。
+
 ## 2026-12-08 · 目录标识核对
 
 - `content/brands.json` 和 `content/assets/logos/` 登记官方图标，替换 SIMPLE、RoboQuest、WorldArena、LinuxArena 及 Harvey 的字母块，撤下 Finance Benchmark 的 FB 图块。Harvey 四张关联卡沿用同一品牌记录。

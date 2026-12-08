@@ -7,10 +7,9 @@ import {
   shouldWaitForDetailLayout,
 } from "./lib/deferredDetailAnchor";
 import App from "./App.vue";
-import { allBenchmarks, byId, TRACKS, type TrackId } from "./content/catalog";
-import ExploreView from "./views/ExploreView.vue";
-import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcare";
-import { compositionSample } from "./lib/sampleAccess";
+import { directory, directoryById, TRACKS, type TrackId } from "./content/directory";
+import { parseComparisonIds } from "./lib/comparison";
+import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcareRoute";
 import { catalogNavigationKey } from "./composables/catalogNavigation";
 import "./styles/main.css";
 
@@ -20,7 +19,7 @@ export const createApp = ViteSSG(
   {
     base: import.meta.env.BASE_URL,
     routes: [
-      ...TRACKS.map(({ path }) => ({ path, component: ExploreView })),
+      ...TRACKS.map(({ path }) => ({ path, component: () => import("./views/ExploreView.vue") })),
       // Keep inbound SPA links working without a second public catalog page.
       {
         path: legacyHealthcarePath,
@@ -30,7 +29,7 @@ export const createApp = ViteSSG(
           hash: to.hash,
         }),
       },
-      ...allBenchmarks.map((item) => ({
+      ...directory.map((item) => ({
         path: `/benchmarks/${item.id}/`,
         component: () => import("./views/DetailView.vue"),
         meta: { benchmarkId: item.id },
@@ -71,6 +70,28 @@ export const createApp = ViteSSG(
       embodiedLocation: trackLocations.embodied,
       lastCatalog,
     });
+    // Resolve required data before mounting or moving a deep-link anchor.
+    let pending: AbortController | undefined;
+    router.beforeEach(() => { pending?.abort(); });
+    router.beforeResolve(async (to, from) => {
+      const guideExample = to.path === "/guide/"
+        ? (await import("./content/guideExamples")).availableGuideExamples()[0]
+        : undefined;
+      const ids = to.meta.benchmarkId ? [String(to.meta.benchmarkId)]
+        : guideExample ? [guideExample.benchmarkId]
+        : to.path === "/compare/" ? parseComparisonIds(to.query.ids) : [];
+      if (!ids.length) return;
+      const controller = new AbortController();
+      pending = controller;
+      try {
+        const { prepareDetails } = await import("./content/detailLoader");
+        await prepareDetails(to, ids, from.meta.details, controller.signal);
+        if (controller.signal.aborted) return false;
+        if (to.meta.failedDetails?.length) humanEvalInitialAnchor.cancel();
+      } finally {
+        if (pending === controller) pending = undefined;
+      }
+    });
     if (!isClient) return;
 
     // 只记录离开目录时的位置；筛选和视图状态本身由目录 URL 保存。
@@ -81,13 +102,8 @@ export const createApp = ViteSSG(
         return { path, query: to.query, hash: to.hash, replace: true };
       // A newly entered detail page settles when its case viewer renders.
       humanEvalInitialAnchor.cancel();
-      const benchmark = byId.get(String(to.meta.benchmarkId ?? ""));
-      if (
-        to.path !== from.path &&
-        ((benchmark?.sampleAccess.status === "local" &&
-          !benchmark.composition) ||
-          (benchmark && compositionSample(benchmark, byId)))
-      ) {
+      const benchmark = directoryById.get(String(to.meta.benchmarkId ?? ""));
+      if ((to.path !== from.path || from.meta.failedDetails?.length) && benchmark?.awaitSample) {
         humanEvalInitialAnchor.begin(to.fullPath);
       }
       const leaving = TRACKS.find(({ path }) => path === from.path);

@@ -7,7 +7,7 @@ import {
   embodiedTopicById,
   categoryById,
 } from "../content/catalog";
-import type { Benchmark } from "../types/benchmark";
+import type { CatalogSummary } from "./catalogDelivery";
 
 /** Normalize presentation differences without throwing away meaningful version numbers. */
 export function normalizeName(value: string): string {
@@ -27,7 +27,7 @@ const searchSections = [
   },
 ];
 
-export function benchmarkSearchTarget(item: Benchmark, query = ""): string {
+export function benchmarkSearchTarget(item: Pick<CatalogSummary, "id">, query = ""): string {
   const section = searchSections.find(
     (entry) =>
       entry.benchmarkId === item.id &&
@@ -78,7 +78,7 @@ const searchIndex = allBenchmarks.filter((item) => item.status === "published").
   ),
 }));
 
-export function searchBenchmarks(query: string, target: TrackId | boolean = "llm"): Benchmark[] {
+export function searchBenchmarks(query: string, target: TrackId | boolean = "llm"): CatalogSummary[] {
   const track = typeof target === "boolean" ? (target ? "embodied" : "llm") : target;
   const normalized = normalizeName(query.trim());
   if (!normalized) return benchmarksByTrack[track];

@@ -322,7 +322,7 @@ test("CALVIN integration includes anchors, local state reset and accessible narr
       "src/styles/main.css",
       "src/styles/motion.css",
     ].map(read));
-  assert.match(main, /benchmark\?\.sampleAccess\.status === "local"/);
+  assert.match(main, /benchmark\?\.awaitSample/);
   assert.match(detail, /calvin: CalvinPilot/);
   assert.match(viewer, /没有匹配此编号的样例/);
   assert.match(card, /#samples/);

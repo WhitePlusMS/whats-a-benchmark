@@ -1,8 +1,13 @@
+import { createHash } from "node:crypto";
+import { splitBenchmark, restoreBenchmark, type CatalogSummary, type BenchmarkDetail } from "../src/lib/catalogDelivery";
+import { compositionSample } from "../src/lib/sampleAccess";
+import { loadCatalogInclusion } from "./catalog-inclusion";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   loadContent,
+  publicProjection,
   referencedAssets,
   type ContentWorkspace,
 } from "./content-pipeline";
@@ -65,5 +70,30 @@ export async function verifyBuild(root = process.cwd()) {
     name.startsWith("benchmarks/"),
   );
   assert.deepEqual(actual, expected, "详情页面存在遗漏或删除残留");
+  // Verify the actual response bodies and the exact directory used by this build.
+  const { catalog } = publicProjection(workspace, loadCatalogInclusion(root));
+  const generated = join(root, ".generated");
+  const summaries: CatalogSummary[] = JSON.parse(await readFile(join(generated, "summaries.json"), "utf8"));
+  const index: { id: string; name: string; version: string; awaitSample?: boolean }[] =
+    JSON.parse(await readFile(join(generated, "directory.json"), "utf8"));
+  assert.deepEqual(summaries.map(row => row.id), catalog.map(row => row.id));
+  assert.deepEqual(index.map(row => row.id), catalog.map(row => row.id));
+  const byId = new Map(catalog.map(item => [item.id, item]));
+  const detailFiles: string[] = [];
+  for (const [position, item] of catalog.entries()) {
+    const row = summaries[position];
+    const { version, name, awaitSample } = index[position];
+    assert.equal(name, item.name);
+    assert.equal(!!awaitSample, item.composition ? !!compositionSample(item, byId) : item.sampleAccess.status === "local");
+    assert.deepEqual(row, JSON.parse(JSON.stringify(splitBenchmark(item).summary)));
+    const file = `${item.id}.${version}.json`;
+    detailFiles.push(file);
+    const body = await readFile(join(directory, "details", file));
+    assert.equal(createHash("sha256").update(body).digest("hex").slice(0, 16), version);
+    const detail: BenchmarkDetail = JSON.parse(body.toString("utf8"));
+    assert.deepEqual(restoreBenchmark(row, detail), JSON.parse(JSON.stringify(item)), item.id);
+  }
+  assert.deepEqual(await listFiles(join(directory, "details")), detailFiles.sort());
+  console.info(`[build] Verified ${catalog.length} reconstructed benchmark records.`);
   return workspace;
 }
