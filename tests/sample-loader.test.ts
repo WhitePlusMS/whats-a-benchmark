@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { effectScope, nextTick, ref } from "vue";
+import { effectScope, nextTick, ref, watch } from "vue";
 import { useSampleLoader } from "../src/composables/sampleLoader";
 import type { SampleFile } from "../src/types/benchmark";
 
@@ -290,4 +290,19 @@ test("sample loading retains source JSON and source text with an editorial promp
   await settle();
   assert.equal(loader.error.value, false);
   assert.equal(loader.data.value?.samples[0]?.raw, text);
+});
+
+test("C11 客户端拒绝没有选项的选择题", async (t) => {
+  const file = sampleFile("selected");
+  file.samples[0].type = "choice";
+  t.mock.method(globalThis, "fetch", async () => Response.json(file));
+  t.mock.method(console, "error", () => undefined);
+  const scope = effectScope();
+  t.after(() => scope.stop());
+  const loader = scope.run(() => useSampleLoader(() => "selected", () => true, "/"))!;
+  await new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("未拒绝无效响应")), 3000);
+    scope.run(() => watch(loader.error, () => { clearTimeout(timer); resolve(); }));
+  });
+  assert.equal(loader.data.value, null);
 });
