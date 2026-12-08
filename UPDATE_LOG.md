@@ -1,5 +1,17 @@
 # 更新说明
 
+## 2026-12-08 · 补齐赛道迁移清单
+
+按任务输入和评分对象核对 PR #139 的补充清单，更新以下 18 个 `content/benchmarks/` 文件的赛道和分类，并移除 15 个原多模态专题字段。
+
+- `image-gen`：`dpg-bench.json`、`geneval.json`。
+- `video-3d-gen`：`vbench.json`。
+- `speech-asr`：`dai-asr-i18n.json`、`floras-50.json`、`sierra-mu-bench.json`、`wildasr.json`、`voice-arena-dictation-bench.json`。
+- `vision-ocr`：`chaos-bench-ocr.json`、`cmlocrbench.json`、`creative-layouts-ibm.json`、`doclaynet-v2-ibm.json`、`real5-omnidocbench.json`、`realdocbench.json`、`wild-omnidocbench.json`。
+- `embedding-ts`：`cref-live.json`、`fev-text.json`、`relarena-alpha.json`。
+
+RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，随专用预测评测归入 `embedding-ts`。四个目录分别收录大模型 437 项、具身 91 项、媒体生成 25 项、专用与性能 44 项，总计 597 项。
+
 ## 2026-12-08 · 一级赛道解耦
 
 - `src/content/schema.ts` 定义四种赛道，为分类和条目添加可选的 `track`，并在具身配置和赛道冲突时报告具体字段。
