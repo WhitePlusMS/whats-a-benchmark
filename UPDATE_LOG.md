@@ -38,8 +38,8 @@
 - `src/content/directory.ts`、`catalog.ts`、`healthcareRoute.ts`、`healthcare.ts`、`src/App.vue`、`ComparisonSelectionBar.vue` 和 `ReleasesView.vue` 让路由、页脚、对比栏和发布记录只依赖所需字段。`BenchmarkCard.vue` 及 `src/lib/` 下的 `catalogQuery.ts`、`comparison.ts`、`search.ts`、`sampleAccess.ts` 复用相应索引或摘要。
 - `src/main.ts`、`src/content/detailLoader.ts`、`guideExamples.ts`、`DetailView.vue`、`CompareView.vue`、`GuideView.vue` 和 `DetailLoadError.vue` 提前解析当前所需详情。静态构建从磁盘读取，浏览器通过同源 URL 请求。快速切页取消旧请求；对比按选择顺序显示；指南保留撤回案例后的回退；请求失败可重试。
 - `vite.config.ts` 检查浏览器依赖图并向详情 HTML 写入预加载。`scripts/verify-public-output.ts`、`postbuild.ts` 检查补充文件哈希、597 条逐字段还原、静态正文和预加载。`tests/fixtures/fullCatalog.ts` 为需要全文的测试提供数据；更新 CALVIN、IFEval、LIBERO、MMMLU、延迟锚点、样例获取、查看器生命周期及来源引用测试。
-- 与 `1a98225` 在相同 Chrome、10 Mbps 下行、80 ms 延迟和全新浏览器上下文下交错各测 4 次。首页搜索 HumanEval 至首题中位数 2.359 → 1.808 秒；直达详情至首题 1.575 → 1.133 秒。旧目录块 984,375 B；新摘要块和本条补充分别为 196,147 B、2,591 B。路由索引嵌入应用包，单独压缩约 16.1 KB。另记录同一搜索行程全体已完成 JS/JSON 响应体 1,149,515 → 385,594 B（6 → 19 个请求）。
-- 内容校验涵盖 597 项、1,112 个样例和 21 份报告；本地 249 项测试通过；构建核验 606 页及 Pages 404。静态产物从 1,837 个文件、161,821,704 B 变为 2,450 个文件、161,528,952 B。
+- 与 `9deb1d7` 在相同 Chrome、10 Mbps 下行、80 ms 延迟和全新浏览器上下文下交错各测 4 次。首页搜索 HumanEval 至首题中位数 2.460 → 1.999 秒；直达详情至首题 1.617 → 1.227 秒。旧目录块 985,362 B；新摘要块和本条补充分别为 196,147 B、2,591 B。路由索引嵌入应用包，单独压缩约 16.1 KB。同一搜索行程全体已完成 JS/JSON 响应体 1,150,552 → 385,644 B（6 → 19 个请求）。 两份公开目录均从完整 Git 历史生成，SHA-256 相同。
+- 内容校验涵盖 597 项、1,112 个样例和 21 份报告；GitHub CI 的 252 项测试通过；构建核验 606 页及 Pages 404。静态产物从 1,837 个文件、161,845,762 B 变为 2,450 个文件、161,529,091 B。 四赛道、搜索、对比、指南切换、原始数据、失败重试和无 JS 正文通过浏览器复核。两版 65 页打印的逐页文字、1,599 个图像实例及其位置相同。
 
 ## 2026-12-08 · 目录标识核对
 
