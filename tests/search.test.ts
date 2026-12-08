@@ -151,12 +151,9 @@ test("Harvey Contracts 新任务线不替换原 LAB 或 AA 私有实施", () => 
 });
 
 test("AA 搜索指数与智能指数及组成评测的目录入口保持独立", () => {
-  assert.equal(
-    firstId("Artificial Analysis Search Index"),
-    "artificial-analysis-search-index",
-  );
-  assert.equal(firstId("AA Search Index"), "artificial-analysis-search-index");
-  assert.equal(firstId("Search API Bench"), "artificial-analysis-search-index");
+  for (const query of ["Artificial Analysis Search Index", "AA Search Index", "Search API Bench"]) {
+    assert.equal(searchBenchmarks(query, "specialized")[0]?.id, "artificial-analysis-search-index");
+  }
   assert.equal(firstId("AA Index"), "aa-intelligence-index-v5-0-2");
   assert.equal(firstId("DeepSearchQA"), "deepsearchqa");
 });

@@ -29,6 +29,10 @@
 - `src/views/ExploreView.vue`、`src/styles/catalog.css` 在搜索区域下方展示四张赛道卡、实时数量及对应目录说明；空结果时推荐命中最多的其他赛道。侧栏组件及其样式保持原样。
 - `src/App.vue`、`src/styles/layout.css` 移除顶栏旧按钮和第二行占位，页脚同步四个目录；`src/styles/detail.css` 移除对应的旧吸顶高度。
 
+- `tests/catalog-query.test.ts` 覆盖四目录总量、分组、筛选后的路径、检索隔离和 EmbodiedX 迁出；`tests/search.test.ts` 在专用赛道验证搜索指数别名；`tests/content.test.ts` 验证三个非法字段组合会被流水线拒绝。
+
+- 迁移后模型目录的 `performance` 专题暂为空。`tests/catalog-query.test.ts` 按所属父分类核对每个专题的确切成员，并验证 AA-AgentPerf 只出现在新分类。
+
 ## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
 
 完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：

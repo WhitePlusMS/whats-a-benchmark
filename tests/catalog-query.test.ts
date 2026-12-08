@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createMemoryHistory, createRouter } from "vue-router";
 import {
+  allBenchmarks,
   benchmarks,
+  benchmarksByTrack,
+  categoriesByTrack,
+  TRACKS,
   categories,
   embodiedBenchmarks,
   embodiedCategories,
@@ -33,6 +37,8 @@ function createTestRouter() {
     routes: [
       { path: "/", component: { template: "<div />" } },
       { path: "/embodied/", component: { template: "<div />" } },
+      { path: "/media/", component: {} },
+      { path: "/specialized/", component: {} },
       { path: "/other", component: { template: "<div />" } },
       {
         path: legacyHealthcarePath,
@@ -293,7 +299,8 @@ test("具身目录只包含具身评测，按单一主类与二级专题互斥�
   await catalog.setFilter("category", "spatial-vqa");
   assert.ok(catalog.results.value.some((item) => item.id === "robotrack-bench"));
   await catalog.setFilter("category", "real-world-datasets");
-  assert.ok(catalog.results.value.some((item) => item.id === "embodiedx"));
+  assert.ok(catalog.results.value.some((item) => item.id === "roboarena"));
+  assert.ok(!catalog.results.value.some((item) => item.id === "embodiedx"));
   assert.equal(router.currentRoute.value.path, "/embodied/");
   assert.ok(
     filterCatalog(parseCatalogQuery({ q: "bimanual-dexterous" }), true).some(
@@ -321,18 +328,21 @@ test("任务主类统一同系列版本，且专题只包含所属主类的评�
     law: ["legalbench"],
     creation: ["design-arena"],
     understanding: ["ocrbench-v2"],
-    performance: ["aa-agentperf"],
     overall: ["livebench"],
   };
   for (const [category, expected] of Object.entries(cases)) {
     const ids = new Set(filterCatalog(parseCatalogQuery({ category })).map((item) => item.id));
     for (const id of expected) assert.ok(ids.has(id), category + " / " + id);
   }
+  assert.ok(filterCatalog(parseCatalogQuery({ category: "infra-perf" }), "specialized")
+    .some((item) => item.id === "aa-agentperf"));
+  assert.ok(!filterCatalog(parseCatalogQuery({ category: "performance" }))
+    .some((item) => item.id === "aa-agentperf"));
   for (const parent of categories)
     for (const topic of parent.topics ?? []) {
       const items = filterCatalog(parseCatalogQuery({ category: topic.id }));
-      assert.ok(items.length);
-      assert.ok(items.every((item) => item.category === parent.id));
+      const expected = benchmarks.filter((item) => item.category === parent.id && item.topic === topic.id);
+      assert.deepEqual(new Set(items.map(({ id }) => id)), new Set(expected.map(({ id }) => id)));
     }
 });
 
@@ -611,4 +621,27 @@ test("complete co-publisher names are distinct; missing and unknown names do not
     items.map(({ publisher }) => publisher),
     labels,
   );
+});
+
+test("四个公开目录完整且互斥，筛选保留各自路径和分类", async () => {
+  const ids = Object.values(benchmarksByTrack).flat().map((item) => item.id);
+  const published = allBenchmarks.filter((item) => item.status === "published");
+  assert.deepEqual(ids.sort(), published.map((item) => item.id).sort());
+  const router = createTestRouter();
+  const catalog = createCatalogQuery(router);
+  for (const track of TRACKS) {
+    await router.push(track.path);
+    assert.equal(catalog.currentTrack.value, track.id);
+    assert.equal(catalog.results.value.length, benchmarksByTrack[track.id].length);
+    assert.equal(catalog.groupedResults.value.flatMap(({ items }) => items).length, catalog.results.value.length);
+    const category = categoriesByTrack[track.id][0]!;
+    await catalog.setFilter("category", category.id);
+    assert.equal(router.currentRoute.value.path, track.path);
+    assert.equal(catalog.currentCategory.value?.name, category.name);
+    assert.equal(catalog.results.value.length, catalog.stats.value.categoryCounts.get(category.id));
+  }
+  assert.ok(searchBenchmarks("GIFT-Eval", "specialized").some(({ id }) => id === "gift-eval"));
+  assert.deepEqual(searchBenchmarks("GIFT-Eval", "llm"), []);
+  assert.ok(searchBenchmarks("EmbodiedX", "specialized").some(({ id }) => id === "embodiedx"));
+  assert.ok(searchBenchmarks("SVG", "media").some(({ id }) => id === "svgbench"));
 });
