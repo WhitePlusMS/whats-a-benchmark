@@ -227,7 +227,7 @@ test("LIBERO deferred layout waits for the case viewer, cancels stale navigation
     const waiting = anchor.wait(key).then((v) => (done = v));
     await Promise.resolve();
     assert.equal(done, false);
-    anchor.settled(key);
+    anchor.settled(anchor.token(key));
     await waiting;
     assert.equal(done, true);
     anchor.begin(key);
@@ -235,7 +235,7 @@ test("LIBERO deferred layout waits for the case viewer, cancels stale navigation
     const canceled = anchor.wait(key);
     anchor.begin(key + "new");
     assert.equal(await canceled, false);
-    anchor.settled(key);
+    anchor.settled(anchor.token(key));
     assert.equal(anchor.matches(key), false);
     assert.notEqual(anchor.token(key + "new"), token);
     anchor.cancel();

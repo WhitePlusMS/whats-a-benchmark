@@ -60,7 +60,7 @@ npm run build
 - `metric`、`limitations`：指标和每条限制都带 `sourceUrls`，不能保存无法回指来源的自由文本结论。
 - `researchNotes`：可选的 `{ text, sourceUrls }` 数组，记录本站取样、commit/行号/哈希、未下载或未独立核验的范围。页面在资料区折叠展示；影响成绩解释的限制保留在 `limitations`，没有已整理限制时用空数组。
 - `interpretation`：可选的读分解读，四个栏目 `judge`（谁评分）、`comparison`（比较条件）、`disclosure`（公开核验范围）、`versionChanges`（版本影响）均采用 `{ text, sourceUrls }`。草稿模板给出空位；未整理的栏目直接删除，不填无依据的占位事实。全部未整理时删除整个对象。详情和对比共用栏目定义，不再分别维护文案；缺省表示本站未整理，不表示官方未披露。
-- `composition`：可选，仅 `kind: "suite"` 使用。`items` 每项包含已有评测 `id`、能力组 `group`、对总指数的百分比 `weight` 和计分口径 `detail`；组成依据统一写入 `sourceUrls`。必须覆盖完整指数、ID 唯一、权重大于零且合计 100%。成员可链接已有原版条目，但 `detail` 必须注明指数实际采用的版本、子集或实施差异；任务和评分有实质区别时另建衍生条目。
+- `composition`：可选，仅 `kind: "suite"` 使用。`items` 每项包含已有评测 `id`、能力组 `group`、正整数份额 `weight` 和计分口径 `detail`；组成依据统一写入 `sourceUrls`。必须覆盖完整指数、ID 唯一、各项之和精确等于 `composition.totalWeight`（正整数，省略时为 100）。例如三项等权时各填 1，总份数填 3。成员可链接已有原版条目，但 `detail` 必须注明指数实际采用的版本、子集或实施差异；任务和评分有实质区别时另建衍生条目。
 - `sources`：统一登记本条所有证据，角色取 `definition`、`readme`、`paper`、`code`、`data`、`access`、`leaderboard`、`release` 或 `vendor-report`。模型发布报告只说明“采用或引用该评测”，不得支撑非内部评测的官方定义。
 - `related`：有关联说明、依据和目标 ID 的版本/子集/衍生关系。关联不会自动反向写回另一条；需要双向说明时分别维护，校验会阻止悬空引用。
 - `verifiedAt`：本条资料实际核验日期；`updatedAt` 可选，表示编辑日期。两者均为 `YYYY-MM-DD`，不能用批量更新时间冒充全部重新核验。

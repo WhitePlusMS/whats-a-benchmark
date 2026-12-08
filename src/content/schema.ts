@@ -410,7 +410,7 @@ const compositionItemsSchema = z
     z.strictObject({
       id: idSchema,
       group: text,
-      weight: z.number().positive().max(100),
+      weight: z.int().positive(),
       detail: text,
     }),
   )
@@ -418,17 +418,18 @@ const compositionItemsSchema = z
   .refine(
     (items) => new Set(items.map((item) => item.id)).size === items.length,
     "指数组成 ID 不能重复",
-  )
-  .refine(
-    (items) =>
-      Math.abs(items.reduce((total, item) => total + item.weight, 0) - 100) <
-      0.000001,
-    "完整指数的组成权重必须合计 100%",
   );
-const compositionSchema = z.strictObject({
+const compositionFields = z.strictObject({
   items: compositionItemsSchema,
+  totalWeight: z.int().positive().optional(),
   sourceUrls: evidenceUrls,
 });
+// 每项权重与总份数都是安全正整数；累加一旦超出安全范围便已超过任何合法总份数。
+function completeWeights(value: { items: { weight: number }[]; totalWeight?: number }) {
+  return value.items.reduce((sum, item) => sum + item.weight, 0) === (value.totalWeight ?? 100);
+}
+const weightError = "组成权重必须精确合计为总份数";
+const compositionSchema = compositionFields.refine(completeWeights, weightError);
 
 /**
  * Strict replacement structure prepared in an isolated candidate directory.
@@ -625,6 +626,8 @@ export const entrySchema = z
     for (const [key, value] of Object.entries(entry.interpretation || {}))
       checkUrls(["interpretation", key, "sourceUrls"], value.sourceUrls);
     if (entry.composition) {
+      if (entry.sampleSet)
+        ctx.addIssue({ code: "custom", path: ["sampleSet"], message: "组成指数仅展示成员样例，不能登记自身题集" });
       checkUrls(["composition", "sourceUrls"], entry.composition.sourceUrls);
       if (entry.kind !== "suite")
         ctx.addIssue({
@@ -764,7 +767,7 @@ export const draftSchema = z
     id: idSchema,
     status: z.literal("draft"),
     related: z.array(draftRelationSchema).optional(),
-    composition: compositionSchema.partial({ sourceUrls: true }).optional(),
+    composition: compositionFields.partial({ sourceUrls: true }).refine(completeWeights, weightError).optional(),
     brandIds: ids.optional(),
   })
   .catchall(z.unknown());

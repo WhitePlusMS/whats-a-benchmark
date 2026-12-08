@@ -645,3 +645,10 @@ test("四个公开目录完整且互斥，筛选保留各自路径和分类", as
   assert.ok(searchBenchmarks("EmbodiedX", "specialized").some(({ id }) => id === "embodiedx"));
   assert.ok(searchBenchmarks("SVG", "media").some(({ id }) => id === "svgbench"));
 });
+
+test("C16 媒体赛道新增专题后定位到本赛道父类", async () => {
+  const { parentCategoryId, mediaCategories } = await import("../src/content/catalog");
+  const group = { ...mediaCategories[0], topics: [{ id: "illustration", name: "插画" }] };
+  assert.equal(parentCategoryId([group], "illustration"), group.id);
+  assert.equal(parentCategoryId([], "illustration"), "illustration");
+});

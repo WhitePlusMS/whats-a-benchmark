@@ -1,5 +1,6 @@
 import { lstat, rm } from "node:fs/promises";
-import { resolve, relative, isAbsolute, sep } from "node:path";
+import { resolve } from "node:path";
+import { isTemporaryCleanupError } from "./ssg-cleanup";
 import { build } from "vite-ssg/node";
 
 const root = process.cwd();
@@ -29,18 +30,7 @@ await cleanGeneratedDirectory("dist");
 try {
   await build();
 } catch (error) {
-  const failure = error as NodeJS.ErrnoException;
-  const path = failure.path ? resolve(failure.path) : null;
-  const rel = path === null ? null : relative(temporary, path);
-  if (
-    failure.code !== "EBUSY" ||
-    failure.syscall !== "rmdir" ||
-    rel === null ||
-    isAbsolute(rel) ||
-    rel === ".." ||
-    rel.startsWith(`..${sep}`)
-  )
-    throw error;
+  if (!isTemporaryCleanupError(error, temporary)) throw error;
   console.info("[build] SSG 临时目录被短暂占用，重试清理并核验完整产物。");
   await cleanGeneratedDirectory(".vite-ssg-temp");
 }

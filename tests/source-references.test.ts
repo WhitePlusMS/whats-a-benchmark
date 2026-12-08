@@ -23,7 +23,7 @@ test("来源索引按实际文件和记录区分旧核验条目，保留引用�
     );
     const datedUrls = new Map<string, string>();
     for (const [index, reference] of references.entries()) {
-      assert.equal(reference.id, "source-" + (index + 1));
+      assert.equal(reference.number, index + 1);
       if (!reference.verifiedAt) continue;
       dated++;
       assert.ok(reference.source.label.includes(reference.verifiedAt));
@@ -37,4 +37,13 @@ test("来源索引按实际文件和记录区分旧核验条目，保留引用�
     }
   }
   assert.ok(dated > 0);
+});
+
+test("C18 来源重排后同一 URL 的链接不变，片段仍可区分", () => {
+  const first = allBenchmarks[0].sources[0];
+  const second = { ...first, url: first.url + "#资料" };
+  const ids = (sources: typeof first[]) => groupSourceReferences(sources)
+    .flatMap(group => [group.first, ...group.locations]).map(ref => ref.id);
+  assert.deepEqual(ids([first, second]), ids([second, first]).reverse());
+  assert.equal(new Set(ids([first, second])).size, 2);
 });

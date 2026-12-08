@@ -340,7 +340,7 @@ test("CALVIN integration includes anchors, local state reset and accessible narr
   const promise = a.wait("/benchmarks/calvin/#score").then((v) => (ready = v));
   await nextTick();
   assert.equal(ready, false);
-  a.settled("/benchmarks/calvin/#score");
+  a.settled(a.token("/benchmarks/calvin/#score"));
   await promise;
   assert.equal(ready, true);
 });

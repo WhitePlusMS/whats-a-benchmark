@@ -19,7 +19,7 @@ test("首次深链在同一张案例卡完成渲染后定位", async () => {
     });
     await Promise.resolve();
     assert.equal(finished, false);
-    anchor.settled(key);
+    anchor.settled(anchor.token(key));
     assert.equal(await pending, true);
     assert.equal(anchor.matches(key), true);
     anchor.cancel();
@@ -32,11 +32,11 @@ test("HumanEval 未知编号、失败界面与先于路由滚动的就绪事件�
   const key = "/benchmarks/human-eval/?sample=missing#score";
   anchor.begin(key);
   // Ready means rendered success OR rendered failure, not successful data only.
-  anchor.settled(key);
+  anchor.settled(anchor.token(key));
   assert.equal(await anchor.wait(key), true);
   anchor.cancel();
   // Retry emissions after the one initial alignment do not re-arm it.
-  anchor.settled(key);
+  anchor.settled(anchor.token(key));
   assert.equal(await anchor.wait(key), false);
 });
 
@@ -48,13 +48,13 @@ test("HumanEval 手动操作或新导航取消未完成等待，旧加载完成�
   const pending = anchor.wait(first);
   anchor.cancel();
   assert.equal(await pending, false);
-  anchor.settled(first);
+  anchor.settled(anchor.token(first));
   assert.equal(await anchor.wait(first), false);
   anchor.begin(first);
   const oldRequest = anchor.wait(first);
   anchor.begin(second);
   assert.equal(await oldRequest, false);
-  anchor.settled(first);
+  anchor.settled(anchor.token(first));
   let secondFinished = false;
   const nextRequest = anchor.wait(second).then((ready) => {
     secondFinished = true;
@@ -62,7 +62,7 @@ test("HumanEval 手动操作或新导航取消未完成等待，旧加载完成�
   });
   await Promise.resolve();
   assert.equal(secondFinished, false);
-  anchor.settled(second);
+  anchor.settled(anchor.token(second));
   assert.equal(await nextRequest, true);
   anchor.cancel();
   assert.equal(anchor.matches(second), false);
@@ -99,7 +99,7 @@ test("HumanEval 同一深链快速离开再返回时，旧已就绪请求不能�
   const key = "/benchmarks/human-eval/?sample=HumanEval/0#score";
   anchor.begin(key);
   const oldToken = anchor.token(key);
-  anchor.settled(key);
+  anchor.settled(anchor.token(key));
   assert.equal(await anchor.wait(key), true);
   anchor.cancel();
   anchor.begin(key);
@@ -111,7 +111,7 @@ test("HumanEval 同一深链快速离开再返回时，旧已就绪请求不能�
   });
   await Promise.resolve();
   assert.equal(ready, false);
-  anchor.settled(key);
+  anchor.settled(anchor.token(key));
   assert.equal(await next, true);
 });
 
@@ -146,7 +146,7 @@ test("HumanEval 无hash返回的saved像素在案例卡就绪后才恢复，手�
     await Promise.resolve();
     assert.equal(result, undefined);
     if (cancel) anchor.cancel();
-    anchor.settled(key);
+    anchor.settled(anchor.token(key));
     await restore;
     assert.deepEqual(result, cancel ? undefined : saved);
   }
@@ -159,4 +159,15 @@ test("HumanEval 无hash返回的saved像素在案例卡就绪后才恢复，手�
       main.indexOf("if (restoreSaved && saved) return"),
   );
   assert.match(main, /shouldWaitForDetailLayout\(/);
+});
+
+test("C10 相同路径的旧生产者不能唤醒新等待", async () => {
+  const anchor = createDeferredDetailAnchor();
+  anchor.begin("same");
+  const old = anchor.token("same");
+  anchor.begin("same");
+  const waiting = anchor.wait("same");
+  anchor.settled(old);
+  anchor.cancel();
+  assert.equal(await waiting, false);
 });
