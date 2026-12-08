@@ -143,6 +143,16 @@ export async function loadContent(
       );
     if (doc.status === "draft") continue;
     const category = categories.find((cat) => cat.id === doc.category);
+    const docTrack = doc.embodied ? "embodied" : (doc.track ?? "llm");
+    if (docTrack !== "embodied") {
+      const categoryTrack = category?.track ?? "llm";
+      checkReference(
+        categoryTrack === docTrack,
+        file,
+        "track",
+        `${docTrack} (category ${doc.category} belongs to ${categoryTrack})`,
+      );
+    }
     if (doc.topic)
       checkReference(category?.topics?.some((topic) => topic.id === doc.topic) ?? false, file, "topic", doc.topic);
     checkReference(
