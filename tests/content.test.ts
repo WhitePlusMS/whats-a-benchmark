@@ -357,7 +357,7 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
       (file) => file.startsWith("samples/") || file.startsWith("licenses/"),
     ),
   );
-  await verifyPublicFiles(join(root, ".generated/public"), workspace);
+  await verifyPublicFiles(join(root, ".generated/public"), workspace, root);
   await setStatus(root, "mmlu-pro", "published");
   assert.equal((await loadContent(root)).entries[0]?.archiveNote, undefined);
 });
@@ -422,7 +422,7 @@ test("删除后重建不遗留样例；共享原始素材保留；产物检查�
   });
   await writeJson(join(root, "dist/samples/mmlu-pro.json"), {});
   await assert.rejects(
-    verifyPublicFiles(join(root, "dist"), workspace),
+    verifyPublicFiles(join(root, "dist"), workspace, root),
     /残留/,
   );
   await unlink(join(root, "dist/samples/mmlu-pro.json"));
@@ -592,4 +592,14 @@ test("流水线拒绝赛道与分类或具身配置冲突的条目", async (t) =
   await assert.rejects(loadContent(root), /track.*embodied 赛道条目必须提供 embodied 配置/);
   await writeJson(path, { ...entry, track: "media", embodied: { category: "navigation" } });
   await assert.rejects(loadContent(root), /track.*包含 embodied 配置的条目赛道只能为 embodied/);
+});
+
+test("C05 同名附件损坏及清单外文件均拒绝", async (t) => {
+  const { root } = await fixture(t);
+  const workspace = await generateContent(root);
+  const dir = join(root, ".generated/public");
+  await writeFile(join(dir, "favicon.svg"), "broken");
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /内容不一致/);
+  await writeFile(join(dir, "extra.txt"), "leftover");
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /残留/);
 });
