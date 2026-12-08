@@ -16,7 +16,7 @@ for (const release of [...releases].sort((a, b) =>
 )) {
   const month = release.date.slice(0, 7);
   const group = grouped.get(month) || {
-    id: `release-month-${month}`,
+    id: `release-month:${month}`,
     label: formatMonth(release.date),
     items: [],
   };

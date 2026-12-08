@@ -610,3 +610,11 @@ test("C12 重叠的维护写操作不能同时提交，释放锁后可重试", a
   assert.equal(outcomes.filter(result => result.status === "fulfilled").length, 1);
   await createDraft(root, "after");
 });
+
+test("C17 月份锚点与合法报告 ID 不能重合", async () => {
+  const { idSchema } = await import("../src/content/schema");
+  const view = await readFile("src/views/ReleasesView.vue", "utf8");
+  const prefix = /id: `([^`$]+)\$\{month\}`/.exec(view)?.[1];
+  assert.ok(prefix);
+  assert.equal(idSchema.safeParse(prefix + "2026-12").success, false);
+});
