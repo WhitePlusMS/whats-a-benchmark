@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { compileScript, parse } from "@vue/compiler-sfc";
+import { createHead } from "@unhead/vue/server";
+import { renderToString } from "@vue/server-renderer";
 import ts from "typescript";
 import {
   createRenderer,
+  createSSRApp,
   defineComponent,
   h,
   nextTick,
@@ -86,15 +89,17 @@ function find(
   }
   return undefined;
 }
-async function component(): Promise<Component> {
-  const url = new URL("../src/components/SampleViewer.vue", import.meta.url);
+async function component(
+  path = "components/SampleViewer.vue",
+): Promise<Component> {
+  const url = new URL(`../src/${path}`, import.meta.url);
   const { descriptor } = parse(await readFile(url, "utf8"));
   let code = compileScript(descriptor, {
     id: "lifecycle",
     inlineTemplate: true,
   })
     .content.replace(
-      /import (\w+) from ["']\.\/[^"']+\.vue["'];/g,
+      /import (\w+) from ["']\.{1,2}\/[^"']+\.vue["'];/g,
       "const $1 = { render() { return null; } };",
     )
     .replace(
@@ -103,7 +108,7 @@ async function component(): Promise<Component> {
         `from ${JSON.stringify(new URL(path + ".ts", url).href)}`,
     )
     .replace(
-      /from ["'](vue|vue-router)["']/g,
+      /from ["'](vue|vue-router|@unhead\/vue)["']/g,
       (_match, name: string) =>
         `from ${JSON.stringify(import.meta.resolve(name))}`,
     )
@@ -216,4 +221,138 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
   assert.equal(mounts, 2);
   assert.equal(unmounts, 1);
   assert.equal(draft.value, "");
+});
+
+test("指南在默认案例撤回后选择仍有详情的案例，全部撤回后仍能阅读评分说明", async (t) => {
+  // 草稿在生成阶段已经排除，模拟查看器实际读到的公开目录。
+  const guideIds = ["cmmlu", "human-eval", "tau-bench"];
+  const saved = new Map(byId);
+  const template = byId.get("livebench")!;
+  for (const id of guideIds) byId.set(id, { ...template, id, name: id });
+  t.after(() => {
+    for (const id of guideIds) {
+      const original = saved.get(id);
+      if (original) byId.set(id, original);
+      else byId.delete(id);
+    }
+  });
+  const Guide = await component("views/GuideView.vue");
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: ["/guide/", "/benchmarks/:id/", "/"].map((path) => ({
+      path,
+      component: {},
+    })),
+  });
+  await router.push("/guide/");
+  for (const [index, id] of guideIds.entries()) {
+    byId.delete(id);
+    const app = createSSRApp(Guide).use(router).use(createHead());
+    const html = await renderToString(app);
+    const detailLinks = [...html.matchAll(/href="(\/benchmarks\/[^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    const nextId = guideIds[index + 1];
+    assert.deepEqual(detailLinks, nextId ? [`/benchmarks/${nextId}/`] : []);
+    assert.match(html, /id="metrics"/);
+    assert.doesNotMatch(html, /答一道题/);
+  }
+});
+
+test("LiveBench 的真实记录在切到原始数据前提示答案，展开后与 ground_truth 一致", async (t) => {
+  const file: SampleFile = JSON.parse(
+    await readFile(".generated/public/samples/livebench.json", "utf8"),
+  );
+  t.mock.method(globalThis, "fetch", async () => Response.json(file));
+  const Viewer = await component();
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: "/benchmarks/livebench/", component: {} }],
+  });
+  await router.push("/benchmarks/livebench/");
+  const root = node("root");
+  const app = renderer
+    .createApp(Viewer, { item: byId.get("livebench") })
+    .use(router);
+  app.mount(root);
+  t.after(() => app.unmount());
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  // 两条曾漏提示的真实记录必须实际参与测试。
+  for (const task of ["zebra_puzzle", "spatial"]) {
+    const sample = file.samples.find(
+      (entry) => typeof entry.raw === "object" && entry.raw.task === task,
+    );
+    assert.ok(sample && typeof sample.raw === "object", task);
+    assert.ok(
+      typeof sample.raw.ground_truth === "string" &&
+        sample.raw.ground_truth.trim(),
+    );
+    await router.push({
+      path: "/benchmarks/livebench/",
+      query: { sample: sample.id },
+    });
+    await nextTick();
+    assert.match(text(root), /原始数据含参考答案/, sample.id);
+    assert.doesNotMatch(text(root), /未附参考答案/);
+    assert.equal(
+      find(root, (el) => el.props.class === "answer-content"),
+      undefined,
+    );
+    const reveal = find(
+      root,
+      (el) => el.tag === "button" && text(el).includes("查看参考答案"),
+    );
+    assert.ok(reveal && typeof reveal.props.onClick === "function");
+    reveal.props.onClick();
+    await nextTick();
+    const answer = find(root, (el) => el.props.class === "answer-content");
+    assert.ok(answer);
+    assert.equal(text(answer), sample.raw.ground_truth);
+  }
+});
+
+test("旧式复制仅在浏览器返回成功时显示已复制，异常也清理临时文本框", async (t) => {
+  const Header = await component("components/BenchmarkDetailHeader.vue");
+  const root = node("root");
+  const app = renderer.createApp(Header, {
+    item: byId.get("livebench"),
+    selected: false,
+  });
+  app.mount(root);
+  t.after(() => app.unmount());
+  const button = find(
+    root,
+    (el) => el.tag === "button" && text(el).includes("复制 Markdown"),
+  );
+  assert.ok(button && typeof button.props.onClick === "function");
+  const click = button.props.onClick;
+  const fields = new Set<unknown>();
+  let outcome: boolean | Error = false;
+  const doc = {
+    body: {
+      appendChild: (el: unknown) => fields.add(el),
+      removeChild: (el: unknown) => fields.delete(el),
+    },
+    createElement: () => ({ style: {}, select() {} }),
+    execCommand(command: string) {
+      assert.equal(command, "copy");
+      if (outcome instanceof Error) throw outcome;
+      return outcome;
+    },
+  };
+  // Node 测试环境无剪贴板与 DOM，只替换宿主接口，点击真实按钮读取反馈。
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    value: doc,
+  });
+  t.after(() => Reflect.deleteProperty(globalThis, "document"));
+  for (outcome of [false, true, new Error("拒绝复制")]) {
+    await click();
+    await nextTick();
+    assert.equal(
+      text(button).trim(),
+      outcome === true ? "已复制 Markdown" : "复制失败",
+    );
+    assert.equal(fields.size, 0);
+  }
 });
