@@ -8,6 +8,15 @@
 
 - `scripts/content-pipeline.ts` 在生成目录前校验条目的赛道与分类声明一致，具身条目沿用独立分类，草稿沿用已有处理流程。
 
+- `content/benchmarks/` 按清单将 22 项迁入媒体生成、29 项迁入专用与性能。45 项删除旧专题，`embodiedx.json` 同步移除具身配置。RoboTrack 沿用主线归属。
+  - `image-gen`：`aa-image-t2i.json`、`aa-image-editing.json`、`arena-text-to-image.json`、`arena-image-edit.json`、`svgbench.json`、`rapidata-svg.json`、`docci.json`、`kimi-design-bench.json`
+  - `video-3d-gen`：`aa-video-t2v.json`、`aa-video-i2v.json`、`aa-video-editing.json`、`arena-text-to-video.json`、`arena-image-to-video.json`、`arena-video-edit.json`、`hy-nomas-bench.json`、`blenderworld.json`、`aa-3d.json`
+  - `audio-music-gen`：`aa-music-generation.json`、`open-tts-leaderboard.json`、`aa-tts-controlled-voice.json`、`aa-tts-provider-voice.json`、`pronunciation-robustness.json`
+  - `speech-asr`：`aa-wer.json`、`aishell-4.json`、`nisqa-speech-quality-corpus.json`、`small-overlapping-speech-bench.json`、`fleurs.json`
+  - `vision-ocr`：`dense200.json`、`doclaynet.json`、`roboflow-vision-evals.json`、`olmocr-bench.json`、`omnidocbench.json`、`omniparsebench.json`、`omni-extract-bench.json`、`parsebench-2.json`、`bhl-ocr-eval.json`
+  - `embedding-ts`：`mteb-code.json`、`mieb-lite.json`、`maeb.json`、`gift-eval.json`、`gift-eval-ctx.json`、`fev-bench.json`、`time-series-time.json`
+  - `infra-perf`：`aa-llm-api-performance.json`、`aa-slt.json`、`aa-agentperf.json`、`aa-agentperf-local.json`、`liquid-ai-pipette.json`、`speed-bench.json`、`embodiedx.json`、`artificial-analysis-search-index.json`
+
 ## 2026-12-07 · Batch 3 & PR #138 收官：新增 7 项操作、跟踪导航与 3D/多视角空间评测并归档调研文档
 
 完成具身频道重构与扩充 PR #138 最终批次 **Batch 3** 收录（+7 项，全站条目 **590 → 597**，具身条目 **85 → 92**，另已于主线既有收录 `blink`），并归档 3 份具身专题调研审计文档：
