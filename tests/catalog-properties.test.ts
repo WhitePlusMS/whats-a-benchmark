@@ -302,7 +302,7 @@ test("来源合并仅忽略页内锚点，保留每条记录、编号和厂商�
       for (const group of groups) {
         for (const ref of [group.first, ...group.locations]) {
           assert.equal(ref.source, sources[ref.number - 1]);
-          assert.equal(ref.id, "source-" + ref.number);
+          assert.equal(ref.id, "source-" + Buffer.from(ref.source.url).toString("base64url"));
           assert.equal(
             ref.source.url.split("#")[0],
             group.first.source.url.split("#")[0],

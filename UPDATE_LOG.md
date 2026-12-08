@@ -1,6 +1,6 @@
 # 更新说明
 
-合并最新主线时，UPDATE_LOG.md 和 tests/content.test.ts 均保留双方新增内容，使两批回归用例一起运行。tests/sample-properties.test.ts 同步使用本次导航令牌。
+合并最新主线时，UPDATE_LOG.md 和 tests/content.test.ts 均保留双方新增内容，使两批回归用例一起运行。tests/sample-properties.test.ts 同步使用本次导航令牌，补齐样例采集日期；tests/catalog-properties.test.ts 校验按 URL 生成的来源锚点。
 
 ## C08 · 以整数份额精确校验指数权重
 
