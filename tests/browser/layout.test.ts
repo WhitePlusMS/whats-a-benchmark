@@ -1,0 +1,348 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { after, before, test } from "node:test";
+import * as fc from "fast-check";
+import { chromium, type Browser, type Page } from "playwright-core";
+import { preview, type PreviewServer } from "vite";
+import { allBenchmarks, byId } from "../../src/content/catalog";
+
+let server: PreviewServer;
+let browser: Browser;
+let origin: string;
+before(async () => {
+  server = await preview({
+    preview: { host: "127.0.0.1", port: 0, open: false },
+  });
+  const address = server.httpServer.address();
+  assert.ok(address && typeof address !== "string");
+  origin = "http://127.0.0.1:" + address.port;
+  browser = await chromium.launch();
+});
+after(async () => {
+  try {
+    await browser?.close();
+  } finally {
+    await server?.close();
+  }
+});
+
+async function visit(path: string) {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.route("**/*", (route) =>
+    new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort(),
+  );
+  await page.goto(origin + path);
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  return page;
+}
+
+// 每次必测历史尺寸和断点两侧，再探索中间的整数宽度；失败会报告宽度和缩减路径。
+async function widths(
+  page: Page,
+  bounds: [number, number],
+  examples: number[],
+  check: (width: number) => Promise<void>,
+) {
+  await fc.assert(
+    fc.asyncProperty(
+      fc.integer({ min: bounds[0], max: bounds[1] }),
+      async (width) => {
+        await page.setViewportSize({ width, height: 800 });
+        await check(width);
+      },
+    ),
+    { numRuns: 8, examples: examples.map((width) => [width]) },
+  );
+}
+
+test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶时紧贴实际页眉", async (t) => {
+  const page = await visit("/benchmarks/mmlu-pro/");
+  t.after(() => page.close());
+  const header = page.locator(".site-header");
+  const guide = header.getByRole("link", { name: "评测入门" });
+  const detailNav = page.getByRole("navigation", { name: "详情导航" });
+  const favicon = createHash("sha256")
+    .update(await readFile("public/favicon.svg"))
+    .digest("hex")
+    .slice(0, 8);
+  assert.equal(
+    new URL(
+      await page
+        .locator('link[rel="icon"]')
+        .evaluate((link) => (link as HTMLLinkElement).href),
+    ).searchParams.get("v"),
+    favicon,
+  );
+  assert.equal(await header.locator('a[href="/releases/"]').count(), 0);
+  await widths(
+    page,
+    [320, 1440],
+    [320, 360, 375, 380, 381, 700, 701, 780, 781, 1280],
+    async (width) => {
+      assert.ok(await guide.isVisible());
+      for (const button of await header
+        .locator("a:visible, button:visible")
+        .all()) {
+        const box = await button.boundingBox();
+        assert.ok(
+          box && box.x >= -1 && box.x + box.width <= width + 1,
+          (await button.getAttribute("aria-label")) ?? "页眉操作越界",
+        );
+      }
+      await page.evaluate(() =>
+        window.scrollTo({ top: 1500, behavior: "instant" }),
+      );
+      const nav = await detailNav.boundingBox();
+      const bar = await header.boundingBox();
+      assert.ok(nav && bar);
+      if (width > 700)
+        assert.ok(
+          Math.abs(nav.y - bar.y - bar.height) <= 1,
+          JSON.stringify({ width, nav, bar }),
+        );
+      else assert.ok(nav.y + nav.height < bar.y + bar.height);
+    },
+  );
+});
+
+test("1c39800 / 5fbc1d1：列表图标不会挤入标题，无标识时只出现一次发布方", async (t) => {
+  for (const [path, id, logo] of [
+    ["/?view=list&q=HumanEval", "human-eval", true],
+    ["/embodied/?view=list&q=SWEEP-Bench", "sweep-bench", false],
+  ] as const) {
+    const page = await visit(path);
+    t.after(() => page.close());
+    const card = page.locator(".list-view .benchmark-card").filter({
+      has: page.locator('a.card-title[href="/benchmarks/' + id + '/"]'),
+    });
+    await card.waitFor();
+    await card.scrollIntoViewIfNeeded();
+    await widths(
+      page,
+      [360, 1440],
+      [375, 700, 701, 900, 901, 1280],
+      async () => {
+        const title = await card.locator(".card-title").boundingBox();
+        const marks = card.locator(".publisher-marks");
+        assert.ok(title && title.width > 0);
+        assert.equal(
+          await card.locator(".card-meta > span").first().innerText(),
+          byId.get(id)!.publisher,
+        );
+        if (logo) {
+          const box = await marks.boundingBox();
+          assert.ok(box && box.width > 0 && box.x + box.width <= title.x + 1);
+        } else assert.equal(await marks.isVisible(), false);
+        assert.equal(
+          await card.locator(".card-top .publisher-name:visible").count(),
+          0,
+        );
+      },
+    );
+  }
+});
+
+test("2dad416：窄屏按维度列出每个已选评测，桌面和窄屏各行的值一致", async (t) => {
+  const page = await visit("/compare/?ids=mmlu,human-eval,gsm8k");
+  t.after(() => page.close());
+  await page.locator(".comparison-table").waitFor();
+  const cells = await page
+    .locator(".comparison-table tbody tr")
+    .evaluateAll((rows) =>
+      rows.map((row) =>
+        Array.from(row.children, (cell) => cell.textContent?.trim()),
+      ),
+    );
+  assert.ok(cells.length > 0);
+  await widths(page, [320, 840], [320, 375, 700, 840], async () => {
+    assert.ok(await page.locator(".comparison-mobile").isVisible());
+    assert.equal(await page.locator(".comparison-table").isVisible(), false);
+    const details = page.locator(".comparison-mobile details");
+    if ((await details.getAttribute("open")) === null)
+      await details.locator("summary").click();
+    const rows = await page
+      .locator(".comparison-dimension")
+      .evaluateAll((rows) =>
+        rows.map((row) => [
+          row.querySelector("h2")?.textContent?.trim(),
+          ...Array.from(row.querySelectorAll("dd"), (cell) =>
+            cell.textContent?.trim(),
+          ),
+        ]),
+      );
+    assert.deepEqual(rows.sort(), [...cells].sort());
+    const names = ["mmlu", "human-eval", "gsm8k"].map(
+      (id) => byId.get(id)!.name,
+    );
+    for (const row of await page.locator(".comparison-dimension").all())
+      assert.deepEqual(await row.locator("dt").allTextContents(), names);
+  });
+});
+
+test("BiGym 2 低分辨率视频在各屏宽保留可操作的原生播放器", async (t) => {
+  const page = await visit(
+    "/benchmarks/bigym-2/?sample=bigym-2-official-task#samples",
+  );
+  t.after(() => page.close());
+  const player = page.locator("#samples video").first();
+  await player.waitFor();
+  await widths(page, [360, 1280], [375, 768, 1280], async (width) => {
+    assert.equal(
+      await player.evaluate((video) => (video as HTMLVideoElement).controls),
+      true,
+    );
+    const box = await player.boundingBox();
+    assert.ok(box && box.width > 168 && box.width <= width && box.height > 0);
+  });
+});
+
+test("F4：每张详情的版本关系和引用编号均指向该关系的原始依据", async (t) => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  for (const item of allBenchmarks.filter((item) => item.related.length)) {
+    // 解析构建产物，不运行每页脚本。省去逐页加载视频，也能发现 SSG 漏掉的引用。
+    const html = await readFile(
+      "dist/benchmarks/" + item.id + "/index.html",
+      "utf8",
+    );
+    const actual = await page.evaluate((html) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return Array.from(
+        doc.querySelectorAll("#relations .relation-item"),
+        (row) => ({
+          target: row.querySelector(".relation-link")?.getAttribute("href"),
+          sources: Array.from(
+            row.querySelectorAll(".evidence-links a"),
+            (link) => {
+              const fragment = link.getAttribute("href")?.split("#")[1] ?? "";
+              const target = doc.getElementById(fragment);
+              return (
+                target?.matches("a") ? target : target?.querySelector("a")
+              )?.getAttribute("href");
+            },
+          ),
+        }),
+      );
+    }, html);
+    const nearby = new Set([
+      ...item.officialDefinition.sourceUrls,
+      ...(item.interpretation?.versionChanges?.sourceUrls ?? []),
+    ]);
+    assert.deepEqual(
+      actual,
+      item.related.map((relation) => ({
+        target: "/benchmarks/" + relation.id + "/",
+        sources: [...new Set(relation.sourceUrls)].filter(
+          (url) => !nearby.has(url),
+        ),
+      })),
+      item.id,
+    );
+  }
+});
+
+test(
+  "复制权限延迟时，只能为仍然相同的对比选择显示结果或备用链接",
+  { timeout: 30000 },
+  async (t) => {
+    for (const changed of [false, true])
+      for (const success of [false, true]) {
+        const page = await visit("/compare/?ids=mmlu,human-eval,gsm8k");
+        t.after(() => page.close());
+        let finish!: (success: boolean) => void;
+        const permission = new Promise<boolean>((resolve) => {
+          finish = resolve;
+        });
+        let attempted!: (url: string) => void;
+        const attemptedUrl = new Promise<string>((resolve) => {
+          attempted = resolve;
+        });
+        await page.exposeFunction("testWriteClipboard", async (url: string) => {
+          attempted(url);
+          if (!(await permission)) throw new Error("denied");
+        });
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, "clipboard", {
+            configurable: true,
+            value: {
+              writeText: Reflect.get(window, "testWriteClipboard"),
+            },
+          });
+        });
+        const copy = page.getByRole("button", { name: "复制对比链接" });
+        const original = page.url();
+        await copy.click();
+        assert.equal(await attemptedUrl, original);
+        if (changed) {
+          await page.locator(".comparison-chips button").first().click();
+          await page.waitForURL(
+            (url) => !url.searchParams.get("ids")?.split(",").includes("mmlu"),
+          );
+        }
+        finish(success);
+        await copy.waitFor();
+        assert.ok(await copy.isEnabled());
+        const status = await page
+          .locator(".comparison-page [role=status]")
+          .innerText();
+        const fallback = page.getByRole("textbox", { name: "对比链接" });
+        if (changed) assert.equal(status, "");
+        else assert.match(status, success ? /已复制/ : /未能自动复制/);
+        if (!changed && !success)
+          assert.equal(await fallback.inputValue(), original);
+        else assert.equal(await fallback.count(), 0);
+      }
+  },
+);
+
+test("各详情按实际样例状态提供标题、官方入口和非空的数据说明", async (t) => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  for (const item of allBenchmarks) {
+    const html = await readFile(
+      "dist/benchmarks/" + item.id + "/index.html",
+      "utf8",
+    );
+    const actual = await page.evaluate((html) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const link = doc.querySelector("#samples .external-sample > a");
+      return {
+        title: doc.querySelector("#samples h2")?.textContent?.trim(),
+        url: link?.getAttribute("href"),
+        action: link?.textContent?.trim(),
+        emptyGroup: Array.from(
+          doc.querySelectorAll(".profile-grid article"),
+        ).some((card) => !card.querySelector("li")),
+      };
+    }, html);
+    assert.equal(
+      actual.title,
+      item.composition
+        ? "组成评测的样例"
+        : item.sampleAccess.status === "local"
+          ? "真实案例"
+          : "样例与获取方式",
+      item.id,
+    );
+    assert.equal(actual.emptyGroup, false, item.id);
+    if (!item.composition && item.sampleAccess.status !== "local") {
+      assert.equal(
+        actual.url,
+        item.sampleAccess.url ?? item.sampleAccess.sourceUrls[0],
+        item.id,
+      );
+      assert.equal(
+        actual.action,
+        item.sampleAccess.status === "gated"
+          ? "查看申请入口"
+          : item.sampleAccess.url
+            ? "查看官方样例入口"
+            : "查看官方说明",
+        item.id,
+      );
+    }
+  }
+});

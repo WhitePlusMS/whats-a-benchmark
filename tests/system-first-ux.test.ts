@@ -193,13 +193,14 @@ test("浏览器禁止存储时主题初始化和切换仍可完成", (t) => {
   });
   assert.doesNotThrow(initTheme);
   const theme = useTheme();
-  assert.doesNotThrow(() => theme.applyTheme(theme.presets[1]!));
-  assert.equal(theme.activeId.value, theme.presets[1]!.id);
-  assert.equal(variables.get("--theme-brand"), theme.presets[1]!.brand);
-  assert.doesNotThrow(theme.cycleColorMode);
-  assert.equal(dataset.colorMode, "light");
-  assert.doesNotThrow(theme.cycleColorMode);
-  assert.equal(dataset.colorMode, "dark");
-  assert.doesNotThrow(theme.cycleColorMode);
-  assert.equal(dataset.colorMode, undefined);
+  // 穷举全部配色和外观状态；存储被禁止时每次选择仍须反映在当前页面。
+  for (const preset of theme.presets) {
+    theme.applyTheme(preset);
+    assert.equal(theme.activeId.value, preset.id);
+    assert.equal(variables.get("--theme-brand"), preset.brand);
+    for (const expected of ["light", "dark", undefined]) {
+      theme.cycleColorMode();
+      assert.equal(dataset.colorMode, expected);
+    }
+  }
 });
