@@ -3592,3 +3592,5 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 新增 docs/research/campaign/group-b 的 run.py、cases.json、evidence.json、README.md，以及 group-d 的 experiment.py、cases.json、evidence.json、report.md。前者记录 HumanEval、3DSRBench、API Perf 共 56 项实验，后者记录 AA-Image-T2I 的 20 项核验及不可独立复算的边界。仅影响研究资料。
 
 - 新增 docs/research/campaign/group-c 下的 facts.py、fact-evidence.json、cases.json、publication.mjs、publication.json、allowlist.mjs、permissions.json 和 compile_probe.py，记录两卡证据、合成污染与权限实验。新增 version_and_consumer.py、summarize.py、覆盖矩阵、回归案例、成本报告及架构决定，并补全 verification-campaign-report.md。八卡的发现和五个漏检均留在研究目录；不改变站点和正式数据。
+
+- 新增 group-c/compile-result.json、check_official_entries.py 和 official-entries.json，补入生成器、案例、矩阵及总报告。用真实客户端源码注入再编译复现第六项漏检，恢复后两个标记均消失；确认三张仅官方入口卡在生成的 HTML、详情和样例目录符合基线。
