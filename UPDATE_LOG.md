@@ -1,5 +1,27 @@
 # 更新说明
 
+## 2026-12-11 · GSM8K 固定证据核验命令与撤回边界回归
+
+- `scripts/verify_gsm8k.py` 新增独立的 GSM8K 核验命令，按 provider、repository、revision、filePath 缓存原始字节，核对配置清单、Parquet 记录数、JSONL 行及评分源码与说明的审读指纹。每次生成独立 runId，保留证据摘要、字段、主张、观察与原因。核验不写作者文件、不触发发布。
+- `content/benchmarks/gsm8k.json` 把现有四个划分的题量和确切文件放在各自的规模记录，摘要保留 main 总量，固定 JSONL 来源标签省去重复题量。公开卡片仍保留七条样例。
+- `package.json` 注册 `npm run verify:gsm8k`。`.gitignore` 排除本地核验历史和 Python 字节码，报告位于 `artifacts/verification/gsm8k/`，生产构建不联网执行核验。
+- `tests/test_verify_gsm8k.py` 用小型 Parquet 和 JSONL 覆盖错数、同数错源、样例错行、来源冲突、缺失材料、评分源码变化与缓存重试。`tests/content.test.ts` 通过真实内容生成器验证单条样例撤回独占附件后仍保留共享附件，以及零条公开样例时的卡片、入口、样例文件与许可。
+- `docs/adr/0004-gsm8k-verification-pilot.md` 补充命令、依赖、报告契约与 PublicationManifest 设计，列出目录、详情、样例、浏览器 JS 和全站素材的公开边界。自动撤回、本地 dist 换入和 ARC-AGI-2 均属后续阶段。
+- 实测固定证据 13 项通过。把 7473 改为 7474、用同数量的 socratic/train 替代 main/train、将样例第 1 行错移到第 2 行，分别得到 COUNT_MISMATCH、SOURCE_IDENTITY_MISMATCH、RECORD_MISMATCH。零样例临时站的卡片仍公开，练习选择器消失，样例 JSON 返回 404，JS 中的逐题改写仍能取得。
+- 本次在含完整 Git 历史的工作区通过严格 TypeScript、内容校验、4 项 Python 定向测试、296 项 Node 测试（0 跳过）、8 项 Chromium 测试和生产构建；产物核验 597 张卡、606 个静态页面及 Pages 404。
+- 本次主线提交包含核验器、卡片数据、测试、审核记录和设计说明。每次运行生成的 JSON 报告及临时实验副本保留在本地。
+
+## 2026-12-11 · 细化 GSM8K 最小核验试点
+
+- 新增 `docs/adr/0004-gsm8k-verification-pilot.md` 设计草案，用现有 GSM8K 题量、评分函数和七条样例说明证据身份、运行上下文与核验结果，明确错数、来源冲突、证据不足和待复核的区别，供后续试点实施。
+- 草案列出核验决定如何进入目录、详情、样例与附件，以及错数、错配置、错行、撤回样例后的验收条件。本次仅更新设计文档和本日志，未实施核验器或变更发布行为。
+
+## 2026-12-11 · 审核评测卡片证据核验方案
+
+- 新增 `docs/reviews/2026-12-11-benchmark-evidence-feasibility.md`，对照现有作者数据、来源和许可约束、研究状态及 CLI、PR、Pages 发布入口，记录五张卡的可行性、实施顺序和验收用例，供决定试点范围时使用。
+- 复核发现 3DSRBench 卡片对固定版本评分脚本处理 `-flip` 的表述与源码不符，审核文档记录证据及仍待核实的上游映射。GSM8K 另以仅内存改数验证当前校验边界，正式条目保持原值。
+- 本次运行 `npm run validate`，通过 597 项公开评测、1,112 条样例和 21 份发布资料。本次改动为审核文档和本日志，未实施新门禁或改动发布逻辑。
+
 ## 2026-12-11 · 补齐详情加载与构建可靠性检查
 
 - `src/content/schema.ts`、`src/types/benchmark.ts` 和 `src/lib/catalogDelivery.ts` 共用发布条目的结构定义。详情与摘要恢复后校验 ID、必填字段和类型，避免损坏响应进入页面渲染。样例正文继续由独立请求提供。

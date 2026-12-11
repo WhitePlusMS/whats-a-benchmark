@@ -16,7 +16,8 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { join, resolve, dirname } from "node:path";
-import { entrySchema, sampleSchema } from "../src/content/schema";
+import { entrySchema, sampleSchema, sampleSetSchema } from "../src/content/schema";
+import { sampleAction } from "../src/lib/sampleAccess";
 import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
 import { withContentWorkspaceLock } from "../scripts/content-workspace-lock";
 import {
@@ -374,6 +375,52 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
   await verifyPublicFiles(join(root, ".generated/public"), workspace, root);
   await setStatus(root, "mmlu-pro", "published");
   assert.equal((await loadContent(root)).entries[0]?.archiveNote, undefined);
+});
+
+test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
+  const { root, path } = await fixture(t);
+  const author = entrySchema.parse(await readJson("content/benchmarks/gsm8k.json"));
+  const candidate = structuredClone(author);
+  const samples = candidate.sampleSet!.samples;
+  const primary = { kind: "file", path: "files/pilot-only.txt", label: "独占" } as const;
+  const shared = { kind: "file", path: "files/pilot-shared.txt", label: "共享" } as const;
+  samples[0]!.assets = [primary, shared];
+  samples[1]!.assets = [shared];
+  for (const asset of [primary, shared])
+    await writeFile(join(root, "content/assets", asset.path), asset.label);
+  const input = join(root, "content/benchmarks/gsm8k.json");
+  await unlink(path);
+  const output = join(root, ".generated/public");
+  await writeJson(input, candidate);
+  await generateContent(root);
+  assert((await listFiles(output)).includes(primary.path));
+
+  samples[0]!.assets = [shared];
+  await writeJson(input, candidate);
+  let workspace = await generateContent(root);
+  await verifyPublicFiles(output, workspace, root);
+  let files = await listFiles(output);
+  assert(!files.includes(primary.path));
+  assert(files.includes(shared.path) && files.includes("licenses/gsm8k.txt"));
+  const published = await readJson(join(output, "samples/gsm8k.json"));
+  assert(published && typeof published === "object" && "samples" in published);
+  const publishedSamples = sampleSetSchema.shape.samples.parse(published.samples);
+  assert.equal(publishedSamples.length, 7);
+  assert.deepEqual(publishedSamples[0]!.assets, [shared]);
+
+  delete candidate.sampleSet;
+  candidate.sampleAccess = { ...candidate.sampleAccess, status: "restricted", reason: "暂无获准展示的样例。" };
+  await writeJson(input, candidate);
+  workspace = await generateContent(root);
+  await verifyPublicFiles(output, workspace, root);
+  const [card] = publicProjection(workspace).catalog;
+  assert.equal(card?.status, "published");
+  assert.equal(card.sampleCount, 0);
+  assert.equal(sampleAction(card), "查看样例获取方式");
+  files = await listFiles(output);
+  assert(!files.includes("samples/gsm8k.json") && !files.includes(shared.path));
+  assert(!files.includes("licenses/gsm8k.txt"));
+  assert.equal(author.sampleSet!.samples.length, 7);
 });
 
 test("硬删除列出评测、草稿和报告引用；阻止公开内容指向草稿", async (t) => {
