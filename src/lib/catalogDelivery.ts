@@ -1,4 +1,6 @@
 import type { Benchmark } from "../types/benchmark";
+import { z } from "zod";
+import { idSchema, publishedBenchmarkSchema } from "../content/schema";
 
 /** The summary owns the fields consumed by cards, search and filters.
  * The supplement owns the remaining fields. Derived hints never enter a restored record. */
@@ -31,16 +33,25 @@ export function splitBenchmark(item: Benchmark) {
 }
 
 export type CatalogSummary = ReturnType<typeof splitBenchmark>["summary"];
-export type BenchmarkDetail = ReturnType<typeof splitBenchmark>["detail"];
 
-export function restoreBenchmark(row: CatalogSummary, detail: BenchmarkDetail): Benchmark {
+const detailFields = z.record(z.string(), z.unknown());
+const detailEnvelope = z.looseObject({
+  id: idSchema,
+  officialDefinition: detailFields,
+  taskContract: detailFields,
+  dataProfile: detailFields,
+  sampleAccess: detailFields,
+});
+
+export function restoreBenchmark(row: CatalogSummary, value: unknown): Benchmark {
+  const detail = detailEnvelope.parse(value);
   if (row.id !== detail.id) throw new Error("详情与目录条目不匹配");
   const { composition: _composition, embodied: _embodied, ...summary } = row;
-  return {
-    ...summary, ...detail,
-    officialDefinition: { ...row.officialDefinition, ...detail.officialDefinition },
-    taskContract: { ...row.taskContract, ...detail.taskContract },
-    dataProfile: { ...row.dataProfile, ...detail.dataProfile },
-    sampleAccess: { ...row.sampleAccess, ...detail.sampleAccess },
-  };
+  return publishedBenchmarkSchema.parse({
+    ...detail, ...summary,
+    officialDefinition: { ...detail.officialDefinition, ...row.officialDefinition },
+    taskContract: { ...detail.taskContract, ...row.taskContract },
+    dataProfile: { ...detail.dataProfile, ...row.dataProfile },
+    sampleAccess: { ...detail.sampleAccess, ...row.sampleAccess },
+  });
 }

@@ -13,6 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { entrySchema, sampleSchema } from "../src/content/schema";
+import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
 import {
   loadContent,
   generateContent,
@@ -625,6 +626,65 @@ test("详情补充文件必须匹配当前版本，旧版本残留与原位损�
   await unlink(stale);
   await writeFile(current, "{}");
   await assert.rejects(verifyPublicFiles(dir, workspace, root), /详情文件哈希不符/);
+});
+
+test("发布详情拒绝只有正确 ID 的响应和字段类型损坏的响应", async (t) => {
+  const { root } = await fixture(t);
+  const { catalog: [entry] } = publicProjection(await loadContent(root));
+  assert(entry);
+  // 实际输送的是 JSON，序列化时会省略值为 undefined 的可选字段。
+  const { summary, detail }: ReturnType<typeof splitBenchmark> =
+    JSON.parse(JSON.stringify(splitBenchmark(entry)));
+  assert.deepEqual(restoreBenchmark(summary, detail), JSON.parse(JSON.stringify(entry)));
+  assert.throws(() => restoreBenchmark(summary, { id: entry.id }));
+  assert.throws(() => restoreBenchmark(summary, { ...detail, sources: null }));
+  assert.throws(() => restoreBenchmark(summary, { ...detail, id: "other" }), /不匹配/);
+});
+
+test("并发生成等待完整产物换入，失败后仍可重新获取锁", async (t) => {
+  const { root } = await fixture(t);
+  await generateContent(root);
+  const output = join(root, ".generated/public");
+  const [first, second] = await Promise.all([generateContent(root), generateContent(root)]);
+  assert.deepEqual(first, second);
+  await verifyPublicFiles(output, second, root);
+
+  const favicon = join(root, "public/favicon.svg");
+  const original = await readFile(favicon);
+  await writeFile(favicon, "");
+  await assert.rejects(generateContent(root), /空文件/);
+  assert.deepEqual(await readFile(join(output, "favicon.svg")), original);
+  await writeFile(favicon, original);
+  await verifyPublicFiles(output, await generateContent(root), root);
+});
+
+test("构建校验拒绝深层 HTML 引用缺失的本地脚本或样式", async (t) => {
+  const { root } = await fixture(t);
+  await generateContent(root);
+  const output = join(root, "dist");
+  await cp(join(root, ".generated/public"), output, { recursive: true });
+  await mkdir(join(output, "benchmarks/mmlu-pro"), { recursive: true });
+  await mkdir(join(output, "assets"));
+  await writeFile(join(output, "assets/app.js"), "");
+  await writeFile(join(output, "assets/app.css"), "");
+  const page = join(output, "benchmarks/mmlu-pro/index.html");
+  const base = process.env.BASE_PATH || "/";
+  await writeFile(page, `
+    <script src="../../assets/app.js?version=1"></script>
+    <link href="${base}assets/app.css" rel="stylesheet">
+    <link rel="modulepreload" href="https://cdn.example.org/external.js">
+    <!-- <script src="absent.js"></script> -->
+  `);
+  await verifyBuild(root);
+  for (const file of ["app.js", "app.css"]) {
+    const asset = join(output, "assets", file);
+    await unlink(asset);
+    await assert.rejects(verifyBuild(root), error =>
+      error instanceof Error && error.message.includes("静态资源引用缺失") &&
+      error.message.includes("benchmarks/mmlu-pro/index.html") && error.message.includes(file),
+    );
+    await writeFile(asset, "");
+  }
 });
 
 test("C12 重叠的维护写操作不能同时提交，释放锁后可重试", async (t) => {

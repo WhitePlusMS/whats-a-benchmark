@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2026-12-11 · 补齐详情加载与构建可靠性检查
+
+- `src/content/schema.ts`、`src/types/benchmark.ts` 和 `src/lib/catalogDelivery.ts` 共用发布条目的结构定义。详情与摘要恢复后校验 ID、必填字段和类型，避免损坏响应进入页面渲染。样例正文继续由独立请求提供。
+- `src/lib/fetchJson.ts`、`src/content/detailLoader.ts` 和 `src/composables/sampleLoader.ts` 为详情、样例的 HTTP 请求和正文读取共用 15 秒时限。超时进入现有错误及重试流程，导航取消仍立即生效。
+- `scripts/content-pipeline.ts`、`.gitignore` 增加独立的内容生成锁。并行调用在读取内容前等待，生成结束或失败后释放锁，避免两次任务同时替换同一目录。
+- `scripts/verify-public-output.ts`、`package.json` 和 `package-lock.json` 使用与现有依赖树相同版本的 parse5 解析构建 HTML，按发布基路径核对本地脚本、样式表和相关预加载文件，资源缺失时报告引用页和地址。
+- `tests/content.test.ts`、`tests/sample-loader.test.ts` 和 `tests/browser/layout.test.ts` 覆盖损坏详情及重试、并发生成和失败后重试、样例超时，以及构建资源缺失。
+- 本地通过 293 项 Node 测试、8 项 Chromium 测试及内容校验。根路径与 GitHub Pages 子路径的生产构建均通过，分别核验 597 条评测记录、606 个静态页面和 Pages 404。
+
 ## 2026-12-08 · PR #143 接入主线的生成失败恢复流程
 
 - `scripts/content-pipeline.ts` 将摘要、路由索引、按内容哈希命名的单项详情及紧凑样例写进 `replaceGenerated` 提供的同一临时目录。所有文件写完才替换上一版，附件复制与换入失败恢复沿用主线流程。

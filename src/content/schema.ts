@@ -435,7 +435,7 @@ const compositionSchema = compositionFields.refine(completeWeights, weightError)
  * Strict replacement structure prepared in an isolated candidate directory.
  * It becomes the only published entry schema after every candidate passes.
  */
-export const entrySchema = z
+const entryStructure = z
   .strictObject({
     id: idSchema,
     status: z.enum(["published", "archived"]),
@@ -532,7 +532,16 @@ export const entrySchema = z
     verifiedAt: date,
     updatedAt: date.optional(),
     sampleSet: sampleSetSchema.optional(),
-  })
+  });
+
+// 发布详情只携带样例元数据，题集由独立请求加载。
+export const publishedBenchmarkSchema = entryStructure.omit({ sampleSet: true }).extend({
+  sampleCount: z.number().int().nonnegative(),
+  includedOn: date.optional(),
+});
+export type PublishedBenchmark = z.infer<typeof publishedBenchmarkSchema>;
+
+export const entrySchema = entryStructure
   .superRefine((entry, ctx) => {
     const sourceByUrl = new Map(
       entry.sources.map((source) => [source.url, source]),

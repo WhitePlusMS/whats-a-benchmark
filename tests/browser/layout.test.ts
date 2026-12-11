@@ -62,6 +62,22 @@ async function widths(
   );
 }
 
+test("损坏的详情响应会进入重新加载入口，重试后恢复评测页面", async (t) => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  let damaged = true;
+  await page.route("**/details/human-eval.*.json", route => damaged
+    ? route.fulfill({ json: { id: "human-eval" } })
+    : route.continue());
+  await page.goto(origin + "/benchmarks/human-eval/");
+  const retry = page.getByRole("button", { name: "重新加载", exact: true });
+  await retry.waitFor();
+  damaged = false;
+  await retry.click();
+  await page.getByRole("heading", { name: "HumanEval", exact: true }).waitFor();
+  assert.equal(await retry.count(), 0);
+});
+
 test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶时紧贴实际页眉", async (t) => {
   const page = await visit("/benchmarks/mmlu-pro/");
   t.after(() => page.close());

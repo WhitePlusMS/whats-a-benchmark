@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
-import { splitBenchmark, restoreBenchmark, type CatalogSummary, type BenchmarkDetail } from "../src/lib/catalogDelivery";
+import { splitBenchmark, restoreBenchmark, type CatalogSummary } from "../src/lib/catalogDelivery";
 import { compositionSample } from "../src/lib/sampleAccess";
 import { loadCatalogInclusion } from "./catalog-inclusion";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { parse, type DefaultTreeAdapterTypes } from "parse5";
 import {
   loadContent,
   publicProjection,
@@ -47,7 +48,7 @@ async function verifyCatalogDelivery(directory: string, workspace: ContentWorksp
     const body = await readFile(join(directory, "details", file));
     assert.equal(createHash("sha256").update(body).digest("hex").slice(0, 16), version,
       `详情文件哈希不符：${file}`);
-    const detail: BenchmarkDetail = JSON.parse(body.toString("utf8"));
+    const detail: unknown = JSON.parse(body.toString("utf8"));
     assert.deepEqual(restoreBenchmark(row, detail), JSON.parse(JSON.stringify(item)), item.id);
   }
   return detailFiles;
@@ -97,6 +98,44 @@ export async function verifyPublicFiles(
       );
     }
 }
+function* htmlAssetReferences(node: DefaultTreeAdapterTypes.Node): Generator<string> {
+  if ("attrs" in node) {
+    const attr = (name: string) => node.attrs.find(attribute => attribute.name === name)?.value;
+    if (node.tagName === "script") {
+      const src = attr("src");
+      if (src !== undefined) yield src;
+    } else if (node.tagName === "link") {
+      const rel = attr("rel")?.toLowerCase().split(/\s+/) ?? [];
+      const as = attr("as")?.toLowerCase();
+      const href = attr("href");
+      if (href !== undefined && (
+        rel.includes("stylesheet") || rel.includes("modulepreload") ||
+        (rel.includes("preload") && (as === "script" || as === "style"))
+      )) yield href;
+    }
+  }
+  if ("childNodes" in node)
+    for (const child of node.childNodes) yield* htmlAssetReferences(child);
+}
+
+async function verifyHtmlAssets(directory: string, files: string[]) {
+  // 按发布基路径解析根相对资源，按各级 HTML 的位置解析相对资源。
+  const deployment = new URL(process.env.BASE_PATH || "/", "https://preview.invalid/");
+  const output = new Set(files);
+  for (const file of files.filter(name => name.endsWith(".html"))) {
+    const page = new URL(file, deployment);
+    const html = await readFile(join(directory, file), "utf8");
+    for (const reference of htmlAssetReferences(parse(html))) {
+      assert(reference.trim(), `静态资源引用为空：${file}`);
+      const url = new URL(reference, page);
+      if (url.origin !== deployment.origin) continue;
+      assert(url.pathname.startsWith(deployment.pathname) &&
+        output.has(decodeURIComponent(url.pathname.slice(deployment.pathname.length))),
+      `静态资源引用缺失：${file} → ${reference}`);
+    }
+  }
+}
+
 export async function verifyBuild(root = process.cwd()) {
   const workspace = await loadContent(root);
   const directory = join(root, "dist");
@@ -104,10 +143,12 @@ export async function verifyBuild(root = process.cwd()) {
   const expected = workspace.entries
     .map((entry) => `benchmarks/${entry.id}/index.html`)
     .sort();
-  const actual = (await listFiles(directory)).filter((name) =>
+  const files = await listFiles(directory);
+  const actual = files.filter((name) =>
     name.startsWith("benchmarks/"),
   );
   assert.deepEqual(actual, expected, "详情页面存在遗漏或删除残留");
+  await verifyHtmlAssets(directory, files);
   console.info(`[build] Verified ${workspace.entries.length} reconstructed benchmark records.`);
   return workspace;
 }

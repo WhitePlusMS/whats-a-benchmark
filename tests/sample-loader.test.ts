@@ -83,6 +83,35 @@ test("sample loading waits for mount, cancels changes, and rejects stale respons
   assert.equal(requests[2]!.signal.aborted, true);
 });
 
+test("样例请求超时会显示错误，重新加载使用独立的超时信号", async (t) => {
+  const deadline = new AbortController();
+  let deadlines = 0;
+  t.mock.method(AbortSignal, "timeout", (ms: number) => {
+    assert.equal(ms, 15_000);
+    return ++deadlines === 1 ? deadline.signal : new AbortController().signal;
+  });
+  t.mock.method(console, "error", () => {});
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (_url: string, init: RequestInit) => {
+    if (++calls === 2) return Response.json(sampleFile("selected"));
+    return new Promise<Response>((_, reject) => {
+      init.signal?.addEventListener("abort", () => reject(init.signal?.reason), { once: true });
+    });
+  });
+  const scope = effectScope();
+  t.after(() => scope.stop());
+  const loader = scope.run(() => useSampleLoader(() => "selected", () => true, "/"))!;
+  deadline.abort(new DOMException("超时", "TimeoutError"));
+  await settle();
+  assert.equal(loader.error.value, true);
+
+  loader.reload();
+  await settle();
+  assert.equal(loader.error.value, false);
+  assert.equal(loader.data.value?.benchmarkId, "selected");
+  assert.equal(deadlines, 2);
+});
+
 test("sample loading exposes malformed responses and retries cleanly", async (t) => {
   const failures: unknown[][] = [];
   t.mock.method(console, "error", (...args: unknown[]) => failures.push(args));

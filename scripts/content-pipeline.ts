@@ -10,7 +10,9 @@ import {
   lstat,
   stat,
   realpath,
+  rmdir,
 } from "node:fs/promises";
+import { setTimeout as sleep } from "node:timers/promises";
 import { resolve, relative, dirname, join, sep, isAbsolute } from "node:path";
 import { createHash } from "node:crypto";
 import { splitBenchmark } from "../src/lib/catalogDelivery";
@@ -363,6 +365,28 @@ async function writeCatalogDelivery(next: string, catalog: ReturnType<typeof pub
 }
 
 export async function generateContent(root = process.cwd()) {
+  const lock = join(root, ".content-generation.lock");
+  const deadline = performance.now() + 60_000;
+  // mkdir 的排他性覆盖不同 npm 进程，锁内读取的是本次实际发布的数据。
+  while (true) {
+    try {
+      await mkdir(lock);
+      break;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      if (performance.now() >= deadline)
+        throw new Error("等待内容生成超时。若上一进程异常退出，确认没有生成任务后移除 .content-generation.lock 再重试。");
+      await sleep(100);
+    }
+  }
+  try {
+    return await generateContentWithLock(root);
+  } finally {
+    await rmdir(lock);
+  }
+}
+
+async function generateContentWithLock(root: string) {
   // Complete validation before replacing previously generated output.
   const workspace = await loadContent(root);
   const projection = publicProjection(workspace, loadCatalogInclusion(root));

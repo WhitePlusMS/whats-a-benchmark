@@ -1,7 +1,8 @@
 import type { RouteLocationNormalized } from "vue-router";
 import { byId } from "./catalog";
 import { detailPath } from "./directory";
-import { restoreBenchmark, type BenchmarkDetail } from "../lib/catalogDelivery";
+import { restoreBenchmark } from "../lib/catalogDelivery";
+import { fetchJson } from "../lib/fetchJson";
 import { compositionSample } from "../lib/sampleAccess";
 import type { Benchmark } from "../types/benchmark";
 
@@ -19,14 +20,12 @@ export async function loadBenchmark(id: string, signal: AbortSignal): Promise<Be
   const summary = byId.get(id);
   if (!summary) throw new Error(`Unknown benchmark: ${id}`);
   const path = detailPath(id);
-  let data: BenchmarkDetail;
+  let data: unknown;
   if (import.meta.env.SSR) {
     const { readFile } = await import("node:fs/promises");
     data = JSON.parse(await readFile(`.generated/public/${path}`, "utf8"));
   } else {
-    const response = await fetch(import.meta.env.BASE_URL + path, { signal });
-    if (!response.ok) throw new Error(`Detail HTTP ${response.status}: ${id}`);
-    data = await response.json();
+    data = await fetchJson(import.meta.env.BASE_URL + path, signal);
   }
   return restoreBenchmark(summary, data);
 }

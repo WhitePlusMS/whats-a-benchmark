@@ -2,6 +2,7 @@ import { ref, watch } from "vue";
 import type { SampleFile } from "../types/benchmark";
 /** 复用构建时的题集契约，避免客户端题型规则再次分叉。 */
 import { sampleSetSchema } from "../content/schema";
+import { fetchJson } from "../lib/fetchJson";
 function readSampleFile(value: unknown, benchmarkId: string): SampleFile {
   if (!value || typeof value !== "object" || !("benchmarkId" in value) || value.benchmarkId !== benchmarkId)
     throw new Error("Invalid sample file");
@@ -29,11 +30,8 @@ export function useSampleLoader(
       const controller = new AbortController();
       onCleanup(() => controller.abort());
       try {
-        const response = await fetch(`${baseUrl}samples/${benchmarkId}.json`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`Sample HTTP ${response.status}`);
-        const result = readSampleFile(await response.json(), benchmarkId);
+        const payload = await fetchJson(`${baseUrl}samples/${benchmarkId}.json`, controller.signal);
+        const result = readSampleFile(payload, benchmarkId);
         if (!controller.signal.aborted) data.value = result;
       } catch (cause) {
         if (!controller.signal.aborted) {
