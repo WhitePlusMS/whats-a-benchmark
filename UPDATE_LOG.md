@@ -3590,3 +3590,5 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 新增 docs/research/campaign/manual_boundaries.py 和 manual-boundaries.json。对生产人工记录校验器执行 11 次独立检查，记录格式完整但错误宣称统一次数为 2 时的漏检，限定格式检查可支持的结论。
 
 - 新增 docs/research/campaign/group-b 的 run.py、cases.json、evidence.json、README.md，以及 group-d 的 experiment.py、cases.json、evidence.json、report.md。前者记录 HumanEval、3DSRBench、API Perf 共 56 项实验，后者记录 AA-Image-T2I 的 20 项核验及不可独立复算的边界。仅影响研究资料。
+
+- 新增 docs/research/campaign/group-c 下的 facts.py、fact-evidence.json、cases.json、publication.mjs、publication.json、allowlist.mjs、permissions.json 和 compile_probe.py，记录两卡证据、合成污染与权限实验。新增 version_and_consumer.py、summarize.py、覆盖矩阵、回归案例、成本报告及架构决定，并补全 verification-campaign-report.md。八卡的发现和五个漏检均留在研究目录；不改变站点和正式数据。
