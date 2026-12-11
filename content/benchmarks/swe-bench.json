@@ -29,12 +29,13 @@
   "version": "原始 SWE-bench",
   "metric": {
     "name": "任务成功率",
-    "description": "核心指标为在明确 split 中同时通过 FAIL_TO_PASS 与 PASS_TO_PASS 测试的任务比例（resolved rate）。分数受 agent scaffold、模型输入上下文、工具权限、生成预算、patch 提交规则、容器镜像、测试超时及 evaluator 版本影响；比较时必须标注这些实验配置。论文早期结果只对应论文中的模型、运行参数和历史数据/harness，不可作为当前榜单成绩。",
+    "description": "核心指标是在指定 split 中被评测器判为完全解决的任务比例（resolved rate）。固定实现的 PASS_AND_FAIL 模式要求 FAIL_TO_PASS 修复测试和 PASS_TO_PASS 回归检查均获满分。评测器将 PASSED 和预期失败（XFAIL）计作通过，跳过（SKIPPED）仅在 PASS_TO_PASS 中计作维持。分数受 agent scaffold、模型输入上下文、工具权限、生成预算、patch 提交规则、容器镜像、测试超时及 evaluator 版本影响；比较时必须标注这些实验配置。论文早期结果只对应论文中的模型、运行参数和历史数据/harness，不可作为当前榜单成绩。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2310.06770",
       "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
-      "https://github.com/SWE-bench/SWE-bench"
+      "https://github.com/SWE-bench/SWE-bench",
+      "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py"
     ]
   },
   "limitations": [
@@ -158,6 +159,11 @@
       "label": "原问题 12981",
       "url": "https://github.com/astropy/astropy/issues/12981",
       "role": "data"
+    },
+    {
+      "label": "固定评测器实现与完整解决判定",
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py",
+      "role": "code"
     }
   ],
   "status": "published",

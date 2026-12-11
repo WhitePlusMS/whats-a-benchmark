@@ -1,5 +1,20 @@
 # 更新说明
 
+## 第一批核验收尾
+
+- 将 content/benchmarks/mmmu.json 的两处评分源码引用固定到实际审读提交 b26bdefc，下载文件的 SHA-256 与逐卡档案一致。tests/stock-pilot-facts.test.ts 新增固定链接回归，便于持续复核两种题型的评分说明。
+
+## 2026-12-11 · 存量内容核验第一批
+
+从历史 578 张待核验卡中选取七类 30 张。按六字段契约逐项审读，保留风险、来源定位、实际复算和临时副本错误注入记录。本批涉及的正式文件如下。
+
+- `content/benchmarks/aa-agentperf.json` 澄清动态前缀在每阶段每条轨迹开头设置。
+- `content/benchmarks/speed-bench.json` 区分浮动论文入口与固定 v1，保留版本历史并增加首版定位。
+- `content/benchmarks/mmmu.json` 将总体准确率明确为同时覆盖选择题和开放题，补充官方判分实现。
+- `content/benchmarks/pusht.json` 区分覆盖率、归一化奖励、回合成功及 500 回合汇总；对齐严格阈值并修正已有录像的解释，保留原记录。
+- `content/benchmarks/swe-bench.json` 将原版评测的 resolved rate 解释限定到固定 harness 的通过与维持语义，补充源码。
+- `tests/stock-pilot-facts.test.ts` 为上述五张卡各增加一项针对错误字段的固定回归。
+
 ## 2026-12-11 · 修正三张评测卡的事实说明
 
 - `content/benchmarks/dpg-bench.json` 修正 ELLA 论文身份、发布日、原 CSV 标识及评分来源，说明总分和分类分分别使用哪一组结果。
