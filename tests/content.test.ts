@@ -7,13 +7,18 @@ import {
   readFile,
   writeFile,
   rm,
+  rmdir,
   cp,
   unlink,
+  link,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
 import { join, resolve, dirname } from "node:path";
 import { entrySchema, sampleSchema } from "../src/content/schema";
 import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
+import { withContentWorkspaceLock } from "../scripts/content-workspace-lock";
 import {
   loadContent,
   generateContent,
@@ -687,11 +692,74 @@ test("构建校验拒绝深层 HTML 引用缺失的本地脚本或样式", async
   }
 });
 
-test("C12 重叠的维护写操作不能同时提交，释放锁后可重试", async (t) => {
+test("C12 两次并发创建同一草稿只有一次成功，原文件保持完整", async (t) => {
   const { root } = await fixture(t);
-  const outcomes = await Promise.allSettled(["alpha", "beta"].map(id => createDraft(root, id)));
+  const outcomes = await Promise.allSettled([createDraft(root, "alpha"), createDraft(root, "alpha")]);
   assert.equal(outcomes.filter(result => result.status === "fulfilled").length, 1);
+  const failure = outcomes.find(result => result.status === "rejected");
+  assert.equal((failure?.reason as NodeJS.ErrnoException | undefined)?.code, "EEXIST");
+  const path = join(root, "content/benchmarks/alpha.json");
+  const draft = JSON.parse(await readFile(path, "utf8"));
+  await writeJson(path, { ...draft, name: "已编辑的草稿" });
+  const previous = await readFile(path);
+  // 模拟已登记草稿但未清理临时名称，重试也不能截断链接指向的文件。
+  await link(path, `${path}.tmp`);
+  await assert.rejects(createDraft(root, "alpha"), { code: "EEXIST" });
+  assert.deepEqual(await readFile(path), previous);
+  assert.equal((await loadContent(root)).documents.find(doc => doc.id === "alpha")?.status, "draft");
   await createDraft(root, "after");
+});
+
+test("内容生成与草稿创建、删除共用锁，并等待维护中的工作区恢复完整", async (t) => {
+  const { root } = await fixture(t);
+  const partial = join(root, "content/benchmarks/partial.json");
+  // 模拟维护侧进行中的写入。生成只有等锁释放后才能读目录。
+  const { generation, draft, deletion } = await withContentWorkspaceLock(root, async () => {
+    await writeFile(partial, "{");
+    const generation = generateContent(root);
+    const draft = createDraft(root, "new-draft");
+    const deletion = deleteEntry(root, "mmlu-pro");
+    const pending = Promise.allSettled([generation, draft, deletion]);
+    try {
+      assert.equal(await Promise.race([pending.then(() => false), sleep(150, true)]), true);
+    } finally {
+      await unlink(partial);
+    }
+    return { generation, draft, deletion };
+  });
+  const [snapshot] = await Promise.all([generation, draft, deletion]);
+  await verifyPublicFiles(join(root, ".generated/public"), snapshot, root);
+  const final = await generateContent(root);
+  assert.equal(final.entries.length, 0);
+  assert.deepEqual(final.documents.map(doc => doc.id), ["new-draft"]);
+});
+
+test("进程异常退出保留工作区锁，确认退出并移除锁后可恢复", async (t) => {
+  const { root } = await fixture(t);
+  const child = spawnSync(process.execPath, [
+    "--import", "tsx", "--input-type=module", "-e",
+    `
+      import { writeFile } from "node:fs/promises";
+      import { join } from "node:path";
+      import { withContentWorkspaceLock } from "./scripts/content-workspace-lock.ts";
+      const root = process.argv[1];
+      await withContentWorkspaceLock(root, async () => {
+        await writeFile(join(root, "content/benchmarks/interrupted.json.tmp"), "{");
+        process.exit(17);
+      });
+    `,
+    root,
+  ], { encoding: "utf8", timeout: 10_000 });
+  assert.equal(child.status, 17, child.stderr);
+  await assert.rejects(
+    withContentWorkspaceLock(root, async () => assert.fail("残留锁仍在生效"), 0),
+    /等待内容工作区超时/,
+  );
+  // 已收到子进程的退出状态，可以安全地移除它留下的空锁目录。
+  await rmdir(join(root, ".content-workspace.lock"));
+  await createDraft(root, "interrupted");
+  const result = await generateContent(root);
+  assert.equal(result.documents.find(doc => doc.id === "interrupted")?.status, "draft");
 });
 
 test("C17 月份锚点与合法报告 ID 不能重合", async () => {

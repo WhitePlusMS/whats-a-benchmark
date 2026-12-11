@@ -1,7 +1,9 @@
-import { appendFile, writeFile, rename, unlink, mkdir, rmdir } from "node:fs/promises";
+import { appendFile, writeFile, rename, unlink, link, rm } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { idSchema } from "../src/content/schema";
 import { readJson, loadContent, deletionImpact } from "./content-pipeline";
+import { withContentWorkspaceLock } from "./content-workspace-lock";
 
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -24,33 +26,20 @@ async function logChange(root: string, message: string) {
     );
   }
 }
-/** mkdir 在不同 CLI 进程间互斥；忙时退出，由调用方重试整个操作。 */
-async function withWriteLock<T>(root: string, write: () => Promise<T>) {
-  const lock = join(root, ".content-maintenance.lock");
-  try {
-    await mkdir(lock);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "EEXIST")
-      throw new Error("内容维护正在进行。若上次进程异常退出，确认没有写入进程后移除 .content-maintenance.lock 再重试。");
-    throw error;
-  }
-  try {
-    return await write();
-  } finally {
-    await rmdir(lock);
-  }
-}
 export async function createDraft(root: string, id: string) {
-  return withWriteLock(root, async () => {
+  return withContentWorkspaceLock(root, async () => {
     const path = entryPath(root, id);
     const template = record(
       await readJson(join(root, "content/templates/benchmark.json")),
     );
-    await writeFile(
-      path,
-      JSON.stringify({ ...template, id, status: "draft" }, null, 2) + "\n",
-      { flag: "wx" },
-    );
+    // 先写完临时文件再登记正式文件名。link 会拒绝已存在的条目。
+    const temporary = `${path}.${randomUUID()}.tmp`;
+    try {
+      await writeFile(temporary, JSON.stringify({ ...template, id, status: "draft" }, null, 2) + "\n");
+      await link(temporary, path);
+    } finally {
+      await rm(temporary, { force: true });
+    }
     await logChange(root, `新建 content/benchmarks/${id}.json 草稿，尚不公开`);
     return path;
   });
@@ -61,7 +50,7 @@ export async function setStatus(
   status: "published" | "draft" | "archived",
   note?: string,
 ) {
-  return withWriteLock(root, async () => {
+  return withContentWorkspaceLock(root, async () => {
     const path = entryPath(root, id);
     const value = { ...record(await readJson(path)), status };
     const next: Record<string, unknown> = value;
@@ -86,7 +75,7 @@ export async function inspectDeletion(root: string, id: string) {
   return deletionImpact(workspace, id);
 }
 export async function deleteEntry(root: string, id: string) {
-  return withWriteLock(root, async () => {
+  return withContentWorkspaceLock(root, async () => {
     const impact = await inspectDeletion(root, id);
     if (impact.references.length)
       throw new Error(

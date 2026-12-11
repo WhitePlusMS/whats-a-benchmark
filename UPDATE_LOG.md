@@ -9,6 +9,13 @@
 - `tests/content.test.ts`、`tests/sample-loader.test.ts` 和 `tests/browser/layout.test.ts` 覆盖损坏详情及重试、并发生成和失败后重试、样例超时，以及构建资源缺失。
 - 本地通过 293 项 Node 测试、8 项 Chromium 测试及内容校验。根路径与 GitHub Pages 子路径的生产构建均通过，分别核验 597 条评测记录、606 个静态页面和 Pages 404。
 
+## 2026-12-11 · 统一生成与内容维护的工作区锁
+
+- `scripts/content-workspace-lock.ts`、`scripts/content-pipeline.ts`、`scripts/content-maintenance.ts` 和 `.gitignore` 将内容生成、草稿创建、状态更新及删除统一到同一把跨进程锁。并发请求最多等待 60 秒。正常结束或抛出异常时释放锁，进程被中止后由操作者确认生成和维护进程均已退出，再移除空锁目录。
+- `scripts/content-maintenance.ts` 为每次创建分配独立临时文件，先写完再登记正式文件名。进程中止时，生成器能忽略临时文件，后续创建也不会截断遗留临时链接指向的已登记条目。
+- `tests/content.test.ts` 增加生成与草稿创建、删除之间的并发回归，以及子进程中止后的锁恢复验证。
+- TypeScript 检查、295 项 Node 测试和 8 项 Chromium 测试均通过。根路径与 GitHub Pages 子路径构建均校验了 597 条评测记录、606 个静态页面和 Pages 404。
+
 ## 2026-12-08 · PR #143 接入主线的生成失败恢复流程
 
 - `scripts/content-pipeline.ts` 将摘要、路由索引、按内容哈希命名的单项详情及紧凑样例写进 `replaceGenerated` 提供的同一临时目录。所有文件写完才替换上一版，附件复制与换入失败恢复沿用主线流程。
