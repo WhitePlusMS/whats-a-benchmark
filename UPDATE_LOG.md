@@ -3583,3 +3583,4 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 ## 2026-12-11 · 综合核验研究分支启动
 
 新增 docs/research/campaign/verification-campaign-report.md，登记分支基线、八张卡与四个并行工作组，供后续实验逐批核对。只修改研究文档。
+- A 组新增 group-a/run.py、cases.json、evidence.json。读取八份固定证据，使用内存副本执行数量、配置、行号与冲突记录变异及恢复，26 条记录通过预期与六字段检查。
