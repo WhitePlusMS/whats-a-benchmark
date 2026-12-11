@@ -15,4 +15,3 @@ test("SugarCrepe scopes bias reduction to the two text-only baselines", async ()
   assert.match(evidence.text, /Vera.*语法模型.*接近随机猜测的 50%/);
   assert.match(evidence.text, /仅覆盖这两种检测方法/);
 });
-
