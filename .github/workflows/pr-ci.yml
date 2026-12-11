@@ -21,6 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Run offline verification regressions
+        run: |
+          python3 -m venv "$RUNNER_TEMP/verification-env"
+          source "$RUNNER_TEMP/verification-env/bin/activate"
+          python -m pip install "pyarrow>=18" "PyYAML>=6" "requests>=2.32"
+          python -m unittest discover -s tests -p 'test_verify_gsm8k.py'
       - run: npm ci
       - run: npm run typecheck
       - run: npm run validate

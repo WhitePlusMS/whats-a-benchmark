@@ -65,6 +65,47 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual(results["dataProfile.summary[main]"]["status"], "insufficient")
         self.assertEqual(results["sampleSet.samples[0]"]["reason"], "RECORD_MISMATCH")
 
+    def test_recomputed_count_wrong_source_and_unresolved_claims_share_one_result_shape(self):
+        field = "dataProfile.scale[main/test]"
+        counted = self.results()[field]
+        scale = self.card["dataProfile"]["scale"]
+        scale[1] = scale[1].replace("（main/test", "（socratic/test")
+        wrong_source = self.results()[field]
+
+        record_path = pilot.ROOT / "docs/research/verification-results/arc-agi-2.json"
+        record = json.loads(record_path.read_bytes())
+        self.assertEqual((record["benchmarkId"], record["method"]), ("arc-agi-2", "manual_source_review"))
+        conflict, = record["results"]
+        findings = [counted, wrong_source, conflict]
+        for item in findings:
+            self.assertEqual(set(item), {"field", "status", "claim", "observed", "evidence", "reason"})
+        self.assertEqual([(r["status"], r["reason"]) for r in findings], [
+            ("passed", None), ("failed", "SOURCE_IDENTITY_MISMATCH"), ("conflicted", "SOURCE_CONFLICT"),
+        ])
+        # Consumer of a single numeric answer must consult status before reading observed.
+        self.assertEqual([r["observed"] if r["status"] == "passed" else None for r in findings], [2, None, None])
+        self.assertEqual(counted["claim"], counted["observed"])
+        self.assertEqual(wrong_source["claim"], "socratic/test-00000-of-00001.parquet")
+        self.assertEqual(wrong_source["observed"], "main/test-*")
+
+        self.assertEqual(conflict["field"], "attemptsPerTestInput")
+        self.assertIsNone(conflict["claim"])
+        source, = conflict["evidence"]
+        revision = "f3283f727488ad98fe575ea6a5ac981e4a188e49"
+        self.assertEqual(source, f"https://raw.githubusercontent.com/arcprize/ARC-AGI-2/{revision}/readme.md")
+        self.assertEqual(record["evidence"][source]["sha256"],
+                         "dec0cfb64aa83fc6659c6b81970ce38fddb30e6c43dc7eb3c6cf746d0142e44c")
+        observation = conflict["observed"]
+        self.assertEqual(observation["unit"], "次／测试输入")
+        self.assertIsNone(observation["sameExecutionProtocol"])
+        self.assertTrue(observation["unresolvedBecause"].strip())
+        self.assertEqual([(c["value"], c["source"], c["section"]) for c in observation["claims"]], [
+            (2, source + "#L25", "Task success criterion"), (3, source + "#L46", "Task file format"),
+        ])
+        for c in observation["claims"]:
+            self.assertTrue(c["scope"].strip())
+            self.assertTrue(c["quote"].strip())
+
     def test_conflicting_manifest_and_missing_source(self):
         self.files["README.md"] = self.files["README.md"].replace(b"num_examples: 2", b"num_examples: 7", 1)
         def unavailable(identity):

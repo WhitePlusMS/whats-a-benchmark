@@ -62,24 +62,17 @@ ARC Prize Foundation 发布的 Abstraction and Reasoning Corpus 第二代，面�
 
 ### 字段核验结果
 
-以下记录用于本次编辑判断。只有在描述固定段落或明确赛事时才可引用单个次数；目录摘要、卡片指标和问答若省略条件，均应保留两条主张或略去次数。
+独立 JSON 记录保存了两条主张、逐条出处、适用条件和未解决原因，复用 GSM8K 现有的六个结果字段。报告级的 `method` 标明本次由人工审读固定来源。[读取核验结果](../verification-results/arc-agi-2.json)
 
-```json
-{
-  "benchmark": "arc-agi-2",
-  "field": "attemptsPerTestInput",
-  "documentRevision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
-  "claims": [
-    { "id": "A", "value": 2, "source": "readme.md#L25" },
-    { "id": "B", "value": 3, "source": "readme.md#L46" }
-  ],
-  "status": "source_conflict",
-  "sameUnit": true,
-  "sameExecutionProtocol": null,
-  "resolvedValue": null,
-  "allowUnqualifiedAssertion": false
-}
-```
+| 同一套结果字段 | GSM8K 数量可复算 | GSM8K 数量相同但错源 | ARC-AGI-2 两段文字冲突 |
+| --- | --- | --- | --- |
+| `status` / `reason` | `passed` / 空 | `failed` / `SOURCE_IDENTITY_MISMATCH` | `conflicted` / `SOURCE_CONFLICT` |
+| `field` / `claim` | 指定划分 / 作者题数 | 同一划分 / 作者引用的分片路径 | 每个测试输入的尝试次数 / 空，尚无可核验的统一值 |
+| `observed` / `evidence` | 实际行数 / 固定清单和 Parquet 分片 | 官方清单要求的路径模式 / 固定清单 | 两条带条件的主张及未解决原因 / 同一固定文件的两个行号 |
+
+对这三个用例，读者首先读取 `status`。只有 `passed` 的数量记录可把 `observed` 作为该划分的确定值；`failed` 保留错源诊断，`conflicted` 保留可分开引用的主张。后两项的统一数值均为空，状态仍须分别传递给下游。回归用例直接调用原 GSM8K 核验器，再读取 ARC 的人工记录。这个试验验证结果的表达能力，尚未覆盖跨版本或论文与代码之间的冲突。[离线回归](../../../tests/test_verify_gsm8k.py)
+
+2026-12-11 用 GSM8K 核验器重读 7 份固定证据，原卡 13 项通过。`main/test` 和 `socratic/test` 各有 1,319 条；在内存副本中保留题数，仅把前者引用的文件改为后者，得到 `failed / SOURCE_IDENTITY_MISMATCH`。用同一读取条件处理正常、错源和 ARC 三条结果，确定值依次为 1,319、空、空。离线回归用等行数的小分片复现这个区别，ARC 读取版本库内的人工记录。[GSM8K 固定清单](https://huggingface.co/datasets/openai/gsm8k/blob/740312add88f781978c0658806c59bc2815b9866/README.md)
 
 可公开写作“该版 ARC-AGI-2 README 的任务成功准则写每个测试输入允许 2 次尝试，文件格式段写 3 次。”若页面明确讨论 ARC Prize 2026，可写“该届比赛要求每个测试输入提交两个候选输出。”任何将其改写为“ARC-AGI-2 一律允许 2 次”或“一律允许 3 次”的摘要，都不通过本项核验。后续若发布方修订任一段或明确两段适用条件，记录新的固定版本并重新判定，保留这次观察。[A](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L25) · [B](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L46) · [2026 赛道](https://arcprize.org/competitions/2026/arc-agi-2#scoring-methodology)
 
