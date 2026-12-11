@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-12 · 对齐最终轮事实修复的页面口径
+
+- `content/benchmarks/roboflow-vision-evals.json` 同步两项总分的评分名称，明确在专项内共享样本。引用官方退役页补回视觉推理裁判和三次运行的半极差说明，标明旧五项聚合来自本站历史记录。
+- `content/benchmarks/scanqa.json` 统一版本、摘要和详细统计中的问题单位，摘要保留答案数和去重问题数。 `content/benchmarks/safe-teen.json` 将版本对应到论文 v1 和 12 月榜单，补回 10 月作者报告中的 17 个模型。
+- `content/benchmarks/balrog-nethack.json` 给评分字段补论文附录。 `content/benchmarks/mka.json` 记录发布说明标题与元数据的差异。 `content/benchmarks/deep-swe-v1-1.json` 补充公开配置的 Pass@1 分母。 `content/benchmarks/openvibeeval.json` 明确默认排序和 Adjusted Score 分列。
+- `tests/catalog-final-facts.test.ts` 增加页面显示字段、历史评分、来源和评分限制的回归检查。样例、附件和关联字段保持原样。
+
 ## 2026-12-11 · 修复最终轮存量评测卡事实错误
 
 - `content/benchmarks/balrog-nethack.json` 修正 metric.description。FAIL: 去掉独立里程碑成就合成项。表述为依据人类数据分别按到达深度和经验等级换算进度并取最大，区分游戏原生分数。
