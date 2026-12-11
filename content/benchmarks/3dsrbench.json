@@ -27,11 +27,11 @@
       }
     ],
     "taskExample": {
-      "title": "CircularEval 与 FlipEval 协同评测流程（3DSRBench v1）",
+      "title": "选项轮换、图像翻转与结果汇总（3DSRBench v1）",
       "steps": [
-        "对每道原始选择题同时构造选项循环置换变体（CircularEval）与图像水平镜像翻转伴随左右关系反转的 FlipEval 变体（如 VIN6MS3J 与 VIN6MS3J-flip）。",
-        "模型分别在原图与翻转/置换变体上作答并输出单个选项字母（A–D）。",
-        "compute_3drbench_results_circular.py 将同一题号（去掉 `-flip` 后缀）下的全部变体得分相乘，全部答对才计为通过，并按高度、位置、朝向与多物体 4 大类汇总。"
+        "论文用 CircularEval 轮换选项顺序，同一道题在所有轮次都答对才算通过。",
+        "FlipEval 水平翻转图像生成新题。左右关系题的答案可能随之改变，高度比较等问题的答案通常相同。",
+        "固定版本汇总脚本检查题号倒数第二个字符。若为连字符，就截去末尾两个字符：VIN6MS3J-1 归入 VIN6MS3J，VIN6MS3J-flip-1 归入 VIN6MS3J-flip。原图与翻转图分别成组。"
       ],
       "note": "Hugging Face 公开 Parquet 含 5,157 行含翻转增广的 MS-COCO 题项；官方项目页另展示基于 HSSD 渲染的常见与非常见相机 6D 视角对比定性示例。",
       "sourceUrl": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py"
@@ -56,11 +56,11 @@
     "3D Spatial Reasoning Benchmark"
   ],
   "researchStatus": "pass-with-limitations",
-  "verifiedAt": "2026-12-06",
+  "verifiedAt": "2026-12-11",
   "related": [],
   "officialDefinition": {
     "summary": "通过互补样本对与水平翻转校验，全面评估模型在高度、位置、朝向与多物体关系上的三维空间推理。",
-    "task": "结合单张真实场景图像或不同相机 6D 视角渲染的合成室内图像，回答涵盖高度、位置、朝向及多物体三维关系的 12 类细分选择题，并以 CircularEval 与 FlipEval 检验答案一致性。",
+    "task": "结合单张真实场景图像或不同相机 6D 视角渲染的合成室内图像，回答涵盖高度、位置、朝向及多物体三维关系的 12 类细分选择题，并通过选项轮换考查作答一致性，通过水平翻转扩充评测题目。",
     "sourceUrls": [
       "https://arxiv.org/abs/2412.07825",
       "https://3dsrbench.github.io/",
@@ -129,8 +129,8 @@
     ]
   },
   "metric": {
-    "name": "CircularEval 与 FlipEval 联合准确率",
-    "description": "compute_3drbench_results_circular.py 将每道题及其选项循环置换与水平翻转（`-flip`）配对样本的正确结果相乘（全对才计 1 分），再分别计算 overall、4 大类别与 12 个细分小类的百分比准确率。",
+    "name": "按题号分组的准确率（CircularEval 汇总脚本）",
+    "description": "固定版本 5c90e42 的脚本将同组各轮的命中值相乘，再对各组得分取平均，以百分比报告总体、4 个大类及 12 个细分类别的准确率。分组键保留 -flip，因此原图组与翻转图组分别计分。",
     "direction": "higher",
     "sourceUrls": [
       "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py",
@@ -139,7 +139,7 @@
   },
   "limitations": [
     {
-      "text": "Hugging Face 公开 Parquet 仅包含基于 MS-COCO 图像的 5,157 行评测题项，未将 HSSD 多视角合成切分一并打包进该 Parquet；此外采用 CircularEval 与 FlipEval 连乘判定严格度明显高于单轮直接问答准确率，对比不同榜单成绩时须核对是否启用联合一致校验。",
+      "text": "公开 Parquet 提供 5,157 行基于 MS-COCO 的题项，HSSD 多视角合成切分另行描述。比较成绩时，需核对所用切分、是否使用翻转增广，以及是否要求所有选项轮换都答对。",
       "sourceUrls": [
         "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
         "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py"

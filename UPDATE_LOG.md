@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-11 · 修正 3DSRBench 公开评分说明
+
+- `content/benchmarks/3dsrbench.json` 更正流程、指标名称、指标说明与比较限制，区分选项轮换和图像翻转增广。固定脚本保留字面后缀 `-flip`，原图及翻转图分别成组。更新本次核验日期。
+- `tests/test_verification_records.py` 在既有四行反例旁检查卡片实际发布的流程和指标，拦截原错误句回流。GSM8K 同数错源、ARC-AGI-2 的 2/3 次冲突、3DSRBench 的历史失败记录继续进入同一 PR 必需检查。本地 10 项 Python 回归通过。
+- 本轮 3DSRBench 卡片审读、改写与定向测试用时 38 秒（北京时间 11:26:47–11:27:25，Codex 会话墙钟，不含等待 CI 与部署）；人工独立复核工时无记录。此前复核的历史失败记录保留其原始版本指针。
+
 ## 2026-12-11 · 固定六字段契约，验收人工记录，复核 3DSRBench
 
 - `docs/research/verification-result.schema.json` 固定六个必填字段、四种已有状态和原因码规则。`scripts/verify_gsm8k.py` 在生成结果时应用此契约，正常与错源结果的数据格式保持一致。`docs/adr/0004-gsm8k-verification-pilot.md` 补充依赖、契约及离线审读命令。

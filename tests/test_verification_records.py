@@ -1,6 +1,7 @@
 import copy
 import json
 import unittest
+from pathlib import Path
 
 from jsonschema import ValidationError
 
@@ -24,6 +25,16 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(observed["hits"], [1, 1, 1, 0])
         self.assertEqual(observed["groups"], {"VIN6MS3J": 1, "VIN6MS3J-flip": 0})
         self.assertEqual(observed["overallPercent"], 50.0)
+
+    def test_public_3dsrbench_scoring_copy(self):
+        path = Path(__file__).resolve().parents[1] / "content/benchmarks/3dsrbench.json"
+        card = json.loads(path.read_bytes())
+        steps = card["embodied"]["taskExample"]["steps"]
+        self.assertIn("VIN6MS3J-flip-1 归入 VIN6MS3J-flip", steps[2])
+        self.assertIn("原图组与翻转图组分别计分", card["metric"]["description"])
+        for old in ("去掉 `-flip` 后缀", "翻转（`-flip`）配对样本的正确结果相乘",
+                    "CircularEval 与 FlipEval 连乘", "CircularEval 与 FlipEval 联合准确率"):
+            self.assertNotIn(old, json.dumps(card, ensure_ascii=False))
 
     def test_six_required_fields_status_and_reason(self):
         original = self.arc["results"][0]
