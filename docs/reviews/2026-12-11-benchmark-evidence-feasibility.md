@@ -32,3 +32,20 @@
 | HumanEval | 发布方代码先按题统计生成数和通过数，只对所有题生成数都达到的 k 输出 pass@k，最后按题求平均。 | 输入两道题的预设通过记录：第一题 2 次生成、1 次通过，第二题 1 次生成、1 次通过。预期 pass@1 为 75%，pass@2 缺席。用该例即可检验聚合与边界，无须执行模型生成的代码。[站内卡片](../../content/benchmarks/human-eval.json) · [官方评分函数](https://github.com/openai/human-eval/blob/master/human_eval/evaluation.py) |
 | LIBERO | 卡片有训练示范和第三方单次运行两种样例。官方评测函数从指定初始状态运行策略，以当前任务成功次数除以配置的评测次数。 | 将训练示范指定为模型成功率的证据，必须报证据用途错误。录制者、运行身份、任务及尝试次数都对得上，才允许发布对应运行的成绩。[站内两条样例](../../content/benchmarks/libero.json) · [官方单任务评测函数](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/libero/lifelong/metric.py) |
 | 3DSRBench | 卡片的评测流程明确写了汇总脚本会去掉 `-flip`。固定版本源码仅在编号倒数第二个字符为连字符时去掉最后两个字符，然后按所得编号把分数相乘。原样输入 `VIN6MS3J` 与 `VIN6MS3J-flip` 会得到两个不同的键。 | 标记“此脚本去掉 `-flip`”这个具体陈述与源码不符。若要核验翻转题在整个协议中如何合并，需继续检查生成评测输入和结果表的编号映射。现有证据只能支持这个脚本实际做过的步骤。[站内评测流程](../../content/benchmarks/3dsrbench.json) · [作者固定版本的汇总代码](https://huggingface.co/datasets/ccvl/3DSRBench/blob/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py) |
+
+## 3DSRBench 的四行评分复核
+
+**判定为 `failed`。** 基线卡片把“删除 `-flip`”归给了汇总脚本。作者脚本仅在题号倒数第二个字符是连字符时截掉末尾两个字符；随后按剩余题号连乘。它能把 `X-1` 并入 `X`，也会把 `X-flip-1` 并入 `X-flip`，原图与翻转图仍是两个键。[待核验的本站原句](https://github.com/WhitePlusMS/whats-a-benchmark/blob/f5f7dc51436a3485613940ce76e3bdbdcd5f2f94/content/benchmarks/3dsrbench.json#L34) · [作者脚本第 39–47 行](https://huggingface.co/datasets/ccvl/3DSRBench/blob/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py#L39)
+
+论文 §3.4 对 CircularEval 明确要求所有选项顺序均答对；同节对 FlipEval 描述水平翻转增广，以及左右关系问题可能随之改变答案。§4.1 也将翻转计入题集扩增。所核文字没有要求该脚本把一对原图与镜像共同计为一题。因此，现有证据推翻的是本站对脚本的具体解释；这次观察不足以判定论文的规则与作者程序相冲突。[ICCV 2025 定稿 §3.4、§4.1](https://openaccess.thecvf.com/content/ICCV2025/papers/Ma_3DSRBench_A_Comprehensive_3D_Spatial_Reasoning_Benchmark_ICCV_2025_paper.pdf#page=4) · [固定版本使用说明](https://huggingface.co/datasets/ccvl/3DSRBench/blob/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md#L35)
+
+**复现条件。** 使用同一修订 `5c90e42` 的 circular TSV 表头及前四行。照原顺序保留 12 列，清空评分用不到的图片列，在第 13 列追加下表的模拟命中值。在临时目录保存为 `outputs/pilot/pilot_3DSRBenchv1_openai_result.xlsx`，运行未经改动的 `python compute_3drbench_results_circular.py`，读取 `results_3DSRBenchv1.csv` 的 `pilot` 行。[固定输入文件](https://huggingface.co/datasets/ccvl/3DSRBench/blob/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1_vlmevalkit_circular.tsv) · [独立六字段记录](../research/verification-results/3dsrbench.json)
+
+| TSV 的 qid | 人工命中 | 脚本分组键 |
+| --- | ---: | --- |
+| `VIN6MS3J` | 1 | `VIN6MS3J` |
+| `VIN6MS3J-1` | 1 | `VIN6MS3J` |
+| `VIN6MS3J-flip` | 1 | `VIN6MS3J-flip` |
+| `VIN6MS3J-flip-1` | 0 | `VIN6MS3J-flip` |
+
+两组乘积为 1 和 0，原脚本输出 `overall=50.0`；按卡片所述的单组连乘则应为 0。实验只覆盖模型结果表进入汇总脚本之后的行为，未执行上游模型，空类别无样本，随机基线也不用于这个判定。此次仅保存复核记录，线上卡片原句仍待内容维护时修订。

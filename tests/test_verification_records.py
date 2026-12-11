@@ -1,0 +1,64 @@
+import copy
+import json
+import unittest
+
+from jsonschema import ValidationError
+
+from scripts.validate_verification_records import CONTRACT, DIRECTORY, validate_manual
+
+
+class RecordTests(unittest.TestCase):
+    def setUp(self):
+        self.arc = json.loads((DIRECTORY / "arc-agi-2.json").read_bytes())
+
+    def test_every_manual_record(self):
+        for path in DIRECTORY.glob("*.json"):
+            with self.subTest(path=path):
+                validate_manual(json.loads(path.read_bytes()))
+
+    def test_3dsrbench_refuted_card_claim(self):
+        record = json.loads((DIRECTORY / "3dsrbench.json").read_bytes())
+        finding, = record["results"]
+        self.assertEqual((finding["status"], finding["reason"]), ("failed", "SCORER_BEHAVIOR_MISMATCH"))
+        observed = finding["observed"]
+        self.assertEqual(observed["hits"], [1, 1, 1, 0])
+        self.assertEqual(observed["groups"], {"VIN6MS3J": 1, "VIN6MS3J-flip": 0})
+        self.assertEqual(observed["overallPercent"], 50.0)
+
+    def test_six_required_fields_status_and_reason(self):
+        original = self.arc["results"][0]
+        for key in ("field", "status", "claim", "observed", "evidence", "reason"):
+            with self.subTest(missing=key), self.assertRaises(ValidationError):
+                CONTRACT.validate({k: v for k, v in original.items() if k != key})
+        for changes in ({"extra": 1}, {"status": "verification_failed"}, {"reason": None},
+                        {"status": "passed", "reason": "SOURCE_CONFLICT"}, {"evidence": "url"}):
+            with self.subTest(changes=changes), self.assertRaises(ValidationError):
+                CONTRACT.validate({**original, **changes})
+
+    def test_incomplete_or_misdirected_evidence_is_rejected(self):
+        url = next(iter(self.arc["evidence"]))
+        source = self.arc["results"][0]["observed"]["claims"][0]["source"]
+        checks = [
+            (("evidence", url, "revision"), None),
+            (("evidence", url, "revision"), "main"),
+            (("evidence", url, "revision"), "0" * 40),
+            (("results", 0, "observed", "claims", 0, "source"), None),
+            (("results", 0, "observed", "claims", 0, "source"), url),
+            (("results", 0, "observed", "claims", 0, "source"), source.replace(url, url + ".other")),
+            (("results", 0, "observed", "claims", 1, "scope"), None),
+            (("results", 0, "observed", "claims", 1, "scope"), "  "),
+            (("results", 0, "observed", "unresolvedBecause"), None),
+            (("results", 0, "observed", "unresolvedBecause"), " "),
+        ]
+        for path, value in checks:
+            with self.subTest(path=path, value=value):
+                record = copy.deepcopy(self.arc)
+                parent = record
+                for key in path[:-1]:
+                    parent = parent[key]
+                if value is None:
+                    del parent[path[-1]]
+                else:
+                    parent[path[-1]] = value
+                with self.assertRaises(ValueError):
+                    validate_manual(record)

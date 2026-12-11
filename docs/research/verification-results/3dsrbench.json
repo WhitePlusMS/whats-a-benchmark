@@ -1,0 +1,87 @@
+{
+  "benchmarkId": "3dsrbench",
+  "method": "manual_source_review",
+  "reviewedAt": "2026-12-11",
+  "evidence": {
+    "https://raw.githubusercontent.com/WhitePlusMS/whats-a-benchmark/f5f7dc51436a3485613940ce76e3bdbdcd5f2f94/content/benchmarks/3dsrbench.json": {
+      "provider": "github",
+      "repository": "WhitePlusMS/whats-a-benchmark",
+      "revision": "f5f7dc51436a3485613940ce76e3bdbdcd5f2f94",
+      "filePath": "content/benchmarks/3dsrbench.json",
+      "sha256": "264f4bc98b641e6d87c28c90d90aa74315eeffb702227155d9c516a3664154f2",
+      "bytes": 14848
+    },
+    "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py": {
+      "provider": "huggingface",
+      "repository": "ccvl/3DSRBench",
+      "revision": "5c90e422b68d0484d50a3ff06b3096ea7d288026",
+      "filePath": "compute_3drbench_results_circular.py",
+      "sha256": "822cdeab60b4e90505bad71f9a599f7324f1bf2480f7453d29c46c001fb80c0c",
+      "bytes": 3119
+    },
+    "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1_vlmevalkit_circular.tsv": {
+      "provider": "huggingface",
+      "repository": "ccvl/3DSRBench",
+      "revision": "5c90e422b68d0484d50a3ff06b3096ea7d288026",
+      "filePath": "3dsrbench_v1_vlmevalkit_circular.tsv",
+      "sha256": "5e25853ab24d8410379773a881d5d15e5ee5d0b9ea6031902e08dbc9565ced77",
+      "bytes": 843116238,
+      "digestSource": "固定修订的 Git LFS 对象标识；本次仅读表头与前四条数据。"
+    }
+  },
+  "results": [
+    {
+      "field": "embodied.taskExample.steps[2]",
+      "status": "failed",
+      "claim": "汇总脚本删除字面后缀 -flip，将原图题与翻转题归为同一组连乘。",
+      "reason": "SCORER_BEHAVIOR_MISMATCH",
+      "evidence": [
+        "https://raw.githubusercontent.com/WhitePlusMS/whats-a-benchmark/f5f7dc51436a3485613940ce76e3bdbdcd5f2f94/content/benchmarks/3dsrbench.json",
+        "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py",
+        "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1_vlmevalkit_circular.tsv"
+      ],
+      "observed": {
+        "claims": [
+          {
+            "value": true,
+            "section": "本站卡片评测流程",
+            "source": "https://raw.githubusercontent.com/WhitePlusMS/whats-a-benchmark/f5f7dc51436a3485613940ce76e3bdbdcd5f2f94/content/benchmarks/3dsrbench.json#L34",
+            "quote": "去掉 `-flip` 后缀",
+            "scope": "待核验的本站文字，描述指定脚本如何处理输入题号。"
+          },
+          {
+            "value": false,
+            "section": "作者发布的模型得分汇总代码",
+            "source": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py#L39-L47",
+            "quote": "qid = row[1][:-2]",
+            "scope": "输入为 VLMEvalKit 结果表。倒数第二个字符是连字符时截掉最后两个字符，再按所得键连乘。"
+          },
+          {
+            "value": [
+              "VIN6MS3J",
+              "VIN6MS3J-1",
+              "VIN6MS3J-flip",
+              "VIN6MS3J-flip-1"
+            ],
+            "section": "官方 circular TSV",
+            "source": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1_vlmevalkit_circular.tsv#L2-L5",
+            "quote": "VIN6MS3J-flip-1",
+            "scope": "固定 TSV 的前四个 qid，按原顺序取出。"
+          }
+        ],
+        "hits": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "groups": {
+          "VIN6MS3J": 1,
+          "VIN6MS3J-flip": 0
+        },
+        "overallPercent": 50.0,
+        "scope": "四行人工命中值，执行原版汇总脚本；未运行上游模型或重算论文成绩。"
+      }
+    }
+  ]
+}

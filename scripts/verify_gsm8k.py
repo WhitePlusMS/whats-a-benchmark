@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pyarrow>=18", "PyYAML>=6", "requests>=2.32"]
+# dependencies = ["pyarrow>=18", "PyYAML>=6", "requests>=2.32", "jsonschema>=4.18"]
 # ///
 """Verify the GSM8K author card against immutable official files."""
 import argparse
@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 from uuid import uuid4
 
+from jsonschema import Draft202012Validator
 import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
@@ -20,6 +21,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
+RESULT_CONTRACT = Draft202012Validator(json.loads((ROOT / "docs/research/verification-result.schema.json").read_bytes()))
 HF_REPO = "openai/gsm8k"
 GH_REPO = "openai/grade-school-math"
 TEST_PATH = "grade_school_math/data/test.jsonl"
@@ -76,8 +78,10 @@ def pinned(urls, provider, path):
 
 
 def result(field, status, claim, observed, evidence, reason=None):
-    return dict(field=field, status=status, claim=claim, observed=observed,
-                evidence=[item.url() for item in evidence], reason=reason)
+    finding = dict(field=field, status=status, claim=claim, observed=observed,
+                   evidence=[item.url() for item in evidence], reason=reason)
+    RESULT_CONTRACT.validate(finding)
+    return finding
 
 
 def compare(field, expected, observed, evidence, reason):

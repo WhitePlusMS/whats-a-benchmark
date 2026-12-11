@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "单个字段的核验结果",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["field", "status", "claim", "observed", "evidence", "reason"],
+  "properties": {
+    "field": { "type": "string", "pattern": "\\S" },
+    "status": { "enum": ["passed", "failed", "conflicted", "insufficient"] },
+    "claim": {},
+    "observed": {},
+    "evidence": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+    "reason": { "type": ["string", "null"] }
+  },
+  "if": { "properties": { "status": { "const": "passed" } } },
+  "then": { "properties": { "reason": { "type": "null" }, "evidence": { "minItems": 1 } } },
+  "else": { "properties": { "reason": { "type": "string", "pattern": "\\S" } } }
+}
