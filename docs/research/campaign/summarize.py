@@ -19,6 +19,14 @@ for source in sorted(HERE.glob("group-*/cases.json")):
 for row in json.loads((HERE / "manual-boundaries.json").read_bytes()):
     row["source"] = "manual-boundaries.json"
     cases.append(row)
+permissions = json.loads((HERE / "group-c/permissions.json").read_bytes())
+assert permissions["restored"] and permissions["gsmTestsPassed"] == 2
+decision = "failed" if permissions["restrictedSampleRejected"] else "passed"
+cases.append({"card":"healthbench","case":"restricted synthetic sample admitted into local sample set",
+              "source":"group-c/permissions.json","expected":"failed","actual":decision,
+              "result":{"field":"reusePolicy.status","status":decision,"claim":"sample may be hosted",
+                        "observed":permissions["restrictedSampleRejected"],"evidence":["group-c/permissions.json"],
+                        "reason":"PUBLICATION_SCOPE_MISMATCH" if decision=="failed" else None}})
 compiled = json.loads((HERE / "group-c/compile-result.json").read_bytes())
 injected = compiled["injected"]
 restored = compiled["restored"]

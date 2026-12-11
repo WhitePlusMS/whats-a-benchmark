@@ -3594,3 +3594,5 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 新增 docs/research/campaign/group-c 下的 facts.py、fact-evidence.json、cases.json、publication.mjs、publication.json、allowlist.mjs、permissions.json 和 compile_probe.py，记录两卡证据、合成污染与权限实验。新增 version_and_consumer.py、summarize.py、覆盖矩阵、回归案例、成本报告及架构决定，并补全 verification-campaign-report.md。八卡的发现和五个漏检均留在研究目录；不改变站点和正式数据。
 
 - 新增 group-c/compile-result.json、check_official_entries.py 和 official-entries.json，补入生成器、案例、矩阵及总报告。用真实客户端源码注入再编译复现第六项漏检，恢复后两个标记均消失；确认三张仅官方入口卡在生成的 HTML、详情和样例目录符合基线。
+
+- summarize.py 将 group-c/permissions.json 里的受限样例准入实验纳入统一案例和注入分母，同步更新回归 JSON 与总报告。共 136 项记录，50 次注入检出 44 次。

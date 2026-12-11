@@ -28,13 +28,13 @@
 ### 指标与分母
 
 - **已选事实字段覆盖 45/51（88.2%）**。以卡片和字段去重。47 条正向事实与方法实验涉及 45 个字段；另有 5 个证据不足、1 个已证实存在冲突但无统一确定值。合成算例验证计算规则，官方页面支持其公开陈述。这个分母仅含本轮选取的字段。
-- **注入检出 43/49（87.8%）**。39 条预期 failed 的注入中识别 35 条；9 条预期拒收的人工记录识别 8 条。另有 1 项从客户端源码注入并实际编译的漏检。恢复、正确基线、已有来源冲突均未计入。
+- **注入检出 44/50（88.0%）**。39 条预期 failed 的注入中识别 35 条；9 条预期拒收的人工记录识别 8 条。此外，作者数据层拒绝了 1 次将受限样例设为站内样例的注入，客户端源码层漏过了 1 次经实际编译的注入。恢复、正确基线、已有来源冲突均未计入。
 - **最终产物隔离 2/6（33.3%）**。样例 JSON 和许可目录的额外文件被拒。详情 HTML 注释、assets 中新增的 JS、图片扩展名和视频扩展名文件被接纳。图片、视频实验检验文件字节边界。基线及撤销注入后的全站检查通过。
 - **正向事实误报 0/47**。另有 ARC 基线保持 conflicted，HealthBench 的受限样例未阻止介绍页和官方入口。结果消费实验覆盖四种状态。以上比例均不可外推到 597 张卡。
 
 ### 复核入口
 
-[135 条案例](verification-regression-cases.json)保留每条预期和实际观察，六字段均经项目 Schema 校验。[能力矩阵](verification-coverage-matrix.json)给出八卡十项能力及负向实验边界。[成本报告](verification-cost-report.md)区分机器重算、分组墙钟及未知人时。[架构决定](verification-architecture-decision.md)给出四类核验方法、修复顺序和分批准入条件。
+[136 条案例](verification-regression-cases.json)保留每条预期和实际观察，六字段均经项目 Schema 校验。[能力矩阵](verification-coverage-matrix.json)给出八卡十项能力及负向实验边界。[成本报告](verification-cost-report.md)区分机器重算、分组墙钟及未知人时。[架构决定](verification-architecture-decision.md)给出四类核验方法、修复顺序和分批准入条件。
 
 先运行 python manual_boundaries.py，再运行 python version_and_consumer.py 与 python summarize.py（位于本目录）。前者对已登记引文进行单项与组合改错，第二个调用正式报告写入入口，使用两个离线模拟修订验证原报告字节保留。各组原始入口位于 group-a 至 group-d，全库候选由 inventory.py 生成。固定数据、动态网页、第三方运行日志和合成输入在原始组记录中分别标明。
 
