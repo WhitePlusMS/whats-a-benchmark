@@ -3579,3 +3579,22 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 审核修正：将官方验证记录与第三方运行的对照移至说明和核验记录，原始数据区域只保留第三方运行字段，避免混淆来源。
 
 - 复审修正：在明确标注的官方验证说明中保留目标坐标、半径和测地距离，避免来源拆分时丢失验证数据。
+
+## 2026-12-11 · 综合核验研究分支启动
+
+新增 docs/research/campaign/verification-campaign-report.md，登记分支基线、八张卡与四个并行工作组，供后续实验逐批核对。只修改研究文档。
+- A 组新增 group-a/run.py、cases.json、evidence.json。读取八份固定证据，使用内存副本执行数量、配置、行号与冲突记录变异及恢复，26 条记录通过预期与六字段检查。
+
+- 新增 docs/research/campaign/inventory.py 和 catalog-routing.json，按固定来源、文本特征及公开许可给 597 张已发布卡片生成非互斥候选清单。145 张需人工分流。此清单仅供研究排序，不改变发布状态。
+
+- 新增 docs/research/campaign/manual_boundaries.py 和 manual-boundaries.json。对生产人工记录校验器执行 11 次独立检查，记录格式完整但错误宣称统一次数为 2 时的漏检，限定格式检查可支持的结论。
+
+- 新增 docs/research/campaign/group-b 的 run.py、cases.json、evidence.json、README.md，以及 group-d 的 experiment.py、cases.json、evidence.json、report.md。前者记录 HumanEval、3DSRBench、API Perf 共 56 项实验，后者记录 AA-Image-T2I 的 20 项核验及不可独立复算的边界。仅影响研究资料。
+
+- 新增 docs/research/campaign/group-c 下的 facts.py、fact-evidence.json、cases.json、publication.mjs、publication.json、allowlist.mjs、permissions.json 和 compile_probe.py，记录两卡证据、合成污染与权限实验。新增 version_and_consumer.py、summarize.py、覆盖矩阵、回归案例、成本报告及架构决定，并补全 verification-campaign-report.md。八卡的发现和五个漏检均留在研究目录；不改变站点和正式数据。
+
+- 新增 group-c/compile-result.json、check_official_entries.py 和 official-entries.json，补入生成器、案例、矩阵及总报告。用真实客户端源码注入再编译复现第六项漏检，恢复后两个标记均消失；确认三张仅官方入口卡在生成的 HTML、详情和样例目录符合基线。
+
+- summarize.py 将 group-c/permissions.json 里的受限样例准入实验纳入统一案例和注入分母，同步更新回归 JSON 与总报告。共 136 项记录，50 次注入检出 44 次。
+
+- .gitignore 新增 docs/，停止跟踪 main 既有 371 份文档及本分支新增的 33 份研究文件，工作树保留本地副本。将命令和固定回归必读的 JSON Schema 及三份测试记录放入 scripts/verification，调整 verify_gsm8k.py、validate_verification_records.py 和 test_verify_gsm8k.py 的读取路径。离线候选复审仍从本地 docs 读取研究材料。
