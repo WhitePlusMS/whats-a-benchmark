@@ -36,6 +36,32 @@ class RecordTests(unittest.TestCase):
                     "CircularEval 与 FlipEval 连乘", "CircularEval 与 FlipEval 联合准确率"):
             self.assertNotIn(old, json.dumps(card, ensure_ascii=False))
 
+    def test_libero_rollout_cannot_be_sourced_from_a_training_episode(self):
+        card = json.loads((DIRECTORY.parents[2] / "content/benchmarks/libero.json").read_bytes())
+        record = json.loads((DIRECTORY / "libero.json").read_bytes())
+        finding, = record["results"]
+        self.assertEqual(finding["status"], "passed")
+        observed = finding["observed"]
+        training, rollout = observed["training"], observed["rollout"]
+        samples = {sample["id"]: sample for sample in card["sampleSet"]["samples"]}
+        demo, run = samples[training["sampleId"]], samples[rollout["sampleId"]]
+        self.assertTrue(demo["split"].startswith("train"))
+        self.assertEqual(demo["raw"]["episode"], training["row"])
+        self.assertNotIn("success", demo["raw"])
+        self.assertIsNone(observed["aggregateSuccessRate"])
+
+        log, = [claim for claim in observed["claims"] if claim["value"] == "single_evaluation_rollout"]
+        repo = record["evidence"][log["source"].split("#")[0]]
+        expected_url = f"https://github.com/{repo['repository']}/blob/{repo['revision']}/{repo['filePath']}"
+
+        def supports_reviewed_run(sample):
+            return sample["source"] == expected_url and sample["raw"] == rollout["record"]
+
+        self.assertTrue(supports_reviewed_run(run))
+        self.assertFalse(supports_reviewed_run(demo))
+        self.assertFalse(supports_reviewed_run({**run, "source": demo["source"]}))
+        self.assertFalse(supports_reviewed_run({**run, "raw": {**run["raw"], "seed": 8}}))
+
     def test_six_required_fields_status_and_reason(self):
         original = self.arc["results"][0]
         for key in ("field", "status", "claim", "observed", "evidence", "reason"):

@@ -49,3 +49,20 @@
 | `VIN6MS3J-flip-1` | 0 | `VIN6MS3J-flip` |
 
 两组乘积为 1 和 0，原脚本输出 `overall=50.0`；按卡片所述的单组连乘则应为 0。实验只覆盖模型结果表进入汇总脚本之后的行为，未执行上游模型，空类别无样本，随机基线也不用于这个判定。此次仅保存复核记录，线上卡片原句仍待内容维护时修订。
+
+## 公开内容修正与 LIBERO 的样例用途
+
+3DSRBench 卡片已在 PR #149 修正流程、指标和限制。历史 `failed` 记录仍绑定被推翻的卡片版本；当前卡片回归另行核对“原图组与翻转图组分别计分”。此前“线上卡片原句仍待修订”是 PR #148 时的发布状态。[修正差异](https://github.com/WhitePlusMS/whats-a-benchmark/pull/149)
+
+LIBERO 两条公开样例的证据用途核验通过。固定的 HuggingFaceVLA 转换数据把 episode 0 列入 train；读取 episode 元数据 Parquet 的 `episode_index`、`tasks` 和 `length`，双杯任务和 214 帧与卡片一致，数据说明的帧率为 10 Hz。第三方评测日志第 1 行则是黑碗任务，Spatial/task 0/trial 0/attempt 0/seed 7，79 个环境动作步，`success=true`。卡片摘录的原始字段逐一与该行相符。[训练集说明](https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/info.json#L8) · [演示元数据](https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/episodes/chunk-000/file-000.parquet) · [第三方运行日志](https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/openpi-libero/official-full/episodes.jsonl#L1)
+
+固定版 LIBERO 单任务评测函数读取初始状态，循环执行策略动作，累加成功次数，分母是配置的评测次数。训练帧数不能充当分母，第三方单次成功也不能推出模型总体成功率。回归测试在内存中保留成功标志，换成训练数据来源后拒绝该组合；换错 seed 同样被拒绝。本次审读未重新运行策略，也未假定第三方使用了与这里相同的评测程序版本。[单任务评测函数](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/lifelong/metric.py#L134-L157) · [六字段结果](../research/verification-results/libero.json)
+
+### 本轮耗时
+
+| 卡片 | 北京时间（2026-12-11） | Codex 实测经过时间 | 工作范围 |
+| --- | --- | ---: | --- |
+| 3DSRBench | 11:26:47–11:27:25 | 38 秒 | 根据上轮已固定的四行反例复审卡片、改写、定向测试 |
+| LIBERO | 11:27:57–11:29:48 | 1 分 51 秒 | 取证、核对原始记录、对照评测代码、设计错源反例；含并行发布的状态查询 |
+
+计时截至上述操作完成，不含随后合并和部署的等待。两行均为本次 Codex 会话墙钟，用户独立人工核验的实际工时未知。GSM8K 与 ARC-AGI-2 本轮只运行既有回归，早期人工审读没有同期计时。
