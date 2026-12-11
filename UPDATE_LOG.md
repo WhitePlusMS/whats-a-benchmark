@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-11 · 用两张卡检验字段级核验结果
+
+- `docs/research/verification-results/arc-agi-2.json` 新增独立的人工核验记录。两条主张分别指向同一固定 README 的第 25、46 行，保存原文短句、次数和适用条件，同时保留文件摘要、执行条件待证及未能裁决的原因。该记录位于研究目录。
+- `docs/research/benchmarks/arc-agi-2.md` 用独立记录替换原先内嵌的 JSON 草案，集中说明字段语义和实验结论。实读固定文件确认 README 摘要与行号；复算 GSM8K 七份证据，正常卡 13/13 通过，两个配置的 test 分片各 1,319 条。只在内存副本替换来源路径即得到 `failed / SOURCE_IDENTITY_MISMATCH`；ARC 结果仍为 `conflicted / SOURCE_CONFLICT`。
+- `tests/test_verify_gsm8k.py` 新增跨案例回归，直接调用 GSM8K 核验器并读取 ARC 记录，校验六个共有字段、状态、确定值以及证据与主张的对应关系。五项 Python 离线测试通过。`.github/workflows/pr-ci.yml` 在现有 `Validate PR` 中运行该测试集。试验只消费核验结果，未修改两张卡、核验器实现或站点发布规则。
+
 ## 2026-12-11 · ARC-AGI-2 尝试次数来源复核
 
 - `docs/research/benchmarks/arc-agi-2.md` 修订早期笔记对尝试次数的概括。在同一份固定 README 中，成功准则写每个测试输入 2 次，文件格式写 3 次。报告分别记录来源位置、适用条件与冲突处理，也区分界面行为和有独立规则的比赛。卡片、运行时与 GSM8K 允许清单保持本次研究前的行为。
