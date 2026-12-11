@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-11 · 核对 LIBERO 示范数据与评测 rollout 的用途
+
+- `docs/research/verification-results/libero.json` 保存人工审读的六字段结果。读取固定版本训练集说明、episode 元数据、第三方运行日志与官方单任务评测函数；两条样例正确区分 train 与第三方单次成功，总体成功率留空。
+- `tests/test_verification_records.py` 对照卡片与该记录，验证错换训练来源或运行 seed 后，成功标志不能用于原 rollout。原有 3DSRBench、ARC-AGI-2、GSM8K 回归保留。
+- `docs/reviews/2026-12-11-benchmark-evidence-feasibility.md` 集中记录结论、证据和两张卡各自的会话计时，补记 3DSRBench 公开文案修订。LIBERO 卡片本身无需纠错，未重新运行模型。
+
 ## 2026-12-11 · 修正 3DSRBench 公开评分说明
 
 - `content/benchmarks/3dsrbench.json` 更正流程、指标名称、指标说明与比较限制，区分选项轮换和图像翻转增广。固定脚本保留字面后缀 `-flip`，原图及翻转图分别成组。更新本次核验日期。
