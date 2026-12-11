@@ -38,9 +38,11 @@
   "version": "Verified · 500 题子集",
   "metric": {
     "name": "任务成功率",
-    "description": "主结果为 solved/resolved rate：完整通过该任务的 FAIL_TO_PASS 与 PASS_TO_PASS 判分测试的题数除以明确的 500 项测试集。不同论文可能报告 pass@1、不同生成采样数或多轮尝试；应写明计分单位、重复采样规则、预测补丁格式、超时和评测 harness。OpenAI 2024 发布页所报分数是当时模型与 scaffold 的实验快照，不代表当前 leaderboard。",
+    "description": "完整评测的 resolved rate 为完全解决的任务数除以 500。按所引官方判分实现的 PASS_AND_FAIL 模式，FAIL_TO_PASS 与 PASS_TO_PASS 两组成功比例都要达到 100%，才计入完全解决。两组均认可 PASSED 和 XFAIL（预期失败）。SKIPPED（跳过）只在 PASS_TO_PASS 组计作保持，在 FAIL_TO_PASS 组不计成功。不同论文可能报告 pass@1、不同生成采样数或多轮尝试；应写明计分单位、重复采样规则、预测补丁格式、超时和评测 harness。OpenAI 2024 发布页所报分数是当时模型与 scaffold 的实验快照，不代表当前 leaderboard。",
     "direction": "higher",
     "sourceUrls": [
+      "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L109",
+      "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L288-L326",
       "https://openai.com/index/introducing-swe-bench-verified/",
       "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
       "https://github.com/SWE-bench/SWE-bench"
@@ -147,8 +149,13 @@
       "role": "data"
     },
     {
-      "label": "SWE-bench 官方判分实现",
-      "url": "https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py",
+      "label": "SWE-bench 固定版判分源码 · 测试状态",
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L109",
+      "role": "code"
+    },
+    {
+      "label": "SWE-bench 固定版判分源码 · 完全解决条件",
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L288-L326",
       "role": "code"
     },
     {
@@ -184,12 +191,13 @@
   "taskContract": {
     "input": "problem_statement、固定仓库和 base commit；判分用 FAIL_TO_PASS/PASS_TO_PASS 测试不向 agent 展示。",
     "output": "可应用于仓库的代码补丁。",
-    "environment": "Docker evaluation harness 应用补丁并运行目标与回归测试；两类测试通过才计为 resolved。",
+    "environment": "官方 Docker 评测程序在固定环境中应用补丁并运行目标测试与回归测试，再根据日志按所用版本的判分规则判定任务是否解决。",
     "sourceUrls": [
       "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
       "https://openai.com/index/introducing-swe-bench-verified/",
       "https://github.com/SWE-bench/SWE-bench",
-      "https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py"
+      "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L109",
+      "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L288-L326"
     ]
   },
   "dataProfile": {

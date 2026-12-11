@@ -17,7 +17,7 @@
     "tencent-editorial"
   ],
   "year": 2024,
-  "releaseDate": "2024-04-12",
+  "releaseDate": "2024-03-11",
   "version": "原版（1,065 条长提示）",
   "kind": "original",
   "aliases": [
@@ -30,7 +30,7 @@
     "summary": "用 1,065 条密集长提示和依赖型 VQA 问答树评估文生图的多实体与复杂语义对齐。",
     "task": "根据包含多对象、属性、空间关系与细节描写的长文本提示生成图像，再由 VQA 模型按前置依赖关系逐题判分。",
     "sourceUrls": [
-      "https://arxiv.org/abs/2404.07771",
+      "https://arxiv.org/abs/2403.05135",
       "https://github.com/TencentQQGYLab/ELLA"
     ]
   },
@@ -39,7 +39,8 @@
     "output": "对应长提示的多张生成图像，经 mPLUG-large VQA 按依赖链条计算通过率。",
     "environment": "前置实体问题未通过时，依赖该实体的后续属性/关系子问题自动计为失败。",
     "sourceUrls": [
-      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py"
     ]
   },
   "dataProfile": {
@@ -52,7 +53,7 @@
       "全部提示及 CSV 问答表公开位于 `TencentQQGYLab/ELLA/dpg_bench/`。"
     ],
     "fields": [
-      "`item_id`、`text`、`question_id`、`dependency`、`category_broad`、`category_detailed`、`question_natural_language`。"
+      "`item_id`、`text`、`proposition_id`、`dependency`、`category_broad`、`category_detailed`、`question_natural_language`。"
     ],
     "files": [
       "Apache-2.0 仓库直接提供提示文本、CSV 依赖问答与评测脚本。"
@@ -93,35 +94,41 @@
   },
   "metric": {
     "name": "DPG-Bench 依赖问答得分（Overall & 5 Sub-scores）",
-    "description": "按 Global、Entity、Attribute、Relation、Other 五个维度统计 VQA 树通过率并汇总总分。",
+    "description": "计算总分时，每张图中前置问题未通过的子问题计零。先对每张图的问答得分取平均，再对同一提示的图像和所有成功处理的提示依次取平均，以百分制报告。Global、Entity、Attribute、Relation、Other 分类分另行统计，按类别平均应用依赖规则前的问答得分。同一提示输入多张图时，此版本脚本的分类统计只使用最后一张图。",
     "direction": "higher",
     "sourceUrls": [
-      "https://arxiv.org/abs/2404.07771"
+      "https://arxiv.org/abs/2403.05135",
+      "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py"
     ]
   },
   "limitations": [
     {
       "text": "采用 VQA 模型自动判定各原子问题，可能存在 VQA 幻觉或细小物体漏检带来的评分偏差。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2404.07771"
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py"
       ]
     },
     {
       "text": "主要衡量提示词语义覆盖，不单独评估图像构图美感或真实感。",
       "sourceUrls": [
-        "https://arxiv.org/abs/2404.07771"
+        "https://arxiv.org/abs/2403.05135"
       ]
     }
   ],
   "sources": [
     {
       "label": "ELLA / DPG-Bench 论文",
-      "url": "https://arxiv.org/abs/2404.07771",
+      "url": "https://arxiv.org/abs/2403.05135",
       "role": "paper"
     },
     {
       "label": "官方仓库 dpg_bench 目录",
       "url": "https://github.com/TencentQQGYLab/ELLA/tree/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench",
+      "role": "code"
+    },
+    {
+      "label": "固定评分实现和分类汇总",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py",
       "role": "code"
     },
     {

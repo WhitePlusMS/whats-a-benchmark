@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-11 · 修正三张评测卡的事实说明
+
+- `content/benchmarks/dpg-bench.json` 修正 ELLA 论文身份、发布日、原 CSV 标识及评分来源，说明总分和分类分分别使用哪一组结果。
+- `content/benchmarks/swe-bench-verified.json` 固定官方 grading.py 版本，校正两类测试的状态及完整解决条件，保留历史成绩的解释范围。
+- `content/benchmarks/sugarcrepe.json` 依据原论文表 6 收紧摘要与副标题，并补充两种文本基线的局限和来源。
+- `tests/dpg-facts.test.ts`、`tests/swe-verified-facts.test.ts`、`tests/sugarcrepe-facts.test.ts` 分别覆盖本次更正的来源、计分语义及能力边界。三卡共九条样例与基线逐字段一致，所有关系及媒体保留。
+
 ## 2026-12-11 · 核对 LIBERO 示范数据与评测 rollout 的用途
 
 - `docs/research/verification-results/libero.json` 保存人工审读的六字段结果。读取固定版本训练集说明、episode 元数据、第三方运行日志与官方单任务评测函数；两条样例正确区分 train 与第三方单次成功，总体成功率留空。
