@@ -30,7 +30,7 @@
       "steps": [
         "圆形执行器与 T 形木块分别在 512×512 工作区内按随机位置和朝向初始化。",
         "策略根据 96×96 RGB 视觉观测或 5 维状态向量输出连续二维目标位置 [x, y]。",
-        "执行器持续推动 T 形木块与目标绿色 T 形区域对齐，覆盖率达到 95% 以上即判定成功并结束回合。"
+        "执行器持续推动 T 形木块与目标绿色 T 形区域对齐，覆盖率超过 95% 即判定成功并结束回合。"
       ],
       "note": "步骤依据 gym-pusht 官方环境规范整理，用于说明单回合交互状态转移与成功判定条件。",
       "sourceUrl": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md"
@@ -59,11 +59,12 @@
   "related": [],
   "officialDefinition": {
     "summary": "通过二维连续推块任务，评测视觉与状态输入策略在非抓持接触操作中的长程规划与收敛表现。",
-    "task": "控制二维平面圆形执行器将随机位姿的 T 形木块推入固定绿色 T 形目标区域，使两者重合覆盖率达到或超过 95%。",
+    "task": "控制二维平面圆形执行器将随机位姿的 T 形木块推入固定绿色 T 形目标区域，使两者重合覆盖率超过 95%。",
     "sourceUrls": [
       "https://arxiv.org/abs/2303.04137",
       "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/README.md",
-      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md"
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md",
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/gym_pusht/envs/pusht.py"
     ]
   },
   "taskContract": {
@@ -132,12 +133,14 @@
     ]
   },
   "metric": {
-    "name": "最大目标覆盖率（max_reward）与回合成功率（pc_success）",
-    "description": "每步奖励为木块在目标区域内的覆盖面积比例（[0, 1]），单回合覆盖率达到 0.95 即判定为成功；跨回合汇总平均最大覆盖率与 500 回合成功率。",
+    "name": "回合最高奖励（max_reward）与回合成功率（pc_success）",
+    "description": "固定 gym-pusht 实现以目标覆盖率除以 0.95，再截断到 [0, 1] 得到每步奖励。单步覆盖率严格大于 0.95 时，环境标记成功并终止。LeRobot 的公开模型记录另外汇总 500 回合的最高奖励均值和成功率。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/README.md",
-      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md"
+      "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/README.md",
+      "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/gym_pusht/envs/pusht.py",
+      "https://huggingface.co/lerobot/diffusion_pusht/resolve/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json"
     ]
   },
   "limitations": [
@@ -164,7 +167,7 @@
       ]
     },
     {
-      "text": "2026-12-06 核验 lerobot/diffusion_pusht 固定提交 046fc281b07dcb97b191aaf3d48b457347f3dabe 的 eval_info.json（75,775 字节）与 replay.mp4（53,307 字节），500 回合评测汇总平均最大覆盖率 0.9551、成功率 65.4%。",
+      "text": "2026-12-06 核验 lerobot/diffusion_pusht 固定提交 046fc281b07dcb97b191aaf3d48b457347f3dabe 的 eval_info.json（75,775 字节）与 replay.mp4（53,307 字节），500 回合评测汇总回合最高奖励均值 0.9551、成功率 65.4%。",
       "sourceUrls": [
         "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json",
         "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/replay.mp4"
@@ -251,6 +254,16 @@
       "label": "lerobot/diffusion_pusht 评测回放视频（固定提交）",
       "url": "https://huggingface.co/lerobot/diffusion_pusht/blob/046fc281b07dcb97b191aaf3d48b457347f3dabe/replay.mp4",
       "role": "data"
+    },
+    {
+      "label": "Gym PushT 固定版本环境计分与终止代码",
+      "url": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/gym_pusht/envs/pusht.py",
+      "role": "code"
+    },
+    {
+      "label": "LeRobot 固定 500 回合评估记录（原始 JSON）",
+      "url": "https://huggingface.co/lerobot/diffusion_pusht/resolve/046fc281b07dcb97b191aaf3d48b457347f3dabe/eval_info.json",
+      "role": "data"
     }
   ],
   "sampleSet": {
@@ -312,7 +325,7 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "在 gym_pusht/PushT-v0 评测环境中运行 175k 步 Diffusion Policy 检查点（随机种子 1000），观察闭环视觉控制与目标区域对齐效果。",
-        "explanation": "来自 lerobot/diffusion_pusht 官方 500 回合评测的 replay.mp4 及 eval_info.json 记录：episode_ix 0 在 seed 1000 下最大重叠率为 0.9812、累计奖励 191.17，整体 500 回合平均成功率为 65.4%。",
+        "explanation": "来自 lerobot/diffusion_pusht 官方 500 回合评测的 replay.mp4 及 eval_info.json 记录：episode_ix 0 在 seed 1000 下最高奖励为 0.9812、累计奖励 191.17，记录标记该回合失败，整体 500 回合平均成功率为 65.4%。",
         "raw": {
           "model": "lerobot/diffusion_pusht",
           "revision": "046fc281b07dcb97b191aaf3d48b457347f3dabe",
