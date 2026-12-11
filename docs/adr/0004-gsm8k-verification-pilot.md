@@ -38,7 +38,7 @@ GSM8K 核验器已进入独立维护命令。生产 SSG 保持现有发布规则
 
 ### 运行核验
 
-在项目根目录使用 Python 3.10 或以上，首次安装 `python -m pip install pyarrow PyYAML requests`，然后执行 `npm run verify:gsm8k`。也可用 `uv run --script scripts/verify_gsm8k.py` 建立独立依赖环境。正常运行需要连接 Hugging Face 和 GitHub；站点构建可离线。离线定向测试使用 `python -m unittest discover -s tests -p test_verify_gsm8k.py`。
+在项目根目录使用 Python 3.10 或以上，首次安装 `python -m pip install pyarrow PyYAML requests "jsonschema>=4.18"`，然后执行 `npm run verify:gsm8k`。也可用 `uv run --script scripts/verify_gsm8k.py` 建立独立依赖环境。正常运行需要连接 Hugging Face 和 GitHub；站点构建可离线。离线定向测试使用 `python -m unittest discover -s tests -p test_verify_gsm8k.py`。
 
 核验器只读作者 JSON。四个划分各占 `dataProfile.scale` 一行，采用“配置/划分：数量 条（文件路径）”的记法，训练集和测试集在摘要中仅保留合计。固定 README 的配置清单决定文件归属，Parquet 解码给出实测行数，数据卡声明与文件不一致时返回 conflicted。当前试点支持每个划分一份完整的 Parquet 分片。样例从固定 GitHub JSONL 的指定行核对原始字段与展示字段。
 
@@ -77,3 +77,10 @@ Delivery 从只读作者记录、核验报告和发布规则生成一份内部�
 以 `afdc122` 作为 GSM8K 第一阶段验收基线。普通构建失败和换入异常已有回归；强制中断后自动恢复尚待验证。后续先做只读检查，确认没有活跃构建，然后列出 `dist`、每个 `.dist-stage-*/previous` 与 `next`。分别判断哪些目录是经当时发布输入验证的完整站点。目录名、存在时间或一个可读的首页都不足以证明完整性。
 
 验收应覆盖准备暂存、旧站刚移走、新站刚换入和清理备份四处中断。若 `dist` 已完整，保留当前站；若 `dist` 缺失且仅有一个能够确认的完整旧站，可提出恢复该备份。证据不足、有多个候选或构建仍活跃时保留现场。本轮仅登记风险与验收条件。
+
+
+### 字段结果契约及人工记录验收
+
+以 PR #147 的六字段为基线。`field` 标识待核验事实，`claim` 记录所审主张，`observed` 记录观察，`evidence` 列出来源，`status` 与 `reason` 给出判断。六项都要出现。`passed` 需有证据，原因码为空；`failed` 表示证据推翻主张，`conflicted` 表示证据间的分歧尚无定论，`insufficient` 表示证据不足。后三种状态均须有原因码。调用者先读状态，避免把分歧、诊断或错误信息当作确定值。[机器可读契约](../research/verification-result.schema.json)
+
+GSM8K 在产生每项结果时检查契约。研究目录中的人工记录还要保存固定文件版本、摘要，以及每条引文的行号、内容和适用条件；冲突须给出至少两条主张并解释未解决原因。编辑后运行 `python scripts/validate_verification_records.py`；PR 使用 `python -m unittest discover -s tests -p "test_*.py"` 覆盖记录和缺字段反例。此检查离线验证结构、来源登记与定位格式；原文是否支持解释仍需审读。[人工记录](../research/verification-results) · [拒绝用例](../../tests/test_verification_records.py)

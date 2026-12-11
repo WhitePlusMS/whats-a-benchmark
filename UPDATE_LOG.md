@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-11 · 固定六字段契约，验收人工记录，复核 3DSRBench
+
+- `docs/research/verification-result.schema.json` 固定六个必填字段、四种已有状态和原因码规则。`scripts/verify_gsm8k.py` 在生成结果时应用此契约，正常与错源结果的数据格式保持一致。`docs/adr/0004-gsm8k-verification-pilot.md` 补充依赖、契约及离线审读命令。
+- `scripts/validate_verification_records.py` 复用同一契约，逐份检查研究目录中的人工 JSON，核对固定 revision、登记的来源 URL、文件摘要格式、行号定位、原文短句、适用条件与冲突解释。`tests/test_verification_records.py` 覆盖合规记录、错源链接、缺字段、空白条件和缺少未解决原因等反例。`.github/workflows/pr-ci.yml` 将新回归纳入必需检查，并安装 JSON Schema 校验依赖。
+- `docs/research/verification-results/3dsrbench.json` 以六字段保存 `failed / SCORER_BEHAVIOR_MISMATCH`。`docs/reviews/2026-12-11-benchmark-evidence-feasibility.md` 记录论文对应段落、卡片原句、固定脚本、官方 circular TSV 的前四条 qid 和复现条件。人工命中 1、1、1、0 时，原脚本的模型行输出 50.0%，据此否定“该脚本删除 -flip 并合并原图与翻转图”。本次未复算全量成绩或更改卡片。
+- 新契约下 GSM8K 固定证据实测 13/13 通过，人工目录两份记录通过，9 项离线回归通过。
+
 ## 2026-12-11 · 用两张卡检验字段级核验结果
 
 - `docs/research/verification-results/arc-agi-2.json` 新增独立的人工核验记录。两条主张分别指向同一固定 README 的第 25、46 行，保存原文短句、次数和适用条件，同时保留文件摘要、执行条件待证及未能裁决的原因。该记录位于研究目录。
