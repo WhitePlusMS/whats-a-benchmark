@@ -20,6 +20,11 @@
 - `content/benchmarks/scanqa.json` 修正 dataProfile.scale、metric.description。41,363 指问题记录数，卡片称为 QA 对会掩盖一问多答的单位。宜直接写为 41,363 个问题和 58,191 个答案。 卡片把 Unigram F1 与 Top1 和 Top10 并列。宜明确 F1 仅用于 Top1。
 - `tests/catalog-final-facts.test.ts` 增加针对本轮评分、统计与版本口径的回归。样例和关联资料完整保留。
 
+## 2026-12-11 · 校正 Crossmodal-3600 图像来源分组
+
+- content/benchmarks/crossmodal-3600.json 更正数据划分栏。固定署名表的 3,600 张图按 Open Images 来源划分为 train 1,745、validation 456、test 1,399。这三个数用于说明原图来源子集，Crossmodal-3600 使用整组图像做多语图像描述评测。保留样例、媒体、署名和原始证据。
+- tests/crossmodal-attribution.test.ts 核对三类来源计数及评测用途。
+
 ## 第一批核验收尾
 
 - 将 content/benchmarks/mmmu.json 的两处评分源码引用固定到实际审读提交 b26bdefc，下载文件的 SHA-256 与逐卡档案一致。tests/stock-pilot-facts.test.ts 新增固定链接回归，便于持续复核两种题型的评分说明。
