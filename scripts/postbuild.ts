@@ -1,52 +1,64 @@
+import { join } from "node:path";
 import { readFile, writeFile, copyFile, mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { loadContent } from "./content-pipeline";
 import { verifyBuild } from "./verify-public-output";
 import {
   healthcareCategoryId,
   legacyHealthcarePath,
 } from "../src/content/healthcareRoute";
 import { detailPath } from "../src/content/directory";
-const { entries: benchmarks } = await verifyBuild();
+export async function finishSite(directory: string) {
+  const workspace = await loadContent();
+  const benchmarks = workspace.entries;
 
-// Pages needs an actual 404.html; known routes already have their own index.html.
-await copyFile("dist/404/index.html", "dist/404.html");
-await writeFile("dist/.nojekyll", "");
-const routes = [
-  "",
-  "embodied/",
-  "media/",
-  "specialized/",
-  "compare/",
-  "releases/",
-  "guide/",
-  "changelog/",
-  "about/",
-  ...benchmarks.map((b) => `benchmarks/${b.id}/`),
-];
-for (const route of routes) {
-  const html = await readFile(`dist/${route}index.html`, "utf8");
-  assert(html.includes("<h1"), `Missing prerendered content: ${route}`);
-  if (route.startsWith("benchmarks/")) {
-    const id = route.split("/")[1];
-    const url = (process.env.BASE_PATH || "/") + detailPath(id);
-    const preload = html.match(/<link\b[^>]*>/g)?.some(tag =>
-      tag.includes('rel="preload"') && tag.includes('as="fetch"') && tag.includes(`href="${url}"`),
-    );
-    assert(preload, `Missing detail preload: ${route}`);
-    assert(
-      html.includes('id="task"') && html.includes('id="samples"'),
-      `Missing benchmark body: ${route}`,
-    );
+  // Pages needs an actual 404.html; known routes already have their own index.html.
+  await copyFile(
+    join(directory, "404/index.html"),
+    join(directory, "404.html"),
+  );
+  await writeFile(join(directory, ".nojekyll"), "");
+  const routes = [
+    "",
+    "embodied/",
+    "media/",
+    "specialized/",
+    "compare/",
+    "releases/",
+    "guide/",
+    "changelog/",
+    "about/",
+    ...benchmarks.map((b) => `benchmarks/${b.id}/`),
+  ];
+  for (const route of routes) {
+    const html = await readFile(`${directory}/${route}index.html`, "utf8");
+    assert(html.includes("<h1"), `Missing prerendered content: ${route}`);
+    if (route.startsWith("benchmarks/")) {
+      const id = route.split("/")[1];
+      const url = (process.env.BASE_PATH || "/") + detailPath(id);
+      const preload = html
+        .match(/<link\b[^>]*>/g)
+        ?.some(
+          (tag) =>
+            tag.includes('rel="preload"') &&
+            tag.includes('as="fetch"') &&
+            tag.includes(`href="${url}"`),
+        );
+      assert(preload, `Missing detail preload: ${route}`);
+      assert(
+        html.includes('id="task"') && html.includes('id="samples"'),
+        `Missing benchmark body: ${route}`,
+      );
+    }
   }
-}
-// Pages has no server redirect rules. The old URL is a forwarder, not a second
-// indexed catalog. Relative URLs work both at / and under the Pages base path.
-const legacyDirectory = `dist${legacyHealthcarePath}`;
-const healthcareDestination = `../?category=${healthcareCategoryId}`;
-await mkdir(legacyDirectory, { recursive: true });
-await writeFile(
-  `${legacyDirectory}index.html`,
-  `<!doctype html>
+  // Pages has no server redirect rules. The old URL is a forwarder, not a second
+  // indexed catalog. Relative URLs work both at / and under the Pages base path.
+  const legacyDirectory = `${directory}${legacyHealthcarePath}`;
+  const healthcareDestination = `../?category=${healthcareCategoryId}`;
+  await mkdir(legacyDirectory, { recursive: true });
+  await writeFile(
+    `${legacyDirectory}index.html`,
+    `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -65,22 +77,27 @@ location.replace(target.href);
 </head>
 <body><a href="${healthcareDestination}">前往模型评测 · 医疗健康</a></body>
 </html>`,
-);
-
-// Never invent a deployment hostname. Actions supplies the actual Pages URL.
-if (process.env.SITE_URL) {
-  const root = process.env.SITE_URL.replace(/\/$/, "") + "/";
-  const escapeXml = (value: string) =>
-    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-  await writeFile(
-    "dist/sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${escapeXml(new URL(route, root).href)}</loc></url>`).join("")}</urlset>`,
   );
-  await writeFile(
-    "dist/robots.txt",
-    `User-agent: *\nAllow: /\nSitemap: ${root}sitemap.xml\n`,
+
+  // Never invent a deployment hostname. Actions supplies the actual Pages URL.
+  if (process.env.SITE_URL) {
+    const root = process.env.SITE_URL.replace(/\/$/, "") + "/";
+    const escapeXml = (value: string) =>
+      value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/"/g, "&quot;");
+    await writeFile(
+      join(directory, "sitemap.xml"),
+      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${escapeXml(new URL(route, root).href)}</loc></url>`).join("")}</urlset>`,
+    );
+    await writeFile(
+      join(directory, "robots.txt"),
+      `User-agent: *\nAllow: /\nSitemap: ${root}sitemap.xml\n`,
+    );
+  }
+  await verifyBuild(process.cwd(), directory, workspace);
+  console.info(
+    `[build] Verified ${routes.length} static pages and GitHub Pages 404.`,
   );
 }
-console.info(
-  `[build] Verified ${routes.length} static pages and GitHub Pages 404.`,
-);

@@ -35,7 +35,7 @@ export const benchmarkDetailIntros: Partial<
     accent: "8K",
     lead: "数字不难，难的是把关系接对。",
     summary:
-      "鸭蛋、布料、房屋与下载进度：模型读一段英文应用题，串起几步算术，交付最终答案。先自己理清条件，再打开参考推导。",
+      "模型读一段英文应用题，串起几步算术，交付最终答案。",
   },
   "human-eval": {
     context: "代码生成 · 从函数说明到正确实现",

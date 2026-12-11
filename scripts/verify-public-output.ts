@@ -5,6 +5,8 @@ import { loadCatalogInclusion } from "./catalog-inclusion";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { gsm8kManifestSchema } from "./gsm8k-publication";
+import { sampleSetSchema } from "../src/content/schema";
 import { parse, type DefaultTreeAdapterTypes } from "parse5";
 import {
   loadContent,
@@ -136,9 +138,41 @@ async function verifyHtmlAssets(directory: string, files: string[]) {
   }
 }
 
-export async function verifyBuild(root = process.cwd()) {
-  const workspace = await loadContent(root);
-  const directory = join(root, "dist");
+/** Check the actual site against the editor's approval list, independently of the projection. */
+async function verifyGsm8kWithdrawal(directory: string, workspace: ContentWorkspace, root: string, files: string[]) {
+  const author = workspace.documents.find(doc => doc.id === "gsm8k");
+  if (!author || author.status === "draft" || !author.sampleSet) return;
+  const manifest = gsm8kManifestSchema.parse(JSON.parse(await readFile(join(root, "content/publication/gsm8k.json"), "utf8")));
+  const denied = author.sampleSet.samples.filter(sample => !Object.hasOwn(manifest.samples, sample.id));
+  const sampleFile = "samples/gsm8k.json";
+  const ids = Object.keys(manifest.samples).sort();
+  if (!ids.length) assert(!files.includes(sampleFile), "GSM8K 零样例仍有公开题集");
+  else {
+    const body: unknown = JSON.parse(await readFile(join(directory, sampleFile), "utf8"));
+    assert(body && typeof body === "object" && "samples" in body);
+    const published = sampleSetSchema.shape.samples.parse(body.samples);
+    assert.deepEqual(published.map(sample => sample.id).sort(), ids);
+    for (const sample of published) {
+      const paths = sample.assets?.flatMap(asset => asset.kind === "video"
+        ? [asset.path, asset.poster, asset.captions?.path].filter((path): path is string => !!path)
+        : [asset.path]) ?? [];
+      for (const path of paths) assert(manifest.samples[sample.id].includes(path), "GSM8K 附件未获准：" + path);
+    }
+  }
+  if (!denied.length) return;
+  const phrases = denied.flatMap(s => [s.title, s.prompt, s.answer, s.explanation, s.timeline?.note, s.timeline?.solution])
+    .filter((s): s is string => !!s && s.length >= 16);
+  for (const file of files.filter(f => /\.(?:html|js|json)$/i.test(f))) {
+    const text = await readFile(join(directory, file), "utf8");
+    for (const phrase of phrases) {
+      const escaped = JSON.stringify(phrase).slice(1, -1);
+      assert(!text.includes(phrase) && !text.includes(escaped), "撤回的 GSM8K 样例仍存在于 " + file);
+    }
+  }
+}
+
+export async function verifyBuild(root = process.cwd(), directory = join(root, "dist"), source?: ContentWorkspace) {
+  const workspace = source ?? await loadContent(root);
   await verifyPublicFiles(directory, workspace, root, true);
   const expected = workspace.entries
     .map((entry) => `benchmarks/${entry.id}/index.html`)
@@ -149,6 +183,7 @@ export async function verifyBuild(root = process.cwd()) {
   );
   assert.deepEqual(actual, expected, "详情页面存在遗漏或删除残留");
   await verifyHtmlAssets(directory, files);
+  await verifyGsm8kWithdrawal(directory, workspace, root, files);
   console.info(`[build] Verified ${workspace.entries.length} reconstructed benchmark records.`);
   return workspace;
 }

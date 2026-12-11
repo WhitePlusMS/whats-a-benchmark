@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-11 · GSM8K 样例撤回隔离与本地构建失败保护
+
+- 以已部署的 `7f8199d` 为基线。`content/publication/gsm8k.json` 登记七个可发布的样例 ID 及其允许使用的附件。`scripts/gsm8k-publication.ts` 校验清单并按使用位置过滤样例、附件、海报和字幕。`scripts/content-pipeline.ts` 保留作者原文，向目录、详情、组合入口和资源复制环节提供过滤后的记录。撤回全部样例后卡片继续公开，站内样例文件退出新站。
+- `content/benchmarks/gsm8k.json`、`src/content/schema.ts` 把下载题的中文时间轴随题保存并校验。`src/components/Gsm8kPilot.vue`、`src/components/Gsm8kScene.vue` 和 `src/styles/gsm8k-scene.css` 只渲染当前样例提供的图解。`src/content/gsm8kExperience.ts` 和 `src/content/benchmarkDetailIntros.ts` 移除写死在前端的逐题内容，删除只被旧测试引用的 `src/composables/gsm8kWorkbench.ts`。七道题仍按原有顺序公开。
+- `scripts/build-site.ts` 持有内容锁并在同卷暂存站点，独立的 `scripts/render-site.ts` 执行 SSG，使渲染器意外退出时父进程仍可释放锁。`scripts/postbuild.ts` 在暂存目录生成 Pages 文件并校验静态页面。`scripts/verify-public-output.ts` 对照清单检查最终样例、附件和撤回内容。`scripts/replace-output.ts` 为 `dist` 和 `.generated` 复用同卷暂存、换入与异常回滚，`.gitignore` 排除临时目录。两次重命名之间有路径空窗，断电或强杀可能需要从备份恢复。
+- `tests/content.test.ts` 加入允许清单、共享与独占附件、残留 JS、构建和换入失败回归。`tests/gsm8k-experience.test.ts` 改为直接校验样例及图解入口。`tests/browser/layout.test.ts` 增加对生产 JS 中七种历史中文改写与推导的扫描。`docs/CONTENT_MAINTENANCE.md` 说明撤回操作，`docs/adr/0004-gsm8k-verification-pilot.md` 记录人工清单和旧站恢复边界。
+- 生产副本实测七条、六条、零条三种允许范围。零条时本地 HTTP 请求详情返回 200、样例 JSON 返回 404。扫描全站 1,714 个 HTML、JS 和 JSON 文件，七道题的标题、原文、答案、解释及已知中文改写与推导均无命中。两次撤回实验的作者文件 SHA-256 一致。
+- 故意破坏 Vite 配置或详情 JSON 后构建失败，上一版 2,451 个文件的路径与内容摘要均一致。首次损坏详情还发现渲染器异常退出会遗留工作区锁，随后改由父进程持锁。修复后再次注入损坏详情和未获准的公开文件，渲染失败与构建后校验失败均释放锁、清理当次暂存并保留旧站；修复输入后在原目录直接重建成功。定向回归额外触发新目录换入失败，验证旧目录恢复。
+- 本地核验固定证据 13/13、Python 4 项、Node 296 项（0 跳过）、浏览器与打包产物测试 9 项。严格类型检查、内容校验、597 张卡片的生产构建与 Pages 404 验证通过。
+
 ## 2026-12-11 · GSM8K 固定证据核验命令与撤回边界回归
 
 - `scripts/verify_gsm8k.py` 新增独立的 GSM8K 核验命令，按 provider、repository、revision、filePath 缓存原始字节，核对配置清单、Parquet 记录数、JSONL 行及评分源码与说明的审读指纹。每次生成独立 runId，保留证据摘要、字段、主张、观察与原因。核验不写作者文件、不触发发布。

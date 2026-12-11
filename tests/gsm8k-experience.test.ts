@@ -4,14 +4,11 @@ import { test } from "node:test";
 import { effectScope, nextTick, ref } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
 import {
-  gsm8kCases,
-  findGsm8kCase,
   readGsm8kRecord,
   extractGsm8kAnswer,
   checkGsm8kAnswer,
   isUnknownGsm8kSample,
 } from "../src/content/gsm8kExperience";
-import { useGsm8kWorkbench } from "../src/composables/gsm8kWorkbench";
 import {
   createSampleLocation,
   selectSampleFromWalkthrough,
@@ -33,11 +30,6 @@ const read = (path: string) =>
 
 test("GSM8K 七场景逐一对应七条原文、固定版本行号和许可，参考数值正确", () => {
   assert.deepEqual(
-    gsm8kCases.map((c) => c.sampleId),
-    fixture.samples.map((s) => s.id),
-  );
-  assert.equal(new Set(gsm8kCases.map((c) => c.kind)).size, 7);
-  assert.deepEqual(
     fixture.samples.map((s) => extractGsm8kAnswer(s.answer!)),
     ["18", "3", "70000", "540", "160", "366", "7"],
   );
@@ -45,7 +37,7 @@ test("GSM8K 七场景逐一对应七条原文、固定版本行号和许可，�
     const raw = readGsm8kRecord(s.raw)!;
     assert.equal(raw.question, s.prompt);
     assert.equal(raw.answer, s.answer);
-    assert.ok(s.source.endsWith(`#L${gsm8kCases[i].index + 1}`));
+    assert.ok(s.source.endsWith(`#L${[1, 2, 3, 4, 8, 11, 19][i]}`));
     assert.ok(s.source.includes("3101c7d5072418e28b9008a6636bde82a006892c"));
     assert.equal(s.licensePath, "licenses/gsm8k.txt");
     assert.equal(s.excerpt, false);
@@ -77,43 +69,7 @@ test("GSM8K 提取原始首个匹配，不数值归一、不取最后一条、�
   assert.equal(readGsm8kRecord({ question: "q", answer: "no marker" }), null);
 });
 
-test("GSM8K 默认隐藏答案，步进有界，换题与未知题立即重置练习和揭示", () => {
-  const scope = effectScope();
-  scope.run(() => {
-    const selected = ref("0");
-    const state = useGsm8kWorkbench(() => findGsm8kCase(selected.value));
-    assert.equal(state.step.value, 0);
-    state.seek(99);
-    assert.equal(state.step.value, 2);
-    state.seek(NaN);
-    assert.equal(state.step.value, 2);
-    state.seek(-4);
-    assert.equal(state.step.value, 0);
-    state.draft.value = "#### 18";
-    state.checked.value = true;
-    state.draft.value = "#### 18.0";
-    assert.equal(state.checked.value, false);
-    state.seek(2);
-    state.referenceRevealed.value = true;
-    state.checked.value = true;
-    selected.value = "2";
-    assert.equal(state.step.value, 0);
-    assert.equal(state.draft.value, "");
-    assert.equal(state.referenceRevealed.value, false);
-    assert.equal(state.checked.value, false);
-    state.seek(3);
-    selected.value = "missing";
-    assert.equal(state.step.value, 0);
-    state.seek(1);
-    assert.equal(state.step.value, 0);
-  });
-  scope.stop();
-});
-
 test("GSM8K 已知、缺省、未知、重复 query 不偷换题，URL上下联动保留其他参数与历史", async () => {
-  assert.equal(findGsm8kCase(undefined)?.sampleId, "0");
-  assert.equal(findGsm8kCase("missing"), undefined);
-  assert.equal(findGsm8kCase(["0", "1"]), undefined);
   assert.equal(
     isUnknownGsm8kSample(
       "gsm8k",
@@ -191,8 +147,9 @@ test("GSM8K 仅下载题保留时间轴，答案仍由公共案例卡揭示", as
     read("src/components/Gsm8kPilot.vue"),
     read("src/components/SampleViewer.vue"),
   ]);
-  assert.match(pilot, /entry\?\.kind === 'download'/);
-  assert.match(pilot, /revealed \? 3 : 0/);
+  assert.ok(pilot.includes('v-if="sample.timeline"'));
+  assert.deepEqual(fixture.samples.filter(s => s.timeline).map(s => s.id), ["public-test-7"]);
+  assert.deepEqual(fixture.samples[4].timeline?.phases.map(p => p.minutes), [40, 20, 100]);
   assert.match(viewer, /含参考推导与答案/);
   assert.match(viewer, /current\.answer && showAnswer/);
 });
@@ -203,10 +160,10 @@ test("GSM8K 参考答案仅主动揭示时挂载，比例图不受标签布局�
     read("src/components/SampleViewer.vue"),
     read("src/styles/gsm8k-scene.css"),
   ]);
-  assert.ok(pilot.includes("revealed ? 3 : 0"));
+  assert.ok(pilot.includes(':revealed="revealed"'));
   assert.match(viewer, /current\.answer && showAnswer/);
   assert.ok(!viewer.includes('v-show="showAnswer"'));
-  assert.match(css, /\.gsm-month-plot\s*\{[^}]*height: 180px/s);
+
   assert.match(css, /\.gsm-timeline\s*\{[^}]*display: grid/s);
 });
 
@@ -221,10 +178,9 @@ test("GSM8K 窄屏时间轴保留比例但将完整阶段说明移到独立可�
     read("src/components/Gsm8kScene.vue"),
     read("src/styles/gsm8k-scene.css"),
   ]);
-  assert.ok(scene.includes("minmax(0, 2fr) minmax(0, 1fr) minmax(0, 5fr)"));
+  assert.ok(scene.includes("props.revealed ? phase.minutes : 1"));
   assert.ok(scene.includes("时间轴说明，单位为分钟"));
-  for (const label of ["① 首次下载", "② 系统重启", "③ 完整重下"])
-    assert.ok(scene.includes(label));
+  assert.deepEqual(fixture.samples[4].timeline?.phases.map(p => p.label), ["首次下载", "系统重启", "完整重下"]);
   assert.match(css, /\.gsm-time-key\s*\{[^}]*display: grid/s);
   assert.match(css, /\.gsm-timeline strong\s*\{[^}]*white-space: nowrap/s);
 });

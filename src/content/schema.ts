@@ -257,6 +257,15 @@ export const sampleSchema = z
     split: text,
     excerpt: z.boolean(),
     assets: z.array(sampleAssetSchema).min(1).max(8).optional(),
+    timeline: z.strictObject({
+      title: text,
+      progress: z.number().positive().max(100),
+      progressLabel: text, progressDetail: text, remainingLabel: text,
+      phases: z.array(z.strictObject({
+        label: text, minutes: z.number().positive(), given: z.boolean(), hint: text,
+      })).min(2),
+      note: text, solution: text,
+    }).optional(),
     gridTask: z
       .strictObject({ train: z.array(pair).min(1), test: z.array(pair).min(1) })
       .optional(),

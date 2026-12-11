@@ -19,6 +19,7 @@ import { join, resolve, dirname } from "node:path";
 import { entrySchema, sampleSchema, sampleSetSchema } from "../src/content/schema";
 import { sampleAction } from "../src/lib/sampleAccess";
 import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
+import { replaceOutput } from "../scripts/replace-output";
 import { withContentWorkspaceLock } from "../scripts/content-workspace-lock";
 import {
   loadContent,
@@ -392,11 +393,18 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   await unlink(path);
   const output = join(root, ".generated/public");
   await writeJson(input, candidate);
+  const authorBytes = await readFile(input);
+  const policy = join(root, "content/publication/gsm8k.json");
+  await mkdir(dirname(policy));
+  const permissions: Record<string, string[]> = Object.fromEntries(samples.map(s => [s.id, []]));
+  permissions["0"] = [primary.path, shared.path];
+  permissions["1"] = [shared.path];
+  await writeJson(policy, { samples: permissions });
   await generateContent(root);
   assert((await listFiles(output)).includes(primary.path));
 
-  samples[0]!.assets = [shared];
-  await writeJson(input, candidate);
+  permissions["0"] = [shared.path];
+  await writeJson(policy, { samples: permissions });
   let workspace = await generateContent(root);
   await verifyPublicFiles(output, workspace, root);
   let files = await listFiles(output);
@@ -408,9 +416,22 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   assert.equal(publishedSamples.length, 7);
   assert.deepEqual(publishedSamples[0]!.assets, [shared]);
 
-  delete candidate.sampleSet;
-  candidate.sampleAccess = { ...candidate.sampleAccess, status: "restricted", reason: "暂无获准展示的样例。" };
-  await writeJson(input, candidate);
+  delete permissions["0"];
+  await writeJson(policy, { samples: permissions });
+  workspace = await generateContent(root);
+  await verifyPublicFiles(output, workspace, root);
+  assert.equal(publicProjection(workspace).catalog[0].sampleCount, 6);
+  const payload = await readFile(join(output, "samples/gsm8k.json"), "utf8");
+  assert(!payload.includes(samples[0]!.prompt) && !payload.includes(samples[0]!.answer!));
+  const dist = join(root, "dist");
+  await cp(output, dist, { recursive: true });
+  await mkdir(join(dist, "benchmarks/gsm8k"), { recursive: true });
+  await writeFile(join(dist, "benchmarks/gsm8k/index.html"), "<h1>GSM8K</h1>");
+  await mkdir(join(dist, "assets"));
+  await verifyBuild(root);
+  await writeFile(join(dist, "assets/detail.js"), JSON.stringify(samples[0]!.prompt));
+  await assert.rejects(verifyBuild(root), /撤回的 GSM8K 样例仍存在于 assets\/detail.js/);
+  await writeJson(policy, { samples: {} });
   workspace = await generateContent(root);
   await verifyPublicFiles(output, workspace, root);
   const [card] = publicProjection(workspace).catalog;
@@ -420,7 +441,28 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   files = await listFiles(output);
   assert(!files.includes("samples/gsm8k.json") && !files.includes(shared.path));
   assert(!files.includes("licenses/gsm8k.txt"));
-  assert.equal(author.sampleSet!.samples.length, 7);
+  assert.deepEqual(await readFile(input), authorBytes);
+});
+
+test("dist 暂存或换入失败时仍可逐字节读取旧站，重试后完整替换", async t => {
+  const { root } = await fixture(t);
+  const dist = join(root, "dist");
+  await mkdir(dist);
+  const previous = Buffer.from("previous verified site");
+  await writeFile(join(dist, "index.html"), previous);
+  for (const failure of ["render", "verify", "rename"]) {
+    await assert.rejects(replaceOutput(root, "dist", async next => {
+      if (failure === "render") throw new Error("SSG 启动失败");
+      await writeFile(join(next, "partial.html"), "partial");
+      if (failure === "verify") throw new Error("校验失败");
+      await unlink(join(next, "partial.html"));
+      await rmdir(next); // ENOENT after the old directory has been backed up
+    }));
+    assert.deepEqual(await listFiles(dist), ["index.html"]);
+    assert.deepEqual(await readFile(join(dist, "index.html")), previous);
+  }
+  await replaceOutput(root, "dist", next => writeFile(join(next, "new.html"), "new"));
+  assert.deepEqual(await listFiles(dist), ["new.html"]);
 });
 
 test("硬删除列出评测、草稿和报告引用；阻止公开内容指向草稿", async (t) => {
