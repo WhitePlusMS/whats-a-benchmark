@@ -21,7 +21,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_CONTRACT = Draft202012Validator(json.loads((ROOT / "docs/research/verification-result.schema.json").read_bytes()))
+RESULT_CONTRACT = Draft202012Validator(json.loads((ROOT / "scripts/verification/verification-result.schema.json").read_bytes()))
 HF_REPO = "openai/gsm8k"
 GH_REPO = "openai/grade-school-math"
 TEST_PATH = "grade_school_math/data/test.jsonl"

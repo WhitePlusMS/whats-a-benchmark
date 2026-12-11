@@ -72,7 +72,7 @@ class VerificationTests(unittest.TestCase):
         scale[1] = scale[1].replace("（main/test", "（socratic/test")
         wrong_source = self.results()[field]
 
-        record_path = pilot.ROOT / "docs/research/verification-results/arc-agi-2.json"
+        record_path = pilot.ROOT / "scripts/verification/verification-results/arc-agi-2.json"
         record = json.loads(record_path.read_bytes())
         self.assertEqual((record["benchmarkId"], record["method"]), ("arc-agi-2", "manual_source_review"))
         conflict, = record["results"]

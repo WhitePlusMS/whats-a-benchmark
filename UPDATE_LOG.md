@@ -3596,3 +3596,5 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 新增 group-c/compile-result.json、check_official_entries.py 和 official-entries.json，补入生成器、案例、矩阵及总报告。用真实客户端源码注入再编译复现第六项漏检，恢复后两个标记均消失；确认三张仅官方入口卡在生成的 HTML、详情和样例目录符合基线。
 
 - summarize.py 将 group-c/permissions.json 里的受限样例准入实验纳入统一案例和注入分母，同步更新回归 JSON 与总报告。共 136 项记录，50 次注入检出 44 次。
+
+- .gitignore 新增 docs/，停止跟踪 main 既有 371 份文档及本分支新增的 33 份研究文件，工作树保留本地副本。将命令和固定回归必读的 JSON Schema 及三份测试记录放入 scripts/verification，调整 verify_gsm8k.py、validate_verification_records.py 和 test_verify_gsm8k.py 的读取路径。离线候选复审仍从本地 docs 读取研究材料。

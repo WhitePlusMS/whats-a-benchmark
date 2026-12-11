@@ -6,7 +6,7 @@ import re
 from jsonschema import Draft202012Validator, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / "docs/research/verification-results"
+DIRECTORY = ROOT / "scripts/verification/verification-results"
 CONTRACT = Draft202012Validator(json.loads((DIRECTORY.parent / "verification-result.schema.json").read_bytes()))
 
 
