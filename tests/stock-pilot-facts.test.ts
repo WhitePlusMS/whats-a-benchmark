@@ -19,6 +19,9 @@ test("PushT 单步奖励与 500 回合记录分别解释", () => {
 });
 
 test("MMMU 的总体分母覆盖两种题型", () => {
+  assert.ok(readCard("mmmu").metric.sourceUrls.includes(
+    "https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/b26bdefc7e5e007962fde8f93b2bb53c99c8d13d/mmmu/utils/eval_utils.py",
+  ));
   assert.match(readCard("mmmu").metric.description, /选择题与开放题/);
 });
 
