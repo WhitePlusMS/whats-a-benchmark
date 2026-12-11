@@ -1,5 +1,25 @@
 # 更新说明
 
+## 2026-12-12 · 对齐最终轮事实修复的页面口径
+
+- `content/benchmarks/roboflow-vision-evals.json` 同步两项总分的评分名称，明确在专项内共享样本。引用官方退役页补回视觉推理裁判和三次运行的半极差说明，标明旧五项聚合来自本站历史记录。
+- `content/benchmarks/scanqa.json` 统一版本、摘要和详细统计中的问题单位，摘要保留答案数和去重问题数。 `content/benchmarks/safe-teen.json` 将版本对应到论文 v1 和 12 月榜单，补回 10 月作者报告中的 17 个模型。
+- `content/benchmarks/balrog-nethack.json` 给评分字段补论文附录。 `content/benchmarks/mka.json` 记录发布说明标题与元数据的差异。 `content/benchmarks/deep-swe-v1-1.json` 补充公开配置的 Pass@1 分母。 `content/benchmarks/openvibeeval.json` 明确默认排序和 Adjusted Score 分列。
+- `tests/catalog-final-facts.test.ts` 增加页面显示字段、历史评分、来源和评分限制的回归检查。样例、附件和关联字段保持原样。
+
+## 2026-12-11 · 修复最终轮存量评测卡事实错误
+
+- `content/benchmarks/balrog-nethack.json` 修正 metric.description。FAIL: 去掉独立里程碑成就合成项。表述为依据人类数据分别按到达深度和经验等级换算进度并取最大，区分游戏原生分数。
+- `content/benchmarks/deep-swe-v1-1.json` 修正 metric.description。官网已明确标记 Pass@1，建议说明榜单表头，不从标签推断采样或聚合实现。
+- `content/benchmarks/mka.json` 修正 dataProfile.scale。固定公开清单的十条 metadata.json 只有九个不同 Vertical，Engineering 出现两次。将公开展示集“每个领域一例”改为“按发布元数据覆盖九个行业方向，其中 Engineering 有两例”。
+- `content/benchmarks/mmlongbench-doc.json` 修正 dataProfile.scale[0]。FAIL: 将定稿的 130 改为同一摘要明确的 135，原题数维持；避免暗示官方与仓库文件必然口径不同。
+- `content/benchmarks/openvibeeval.json` 修正 metric.description。正式卡自述持续更新，当前方法页与卡片公式里的系数 4 直接不一致。须更新系数或为历史系数给出历史方法日期。
+- `content/benchmarks/refspatial-bench.json` 修正 metric.description。将“再对全部题目取均值”改为“对纳入统计的题目取均值；解析抛出异常的题被跳过，空点集记零”。
+- `content/benchmarks/roboflow-vision-evals.json` 修正 dataProfile.scale、metric.description。卡片用现在时声称官网公开五类，但官方当前入口只有两类；应加历史版本标识 卡片使用五项综合公式和重复运行半极差，需限定历史版本。
+- `content/benchmarks/safe-teen.json` 修正 dataProfile.scale。卡片将 32,555/17/18 表述为当前公开榜单，现行表已不同。建议引用已固定首发快照或注明最新易变值。
+- `content/benchmarks/scanqa.json` 修正 dataProfile.scale、metric.description。41,363 指问题记录数，卡片称为 QA 对会掩盖一问多答的单位。宜直接写为 41,363 个问题和 58,191 个答案。 卡片把 Unigram F1 与 Top1 和 Top10 并列。宜明确 F1 仅用于 Top1。
+- `tests/catalog-final-facts.test.ts` 增加针对本轮评分、统计与版本口径的回归。样例和关联资料完整保留。
+
 ## 2026-12-11 · 校正 Crossmodal-3600 图像来源分组
 
 - content/benchmarks/crossmodal-3600.json 更正数据划分栏。固定署名表的 3,600 张图按 Open Images 来源划分为 train 1,745、validation 456、test 1,399。这三个数用于说明原图来源子集，Crossmodal-3600 使用整组图像做多语图像描述评测。保留样例、媒体、署名和原始证据。

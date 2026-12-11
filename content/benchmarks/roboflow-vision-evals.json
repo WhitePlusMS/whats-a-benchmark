@@ -17,32 +17,32 @@
     "roboflow"
   ],
   "year": 2026,
-  "version": "当前五任务协议 · 与 legacy 区分",
+  "version": "RF-ODv2 / RF-OCRv2 · 保留此前五任务版案例",
   "kind": "suite",
   "aliases": [
     "Vision Evals"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "用真实图像评估检测、计数、识别、OCR 和视觉推理，按标准答案评分。",
-    "task": "按五类任务提交检测框及类别、对象数量、实体名称、OCR结果或视觉问题答案；OCR涵盖单值、完整转录、结构化字段和文本定位。",
+    "summary": "用真实图像评估目标检测与 OCR，按标准答案评分；卡片样例另保留此前五任务版中的视觉推理题。",
+    "task": "现行 RF-ODv2 提交检测框及类别，RF-OCRv2 提交单值、完整转录、结构化字段或带位置的文本。",
     "sourceUrls": [
       "https://playground.roboflow.com/evals"
     ]
   },
   "taskContract": {
-    "input": "相同样本集中的图像与专项要求：目标检测、计数、实体识别、OCR或视觉推理；ground truth 留给评分端。",
-    "output": "检测返回类别和边界框；计数返回对象数；识别返回实体名；OCR返回单值、转录、结构化字段或带位置的文本；推理返回问题答案。",
-    "environment": "当前协议每专项分别运行low/high两个benchmark effort tier，每配置重复三次，正在重跑的旧结果及OCR初步结果可能只有单次；总榜使用low effort，部分专项另列strict与judged结果。",
+    "input": "每个专项内，各模型收到同一组图像和该专项要求；标准答案留给评分端。",
+    "output": "检测返回类别和边界框；OCR 返回单值、转录、结构化字段或带位置的文本。",
+    "environment": "现行协议每项、每配置运行一次。总榜默认 Low，可切换至 High；各专项列出可用配置。",
     "sourceUrls": [
       "https://playground.roboflow.com/evals"
     ]
   },
   "dataProfile": {
-    "summary": "官网公开五类任务与逐项结果入口，旧版本保留在legacy；本次未确认完整图片和标准答案的统一下载。",
+    "summary": "官网现行总榜提供 RF-ODv2 与 RF-OCRv2 两项得分。更早口径保留作历史参考；完整图片和标准答案的一体化下载尚未确认。",
     "disclosure": "partial",
     "scale": [
-      "5类任务：目标检测、计数、实体识别、OCR、视觉推理。"
+      "现行榜单两项任务：目标检测（RF-ODv2）与 OCR（RF-OCRv2）。此前五任务口径还包括计数、实体识别与视觉推理。"
     ],
     "splits": [],
     "fields": [],
@@ -84,8 +84,8 @@
     "reason": "五条视觉推理题分别标明官方示例编号。需先打开官方示例查看同题原图，站内可展开官方标准值。"
   },
   "metric": {
-    "name": "五任务平均分",
-    "description": "总体为五项headline score的无权重平均；缺OCR的模型只计算四项并标明。检测用mAP@50，OCR依问题形式使用精确匹配、转录相似度、字段匹配或位置与文本匹配；其余三项以对照标准答案的裁判准确率为主。±为重复运行半极差。",
+    "name": "目标检测与 OCR 等权平均分",
+    "description": "现行总分为 RF-ODv2 mAP@50 与 RF-OCRv2 总分的等权均值，要求两项成绩齐全。OCR 对单值、转录、结构化字段与带位置文本按标准答案确定性计分。此前五任务版的聚合与半极差属于历史口径。",
     "direction": "higher",
     "sourceUrls": [
       "https://playground.roboflow.com/evals"
@@ -93,7 +93,7 @@
   },
   "limitations": [
     {
-      "text": "任务使用不同指标但总榜等权平均；strict exact match 与模型裁判准确率口径不同。",
+      "text": "现行总榜对两项使用不同指标后取等权平均；比较时应核对协议版本和模型配置。",
       "sourceUrls": [
         "https://playground.roboflow.com/evals"
       ]
@@ -131,15 +131,17 @@
   "updatedAt": "2026-12-01",
   "interpretation": {
     "judge": {
-      "text": "检测使用mAP@50；OCR使用与标准答案的确定性检查，依单值、转录、JSON字段或文本定位分别计分；计数、实体识别和推理由温度0的Gemini 3.5 Flash对照ground truth判正确，另列strict exact-match。",
+      "text": "现行检测使用 mAP@50；OCR 使用与标准答案的确定性检查。退役的视觉推理专项由 Gemini 3.5 Flash 对照标准答案判定正确性，并另列 strict exact match。",
       "sourceUrls": [
-        "https://playground.roboflow.com/evals"
+        "https://playground.roboflow.com/evals",
+        "https://playground.roboflow.com/evals/visual-reasoning"
       ]
     },
     "comparison": {
-      "text": "总体按五个headline score等权平均，缺OCR的模型只计四项并标明，统一使用low effort；±为三次运行的半极差，不是置信区间，OCR当前为单次初步结果。",
+      "text": "现行总榜等权汇总检测和 OCR 两项，缺任一项不进入该总榜，每配置运行一次。本站历史记录记载，此前五任务版使用五项等权，缺 OCR 时按四项汇总。官方退役视觉推理页保留了三次运行的成绩，± 表示重复运行的半极差。",
       "sourceUrls": [
-        "https://playground.roboflow.com/evals"
+        "https://playground.roboflow.com/evals",
+        "https://playground.roboflow.com/evals/visual-reasoning"
       ]
     },
     "disclosure": {
@@ -150,7 +152,7 @@
       ]
     },
     "versionChanges": {
-      "text": "Roboflow 于 2026-08-27 的 Playground 发布公告介绍了六项评测，数据提取单列。官方旧版页注明 2026-10-13 被现行 Vision Evals 取代；现行方法将结构化提取纳入 OCR，合计五项。最近跑分更新不是协议发布日期，旧版结果不能直接与现行榜混用。",
+      "text": "2026-08-27 的 Playground 公告介绍了六项评测，数据提取单列。官方 legacy 页注明原榜于 2026-10-13 被 Vision Evals 取代；曾观察到包含五项任务的口径。当前总榜已改为 RF-ODv2 与 RF-OCRv2 两项。卡片保留此前视觉推理案例，旧榜与现行总分不能直接比较。",
       "sourceUrls": [
         "https://playground.roboflow.com/evals",
         "https://roboflow.com/blog/roboflow-playground",
