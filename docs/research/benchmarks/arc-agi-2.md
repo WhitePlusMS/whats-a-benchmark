@@ -1,6 +1,6 @@
 # ARC-AGI-2
 
-核验日期：2026-09-23。
+原卡研究于 2026-09-23 完成。2026-12-11 专项复核了每个测试输入允许的尝试次数。
 
 ## 官方身份
 
@@ -13,14 +13,14 @@ ARC Prize Foundation 发布的 Abstraction and Reasoning Corpus 第二代，面�
 ## 任务输入/输出/环境
 
 - 静态任务由 `train` 示范输入/输出对和 `test` 输入/待预测输出组成；网格为整数 0–9 构成的矩形二维数组。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#task-file-format)
-- 评测要求精确还原输出网格的尺寸、颜色和位置。公开 evaluation 使用 2 次尝试规则；输出形状和所有格值均须正确。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#task-success-criterion)；[官方 guide](https://arcprize.org/guide/1#test)
+- 作答须给出正确的网格尺寸并精确匹配所有单元格。尝试次数在同一版本的两段说明中存在冲突，详见下方的专项核验。[成功准则](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L23-L25) · [文件格式](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L46)
 - 官方代码仓库说明 task viewer 可由 JSON 文件加载；这里没有需要启动的模拟器或 agent 工具环境。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#usage-of-the-testing-interface)
 
 ## 数据规模/split/字段/文件
 
 - 仓库包含 1,000 个 public training tasks 与 120 个 public evaluation tasks。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#dataset-composition)
 - 官方另定义 semi-private 与 fully-private evaluation，各 120 项且不在该公开仓库；前者用于远程商用模型及公开榜单，后者用于竞赛最终评测。[官方介绍](https://arcprize.org/arc-agi/2#dataset-structure)
-- 仓库文件位于 `data/training/` 和 `data/evaluation/`，每个 JSON 有 `train` 与 `test` 数组，数组记录为 `input` / `output` 的 grid pair；仓库文档对 test split 的描述与交互说明有“允许 2 次”/另一段“3 trials”文字不一致，应以官方 task-success criterion 中统一 2 次规则为准并在有争议的场景复核原始版本。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#task-file-format)
+- 仓库文件位于 `data/training/` 和 `data/evaluation/`，每个 JSON 有 `train` 与 `test` 数组，数组记录为 `input` / `output` 的 grid pair。这里的 `test` 指任务内的测试输入，训练任务与评测任务都采用这一字段。[固定版本的文件格式说明](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L27-L46)
 - 训练数据混合 ARC-AGI-1 数据与新题。Evaluation 禁止泄漏到开发算法。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#task-file-format)
 
 ## 访问状态
@@ -40,8 +40,48 @@ ARC Prize Foundation 发布的 Abstraction and Reasoning Corpus 第二代，面�
 
 ## 指标
 
-- 每项任务在首次见到时须为每个测试输入给出预测；任一允许尝试的结果完整匹配全部测试输入输出，任务计为解决。官方公开说明每个 test input 允许 2 次尝试。[官方 GitHub README](https://github.com/arcprize/ARC-AGI-2#task-success-criterion)
+- 仓库的成功准则要求首次看到任务时，为其中每个测试输入给出正确的输出网格。这段对任务解决条件的描述可单独引用。[固定版本的成功准则](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L23-L25)
 - ARC-AGI-2 同时强调效率/成本；官方介绍将能力和效率视为不同衡量维度。比赛评分另受 Kaggle 竞赛规则约束，不应把像素正确率替代官方 exact task accuracy。[官方介绍](https://arcprize.org/arc-agi/2#efficiency-measurement)；[官方 guide](https://arcprize.org/guide/1#test)
+
+## 每个测试输入允许几次尝试
+
+**两条官方主张来自同一个文件、同一个提交，计数单位也相同。** 2026-12-11 核对时，官方仓库 `main` 指向 `f3283f727488ad98fe575ea6a5ac981e4a188e49`。复核时读取 `readme.md` 原始字节，SHA-256 为 `dec0cfb64aa83fc6659c6b81970ce38fddb30e6c43dc7eb3c6cf746d0142e44c`。下列行号从原文件第 1 行计起。[固定版本原文](https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md)
+
+| 主张 | 值与单位 | 原文定位 | 明示条件 |
+| --- | --- | --- | --- |
+| A · 任务成功准则 | 2 次／测试输入 | “allowed 2 trials” [第 25 行](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L25) | 首次见到该任务，须解出其中所有测试输入。这一段明确同时适用于人和 AI。 |
+| B · 任务文件格式 | 3 次／测试输入 | “using 3 trials for each test input” [第 46 行](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L46) | 作答者看到示范对和测试输入后构造输出网格。该段未指定比赛年份、数据划分、界面或另一类作答者。 |
+
+两条主张都描述了从任务示范推断测试输出。两段均未指定具体竞赛或运行程序，因此可以确认文档表述相冲突，实际执行是否为同一套配置仍待证。README 的首次非空修订已同时包含两种数字。逐份对照沿该文件路径的其余三次修订，两数持续并存，历史记录没有显示从 3 次统一改为 2 次的切换。[首次非空版本](https://github.com/arcprize/ARC-AGI-2/blob/c69a4a50d2eb22ce2aeb5e929c040a05dfacaecf/readme.md#L9-L30) · [截至固定提交的修订历史](https://github.com/arcprize/ARC-AGI-2/commits/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md)
+
+另外三处出现数字的语境可以单独判定。
+
+- 测试界面的提交按钮不强制执行 2 次限制。这一段描述工具行为，未给出 3 次上限。[界面说明第 77 行](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L75-L77)
+- 在受控测试中，公开评测集的题目至少有两人用不超过两次尝试解出。这是题目通过人工校准的观察结果。[校准说明](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L29-L32)
+- ARC Prize 2026 的 ARC-AGI-2 赛道要求为每个测试输入恰好提交两个候选输出。这里规定提交数量，可以用于描述该届竞赛。它与交互界面能提交几次是两个不同问题。该届赛事页面按访问日 2026-12-11 引用。[赛事评分说明](https://arcprize.org/competitions/2026/arc-agi-2#scoring-methodology)
+
+### 字段核验结果
+
+以下记录用于本次编辑判断。只有在描述固定段落或明确赛事时才可引用单个次数；目录摘要、卡片指标和问答若省略条件，均应保留两条主张或略去次数。
+
+```json
+{
+  "benchmark": "arc-agi-2",
+  "field": "attemptsPerTestInput",
+  "documentRevision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "claims": [
+    { "id": "A", "value": 2, "source": "readme.md#L25" },
+    { "id": "B", "value": 3, "source": "readme.md#L46" }
+  ],
+  "status": "source_conflict",
+  "sameUnit": true,
+  "sameExecutionProtocol": null,
+  "resolvedValue": null,
+  "allowUnqualifiedAssertion": false
+}
+```
+
+可公开写作“该版 ARC-AGI-2 README 的任务成功准则写每个测试输入允许 2 次尝试，文件格式段写 3 次。”若页面明确讨论 ARC Prize 2026，可写“该届比赛要求每个测试输入提交两个候选输出。”任何将其改写为“ARC-AGI-2 一律允许 2 次”或“一律允许 3 次”的摘要，都不通过本项核验。后续若发布方修订任一段或明确两段适用条件，记录新的固定版本并重新判定，保留这次观察。[A](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L25) · [B](https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/readme.md#L46) · [2026 赛道](https://arcprize.org/competitions/2026/arc-agi-2#scoring-methodology)
 
 ## 版本关系
 
@@ -63,7 +103,7 @@ ARC-AGI-2 采用 2025 新版本静态任务格式，承接 ARC-AGI-1（2020–20
 ## 未核实项
 
 - 技术论文 PDF 的公开评价配置与官方当前榜单每个条目的 harness/cost细节未在本报告逐一复核；没有作当前成绩陈述。
-- README 中试题次数存在文字不一致（主定义写 2 次，界面说明段另写 3 次）；展示 benchmark 规则前应以仓库当前版本或官方澄清复核，不展示有争议描述。
+- 两段次数描述是否原本意在区分协议，以及哪条应覆盖另一条，仍缺少该版本发布方的明确说明。
 - 全部任务与文件总字节数、逐条题目差异未重新下载/逐项核对。
 
 ## 研究结论
