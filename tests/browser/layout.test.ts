@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import * as fc from "fast-check";
 import { chromium, type Browser, type Page } from "playwright-core";
@@ -38,6 +38,20 @@ async function visit(path: string) {
   await page.evaluate(() => document.fonts.ready.then(() => true));
   return page;
 }
+
+test("GSM8K 撤回过的中文改写及逐题图解不能编入客户端 JS", async () => {
+  const fingerprints = [
+    "每天产 16 枚鸭蛋", "蓝布需要 2 卷", "买房花 80,000 美元",
+    "每周训练 3 次，每次进行 3 段冲刺", "200 GB 文件以 2 GB/分钟下载",
+    "首月下载量 60 次", "每天吃 3 枚鸡蛋，连续 4 周", "40 + 20 + 100 = 160",
+  ];
+  const files = (await readdir("dist/assets")).filter(name => name.endsWith(".js"));
+  assert.ok(files.length);
+  for (const file of files) {
+    const bundle = await readFile("dist/assets/" + file, "utf8");
+    for (const phrase of fingerprints) assert.ok(!bundle.includes(phrase), file + " 包含逐题内容");
+  }
+});
 
 // 每次必测历史尺寸和断点两侧，再探索中间的整数宽度；失败会报告宽度和缩减路径。
 async function widths(

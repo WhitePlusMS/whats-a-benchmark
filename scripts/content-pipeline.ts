@@ -4,10 +4,6 @@ import {
   mkdir,
   writeFile,
   copyFile,
-  rm,
-  rename,
-  mkdtemp,
-  lstat,
   stat,
   realpath,
 } from "node:fs/promises";
@@ -30,6 +26,9 @@ import {
   type Category,
   type Release,
 } from "../src/content/schema";
+
+import { replaceOutput } from "./replace-output";
+import { gsm8kPublication } from "./gsm8k-publication";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
@@ -121,9 +120,18 @@ export async function loadContent(
     documents.push(doc);
   }
   unique(documents, "content/benchmarks");
-  const entries = documents
+  const authorEntries = documents
     .filter((doc): doc is ContentEntry => doc.status !== "draft")
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+  const entries: ContentEntry[] = [];
+  for (const entry of authorEntries) {
+    if (entry.id === "gsm8k" && entry.sampleSet) {
+      const manifest = await readJson(join(root, "content/publication/gsm8k.json"));
+      entries.push(gsm8kPublication(entry, manifest));
+    } else {
+      entries.push(entry);
+    }
+  }
   const allIds = new Set(documents.map((doc) => doc.id));
   const publishedIds = new Set(entries.map((doc) => doc.id));
   const brandIds = new Set(brands.map((brand) => brand.id));
@@ -307,39 +315,11 @@ export async function writeJson(path: string, value: unknown) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(value, null, 2) + "\n");
 }
-/** 所有写入先落到独占的临时目录。换入失败时恢复旧目录。 */
-export async function replaceGenerated(root: string, write: (next: string) => Promise<void>) {
-  const target = resolve(root, ".generated");
-  const stage = await mkdtemp(join(root, ".generated-stage-"));
-  const next = join(stage, "next");
-  const previous = join(stage, "previous");
-  let backedUp = false;
-  try {
-    await mkdir(join(next, "public"), { recursive: true });
+export function replaceGenerated(root: string, write: (next: string) => Promise<void>) {
+  return replaceOutput(root, ".generated", async next => {
+    await mkdir(join(next, "public"));
     await write(next);
-    const info = await lstat(target).catch((error: NodeJS.ErrnoException) => {
-      if (error.code !== "ENOENT") throw error;
-      return null;
-    });
-    if (info && !info.isDirectory()) throw new Error("生成目录必须是普通目录");
-    if (info) {
-      await rename(target, previous);
-      backedUp = true;
-    }
-    try {
-      await rename(next, target);
-    } catch (error) {
-      if (backedUp) {
-        await rename(previous, target);
-        backedUp = false;
-      }
-      throw error;
-    }
-    backedUp = false;
-  } finally {
-    // 恢复本身失败时保留下方 previous 供恢复，避免删除唯一完整副本。
-    if (!backedUp) await rm(stage, { recursive: true, force: true });
-  }
+  });
 }
 /** Publish immutable supplements; full catalog.json remains build/test input only. */
 async function writeCatalogDelivery(next: string, catalog: ReturnType<typeof publicProjection>["catalog"]) {
