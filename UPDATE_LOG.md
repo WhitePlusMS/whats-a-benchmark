@@ -3588,3 +3588,5 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 新增 docs/research/campaign/inventory.py 和 catalog-routing.json，按固定来源、文本特征及公开许可给 597 张已发布卡片生成非互斥候选清单。145 张需人工分流。此清单仅供研究排序，不改变发布状态。
 
 - 新增 docs/research/campaign/manual_boundaries.py 和 manual-boundaries.json。对生产人工记录校验器执行 11 次独立检查，记录格式完整但错误宣称统一次数为 2 时的漏检，限定格式检查可支持的结论。
+
+- 新增 docs/research/campaign/group-b 的 run.py、cases.json、evidence.json、README.md，以及 group-d 的 experiment.py、cases.json、evidence.json、report.md。前者记录 HumanEval、3DSRBench、API Perf 共 56 项实验，后者记录 AA-Image-T2I 的 20 项核验及不可独立复算的边界。仅影响研究资料。
