@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "mini-frontier-lab",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "7224680c277bbbdcbbea8ba30bc6bf8d37d5a791c72806953a5e81d332cb2a33",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用可执行的模型研发任务检验智能体能否从实现方案一直做到训练和验证。",
+        "task": "提交能在独立机器上运行的改动，由评分程序比较交付结果和作者复现的参考方案。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+          "https://arxiv.org/abs/2612.17333v1"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要与 README 首段",
+        "finding": "基准覆盖预训练到服务部署，另有贯穿五个阶段的连续实验。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+        "https://arxiv.org/abs/2612.17333v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "以长上下文微调为例，提供模型、训练框架和较小的测试模型。",
+        "output": "提交修改后的 verl 源码、启动脚本、要测试的序列长度和方案说明。",
+        "environment": "该题在单机 8 张 H100 上离线开发 12 小时，另机验收。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "mfl02 的 Machine、Clock、Delivers 与评分段",
+        "finding": "题面指定离线时限和设备。验收机另行运行交付物，最多尝试三种序列长度。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "可单独选择训练或推理任务，也可沿同一模型依次完成多个阶段。",
+        "disclosure": "partial",
+        "scale": [
+          "29 个独立任务",
+          "连续实验包含 5 个阶段"
+        ],
+        "splits": [
+          "独立任务与连续训练流程分开比较"
+        ],
+        "fields": [
+          "每题列出机器、时限、起始材料、交付物和参考目标。"
+        ],
+        "files": [
+          "tasks 下的单题说明列明执行和评分条件。"
+        ],
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README 任务表、Full loop 与 mfl02 表格",
+        "finding": "逐项任务表列出 29 项，同一模型的完整流程另有五个阶段，不能把阶段再加到题数中。",
+        "scaleNumbers": [
+          "29",
+          "5"
+        ]
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "任务说明和运行代码公开。复跑还需准备指定权重、数据和计算资源。"
+        ],
+        "url": "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README 运行入口与单题 Starts from",
+        "finding": "可直接阅读任务，示例指定 Qwen3.5-27B、测试模型和 verl。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "仓库代码 MIT",
+        "scope": "许可覆盖项目提供的代码。",
+        "boundaries": [
+          "模型权重和训练材料须按各自的许可获取。"
+        ],
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "仓库 LICENSE 与 README License",
+        "finding": "文件载明 MIT 及 Meta 版权，没有据此将外部模型和数据列为可分发。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "收录第 2 题的交付要求和作者参考速度。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "mfl02 首段、Frontier level 与 Retrieval",
+        "finding": "要求单序列 1,048,576 个词元，参考速度 5,007 ± 52，未达规定长度不能获得该档速度。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "参考水平达标率与相对进度",
+        "description": "每题先按专用规则验收。达标率统计达到参考水平容差内的运行比例，相对进度衡量从起点到目标走了多远，按 0 到 1 表示。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+          "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README Scores 与单题评分规则",
+        "finding": "Frontier rate 采用一个标准差的容差。Frontier score 是归一化进度，单题吞吐量只在满足正确性条件后有效。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/README.md",
+        "https://github.com/facebookresearch/mini-frontier-lab/blob/25de3af9be9063bb77c331ea509b99431908ed85/tasks/mfl02-long-context-training-27b/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}
