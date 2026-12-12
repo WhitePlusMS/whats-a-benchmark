@@ -396,7 +396,7 @@ test("IFMTBench 的目录和详情组件选择未经修改的腾讯编辑性官�
     assert.match(html, /class="[^"]*tencent-editorial-wordmark/);
     assert.match(
       html,
-      /<img[^>]+src="\/logos\/tencent-editorial\.png"[^>]*alt="Tencent 标识"/,
+      /<img[^>]+src="\/logos\/tencent-editorial\.5f2c7ae33573b9d3\.png"[^>]*alt="Tencent 标识"/,
     );
     assert.doesNotMatch(html, /is-fallback|publisher-name|logos\/tencent\.png/);
   }
@@ -563,7 +563,7 @@ test("ExtractBench 目录和详情用相同的官方 LlamaIndex 小空间版本"
       }),
     );
     assert.match(html, /class="[^"]*llamaindex-editorial-mark/);
-    assert.ok(html.includes('src="/' + path + '"'));
+    assert.ok(html.includes('src="/logos/llamaindex-official-mark.389b1b8d95572b8f.svg"'));
     assert.match(html, /alt="LlamaIndex 标识"/);
     assert.doesNotMatch(html, /is-fallback|publisher-name|本站图标/);
   }

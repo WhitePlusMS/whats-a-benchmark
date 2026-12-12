@@ -11,6 +11,7 @@ import { parse, type DefaultTreeAdapterTypes } from "parse5";
 import {
   loadContent,
   publicProjection,
+  publishedLogos,
   referencedAssets,
   type ContentWorkspace,
 } from "./content-pipeline";
@@ -63,10 +64,15 @@ export async function verifyPublicFiles(
   root: string,
   build = false,
 ) {
+  const { logos, brands } = await publishedLogos(root, publicProjection(workspace).brands);
+  const manifest: unknown = JSON.parse(await readFile(join(root, ".generated/brands.json"), "utf8"));
+  assert.deepEqual(manifest, JSON.parse(JSON.stringify(brands)), "品牌图片清单不一致");
+  const assets = referencedAssets(workspace).filter(file => !logos.has(file));
   const expected = [
     "favicon.svg",
     ...(await verifyCatalogDelivery(directory, workspace, root)),
-    ...referencedAssets(workspace),
+    ...assets,
+    ...Array.from(logos.values(), logo => logo.file),
     ...workspace.entries
       .filter((entry) => entry.sampleSet)
       .map((entry) => `samples/${entry.id}.json`),
@@ -83,7 +89,10 @@ export async function verifyPublicFiles(
     expected,
     "公开样例或附件存在遗漏、删除残留或未审核文件",
   );
-  for (const file of ["favicon.svg", ...referencedAssets(workspace)]) {
+  for (const { file, bytes } of logos.values()) {
+    assert.ok(bytes.equals(await readFile(join(directory, file))), `发布标识内容不一致：${file}`);
+  }
+  for (const file of ["favicon.svg", ...assets]) {
     const source = file === "favicon.svg" ? join(root, "public", file) : join(root, "content/assets", file);
     const [original, published] = await Promise.all([readFile(source), readFile(join(directory, file))]);
     assert.ok(original.equals(published), `发布附件内容不一致：${file}`);

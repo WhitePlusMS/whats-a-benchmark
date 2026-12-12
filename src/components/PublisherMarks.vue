@@ -8,6 +8,7 @@ const props = withDefaults(
     benchmarkId: string;
     publisher: string;
     large?: boolean;
+    deferred?: boolean;
   }>(),
   { large: false },
 );
@@ -62,7 +63,7 @@ watch(
       :title="mark.name"
     >
       <img
-        v-if="!failed.includes(mark.id)"
+        v-if="!deferred && !failed.includes(mark.id)"
         :ref="(element) => checkImage(element, mark.id)"
         :referrerpolicy="'file' in mark ? undefined : 'no-referrer'"
         :src="'file' in mark ? `${baseUrl}${mark.file}` : mark.assetUrl"
@@ -72,7 +73,7 @@ watch(
         decoding="async"
         @error="markFailed(mark.id)"
       />
-      <span v-else class="publisher-name" translate="no">{{ mark.name }}</span>
+      <span v-else-if="failed.includes(mark.id)" class="publisher-name" translate="no">{{ mark.name }}</span>
     </span>
     <span v-if="!marks.length" class="publisher-name" translate="no">{{
       publisher
