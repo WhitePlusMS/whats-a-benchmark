@@ -3688,3 +3688,9 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 
 - tests/optimize-logos.test.ts 覆盖等比缩放、透明度、稳定哈希、小图不放大、矢量保留和损坏输入。tests/content.test.ts 检查源图不变、原图不重复发布和产物损坏拦截。
 - tests/browser/layout.test.ts 限制首批本地标识请求量，验证滚动到远处后可加载并解码。597 条基线生产构建、319 项单测（并发 2）、10 项浏览器测试通过。
+
+## 2026-12-12 · 全库卡片标签与简介核查
+
+- 以 0ace991 为基线检查 614 张卡。content/benchmarks/ 下共调整 144 个 JSON，完整逐文件清单、原因和标签见 [审计表](artifacts/2026-12-12-card-metadata.md)。65 张补空标签，40 张细化单标签。57 张原简介与副标题相同，分别改写 53 张简介和 4 张副标题。另细化 7 张表达相近的简介。各项有重叠。
+- 依据原有任务说明、交付物与评分描述编辑，标签也参与检索。逐条比较新旧数据，仅 tags、subtitle、officialDefinition.summary 变动，未调整来源、任务、样例、规模或评分。没有重新核验上游资料。
+- content/reviews/ 下 julius-deepfinance、legal-research-vals-v2、odysseys-2、vals-index-v2-3 四份 JSON 对照原核验记录后只更新内容指纹，原定义和核验结论不变。
