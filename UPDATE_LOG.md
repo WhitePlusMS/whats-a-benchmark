@@ -3672,3 +3672,9 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - summarize.py 将 group-c/permissions.json 里的受限样例准入实验纳入统一案例和注入分母，同步更新回归 JSON 与总报告。共 136 项记录，50 次注入检出 44 次。
 
 - .gitignore 新增 docs/，停止跟踪 main 既有 371 份文档及本分支新增的 33 份研究文件，工作树保留本地副本。将命令和固定回归必读的 JSON Schema 及三份测试记录放入 scripts/verification，调整 verify_gsm8k.py、validate_verification_records.py 和 test_verify_gsm8k.py 的读取路径。离线候选复审仍从本地 docs 读取研究材料。
+
+## 2026-12-12 · 构建时自动优化品牌标识
+
+- package.json、package-lock.json 引入开发依赖 Sharp。scripts/optimize-logos.ts 按普通 128px、宽图 256px 等比缩小，WebP 质量 90，不放大小图。保留 SVG、动画、腾讯编辑性字标以及尺寸达标且更小的原文件。文件名带输出内容 SHA-256 前 16 位，超预算位图给出警告。
+- scripts/content-pipeline.ts 仅对发布品牌去重处理，更新生成的 brands.json 并统计字节数。原始素材、外部链接和测试样例保持不变。scripts/verify-public-output.ts 从原始品牌重新计算清单与产物并逐字节比对，继续拒绝残留文件和损坏附件。
+- tests/concrete-task-evidence.test.ts、tests/healthcare-publisher-marks.test.ts 核对版本化地址，腾讯和 LlamaIndex 继续校验官方文件哈希。597 条数据下，268 个本地标识从 12,776,468 降到 1,310,844 字节。

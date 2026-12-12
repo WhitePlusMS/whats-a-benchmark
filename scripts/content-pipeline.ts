@@ -1,3 +1,4 @@
+import { prepareLogos } from "./optimize-logos";
 import {
   readFile,
   readdir,
@@ -356,6 +357,10 @@ async function writeCatalogDelivery(next: string, catalog: ReturnType<typeof pub
   await writeJson(join(next, "directory.json"), index);
 }
 
+export function publishedLogos(root: string, brands: ContentWorkspace["brands"]) {
+  return prepareLogos(brands, async file => readFile(await sourceAssetPath(root, file)));
+}
+
 export function generateContent(root = process.cwd()) {
   return withContentWorkspaceLock(root, () => generateContentWithLock(root));
 }
@@ -367,6 +372,9 @@ async function generateContentWithLock(root: string) {
   // favicon 不属于条目附件，必须同样在清理旧产物前读取并验证。
   const favicon = await readFile(join(root, "public/favicon.svg"));
   if (!favicon.length) throw new Error("public/favicon.svg: 空文件");
+  const { logos, brands, before, after } = await publishedLogos(root, projection.brands);
+  projection.brands = brands;
+  console.info(`[logos] ${logos.size} files, ${before} → ${after} bytes`);
   await replaceGenerated(root, async (next) => {
     await writeCatalogDelivery(next, projection.catalog);
     for (const [name, value] of Object.entries(projection))
@@ -380,9 +388,11 @@ async function generateContentWithLock(root: string) {
       await writeFile(join(samples, `${entry.id}.json`), body + "\n");
     }
     for (const file of referencedAssets(workspace)) {
-      const destination = join(next, "public", file);
+      const logo = logos.get(file);
+      const destination = join(next, "public", logo?.file ?? file);
       await mkdir(dirname(destination), { recursive: true });
-      await copyFile(await sourceAssetPath(root, file), destination);
+      if (logo) await writeFile(destination, logo.bytes);
+      else await copyFile(await sourceAssetPath(root, file), destination);
     }
     await writeFile(join(next, "public/favicon.svg"), favicon);
   });

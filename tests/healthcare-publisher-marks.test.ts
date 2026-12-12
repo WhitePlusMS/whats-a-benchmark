@@ -105,6 +105,6 @@ test("真实发布方组件在卡片和详情渲染原标识，不用文字占�
   const local = await renderToString(
     createSSRApp(Mark, { benchmarkId: "healthbench", publisher: "OpenAI" }),
   );
-  assert.match(local, /src="\/base\/logos\/openai\.png"/);
+  assert.match(local, /src="\/base\/logos\/openai\.[a-f0-9]{16}\.webp"/);
   assert.doesNotMatch(local, /referrerpolicy/);
 });
