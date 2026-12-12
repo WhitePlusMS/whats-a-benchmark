@@ -168,6 +168,13 @@ onUnmounted(comparison.dispose);
           >
           维护 · 内容以官方来源为准
         </p>
+        <a
+          class="footer-icp"
+          href="https://beian.miit.gov.cn/"
+          target="_blank"
+          rel="noopener noreferrer"
+          translate="no"
+        >京ICP备2026001823号-3</a>
         <div class="footer-bottom-actions">
           <a
             href="https://github.com/WhitePlusMS/whats-a-benchmark/issues"
