@@ -1,0 +1,179 @@
+{
+  "id": "compression-bench",
+  "status": "published",
+  "order": 28201,
+  "name": "compression_bench",
+  "subtitle": "写出尽可能小的程序，逐字节还原指定文件",
+  "category": "coding",
+  "tags": [
+    "代码优化",
+    "无损压缩",
+    "WebAssembly"
+  ],
+  "publisher": "Meta",
+  "brandIds": [
+    "compression-bench"
+  ],
+  "year": 2026,
+  "version": "公开十项语料与 12 小时榜",
+  "kind": "original",
+  "aliases": [
+    "Compression Bench"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "让智能体为每份文件单独写一个能输出原文的程序，比较程序能缩到多小。",
+    "task": "把数据和还原逻辑一起放进一个 WebAssembly 模块，在指定资源预算内输出完整文件。",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+      "https://facebookresearch.github.io/compression_bench/"
+    ]
+  },
+  "taskContract": {
+    "input": "一份固定语料及运行时接口、内存与指令限制。",
+    "output": "提交 submission.wasm，运行后通过 env.emit 按原顺序输出所有字节。",
+    "environment": "固定 Wasmtime 环境执行。公开榜采用 mini-SWE-agent，每题行动时间上限 12 小时。",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+      "https://facebookresearch.github.io/compression_bench/"
+    ]
+  },
+  "dataProfile": {
+    "summary": "每种语料独立计分，覆盖词典、网页代码、日志、音频和模型权重等。",
+    "disclosure": "complete",
+    "scale": [
+      "10 项文件还原任务"
+    ],
+    "splits": [
+      "每份文件对应一个实例"
+    ],
+    "fields": [
+      "corpus 标识语料，module_bytes 是提交大小，mismatched_bytes 记录错配量。"
+    ],
+    "files": [
+      "cedict_ts.u8 是词典任务使用的文件。"
+    ],
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+      "https://facebookresearch.github.io/compression_bench/"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "按语料分别下载上游数据，再运行构建命令生成评测文件。"
+    ],
+    "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "项目代码 MIT，语料分别适用上游许可",
+    "scope": "评测程序与下载的原始文件分别管理。",
+    "boundaries": [
+      "这里只列尺寸和运行结果，未分发词典内容。"
+    ],
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "可对照词典文件大小、模块大小和错配记录复算压缩比。",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json"
+    ]
+  },
+  "metric": {
+    "name": "压缩比的调和平均数",
+    "description": "先验证程序能否完整还原文件，再用原文件字节数除以程序字节数。总榜对各文件压缩比取调和平均。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+      "https://facebookresearch.github.io/compression_bench/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "专为一个文件写的还原程序无法直接代表在未知文件上的通用压缩效果。",
+      "sourceUrls": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+        "https://facebookresearch.github.io/compression_bench/"
+      ]
+    }
+  ],
+  "interpretation": {
+    "comparison": {
+      "text": "比较榜单时需对齐时间、指令和内存预算。",
+      "sourceUrls": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "https://facebookresearch.github.io/compression_bench/"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "项目说明与运行方式",
+      "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "语料定义",
+      "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+      "role": "code"
+    },
+    {
+      "label": "cedict 单次运行记录",
+      "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+      "role": "data"
+    },
+    {
+      "label": "官方榜单和语料列表",
+      "url": "https://facebookresearch.github.io/compression_bench/",
+      "role": "leaderboard"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sampleSet": {
+    "retrievedAt": "2026-12-12",
+    "samples": [
+      {
+        "id": "compression-bench-example",
+        "title": "用一个小程序还原中英词典",
+        "type": "record",
+        "prompt": "给定 9,667,667 字节的 cedict 文件，能否用更小的程序逐字节还原它？",
+        "promptOrigin": "editorial",
+        "answer": "GPT‑6.2 Astra（max）的程序为 1,235,012 字节，错配为零，单题约 7.828 倍。",
+        "explanation": "用原文件大小除以程序大小即可复算。结果中的 reward 约 2.26，衡量与参考方法的差距。",
+        "raw": {
+          "corpus": "cedict",
+          "valid": 1,
+          "correct": 1,
+          "reward": 2.260531881471597,
+          "error": null,
+          "module_bytes": 1235012,
+          "instructions": 99992082914,
+          "mismatched_bytes": 0,
+          "seconds": 38.548,
+          "kolmogorov_upper_bound_bytes": 1235012,
+          "bits_per_char": 1.0219731399519656,
+          "compression_ratio": 7.827994383860238,
+          "vs_cmix": 1.1131065932962594
+        },
+        "source": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+        "license": "摘录公开运行统计，中文解读由本站整理。",
+        "split": "cedict · 12 小时运行",
+        "excerpt": true
+      }
+    ]
+  }
+}

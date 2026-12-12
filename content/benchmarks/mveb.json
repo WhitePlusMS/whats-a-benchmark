@@ -1,0 +1,180 @@
+{
+  "id": "mveb",
+  "status": "published",
+  "order": 28131,
+  "name": "MVEB",
+  "subtitle": "视频加上声音后，模型更容易找到正确片段吗？",
+  "track": "specialized",
+  "category": "embedding-ts",
+  "tags": [
+    "视频嵌入",
+    "音视频检索",
+    "聚类"
+  ],
+  "publisher": "Adnan El Assadi 等",
+  "brandIds": [
+    "mteb"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-06-12",
+  "version": "首版论文与 VGGSound 视听检索任务",
+  "kind": "suite",
+  "aliases": [
+    "Massive Video Embedding Benchmark"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "用分类、聚类、检索和问答等任务测试视频向量能保留哪些信息。",
+    "task": "比较只看画面和同时利用声音的表现。检索时，模型要找出与描述对应的片段。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2606.14958v1"
+    ]
+  },
+  "taskContract": {
+    "input": "VGGSound 视听检索先拼接画面描述和声音描述，再与候选视频及其音轨比对。",
+    "output": "按匹配程度返回候选排名。每条查询只有同一行的音视频被标为相关。",
+    "environment": "离线测试，查询和候选共享行号。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+      "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+    ]
+  },
+  "dataProfile": {
+    "summary": "同一行分别提供查询文字和目标媒体。",
+    "disclosure": "partial",
+    "scale": [
+      "全套共 23 项任务。",
+      "本方向有 696 条查询和 696 个候选。查询和候选合计 1,392 项。"
+    ],
+    "splits": [
+      "VGGSoundAVT2VARetrieval / test，零基行 5"
+    ],
+    "fields": [
+      "video、audio、video_caption、audio_caption"
+    ],
+    "files": [
+      "VGGSound_AV_RETRIEVAL / test"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2606.14958v1",
+      "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+      "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "可查看测试集记录。复现时按加载器锁定数据版本 5bfb8eb997282004d1c3b322fd081b03e2011344。"
+    ],
+    "url": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+      "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+    ]
+  },
+  "reusePolicy": {
+    "status": "unknown",
+    "license": "加载器标注 CC BY 4.0，底层视听片段的转载范围未确认。",
+    "scope": "仅提供本站中文解读与来源定位。",
+    "boundaries": [
+      "不在本站复制视频或音轨。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+      "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "从声音和画面找回搅拌器片段。只答出电器名称无法完成检索。同索引的原片排名越靠前，得分越高。",
+    "url": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+      "https://datasets-server.huggingface.co/rows?dataset=mteb%2FVGGSound_AV_RETRIEVAL&config=default&split=test&offset=5&length=1",
+      "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+    ]
+  },
+  "metric": {
+    "name": "nDCG@10（视听检索）",
+    "description": "本方向只看前十名，正确片段排第一得满分，排在十名之外得零分。分类另用准确率。Ovis 团队报告的 61.77 是 MVEB beta 全套平均值。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2606.14958v1",
+      "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py",
+      "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "声音能否帮助分类取决于制作标签时是否考虑声音。单个检索方向不能代表全部视频任务。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2606.14958v1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "MVEB 首版论文",
+      "url": "https://arxiv.org/html/2606.14958v1",
+      "role": "paper"
+    },
+    {
+      "label": "VGGSound 测试集",
+      "url": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+      "role": "data"
+    },
+    {
+      "label": "MTEB 固定加载器",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py",
+      "role": "code"
+    },
+    {
+      "label": "测试集第六条记录",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FVGGSound_AV_RETRIEVAL&config=default&split=test&offset=5&length=1",
+      "role": "data"
+    },
+    {
+      "label": "Ovis 团队复测结果",
+      "url": "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B",
+      "role": "vendor-report"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sampleSet": {
+    "retrievedAt": "2026-12-12",
+    "samples": [
+      {
+        "id": "mveb-example",
+        "title": "从声音和画面找回搅拌器片段",
+        "type": "record",
+        "prompt": "有人转动红色手持搅拌器，按下左边的红色按钮。持续的尖细旋转声逐渐减弱。哪个片段同时符合两段描述？",
+        "promptOrigin": "editorial",
+        "answer": "按从零开始的编号，正确候选是 5。",
+        "explanation": "只答出电器名称无法完成检索。同索引的原片排名越靠前，得分越高。",
+        "raw": {
+          "row_idx": 5
+        },
+        "source": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "references": [
+          {
+            "label": "VGGSound 测试集",
+            "url": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test"
+          },
+          {
+            "label": "测试集第六条记录",
+            "url": "https://datasets-server.huggingface.co/rows?dataset=mteb%2FVGGSound_AV_RETRIEVAL&config=default&split=test&offset=5&length=1"
+          },
+          {
+            "label": "MTEB 固定加载器",
+            "url": "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+          }
+        ],
+        "license": "加载器标注 CC BY 4.0，底层视听片段的转载范围未确认。仅摘录定位信息并概述任务。",
+        "split": "VGGSoundAVT2VARetrieval / test，零基行 5",
+        "excerpt": true
+      }
+    ]
+  }
+}

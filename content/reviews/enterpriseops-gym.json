@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "enterpriseops-gym",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "eb7129b5503850b67fb9a2e8b9f1aa9286c45d7427dc1ee0aaaf18d89c8f4e7e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在模拟企业系统中，智能体需要按权限和流程完成多步任务，最终状态由数据库检查。",
+        "task": "处理日历、邮件、人力资源或工单请求，观察加入无关工具后能否选对操作并完成全部要求。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2603.13594v1",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要、数据卡 Example Use Cases",
+        "finding": "论文描述有持续状态的企业工作流，数据卡指出可比较 oracle 与含干扰工具设置。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2603.13594v1",
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "员工请求、初始业务状态和一组可调用的工具。",
+        "output": "在系统中建立或修改记录，使任务规定的状态与约束同时成立。",
+        "environment": "Docker 沙箱支持 oracle 模式，仅给出所需工具。另有增加 5、10 或 15 个随机干扰工具的配置。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+          "https://arxiv.org/html/2603.13594v1"
+        ]
+      },
+      "observed": {
+        "location": "数据卡工具模式表和论文任务定义",
+        "finding": "三个 plus 配置分别引入五、十、十五个随机工具，最终对系统记录验收。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://arxiv.org/html/2603.13594v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文描述整套环境，固定公开数据按工具配置和业务域分片。",
+        "disclosure": "partial",
+        "scale": [
+          "论文为 8 个业务域、1,150 项任务。公开 oracle 元数据合计 649 行，其中日历分片 61 行。"
+        ],
+        "splits": [
+          "calendar、csm、drive、email、hr、hybrid、itsm、teams 按业务域划分。"
+        ],
+        "fields": [
+          "task_id 标识任务，user_prompt 给出请求，selected_tools 规定工具，verifiers 保存验收条件。"
+        ],
+        "files": [
+          "oracle/calendar-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2603.13594v1",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "论文表 1、数据卡 dataset_info.oracle、日历 Parquet",
+        "finding": "表 1 为八域 1150 题。oracle 八分片行数 61+103+64+67+102+88+103+61 合计 649，实读日历 61 行。",
+        "scaleNumbers": [
+          "8",
+          "1150",
+          "649",
+          "61"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2603.13594v1",
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开数据卡和 Parquet 可直接读取。实际执行任务还需部署企业沙箱及工具服务。"
+        ],
+        "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "c8e538e 数据卡与 oracle/calendar 文件",
+        "finding": "匿名下载并用 PyArrow 读取成功，数据卡另列 Docker 沙箱用途。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "固定数据卡声明 Apache-2.0。",
+        "scope": "依据 ServiceNow AI 公开合成任务作中文转述，仅列出任务标识和必要判定条件。",
+        "boundaries": [
+          "不展示联系人邮箱、运行凭据或数据库上下文。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README.md YAML 头部",
+        "finding": "license 字段为 apache-2.0。本站仅保留任务标识与中文概述，未展示敏感上下文。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "筹备 Helios 项目启动会，按公开记录整理输入与验收依据。",
+        "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "calendar 第 2 行 user_prompt、verifiers",
+        "finding": "Helios 请求指定纽约时区、1 月 15 日上午 11 点和一小时会期，首三项查询分别检查颜色、次级日历及地点。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务完成率（pass@1）",
+        "description": "单次执行须满足全部要求和约束，SQL 校验全部通过才得 1 分。原论文对三轮运行的任务完成率取平均，另报逐项校验通过率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2603.13594v1"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4.2 Evaluation Metrics",
+        "finding": "所有约束和任务要求满足才计单次成功，主指标取三次 pass@1 均值。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2603.13594v1"
+      ],
+      "reason": null
+    }
+  ]
+}

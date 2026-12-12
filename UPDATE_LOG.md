@@ -1,5 +1,24 @@
 # 更新说明
 
+## 2026-12-12 · 核查全部 614 张卡，补充 23 张卡的标识
+
+- 逐项检查 brandIds。原有 25 张为空，现有 612 张配置标识。EmbodiedX 和 PMPP-Hard 未确认可归属的项目或机构标识，继续显示文字。保留原发布者署名，作者单位仅作归属提示。
+- 更新 content/benchmarks/ 下的 mveb.json、mmeb-v3.json，分别使用 MTEB 和 VLM2Vec。核对事实内容不变后更新 content/reviews/mveb.json 和 content/reviews/mmeb-v3.json 的指纹。libero-plus.json 和 libero-dynamic.json 采用 LIBERO 系列标识。
+- 同目录 analog-design-bench.json、razavi-bench.json 提取官网内嵌图标，finbenchmark.json、judgebench.json、r2r.json、simpler.json、toto.json 使用项目站图标或仓库标识。JudgeBench 保留原图比例。
+- 同目录 crit-bench.json、deepshop.json、finqa.json、horizonmath.json、hotpotqa.json、humanoidbench.json、medcalc-bench-verified.json、mmlongbench-doc.json、opendecisions.json、rtaste.json、sweep-bench.json、truthfulqa.json 分别使用论文署名单位 KIT、阿姆斯特丹大学、UCSB、牛津大学、CMU、UC Berkeley、原版作者单位 NLM、南洋理工大学、哈佛大学、明尼苏达大学、东京大学和牛津大学的标识，未拿评测使用方、赞助商或个人头像代替。
+- content/brands.json 登记 18 个资源来源。content/assets/logos/ 新增 analog-design-bench.svg、razavi-bench.svg、uc-berkeley.svg、vlm2vec.webp、judgebench.jpg，以及 finbenchmark、harvard、kit、nlm、ntusg、oxford、r2r、simpler、toto、ucsb、umn、university-of-tokyo、uva 的 PNG 文件。部分站点小图标仅转换容器格式。
+- tests/concrete-task-evidence.test.ts 和 tests/browser/layout.test.ts 改用 PMPP-Hard 检查无标识时的文字回退，保留 SWEEP-Bench 的样例和标题布局测试。内容校验、316 项测试、9 项浏览器布局测试和构建通过。另检查 23 个详情入口与本地标识解码，37 项外链逐个读取图片。外链可用性仅代表本次访问。
+
+## 2026-12-12 · 新增 17 张评测卡，按版本保留旧入口
+
+- 在 `content/benchmarks/` 新增以下 17 个同名 JSON 文件，每项在 `content/reviews/` 增加对应核验文件。记录定义、任务、数据构成、访问、复用、案例和评分共七类主张，保留证据位置、独立核对的数字和内容指纹。未改 597 项存量基线。
+- `browser-use-shopping-benchmark`、`browser-use-bench-v2-1-1` 分别展示购物加购和新闻视频实际播放。第 185 题属于 200 题修订包，未将 180 题榜单成绩移入。另以 `enterpriseops-gym` 展示原版工具干扰配置，`liveworldbench` 展示变速分拣，`psival` 展示长期协调与授权。保留分拣基准的统计分母差异，足球场景不套用全榜均分。
+- `coffeebench`、`julius-deepfinance`、`semianalysis-agentx` 分别展示模拟经营、交易定价、推理请求回放。另加 `mveb` 和 `mmeb-v3` 两张向量检索卡，分别核对音视频样本和网页操作轨迹，归入专用评测赛道，未转存媒体或借用其他项目图标。
+- `compression-bench` 与 `mini-frontier-lab` 提供文件还原和长序列微调任务，区分单题目标、作者参考值与整榜成绩。`arpa-e-go-challenge-3` 使用合成电网和同一场景的两队成绩，明确是求解器竞赛。场景 231 对应官方工作簿 data 第 286、1848 行及 sdata 第 2、3 行。`fireworks-specialized-intelligence-index` 用两个单榜的实际数据解释分区排名。
+- `legal-research-vals-v2`、`vals-index-v2-3`、`odysseys-2` 独立建卡。更新 `legal-research-vals.json`、`vals-index-v2-2.json`、`odysseys.json` 的新版入口，保留原网址和旧版案例。Vals Index v2.3 使用八项成员及行业权重，复用成员题目。更新 `enterpriseops-gym-aa.json`、`epiq-corporatebench.json`、`tau3-banking.json` 的原版或分区榜链接及依据。
+- `content/brands.json` 登记标识来源，`content/assets/logos/` 添加 `arpa-e.png`、`browser-use.png`、`julius-research.png`、`sakana-ai.png`、`compression-bench.svg`、`fireworks-ai.svg`、`liveworldbench.svg`、`mini-frontier-lab.svg`。仅用于识别项目或发布方。
+- 目录由 597 张增至 614 张。运行内容校验、316 项项目测试、11 项 Python 回归测试和生产构建，通过 614 条记录重建与 623 页静态校验。核查的是公开材料及已发布结果，未重跑模型、求解器或真机。
+
 ## 2026-12-12 · 新卡发布核验
 
 - `content/verification-baseline.json` 固定 a806542 的 597 个卡片 ID，保留既有卡片的发布规则和数据。新增 ID 从首次公开起须提供独立核验记录。

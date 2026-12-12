@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "semianalysis-agentx",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "eabbb8ea8f2446fd8dd0861bff0eff6d865cf63f1d14d7f04c55cb8ef578036e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从自愿提供的 Claude Code 会话提取请求长度、共享前缀与子代理调用关系，回放这些负载以测量推理服务。",
+        "task": "让多个会话并行运行，观察用户等待响应的时间、系统吞吐量与错误率。",
+        "sourceUrls": [
+          "https://inferencex.semianalysis.com/datasets",
+          "https://inferencex.semianalysis.com/about",
+          "https://inferencex.semianalysis.com/blog/agentx-inferencexv3-does-cuda-moat"
+        ]
+      },
+      "observed": {
+        "location": "发布公告日期、官网 Datasets 与 AgentX FAQ",
+        "finding": "公告日期为 8 月 24 日。自愿提交的编程记录移除了提示和载荷，保留供测速的长度与依赖结构。"
+      },
+      "evidence": [
+        "https://inferencex.semianalysis.com/datasets",
+        "https://inferencex.semianalysis.com/about",
+        "https://inferencex.semianalysis.com/blog/agentx-inferencexv3-does-cuda-moat"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "去除原提示、代码和工具内容的会话轨迹，以及并发会话数和随机种子。",
+        "output": "AIPerf 用合成 token 重建各轮请求，通过流式接口记录响应时间、吞吐和错误。",
+        "environment": "官网榜单按并发档预热后测一小时。通用回放协议另列最低 900 秒、默认 1,800 秒，复测应注明具体时长。",
+        "sourceUrls": [
+          "https://inferencex.semianalysis.com/datasets",
+          "https://inferencex.semianalysis.com/about"
+        ]
+      },
+      "observed": {
+        "location": "Datasets 的回放步骤与 About 的运行约束",
+        "finding": "AIPerf 用确定性合成内容重建会话。官网描述一小时采样，工具通用运行下限 900 秒、默认 1800 秒。"
+      },
+      "evidence": [
+        "https://inferencex.semianalysis.com/datasets",
+        "https://inferencex.semianalysis.com/about"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Full 和 256k 提供两种上下文规模，统计分别计入主代理和子代理的模型请求。",
+        "disclosure": "partial",
+        "scale": [
+          "Full 有 393 条会话、98,827 次模型请求。限制上下文的版本有 393 条会话、68,266 次模型请求。"
+        ],
+        "splits": [
+          "数据卡中的 train 是文件加载标签，此处按会话回放工作负载。"
+        ],
+        "fields": [
+          "id 和 block_size 标明会话及块大小，requests 内含时间 t、输入输出长度和前缀块 hash_ids。"
+        ],
+        "files": [
+          "stats.txt",
+          "traces.jsonl"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126/blob/23f152f6f0f9399a85901b89a6458def0ef16729/stats.txt",
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/stats.txt",
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md"
+        ]
+      },
+      "observed": {
+        "location": "两份 stats.txt、256k 数据卡与 JSONL 首行",
+        "finding": "两份 traces 都为 393。Full 主轮 56798 加子请求 42029 得 98827，受限版 28444 加 39822 得 68266。首行含 requests 和 block_size。",
+        "scaleNumbers": [
+          "393",
+          "98827",
+          "393",
+          "68266"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126/blob/23f152f6f0f9399a85901b89a6458def0ef16729/stats.txt",
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/stats.txt",
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可读取公开统计和 JSONL。实际测速还需配置 AIPerf 和兼容的流式推理端点。"
+        ],
+        "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md",
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+          "https://inferencex.semianalysis.com/about"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 8fecd2f 的数据卡及 traces.jsonl",
+        "finding": "匿名按字节范围取得开头 4 MiB 并解析首行。流式端点和运行参数见通用协议，未下载全库或测 GPU。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md",
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+        "https://inferencex.semianalysis.com/about"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "256k 固定数据卡声明 Apache-2.0。",
+        "scope": "按 SemiAnalysis 公开轨迹摘录会话标识、块大小和长度统计。",
+        "boundaries": [
+          "数据集许可不自动覆盖官网可视化或第三方引擎的素材。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md"
+        ]
+      },
+      "observed": {
+        "location": "256k README YAML license",
+        "finding": "标注 apache-2.0，适用范围限定该数据集。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "比较相邻两次请求的共享前缀，按公开记录整理输入与验收依据。",
+        "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+          "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md"
+        ]
+      },
+      "observed": {
+        "location": "traces.jsonl 第一行 requests 数组下标 1 与 2",
+        "finding": "读取输入与输出长度，比较前一项的 hash_ids 和后一项前 996 个元素，完全一致。块长 64，乘积 63744。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "首 token 延迟、输出间隔、吞吐和错误率",
+        "description": "同时比较首 token 等待时间、相邻输出 token 的时间间隔、端到端时延、输出吞吐量和错误率。延迟和错误率越低越好，吞吐量越高越好。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://inferencex.semianalysis.com/about"
+        ]
+      },
+      "observed": {
+        "location": "About 的 Which Metrics Should I Inspect",
+        "finding": "页面逐项列出 TTFT、ITL、端到端延迟、输出吞吐和错误率，需分别查看。"
+      },
+      "evidence": [
+        "https://inferencex.semianalysis.com/about"
+      ],
+      "reason": null
+    }
+  ]
+}

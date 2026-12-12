@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "compression-bench",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "53aa9380a604cf79d6bec84f5f4d347668f4d8f02081a88a16ac19bff5b9330d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让智能体为每份文件单独写一个能输出原文的程序，比较程序能缩到多小。",
+        "task": "把数据和还原逻辑一起放进一个 WebAssembly 模块，在指定资源预算内输出完整文件。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+          "https://facebookresearch.github.io/compression_bench/"
+        ]
+      },
+      "observed": {
+        "location": "README 开篇与官网 Leaderboard",
+        "finding": "任务产物是可执行模块，程序占用的字节数包含还原逻辑。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "https://facebookresearch.github.io/compression_bench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一份固定语料及运行时接口、内存与指令限制。",
+        "output": "提交 submission.wasm，运行后通过 env.emit 按原顺序输出所有字节。",
+        "environment": "固定 Wasmtime 环境执行。公开榜采用 mini-SWE-agent，每题行动时间上限 12 小时。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+          "https://facebookresearch.github.io/compression_bench/"
+        ]
+      },
+      "observed": {
+        "location": "README 首段与榜单下方 board-caption",
+        "finding": "模块导出 memory 和 run。官网给出运行框架及 12 小时预算。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "https://facebookresearch.github.io/compression_bench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "每种语料独立计分，覆盖词典、网页代码、日志、音频和模型权重等。",
+        "disclosure": "complete",
+        "scale": [
+          "10 项文件还原任务"
+        ],
+        "splits": [
+          "每份文件对应一个实例"
+        ],
+        "fields": [
+          "corpus 标识语料，module_bytes 是提交大小，mismatched_bytes 记录错配量。"
+        ],
+        "files": [
+          "cedict_ts.u8 是词典任务使用的文件。"
+        ],
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+          "https://facebookresearch.github.io/compression_bench/"
+        ]
+      },
+      "observed": {
+        "location": "官网 Corpora 与 corpora.py 第 118–130 行",
+        "finding": "官网共列十项，词典文件大小为 9,667,667 字节，结果的 final 字段记录模块和错配字节数。",
+        "scaleNumbers": [
+          "10"
+        ]
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+        "https://facebookresearch.github.io/compression_bench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按语料分别下载上游数据，再运行构建命令生成评测文件。"
+        ],
+        "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README Quick start",
+        "finding": "示例对 cedict 分别执行 download 和 build-corpora。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "项目代码 MIT，语料分别适用上游许可",
+        "scope": "评测程序与下载的原始文件分别管理。",
+        "boundaries": [
+          "这里只列尺寸和运行结果，未分发词典内容。"
+        ],
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README License",
+        "finding": "维护者明确语料不随代码分发，使用各来源许可。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可对照词典文件大小、模块大小和错配记录复算压缩比。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json"
+        ]
+      },
+      "observed": {
+        "location": "cedict 语料记录与结果 JSON 的 final",
+        "finding": "原大小除以 1,235,012 约为 7.828，与 compression_ratio 相符，mismatched_bytes 为零。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "压缩比的调和平均数",
+        "description": "先验证程序能否完整还原文件，再用原文件字节数除以程序字节数。总榜对各文件压缩比取调和平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+          "https://facebookresearch.github.io/compression_bench/"
+        ]
+      },
+      "observed": {
+        "location": "README 第二段与榜单 Compression ratio",
+        "finding": "榜单分子是原文件大小。运行奖励另用参考压缩器得到的大小作分子。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+        "https://facebookresearch.github.io/compression_bench/"
+      ],
+      "reason": null
+    }
+  ]
+}

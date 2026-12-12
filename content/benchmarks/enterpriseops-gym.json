@@ -1,0 +1,167 @@
+{
+  "id": "enterpriseops-gym",
+  "status": "published",
+  "order": 600,
+  "name": "EnterpriseOps-Gym",
+  "subtitle": "从混杂的工具中选对操作，让企业系统留下正确记录",
+  "track": "llm",
+  "category": "work",
+  "tags": [
+    "企业工作流",
+    "工具选择",
+    "数据库验收"
+  ],
+  "publisher": "ServiceNow AI",
+  "brandIds": [
+    "servicenow"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-03",
+  "version": "论文 v1 与公开数据快照 c8e538e",
+  "kind": "original",
+  "aliases": [],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "在模拟企业系统中，智能体需要按权限和流程完成多步任务，最终状态由数据库检查。",
+    "task": "处理日历、邮件、人力资源或工单请求，观察加入无关工具后能否选对操作并完成全部要求。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2603.13594v1",
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "员工请求、初始业务状态和一组可调用的工具。",
+    "output": "在系统中建立或修改记录，使任务规定的状态与约束同时成立。",
+    "environment": "Docker 沙箱支持 oracle 模式，仅给出所需工具。另有增加 5、10 或 15 个随机干扰工具的配置。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+      "https://arxiv.org/html/2603.13594v1"
+    ]
+  },
+  "dataProfile": {
+    "summary": "论文描述整套环境，固定公开数据按工具配置和业务域分片。",
+    "disclosure": "partial",
+    "scale": [
+      "论文为 8 个业务域、1,150 项任务。公开 oracle 元数据合计 649 行，其中日历分片 61 行。"
+    ],
+    "splits": [
+      "calendar、csm、drive、email、hr、hybrid、itsm、teams 按业务域划分。"
+    ],
+    "fields": [
+      "task_id 标识任务，user_prompt 给出请求，selected_tools 规定工具，verifiers 保存验收条件。"
+    ],
+    "files": [
+      "oracle/calendar-00000-of-00001.parquet"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2603.13594v1",
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "公开数据卡和 Parquet 可直接读取。实际执行任务还需部署企业沙箱及工具服务。"
+    ],
+    "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "固定数据卡声明 Apache-2.0。",
+    "scope": "依据 ServiceNow AI 公开合成任务作中文转述，仅列出任务标识和必要判定条件。",
+    "boundaries": [
+      "不展示联系人邮箱、运行凭据或数据库上下文。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "筹备 Helios 项目启动会，按公开记录整理输入与验收依据。",
+    "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+    ]
+  },
+  "metric": {
+    "name": "任务完成率（pass@1）",
+    "description": "单次执行须满足全部要求和约束，SQL 校验全部通过才得 1 分。原论文对三轮运行的任务完成率取平均，另报逐项校验通过率。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://arxiv.org/html/2603.13594v1"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "固定公开分片不能代表论文的全部任务。Artificial Analysis 另行实施的 1,117 项 oracle 评测也有自己的任务范围。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://arxiv.org/html/2603.13594v1",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "EnterpriseOps-Gym 原始论文 v1",
+      "url": "https://arxiv.org/html/2603.13594v1",
+      "role": "paper"
+    },
+    {
+      "label": "ServiceNow 固定数据卡",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+      "role": "readme"
+    },
+    {
+      "label": "日历任务 oracle 分片",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "AA 独立实施说明",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa",
+      "role": "definition"
+    }
+  ],
+  "related": [
+    {
+      "id": "enterpriseops-gym-aa",
+      "label": "独立实施版",
+      "detail": "AA 使用 oracle 工具集，不能用它的通过率推断加入干扰工具后的表现。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sampleSet": {
+    "retrievedAt": "2026-12-12",
+    "samples": [
+      {
+        "id": "task_20251124_112741_995_0a0bf089_3906a767",
+        "title": "筹备 Helios 项目启动会",
+        "type": "record",
+        "prompt": "新建纽约时区的次级日历 Helios Innovation Roadmap，设置说明和地点 New York HQ，用颜色编号 7 加入列表。邀请指定两人在 2026 年 1 月 15 日纽约时间 11 点参加一小时的 Helios Kickoff。",
+        "promptOrigin": "editorial",
+        "answer": "次级日历应使用 America/New_York 时区，地点为 New York HQ，颜色为 7。启动会应在当地时间 12 点结束。",
+        "explanation": "SQL 分别核对日历颜色、时区与是否为次级日历等条件。只创建会议仍可能漏掉日历设置。这里展示验收目标，未运行智能体。",
+        "raw": {
+          "task_id": "task_20251124_112741_995_0a0bf089_3906a767",
+          "domain": "calendar"
+        },
+        "source": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+        "license": "依据 ServiceNow AI 公开合成任务作中文转述，仅列出任务标识和必要判定条件。",
+        "split": "oracle · calendar 第 2 条",
+        "excerpt": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "fireworks-specialized-intelligence-index",
+  "status": "published",
+  "order": 600,
+  "name": "Fireworks Specialized Intelligence Index",
+  "subtitle": "按行业比较模型的任务效果、费用和耗时",
+  "track": "llm",
+  "category": "general",
+  "topic": "overall",
+  "tags": [
+    "行业评测",
+    "分区排名",
+    "推理成本"
+  ],
+  "publisher": "Fireworks AI",
+  "brandIds": [
+    "fireworks-ai"
+  ],
+  "year": 2026,
+  "version": "2026 年 12 月 11 日公开快照",
+  "kind": "suite",
+  "aliases": [
+    "Fireworks SII"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "Fireworks 汇集行业从业者提供的专业评测，在各分区展示模型表现，方便按业务场景选型。",
+    "task": "选择业务分区和排序指标，比较模型在各成员榜中的相对表现。官网不发布跨领域总排名。",
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/",
+      "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+    ]
+  },
+  "taskContract": {
+    "input": "各成员榜的参评模型、原生得分，以及已公开的费用和耗时。用户选择按效果、费用或耗时排序。",
+    "output": "各单榜的模型次序及分区名次。按效果排序时高分在前，按费用或耗时排序时低值在前。",
+    "environment": "各基准沿用各自的评测环境和计量单位。分区排名只使用模型实际有成绩的成员榜，缺失结果不补零。",
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/",
+      "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "每个成员榜保留贡献者、任务说明、主指标及逐模型结果。",
+    "disclosure": "partial",
+    "scale": [
+      "快照收录 134 个不同的成员基准。"
+    ],
+    "splits": [
+      "按业务分区组织。下方只关联法律和客户支持各一个成员，完整清单见官方 API。"
+    ],
+    "fields": [
+      "benchmarks 中的 id 标识子榜，headline_metric 说明主指标，results 中的 ranked、rank 和 metrics 记录参排资格、名次与测量值。"
+    ],
+    "files": [
+      "api/index.json"
+    ],
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "公开 JSON 可直接查询榜单。部分合作方只发布结果，题面、评分逻辑和运行轨迹需分别核查。"
+    ],
+    "url": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "https://fireworks.ai/specialized-intelligence-index/",
+      "https://fireworks.ai/specialized-intelligence-index/llms.txt"
+    ]
+  },
+  "reusePolicy": {
+    "status": "unknown",
+    "license": "未确认全体成员的题库和评分程序具有统一的转载许可。",
+    "scope": "据公开成绩节选模型名称、名次和数值，中文解释排名规则。",
+    "boundaries": [
+      "公开榜单不能代替各成员对题面、脚本或完整轨迹的授权。"
+    ],
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/",
+      "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "Hy4 Flash 在两个榜上分别胜过多少对手？，按公开记录整理输入与验收依据。",
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+      "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking",
+      "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "https://fireworks.ai/specialized-intelligence-index/"
+    ]
+  },
+  "metric": {
+    "name": "分区平均胜率",
+    "description": "单榜胜率为胜过的对手数加上同分对手数的一半，再除以对手总数。分区对有成绩的各榜等权求平均。胜率相同时，比较各榜按极差归一化后的均值，低值更优的指标反向处理。仍相同则并列，后续名次跳号。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://fireworks.ai/specialized-intelligence-index/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "通常至少在分区内两榜有成绩才参排。只有一榜的分区列出全部模型。Offensive 和 Customer Support 另有例外，只覆盖一榜的模型标星。",
+      "sourceUrls": [
+        "https://fireworks.ai/specialized-intelligence-index/"
+      ]
+    },
+    {
+      "text": "API 的 methodology 单列单榜公式 Benchmark Index = 100 × A^0.706 × C^0.176 × L^0.118，权重对应效果、成本和耗时。官网第 12 节按所选指标计算分区胜率，不用该公式合并所有分区。",
+      "sourceUrls": [
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+        "https://fireworks.ai/specialized-intelligence-index/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Fireworks 官方分区榜与方法第 12、13 节",
+      "url": "https://fireworks.ai/specialized-intelligence-index/",
+      "role": "definition"
+    },
+    {
+      "label": "官方公开 API 与单榜公式",
+      "url": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "role": "data"
+    },
+    {
+      "label": "Epiq CorporateBench 成绩",
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+      "role": "leaderboard"
+    },
+    {
+      "label": "Sierra τ³-Banking 成绩",
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking",
+      "role": "leaderboard"
+    },
+    {
+      "label": "机器可读数据入口说明",
+      "url": "https://fireworks.ai/specialized-intelligence-index/llms.txt",
+      "role": "access"
+    }
+  ],
+  "related": [
+    {
+      "id": "tau3-banking",
+      "label": "客户支持分区成员",
+      "detail": "银行业务榜对比模型的平均试验奖励，费用和耗时按单次试验计算。",
+      "sourceUrls": [
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking"
+      ]
+    },
+    {
+      "id": "epiq-corporatebench",
+      "label": "法律分区成员",
+      "detail": "Epiq 的企业档案任务按 avg@3 展示效果，成本与耗时按任务统计。",
+      "sourceUrls": [
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sampleSet": {
+    "retrievedAt": "2026-12-12",
+    "samples": [
+      {
+        "id": "hy4-flash-corporatebench-banking",
+        "title": "Hy4 Flash 在两个榜上分别胜过多少对手？",
+        "type": "record",
+        "prompt": "按效果排序，分别查看 Hy4 Flash 在 CorporateBench 和 τ³-Banking 的得分。剔除模型自身后，统计低于它的参排模型占比。",
+        "promptOrigin": "editorial",
+        "answer": "CorporateBench 的 avg@3 为 75.8821%，排第 6，胜过 17 个对手中的 12 个，约 70.59%。τ³-Banking 的平均试验奖励为 49.2268%，排第 12，胜过 25 个对手中的 14 个，即 56%。",
+        "explanation": "两榜均无与它同分的对手。前者每任务 0.0126 美元、201 秒，后者每次试验 0.0119 美元、157 秒。两榜分属法律和客户支持，不能平均成一个分区成绩。",
+        "raw": {
+          "model": "Hy4 Flash",
+          "provider": "Tencent",
+          "rank": 6,
+          "ranked": true
+        },
+        "source": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+        "references": [
+          {
+            "label": "Sierra τ³-Banking 成绩",
+            "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking"
+          },
+          {
+            "label": "官方公开 API 与单榜公式",
+            "url": "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+          },
+          {
+            "label": "Fireworks 官方分区榜与方法第 12、13 节",
+            "url": "https://fireworks.ai/specialized-intelligence-index/"
+          }
+        ],
+        "license": "据公开成绩节选模型名称、名次和数值，中文解释排名规则。",
+        "split": "2026-12-11 · 原始字段节选自法律榜，另对照客户支持榜",
+        "excerpt": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "mveb",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "d61c4acb362fafe9990fffee8bc2d2d74b0c12df1a61d3848c9431f0a77f805a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用分类、聚类、检索和问答等任务测试视频向量能保留哪些信息。",
+        "task": "比较只看画面和同时利用声音的表现。检索时，模型要找出与描述对应的片段。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2606.14958v1"
+        ]
+      },
+      "observed": {
+        "location": "摘要和任务清单",
+        "finding": "论文并列分类、配对、问答与检索，并比较视频和视听版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2606.14958v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "VGGSound 视听检索先拼接画面描述和声音描述，再与候选视频及其音轨比对。",
+        "output": "按匹配程度返回候选排名。每条查询只有同一行的音视频被标为相关。",
+        "environment": "离线测试，查询和候选共享行号。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+          "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+        ]
+      },
+      "observed": {
+        "location": "加载器 42–60、180–203 行",
+        "finding": "先拼接两列文字，再以 video、audio 作候选。qrels 仅将同号条目标为 1。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "同一行分别提供查询文字和目标媒体。",
+        "disclosure": "partial",
+        "scale": [
+          "全套共 23 项任务。",
+          "本方向有 696 条查询和 696 个候选。查询和候选合计 1,392 项。"
+        ],
+        "splits": [
+          "VGGSoundAVT2VARetrieval / test，零基行 5"
+        ],
+        "fields": [
+          "video、audio、video_caption、audio_caption"
+        ],
+        "files": [
+          "VGGSound_AV_RETRIEVAL / test"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2606.14958v1",
+          "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+          "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+        ]
+      },
+      "observed": {
+        "location": "论文检索任务表与 test 元数据",
+        "finding": "测试集有 696 行，加载器分别构造等长查询和语料，合计 1392。摘要列出 23 项。",
+        "scaleNumbers": [
+          "23",
+          "696",
+          "696",
+          "1392"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2606.14958v1",
+        "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可查看测试集记录。复现时按加载器锁定数据版本 5bfb8eb997282004d1c3b322fd081b03e2011344。"
+        ],
+        "url": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+          "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+        ]
+      },
+      "observed": {
+        "location": "加载器第 10 行与数据集 test",
+        "finding": "固定版本与行接口响应头 X-Revision 相同，可匿名读取。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "加载器标注 CC BY 4.0，底层视听片段的转载范围未确认。",
+        "scope": "仅提供本站中文解读与来源定位。",
+        "boundaries": [
+          "不在本站复制视频或音轨。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+          "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+        ]
+      },
+      "observed": {
+        "location": "任务元数据第 190 行与 HF 数据说明",
+        "finding": "任务声明 cc-by-4.0，数据说明未单列视频和音频授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "从声音和画面找回搅拌器片段。只答出电器名称无法完成检索。同索引的原片排名越靠前，得分越高。",
+        "url": "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+          "https://datasets-server.huggingface.co/rows?dataset=mteb%2FVGGSound_AV_RETRIEVAL&config=default&split=test&offset=5&length=1",
+          "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+        ]
+      },
+      "observed": {
+        "location": "行接口 offset=5 与加载器 qrels",
+        "finding": "两列说明分别指向红色手持搅拌器和逐渐减弱的高音，按行号映射候选 5。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mteb/VGGSound_AV_RETRIEVAL/viewer/default/test",
+        "https://datasets-server.huggingface.co/rows?dataset=mteb%2FVGGSound_AV_RETRIEVAL&config=default&split=test&offset=5&length=1",
+        "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "nDCG@10（视听检索）",
+        "description": "本方向只看前十名，正确片段排第一得满分，排在十名之外得零分。分类另用准确率。Ovis 团队报告的 61.77 是 MVEB beta 全套平均值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2606.14958v1",
+          "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py",
+          "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B"
+        ]
+      },
+      "observed": {
+        "location": "论文任务表、加载器第 185 行、Ovis Additional Benchmarks",
+        "finding": "主指标 ndcg_at_10。模型卡另列 23 项 beta 均分 61.77。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2606.14958v1",
+        "https://github.com/embeddings-benchmark/mteb/blob/29c2a279ac27a9b9e18dc9916a42ce0fed75c221/mteb/tasks/retrieval/eng/vggsound_av_retrieval.py",
+        "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B"
+      ],
+      "reason": null
+    }
+  ]
+}

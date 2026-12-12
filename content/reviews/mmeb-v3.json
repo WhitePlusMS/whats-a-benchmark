@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "mmeb-v3",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "0efe1063b62005808de6688ccfa8a4035446996bcf9abc4d1449bb1483afb3b9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "测试同一个嵌入模型能否跨文本、图像、视频、音频、视觉文档和智能体任务找出匹配项。",
+        "task": "在网页操作检索中，给出用户需求，从候选记录里选出相应的完整操作过程。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+          "https://arxiv.org/html/2604.23321v3",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "数据说明 Introduction 与 GUIAct 查询",
+        "finding": "六类任务中包含 GUI 控制，查询原文要求匹配完整轨迹。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+        "https://arxiv.org/html/2604.23321v3",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "GUIAct 的 q2t 方向输入一条网页操作需求，候选记录包含界面截图路径和动作。",
+        "output": "返回候选轨迹的排名。",
+        "environment": "在已有操作记录上离线检索，无需实时操纵浏览器。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2604.23321v3",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "GAE-GUIAct 两张 q2t 表",
+        "finding": "查询包含 qry_text、pos_text 和 pos_image_path，候选有动作及截图路径。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2604.23321v3",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "查询表保存目标轨迹，候选表提供待排序的操作记录。",
+        "disclosure": "partial",
+        "scale": [
+          "全套 190 项任务，其中新增 111 项。",
+          "GUIAct 本方向有 568 条查询、2,840 条候选轨迹。"
+        ],
+        "splits": [
+          "GAE-GUIAct / q2t，零基查询行 3"
+        ],
+        "fields": [
+          "qry_text、pos_id、pos_text、cand_id、cand_text"
+        ],
+        "files": [
+          "queries/q2t-00000-of-00001.parquet",
+          "corpus/q2t-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "Introduction 与 Parquet 行数",
+        "finding": "数据说明记新增 111 项共 190 项。PyArrow 分别读出查询表 568 行、候选表 2840 行。",
+        "scaleNumbers": [
+          "190",
+          "111",
+          "568",
+          "2840"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可下载查询和候选表。查看界面还需要配套的 GUIAct 图像包。"
+        ],
+        "url": "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "数据说明与固定快照 4a5560b2",
+        "finding": "两个文件匿名下载成功，图像路径另指向 guiact 目录。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "数据仓库标注 MIT，各源数据另有许可条款。",
+        "scope": "仅提供本站中文解读与来源定位。",
+        "boundaries": [
+          "未确认网页截图的转载权，不复制截图。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3"
+        ]
+      },
+      "observed": {
+        "location": "README 元数据和 License",
+        "finding": "MIT 标记下另有源数据许可提醒，不能据此推断界面可转载。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "找出把英文电影短句翻成西班牙语的网页操作。查询行 3 的目标动作文本只匹配这一条记录。候选行 0 在查小说能否免费阅读。评分看轨迹排名，不评价译文质量。",
+        "url": "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "查询行 3 与候选行 1113、0",
+        "finding": "对全部 cand_text 与查询 pos_text 比较，唯一匹配为 1113。动作 8 至 10 依次为 input、copy、answer。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/queries/q2t-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/VLM2Vec/MMEB-V3/blob/4a5560b2b64384204b6fea8a82ea986eba51f5aa/gui_tasks/GAE-GUIAct/corpus/q2t-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Hit@1 与 nDCG@5",
+        "description": "智能体、音频、图像和视频任务看第一名是否命中。文本和视觉文档任务衡量前五名的相关性与顺序。Ovis 团队报告全套等权均分 58.46。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2604.23321v3",
+          "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B"
+        ]
+      },
+      "observed": {
+        "location": "论文 Agent Tasks 及指标说明、Ovis Performance",
+        "finding": "核对四组使用 Hit@1，两组使用 NDCG@5。模型卡注明全任务不加权平均 58.46。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2604.23321v3",
+        "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B"
+      ],
+      "reason": null
+    }
+  ]
+}
