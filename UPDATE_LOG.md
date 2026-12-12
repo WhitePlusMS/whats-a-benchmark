@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-12 · 新增 17 张评测卡，按版本保留旧入口
+
+- 在 `content/benchmarks/` 新增以下 17 个同名 JSON 文件，每项在 `content/reviews/` 增加对应核验文件。记录定义、任务、数据构成、访问、复用、案例和评分共七类主张，保留证据位置、独立核对的数字和内容指纹。未改 597 项存量基线。
+- `browser-use-shopping-benchmark`、`browser-use-bench-v2-1-1` 分别展示购物加购和新闻视频实际播放。第 185 题属于 200 题修订包，未将 180 题榜单成绩移入。另以 `enterpriseops-gym` 展示原版工具干扰配置，`liveworldbench` 展示变速分拣，`psival` 展示长期协调与授权。保留分拣基准的统计分母差异，足球场景不套用全榜均分。
+- `coffeebench`、`julius-deepfinance`、`semianalysis-agentx` 分别展示模拟经营、交易定价、推理请求回放。另加 `mveb` 和 `mmeb-v3` 两张向量检索卡，分别核对音视频样本和网页操作轨迹，归入专用评测赛道，未转存媒体或借用其他项目图标。
+- `compression-bench` 与 `mini-frontier-lab` 提供文件还原和长序列微调任务，区分单题目标、作者参考值与整榜成绩。`arpa-e-go-challenge-3` 使用合成电网和同一场景的两队成绩，明确是求解器竞赛。场景 231 对应官方工作簿 data 第 286、1848 行及 sdata 第 2、3 行。`fireworks-specialized-intelligence-index` 用两个单榜的实际数据解释分区排名。
+- `legal-research-vals-v2`、`vals-index-v2-3`、`odysseys-2` 独立建卡。更新 `legal-research-vals.json`、`vals-index-v2-2.json`、`odysseys.json` 的新版入口，保留原网址和旧版案例。Vals Index v2.3 使用八项成员及行业权重，复用成员题目。更新 `enterpriseops-gym-aa.json`、`epiq-corporatebench.json`、`tau3-banking.json` 的原版或分区榜链接及依据。
+- `content/brands.json` 登记标识来源，`content/assets/logos/` 添加 `arpa-e.png`、`browser-use.png`、`julius-research.png`、`sakana-ai.png`、`compression-bench.svg`、`fireworks-ai.svg`、`liveworldbench.svg`、`mini-frontier-lab.svg`。仅用于识别项目或发布方。
+- 目录由 597 张增至 614 张。运行内容校验、316 项项目测试、11 项 Python 回归测试和生产构建，通过 614 条记录重建与 623 页静态校验。核查的是公开材料及已发布结果，未重跑模型、求解器或真机。
+
 ## 2026-12-12 · 新卡发布核验
 
 - `content/verification-baseline.json` 固定 a806542 的 597 个卡片 ID，保留既有卡片的发布规则和数据。新增 ID 从首次公开起须提供独立核验记录。
