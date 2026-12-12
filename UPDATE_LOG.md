@@ -3678,3 +3678,8 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - package.json、package-lock.json 引入开发依赖 Sharp。scripts/optimize-logos.ts 按普通 128px、宽图 256px 等比缩小，WebP 质量 90，不放大小图。保留 SVG、动画、腾讯编辑性字标以及尺寸达标且更小的原文件。文件名带输出内容 SHA-256 前 16 位，超预算位图给出警告。
 - scripts/content-pipeline.ts 仅对发布品牌去重处理，更新生成的 brands.json 并统计字节数。原始素材、外部链接和测试样例保持不变。scripts/verify-public-output.ts 从原始品牌重新计算清单与产物并逐字节比对，继续拒绝残留文件和损坏附件。
 - tests/concrete-task-evidence.test.ts、tests/healthcare-publisher-marks.test.ts 核对版本化地址，腾讯和 LlamaIndex 继续校验官方文件哈希。597 条数据下，268 个本地标识从 12,776,468 降到 1,310,844 字节。
+
+## 2026-12-12 · 目录按视口加载品牌标识
+
+- src/views/ExploreView.vue 和 src/components/BenchmarkCard.vue 首批展示普通列表或第一组的前 12 张卡片标识。src/lib/nearby.ts 共享一个 IntersectionObserver，距视口 800px 时触发一次，离开组件时清理，不支持该接口时直接显示。
+- src/components/PublisherMarks.vue 延迟挂载远处图片，保留标识占位、名称回退和详情页直接加载。单用原生懒加载时 Vue 接管后仍会下载远处图片。关闭 JavaScript 时目录只显示首批图片，详情页仍有完整标识。

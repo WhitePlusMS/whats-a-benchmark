@@ -443,9 +443,9 @@ function setFilter(key: CatalogFilterKey, value: string) {
       </div>
       <div v-if="cachedGroups.length" v-show="groupedResults.length">
         <section
-          v-for="group in cachedGroups"
+          v-for="(group, groupIndex) in cachedGroups"
           :key="group.category.id"
-          v-memo="[group]"
+          v-memo="[group, groupIndex]"
           class="category-group"
         >
           <div class="category-group-heading">
@@ -459,7 +459,8 @@ function setFilter(key: CatalogFilterKey, value: string) {
           <p class="category-group-desc">{{ group.category.description }}</p>
           <div class="cards">
             <BenchmarkCard
-              v-for="item in group.items"
+              v-for="(item, index) in group.items"
+              :eager-logo="groupIndex === 0 && index < 12"
               :key="item.id"
               :item="item"
             />
@@ -472,7 +473,8 @@ function setFilter(key: CatalogFilterKey, value: string) {
         :class="{ 'list-view': query.view === 'list' }"
       >
         <BenchmarkCard
-          v-for="item in results"
+          v-for="(item, index) in results"
+          :eager-logo="index < 12"
           :key="item.id"
           :item="item"
           :search-query="query.q"
