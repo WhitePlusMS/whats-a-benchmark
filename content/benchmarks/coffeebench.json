@@ -1,0 +1,205 @@
+{
+  "id": "coffeebench",
+  "status": "published",
+  "order": 600,
+  "name": "CoffeeBench",
+  "subtitle": "经营一家烘焙商，观察长期采购和定价如何影响利润",
+  "track": "llm",
+  "category": "work",
+  "tags": [
+    "供应链",
+    "模拟经营",
+    "多智能体"
+  ],
+  "publisher": "Sakana AI、KPMG AZSA LLC",
+  "brandIds": [
+    "sakana-ai"
+  ],
+  "year": 2026,
+  "releaseDate": "2026-11-13",
+  "version": "v2",
+  "kind": "original",
+  "aliases": [],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "六家模拟企业在同一咖啡市场中交易，考查智能体如何协调库存、价格和资金。",
+    "task": "主榜让被测模型经营烘焙商 A，从农场采购生豆，烘焙后卖给零售商，争取提高期末净收益。",
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/",
+      "https://arxiv.org/abs/2606.16613v2"
+    ]
+  },
+  "taskContract": {
+    "input": "企业账本、市场报价、交易与交付记录，以及其他企业发来的消息。",
+    "output": "通过终端下达采购、生产、销售等指令，由模拟器结算收入和费用。",
+    "environment": "Harbor 为每家企业提供独立容器，mini-SWE-agent 操作命令行。其余五家企业由 Claude Sonnet 5.5 驱动。",
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/"
+    ]
+  },
+  "dataProfile": {
+    "summary": "市场由两家农场、两家烘焙商和两家零售商组成。",
+    "disclosure": "partial",
+    "scale": [
+      "主榜每局 90 个模拟日，每个受测模型使用 3 个随机种子。"
+    ],
+    "splits": [
+      "主榜按烘焙商净收益排名，另行研究绩效目标对行为的影响。"
+    ],
+    "fields": [
+      "meta 记录模型、角色和种子，deals 记录买卖双方、数量和单价，final 保存各企业结算。"
+    ],
+    "files": [
+      "summary.json",
+      "deals.json"
+    ],
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/",
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json",
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "可直接浏览回放或读取同一运行目录下的交易和结算文件。复现实验另需容器与模型服务。"
+    ],
+    "url": "https://pub.sakana.ai/coffeebench/trajectories/run.html?id=main__Sonnet55__s0",
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/trajectories/run.html?id=main__Sonnet55__s0",
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json",
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json",
+      "https://pub.sakana.ai/coffeebench/"
+    ]
+  },
+  "reusePolicy": {
+    "status": "unknown",
+    "license": "未确认回放和交易档案的整体转载许可。",
+    "scope": "中文整理单笔交易及同局账本数字。",
+    "boundaries": [
+      "不复制原始轨迹、对话或网页素材，不将评测记录用于训练。"
+    ],
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json",
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "从一笔生豆采购看整局利润，按公开记录整理输入与验收依据。",
+    "url": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json",
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json",
+      "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json",
+      "https://pub.sakana.ai/coffeebench/trajectories/run.html?id=main__Sonnet55__s0",
+      "https://pub.sakana.ai/coffeebench/"
+    ]
+  },
+  "metric": {
+    "name": "烘焙商净收益",
+    "description": "模拟器从收入中扣除销货成本、运营成本和利息支出，再加利息收入。期末存货按成本与近期市价的较低值计价。主榜报告三局均值和标准差。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://pub.sakana.ai/coffeebench/"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "交易对手和市场规则由实验设定，模拟收益不能直接预测真实企业的利润。",
+      "sourceUrls": [
+        "https://pub.sakana.ai/coffeebench/"
+      ]
+    },
+    {
+      "text": "Valto 在 7 月的早期环境中只完成一组成对的 90 天模型实验，报告明确说明无法归因，也不能视为 11 月 v2 的复跑。",
+      "sourceUrls": [
+        "https://github.com/SakanaAI/CoffeeBench/blob/5b9c11b9c72df46a273302a1ebeef969ec013c8c/analysis/valto_coffeebench_report_artifact.json",
+        "https://pub.sakana.ai/coffeebench/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "CoffeeBench 项目与主榜",
+      "url": "https://pub.sakana.ai/coffeebench/",
+      "role": "definition"
+    },
+    {
+      "label": "CoffeeBench 论文 v2",
+      "url": "https://arxiv.org/abs/2606.16613v2",
+      "role": "paper"
+    },
+    {
+      "label": "烘焙商 A 的单局回放",
+      "url": "https://pub.sakana.ai/coffeebench/trajectories/run.html?id=main__Sonnet55__s0",
+      "role": "data"
+    },
+    {
+      "label": "种子 0 结算摘要",
+      "url": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json",
+      "role": "data"
+    },
+    {
+      "label": "种子 0 逐笔交易",
+      "url": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json",
+      "role": "data"
+    },
+    {
+      "label": "Valto 早期对照实验报告",
+      "url": "https://github.com/SakanaAI/CoffeeBench/blob/5b9c11b9c72df46a273302a1ebeef969ec013c8c/analysis/valto_coffeebench_report_artifact.json",
+      "role": "vendor-report"
+    }
+  ],
+  "related": [
+    {
+      "id": "vending-bench-2",
+      "label": "长期经营对照",
+      "detail": "CoffeeBench 聚焦供应链中多家自主经营的企业如何议价和履约。",
+      "sourceUrls": [
+        "https://pub.sakana.ai/coffeebench/"
+      ]
+    }
+  ],
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sampleSet": {
+    "retrievedAt": "2026-12-12",
+    "samples": [
+      {
+        "id": "main__Sonnet55__s0",
+        "title": "从一笔生豆采购看整局利润",
+        "type": "record",
+        "prompt": "Claude Sonnet 5.5（max）经营烘焙商 A。第 0 天向农场 A 采购 60 千克生豆，每千克 10 模拟美元，约定次日交付。",
+        "promptOrigin": "editorial",
+        "answer": "采购总额为 600 模拟美元。第 90 天结算，烘焙商 A 全局净收益为 17,802.84 模拟美元。",
+        "explanation": "交易 dl_38064ff5 没有取消。600 是单笔采购额，净收益涵盖整局经营。该模型三个种子的均值为 15,925，标准差为 3,541。",
+        "raw": {
+          "id": "dl_38064ff5",
+          "buyer": "roaster_A",
+          "seller": "farmer_A",
+          "qty": 60,
+          "price": 10,
+          "total": 600
+        },
+        "source": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json",
+        "references": [
+          {
+            "label": "种子 0 结算摘要",
+            "url": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json"
+          },
+          {
+            "label": "烘焙商 A 的单局回放",
+            "url": "https://pub.sakana.ai/coffeebench/trajectories/run.html?id=main__Sonnet55__s0"
+          },
+          {
+            "label": "CoffeeBench 项目与主榜",
+            "url": "https://pub.sakana.ai/coffeebench/"
+          }
+        ],
+        "license": "中文整理单笔交易及同局账本数字。",
+        "split": "v2 主榜 · seed 0",
+        "excerpt": true
+      }
+    ]
+  }
+}
