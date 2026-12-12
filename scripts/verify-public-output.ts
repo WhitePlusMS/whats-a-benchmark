@@ -183,6 +183,21 @@ async function verifyGsm8kWithdrawal(directory: string, workspace: ContentWorksp
   }
 }
 
+async function verifySearchAsset(root: string, directory: string, files: string[]) {
+  const assets = files.filter(file => /^assets\/search-text-[\w-]+\.json$/.test(file));
+  assert.equal(assets.length, 1, "发布包必须包含唯一的全文搜索文件");
+  const file = assets[0];
+  const expected = await readFile(join(root, ".generated/search-text.json"));
+  const actual = await readFile(join(directory, file));
+  assert.ok(actual.equals(expected), "全文搜索文件内容不一致：" + file);
+
+  const url = (process.env.BASE_PATH || "/") + file;
+  for (const script of files.filter(name => name.startsWith("assets/") && name.endsWith(".js"))) {
+    if ((await readFile(join(directory, script), "utf8")).includes(url)) return;
+  }
+  assert.fail("客户端没有引用当前全文搜索文件：" + url);
+}
+
 export async function verifyBuild(root = process.cwd(), directory = join(root, "dist"), source?: ContentWorkspace) {
   const workspace = source ?? await loadContent(root);
   await verifyPublicFiles(directory, workspace, root, true);
@@ -195,6 +210,7 @@ export async function verifyBuild(root = process.cwd(), directory = join(root, "
   );
   assert.deepEqual(actual, expected, "详情页面存在遗漏或删除残留");
   await verifyHtmlAssets(directory, files);
+  await verifySearchAsset(root, directory, files);
   await verifyGsm8kWithdrawal(directory, workspace, root, files);
   console.info(`[build] Verified ${workspace.entries.length} reconstructed benchmark records.`);
   return workspace;

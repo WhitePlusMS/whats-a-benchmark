@@ -3716,3 +3716,8 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 
 - 按用户要求移除本分支新增的 .github/workflows/standalone.yml、deploy/Dockerfile、deploy/Dockerfile.dockerignore、deploy/default.conf 和 deploy/README.md。取消独立站打包与部署准备，保留原有 GitHub Pages 工作流。
 - 对照 94c46ec 核对，除本条记录外文件完全一致，搜索和标识加载优化不变。
+
+## 2026-12-13 · 核对最终发布包的全文搜索数据
+
+- scripts/verify-public-output.ts 在构建验收时要求 assets 中存在唯一带版本的 search-text JSON，逐字节比对已通过内容核验的生成文件，并检查客户端脚本引用的路径包含当前部署前缀，避免漏发、错误版本或损坏的文件进入发布包。
+- tests/content.test.ts 更新模拟构建包，增加缺失、内容损坏、引用旧文件与重复版本四类反例及正常对照。专项测试和 Pages 子路径既有产物核验通过，未修改搜索交互或部署方式。

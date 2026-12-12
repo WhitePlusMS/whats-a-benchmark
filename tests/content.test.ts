@@ -515,7 +515,7 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   await cp(output, dist, { recursive: true });
   await mkdir(join(dist, "benchmarks/gsm8k"), { recursive: true });
   await writeFile(join(dist, "benchmarks/gsm8k/index.html"), "<h1>GSM8K</h1>");
-  await mkdir(join(dist, "assets"));
+  await stageSearchAsset(root);
   await verifyBuild(root);
   await writeFile(join(dist, "assets/detail.js"), JSON.stringify(samples[0]!.prompt));
   await assert.rejects(verifyBuild(root), /撤回的 GSM8K 样例仍存在于 assets\/detail.js/);
@@ -859,13 +859,41 @@ test("并发生成等待完整产物换入，失败后仍可重新获取锁", as
   await verifyPublicFiles(output, await generateContent(root), root);
 });
 
+async function stageSearchAsset(root: string) {
+  const name = "assets/search-text-Abc_1234.json";
+  const file = join(root, "dist", name);
+  await mkdir(dirname(file), { recursive: true });
+  await cp(join(root, ".generated/search-text.json"), file);
+  await writeFile(join(dirname(file), "search.js"), JSON.stringify((process.env.BASE_PATH || "/") + name));
+  return file;
+}
+
+test("构建校验拒绝漏发、损坏、重复或未被客户端引用的全文搜索文件", async t => {
+  const { root } = await fixture(t);
+  await generateContent(root);
+  const dist = join(root, "dist");
+  await cp(join(root, ".generated/public"), dist, { recursive: true });
+  await mkdir(join(dist, "benchmarks/mmlu-pro"), { recursive: true });
+  await writeFile(join(dist, "benchmarks/mmlu-pro/index.html"), "<h1>MMLU-Pro</h1>");
+  await assert.rejects(verifyBuild(root), /唯一的全文搜索文件/);
+  const file = await stageSearchAsset(root);
+  await verifyBuild(root);
+  await writeFile(file, "{}");
+  await assert.rejects(verifyBuild(root), /全文搜索文件内容不一致/);
+  await stageSearchAsset(root);
+  await writeFile(join(dist, "assets/search.js"), '"assets/search-text-old.json"');
+  await assert.rejects(verifyBuild(root), /客户端没有引用/);
+  await cp(file, join(dist, "assets/search-text-old.json"));
+  await assert.rejects(verifyBuild(root), /唯一的全文搜索文件/);
+});
+
 test("构建校验拒绝深层 HTML 引用缺失的本地脚本或样式", async (t) => {
   const { root } = await fixture(t);
   await generateContent(root);
   const output = join(root, "dist");
   await cp(join(root, ".generated/public"), output, { recursive: true });
   await mkdir(join(output, "benchmarks/mmlu-pro"), { recursive: true });
-  await mkdir(join(output, "assets"));
+  await stageSearchAsset(root);
   await writeFile(join(output, "assets/app.js"), "");
   await writeFile(join(output, "assets/app.css"), "");
   const page = join(output, "benchmarks/mmlu-pro/index.html");
