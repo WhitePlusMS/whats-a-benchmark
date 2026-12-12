@@ -830,8 +830,12 @@ test("发布详情拒绝只有正确 ID 的响应和字段类型损坏的响应"
   const { catalog: [entry] } = publicProjection(await loadContent(root));
   assert(entry);
   // 实际输送的是 JSON，序列化时会省略值为 undefined 的可选字段。
-  const { summary, detail }: ReturnType<typeof splitBenchmark> =
+  const { summary, detail, searchText }: ReturnType<typeof splitBenchmark> =
     JSON.parse(JSON.stringify(splitBenchmark(entry)));
+  assert.ok(!("taskContract" in summary) && !("dataProfile" in summary));
+  assert.ok(!("task" in summary.officialDefinition));
+  assert.equal(searchText, [entry.officialDefinition.task, entry.taskContract.input,
+    entry.taskContract.output, entry.dataProfile.summary].join(" "));
   assert.deepEqual(restoreBenchmark(summary, detail), JSON.parse(JSON.stringify(entry)));
   assert.throws(() => restoreBenchmark(summary, { id: entry.id }));
   assert.throws(() => restoreBenchmark(summary, { ...detail, sources: null }));

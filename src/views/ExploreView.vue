@@ -25,7 +25,8 @@ import {
   filterCatalog,
   formatInclusionMonth,
 } from "../lib/catalogQuery";
-import { searchBenchmarks } from "../lib/search";
+import { loadSearchText, searchBenchmarks, searchState } from "../lib/search";
+import searchUrl from "../../.generated/search-text.json?url";
 
 const {
   currentTrack,
@@ -38,6 +39,9 @@ const {
   setFilter: updateFilter,
   relaxFilters,
 } = useCatalogQuery();
+watch(() => query.value.q.trim(), q => {
+  if (q && searchState.value === "idle") void loadSearchText(searchUrl);
+}, { immediate: true });
 const trackMeta = computed(() => TRACK_META_BY_ID[currentTrack.value]);
 const visibleBenchmarks = computed(() => benchmarksByTrack[currentTrack.value]);
 const filterCategories = computed(() => categoriesByTrack[currentTrack.value]);
@@ -293,6 +297,10 @@ function setFilter(key: CatalogFilterKey, value: string) {
           ><Icon name="down" :size="15" />
         </button>
       </div>
+      <p v-if="query.q.trim() && searchState === 'loading'" role="status">正在搜索任务和数据说明…</p>
+      <p v-if="query.q.trim() && searchState === 'error'" role="status">
+        当前仅搜索卡片信息。<button type="button" @click="loadSearchText(searchUrl)">重试全文搜索</button>
+      </p>
       <nav class="bento-track-bar" aria-label="评测赛道">
         <RouterLink
           v-for="track in TRACKS"
@@ -481,7 +489,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
           :show-inclusion-date="!!query.included || query.sort === 'included'"
         />
       </div>
-      <div v-if="!results.length" class="empty-state">
+      <div v-if="!results.length && !(query.q.trim() && searchState === 'loading')" class="empty-state">
         <Icon name="search" :size="30" />
         <h3>未找到匹配的评测</h3>
         <p>

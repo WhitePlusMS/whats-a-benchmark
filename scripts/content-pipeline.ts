@@ -338,12 +338,14 @@ export function replaceGenerated(root: string, write: (next: string) => Promise<
 /** Publish immutable supplements; full catalog.json remains build/test input only. */
 async function writeCatalogDelivery(next: string, catalog: ReturnType<typeof publicProjection>["catalog"]) {
   const summaries = [];
+  const search: Record<string, string> = {};
   const index = [];
   const byId = new Map(catalog.map(item => [item.id, item]));
   const directory = join(next, "public/details");
   await mkdir(directory, { recursive: true });
   for (const item of catalog) {
-    const { summary, detail } = splitBenchmark(item);
+    const { summary, detail, searchText } = splitBenchmark(item);
+    if (item.status === "published") search[item.id] = searchText;
     const body = JSON.stringify(detail);
     const version = createHash("sha256").update(body).digest("hex").slice(0, 16);
     summaries.push(summary);
@@ -354,6 +356,7 @@ async function writeCatalogDelivery(next: string, catalog: ReturnType<typeof pub
     await writeFile(join(directory, `${item.id}.${version}.json`), body);
   }
   await writeJson(join(next, "summaries.json"), summaries);
+  await writeJson(join(next, "search-text.json"), search);
   await writeJson(join(next, "directory.json"), index);
 }
 

@@ -3700,3 +3700,9 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - src/content/schema.ts 要求正式条目至少有一个非空标签，忽略首尾空白和大小写检查重复，拒绝只差空白或常见句末标点的副标题和简介。草稿仍可不完整。src/components/BenchmarkCard.vue 直接展示独立简介，不再靠隐藏重复内容留空。
 - tests/content.test.ts 增加发布字段反例。tests/browser/layout.test.ts 遍历四个目录，将实际卡片标签和简介与全部 614 条数据比对。保留列表模式原有布局。
 - 内容校验、类型检查与生产构建通过，生成 623 个静态页面及 404。首次并行运行出现内存不足与复制错误，独立以并发 2 重跑 320 项单测全通过，11 项浏览器测试通过。桌面核对 4DCodeBench 和 SWE-sweep 均展示独立简介与三个标签。
+
+## 2026-12-13 · 按需加载全文搜索数据
+
+- src/lib/catalogDelivery.ts 将任务、输入、输出与数据说明移至详情文件，另生成全文搜索文本。scripts/content-pipeline.ts 和 scripts/verify-public-output.ts 生成并核对仅含公开条目的 search-text.json，Vite 发布时加内容哈希。
+- src/lib/search.ts、src/views/ExploreView.vue 先用卡片字段搜索，首次输入或带搜索词打开页面时请求补充数据，加载后重算匹配。失败或 15 秒超时保留基础搜索和重试入口。保留四目录的卡片摘要以支持跨目录导航。
+- tests/content.test.ts、tests/browser/layout.test.ts 覆盖字段拆分、详情还原、请求失败、重试和复用。两种路径均通过构建，614 条详情、623 个静态页面和 404 校验通过。Pages 子路径深链搜索命中 SWE-sweep 并成功进入详情。

@@ -433,3 +433,31 @@ test("四个目录的卡片都展示对应的标签和独立简介", async () =>
   }
   assert.equal(seen.size, allBenchmarks.length);
 });
+
+test("浏览目录不预取全文，检索补充字段失败时可重试，后续查询复用结果", async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  let requests = 0;
+  await page.route("**/*", route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (/\/search-text-[^/]+\.json$/.test(url.pathname) && ++requests === 1)
+      return route.fulfill({ status: 503 });
+    return route.continue();
+  });
+  await page.goto(origin + "/", { waitUntil: "networkidle" });
+  assert.equal(requests, 0);
+  const input = page.locator('input[type="search"]:visible').first();
+  await input.fill("SWE-sweep");
+  const card = page.locator('a.card-title[href="/benchmarks/swe-sweep/"]:visible');
+  await card.waitFor();
+  const retry = page.getByRole("button", { name: "重试全文搜索" });
+  await retry.waitFor();
+  await input.fill("固定版本仓库及通用任务指令");
+  await card.waitFor({ state: "hidden" });
+  await retry.click();
+  await card.waitFor();
+  await input.fill("GSM8K");
+  await page.locator('a.card-title[href="/benchmarks/gsm8k/"]:visible').waitFor();
+  assert.equal(requests, 2);
+});

@@ -33,6 +33,9 @@ async function verifyCatalogDelivery(directory: string, workspace: ContentWorksp
   // Verify the actual response bodies and the exact directory used by this build.
   const { catalog } = publicProjection(workspace, loadCatalogInclusion(root));
   const generated = join(root, ".generated");
+  const search: unknown = JSON.parse(await readFile(join(generated, "search-text.json"), "utf8"));
+  assert.deepEqual(search, Object.fromEntries(catalog.filter(item => item.status === "published")
+    .map(item => [item.id, splitBenchmark(item).searchText])), "搜索补充内容不匹配");
   const summaries: CatalogSummary[] = JSON.parse(await readFile(join(generated, "summaries.json"), "utf8"));
   const index: { id: string; name: string; version: string; awaitSample?: boolean }[] =
     JSON.parse(await readFile(join(generated, "directory.json"), "utf8"));
