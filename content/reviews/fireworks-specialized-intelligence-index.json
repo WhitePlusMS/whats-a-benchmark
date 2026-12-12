@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "fireworks-specialized-intelligence-index",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "3702d1f86ac68155865fdd82215221eba2633e03254da40b9e53704a2cffdf34",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "Fireworks 汇集行业从业者提供的专业评测，在各分区展示模型表现，方便按业务场景选型。",
+        "task": "选择业务分区和排序指标，比较模型在各成员榜中的相对表现。官网不发布跨领域总排名。",
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/",
+          "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+        ]
+      },
+      "observed": {
+        "location": "官方首页简介、方法第 12 节与 JSON description",
+        "finding": "说明按行业展示实践者提供的评测，明确只给各领域领先者，不给跨领域总榜。"
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/",
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "各成员榜的参评模型、原生得分，以及已公开的费用和耗时。用户选择按效果、费用或耗时排序。",
+        "output": "各单榜的模型次序及分区名次。按效果排序时高分在前，按费用或耗时排序时低值在前。",
+        "environment": "各基准沿用各自的评测环境和计量单位。分区排名只使用模型实际有成绩的成员榜，缺失结果不补零。",
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/",
+          "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+        ]
+      },
+      "observed": {
+        "location": "第 12 节 How ranks are shown 与 JSON units",
+        "finding": "切换排序指标后，效果降序、费用和耗时升序。仅在有结果的基准间平均，缺失值不计零。"
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/",
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "每个成员榜保留贡献者、任务说明、主指标及逐模型结果。",
+        "disclosure": "partial",
+        "scale": [
+          "快照收录 134 个不同的成员基准。"
+        ],
+        "splits": [
+          "按业务分区组织。下方只关联法律和客户支持各一个成员，完整清单见官方 API。"
+        ],
+        "fields": [
+          "benchmarks 中的 id 标识子榜，headline_metric 说明主指标，results 中的 ranked、rank 和 metrics 记录参排资格、名次与测量值。"
+        ],
+        "files": [
+          "api/index.json"
+        ],
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+        ]
+      },
+      "observed": {
+        "location": "last_updated 与 benchmarks 数组",
+        "finding": "12 月 11 日快照中 benchmark_count、数组长度及按 id 去重数均为 134，成员分别声明主指标。",
+        "scaleNumbers": [
+          "134"
+        ]
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开 JSON 可直接查询榜单。部分合作方只发布结果，题面、评分逻辑和运行轨迹需分别核查。"
+        ],
+        "url": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+          "https://fireworks.ai/specialized-intelligence-index/",
+          "https://fireworks.ai/specialized-intelligence-index/llms.txt"
+        ]
+      },
+      "observed": {
+        "location": "API、llms.txt 与第 13 节 Privacy and publication",
+        "finding": "公开索引和机器可读说明均返回 HTTP 200。私有成员只公布成绩，脚本等未开放。"
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+        "https://fireworks.ai/specialized-intelligence-index/",
+        "https://fireworks.ai/specialized-intelligence-index/llms.txt"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "未确认全体成员的题库和评分程序具有统一的转载许可。",
+        "scope": "据公开成绩节选模型名称、名次和数值，中文解释排名规则。",
+        "boundaries": [
+          "公开榜单不能代替各成员对题面、脚本或完整轨迹的授权。"
+        ],
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/",
+          "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+        ]
+      },
+      "observed": {
+        "location": "第 13 节及 JSON reproducibility",
+        "finding": "成员方决定可见性，未见统一允许转载所有题面和轨迹的条款。"
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/",
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "Hy4 Flash 在两个榜上分别胜过多少对手？，按公开记录整理输入与验收依据。",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking",
+          "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+          "https://fireworks.ai/specialized-intelligence-index/"
+        ]
+      },
+      "observed": {
+        "location": "两张子榜中 Hy4 Flash 行与 API 对应的 results",
+        "finding": "按 ranked 筛选，法律榜 18 个模型中有 12 个分数低于 75.8821，银行榜 26 个模型中有 14 个低于 49.2268。两榜同分记录都只有自身，分别除以 17 和 25。"
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking",
+        "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+        "https://fireworks.ai/specialized-intelligence-index/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分区平均胜率",
+        "description": "单榜胜率为胜过的对手数加上同分对手数的一半，再除以对手总数。分区对有成绩的各榜等权求平均。胜率相同时，比较各榜按极差归一化后的均值，低值更优的指标反向处理。仍相同则并列，后续名次跳号。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://fireworks.ai/specialized-intelligence-index/"
+        ]
+      },
+      "observed": {
+        "location": "方法第 12 节分区排名及同分规则",
+        "finding": "平手对手计半胜，各有结果的成员等权。通常需要两榜覆盖，例外和归一化破同分规则均列在该节。"
+      },
+      "evidence": [
+        "https://fireworks.ai/specialized-intelligence-index/"
+      ],
+      "reason": null
+    }
+  ]
+}
