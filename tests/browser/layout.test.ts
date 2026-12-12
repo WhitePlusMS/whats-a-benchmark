@@ -405,3 +405,31 @@ test("首页只请求附近标识，滚动到远处后可以加载和解码", as
   assert.match(await page.locator('.benchmark-card img[src^="/logos/"]').first().getAttribute("src") ?? "",
     /\.[a-f0-9]{16}\.(svg|webp|png|jpe?g)$/);
 });
+
+test("四个目录的卡片都展示对应的标签和独立简介", async () => {
+  const seen = new Set<string>();
+  for (const path of ["/", "/embodied/", "/media/", "/specialized/"]) {
+    const page = await visit(path);
+    try {
+      const cards = await page.locator(".benchmark-card:visible").evaluateAll(nodes =>
+        nodes.map(node => ({
+          id: node.querySelector(".card-title")?.getAttribute("href")?.split("/")[2],
+          summary: node.querySelector(".card-summary")?.textContent?.trim(),
+          tags: Array.from(node.querySelectorAll(".tags span"), tag => tag.textContent?.trim()),
+        })),
+      );
+      for (const { id, summary, tags } of cards) {
+        assert.ok(id);
+        const item = byId.get(id);
+        assert.ok(item, id);
+        assert.equal(summary, item.officialDefinition.summary, id);
+        assert.notEqual(summary, item.subtitle, id);
+        assert.deepEqual(tags, item.tags, id);
+        seen.add(id);
+      }
+    } finally {
+      await page.close();
+    }
+  }
+  assert.equal(seen.size, allBenchmarks.length);
+});

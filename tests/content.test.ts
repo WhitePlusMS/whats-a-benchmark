@@ -76,6 +76,20 @@ async function fixture(t: TestContext) {
   };
 }
 
+test("正式卡片拒绝空标签、重复标签和仅在空格或句末标点上有区别的简介", async () => {
+  const card = entrySchema.parse(await readJson("content/benchmarks/4dcodebench.json"));
+  for (const tags of [[], [" "], ["OCR", " ocr "]])
+    assert.equal(entrySchema.safeParse({ ...card, tags }).success, false);
+  for (const summary of [card.subtitle, " " + card.subtitle + "。"]) {
+    const result = entrySchema.safeParse({
+      ...card,
+      officialDefinition: { ...card.officialDefinition, summary },
+    });
+    assert.ok(!result.success);
+    assert.deepEqual(result.error.issues[0].path, ["officialDefinition", "summary"]);
+  }
+});
+
 test("新卡豁免名单固定为 a806542 的 597 个存量 ID", async () => {
   const ids = await readJson("content/verification-baseline.json");
   assert.ok(Array.isArray(ids));

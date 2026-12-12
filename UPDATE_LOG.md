@@ -3694,3 +3694,9 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - 以 0ace991 为基线检查 614 张卡。content/benchmarks/ 下共调整 144 个 JSON，完整逐文件清单、原因和标签见 [审计表](artifacts/2026-12-12-card-metadata.md)。65 张补空标签，40 张细化单标签。57 张原简介与副标题相同，分别改写 53 张简介和 4 张副标题。另细化 7 张表达相近的简介。各项有重叠。
 - 依据原有任务说明、交付物与评分描述编辑，标签也参与检索。逐条比较新旧数据，仅 tags、subtitle、officialDefinition.summary 变动，未调整来源、任务、样例、规模或评分。没有重新核验上游资料。
 - content/reviews/ 下 julius-deepfinance、legal-research-vals-v2、odysseys-2、vals-index-v2-3 四份 JSON 对照原核验记录后只更新内容指纹，原定义和核验结论不变。
+
+## 2026-12-12 · 防止目录卡片缺标签或隐藏简介
+
+- src/content/schema.ts 要求正式条目至少有一个非空标签，忽略首尾空白和大小写检查重复，拒绝只差空白或常见句末标点的副标题和简介。草稿仍可不完整。src/components/BenchmarkCard.vue 直接展示独立简介，不再靠隐藏重复内容留空。
+- tests/content.test.ts 增加发布字段反例。tests/browser/layout.test.ts 遍历四个目录，将实际卡片标签和简介与全部 614 条数据比对。保留列表模式原有布局。
+- 内容校验、类型检查与生产构建通过，生成 623 个静态页面及 404。首次并行运行出现内存不足与复制错误，独立以并发 2 重跑 320 项单测全通过，11 项浏览器测试通过。桌面核对 4DCodeBench 和 SWE-sweep 均展示独立简介与三个标签。
