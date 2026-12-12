@@ -771,6 +771,21 @@ test("流水线拒绝赛道与分类或具身配置冲突的条目", async (t) =
   await assert.rejects(loadContent(root), /track.*包含 embodied 配置的条目赛道只能为 embodied/);
 });
 
+test("发布标识损坏不能通过校验，原始品牌素材保持不变", async (t) => {
+  const { root } = await fixture(t);
+  const source = join(root, "content/assets/logos/tiger-lab.webp");
+  const original = await readFile(source);
+  const workspace = await generateContent(root);
+  assert.deepEqual(await readFile(source), original);
+  const dir = join(root, ".generated/public");
+  const files = await listFiles(dir);
+  const logo = files.find(file => /^logos\/tiger-lab\.[a-f0-9]{16}\.webp$/.test(file));
+  assert.ok(logo);
+  assert.ok(!files.includes("logos/tiger-lab.webp"));
+  await writeFile(join(dir, logo), "broken");
+  await assert.rejects(verifyPublicFiles(dir, workspace, root), /发布标识内容不一致/);
+});
+
 test("C05 同名附件损坏及清单外文件均拒绝", async (t) => {
   const { root } = await fixture(t);
   const workspace = await generateContent(root);

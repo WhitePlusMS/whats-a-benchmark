@@ -3683,3 +3683,8 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 
 - src/views/ExploreView.vue 和 src/components/BenchmarkCard.vue 首批展示普通列表或第一组的前 12 张卡片标识。src/lib/nearby.ts 共享一个 IntersectionObserver，距视口 800px 时触发一次，离开组件时清理，不支持该接口时直接显示。
 - src/components/PublisherMarks.vue 延迟挂载远处图片，保留标识占位、名称回退和详情页直接加载。单用原生懒加载时 Vue 接管后仍会下载远处图片。关闭 JavaScript 时目录只显示首批图片，详情页仍有完整标识。
+
+## 2026-12-12 · 标识优化回归测试
+
+- tests/optimize-logos.test.ts 覆盖等比缩放、透明度、稳定哈希、小图不放大、矢量保留和损坏输入。tests/content.test.ts 检查源图不变、原图不重复发布和产物损坏拦截。
+- tests/browser/layout.test.ts 限制首批本地标识请求量，验证滚动到远处后可加载并解码。597 条基线生产构建、319 项单测（并发 2）、10 项浏览器测试通过。
