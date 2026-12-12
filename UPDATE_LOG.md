@@ -3700,3 +3700,24 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - src/content/schema.ts 要求正式条目至少有一个非空标签，忽略首尾空白和大小写检查重复，拒绝只差空白或常见句末标点的副标题和简介。草稿仍可不完整。src/components/BenchmarkCard.vue 直接展示独立简介，不再靠隐藏重复内容留空。
 - tests/content.test.ts 增加发布字段反例。tests/browser/layout.test.ts 遍历四个目录，将实际卡片标签和简介与全部 614 条数据比对。保留列表模式原有布局。
 - 内容校验、类型检查与生产构建通过，生成 623 个静态页面及 404。首次并行运行出现内存不足与复制错误，独立以并发 2 重跑 320 项单测全通过，11 项浏览器测试通过。桌面核对 4DCodeBench 和 SWE-sweep 均展示独立简介与三个标签。
+
+## 2026-12-13 · 按需加载全文搜索数据
+
+- src/lib/catalogDelivery.ts 将任务、输入、输出与数据说明移至详情文件，另生成全文搜索文本。scripts/content-pipeline.ts 和 scripts/verify-public-output.ts 生成并核对仅含公开条目的 search-text.json，Vite 发布时加内容哈希。
+- src/lib/search.ts、src/views/ExploreView.vue 先用卡片字段搜索，首次输入或带搜索词打开页面时请求补充数据，加载后重算匹配。失败或 15 秒超时保留基础搜索和重试入口。保留四目录的卡片摘要以支持跨目录导航。
+- tests/content.test.ts、tests/browser/layout.test.ts 覆盖字段拆分、详情还原、请求失败、重试和复用。两种路径均通过构建，614 条详情、623 个静态页面和 404 校验通过。Pages 子路径深链搜索命中 SWE-sweep 并成功进入详情。
+
+## 2026-12-13 · 延迟外部标识请求
+
+- src/components/BenchmarkCard.vue、src/lib/nearby.ts 将外链标识卡片与本地标识分开观察，首批保持直接加载，其他外链在视口停留 250 毫秒才请求，离开取消等待。本地继续提前 800px 加载。content/brands.json 和 src/content/schema.ts 改用 4DCodeBench 官网同款 180px 图标，实测由 142112 降到 26909 字节。未复制第三方原图。
+- 本地 Chrome 预览按请求内容估算 gzip 体积，1440 和 390 宽度首页约 404 KB 和 402 KB，首屏无外链请求。快速滚动模拟未触发外链，停留后发出请求。慢速浏览仍依赖外站。并行单测出现失败，独立临时目录串行复测 320 项通过，浏览器测试 12 项通过。
+
+## 2026-12-13 · 收窄 #160 到首页性能优化
+
+- 按用户要求移除本分支新增的 .github/workflows/standalone.yml、deploy/Dockerfile、deploy/Dockerfile.dockerignore、deploy/default.conf 和 deploy/README.md。取消独立站打包与部署准备，保留原有 GitHub Pages 工作流。
+- 对照 94c46ec 核对，除本条记录外文件完全一致，搜索和标识加载优化不变。
+
+## 2026-12-13 · 核对最终发布包的全文搜索数据
+
+- scripts/verify-public-output.ts 在构建验收时要求 assets 中存在唯一带版本的 search-text JSON，逐字节比对已通过内容核验的生成文件，并检查客户端脚本引用的路径包含当前部署前缀，避免漏发、错误版本或损坏的文件进入发布包。
+- tests/content.test.ts 更新模拟构建包，增加缺失、内容损坏、引用旧文件与重复版本四类反例及正常对照。专项测试和 Pages 子路径既有产物核验通过，未修改搜索交互或部署方式。

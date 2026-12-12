@@ -11,23 +11,21 @@ export function splitBenchmark(item: Benchmark) {
     officialDefinition, taskContract, dataProfile, sampleAccess, embodied,
     ...other
   } = item;
-  const { summary, task, ...definitionDetail } = officialDefinition;
-  const { input, output, ...contractDetail } = taskContract;
-  const { summary: dataSummary, ...profileDetail } = dataProfile;
+  const { summary, ...definitionDetail } = officialDefinition;
   const { status: accessStatus, ...accessDetail } = sampleAccess;
   return {
     summary: {
       id, name, status, track, category, topic, tags, publisher, brandIds, aliases,
       subtitle, kind, year, releaseDate, researchStatus, includedOn, sampleCount,
-      officialDefinition: { summary, task }, taskContract: { input, output },
-      dataProfile: { summary: dataSummary }, sampleAccess: { status: accessStatus },
+      officialDefinition: { summary }, sampleAccess: { status: accessStatus },
       embodied: embodied && { category: embodied.category, topic: embodied.topic,
         taskExample: embodied.taskExample ? true : undefined },
       composition: other.composition && { items: other.composition.items.map(({ id }) => ({ id })) },
     },
+    searchText: [officialDefinition.task, taskContract.input, taskContract.output, dataProfile.summary].join(" "),
     detail: {
-      ...other, id, embodied, officialDefinition: definitionDetail, taskContract: contractDetail,
-      dataProfile: profileDetail, sampleAccess: accessDetail,
+      ...other, id, embodied, officialDefinition: definitionDetail, taskContract,
+      dataProfile, sampleAccess: accessDetail,
     },
   };
 }
@@ -50,8 +48,6 @@ export function restoreBenchmark(row: CatalogSummary, value: unknown): Benchmark
   return publishedBenchmarkSchema.parse({
     ...detail, ...summary,
     officialDefinition: { ...detail.officialDefinition, ...row.officialDefinition },
-    taskContract: { ...detail.taskContract, ...row.taskContract },
-    dataProfile: { ...detail.dataProfile, ...row.dataProfile },
     sampleAccess: { ...detail.sampleAccess, ...row.sampleAccess },
   });
 }
