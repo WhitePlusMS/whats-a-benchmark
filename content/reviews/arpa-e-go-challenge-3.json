@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "arpa-e-go-challenge-3",
+  "reviewedAt": "2026-12-12",
+  "contentSha256": "6d1c652a47f7822fc61cedef43a2d362b24914c60c647f92eb83c6b9a3753109",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用合成电网比较优化求解器，看它们能否在规定时间内找到可行、经济的多时段调度方案。",
+        "task": "根据供需、设备和线路约束，决定机组出力及允许调整的网络状态。",
+        "sourceUrls": [
+          "https://data.openei.org/submissions/5997",
+          "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf"
+        ]
+      },
+      "observed": {
+        "location": "数据归档摘要与数学定义第 5 页",
+        "finding": "挑战提供合成网络和队伍结果，目标函数围绕满足用电需求后的市场剩余。"
+      },
+      "evidence": [
+        "https://data.openei.org/submissions/5997",
+        "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "网络拓扑、设备参数、各时段需求和故障场景。",
+        "output": "给出各时段的调度量及开关状态，供评估器检查可行性并计算目标值。",
+        "environment": "按赛事分组和算例规定的时限求解。示例采用 Event 3 第二组允许切换的设置。",
+        "sourceUrls": [
+          "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",
+          "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
+          "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+        ]
+      },
+      "observed": {
+        "location": "场景 231 顶层字段、配套示例解和工作表 data",
+        "finding": "输入包含 network、reliability 和 time_series_input。对应示例解有逐时状态，两行赛果的 SW 均为 1。"
+      },
+      "evidence": [
+        "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",
+        "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
+        "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "同一网络可搭配不同场景，关联成绩时必须同时匹配网络编号、场景号和开关设置。",
+        "disclosure": "complete",
+        "scale": [
+          "示例网络有 73 个节点、105 条交流线路和 1 条直流线路",
+          "示例含 205 台可调度设备，覆盖 48 个一小时时段"
+        ],
+        "splits": [
+          "归档按比赛阶段、组别和场景分包"
+        ],
+        "fields": [
+          "network 存放网络设备，time_series_input 列出分时参数，reliability 列出故障条件。"
+        ],
+        "files": [
+          "D2/C3E3N00073D2/scenario_231.json 及对应的示例解"
+        ],
+        "sourceUrls": [
+          "https://data.openei.org/submissions/5997",
+          "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip"
+        ]
+      },
+      "observed": {
+        "location": "D2/C3E3N00073D2/scenario_231.json",
+        "finding": "逐个统计 bus、ac_line、dc_line、simple_dispatchable_device，分别得到 73、105、1、205。time_periods 为 48，每段长度为一小时。",
+        "scaleNumbers": [
+          "73",
+          "105",
+          "1",
+          "205",
+          "48"
+        ]
+      },
+      "evidence": [
+        "https://data.openei.org/submissions/5997",
+        "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "在数据归档选择同一场次的题包和成绩工作簿，根据网络及场景编号关联。"
+        ],
+        "url": "https://data.openei.org/submissions/5997",
+        "sourceUrls": [
+          "https://data.openei.org/submissions/5997",
+          "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
+          "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+        ]
+      },
+      "observed": {
+        "location": "OpenEI 提交号 5997 下的 Event 3 资源",
+        "finding": "公开题包可提取 JSON，Excel 的 data 和 sdata 表有对应赛果。"
+      },
+      "evidence": [
+        "https://data.openei.org/submissions/5997",
+        "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
+        "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY 4.0",
+        "scope": "美国政府目录标注的 Challenge 3 数据集。",
+        "boundaries": [
+          "注明数据发布者与来源。选取字段和四舍五入的成绩均为本站整理，不包含参赛者软件。"
+        ],
+        "sourceUrls": [
+          "https://catalog.data.gov/dataset/arpa-e-grid-optimization-go-competition-challenge-3"
+        ]
+      },
+      "observed": {
+        "location": "政府目录的 License 链接",
+        "finding": "许可指向 Creative Commons Attribution 4.0，仅用于该数据集。"
+      },
+      "evidence": [
+        "https://catalog.data.gov/dataset/arpa-e-grid-optimization-go-competition-challenge-3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示首条线路和两支队伍在相同场景下的求解结果。",
+        "sourceUrls": [
+          "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
+          "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+        ]
+      },
+      "observed": {
+        "location": "场景 231 的 ac_line[0] 和成绩表 data 第 286、1848 行",
+        "finding": "线路 acl_000 连接 bus_49 和 bus_01。对齐 C3E3N00073D2、231、SW=1 后两队得分分别为 145417234.668322 和 148558393.43583。"
+      },
+      "evidence": [
+        "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
+        "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "可行解的市场剩余与运行时间",
+        "description": "在同一算例和规则下比较可行解的目标值。市场剩余计入用电价值、成本和约束罚项，越高越好。耗时与单位时间得分另看。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",
+          "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+        ]
+      },
+      "observed": {
+        "location": "数学定义第 22 页与成绩表 data、sdata",
+        "finding": "公式对成本和罚项作扣减。核对 sdata 第 2、3 行可见按得分除以耗时会改变两队的次序。"
+      },
+      "evidence": [
+        "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",
+        "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+      ],
+      "reason": null
+    }
+  ]
+}
