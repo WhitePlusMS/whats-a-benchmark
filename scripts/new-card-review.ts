@@ -1,0 +1,96 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { z } from "zod";
+import { entrySchema, idSchema, type ContentEntry } from "../src/content/schema";
+import { withContentWorkspaceLock } from "./content-workspace-lock";
+
+const fields = [
+  "officialDefinition", "taskContract", "dataProfile", "dataAccess",
+  "reusePolicy", "sampleAccess", "metric",
+] as const;
+const text = z.string().trim().min(1);
+const resultSchema = z.strictObject({
+  field: z.enum(fields),
+  status: z.enum(["passed", "failed", "conflicted", "insufficient"]),
+  claim: z.json(),
+  observed: z.strictObject({
+    location: text,
+    finding: text,
+    scaleNumbers: z.array(z.string().regex(/^\d+(?:\.\d+)?$/)).optional(),
+  }),
+  evidence: z.array(z.url({ protocol: /^https$/ })).min(1),
+  reason: text.nullable(),
+});
+const reviewSchema = z.strictObject({
+  benchmarkId: idSchema,
+  reviewedAt: z.iso.date(),
+  contentSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  results: z.array(resultSchema).length(fields.length),
+});
+
+// 状态切换与排序不改变事实。其余字段（包括版本、样例和解读）变动后须重新审读。
+function fingerprint(entry: ContentEntry) {
+  const { status, archiveNote, order, ...content } = entry;
+  return createHash("sha256").update(JSON.stringify(content)).digest("hex");
+}
+
+export function reviewTemplate(entry: ContentEntry) {
+  return {
+    benchmarkId: entry.id,
+    reviewedAt: "",
+    contentSha256: fingerprint(entry),
+    results: fields.map(field => ({
+      field,
+      status: "insufficient",
+      claim: entry[field],
+      observed: { location: "", finding: "", ...(field === "dataProfile" ? { scaleNumbers: [] } : {}) },
+      evidence: [] as string[],
+      reason: "待核对原始来源",
+    })),
+  };
+}
+
+export async function prepareReview(root: string, id: string) {
+  idSchema.parse(id);
+  return withContentWorkspaceLock(root, async () => {
+    const source = join(root, "content/benchmarks", id + ".json");
+    const draft = z.record(z.string(), z.unknown()).parse(JSON.parse(await readFile(source, "utf8")));
+    const entry = entrySchema.parse({ ...draft, status: "published", archiveNote: undefined });
+    if (entry.id !== id) throw new Error("核验 ID 必须与文件名一致");
+    const directory = join(root, "content/reviews");
+    await mkdir(directory, { recursive: true });
+    const path = join(directory, id + ".json");
+    await writeFile(path, JSON.stringify(reviewTemplate(entry), null, 2) + "\n", { flag: "wx" });
+    return path;
+  });
+}
+
+export function checkReview(entry: ContentEntry, input: unknown) {
+  const review = reviewSchema.parse(input);
+  if (review.benchmarkId !== entry.id || review.reviewedAt !== entry.verifiedAt)
+    throw new Error("核验记录的卡片 ID 或核验日期不一致");
+  const seen = new Set<string>();
+  for (const { field, status, evidence, observed, claim, reason } of review.results) {
+    if (seen.has(field)) throw new Error(field + " 核验重复，存在缺项");
+    seen.add(field);
+    if (status !== "passed" || reason !== null)
+      throw new Error(field + " 核验未通过，请先解决或移除未证实的主张");
+    if (!evidence.every(url => entry[field].sourceUrls.includes(url)))
+      throw new Error(field + " 核验依据未登记在该字段的来源中");
+    if (field === "dataProfile") {
+      // 由核验人独立录入，模板不从主张复制实测值。保留小数和数字出现顺序。
+      const numbers = entry.dataProfile.scale.flatMap(line =>
+        (line.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g) ?? [])
+          .map(value => value.replaceAll(",", "")),
+      );
+      if (!isDeepStrictEqual(observed.scaleNumbers, numbers))
+        throw new Error("dataProfile.scale 数字与独立核验值不一致");
+    }
+    if (!isDeepStrictEqual(claim, entry[field]))
+      throw new Error(field + " 与已核验主张不一致");
+  }
+  if (review.contentSha256 !== fingerprint(entry))
+    throw new Error("卡片内容已变更，请重新核验");
+}

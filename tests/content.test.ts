@@ -13,6 +13,8 @@ import {
   link,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { createHash } from "node:crypto";
+import { prepareReview, checkReview, reviewTemplate } from "../scripts/new-card-review";
 import { spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { join, resolve, dirname } from "node:path";
@@ -59,6 +61,9 @@ async function fixture(t: TestContext) {
   await cp("content/categories.json", join(root, "content/categories.json"));
   await cp("content/brands.json", join(root, "content/brands.json"));
   await writeJson(join(root, "content/releases.json"), []);
+  await writeJson(join(root, "content/verification-baseline.json"), [
+    "mmlu-pro", "second", "suite", "referrer", "gsm8k",
+  ]);
   const entry = entrySchema.parse(
     await readJson("content/benchmarks/mmlu-pro.json"),
   );
@@ -70,6 +75,75 @@ async function fixture(t: TestContext) {
     path: join(root, "content/benchmarks/mmlu-pro.json"),
   };
 }
+
+test("新卡豁免名单固定为 a806542 的 597 个存量 ID", async () => {
+  const ids = await readJson("content/verification-baseline.json");
+  assert.ok(Array.isArray(ids));
+  assert.equal(new Set(ids).size, 597);
+  assert.equal(createHash("sha256").update(JSON.stringify(ids)).digest("hex"),
+    "9b3870d37e9247a112f4fb8752ec37b60124babe820f91d29de8d37514d55b90");
+});
+
+test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直接写入", async t => {
+  const { root } = await fixture(t);
+  const entry = entrySchema.parse(await readJson("content/benchmarks/crossmodal-3600.json"));
+  entry.id = "audit-new-card";
+  entry.name = "Audit New Card 598";
+  entry.researchStatus = "pass";
+  const path = join(root, "content/benchmarks/audit-new-card.json");
+  const draft = { ...entry, status: "draft" };
+  await writeJson(path, draft);
+  await assert.rejects(setStatus(root, entry.id, "published"), /reviews/);
+  const file = await prepareReview(root, entry.id);
+  await assert.rejects(prepareReview(root, entry.id), /EEXIST/);
+  await assert.rejects(setStatus(root, entry.id, "published"), /reviews/);
+  const template = reviewTemplate(entry);
+  assert.deepEqual(await readJson(file), template);
+  const results = template.results.map(record => ({
+    ...record, status: "passed", reason: null,
+    evidence: [record.claim.sourceUrls[0]],
+    observed: {
+      location: "测试用原始资料定位 " + record.field,
+      finding: "测试用独立复核结论 " + record.field,
+      ...(record.field === "dataProfile" ? { scaleNumbers: ["3600", "36", "261375"] } : {}),
+    },
+  }));
+  const review = { ...template, reviewedAt: entry.verifiedAt, results };
+  for (const status of ["failed", "conflicted", "insufficient"]) {
+    const pending = structuredClone(review);
+    pending.results[0].status = status;
+    assert.throws(() => checkReview(entry, pending), /核验未通过/);
+  }
+  const unrelated = structuredClone(review);
+  unrelated.results[0].evidence = ["https://example.org/unrelated"];
+  assert.throws(() => checkReview(entry, unrelated), /未登记/);
+  assert.throws(() => checkReview({ ...entry, version: "新版本" }, review), /内容已变更/);
+  const wrong = structuredClone(draft);
+  wrong.dataProfile.scale = ["9,999,999 张图，999 种语言。"];
+  // 即使按错误卡片重建主张和指纹，仍必须与独立取值一致。
+  const wrongEntry = { ...entry, dataProfile: wrong.dataProfile };
+  const regenerated = reviewTemplate(wrongEntry);
+  assert.throws(() => checkReview(wrongEntry, {
+    ...review,
+    contentSha256: regenerated.contentSha256,
+    results: results.map(result => ({ ...result, claim: wrongEntry[result.field] })),
+  }), /scale 数字/);
+  await writeJson(path, wrong);
+  await writeJson(file, review);
+  await assert.rejects(setStatus(root, entry.id, "published"), /scale 数字/);
+  assert.deepEqual(await readJson(path), wrong);
+  await writeJson(path, { ...wrong, status: "published" });
+  await assert.rejects(generateContent(root), /scale 数字/);
+  await writeJson(path, draft);
+  await setStatus(root, entry.id, "published");
+  const workspace = await generateContent(root);
+  assert.ok(workspace.entries.some(item => item.id === entry.id));
+  const output = join(root, ".generated");
+  for (const name of (await listFiles(output)).filter(name => name.endsWith(".json")))
+    assert.ok(!(await readFile(join(output, name), "utf8")).includes("测试用独立复核结论"));
+  await setStatus(root, entry.id, "draft");
+  assert.ok(!(await loadContent(root)).entries.some(item => item.id === entry.id));
+});
 
 test("有来源的出向关系在发布、草稿、恢复发布之间完整保留", async (t) => {
   const { root, entry, path } = await fixture(t);
