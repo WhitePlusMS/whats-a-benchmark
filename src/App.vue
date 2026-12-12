@@ -9,6 +9,7 @@ import ThemeSwitcher from "./components/ThemeSwitcher.vue";
 import { initTheme, useTheme } from "./lib/theme";
 // 引用同一份 SVG 的图形片段，使页眉可继承主题变量；独立 favicon 使用默认配色。
 const brandLogoUrl = `${import.meta.env.BASE_URL}favicon.svg`;
+const icpNumber = (import.meta.env.VITE_ICP_NUMBER as string | undefined)?.trim();
 const route = useRoute();
 const animateRoute = ref(false);
 watch(() => route.path, () => (animateRoute.value = !route.hash));
@@ -168,6 +169,14 @@ onUnmounted(comparison.dispose);
           >
           维护 · 内容以官方来源为准
         </p>
+        <a
+          v-if="icpNumber"
+          class="footer-icp"
+          href="https://beian.miit.gov.cn/"
+          target="_blank"
+          rel="noopener noreferrer"
+          translate="no"
+        >{{ icpNumber }}</a>
         <div class="footer-bottom-actions">
           <a
             href="https://github.com/WhitePlusMS/whats-a-benchmark/issues"
