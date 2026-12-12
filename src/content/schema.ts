@@ -489,7 +489,10 @@ const entryStructure = z
           .optional(),
       })
       .optional(),
-    tags: strings,
+    tags: strings.min(1, "请填写任务标签").refine(
+      tags => new Set(tags.map(tag => tag.trim().toLowerCase())).size === tags.length,
+      "标签不能重复",
+    ),
     publisher: text,
     brandIds: ids,
     year: z.number().int().min(1900).max(2200).nullable(),
@@ -552,6 +555,13 @@ export type PublishedBenchmark = z.infer<typeof publishedBenchmarkSchema>;
 
 export const entrySchema = entryStructure
   .superRefine((entry, ctx) => {
+    const normalize = (value: string) => value.replace(/\s+/g, "").replace(/[。.!！?？]+$/, "");
+    if (normalize(entry.subtitle) === normalize(entry.officialDefinition.summary))
+      ctx.addIssue({
+        code: "custom",
+        path: ["officialDefinition", "summary"],
+        message: "简介不能重复副标题，请补充任务或评分信息",
+      });
     const sourceByUrl = new Map(
       entry.sources.map((source) => [source.url, source]),
     );
