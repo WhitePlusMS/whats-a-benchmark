@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { brands } from "../content/brands";
 import { vNearby } from "../lib/nearby";
 import type { CatalogSummary } from "../lib/catalogDelivery";
 import { kindLabels } from "../content/catalog";
@@ -10,17 +11,21 @@ import { formatDate } from "../lib/displayFormats";
 import { benchmarkSearchTarget } from "../lib/search";
 import Icon from "./Icon.vue";
 import PublisherMarks from "./PublisherMarks.vue";
-defineProps<{
+const props = defineProps<{
   item: CatalogSummary;
   eagerLogo: boolean;
   searchQuery?: string;
   showInclusionDate?: boolean;
 }>();
 const nearby = ref(false);
+const logo = {
+  external: props.item.brandIds.some(id => "publisherHosted" in brands[id]),
+  show: () => { nearby.value = true; },
+};
 const { selected, toggle } = useComparison();
 </script>
 <template>
-  <article v-nearby="() => (nearby = true)" class="benchmark-card">
+  <article v-nearby="logo" class="benchmark-card">
     <div class="card-top">
       <PublisherMarks
         :benchmark-id="item.id"

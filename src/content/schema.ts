@@ -91,7 +91,7 @@ const publisherHostedLogos = new Map([
     "https://conceptualreasoning.ai/assets/favicon.png?v=2",
   ],
   ["metr", "https://metr.org/assets/images/logo/logo.svg"],
-  ["4dcodebench", "https://4dcodebench.com/logos/bunny/icon-512.png"],
+  ["4dcodebench", "https://4dcodebench.com/logos/bunny/apple-touch-icon.png"],
   ["vibench", "https://vibench.ai/vibench-favicon.svg"],
   ["factory-ai", "https://factory.com/favicon.svg"],
   ["chipagents", "https://chipagents.ai/images/chipagents-logo.png"],

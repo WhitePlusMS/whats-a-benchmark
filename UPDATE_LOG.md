@@ -3706,3 +3706,8 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - src/lib/catalogDelivery.ts 将任务、输入、输出与数据说明移至详情文件，另生成全文搜索文本。scripts/content-pipeline.ts 和 scripts/verify-public-output.ts 生成并核对仅含公开条目的 search-text.json，Vite 发布时加内容哈希。
 - src/lib/search.ts、src/views/ExploreView.vue 先用卡片字段搜索，首次输入或带搜索词打开页面时请求补充数据，加载后重算匹配。失败或 15 秒超时保留基础搜索和重试入口。保留四目录的卡片摘要以支持跨目录导航。
 - tests/content.test.ts、tests/browser/layout.test.ts 覆盖字段拆分、详情还原、请求失败、重试和复用。两种路径均通过构建，614 条详情、623 个静态页面和 404 校验通过。Pages 子路径深链搜索命中 SWE-sweep 并成功进入详情。
+
+## 2026-12-13 · 延迟外部标识请求
+
+- src/components/BenchmarkCard.vue、src/lib/nearby.ts 将外链标识卡片与本地标识分开观察，首批保持直接加载，其他外链在视口停留 250 毫秒才请求，离开取消等待。本地继续提前 800px 加载。content/brands.json 和 src/content/schema.ts 改用 4DCodeBench 官网同款 180px 图标，实测由 142112 降到 26909 字节。未复制第三方原图。
+- 本地 Chrome 预览按请求内容估算 gzip 体积，1440 和 390 宽度首页约 404 KB 和 402 KB，首屏无外链请求。快速滚动模拟未触发外链，停留后发出请求。慢速浏览仍依赖外站。并行单测出现失败，独立临时目录串行复测 320 项通过，浏览器测试 12 项通过。
