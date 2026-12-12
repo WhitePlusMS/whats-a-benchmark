@@ -406,7 +406,7 @@ test("SWEEP-Bench 默认显示输入、落碗验收及原作者同场正反配�
   const { item, sampleFile } = await load("sweep-bench");
   const sample = sampleFile?.samples[0];
   assert.ok(sample && sample.raw && typeof sample.raw === "object");
-  assert.deepEqual(item.brandIds, []);
+  assert.deepEqual(item.brandIds, ["university-of-tokyo"]);
   assert.deepEqual(
     (
       sample.raw.collapse as {
@@ -462,8 +462,8 @@ test("SWEEP-Bench 默认显示输入、落碗验收及原作者同场正反配�
   }
 });
 
-test("SWEEP-Bench 缺少官方标识时在目录和详情显示作者署名", async () => {
-  const { item } = await load("sweep-bench");
+test("PMPP-Hard 缺少官方标识时在目录和详情显示发布方", async () => {
+  const { item } = await load("pmpp-hard");
   const Mark = (
     await import(
       await component(
@@ -480,7 +480,7 @@ test("SWEEP-Bench 缺少官方标识时在目录和详情显示作者署名", as
         large,
       }),
     );
-    assert.match(html, /class="publisher-name"[^>]*>Hiroaki Honda 等作者</);
+    assert.match(html, /class="publisher-name"[^>]*>PMPP Hard 项目（SinatrasC）</);
     assert.doesNotMatch(html, /<img|<svg|本站图标|class="publisher-logo/);
   }
   const fake = await renderToString(

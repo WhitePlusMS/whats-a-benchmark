@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2026-12-12 · 核查全部 614 张卡，补充 23 张卡的标识
+
+- 逐项检查 brandIds。原有 25 张为空，现有 612 张配置标识。EmbodiedX 和 PMPP-Hard 未确认可归属的项目或机构标识，继续显示文字。保留原发布者署名，作者单位仅作归属提示。
+- 更新 content/benchmarks/ 下的 mveb.json、mmeb-v3.json，分别使用 MTEB 和 VLM2Vec。核对事实内容不变后更新 content/reviews/mveb.json 和 content/reviews/mmeb-v3.json 的指纹。libero-plus.json 和 libero-dynamic.json 采用 LIBERO 系列标识。
+- 同目录 analog-design-bench.json、razavi-bench.json 提取官网内嵌图标，finbenchmark.json、judgebench.json、r2r.json、simpler.json、toto.json 使用项目站图标或仓库标识。JudgeBench 保留原图比例。
+- 同目录 crit-bench.json、deepshop.json、finqa.json、horizonmath.json、hotpotqa.json、humanoidbench.json、medcalc-bench-verified.json、mmlongbench-doc.json、opendecisions.json、rtaste.json、sweep-bench.json、truthfulqa.json 分别使用论文署名单位 KIT、阿姆斯特丹大学、UCSB、牛津大学、CMU、UC Berkeley、原版作者单位 NLM、南洋理工大学、哈佛大学、明尼苏达大学、东京大学和牛津大学的标识，未拿评测使用方、赞助商或个人头像代替。
+- content/brands.json 登记 18 个资源来源。content/assets/logos/ 新增 analog-design-bench.svg、razavi-bench.svg、uc-berkeley.svg、vlm2vec.webp、judgebench.jpg，以及 finbenchmark、harvard、kit、nlm、ntusg、oxford、r2r、simpler、toto、ucsb、umn、university-of-tokyo、uva 的 PNG 文件。部分站点小图标仅转换容器格式。
+- tests/concrete-task-evidence.test.ts 和 tests/browser/layout.test.ts 改用 PMPP-Hard 检查无标识时的文字回退，保留 SWEEP-Bench 的样例和标题布局测试。内容校验、316 项测试、9 项浏览器布局测试和构建通过。另检查 23 个详情入口与本地标识解码，37 项外链逐个读取图片。外链可用性仅代表本次访问。
+
 ## 2026-12-12 · 新增 17 张评测卡，按版本保留旧入口
 
 - 在 `content/benchmarks/` 新增以下 17 个同名 JSON 文件，每项在 `content/reviews/` 增加对应核验文件。记录定义、任务、数据构成、访问、复用、案例和评分共七类主张，保留证据位置、独立核对的数字和内容指纹。未改 597 项存量基线。

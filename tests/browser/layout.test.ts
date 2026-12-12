@@ -145,7 +145,8 @@ test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶�
 test("1c39800 / 5fbc1d1：列表图标不会挤入标题，无标识时只出现一次发布方", async (t) => {
   for (const [path, id, logo] of [
     ["/?view=list&q=HumanEval", "human-eval", true],
-    ["/embodied/?view=list&q=SWEEP-Bench", "sweep-bench", false],
+    ["/embodied/?view=list&q=SWEEP-Bench", "sweep-bench", true],
+    ["/?view=list&q=PMPP-Hard", "pmpp-hard", false],
   ] as const) {
     const page = await visit(path);
     t.after(() => page.close());
