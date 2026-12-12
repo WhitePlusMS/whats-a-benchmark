@@ -1,0 +1,46 @@
+name: Build standalone website
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 独立站 HTTPS 地址（不含路径）
+        required: true
+        type: string
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || vars.STANDALONE_SITE_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /
+      SITE_URL: ${{ inputs.site_url || vars.STANDALONE_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Validate site origin
+        run: |
+          node -e 'const value = process.env.SITE_URL; const site = new URL(value); if (site.protocol !== "https:" || site.origin !== value.replace(/\/$/, "")) throw Error("Expected an HTTPS origin without a path")'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: docker build -f deploy/Dockerfile -t benchmark-site .
+      - run: docker run --rm benchmark-site nginx -t
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-${{ github.sha }}
+          path: |
+            dist/
+            deploy/
+          retention-days: 7

@@ -3711,3 +3711,8 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 
 - src/components/BenchmarkCard.vue、src/lib/nearby.ts 将外链标识卡片与本地标识分开观察，首批保持直接加载，其他外链在视口停留 250 毫秒才请求，离开取消等待。本地继续提前 800px 加载。content/brands.json 和 src/content/schema.ts 改用 4DCodeBench 官网同款 180px 图标，实测由 142112 降到 26909 字节。未复制第三方原图。
 - 本地 Chrome 预览按请求内容估算 gzip 体积，1440 和 390 宽度首页约 404 KB 和 402 KB，首屏无外链请求。快速滚动模拟未触发外链，停留后发出请求。慢速浏览仍依赖外站。并行单测出现失败，独立临时目录串行复测 320 项通过，浏览器测试 12 项通过。
+
+## 2026-12-13 · 独立站静态部署配置
+
+- .github/workflows/standalone.yml 增加手动打包或配置 STANDALONE_SITE_URL 后随 main 构建的流程，只上传构建产物，不连接服务器。deploy/Dockerfile 和 deploy/Dockerfile.dockerignore 限制镜像输入，deploy/default.conf 设置 gzip、HTML 重新验证、哈希资源一年缓存、真实 404，deploy/README.md 记录构建、验证和回滚。
+- 本机 WSL Docker 使用已有 nginx:1.27-alpine 覆盖默认 stable-alpine 验证。首页和深层详情返回 200，缺失页面及资源返回 404，缓存、gzip、robots.txt 的站点地图地址符合配置。未运行远端独立站工作流，未改 DNS、证书或云主机。
