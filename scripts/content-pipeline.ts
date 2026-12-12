@@ -29,6 +29,7 @@ import {
 
 import { replaceOutput } from "./replace-output";
 import { gsm8kPublication } from "./gsm8k-publication";
+import { checkReview } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
@@ -223,6 +224,18 @@ export async function loadContent(
       throw new Error(
         `content/assets/${file}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
+  }
+  const baseline = new Set(z.array(z.string()).parse(
+    await readJson(join(root, "content/verification-baseline.json")),
+  ));
+  for (const entry of authorEntries) {
+    if (baseline.has(entry.id)) continue;
+    const file = "content/reviews/" + entry.id + ".json";
+    try {
+      checkReview(entry, await readJson(join(root, file)));
+    } catch (error) {
+      throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
   return workspace;
 }
