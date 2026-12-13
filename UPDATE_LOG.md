@@ -1,5 +1,31 @@
 # 更新说明
 
+## 2026-12-13 · PR #162 样例与来源修正
+
+- content/benchmarks/arena-agent.json 将样例原始数据中的指数名替换为官方租约摘要首句，标注引用范围、出处和未公开的材料。按原文说明用户提出异议后助手才识别文字并核对页面。
+- src/components/SampleViewer.vue 调整未附答案的编辑样例和原始节选的共用提示，引导读者查看实际提供的节选与出处，避免承诺完整会话或附件可下载。
+- content/benchmarks/mask-honesty.json 与 content/reviews/mask-honesty.json 为数据规模与访问范围补入论文 v3 第 4.1 节，区分公开快照 1,000 题、另行留出的 500 题与数据卡正文 1,028 条的差异，更新核验记录和内容指纹。
+- content/benchmarks/wildsongbench.json 与 content/reviews/wildsongbench.json 区分提示文件的 prompt 和复现清单的 prompt_index、style。原始来源指向清单，保留两份文件首行入口。逐条比对 192 个索引与对应歌词，更新字段依据和内容指纹。
+- UPDATE_LOG.md 记录本次修正。内容校验通过，仍为 620 张卡、1,139 个样例和 21 份报告。三张卡均在 Chromium 下检查了 390px 和 1366px 的样例切换与来源链接。
+
+## 2026-12-13 · 补录六项评测并更新五张已有卡片
+
+公开目录由 614 张增至 620 张，新增 11 个案例。以下文件均位于 content/benchmarks/，六张新卡在 content/reviews/ 下各有同名核验文件，逐项记录来源、规模、样例、复用范围和判分依据。
+
+- amazon-shopping-queries-esci.json 补齐商品搜索的排序、四分类和替代判断。按固定表复算共 2,621,288 对。信封样例 554 的 small_version 为 0，仅用于大集分类，已按商品 ID 与地区回查商品名称。
+- musr.json 补齐多步常识推理。三份 CSV 按记录合计 756 题，以耳机位置题说明人物获得信息的顺序。
+- mask-honesty.json 区分事实准确性、压力下的陈述与回避。列出六组公开数据合计 1,000 条与说明正文 1,028 条的差异。
+- voice-arena-entity-bench.json 区分 931 段公开录音与 4,739 段全榜，按整段和逐实体分别解释，附转诊样例原站入口。
+- crosspoint-bench.json 统计 1,000 道题的四类分布，按第 282 行链接两张同场景原图，区分掩膜命中与选择题计分。
+- wildsongbench.json 收录 192 道歌曲生成题，说明不同生成预算对选样的影响。首题仅转述创作要求，未转载歌词与音频。
+- arena-agent.json 补充十二月多模态指数、可交叉的职业筛选与租约 OCR 匿名案例，保留 Agent Mode 入口。
+- matharena-arxivlean.json、matharena-arxivmath.json、matharena-brokenarxiv.json 分别补入十一月 50、49、62 题的固定文件、方法与首题。保留六月各五条案例，分开说明证明核验、两次尝试平均及三分制。
+- aa-robotics.json 追加官方发布的搭塔片段与通过条件，保留原版本及两条既有样例。视频结果依据资料包记录，未自行复跑机械臂或模型。
+- UPDATE_LOG.md 记录本轮范围与验证。未调整分类、核验基线或页面代码，未引入外部媒体文件。
+
+验证通过 npm run validate（620 张、1,139 个案例、21 份报告）、npm test（321 项）、npm run build（含类型检查、629 个静态页面与 404）。本地 Chromium 检查六项分赛道搜索、11 个详情页的 390px 布局及多案例切换。
+
+
 ## 2026-12-13 · 公共页脚固定显示 ICP 备案号
 
 - src/App.vue 直接展示京ICP备2026001823号-3，点击后在新窗口打开工信部备案官网。所有部署环境使用同一页脚，GitHub Pages 和腾讯云无需单独配置。
