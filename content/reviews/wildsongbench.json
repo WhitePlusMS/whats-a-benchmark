@@ -1,7 +1,7 @@
 {
   "benchmarkId": "wildsongbench",
   "reviewedAt": "2026-12-13",
-  "contentSha256": "ffd5d8467cfa68484f6cade8ece6f7719794554043720359a3e878802c442270",
+  "contentSha256": "f664e7080fa2693406cd6034edbb7f71c8648c5c511511caa9369a3f750d5747",
   "results": [
     {
       "field": "officialDefinition",
@@ -54,7 +54,7 @@
       "field": "dataProfile",
       "status": "passed",
       "claim": {
-        "summary": "按 prompt_index 将歌词与生成条件对应到复现清单。",
+        "summary": "题库提供创作提示，复现清单按题目顺序记录生成条件。",
         "disclosure": "complete",
         "scale": [
           "192 道创作题，公开结果覆盖 17 个系统配置。"
@@ -63,7 +63,8 @@
           "公开 test 含 94 道中文题和 98 道英文题。题库不含参考录音。"
         ],
         "fields": [
-          "prompt_index"
+          "prompts.jsonl 只有 prompt 字段，包含风格要求和歌词。",
+          "benchmark/reproduction_manifest.jsonl 的 prompt_index 从 0 开始，对应题库中的行序。"
         ],
         "files": [
           "prompts.jsonl 与 benchmark/reproduction_manifest.jsonl"
@@ -71,12 +72,13 @@
         "sourceUrls": [
           "https://huggingface.co/datasets/m-a-p/WildSongBench/tree/e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
           "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/prompts.jsonl#L1",
-          "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md"
+          "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md",
+          "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/benchmark/reproduction_manifest.jsonl#L1"
         ]
       },
       "observed": {
-        "location": "固定版 README 与 results.md",
-        "finding": "中文 94 加英文 98 为 192，九月结果说明涵盖 17 种配置。",
+        "location": "e361b85 · prompts.jsonl 与 benchmark/reproduction_manifest.jsonl",
+        "finding": "中文 94 加英文 98 为 192，九月结果说明涵盖 17 种配置。 192 条题库记录均只有 prompt 字段。清单中 192 个不同的 prompt_index 从 0 起，按索引查到的每条提示都包含清单对应的歌词。",
         "scaleNumbers": [
           "192",
           "17"
@@ -85,7 +87,8 @@
       "evidence": [
         "https://huggingface.co/datasets/m-a-p/WildSongBench/tree/e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
         "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/prompts.jsonl#L1",
-        "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md"
+        "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md",
+        "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/benchmark/reproduction_manifest.jsonl#L1"
       ],
       "reason": null
     },
@@ -145,22 +148,24 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "test · prompts.jsonl 第 1 行。本站提供中文题意，可到原始来源查看完整输入。",
+        "reason": "中文题意来自 prompts.jsonl 第 1 行。原始数据展示复现清单中的 prompt_index 和 style。",
         "url": "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/prompts.jsonl#L1",
         "sourceUrls": [
           "https://huggingface.co/datasets/m-a-p/WildSongBench/tree/e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
           "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/prompts.jsonl#L1",
-          "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md"
+          "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md",
+          "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/benchmark/reproduction_manifest.jsonl#L1"
         ]
       },
       "observed": {
-        "location": "prompts.jsonl 第一条",
-        "finding": "首题标签要求搞怪、男声和普通话，歌词以玫瑰和白菜作对比。"
+        "location": "e361b85 · prompts.jsonl 与 benchmark/reproduction_manifest.jsonl 各第 1 行",
+        "finding": "首题标签要求搞怪、男声和普通话，歌词以玫瑰和白菜作对比。 题库首行提供 prompt，复现清单首行给出 prompt_index 为 0，style 为搞怪,Male Vocals,Mandarin。"
       },
       "evidence": [
         "https://huggingface.co/datasets/m-a-p/WildSongBench/tree/e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
         "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/prompts.jsonl#L1",
-        "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md"
+        "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/README.md",
+        "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/e361b85a8d7365d3079fa9647641a87ce3c8c5b5/benchmark/reproduction_manifest.jsonl#L1"
       ],
       "reason": null
     },

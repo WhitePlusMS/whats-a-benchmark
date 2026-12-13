@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-13 · PR #162 样例与来源修正
+
+- content/benchmarks/arena-agent.json 将样例原始数据中的指数名替换为官方租约摘要首句，标注引用范围、出处和未公开的材料。按原文说明用户提出异议后助手才识别文字并核对页面。
+- src/components/SampleViewer.vue 调整未附答案的编辑样例和原始节选的共用提示，引导读者查看实际提供的节选与出处，避免承诺完整会话或附件可下载。
+- content/benchmarks/mask-honesty.json 与 content/reviews/mask-honesty.json 为数据规模与访问范围补入论文 v3 第 4.1 节，区分公开快照 1,000 题、另行留出的 500 题与数据卡正文 1,028 条的差异，更新核验记录和内容指纹。
+- content/benchmarks/wildsongbench.json 与 content/reviews/wildsongbench.json 区分提示文件的 prompt 和复现清单的 prompt_index、style。原始来源指向清单，保留两份文件首行入口。逐条比对 192 个索引与对应歌词，更新字段依据和内容指纹。
+- UPDATE_LOG.md 记录本次修正。内容校验通过，仍为 620 张卡、1,139 个样例和 21 份报告。三张卡均在 Chromium 下检查了 390px 和 1366px 的样例切换与来源链接。
+
 ## 2026-12-13 · 补录六项评测并更新五张已有卡片
 
 公开目录由 614 张增至 620 张，新增 11 个案例。以下文件均位于 content/benchmarks/，六张新卡在 content/reviews/ 下各有同名核验文件，逐项记录来源、规模、样例、复用范围和判分依据。
