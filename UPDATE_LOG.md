@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-14 · PR #163 核对原始样例与标识
+
+- content/brands.json、content/assets/logos/{swe-sweep,tsinghua-university}.png 记录 SWE-sweep 官网水豚图标、清华大学官网 favicon 中的校徽及来源。content/benchmarks/thu-researchmath.json 使用学校标识，content/reviews/thu-researchmath.json 同步指纹。未找到公开原题或专属标识。
+- content/benchmarks/swe-sweep.json 改用项目图标。按固定 task.toml 核对 dateutil 2.6.0 和 Apache Arrow 11.0.0，补充各自 10、47 项验收配置与分模型统计，修正把 Apache Arrow 当作 Python 项目的说明。依据固定 LICENSE 仅展示配置事实、转述与链接。
+- content/benchmarks/osworld-2-1.json 增加官方轨迹库和三个 v2.1 文件入口。固定清单 a9cd5b0 中 GPT-6 Astra Max、Muse Spark 1.2、1.3 三个 ZIP 匿名 HEAD 均返回 401 GatedRepo，未下载或推定包内内容。
+- content/benchmarks/{terminal-bench-4-1,terminal-bench-science-0-1,deep-swe-v1-1}.json 明确指令与执行记录的区别。逐条比较固定上游 instruction.md，去掉首尾空白后 2 + 3 + 4 条原文一致。Terminal-Bench 与 OSWorld 现有图标与官网文件 SHA-256 一致。
+- npm test 321 项通过，补充许可说明后再次执行 npm run validate 和 npm run content:generate 通过。生成目录中六张卡片的标识文件均可读，四张卡片共 11 个样例。未复跑模型。
+
 ## 2026-12-14 · 收录 DeepSeek-V4.1-Flash-1214 评测
 
 - content/releases.json 新增 1214 发布记录，按官方主表关联 Terminal-Bench 4.1、Terminal-Bench Science 0.1、SWE-sweep、OSWorld V2.1 和 THU-ResearchMath，记录 1017 与 1214 的分数及 Claude Code 适用范围。另关联耗时图中的 DeepSWE v1.1，图表重合的 Terminal-Bench 只计一次。复用五张已有卡片。
