@@ -35,10 +35,7 @@ export const createApp = ViteSSG(
         meta: { benchmarkId: item.id },
       })),
       { path: "/compare/", component: () => import("./views/CompareView.vue") },
-      {
-        path: "/releases/",
-        component: () => import("./views/ReleasesView.vue"),
-      },
+      { path: "/releases/", redirect: { path: "/", hash: "" } },
       { path: "/guide/", component: () => import("./views/GuideView.vue") },
       {
         path: "/changelog/",

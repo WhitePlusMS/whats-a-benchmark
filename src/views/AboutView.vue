@@ -96,11 +96,7 @@ const pipelineSteps = computed(() => [
         <article class="standard-card">
           <h3>资料来源与核验</h3>
           <p>
-            优先查阅原始论文、项目官网、官方仓库与数据卡。各栏目用编号引用对应资料，完整来源及段落定位集中在详情页末尾。<RouterLink
-              to="/releases/"
-              class="inline-link"
-              >模型发布资料</RouterLink
-            >标出各份报告引用的评测。内容有差异时，请核对评测版本、资料发布日期和本站核验日期。
+            优先查阅原始论文、项目官网、官方仓库与数据卡。各栏目用编号引用对应资料，完整来源及段落定位集中在详情页末尾。相关评测的详情页也提供模型发布资料原文链接。内容有差异时，请核对评测版本、资料发布日期和本站核验日期。
           </p>
         </article>
         <article class="standard-card">

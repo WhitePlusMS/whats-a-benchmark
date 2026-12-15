@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-15 · 移除独立发布资料页
+
+- 发布资料只覆盖部分模型，单独按月展示容易让读者误以为这是完整发布记录。删除 src/views/ReleasesView.vue，清理 src/styles/reading.css 的专用样式和 src/lib/displayFormats.ts 的月份分组函数。
+- src/App.vue 移除页脚入口，src/views/AboutView.vue 改为说明原文位置。src/views/DetailView.vue 直接在新标签页打开官方报告，保留 content/releases.json 的 22 份资料及关联数据。
+- src/main.ts 将旧路由指向评测目录。scripts/postbuild.ts 从站点地图移除旧页面，给 GitHub Pages 生成禁止索引的相对路径跳转，旧书签仍可进入目录。
+- tests/content.test.ts 移除已失效的月份锚点测试，tests/browser/layout.test.ts 增加旧书签跳转、目录入口和官方链接回归测试。生产构建及本机 Chrome 定向测试通过，核对 227 处报告链接与数据一致，站点地图无旧地址。
+
 ## 2026-12-14 · PR #163 核对原始样例与标识
 
 - content/brands.json、content/assets/logos/{swe-sweep,tsinghua-university}.png 记录 SWE-sweep 官网水豚图标、清华大学官网 favicon 中的校徽及来源。content/benchmarks/thu-researchmath.json 使用学校标识，content/reviews/thu-researchmath.json 同步指纹。未找到公开原题或专属标识。

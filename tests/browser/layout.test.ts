@@ -39,6 +39,20 @@ async function visit(path: string) {
   return page;
 }
 
+test("旧发布资料地址返回目录，详情直接链接官方报告", async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(origin + "/releases/#deepseek-v41-flash-1214");
+    await page.waitForURL(origin + "/");
+    assert.equal(await page.locator('a[href="/releases/"]').count(), 0);
+    await page.goto(origin + "/benchmarks/terminal-bench-4-1/");
+    const report = page.locator(".featured-in a", { hasText: "DeepSeek-V4.1-Flash-1214" });
+    assert.match((await report.getAttribute("href")) ?? "", /^https:\/\/api-docs\.deepseek\.com\//);
+  } finally {
+    await page.close();
+  }
+});
+
 test("GSM8K 撤回过的中文改写及逐题图解不能编入客户端 JS", async () => {
   const fingerprints = [
     "每天产 16 枚鸭蛋", "蓝布需要 2 卷", "买房花 80,000 美元",
