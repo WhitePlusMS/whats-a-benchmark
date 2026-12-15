@@ -64,6 +64,14 @@ The entry also explains `pass@k`, sampling and testing conditions, and links to 
 3. Select two or three related benchmarks to compare tasks and evaluation conditions, and copy the comparison URL to share it.
 4. Follow the source links for the original material, or use the reading guides to explore further.
 
+## Finding a benchmark from an old research link
+
+If a `docs/research/` link has expired, search the [catalog](https://whiteplusms.github.io/whats-a-benchmark/) by name or open a public entry below for its sources.
+
+- [HumanEval](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/human-eval/) · [SWE-bench Pro](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/swe-bench-pro/) · [Aider Polyglot](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/aider-polyglot/)
+- [Terminal-Bench 2.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/terminal-bench-2-1/) · [DeepSWE v1.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/deep-swe-v1-1/) · [Agents’ Last Exam](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/agents-last-exam/)
+- [FrontierCode 1.1 Main](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/frontiercode-1-1-main/) · [MRCR v2 (DeepMind)](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/mrcr-v2/) · [HealthBench Hard](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/healthbench-hard/)
+
 ## Sources
 
 Descriptions are based on papers, project pages, official repositories, and dataset documentation from benchmark publishers. Model release reports provide references to evaluation use and reported results.

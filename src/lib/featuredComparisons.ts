@@ -36,6 +36,10 @@ export function featuredAt(path: string) {
   return starters.find((group) => group.path === path);
 }
 
+export function featuredFor(ids: readonly string[]) {
+  return starters.find(group => group.ids.length === ids.length && group.ids.every(id => ids.includes(id)));
+}
+
 export function comparisonSelection(route: { path: string; query: LocationQuery }, active = true) {
   const path = route.path.endsWith("/") ? route.path : route.path + "/";
   if (path === compareRoot) return active ? parseComparisonIds(route.query.ids) : undefined;

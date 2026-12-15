@@ -240,6 +240,10 @@ useHead(() => {
       <RouterLink v-for="pair in suggested" :key="pair.id" :to="pair.to" :title="pair.reason">
         <span translate="no">{{ pair.name }}</span><Icon name="up" :size="14" />
       </RouterLink>
+      <RouterLink v-if="links?.group" :to="links.group.path" :title="links.group.question"
+        :aria-label="'组合对比：' + links.group.question">
+        组合对比<Icon name="up" :size="14" />
+      </RouterLink>
     </nav>
     <nav class="detail-nav" aria-label="详情导航">
       <a

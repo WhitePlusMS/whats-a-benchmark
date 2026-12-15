@@ -11,7 +11,9 @@ test("推荐入口只指向可选的另一项，优先保留已收录的关联",
     assert.equal(new Set(pairs.map(pair => pair.id)).size, pairs.length);
     for (const pair of pairs) {
       assert.equal(byId.get(pair.id)?.status, "published");
-      assert.deepEqual(featuredAt(pair.to.path)?.ids ?? parseComparisonIds(pair.to.query?.ids), [item.id, pair.id]);
+      const featured = featuredAt(pair.to.path);
+      if (featured) assert.deepEqual([...featured.ids].sort(), [item.id, pair.id].sort());
+      else assert.deepEqual(parseComparisonIds(pair.to.query?.ids), [item.id, pair.id]);
       assert.ok(pair.reason);
     }
     const first = item.related.find(entry => byId.get(entry.id)?.status === "published");
@@ -36,6 +38,13 @@ test("精选入口有唯一静态地址，自由选择保留列顺序", () => {
   for (const group of starters) {
     assert.deepEqual(comparisonLink(group.ids), { path: group.path });
     assert.deepEqual(featuredAt(group.path)?.ids, group.ids);
+    for (const id of group.ids) {
+      const item = byId.get(id);
+      assert.ok(item);
+      const links = discoveryLinks(item);
+      if (group.ids.length > 2) assert.equal(links.group?.path, group.path);
+      else assert.ok(links.comparisons.some(pair => pair.to.path === group.path));
+    }
     const reversed = [...group.ids].reverse();
     assert.deepEqual(comparisonLink(reversed), { path: "/compare/", query: { ids: reversed.join(",") } });
   }
