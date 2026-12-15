@@ -26,7 +26,6 @@ export async function finishSite(directory: string) {
     "specialized/",
     "compare/",
     "guide/",
-    "changelog/",
     "about/",
     ...benchmarks.map((b) => `benchmarks/${b.id}/`),
   ];
@@ -70,11 +69,12 @@ export async function finishSite(directory: string) {
     }
   }
   // Relative URLs also work under the GitHub Pages project path.
-  const releasesDirectory = join(directory, "releases");
-  await mkdir(releasesDirectory, { recursive: true });
-  await writeFile(
-    join(releasesDirectory, "index.html"),
-    `<!doctype html>
+  for (const path of ["releases", "changelog"]) {
+    const folder = join(directory, path);
+    await mkdir(folder, { recursive: true });
+    await writeFile(
+      join(folder, "index.html"),
+      `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -85,7 +85,8 @@ export async function finishSite(directory: string) {
 </head>
 <body><a href="../">前往评测目录</a></body>
 </html>`,
-  );
+    );
+  }
 
   const legacyDirectory = `${directory}${legacyHealthcarePath}`;
   const healthcareDestination = `../?category=${healthcareCategoryId}`;
