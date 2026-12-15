@@ -1,3 +1,4 @@
+import { starters } from "../src/lib/featuredComparisons";
 import { join } from "node:path";
 import { readFile, writeFile, copyFile, mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
@@ -29,10 +30,15 @@ export async function finishSite(directory: string) {
     "media/",
     "specialized/",
     "compare/",
+    ...starters.map(group => group.path.slice(1)),
     "guide/",
     "about/",
     ...benchmarks.map((b) => `benchmarks/${b.id}/`),
   ];
+  const published = new Set(benchmarks.filter(entry => entry.status === "published").map(entry => entry.id));
+  for (const group of starters) {
+    for (const id of group.ids) assert(published.has(id), "精选对比引用未发布评测：" + id);
+  }
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   for (const route of routes) {
@@ -56,7 +62,9 @@ export async function finishSite(directory: string) {
         assert(json && "value" in json, "空结构化数据：" + route);
         const graph: unknown = JSON.parse(json.value);
         assert(graph && typeof graph === "object" && "@graph" in graph && Array.isArray(graph["@graph"]), route);
-        assert.equal(graph["@graph"][1]?.url, new URL(route, siteUrl).href, route);
+        const nodes = graph["@graph"];
+        assert.equal(nodes[1]?.url, new URL(route, siteUrl).href, route);
+        assert(nodes.some(node => node["@type"] === "Person" && node["@id"] === nodes[0]?.publisher?.["@id"]), "缺少站点发布者：" + route);
         schemas++;
       }
       if (node.tagName === "title") {
@@ -77,6 +85,12 @@ export async function finishSite(directory: string) {
     assert(social.get("og:image")?.startsWith(siteUrl.href), "缺少分享图：" + route);
     assert.equal(schemas, 1, "缺少或重复结构化数据：" + route);
     assert(!html.includes("正在加载样例…"), "首题未预渲染：" + route);
+    const group = starters.find(entry => entry.path.slice(1) === route);
+    if (group) {
+      assert.equal(summaries[0], group.insight, route);
+      assert(!html.includes("正在读取样例…"), "精选对比未生成首题：" + route);
+      for (const id of group.ids) assert(html.includes("/benchmarks/" + id + "/"), "缺少评测链接：" + id);
+    }
     titles.add(pageTitles[0]);
     descriptions.add(summaries[0]);
     if (route.startsWith("benchmarks/")) {

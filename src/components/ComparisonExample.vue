@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
+import { useSamplePreview } from "../composables/samplePreview";
 import { useSampleLoader } from "../composables/sampleLoader";
 import Icon from "./Icon.vue";
 
@@ -12,8 +13,9 @@ const { data, error, reload } = useSampleLoader(
   () => local.value && !import.meta.env.SSR,
   import.meta.env.BASE_URL,
 );
+const initial = useSamplePreview(props.item);
 const index = ref(0);
-const current = computed(() => data.value?.samples[index.value]);
+const current = computed(() => data.value?.samples[index.value] ?? initial?.previews?.[props.item.id]);
 const destination = computed(() => ({
   path: "/benchmarks/" + props.item.id + "/",
   query: { sample: current.value?.id },

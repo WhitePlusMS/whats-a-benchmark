@@ -5,10 +5,17 @@ import type { TrackMeta } from "../content/directory";
 const siteName = "到底测什么？";
 const root = resolveSiteUrl(import.meta.env?.VITE_SITE_URL);
 const image = new URL("assets/benchmark-icon.png", root).href;
+const maintainer = {
+  "@type": "Person",
+  "@id": root.href + "#maintainer",
+  name: "WhitePlusMS",
+  url: "https://github.com/WhitePlusMS",
+};
 const site = {
   "@type": "WebSite",
   "@id": root.href + "#site",
   name: siteName,
+  publisher: { "@id": maintainer["@id"] },
   url: root.href,
 };
 
@@ -40,9 +47,18 @@ export function pageHead(
     inLanguage: "zh-CN",
     isPartOf: { "@id": site["@id"] },
     ...(kind === "Article" ? { headline: name } : {}),
+    ...(kind === "AboutPage"
+      ? {
+          about: { "@id": site["@id"] },
+          relatedLink: "https://github.com/WhitePlusMS/whats-a-benchmark",
+        }
+      : {}),
     ...subject,
   };
-  const graph = { "@context": "https://schema.org", "@graph": [site, page] };
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [site, page, maintainer],
+  };
   const social = {
     "og:title": title,
     "og:description": description,
@@ -83,7 +99,7 @@ export function catalogHead(
 ) {
   return pageHead(
     track.id === "llm" ? "what's a benchmark?" : track.shortName,
-    track.description,
+    track.seoDescription,
     track.path,
     "CollectionPage",
     {
@@ -138,4 +154,30 @@ export function benchmarkHead(entry: Benchmark, track: TrackMeta) {
       },
     },
   );
+}
+
+export function comparisonHead(
+  title: string,
+  group: { path: string; insight: string },
+  items: readonly Benchmark[],
+) {
+  return pageHead(title, group.insight, group.path, "WebPage", {
+    about: items.map(({ name, id }) => ({
+      "@type": "DefinedTerm",
+      name,
+      url: new URL("benchmarks/" + id + "/", root).href,
+    })),
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "评测对比",
+          item: new URL("compare/", root).href,
+        },
+        { "@type": "ListItem", position: 2, name: title },
+      ],
+    },
+  });
 }

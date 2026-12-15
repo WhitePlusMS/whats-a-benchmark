@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createMemoryHistory, createRouter, type Router } from "vue-router";
 import { allBenchmarks } from "../src/content/catalog";
+import { starters } from "../src/lib/featuredComparisons";
 import { createComparison } from "../src/composables/compare";
 import {
   COMPARISON_LIMIT,
@@ -13,7 +14,7 @@ const ids = allBenchmarks.slice(0, COMPARISON_LIMIT + 1).map((item) => item.id);
 function setupRouter() {
   return createRouter({
     history: createMemoryHistory(),
-    routes: ["/", "/compare/", "/guide/"].map((path) => ({
+    routes: ["/", "/compare/", "/guide/", ...starters.map(group => group.path)].map((path) => ({
       path,
       component: {},
     })),
@@ -234,4 +235,32 @@ test("目录刷新恢复当前标签页的选择，分享链接优先，清空�
   await router.push("/");
   assert.deepEqual(reloaded.selected.value, []);
   reloaded.dispose();
+});
+
+test("精选页预渲染时按路径选中，进入自由对比后清空和撤销保持可用", async () => {
+  const router = setupRouter();
+  const group = starters[0];
+  await router.push({ path: group.path, query: { ids: "mmlu", utm_source: "test" } });
+  const state = createComparison(router);
+  assert.deepEqual(state.selected.value, group.ids);
+  state.activate();
+  assert.deepEqual(state.selected.value, group.ids);
+  const cleared = navigated(router);
+  state.clear();
+  await cleared;
+  assert.equal(router.currentRoute.value.path, "/compare/");
+  assert.equal(router.currentRoute.value.query.utm_source, "test");
+  assert.deepEqual(state.selected.value, []);
+  assert.ok(state.canUndoClear.value && state.notice.value);
+  const restored = navigated(router);
+  state.undoClear();
+  await restored;
+  assert.deepEqual(state.selected.value, group.ids);
+  await router.push(group.path);
+  const changed = navigated(router);
+  state.toggle("mmlu");
+  await changed;
+  assert.equal(router.currentRoute.value.path, "/compare/");
+  assert.deepEqual(state.selected.value, [...group.ids, "mmlu"]);
+  state.dispose();
 });

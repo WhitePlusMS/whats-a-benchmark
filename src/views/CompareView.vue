@@ -2,15 +2,14 @@
 import ComparisonExample from "../components/ComparisonExample.vue";
 import {
   comparisonInsight,
-  comparisonLink,
   recommendations,
-  starters,
 } from "../lib/comparisonGuide";
+import { comparisonLink, featuredAt, starters } from "../lib/featuredComparisons";
 import { useRoute, useRouter } from "vue-router";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { computed, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
-import { pageHead } from "../lib/pageHead";
+import { comparisonHead, pageHead } from "../lib/pageHead";
 import {
   allBenchmarks,
   byId,
@@ -45,7 +44,8 @@ watch(selected, () => {
 async function copyLink() {
   if (copying.value) return;
   copying.value = true;
-  const url = window.location.href;
+  const link = comparisonLink(selected.value);
+  const url = new URL(router.resolve(link).href, window.location.origin).href;
   const selection = selected.value.join(",");
   const isCurrentSelection = () => selected.value.join(",") === selection;
   try {
@@ -73,9 +73,12 @@ const items = computed(() =>
 useHead(() => {
   const names = items.value.map((item) => item.name);
   const title = names.length > 1 ? names.join(" vs ") : "评测对比";
+  const group = featuredAt(route.path);
+  if (group && items.value.length === group.ids.length)
+    return comparisonHead(title, group, items.value);
   return pageHead(
     title,
-    "并排比较评测的任务内容、评分方式、数据访问与使用许可。",
+    "对比不同 AI 评测的真实样例、任务要求、评分方式和数据许可。可以从精选组合开始，也可以自行选择最多三项评测，只看有差异的参数。",
     "/compare/",
   );
 });
@@ -401,7 +404,7 @@ watch(selected, () => {
         <RouterLink
           v-for="group in starters"
           :key="group.question"
-          :to="comparisonLink(group.ids)"
+          :to="group.path"
         >
           <strong>{{ group.question }}</strong>
           <span>{{

@@ -1,5 +1,6 @@
 import { computed, inject, ref } from "vue";
 import type { ComputedRef, InjectionKey, Ref } from "vue";
+import { featuredAt, isCompare } from "../lib/featuredComparisons";
 import type { Router } from "vue-router";
 import {
   COMPARISON_LIMIT,
@@ -27,16 +28,14 @@ export function createComparison(
   const remembered = ref<string[]>([]);
   const notice = ref("");
   const clearedIds = ref<string[]>([]);
-  // SSG generates query-free pages. Read shared selections after hydration only.
+  // Static paths select their columns during SSG. Legacy query links activate after hydration.
   const active = ref(false);
   let pendingIds: string[] | undefined;
-  const isCompare = (path: string) =>
-    path === "/compare/" || path === "/compare";
-  const selected = computed(() =>
-    active.value && isCompare(router.currentRoute.value.path)
-      ? parseComparisonIds(router.currentRoute.value.query.ids)
-      : remembered.value,
-  );
+  const selected = computed(() => {
+    const { path, query } = router.currentRoute.value;
+    return featuredAt(path)?.ids ??
+      (active.value && isCompare(path) ? parseComparisonIds(query.ids) : remembered.value);
+  });
   function remember(ids: string[]) {
     remembered.value = ids;
     try {
@@ -52,7 +51,7 @@ export function createComparison(
       return;
     }
     if (isCompare(to.path)) {
-      const ids = parseComparisonIds(to.query.ids);
+      const ids = featuredAt(to.path)?.ids ?? parseComparisonIds(to.query.ids);
       // 新链接已生效，旧的清空操作不能再覆盖这组选项。
       if (ids.length && clearedIds.value.length) {
         clearedIds.value = [];
@@ -60,11 +59,11 @@ export function createComparison(
       }
       remember(ids);
     } else if (isCompare(from.path)) {
-      remember(parseComparisonIds(from.query.ids));
+      remember(featuredAt(from.path)?.ids ?? parseComparisonIds(from.query.ids));
       pendingIds = undefined;
     }
     // 修改对比 URL 是当前操作的一部分，不能清掉刚产生的撤销反馈。
-    if (to.path !== from.path) notice.value = "";
+    if (to.path !== from.path && !(isCompare(from.path) && isCompare(to.path))) notice.value = "";
   });
   function update(ids: string[]) {
     const next = normalizeComparisonIds(ids);
@@ -76,7 +75,7 @@ export function createComparison(
       };
       pendingIds = next;
       void router
-        .replace({ path: route.path, hash: route.hash, query })
+        .replace({ path: "/compare/", hash: route.hash, query })
         .finally(() => {
           if (pendingIds === next) pendingIds = undefined;
         });

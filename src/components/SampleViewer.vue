@@ -33,7 +33,7 @@ const hasVisualGrid = computed(
 const baseUrl = import.meta.env.BASE_URL;
 const ready = ref(false);
 const initial = useSamplePreview(props.item);
-const preview = computed(() => initial?.preview?.benchmarkId === props.item.id ? initial.preview : undefined);
+const preview = computed(() => initial?.previews?.[props.item.id]);
 const viewer = useSampleViewer(
   () => props.item.id,
   () => ready.value && props.item.sampleAccess.status === "local",

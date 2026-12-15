@@ -1,37 +1,7 @@
 import { allBenchmarks, byId, getBenchmarkTrack } from "../content/catalog";
 import type { Benchmark } from "../types/benchmark";
 import { COMPARISON_LIMIT } from "./comparison";
-
-export const starters = [
-  {
-    ids: ["swe-bench", "swe-bench-verified"],
-    question: "人工核验改变了什么？",
-    insight:
-      "SWE-bench Verified 从原版中筛出 500 道经人工核验的任务。两者都要求修复仓库，但计算解决率时用的任务集合不同。",
-  },
-  {
-    ids: ["human-eval", "swe-bench", "terminal-bench-2"],
-    question: "写函数、修项目和操作终端有什么区别？",
-    insight:
-      "HumanEval 检查函数能否通过测试，SWE-bench 检查补丁能否解决仓库问题，Terminal-Bench 2.0 则验收终端环境中的任务结果。",
-  },
-  {
-    ids: ["mmlu", "mmlu-pro"],
-    question: "同样是选择题，难点变在哪？",
-    insight:
-      "MMLU 每题有四个选项。MMLU-Pro 加入更多推理题和干扰项，部分题目有十个选项。两者的正确率不能直接换算。",
-  },
-  {
-    ids: ["libero", "libero-pro"],
-    question: "机器人换个场景还能完成任务吗？",
-    insight:
-      "LIBERO 考查机器人在不同任务之间的迁移，LIBERO-PRO 对原有任务加入扰动，检查条件变化后还能否完成操作。",
-  },
-];
-
-export function comparisonLink(ids: readonly string[]) {
-  return { path: "/compare/", query: { ids: ids.join(",") } };
-}
+import { comparisonLink, starters } from "./featuredComparisons";
 
 export function recommendations(item: Benchmark) {
   const results = new Map<string, string>();
