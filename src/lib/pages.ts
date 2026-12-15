@@ -3,7 +3,7 @@ import { TRACKS, type TrackId } from "../content/tracks";
 import { termIds, type TermId } from "../content/termIds";
 import { legacyHealthcarePath } from "../content/healthcareRoute";
 import { starters } from "./featuredComparisons";
-import { benchmarkPath, compareRoot, glossaryRoot, termPath } from "./paths";
+import { benchmarkPath, compareRoot, learningLinks, termPath } from "./paths";
 
 interface Page {
   kind: "catalog" | "glossary" | "detail" | "compare" | "guide" | "about";
@@ -28,12 +28,11 @@ const catalogPage = (path: string, track: TrackId): Page => ({
 export const sharedPages: Page[] = [
   ...TRACKS.map(track => catalogPage(track.path, track.id)),
   ...categoryPages.map(page => catalogPage(page.path, page.track)),
-  { path: glossaryRoot, kind: "glossary" },
+  ...learningLinks,
   ...termIds.map((termId): Page => ({ path: termPath(termId), kind: "glossary", termId })),
   ...[compareRoot, ...starters.map(group => group.path)].map((path): Page => ({
     path, kind: "compare", viewKey: compareRoot,
   })),
-  { path: "/guide/", kind: "guide" },
   { path: "/about/", kind: "about" },
 ];
 export function contentPages(entries: readonly { id: string }[]): Page[] {

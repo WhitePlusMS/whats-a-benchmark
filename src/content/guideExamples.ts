@@ -51,9 +51,45 @@ const examples = [
       "本页没有运行代理，也没有真实操作订单。原版任务与后续版本要分开看，模拟客服的表现不能直接等同于生产业务效果。",
     source: "https://github.com/sierra-research/tau-bench",
   },
+  {
+    benchmarkId: "libero",
+    label: "控制机器人",
+    icon: "robot",
+    title: "机器人操作：两个杯子都放对了吗？",
+    summary: "先看 LIBERO 的演示轨迹，再对照指令检查最后一帧。试着找出每只杯子应该落在哪个盘子里。",
+    input: "任务指令、场景观测和机器人自身状态。页面里的视频来自公开转换的演示数据。",
+    output: "逐步控制机械臂抓取、移动和放下物品。",
+    scoring: "仿真环境检查任务目标是否达成。多次尝试中达标的比例就是任务成功率。",
+    boundary: "一条演示只能说明动作过程。比较成绩要核对任务组、初始状态和尝试次数，真机表现还需单独验证。",
+    source: "https://github.com/Lifelong-Robot-Learning/LIBERO",
+  },
+  {
+    benchmarkId: "geneval",
+    label: "生成图片",
+    icon: "image",
+    title: "文生图：画得好看，数量也对吗？",
+    summary: "GenEval 的这条提示要求画两个时钟。想象一张精美的照片里出现了三个时钟，你会让它通过吗？",
+    input: "给模型一条文字提示。原始记录还列出了供评分器使用的检查条件。",
+    output: "根据提示生成图片。这里展示的是任务记录，页面不会调用模型画图。",
+    scoring: "检测器检查物体及其数量等要求。计数题要求正好两个，检测到三个就无法通过。全条件通过率统计满足该题全部要求的图片比例。",
+    boundary: "自动检测可能漏掉物体。若要了解哪张图更受欢迎，还需另看人类偏好投票。",
+    source: "https://arxiv.org/abs/2310.11513",
+  },
+  {
+    benchmarkId: "fleurs",
+    label: "识别语音",
+    icon: "files",
+    title: "语音识别：听写结果错了几个字？",
+    summary: "试听 FLEURS 的朗读录音，先写下听到的内容，再与参考转写逐字核对。",
+    input: "一段指定语言的录音。",
+    output: "写出录音中的原话，保留原语言。",
+    scoring: "按同一规则规范化文本，把替换、漏掉和多写的字符数相加，再除以参考字符数，得到字符错误率（CER）。越低越好。",
+    boundary: "比较时要对齐语种和文本处理规则。识别速度要另测，例如同一设备处理一分钟录音花了几秒。",
+    source: "https://arxiv.org/abs/2205.12446",
+  },
 ] as const;
 // 详情路由与指南共用公开目录。撤回案例后，从剩余案例中选择首项。
 export const availableGuideExamples = () => examples.flatMap((example) => {
   const item = byId.get(example.benchmarkId);
-  return item ? [{ ...example, item }] : [];
+  return item?.status === "published" ? [{ ...example, item }] : [];
 });

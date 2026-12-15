@@ -4,7 +4,10 @@ import { contentPages, nonIndexPaths, routeViewKey } from "../src/lib/pages";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { categoryPages } from "../src/content/categories";
-import { terms } from "../src/content/glossary";
+import { availableGuideExamples } from "../src/content/guideExamples";
+import { TRACKS, getBenchmarkTrack } from "../src/content/tracks";
+import { learningLinks, termPath } from "../src/lib/paths";
+import { matchingTerms, terms } from "../src/content/glossary";
 import { termIds } from "../src/content/termIds";
 import { allBenchmarks, byId } from "./fixtures/fullCatalog";
 import { discoveryLinks } from "../src/lib/comparisonGuide";
@@ -133,4 +136,25 @@ test("静态页面地址唯一，跳转和 404 不收录，目录和对比页只
     const key = routeViewKey({ path: page.path, meta: page });
     assert.equal(key, page.track ?? (page.kind === "compare" ? "/compare/" : page.path));
   }
+});
+
+test("学习导航和术语共用静态路由，案例覆盖全部评测方向", () => {
+  const routes = contentPages(allBenchmarks).map(page => page.path);
+  for (const path of [...learningLinks.map(link => link.path), ...termIds.map(termPath)])
+    assert.equal(routes.filter(url => url === path).length, 1);
+  const examples = availableGuideExamples();
+  assert.deepEqual(new Set(examples.map(({item}) => getBenchmarkTrack(item))), new Set(TRACKS.map(track => track.id)));
+  for (const {benchmarkId} of examples)
+    assert.equal(byId.get(benchmarkId)?.sampleAccess.status, "local");
+});
+
+test("术语识别按词条去重，区分多次尝试的两种口径和英文边界", () => {
+  for (const id of termIds) assert.ok(matchingTerms(terms[id].name).includes(id), id);
+  for (const id of termIds)
+    for (const benchmark of terms[id].benchmarks)
+      assert.ok(matchingTerms("", benchmark).includes(id));
+  assert.deepEqual(matchingTerms("pass@1 pass@5"), ["pass-at-k"]);
+  assert.deepEqual(matchingTerms("pass^2"), ["pass-hat-k"]);
+  assert.deepEqual(matchingTerms("CER / wer"), ["cer", "wer"]);
+  assert.deepEqual(matchingTerms("power CERT F10 velocity"), []);
 });

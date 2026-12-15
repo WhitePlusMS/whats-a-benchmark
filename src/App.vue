@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { glossaryRoot } from "./lib/paths";
+import { learningLinks } from "./lib/paths";
 import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { routeViewKey } from "./lib/pages";
@@ -12,6 +12,8 @@ import { initTheme, useTheme } from "./lib/theme";
 // 引用同一份 SVG 的图形片段，使页眉可继承主题变量；独立 favicon 使用默认配色。
 const brandLogoUrl = `${import.meta.env.BASE_URL}favicon.svg`;
 const route = useRoute();
+const learningMenu = ref<HTMLElement>();
+watch(() => route.fullPath, () => learningMenu.value?.hidePopover());
 const viewKey = computed(() => routeViewKey(route));
 const animateRoute = ref(false);
 watch(viewKey, () => (animateRoute.value = !route.hash));
@@ -55,9 +57,22 @@ onUnmounted(comparison.dispose);
         ></RouterLink
       >
       <div class="header-actions">
-        <RouterLink to="/guide/" class="secondary-button header-guide" aria-label="评测入门">
-          <Icon name="book" :size="16" /><span>评测入门</span>
+        <RouterLink
+          v-for="link in learningLinks" :key="link.path" :to="link.path"
+          class="secondary-button header-guide desktop-learning"
+        >
+          <Icon :name="link.icon" :size="16" />{{ link.label }}
         </RouterLink>
+        <button type="button" class="secondary-button header-guide mobile-learning"
+          popovertarget="learning-menu" aria-label="学习资源">
+          <Icon name="book" :size="16" /><span>学习</span><Icon name="down" :size="14" />
+        </button>
+        <nav id="learning-menu" ref="learningMenu" popover="auto" aria-label="学习资源">
+          <RouterLink v-for="link in learningLinks" :key="link.path" :to="link.path"
+            class="sidebar-link" @click="learningMenu?.hidePopover()">
+            <Icon :name="link.icon" :size="16" />{{ link.label }}
+          </RouterLink>
+        </nav>
         <ThemeSwitcher />
         <button
           class="icon-button"
@@ -142,13 +157,19 @@ onUnmounted(comparison.dispose);
         </div>
         <nav class="footer-columns" aria-label="页脚导航">
           <div class="footer-col">
-            <h3>浏览目录</h3>
+            <h3>评测目录</h3>
             <ul>
               <li v-for="track in TRACKS" :key="track.id">
                 <RouterLink :to="track.path">{{ track.shortName }}</RouterLink>
               </li>
-              <li><RouterLink :to="glossaryRoot">评测术语</RouterLink></li>
-              <li><RouterLink to="/guide/">评测入门</RouterLink></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>学习资源</h3>
+            <ul>
+              <li v-for="link in learningLinks" :key="link.path">
+                <RouterLink :to="link.path">{{ link.label }}</RouterLink>
+              </li>
             </ul>
           </div>
           <div class="footer-col">
