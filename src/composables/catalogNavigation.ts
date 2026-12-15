@@ -5,8 +5,6 @@ import type { TrackId } from "../content/catalog";
 
 interface CatalogNavigation {
   trackLocations: Record<TrackId, Ref<string>>;
-  catalogLocation: Ref<string>;
-  embodiedLocation: Ref<string>;
   lastCatalog: Ref<TrackId | undefined>;
 }
 

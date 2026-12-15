@@ -1,3 +1,5 @@
+import { TRACKS } from "./tracks";
+import { embodiedGroups, embodiedTopicIds, topicsByGroup } from "./embodiedCategories";
 import { z } from "zod";
 import { verificationDateFromLabel } from "../lib/sourceReferences";
 import { sampleSourceText } from "../lib/sampleSourceText";
@@ -23,7 +25,7 @@ const strings = z.array(text);
 const ids = z
   .array(idSchema)
   .refine((values) => new Set(values).size === values.length, "ID 不能重复");
-export const trackIdSchema = z.enum(["llm", "embodied", "media", "specialized"]);
+export const trackIdSchema = z.enum(TRACKS.map(track => track.id));
 export type TrackId = z.infer<typeof trackIdSchema>;
 
 export const categorySchema = z.strictObject({
@@ -120,6 +122,7 @@ const brandFields = {
   sourceUrl: https,
   assetUrl: https,
   wide: z.boolean().optional(),
+  layout: z.enum(["wordmark", "inset", "compact"]).optional(),
   // 浅色原始标识可声明承载底色，保持素材自身颜色与透明度不变。
   background: z
     .string()
@@ -458,23 +461,8 @@ const entryStructure = z
     // 具身评测采用单一一级能力分类与可选二级专题，原目录仍保留各自的主分类。
     embodied: z
       .strictObject({
-        category: z.enum([
-          "manipulation",
-          "embodied-reasoning",
-          "navigation",
-          "locomotion",
-          "world-model",
-        ]),
-        topic: z
-          .enum([
-            "single-arm-general",
-            "bimanual-dexterous",
-            "mobile-manipulation",
-            "real-world-datasets",
-            "spatial-vqa",
-            "task-planning",
-          ])
-          .optional(),
+        category: z.enum(embodiedGroups.map(group => group.id)),
+        topic: z.enum(embodiedTopicIds).optional(),
         resources: z
           .array(z.strictObject({ label: text, type: text, url: https }))
           .optional(),
@@ -607,23 +595,8 @@ export const entrySchema = entryStructure
         [entry.embodied.taskExample.sourceUrl],
       );
     if (entry.embodied) {
-      const allowedEmbodiedTopics: Record<
-        NonNullable<typeof entry.embodied>["category"],
-        readonly string[] | null
-      > = {
-        manipulation: [
-          "single-arm-general",
-          "bimanual-dexterous",
-          "mobile-manipulation",
-          "real-world-datasets",
-        ],
-        "embodied-reasoning": ["spatial-vqa", "task-planning"],
-        navigation: null,
-        locomotion: null,
-        "world-model": null,
-      };
-      const allowedTopics = allowedEmbodiedTopics[entry.embodied.category];
-      if (allowedTopics) {
+      const allowedTopics = topicsByGroup.get(entry.embodied.category) ?? [];
+      if (allowedTopics.length) {
         if (
           !entry.embodied.topic ||
           !allowedTopics.includes(entry.embodied.topic)

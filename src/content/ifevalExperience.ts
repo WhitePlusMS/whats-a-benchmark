@@ -64,22 +64,6 @@ export function findIfevalCase(id: unknown) {
     ? ifevalCases[0]
     : ifevalCases.find((c) => c.sampleId === id);
 }
-export function isUnknownIfevalSample(
-  benchmarkId: string,
-  id: unknown,
-  samples?: readonly { id: string }[],
-  path?: string,
-) {
-  return (
-    benchmarkId === "ifeval" &&
-    (!path || path === "/benchmarks/ifeval/") &&
-    id !== undefined &&
-    id !== null &&
-    id !== "" &&
-    !!samples &&
-    !samples.some((s) => s.id === id)
-  );
-}
 export function readIfevalRecord(raw: unknown): IfevalRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;

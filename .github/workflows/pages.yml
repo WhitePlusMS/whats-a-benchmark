@@ -32,11 +32,28 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/cache@v4
+        with:
+          path: indexnow-key
+          key: indexnow-ownership-v1
+      - name: Prepare IndexNow ownership and content hashes
+        run: node --import tsx scripts/indexnow.ts prepare
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-input
+          path: |
+            indexnow-current.json
+            indexnow-key
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
   deploy:
     needs: build
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -47,3 +64,43 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/indexnow.ts
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-input
+      - name: Restore the last accepted snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-accepted&per_page=100" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id) | .id // empty')
+          if [ -n "$artifact" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/indexnow.zip"
+            unzip -p "$RUNNER_TEMP/indexnow.zip" indexnow-last.json > indexnow-last.json
+          else
+            echo "No accepted snapshot available. All current URLs will be submitted."
+          fi
+      - name: Notify IndexNow after successful deployment
+        run: node --experimental-strip-types scripts/indexnow.ts notify
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.url }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-accepted
+          path: indexnow-last.json
+          retention-days: 90
+          if-no-files-found: error

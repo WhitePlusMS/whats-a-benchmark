@@ -1,3 +1,4 @@
+import { sharedPages } from "../src/lib/pages";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { effectScope, ref } from "vue";
@@ -16,7 +17,7 @@ import { initTheme, useTheme } from "../src/lib/theme";
 function routerFixture() {
   return createRouter({
     history: createMemoryHistory(),
-    routes: ["/", "/compare/"].map((path) => ({ path, component: {} })),
+    routes: sharedPages.map(({ path, ...meta }) => ({ path, meta, component: {} })),
   });
 }
 

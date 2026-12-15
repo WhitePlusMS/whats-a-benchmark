@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { benchmarkPath } from "../lib/paths";
 import { computed, ref } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
@@ -17,7 +18,7 @@ const initial = useSamplePreview(props.item);
 const index = ref(0);
 const current = computed(() => data.value?.samples[index.value] ?? initial?.previews?.[props.item.id]);
 const destination = computed(() => ({
-  path: "/benchmarks/" + props.item.id + "/",
+  path: benchmarkPath(props.item.id),
   query: { sample: current.value?.id },
   hash: "#samples",
 }));

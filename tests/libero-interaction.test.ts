@@ -1,3 +1,7 @@
+import { mediaPresentation } from "../src/content/mediaPresentation";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -5,14 +9,12 @@ import { computed, effectScope, nextTick, ref } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
 import {
   findLiberoCase,
-  isUnknownLiberoSample,
   liberoCases,
   liberoGoalSatisfied,
   readLiberoFrame,
 } from "../src/content/liberoExperience";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import {
   createDeferredDetailAnchor,
@@ -39,22 +41,17 @@ test("LIBERO selection defaults, malformed IDs and records do not fabricate case
   ]) {
     assert.equal(findLiberoCase(id), undefined);
     assert.equal(
-      isUnknownLiberoSample(
-        "libero",
-        id,
-        fixture.samples,
-        "/benchmarks/libero/",
-      ),
+      resolveSampleIndex("libero", "/benchmarks/libero/", id, fixture.samples) === -1,
       true,
     );
   }
-  assert.equal(isUnknownLiberoSample("libero", "unknown", undefined), false);
+  assert.equal(resolveSampleIndex("libero", benchmarkPath("libero"), "unknown", undefined) === -1, false);
   assert.equal(
-    isUnknownLiberoSample("gsm8k", "unknown", fixture.samples),
+    resolveSampleIndex("libero", benchmarkPath("gsm8k"), "unknown", fixture.samples) === -1,
     false,
   );
   assert.equal(
-    isUnknownLiberoSample("libero", "unknown", fixture.samples, "/guide/"),
+    resolveSampleIndex("libero", "/guide/", "unknown", fixture.samples) === -1,
     false,
   );
   const frame = readLiberoFrame(fixture.samples[0]!.raw)!;
@@ -106,7 +103,7 @@ test("LIBERO upper/lower selection shares URL, reload state and Back/Forward", a
     createSampleLocation(router, { data, index, mode, current }),
   )!;
   assert.equal(current.value?.id, liberoCases[0].sampleId);
-  await selectSampleFromWalkthrough(router, liberoCases[1].sampleId, "push");
+  await openSampleLink(router, liberoCases[1].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 1);
   assert.equal(router.currentRoute.value.query.keep, "yes");
@@ -159,7 +156,7 @@ test("LIBERO upper/lower selection shares URL, reload state and Back/Forward", a
   );
   await nextTick();
   assert.equal(index.value, -1);
-  await selectSampleFromWalkthrough(router, liberoCases[1].sampleId, "push");
+  await openSampleLink(router, liberoCases[1].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 1);
   assert.equal(mode.value, "read");
@@ -209,11 +206,13 @@ test("LIBERO case media has an explicit retry and square reservations", async ()
   const retryBody = pilot.match(/function retryMedia\(\)\s*\{([^}]+)\}/)![1]!;
   assert.ok(!/panel|observation|select|reload/.test(retryBody));
   assert.ok(pilot.includes("重试图解媒体"));
-  assert.ok(viewer.includes('["roboquest", "libero"].includes(props.item.id)'));
+  assert.ok(viewer.includes("pilot.value?.media"));
   assert.match(viewer, /!hasVisualMedia/);
   assert.ok(viewer.includes('@click="retryMedia"'));
   assert.match(css, /\.libero-screen\s*\{[^}]*aspect-ratio: 1/s);
-  assert.ok(media.includes("videos/libero-episode0-reconstructed.mp4"));
+  const video = fixture.samples[0].assets?.find(asset => asset.kind === "video");
+  assert.ok(video);
+  assert.equal(mediaPresentation[video.path]?.aspectRatio, 1);
   assert.ok(media.includes("aspectRatio"));
 });
 
@@ -247,34 +246,34 @@ test("LIBERO deferred layout waits for the case viewer, cancels stale navigation
     read("src/components/SampleViewer.vue"),
   ]);
   assert.match(main, /benchmark\?\.awaitSample/);
-  assert.ok(detail.includes("LiberoPilot"));
+  assert.ok(detail.includes("pilots["));
   assert.ok(viewer.includes('emit("settled")'));
   assert.ok(viewer.includes("loaded || failed"));
 });
 
 test("LIBERO explicit retry bypasses failed video caches without changing local evidence paths or other media", async () => {
-  const { liberoMediaUrl, nextLiberoMediaRetryToken, isCurrentMediaEvent } =
-    await import("../src/lib/liberoMediaRetry");
+  const { mediaUrl, nextMediaRetryToken, isCurrentMediaEvent } =
+    await import("../src/lib/mediaRetry");
   const path = "videos/libero-episode0-reconstructed.mp4";
-  assert.equal(liberoMediaUrl("/", path), "/" + path);
-  const first = nextLiberoMediaRetryToken(),
-    second = nextLiberoMediaRetryToken();
+  assert.equal(mediaUrl("/", { path }), "/" + path);
+  const first = nextMediaRetryToken(),
+    second = nextMediaRetryToken();
   assert.notEqual(first, second);
   assert.notEqual(
-    liberoMediaUrl("/", path, first),
-    liberoMediaUrl("/", path, second),
+    mediaUrl("/", { path }, first),
+    mediaUrl("/", { path }, second),
   );
   assert.equal(
-    new URL(liberoMediaUrl("/", path, first), "https://example.test").pathname,
+    new URL(mediaUrl("/", { path }, first), "https://example.test").pathname,
     "/" + path,
   );
   assert.equal(
-    liberoMediaUrl("/", "videos/other.mp4", first),
+    mediaUrl("/", { path: "videos/other.mp4" }, first),
     "/videos/other.mp4",
   );
   assert.match(
-    liberoMediaUrl("/", "images/libero-episode0-first.png", first),
-    /libero_retry=/,
+    mediaUrl("/", { path: "images/libero-episode0-first.png" }, first),
+    /retry=/,
   );
   assert.equal(
     isCurrentMediaEvent({ target: { isConnected: false } } as unknown as Event),
@@ -287,12 +286,12 @@ test("LIBERO explicit retry bypasses failed video caches without changing local 
   const pilot = await read("src/components/LiberoPilot.vue"),
     viewer = await read("src/components/SampleViewer.vue"),
     media = await read("src/components/SampleMedia.vue");
-  assert.ok(pilot.includes("liberoMediaUrl(base, media.path, retryToken)"));
-  assert.ok(pilot.includes("retryToken.value = nextLiberoMediaRetryToken()"));
+  assert.ok(pilot.includes("mediaUrl(base, media, retryToken)"));
+  assert.ok(pilot.includes("retryToken.value = nextMediaRetryToken()"));
   assert.ok(
-    viewer.includes("mediaRetryToken.value = nextLiberoMediaRetryToken()"),
+    viewer.includes("mediaRetryToken.value = nextMediaRetryToken()"),
   );
-  assert.ok(media.includes("liberoMediaUrl(baseUrl, path, props.retryToken)"));
+  assert.ok(media.includes("mediaUrl(baseUrl, asset, props.retryToken)"));
   assert.ok(media.includes("isCurrentMediaEvent(event)"));
   assert.ok(pilot.includes("isCurrentMediaEvent(event)"));
 });

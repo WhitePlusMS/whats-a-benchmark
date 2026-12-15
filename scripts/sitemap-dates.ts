@@ -1,7 +1,20 @@
+import { classification } from "../src/content/tracks";
+import { categoryPath } from "../src/content/categories";
+import { sharedPages } from "../src/lib/pages";
+import { benchmarkPath } from "../src/lib/paths";
 import { starters } from "../src/lib/featuredComparisons";
 import { execFileSync } from "node:child_process";
 import { getBenchmarkTrack, TRACK_META_BY_ID } from "../src/content/catalog";
 import type { ContentEntry } from "../src/content/schema";
+
+const sources = {
+  catalog: ["content/categories.json", "src/content/categories.ts", "src/content/tracks.ts", "src/content/embodiedCategories.ts"],
+  glossary: ["src/content/glossary.ts", "src/views/GlossaryView.vue"],
+  guide: ["src/views/GuideView.vue", "src/content/guideExamples.ts"],
+  about: ["src/views/AboutView.vue"],
+  compare: ["src/views/CompareView.vue", "src/lib/featuredComparisons.ts"],
+  detail: [],
+};
 
 // Use committed content history, never checkout mtimes or the deployment clock.
 export function sitemapDates(entries: readonly ContentEntry[]) {
@@ -32,11 +45,7 @@ export function sitemapDates(entries: readonly ContentEntry[]) {
     "HEAD",
     "--",
     "content/benchmarks",
-    "src/views/GuideView.vue",
-    "src/views/AboutView.vue",
-    "src/views/CompareView.vue",
-    "src/lib/featuredComparisons.ts",
-    "src/content/guideExamples.ts",
+    ...new Set(Object.values(sources).flat()),
     "content/publication",
   );
   let stamp = "";
@@ -50,25 +59,22 @@ export function sitemapDates(entries: readonly ContentEntry[]) {
   }
   for (const entry of entries) {
     const file = "content/benchmarks/" + entry.id + ".json";
-    const route = "benchmarks/" + entry.id + "/";
+    const route = benchmarkPath(entry.id).slice(1);
     include(route, file);
     for (const member of entry.composition?.items ?? [])
       include(route, "content/benchmarks/" + member.id + ".json");
     if (entry.id === "gsm8k") include(route, "content/publication/gsm8k.json");
     const track = getBenchmarkTrack(entry);
-    if (entry.status === "published")
+    if (entry.status === "published") {
       include(TRACK_META_BY_ID[track].path.slice(1), file);
+      include(categoryPath(classification(entry).category).slice(1), file);
+    }
   }
-  include("about/", "src/views/AboutView.vue");
-  include("guide/", "src/views/GuideView.vue");
-  include("guide/", "src/content/guideExamples.ts");
-  include("compare/", "src/views/CompareView.vue");
-  include("compare/", "src/lib/featuredComparisons.ts");
-  for (const group of starters) {
-    const route = group.path.slice(1);
-    include(route, "src/lib/featuredComparisons.ts");
-    include(route, "src/views/CompareView.vue");
-    for (const id of group.ids) include(route, "content/benchmarks/" + id + ".json");
+  for (const page of sharedPages) {
+    const route = page.path.slice(1);
+    for (const source of sources[page.kind]) include(route, source);
+    const group = starters.find(group => group.path === page.path);
+    for (const id of group?.ids ?? []) include(route, "content/benchmarks/" + id + ".json");
   }
   return dates;
 }

@@ -1,3 +1,6 @@
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -5,12 +8,10 @@ import { effectScope, nextTick } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
 import {
   findRoboQuestCase,
-  isUnknownRoboQuestSample,
   roboQuestCases,
 } from "../src/content/roboQuestExperience";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import { useSampleViewer } from "../src/composables/sampleViewer";
 import type { SampleFile } from "../src/types/benchmark";
@@ -35,27 +36,22 @@ test("RoboQuest 四份独立材料均有对应体验，不混淆未知编号", (
   for (const id of ["unknown", [fixture.samples[0]?.id], 1]) {
     assert.equal(findRoboQuestCase(id), undefined);
     assert.equal(
-      isUnknownRoboQuestSample("roboquest", id, fixture.samples),
+      resolveSampleIndex("roboquest", benchmarkPath("roboquest"), id, fixture.samples) === -1,
       true,
     );
     assert.equal(
-      isUnknownRoboQuestSample("swe-bench-verified", id, fixture.samples),
+      resolveSampleIndex("roboquest", benchmarkPath("swe-bench-verified"), id, fixture.samples) === -1,
       false,
     );
   }
   for (const id of [undefined, null, ""])
     assert.equal(
-      isUnknownRoboQuestSample("roboquest", id, fixture.samples),
+      resolveSampleIndex("roboquest", benchmarkPath("roboquest"), id, fixture.samples) === -1,
       false,
     );
-  assert.equal(isUnknownRoboQuestSample("roboquest", "unknown"), false);
+  assert.equal(resolveSampleIndex("roboquest", benchmarkPath("roboquest"), "unknown") === -1, false);
   assert.equal(
-    isUnknownRoboQuestSample(
-      "roboquest",
-      "unknown",
-      fixture.samples,
-      "/guide/",
-    ),
+    resolveSampleIndex("roboquest", "/guide/", "unknown", fixture.samples) === -1,
     false,
   );
   assert.equal(fixture.samples[0]?.assets?.[0]?.kind, "video");
@@ -98,7 +94,7 @@ test("RoboQuest 上下四题双向共享 URL，刷新恢复并保留其他查询
   assert.equal(viewer.current.value?.id, fixture.samples[2]!.id);
   assert.equal(viewer.mode.value, "raw");
   for (const [index, sample] of fixture.samples.entries()) {
-    await selectSampleFromWalkthrough(router, sample.id);
+    await openSampleLink(router, sample.id);
     await nextTick();
     assert.equal(viewer.current.value?.id, sample.id);
     assert.equal(viewer.mode.value, "read");
@@ -122,11 +118,7 @@ test("RoboQuest 上下四题双向共享 URL，刷新恢复并保留其他查询
     undefined,
   );
   assert.equal(
-    isUnknownRoboQuestSample(
-      "roboquest",
-      router.currentRoute.value.query.sample,
-      viewer.data.value?.samples,
-    ),
+    resolveSampleIndex("roboquest", benchmarkPath("roboquest"), router.currentRoute.value.query.sample, viewer.data.value?.samples) === -1,
     true,
   );
 });

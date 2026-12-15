@@ -93,22 +93,6 @@ export function findHumanEvalCase(sampleId: unknown) {
     return humanEvalCases[0];
   return humanEvalCases.find((item) => item.sampleId === sampleId);
 }
-export function isUnknownHumanEvalSample(
-  benchmarkId: string,
-  sampleId: unknown,
-  samples?: readonly { id: string }[],
-  routePath = `/benchmarks/${benchmarkId}/`,
-) {
-  return (
-    benchmarkId === "human-eval" &&
-    routePath === "/benchmarks/human-eval/" &&
-    !!samples &&
-    sampleId !== undefined &&
-    sampleId !== null &&
-    sampleId !== "" &&
-    !samples.some((sample) => sample.id === sampleId)
-  );
-}
 export function readHumanEvalRecord(
   raw: unknown,
   entry: HumanEvalCase,

@@ -130,22 +130,6 @@ export function findMmluProCase(id: unknown) {
   if (id === undefined || id === null || id === "") return mmluProCases[0];
   return mmluProCases.find((c) => c.sampleId === id);
 }
-export function isUnknownMmluProSample(
-  benchmarkId: string,
-  id: unknown,
-  samples?: readonly { id: string }[],
-  path?: string,
-) {
-  return (
-    benchmarkId === "mmlu-pro" &&
-    (!path || path === "/benchmarks/mmlu-pro/") &&
-    id !== undefined &&
-    id !== null &&
-    id !== "" &&
-    !!samples &&
-    !samples.some((s) => s.id === id)
-  );
-}
 export function readMmluProRecord(raw: unknown) {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;

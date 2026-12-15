@@ -1,3 +1,5 @@
+import { benchmarkPath } from "../src/lib/paths";
+import { contentPages, homeRedirects, notFoundPath } from "../src/lib/pages";
 import { starters } from "../src/lib/featuredComparisons";
 import { join } from "node:path";
 import { readFile, writeFile, copyFile, mkdir } from "node:fs/promises";
@@ -20,28 +22,21 @@ export async function finishSite(directory: string) {
 
   // Pages needs an actual 404.html; known routes already have their own index.html.
   await copyFile(
-    join(directory, "404/index.html"),
+    join(directory, notFoundPath.slice(1) + "index.html"),
     join(directory, "404.html"),
   );
   await writeFile(join(directory, ".nojekyll"), "");
-  const routes = [
-    "",
-    "embodied/",
-    "media/",
-    "specialized/",
-    "compare/",
-    ...starters.map(group => group.path.slice(1)),
-    "guide/",
-    "about/",
-    ...benchmarks.map((b) => `benchmarks/${b.id}/`),
-  ];
+  const pages = contentPages(benchmarks);
+  const routes = pages.map(page => page.path.slice(1));
+  assert.equal(new Set(routes).size, routes.length, "静态页面路径重复");
   const published = new Set(benchmarks.filter(entry => entry.status === "published").map(entry => entry.id));
   for (const group of starters) {
     for (const id of group.ids) assert(published.has(id), "精选对比引用未发布评测：" + id);
   }
   const titles = new Set<string>();
   const descriptions = new Set<string>();
-  for (const route of routes) {
+  for (const page of pages) {
+    const route = page.path.slice(1);
     const html = await readFile(`${directory}/${route}index.html`, "utf8");
     assert(html.includes("<h1"), `Missing prerendered content: ${route}`);
     const head = parseFragment(html.slice(0, html.indexOf("</head>")));
@@ -89,12 +84,12 @@ export async function finishSite(directory: string) {
     if (group) {
       assert.equal(summaries[0], group.insight, route);
       assert(!html.includes("正在读取样例…"), "精选对比未生成首题：" + route);
-      for (const id of group.ids) assert(html.includes("/benchmarks/" + id + "/"), "缺少评测链接：" + id);
+      for (const id of group.ids) assert(html.includes(benchmarkPath(id)), "缺少评测链接：" + id);
     }
     titles.add(pageTitles[0]);
     descriptions.add(summaries[0]);
-    if (route.startsWith("benchmarks/")) {
-      const id = route.split("/")[1];
+    if (page.benchmarkId) {
+      const id = page.benchmarkId;
       const url = (process.env.BASE_PATH || "/") + detailPath(id);
       const preload = html
         .match(/<link\b[^>]*>/g)
@@ -112,8 +107,8 @@ export async function finishSite(directory: string) {
     }
   }
   // Relative URLs also work under the GitHub Pages project path.
-  for (const path of ["releases", "changelog"]) {
-    const folder = join(directory, path);
+  for (const path of homeRedirects) {
+    const folder = join(directory, path.slice(1));
     await mkdir(folder, { recursive: true });
     await writeFile(
       join(folder, "index.html"),

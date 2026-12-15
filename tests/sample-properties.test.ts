@@ -9,9 +9,9 @@ import { useArcPractice } from "../src/composables/arcPractice";
 import { useIfevalWorkbench } from "../src/composables/ifevalWorkbench";
 import { createDeferredDetailAnchor } from "../src/lib/deferredDetailAnchor";
 import {
-  liberoMediaUrl,
-  nextLiberoMediaRetryToken,
-} from "../src/lib/liberoMediaRetry";
+  mediaUrl,
+  nextMediaRetryToken,
+} from "../src/lib/mediaRetry";
 import type { SampleFile, TaskSample } from "../src/types/benchmark";
 
 const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
@@ -201,22 +201,22 @@ test("LIBERO 显式重试只刷新对应媒体的请求地址", () => {
       (suffix, token) => {
         for (const base of ["/", "/benchmark-show/"]) {
           for (const dir of ["images/", "videos/"]) {
-            const file = dir + "libero-episode0-" + suffix;
+            const file = dir === "videos/" ? "videos/libero-episode0-reconstructed.mp4" : "images/libero-episode0-first.png";
             const url = new URL(
-              liberoMediaUrl(base, file, token),
+              mediaUrl(base, { path: file }, token),
               "https://example.org",
             );
-            assert.equal(url.searchParams.get("libero_retry"), token);
-            assert.equal(liberoMediaUrl(base, file), base + file);
+            assert.equal(url.searchParams.get("retry"), token);
+            assert.equal(mediaUrl(base, { path: file }), base + file);
             assert.equal(
-              liberoMediaUrl(base, dir + suffix + ".png", token),
-              base + dir + suffix + ".png",
+              mediaUrl(base, { path: dir + "libero-episode0-unlisted-" + suffix }, token),
+              base + dir + "libero-episode0-unlisted-" + suffix,
             );
           }
         }
         assert.notEqual(
-          nextLiberoMediaRetryToken(),
-          nextLiberoMediaRetryToken(),
+          nextMediaRetryToken(),
+          nextMediaRetryToken(),
         );
       },
     ),

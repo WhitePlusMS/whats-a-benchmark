@@ -6,7 +6,8 @@ import { renderToString } from "@vue/server-renderer";
 import { compileScript, parse } from "@vue/compiler-sfc";
 import ts from "typescript";
 import { brands } from "../src/content/brands";
-import { healthcareBenchmarks } from "../src/content/healthcare";
+import { byId } from "../src/content/catalog";
+import { healthcareCategoryId } from "../src/content/healthcareRoute";
 import { brandSchema } from "../src/content/schema";
 
 const marks = [
@@ -26,7 +27,8 @@ const marks = [
 
 test("医疗官方标识严格绑定发布方和源 URL，不接受任意域、替换或双模式", () => {
   for (const { entryId, brandId, url } of marks) {
-    const entry = healthcareBenchmarks.find((item) => item.id === entryId);
+    const entry = byId.get(entryId);
+    assert.equal(entry?.topic, healthcareCategoryId);
     assert.deepEqual(entry?.brandIds, [brandId]);
     const brand = brands[brandId]!;
     assert.equal(brand.assetUrl, url);

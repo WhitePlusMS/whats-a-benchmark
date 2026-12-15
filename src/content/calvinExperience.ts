@@ -37,22 +37,6 @@ export function findCalvinCase(id: unknown) {
     ? calvinCases[0]
     : calvinCases.find((c) => c.sampleId === id);
 }
-export function isUnknownCalvinSample(
-  benchmarkId: string,
-  id: unknown,
-  samples?: readonly { id: string }[],
-  path?: string,
-) {
-  return (
-    benchmarkId === "calvin" &&
-    (!path || path === "/benchmarks/calvin/") &&
-    id !== undefined &&
-    id !== null &&
-    id !== "" &&
-    !!samples &&
-    !samples.some((s) => s.id === id)
-  );
-}
 export const calvinSteps = [
   {
     key: "rotate_blue_block_right",

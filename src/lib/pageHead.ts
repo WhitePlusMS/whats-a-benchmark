@@ -1,3 +1,6 @@
+import { benchmarkPath } from "./paths";
+import { classification } from "../content/tracks";
+import { categoryPages } from "../content/categories";
 import { resolveSiteUrl } from "./siteUrl";
 import type { Benchmark } from "../types/benchmark";
 import type { TrackMeta } from "../content/directory";
@@ -28,7 +31,7 @@ export function pageHead(
   kind: PageKind = "WebPage",
   subject?: object,
 ) {
-  const title = name + " · " + siteName;
+  const title = path === "/" ? siteName + " · AI 评测知识库" : name + " · " + siteName;
   if (!path)
     return {
       title,
@@ -96,21 +99,22 @@ export function pageHead(
 export function catalogHead(
   track: TrackMeta,
   items: readonly { id: string }[],
+  page?: (typeof categoryPages)[number],
 ) {
   return pageHead(
-    track.id === "llm" ? "what's a benchmark?" : track.shortName,
-    track.seoDescription,
-    track.path,
+    page ? page.category.name + "评测" : track.shortName,
+    page ? page.category.name + "：" + page.category.description : track.seoDescription,
+    page?.path ?? track.path,
     "CollectionPage",
     {
       mainEntity: {
         "@type": "ItemList",
-        name: track.shortName,
+        name: page?.category.name ?? track.shortName,
         numberOfItems: items.length,
         itemListElement: items.map(({ id }, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: new URL("benchmarks/" + id + "/", root).href,
+          url: new URL(benchmarkPath(id).slice(1), root).href,
         })),
       },
     },
@@ -123,11 +127,12 @@ export function benchmarkHead(entry: Benchmark, track: TrackMeta) {
     id,
     officialDefinition: { summary },
   } = entry;
+  const parent = categoryPages.find(p => p.category.id === classification(entry).category);
   const directory = new URL(track.path.slice(1), root).href;
   return pageHead(
     name,
     summary.startsWith(name) ? summary : name + "：" + summary,
-    "/benchmarks/" + id + "/",
+    benchmarkPath(id),
     "WebPage",
     {
       mainEntity: {
@@ -149,7 +154,8 @@ export function benchmarkHead(entry: Benchmark, track: TrackMeta) {
             name: track.shortName,
             item: directory,
           },
-          { "@type": "ListItem", position: 2, name },
+          ...(parent ? [{ "@type": "ListItem", position: 2, name: parent.category.name, item: new URL(parent.path.slice(1), root).href }] : []),
+          { "@type": "ListItem", position: parent ? 3 : 2, name },
         ],
       },
     },
@@ -165,7 +171,7 @@ export function comparisonHead(
     about: items.map(({ name, id }) => ({
       "@type": "DefinedTerm",
       name,
-      url: new URL("benchmarks/" + id + "/", root).href,
+      url: new URL(benchmarkPath(id).slice(1), root).href,
     })),
     breadcrumb: {
       "@type": "BreadcrumbList",

@@ -533,3 +533,62 @@ test("浏览目录不预取全文，检索补充字段失败时可重试，后�
   await page.locator('a.card-title[href="/benchmarks/gsm8k/"]:visible').waitFor();
   assert.equal(requests, 2);
 });
+
+test("分类旧地址保留筛选，清除分类后能再次进入独立页面", async t => {
+  const page = await visit("/?category=coding&view=list");
+  t.after(() => page.close());
+  await page.waitForURL(origin + "/categories/coding/?view=list");
+  assert.match(await page.title(), /编程与软件工程/);
+  assert.ok(await page.locator(".list-view .card-title").count());
+  await page.locator("button.category-filter").first().click();
+  await page.waitForURL(origin + "/?view=list");
+  await page.locator("button.category-filter").filter({ hasText: "编程与软件工程" }).click();
+  await page.waitForURL(origin + "/categories/coding/?view=list");
+  await page.locator(".search-box input").fill("SWE-bench");
+  await page.waitForURL(url => url.searchParams.get("q") === "SWE-bench");
+  await page.locator("a.card-title:visible").first().click();
+  await page.locator("nav.breadcrumbs a").first().click();
+  await page.waitForURL(url => url.pathname === "/categories/coding/" && url.searchParams.get("q") === "SWE-bench");
+});
+
+test("术语从目录进入解释页并可到具体评分，手机无横向溢出", async t => {
+  const page = await visit("/glossary/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".entry").filter({ hasText: "pass@k" }).click();
+  await page.waitForURL(origin + "/glossary/pass-at-k/");
+  await page.getByText(/这道题估计的 pass@2/).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("link", { name: "HumanEval", exact: true }).click();
+  await page.waitForURL(origin + "/benchmarks/human-eval/#score");
+  await page.locator("#score").waitFor();
+});
+
+test("交互图解可加载，限定题目和主动揭示的答案遵循原有展示条件", async () => {
+  const { pilots } = await import("../../src/content/interactivePilots");
+  const { benchmarkPath } = await import("../../src/lib/paths");
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/*", route =>
+    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+  );
+  try {
+    for (const id of Object.keys(pilots)) {
+      const path = benchmarkPath(id);
+      await page.goto(origin + path + (id === "gsm8k" ? "?sample=public-test-7" : ""));
+      await page.locator("[data-v-app]").waitFor();
+      const visual = page.locator("#samples .case-visual").first();
+      if (id === "mmmlu") {
+        assert.equal(await visual.isVisible(), false);
+        await page.locator("#samples .answer-button").click();
+      }
+      await visual.waitFor({ timeout: 10000 });
+      assert.ok((await visual.innerText()).trim(), id);
+      if (id === "gsm8k") await visual.locator("summary").click();
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});

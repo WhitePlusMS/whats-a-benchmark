@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { mediaPresentation } from "../content/mediaPresentation";
 import type { SampleAsset } from "../content/schema";
 import { ref } from "vue";
-import { liberoMediaUrl, isCurrentMediaEvent } from "../lib/liberoMediaRetry";
+import { mediaUrl, isCurrentMediaEvent } from "../lib/mediaRetry";
 import Icon from "./Icon.vue";
 import SampleImageDialog from "./SampleImageDialog.vue";
 const props = defineProps<{
@@ -20,8 +21,8 @@ function showImage(image: NonNullable<typeof openedImage.value>) {
   openedImage.value = image;
   imageOpen.value = true;
 }
-function assetUrl(path: string) {
-  return liberoMediaUrl(baseUrl, path, props.retryToken);
+function assetUrl(asset: SampleAsset) {
+  return mediaUrl(baseUrl, asset, props.retryToken);
 }
 function markAssetFailed(path: string, event?: Event) {
   if (!isCurrentMediaEvent(event)) return;
@@ -41,9 +42,9 @@ function assetCaption(asset: SampleAsset) {
       class="sample-media"
       :class="{
         'image-media': asset.kind === 'image',
-        'libero-video-media':
-          asset.path === 'videos/libero-episode0-reconstructed.mp4',
+        'fixed-video': asset.kind === 'video' && mediaPresentation[asset.path]?.aspectRatio,
       }"
+      :style="{ '--media-ratio': mediaPresentation[asset.path]?.aspectRatio }"
     >
       <button
         v-if="asset.kind === 'image' && !failedAssets.includes(asset.path)"
@@ -53,7 +54,7 @@ function assetCaption(asset: SampleAsset) {
         @click="showImage(asset)"
       >
         <img
-          :src="assetUrl(asset.path)"
+          :src="assetUrl(asset)"
           :alt="asset.alt"
           :width="asset.width"
           :height="asset.height"
@@ -67,7 +68,7 @@ function assetCaption(asset: SampleAsset) {
       </button>
       <audio
         v-else-if="asset.kind === 'audio' && !failedAssets.includes(asset.path)"
-        :src="assetUrl(asset.path)"
+        :src="assetUrl(asset)"
         :aria-label="asset.caption || title"
         controls
         preload="metadata"
@@ -75,13 +76,8 @@ function assetCaption(asset: SampleAsset) {
       ></audio>
       <video
         v-else-if="asset.kind === 'video' && !failedAssets.includes(asset.path)"
-        :src="assetUrl(asset.path)"
-        :style="
-          asset.path === 'videos/libero-episode0-reconstructed.mp4'
-            ? { aspectRatio: '1 / 1' }
-            : undefined
-        "
-        :poster="asset.poster ? assetUrl(asset.poster) : undefined"
+        :src="assetUrl(asset)"
+        :poster="asset.poster ? baseUrl + asset.poster : undefined"
         :aria-label="asset.caption || title"
         controls
         preload="metadata"
@@ -90,7 +86,7 @@ function assetCaption(asset: SampleAsset) {
         <track
           v-if="asset.captions"
           kind="captions"
-          :src="assetUrl(asset.captions.path)"
+          :src="baseUrl + asset.captions.path"
           :srclang="asset.captions.language"
           :label="asset.captions.label"
         />
@@ -98,7 +94,7 @@ function assetCaption(asset: SampleAsset) {
       <a
         v-else-if="asset.kind === 'file'"
         class="sample-file secondary-button"
-        :href="assetUrl(asset.path)"
+        :href="assetUrl(asset)"
         target="_blank"
         rel="noreferrer"
         >{{ asset.label }} <Icon name="up" :size="16"
@@ -133,7 +129,7 @@ function assetCaption(asset: SampleAsset) {
     :key="openedImage.path"
     v-model="imageOpen"
     :asset="openedImage"
-    :url="assetUrl(openedImage.path)"
+    :url="assetUrl(openedImage)"
     @asset-error="markAssetFailed"
   />
 </template>
@@ -212,16 +208,16 @@ function assetCaption(asset: SampleAsset) {
   object-fit: contain;
   background: var(--surface-sunken);
 }
-/* LIBERO reserves the same square for metadata, success and failure states. */
-.libero-video-media video,
-.libero-video-media .media-error {
+/* Reserve the same space for metadata, success and failure states. */
+.fixed-video video,
+.fixed-video .media-error {
   width: 100%;
   max-width: 320px;
   max-height: none;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: var(--media-ratio);
   object-fit: contain;
 }
-.libero-video-media .media-error {
+.fixed-video .media-error {
   display: grid;
   place-items: center;
   margin: 0;

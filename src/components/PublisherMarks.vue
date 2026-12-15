@@ -52,9 +52,7 @@ watch(
       class="publisher-logo"
       :class="{
         wide: mark.wide,
-        'tencent-editorial-wordmark': mark.id === 'tencent-editorial',
-        'semianalysis-editorial-mark': mark.id === 'semianalysis-editorial',
-        'llamaindex-editorial-mark': mark.id === 'llamaindex',
+        [mark.layout ?? '']: !!mark.layout,
         'is-fallback': failed.includes(mark.id),
       }"
       :style="{
@@ -106,12 +104,12 @@ watch(
   object-fit: contain;
 }
 /* 官方 LlamaIndex 小版标识，保留至少四分之一图标宽度的周边留白。 */
-.publisher-marks .publisher-logo.llamaindex-editorial-mark img {
+.publisher-marks .publisher-logo.inset img {
   width: 60%;
   height: 60%;
 }
 /* 官方要求深色底，且四周留白至少等于标识高度。 */
-.publisher-marks .publisher-logo.semianalysis-editorial-mark img {
+.publisher-marks .publisher-logo.compact img {
   width: 33%;
   height: 33%;
 }
@@ -158,13 +156,13 @@ watch(
   max-width: 110px;
 }
 /* 腾讯媒体资源原 PNG 含透明边。保留至少 22px 的可见字高和半个字高的留白。 */
-.publisher-marks .publisher-logo.tencent-editorial-wordmark:not(.is-fallback) {
+.publisher-marks .publisher-logo.wordmark:not(.is-fallback) {
   width: 148px;
   height: 56px;
   flex: none;
 }
 .publisher-marks
-  .publisher-logo.tencent-editorial-wordmark:not(.is-fallback)
+  .publisher-logo.wordmark:not(.is-fallback)
   img {
   width: 132px;
   height: auto;

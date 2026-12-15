@@ -1,3 +1,5 @@
+import { embodiedGroups } from "../src/content/embodiedCategories";
+import { getBenchmarkTrack, DEFAULT_TRACK } from "../src/content/tracks";
 import { prepareLogos } from "./optimize-logos";
 import {
   readFile,
@@ -99,7 +101,7 @@ export async function loadContent(
     "content/releases.json",
   );
   // 主类和专题共用 category 查询参数，ID 必须在两个层级内全局唯一。
-  unique(categories.flatMap((category) => [category, ...(category.topics ?? [])]), "content/categories.json");
+  unique([...categories, ...embodiedGroups].flatMap((category) => [category, ...(category.topics ?? [])]), "content/categories.json");
   unique(brands, "content/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
@@ -159,9 +161,9 @@ export async function loadContent(
       );
     if (doc.status === "draft") continue;
     const category = categories.find((cat) => cat.id === doc.category);
-    const docTrack = doc.embodied ? "embodied" : (doc.track ?? "llm");
+    const docTrack = getBenchmarkTrack(doc);
     if (docTrack !== "embodied") {
-      const categoryTrack = category?.track ?? "llm";
+      const categoryTrack = category?.track ?? DEFAULT_TRACK;
       checkReference(
         categoryTrack === docTrack,
         file,

@@ -1,3 +1,4 @@
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -6,7 +7,6 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import { useSampleViewer } from "../src/composables/sampleViewer";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
 import { entrySchema } from "../src/content/schema";
@@ -90,7 +90,7 @@ test("样例在详情页同步 URL，在指南中只修改查看器状态", asyn
     query: { sample: "first/id", sampleView: "raw", from: "reading" },
     hash: "#samples",
   });
-  await selectSampleFromWalkthrough(router, "second:id");
+  await openSampleLink(router, "second:id");
   await nextTick();
   assert.equal(viewer.current.value?.id, "second:id");
   assert.equal(viewer.mode.value, "read");

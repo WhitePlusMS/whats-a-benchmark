@@ -1,3 +1,4 @@
+import { legacySampleLinks } from "../content/legacySampleLinks";
 import type { Benchmark } from "../types/benchmark";
 
 export function sampleSectionTitle(item: Benchmark) {
@@ -24,12 +25,9 @@ export function compositionSample<T extends { id: string; sampleCount: number; s
   catalog: ReadonlyMap<string, T>,
   sampleId?: unknown,
 ) {
-  // v2.1 曾默认内嵌此题，原始数据切换会把它写入指数的 URL。
-  const legacyMemberId =
-    item.id === "artificial-analysis-coding-agent-index-v2-1" &&
-    sampleId === "msw-fix-reset-generator-state"
-      ? "frontiercode-aa-2-0"
-      : undefined;
+  const legacyMemberId = legacySampleLinks.find(link =>
+    link.id === item.id && link.sample === sampleId,
+  )?.member;
   const available = item.composition?.items
     .map((component) => catalog.get(component.id))
     .filter(

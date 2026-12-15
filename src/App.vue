@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { glossaryRoot } from "./lib/paths";
 import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { isCompare } from "./lib/featuredComparisons";
+import { routeViewKey } from "./lib/pages";
 import { comparisonKey, createComparison } from "./composables/compare";
 import { directory, TRACKS } from "./content/directory";
 import Icon from "./components/Icon.vue";
@@ -11,15 +12,16 @@ import { initTheme, useTheme } from "./lib/theme";
 // 引用同一份 SVG 的图形片段，使页眉可继承主题变量；独立 favicon 使用默认配色。
 const brandLogoUrl = `${import.meta.env.BASE_URL}favicon.svg`;
 const route = useRoute();
+const viewKey = computed(() => routeViewKey(route));
 const animateRoute = ref(false);
-watch(() => route.path, () => (animateRoute.value = !route.hash));
+watch(viewKey, () => (animateRoute.value = !route.hash));
 initTheme();
 const { colorModeIcon, colorModeLabel, cycleColorMode } = useTheme();
 // Own selection state per application and dispose the navigation subscription.
 const comparison = createComparison(useRouter());
 const { selected, notice, canUndoClear, undoClear } = comparison;
 const showCompareDock = computed(
-  () => selected.value.length > 0 && !isCompare(route.path),
+  () => selected.value.length > 0 && route.meta.kind !== "compare",
 );
 function stopExitingInteraction(element: Element) {
   if (element instanceof HTMLElement) element.inert = true;
@@ -106,7 +108,7 @@ onUnmounted(comparison.dispose);
         </button>
       </div>
     </Transition>
-    <div :key="isCompare(route.path) ? '/compare/' : route.path" :class="{ 'motion-route': animateRoute }">
+    <div :key="viewKey" :class="{ 'motion-route': animateRoute }">
       <RouterView />
     </div>
   </main>
@@ -145,6 +147,7 @@ onUnmounted(comparison.dispose);
               <li v-for="track in TRACKS" :key="track.id">
                 <RouterLink :to="track.path">{{ track.shortName }}</RouterLink>
               </li>
+              <li><RouterLink :to="glossaryRoot">评测术语</RouterLink></li>
               <li><RouterLink to="/guide/">评测入门</RouterLink></li>
             </ul>
           </div>

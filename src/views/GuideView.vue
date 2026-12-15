@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { glossaryRoot, benchmarkPath } from "../lib/paths";
 import { availableGuideExamples } from "../content/guideExamples";
 import { loadBenchmark } from "../content/detailLoader";
 import type { Benchmark } from "../types/benchmark";
@@ -102,7 +103,7 @@ function alignInitialScoreAnchor() {
         <div class="guide-example-heading">
           <h3>{{ active.title }}</h3>
           <RouterLink
-            :to="`/benchmarks/${active.benchmarkId}/`"
+            :to="benchmarkPath(active.benchmarkId)"
             class="text-link"
           >
             {{ active.item.name }} 详情 <Icon name="up" :size="15" />
@@ -173,6 +174,7 @@ function alignInitialScoreAnchor() {
           </p>
         </li>
       </ol>
+      <RouterLink :to="glossaryRoot" class="text-link">查阅评测术语和计算示例</RouterLink>
       <p class="guide-score-takeaway">
         比较两个分数前，先对齐评测版本、题目范围和运行条件。分数反映的是这些条件下的表现。
       </p>

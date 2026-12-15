@@ -1,3 +1,7 @@
+import { sampleNotes } from "../src/content/sampleNotes";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import { computed } from "vue";
 import { createSampleLocation } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
@@ -11,14 +15,12 @@ import {
   mmluProCases,
   readMmluProRecord,
   findMmluProCase,
-  isUnknownMmluProSample,
   checkMmluPro,
   mmluProPipeline,
   mmluProDataSource,
   mmluProCardSource,
 } from "../src/content/mmluProExperience";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { selectSampleFromWalkthrough } from "../src/lib/sampleLocation";
 const read = (p: string) =>
   readFile(new URL("../" + p, import.meta.url), "utf8");
 const source = JSON.parse(await read("content/benchmarks/mmlu-pro.json"));
@@ -128,20 +130,11 @@ test("MMLU-Pro unknown ids are explicit and case selection shares URL/history/ra
   assert.equal(findMmluProCase("bad"), undefined);
   assert.equal(findMmluProCase(["x", "y"]), undefined);
   assert.equal(
-    isUnknownMmluProSample(
-      "mmlu-pro",
-      "bad",
-      ({ benchmarkId: "mmlu-pro", ...source.sampleSet } as SampleFile).samples,
-    ),
+    resolveSampleIndex("mmlu-pro", benchmarkPath("mmlu-pro"), "bad", ({ benchmarkId: "mmlu-pro", ...source.sampleSet } as SampleFile).samples) === -1,
     true,
   );
   assert.equal(
-    isUnknownMmluProSample(
-      "mmlu-pro",
-      "bad",
-      ({ benchmarkId: "mmlu-pro", ...source.sampleSet } as SampleFile).samples,
-      "/guide/",
-    ),
+    resolveSampleIndex("mmlu-pro", "/guide/", "bad", ({ benchmarkId: "mmlu-pro", ...source.sampleSet } as SampleFile).samples) === -1,
     false,
   );
   const router = createRouter({
@@ -165,7 +158,7 @@ test("MMLU-Pro unknown ids are explicit and case selection shares URL/history/ra
       current: computed(() => data.value.samples[index.value]),
     }),
   )!;
-  await selectSampleFromWalkthrough(router, mmluProCases[7].sampleId, "push");
+  await openSampleLink(router, mmluProCases[7].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 7);
   await location.selectSample(1);
@@ -201,7 +194,7 @@ test("MMLU-Pro unknown ids are explicit and case selection shares URL/history/ra
   await router.push("/benchmarks/mmlu-pro/?sample=x&sample=y");
   await nextTick();
   assert.equal(index.value, -1);
-  await selectSampleFromWalkthrough(router, mmluProCases[0].sampleId, "push");
+  await openSampleLink(router, mmluProCases[0].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 0);
   scope.stop();
@@ -216,7 +209,7 @@ test("MMLU-Pro 使用案例卡的选项和按需揭示，原始 CoT 仍可切换
   assert.match(card, /#samples/);
   assert.match(viewer, /current\.options/);
   assert.match(viewer, /current\.answer && showAnswer/);
-  assert.match(viewer, /数据集公开答案与示范/);
+  assert.match(sampleNotes("mmlu-pro", "").raw ?? "", /数据集公开答案与示范/);
   assert.match(viewer, /公开解释纠错/);
 });
 

@@ -1,19 +1,29 @@
+import { categoryPages } from "./content/categories";
+import { contentPages, homeRedirects, notFoundPath, routeViewKey } from "./lib/pages";
 import { ViteSSG } from "vite-ssg";
 import "@fontsource-variable/inter";
-import { nextTick, ref, type Ref } from "vue";
+import { nextTick, ref } from "vue";
 import {
-  humanEvalInitialAnchor,
+  detailAnchor,
   preserveSavedDetailPosition,
   shouldWaitForDetailLayout,
 } from "./lib/deferredDetailAnchor";
 import { samplePreviewKey } from "./composables/samplePreview";
 import App from "./App.vue";
-import { directory, directoryById, TRACKS, type TrackId } from "./content/directory";
-import { starters, featuredAt, isCompare } from "./lib/featuredComparisons";
-import { parseComparisonIds } from "./lib/comparison";
+import { directory, directoryById, perTrack, type TrackId } from "./content/directory";
+import { comparisonSelection } from "./lib/featuredComparisons";
 import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcareRoute";
 import { catalogNavigationKey } from "./composables/catalogNavigation";
 import "./styles/main.css";
+
+const views = {
+  catalog: () => import("./views/ExploreView.vue"),
+  detail: () => import("./views/DetailView.vue"),
+  glossary: () => import("./views/GlossaryView.vue"),
+  compare: () => import("./views/CompareView.vue"),
+  guide: () => import("./views/GuideView.vue"),
+  about: () => import("./views/AboutView.vue"),
+};
 
 // Explicit content routes become real /benchmarks/<id>/index.html files at build time.
 export const createApp = ViteSSG(
@@ -21,7 +31,9 @@ export const createApp = ViteSSG(
   {
     base: import.meta.env.BASE_URL,
     routes: [
-      ...TRACKS.map(({ path }) => ({ path, component: () => import("./views/ExploreView.vue") })),
+      ...contentPages(directory).map(({ path, ...meta }) => ({
+        path, meta, component: views[meta.kind],
+      })),
       // Keep inbound SPA links working without a second public catalog page.
       {
         path: legacyHealthcarePath,
@@ -31,53 +43,33 @@ export const createApp = ViteSSG(
           hash: to.hash,
         }),
       },
-      ...directory.map((item) => ({
-        path: `/benchmarks/${item.id}/`,
-        component: () => import("./views/DetailView.vue"),
-        meta: { benchmarkId: item.id },
-      })),
-      ...starters.map(({ path }) => ({ path, component: () => import("./views/CompareView.vue") })),
-      { path: "/compare/", component: () => import("./views/CompareView.vue") },
-      { path: "/releases/", redirect: { path: "/", hash: "" } },
-      { path: "/guide/", component: () => import("./views/GuideView.vue") },
-      { path: "/changelog/", redirect: { path: "/", hash: "" } },
-      { path: "/about/", component: () => import("./views/AboutView.vue") },
-      { path: "/404/", component: () => import("./views/NotFoundView.vue") },
+      ...homeRedirects.map(path => ({ path, redirect: { path: "/", hash: "" } })),
+      { path: notFoundPath, component: () => import("./views/NotFoundView.vue") },
       {
         path: "/:pathMatch(.*)*",
         component: () => import("./views/NotFoundView.vue"),
       },
     ],
-    scrollBehavior(to, from, saved) {
-      if (saved) return saved;
-      if (to.hash) return { el: to.hash, top: 120 };
-      if (to.path === from.path || (isCompare(to.path) && isCompare(from.path))) return false;
-      return { top: 0, behavior: "instant" };
-    },
   },
   ({ app, router, isClient, initialState }) => {
     app.provide(samplePreviewKey, initialState);
-    const trackLocations = Object.fromEntries(
-      TRACKS.map(({ id, path }) => [id, ref<string>(path)]),
-    ) as Record<TrackId, Ref<string>>;
+    const trackLocations = perTrack(({ path }) => ref<string>(path));
     const lastCatalog = ref<TrackId>();
     const scrollPositions = new Map<TrackId, number>();
     app.provide(catalogNavigationKey, {
       trackLocations,
-      catalogLocation: trackLocations.llm,
-      embodiedLocation: trackLocations.embodied,
       lastCatalog,
     });
     // Resolve required data before mounting or moving a deep-link anchor.
     let pending: AbortController | undefined;
     router.beforeEach(() => { pending?.abort(); });
     router.beforeResolve(async (to, from) => {
-      const guideExample = to.path === "/guide/"
+      const guideExample = to.meta.kind === "guide"
         ? (await import("./content/guideExamples")).availableGuideExamples()[0]
         : undefined;
       const ids = to.meta.benchmarkId ? [String(to.meta.benchmarkId)]
         : guideExample ? [guideExample.benchmarkId]
-        : to.path === "/compare/" ? parseComparisonIds(to.query.ids) : featuredAt(to.path)?.ids ?? [];
+        : comparisonSelection(to) ?? [];
       if (!ids.length) return;
       const controller = new AbortController();
       pending = controller;
@@ -85,7 +77,7 @@ export const createApp = ViteSSG(
         const { prepareDetails } = await import("./content/detailLoader");
         await prepareDetails(to, ids, from.meta.details, controller.signal);
         if (controller.signal.aborted) return false;
-        if (to.meta.failedDetails?.length) humanEvalInitialAnchor.cancel();
+        if (to.meta.failedDetails?.length) detailAnchor.cancel();
       } finally {
         if (pending === controller) pending = undefined;
       }
@@ -98,17 +90,22 @@ export const createApp = ViteSSG(
       const path = to.matched.at(-1)?.path;
       if (path && !path.includes(":") && path !== to.path)
         return { path, query: to.query, hash: to.hash, replace: true };
+      if (typeof to.query.category === "string") {
+        const { category, ...query } = to.query;
+        const page = categoryPages.find(p => p.category.id === category && p.track === to.meta.track);
+        if (page) return { path: page.path, query, hash: to.hash, replace: true };
+      }
       // A newly entered detail page settles when its case viewer renders.
-      humanEvalInitialAnchor.cancel();
+      detailAnchor.cancel();
       const benchmark = directoryById.get(String(to.meta.benchmarkId ?? ""));
       if ((to.path !== from.path || from.meta.failedDetails?.length) && benchmark?.awaitSample) {
-        humanEvalInitialAnchor.begin(to.fullPath);
+        detailAnchor.begin(to.fullPath);
       }
-      const leaving = TRACKS.find(({ path }) => path === from.path);
+      const leaving = from.meta.track;
       if (leaving && from.matched.length && to.path !== from.path) {
-        trackLocations[leaving.id].value = from.fullPath;
-        lastCatalog.value = leaving.id;
-        scrollPositions.set(leaving.id, window.scrollY);
+        trackLocations[leaving].value = from.fullPath;
+        lastCatalog.value = leaving;
+        scrollPositions.set(leaving, window.scrollY);
       }
     });
     router.options.scrollBehavior = async (to, from, saved) => {
@@ -119,11 +116,11 @@ export const createApp = ViteSSG(
         !!saved &&
         preserveSavedDetailPosition(
           from.matched.length > 0,
-          humanEvalInitialAnchor.matches(to.fullPath) && !!to.hash,
+          detailAnchor.matches(to.fullPath) && !!to.hash,
           documentNavigation?.type,
         );
       let waitedForInitialLayout = false;
-      const initialAnchorToken = humanEvalInitialAnchor.token(to.fullPath);
+      const initialAnchorToken = detailAnchor.token(to.fullPath);
       if (
         shouldWaitForDetailLayout(
           initialAnchorToken !== undefined,
@@ -133,7 +130,7 @@ export const createApp = ViteSSG(
       ) {
         // Hash targets and saved pixel positions both depend on the final layout.
         // User interaction or a newer navigation always cancels the restoration.
-        const cancel = () => humanEvalInitialAnchor.cancel();
+        const cancel = () => detailAnchor.cancel();
         const events = [
           "wheel",
           "touchstart",
@@ -143,24 +140,24 @@ export const createApp = ViteSSG(
         for (const event of events)
           window.addEventListener(event, cancel, { passive: true });
         try {
-          if (!(await humanEvalInitialAnchor.wait(to.fullPath))) return false;
+          if (!(await detailAnchor.wait(to.fullPath))) return false;
           await nextTick();
           await new Promise<void>((resolve) =>
             requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
           );
           if (
-            humanEvalInitialAnchor.token(to.fullPath) !== initialAnchorToken ||
+            detailAnchor.token(to.fullPath) !== initialAnchorToken ||
             router.currentRoute.value.fullPath !== to.fullPath
           )
             return false;
-          humanEvalInitialAnchor.cancel();
+          detailAnchor.cancel();
           waitedForInitialLayout = true;
         } finally {
           for (const event of events) window.removeEventListener(event, cancel);
         }
       } else if (initialAnchorToken !== undefined) {
         // A fresh entry without a hash or saved position needs no deferred scroll.
-        humanEvalInitialAnchor.cancel();
+        detailAnchor.cancel();
       }
       if (restoreSaved && saved) return { ...saved, behavior: "instant" };
       // 换题或切换原始数据会更新可分享地址，读者仍留在当前操作位置。
@@ -188,10 +185,10 @@ export const createApp = ViteSSG(
             : {}),
         };
       }
-      if (to.path === from.path || (isCompare(to.path) && isCompare(from.path))) return false;
-      const entering = TRACKS.find(({ path }) => path === to.path);
-      if (entering && to.fullPath === trackLocations[entering.id].value)
-        return { top: scrollPositions.get(entering.id) ?? 0, behavior: "instant" };
+      if (routeViewKey(to) === routeViewKey(from)) return false;
+      const entering = to.meta.track;
+      if (entering && to.fullPath === trackLocations[entering].value)
+        return { top: scrollPositions.get(entering) ?? 0, behavior: "instant" };
       return { top: 0, behavior: "instant" };
     };
   },

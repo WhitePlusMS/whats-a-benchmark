@@ -48,22 +48,6 @@ export function findBfclCase(id: unknown) {
     ? bfclCases[0]
     : bfclCases.find((c) => c.sampleId === id);
 }
-export function isUnknownBfclSample(
-  benchmarkId: string,
-  id: unknown,
-  samples?: readonly { id: string }[],
-  path?: string,
-) {
-  return (
-    benchmarkId === "bfcl" &&
-    (!path || path === "/benchmarks/bfcl/") &&
-    id !== undefined &&
-    id !== null &&
-    id !== "" &&
-    !!samples &&
-    !samples.some((s) => s.id === id)
-  );
-}
 export function bfclSource(c: BfclCase, answer = false) {
   return `${bfclBase}data/${answer ? "possible_answer/" : ""}BFCL_v4_${c.category}.json#L${c.line}`;
 }

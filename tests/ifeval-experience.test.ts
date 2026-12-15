@@ -1,3 +1,7 @@
+import { pilots } from "../src/content/interactivePilots";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -10,7 +14,6 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import {
   ifevalCases,
   findIfevalCase,
-  isUnknownIfevalSample,
   readIfevalRecord,
   checkIfevalRule,
   inspectIfeval,
@@ -29,7 +32,6 @@ import { useIfevalWorkbench } from "../src/composables/ifevalWorkbench";
 import { useSampleLoader } from "../src/composables/sampleLoader";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import { createDeferredDetailAnchor } from "../src/lib/deferredDetailAnchor";
 import type { SampleFile } from "../src/types/benchmark";
@@ -264,9 +266,9 @@ test("IFEval presets are bounded teaching fragments and reset state on case chan
   for (const id of ["bad", ["1001", "1005"]])
     assert.equal(findIfevalCase(id), undefined);
   assert.equal(findIfevalCase(undefined)?.key, 1001);
-  assert.equal(isUnknownIfevalSample("ifeval", "bad", fixture.samples), true);
+  assert.equal(resolveSampleIndex("ifeval", benchmarkPath("ifeval"), "bad", fixture.samples) === -1, true);
   assert.equal(
-    isUnknownIfevalSample("ifeval", "bad", fixture.samples, "/guide/"),
+    resolveSampleIndex("ifeval", "/guide/", "bad", fixture.samples) === -1,
     false,
   );
 });
@@ -290,7 +292,7 @@ test("IFEval upper/lower selection, raw view, refresh and browser history share 
       current: computed(() => data.value.samples[index.value]),
     }),
   )!;
-  await selectSampleFromWalkthrough(router, ifevalCases[2].sampleId, "push");
+  await openSampleLink(router, ifevalCases[2].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 2);
   await location.selectSample(1);
@@ -334,7 +336,7 @@ test("IFEval upper/lower selection, raw view, refresh and browser history share 
   await router.push("/benchmarks/ifeval/?sample=x&sample=y");
   await nextTick();
   assert.equal(index.value, -1);
-  await selectSampleFromWalkthrough(router, ifevalCases[3].sampleId, "push");
+  await openSampleLink(router, ifevalCases[3].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 3);
   scope.stop();
@@ -446,7 +448,8 @@ test("IFEval integration preserves origins, local-only drafts and async layout r
     ].map(read),
   );
   assert.match(main, /benchmark\?\.awaitSample/);
-  assert.match(detail, /ifeval: IfevalPilot/);
+  assert.match(detail, /pilots\[/);
+  assert.ok(pilots["ifeval"]?.component);
   assert.match(viewer, /current.prompt/);
   assert.match(pilot, /record.instruction_id_list/);
   assert.match(pilot, /试用格式检查/);

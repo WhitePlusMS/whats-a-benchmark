@@ -1,3 +1,7 @@
+import { pilots } from "../src/content/interactivePilots";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -10,7 +14,6 @@ import {
   bfclSource,
   readBfclRecord,
   findBfclCase,
-  isUnknownBfclSample,
   inspectBfclValue,
   inspectBfcl,
   bfclExample,
@@ -19,7 +22,6 @@ import {
 } from "../src/content/bfclExperience";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import { useSampleLoader } from "../src/composables/sampleLoader";
 import type { SampleFile } from "../src/types/benchmark";
@@ -282,9 +284,9 @@ test("BFCL unknown ids are explicit and case selection shares URL/history/raw mo
   assert.equal(findBfclCase(undefined), bfclCases[0]);
   assert.equal(findBfclCase("bad"), undefined);
   assert.equal(findBfclCase(["x", "y"]), undefined);
-  assert.equal(isUnknownBfclSample("bfcl", "bad", fixture.samples), true);
+  assert.equal(resolveSampleIndex("bfcl", benchmarkPath("bfcl"), "bad", fixture.samples) === -1, true);
   assert.equal(
-    isUnknownBfclSample("bfcl", "bad", fixture.samples, "/guide/"),
+    resolveSampleIndex("bfcl", "/guide/", "bad", fixture.samples) === -1,
     false,
   );
   const router = createRouter({
@@ -305,7 +307,7 @@ test("BFCL unknown ids are explicit and case selection shares URL/history/raw mo
       current: computed(() => data.value.samples[index.value]),
     }),
   )!;
-  await selectSampleFromWalkthrough(router, bfclCases[2].sampleId, "push");
+  await openSampleLink(router, bfclCases[2].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 2);
   await location.selectSample(1);
@@ -341,7 +343,7 @@ test("BFCL unknown ids are explicit and case selection shares URL/history/raw mo
   await router.push("/benchmarks/bfcl/?sample=x&sample=y");
   await nextTick();
   assert.equal(index.value, -1);
-  await selectSampleFromWalkthrough(router, bfclCases[0].sampleId, "push");
+  await openSampleLink(router, bfclCases[0].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 0);
   scope.stop();
@@ -393,7 +395,8 @@ test("BFCL 在真实案例中提供工具与可展开的官方调用标注", asy
     read("src/components/SampleViewer.vue"),
     read("src/components/BfclPilot.vue"),
   ]);
-  assert.match(detail, /bfcl: BfclPilot/);
+  assert.match(detail, /pilots\[/);
+  assert.ok(pilots["bfcl"]?.component);
   assert.match(viewer, /:href="current.source"/);
   assert.match(pilot, /record\.function/);
   assert.match(pilot, /<details v-if="annotation"/);

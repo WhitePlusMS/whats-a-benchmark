@@ -9,10 +9,10 @@ import {
   readLiberoTask,
 } from "../content/liberoExperience";
 import {
-  liberoMediaUrl,
-  nextLiberoMediaRetryToken,
+  mediaUrl,
+  nextMediaRetryToken,
   isCurrentMediaEvent,
-} from "../lib/liberoMediaRetry";
+} from "../lib/mediaRetry";
 import LiberoRelations from "./LiberoRelations.vue";
 const props = defineProps<{ sample: TaskSample }>();
 const entry = computed(() => findLiberoCase(props.sample.id));
@@ -42,7 +42,7 @@ function fail(path: string, event?: Event) {
 function retryMedia() {
   failed.value = [];
   retry.value++;
-  retryToken.value = nextLiberoMediaRetryToken();
+  retryToken.value = nextMediaRetryToken();
 }
 const base = import.meta.env.BASE_URL;
 </script>
@@ -104,7 +104,7 @@ const base = import.meta.env.BASE_URL;
               <video
                 v-else-if="media?.kind === 'video'"
                 :key="`${media.path}:${retry}`"
-                :src="liberoMediaUrl(base, media.path, retryToken)"
+                :src="mediaUrl(base, media, retryToken)"
                 controls
                 playsinline
                 preload="metadata"
@@ -114,7 +114,7 @@ const base = import.meta.env.BASE_URL;
               <img
                 v-else-if="media?.kind === 'image'"
                 :key="`${media.path}:${retry}`"
-                :src="liberoMediaUrl(base, media.path, retryToken)"
+                :src="mediaUrl(base, media, retryToken)"
                 :alt="media.alt"
                 width="256"
                 height="256"

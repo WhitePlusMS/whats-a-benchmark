@@ -16,22 +16,6 @@ export function findLiberoCase(id: unknown) {
   if (id === undefined || id === null || id === "") return liberoCases[0];
   return liberoCases.find((c) => c.sampleId === id);
 }
-export function isUnknownLiberoSample(
-  benchmarkId: string,
-  id: unknown,
-  samples?: readonly { id: string }[],
-  path?: string,
-) {
-  return (
-    benchmarkId === "libero" &&
-    (!path || path === "/benchmarks/libero/") &&
-    id !== undefined &&
-    id !== null &&
-    id !== "" &&
-    !!samples &&
-    !samples.some((s) => s.id === id)
-  );
-}
 export const liberoOfficialRoot =
   "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/";
 export const liberoVideoSource =

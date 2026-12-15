@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { glossaryRoot } from "../lib/paths";
+import { classification } from "../content/tracks";
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useHead } from "@unhead/vue";
 import { catalogHead } from "../lib/pageHead";
 import {
+  categoryPath,
   benchmarksByTrack,
   categoriesByTrack,
   TRACKS,
@@ -30,6 +33,7 @@ import { loadSearchText, searchBenchmarks, searchState } from "../lib/search";
 import searchUrl from "../../.generated/search-text.json?url";
 
 const {
+  categoryPage,
   currentTrack,
   isEmbodied,
   query,
@@ -50,7 +54,11 @@ const selectedParent = computed(() => filterCategories.value.find((category) =>
   category.id === query.value.category || category.topics?.some((topic) => topic.id === query.value.category),
 ));
 const inclusionMonths = computed(() => catalogInclusionMonths(visibleBenchmarks.value));
-useHead(() => catalogHead(trackMeta.value, visibleBenchmarks.value));
+const landingItems = computed(() => {
+  const id = categoryPage.value?.category.id;
+  return id ? visibleBenchmarks.value.filter(item => classification(item).category === id) : visibleBenchmarks.value;
+});
+useHead(() => catalogHead(trackMeta.value, landingItems.value, categoryPage.value));
 const showFilters = ref(false);
 const isMobile = ref(false);
 const searchInput = ref<HTMLInputElement>();
@@ -92,7 +100,7 @@ watch(groupedResults, (groups) => {
   cachedSort = query.value.sort;
   cachedGroups.value = groups;
 });
-const sampleCount = computed(() => stats.value.sampleCount);
+const sampleCount = computed(() => categoryPage.value ? landingItems.value.reduce((sum, item) => sum + item.sampleCount, 0) : stats.value.sampleCount);
 const facets = computed(() =>
   catalogFacetOptions(query.value, currentTrack.value),
 );
@@ -112,18 +120,14 @@ const otherCatalog = computed(() => {
 const categoryCandidates = computed(() =>
   filterCatalog({ ...query.value, category: "" }, currentTrack.value),
 );
-const categoryCounts = computed(
-  () =>
-    new Map(
-      filterCategories.value.map((category) => [
-        category.id,
-        filterCatalog(
-          { ...query.value, category: category.id },
-          currentTrack.value,
-        ).length,
-      ]),
-    ),
-);
+const categoryCounts = computed(() => {
+  const counts = new Map<string, number>();
+  for (const item of categoryCandidates.value) {
+    const id = classification(item).category;
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return counts;
+});
 function search(event: Event) {
   // 拼音尚未选字时不更新 URL，避免重新渲染打断中文输入。
   if (event instanceof InputEvent && event.isComposing) return;
@@ -134,49 +138,25 @@ function clearSearch() {
   searchInput.value?.focus();
 }
 // 侧栏、面板和条件标签都从同一URL模型派生，不维护第二份筛选状态。
-const activeFilters = computed(() =>
-  [
-    {
-      key: "category",
-      label: isEmbodied.value ? "任务" : "分类",
-      value: query.value.category
-        ? currentCategory.value?.name || query.value.category
-        : "",
-      remove: isEmbodied.value ? "移除任务分类" : "移除评测分类",
-    },
-    {
-      key: "publisher",
-      label: "发布方",
-      value: query.value.publisher,
-      remove: "移除发布方筛选",
-    },
-    {
-      key: "sample",
-      label: "案例",
-      value:
-        sampleAccessLabels[
-          query.value.sample as keyof typeof sampleAccessLabels
-        ] || query.value.sample,
-      remove: "移除案例筛选",
-    },
-    {
-      key: "kind",
-      label: "类型",
-      value:
-        kindLabels[query.value.kind as keyof typeof kindLabels] ||
-        query.value.kind,
-      remove: "移除类型筛选",
-    },
-    {
-      key: "included",
-      label: "收录时间",
-      value: query.value.included
-        ? formatInclusionMonth(query.value.included)
-        : "",
-      remove: "移除收录时间筛选",
-    },
-  ].filter((item) => item.value),
-);
+const activeFilters = computed(() => {
+  const category = query.value.category;
+  const filters = filterFields.value.flatMap(field => {
+    const value = query.value[field.key];
+    if (!value) return [];
+    return [{
+      key: field.key,
+      label: field.label,
+      value: field.options.find(option => option.value === value)?.label ?? value,
+      remove: "移除" + field.label + "筛选",
+    }];
+  });
+  return category ? [{
+    key: "category" as const,
+    label: isEmbodied.value ? "任务" : "分类",
+    value: currentCategory.value?.name ?? category,
+    remove: isEmbodied.value ? "移除任务分类" : "移除评测分类",
+  }, ...filters] : filters;
+});
 const filterCount = computed(() => activeFilters.value.length);
 const sortOptions = computed(() => [
   { value: "featured", label: "编辑精选" },
@@ -256,13 +236,13 @@ function setFilter(key: CatalogFilterKey, value: string) {
       <div class="catalog-intro">
         <p class="catalog-kicker" aria-label="目录收录情况">
           {{ trackMeta.shortName }} ·
-          {{ formatCount(visibleBenchmarks.length) }} 个评测 ·
+          {{ formatCount(landingItems.length) }} 个评测 ·
           {{ formatCount(sampleCount) }} 条真实案例
         </p>
         <h1>
-          {{ trackMeta.heroTitle }}<em>到底测什么？</em>
+          {{ categoryPage ? categoryPage.category.name + "，" : trackMeta.heroTitle }}<em>到底测什么？</em>
         </h1>
-        <p class="catalog-desc">{{ trackMeta.description }}</p>
+        <p class="catalog-desc">{{ categoryPage?.category.description ?? trackMeta.description }}</p>
       </div>
       <div class="search-section" role="search" aria-label="搜索评测">
         <div class="search-box">
@@ -327,8 +307,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
     <aside v-if="!isMobile" class="filters" aria-label="评测筛选">
       <CatalogFilters
         :query="query"
-        :facets="facets"
-        :inclusion-months="inclusionMonths"
+        :fields="filterFields"
         :category-counts="categoryCounts"
         :total="categoryCandidates.length"
         :categories="filterCategories"
@@ -345,6 +324,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
           <span>Agent 接入</span>
           <small class="sidebar-dev-tag">开发中</small>
         </span>
+        <RouterLink :to="glossaryRoot" class="sidebar-link"><Icon name="book" :size="16" />评测术语</RouterLink>
         <RouterLink to="/about/" class="sidebar-link">
           <Icon name="heart" :size="16" />
           <span>关于</span>
@@ -439,7 +419,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
           :key="filter.key"
           class="filter-chip"
           :aria-label="filter.remove"
-          @click="setFilter(filter.key as CatalogFilterKey, '')"
+          @click="setFilter(filter.key, '')"
         >
           <span
             >{{ filter.label }}：<b>{{ filter.value }}</b></span
@@ -455,9 +435,8 @@ function setFilter(key: CatalogFilterKey, value: string) {
         >
           <div class="category-group-heading">
             <h3>
-              <Icon :name="group.category.glyph" :size="18" />{{
-                group.category.name
-              }}
+              <Icon :name="group.category.glyph" :size="18" />
+              <RouterLink :to="categoryPath(group.category.id)">{{ group.category.name }}</RouterLink>
             </h3>
             <span>{{ group.items.length }} 项</span>
           </div>
@@ -526,8 +505,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
     </p>
     <CatalogFilters
       :query="query"
-      :facets="facets"
-      :inclusion-months="inclusionMonths"
+      :fields="filterFields"
       :category-counts="categoryCounts"
       :total="categoryCandidates.length"
       :categories="filterCategories"

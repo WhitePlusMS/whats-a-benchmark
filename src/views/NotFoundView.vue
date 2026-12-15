@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { DEFAULT_TRACK } from "../content/tracks";
 import { useHead } from "@unhead/vue";
 import { pageHead } from "../lib/pageHead";
 import { useCatalogNavigation } from "../composables/catalogNavigation";
 useHead(pageHead("页面未找到", "未找到该页面，请返回目录查找评测。", ""));
-const { catalogLocation, trackLocations, lastCatalog } = useCatalogNavigation();
+const { trackLocations, lastCatalog } = useCatalogNavigation();
 </script>
 <template>
   <div class="container empty-state not-found">
@@ -11,7 +12,7 @@ const { catalogLocation, trackLocations, lastCatalog } = useCatalogNavigation();
     <p>返回评测目录，可以按名称搜索。</p>
     <RouterLink
       class="primary-button"
-      :to="lastCatalog ? trackLocations[lastCatalog].value : catalogLocation"
+      :to="trackLocations[lastCatalog ?? DEFAULT_TRACK].value"
       >返回评测目录</RouterLink
     >
   </div>

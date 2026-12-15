@@ -1,40 +1,29 @@
+import { benchmarkPath } from "./paths";
 import { computed, shallowRef } from "vue";
 import {
   allBenchmarks,
   benchmarksByTrack,
+  DEFAULT_TRACK,
   getBenchmarkTrack,
   type TrackId,
-  embodiedCategoryById,
-  embodiedTopicById,
+  classification,
+  topicById,
   categoryById,
 } from "../content/catalog";
 import type { CatalogSummary } from "./catalogDelivery";
 
-/** Normalize presentation differences without throwing away meaningful version numbers. */
-export function normalizeName(value: string): string {
-  return value
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[\s_‐‑–—-]/g, "");
+import { searchSections } from "../content/searchSections";
+import { normalizeName } from "./normalizeName";
+export { normalizeName };
+
+function classificationTerms(item: CatalogSummary) {
+  const { category, topic } = classification(item);
+  return [category, categoryById.get(category)?.name, topic, topic && topicById.get(topic)?.name];
 }
 
-// 专题内独立分项的搜索入口与详情锚点共用定义，保持母卡名称检索不变。
-const searchSections = [
-  {
-    benchmarkId: "aa-decision-index-v2-1",
-    name: "AA-Omniscience-Decision",
-    anchor: "aa-omniscience-decision",
-  },
-];
-
 export function benchmarkSearchTarget(item: Pick<CatalogSummary, "id">, query = ""): string {
-  const section = searchSections.find(
-    (entry) =>
-      entry.benchmarkId === item.id &&
-      normalizeName(query.trim()).startsWith(normalizeName(entry.name)),
-  );
-  return `/benchmarks/${item.id}/${section ? `#${section.anchor}` : ""}`;
+  const anchor = profileAnchor(item.id, query);
+  return benchmarkPath(item.id) + (anchor ? "#" + anchor : "");
 }
 
 export function profileAnchor(
@@ -84,25 +73,12 @@ const searchIndex = computed(() => allBenchmarks.filter((item) => item.status ==
       extra.value[item.id] ?? "",
       item.publisher,
       ...item.tags,
-      item.embodied ? "" : categoryById.get(item.category)?.name || "",
-      ...(item.embodied
-        ? [
-            item.embodied.category,
-            embodiedCategoryById.get(item.embodied.category)?.name || "",
-            ...(item.embodied.topic
-              ? [
-                  item.embodied.topic,
-                  embodiedTopicById.get(item.embodied.topic)?.name || "",
-                ]
-              : []),
-          ]
-        : []),
+      ...classificationTerms(item),
     ].join(" "),
   ),
 })));
 
-export function searchBenchmarks(query: string, target: TrackId | boolean = "llm"): CatalogSummary[] {
-  const track = typeof target === "boolean" ? (target ? "embodied" : "llm") : target;
+export function searchBenchmarks(query: string, track: TrackId = DEFAULT_TRACK): CatalogSummary[] {
   const normalized = normalizeName(query.trim());
   if (!normalized) return benchmarksByTrack[track];
   return searchIndex.value

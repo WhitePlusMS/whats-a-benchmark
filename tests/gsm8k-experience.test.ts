@@ -1,3 +1,6 @@
+import { sampleNotes } from "../src/content/sampleNotes";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -7,11 +10,9 @@ import {
   readGsm8kRecord,
   extractGsm8kAnswer,
   checkGsm8kAnswer,
-  isUnknownGsm8kSample,
 } from "../src/content/gsm8kExperience";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import {
   createDeferredDetailAnchor,
@@ -71,12 +72,7 @@ test("GSM8K 提取原始首个匹配，不数值归一、不取最后一条、�
 
 test("GSM8K 已知、缺省、未知、重复 query 不偷换题，URL上下联动保留其他参数与历史", async () => {
   assert.equal(
-    isUnknownGsm8kSample(
-      "gsm8k",
-      ["0", "1"],
-      fixture.samples,
-      "/benchmarks/gsm8k/",
-    ),
+    resolveSampleIndex("gsm8k", "/benchmarks/gsm8k/", ["0", "1"], fixture.samples) === -1,
     true,
   );
   const router = createRouter({
@@ -94,7 +90,7 @@ test("GSM8K 已知、缺省、未知、重复 query 不偷换题，URL上下联�
   const location = scope.run(() =>
     createSampleLocation(router, { data, index, mode, current }),
   )!;
-  await selectSampleFromWalkthrough(router, "public-test-7", "push");
+  await openSampleLink(router, "public-test-7", "push");
   await nextTick();
   assert.equal(index.value, 4);
   assert.equal(router.currentRoute.value.query.other, "kept");
@@ -138,7 +134,8 @@ test("GSM8K 跨页深链和无hash返回等案例布局，失败亦能完成，�
     read("src/views/DetailView.vue"),
     read("src/components/SampleViewer.vue"),
   ]);
-  assert.ok(detail.includes("gsm8k: Gsm8kPilot"));
+  assert.ok(detail.includes("pilots["));
+  assert.ok((await read("src/content/interactivePilots.ts")).includes("Gsm8kPilot.vue"));
   assert.ok(viewer.includes("reload"));
 });
 
@@ -150,7 +147,7 @@ test("GSM8K 仅下载题保留时间轴，答案仍由公共案例卡揭示", as
   assert.ok(pilot.includes('v-if="sample.timeline"'));
   assert.deepEqual(fixture.samples.filter(s => s.timeline).map(s => s.id), ["public-test-7"]);
   assert.deepEqual(fixture.samples[4].timeline?.phases.map(p => p.minutes), [40, 20, 100]);
-  assert.match(viewer, /含参考推导与答案/);
+  assert.match(sampleNotes("gsm8k", "").raw ?? "", /含参考推导与答案/);
   assert.match(viewer, /current\.answer && showAnswer/);
 });
 

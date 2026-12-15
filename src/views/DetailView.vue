@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { interpretationFields } from "../content/interpretation";
+import { glossaryRoot, benchmarkPath } from "../lib/paths";
+import { classification } from "../content/tracks";
 import {
   computed,
   nextTick,
@@ -6,13 +9,12 @@ import {
   onUnmounted,
   ref,
   watch,
-  type Component,
 } from "vue";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
 import { benchmarkHead, pageHead } from "../lib/pageHead";
-import { byId, categoryById, embodiedCategoryById, getBenchmarkTrack, TRACK_META_BY_ID } from "../content/catalog";
+import { byId, categoryById, getBenchmarkTrack, TRACK_META_BY_ID } from "../content/catalog";
 import {
   dataAccessLabels,
   disclosureLabels,
@@ -20,7 +22,8 @@ import {
   reusePolicyLabels,
 } from "../content/labels";
 import { releases } from "../content/releases";
-import { recommendations } from "../lib/comparisonGuide";
+import { categoryPath } from "../content/categories";
+import { discoveryLinks } from "../lib/comparisonGuide";
 import { useComparison } from "../composables/compare";
 import { useCatalogNavigation } from "../composables/catalogNavigation";
 import { groupSourceReferences } from "../lib/sourceReferences";
@@ -32,54 +35,24 @@ import SourceList from "../components/SourceList.vue";
 import Icon from "../components/Icon.vue";
 import SampleViewer from "../components/SampleViewer.vue";
 import BenchmarkDetailHeader from "../components/BenchmarkDetailHeader.vue";
-import TerminalBenchPilot from "../components/TerminalBenchPilot.vue";
-import SweBenchPilot from "../components/SweBenchPilot.vue";
-import RoboQuestPilot from "../components/RoboQuestPilot.vue";
-import ArcAgiPilot from "../components/ArcAgiPilot.vue";
-import BfclPilot from "../components/BfclPilot.vue";
-import CalvinPilot from "../components/CalvinPilot.vue";
-import IfevalPilot from "../components/IfevalPilot.vue";
-import MmmluPilot from "../components/MmmluPilot.vue";
-import LiberoPilot from "../components/LiberoPilot.vue";
-import Gsm8kPilot from "../components/Gsm8kPilot.vue";
-import HumanEvalPilot from "../components/HumanEvalPilot.vue";
-import { humanEvalInitialAnchor } from "../lib/deferredDetailAnchor";
-import type { InteractivePilotId } from "../content/interactivePilots";
+import { detailAnchor } from "../lib/deferredDetailAnchor";
+import { pilots } from "../content/interactivePilots";
 
 const route = useRoute();
 const router = useRouter();
 const item = computed(() =>
   route.meta.details?.get(String(route.meta.benchmarkId || route.params.id)),
 );
-const caseVisuals: Record<InteractivePilotId, Component> = {
-  "terminal-bench-4": TerminalBenchPilot,
-  "swe-bench-verified": SweBenchPilot,
-  roboquest: RoboQuestPilot,
-  "arc-agi-2": ArcAgiPilot,
-  "human-eval": HumanEvalPilot,
-  gsm8k: Gsm8kPilot,
-  libero: LiberoPilot,
-  bfcl: BfclPilot,
-  calvin: CalvinPilot,
-  ifeval: IfevalPilot,
-  mmmlu: MmmluPilot,
-};
-const caseVisual = computed(
-  () => item.value && caseVisuals[item.value.id as InteractivePilotId],
-);
-// 只保留可编辑的练习。带视频等媒体的图解换题后正常卸载。
-const editablePractice = ["ArcAgiPilot", "IfevalPilot"];
+const pilot = computed(() => item.value && pilots[item.value.id]);
 // 页面实例持有进入时的令牌，旧实例不能替下一轮导航确认就绪。
-const entryToken = humanEvalInitialAnchor.token(route.fullPath);
+const entryToken = detailAnchor.token(route.fullPath);
 function reportSamplesReady() {
-  humanEvalInitialAnchor.settled(entryToken);
+  detailAnchor.settled(entryToken);
 }
 const categoryName = computed(() => {
   const benchmark = item.value;
   if (!benchmark) return;
-  return benchmark.embodied
-    ? embodiedCategoryById.get(benchmark.embodied.category)?.name
-    : categoryById.get(benchmark.category)?.name;
+  return categoryById.get(classification(benchmark).category)?.name;
 });
 const statusTone = computed(() => {
   const status = item.value?.researchStatus;
@@ -89,14 +62,10 @@ const statusTone = computed(() => {
 });
 const scoreInterpretation = computed(() => {
   const reading = item.value?.interpretation;
-  return [
-    { key: "judge", label: "谁来评分", value: reading?.judge },
-    {
-      key: "comparison",
-      label: "比较成绩前先核对",
-      value: reading?.comparison,
-    },
-  ].flatMap((row) => (row.value ? [{ ...row, ...row.value }] : []));
+  return interpretationFields.filter(field => field.anchor === "score").flatMap(field => {
+    const note = reading?.[field.key];
+    return note ? [{ ...field, ...note }] : [];
+  });
 });
 const featuredIn = computed(() =>
   releases.filter(
@@ -105,7 +74,9 @@ const featuredIn = computed(() =>
 );
 const { selected, toggle } = useComparison();
 const { trackLocations } = useCatalogNavigation();
-const suggested = computed(() => item.value ? recommendations(item.value) : []);
+const links = computed(() => item.value && discoveryLinks(item.value));
+const readingLinks = computed(() => links.value?.reading ?? []);
+const suggested = computed(() => links.value?.comparisons ?? []);
 const activeSection = ref("samples");
 let sectionObserver: IntersectionObserver | undefined;
 function observeSections() {
@@ -211,10 +182,7 @@ useHead(() => {
         >返回目录</RouterLink
       ><span>/</span>
       <RouterLink
-        :to="{
-          path: TRACK_META_BY_ID[getBenchmarkTrack(item)].path,
-          query: { category: item.embodied?.category || item.category },
-        }"
+        :to="categoryPath(classification(item).category)"
         >{{ categoryName }}</RouterLink
       >
       <span>/</span><span translate="no">{{ item.name }}</span>
@@ -353,7 +321,7 @@ useHead(() => {
           <p class="task-description">
             案例来自
             <RouterLink
-              :to="`/benchmarks/${constituentSample.id}/#samples`"
+              :to="benchmarkPath(constituentSample.id) + '#samples'"
               class="text-link"
               translate="no"
               >{{ constituentSample.name }}</RouterLink
@@ -365,7 +333,7 @@ useHead(() => {
           <RouterLink
             v-for="component in item.composition.items"
             :key="component.id"
-            :to="`/benchmarks/${component.id}/#samples`"
+            :to="benchmarkPath(component.id) + '#samples'"
             ><span translate="no">{{
               byId.get(component.id)?.name
             }}</span></RouterLink
@@ -376,20 +344,17 @@ useHead(() => {
         v-else
         :key="item.id"
         :item="item"
-        :wide-visual="
-          !!caseVisual &&
-          !['swe-bench-verified', 'gsm8k', 'bfcl'].includes(item.id)
-        "
+        :wide-visual="!!pilot && pilot.wide !== false"
         @settled="reportSamplesReady"
       >
-        <template v-if="caseVisual" #visual="{ sample, showAnswer }">
-          <KeepAlive :include="editablePractice">
+        <template v-if="pilot" #visual="{ sample, showAnswer }">
+          <KeepAlive :include="pilot.cache ? undefined : []">
             <component
-              :is="caseVisual"
+              :is="pilot.component"
               :key="sample.id"
               :sample="sample"
               v-bind="
-                ['gsm8k', 'mmmlu'].includes(item.id)
+                pilot.reveal
                   ? { revealed: showAnswer }
                   : {}
               "
@@ -463,7 +428,7 @@ useHead(() => {
               <td>{{ component.group }}</td>
               <th scope="row">
                 <RouterLink
-                  :to="`/benchmarks/${component.id}/`"
+                  :to="benchmarkPath(component.id)"
                   class="text-link"
                   translate="no"
                   >{{ byId.get(component.id)?.name }}</RouterLink
@@ -531,8 +496,8 @@ useHead(() => {
         </div>
       </div>
       <RouterLink to="/guide/#metrics" class="text-link score-guide"
-        >了解不同评分指标</RouterLink
-      >
+        >了解不同评分指标</RouterLink>
+      <RouterLink :to="glossaryRoot" class="text-link score-guide">评测术语</RouterLink>
     </section>
 
     <section id="data" class="detail-section">
@@ -662,7 +627,7 @@ useHead(() => {
           :key="relation.id"
           class="relation-item"
         >
-          <RouterLink :to="`/benchmarks/${relation.id}/`" class="relation-link"
+          <RouterLink :to="benchmarkPath(relation.id)" class="relation-link"
             ><span class="small-badge">{{ relation.label }}</span>
             <div>
               <h3 translate="no">{{ byId.get(relation.id)?.name }}</h3>
@@ -700,6 +665,17 @@ useHead(() => {
       </div>
     </section>
 
+    <section v-if="readingLinks.length" class="detail-section">
+      <h2>同类评测</h2>
+      <div class="relation-list">
+        <article v-for="entry in readingLinks" :key="entry.id" class="relation-item">
+          <RouterLink :to="benchmarkPath(entry.id)" class="relation-link">
+            <h3 translate="no">{{ entry.name }}</h3>
+          </RouterLink>
+          <p>{{ entry.reason }} · {{ entry.subtitle }}</p>
+        </article>
+      </div>
+    </section>
     <section id="sources" class="detail-section">
       <h2>参考资料</h2>
       <p class="section-intro">正文引用编号对应以下原始资料。</p>

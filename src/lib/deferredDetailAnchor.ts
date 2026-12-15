@@ -42,7 +42,7 @@ export function createDeferredDetailAnchor() {
   return { begin, settled, wait, matches, token, cancel };
 }
 
-export const humanEvalInitialAnchor = createDeferredDetailAnchor();
+export const detailAnchor = createDeferredDetailAnchor();
 
 /** Reload can carry an old pixel offset; real Back/Forward restoration still wins. */
 export function preserveSavedDetailPosition(
