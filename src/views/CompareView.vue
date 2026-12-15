@@ -76,6 +76,7 @@ useHead(() => {
   return pageHead(
     title,
     "并排比较评测的任务内容、评分方式、数据访问与使用许可。",
+    "/compare/",
   );
 });
 const inferredCatalog = ref<TrackId>();

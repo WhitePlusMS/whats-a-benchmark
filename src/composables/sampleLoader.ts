@@ -3,14 +3,14 @@ import type { SampleFile } from "../types/benchmark";
 /** 复用构建时的题集契约，避免客户端题型规则再次分叉。 */
 import { sampleSetSchema } from "../content/schema";
 import { fetchJson } from "../lib/fetchJson";
-function readSampleFile(value: unknown, benchmarkId: string): SampleFile {
+export function readSampleFile(value: unknown, benchmarkId: string): SampleFile {
   if (!value || typeof value !== "object" || !("benchmarkId" in value) || value.benchmarkId !== benchmarkId)
     throw new Error("Invalid sample file");
   const { benchmarkId: id, ...payload } = value;
   return { benchmarkId: id, ...sampleSetSchema.parse(payload) };
 }
 
-/** 调用者提供挂载门控，使静态生成阶段只渲染加载状态，不发起浏览器请求。 */
+/** 调用者提供挂载门控，浏览器接管后才请求完整题集。 */
 export function useSampleLoader(
   getBenchmarkId: () => string,
   canLoad: () => boolean,

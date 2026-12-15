@@ -197,8 +197,8 @@ const relationEvidenceExclusions = computed(() => [
 useHead(() => {
   const entry = item.value;
   return entry
-    ? benchmarkHead(entry.name, entry.officialDefinition.summary)
-    : pageHead("评测未加载", "评测详情暂时无法加载，请稍后重试。");
+    ? benchmarkHead(entry, TRACK_META_BY_ID[getBenchmarkTrack(entry)])
+    : pageHead("评测未加载", "评测详情暂时无法加载，请稍后重试。", "");
 });
 </script>
 

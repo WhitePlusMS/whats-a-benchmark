@@ -8,6 +8,17 @@
 - src/styles/comparison.css、src/styles/reading.css 拆出页面样式，移除重复的手机表格和旧选择栏样式。桌面并排展示，手机按维度纵向排列，沿用全站主题。
 - tests/comparisonGuide.test.ts 检查推荐对象、顺序和完整组合。tests/browser/layout.test.ts 检查桌面与移动端数据一致、真实样例切换与独立重试、推荐跳转、筛选和受限样例。
 - npm run build 通过，验证 621 条评测与 628 个内容页。322 项单元测试和 16 项浏览器测试通过。浏览器测试仅在临时副本中指定本机 Chrome，另人工检查 375px 和 1280px 截图。未改动原评测与样例数据。
+- PR #168 同步主分支 #167 时，src/views/CompareView.vue 保留 /compare/ 标准路径和所选评测的动态标题，src/views/DetailView.vue 同时保留搜索元数据和推荐入口。UPDATE_LOG.md 合并两份更新说明。
+
+## 2026-12-15 · P0 搜索与案例预渲染
+
+- src/lib/pageHead.ts、vite.config.ts、src/lib/siteUrl.ts 从部署地址生成标准网址与分享链接。提供 Open Graph、Twitter 摘要卡及现有站点图标。结构化数据涵盖站点、分类目录、评测术语、面包屑、入门文章、对比及关于页，404 排除索引。
+- src/views/ExploreView.vue、DetailView.vue、GuideView.vue、CompareView.vue、AboutView.vue、NotFoundView.vue 提供对应路径和内容信息。标准网址忽略筛选、对比查询和锚点，避免目录地址重复，不改变页面 H1。
+- src/main.ts 和 src/composables/samplePreview.ts 通过 Vite SSG 的页面初始状态传递首题。src/composables/sampleLoader.ts 复用题集验证。src/components/SampleViewer.vue 在首屏提供公开题名、题面与选项，数据到达后沿用原交互。只读取通过现有发布筛选的公开 JSON，不将答案、原始记录或整套样例嵌入页面。组合评测使用其原定组成项，外部或受限案例保留原入口。
+- scripts/sitemap-dates.ts、scripts/postbuild.ts 根据评测资料、组成项、目录相关条目和固定页源文件的 Git 提交时间生成 lastmod，缺乏完整历史时省略，避免刷新部署时间冒充内容修改日期。新增静态标准网址、分享字段、JSON-LD 和案例加载占位检查。
+- GitHub 仓库简介去掉过时的 84 项数字，改为介绍四类内容和使用方式，保留原主页链接。根站点地图入口的独立改动记录在 whiteplusms.github.io 仓库。
+- scripts/postbuild.ts 将 assets/brand/benchmark-icon.png 复制到发布目录 assets/benchmark-icon.png，避免 Node 加载指南组件时直接导入 PNG。
+- 按 GitHub Pages 子路径完成构建和 628 页检查，621 个评测详情中 503 个自有样例与 11 个组成项完成预渲染。390px Chrome 禁用 JS 验证 MMLU、HumanEval、SWE-bench Verified 和 AA Intelligence Index。启用 JS 验证题目切换、原始数据、导航、对比和标准地址。320 项自动化测试通过，逐页核对 628 个网址、时间戳与分享图文件。
 
 ## 2026-12-15 · 移除公开更新日志，精简关于与收录规范
 
