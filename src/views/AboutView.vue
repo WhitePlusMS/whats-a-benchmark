@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useHead } from "@unhead/vue";
+import { pageHead } from "../lib/pageHead";
 import { benchmarksByTrack, TRACKS } from "../content/catalog";
 import { INTERACTIVE_PILOT_IDS } from "../content/interactivePilots";
 import { releases } from "../content/releases";
@@ -8,7 +9,7 @@ import { statsForTrack } from "../lib/catalogQuery";
 import { formatCount } from "../lib/displayFormats";
 import Icon from "../components/Icon.vue";
 
-useHead({ title: "关于与收录规范 · what's a benchmark?" });
+useHead(pageHead("关于与收录规范", "了解本站的评测收录标准、资料来源、核验流程与案例使用规则。"));
 
 const totals = TRACKS.map(({ id }) => statsForTrack(id));
 const totalBenchmarks = TRACKS.reduce((sum, { id }) => sum + benchmarksByTrack[id].length, 0);

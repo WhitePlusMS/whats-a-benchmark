@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { readFile, writeFile, copyFile, mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { parseFragment } from "parse5";
 import { loadContent } from "./content-pipeline";
 import { verifyBuild } from "./verify-public-output";
 import {
@@ -29,9 +30,27 @@ export async function finishSite(directory: string) {
     "about/",
     ...benchmarks.map((b) => `benchmarks/${b.id}/`),
   ];
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
   for (const route of routes) {
     const html = await readFile(`${directory}/${route}index.html`, "utf8");
     assert(html.includes("<h1"), `Missing prerendered content: ${route}`);
+    const head = parseFragment(html.slice(0, html.indexOf("</head>")));
+    const pageTitles: string[] = [];
+    const summaries: string[] = [];
+    for (const node of head.childNodes) {
+      if (!("tagName" in node)) continue;
+      if (node.tagName === "title") {
+        const text = node.childNodes[0];
+        pageTitles.push(text && "value" in text ? text.value.trim() : "");
+      }
+      if (node.tagName === "meta" && node.attrs.some(a => a.name === "name" && a.value === "description"))
+        summaries.push(node.attrs.find(a => a.name === "content")?.value.trim() ?? "");
+    }
+    assert(pageTitles.length === 1 && pageTitles[0] && !titles.has(pageTitles[0]), "缺少或重复标题：" + route);
+    assert(summaries.length === 1 && summaries[0] && !descriptions.has(summaries[0]), "缺少或重复摘要：" + route);
+    titles.add(pageTitles[0]);
+    descriptions.add(summaries[0]);
     if (route.startsWith("benchmarks/")) {
       const id = route.split("/")[1];
       const url = (process.env.BASE_PATH || "/") + detailPath(id);

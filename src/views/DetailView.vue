@@ -11,6 +11,7 @@ import {
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
+import { benchmarkHead, pageHead } from "../lib/pageHead";
 import { byId, categoryById, embodiedCategoryById, getBenchmarkTrack, TRACK_META_BY_ID } from "../content/catalog";
 import {
   dataAccessLabels,
@@ -191,17 +192,12 @@ const relationEvidenceExclusions = computed(() => [
   ...(item.value?.officialDefinition.sourceUrls || []),
   ...(item.value?.interpretation?.versionChanges?.sourceUrls || []),
 ]);
-useHead(() => ({
-  title: `${item.value?.name || "未找到评测"} · what's a benchmark?`,
-  meta: [
-    {
-      name: "description",
-      content:
-        item.value?.officialDefinition.summary ||
-        "了解 AI 评测的任务、样例与评分方法。",
-    },
-  ],
-}));
+useHead(() => {
+  const entry = item.value;
+  return entry
+    ? benchmarkHead(entry.name, entry.officialDefinition.summary)
+    : pageHead("评测未加载", "评测详情暂时无法加载，请稍后重试。");
+});
 </script>
 
 <template>
