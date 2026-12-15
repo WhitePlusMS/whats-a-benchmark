@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useHead } from "@unhead/vue";
+import { pageHead } from "../lib/pageHead";
 import { useCatalogNavigation } from "../composables/catalogNavigation";
-useHead({ title: "页面未找到 · what's a benchmark?" });
+useHead(pageHead("页面未找到", "未找到该页面，请返回目录查找评测。"));
 const { catalogLocation, trackLocations, lastCatalog } = useCatalogNavigation();
 </script>
 <template>

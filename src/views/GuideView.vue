@@ -5,11 +5,12 @@ import type { Benchmark } from "../types/benchmark";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { ref, shallowRef, watch } from "vue";
 import { useHead } from "@unhead/vue";
+import { pageHead } from "../lib/pageHead";
 import { useRoute } from "vue-router";
 import Icon from "../components/Icon.vue";
 import SampleViewer from "../components/SampleViewer.vue";
 
-useHead({ title: "用真实案例看懂 Benchmark · what's a benchmark?" });
+useHead(pageHead("评测入门", "跟随真实案例理解评测任务、模型输入、预期输出与评分方法。"));
 
 const availableExamples = availableGuideExamples();
 const active = shallowRef(availableExamples[0]);

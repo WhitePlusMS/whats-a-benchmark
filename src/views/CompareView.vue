@@ -3,6 +3,7 @@ import { useRoute, useRouter } from "vue-router";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { computed, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
+import { pageHead } from "../lib/pageHead";
 import {
   categoryById,
   getBenchmarkTrack,
@@ -24,7 +25,6 @@ import ComparisonCell, {
 import { useCatalogNavigation } from "../composables/catalogNavigation";
 import { COMPARISON_LIMIT } from "../lib/comparison";
 import { useComparison } from "../composables/compare";
-useHead({ title: "评测对比 · what's a benchmark?" });
 const { selected, toggle, clear } = useComparison();
 const shareStatus = ref("");
 const shareUrl = ref("");
@@ -61,6 +61,11 @@ const items = computed(() =>
     .map((id) => route.meta.details?.get(id))
     .filter((item): item is Benchmark => !!item),
 );
+useHead(() => {
+  const names = items.value.map((item) => item.name);
+  const title = names.length > 1 ? names.join(" vs ") : "评测对比";
+  return pageHead(title, "并排比较评测的任务内容、评分方式、数据访问与使用许可。");
+});
 const inferredCatalog = ref<TrackId>();
 watch(items, (entries) => {
   if (!entries.length || inferredCatalog.value) return;

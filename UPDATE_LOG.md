@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-15 · 独立页面标题与摘要
+
+- package.json、package-lock.json 将 @unhead/vue 从 3.4.1 对齐到 vite-ssg 使用的 2.1.17，避免两套页面头部管理器并存。index.html 移除固定标题和通用摘要，改由页面生成。
+- src/lib/pageHead.ts 统一「内容名称 · 到底测什么？」规则。src/views/DetailView.vue 取评测名称和已有定义摘要，避免重复前缀。保留原 H1、正文、案例、样式及交互。
+- src/views/ExploreView.vue 为首页保留双语品牌，为其他目录使用分类简称与分类介绍。src/views/CompareView.vue 按所选条目动态命名，未选足两项时显示评测对比。src/views/GuideView.vue、AboutView.vue、ChangelogView.vue、NotFoundView.vue 分别提供入门、关于、更新日志及未找到页的标题和说明。
+- scripts/postbuild.ts 在静态输出阶段核实每个收录页面仅有一份非空标题和描述，跨页面重复时阻止构建并报告路径。旧地址跳转与 404 不纳入唯一性检查。
+- 以 /whats-a-benchmark/ 构建并通过类型检查，629 个页面标题、摘要均唯一。逐一核对 621 个评测标题，Chrome 实测直达、返回目录、浏览器后退和双评测对比通过。SWE-bench Verified 的正文 HTML 与修改页面模板前一致。
+
 ## 2026-12-15 · 移除独立发布资料页
 
 - 发布资料只覆盖部分模型，单独按月展示容易让读者误以为这是完整发布记录。删除 src/views/ReleasesView.vue，清理 src/styles/reading.css 的专用样式和 src/lib/displayFormats.ts 的月份分组函数。

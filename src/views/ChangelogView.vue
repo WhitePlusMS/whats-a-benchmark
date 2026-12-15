@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useHead } from "@unhead/vue";
+import { pageHead } from "../lib/pageHead";
 import { changelogGroups, type ChangelogTag } from "../content/changelog";
 import Icon from "../components/Icon.vue";
 
-useHead({ title: "更新日志 · what's a benchmark?" });
+useHead(pageHead("更新日志", "按日期查看新增的评测、案例、资料修订和网站功能更新。"));
 
 const activeTag = ref<"all" | ChangelogTag>("all");
 const visibleDays = ref(6);
