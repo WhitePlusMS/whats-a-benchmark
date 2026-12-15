@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-15 · 修订九项评测的版本、案例和成绩说明
+
+- content/benchmarks/finance-last-exam.json 按论文表 8 修正输入规模、交付物和两种题面共用的评分门槛。atlas-finance.json 切换到 12 月 11 日的 v2.0.0，更新评分和环境，保留两条带版本标记的旧案例并新增希尔顿建模任务。
+- osworld-2-1.json、terminal-bench-4.json 和 wandr.json 说明运行方式、框架及内部子集的差异，避免将跨环境或综合分读作单项成绩。anthropic-eci.json 引用趋势图和 METR 斜率估计，保留指数用途说明。
+- aa-video-t2v.json 和 aa-video-i2v.json 新增公开有声提示概述和原帖、剪辑入口，说明输入图和投票记录的限制。conceptual-reasoning-index.json 补充 LMCA 表 2 示例，区分首发口径、专家评分和相关系数。
+- 基于已交付资料编辑，未重跑模型或重新发布媒体。npm run validate 通过，621 项、1,143 条样例。
+
 ## 2026-12-15 · 统一目录搜索与精选对比入口，补充旧研究链接导航
 
 - src/content/searchSections.ts 维护任务词，src/lib/search.ts、catalogQuery.ts 和 src/views/ExploreView.vue 复用搜索索引、术语匹配和链接样式。相关页面独立展示，不改变评测计数。
