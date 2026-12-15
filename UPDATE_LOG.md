@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-15 · 统一目录搜索与精选对比入口，补充旧研究链接导航
+
+- src/content/searchSections.ts 维护任务词，src/lib/search.ts、catalogQuery.ts 和 src/views/ExploreView.vue 复用搜索索引、术语匹配和链接样式。相关页面独立展示，不改变评测计数。
+- src/lib/featuredComparisons.ts、comparisonGuide.ts 和 src/views/DetailView.vue 统一推荐链接，补齐三项组合入口并保留手动列序。README.md、README_ZH.md 补充旧研究链接对应的公开导航。
+- tests/comparisonGuide.test.ts、tests/search-pages.test.ts 覆盖反向推荐、任务词、别名和无效查询。334 项测试与 671 页构建通过，Chrome 在 320、390、1440 像素宽度验证搜索和对比跳转。
+
 ## 2026-12-15 · 发布学习导航并清理已合并分支
 
 - 将 comparison-redesign 工作树独有的 #168 上线说明原文补入 UPDATE_LOG.md，避免清理工作树时遗失。#171 的页面、样例及验证范围见下文。

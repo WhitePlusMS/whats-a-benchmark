@@ -1,7 +1,7 @@
 import { allBenchmarks, byId, classification } from "../content/catalog";
 import type { Benchmark } from "../types/benchmark";
 import { COMPARISON_LIMIT } from "./comparison";
-import { comparisonLink, starters } from "./featuredComparisons";
+import { comparisonLink, featuredFor, starters } from "./featuredComparisons";
 
 const peersByCategory = new Map<string, typeof allBenchmarks>();
 for (const entry of allBenchmarks) {
@@ -49,16 +49,12 @@ function comparisons(item: Benchmark, matches: ReturnType<typeof relatedPeers>["
     id,
     name: byId.get(id)?.name,
     reason,
-    to: comparisonLink([item.id, id]),
+    to: comparisonLink(featuredFor([item.id, id])?.ids ?? [item.id, id]),
   }));
 }
 
 export function comparisonInsight(items: Benchmark[]) {
-  const match = starters.find(
-    (group) =>
-      group.ids.length === items.length &&
-      items.every((item) => group.ids.includes(item.id)),
-  );
+  const match = featuredFor(items.map(item => item.id));
   if (match) return match.insight;
   if (items.length === 2) {
     for (const item of items) {
@@ -97,6 +93,7 @@ export function discoveryLinks(item: Benchmark) {
   const comparisonsForItem = comparisons(item, candidates.matches);
   return {
     comparisons: comparisonsForItem,
+    group: starters.find(group => group.ids.length > 2 && group.ids.includes(item.id)),
     reading: reading(item, candidates, new Set(comparisonsForItem.map(pair => pair.id))),
   };
 }

@@ -64,6 +64,14 @@
 3. 选择两到三项相关评测，比较任务和评测条件，需要分享时复制对比链接。
 4. 沿着来源链接查看原始资料，或通过阅读指南继续了解评测。
 
+## 从旧研究链接找到评测
+
+如果旧的 `docs/research/` 链接失效，可在[评测目录](https://whiteplusms.github.io/whats-a-benchmark/)按名称搜索，或直接查看以下公开页面及原始出处。
+
+- [HumanEval](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/human-eval/) · [SWE-bench Pro](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/swe-bench-pro/) · [Aider Polyglot](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/aider-polyglot/)
+- [Terminal-Bench 2.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/terminal-bench-2-1/) · [DeepSWE v1.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/deep-swe-v1-1/) · [Agents’ Last Exam](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/agents-last-exam/)
+- [FrontierCode 1.1 Main](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/frontiercode-1-1-main/) · [MRCR v2 (DeepMind)](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/mrcr-v2/) · [HealthBench Hard](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/healthbench-hard/)
+
 ## 资料来源
 
 内容依据评测发布者的论文、项目主页、官方仓库和数据说明整理。模型发布报告用于了解评测的采用情况和已报告的结果。

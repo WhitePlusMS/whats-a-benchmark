@@ -9,7 +9,7 @@ import {
   DEFAULT_TRACK,
   type TrackId,
 } from "../content/catalog";
-import { searchBenchmarks } from "./search";
+import { searchBenchmarks, searchPages } from "./search";
 import type { CatalogSummary } from "./catalogDelivery";
 export type CatalogSort = "featured" | "name" | "year" | "included";
 export type CatalogView = "grid" | "list";
@@ -91,6 +91,7 @@ export function createCatalogQuery(router: Router) {
         categories.flatMap((category) => category.topics ?? []).find((topic) => topic.id === id);
     }),
     results,
+    pageMatches: computed(() => searchPages(query.value.q)),
     groupedResults,
     hasFilters,
     stats: computed(() => statsForTrack(currentTrack.value)),

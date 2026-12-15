@@ -38,6 +38,7 @@ const {
   isEmbodied,
   query,
   results,
+  pageMatches,
   groupedResults,
   currentCategory,
   stats,
@@ -336,7 +337,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
     <section class="results-section">
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {{ query.q ? `搜索“${query.q}”，` : "" }}找到
-        {{ formatCount(results.length) }} 项评测。
+        {{ formatCount(results.length) }} 项评测。{{ pageMatches.length ? "另有 " + pageMatches.length + " 个相关页面。" : "" }}
       </p>
       <div class="results-toolbar">
         <div>
@@ -428,6 +429,11 @@ function setFilter(key: CatalogFilterKey, value: string) {
           ><Icon name="close" :size="14" /></button
         ><button class="clear-all" @click="relaxFilters">清除筛选</button>
       </div>
+      <nav v-if="pageMatches.length" aria-label="相关页面" class="catalog-filter-bar">
+        <RouterLink v-for="page in pageMatches" :key="page.path" :to="page.path" class="text-link">
+          {{ page.label }} <Icon name="up" :size="14" />
+        </RouterLink>
+      </nav>
       <div v-if="cachedGroups.length" v-show="groupedResults.length">
         <section
           v-for="(group, groupIndex) in cachedGroups"
@@ -467,7 +473,7 @@ function setFilter(key: CatalogFilterKey, value: string) {
           :show-inclusion-date="!!query.included || query.sort === 'included'"
         />
       </div>
-      <div v-if="!results.length && !(query.q.trim() && searchState === 'loading')" class="empty-state">
+      <div v-if="!results.length && !pageMatches.length && !(query.q.trim() && searchState === 'loading')" class="empty-state">
         <Icon name="search" :size="30" />
         <h3>未找到匹配的评测</h3>
         <p>

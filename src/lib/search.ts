@@ -1,4 +1,4 @@
-import { benchmarkPath } from "./paths";
+import { benchmarkPath, termPath } from "./paths";
 import { computed, shallowRef } from "vue";
 import {
   allBenchmarks,
@@ -9,10 +9,14 @@ import {
   classification,
   topicById,
   categoryById,
+  categoryPages,
+  TRACKS,
 } from "../content/catalog";
 import type { CatalogSummary } from "./catalogDelivery";
 
-import { searchSections } from "../content/searchSections";
+import { searchSections, taskKeywords } from "../content/searchSections";
+import { matchingTerms, terms } from "../content/glossary";
+import { featuredFor } from "./featuredComparisons";
 import { normalizeName } from "./normalizeName";
 export { normalizeName };
 
@@ -73,10 +77,40 @@ const searchIndex = computed(() => allBenchmarks.filter((item) => item.status ==
       extra.value[item.id] ?? "",
       item.publisher,
       ...item.tags,
+      taskKeywords[item.id],
       ...classificationTerms(item),
     ].join(" "),
   ),
 })));
+
+function comparisonPage(query: string) {
+  const parts = query.split(/vs\.?|对比|和|与/);
+  if (parts.length < 2) return;
+  const items: CatalogSummary[] = [];
+  for (const part of parts) {
+    const match = searchIndex.value.find(({ names, item }) => names.includes(part) || normalizeName(item.id) === part);
+    if (!match) return;
+    items.push(match.item);
+  }
+  const group = featuredFor(items.map(item => item.id));
+  if (group) return { path: group.path, label: items.map(item => item.name).join(" vs ") };
+}
+
+export function searchPages(text: string) {
+  const query = normalizeName(text);
+  if (!query) return [];
+  const comparison = comparisonPage(query);
+  if (comparison) return [comparison];
+  const matches = (name: string) => normalizeName(name) === query;
+  const links = matchingTerms(text.normalize("NFKC")).map(id => ({ path: termPath(id), label: terms[id].name }));
+  for (const track of TRACKS) {
+    if (matches(track.shortName) || matches(track.name)) links.push({ path: track.path, label: track.shortName });
+  }
+  for (const { category, path } of categoryPages) {
+    if (matches(category.name) || matches(category.id)) links.push({ path, label: category.name });
+  }
+  return links;
+}
 
 export function searchBenchmarks(query: string, track: TrackId = DEFAULT_TRACK): CatalogSummary[] {
   const normalized = normalizeName(query.trim());
