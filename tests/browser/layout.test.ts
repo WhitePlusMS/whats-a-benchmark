@@ -154,7 +154,8 @@ test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶�
     [320, 1440],
     [320, 360, 375, 380, 381, 700, 701, 780, 781, 1280],
     async (width) => {
-      assert.ok(await guide.isVisible());
+      assert.equal(await guide.isVisible(), width > 780);
+      assert.equal(await header.getByRole("button", { name: "学习资源" }).isVisible(), width <= 780);
       for (const button of await header
         .locator("a:visible, button:visible")
         .all()) {
@@ -591,4 +592,30 @@ test("交互图解可加载，限定题目和主动揭示的答案遵循原有�
   } finally {
     await page.close();
   }
+});
+
+test("手机学习菜单、六类案例、分数练习与术语回链", async t => {
+  const page = await visit("/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.getByRole("button", { name: "学习资源" });
+  await menu.click();
+  await page.locator("#learning-menu").getByText("评测入门").click();
+  await page.locator(".guide-task-switch").waitFor();
+  const buttons = await page.locator(".guide-task-switch button").all();
+  assert.equal(buttons.length, 6);
+  for (const button of buttons) {
+    await button.click();
+    await page.locator("#guide-example .sample-viewer:not(.sample-preview)").waitFor();
+    await page.locator("#guide-example .score-terms a").first().waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.locator(".guide-comparison summary").click();
+  await page.getByText(/首次通过的只有/).waitFor();
+  await menu.click();
+  await page.locator("#learning-menu").getByText("评测术语").click();
+  await page.locator(".entry").filter({ hasText: "字符错误率" }).click();
+  await page.getByRole("link", {name:"FLEURS", exact:true}).click();
+  await page.locator("#score .score-terms a").filter({hasText:"字符错误率"}).click();
+  await page.waitForURL(origin + "/glossary/cer/");
 });

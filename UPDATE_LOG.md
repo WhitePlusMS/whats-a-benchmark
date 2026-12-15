@@ -1,5 +1,25 @@
 # 更新说明
 
+## 2026-12-15 · 学习入口改版送审与历史分支核查
+
+- 将下方列出的导航、入门、术语及测试改动集中在 codex/benchmark-learning-navigation 分支送审，目标为 main。此次仅补充 UPDATE_LOG.md 记录，不改发布流程。
+- 核对 GitHub 与本地分支，#161 至 #170 的分支末次提交均匹配已合并 PR，合并结果均在 main。远端旧分支已删除，本地仍有十个分支，其中三个关联工作树。comparison-redesign 的工作树有未提交的 UPDATE_LOG.md，保留现场。未删除分支或工作树。
+
+## 2026-12-15 · 统一学习入口、补齐四个方向的案例与术语回链
+
+- src/lib/paths.ts、src/lib/pages.ts、src/App.vue、src/views/ExploreView.vue、src/styles/layout.css 共用学习入口与路由配置，解决桌面入口不对称、手机术语难找、页脚分类混放。桌面并列，手机使用原生弹出菜单，页脚分列评测目录、学习资源和站点信息。Agent 接入仍标注开发中，纠错和 GitHub 保留在底栏。
+- src/content/guideExamples.ts、src/views/GuideView.vue、src/styles/guide.css 复用既有目录与 SampleViewer，新增 LIBERO、GenEval、FLEURS。仅选择已发布条目，调整六项布局、来源提示和页面摘要，增加可展开的 90 分与 85 分教学算例。未改评测样例或运行模型。
+- src/content/termIds.ts、src/content/glossary.ts、src/views/GlossaryView.vue 新增任务成功率、pass^k、全条件通过率、人类偏好、CER、WER 和延迟。沿用既有定义、示例、边界、来源和静态路由，补充词条匹配规则。
+- src/components/ScoreTerms.vue、src/views/DetailView.vue 和入门页从指标、解读及词条已有的评测关系生成去重链接，共用 termPath。无相符词条时不插入猜测链接。最终产物中 326 个详情页包含 406 条术语直链，16 项均有入口，逐条检查目的文件与词条关联回链。
+- tests/discovery.test.ts、tests/browser/layout.test.ts、tests/sample-viewer-lifecycle.test.ts 覆盖路由唯一性、方向覆盖、易混指标、菜单、评分练习、案例切换和撤回。全量 332 项首跑 331 项通过，原撤回测试写死三个案例，改为读取真实案例配置后复跑相关两组 12 项全部通过。最终 vue-tsc、生产构建（621 条评测、671 个静态页和 404）和本机 Chrome 三项相关浏览器测试通过。未推送或部署。
+- UPDATE_LOG.md 记录本次修改、原因、影响与验证范围。
+
+## 2026-12-15 · 核查评测入门、术语与页脚导航
+
+- 仅更新 UPDATE_LOG.md，记录首页学习入口不一致及页脚分组原因。未改页面、数据、构建或发布配置。
+- 对照 App.vue、ExploreView.vue、GuideView.vue、GlossaryView.vue 和 DetailView.vue。页脚把两个学习链接追加在方向列表后，页头只有入门，术语入口在桌面侧栏，390px 首页只保留页脚术语直链。
+- 本地 Chrome 在 1440px 和 390px 均通过页头进入入门页，切换 CMMLU、HumanEval、τ-bench 并加载案例，经 9 项术语目录、pass@k 到达 HumanEval #score。未验证线上流量或全部外链。
+
 ## 2026-12-15 · 统一页面与分类规则，修复专题漏搜，收敛 22 项特例
 
 本次在 codex/benchmark-topics 的已有改动上继续处理。范围为 Benchmark 站点，不涉及 Git Graph 插件和个人主页。以下路径相对项目根目录，保留既有样例、附件、许可证、旧链接及撤回校验。

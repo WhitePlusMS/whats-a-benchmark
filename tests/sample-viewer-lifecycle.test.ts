@@ -232,17 +232,12 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
 
 test("指南在默认案例撤回后选择仍有详情的案例，全部撤回后仍能阅读评分说明", async (t) => {
   // 草稿在生成阶段已经排除，模拟查看器实际读到的公开目录。
-  const guideIds = ["cmmlu", "human-eval", "tau-bench"];
+  const { availableGuideExamples } = await import("../src/content/guideExamples");
   const { byId } = await import("../src/content/catalog");
-  const saved = new Map(byId);
-  const template = byId.get("livebench")!;
-  for (const id of guideIds) byId.set(id, { ...template, id, name: id });
+  const examples = availableGuideExamples();
+  assert.ok(examples.length > 0);
   t.after(() => {
-    for (const id of guideIds) {
-      const original = saved.get(id);
-      if (original) byId.set(id, original);
-      else byId.delete(id);
-    }
+    for (const { benchmarkId, item } of examples) byId.set(benchmarkId, item);
   });
   const Guide = await component("views/GuideView.vue");
   const router = createRouter({
@@ -254,17 +249,17 @@ test("指南在默认案例撤回后选择仍有详情的案例，全部撤回�
   });
   await router.push("/guide/");
   router.currentRoute.value.meta.details = (await import("./fixtures/fullCatalog")).byId;
-  for (const [index, id] of guideIds.entries()) {
-    byId.delete(id);
+  for (const [index, example] of examples.entries()) {
+    byId.delete(example.benchmarkId);
     const app = createSSRApp(Guide).use(router).use(createHead());
     const html = await renderToString(app);
     const detailLinks = [...html.matchAll(/href="(\/benchmarks\/[^"]+)"/g)].map(
       (match) => match[1],
     );
-    const nextId = guideIds[index + 1];
+    const nextId = examples[index + 1]?.benchmarkId;
     assert.deepEqual(detailLinks, nextId ? [`/benchmarks/${nextId}/`] : []);
     assert.match(html, /id="metrics"/);
-    assert.doesNotMatch(html, /答一道题/);
+    assert.ok(!html.includes(example.label));
   }
 });
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { glossaryRoot } from "../lib/paths";
+import { learningLinks } from "../lib/paths";
 import { classification } from "../content/tracks";
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useHead } from "@unhead/vue";
@@ -315,6 +315,9 @@ function setFilter(key: CatalogFilterKey, value: string) {
         @change="setFilter"
       />
       <nav class="sidebar-links" aria-label="站点入口">
+        <RouterLink v-for="link in learningLinks" :key="link.path" :to="link.path" class="sidebar-link">
+          <Icon :name="link.icon" :size="16" />{{ link.label }}
+        </RouterLink>
         <span
           class="sidebar-link is-disabled"
           aria-disabled="true"
@@ -324,7 +327,6 @@ function setFilter(key: CatalogFilterKey, value: string) {
           <span>Agent 接入</span>
           <small class="sidebar-dev-tag">开发中</small>
         </span>
-        <RouterLink :to="glossaryRoot" class="sidebar-link"><Icon name="book" :size="16" />评测术语</RouterLink>
         <RouterLink to="/about/" class="sidebar-link">
           <Icon name="heart" :size="16" />
           <span>关于</span>

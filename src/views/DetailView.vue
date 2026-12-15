@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { interpretationFields } from "../content/interpretation";
-import { glossaryRoot, benchmarkPath } from "../lib/paths";
+import ScoreTerms from "../components/ScoreTerms.vue";
+import { guideRoot, glossaryRoot, benchmarkPath } from "../lib/paths";
 import { classification } from "../content/tracks";
 import {
   computed,
@@ -495,8 +496,12 @@ useHead(() => {
           </ul>
         </div>
       </div>
-      <RouterLink to="/guide/#metrics" class="text-link score-guide"
-        >了解不同评分指标</RouterLink>
+      <ScoreTerms
+        :item="item"
+        :context="[...scoreInterpretation, ...item.limitations].map(row => row.text).join(' ')"
+      />
+      <RouterLink :to="guideRoot + '#metrics'" class="text-link score-guide"
+        >分数怎么比较</RouterLink>
       <RouterLink :to="glossaryRoot" class="text-link score-guide">评测术语</RouterLink>
     </section>
 

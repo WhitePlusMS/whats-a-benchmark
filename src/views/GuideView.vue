@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { glossaryRoot, benchmarkPath } from "../lib/paths";
+import ScoreTerms from "../components/ScoreTerms.vue";
+import { guideRoot, glossaryRoot, benchmarkPath } from "../lib/paths";
 import { availableGuideExamples } from "../content/guideExamples";
 import { loadBenchmark } from "../content/detailLoader";
 import type { Benchmark } from "../types/benchmark";
@@ -11,7 +12,7 @@ import { useRoute } from "vue-router";
 import Icon from "../components/Icon.vue";
 import SampleViewer from "../components/SampleViewer.vue";
 
-useHead(pageHead("评测入门", "从真实案例入门 AI 评测，读懂 Benchmark 的任务要求、模型输入、预期输出和评分指标，了解比较不同模型分数时需要核对哪些测试条件。", "/guide/", "Article"));
+useHead(pageHead("评测入门", "从选择题、编程、工具调用、机器人操作、文生图和语音识别入门 AI 评测，用真实案例读懂任务与评分，再练习比较两个分数。", guideRoot, "Article"));
 
 const availableExamples = availableGuideExamples();
 const active = shallowRef(availableExamples[0]);
@@ -135,9 +136,10 @@ function alignInitialScoreAnchor() {
             <dd>{{ active.boundary }}</dd>
           </div>
         </dl>
+        <ScoreTerms :item="item" :context="[active.scoring, active.boundary].join(' ')" v-if="item" />
         <div class="guide-example-footnote">
           <p>
-            原题与原始记录来自官方；中文说明为本站整理。这里用于阅读案例，未执行评测。
+            案例来源见原始记录，中文解读由本站整理。本站未运行这些评测。
           </p>
           <a
             :href="active.source"
@@ -174,10 +176,17 @@ function alignInitialScoreAnchor() {
           </p>
         </li>
       </ol>
-      <RouterLink :to="glossaryRoot" class="text-link">查阅评测术语和计算示例</RouterLink>
+      <h3>为什么 90 分不一定胜过 85 分？</h3>
       <p class="guide-score-takeaway">
-        比较两个分数前，先对齐评测版本、题目范围和运行条件。分数反映的是这些条件下的表现。
+        假设两款模型做同一组 100 道编程题。A 每题能试 5 次，有 90 题至少通过一次。B 每题只试 1 次，通过了 85 题。
+        如果产品只能提交一次，你会选谁？
       </p>
+      <details class="guide-comparison">
+        <summary>把两者都限制为一次，看看结果</summary>
+        <p>假设 A 有 12 题靠重试才通过，首次通过的只有 90 − 12 = 78 题。按首次通过数比较，这次 B 多通过了 7 题。</p>
+        <p>这是教学假设。只知道 pass@5 为 90%，无法反推出首次成绩。还要核对题集版本、工具权限、采样设置、时间和计算预算。</p>
+      </details>
+      <RouterLink :to="glossaryRoot" class="text-link">查阅评测术语和计算示例</RouterLink>
     </section>
 
     <section class="guide-next" aria-labelledby="next-title">
