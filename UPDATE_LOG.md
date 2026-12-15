@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-16 · 新增 15 项评测与案例
+
+- content/benchmarks 和 content/reviews 新增同名卡片及七字段核验记录。包括 gaia2、swe-polybench-verified、longbench-pro、robomme、workbuddy-bench-office、aisle-ai-scientists-last-exam、agentif、rgb-rag-benchmark、followbench、finance-reasoning、typesafe-workflow-evals、aa-speech-to-speech-index-v2-1、atlas-finance-aa、davis-2017、publaynet。每项保留一条具体案例，语音指数采用 Sierra 英语换货任务，未把方法介绍算作真题。
+- content/brands.json 与 src/content/schema.ts 登记十个发布方托管标识和精确地址，其余复用已有品牌。外部图片不可用时沿用文字回退。atlas-finance.json 补齐 v2 依据，osworld-2-1.json 标明两种计时方式。
+- tests/benchmark-intake.test.ts 增加三项回归检查，覆盖成员样题、母版与衍生版、全集与样例的材料规模。依据 DSH 资料编辑，未复跑模型。内容验证通过（636 项、1,158 条样例）。首轮 334 项单测、20 项本机 Chrome 布局测试及构建通过，三项新增回归单独通过。
+
 ## 2026-12-15 · 修订九项评测的版本、案例和成绩说明
 
 - content/benchmarks/finance-last-exam.json 按论文表 8 修正输入规模、交付物和两种题面共用的评分门槛。atlas-finance.json 切换到 12 月 11 日的 v2.0.0，更新评分和环境，保留两条带版本标记的旧案例并新增希尔顿建模任务。
