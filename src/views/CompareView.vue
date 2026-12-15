@@ -64,7 +64,7 @@ const items = computed(() =>
 useHead(() => {
   const names = items.value.map((item) => item.name);
   const title = names.length > 1 ? names.join(" vs ") : "评测对比";
-  return pageHead(title, "并排比较评测的任务内容、评分方式、数据访问与使用许可。");
+  return pageHead(title, "并排比较评测的任务内容、评分方式、数据访问与使用许可。", "/compare/");
 });
 const inferredCatalog = ref<TrackId>();
 watch(items, (entries) => {

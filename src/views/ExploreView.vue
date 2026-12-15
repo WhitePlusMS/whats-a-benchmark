@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useHead } from "@unhead/vue";
-import { pageHead } from "../lib/pageHead";
+import { catalogHead } from "../lib/pageHead";
 import {
   benchmarksByTrack,
   categoriesByTrack,
@@ -50,10 +50,7 @@ const selectedParent = computed(() => filterCategories.value.find((category) =>
   category.id === query.value.category || category.topics?.some((topic) => topic.id === query.value.category),
 ));
 const inclusionMonths = computed(() => catalogInclusionMonths(visibleBenchmarks.value));
-useHead(() => {
-  const track = trackMeta.value;
-  return pageHead(track.id === "llm" ? "what's a benchmark?" : track.shortName, track.description);
-});
+useHead(() => catalogHead(trackMeta.value, visibleBenchmarks.value));
 const showFilters = ref(false);
 const isMobile = ref(false);
 const searchInput = ref<HTMLInputElement>();

@@ -6,6 +6,9 @@ const base = process.env.BASE_PATH || "/";
 
 // GitHub Actions supplies the repository path; local builds work at the root.
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_SITE_URL": JSON.stringify(process.env.SITE_URL || ""),
+  },
   plugins: [
     vue(),
     {

@@ -8,10 +8,14 @@ import {
   healthcareCategoryId,
   legacyHealthcarePath,
 } from "../src/content/healthcareRoute";
+import { resolveSiteUrl } from "../src/lib/siteUrl";
+import { sitemapDates } from "./sitemap-dates";
 import { detailPath } from "../src/content/directory";
 export async function finishSite(directory: string) {
   const workspace = await loadContent();
   const benchmarks = workspace.entries;
+  const siteUrl = resolveSiteUrl(process.env.SITE_URL);
+  await copyFile("assets/brand/benchmark-icon.png", join(directory, "assets/benchmark-icon.png"));
 
   // Pages needs an actual 404.html; known routes already have their own index.html.
   await copyFile(
@@ -37,8 +41,24 @@ export async function finishSite(directory: string) {
     const head = parseFragment(html.slice(0, html.indexOf("</head>")));
     const pageTitles: string[] = [];
     const summaries: string[] = [];
+    const canonical: string[] = [];
+    const social = new Map<string, string>();
+    let schemas = 0;
     for (const node of head.childNodes) {
       if (!("tagName" in node)) continue;
+      const attr = (key: string) => node.attrs.find(a => a.name === key)?.value;
+      if (node.tagName === "link" && attr("rel") === "canonical")
+        canonical.push(attr("href") ?? "");
+      if (node.tagName === "meta")
+        social.set(attr("property") ?? attr("name") ?? "", attr("content") ?? "");
+      if (node.tagName === "script" && attr("type") === "application/ld+json") {
+        const json = node.childNodes[0];
+        assert(json && "value" in json, "空结构化数据：" + route);
+        const graph: unknown = JSON.parse(json.value);
+        assert(graph && typeof graph === "object" && "@graph" in graph && Array.isArray(graph["@graph"]), route);
+        assert.equal(graph["@graph"][1]?.url, new URL(route, siteUrl).href, route);
+        schemas++;
+      }
       if (node.tagName === "title") {
         const text = node.childNodes[0];
         pageTitles.push(text && "value" in text ? text.value.trim() : "");
@@ -48,6 +68,15 @@ export async function finishSite(directory: string) {
     }
     assert(pageTitles.length === 1 && pageTitles[0] && !titles.has(pageTitles[0]), "缺少或重复标题：" + route);
     assert(summaries.length === 1 && summaries[0] && !descriptions.has(summaries[0]), "缺少或重复摘要：" + route);
+    const url = new URL(route, siteUrl).href;
+    assert.deepEqual(canonical, [url], "标准网址错误：" + route);
+    assert.equal(social.get("og:url"), url, route);
+    assert.equal(social.get("og:title"), pageTitles[0], route);
+    assert.equal(social.get("og:description"), summaries[0], route);
+    assert.equal(social.get("twitter:title"), pageTitles[0], route);
+    assert(social.get("og:image")?.startsWith(siteUrl.href), "缺少分享图：" + route);
+    assert.equal(schemas, 1, "缺少或重复结构化数据：" + route);
+    assert(!html.includes("正在加载样例…"), "首题未预渲染：" + route);
     titles.add(pageTitles[0]);
     descriptions.add(summaries[0]);
     if (route.startsWith("benchmarks/")) {
@@ -116,7 +145,8 @@ location.replace(target.href);
 
   // Never invent a deployment hostname. Actions supplies the actual Pages URL.
   if (process.env.SITE_URL) {
-    const root = process.env.SITE_URL.replace(/\/$/, "") + "/";
+    const root = siteUrl.href;
+    const dates = sitemapDates(benchmarks);
     const escapeXml = (value: string) =>
       value
         .replace(/&/g, "&amp;")
@@ -124,7 +154,7 @@ location.replace(target.href);
         .replace(/"/g, "&quot;");
     await writeFile(
       join(directory, "sitemap.xml"),
-      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${escapeXml(new URL(route, root).href)}</loc></url>`).join("")}</urlset>`,
+      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${escapeXml(new URL(route, root).href)}</loc>${dates.has(route) ? "<lastmod>" + dates.get(route) + "</lastmod>" : ""}</url>`).join("")}</urlset>`,
     );
     await writeFile(
       join(directory, "robots.txt"),

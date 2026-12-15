@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import type { Benchmark, TaskSample } from "../types/benchmark";
+import { useSamplePreview } from "../composables/samplePreview";
 import { useSampleViewer } from "../composables/sampleViewer";
 import { createSampleLocation } from "../lib/sampleLocation";
 import { findMmluProCase } from "../content/mmluProExperience";
@@ -31,6 +32,8 @@ const hasVisualGrid = computed(
 );
 const baseUrl = import.meta.env.BASE_URL;
 const ready = ref(false);
+const initial = useSamplePreview(props.item);
+const preview = computed(() => initial?.preview?.benchmarkId === props.item.id ? initial.preview : undefined);
 const viewer = useSampleViewer(
   () => props.item.id,
   () => ready.value && props.item.sampleAccess.status === "local",
@@ -147,6 +150,16 @@ onMounted(() => {
     <h3>样例加载失败</h3>
     <p>请重试，或通过参考资料查看原始任务。</p>
     <button class="primary-button" @click="reload">重新加载</button>
+  </div>
+  <div v-else-if="!data && preview" class="sample-viewer sample-preview">
+    <div class="sample-question">
+      <h3 translate="no">{{ preview.title }}</h3>
+      <p v-if="preview.promptOrigin === 'editorial'">本站根据官方案例整理</p>
+      <pre class="prompt-text" translate="no" :class="{ 'code-prompt': preview.type === 'code' }">{{ preview.prompt }}</pre>
+      <ol v-if="preview.options?.length" class="answer-options" type="A">
+        <li v-for="(option, i) in preview.options" :key="i">{{ option }}</li>
+      </ol>
+    </div>
   </div>
   <div v-else-if="!data" class="sample-loading motion-loading" role="status">
     正在加载样例…
