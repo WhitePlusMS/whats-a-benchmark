@@ -709,11 +709,14 @@ useHead(() => ({
       </template>
       <div v-if="featuredIn.length" class="featured-in">
         <span>相关模型发布资料</span>
-        <RouterLink
+        <a
           v-for="release in featuredIn"
           :key="release.id"
-          :to="`/releases/#${release.id}`"
-          ><span translate="no">{{ release.title }}</span></RouterLink
+          :href="release.url"
+          target="_blank"
+          rel="noreferrer"
+          translate="no"
+          >{{ release.title }}</a
         >
       </div>
       <details

@@ -22,6 +22,3 @@ export function formatDate(value: string) {
   }
   return dateFormatter.format(new Date(`${value}T00:00:00Z`));
 }
-export function formatMonth(value: string) {
-  return monthFormatter.format(new Date(`${value}T00:00:00Z`));
-}

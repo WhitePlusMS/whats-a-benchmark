@@ -986,14 +986,6 @@ test("进程异常退出保留工作区锁，确认退出并移除锁后可恢�
   assert.equal(result.documents.find(doc => doc.id === "interrupted")?.status, "draft");
 });
 
-test("C17 月份锚点与合法报告 ID 不能重合", async () => {
-  const { idSchema } = await import("../src/content/schema");
-  const view = await readFile("src/views/ReleasesView.vue", "utf8");
-  const prefix = /id: `([^`$]+)\$\{month\}`/.exec(view)?.[1];
-  assert.ok(prefix);
-  assert.equal(idSchema.safeParse(prefix + "2026-12").success, false);
-});
-
 test("C06 三节点组成环被拒绝，解除环后可通过", async (t) => {
   const { root } = await fixture(t);
   for (const [id, member] of [["a","b"], ["b","c"], ["c","a"]]) {

@@ -24,7 +24,6 @@ export async function finishSite(directory: string) {
     "media/",
     "specialized/",
     "compare/",
-    "releases/",
     "guide/",
     "changelog/",
     "about/",
@@ -51,8 +50,24 @@ export async function finishSite(directory: string) {
       );
     }
   }
-  // Pages has no server redirect rules. The old URL is a forwarder, not a second
-  // indexed catalog. Relative URLs work both at / and under the Pages base path.
+  // Relative URLs also work under the GitHub Pages project path.
+  const releasesDirectory = join(directory, "releases");
+  await mkdir(releasesDirectory, { recursive: true });
+  await writeFile(
+    join(releasesDirectory, "index.html"),
+    `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>前往评测目录</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="../">
+<meta http-equiv="refresh" content="0;url=../">
+</head>
+<body><a href="../">前往评测目录</a></body>
+</html>`,
+  );
+
   const legacyDirectory = `${directory}${legacyHealthcarePath}`;
   const healthcareDestination = `../?category=${healthcareCategoryId}`;
   await mkdir(legacyDirectory, { recursive: true });
