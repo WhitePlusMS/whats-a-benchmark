@@ -552,6 +552,53 @@ test("分类旧地址保留筛选，清除分类后能再次进入独立页面",
   await page.waitForURL(url => url.pathname === "/categories/coding/" && url.searchParams.get("q") === "SWE-bench");
 });
 
+test("术语目录交互示例可重算，切换主题后显示对应判分规则", async t => {
+  const page = await visit("/glossary/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 320, height: 800 });
+  const lab = page.locator(".lab");
+  await lab.getByText("96%", {exact:true}).waitFor();
+  await lab.getByRole("slider").first().press("ArrowRight");
+  await lab.getByText("99.2%", {exact:true}).waitFor();
+  await lab.getByText("任务轨迹").click();
+  await lab.getByRole("button", {name:/核验/}).click();
+  assert.match(await lab.innerText(), /已核验，任务成功/);
+  await page.getByRole("button", {name:"评测基础", exact:true}).click();
+  await lab.getByRole("checkbox").check();
+  assert.match(await lab.innerText(), /25% 与训练集重叠/);
+  await page.getByRole("button", {name:"运行条件", exact:true}).click();
+  await lab.getByText("Few-shot").click();
+  await lab.getByRole("checkbox").check();
+  assert.match(await lab.innerText(), /2 个示范 · 要求列式/);
+  await page.getByRole("button", {name:"答案判分", exact:true}).click();
+  await lab.getByRole("checkbox").nth(6).uncheck();
+  assert.match(await lab.innerText(), /66\.7%/);
+  await page.getByRole("button", {name:"评分规则", exact:true}).click();
+  await lab.getByRole("checkbox").last().check();
+  assert.match(await lab.innerText(), /100%/);
+  await page.getByRole("button", {name:"分数汇总", exact:true}).click();
+  await lab.getByText(/每组等权/).click();
+  assert.equal(await lab.getByRole("slider").inputValue(), "50");
+  await lab.getByText("置信区间").click();
+  await lab.getByText("2000 题").click();
+  assert.match(await lab.innerText(), /83\.4%/);
+  await page.getByRole("button", {name:"偏好与排名", exact:true}).click();
+  await lab.getByText("A 更好").click();
+  assert.match(await lab.innerText(), /1516/);
+  await lab.getByText("相对强度").click();
+  await lab.getByRole("button", {name:"A 胜 8 局"}).click();
+  assert.match(await lab.innerText(), /80%/);
+  await page.getByRole("button", {name:"语音与性能", exact:true}).click();
+  await lab.getByText(/同时发出请求/).click();
+  await lab.getByText("这是一条流式回答。").first().waitFor();
+  await lab.getByText("识别纠错").click();
+  await lab.getByText("重复三遍").click();
+  assert.match(await lab.innerText(), /CER = 200%/);
+  await lab.getByText(/按词 · WER/).click();
+  assert.match(await lab.innerText(), /WER = 25%/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
 test("术语从目录进入解释页并可到具体评分，手机无横向溢出", async t => {
   const page = await visit("/glossary/");
   t.after(() => page.close());

@@ -9,6 +9,8 @@ import { TRACKS, getBenchmarkTrack } from "../src/content/tracks";
 import { learningLinks, termPath } from "../src/lib/paths";
 import { matchingTerms, terms } from "../src/content/glossary";
 import { termIds } from "../src/content/termIds";
+import { attemptRates, retrievalScores, voteRates, eloChange, wilson95 } from "../src/lib/termExamples";
+import { alignTranscript } from "../src/lib/alignTranscript";
 import { allBenchmarks, byId } from "./fixtures/fullCatalog";
 import { discoveryLinks } from "../src/lib/comparisonGuide";
 import { filterCatalog, parseCatalogQuery } from "../src/lib/catalogQuery";
@@ -35,6 +37,31 @@ test("分类页没有空目录，每个公开评测恰好归属一页", () => {
       .map((i) => i.id)
       .sort(),
   );
+});
+
+test("术语图解复核重试概率、漏选误选、平局与空选择", () => {
+  assert.equal(new Set(termIds).size, termIds.length);
+  assert.equal(attemptRates(.8, 2).any, .96);
+  assert.ok(Math.abs(attemptRates(.8, 2).all - .64) < 1e-10);
+  assert.deepEqual(retrievalScores(3, 1, 6), { precision: .75, recall: .5, f1: .6 });
+  assert.deepEqual(retrievalScores(0, 0, 6), { precision: null, recall: 0, f1: 0 });
+  assert.deepEqual(voteRates(6, 2, 10), [.6, .7, .75]);
+  assert.ok(matchingTerms("正确率").includes("accuracy"));
+  assert.ok(matchingTerms("LLM-judge").includes("llm-as-a-judge"));
+  assert.ok(!matchingTerms("人工裁判").includes("llm-as-a-judge"));
+});
+
+test("同分对战、置信区间与识别纠错按示例计算", () => {
+  assert.deepEqual(eloChange(1500,1500,1), {expected:.5,delta:16});
+  assert.ok(eloChange(1300,1500,1).delta > 16);
+  const { low, high } = wilson95(.85,100);
+  assert.equal(low.toFixed(3), "0.767");
+  assert.equal(high.toFixed(3), "0.907");
+  assert.ok(wilson95(.85,2000).low > low);
+  const kinds = (a:string,b:string) => alignTranscript([...a],[...b]).map(edit=>edit.kind);
+  assert.deepEqual(kinds("甲乙丙","甲丁丙"), ["正确","替换","正确"]);
+  assert.deepEqual(kinds("甲乙",""), ["删除","删除"]);
+  assert.deepEqual(kinds("甲","甲甲甲"), ["插入","插入","正确"]);
 });
 
 test("术语的示例与延伸阅读可访问，详情页无自身链接或重复推荐", () => {
