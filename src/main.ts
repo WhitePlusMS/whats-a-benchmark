@@ -6,6 +6,7 @@ import {
   preserveSavedDetailPosition,
   shouldWaitForDetailLayout,
 } from "./lib/deferredDetailAnchor";
+import { samplePreviewKey } from "./composables/samplePreview";
 import App from "./App.vue";
 import { directory, directoryById, TRACKS, type TrackId } from "./content/directory";
 import { parseComparisonIds } from "./lib/comparison";
@@ -52,7 +53,8 @@ export const createApp = ViteSSG(
       return { top: 0, behavior: "instant" };
     },
   },
-  ({ app, router, isClient }) => {
+  ({ app, router, isClient, initialState }) => {
+    app.provide(samplePreviewKey, initialState);
     const trackLocations = Object.fromEntries(
       TRACKS.map(({ id, path }) => [id, ref<string>(path)]),
     ) as Record<TrackId, Ref<string>>;

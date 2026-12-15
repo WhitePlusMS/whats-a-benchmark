@@ -10,7 +10,7 @@ import { useRoute } from "vue-router";
 import Icon from "../components/Icon.vue";
 import SampleViewer from "../components/SampleViewer.vue";
 
-useHead(pageHead("评测入门", "跟随真实案例理解评测任务、模型输入、预期输出与评分方法。"));
+useHead(pageHead("评测入门", "跟随真实案例理解评测任务、模型输入、预期输出与评分方法。", "/guide/", "Article"));
 
 const availableExamples = availableGuideExamples();
 const active = shallowRef(availableExamples[0]);
