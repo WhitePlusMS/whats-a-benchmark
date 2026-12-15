@@ -225,38 +225,67 @@ test("1c39800 / 5fbc1d1：列表图标不会挤入标题，无标识时只出现
 test("2dad416：窄屏按维度列出每个已选评测，桌面和窄屏各行的值一致", async (t) => {
   const page = await visit("/compare/?ids=mmlu,human-eval,gsm8k");
   t.after(() => page.close());
-  await page.locator(".comparison-table").waitFor();
-  const cells = await page
-    .locator(".comparison-table tbody tr")
-    .evaluateAll((rows) =>
-      rows.map((row) =>
-        Array.from(row.children, (cell) => cell.textContent?.trim()),
-      ),
-    );
-  assert.ok(cells.length > 0);
-  await widths(page, [320, 840], [320, 375, 700, 840], async () => {
-    assert.ok(await page.locator(".comparison-mobile").isVisible());
-    assert.equal(await page.locator(".comparison-table").isVisible(), false);
-    const details = page.locator(".comparison-mobile details");
-    if ((await details.getAttribute("open")) === null)
-      await details.locator("summary").click();
-    const rows = await page
-      .locator(".comparison-dimension")
-      .evaluateAll((rows) =>
-        rows.map((row) => [
-          row.querySelector("h2")?.textContent?.trim(),
-          ...Array.from(row.querySelectorAll("dd"), (cell) =>
-            cell.textContent?.trim(),
-          ),
-        ]),
-      );
-    assert.deepEqual(rows.sort(), [...cells].sort());
-    const names = ["mmlu", "human-eval", "gsm8k"].map(
-      (id) => byId.get(id)!.name,
-    );
-    for (const row of await page.locator(".comparison-dimension").all())
-      assert.deepEqual(await row.locator("dt").allTextContents(), names);
-  });
+  for (const panel of ["任务与评分", "更多参数"]) {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.getByRole("button", { name: panel, exact: true }).click();
+    await page.getByLabel("只看差异").uncheck();
+    const table = page.locator(".comparison-table");
+    const rows = table.locator("tbody tr");
+    const values = await rows.allTextContents();
+    assert.ok(values.length > 0);
+    const names = ["mmlu", "human-eval", "gsm8k"].map(id => byId.get(id)!.name);
+    assert.deepEqual(await table.locator("thead th").allTextContents(), ["对比维度", ...names]);
+    await widths(page, [320, 840], [320, 375, 700, 840], async () => {
+      assert.equal(await table.locator("thead").isVisible(), false);
+      assert.deepEqual(await rows.allTextContents(), values);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      for (const row of await rows.all()) {
+        assert.deepEqual(await row.locator(".mobile-name:visible").allTextContents(), names);
+        assert.equal(await row.locator("td:visible").count(), 3);
+      }
+    });
+  }
+});
+
+test("从空对比页进入精选组合，单列样例失败可独立重试", async (t) => {
+  const page = await visit("/compare/");
+  t.after(() => page.close());
+  await page.route("**/samples/mmlu.json", route => route.abort(), { times: 1 });
+  await page.getByRole("link", { name: /同样是选择题/ }).click();
+  const examples = page.locator(".example");
+  await examples.last().locator(".prompt").waitFor();
+  await examples.first().getByRole("button", { name: "重新加载" }).click();
+  await examples.first().locator(".prompt").waitFor();
+  assert.match(await page.locator(".insight").innerText(), /四个选项/);
+  await page.getByRole("button", { name: "清空", exact: true }).click();
+  await page.locator("#find-entry").waitFor();
+  await page.locator("#find-entry").fill("SWE-bench");
+  await page.locator(".results button").filter({hasText: "SWE-bench Verified"}).first().click();
+  await page.locator(".picker a").first().waitFor();
+});
+
+test("推荐对比可切题、还原相同参数并搜索第三项", async (t) => {
+  const page = await visit("/benchmarks/swe-bench/");
+  t.after(() => page.close());
+  await page.locator(".suggested-pairs a").filter({hasText: "SWE-bench Verified"}).click();
+  const first = page.locator(".example").first();
+  await first.locator(".prompt").waitFor();
+  const title = await first.locator("h3").innerText();
+  await first.getByRole("button", {name:"SWE-bench 下一题"}).click();
+  assert.notEqual(await first.locator("h3").innerText(), title);
+  assert.match(await first.locator("a").getAttribute("href") ?? "", /sample=.+#samples/);
+  await page.getByRole("button", {name:"更多参数"}).click();
+  const same = page.getByRole("rowheader", {name:"样例方式"});
+  assert.equal(await same.count(), 0);
+  await page.getByLabel("只看差异").uncheck();
+  await same.waitFor();
+  await page.getByRole("button", {name:"添加评测"}).click();
+  await page.locator("#find-entry").fill("gpqa-diamond");
+  await page.locator(".picker .results button").first().click();
+  await page.waitForURL(/gpqa-diamond/);
+  await page.getByRole("button", {name:"真实样例"}).click();
+  assert.match(await page.locator(".example").last().innerText(), /原题限制公开/);
+  assert.equal(await page.locator(".example").last().locator(".prompt").count(), 0);
 });
 
 test("BiGym 2 低分辨率视频在各屏宽保留可操作的原生播放器", async (t) => {

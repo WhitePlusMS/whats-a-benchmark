@@ -20,6 +20,7 @@ import {
   reusePolicyLabels,
 } from "../content/labels";
 import { releases } from "../content/releases";
+import { recommendations } from "../lib/comparisonGuide";
 import { useComparison } from "../composables/compare";
 import { useCatalogNavigation } from "../composables/catalogNavigation";
 import { groupSourceReferences } from "../lib/sourceReferences";
@@ -104,6 +105,7 @@ const featuredIn = computed(() =>
 );
 const { selected, toggle } = useComparison();
 const { trackLocations } = useCatalogNavigation();
+const suggested = computed(() => item.value ? recommendations(item.value) : []);
 const activeSection = ref("samples");
 let sectionObserver: IntersectionObserver | undefined;
 function observeSections() {
@@ -264,6 +266,12 @@ useHead(() => {
         </dd>
       </div>
     </dl>
+    <nav v-if="suggested.length" class="suggested-pairs" aria-label="推荐对比">
+      <strong><Icon name="compare" :size="17" />推荐对比</strong>
+      <RouterLink v-for="pair in suggested" :key="pair.id" :to="pair.to" :title="pair.reason">
+        <span translate="no">{{ pair.name }}</span><Icon name="up" :size="14" />
+      </RouterLink>
+    </nav>
     <nav class="detail-nav" aria-label="详情导航">
       <a
         href="#samples"

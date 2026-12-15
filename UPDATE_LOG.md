@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-15 · 重构评测对比与详情页推荐
+
+- src/views/CompareView.vue 将长表分成真实样例、任务与评分、更多参数。首屏并排显示任务简介和指标，提示同名指标仍需核对题集与条件。参数默认隐藏文字完全相同的行，保留独立来源链接，可切换显示全部。支持页内名称、别名和 ID 检索，直接增减选项，保留原分享链接、复制失败备用地址和清空撤销。
+- src/components/ComparisonExample.vue 按需读取站内公开样例，各列独立切题、重试并链接到具体案例。标注本站解读、节选或公开样例，非本地样例展示访问限制与详情入口，不为缺失内容生成题目。
+- src/lib/comparisonGuide.ts 新增四组精选问题和解读。优先推荐已登记关系，其次匹配精选组合、同类别共同标签或细分方向。src/views/DetailView.vue 与 src/styles/detail.css 在详情页提供直接对比入口。当前 621 项中 554 项有推荐，其他条目可手动选择。
+- src/styles/comparison.css、src/styles/reading.css 拆出页面样式，移除重复的手机表格和旧选择栏样式。桌面并排展示，手机按维度纵向排列，沿用全站主题。
+- tests/comparisonGuide.test.ts 检查推荐对象、顺序和完整组合。tests/browser/layout.test.ts 检查桌面与移动端数据一致、真实样例切换与独立重试、推荐跳转、筛选和受限样例。
+- npm run build 通过，验证 621 条评测与 628 个内容页。322 项单元测试和 16 项浏览器测试通过。浏览器测试仅在临时副本中指定本机 Chrome，另人工检查 375px 和 1280px 截图。未改动原评测与样例数据。
+- PR #168 同步主分支 #167 时，src/views/CompareView.vue 保留 /compare/ 标准路径和所选评测的动态标题，src/views/DetailView.vue 同时保留搜索元数据和推荐入口。UPDATE_LOG.md 合并两份更新说明。
+
 ## 2026-12-15 · P0 搜索与案例预渲染
 
 - src/lib/pageHead.ts、vite.config.ts、src/lib/siteUrl.ts 从部署地址生成标准网址与分享链接。提供 Open Graph、Twitter 摘要卡及现有站点图标。结构化数据涵盖站点、分类目录、评测术语、面包屑、入门文章、对比及关于页，404 排除索引。
