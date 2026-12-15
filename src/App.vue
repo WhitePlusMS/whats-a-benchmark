@@ -150,7 +150,6 @@ onUnmounted(comparison.dispose);
           <div class="footer-col">
             <h3>站点信息</h3>
             <ul>
-              <li><RouterLink to="/changelog/">更新日志</RouterLink></li>
               <li><RouterLink to="/about/">关于与收录规范</RouterLink></li>
             </ul>
           </div>

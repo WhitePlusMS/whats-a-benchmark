@@ -37,10 +37,7 @@ export const createApp = ViteSSG(
       { path: "/compare/", component: () => import("./views/CompareView.vue") },
       { path: "/releases/", redirect: { path: "/", hash: "" } },
       { path: "/guide/", component: () => import("./views/GuideView.vue") },
-      {
-        path: "/changelog/",
-        component: () => import("./views/ChangelogView.vue"),
-      },
+      { path: "/changelog/", redirect: { path: "/", hash: "" } },
       { path: "/about/", component: () => import("./views/AboutView.vue") },
       { path: "/404/", component: () => import("./views/NotFoundView.vue") },
       {

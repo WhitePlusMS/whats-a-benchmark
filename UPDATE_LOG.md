@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-15 · 移除公开更新日志，精简关于与收录规范
+
+- 公开更新记录与查阅评测的关系较弱，且容易过期。删除 src/views/ChangelogView.vue 和 src/content/changelog.ts，移除日期分组、筛选、展开及配套样式。保留仓库内 content/changelog.json 的历史记录和 UPDATE_LOG.md，不再将这些记录展示在站点。
+- src/App.vue、src/views/ExploreView.vue 移除页脚和目录侧栏入口。src/main.ts、scripts/postbuild.ts 将 /changelog/ 的站内路由和静态旧书签导向评测目录，与 /releases/ 共用静态跳转逻辑。旧地址不进入站点地图。
+- src/views/AboutView.vue 移除统计卡片、发布脉络、重复导航和宣传文案，不再加载目录与发布数据。改为单栏介绍网站用途、资料核验、样例版权与许可、反馈纠错，更新页面摘要，反馈按钮直达 GitHub 新建 Issue 页面。
+- tests/browser/layout.test.ts 增加旧地址、入口移除、关于页内容、反馈链接与窄屏溢出检查。npm run build 通过，验证 628 个静态内容页及 404。本机 Chrome 定向测试 2 项通过，覆盖 375 和 1440 像素宽度。检查全部 633 份 HTML 与站点地图，未发现旧日志入口。
+
 ## 2026-12-15 · 独立页面标题与摘要
 
 - package.json、package-lock.json 将 @unhead/vue 从 3.4.1 对齐到 vite-ssg 使用的 2.1.17，避免两套页面头部管理器并存。index.html 移除固定标题和通用摘要，改由页面生成。

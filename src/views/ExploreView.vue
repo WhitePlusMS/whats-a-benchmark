@@ -352,10 +352,6 @@ function setFilter(key: CatalogFilterKey, value: string) {
           <Icon name="heart" :size="16" />
           <span>关于</span>
         </RouterLink>
-        <RouterLink to="/changelog/" class="sidebar-link">
-          <Icon name="sparkle" :size="16" />
-          <span>更新日志</span>
-        </RouterLink>
       </nav>
     </aside>
     <section class="results-section">

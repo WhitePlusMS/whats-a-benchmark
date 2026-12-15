@@ -53,6 +53,30 @@ test("旧发布资料地址返回目录，详情直接链接官方报告", async
   }
 });
 
+test("旧更新日志返回目录，关于页保留来源、许可和纠错入口", async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(origin + "/changelog/");
+    await page.waitForURL(origin + "/");
+    assert.equal(await page.locator('a[href="/changelog/"]').count(), 0);
+    await page.goto(origin + "/about/");
+    assert.deepEqual(await page.locator("main h2").allTextContents(), [
+      "资料来源与核验", "样例版权与许可", "反馈与纠错",
+    ]);
+    assert.doesNotMatch(await page.locator("main").innerText(), /发布脉络|更新日志/);
+    assert.equal(
+      await page.getByRole("link", { name: "在 GitHub 提交反馈" }).getAttribute("href"),
+      "https://github.com/WhitePlusMS/whats-a-benchmark/issues/new",
+    );
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 test("GSM8K 撤回过的中文改写及逐题图解不能编入客户端 JS", async () => {
   const fingerprints = [
     "每天产 16 枚鸭蛋", "蓝布需要 2 卷", "买房花 80,000 美元",
