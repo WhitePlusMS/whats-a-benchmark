@@ -9,7 +9,8 @@ import type { ContentEntry } from "../src/content/schema";
 
 const sources = {
   catalog: ["content/categories.json", "src/content/categories.ts", "src/content/tracks.ts", "src/content/embodiedCategories.ts"],
-  glossary: ["src/content/glossary.ts", "src/views/GlossaryView.vue"],
+  glossary: ["src/content/glossary.ts", "src/content/termIds.ts", "src/views/GlossaryView.vue", "src/components/TermLab.vue", "src/lib/termExamples.ts", "src/lib/alignTranscript.ts",
+    "src/components/terms/Attempts.vue", "src/components/terms/Trajectory.vue", "src/components/terms/Split.vue", "src/components/terms/Prompt.vue", "src/components/terms/Matrix.vue", "src/components/terms/Rubric.vue", "src/components/terms/Aggregate.vue", "src/components/terms/Intervals.vue", "src/components/terms/Arena.vue", "src/components/terms/Strength.vue", "src/components/terms/Timeline.vue", "src/components/terms/Transcript.vue"],
   guide: ["src/views/GuideView.vue", "src/content/guideExamples.ts"],
   about: ["src/views/AboutView.vue"],
   compare: ["src/views/CompareView.vue", "src/lib/featuredComparisons.ts"],

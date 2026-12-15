@@ -13,6 +13,26 @@
 - aa-video-t2v.json 和 aa-video-i2v.json 新增公开有声提示概述和原帖、剪辑入口，说明输入图和投票记录的限制。conceptual-reasoning-index.json 补充 LMCA 表 2 示例，区分首发口径、专家评分和相关系数。
 - 基于已交付资料编辑，未重跑模型或重新发布媒体。npm run validate 通过，621 项、1,143 条样例。
 
+## 2026-12-15 · 按术语选择 12 种交互图解
+
+- `src/views/GlossaryView.vue` 与 `src/components/TermLab.vue` 将目录练习按主题切换，详情改用词条 ID 匹配。40 页中 31 页展示相关练习，另外 9 页保留原文和例子，移除关联不直接的同组练习。沿用站点配色、Vue 和原生控件，未加依赖。修正窄屏滑杆文字换行。
+- 在 `src/components/terms/` 中，`Attempts.vue` 保留双曲线和两个滑杆，`Trajectory.vue` 用订单状态逐步核验任务，`Split.vue` 用百格图标出重复进入训练集的测试题，`Prompt.vue` 分别切换示范数量与列式要求。
+- 同目录 `Matrix.vue` 让候选勾选、混淆矩阵高亮、指标与公式联动，`Rubric.vue` 对照逐项计分和全部达标，`Aggregate.vue` 对照每组等权与每题等权并支持自选权重，`Intervals.vue` 按题量绘制 Wilson 区间。
+- 同目录 `Arena.vue` 演示单场 Elo 变化及平局口径，`Strength.vue` 用两组战绩演示 Bradley–Terry 相对强度，`Timeline.vue` 模拟同时请求和流式输出，`Transcript.vue` 允许编辑识别结果并对齐每个字或词。数据均为教学示例。
+- `src/lib/termExamples.ts` 增加百分比、评级和置信区间计算，`src/lib/alignTranscript.ts` 按最少编辑次数回溯替换、删除和插入。`scripts/sitemap-dates.ts` 将图解和对齐算法纳入术语页更新日期来源。
+- `tests/discovery.test.ts` 增加公式与文本对齐回归，`tests/browser/layout.test.ts` 扩展 12 个练习的交互检查。336 项 Node 测试通过，最终构建通过类型检查及 695 页与 404 校验。通过本机 Chrome 运行 3 条术语相关浏览器测试，另在 320、390、1440 像素核对图解、溢出与跳转，逐一比对本地预览 40 个词条与构建 HTML。未运行全部浏览器用例。更新本日志，仅本地预览，未发布。
+
+## 2026-12-15 · 评测术语扩展为 40 条并新增交互图解
+
+- `src/content/termIds.ts` 将原有 16 条扩为 8 组共 40 条，复用原路由和静态页面生成方式。`src/content/glossary.ts` 新增评测基础、协议、推理预算、精确率与召回率、任务交互、评分、汇总、偏好和推理性能等 24 条内容与出处，修订准确率、完全匹配、大模型裁判、任务成功率和 GenEval 的解释及关联。沿用 matchingTerms，评分区有具体词条链接的详情从 326 页增至 465 页，未将关联数量视作准确性证明。
+- `src/views/GlossaryView.vue` 增加分组切换、当前分组前置、响应式目录和词条同组练习。`src/components/TermLab.vue` 提供 8 个目录练习及 CER/WER 插入错误演示，复用现有主题色，支持键盘、滑杆与勾选。图中为教学假设，未采集模型成绩。`src/lib/termExamples.ts` 单独计算独立重试、集合判分与平局口径。`scripts/sitemap-dates.ts` 补入词条清单、图解组件与公式文件的修改历史。
+- `tests/discovery.test.ts` 覆盖词条去重、公式、空选择及别名。`tests/browser/layout.test.ts` 增加窄屏操作回归。335 项 Node 测试通过，最终类型检查和构建校验 695 个静态页面及 404。独立 Chrome 脚本以 320、390、1440 像素测试明暗主题、八组切换、重试概率、勾选、错误率及 HumanEval 跳转，未运行完整浏览器测试套件。40 个详情的静态 HTML 均含练习。本地预览 /glossary/ 返回 200。仅更新本地文件与本日志，未提交或部署。
+
+## 2026-12-15 · 评测术语覆盖审读
+
+- 新增本地研究记录 `docs/research/2026-12-15-glossary-audit.md`，记录线上目录 16 个词条的逐条判断、评分示例核算、关键论文与评分脚本、621 页本地构建关联统计及建议优先级。区分词条缺失、定义范围和链接遗漏，未将关键词命中当成缺陷数量。
+- 更新本日志。研究报告位于 Git 忽略目录。未修改术语数据、页面、样式或线上部署。
+
 ## 2026-12-15 · 统一目录搜索与精选对比入口，补充旧研究链接导航
 
 - src/content/searchSections.ts 维护任务词，src/lib/search.ts、catalogQuery.ts 和 src/views/ExploreView.vue 复用搜索索引、术语匹配和链接样式。相关页面独立展示，不改变评测计数。
