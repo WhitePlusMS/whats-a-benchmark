@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { mediaPresentation } from "../content/mediaPresentation";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import type { Benchmark, TaskSample } from "../types/benchmark";
 import { useSamplePreview } from "../composables/samplePreview";
 import { useSampleViewer } from "../composables/sampleViewer";
 import { createSampleLocation } from "../lib/sampleLocation";
-import { findMmluProCase } from "../content/mmluProExperience";
-import { findBfclCase } from "../content/bfclExperience";
+import { sampleNotes } from "../content/sampleNotes";
+import { pilots } from "../content/interactivePilots";
 import { samplePickerLabel } from "../lib/samplePickerLabel";
 import { sampleExternalUrl } from "../lib/sampleAccess";
-import { nextLiberoMediaRetryToken } from "../lib/liberoMediaRetry";
+import { nextMediaRetryToken } from "../lib/mediaRetry";
 import Icon from "./Icon.vue";
 import ArcTask from "./ArcTask.vue";
 import SampleMedia from "./SampleMedia.vue";
@@ -24,11 +25,12 @@ const emit = defineEmits<{ settled: [] }>();
 const slots = defineSlots<{
   visual?(props: { sample: TaskSample; showAnswer: boolean }): unknown;
 }>();
+const pilot = computed(() => pilots[props.item.id]);
 const hasVisualMedia = computed(
-  () => !!slots.visual && ["roboquest", "libero"].includes(props.item.id),
+  () => !!slots.visual && pilot.value?.media,
 );
 const hasVisualGrid = computed(
-  () => !!slots.visual && props.item.id === "arc-agi-2",
+  () => !!slots.visual && pilot.value?.grid,
 );
 const baseUrl = import.meta.env.BASE_URL;
 const ready = ref(false);
@@ -57,6 +59,7 @@ const {
   markAssetFailed,
   retryMedia: retryViewerMedia,
 } = viewer;
+const notes = computed(() => sampleNotes(props.item.id, current.value?.id ?? ""));
 const rawHasAnswer = computed(
   () => !!(current.value?.answer || current.value?.gridTask),
 );
@@ -80,8 +83,8 @@ watch(mode, (value) => {
       .forEach((media) => media.pause());
 });
 function retryMedia() {
-  if (props.item.id === "libero")
-    mediaRetryToken.value = nextLiberoMediaRetryToken();
+  if (current.value?.assets?.some(asset => mediaPresentation[asset.path]?.refreshOnRetry))
+    mediaRetryToken.value = nextMediaRetryToken();
   retryViewerMedia();
 }
 // 通知嵌入页：加载成功或失败的界面已渲染，可据此处理受高度变化影响的锚点。
@@ -272,7 +275,7 @@ onMounted(() => {
               v-if="item.embodied && current.assets && !hasVisualMedia"
               overview
               :failed-assets="failedAssets"
-              :retry-token="item.id === 'libero' ? mediaRetryToken : undefined"
+              :retry-token="mediaRetryToken"
               @asset-error="markAssetFailed"
               :assets="current.assets"
               :title="current.title"
@@ -307,7 +310,7 @@ onMounted(() => {
               !(current.walkthrough && item.embodied)
             "
             :failed-assets="failedAssets"
-            :retry-token="item.id === 'libero' ? mediaRetryToken : undefined"
+            :retry-token="mediaRetryToken"
             @asset-error="markAssetFailed"
             :key="`${item.id}:${current.id}`"
             :assets="current.assets"
@@ -364,33 +367,19 @@ onMounted(() => {
             class="muted"
           >
             {{
-              item.id === "bfcl" && findBfclCase(current.id)
-                ? "官方参考调用来自独立标注文件。"
-                : current.promptOrigin === "editorial"
+              notes.answer ?? (current.promptOrigin === "editorial"
                   ? "本站根据官方资料整理了任务说明。本条未附参考答案，可切换到「原始数据」查看节选。"
                   : current.excerpt
                     ? "本页节选不含参考答案，完整任务见原始来源。"
-                    : "此公开记录未附参考答案，完成标准见评分方法。"
+                    : "此公开记录未附参考答案，完成标准见评分方法。")
             }}
           </p>
         </div>
         <template v-if="mode === 'raw'">
-          <div v-if="item.id === 'mmlu-pro'" class="muted">
-            <p>
-              以下包含数据集公开答案与示范
-              CoT，未经本站改写；公开解释不保证每一步正确，不是模型隐藏思维或本轮输出。
-            </p>
-            <p v-if="findMmluProCase(current.id)?.correction">
-              <strong>公开解释纠错：</strong
-              >{{ findMmluProCase(current.id)?.correction }}
-            </p>
-          </div>
+          <p v-if="notes.raw" class="muted">{{ notes.raw }}</p>
           <p v-else-if="current.gridTask" class="muted">原始网格含参考输出。</p>
-          <p v-else-if="item.id === 'human-eval'" class="muted">
-            原始记录含参考代码与测试。
-          </p>
-          <p v-else-if="item.id === 'gsm8k'" class="muted">
-            原始记录含参考推导与答案。
+          <p v-if="notes.correction" class="muted">
+            <strong>公开解释纠错：</strong>{{ notes.correction }}
           </p>
           <p class="muted">
             {{

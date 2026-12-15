@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { benchmarkPath } from "../lib/paths";
 import { ref } from "vue";
 import { brands } from "../content/brands";
 import { vNearby } from "../lib/nearby";
@@ -72,9 +73,9 @@ const { selected, toggle } = useComparison();
     </div>
     <div class="card-actions">
       <RouterLink
-        :to="`/benchmarks/${item.id}/#samples`"
+        :to="benchmarkPath(item.id) + '#samples'"
         :class="{ 'is-local': item.sampleAccess.status === 'local' }"
-        ><Icon name="book" :size="14" /> {{ sampleAction(item)
+        ><Icon v-if="eagerLogo || nearby" name="book" :size="14" /><span v-else class="book-space" aria-hidden="true" /> {{ sampleAction(item)
         }}<span
           v-if="!item.composition && item.sampleAccess.status === 'local'"
           class="sample-link-count"
@@ -87,7 +88,8 @@ const { selected, toggle } = useComparison();
         :aria-pressed="selected.includes(item.id)"
         @click="toggle(item.id)"
       >
-        <Icon :name="selected.includes(item.id) ? 'tick' : 'plus'" :size="16" />
+        <Icon v-if="eagerLogo || nearby" :name="selected.includes(item.id) ? 'tick' : 'plus'" :size="16" />
+        <span v-else class="compare-space" aria-hidden="true" />
         <span>{{ selected.includes(item.id) ? "已加入" : "加入对比" }}</span>
       </button>
     </div>

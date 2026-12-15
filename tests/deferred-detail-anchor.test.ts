@@ -155,7 +155,7 @@ test("HumanEval 无hash返回的saved像素在案例卡就绪后才恢复，手�
     "utf8",
   );
   assert.ok(
-    main.indexOf("await humanEvalInitialAnchor.wait(to.fullPath)") <
+    main.indexOf("await detailAnchor.wait(to.fullPath)") <
       main.indexOf("if (restoreSaved && saved) return"),
   );
   assert.match(main, /shouldWaitForDetailLayout\(/);

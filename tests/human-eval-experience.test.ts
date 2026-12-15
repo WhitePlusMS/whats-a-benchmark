@@ -1,3 +1,8 @@
+import { sampleNotes } from "../src/content/sampleNotes";
+import { pilots } from "../src/content/interactivePilots";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -7,7 +12,6 @@ import {
   findHumanEvalCase,
   humanEvalCases,
   humanEvalExamples,
-  isUnknownHumanEvalSample,
   readHumanEvalRecord,
 } from "../src/content/humanEvalExperience";
 import {
@@ -24,7 +28,6 @@ import { useHumanEvalWorkbench } from "../src/composables/humanEvalWorkbench";
 import { useSampleViewer } from "../src/composables/sampleViewer";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
 const source = JSON.parse(
@@ -304,19 +307,19 @@ test("HumanEval 无编号选首题，未知/畸形编号不冒充首题，指南
   for (const id of ["missing", ["HumanEval/0"], 2]) {
     assert.equal(findHumanEvalCase(id), undefined);
     assert.equal(
-      isUnknownHumanEvalSample("human-eval", id, fixture.samples),
+      resolveSampleIndex("human-eval", benchmarkPath("human-eval"), id, fixture.samples) === -1,
       true,
     );
     assert.equal(
-      isUnknownHumanEvalSample("human-eval", id, fixture.samples, "/guide/"),
+      resolveSampleIndex("human-eval", "/guide/", id, fixture.samples) === -1,
       false,
     );
     assert.equal(
-      isUnknownHumanEvalSample("arc-agi-2", id, fixture.samples),
+      resolveSampleIndex("human-eval", benchmarkPath("arc-agi-2"), id, fixture.samples) === -1,
       false,
     );
   }
-  assert.equal(isUnknownHumanEvalSample("human-eval", "missing"), false);
+  assert.equal(resolveSampleIndex("human-eval", benchmarkPath("human-eval"), "missing") === -1, false);
 });
 
 test("HumanEval 上下共用题目URL，保留查询参数、支持刷新/前进后退并清除答案状态", async (t) => {
@@ -347,7 +350,7 @@ test("HumanEval 上下共用题目URL，保留查询参数、支持刷新/前进
   assert.equal(viewer.current.value?.id, "HumanEval/4");
   assert.equal(viewer.mode.value, "raw");
   viewer.showAnswer.value = true;
-  await selectSampleFromWalkthrough(router, "HumanEval/5", "push");
+  await openSampleLink(router, "HumanEval/5", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "HumanEval/5");
   assert.equal(viewer.mode.value, "read");
@@ -376,7 +379,7 @@ test("HumanEval 上下共用题目URL，保留查询参数、支持刷新/前进
   await nextTick();
   assert.equal(viewer.index.value, -1);
   assert.equal(viewer.showAnswer.value, false);
-  await selectSampleFromWalkthrough(router, "HumanEval/5", "push");
+  await openSampleLink(router, "HumanEval/5", "push");
   await nextTick();
   assert.equal(viewer.showAnswer.value, false);
   await Promise.all([
@@ -455,12 +458,13 @@ test("HumanEval 在案例卡内显示可选图解，公开测试和参考答案�
   assert.match(pilot, /v-if="testsRevealed"/);
   assert.match(pilot, /record\.test/);
   assert.match(viewer, /current\.answer && showAnswer/);
-  assert.match(viewer, /含参考代码与测试/);
+  assert.match(sampleNotes("human-eval", "").raw ?? "", /含参考代码与测试/);
   assert.match(viewer, /:href="current.source"/);
   assert.match(scene, /:data-scene="kind"/);
   assert.doesNotMatch(css, /animation:/);
   assert.match(css, /focus-visible/);
-  assert.match(detail, /"human-eval": HumanEvalPilot/);
+  assert.match(detail, /pilots\[/);
+  assert.ok(pilots["human-eval"]?.component);
 });
 
 test("HumanEval 参考按钮焦点不被面板裁剪，跳过操作文字保留完整对比度", async () => {

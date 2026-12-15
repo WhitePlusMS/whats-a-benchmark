@@ -1,3 +1,7 @@
+import { pilots } from "../src/content/interactivePilots";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -12,14 +16,12 @@ import {
   calvinSteps,
   readCalvinRecord,
   findCalvinCase,
-  isUnknownCalvinSample,
   calvinRoot,
   calvinEnvironmentRules,
   calvinNumber,
 } from "../src/content/calvinExperience";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import { createDeferredDetailAnchor } from "../src/lib/deferredDetailAnchor";
 import { useSampleLoader } from "../src/composables/sampleLoader";
@@ -149,9 +151,9 @@ test("CALVIN unknown ids are explicit and case selection shares URL/history/raw 
   assert.equal(findCalvinCase(undefined), calvinCases[0]);
   assert.equal(findCalvinCase("bad"), undefined);
   assert.equal(findCalvinCase(["x", "y"]), undefined);
-  assert.equal(isUnknownCalvinSample("calvin", "bad", fixture.samples), true);
+  assert.equal(resolveSampleIndex("calvin", benchmarkPath("calvin"), "bad", fixture.samples) === -1, true);
   assert.equal(
-    isUnknownCalvinSample("calvin", "bad", fixture.samples, "/guide/"),
+    resolveSampleIndex("calvin", "/guide/", "bad", fixture.samples) === -1,
     false,
   );
   const router = createRouter({
@@ -172,7 +174,7 @@ test("CALVIN unknown ids are explicit and case selection shares URL/history/raw 
       current: computed(() => data.value.samples[index.value]),
     }),
   )!;
-  await selectSampleFromWalkthrough(router, calvinCases[2].sampleId, "push");
+  await openSampleLink(router, calvinCases[2].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 2);
   await location.selectSample(1);
@@ -208,7 +210,7 @@ test("CALVIN unknown ids are explicit and case selection shares URL/history/raw 
   await router.push("/benchmarks/calvin/?sample=x&sample=y");
   await nextTick();
   assert.equal(index.value, -1);
-  await selectSampleFromWalkthrough(router, calvinCases[0].sampleId, "push");
+  await openSampleLink(router, calvinCases[0].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 0);
   scope.stop();
@@ -323,7 +325,8 @@ test("CALVIN integration includes anchors, local state reset and accessible narr
       "src/styles/motion.css",
     ].map(read));
   assert.match(main, /benchmark\?\.awaitSample/);
-  assert.match(detail, /calvin: CalvinPilot/);
+  assert.match(detail, /pilots\[/);
+  assert.ok(pilots["calvin"]?.component);
   assert.match(viewer, /没有匹配此编号的样例/);
   assert.match(card, /#samples/);
   assert.match(pilot, /<CalvinWorkbench/);

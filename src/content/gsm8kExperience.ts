@@ -26,19 +26,3 @@ export function readGsm8kRecord(
     ? (record as { question: string; answer: string })
     : null;
 }
-export function isUnknownGsm8kSample(
-  benchmarkId: string,
-  id: unknown,
-  samples?: readonly { id: string }[],
-  path?: string,
-) {
-  return (
-    benchmarkId === "gsm8k" &&
-    (!path || path === "/benchmarks/gsm8k/") &&
-    id !== undefined &&
-    id !== null &&
-    id !== "" &&
-    !!samples &&
-    !samples.some((sample) => sample.id === id)
-  );
-}

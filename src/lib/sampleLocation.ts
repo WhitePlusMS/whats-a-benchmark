@@ -1,3 +1,4 @@
+import { benchmarkPath } from "./paths";
 import { watch } from "vue";
 import type { Router } from "vue-router";
 import type { useSampleViewer } from "../composables/sampleViewer";
@@ -7,18 +8,15 @@ type Viewer = Pick<
   "data" | "index" | "mode" | "current"
 >;
 
-/** 图解区选题时保留其他查询参数，清除原始模式和锚点，避免跳到样例区。 */
-export function selectSampleFromWalkthrough(
-  router: Router,
-  sampleId: string,
-  history: "push" | "replace" = "replace",
+export function resolveSampleIndex(
+  detailId: string | undefined,
+  path: string,
+  sample: unknown,
+  samples?: readonly { id: string }[],
 ) {
-  const route = router.currentRoute.value;
-  return router[history]({
-    path: route.path,
-    query: { ...route.query, sample: sampleId, sampleView: undefined },
-    hash: "",
-  });
+  if (!detailId || !samples || path !== benchmarkPath(detailId)) return;
+  if (sample == null || sample === "") return 0;
+  return samples.findIndex(task => task.id === sample);
 }
 
 /** URL 只保存题目 ID 与阅读模式，答案和选项仍是本地临时状态。 */
@@ -31,13 +29,9 @@ export function createSampleLocation(
   watch(
     [router.currentRoute, viewer.data],
     ([route, data]) => {
-      if (!data || route.path !== `/benchmarks/${detailId()}/`) return;
-      const sample = route.query.sample;
-      // 未知编号保留恢复入口；仅无编号的链接默认展示首题。
-      viewer.index.value =
-        sample === undefined || sample === null || sample === ""
-          ? 0
-          : data.samples.findIndex((task) => task.id === sample);
+      const index = resolveSampleIndex(detailId(), route.path, route.query.sample, data?.samples);
+      if (index === undefined) return;
+      viewer.index.value = index;
       viewer.mode.value = route.query.sampleView === "raw" ? "raw" : "read";
     },
     { immediate: true },
@@ -47,7 +41,7 @@ export function createSampleLocation(
     // 指南复用查看器时只切换本地状态；只有对应详情页把题目写入 URL。
     if (
       !viewer.current.value ||
-      router.currentRoute.value.path !== `/benchmarks/${detailId()}/`
+      router.currentRoute.value.path !== benchmarkPath(detailId() ?? "")
     )
       return;
     return router[history]({

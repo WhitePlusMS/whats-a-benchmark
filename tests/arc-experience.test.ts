@@ -1,3 +1,7 @@
+import { pilots } from "../src/content/interactivePilots";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -6,7 +10,6 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import {
   arcCases,
   findArcCase,
-  isUnknownArcSample,
 } from "../src/content/arcExperience";
 import {
   arcColors,
@@ -22,7 +25,6 @@ import { useArcPractice } from "../src/composables/arcPractice";
 import { useSampleViewer } from "../src/composables/sampleViewer";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
 const source = JSON.parse(
@@ -63,18 +65,18 @@ test("ARC 工作台四题对应完整公开 training 矩阵，不包含自造网
 test("ARC 无参数选首题，未知或畸形编号不冒充首题，指南保持原行为", () => {
   for (const id of [undefined, null, ""]) {
     assert.equal(findArcCase(id)?.sampleId, "6e19193c");
-    assert.equal(isUnknownArcSample("arc-agi-2", id, fixture.samples), false);
+    assert.equal(resolveSampleIndex("arc-agi-2", benchmarkPath("arc-agi-2"), id, fixture.samples) === -1, false);
   }
   for (const id of ["not-found", ["6e19193c"], 1]) {
     assert.equal(findArcCase(id), undefined);
-    assert.equal(isUnknownArcSample("arc-agi-2", id, fixture.samples), true);
+    assert.equal(resolveSampleIndex("arc-agi-2", benchmarkPath("arc-agi-2"), id, fixture.samples) === -1, true);
     assert.equal(
-      isUnknownArcSample("arc-agi-2", id, fixture.samples, "/guide/"),
+      resolveSampleIndex("arc-agi-2", "/guide/", id, fixture.samples) === -1,
       false,
     );
-    assert.equal(isUnknownArcSample("roboquest", id, fixture.samples), false);
+    assert.equal(resolveSampleIndex("arc-agi-2", benchmarkPath("roboquest"), id, fixture.samples) === -1, false);
   }
-  assert.equal(isUnknownArcSample("arc-agi-2", "unknown"), false);
+  assert.equal(resolveSampleIndex("arc-agi-2", benchmarkPath("arc-agi-2"), "unknown") === -1, false);
 });
 
 test("ARC 精确匹配要求尺寸和每格均相同，异尺寸不伪造逐格差异", () => {
@@ -251,7 +253,7 @@ test("ARC 上下选题共享 URL，刷新恢复，前进后退回到正确题目
   assert.equal(viewer.current.value?.id, "00576224");
   assert.equal(viewer.mode.value, "raw");
   viewer.showAnswer.value = true;
-  await selectSampleFromWalkthrough(router, "007bbfb7", "push");
+  await openSampleLink(router, "007bbfb7", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "007bbfb7");
   assert.equal(viewer.mode.value, "read");
@@ -284,22 +286,14 @@ test("ARC 上下选题共享 URL，刷新恢复，前进后退回到正确题目
   await nextTick();
   assert.equal(findArcCase(router.currentRoute.value.query.sample), undefined);
   assert.equal(
-    isUnknownArcSample(
-      "arc-agi-2",
-      router.currentRoute.value.query.sample,
-      viewer.data.value?.samples,
-    ),
+    resolveSampleIndex("arc-agi-2", benchmarkPath("arc-agi-2"), router.currentRoute.value.query.sample, viewer.data.value?.samples) === -1,
     true,
   );
-  await selectSampleFromWalkthrough(router, "6e19193c", "push");
+  await openSampleLink(router, "6e19193c", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "6e19193c");
   assert.equal(
-    isUnknownArcSample(
-      "arc-agi-2",
-      router.currentRoute.value.query.sample,
-      viewer.data.value?.samples,
-    ),
+    resolveSampleIndex("arc-agi-2", benchmarkPath("arc-agi-2"), router.currentRoute.value.query.sample, viewer.data.value?.samples) === -1,
     false,
   );
 });
@@ -335,7 +329,8 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
   assert.match(rawViewer, /含参考输出/);
   assert.match(rawViewer, /没有匹配此编号的样例/);
   assert.match(shared, /<ArcGrid/);
-  assert.match(details, /"arc-agi-2": ArcAgiPilot/);
+  assert.match(details, /pilots\[/);
+  assert.ok(pilots["arc-agi-2"]?.component);
   assert.match(card, /#samples/);
 });
 
@@ -413,7 +408,7 @@ test("ARC 首题揭晓后经过未知编号再返回，原题查看器也重新�
   await nextTick();
   assert.equal(viewer.index.value, -1);
   assert.equal(viewer.showAnswer.value, false);
-  await selectSampleFromWalkthrough(router, "6e19193c", "push");
+  await openSampleLink(router, "6e19193c", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "6e19193c");
   assert.equal(viewer.showAnswer.value, false);

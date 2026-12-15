@@ -1,3 +1,7 @@
+import type { LocationQuery } from "vue-router";
+import { parseComparisonIds } from "./comparison";
+import { compareRoot } from "./paths";
+
 export const starters = [
   {
     ids: ["swe-bench", "swe-bench-verified"],
@@ -25,15 +29,17 @@ export const starters = [
   },
 ].map((group) => ({
   ...group,
-  path: "/compare/" + group.ids.join("-vs-") + "/",
+  path: compareRoot + group.ids.join("-vs-") + "/",
 }));
 
 export function featuredAt(path: string) {
   return starters.find((group) => group.path === path);
 }
 
-export function isCompare(path: string) {
-  return path === "/compare/" || path === "/compare" || !!featuredAt(path);
+export function comparisonSelection(route: { path: string; query: LocationQuery }, active = true) {
+  const path = route.path.endsWith("/") ? route.path : route.path + "/";
+  if (path === compareRoot) return active ? parseComparisonIds(route.query.ids) : undefined;
+  return featuredAt(path)?.ids;
 }
 
 // Column order is part of a shared comparison. Preserve custom ordering.
@@ -42,5 +48,5 @@ export function comparisonLink(ids: readonly string[]) {
   const group = starters.find((entry) => entry.ids.join(",") === key);
   return group
     ? { path: group.path }
-    : { path: "/compare/", query: { ids: key } };
+    : { path: compareRoot, query: { ids: key } };
 }

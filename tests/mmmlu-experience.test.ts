@@ -1,3 +1,7 @@
+import { pilots } from "../src/content/interactivePilots";
+import { benchmarkPath } from "../src/lib/paths";
+import { resolveSampleIndex } from "../src/lib/sampleLocation";
+import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -10,7 +14,6 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import {
   mmmluCases,
   findMmmluCase,
-  isUnknownMmmluSample,
   readMmmluRecord,
   polynomialMod5,
   permutationPower,
@@ -21,7 +24,6 @@ import { useMmmluWorkbench } from "../src/composables/mmmluWorkbench";
 import { useSampleLoader } from "../src/composables/sampleLoader";
 import {
   createSampleLocation,
-  selectSampleFromWalkthrough,
 } from "../src/lib/sampleLocation";
 import { createDeferredDetailAnchor } from "../src/lib/deferredDetailAnchor";
 import type { SampleFile } from "../src/types/benchmark";
@@ -141,14 +143,14 @@ test("MMMLU unknown and malformed IDs never stand in for the first question", ()
     assert.equal(findMmmluCase(id), mmmluCases[0]);
   for (const id of ["missing", 0, [mmmluCases[0].sampleId]]) {
     assert.equal(findMmmluCase(id), undefined);
-    assert.equal(isUnknownMmmluSample("mmmlu", id, fixture.samples), true);
+    assert.equal(resolveSampleIndex("mmmlu", benchmarkPath("mmmlu"), id, fixture.samples) === -1, true);
   }
   assert.equal(
-    isUnknownMmmluSample("libero", "missing", fixture.samples),
+    resolveSampleIndex("mmmlu", benchmarkPath("libero"), "missing", fixture.samples) === -1,
     false,
   );
   assert.equal(
-    isUnknownMmmluSample("mmmlu", "missing", fixture.samples, "/guide/"),
+    resolveSampleIndex("mmmlu", "/guide/", "missing", fixture.samples) === -1,
     false,
   );
 });
@@ -171,7 +173,7 @@ test("MMMLU upper/lower selection, raw view, refresh and browser history share U
       current: computed(() => data.value.samples[index.value]),
     }),
   )!;
-  await selectSampleFromWalkthrough(router, mmmluCases[2].sampleId, "push");
+  await openSampleLink(router, mmmluCases[2].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 2);
   await location.selectSample(1);
@@ -215,7 +217,7 @@ test("MMMLU upper/lower selection, raw view, refresh and browser history share U
   await router.push("/benchmarks/mmmlu/?sample=x&sample=y");
   await nextTick();
   assert.equal(index.value, -1);
-  await selectSampleFromWalkthrough(router, mmmluCases[3].sampleId, "push");
+  await openSampleLink(router, mmmluCases[3].sampleId, "push");
   await nextTick();
   assert.equal(index.value, 3);
   scope.stop();
@@ -323,7 +325,8 @@ test("MMMLU integration retains deferred layout, source distinction and answer g
     ].map(read),
   );
   assert.match(main, /benchmark\?\.awaitSample/);
-  assert.match(detail, /mmmlu: MmmluPilot/);
+  assert.match(detail, /pilots\[/);
+  assert.ok(pilots["mmmlu"]?.component);
   assert.match(card, /#samples/);
   assert.match(pilot, /v-if="entry && revealed"/);
   assert.match(viewer, /current\.answer && showAnswer/);

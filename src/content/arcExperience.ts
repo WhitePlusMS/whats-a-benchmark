@@ -11,19 +11,3 @@ export function findArcCase(sampleId: unknown) {
     return arcCases[0];
   return arcCases.find((item) => item.sampleId === sampleId);
 }
-export function isUnknownArcSample(
-  benchmarkId: string,
-  sampleId: unknown,
-  samples?: readonly { id: string }[],
-  routePath = `/benchmarks/${benchmarkId}/`,
-) {
-  return (
-    benchmarkId === "arc-agi-2" &&
-    routePath === "/benchmarks/arc-agi-2/" &&
-    !!samples &&
-    sampleId !== undefined &&
-    sampleId !== null &&
-    sampleId !== "" &&
-    !samples.some((sample) => sample.id === sampleId)
-  );
-}

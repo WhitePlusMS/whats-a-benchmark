@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { normalizeName } from "../lib/normalizeName";
+import { copyText } from "../lib/clipboard";
+import { benchmarkPath, compareRoot } from "../lib/paths";
+import { classification, DEFAULT_TRACK } from "../content/tracks";
 import ComparisonExample from "../components/ComparisonExample.vue";
 import {
   comparisonInsight,
-  recommendations,
+  discoveryLinks,
 } from "../lib/comparisonGuide";
 import { comparisonLink, featuredAt, starters } from "../lib/featuredComparisons";
 import { useRoute, useRouter } from "vue-router";
@@ -16,8 +20,7 @@ import {
   categoryById,
   getBenchmarkTrack,
   type TrackId,
-  embodiedCategoryById,
-  embodiedTopicById,
+  topicById,
 } from "../content/catalog";
 import {
   dataAccessLabels,
@@ -47,20 +50,11 @@ async function copyLink() {
   const link = comparisonLink(selected.value);
   const url = new URL(router.resolve(link).href, window.location.origin).href;
   const selection = selected.value.join(",");
-  const isCurrentSelection = () => selected.value.join(",") === selection;
-  try {
-    await navigator.clipboard.writeText(url);
-    // 等待权限期间可能已移除评测；旧操作不能覆盖当前对比的反馈。
-    if (isCurrentSelection()) shareStatus.value = "对比链接已复制。";
-  } catch {
-    // 权限被拒绝时提供可选中的实际链接，不假报复制成功。
-    if (isCurrentSelection()) {
-      shareUrl.value = url;
-      shareStatus.value = "未能自动复制，请选择下方链接复制。";
-    }
-  } finally {
-    copying.value = false;
-  }
+  const copied = await copyText(url);
+  copying.value = false;
+  if (selected.value.join(",") !== selection) return;
+  shareUrl.value = copied ? "" : url;
+  shareStatus.value = copied ? "对比链接已复制。" : "未能自动复制，请选择下方链接复制。";
 }
 const { trackLocations, lastCatalog } = useCatalogNavigation();
 const route = useRoute();
@@ -78,8 +72,8 @@ useHead(() => {
     return comparisonHead(title, group, items.value);
   return pageHead(
     title,
-    "对比不同 AI 评测的真实样例、任务要求、评分方式和数据许可。可以从精选组合开始，也可以自行选择最多三项评测，只看有差异的参数。",
-    "/compare/",
+    `对比不同 AI 评测的真实样例、任务要求、评分方式和数据许可。可以从精选组合开始，也可以自行选择最多${COMPARISON_LIMIT}项评测，只看有差异的参数。`,
+    compareRoot,
   );
 });
 const inferredCatalog = ref<TrackId>();
@@ -98,7 +92,7 @@ watch(
 );
 const directory = computed(
   () =>
-    trackLocations[lastCatalog.value ?? inferredCatalog.value ?? "llm"].value,
+    trackLocations[lastCatalog.value ?? inferredCatalog.value ?? DEFAULT_TRACK].value,
 );
 interface Dimension {
   label: string;
@@ -113,20 +107,10 @@ const overview: Dimension[] = [
   },
   {
     label: "能力方向",
-    value: (item) => ({
-      text: item.embodied
-        ? [
-            embodiedCategoryById.get(item.embodied.category)?.name ||
-              item.embodied.category,
-            item.embodied.topic
-              ? embodiedTopicById.get(item.embodied.topic)?.name ||
-                item.embodied.topic
-              : "",
-          ]
-            .filter(Boolean)
-            .join(" · ")
-        : categoryById.get(item.category)?.name || "",
-    }),
+    value: (item) => {
+      const { category, topic } = classification(item);
+      return { text: [categoryById.get(category)?.name ?? category, topic && (topicById.get(topic)?.name ?? topic)].filter(Boolean).join(" · ") };
+    },
   },
   {
     label: "任务输入",
@@ -178,7 +162,7 @@ const overview: Dimension[] = [
 ];
 // 桌面表格与窄屏使用同一组维度和值。
 function detailLink(item: Benchmark, anchor: string, label: string) {
-  return { href: "/benchmarks/" + item.id + "/#" + anchor, label };
+  return { href: benchmarkPath(item.id) + "#" + anchor, label };
 }
 const dimensions = computed<Dimension[]>(() => [
   ...overview,
@@ -197,19 +181,13 @@ const dimensions = computed<Dimension[]>(() => [
     .map(
       (field): Dimension => ({
         label: field.label,
-        primary: field.key === "judge" || field.key === "comparison",
+        primary: field.primary,
         value: (item) => {
           const note = item.interpretation?.[field.key];
-          const anchor =
-            field.key === "disclosure"
-              ? "data"
-              : field.key === "versionChanges"
-                ? "relations"
-                : "score";
           return note
             ? {
                 text: note.text,
-                link: detailLink(item, anchor, "详细说明与依据"),
+                link: detailLink(item, field.anchor, "详细说明与依据"),
               }
             : {};
         },
@@ -228,12 +206,16 @@ const dimensions = computed<Dimension[]>(() => [
     }),
   },
 ]);
-const panels = ["真实样例", "任务与评分", "更多参数"] as const;
-const panel = ref<(typeof panels)[number]>("真实样例");
+const panels = [
+  { id: "examples", label: "真实样例" },
+  { id: "scoring", label: "任务与评分" },
+  { id: "parameters", label: "更多参数" },
+] as const;
+const panel = ref<(typeof panels)[number]["id"]>("examples");
 const differencesOnly = ref(true);
 const rows = computed(() =>
   dimensions.value
-    .filter((row) => Boolean(row.primary) === (panel.value === "任务与评分"))
+    .filter((row) => Boolean(row.primary) === (panel.value === "scoring"))
     .map((row) => {
       const cells = items.value.map(row.value);
       // 只比较展示的文字。不同条目的详情地址天然不同，纯链接行始终保留。
@@ -262,7 +244,7 @@ const scoreHint = computed(() => {
 const search = ref("");
 const adding = ref(false);
 const matches = computed(() => {
-  const term = search.value.trim().toLowerCase();
+  const term = normalizeName(search.value);
   if (!term) return [];
   return allBenchmarks
     .filter(
@@ -270,18 +252,18 @@ const matches = computed(() => {
         item.status === "published" &&
         !selected.value.includes(item.id) &&
         [item.name, item.id, ...item.aliases].some((name) =>
-          name.toLowerCase().includes(term),
+          normalizeName(name).includes(term),
         ),
     )
     .slice(0, 8);
 });
 const suggested = computed(() =>
-  items.value.length === 1 ? recommendations(items.value[0]) : [],
+  items.value.length === 1 ? discoveryLinks(items.value[0]).comparisons : [],
 );
 watch(selected, () => {
   search.value = "";
   adding.value = false;
-  if (selected.value.length < 2) panel.value = "真实样例";
+  if (selected.value.length < 2) panel.value = "examples";
 });
 </script>
 
@@ -349,7 +331,7 @@ watch(selected, () => {
       <article v-for="(item, i) in items" :key="item.id">
         <div class="entry-name">
           <span class="letter">{{ "ABC"[i] }}</span>
-          <RouterLink :to="'/benchmarks/' + item.id + '/'" translate="no">{{
+          <RouterLink :to="benchmarkPath(item.id)" translate="no">{{
             item.name
           }}</RouterLink>
           <button
@@ -421,7 +403,7 @@ watch(selected, () => {
           <p v-if="insight">{{ insight }}</p>
           <p>
             {{ scoreHint }}
-            <button v-if="panel !== '任务与评分'" @click="panel = '任务与评分'">
+            <button v-if="panel !== 'scoring'" @click="panel = 'scoring'">
               核对评分条件
             </button>
           </p>
@@ -430,24 +412,24 @@ watch(selected, () => {
       <div class="view-bar">
         <div role="group" aria-label="对比内容">
           <button
-            v-for="name in panels"
-            :key="name"
-            :aria-pressed="panel === name"
-            @click="panel = name"
+            v-for="tab in panels"
+            :key="tab.id"
+            :aria-pressed="panel === tab.id"
+            @click="panel = tab.id"
           >
-            {{ name }}
+            {{ tab.label }}
           </button>
         </div>
-        <label v-if="panel !== '真实样例'" title="仅隐藏展示文字相同的行">
+        <label v-if="panel !== 'examples'" title="仅隐藏展示文字相同的行">
           <input type="checkbox" v-model="differencesOnly" />只看差异
           <small v-if="hiddenCount">（{{ hiddenCount }} 项相同）</small>
         </label>
       </div>
-      <div v-show="panel === '真实样例'" class="examples columns">
+      <div v-show="panel === 'examples'" class="examples columns">
         <ComparisonExample v-for="item in items" :key="item.id" :item="item" />
       </div>
       <table
-        v-if="panel !== '真实样例' && visibleRows.length"
+        v-if="panel !== 'examples' && visibleRows.length"
         class="comparison-table"
       >
         <thead>
@@ -470,7 +452,7 @@ watch(selected, () => {
           </tr>
         </tbody>
       </table>
-      <p v-else-if="panel !== '真实样例'" class="empty">
+      <p v-else-if="panel !== 'examples'" class="empty">
         这些字段的文字相同，取消「只看差异」即可查看。
       </p>
     </template>

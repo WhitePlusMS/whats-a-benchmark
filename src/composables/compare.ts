@@ -1,6 +1,7 @@
 import { computed, inject, ref } from "vue";
 import type { ComputedRef, InjectionKey, Ref } from "vue";
-import { featuredAt, isCompare } from "../lib/featuredComparisons";
+import { comparisonSelection } from "../lib/featuredComparisons";
+import { compareRoot } from "../lib/paths";
 import type { Router } from "vue-router";
 import {
   COMPARISON_LIMIT,
@@ -31,11 +32,8 @@ export function createComparison(
   // Static paths select their columns during SSG. Legacy query links activate after hydration.
   const active = ref(false);
   let pendingIds: string[] | undefined;
-  const selected = computed(() => {
-    const { path, query } = router.currentRoute.value;
-    return featuredAt(path)?.ids ??
-      (active.value && isCompare(path) ? parseComparisonIds(query.ids) : remembered.value);
-  });
+  const selection = computed(() => comparisonSelection(router.currentRoute.value, active.value));
+  const selected = computed(() => selection.value ?? remembered.value);
   function remember(ids: string[]) {
     remembered.value = ids;
     try {
@@ -47,27 +45,28 @@ export function createComparison(
   const dispose = router.afterEach((to, from, failure) => {
     if (!active.value) return;
     if (failure) {
-      if (!isCompare(router.currentRoute.value.path)) pendingIds = undefined;
+      if (!selection.value) pendingIds = undefined;
       return;
     }
-    if (isCompare(to.path)) {
-      const ids = featuredAt(to.path)?.ids ?? parseComparisonIds(to.query.ids);
+    const ids = comparisonSelection(to);
+    const previous = comparisonSelection(from);
+    if (ids) {
       // 新链接已生效，旧的清空操作不能再覆盖这组选项。
       if (ids.length && clearedIds.value.length) {
         clearedIds.value = [];
         notice.value = "";
       }
       remember(ids);
-    } else if (isCompare(from.path)) {
-      remember(featuredAt(from.path)?.ids ?? parseComparisonIds(from.query.ids));
+    } else if (previous) {
+      remember(previous);
       pendingIds = undefined;
     }
     // 修改对比 URL 是当前操作的一部分，不能清掉刚产生的撤销反馈。
-    if (to.path !== from.path && !(isCompare(from.path) && isCompare(to.path))) notice.value = "";
+    if (to.path !== from.path && !(previous && ids)) notice.value = "";
   });
   function update(ids: string[]) {
     const next = normalizeComparisonIds(ids);
-    if (isCompare(router.currentRoute.value.path)) {
+    if (selection.value) {
       const route = router.currentRoute.value;
       const query = {
         ...route.query,
@@ -75,7 +74,7 @@ export function createComparison(
       };
       pendingIds = next;
       void router
-        .replace({ path: "/compare/", hash: route.hash, query })
+        .replace({ path: compareRoot, hash: route.hash, query })
         .finally(() => {
           if (pendingIds === next) pendingIds = undefined;
         });
@@ -84,7 +83,7 @@ export function createComparison(
   function toggle(id: string) {
     notice.value = "";
     clearedIds.value = [];
-    const current = isCompare(router.currentRoute.value.path)
+    const current = selection.value
       ? (pendingIds ?? selected.value)
       : selected.value;
     if (current.includes(id)) update(current.filter((value) => value !== id));

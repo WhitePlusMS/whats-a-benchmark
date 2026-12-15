@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copyText } from "../lib/clipboard";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { kindLabels } from "../content/catalog";
 import { benchmarkDetailIntros } from "../content/benchmarkDetailIntros";
@@ -65,28 +66,7 @@ function buildMarkdownSummary(): string {
 
 async function copyMarkdown() {
   if (copyTimer) clearTimeout(copyTimer);
-  const text = buildMarkdownSummary();
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      copyState.value = "copied";
-    } else {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      // 旧接口拒绝复制时可能只返回 false；无论结果如何，都要移除临时输入框。
-      try {
-        area.select();
-        copyState.value = document.execCommand("copy") ? "copied" : "failed";
-      } finally {
-        document.body.removeChild(area);
-      }
-    }
-  } catch {
-    copyState.value = "failed";
-  }
+  copyState.value = await copyText(buildMarkdownSummary()) ? "copied" : "failed";
   copyTimer = setTimeout(() => {
     copyState.value = "idle";
   }, 2400);
@@ -148,9 +128,9 @@ onBeforeUnmount(() => {
         }}
       </button>
     </div>
-    <p v-if="item.id === 'human-eval'" class="benchmark-header-note">
-      官方已停止维护，仅供历史参考。<a
-        href="https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/README.md#L3-L5"
+    <p v-if="intro?.notice" class="benchmark-header-note">
+      {{ intro.notice.text }}<a
+        :href="intro.notice.url"
         target="_blank"
         rel="noreferrer"
         >核对官方说明 ↗</a

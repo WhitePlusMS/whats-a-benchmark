@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { allBenchmarks, byId } from "./fixtures/fullCatalog";
-import { comparisonInsight, recommendations } from "../src/lib/comparisonGuide";
+import { comparisonInsight, discoveryLinks } from "../src/lib/comparisonGuide";
 import { starters, comparisonLink, featuredAt } from "../src/lib/featuredComparisons";
 import { parseComparisonIds } from "../src/lib/comparison";
 
 test("推荐入口只指向可选的另一项，优先保留已收录的关联", () => {
   for (const item of allBenchmarks) {
-    const pairs = recommendations(item);
+    const pairs = discoveryLinks(item).comparisons;
     assert.equal(new Set(pairs.map(pair => pair.id)).size, pairs.length);
     for (const pair of pairs) {
       assert.equal(byId.get(pair.id)?.status, "published");

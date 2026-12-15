@@ -1,3 +1,4 @@
+import { sharedPages } from "../src/lib/pages";
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as fc from "fast-check";
@@ -23,10 +24,7 @@ import { formatDate } from "../src/lib/displayFormats";
 function routerFixture() {
   return createRouter({
     history: createMemoryHistory(),
-    routes: [...TRACKS.map(({ path }) => path), "/compare/"].map((path) => ({
-      path,
-      component: {},
-    })),
+    routes: sharedPages.map(({ path, ...meta }) => ({ path, meta, component: {} })),
   });
 }
 

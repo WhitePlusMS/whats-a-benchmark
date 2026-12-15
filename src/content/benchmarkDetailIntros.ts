@@ -1,4 +1,5 @@
 interface BenchmarkDetailIntro {
+  notice?: { text: string; url: string };
   context: string;
   accent: string;
   lead: string;
@@ -38,6 +39,10 @@ export const benchmarkDetailIntros: Partial<
       "模型读一段英文应用题，串起几步算术，交付最终答案。",
   },
   "human-eval": {
+    notice: {
+      text: "官方已停止维护，仅供历史参考。",
+      url: "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/README.md#L3-L5",
+    },
     context: "代码生成 · 从函数说明到正确实现",
     accent: "Eval",
     lead: "不是写出答案，而是写出能产生答案的函数。",

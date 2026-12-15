@@ -1,9 +1,35 @@
-import { allBenchmarks, byId, getBenchmarkTrack } from "../content/catalog";
+import { allBenchmarks, byId, classification } from "../content/catalog";
 import type { Benchmark } from "../types/benchmark";
 import { COMPARISON_LIMIT } from "./comparison";
 import { comparisonLink, starters } from "./featuredComparisons";
 
-export function recommendations(item: Benchmark) {
+const peersByCategory = new Map<string, typeof allBenchmarks>();
+for (const entry of allBenchmarks) {
+  if (entry.status !== "published") continue;
+  const { category } = classification(entry);
+  const peers = peersByCategory.get(category) ?? [];
+  peers.push(entry);
+  peersByCategory.set(category, peers);
+}
+for (const peers of peersByCategory.values()) peers.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+function relatedPeers(item: Benchmark) {
+  const { category, topic } = classification(item);
+  const peers = peersByCategory.get(category) ?? [];
+  const matches = peers.flatMap(other => {
+    if (other.id === item.id) return [];
+    const sameTopic = topic && classification(other).topic === topic;
+    const tags = other.tags.filter(tag => item.tags.includes(tag));
+    if (!sameTopic && !tags.length) return [];
+    return [{
+      other, sameTopic: !!sameTopic, count: tags.length,
+      reason: sameTopic ? "同一细分方向" : "共同标签 · " + tags[0],
+    }];
+  }).sort((a, b) => Number(b.sameTopic) - Number(a.sameTopic) || b.count - a.count);
+  return { peers, matches };
+}
+
+function comparisons(item: Benchmark, matches: ReturnType<typeof relatedPeers>["matches"]) {
   const results = new Map<string, string>();
   function add(id: string, reason: string) {
     if (
@@ -18,22 +44,7 @@ export function recommendations(item: Benchmark) {
     if (group.ids.includes(item.id))
       for (const id of group.ids) add(id, group.question);
   }
-  const topic = item.embodied?.topic ?? item.topic;
-  const category = item.embodied?.category ?? item.category;
-  const candidates = allBenchmarks.filter(
-    (other) =>
-      getBenchmarkTrack(other) === getBenchmarkTrack(item) &&
-      (other.embodied?.category ?? other.category) === category,
-  );
-  for (const other of candidates) {
-    const tag = other.tags.find((value) => item.tags.includes(value));
-    if (tag) add(other.id, "共同标签 · " + tag);
-  }
-  if (topic)
-    for (const other of candidates) {
-      if ((other.embodied?.topic ?? other.topic) === topic)
-        add(other.id, "同一细分方向");
-    }
+  for (const { other, reason } of matches) add(other.id, reason);
   return [...results].slice(0, COMPARISON_LIMIT - 1).map(([id, reason]) => ({
     id,
     name: byId.get(id)?.name,
@@ -66,4 +77,26 @@ export function comparisonInsight(items: Benchmark[]) {
     }
   }
   return "";
+}
+
+/** Keep adjacent entries reachable even when the same few popular comparisons recur. */
+function reading(item: Benchmark, { peers, matches }: ReturnType<typeof relatedPeers>, compared: Set<string>) {
+  const index = peers.findIndex(other => other.id === item.id);
+  if (index < 0 || peers.length < 2) return [];
+  const next = peers[(index + 1) % peers.length];
+  const linked = new Set(item.related.map(relation => relation.id));
+  const links = matches.filter(({ other }) =>
+    !linked.has(other.id) && !compared.has(other.id) && other.id !== next.id,
+  ).slice(0, 3).map(({ other, reason }) => ({ ...other, reason }));
+  if (!linked.has(next.id)) links.push({ ...next, reason: "同类下一项" });
+  return links;
+}
+
+export function discoveryLinks(item: Benchmark) {
+  const candidates = relatedPeers(item);
+  const comparisonsForItem = comparisons(item, candidates.matches);
+  return {
+    comparisons: comparisonsForItem,
+    reading: reading(item, candidates, new Set(comparisonsForItem.map(pair => pair.id))),
+  };
 }

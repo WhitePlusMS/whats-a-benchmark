@@ -46,21 +46,3 @@ export const searchConcepts = [
     text: "完成目标后需要主动提交。本站该条记录仅保存任务名称，配以本站概览，未收录某次运行的提交结果或模型成绩；完整任务说明见下方官方任务页面。",
   },
 ] as const;
-
-/** Keep legacy viewers unchanged; RoboQuest never substitutes another record. */
-export function isUnknownRoboQuestSample(
-  benchmarkId: string,
-  sampleId: unknown,
-  samples?: readonly { id: string }[],
-  routePath = `/benchmarks/${benchmarkId}/`,
-) {
-  return (
-    benchmarkId === "roboquest" &&
-    routePath === "/benchmarks/roboquest/" &&
-    !!samples &&
-    sampleId !== undefined &&
-    sampleId !== null &&
-    sampleId !== "" &&
-    !samples.some((sample) => sample.id === sampleId)
-  );
-}

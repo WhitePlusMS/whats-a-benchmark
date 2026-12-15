@@ -1,5 +1,59 @@
 # 更新说明
 
+## 2026-12-15 · 统一页面与分类规则，修复专题漏搜，收敛 22 项特例
+
+本次在 codex/benchmark-topics 的已有改动上继续处理。范围为 Benchmark 站点，不涉及 Git Graph 插件和个人主页。以下路径相对项目根目录，保留既有样例、附件、许可证、旧链接及撤回校验。
+
+- 01、05、06、10、11。src/content/tracks.ts 提供目录定义、类型、分组构造、默认目录及条目分类归属，src/content/directory.ts 只管理轻量索引和详情文件定位。src/content/embodiedCategories.ts 为具身分类和专题的唯一数据源。src/content/schema.ts、scripts/content-pipeline.ts 由源数据生成枚举、校验上下级和跨目录唯一性，扁平分类仍禁止填专题，生成前不读取生成目录。src/content/categories.ts、src/content/catalog.ts 统一分类与专题索引，src/lib/catalogQuery.ts、src/lib/search.ts 统一按目录 ID 查询和过滤，分类与专题的名称和 ID 都进入索引。删除只用于测试的 src/content/healthcare.ts 和双目录统计、布尔参数、列表别名。医疗专题的历史地址继续由 healthcareRoute.ts 定义。
+- 02、03、04、17。src/lib/pages.ts、src/lib/paths.ts、src/content/termIds.ts 明确可收录内容页、跳转页和错误页以及详情、术语和对比路径。src/main.ts、src/App.vue 共享视图键，删除重复滚动函数，保留回退位置、样例等待、锚点与旧筛选地址。src/composables/catalogNavigation.ts、src/views/NotFoundView.vue 从目录记录返回。src/lib/featuredComparisons.ts、src/composables/compare.ts 统一解析精选和自选对比，保留列顺序、接管时机和撤销。src/components/BenchmarkCard.vue、ComparisonExample.vue、src/views/GlossaryView.vue、GuideView.vue、src/lib/pageHead.ts 复用地址和分类信息。scripts/postbuild.ts、scripts/sitemap-dates.ts、scripts/verify-public-output.ts 共用页面清单，检查重名与缺失，保留独立的详情残留、搜索文件、媒体与许可验证。
+- 07、18、19、20、21。src/content/interactivePilots.ts 登记 11 种图解的异步组件、宽度、缓存、媒体、网格和答案联动。src/components/SampleViewer.vue 仅在有插槽时接管图解，src/content/sampleNotes.ts 与 benchmarkDetailIntros.ts 管理来源、纠错和停维提示。src/content/mediaPresentation.ts 按资源声明比例和重试策略，src/lib/mediaRetry.ts 取代 liberoMediaRetry.ts，src/components/SampleMedia.vue 和 LiberoPilot.vue 仅在声明的资源重试时改变请求，旧元素事件仍被隔离。LIBERO 原始记录没有变化，沿用原始指纹。content/brands.json、src/content/schema.ts、src/components/PublisherMarks.vue 以三种版式表达字标和留白要求，保留加载失败后的文字回退。src/content/searchSections.ts 与 legacySampleLinks.ts 保存专题锚点和组合题旧链接，src/lib/sampleAccess.ts 仍校验组成项及可用性。
+- 08、22。src/lib/sampleLocation.ts 的 resolveSampleIndex 被正式查看器和测试共同使用，区分无题号、未知题号、重复参数以及指南页面。移除 src/content 下 arc、bfcl、calvin、gsm8k、humanEval、ifeval、libero、mmluPro、mmmlu、roboQuest 对应的十个 *Experience.ts 文件内仅供测试的判断函数，测试导航移到 tests/fixtures/sampleLink.ts。src/lib/deferredDetailAnchor.ts 改用通用详情锚点名称。src/lib/clipboard.ts 统一剪贴板和临时文本框清理，src/components/BenchmarkDetailHeader.vue 和 src/views/CompareView.vue 各自处理反馈及失败回退。
+- 12 至 16。src/views/ExploreView.vue 生成一份选项供桌面、移动端及条件标签使用，src/components/CatalogFilters.vue 只渲染传入字段。src/lib/comparisonGuide.ts 按公开分类建立候选池，先考虑条目关联和精选组合，再按专题、共有标签数和稳定 ID 排序。src/views/DetailView.vue 显示推荐依据，保留独立的同类下一项以保障可达性。src/content/interpretation.ts 定义评分栏目和锚点，src/views/CompareView.vue 使用稳定页签 ID、统一数量限制与 src/lib/normalizeName.ts 的名称归一化。
+- 09。scripts/indexnow-snapshot.ts 解析 HTML 正文、标题、摘要、图片说明与链接，并纳入外置详情和题集。scripts/indexnow.ts 的通知阶段无需安装前端依赖。.github/workflows/pages.yml 随本次构建传递验证值和指纹，只有通知成功才保存已接受的快照。快照保留 90 天。首次或全部快照过期后提交当前全量，无法反推出已删除的网址。未在线调用 IndexNow，也未执行远端 Actions。
+- 回归测试涉及 tests/ 下的 arc-experience、bfcl-experience、calvin-experience、gsm8k-experience、human-eval-experience、ifeval-experience、libero-interaction、mmlu-pro-experience、mmmlu-experience、roboquest-experience、sample-location 和 sample-properties 各 .test.ts，覆盖真实题号解析、图解、来源说明和媒体。catalog-properties、catalog-query、comparisonGuide、concrete-task-evidence、deferred-detail-anchor、discovery、healthcare-publisher-marks、search、system-first-ux 各 .test.ts 适配正式路由与目录，验证专题覆盖、路径唯一性、推荐理由、品牌、复制和通知边界。tests/browser/layout.test.ts 增加真实图解加载、GSM8K 时间轴和 MMMLU 答案揭示验证。
+- 本地验证通过 330 项单元测试，内容校验覆盖 621 项评测、1,139 条案例和 22 份报告。使用本机 Chrome 无头运行 18 项原有浏览器检查及 1 项新增图解检查。完整搜索索引下所有有成员的专题均能用全名找到全体成员。621 项均能从其他详情的关系或同类入口到达。1,719 条同类链接中有 51 条下一项与对比目标相同，保留用于直接进入详情。类型检查与 git diff --check 通过。根路径和 /whats-a-benchmark/ 子路径分别校验了 664 个可收录页面与 404。IndexNow 本地准备了 664 个指纹，同一快照离线通知差异为零，独立副本仅改 LIBERO 末题时只识别对应详情 URL。
+- 发布范围为本节与下一节的站点更新，使用 codex/benchmark-topics 向 main 提交 PR。合并后由 Pages 工作流发布并单独执行 IndexNow 通知，最终状态以 GitHub Actions 回执为准。
+
+## 2026-12-15 · 分类页、详情互链、评测术语、首页性能与 IndexNow
+
+- src/content/categories.ts 从 src/content/catalog.ts 拆出分类定义，供路由和构建脚本复用，避免全量摘要随路由入口加载。src/main.ts、src/lib/catalogQuery.ts、src/App.vue 和 src/views/ExploreView.vue 为 4 个方向的 22 个一级分类生成固定路径，原主类参数转到对应页面，保留搜索、视图、排序和锚点，细分专题仍按参数筛选。沿用目录交互与返回位置，在分类标题增加可爬取链接。
+- src/lib/pageHead.ts 将首页搜索标题设为「到底测什么？ · AI 评测知识库」，保留原有品牌和页面主标题。分类页按实际分类生成标题、摘要、标准网址和清单。详情面包屑的分类层与可见入口同步。
+- src/lib/comparisonGuide.ts、src/views/DetailView.vue 和 src/styles/detail.css 在原推荐对比与版本关系之外补充同类详情链接，结合相邻条目、细分方向或标签，去除重复关系和归档目标。逐页检查后，621 个详情均有其他详情页直接链接，原有 434 项未被其他详情链接。保留现有评测原文、引用和附件。
+- src/content/termIds.ts、src/content/glossary.ts、src/views/GlossaryView.vue 增加术语目录和 9 个独立术语页，提供释义、计算或情境示例、注意事项、相关文章、评测评分入口和原始参考资料。src/views/GuideView.vue、src/App.vue、目录侧栏及详情页增加入口。
+- src/views/ExploreView.vue 将按分类重复筛选改成一次遍历计数。src/components/BenchmarkCard.vue 和 src/styles/benchmark-card.css 复用已有临近视口判断，延后非首屏卡片的装饰图标并留出布局空间。保留 456 张首页卡片的标题、摘要、标签和可访问链接。首页 HTML 从 1,061,864 字节降为 794,441 字节，gzip 约从 106 KB 降到 102 KB。
+- scripts/postbuild.ts、scripts/verify-public-output.ts 和 scripts/sitemap-dates.ts 将新增路径纳入标准网址、唯一标题摘要、公开产物清单和站点地图校验。修改时间使用已提交的内容历史，缺失时不伪造日期。
+- .github/workflows/pages.yml、scripts/indexnow.ts、.gitignore 在 Pages 构建时准备子路径验证文件和页面指纹，部署成功后核对验证文件并通知 IndexNow。只比较本站标题、摘要与主内容，包含删除的网址。首次或基线缓存失效时用当前全量建立基线，之后按差异发送。空差异不请求，失败不会保存为已接收，通知任务独立于发布结果。验证值、指纹文件不纳入版本库。
+- tests/discovery.test.ts、tests/browser/layout.test.ts 覆盖分类归属、旧链接、筛选、导航、术语及推荐目标、IndexNow 作用域与模拟回执。根路径及 GitHub Pages 子路径各构建通过 664 个内容页。328 项单元测试通过，18 项浏览器测试通过（本地临时副本使用系统 Chrome），另抽测手机及桌面子路径页面。IndexNow 的网络回执使用模拟请求，并用临时目录实跑无变化流程。未推送、部署或向外部接口实际提交。
+- 用同一批数据对照 698476e 旧版和新版，Chrome 本地逐轮交换执行顺序，预热后每版各 7 次。导航至 Vue 挂载中位数在 1280px 下为 1643 → 1584 毫秒，在 390px 下为 1576 → 1413 毫秒。绝对时间随机器负载波动，仅作本地对照，不代表线上用户体验。
+
+## 2026-12-15 · Google 地图无法抓取排查
+
+- 仅修改 UPDATE_LOG.md 记录站长后台操作。根站两份地图在昨日提交后有更新，今日各重交一次，Google 接收成功。Benchmark 地图今日已提交，未重复操作。三条记录复查均显示无法抓取、发现 0 页，无具体错误码。
+- 三份文件均直接返回 200。根站 TXT 与 XML 的 26 个网址一致，XML 核心字段及 52 个多语言链接分别校验通过。Benchmark 的 632 项通过 XML Schema 校验。Google 11:26 的三次实时测试均允许抓取且获取成功，robots.txt 已读取，近 90 天主机状态正常，无人工处置及安全警告。实时测试不代表地图处理成功。未发现需要修改的生成代码，未部署。
+
+## 2026-12-15 · Bing 地图提交与 AI 引用核查
+
+- 根站地图已成功发现 26 个网址，缺少 Benchmark 子站地图。通过现有 Chrome 标签页提交 /whats-a-benchmark/sitemap.xml，Bing 确认接收，12 月 15 日刷新后状态为 Success，发现 632 个网址，与子站地图数量一致，实际收录总数仍待确认。未重交根站地图。
+- Bing 网址检查显示子站首页已收录，10 月 12 日发现，最近抓取尝试为 11 月 17 日，不能据此判断本轮优化后的页面收录情况。
+- 根站 AI Performance 的 Microsoft Copilots 和合作方报表截至 12 月 14 日，近 3 个月和 6 个月均显示 0 次引用，无被引页面，近 3 个月查询明细为空。后台提示数据处理可能需要 48 小时。仅更新 UPDATE_LOG.md 记录操作及基线，无代码或部署变更。
+
+- 为核对两个平台的差异，再次刷新 Google 和 Bing。Google 三份地图均显示无法读取、发现 0 页，详情未给具体原因。三份文件直接访问均返回 200，robots.txt 允许抓取。Bing 两份 XML 仍成功，分别发现 26 和 632 个网址。本次仅补记核查结果，未重复提交或更改网站。
+
+## 2026-12-15 · Google Search Console 提交 Benchmark 站点地图
+
+- 通过已登录的 Chrome 原标签页核对根站属性。原有 /sitemap.xml 和 /sitemap.txt 两条记录，缺少 Benchmark 子站地图，已单独提交 /whats-a-benchmark/sitemap.xml。Google 确认收到，复查三条记录均显示无法抓取，发现页数为 0，未修改两条旧记录。
+- 11:19 Google 实时测试子站 XML 允许抓取且获取成功。子站首页的索引检查显示 Google 尚未知晓该网址。地图中 632 个网址的整体收录量仍待确认。本次仅更新 UPDATE_LOG.md 记录后台操作，没有改动网站代码或部署。
+
+## 2026-12-15 · Benchmark 搜索与访问来源核查
+
+- 复查根站 sitemap.xml 与子站 whats-a-benchmark/sitemap.xml，均返回 HTTP 200 和 application/xml。根地图 26 个网址中不含 Benchmark，子地图 632 个唯一网址全部属于 Benchmark。两份地图需分别核对 Google 处理记录。
+- 仅更新 UPDATE_LOG.md，记录线上核查范围，避免把站点地图数量当成实际收录量。根站保留两项验证标签及 Benchmark 地图声明。子站地图含 632 个不同网址，其中 621 个评测详情、5 个对比页面、6 个其他页面。
+- 独立 Chrome 抽查首页、关于页、3 个评测详情和 5 个对比页，均返回 HTTP 200，标准网址匹配，未发现 noindex。页面初次加载只观察到本站请求，未检测到访问统计上报。Google 与 Bing 后台需要登录，尚未确认收录量、AI 引用量和实际访客来源。未修改站点代码、统计配置或部署。
+
+## 2026-12-15 · PR #169 上线回查
+
+- GitHub 检查 49449015753 通过，9cd8907 压缩合并至 main 的 698476e，文件树一致。Pages 49449461389 部署成功。线上首页包含 WhitePlusMS 发布者和独立摘要，站点地图列出 632 个网址。四组精选入口、九列静态首题、标准网址、分享地址及修改日期均已核对。本次仅在 UPDATE_LOG.md 补记上线结果。
+
 ## 2026-12-15 · 维护者信息、独立摘要与精选对比
 
 - src/content/directory.ts、src/lib/pageHead.ts、src/views/AboutView.vue、GuideView.vue、CompareView.vue 为目录、入门、关于和对比配置独立搜索摘要，保持原目录介绍不变。WebSite 通过 publisher 关联 WhitePlusMS 的公开 GitHub 身份，关于页关联项目仓库，原始评测归属不变。
@@ -19,6 +73,10 @@
 - npm run build 通过，验证 621 条评测与 628 个内容页。322 项单元测试和 16 项浏览器测试通过。浏览器测试仅在临时副本中指定本机 Chrome，另人工检查 375px 和 1280px 截图。未改动原评测与样例数据。
 - PR #168 同步主分支 #167 时，src/views/CompareView.vue 保留 /compare/ 标准路径和所选评测的动态标题，src/views/DetailView.vue 同时保留搜索元数据和推荐入口。UPDATE_LOG.md 合并两份更新说明。
 
+## 2026-12-15 · PR #167 上线回查
+
+- 运行 49444230560 的检查全部通过，cb97201 压缩合并到 main 的 d094de5，文件树一致。Pages 49444654284 部署成功。线上 sitemap.xml 有 628 个网址及 628 个 lastmod。SWE-bench Verified、MMLU、HumanEval 静态首题、标准地址、JSON-LD 和分享标签通过抽查，分享图返回 200。本次仅在 UPDATE_LOG.md 补记。
+
 ## 2026-12-15 · P0 搜索与案例预渲染
 
 - src/lib/pageHead.ts、vite.config.ts、src/lib/siteUrl.ts 从部署地址生成标准网址与分享链接。提供 Open Graph、Twitter 摘要卡及现有站点图标。结构化数据涵盖站点、分类目录、评测术语、面包屑、入门文章、对比及关于页，404 排除索引。
@@ -29,6 +87,11 @@
 - scripts/postbuild.ts 将 assets/brand/benchmark-icon.png 复制到发布目录 assets/benchmark-icon.png，避免 Node 加载指南组件时直接导入 PNG。
 - 按 GitHub Pages 子路径完成构建和 628 页检查，621 个评测详情中 503 个自有样例与 11 个组成项完成预渲染。390px Chrome 禁用 JS 验证 MMLU、HumanEval、SWE-bench Verified 和 AA Intelligence Index。启用 JS 验证题目切换、原始数据、导航、对比和标准地址。320 项自动化测试通过，逐页核对 628 个网址、时间戳与分享图文件。
 
+## 2026-12-15 · 合并并发布 PR #166
+
+- PR 检查 49440195374 全部通过，将 df86fd8 压缩合入 main，提交 25555a9。核对文件树一致，文件改动与原因见下方记录。
+- Pages 发布任务 49440678563 成功。线上确认关于页显示核验、许可和纠错说明，保留新建 Issue 链接，旧日志地址跳转到评测目录，首页和站点地图无日志入口。仅在 UPDATE_LOG.md 本地补记发布结果。
+
 ## 2026-12-15 · 移除公开更新日志，精简关于与收录规范
 
 - 公开更新记录与查阅评测的关系较弱，且容易过期。删除 src/views/ChangelogView.vue 和 src/content/changelog.ts，移除日期分组、筛选、展开及配套样式。保留仓库内 content/changelog.json 的历史记录和 UPDATE_LOG.md，不再将这些记录展示在站点。
@@ -38,11 +101,18 @@
 
 ## 2026-12-15 · 独立页面标题与摘要
 
+- PR #165 通过检查 49439578912，压缩合并至 main 的 c2ade3f，文件树与 a6ce5a9 一致。GitHub Pages 部署 49440003860 成功。线上首页、SWE-bench Verified、MMLU 和 HumanEval 均返回 HTTP 200，静态 HTML 中标题、描述各一份，内容与页面匹配。仅在 UPDATE_LOG.md 补记上线验证。
+
 - package.json、package-lock.json 将 @unhead/vue 从 3.4.1 对齐到 vite-ssg 使用的 2.1.17，避免两套页面头部管理器并存。index.html 移除固定标题和通用摘要，改由页面生成。
 - src/lib/pageHead.ts 统一「内容名称 · 到底测什么？」规则。src/views/DetailView.vue 取评测名称和已有定义摘要，避免重复前缀。保留原 H1、正文、案例、样式及交互。
 - src/views/ExploreView.vue 为首页保留双语品牌，为其他目录使用分类简称与分类介绍。src/views/CompareView.vue 按所选条目动态命名，未选足两项时显示评测对比。src/views/GuideView.vue、AboutView.vue、ChangelogView.vue、NotFoundView.vue 分别提供入门、关于、更新日志及未找到页的标题和说明。
 - scripts/postbuild.ts 在静态输出阶段核实每个收录页面仅有一份非空标题和描述，跨页面重复时阻止构建并报告路径。旧地址跳转与 404 不纳入唯一性检查。
 - 以 /whats-a-benchmark/ 构建并通过类型检查，629 个页面标题、摘要均唯一。逐一核对 621 个评测标题，Chrome 实测直达、返回目录、浏览器后退和双评测对比通过。SWE-bench Verified 的正文 HTML 与修改页面模板前一致。
+
+## 2026-12-15 · 合并并发布 PR #164
+
+- PR 检查 49438118054 通过后，将 2205014 压缩合并到 main，生成 564c3bf。两份提交的文件树一致，具体文件和修改原因见下方记录。
+- GitHub Pages 任务 49438656346 成功。线上核对 /releases/ 返回立即跳转至目录的 HTML，首页和站点地图无旧入口，Terminal-Bench 4.1 详情直接链接 DeepSeek 官方资料。本次仅在 UPDATE_LOG.md 补记合并与验证结果。
 
 ## 2026-12-15 · 移除独立发布资料页
 
@@ -50,6 +120,11 @@
 - src/App.vue 移除页脚入口，src/views/AboutView.vue 改为说明原文位置。src/views/DetailView.vue 直接在新标签页打开官方报告，保留 content/releases.json 的 22 份资料及关联数据。
 - src/main.ts 将旧路由指向评测目录。scripts/postbuild.ts 从站点地图移除旧页面，给 GitHub Pages 生成禁止索引的相对路径跳转，旧书签仍可进入目录。
 - tests/content.test.ts 移除已失效的月份锚点测试，tests/browser/layout.test.ts 增加旧书签跳转、目录入口和官方链接回归测试。生产构建及本机 Chrome 定向测试通过，核对 227 处报告链接与数据一致，站点地图无旧地址。
+
+## 2026-12-14 · 合并并发布 PR #163
+
+- PR CI 49302087662 通过后，将 1b7b93d 所在分支压缩合入 main，生成 bc0f2af。核对两者文件树完全一致，六项评测和标识改动见下方两条记录。
+- GitHub Pages 49309189224 的 build 和 deploy 均成功。本地 main 已快进至同一提交，原有未提交日志保留。本次合并操作仅在本地 UPDATE_LOG.md 补记，无额外业务文件改动。
 
 ## 2026-12-14 · PR #163 核对原始样例与标识
 
@@ -99,6 +174,12 @@
 - 删除本分支新增的 .env.example 和备案变量判断，避免重复配置。src/styles/layout.css 移除条件选择器，保留桌面三列居中和窄屏纵向排列。
 - 无备案变量构建通过。除旧版医疗跳转入口外，624 个 index.html 均包含备案号和查询链接。Chrome 验证首页在 390、801、1536px 下居中且不重叠。未修改线上部署。
 
+## 2026-12-12 · 合并 #157 并核对分支
+
+- 将 #157 审核通过 CI 的提交 16023c1 压缩合入 main，生成 7eed97e。GitHub Pages 构建发布成功。本地主工作区快进到相同提交，保留原未提交日志。
+- 比较文件树确认本地 codex/aihot-17-benchmarks 与合并结果一致，远端源分支已自动移除。本地分支保留供核对。codex/optimize-logo-delivery 有 3 个独立提交，另有草稿 #158，未合并或删除。
+- 本次仅在本地 UPDATE_LOG.md 记录操作。合并内容对应下方评测卡及标识变更记录，无额外业务代码变更。
+
 ## 2026-12-12 · 核查全部 614 张卡，补充 23 张卡的标识
 
 - 逐项检查 brandIds。原有 25 张为空，现有 612 张配置标识。EmbodiedX 和 PMPP-Hard 未确认可归属的项目或机构标识，继续显示文字。保留原发布者署名，作者单位仅作归属提示。
@@ -107,6 +188,11 @@
 - 同目录 crit-bench.json、deepshop.json、finqa.json、horizonmath.json、hotpotqa.json、humanoidbench.json、medcalc-bench-verified.json、mmlongbench-doc.json、opendecisions.json、rtaste.json、sweep-bench.json、truthfulqa.json 分别使用论文署名单位 KIT、阿姆斯特丹大学、UCSB、牛津大学、CMU、UC Berkeley、原版作者单位 NLM、南洋理工大学、哈佛大学、明尼苏达大学、东京大学和牛津大学的标识，未拿评测使用方、赞助商或个人头像代替。
 - content/brands.json 登记 18 个资源来源。content/assets/logos/ 新增 analog-design-bench.svg、razavi-bench.svg、uc-berkeley.svg、vlm2vec.webp、judgebench.jpg，以及 finbenchmark、harvard、kit、nlm、ntusg、oxford、r2r、simpler、toto、ucsb、umn、university-of-tokyo、uva 的 PNG 文件。部分站点小图标仅转换容器格式。
 - tests/concrete-task-evidence.test.ts 和 tests/browser/layout.test.ts 改用 PMPP-Hard 检查无标识时的文字回退，保留 SWEEP-Bench 的样例和标题布局测试。内容校验、316 项测试、9 项浏览器布局测试和构建通过。另检查 23 个详情入口与本地标识解码，37 项外链逐个读取图片。外链可用性仅代表本次访问。
+
+## 2026-12-12 · MVEB 与 MMEB-V3 标识复查
+
+- 复核两篇论文首页、GitHub 代码树、项目主页和榜单。MVEB 榜单沿用 MTEB 圆点图标。MMEB-V3 的仓库图与榜单 overview.png 文件一致，属于任务概览。主页 logo_1.png 的引用已注释且请求返回 404，HF 头像为 VLM2Vec。
+- 仅更新本地 UPDATE_LOG.md，检索材料保存在忽略目录 .scratch/ahlogos/。尚未确认两项专属图标，未改卡片、品牌库或 PR #157。
 
 ## 2026-12-12 · 新增 17 张评测卡，按版本保留旧入口
 
@@ -117,6 +203,22 @@
 - `legal-research-vals-v2`、`vals-index-v2-3`、`odysseys-2` 独立建卡。更新 `legal-research-vals.json`、`vals-index-v2-2.json`、`odysseys.json` 的新版入口，保留原网址和旧版案例。Vals Index v2.3 使用八项成员及行业权重，复用成员题目。更新 `enterpriseops-gym-aa.json`、`epiq-corporatebench.json`、`tau3-banking.json` 的原版或分区榜链接及依据。
 - `content/brands.json` 登记标识来源，`content/assets/logos/` 添加 `arpa-e.png`、`browser-use.png`、`julius-research.png`、`sakana-ai.png`、`compression-bench.svg`、`fireworks-ai.svg`、`liveworldbench.svg`、`mini-frontier-lab.svg`。仅用于识别项目或发布方。
 - 目录由 597 张增至 614 张。运行内容校验、316 项项目测试、11 项 Python 回归测试和生产构建，通过 614 条记录重建与 623 页静态校验。核查的是公开材料及已发布结果，未重跑模型、求解器或真机。
+
+## 2026-12-12 · AIHOT 按正式评测版本分卡
+
+- `docs/reviews/2026-12-12-aihot-benchmarks.md` 补充分卡结论，避免新版覆盖旧版案例及评分口径。Legal Research Bench v2、Vals Index v2.3、Odysseys2 改列新增版本卡，AA-Robotics v0.1 仍为同版补例。新增候选从 14 调整到 17，含两项特殊类型。
+- `docs/reviews/2026-12-12-aihot-recheck.md` 补充 Browser Use Bench 的版本边界，避免跨版借用题目。已核对现有 Terminal-Bench 和 Vals Index 分卡及 related 关系。两份本地审核文档沿用忽略规则，未改正式卡片或程序。
+
+## 2026-12-12 · AIHOT 未建议新增的 18 项复核
+
+- 新增本地报告 `docs/reviews/2026-12-12-aihot-recheck.md`，在 `docs/reviews/2026-12-12-aihot-benchmarks.md` 增加复核入口。为区分缺样例和不宜重复收录，回查 HF 分片、论文附录、发布验收、竞赛输入和排名方法。建议独立新增 6 项、按专项或导航类型收录 2 项、沿用已有卡 4 项、暂缓 1 项、仅留工程与模型资料 5 项。
+- 纠正 AECI 现卡定位、JobBench Easy 同 ID 不同题、Browser Use 修订版样例与 SII 分区排名解释。复算 LiveWorldBench 分母，核对 11–28 编号及相对链接。临时核验文件留在忽略目录 `.scratch/aihot-check/` 等，报告沿用本地 docs 忽略规则。未改正式卡片、网站或发布配置。
+
+## 2026-12-12 · AIHOT 候选逐项审核
+
+- 新增本地审核报告 `docs/reviews/2026-12-12-aihot-benchmarks.md`，对照 3d09672 的 597 张卡，拆开 Data Science 和 KernelGen 1P，逐项记录数据、图标来源、实际用途、采用与证据限制。28 项分为新增 6、更新 4、优先补证 4、关联去重 5、暂缓 4、仅作资料 5，另核 RMBench 任务数勘误。
+- 为判断研究评测能否提供可核的实际案例，复查公开题库、结果、论文和图标，复算 cedict 压缩比。临时材料在 `.scratch/aihot-check/` 和 `.scratch/aihot-{first,second,third}.md`，与报告均由现有忽略规则排除。检查了报告编号、逐项来源、图标说明和本地链接。未运行模型或现场设备。
+- 仅更新本说明和本地审核材料。未改正式卡片、品牌资产、发布配置或网站行为。
 
 ## 2026-12-12 · 新卡发布核验
 
@@ -3772,6 +3874,24 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 
 - .gitignore 新增 docs/，停止跟踪 main 既有 371 份文档及本分支新增的 33 份研究文件，工作树保留本地副本。将命令和固定回归必读的 JSON Schema 及三份测试记录放入 scripts/verification，调整 verify_gsm8k.py、validate_verification_records.py 和 test_verify_gsm8k.py 的读取路径。离线候选复审仍从本地 docs 读取研究材料。
 
+## 2026-12-12 · 国内子域名部署选型调研
+
+- 本次仅追加 UPDATE_LOG.md，记录 wplus.top 多项目托管选型。未修改源码、工作流、DNS、备案或服务器，保留已有未提交内容。
+- 核对远端 main 3d09672、Pages 工作流、vite.config.ts、scripts/catalog-inclusion.ts 与 scripts/postbuild.ts。沿用 Node 22 与完整 Git 历史构建可保留首次收录日期。独立子域名需单独设置 BASE_PATH=/ 和 SITE_URL，以免沿用 Pages 的资源路径与站点地图地址。
+- Chrome 拦截请求读取当前开发分支已有 dist（614 条，main 为 597 条），文本按 gzip 估算，首页约 11.15 MB，GSM8K 和 3DSRBench 详情约 0.50、0.63 MB。三张大 Logo 在 main 中也存在，建议优先缩图与延迟加载。未做线上压测，带宽估算仅供选型。
+- 推荐 2 核 4 GB，优先考虑持续上行和月流量，GitHub Actions 构建后发布静态产物。大陆服务器上线前需核实腾讯云接入备案与页面备案标识。
+
+## 2026-12-12 · 腾讯云秒杀套餐复核
+
+- 仅追加 UPDATE_LOG.md。为核对国内部署成本，查看 https://cloud.tencent.com/act/pro/ms2026 动态活动页与官方价格表。上海 2 核 4 GB 5 Mbps 首年活动价 88 元，三年 438 元，对应常规套餐月流量 500 GB。广州 4 核 8 GB 12 Mbps 一年 298 元，对应月流量 2000 GB。
+- 优先建议低成本试运行一年，先优化首页。活动资格、实际流量包及续费价以登录后订单为准。未下单，未改动代码或部署环境。
+
+## 2026-12-12 · 自托管自动部署与换机方案调研
+
+- 仅追加 UPDATE_LOG.md，保留原有未提交记录。核对远端 main 7eed97e（614 条）、现有 Pages 工作流及 Dokploy、Coolify、CapRover 的部署与恢复文档，评估能否省去自建脚本。
+- 现有 dist 在内存中打包 ZIP 为 130,657,445 字节，未重新构建。建议先验证 Dokploy 静态部署 API、实际上传限制与换机导入，保留 GitHub Actions 完整历史构建。项目导出不含业务数据、共享 Git 提供方等资源，需单独恢复。
+- 未安装软件、上传产物、修改工作流或访问服务器，未实测部署及迁移耗时。
+
 ## 2026-12-12 · 构建时自动优化品牌标识
 
 - package.json、package-lock.json 引入开发依赖 Sharp。scripts/optimize-logos.ts 按普通 128px、宽图 256px 等比缩小，WebP 质量 90，不放大小图。保留 SVG、动画、腾讯编辑性字标以及尺寸达标且更小的原文件。文件名带输出内容 SHA-256 前 16 位，超预算位图给出警告。
@@ -3788,6 +3908,22 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - tests/optimize-logos.test.ts 覆盖等比缩放、透明度、稳定哈希、小图不放大、矢量保留和损坏输入。tests/content.test.ts 检查源图不变、原图不重复发布和产物损坏拦截。
 - tests/browser/layout.test.ts 限制首批本地标识请求量，验证滚动到远处后可加载并解码。597 条基线生产构建、319 项单测（并发 2）、10 项浏览器测试通过。
 
+## 2026-12-12 · 部署平台 Docker 依赖复核
+
+- 仅追加 UPDATE_LOG.md。针对减少容器维护的需求，核对 Dokploy 与 Coolify 官方安装和静态构建文档。两者均依赖 Docker，可免写 Dockerfile。若保留可视化管理，优先试用 Dokploy 的静态发布与项目迁移。若完全不用 Docker，可用 GitHub Actions 发布到原生 Caddy。
+- 本次仅选型，未安装平台，未更改服务器、源码或工作流。
+
+## 2026-12-12 · 合并 #158、清理分支并同步主工作区
+
+- #158 基于已合入 #157 的 7eed97e，GitHub PR CI 成功且无冲突，按仓库惯例压缩合并为 0ace991。线上首页已返回带哈希的 SVG 和 WebP 标识地址。
+- 逐一核对两组 Git 文件树完全一致（16023c1 对 7eed97e、71c1c23 对 0ace991）后，移除本次独立工作树及本地 codex/aihot-17-benchmarks、codex/optimize-logo-delivery。远端源分支均已自动移除，本地和远端只剩 main。
+- 本地主目录快进至 0ace991，保留原有 45 行未提交日志，补装锁定的 Sharp 依赖并重新生成 614 条公开记录、294 个本地标识。操作记录仅追加在本地 UPDATE_LOG.md，未额外修改跟踪的代码或依赖文件。
+
+## 2026-12-12 · 固定服务器长期使用选型复核
+
+- 仅追加 UPDATE_LOG.md，保留已有记录。对照 Reddit r/selfhosted、r/coolify 和 V2EX 用户经历，核实 GitHub 仓库关注度、自动部署及 Docker 清理文档。
+- 将换机便利降为次要因素。针对单机多站点、减少手动 Docker 操作的需求，建议优先试用 Coolify。社区个案不能证明资源占用或稳定性差异。未安装平台或修改业务、服务器、工作流。
+
 ## 2026-12-12 · 全库卡片标签与简介核查
 
 - 以 0ace991 为基线检查 614 张卡。content/benchmarks/ 下共调整 144 个 JSON，完整逐文件清单、原因和标签见 [审计表](artifacts/2026-12-12-card-metadata.md)。65 张补空标签，40 张细化单标签。57 张原简介与副标题相同，分别改写 53 张简介和 4 张副标题。另细化 7 张表达相近的简介。各项有重叠。
@@ -3799,6 +3935,43 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 - src/content/schema.ts 要求正式条目至少有一个非空标签，忽略首尾空白和大小写检查重复，拒绝只差空白或常见句末标点的副标题和简介。草稿仍可不完整。src/components/BenchmarkCard.vue 直接展示独立简介，不再靠隐藏重复内容留空。
 - tests/content.test.ts 增加发布字段反例。tests/browser/layout.test.ts 遍历四个目录，将实际卡片标签和简介与全部 614 条数据比对。保留列表模式原有布局。
 - 内容校验、类型检查与生产构建通过，生成 623 个静态页面及 404。首次并行运行出现内存不足与复制错误，独立以并发 2 重跑 320 项单测全通过，11 项浏览器测试通过。桌面核对 4DCodeBench 和 SWE-sweep 均展示独立简介与三个标签。
+
+## 2026-12-12 · 合并 #159 并验证 GitHub Pages
+
+- #159 的 PR CI 成功，e9b7f18 无冲突压缩合入 main，提交 65898e7。比对文件树一致后移除独立工作树和本地 codex/card-metadata，远端源分支已自动移除。原预览截图保留在本地 .scratch/pr159-cards.png。
+- 主工作区快进至同一提交，保留原有 61 行未提交更新说明和既有 stash，重新生成 614 条记录。仅在本地 UPDATE_LOG.md 追加操作记录。
+- 首次 HTTP 请求超时。随后 Chrome 访问线上四目录及 4DCodeBench、SWE-sweep 详情页均返回 200。四目录分别 451、91、25、47 张，614 个不同 ID 的标签和简介与本地逐项一致。验证只请求站内资源，未检测第三方标识及国内各地线路。
+
+## 2026-12-12 · Coolify 系统及面板选型
+
+- 仅追加 UPDATE_LOG.md。按官方安装和防火墙文档复核腾讯云现有 Ubuntu Server 24.04 LTS、Docker 29 镜像。建议先检查 Docker 安装来源、已有服务与端口占用，再决定是否沿用。如新装，建议纯净 Ubuntu Server 24.04 LTS 64 位，由 Coolify 自动安装依赖。
+- 浏览器管理使用 Coolify 自带面板，避免额外面板争用端口。未登录服务器、重装系统、修改防火墙或部署应用。
+
+## 2026-12-13 · 上海服务器 Coolify 安装前连接检查
+
+- 仅追加 UPDATE_LOG.md，保留原有内容。本机 SSH 公私钥指纹匹配，上海实例 SSH 可达，ubuntu 未接受现有公钥。首次连接的主机公钥单独保存在本机临时目录 wplus-shanghai-coolify-knownhosts，等待通过腾讯云控制台核对，未修改全局 SSH 配置。
+- 已核实官方安装文档的预建管理员选项。尚未登录或安装，未更改防火墙、DNS 或部署项目。
+
+## 2026-12-13 · 上海实例安装 Coolify 4.7.10
+
+- 经用户确认主机指纹后连接上海实例。沿用 Ubuntu 24.04.4、Docker 29.6.1、Compose 5.3.1，未重装。官方安装器在 /data/coolify 创建面板、数据库、缓存、代理和监控，配置 Docker 日志轮转与地址池、生成本机管理 SSH 密钥。安装脚本及日志保留在 /root/wplus-coolify-install.sh、/root/wplus-install.log 与 /data/coolify/source 下。
+- 预建管理员并确认关闭注册。/data/coolify/source/docker-compose.custom.yml 将 8000、6001、6002 限制在回环地址，移除 .env 中初始化密码和临时明文密码文件。代理默认映射 80、443、8080，未更改腾讯云防火墙或 DNS。未操作北京实例。
+- 本机用户目录 .ssh/wplus-coolify 中 hosts 保存已核验主机公钥，admin.xml 和 env.dpapi 分别加密保存初始凭据及环境配置。仓库仅追加 UPDATE_LOG.md。未接入 GitHub、项目或域名。
+- 服务端健康检查 OK，登录页 HTTP 200，管理员密码哈希匹配，项目数 0。本地启动脚本与后台 SSH 端口转发被自动审批策略拒绝，未验证本地浏览器登录。
+
+## 2026-12-13 · 复核面板中文支持及后台联网任务
+
+- 仅追加 UPDATE_LOG.md。只读检查上海 Coolify 的语言文件、个人外观页和任务调度，确认简体中文仅有 46 个翻译键，未见完整面板语言切换。项目数为 0，版本检查每小时执行，自动更新已开启。
+- 未修改面板、服务器、网络或更新策略。
+
+## 2026-12-13 · Benchmark 面板建项前核对
+
+- 对照 main 65898e7 的 Pages 工作流及 Coolify 面板，确认 localhost Ready、当前无项目。仅在未提交的新建表单预填 Benchmark，便于用户确认操作；未创建项目、触发部署或更改域名。
+- 仓库仅追加 UPDATE_LOG.md。保留完整 Git 历史和独立站点构建参数，避免收录日期或资源路径异常。
+
+## 2026-12-13 · 用户手动部署操作说明
+
+- 仅追加 UPDATE_LOG.md。按用户自行操作的要求核对 Coolify 公开仓库和 Nixpacks 手册，说明首次手动部署选择 Static site、/dist、80 以及完整 Git 历史检查，区分首次部署和后续自动触发。未继续操作面板或修改业务配置。
 
 ## 2026-12-13 · 按需加载全文搜索数据
 
@@ -3820,3 +3993,13 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 
 - scripts/verify-public-output.ts 在构建验收时要求 assets 中存在唯一带版本的 search-text JSON，逐字节比对已通过内容核验的生成文件，并检查客户端脚本引用的路径包含当前部署前缀，避免漏发、错误版本或损坏的文件进入发布包。
 - tests/content.test.ts 更新模拟构建包，增加缺失、内容损坏、引用旧文件与重复版本四类反例及正常对照。专项测试和 Pages 子路径既有产物核验通过，未修改搜索交互或部署方式。
+
+## 2026-12-13 · 合并 #160、同步主分支和线上测速
+
+- e02217f 修复搜索包核验后，321 项单测、12 项浏览器测试、生产构建及 GitHub CI 通过。压缩合并为 a2f9918，核对源分支与合并提交文件树一致后移除本地 codex/catalog-speed 和独立工作树，远端已自动删除。main 快进同步并重新生成 614 条目录数据。保留原有未提交日志与 stash。
+- GitHub Pages 上线后，Chrome 桌面 1440×900 三次独立缓存首页传输 414401、414339、414298 字节，首次绘制 3.988、3.300、2.432 秒，load 4.782、5.652、3.635 秒。缓存重访 29 个请求均命中，传输 0 字节。390×844 手机视口单次 411464 字节，首次绘制 2.228 秒。
+- 首页未预先请求全文文件，检索“固定版本仓库及通用任务指令”后搜索文件返回 200（110328 字节），命中 SWE-sweep。仅测当前网络，不代表真实移动网络。该操作记录仅追加在本地 UPDATE_LOG.md。
+
+## 2026-12-13 · 公安联网备案填表核对
+
+- 仅追加 UPDATE_LOG.md。按腾讯云和阿里云指南核对接入商、域名服务商与日期字段。核实 AboutView.vue、ExploreView.vue 存在浏览器本地搜索，提示按属地要求确认交互服务分类。未取得注册商查询结果，需以域名证书核对。未填写或提交政务表单，未修改网站和服务器。

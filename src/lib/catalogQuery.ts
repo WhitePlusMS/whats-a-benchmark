@@ -1,11 +1,12 @@
 import { computed } from "vue";
 import type { LocationQuery, LocationQueryRaw, Router } from "vue-router";
 import {
+  categoryAt,
   benchmarksByTrack,
   categoriesByTrack,
   TRACK_META_BY_ID,
-  trackFromPath,
-  categoryById,
+  classification,
+  DEFAULT_TRACK,
   type TrackId,
 } from "../content/catalog";
 import { searchBenchmarks } from "./search";
@@ -26,10 +27,20 @@ export type CatalogFilterKey = keyof CatalogQuery;
 
 /** Build the reader-facing catalog state from the application's real router. */
 export function createCatalogQuery(router: Router) {
-  const currentTrack = computed(() => trackFromPath(router.currentRoute.value.path));
+  const categoryPage = computed(() => categoryAt(router.currentRoute.value.path));
+  const currentTrack = computed<TrackId>(previous => {
+    // 离场动画期间继续使用当前目录。
+    const track = router.currentRoute.value.meta.track ?? previous;
+    if (!track) throw new Error("Missing catalog track for " + router.currentRoute.value.path);
+    return track;
+  });
+  const routeQuery = computed(() => {
+    const { query } = router.currentRoute.value;
+    return categoryPage.value ? { ...query, category: categoryPage.value.category.id } : query;
+  });
   const isEmbodied = computed(() => currentTrack.value === "embodied");
   const query = computed(() =>
-    parseCatalogQuery(router.currentRoute.value.query),
+    parseCatalogQuery(routeQuery.value),
   );
   const results = computed(() => filterCatalog(query.value, currentTrack.value));
   const hasFilters = computed(() => hasCatalogFilters(query.value));
@@ -44,9 +55,7 @@ export function createCatalogQuery(router: Router) {
     return categoryList
       .map((category) => {
         const items = results.value.filter((item) =>
-          isEmbodied.value
-            ? item.embodied?.category === category.id
-            : item.category === category.id,
+          classification(item).category === category.id,
         );
         return {
           category,
@@ -72,6 +81,7 @@ export function createCatalogQuery(router: Router) {
 
   return {
     query,
+    categoryPage,
     currentTrack,
     isEmbodied,
     currentCategory: computed(() => {
@@ -85,12 +95,12 @@ export function createCatalogQuery(router: Router) {
     hasFilters,
     stats: computed(() => statsForTrack(currentTrack.value)),
     setFilter(key: CatalogFilterKey, value: string) {
-      const current = queuedQuery ?? router.currentRoute.value.query;
+      const current = queuedQuery ?? routeQuery.value;
       return navigate(updateCatalogQuery(current, key, value));
     },
     // 无结果时先放宽筛选，保留读者已经输入的搜索词和显示偏好。
     relaxFilters() {
-      const current = queuedQuery ?? router.currentRoute.value.query;
+      const current = queuedQuery ?? routeQuery.value;
       return navigate({ ...resetCatalogQuery(current), q: current.q });
     },
   };
@@ -171,14 +181,11 @@ export function groupByPublisher(items: readonly CatalogSummary[]): CatalogSumma
   return groups.flat();
 }
 
-export function filterCatalog(query: CatalogQuery, target: TrackId | boolean = "llm") {
+export function filterCatalog(query: CatalogQuery, target: TrackId = DEFAULT_TRACK) {
   const items = searchBenchmarks(query.q, target).filter(
     (item) =>
       (!query.category ||
-        (item.embodied
-          ? item.embodied?.category === query.category ||
-            item.embodied?.topic === query.category
-          : item.category === query.category || item.topic === query.category)) &&
+        classification(item).category === query.category || classification(item).topic === query.category) &&
       (!query.publisher || item.publisher === query.publisher) &&
       (!query.sample || item.sampleAccess.status === query.sample) &&
       (!query.kind || item.kind === query.kind) &&
@@ -213,7 +220,7 @@ export function catalogInclusionMonths(items: readonly CatalogSummary[]): string
 }
 
 /** 每个筛选项只忽略自己的条件，始终保留当前值以便清除无效的分享条件。 */
-export function catalogFacetOptions(query: CatalogQuery, target: TrackId | boolean = "llm") {
+export function catalogFacetOptions(query: CatalogQuery, target: TrackId = DEFAULT_TRACK) {
   function choices(
     key: "publisher" | "sample" | "kind",
     valueOf: (item: CatalogSummary) => string,
@@ -241,7 +248,7 @@ export function statsForTrack(track: TrackId) {
   const items = benchmarksByTrack[track];
   const categoryCounts = new Map(categoriesByTrack[track].map((category) => [category.id, 0]));
   for (const item of items) {
-    const id = item.embodied?.category ?? item.category;
+    const id = classification(item).category;
     categoryCounts.set(id, (categoryCounts.get(id) ?? 0) + 1);
   }
   return {
@@ -250,6 +257,3 @@ export function statsForTrack(track: TrackId) {
     categoryCounts,
   };
 }
-export const catalogStats = statsForTrack("llm");
-export const embodiedCatalogStats = statsForTrack("embodied");
-export { categoryById };

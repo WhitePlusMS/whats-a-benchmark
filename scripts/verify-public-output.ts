@@ -1,4 +1,5 @@
-import { starters } from "../src/lib/featuredComparisons";
+import { benchmarkPath, benchmarkRoot } from "../src/lib/paths";
+import { contentPages, nonIndexPaths } from "../src/lib/pages";
 import { createHash } from "node:crypto";
 import { splitBenchmark, restoreBenchmark, type CatalogSummary } from "../src/lib/catalogDelivery";
 import { compositionSample } from "../src/lib/sampleAccess";
@@ -81,12 +82,12 @@ export async function verifyPublicFiles(
       .filter((entry) => entry.sampleSet)
       .map((entry) => `samples/${entry.id}.json`),
   ].sort();
+  const htmlFiles = new Set([...contentPages(workspace.entries).map(page => page.path), ...nonIndexPaths]
+    .map(path => path.slice(1) + "index.html"));
   const actual = (await listFiles(directory)).filter((name) => {
     if (!build) return true;
     // 静态路由与打包器拥有这些位置，其余文件必须来自公开素材清单。
-    if (starters.some(group => group.path.slice(1) + "index.html" === name)) return false;
-    return !(name.startsWith("assets/") || /^benchmarks\//.test(name) ||
-      /^(?:(?:about|changelog|compare|embodied|guide|healthcare|media|releases|specialized|404)\/)?index\.html$/.test(name) ||
+    return !(htmlFiles.has(name) || name.startsWith("assets/") ||
       [".vite/ssr-manifest.json", "404.html", ".nojekyll", "robots.txt", "sitemap.xml"].includes(name));
   });
   assert.deepEqual(
@@ -202,15 +203,15 @@ async function verifySearchAsset(root: string, directory: string, files: string[
 
 export async function verifyBuild(root = process.cwd(), directory = join(root, "dist"), source?: ContentWorkspace) {
   const workspace = source ?? await loadContent(root);
-  await verifyPublicFiles(directory, workspace, root, true);
   const expected = workspace.entries
-    .map((entry) => `benchmarks/${entry.id}/index.html`)
+    .map((entry) => benchmarkPath(entry.id).slice(1) + "index.html")
     .sort();
   const files = await listFiles(directory);
   const actual = files.filter((name) =>
-    name.startsWith("benchmarks/"),
+    name.startsWith(benchmarkRoot.slice(1)),
   );
   assert.deepEqual(actual, expected, "详情页面存在遗漏或删除残留");
+  await verifyPublicFiles(directory, workspace, root, true);
   await verifyHtmlAssets(directory, files);
   await verifySearchAsset(root, directory, files);
   await verifyGsm8kWithdrawal(directory, workspace, root, files);

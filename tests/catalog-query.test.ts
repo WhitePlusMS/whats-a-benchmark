@@ -1,25 +1,20 @@
+import { sharedPages } from "../src/lib/pages";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createMemoryHistory, createRouter } from "vue-router";
 import {
   allBenchmarks,
-  benchmarks,
   benchmarksByTrack,
   categoriesByTrack,
   TRACKS,
-  categories,
-  embodiedBenchmarks,
-  embodiedCategories,
 } from "../src/content/catalog";
 import {
-  healthcareBenchmarks,
   healthcareCategoryId,
   legacyHealthcarePath,
-} from "../src/content/healthcare";
+} from "../src/content/healthcareRoute";
 import { benchmarkSearchTarget, searchBenchmarks } from "../src/lib/search";
 import {
-  catalogStats,
-  embodiedCatalogStats,
+  statsForTrack,
   catalogFacetOptions,
   catalogInclusionMonths,
   createCatalogQuery,
@@ -30,15 +25,17 @@ import {
   resetCatalogQuery,
   updateCatalogQuery,
 } from "../src/lib/catalogQuery";
+const { llm: benchmarks, embodied: embodiedBenchmarks } = benchmarksByTrack;
+const { llm: categories, embodied: embodiedCategories } = categoriesByTrack;
+const healthcareBenchmarks = benchmarks.filter(item => item.topic === healthcareCategoryId);
+const catalogStats = statsForTrack("llm");
+const embodiedCatalogStats = statsForTrack("embodied");
 
 function createTestRouter() {
   return createRouter({
     history: createMemoryHistory(),
     routes: [
-      { path: "/", component: { template: "<div />" } },
-      { path: "/embodied/", component: { template: "<div />" } },
-      { path: "/media/", component: {} },
-      { path: "/specialized/", component: {} },
+      ...sharedPages.map(({ path, ...meta }) => ({ path, meta, component: {} })),
       { path: "/other", component: { template: "<div />" } },
       {
         path: legacyHealthcarePath,
@@ -148,7 +145,7 @@ test("收录月份和动态选项一起生效，具身目录与模型目录共�
       item.includedOn?.slice(0, 7) === embodiedMonth &&
       item.publisher === embodiedTarget.publisher,
   ));
-  const embodiedFacets = catalogFacetOptions(catalog.query.value, true);
+  const embodiedFacets = catalogFacetOptions(catalog.query.value, "embodied");
   assert.ok(embodiedFacets.publishers.has(embodiedTarget.publisher));
 });
 
@@ -261,7 +258,7 @@ test("leaving the catalog cancels pending filter replacements", async () => {
 test("具身目录只包含具身评测，按单一主类与二级专题互斥归类并支持专题下钻", async () => {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: "/embodied/", component: { template: "<div />" } }],
+    routes: sharedPages.map(({ path, ...meta }) => ({ path, meta, component: {} })),
   });
   await router.push("/embodied/");
   const catalog = createCatalogQuery(router);
@@ -303,17 +300,17 @@ test("具身目录只包含具身评测，按单一主类与二级专题互斥�
   assert.ok(!catalog.results.value.some((item) => item.id === "embodiedx"));
   assert.equal(router.currentRoute.value.path, "/embodied/");
   assert.ok(
-    filterCatalog(parseCatalogQuery({ q: "bimanual-dexterous" }), true).some(
+    filterCatalog(parseCatalogQuery({ q: "bimanual-dexterous" }), "embodied").some(
       (item) => item.id === "robotwin-2",
     ),
   );
   assert.ok(
-    filterCatalog(parseCatalogQuery({ q: "双臂协作" }), true).some(
+    filterCatalog(parseCatalogQuery({ q: "双臂协作" }), "embodied").some(
       (item) => item.id === "robotwin-2",
     ),
   );
   assert.deepEqual(
-    filterCatalog(parseCatalogQuery({ q: "Agent 与工具使用" }), true),
+    filterCatalog(parseCatalogQuery({ q: "Agent 与工具使用" }), "embodied"),
     [],
   );
 });
@@ -358,7 +355,7 @@ test("医疗健康是模型目录的一个筛选项，归入医疗与法律主�
     healthcareBenchmarks.map((item) => item.id).sort(),
   );
   assert.equal(
-    filterCatalog(parseCatalogQuery({ category: id }), true).length,
+    filterCatalog(parseCatalogQuery({ category: id }), "embodied").length,
     0,
   );
   assert.equal(filterCatalog(parseCatalogQuery({})).length, benchmarks.length);
@@ -647,8 +644,8 @@ test("四个公开目录完整且互斥，筛选保留各自路径和分类", as
 });
 
 test("C16 媒体赛道新增专题后定位到本赛道父类", async () => {
-  const { parentCategoryId, mediaCategories } = await import("../src/content/catalog");
-  const group = { ...mediaCategories[0], topics: [{ id: "illustration", name: "插画" }] };
+  const { parentCategoryId } = await import("../src/content/catalog");
+  const group = { ...categoriesByTrack.media[0], topics: [{ id: "illustration", name: "插画" }] };
   assert.equal(parentCategoryId([group], "illustration"), group.id);
   assert.equal(parentCategoryId([], "illustration"), "illustration");
 });
