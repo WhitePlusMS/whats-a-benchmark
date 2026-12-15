@@ -3,10 +3,19 @@ import type { Benchmark, TaskSample } from "../types/benchmark";
 import { readSampleFile } from "./sampleLoader";
 
 interface PageState {
-  preview?: Pick<
-    TaskSample,
-    "title" | "prompt" | "options" | "promptOrigin" | "type"
-  > & { benchmarkId: string };
+  previews?: Record<
+    string,
+    Pick<
+      TaskSample,
+      | "id"
+      | "title"
+      | "prompt"
+      | "options"
+      | "promptOrigin"
+      | "type"
+      | "excerpt"
+    >
+  >;
 }
 
 export const samplePreviewKey: InjectionKey<PageState> =
@@ -23,12 +32,12 @@ export function useSamplePreview(item: Benchmark) {
         ".generated/public/samples/" + item.id + ".json",
         "utf8",
       );
-      const { title, prompt, options, promptOrigin, type } = readSampleFile(
-        JSON.parse(text),
-        item.id,
-      ).samples[0];
-      state.preview = {
-        benchmarkId: item.id,
+      const { id, title, prompt, options, promptOrigin, type, excerpt } =
+        readSampleFile(JSON.parse(text), item.id).samples[0];
+      state.previews ??= {};
+      state.previews[item.id] = {
+        id,
+        excerpt,
         title,
         prompt,
         options,

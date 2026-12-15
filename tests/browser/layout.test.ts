@@ -252,6 +252,7 @@ test("从空对比页进入精选组合，单列样例失败可独立重试", as
   t.after(() => page.close());
   await page.route("**/samples/mmlu.json", route => route.abort(), { times: 1 });
   await page.getByRole("link", { name: /同样是选择题/ }).click();
+  await page.waitForURL(origin + "/compare/mmlu-vs-mmlu-pro/");
   const examples = page.locator(".example");
   await examples.last().locator(".prompt").waitFor();
   await examples.first().getByRole("button", { name: "重新加载" }).click();
@@ -272,7 +273,8 @@ test("推荐对比可切题、还原相同参数并搜索第三项", async (t) =
   await first.locator(".prompt").waitFor();
   const title = await first.locator("h3").innerText();
   await first.getByRole("button", {name:"SWE-bench 下一题"}).click();
-  assert.notEqual(await first.locator("h3").innerText(), title);
+  const nextTitle = await first.locator("h3").innerText();
+  assert.notEqual(nextTitle, title);
   assert.match(await first.locator("a").getAttribute("href") ?? "", /sample=.+#samples/);
   await page.getByRole("button", {name:"更多参数"}).click();
   const same = page.getByRole("rowheader", {name:"样例方式"});
@@ -283,6 +285,9 @@ test("推荐对比可切题、还原相同参数并搜索第三项", async (t) =
   await page.locator("#find-entry").fill("gpqa-diamond");
   await page.locator(".picker .results button").first().click();
   await page.waitForURL(/gpqa-diamond/);
+  assert.equal(new URL(page.url()).pathname, "/compare/");
+  assert.equal(await page.getByRole("button", {name:"更多参数"}).getAttribute("aria-pressed"), "true");
+  assert.equal(await first.locator("h3").textContent(), nextTitle);
   await page.getByRole("button", {name:"真实样例"}).click();
   assert.match(await page.locator(".example").last().innerText(), /原题限制公开/);
   assert.equal(await page.locator(".example").last().locator(".prompt").count(), 0);

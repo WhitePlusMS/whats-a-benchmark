@@ -10,7 +10,7 @@ import { useRoute } from "vue-router";
 import Icon from "../components/Icon.vue";
 import SampleViewer from "../components/SampleViewer.vue";
 
-useHead(pageHead("评测入门", "跟随真实案例理解评测任务、模型输入、预期输出与评分方法。", "/guide/", "Article"));
+useHead(pageHead("评测入门", "从真实案例入门 AI 评测，读懂 Benchmark 的任务要求、模型输入、预期输出和评分指标，了解比较不同模型分数时需要核对哪些测试条件。", "/guide/", "Article"));
 
 const availableExamples = availableGuideExamples();
 const active = shallowRef(availableExamples[0]);

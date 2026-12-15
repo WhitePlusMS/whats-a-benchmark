@@ -2,14 +2,12 @@
 import { computed } from "vue";
 import { directoryById as byId } from "../content/directory";
 import { useComparison } from "../composables/compare";
+import { comparisonLink } from "../lib/featuredComparisons";
 import { COMPARISON_LIMIT } from "../lib/comparison";
 import Icon from "./Icon.vue";
 
 const { selected, toggle, clear } = useComparison();
-const compareUrl = computed(() => ({
-  path: "/compare/",
-  query: { ids: selected.value.join(",") },
-}));
+const compareUrl = computed(() => comparisonLink(selected.value));
 </script>
 
 <template>

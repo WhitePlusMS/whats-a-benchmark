@@ -1,3 +1,4 @@
+import { starters } from "../src/lib/featuredComparisons";
 import { execFileSync } from "node:child_process";
 import { getBenchmarkTrack, TRACK_META_BY_ID } from "../src/content/catalog";
 import type { ContentEntry } from "../src/content/schema";
@@ -34,6 +35,7 @@ export function sitemapDates(entries: readonly ContentEntry[]) {
     "src/views/GuideView.vue",
     "src/views/AboutView.vue",
     "src/views/CompareView.vue",
+    "src/lib/featuredComparisons.ts",
     "src/content/guideExamples.ts",
     "content/publication",
   );
@@ -61,5 +63,12 @@ export function sitemapDates(entries: readonly ContentEntry[]) {
   include("guide/", "src/views/GuideView.vue");
   include("guide/", "src/content/guideExamples.ts");
   include("compare/", "src/views/CompareView.vue");
+  include("compare/", "src/lib/featuredComparisons.ts");
+  for (const group of starters) {
+    const route = group.path.slice(1);
+    include(route, "src/lib/featuredComparisons.ts");
+    include(route, "src/views/CompareView.vue");
+    for (const id of group.ids) include(route, "content/benchmarks/" + id + ".json");
+  }
   return dates;
 }

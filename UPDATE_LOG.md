@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2026-12-15 · 维护者信息、独立摘要与精选对比
+
+- src/content/directory.ts、src/lib/pageHead.ts、src/views/AboutView.vue、GuideView.vue、CompareView.vue 为目录、入门、关于和对比配置独立搜索摘要，保持原目录介绍不变。WebSite 通过 publisher 关联 WhitePlusMS 的公开 GitHub 身份，关于页关联项目仓库，原始评测归属不变。
+- src/lib/featuredComparisons.ts 从 src/lib/comparisonGuide.ts 提取四组既有问题与解读，统一生成固定路径、分享和推荐链接。src/main.ts 在生成与导航时按路径预取对应条目，src/composables/compare.ts 处理旧查询链接、固定列顺序、自由增删和清空撤销。src/App.vue 复用对比实例，避免切回自由对比时丢失题目和面板。src/components/ComparisonSelectionBar.vue 使用同一链接规则。
+- src/composables/samplePreview.ts、src/components/ComparisonExample.vue 和 SampleViewer.vue 按评测 ID 存储公开首题预览，支持多列同时预渲染。仅取已有公开题面、选项和展示标记，不写入答案或原始记录。
+- scripts/postbuild.ts、scripts/sitemap-dates.ts 和 scripts/verify-public-output.ts 加入四个精选网址与修改时间，校验公开状态、静态链接、发布者和首题。自由组合继续共用对比工具，避免批量生成低价值网址。
+- tests/comparison.test.ts、tests/comparisonGuide.test.ts、tests/browser/layout.test.ts 覆盖精选路径、原有链接、增删、清空撤销、面板与切题连续性。
+- 本地通过 324 项单元测试、类型检查和 GitHub Pages 子路径构建，校验 632 个静态页面。使用本机 Chrome 和适配子路径的临时测试副本，通过 4 项对比相关浏览器测试。另核验 390px 视口、关闭脚本后四组九列首题、复制链接、旧地址、增删和 514 个详情页预览。
+
 ## 2026-12-15 · 重构评测对比与详情页推荐
 
 - src/views/CompareView.vue 将长表分成真实样例、任务与评分、更多参数。首屏并排显示任务简介和指标，提示同名指标仍需核对题集与条件。参数默认隐藏文字完全相同的行，保留独立来源链接，可切换显示全部。支持页内名称、别名和 ID 检索，直接增减选项，保留原分享链接、复制失败备用地址和清空撤销。

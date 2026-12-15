@@ -1,3 +1,4 @@
+import { starters } from "../src/lib/featuredComparisons";
 import { createHash } from "node:crypto";
 import { splitBenchmark, restoreBenchmark, type CatalogSummary } from "../src/lib/catalogDelivery";
 import { compositionSample } from "../src/lib/sampleAccess";
@@ -83,6 +84,7 @@ export async function verifyPublicFiles(
   const actual = (await listFiles(directory)).filter((name) => {
     if (!build) return true;
     // 静态路由与打包器拥有这些位置，其余文件必须来自公开素材清单。
+    if (starters.some(group => group.path.slice(1) + "index.html" === name)) return false;
     return !(name.startsWith("assets/") || /^benchmarks\//.test(name) ||
       /^(?:(?:about|changelog|compare|embodied|guide|healthcare|media|releases|specialized|404)\/)?index\.html$/.test(name) ||
       [".vite/ssr-manifest.json", "404.html", ".nojekyll", "robots.txt", "sitemap.xml"].includes(name));

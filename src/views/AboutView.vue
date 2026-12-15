@@ -6,7 +6,7 @@ import Icon from "../components/Icon.vue";
 useHead(
   pageHead(
     "关于与收录规范",
-    "了解「到底测什么？」如何核对评测资料、标注样例来源与许可，以及如何反馈错误。",
+    "「到底测什么？」由 WhitePlusMS 维护。了解本站如何对照论文、官方仓库和数据卡核验评测资料，如何标注样例来源、使用许可与反馈纠错。",
     "/about/",
     "AboutPage",
   ),

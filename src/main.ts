@@ -9,6 +9,7 @@ import {
 import { samplePreviewKey } from "./composables/samplePreview";
 import App from "./App.vue";
 import { directory, directoryById, TRACKS, type TrackId } from "./content/directory";
+import { starters, featuredAt, isCompare } from "./lib/featuredComparisons";
 import { parseComparisonIds } from "./lib/comparison";
 import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcareRoute";
 import { catalogNavigationKey } from "./composables/catalogNavigation";
@@ -35,6 +36,7 @@ export const createApp = ViteSSG(
         component: () => import("./views/DetailView.vue"),
         meta: { benchmarkId: item.id },
       })),
+      ...starters.map(({ path }) => ({ path, component: () => import("./views/CompareView.vue") })),
       { path: "/compare/", component: () => import("./views/CompareView.vue") },
       { path: "/releases/", redirect: { path: "/", hash: "" } },
       { path: "/guide/", component: () => import("./views/GuideView.vue") },
@@ -49,7 +51,7 @@ export const createApp = ViteSSG(
     scrollBehavior(to, from, saved) {
       if (saved) return saved;
       if (to.hash) return { el: to.hash, top: 120 };
-      if (to.path === from.path) return false;
+      if (to.path === from.path || (isCompare(to.path) && isCompare(from.path))) return false;
       return { top: 0, behavior: "instant" };
     },
   },
@@ -75,7 +77,7 @@ export const createApp = ViteSSG(
         : undefined;
       const ids = to.meta.benchmarkId ? [String(to.meta.benchmarkId)]
         : guideExample ? [guideExample.benchmarkId]
-        : to.path === "/compare/" ? parseComparisonIds(to.query.ids) : [];
+        : to.path === "/compare/" ? parseComparisonIds(to.query.ids) : featuredAt(to.path)?.ids ?? [];
       if (!ids.length) return;
       const controller = new AbortController();
       pending = controller;
@@ -186,7 +188,7 @@ export const createApp = ViteSSG(
             : {}),
         };
       }
-      if (to.path === from.path) return false;
+      if (to.path === from.path || (isCompare(to.path) && isCompare(from.path))) return false;
       const entering = TRACKS.find(({ path }) => path === to.path);
       if (entering && to.fullPath === trackLocations[entering.id].value)
         return { top: scrollPositions.get(entering.id) ?? 0, behavior: "instant" };

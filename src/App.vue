@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { isCompare } from "./lib/featuredComparisons";
 import { comparisonKey, createComparison } from "./composables/compare";
 import { directory, TRACKS } from "./content/directory";
 import Icon from "./components/Icon.vue";
@@ -18,7 +19,7 @@ const { colorModeIcon, colorModeLabel, cycleColorMode } = useTheme();
 const comparison = createComparison(useRouter());
 const { selected, notice, canUndoClear, undoClear } = comparison;
 const showCompareDock = computed(
-  () => selected.value.length > 0 && !/^\/compare\/?$/.test(route.path),
+  () => selected.value.length > 0 && !isCompare(route.path),
 );
 function stopExitingInteraction(element: Element) {
   if (element instanceof HTMLElement) element.inert = true;
@@ -105,7 +106,7 @@ onUnmounted(comparison.dispose);
         </button>
       </div>
     </Transition>
-    <div :key="route.path" :class="{ 'motion-route': animateRoute }">
+    <div :key="isCompare(route.path) ? '/compare/' : route.path" :class="{ 'motion-route': animateRoute }">
       <RouterView />
     </div>
   </main>
