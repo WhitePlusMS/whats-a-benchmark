@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-16 · 合并主线并复核 PR #174
+
+- 合并 UPDATE_LOG.md 两侧的历史记录。content/benchmarks/anthropic-eci.json 取双方来源并集，atlas-finance.json、finance-last-exam.json 保留主线展示文案和新增版的任务说明、版本与样例。核对全部九张既有卡片，保留分支的评分、数据及案例。
+- 逐张查阅第一方资料，调整 content/benchmarks/ 下新卡名称、副标题或简介，保留旧名检索入口。AA 语音指数区分电话任务版本和四项权重，ATLAS-Finance-AA 写明通过条件，区分长指令与逐级增加约束的任务。同步 content/reviews/ 下同名记录的主张和指纹，保留原始证据及判定。涉及以下 15 个 JSON 文件名。
+- aa-speech-to-speech-index-v2-1、agentif、aisle-ai-scientists-last-exam、atlas-finance-aa、davis-2017、finance-reasoning、followbench、gaia2、longbench-pro、publaynet、rgb-rag-benchmark、robomme、swe-polybench-verified、typesafe-workflow-evals、workbuddy-bench-office。
+- 本地内容校验通过，636 项评测、1,158 条样例、22 份报告。类型检查和 17 项针对性测试通过。
+
 ## 2026-12-16 · 新增 15 项评测与案例
 
 - content/benchmarks 和 content/reviews 新增同名卡片及七字段核验记录。包括 gaia2、swe-polybench-verified、longbench-pro、robomme、workbuddy-bench-office、aisle-ai-scientists-last-exam、agentif、rgb-rag-benchmark、followbench、finance-reasoning、typesafe-workflow-evals、aa-speech-to-speech-index-v2-1、atlas-finance-aa、davis-2017、publaynet。每项保留一条具体案例，语音指数采用 Sierra 英语换货任务，未把方法介绍算作真题。
@@ -12,6 +19,66 @@
 - osworld-2-1.json、terminal-bench-4.json 和 wandr.json 说明运行方式、框架及内部子集的差异，避免将跨环境或综合分读作单项成绩。anthropic-eci.json 引用趋势图和 METR 斜率估计，保留指数用途说明。
 - aa-video-t2v.json 和 aa-video-i2v.json 新增公开有声提示概述和原帖、剪辑入口，说明输入图和投票记录的限制。conceptual-reasoning-index.json 补充 LMCA 表 2 示例，区分首发口径、专家评分和相关系数。
 - 基于已交付资料编辑，未重跑模型或重新发布媒体。npm run validate 通过，621 项、1,143 条样例。
+
+## 2026-12-16 · 复核余下四张卡片
+
+- `content/benchmarks/terminal-bench-2-1.json` 增加两个固定版本的 Git 目录来源，更新数据概况、限制、版本关系和核验说明。89 项同名任务中 28 项目录内容有变化，记录公告与 README 计数差异，避免将目录变更等同于题面改写。
+- `content/benchmarks/openai-internal-coding.json` 将原文小节名 Frontend engineering 加入检索别名，说明中文标题来自站内描述，保留正式名称待核状态。
+- `content/benchmarks/lifeval.json` 简介采用论文中的积分机票案例，更新数据概况和依据，将缺少完整下载入口的结论限定在已查材料内，完整题包仍待核。
+- `content/benchmarks/de-novo-binder-design-24h.json` 补充 Anthropic 系统卡，依据第 207 和 251 页修正简介、数据概况、成绩单位、限制和核验说明，避免把百分制得分解释为现实成功率。
+- 四张卡均更新 updatedAt，保持原始样例不变。文案核验记录改为 618 verified、2 partial、1 kept，不改站点 researchStatus。
+- `.scratch/copy-rewrite/deliverables/` 新增 terminal-bench-2-1-tree-check.json 和 source-verification-records.before-four.json，更新 source-verification-records.json、compare-table.md、compare-table.csv、compare-stats.json。之前的复核报告保留当时统计。
+- 内容校验和内容生成通过，6 个相关测试文件共 21 项通过，621 张卡片展示字段与核验记录一致。
+
+## 2026-12-16 · 第二轮文案复核及卡片截断修复
+
+- 在首轮复核基础上修改 258 张卡片的简介，其中 41 张同时修改副标题。将超出推荐长度的 222 条简介压缩至 55 字以内，保留区分任务的输入、动作、评分条件和公开范围，减少相同开头。修正 SWE-bench 修复前状态、MMLU-Pro 选项数量、METR 的人类用时含义、WildASR 预设错误率下降等说法。SWE-bench Verified 的定义增加项目方 Hugging Face 数据卡链接。其余修改限于展示文案。
+- 复核 14 张证据不完整的卡片，其中 10 张的展示文案已有依据。Terminal-Bench 2.1、OpenAI 前端偏好评测、LifeVal 和 De novo binder design (24 hr) 保留 partial。此为本地文案核验记录，未更改站点 researchStatus。
+- `src/styles/benchmark-card.css` 取消网格两行、列表一行的简介截断，长词允许换行。窄屏卡片和列表可能增高，末尾的评分与条件信息现在可完整显示。
+- `tests/browser/layout.test.ts` 新增四个目录、两种视图、四种宽度下的标题、副标题和简介实际宽高检查。测试中强制布局屏幕外卡片，避免读到调整窗口前的缓存尺寸。
+- `.scratch/copy-rewrite/deliverables/` 更新 source-verification-records.json 和 compare-table.md、compare-table.csv、compare-stats.json，保留 source-verification-records.before-followup.json、before-followup-review-digests.json 和 step5-rendered.txt 供复查，新增 followup-review.md 记录修改前后内容和证据缺口。脚本日志位于 .scratch/copy-rewrite/logs/。
+- 以下为本轮修改文件，文件名省略 .json 后缀。与 HEAD 比较，样例、附件和评分字段未改。
+
+- `content/benchmarks/`（agents）　aa-robotics-sim、aa-robotics、aloha、api-bank、arena-agent、armbench、balrog-nethack、bi-dexhands、browser-use-shopping-benchmark、codeactionbench、crit-bench、deepsearchqa、draco、ebench、ebim、embodied-playground、embodiedbench、embodiedlab、eva-bench、libero-plus、libero-pro、libero-pro2、lifeval、liveclawbench、liveworldbench、locomujoco、manipulationnet、maniskill2、maniskill3、mcp-atlas、metr-time-horizon、mind2web、mobileworld、mujoco-playground、objectnav、osworld-2、osworld、personal-superintelligence-index、rlbench、rle-bench、robolab-120、robomimic、robopro、robotarena-infinity、robotwin-2、robotwin-early、simpler、skillsbench、suctionnet-1billion、sweep-bench、tau-bench、tau-entity-aa、toolathlon-verified、toolsandbox、toto、vabar、vals-index-v2-2、vals-index-v2-3、vima-bench、vlabench、wandr、warc-bench、webarena-verified、webtailbench-2、webvoyager、when2call、worldarena、worldleague
+- `content/benchmarks/`（alignment）　exploitbench、exploitgym、ifbench、ifeval、ifmtbench、jailbreakbench、linuxarena、mask-honesty、memharmbench、multi-if
+- `content/benchmarks/`（audio-music-gen）　aa-tts-controlled-voice、aa-tts-provider-voice
+- `content/benchmarks/`（coding）　frontiercode-1-1-extended、frontiercode-1-1-main、lhtb、livecodebench-pro、livecodebench、mai-held-out-code、mbpp、minimax-code-plus-plus、nl2repo-bench、openai-internal-coding、pinchbench、programbench、senior-swe-bench、sudo-l7、swe-atlas-qna、swe-atlas-refactoring、swe-bench-multilingual、swe-bench-multimodal、swe-bench-pro-v2-hard、swe-bench-verified、swe-bench、swe-contextbench、swe-rebench、swe-refactor-bench、taptap-maker、terminal-bench-2-1、terminal-bench-2、vibeprevisbench
+- `content/benchmarks/`（context）　frontier-memory、hover、loca-bench、locomo、longbench-cite、longbench-v2、longbench、longmemeval、mem-gallery、memoryarena、memorybench-meta、mrcr-v2、mrcr、musique、personamem-v2、ruler
+- `content/benchmarks/`（general）　anthropic-eci、epoch-capabilities-index、fireworks-specialized-intelligence-index、humanitys-first-exam、prbench
+- `content/benchmarks/`（image-gen）　arena-image-edit、arena-text-to-image、dpg-bench、kimi-design-bench、svgbench
+- `content/benchmarks/`（infra-perf）　aa-agentperf-local、aa-agentperf、aa-slt、artificial-analysis-search-index、embodiedx、liquid-ai-pipette、semianalysis-agentx、speed-bench
+- `content/benchmarks/`（medical-legal）　agentehr-bench、clinseek-bench、contractnli、crosby-redlinebench、harvey-lab-aa-v1-1、harvey-lab-contracts、harvey-lab、healthbench-hard、healthbench-professional、healthbench、hlab-vals-v1-1、legal-research-vals-v2、legal-research-vals、medagentbench、medcalc-bench-verified、medcode、medguardbench、medscribe、mentalhealthbench、mlcr-aa、physicianbench、plawbench、prbench-legal
+- `content/benchmarks/`（multimodal）　aa-video-editing-v1-2、big-bench-audio、chartography、chartqapro、comprecap、creative-writing-v3、crosspoint-bench、screenspot-pro、ui-vision
+- `content/benchmarks/`（reasoning）　anli、bright、bullshitbench-v2、chess-puzzles、critpt-v2、critpt、frontiermath-v2-tier-4、frontiermath-v2-tiers-1-3、global-mmlu、gsm8k、hle、jev-decision-index、mai-held-out-math、mai-held-out-qa、mai-held-out-stem、milu、mmlu-pro、mmlu-prox、mmlu-redux-2-0、mmmlu、mysterymechanism、opendecisions、riemann-bench、rws-mgate、simpleqa、thu-researchmath
+- `content/benchmarks/`（research）　frontier-ai-rnd-benchmark、frontier-autodata-bench、itbench-aa、rtaste、scienceagentbench-verified、singlecellbench、weirdml-v2
+- `content/benchmarks/`（speech-asr）　aa-wer、aishell-4、dai-asr-i18n、fleurs、floras-50、nisqa-speech-quality-corpus、sierra-mu-bench、voice-arena-dictation-bench、voice-arena-entity-bench、wildasr
+- `content/benchmarks/`（video-3d-gen）　aa-3d、aa-video-i2v、aa-video-t2v、blenderworld、hy-nomas-bench
+- `content/benchmarks/`（vision-ocr）　creative-layouts-ibm、doclaynet-v2-ibm、olmocr-bench、omni-extract-bench、real5-omnidocbench、realdocbench
+- `content/benchmarks/`（work）　aa-analyst-agent、amazon-shopping-queries-esci、atlas-finance、automationbench-aa、automationbench、banking77、big-finance-benchmark、coffeebench、dataanalyticsbench、deepshop、deskwork-arena、enterpriseops-gym-aa、enterpriseops-gym、epiq-corporatebench、excel-emb-v1-1、hscodecomp、jobbench、julius-deepfinance、kimi-business-operation、kimi-deck-arena、kimi-financial-modeling、kimi-financial-research、ko-gdpval、office-core、prbench-finance、vals-finance-index、vending-bench-2、work360、workspace-bench-lite、yc-bench
+- `content/reviews/` 同步文案主张和内容指纹，其他审查结果字段经摘要比对未变。涉及 amazon-shopping-queries-esci、browser-use-shopping-benchmark、coffeebench、crosspoint-bench、enterpriseops-gym、fireworks-specialized-intelligence-index、julius-deepfinance、legal-research-vals-v2、liveworldbench、mask-honesty、semianalysis-agentx、thu-researchmath、vals-index-v2-3、voice-arena-entity-bench。
+
+## 2026-12-16 · 复核小模型改写的卡片
+
+- 在本地已有改写上修订 67 张卡片的 63 个副标题和 39 条简介，保持名称、版本、样例、附件、评分数据和 24 份独立审查文件不变。下列文件名均位于 `content/benchmarks/`，扩展名为 `.json`。
+- 修正新旧版本、任务范围与证据强度，区分 AA 语音指数三项与四项、财务题面、指定层查询和可选的推理核查。AA 综合指数两个小版本共用任务简介，具体判分差异留在详情。涉及 aa-intelligence-index, aa-intelligence-index-v5-0-1, aa-intelligence-index-v5-0-2, aa-speech-to-speech-index-v2-0, aa-video-editing, arena-image-to-video, arena-text-to-video, arena-video-edit, artificial-analysis-speech-to-speech-index, finance-last-exam, gpqa-diamond, graphwalks, livebench, math-500, matharena-arxivlean, sugarcrepe。
+- 简化专业术语，具体说明工作成果、环境、检查方式及题目限制。其余卡片为 aa-briefcase, agents-last-exam, aime-2024, aime-2025, aime-2026, apex-agents, apex-agents-1-1, artificial-analysis-coding-agent-index, artificial-analysis-coding-agent-index-v2-0, artificial-analysis-coding-agent-index-v2-1, balrog-nethack, bankertoolbench, behavior-1k, code-migration, code-migration-v1-1, dayjob-finance, dayjob-law, dayjob-tax, deep-swe-v1-1, deltascience, dexarena, embodied-playground, excel-emb, focusbench, frontierswe-v2, gdpval-aa, gdpval-aa-v2-1, harvey-lab, hlab-vals-v1-1, kimi-code-bench-3-long-horizon, kimi-financial-research, ko-gdpval, ladder, lhtb, liveclawbench, mirrorcode, mka, odysseys, online-mind2web, openvibeeval, parsebench-2, rctbench, spreadsheetbench-v2, swe-bench-pro, swe-bench-pro-v2-hard, swe-clar, swe-marathon, swe-marathon-v1-2, vlabench, work360, workspace-bench-lite。
+- 收紧 `tests/sugarcrepe-facts.test.ts` 对降低偏差的要求。新增 `tests/benchmark-version-copy.test.ts`，检查语音指数的版本组成、两种财务委托和 LiveBench 更新描述。
+- 本地 `.scratch/copy-rewrite/deliverables/` 保留原始快照 `source-verification-records.before-independent-review.json`，同步 `source-verification-records.json`，重建 `compare-table.md`、`compare-table.csv`、`compare-stats.json`，新增 `independent-review.md` 记录逐项对照及 14 张待核卡。原核验等级未提升。621 张三字段一致，仍有 222 条简介超过推荐 55 字，全部不超过 65 字。
+
+## 2026-12-15 · 全库 621 张评测卡片名称、副标题与简介重构
+
+- 分 61 批（3 个校准批 + 58 个正式批）逐张重开官方来源核对，由独立评审智能体做事实抽查（88 张高风险卡）、中文可读性评审（621 张分两片）与命名一致性评审（621 张横向比较），主智能体分三轮裁决。全库 621 张无遗漏、无重复归属。
+- 改动幅度：改名 64 张、副标题改写 597 张、简介改写 618 张、新增检索别名 119 条；仅 1 张（`video-mme-v2`）三字段原文已达标保留。名称、副标题、简介之外只新增必要的 `sources` 与 `aliases`，未改 ID、路由、分类、评分数据与既有类型。
+- 文案口径：副标题统一写能力、用途或指标（性能类写延迟、吞吐、错误率），简介统一按「给什么材料 → 做什么 → 怎么算完成」写，删除版本公告句与任务数，把版本差异交回 `interpretation.versionChanges` 与 `dataProfile`；简介上限由 80 字收到 65 字，移动端两行截断因此明显缓解。
+- 修正评审发现的 P0 三处：embodiedbench 说四个仿真环境却只列三个；prbench 与其 Legal/Finance 两个分项重复计入目录；terminal-bench-2 与 2.1/3.0/4.0/4.1 共用副标题且自身无差异说明。另修正事实问题 6 处（vbt 名称回退为官方缩写、AA Cyber Index 版本号改为 v1、Harvey 子卡命名与母卡统一、语音对语音指数权重口径、GDPval-AA 删除无据的人类专家锚点、AA 音乐榜单伞名披露）。
+- `content/reviews/` 24 份核验记录的主张文本随新文案同步并重算 `contentSha256`，`observed`、`evidence`、`status` 未改；`tests/sugarcrepe-facts.test.ts` 的整句匹配改为「流畅」「常识」两项关键事实匹配（事实要求未放宽）；`tests/browser/layout.test.ts` 新增 `PLAYWRIGHT_CHROME_EXECUTABLE` 回退，便于未安装 Playwright 自带浏览器时用系统 Chrome 跑同一套检查。
+- 验证：`npm run validate` 通过 621 评测、1139 样例、22 报告；`npm run typecheck` 通过；`npm test` 336 项全通过；`npm run build` 通过 695 页静态页与 GitHub Pages 404 校验；`npm run test:layout` 21 项全通过（系统 Chrome）。另用 Chrome 检查首页、通用智能体目录、Terminal-Bench 4.1 / OSWorld 2.1 / PRBench 详情页与搜索页，桌面 1440 与手机 390 宽度下无横向溢出、无标题溢出、无脚本错误。
+- 交付物：新旧对照表 `.scratch/copy-rewrite/deliverables/compare-table.md`（同名 CSV）、来源核查记录 `source-verification-records.json`、文案规范 `docs/benchmark-copy-guide.md`、任务与评审报告 `docs/benchmark-copy-rewrite-report.md`。待核实 10 张（官方站点为前端空壳或 403）保留保守表述并单列，未假装已核实。仅本地修改，未提交、未推送、未部署。
+
+## 2026-12-15 · 术语图解发布与分支清理
+
+- [PR #173](https://github.com/WhitePlusMS/whats-a-benchmark/pull/173) 发布下列术语、图解、站点日期与测试变更。[CI](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/49573250355) 含完整布局测试通过，合入 main 的提交为 2d0e4f9。[Pages](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/49574560944) 成功。
+- 线上 Chrome 在 390 像素宽度核对目录 HTTP 200、40 个词条，交互初始化后验证三次重试 99.2%、取消误选后 F1 为 66.7%、重复三遍 CER 为 200%。核对合并前后文件树一致，确认远端已删除 codex/glossary-visuals-1215，删除本地同名分支。本次发布回查仅补记本地 UPDATE_LOG.md。
 
 ## 2026-12-15 · 按术语选择 12 种交互图解
 
@@ -33,11 +100,55 @@
 - 新增本地研究记录 `docs/research/2026-12-15-glossary-audit.md`，记录线上目录 16 个词条的逐条判断、评分示例核算、关键论文与评分脚本、621 页本地构建关联统计及建议优先级。区分词条缺失、定义范围和链接遗漏，未将关键词命中当成缺陷数量。
 - 更新本日志。研究报告位于 Git 忽略目录。未修改术语数据、页面、样式或线上部署。
 
+## 2026-12-15 · DeepSeek Harness 安装 benchmark-intake
+
+- 本机 dsh 0.3.0-rc.1 的用户目录此前没有该技能。为让 DSH 独立调用，将 Codex 版完整复制到 ~/.dsh/skills/benchmark-intake/，包括 SKILL.md、agents/openai.yaml、requirements.txt、references/、schemas/、scripts/ 和 assets/，共 20 个文件。逐文件 SHA-256 一致。原 Codex 版保留，两份为独立副本，后续更新需同步。
+- 用安装副本运行离线测试通过。独立加载器探针因缺少宿主上下文未能启动，随后在 Downloads/benchmark-intake-delivery/qa/dsh-smoke 隔离目录用真实 dsh headless 会话调用内置 skill 工具，成功读出四个 JSON 文件名与单项校验命令。未启动批量采集，未修改认证、模型、正式卡片或 PR。
+
+## 2026-12-15 · benchmark-intake Skill 安装与分发
+
+- 为让后台模型只接收已筛选名单即可采集资料，在用户级 Codex skills 目录新增 benchmark-intake。SKILL.md 与 agents/openai.yaml 定义调用和研究边界，references/ 下的 research、benchmark-types、samples、logos-and-media、acceptance 五份规范分别固定来源、题型、同题取证、标识及交付要求。正式入库、提交与 PR 操作由主智能体另行执行。
+- 新增 schemas/ 下 research、evidence、samples、logo 四份 JSON Schema，scripts/init_batch.py 解析新增与更新、保留原始清单并支持恢复，validate.py 检查引用、版本、媒体、图片、失败及补查状态，generate_report.py 汇总并按允许清单打包，另列旧卡纠错。requirements.txt 记录 Python 依赖，assets/ 包含输入模板及 Terminal-Bench 4.0 离线格式示例。
+- Downloads/benchmark-intake-delivery 交付可转发 ZIP、单文件 Markdown、输入模板、2026-12-15 清单（15 项新增和 9 项更新）、review.md、trial-report.md、test-report.md。qa/ 保留本地构建、修订、试跑及测试工具。安装和交付目录均在仓库外，不随项目 Git 分发。
+- 按 skill-creator、writing-great-skills、writing-for-agents 两轮复核，补入大字段 CSV、证据冲突、标识哈希差异、无脚本移交、缺项续查及示例误交拦截。官方格式验证及 30 项离线检查通过，ZIP 解压后与安装文件相同。三个独立智能体对六个评测做限时试采，artifacts/candidates/trial1 至 trial3 保存清单、24 份 JSON、汇总及同级结果包，均为本地忽略项。Finance Last Exam 结构通过，另五项待补查，未完成全部两轮补查。未修改正式卡片、网站、品牌和 CI，未提交或推送。
+
+## 2026-12-15 · PR #172 发布回查与分支清理
+
+- 目录搜索、精选对比和双语导航经 [PR #172](https://github.com/WhitePlusMS/whats-a-benchmark/pull/172) 与 [CI 49502529528](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/49502529528) 验证后合入 main（3d8f6ac）。[Pages 49503136129](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/49503136129) 构建、部署和通知成功，正式 IndexNow 通知 6 个变化地址，HTTP 200，未据此推断收录率。
+- Chrome 在 390 像素宽度直连生产站，6 个搜索跳转、6 个详情对比入口通过。代码修复命中 7 项，组合对比区高 76 像素，无横向溢出、脚本与 HTTP 错误。确认 main 与 398cd78 的文件树相同，远端 codex/catalog-search-discovery 已不存在，本地分支已删除。仅本地追加本条回查，未再次部署。
+
 ## 2026-12-15 · 统一目录搜索与精选对比入口，补充旧研究链接导航
 
 - src/content/searchSections.ts 维护任务词，src/lib/search.ts、catalogQuery.ts 和 src/views/ExploreView.vue 复用搜索索引、术语匹配和链接样式。相关页面独立展示，不改变评测计数。
 - src/lib/featuredComparisons.ts、comparisonGuide.ts 和 src/views/DetailView.vue 统一推荐链接，补齐三项组合入口并保留手动列序。README.md、README_ZH.md 补充旧研究链接对应的公开导航。
 - tests/comparisonGuide.test.ts、tests/search-pages.test.ts 覆盖反向推荐、任务词、别名和无效查询。334 项测试与 671 页构建通过，Chrome 在 320、390、1440 像素宽度验证搜索和对比跳转。
+
+## 2026-12-15 · 合并目录检索逻辑，复用已有链接样式
+
+- 最终子路径构建校验 621 份评测、671 页和 404。Chrome 以 320、390、1440 像素宽度回放本地构建，每种宽度验证 6 个搜索跳转和 6 个详情对比入口。无横向溢出、脚本错误或资源缺失。三项对比涉及的三个详情页推荐区在两种手机宽度下由本轮初版的 116 像素缩到 76 像素，桌面保持 36 像素。
+
+- `src/content/searchSections.ts` 在内容层列出六项软件修复评测对应的任务词。新评测不再按 ID 前缀自动套用这些词。保持现有卡片标签、正式别名、精选排序和评测数量口径。
+- `src/lib/search.ts` 删除 SWE-bench 特判，任务词进入已有全文索引。移除上轮新增的独立 `src/lib/searchPages.ts`，在原搜索模块中使用索引中的正式名称和别名、精选组合匹配、术语规则和目录清单定位页面。`src/lib/catalogQuery.ts` 通过同一目录查询状态提供页面与评测两组结果。
+- `src/views/ExploreView.vue` 使用现有 catalog-filter-bar、text-link 和图标。撤销上轮 `src/styles/catalog.css` 新增的 12 行样式，CSS 已与 HEAD 一致。空查询不显示新增链接。`src/views/DetailView.vue` 在原推荐区使用“组合对比”及同款箭头，完整问题保留在 title 和无障碍名称中，避免长问句额外占一行。
+- `tests/search-pages.test.ts` 增加别名、未知组合、任务词及跨方向回归。更新本日志。搜索整理后全量 334 项测试通过，入口文案调整后复跑 32 项相关测试通过。仅本地修改 Benchmark，未更改 Git Graph、推送、部署或发送第三方草稿。
+
+## 2026-12-15 · 补齐搜索直达、精选对比入口与失效研究链接的替代导航
+
+- `src/lib/search.ts` 为 SWE-bench 系列加入代码修复任务别名。`src/lib/searchPages.ts` 单独匹配术语、方向、分类和精选组合，复用现有术语规则与页面路径。`src/views/ExploreView.vue`、`src/styles/catalog.css` 展示可点击的相关页面并单独播报数量，有相关页面时隐藏空状态，不把知识页混入评测计数。
+- `src/lib/featuredComparisons.ts` 按完整成员集合识别精选组合，`src/lib/comparisonGuide.ts` 统一推荐链接与解读匹配，保留用户自主选择的列序。`src/views/DetailView.vue` 为三项对比补充三处直达链接。构建后实际遍历 HTML，SWE-bench、MMLU、LIBERO 三组双项对比入口各从 2 页增至 3 页，三项对比从 1 页增至 4 页。
+- `tests/comparisonGuide.test.ts`、`tests/search-pages.test.ts` 覆盖反向推荐、手工顺序、三项入口、全角术语、分类、方向、任务和组合检索。`README.md`、`README_ZH.md` 提供目录与九项公开详情入口，已核对目标构建文件。未恢复原来有意停止跟踪的研究稿，旧 GitHub 文件地址仍返回 404。
+- 在本地忽略目录新增 `docs/research/2026-12-15-directory-corrections.md`，根据目录上游 YAML、反馈模板及联系地址准备 Git Graph 上游 PR、Benchmark Radar Issue 和 Plugin Store 邮件草稿。仅本地文本，未创建远端草稿或对外发送。
+- 更新本日志。333 项测试全通过。内容校验通过 621 项评测、1,139 个样例和 22 份报告。Pages 子路径构建通过类型检查及 671 页校验。在 Chrome 390×844 本地构建中验证 5 种检索跳转和 4 条精选对比路径，代码修复检索从线上 1 项增至本地 7 项。未推送、部署、提交索引或读取站长账号，搜索引擎收录和引用变化未知。
+
+## 2026-12-15 · 两个生产站 SEO 与 GEO 实测
+
+- 新增本地研究记录 `docs/research/2026-12-15-live-seo-geo-tests.md` 和 `docs/research/2026-12-15-live-search-evidence.json`。为核对用户实际能否找到官网和已有答案，记录 697 页在线抓取、10 组公开检索、第三方摘要与 10 条旧链接复查、移动 Chrome 交互与资源请求、站内检索、四个对比页链接模拟及 GEO 工具原始结果。
+- 更新 `UPDATE_LOG.md`。两份研究附件受 docs 忽略规则影响，仅本地保存。实测与模拟分别报告，未修改两站业务代码、技能或部署，未对外发消息或提交索引。
+
+## 2026-12-15 · 对照公开 SEO 与 GEO 方法复盘两站手册
+
+- 新增 `docs/research/2026-12-15-seo-geo-gap-review.md`。为判断下一轮内容和测量优先级，对照三项公开 Skill、平台说明、内链与 AI 推荐案例及引用研究，整理六项差距、两站选题示范、报表口径和可复制复测表。
+- 更新 `UPDATE_LOG.md` 记录本次研究范围。抽查官网安装页和本仓库 Verified 来源，区分公开搜索观察与待验证假设。未改原手册、页面、构建或抓取策略，未安装技能、访问私有报表或执行 AI 复测。仅文档变更，不影响线上运行。
 
 ## 2026-12-15 · 发布学习导航并清理已合并分支
 
