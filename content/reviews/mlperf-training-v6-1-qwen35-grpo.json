@@ -1,0 +1,206 @@
+{
+  "benchmarkId": "mlperf-training-v6-1-qwen35-grpo",
+  "reviewedAt": "2026-12-16",
+  "contentSha256": "56d497c262ec861677d9dc4027d8d14ccc2dbcd9dec1066d4f0bcae13728d0e3",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从同一个大模型出发，让不同训练系统学习修复软件问题。达到规定的解题水平后，比较各自用了多少时间。",
+        "task": "使用 GRPO 对 Qwen3.5-397B-A17B 做后训练，测量达到验证门槛的用时。",
+        "sourceUrls": [
+          "https://mlcommons.org/2026/09/mlperf-training-llm-post-training/",
+          "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+          "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方公告及规则",
+        "finding": "固定模型做软件工程后训练，比较计时。"
+      },
+      "evidence": [
+        "https://mlcommons.org/2026/09/mlperf-training-llm-post-training/",
+        "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+        "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "指定的模型起点、R2E-Gym 软件工程任务和训练配置。",
+        "output": "记录训练起止时间、验证结果和运行状态的合规日志。",
+        "environment": "在申报的硬件与软件环境训练，按 MLCommons 规则验证。",
+        "sourceUrls": [
+          "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+          "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837"
+        ]
+      },
+      "observed": {
+        "location": "参考实现及日志",
+        "finding": "起点和任务受约束，记录评估及起止时间。"
+      },
+      "evidence": [
+        "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+        "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "训练题和保留的验证题分开，验证时同一问题允许多次尝试。",
+        "disclosure": "partial",
+        "scale": [
+          "训练 700 题，验证 251 题，每道验证题尝试 4 次。"
+        ],
+        "splits": [
+          "验证集独立保留。示例来自 NVIDIA 同一系统的三次提交。"
+        ],
+        "fields": [
+          "run_start",
+          "eval_accuracy",
+          "run_stop",
+          "time_ms"
+        ],
+        "files": [
+          "result_0.txt",
+          "result_1.txt",
+          "result_2.txt"
+        ],
+        "sourceUrls": [
+          "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+          "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_1.txt",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_2.txt"
+        ]
+      },
+      "observed": {
+        "location": "参考实现数据表和目标规则",
+        "finding": "700 项训练、251 项验证，验证采用四次尝试。",
+        "scaleNumbers": [
+          "700",
+          "251",
+          "4"
+        ]
+      },
+      "evidence": [
+        "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+        "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_1.txt",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_2.txt"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开结果日志可直接查看。复跑另需取得模型、任务环境并准备相应硬件。"
+        ],
+        "url": "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+        "sourceUrls": [
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+          "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+          "https://mlcommons.org/2026/11/mlperf-training-v6-1-results/"
+        ]
+      },
+      "observed": {
+        "location": "公开结果目录",
+        "finding": "取得三次运行日志，未执行训练。"
+      },
+      "evidence": [
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+        "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+        "https://mlcommons.org/2026/11/mlperf-training-v6-1-results/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "日志由 MLCommons 发布，模型与软件环境各有使用条件。",
+        "scope": "本站仅转述公开任务，提供原始记录定位。",
+        "boundaries": [
+          "只摘录计时与验收字段，保留 MLCommons 及 NVIDIA 出处。"
+        ],
+        "sourceUrls": [
+          "https://mlcommons.org/2026/11/mlperf-training-v6-1-results/",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+          "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md"
+        ]
+      },
+      "observed": {
+        "location": "MLCommons 结果与说明",
+        "finding": "只引用结果字段，未打包模型或环境。"
+      },
+      "evidence": [
+        "https://mlcommons.org/2026/11/mlperf-training-v6-1-results/",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+        "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "三次达标训练应报告多少分钟？，附原始出处。",
+        "url": "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+        "sourceUrls": [
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_1.txt",
+          "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_2.txt",
+          "https://developer.nvidia.com/blog/?p=126375"
+        ]
+      },
+      "observed": {
+        "location": "Hecate 56 卡三份日志",
+        "finding": "按起止毫秒差复算 28.4656、29.2060、26.3856 分钟。"
+      },
+      "evidence": [
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_0.txt#L23837",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_1.txt",
+        "https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/results/hecate_ngpu56_nemo_rl_trtllm/qwen35_397b_grpo/result_2.txt",
+        "https://developer.nvidia.com/blog/?p=126375"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "达标用时（分钟）",
+        "description": "每道验证题的四次尝试中至少成功一次就算通过。验证集 pass@4 达到 0.69 才达标，按规则汇总有效运行的用时，越短越好。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+          "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+          "https://developer.nvidia.com/blog/?p=126375"
+        ]
+      },
+      "observed": {
+        "location": "训练规则与 NVIDIA 报告",
+        "finding": "门槛 0.69 pass@4，报告值 28.47 分钟。"
+      },
+      "evidence": [
+        "https://github.com/mlcommons/training_policies/blob/14bc89fe00691a5181f401bd67dc242dc928b205/training_rules.adoc",
+        "https://github.com/mlcommons/training/blob/e309244f7f81ecb00da434cae98355a73fc50ff0/llm_post_training/README.md",
+        "https://developer.nvidia.com/blog/?p=126375"
+      ],
+      "reason": null
+    }
+  ]
+}
