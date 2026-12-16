@@ -1,5 +1,35 @@
 # 更新说明
 
+## 2026-12-16 · 七张评测卡片上线准备
+
+- 从 main 的 a136e3f 创建 codex/benchmark-revisions-1216，提交范围为下列七张卡、三份核验记录和本日志。通过 PR 合入 main 后由现有 Pages 工作流构建发布，无需变更部署配置。合并后仅清理本次开发分支。
+
+## 2026-12-16 · 落实 AIHOT 清单中选定的 7 项修订
+
+- 以下卡片位于 content/benchmarks/，核查与更新日期统一记为 2026-12-16。其余 9 项保持原状。
+- semianalysis-agentx.json 新增 SemiAnalysis 官方结果仓与固定回放文档，旧面板标明镜像，仅保留历史方法依据，避免把非官方部署的预览值当正式成绩。
+- gdp-pdf.json 区分 Surge 目录 v1.1 和 AA 独立实施，补充数据替换记录。三条论文样例和一条 AA 案例保留原出处，注明版本未确认，避免跨版本比较。
+- finance-last-exam.json 按正式公告将日期从 12 月 4 日改为 5 日，说明旧数据文件的 updated 字段。保留港股 LBO，补充论文表 8 两轮 A 股估值任务、检查项和门槛，区分论文 213 份材料与公开仓库 212 份文件。
+- swe-atlas-refactoring.json 补充 SimpleLogin 相关测试名单、回归筛选和最终计分源码，区分历史榜禁改测试的规定与该题的二元计分，未运行外部评分器。
+- publaynet.json 为原测试记录补充另一页论文的交互式标注链接，说明图例与本题不同。rgb-rag-benchmark.json 补入同题两份固定输出，说明无证据时混入其他年份数据的问题。conceptual-reasoning-index.json 增加论文表 4，区分 Opus 4 的单题判断与指数总分。
+- content/reviews/ 下 semianalysis-agentx.json、publaynet.json、rgb-rag-benchmark.json 同步核查日期及内容指纹，AgentX 同步来源和核查发现。未更改核验规则、发布状态或部署环境。
+- npm run validate 通过，覆盖 636 个公开条目、1,159 个案例和 22 份报告。回读生成的详情和样例，确认新增引用和版本提示已输出。
+- npm test 全部 341 项通过，无失败或跳过。git diff --check 通过。
+
+## 2026-12-16 · 联网复核 AIHOT 16 项修订的必要性
+
+- 仅更新 UPDATE_LOG.md，区分清单建议与实际错误。未改 content/benchmarks 下的卡片、评分或日期，未发布。
+- 建议优先处理 4 项。SemiAnalysis 官方仓库声明结果来源，inferencex.com 本次仍转到标有 Unofficial Deployment 的页面。Surge 目录检索显示 GDP.pdf v1.1，数据仓有替换记录，旧案例归属未定。MiniMax 旧 data.js 将 12 月 4 日标为 updated，公告为 12 月 5 日，首发日未确定。SWE Atlas 的 SimpleLogin 评分器按 4 个相关测试过滤回归，应限定该例的解释和引用范围。
+- 可选补充 3 项。PubLayNet 可链接 LlamaIndex 图 5，RGB 可对照有证据和无证据时的回答，Conceptual Reasoning Index 可对照表 2 和表 4 的专家及模型判断。
+- 其余 9 项暂缓。OSWorld 2.1 已解释同题局限，ATLAS-Finance 已有该版本案例。MolmoSpaces、Terminal-Bench 4.1、Terminal-Bench-Science 0.1、WorkBuddy Bench Office、RoboMME、LongBench Pro 属于扩展实验，Gaia2 未能从外部轨迹直接匹配目标 ID。未复跑评测或逐项验证视频及原始分数。
+
+## 2026-12-16 · 核对 AIHOT 12:07 清单的 16 项修订
+
+- 仅修改 UPDATE_LOG.md，记录核查结果，避免将 PR #174 的 9 张旧卡更新重复计入本轮。核查时本地和远端 main 均为附件基线 a136e3f，逐张核对 content/benchmarks/ 中的案例、指标和来源，本轮新增要求完成 0 项。
+- PR #174 涉及的 4 张重叠卡仍缺 OSWorld 2.1 的 75% 判分限制、ATLAS-Finance 的 Helios、Finance Last Exam 的 A 股估值案例及日期说明、Conceptual Reasoning Index 的同题历史误判。
+- 其余待补内容包括 MolmoSpaces、Terminal-Bench 4.1、Terminal-Bench-Science 0.1、WorkBuddy Bench Office、RoboMME、LongBench Pro 的外部实验，PubLayNet、Gaia2、RGB 的配对案例或轨迹，GDP.pdf 的版本与外部口径、SWE Atlas Refactoring 的评分源码及 SemiAnalysis AgentX 的主来源。
+- 未修改卡片或部署，未重新验证外部研究结论。
+
 ## 2026-12-16 · 合并主线并复核 PR #174
 
 - 合并 UPDATE_LOG.md 两侧的历史记录。content/benchmarks/anthropic-eci.json 取双方来源并集，atlas-finance.json、finance-last-exam.json 保留主线展示文案和新增版的任务说明、版本与样例。核对全部九张既有卡片，保留分支的评分、数据及案例。

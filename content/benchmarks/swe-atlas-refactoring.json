@@ -23,8 +23,8 @@
     "SWEAtlas-Refactoring"
   ],
   "researchStatus": "pass-with-limitations",
-  "verifiedAt": "2026-12-04",
-  "updatedAt": "2026-12-04",
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
   "related": [],
   "officialDefinition": {
     "summary": "按要求重构代码库，更新受影响的调用并清理无用代码，既要通过原有测试，也要满足结构要求。",
@@ -99,11 +99,14 @@
   },
   "metric": {
     "name": "Task Resolve Rate",
-    "description": "无 PASS_TO_FAIL 或 MISSING_TO_FAIL；修改测试自动不通过。所有必需 rubric 均通过且测试通过才算解决，不给部分分。",
+    "description": "历史榜禁止修改测试。SimpleLogin 示例只检查 4 个相关测试，原先通过或无结果的测试若变为失败，测试关就不通过。测试和全部必需评分项都通过才得 1 分，否则得 0 分。",
     "direction": "higher",
     "sourceUrls": [
       "https://labs.scale.com/leaderboard/sweatlas-refactoring",
-      "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/rubrics.json"
+      "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/rubrics.json",
+      "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/relevant_test_names.json",
+      "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/test.sh#L152-L182",
+      "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/test.sh#L213-L245"
     ]
   },
   "limitations": [
@@ -134,8 +137,8 @@
         "type": "record",
         "promptOrigin": "editorial",
         "prompt": "从固定的 SimpleLogin 仓库基线开始，把控制器里现有的自定义域名删除调度抽取为独立辅助函数，由控制器调用。要求保持原行为，只改非测试源码，提交源码修改。\n\n原题约束：Do NOT modify any test files or testing logic in any way.",
-        "answer": "验收同时检查不回归、测试未被修改，以及是否按原题接口正确委托并保留原后台任务约定。官方验收和评分细则见同题链接。",
-        "explanation": "只有回归测试通过还不够；评测还检查所要求的结构变化，例如控制器确实委托给抽出的辅助函数。站内仅保留原题约束节选。",
+        "answer": "控制器须调用新辅助函数，并保留原有后台任务约定。即使 4 个相关测试都没有出现指定的回归，缺少任何必需的结构要求仍得 0 分。",
+        "explanation": "评分脚本分别记录测试结果和评分细则。细则汇总分只供分析，不折算为任务部分分。",
         "raw": "Do NOT modify any test files or testing logic in any way.",
         "source": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/instruction.md",
         "license": "Scale AI Apache-2.0 题面节选；源码另循上游 AGPL-3.0。",
@@ -153,6 +156,18 @@
           {
             "label": "官方验收与 rubric",
             "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/rubrics.json"
+          },
+          {
+            "label": "四个相关测试",
+            "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/relevant_test_names.json"
+          },
+          {
+            "label": "回归筛选逻辑",
+            "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/test.sh#L152-L182"
+          },
+          {
+            "label": "最终计分逻辑",
+            "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/test.sh#L213-L245"
           }
         ]
       }
@@ -213,6 +228,21 @@
       "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview#benchmark-results",
       "label": "Xing 模型卡旧版采用",
       "role": "readme"
+    },
+    {
+      "label": "四个相关测试",
+      "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/relevant_test_names.json",
+      "role": "code"
+    },
+    {
+      "label": "回归筛选逻辑",
+      "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/test.sh#L152-L182",
+      "role": "code"
+    },
+    {
+      "label": "最终计分逻辑",
+      "url": "https://github.com/scaleapi/SWE-Atlas/blob/c6673fe259c3493a2f834266abf63247a5d1507c/data/rf/task-69391d8d1ce51c407be1e533/tests/test.sh#L213-L245",
+      "role": "code"
     }
   ]
 }
