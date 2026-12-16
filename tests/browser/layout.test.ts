@@ -17,7 +17,9 @@ before(async () => {
   const address = server.httpServer.address();
   assert.ok(address && typeof address !== "string");
   origin = "http://127.0.0.1:" + address.port;
-  browser = await chromium.launch();
+  // 本地未安装 Playwright 自带浏览器时，可指定系统 Chrome 执行同一套布局检查。
+  const executablePath = process.env.PLAYWRIGHT_CHROME_EXECUTABLE;
+  browser = await chromium.launch(executablePath ? { executablePath } : {});
 });
 after(async () => {
   try {
@@ -505,6 +507,39 @@ test("四个目录的卡片都展示对应的标签和独立简介", async () =>
     }
   }
   assert.equal(seen.size, allBenchmarks.length);
+});
+
+test("手机和桌面上的卡片与列表完整显示名称、副标题和简介", async () => {
+  for (const view of ["grid", "list"]) {
+    const ids = new Set<string>();
+    for (const path of ["/", "/embodied/", "/media/", "/specialized/"]) {
+      const page = await visit(path + "?view=" + view);
+      try {
+        if (view === "list") await page.waitForSelector(".list-view .benchmark-card");
+        // 同时测量屏幕外的卡片，避免读取上个视口缓存的宽度。
+        await page.addStyleTag({ content: ".benchmark-card { content-visibility: visible }" });
+        for (const width of [360, 390, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 850 });
+          const cards = await page.locator(".benchmark-card:visible").evaluateAll(nodes =>
+            nodes.map(node => ({
+              id: node.querySelector<HTMLAnchorElement>(".card-title")?.pathname.split("/")[2],
+              clipped: Array.from(node.querySelectorAll<HTMLElement>(".card-title h3, .card-tldr, .card-summary"))
+                .filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+                .map(el => el.className || el.tagName),
+            })),
+          );
+          for (const card of cards) {
+            assert.ok(card.id);
+            assert.deepEqual(card.clipped, [], `${view} ${width}px ${card.id}`);
+            ids.add(card.id);
+          }
+        }
+      } finally {
+        await page.close();
+      }
+    }
+    assert.equal(ids.size, allBenchmarks.length);
+  }
 });
 
 test("浏览目录不预取全文，检索补充字段失败时可重试，后续查询复用结果", async t => {
