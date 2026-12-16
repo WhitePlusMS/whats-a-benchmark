@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "strable",
+  "reviewedAt": "2026-12-16",
+  "contentSha256": "b0188c4d27a2cf7f23698496acd1d777b543cd8ac6d6ac36626786ef92fba901",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "一张表里既有数字，又有品牌名、产地和自由书写的评语。AI 要利用这些信息预测缺失的评分或类别。",
+        "task": "从带标签的行学习，在留出的行上预测目标列。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.12292v1",
+          "https://soda-inria.github.io/strable/"
+        ]
+      },
+      "observed": {
+        "location": "项目页",
+        "finding": "数值及字符串共同作为预测特征。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.12292v1",
+        "https://soda-inria.github.io/strable/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "包含原始字符串与数值的表格、目标列和训练行索引。",
+        "output": "分类任务返回各类概率，回归任务返回预测数值。",
+        "environment": "按官方工具提供的三折划分训练和评测。",
+        "sourceUrls": [
+          "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+          "https://arxiv.org/html/2605.12292v1"
+        ]
+      },
+      "observed": {
+        "location": "官方 get_folds 和 evaluate",
+        "finding": "按成员表切分，模型逐折给出预测。"
+      },
+      "evidence": [
+        "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+        "https://arxiv.org/html/2605.12292v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "涵盖健康、食品、能源等领域，字符串既可能是固定类别，也可能是自然语言。",
+        "disclosure": "complete",
+        "scale": [
+          "108 张表，每张按 3 折评估。"
+        ],
+        "splits": [
+          "每折划分训练行与测试行。"
+        ],
+        "fields": [
+          "target_name",
+          "task",
+          "Rating",
+          "Cocoa Percent"
+        ],
+        "files": [
+          "config.json",
+          "data.parquet"
+        ],
+        "sourceUrls": [
+          "https://soda-inria.github.io/strable/",
+          "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json",
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet"
+        ]
+      },
+      "observed": {
+        "location": "项目页和工具说明",
+        "finding": "108 张表，3 折。",
+        "scaleNumbers": [
+          "108",
+          "3"
+        ]
+      },
+      "evidence": [
+        "https://soda-inria.github.io/strable/",
+        "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json",
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可下载成员表与配置，使用 STRABLE 工具读取划分。"
+        ],
+        "url": "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json",
+          "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 Parquet 和配置",
+        "finding": "读取到 2789 行，目标 Rating。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json",
+        "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "评测工具使用 BSD 3-Clause，成员表保留各自来源。",
+        "scope": "本站仅转述公开任务，提供原始记录定位。",
+        "boundaries": [
+          "节选食品表的一行事实，未打包上游数据。"
+        ],
+        "sourceUrls": [
+          "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json"
+        ]
+      },
+      "observed": {
+        "location": "代码仓库与表配置",
+        "finding": "工具为 BSD 三条款，表另列来源。"
+      },
+      "evidence": [
+        "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "混合产地的巧克力落在哪个评分档？，附原始出处。",
+        "url": "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+          "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json"
+        ]
+      },
+      "observed": {
+        "location": "chocolate-bar-ratings 第 0 行",
+        "finding": "70%、Blend 与 Under 2.75 在同一条记录。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+        "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "ROC AUC 与 R²",
+        "description": "分类用 ROC AUC 衡量模型区分不同类别的能力，回归用 R² 衡量数值预测相对均值基线的改善。按表和折记录结果，两者均越高越好。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+          "https://arxiv.org/html/2605.12292v1"
+        ]
+      },
+      "observed": {
+        "location": "evaluate 文档及论文",
+        "finding": "分类 AUC，回归 R²。"
+      },
+      "evidence": [
+        "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+        "https://arxiv.org/html/2605.12292v1"
+      ],
+      "reason": null
+    }
+  ]
+}

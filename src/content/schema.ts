@@ -51,6 +51,10 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["microsoft", "https://avatars.githubusercontent.com/u/6154722?s=200&v=4"],
+  ["bluejay-labs", "https://getbluejay.ai/_assets/framerusercontent.com/images/TCDCaRFJFIz9opibdRtiU7cq9k.jpg"],
+  ["strable", "https://soda-inria.github.io/strable/website/images/favicon.svg"],
+  ["mlcommons", "https://mlcommons.org/wp-content/uploads/2024/10/cropped-favicon-192x192.png"],
   ["longbench-pro", "https://huggingface.co/datasets/caskcsg/LongBench-Pro/resolve/4996884deae51f5e5d23c88da9d857fc54e5fa15/images/logo.png"],
   ["university-of-michigan", "https://umich.edu/favicon.ico"],
   ["workbuddy-bench", "https://workbuddybench.com/static/img/wb-icon.png?v=6"],

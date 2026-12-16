@@ -1,0 +1,179 @@
+{
+  "id": "notsofar-1",
+  "status": "published",
+  "order": 29270,
+  "name": "NOTSOFAR-1",
+  "subtitle": "多人会议转写与说话人区分",
+  "track": "specialized",
+  "category": "speech-asr",
+  "tags": [
+    "远场语音",
+    "说话人区分",
+    "会议转写"
+  ],
+  "publisher": "Microsoft Research",
+  "brandIds": [
+    "microsoft"
+  ],
+  "year": 2024,
+  "releaseDate": "2024-01-16",
+  "version": "NOTSOFAR-1 挑战赛",
+  "kind": "original",
+  "aliases": [
+    "NOTSOFAR1"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "会议室里两个人同时说话时，AI 要听清每句话，标出谁在什么时候说了什么。",
+    "task": "将共享麦克风录音转成带时间和说话人标签的文字。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2401.08887v1",
+      "https://github.com/microsoft/NOTSOFAR1-Challenge#scoring-metrics"
+    ]
+  },
+  "taskContract": {
+    "input": "单通道或多通道的远场会议录音。",
+    "output": "每段话的起止时间、说话人编号与转写文本。",
+    "environment": "按对应麦克风赛道处理整场会议，再与同场参考标注对齐。",
+    "sourceUrls": [
+      "https://github.com/microsoft/NOTSOFAR1-Challenge#scoring-metrics",
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "真实会议按场次组织，另有用于训练的合成语料。",
+    "disclosure": "complete",
+    "scale": [
+      "录制语料共 315 场会议。"
+    ],
+    "splits": [
+      "训练、开发和评测分开。示例来自带参考标注的评测集。"
+    ],
+    "fields": [
+      "speaker_id",
+      "start_time",
+      "end_time",
+      "text"
+    ],
+    "files": [
+      "ch0.wav",
+      "gt_transcription.json"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/abs/2401.08887v1",
+      "https://github.com/microsoft/NOTSOFAR1-Challenge#scoring-metrics",
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "可在微软数据集中分别打开原声与标注。"
+    ],
+    "url": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json",
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/sc_meetup_0/ch0.wav"
+    ]
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "Microsoft NOTSOFAR 数据集采用 CC BY 4.0。",
+    "scope": "本站仅转述公开任务，提供原始记录定位。",
+    "boundaries": [
+      "仅列匿名时间区间，录音保留在微软数据集，使用时须署名并说明改动。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/LICENSE.txt"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "两名参会者的发言重叠了多久？，附原始出处。",
+    "url": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json",
+      "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/sc_meetup_0/ch0.wav"
+    ]
+  },
+  "metric": {
+    "name": "tcpWER",
+    "description": "在时间限制内匹配说话人和词序，统计替换、遗漏和多写的词，相对参考词数计算错误率。排名使用 tcpWER，另报不区分说话人的 tcORC-WER。",
+    "direction": "lower",
+    "sourceUrls": [
+      "https://github.com/microsoft/NOTSOFAR1-Challenge#scoring-metrics"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "315 场是录制总量，各赛道的计分场次须按评测集另查。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2401.08887v1",
+        "https://github.com/microsoft/NOTSOFAR1-Challenge#scoring-metrics"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "微软会议语音论文",
+      "url": "https://arxiv.org/abs/2401.08887v1",
+      "role": "paper"
+    },
+    {
+      "label": "挑战赛任务和评分规则",
+      "url": "https://github.com/microsoft/NOTSOFAR1-Challenge#scoring-metrics",
+      "role": "definition"
+    },
+    {
+      "label": "会议原声 · 试听第 24 秒起",
+      "url": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/sc_meetup_0/ch0.wav",
+      "role": "data"
+    },
+    {
+      "label": "同场说话人和时间标注",
+      "url": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json",
+      "role": "data"
+    },
+    {
+      "label": "微软录音数据许可",
+      "url": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/LICENSE.txt",
+      "role": "data"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "sampleSet": {
+    "retrievedAt": "2026-12-16",
+    "samples": [
+      {
+        "id": "mtg-32000",
+        "title": "两名参会者的发言重叠了多久？",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "听第 24 到 28 秒，把两人的发言分别标在时间轴上。两段声音重叠了多久？",
+        "answer": "共约 0.94 秒。",
+        "explanation": "一人从 24.06 秒说到 25.58 秒。另一人在 24.44 至 24.79 秒、24.99 至 27.84 秒发言。两次重叠分别为 0.35 和 0.59 秒。这是读懂标注的小练习，正式评测还要转写整场会议。",
+        "raw": {
+          "meeting": "MTG_32000",
+          "channel": "sc_meetup_0/ch0.wav",
+          "reference_indices": [
+            166,
+            57,
+            58
+          ]
+        },
+        "source": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/gt_transcription.json",
+        "license": "仅列匿名时间区间，录音保留在微软数据集，使用时须署名并说明改动。",
+        "split": "240629.1_eval_small_with_GT · MTG_32000",
+        "excerpt": true,
+        "references": [
+          {
+            "label": "会议原声 · 试听第 24 秒起",
+            "url": "https://huggingface.co/datasets/microsoft/NOTSOFAR/blob/ba8fd0f034ce185fe4d24f47e53b4b8194795f07/benchmark-datasets/eval_set/240629.1_eval_small_with_GT/MTG/MTG_32000/sc_meetup_0/ch0.wav"
+          }
+        ]
+      }
+    ]
+  }
+}
