@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-16 · 补齐 PR #177 的图标、样本数量与副标题
+
+- content/brands.json 登记 Microsoft 的官方 GitHub 头像、Bluejay Labs 与 MLCommons 的官网图标、STRABLE 项目页图标。src/content/schema.ts 仅允许这四个品牌各自对应的已核实直链。图片由发布方托管，网络不可用时沿用文字回退。
+- content/benchmarks/ 下 notsofar-1.json、bluejay-callm.json、strable.json、mlperf-training-v6-1-qwen35-grpo.json 绑定上述标识。后训练专项副标题改为“大模型后训练速度与系统性能”，tabarena.json 改为“表格数据的分类与数值预测”。任务说明保留达标计时与同分布划分。
+- seed-tts-eval.json 分开列出作者说明的英文 1,000 条、普通话 2,000 条和固定镜像清单的 1,088 条、2,020 条，补普通话清单链接。按四字段记录与唯一编号分别计数，未推断差异原因。content/reviews/ 下六份同名记录同步指纹，另更新 Seed-TTS 规模、查证位置和证据。
+- npm run validate 通过。用本地 Chrome 回读七个详情页，七个图标均成功解码并核对截图。390 和 1440 像素宽度下副标题均未溢出，Seed-TTS 两组数量均已显示。
+
 ## 2026-12-16 · 新增 7 张评测卡片及配套核验记录
 
 - 下列文件分别位于 content/benchmarks/ 和 content/reviews/。每张卡片补充任务、规模、数据入口、复用范围、判分规则、局限与一个可追溯案例。同名核验记录列出七个字段的查证位置、发现、规模数字、证据链接与内容指纹。
