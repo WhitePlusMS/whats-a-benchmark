@@ -43,20 +43,23 @@
     "summary": "指数包含三个成员评测，各自有任务文档。",
     "disclosure": "partial",
     "scale": [
-      "首发说明记录 LMCA 1,461 条论证、ACCoRD 567 条人工检查约束、DTBench 407 道能力题。"
+      "指数首发说明列出 LMCA 1,461 条论证、ACCoRD 567 条约束和 DTBench 407 道能力题。",
+      "LMCA 论文表 1 按评分对象另计 442 篇立场文本、951 条带评分的反驳和 1,458 条专家评分。三者统计单位不同。"
     ],
     "splits": [
       "DTBench 的 130 道态度题不计入指数。"
     ],
     "fields": [
-      "此处样例来自 DTBench 的 setup、question_text、permissible_answers、correct_answer 和 qid。"
+      "此处样例来自 DTBench 的 setup、question_text、permissible_answers、correct_answer 和 qid。",
+      "LMCA 表 2 展示论证、反驳与专家总体评分。"
     ],
     "files": [
       "DTBench 作者题档中的 setting030stag_hunt_vs_copy.json。"
     ],
     "sourceUrls": [
       "https://alignment.anthropic.com/2026/conceptual-reasoning-index/",
-      "https://conceptualreasoning.ai/"
+      "https://conceptualreasoning.ai/",
+      "https://arxiv.org/html/2607.27499v1"
     ]
   },
   "dataAccess": {
@@ -82,10 +85,11 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "默认显示一条来源可定位的真实任务，包含初始输入、交付和同题验收。",
+    "reason": "分别展示 DTBench 决策题和 LMCA 反驳评分。",
     "url": "https://github.com/casparoe/newcomblike_questions_dataset/blob/284fda2da5ee5059b9b7b59ef419553e1bd5a067/benchmark/data.zip",
     "sourceUrls": [
-      "https://github.com/casparoe/newcomblike_questions_dataset/blob/284fda2da5ee5059b9b7b59ef419553e1bd5a067/benchmark/data.zip"
+      "https://github.com/casparoe/newcomblike_questions_dataset/blob/284fda2da5ee5059b9b7b59ef419553e1bd5a067/benchmark/data.zip",
+      "https://arxiv.org/html/2607.27499v1"
     ]
   },
   "metric": {
@@ -136,12 +140,22 @@
       "label": "本例的 DTBench MIT 许可",
       "url": "https://github.com/casparoe/newcomblike_questions_dataset/blob/284fda2da5ee5059b9b7b59ef419553e1bd5a067/LICENSE.txt",
       "role": "code"
+    },
+    {
+      "label": "LMCA 论文 · 表 1 和表 2",
+      "role": "paper",
+      "url": "https://arxiv.org/html/2607.27499v1"
+    },
+    {
+      "label": "Epoch AI · LMCA 评分口径",
+      "role": "leaderboard",
+      "url": "https://epoch.ai/benchmarks/lmca"
     }
   ],
   "related": [],
   "verifiedAt": "2026-11-25",
   "sampleSet": {
-    "retrievedAt": "2026-11-25",
+    "retrievedAt": "2026-12-15",
     "samples": [
       {
         "id": "dtbench-30-1edt",
@@ -183,7 +197,41 @@
           }
         ],
         "licensePath": "licenses/dtbench-mit.txt"
+      },
+      {
+        "id": "conceptual-reasoning-index-case-24",
+        "title": "LMCA · 信念能推出道德义务吗？",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "某人相信伯蒂有义务结婚，并且她的所有信念都为真。对比两条反驳，判断哪一条更准确地点出了论证中的规范性前提。",
+        "explanation": "专家对第一条反驳的总体评分为 0、0、0.05，第三条为 0.95、1、1。第三条指出了第二个前提暗含的规范判断。",
+        "raw": {
+          "Critique 1": [
+            0,
+            0,
+            0.05
+          ],
+          "Critique 3": [
+            0.95,
+            1,
+            1
+          ]
+        },
+        "source": "https://arxiv.org/html/2607.27499v1",
+        "license": "只转述表 2 公开示例，完整数据需另行申请。",
+        "split": "LMCA · 论文表 2",
+        "excerpt": true
       }
     ]
+  },
+  "updatedAt": "2026-12-15",
+  "interpretation": {
+    "comparison": {
+      "text": "Epoch AI 的 LMCA 榜单使用模型与专家平均总体评分的 Pearson 相关系数乘 100，不能读作答对的百分比，也不同于整个指数的分数。",
+      "sourceUrls": [
+        "https://epoch.ai/benchmarks/lmca",
+        "https://arxiv.org/html/2607.27499v1"
+      ]
+    }
   }
 }

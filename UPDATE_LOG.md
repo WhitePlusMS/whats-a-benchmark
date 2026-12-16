@@ -1,5 +1,25 @@
 # 更新说明
 
+## 2026-12-16 · 合并主线并复核 PR #174
+
+- 合并 UPDATE_LOG.md 两侧的历史记录。content/benchmarks/anthropic-eci.json 取双方来源并集，atlas-finance.json、finance-last-exam.json 保留主线展示文案和新增版的任务说明、版本与样例。核对全部九张既有卡片，保留分支的评分、数据及案例。
+- 逐张查阅第一方资料，调整 content/benchmarks/ 下新卡名称、副标题或简介，保留旧名检索入口。AA 语音指数区分电话任务版本和四项权重，ATLAS-Finance-AA 写明通过条件，区分长指令与逐级增加约束的任务。同步 content/reviews/ 下同名记录的主张和指纹，保留原始证据及判定。涉及以下 15 个 JSON 文件名。
+- aa-speech-to-speech-index-v2-1、agentif、aisle-ai-scientists-last-exam、atlas-finance-aa、davis-2017、finance-reasoning、followbench、gaia2、longbench-pro、publaynet、rgb-rag-benchmark、robomme、swe-polybench-verified、typesafe-workflow-evals、workbuddy-bench-office。
+- 本地内容校验通过，636 项评测、1,158 条样例、22 份报告。类型检查和 17 项针对性测试通过。
+
+## 2026-12-16 · 新增 15 项评测与案例
+
+- content/benchmarks 和 content/reviews 新增同名卡片及七字段核验记录。包括 gaia2、swe-polybench-verified、longbench-pro、robomme、workbuddy-bench-office、aisle-ai-scientists-last-exam、agentif、rgb-rag-benchmark、followbench、finance-reasoning、typesafe-workflow-evals、aa-speech-to-speech-index-v2-1、atlas-finance-aa、davis-2017、publaynet。每项保留一条具体案例，语音指数采用 Sierra 英语换货任务，未把方法介绍算作真题。
+- content/brands.json 与 src/content/schema.ts 登记十个发布方托管标识和精确地址，其余复用已有品牌。外部图片不可用时沿用文字回退。atlas-finance.json 补齐 v2 依据，osworld-2-1.json 标明两种计时方式。
+- tests/benchmark-intake.test.ts 增加三项回归检查，覆盖成员样题、母版与衍生版、全集与样例的材料规模。依据 DSH 资料编辑，未复跑模型。内容验证通过（636 项、1,158 条样例）。首轮 334 项单测、20 项本机 Chrome 布局测试及构建通过，三项新增回归单独通过。
+
+## 2026-12-15 · 修订九项评测的版本、案例和成绩说明
+
+- content/benchmarks/finance-last-exam.json 按论文表 8 修正输入规模、交付物和两种题面共用的评分门槛。atlas-finance.json 切换到 12 月 11 日的 v2.0.0，更新评分和环境，保留两条带版本标记的旧案例并新增希尔顿建模任务。
+- osworld-2-1.json、terminal-bench-4.json 和 wandr.json 说明运行方式、框架及内部子集的差异，避免将跨环境或综合分读作单项成绩。anthropic-eci.json 引用趋势图和 METR 斜率估计，保留指数用途说明。
+- aa-video-t2v.json 和 aa-video-i2v.json 新增公开有声提示概述和原帖、剪辑入口，说明输入图和投票记录的限制。conceptual-reasoning-index.json 补充 LMCA 表 2 示例，区分首发口径、专家评分和相关系数。
+- 基于已交付资料编辑，未重跑模型或重新发布媒体。npm run validate 通过，621 项、1,143 条样例。
+
 ## 2026-12-16 · 复核余下四张卡片
 
 - `content/benchmarks/terminal-bench-2-1.json` 增加两个固定版本的 Git 目录来源，更新数据概况、限制、版本关系和核验说明。89 项同名任务中 28 项目录内容有变化，记录公告与 README 计数差异，避免将目录变更等同于题面改写。

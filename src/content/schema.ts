@@ -51,6 +51,16 @@ export const categorySchema = z.strictObject({
 // verified as the publishers' actual marks; displaying them does not license
 // redistribution. Never use untrusted content or an arbitrary remote SVG here.
 const publisherHostedLogos = new Map([
+  ["longbench-pro", "https://huggingface.co/datasets/caskcsg/LongBench-Pro/resolve/4996884deae51f5e5d23c88da9d857fc54e5fa15/images/logo.png"],
+  ["university-of-michigan", "https://umich.edu/favicon.ico"],
+  ["workbuddy-bench", "https://workbuddybench.com/static/img/wb-icon.png?v=6"],
+  ["aisle", "https://aisle.science/assets/brand/aisle-orbital-static.svg?v=4eda9101933c"],
+  ["agentif", "https://raw.githubusercontent.com/THU-KEG/AgentIF/1a117691c518b88376dddf80e227ea8a4b3ec0b3/images/logo.png"],
+  ["iscas", "https://is.cas.cn/images/logo.png"],
+  ["followbench", "https://raw.githubusercontent.com/YJiangcm/FollowBench/6278f4c1377b4eafab737267b8b21acd52ea0e52/figures/logo.png"],
+  ["bupt-reasoning-lab", "https://cdn-avatars.huggingface.co/v1/production/uploads/65c4716f7273e436da55f4fe/JiS0hajXmzfs_tTD22n2x.jpeg"],
+  ["typesafe-ai", "https://framerusercontent.com/images/aNFzSFxM4fjICmnibw7npfZjcQ.png"],
+  ["eth-zurich", "https://ethz.ch/etc/designs/ethz/img/header/ethz_logo_black.svg"],
   ["fantasticml", "https://fantastic-ml.com/static/img/icon-180.png"],
   ["blink-benchmark", "https://arxiv.org/html/2404.12390v4/figures/blink.png"],
   ["vchitect", "https://avatars.githubusercontent.com/u/145264752?v=4&s=128"],
