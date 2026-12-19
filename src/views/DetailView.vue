@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "../styles/reader-tokens.css";
 import { benchmarkPath } from "../lib/paths";
 import { ListChecks, ChevronDown } from "@lucide/vue";
 import DetailNavigation from "../components/DetailNavigation.vue";
@@ -236,5 +235,6 @@ useHead(() => {
   </div>
 </template>
 
+<style src="../styles/reader-tokens.css"></style>
 <style src="../styles/detail.css"></style>
 <style src="../styles/detail-reading.css"></style>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "../styles/reader-tokens.css";
 import ScoreTerms from "../components/ScoreTerms.vue";
 import { guideRoot, glossaryRoot, benchmarkPath } from "../lib/paths";
 import { availableGuideExamples } from "../content/guideExamples";
@@ -204,4 +203,5 @@ function alignInitialScoreAnchor() {
   </div>
 </template>
 
+<style src="../styles/reader-tokens.css"></style>
 <style scoped src="../styles/guide.css"></style>
