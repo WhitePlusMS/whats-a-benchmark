@@ -1,4 +1,3 @@
-import { detailOffset } from "./composables/detailReading";
 import { categoryPages } from "./content/categories";
 import {
   contentPages,
@@ -11,6 +10,7 @@ import "@fontsource-variable/inter";
 import { nextTick, ref } from "vue";
 import {
   detailAnchor,
+  detailOffset,
   preserveSavedDetailPosition,
   shouldWaitForDetailLayout,
 } from "./lib/deferredDetailAnchor";

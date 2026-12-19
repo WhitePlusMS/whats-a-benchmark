@@ -65,3 +65,11 @@ export function shouldWaitForDetailLayout(
 ) {
   return hasEntryRequest && (hasHash || restoreSaved);
 }
+
+export function detailOffset(page: Element) {
+  return (
+    (document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 64) +
+    (page.querySelector<HTMLElement>(".detail-nav")?.offsetHeight ?? 53) +
+    10
+  );
+}

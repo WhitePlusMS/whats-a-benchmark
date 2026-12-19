@@ -1,3 +1,4 @@
+import { detailOffset } from "../lib/deferredDetailAnchor";
 import { useRoute } from "vue-router";
 import { watch, ref, onMounted, onUnmounted, type Ref } from "vue";
 
@@ -65,12 +66,4 @@ export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
     window.removeEventListener("resize", syncScroll);
   });
   return { activeSection, allShown, toggleFolds, updateFolds };
-}
-
-export function detailOffset(page: Element) {
-  return (
-    (document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 64) +
-    (page.querySelector<HTMLElement>(".detail-nav")?.offsetHeight ?? 53) +
-    10
-  );
 }

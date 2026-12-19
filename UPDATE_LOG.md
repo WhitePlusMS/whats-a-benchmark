@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-19 · 保持首页按需加载
+
+- 在独立的主线构建和 PR 预览中核对浏览器请求。src/main.ts 改从 src/lib/deferredDetailAnchor.ts 复用定位高度计算，src/composables/detailReading.ts 保留详情视图独有的 Vue 状态与监听。避免首页因入口静态导入详情组合函数而拆出额外的 Vue 运行时请求。
+
 ## 2026-12-19 · 按工程与需求两轮独立审查修复详情阅读
 
 - src/composables/detailReading.ts 监听路由锚点，处理页底滚动位置相同的章节跳转。src/components/SourceList.vue 移除内层开关对路由的绑定，由引用定位统一开合，避免换题后来源被关闭。
