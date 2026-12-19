@@ -7,6 +7,14 @@
 - seed-tts-eval.json 分开列出作者说明的英文 1,000 条、普通话 2,000 条和固定镜像清单的 1,088 条、2,020 条，补普通话清单链接。按四字段记录与唯一编号分别计数，未推断差异原因。content/reviews/ 下六份同名记录同步指纹，另更新 Seed-TTS 规模、查证位置和证据。
 - npm run validate 通过。用本地 Chrome 回读七个详情页，七个图标均成功解码并核对截图。390 和 1440 像素宽度下副标题均未溢出，Seed-TTS 两组数量均已显示。
 
+## 2026-12-19 · PR #179 独立复审后的版本与证据修订
+
+- content/benchmarks/automationbench-aa.json 恢复 1.0.6 的 657 题、单次执行和三个历史案例。新增 automationbench-aa-1-5.json 独立记录更换后的 100 题及三次运行，迁入公开催款示例并标明不计分。两版本互链，通用名称指向新版。
+- 同目录 aa-intelligence-index-v5-0-2.json 继续指向 1.0.6 并交代 GDP.pdf 旧版输入。aa-intelligence-index-v5-1.json 改为引用 1.5，明确默认例题来源。gdp-pdf.json 补两个指数采用的实施协议差异，AA 明确保留原题与 PDF，沿用同一条目。
+- tinkerbench.json 区分作者三次运行与 AA v1.2 的两次运行，补充 Pareto Lift 的分母和满分含义。chartography.json 分开说明首版 Inspect AI 与 v1.1 Harbor，区分文字匹配和数值容差。
+- content/reviews/ 新增 automationbench-aa-1-5.json 七项核查。aa-intelligence-index-v5-1.json、tinkerbench.json、scale-psi-bench.json 分别核对公开示例、评测版本和任务定义原句。tests/search.test.ts 和 tests/concrete-task-evidence.test.ts 覆盖历史检索、两个指数的成员指向和旧题保留。
+- 校验共 654 张公开卡、1,179 个案例。新增的是版本入口，催款任务只保存一次。
+
 ## 2026-12-19 · PR #179 首轮独立审查修订
 
 - content/benchmarks/ 下九张新卡统一用副标题说明能力，简介交代任务范围。样例入口与使用范围分别说明能看到的材料及保留的字段，避免把单题当作全部评测。

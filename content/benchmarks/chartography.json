@@ -16,7 +16,7 @@
   ],
   "year": 2026,
   "releaseDate": "2026-07-16",
-  "version": "首版",
+  "version": "首版与 v1.1 公开示例",
   "kind": "original",
   "aliases": [
     "Chartography Benchmark"
@@ -25,23 +25,25 @@
   "verifiedAt": "2026-12-01",
   "researchStatus": "partial",
   "officialDefinition": {
-    "summary": "根据工程、金融或医疗图表读数并比较趋势，答案落在专家划定的范围内才算正确。",
+    "summary": "AI 阅读工程、金融或医疗图表，提取数值或比较趋势，再按专家给出的答案或允许误差判分。",
     "task": "读取图表图像并回答问题；问题可能要求提取、估算、比较或组合图表信息。",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
       "https://arxiv.org/abs/2608.10677",
-      "https://surgehq.ai/blog/chartography"
+      "https://surgehq.ai/blog/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "taskContract": {
     "input": "一张图表图像和对应文本问题。",
     "output": "按指定单位与精度作答。v1.1 工程题要求将答案单独写入 answer.md，不附解题过程。",
-    "environment": "静态图表问答，官方用 Inspect AI 编排评测；运行时应对齐裁判模型、重复次数和配置。",
+    "environment": "首版用 Inspect AI 编排图表问答。v1.1 公开任务采用 Harbor 格式，任务目录包含说明、带图表的容器环境和评分代码。",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
       "https://huggingface.co/datasets/surgeai/chartography",
       "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
-      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml"
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "dataProfile": {
@@ -57,7 +59,7 @@
       "任务记录包含 task_id、prompt、golden_answer、chart_path、domain_combined、source_type 和 source_url。"
     ],
     "files": [
-      "正式图表和记录托管于 surgeai/chartography Hugging Face 数据集。",
+      "v1.1 的两道公开题各含 instruction.md、task.toml、environment/ 和 tests/。",
       "GitHub 的 task_packs/sample_charts/ 有两个 dry-run 虚构样例；src/chartography/ 为评测实现。"
     ],
     "sourceUrls": [
@@ -111,12 +113,13 @@
   },
   "metric": {
     "name": "准确率",
-    "description": "评测器报告 accuracy/mean：由一次模型裁判调用判断最终答案是否匹配标准答案的比例；裁判看到问题、标准答案和模型回应，但不看图表。排行榜配置建议每题 10 次运行，并报告 Pass@1、Pass@10 与 10 次全通过率；同一批运行可计算 Pass@K 和 K 次全通过率。论文另报告每题 20 次计分试验的 mean Pass@1，不与榜单的 10 次配置混用。准确率受裁判模型与任务运行配置影响。",
+    "description": "v1.1 由评审模型对照专家答案，数值题按题目给定的容差判分。首版 Inspect AI 的准确率是判对题目的比例，评审读取题目、参考答案和回复，不看原图。首版榜单建议每题运行 10 次，另报 Pass@1、Pass@10 和 10 次全通过率。论文的 mean Pass@1 基于每题 20 次试验。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
       "https://arxiv.org/abs/2608.10677",
-      "https://surgehq.ai/benchmarks/chartography"
+      "https://surgehq.ai/benchmarks/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "limitations": [

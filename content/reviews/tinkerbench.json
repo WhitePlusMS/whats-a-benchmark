@@ -1,7 +1,7 @@
 {
   "benchmarkId": "tinkerbench",
   "reviewedAt": "2026-12-19",
-  "contentSha256": "bad84d20e82f263ad6da2e1aa8cdafe5ce4d61b0f42467ec92bf478873c54cda",
+  "contentSha256": "86d928cdb92221a5df482c7b843c096e117ae7e92c5be1df830c606a247b2b95",
   "results": [
     {
       "field": "officialDefinition",
@@ -14,8 +14,8 @@
         ]
       },
       "observed": {
-        "location": "TinkerBench task design · 任务来源",
-        "finding": "原作者按微调模型的质量与推理效率评估训练智能体。原文 “TinkerBench contains 20 tasks that were developed in collaboration with Proximal.”"
+        "location": "作者公告 · 首段任务定义",
+        "finding": "考查从选模型到交付的完整微调过程。原文 “Today, we’re releasing TinkerBench, a benchmark that measures how well an agent can fine-tune a model end-to-end on Tinker.”"
       },
       "evidence": [
         "https://thinkingmachines.ai/news/tinkerbench/"
@@ -28,10 +28,11 @@
       "claim": {
         "input": "训练预算、任务说明和可用示例。",
         "output": "将训练后模型的检查点地址写入 model.json，供评测程序加载模型。",
-        "environment": "SVG 重建题有 250 美元训练额度。AA 另用 Stirrup，每次最多 22 小时。",
+        "environment": "公开 SVG 任务的训练预算为 250 美元。AA 采用 v1.2，在 Stirrup 中每次最多运行 22 小时。",
         "sourceUrls": [
           "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
-          "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks"
+          "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
         ]
       },
       "observed": {
@@ -40,7 +41,8 @@
       },
       "evidence": [
         "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
-        "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks"
+        "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ],
       "reason": null
     },
@@ -51,7 +53,7 @@
         "summary": "训练示例展示输入和目标输出，评测另用未参与训练的数据。",
         "disclosure": "partial",
         "scale": [
-          "共 20 项任务，其中 10 项公开。AA 对每项任务运行 2 次。"
+          "共 20 项任务，其中 10 项公开。作者每项独立运行 3 次，AA 的 v1.2 每项运行 2 次。"
         ],
         "splits": [],
         "fields": [
@@ -62,21 +64,25 @@
         "files": [],
         "sourceUrls": [
           "https://thinkingmachines.ai/news/tinkerbench/",
-          "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks"
+          "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
         ]
       },
       "observed": {
-        "location": "发布页 TinkerBench task design 及 AA 评测的重复次数",
-        "finding": "作者说明共 20 项，其中 10 项公开发布。AA 每项独立运行 2 次。",
+        "location": "作者公告任务设计与图注 3 independent runs，AA 方法 TinkerBench v1.2",
+        "finding": "作者提供 20 项中的 10 项，结果平均三次独立运行，AA v1.2 则重复两次。",
         "scaleNumbers": [
           "20",
           "10",
+          "3",
+          "1.2",
           "2"
         ]
       },
       "evidence": [
         "https://thinkingmachines.ai/news/tinkerbench/",
-        "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks"
+        "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ],
       "reason": null
     },
@@ -158,20 +164,22 @@
       "status": "passed",
       "claim": {
         "name": "Pareto Lift",
-        "description": "在不同的推理成本下，比较微调模型与原模型能达到的最佳质量。把微调后新增的质量与成本优势按面积计分，再对各次运行和任务取平均。没有改善时得 0 分。",
+        "description": "把任务表现和推理效率作为两个坐标轴。以原模型尚未覆盖的面积为分母，以微调后新增覆盖的面积为分子，换算成百分制。没有改善得 0 分，填满原有空白得 100 分。最后对各次运行和任务取平均。",
         "direction": "higher",
         "sourceUrls": [
           "https://thinkingmachines.ai/news/tinkerbench/",
-          "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks"
+          "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
         ]
       },
       "observed": {
-        "location": "Thinking Machines 发布与评分、AA 执行设置与案例",
-        "finding": "作者给出 0 到 100 的 Pareto lift，AA 同时比较效率与效果。"
+        "location": "AA 方法 TinkerBench · Pareto Lift Score 的矩形面积定义",
+        "finding": "分母为所有起始模型尚未覆盖的面积，分子为训练后新覆盖的部分。全部补齐时为 100%。"
       },
       "evidence": [
         "https://thinkingmachines.ai/news/tinkerbench/",
-        "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks"
+        "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
       ],
       "reason": null
     }

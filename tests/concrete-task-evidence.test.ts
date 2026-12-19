@@ -242,11 +242,15 @@ test("AA v5.1 四组等权，物理评测取代 CritPt，案例来自成员卡",
   const entries = await Promise.all(members.map(({ id }) => load(id)));
   const catalog = new Map(entries.map(({ item }) => [item.id, item]));
   const selected = compositionSample(item, catalog);
-  assert.equal(selected?.id, "automationbench-aa");
+  assert.equal(selected?.id, "automationbench-aa-1-5");
   const tasks = entries.find(({ item }) => item === selected)?.sampleFile;
   assert.ok(selected && tasks);
   assert.equal(tasks.samples[0].id, "finance-overdue-jigsaw");
-  assert.ok(tasks.samples.some(({ id }) => id === "official-case-automationbench-aa"));
+  assert.match(tasks.samples[0].explanation ?? "", /不参与 AA 私有题集计分/);
+  const legacy = await load("automationbench-aa");
+  assert.equal(legacy.sampleFile?.samples[0].id, "official-case-automationbench-aa");
+  assert.match(legacy.item.dataProfile.scale[0], /657/);
+  assert.match(selected.dataProfile.scale[0], /100/);
   const { shown } = await renderDefault(selected, tasks, item.id);
   assert.match(shown, /HC-4001/);
   assert.match(selected.taskContract.environment, /50 轮/);
