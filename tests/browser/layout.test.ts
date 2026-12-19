@@ -773,6 +773,14 @@ test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏�
   const check = async () => {
     await page.locator("#sources[open]").waitFor();
     await page.waitForFunction((hash) => {
+      const link = document.activeElement;
+      return (
+        link?.id === hash.slice(1) &&
+        link.getAnimations().filter((a) => a.id === "detail-citation").length ===
+          1
+      );
+    }, target);
+    await page.waitForFunction((hash) => {
       const el = document.getElementById(hash.slice(1));
       if (!el) return false;
       const box = el.getBoundingClientRect();
@@ -868,6 +876,12 @@ test("直达嵌套来源，展开全文后切题保留内层状态", async (t) =
   await page
     .locator("#sources[open] .source-locations[open] li[id='" + id + "']")
     .waitFor({ timeout: 7000 });
+  await page.waitForFunction(
+    (id) =>
+      document.getElementById(id)?.querySelector(":scope > a") ===
+      document.activeElement,
+    id,
+  );
   const button = page.locator(".detail-nav button");
   await button.click();
   await page.locator('.detail-nav button[aria-expanded="true"]').waitFor();
@@ -1134,5 +1148,39 @@ test("切换到图解中的多图案例后，桌面和手机沿用公共双列�
       ),
       2,
     );
+  }
+});
+
+test("从详情进入指南时案例区的间距与直接访问一致", async (t) => {
+  for (const width of [1360, 390]) {
+    const page = await visit("/guide/");
+    t.after(() => page.close());
+    // 等待应用接管静态页面，避免从已替换的预渲染节点读取样式。
+    const guide = page.locator("[data-v-app] #samples.guide-examples");
+    const spacing = () =>
+      guide.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.paddingTop, style.marginTop];
+      });
+    await page.setViewportSize({ width, height: 844 });
+    const direct = await spacing();
+    assert.equal(direct[0], "0px");
+    await page.goto(origin + "/benchmarks/3dsrbench/");
+    await page.locator(".lesson-layout").waitFor();
+    assert.equal(
+      await page
+        .locator("#samples")
+        .evaluate((el) => getComputedStyle(el).paddingTop),
+      width === 1360 ? "19px" : "14px",
+    );
+    // 整页刷新会清掉详情样式，必须确认站内跳转沿用了同一文档。
+    const loadedAt = await page.evaluate(() => performance.timeOrigin);
+    await page
+      .locator('a[href="/guide/"]')
+      .first()
+      .evaluate((link: HTMLAnchorElement) => link.click());
+    await page.waitForURL(origin + "/guide/");
+    assert.equal(await page.evaluate(() => performance.timeOrigin), loadedAt);
+    assert.deepEqual(await spacing(), direct, String(width));
   }
 });

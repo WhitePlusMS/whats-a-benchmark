@@ -10,10 +10,10 @@ import "@fontsource-variable/inter";
 import { nextTick, ref } from "vue";
 import {
   detailAnchor,
-  detailOffset,
   preserveSavedDetailPosition,
   shouldWaitForDetailLayout,
 } from "./lib/deferredDetailAnchor";
+import { prepareAnchorTarget } from "./lib/anchorTarget";
 import { samplePreviewKey } from "./composables/samplePreview";
 import App from "./App.vue";
 import {
@@ -204,43 +204,8 @@ export const createApp = ViteSSG(
       )
         return false;
       if (to.hash) {
-        // 精确引用可能在折叠的来源定位中；先展开祖先，刷新深链接也能到达。
-        const target = document.getElementById(to.hash.slice(1));
-        for (let parent = target; parent; parent = parent.parentElement)
-          if (parent instanceof HTMLDetailsElement) parent.open = true;
-        const page = target?.closest(".detail-page");
-        if (target && page && target.closest(".reader-row")) {
-          const link = target.matches("a,button")
-            ? target
-            : target.querySelector<HTMLElement>(":scope > a");
-          link?.focus({ preventScroll: true });
-          const highlight = link ?? target;
-          for (const animation of highlight.getAnimations())
-            if (animation.id === "detail-citation") animation.cancel();
-          highlight.animate?.(
-            [
-              {
-                backgroundColor: "var(--evidence-bg)",
-                boxShadow: "inset 3px 0 var(--evidence-border)",
-              },
-              {
-                backgroundColor: "var(--evidence-bg)",
-                boxShadow: "inset 3px 0 var(--evidence-border)",
-              },
-            ],
-            { duration: 2400, id: "detail-citation" },
-          );
-        }
-        const offset = page
-          ? detailOffset(page)
-          : Number.parseFloat(
-              getComputedStyle(document.documentElement).getPropertyValue(
-                "--anchor-offset",
-              ),
-            );
         return {
-          el: to.hash,
-          top: offset,
+          ...prepareAnchorTarget(to.hash),
           ...(waitedForInitialLayout || to.path !== from.path
             ? { behavior: "instant" as const }
             : {}),

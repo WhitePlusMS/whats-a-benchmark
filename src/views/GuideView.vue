@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../styles/reader-tokens.css";
 import ScoreTerms from "../components/ScoreTerms.vue";
 import { guideRoot, glossaryRoot, benchmarkPath } from "../lib/paths";
 import { availableGuideExamples } from "../content/guideExamples";

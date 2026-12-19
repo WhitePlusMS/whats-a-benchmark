@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../styles/reader-tokens.css";
 import { benchmarkPath } from "../lib/paths";
 import { ListChecks, ChevronDown } from "@lucide/vue";
 import DetailNavigation from "../components/DetailNavigation.vue";
