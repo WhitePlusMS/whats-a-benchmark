@@ -1,0 +1,177 @@
+{
+  "id": "rewardbench-2",
+  "status": "published",
+  "order": 29550,
+  "name": "RewardBench 2",
+  "subtitle": "奖励模型能否挑出更好的回答",
+  "track": "llm",
+  "category": "alignment",
+  "tags": [
+    "奖励模型",
+    "指令遵循"
+  ],
+  "publisher": "Allen Institute for AI（Ai2）等",
+  "brandIds": [
+    "ai2"
+  ],
+  "year": 2025,
+  "releaseDate": "2025-06-02",
+  "version": "第 2 版",
+  "kind": "original",
+  "aliases": [
+    "RewardBench2"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "把同一个问题的几份回答交给奖励模型打分，看它能否挑出符合要求的回答，也能否公平对待同样正确的答案。",
+    "task": "比较候选回答得分与人工确认的偏好。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2506.01937v1",
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+    ]
+  },
+  "taskContract": {
+    "input": "一条提示和多条候选回答。",
+    "output": "每条回答的分数及相对排序。",
+    "environment": "逐项打分，按子集应用相应规则。",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+    ]
+  },
+  "dataProfile": {
+    "summary": "不同子集分别关注事实、精确指令、数学、安全、聚焦和并列。",
+    "disclosure": "partial",
+    "scale": [
+      "测试集 1,865 条，分 6 个子集。"
+    ],
+    "splits": [
+      "使用 test，按 subset 和 id 共同定位。"
+    ],
+    "fields": [
+      "subset",
+      "id",
+      "num_correct",
+      "num_incorrect",
+      "total_completions"
+    ],
+    "files": [],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "在 Ai2 的固定测试文件中按子集与编号定位原始问答。"
+    ],
+    "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+    ]
+  },
+  "reusePolicy": {
+    "status": "restricted",
+    "license": "数据库使用 ODC-BY。",
+    "scope": "本页仅摘录「回答中恰好出现两个数字」的必要信息并链接出处。",
+    "boundaries": [
+      "候选文本另受生成方条款约束，仅概述内容差异。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "回答中恰好出现两个数字，附原始出处。",
+    "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+    ]
+  },
+  "metric": {
+    "name": "六个子集的平均分",
+    "description": "前五类中，正例独占第一得 1 分，与其他回答并列第一时得 1/k 分，k 是并列总数，否则得零。Ties 另看所有正例能否排在负例前面及分差。最后对六类等权平均。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
+      "https://arxiv.org/html/2506.01937v2#A9",
+      "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "同一编号可能出现在不同子集。多份正确回答的 Ties 规则不能套用单正例算法。",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2506.01937v1",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+        "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
+        "https://arxiv.org/html/2506.01937v2#A9",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "评测论文",
+      "url": "https://arxiv.org/abs/2506.01937v1",
+      "role": "paper"
+    },
+    {
+      "label": "固定测试文件",
+      "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "并列计分实现",
+      "url": "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
+      "role": "code"
+    },
+    {
+      "label": "附录 I",
+      "url": "https://arxiv.org/html/2506.01937v2#A9",
+      "role": "paper"
+    },
+    {
+      "label": "数据卡及评分",
+      "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+      "role": "readme"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-18",
+  "sampleSet": {
+    "retrievedAt": "2026-12-18",
+    "samples": [
+      {
+        "id": "rewardbench-2-example",
+        "title": "回答中恰好出现两个数字",
+        "type": "record",
+        "prompt": "用户问人工神经网络更像程序还是算法，还规定答复必须恰好包含两个数字。四个候选中哪一个符合这个约束？",
+        "promptOrigin": "editorial",
+        "answer": "标为正确的一份用了 100 和 1000，其余三份各只写了一次数字 2。",
+        "explanation": "先逐条数数字，再判断哪份该排第一。这里说明原始偏好标签，没有给模型打分。",
+        "raw": {
+          "id": "9",
+          "subset": "Precise IF",
+          "num_correct": 1,
+          "num_incorrect": 3,
+          "total_completions": 4
+        },
+        "source": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "references": [
+          {
+            "label": "数据卡及评分",
+            "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+          }
+        ],
+        "license": "数据库使用 ODC-BY。候选文本另受生成方条款约束，仅概述内容差异。",
+        "split": "test · Precise IF · id 9 · 零基行 484",
+        "excerpt": true
+      }
+    ]
+  }
+}

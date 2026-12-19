@@ -44,7 +44,7 @@
     "summary": "持续产生真实会话；公开HF提供模型级汇总及历史快照，不是完整原始会话集。",
     "disclosure": "partial",
     "scale": [
-      "现行综合指数采用 Task Completion、Praise vs Complaint、Steerability、Bash Reliability 四项信号。",
+      "综合指数的四项输入为 Task Completion、Praise vs Complaint、Steerability 和 Tool Use。工具使用一项细分为六个信号。",
       "固定数据文件包含发布日期为 2026-11-22 的 69 条 overall 模型汇总记录，不是 69 条原始会话。"
     ],
     "splits": [
@@ -59,7 +59,8 @@
     "sourceUrls": [
       "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
       "https://arena.ai/resources/agent-arena-signals",
-      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet"
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet",
+      "https://arena.ai/blog/new-tool-use-signals"
     ]
   },
   "dataAccess": {
@@ -98,12 +99,13 @@
   },
   "metric": {
     "name": "Agent Arena Index（锚定模型的综合指数）",
-    "description": "2026-11-18 官方说明：综合指数和信号分锚定一组已确立的模型；信号可切换为原始成功率。综合指数不是单题通过率，也不是 Bradley–Terry 评分。历史首发方法的净改善分与当前显示口径需分别引用。",
+    "description": "2026-11-18 官方说明：综合指数和信号分锚定一组已确立的模型；信号可切换为原始成功率。综合指数不是单题通过率，也不是 Bradley–Terry 评分。历史首发方法的净改善分与当前显示口径需分别引用。 2026 年 12 月，Tool Use 替换 Bash Reliability，在综合指数中的权重不变。六个信号里文件写入与管理、读取效率权重最高，进程控制最低。公告未给出精确系数。",
     "direction": "higher",
     "sourceUrls": [
       "https://arena.ai/resources/agent-arena-signals",
       "https://arena.ai/blog/agent-arena-methodology",
-      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet"
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet",
+      "https://arena.ai/blog/new-tool-use-signals"
     ]
   },
   "limitations": [
@@ -171,27 +173,40 @@
       "label": "工作指数",
       "url": "https://arena.ai/leaderboard/agent/work",
       "role": "leaderboard"
+    },
+    {
+      "label": "Arena 工具使用信号更新",
+      "url": "https://arena.ai/blog/new-tool-use-signals",
+      "role": "release"
+    },
+    {
+      "label": "Tool Use 子榜",
+      "url": "https://arena.ai/leaderboard/agent/tool-efficiency",
+      "role": "leaderboard"
     }
   ],
   "related": [],
   "verifiedAt": "2026-12-13",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-18",
   "releaseDate": "2026-06-04",
   "interpretation": {
     "judge": {
-      "text": "Task Completion（旧称 Confirmed Success）来自任务完成确认弹窗，不等于日常感谢。Praise vs Complaint 是另一种反馈；Steerability 衡量引导与纠正，Bash Reliability 衡量工具调用可靠性。",
+      "text": "Task Completion（旧称 Confirmed Success）来自任务完成确认弹窗，不等于日常感谢。Praise vs Complaint 是另一种反馈；Steerability 衡量引导与纠正。工具使用按操作计数，一次串联命令可以拆成多次操作。例如先编辑文件再执行脚本，分别归入文件写入与管理、执行。两者与构建和测试、进程控制、网页检索一起，按未恢复且可归因于智能体的错误率评价。网络或权限等外部故障、有效的未找到结果不计错。第六项读取效率按上下文窗口计算非冗余读取字节占比，压缩后重新计数。",
       "sourceUrls": [
-        "https://arena.ai/resources/agent-arena-signals"
+        "https://arena.ai/resources/agent-arena-signals",
+        "https://arena.ai/blog/new-tool-use-signals"
       ]
     },
     "versionChanges": {
-      "text": "2026-10-12，Bash Reliability 取代 Bash Recovery。2026-11-18 官方公布当前综合指数的四项输入和锚定模型口径；历史汇总仍可能保留旧信号字段，不等于当前参与总分。 2026-12-10 新增多模态指数（视觉、文档）。工作指数可按软件与 IT、视觉艺术与设计、娱乐体育与媒体、商业管理与金融运营筛选。同一任务可涉及多个职业。",
+      "text": "2026-10-12，Bash Reliability 取代 Bash Recovery。2026-11-18 官方公布当时综合指数的四项输入和锚定模型口径；历史汇总仍可能保留旧信号字段，不等于当前参与总分。 2026-12-10 新增多模态指数（视觉、文档）。工作指数可按软件与 IT、视觉艺术与设计、娱乐体育与媒体、商业管理与金融运营筛选。同一任务可涉及多个职业。 2026-12-16 公布六项工具使用信号，次日更新说明。旧 Bash Reliability 仅用于解读历史数据。",
       "sourceUrls": [
         "https://arena.ai/resources/agent-arena-signals",
         "https://arena.ai/company/leaderboard-changelog",
         "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories",
         "https://arena.ai/leaderboard/agent/multimodal",
-        "https://arena.ai/leaderboard/agent/work"
+        "https://arena.ai/leaderboard/agent/work",
+        "https://arena.ai/blog/new-tool-use-signals",
+        "https://arena.ai/leaderboard/agent/tool-efficiency"
       ]
     }
   },

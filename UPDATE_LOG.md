@@ -1,5 +1,16 @@
 # 更新说明
 
+## 2026-12-19 · 新增 23 项评测、3 张独立版本卡，更新 3 项现有评测
+
+- 对照 12 月 18 日候选资料与发布方原件，在 content/benchmarks/ 为下列 ID 各新增一个同名 JSON。每张卡给出任务、输入输出、数据规模、访问与复用条件、评分、局限和一个可追溯案例。MIPLIB 2017 继续暂缓。
+  - 视听与文档类包括 qivd、mtedx、finebench、liveav-bench、puredocbench、fr-bench-pdf2md。区分实时答题时机、离线翻译、帧级动作、公开示例包和逐页文档检查。
+  - 具身类包括 video2world、scan-anything-1-0、bench2dex、handson、univtac、dexjoco、vla-replica、robofac、roboprocessbench、robointer-vqa、roborefit。分开记录场景重建、真机与仿真执行、看图推理，不将示范量当成测试回合数。
+  - 其他任务包括 everydaybench、chexpert、pcbworld-bench、lohosearch、backofficebench、rewardbench-2。保留严格通过条件、标签口径和评分单位。只转述公开内容，未解码受限题目。
+- 新增 harvey-lab-2-0、livebench-2-0、aa-3d-v2-0，分别采用公开案卷、已退役浏览器任务和可玩弹珠台任务书。因评判方法或环境有变化，在 harvey-lab.json、livebench.json、aa-3d.json 补充版本互链，保留旧协议和案例。
+- 在 arena-agent.json 区分历史 Bash Reliability 与现行六项工具信号。在 aa-decision-index-v2-1.json 补充 Symmetry 全拒答、部分拒答与全通过率的关系。在 arena-webdev.json 补充 3D 子榜筛选机制与键盘配置器对战，保留已有示例。
+- content/reviews/ 同步新增上述 26 个 ID 的同名逐字段核验记录，保留证据位置和规模统计，未修改存量核验基线。content/brands.json 和 content/assets/logos/ 新增 18 个项目或机构标识及出处，其余使用已有标识。content/assets/images/roborefit-testa-000000.jpg 为按 CC BY 4.0 署名的原始彩色图。未打包整套题库、视频或第三方应用。
+- 公开卡片由 643 增至 669，样例由 1,166 增至 1,193。核对原始资料和公开评分规则，未重新运行各项模型评测或复现榜单。
+
 ## 2026-12-16 · 补齐 PR #177 的图标、样本数量与副标题
 
 - content/brands.json 登记 Microsoft 的官方 GitHub 头像、Bluejay Labs 与 MLCommons 的官网图标、STRABLE 项目页图标。src/content/schema.ts 仅允许这四个品牌各自对应的已核实直链。图片由发布方托管，网络不可用时沿用文字回退。
