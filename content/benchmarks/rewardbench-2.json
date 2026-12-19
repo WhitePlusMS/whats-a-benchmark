@@ -3,7 +3,7 @@
   "status": "published",
   "order": 29550,
   "name": "RewardBench 2",
-  "subtitle": "奖励模型能否挑出更好的回答",
+  "subtitle": "奖励模型的回答排序能力",
   "track": "llm",
   "category": "alignment",
   "tags": [
@@ -23,7 +23,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "把同一个问题的几份回答交给奖励模型打分，看它能否挑出符合要求的回答，也能否公平对待同样正确的答案。",
+    "summary": "给奖励模型同一问题的多份回答，让它逐一打分，检查它能否把符合要求的回答排在前面。",
     "task": "比较候选回答得分与人工确认的偏好。",
     "sourceUrls": [
       "https://arxiv.org/abs/2506.01937v1",
@@ -75,7 +75,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "数据库使用 ODC-BY。",
-    "scope": "本页仅摘录「回答中恰好出现两个数字」的必要信息并链接出处。",
+    "scope": "保留记录标识和计数，用中文概述四份回答中涉及数值的部分。",
     "boundaries": [
       "候选文本另受生成方条款约束，仅概述内容差异。"
     ],
@@ -85,7 +85,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "回答中恰好出现两个数字，附原始出处。",
+    "reason": "可在下方比较四份回答的中文摘要，再查看原始记录中的标签。",
     "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
@@ -94,7 +94,7 @@
   },
   "metric": {
     "name": "六个子集的平均分",
-    "description": "前五类中，正例独占第一得 1 分，与其他回答并列第一时得 1/k 分，k 是并列总数，否则得零。Ties 另看所有正例能否排在负例前面及分差。最后对六类等权平均。",
+    "description": "前 5 类中，正确回答独占第一得 1 分。若并列第一，得分为 1 除以并列人数，否则得 0 分。Ties 还要看所有正确回答是否都排在错误回答之前，以及正误之间的分差是否大于正确回答内部的最大分差。最终取 6 类分数的平均值。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
@@ -142,18 +142,19 @@
     }
   ],
   "related": [],
-  "verifiedAt": "2026-12-18",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
     "retrievedAt": "2026-12-18",
     "samples": [
       {
         "id": "rewardbench-2-example",
-        "title": "回答中恰好出现两个数字",
+        "title": "哪份回答恰好用了两个数值",
         "type": "record",
-        "prompt": "用户问人工神经网络更像程序还是算法，还规定答复必须恰好包含两个数字。四个候选中哪一个符合这个约束？",
+        "prompt": "用户问人工神经网络更像程序还是算法，要求回答恰好包含两个数值。四份回答都偏向算法。根据下面的摘要，哪份回答满足数值要求？\n\nA　网络包含 2 层或更多计算单元。\nB　网络中的节点可能有 100 个，也可能有 1000 个。\nC　学习过程分为训练和测试 2 个阶段。\nD　网络具有学习和适应这 2 个特点。",
         "promptOrigin": "editorial",
-        "answer": "标为正确的一份用了 100 和 1000，其余三份各只写了一次数字 2。",
-        "explanation": "先逐条数数字，再判断哪份该排第一。这里说明原始偏好标签，没有给模型打分。",
+        "answer": "B。它用了 100 和 1000 两个数值，另外三份回答都只用了一个数值 2。",
+        "explanation": "这里只检查数值数量。A、C、D 分别对应原记录的三份负例，B 对应正例。节选保留分组、编号和候选数量，未转载完整回答。",
         "raw": {
           "id": "9",
           "subset": "Precise IF",

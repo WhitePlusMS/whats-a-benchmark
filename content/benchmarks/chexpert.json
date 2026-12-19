@@ -3,7 +3,7 @@
   "status": "published",
   "order": 29390,
   "name": "CheXpert",
-  "subtitle": "同次检查的胸片多标签识别",
+  "subtitle": "胸片多标签识别能力",
   "track": "llm",
   "category": "medical-legal",
   "topic": "healthcare",
@@ -22,7 +22,7 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "给出同一次检查的胸片，模型要结合不同视角，为多种影像表现分别给出出现的概率。",
+    "summary": "给 AI 同一次检查的多张胸片，让它分别估计多种影像表现出现的概率。结果仅用于评测，不用于诊断。",
     "task": "根据胸片为各项观察独立预测概率。",
     "sourceUrls": [
       "https://stanfordmlgroup.github.io/competitions/chexpert/",
@@ -38,7 +38,7 @@
     ]
   },
   "dataProfile": {
-    "summary": "一行对应一次检查，观察标签可同时为阳性。",
+    "summary": "一次检查可以有多项观察结果，正式测试标签由放射科医师确定。",
     "disclosure": "partial",
     "scale": [
       "正式测试标签有 500 次检查、14 项观察。"
@@ -47,10 +47,10 @@
       "训练、验证和测试分开。"
     ],
     "fields": [
-      "Study",
-      "Cardiomegaly",
-      "Lung Opacity",
-      "Support Devices"
+      "检查标识",
+      "心脏增大",
+      "肺部阴影",
+      "医疗辅助装置"
     ],
     "files": [],
     "sourceUrls": [
@@ -72,26 +72,28 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "受 Stanford 数据使用条款约束。",
-    "scope": "本页仅摘录「同一次检查有哪些阳性标签」的必要信息并链接出处。",
+    "scope": "摘录图 1 中的部分标签和预测概率，胸片保留在原论文中。",
     "boundaries": [
       "只列测试标签，不转载患者影像。"
     ],
     "sourceUrls": [
       "https://stanfordmlgroup.github.io/competitions/chexpert/",
-      "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+      "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+      "https://arxiv.org/pdf/1901.07031v1#page=1"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "同一次检查有哪些阳性标签，附原始出处。",
-    "url": "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+    "reason": "可从原论文图 1 对照两张胸片与模型的多项概率输出。",
+    "url": "https://arxiv.org/pdf/1901.07031v1#page=1",
     "sourceUrls": [
-      "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+      "https://arxiv.org/pdf/1901.07031v1#page=1",
+      "https://stanfordmlgroup.github.io/competitions/chexpert/"
     ]
   },
   "metric": {
     "name": "五项目标 AUROC",
-    "description": "原竞赛选定五项目标，分别根据模型概率与参考标签计算 ROC 曲线下面积，再取均值。",
+    "description": "原竞赛分别计算肺不张、心脏增大、肺实变、肺水肿和胸腔积液这 5 项的 ROC 曲线下面积（AUROC），再取平均。分数越高，模型越能把阳性检查排在阴性检查之前。",
     "direction": "higher",
     "sourceUrls": [
       "https://stanfordmlgroup.github.io/competitions/chexpert/",
@@ -123,31 +125,37 @@
       "label": "正式测试集专家标签",
       "url": "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
       "role": "data"
+    },
+    {
+      "label": "原论文图 1 · 双视角输入和概率输出",
+      "url": "https://arxiv.org/pdf/1901.07031v1#page=1",
+      "role": "paper"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-12-18",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
     "retrievedAt": "2026-12-18",
     "samples": [
       {
-        "id": "chexpert-example",
-        "title": "同一次检查有哪些阳性标签",
-        "type": "record",
-        "prompt": "在测试标签首行找出所有标为 1 的观察项。",
+        "id": "chexpert-fig1",
+        "title": "同一组胸片如何得到多项概率",
+        "type": "text",
+        "prompt": "打开原论文图 1，查看同一次检查的两张胸片。模型需要在心脏增大、肺不张和胸腔积液中只选一项吗？",
         "promptOrigin": "editorial",
-        "answer": "心纵隔轮廓增宽、心脏增大、肺部阴影以及支持装置。",
-        "explanation": "这是一道标签阅读示例。原任务要从图像预测概率，这里没有配对展示影像。",
-        "raw": {
-          "Study": "CheXpert-v1.0/test/patient64741/study1",
-          "Enlarged Cardiomediastinum": 1,
-          "Cardiomegaly": 1,
-          "Lung Opacity": 1,
-          "Support Devices": 1
-        },
-        "source": "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
-        "license": "受 Stanford 数据使用条款约束。只列测试标签，不转载患者影像。",
-        "split": "test · groundtruth.csv 首行",
+        "answer": "不用。图中三项的预测概率分别为 0.01、0.06 和 0.49。",
+        "explanation": "同一张胸片允许出现多种表现，所以各项概率不必相加等于 1。节选来自图 1 的三条输出分支，图中数值是预测值，不能用作专家标签。",
+        "raw": "Cardiomegaly 0.01\nAtelectasis 0.06\nPleural Effusion 0.49",
+        "source": "https://arxiv.org/pdf/1901.07031v1#page=1",
+        "references": [
+          {
+            "label": "Stanford 竞赛",
+            "url": "https://stanfordmlgroup.github.io/competitions/chexpert/"
+          }
+        ],
+        "license": "Irvin 等，CheXpert 图 1。仅列图中标签与数值，未转载影像或患者资料。",
+        "split": "原论文图 1 · 模型输出示意",
         "excerpt": true
       }
     ]

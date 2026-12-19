@@ -1,5 +1,16 @@
 # 更新说明
 
+## 2026-12-19 · PR #178 独立复核后补齐案例与 MIPLIB 2017
+
+- 在 content/benchmarks/ 和 content/reviews/ 新增 miplib-2017.json。确认传统求解器有同类条目后，收录 240 个实例的基准集。用 rail01 原始模型复算二元变量与约束数量，结合参考解解释可行性和最优性。content/brands.json 记录联合工作组成员 ZIB 的来源，content/assets/logos/zuse-institute-berlin.svg 保留其官网标识。
+- 复核本次已新增的 26 份 content/benchmarks/ 同名 JSON，调整副标题、题面、出处和评分说明，区分原题、中文转述、论文演示和作者标注。content/reviews/ 同步更新 26 份同名核验记录，便于逐字段追溯。
+  - qivd、mtedx、finebench、liveav-bench、puredocbench、fr-bench-pdf2md 对齐题号、翻译、画面时间标记及文档页码。finebench 使用能直接核对动作的原图链接。
+  - video2world、scan-anything-1-0、bench2dex、handson、univtac、dexjoco、vla-replica、robofac、roboprocessbench、robointer-vqa、roborefit 分清任务、场景、观察和执行结果。核对作者示例、动作顺序和判定条件。新增 content/assets/images/roboprocessbench-gear-878.jpg 展示作者公开的装配图卡，注明含答案、出处和 CC BY 4.0 署名。
+  - everydaybench、chexpert、pcbworld-bench、lohosearch、backofficebench、rewardbench-2 补充可核对的题目线索、标签与评分范围。将论文示例和实际测试记录分开说明。仅概述受限内容。
+  - harvey-lab-2-0、livebench-2-0、aa-3d-v2-0 说明律师偏好与评分模型的分工、七类权重与单题要求、交互作品性能门槛。同步修订 harvey-lab、livebench、aa-3d、arena-agent、arena-webdev、aa-decision-index-v2-1 六张原卡的版本说明、来源和评分口径，保留已有案例。
+- 第二轮复核后，aa-3d.json 改用首发文章及官方差异表说明旧版。roboprocessbench.json 明示图卡编号未匹配正式评测记录。pcbworld-bench.json 区分确定性、随机及语言模型的运行次数。miplib-2017.json 引用 RIFT 对全部 240 个实例的智能体实验，说明时限、目标差距和系统级结果的适用范围。同步更新相应新卡的字段核验及 rewardbench-2.json 四份候选回答的中文摘要。
+- 本次 PR 累计新增 24 项评测和 3 张独立版本卡、28 个案例、19 个标识与 2 张案例原图。站点共 670 张卡、1,194 个案例。未改变页面组件和评分程序，未重跑第三方模型评测。
+
 ## 2026-12-19 · 新增 23 项评测、3 张独立版本卡，更新 3 项现有评测
 
 - 对照 12 月 18 日候选资料与发布方原件，在 content/benchmarks/ 为下列 ID 各新增一个同名 JSON。每张卡给出任务、输入输出、数据规模、访问与复用条件、评分、局限和一个可追溯案例。MIPLIB 2017 继续暂缓。

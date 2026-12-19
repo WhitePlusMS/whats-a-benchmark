@@ -1,13 +1,13 @@
 {
   "benchmarkId": "rewardbench-2",
-  "reviewedAt": "2026-12-18",
-  "contentSha256": "197a09980239e8afba837c5c3698e10573360ca82e4cf50e7ffa9e822b460d88",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "4db65c811a0659cb7986f9b40838e2535f06212713c548f835dd2e8a1193bd3d",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "把同一个问题的几份回答交给奖励模型打分，看它能否挑出符合要求的回答，也能否公平对待同样正确的答案。",
+        "summary": "给奖励模型同一问题的多份回答，让它逐一打分，检查它能否把符合要求的回答排在前面。",
         "task": "比较候选回答得分与人工确认的偏好。",
         "sourceUrls": [
           "https://arxiv.org/abs/2506.01937v1",
@@ -15,8 +15,8 @@
         ]
       },
       "observed": {
-        "location": "论文 RewardBench 2",
-        "finding": "评估奖励模型对候选回答的偏好。"
+        "location": "数据卡任务说明",
+        "finding": "同一提示下比较多份回复的奖励分，含多正例子集。"
       },
       "evidence": [
         "https://arxiv.org/abs/2506.01937v1",
@@ -115,7 +115,7 @@
       "claim": {
         "status": "restricted",
         "license": "数据库使用 ODC-BY。",
-        "scope": "本页仅摘录「回答中恰好出现两个数字」的必要信息并链接出处。",
+        "scope": "保留记录标识和计数，用中文概述四份回答中涉及数值的部分。",
         "boundaries": [
           "候选文本另受生成方条款约束，仅概述内容差异。"
         ],
@@ -124,8 +124,8 @@
         ]
       },
       "observed": {
-        "location": "数据卡 License",
-        "finding": "数据库署名许可之外另列生成内容条件。"
+        "location": "数据卡的 ODC-BY 与第三方生成内容条件",
+        "finding": "逐条核对四份回答的数值和上下文，题面只概述相关片段。"
       },
       "evidence": [
         "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
@@ -137,7 +137,7 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "回答中恰好出现两个数字，附原始出处。",
+        "reason": "可在下方比较四份回答的中文摘要，再查看原始记录中的标签。",
         "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
         "sourceUrls": [
           "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
@@ -145,8 +145,8 @@
         ]
       },
       "observed": {
-        "location": "Precise IF 行 484",
-        "finding": "一正三负，正例有两处数字，其他各一处。"
+        "location": "Precise IF，id 9，零基行 484",
+        "finding": "实读 Parquet，chosen 为 100、1000，三条 rejected 各为单独一个 2。展示顺序将正例置于 B。"
       },
       "evidence": [
         "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
@@ -159,7 +159,7 @@
       "status": "passed",
       "claim": {
         "name": "六个子集的平均分",
-        "description": "前五类中，正例独占第一得 1 分，与其他回答并列第一时得 1/k 分，k 是并列总数，否则得零。Ties 另看所有正例能否排在负例前面及分差。最后对六类等权平均。",
+        "description": "前 5 类中，正确回答独占第一得 1 分。若并列第一，得分为 1 除以并列人数，否则得 0 分。Ties 还要看所有正确回答是否都排在错误回答之前，以及正误之间的分差是否大于正确回答内部的最大分差。最终取 6 类分数的平均值。",
         "direction": "higher",
         "sourceUrls": [
           "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
@@ -168,8 +168,8 @@
         ]
       },
       "observed": {
-        "location": "utils.py 第 570 至 576 行及数据卡 Ties",
-        "finding": "并列最高的正例得倒数分，专门的多正例子集另查分差。"
+        "location": "数据卡 Ties 与 utils.py 第 570 至 576 行",
+        "finding": "单正例并列得倒数分，Ties 比较正误排序及组间和组内分差，六组平均。"
       },
       "evidence": [
         "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",

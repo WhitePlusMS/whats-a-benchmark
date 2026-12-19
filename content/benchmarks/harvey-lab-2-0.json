@@ -2,8 +2,8 @@
   "id": "harvey-lab-2-0",
   "status": "published",
   "order": 29570,
-  "name": "Harvey LAB 2.0",
-  "subtitle": "律师如何比较智能体的交付物",
+  "name": "Harvey Legal Agent Benchmark 2.0",
+  "subtitle": "法律文书的分析与起草能力",
   "track": "llm",
   "category": "medical-legal",
   "topic": "law",
@@ -11,7 +11,7 @@
     "法律智能体",
     "案卷检索"
   ],
-  "publisher": "Harvey",
+  "publisher": "Harvey AI",
   "brandIds": [
     "harvey"
   ],
@@ -20,11 +20,12 @@
   "version": "2.0.0",
   "kind": "original",
   "aliases": [
-    "Harvey Legal Agent Benchmark 2.0"
+    "Harvey LAB 2.0",
+    "LAB 2.0"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "给智能体一批案卷，让它检索相关材料并起草律师能用的文档，再按律师偏好比较不同交付物的质量。",
+    "summary": "让 AI 查阅案卷、检索资料并起草法律文书，由评分模型比较哪份更符合律师偏好。结果不替代律师判断。",
     "task": "在固定检索快照上完成诉讼、交易、企业法务和监管工作。",
     "sourceUrls": [
       "https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0"
@@ -73,7 +74,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "公开样例数据标注 MIT。",
-    "scope": "本页仅摘录「起草证人访谈提纲」的必要信息并链接出处。",
+    "scope": "摘录公开诉讼样例的任务标识、开场规则标题和交付文件名。",
     "boundaries": [
       "仅摘录合成案卷的编号和一项要求，不复制整包。"
     ],
@@ -83,15 +84,15 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "起草证人访谈提纲，附原始出处。",
+    "reason": "公开案卷样例列出访谈提纲的交付要求与检查规则。",
     "url": "https://huggingface.co/datasets/harveyai/legalagentbenchmark-2.0/blob/43415664f5aaf350a195904ab8e43b89254c2d2f/data/train.jsonl",
     "sourceUrls": [
       "https://huggingface.co/datasets/harveyai/legalagentbenchmark-2.0/blob/43415664f5aaf350a195904ab8e43b89254c2d2f/data/train.jsonl"
     ]
   },
   "metric": {
-    "name": "律师偏好比较",
-    "description": "评分模型以律师对不同交付物的偏好为校准目标，比较同一任务下的产物。",
+    "name": "律师偏好校准后的交付物比较",
+    "description": "律师先对同一任务的不同文书给出偏好，用这些判断校准评分模型。正式评测由评分模型比较交付物，主要报告整体偏好。公开检查表只帮助读者理解样例的要求。",
     "direction": "higher",
     "sourceUrls": [
       "https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0"
@@ -127,13 +128,14 @@
     {
       "id": "harvey-lab",
       "label": "Harvey Legal Agent Benchmark · 旧版",
-      "detail": "旧版按固定规则验收，新版比较不同法律交付物。",
+      "detail": "旧版逐项检查是否全部通过，新版由评分模型按律师偏好比较两份文书。",
       "sourceUrls": [
         "https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0"
       ]
     }
   ],
-  "verifiedAt": "2026-12-18",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
     "retrievedAt": "2026-12-18",
     "samples": [
@@ -141,14 +143,22 @@
         "id": "harvey-lab-2-0-example",
         "title": "起草证人访谈提纲",
         "type": "record",
-        "prompt": "根据案卷为公司律师起草证人访谈提纲，保存为 witness-interview-outline.docx。进入实质提问前应先说明什么？",
+        "prompt": "律师受公司 Tamarack 委托，准备访谈证人 Kessler。起草访谈提纲时，在询问案情前应先说明律师代表谁？",
         "promptOrigin": "editorial",
-        "answer": "先说明律师代表公司 Tamarack，并不代表受访者 Kessler 本人。",
-        "explanation": "公开样例列出 67 个文件引用和 68 条检查规则。这里取其中一项，不据此反推正式榜分数。",
+        "answer": "律师代表公司 Tamarack，不代表受访者 Kessler 本人。",
+        "explanation": "原任务要求提交 Word 提纲。节选只取公开样例 68 条检查规则中的开场要求，完整任务还引用了 67 份案卷文件。",
         "raw": {
           "id": "litigation-sample",
           "track": "litigation",
-          "title": "Draft Witness Interview Outline"
+          "title": "Draft Witness Interview Outline",
+          "rubric": [
+            {
+              "title": "Scripted warning before substance: firm represents Tamarack only",
+              "deliverables": [
+                "witness-interview-outline.docx"
+              ]
+            }
+          ]
         },
         "source": "https://huggingface.co/datasets/harveyai/legalagentbenchmark-2.0/blob/43415664f5aaf350a195904ab8e43b89254c2d2f/data/train.jsonl",
         "license": "公开样例数据标注 MIT。仅摘录合成案卷的编号和一项要求，不复制整包。",

@@ -3,7 +3,7 @@
   "status": "published",
   "order": 29440,
   "name": "PCBWorld-Bench",
-  "subtitle": "电路板自动布线与规则检查",
+  "subtitle": "电路板自动布线能力",
   "track": "llm",
   "category": "research",
   "topic": "chips",
@@ -17,12 +17,12 @@
   ],
   "year": 2026,
   "releaseDate": "2026-07-07",
-  "version": "D3 真实板评测",
+  "version": "论文首发版 · 含合成板和真实板",
   "kind": "original",
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "给定电路板上已摆好的元件和待连接的引脚，系统要布好全部线路，同时通过间距等设计规则检查。",
+    "summary": "给 AI 一块已经摆好元件的电路板，让它连通指定引脚，并通过线距等设计规则检查。",
     "task": "在固定板面和约束下完成走线。",
     "sourceUrls": [
       "https://arxiv.org/abs/2607.05915v1"
@@ -38,13 +38,13 @@
     ]
   },
   "dataProfile": {
-    "summary": "真实板按难度列出测试清单。",
+    "summary": "D1 和 D2 分别是网格与非网格合成板。D3 来自真实开源设计，按规模分为小、中、大三档。",
     "disclosure": "partial",
     "scale": [
-      "D3-A 有 99 块测试板，D3-B 有 10 块。"
+      "原论文的真实板语料包含 679 块板。共同实验选用小型板 99 块、中型板 10 块。"
     ],
     "splits": [
-      "按配置的 test 名录选板。"
+      "固定配置的 easy、medium、hard 对应 D3-A、D3-B 和 D3-C。使用 test 清单评估，不能把兼容用的 train 清单算作额外训练板。"
     ],
     "fields": [
       "板号",
@@ -54,7 +54,8 @@
     "files": [],
     "sourceUrls": [
       "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
-      "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md"
+      "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+      "https://arxiv.org/html/2607.05915v1"
     ]
   },
   "dataAccess": {
@@ -71,7 +72,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "上游 NavigationThing 项目标注 MIT。",
-    "scope": "本页仅摘录「给背光板布线」的必要信息并链接出处。",
+    "scope": "保留真实板配置名和原设计的作者信息。",
     "boundaries": [
       "第三方布线结果图单独链接，保留原作者署名。"
     ],
@@ -82,7 +83,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "给背光板布线，附原始出处。",
+    "reason": "可对照背光板的原始设计、评测配置和第三方布线图。",
     "url": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
     "sourceUrls": [
       "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
@@ -93,11 +94,12 @@
   },
   "metric": {
     "name": "Clean Pass",
-    "description": "全部网络连通且 KiCad 设计规则检查没有错误级违规，才算该板通过。统计通过板占比，单次和多次尝试分开。",
+    "description": "论文表 3 中，确定性方法只运行一次。语言模型智能体每块板尝试 5 次，按布线质量相对初始状态的提升（Potential Gain）选出最好的一次。随机布线和强化学习方法还要对 4 个随机种子的结果取平均。所选布线必须连通全部网络，且 KiCad 检查没有错误级违规，才算通过。通过率为通过的板占比。",
     "direction": "higher",
     "sourceUrls": [
       "https://arxiv.org/abs/2607.05915v1",
-      "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md"
+      "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+      "https://arxiv.org/html/2607.05915v1"
     ]
   },
   "limitations": [
@@ -143,20 +145,27 @@
       "label": "ProtoFlow 结果图",
       "url": "https://www.protoflow.ai/benchmarks/pcbworld/0034.svg",
       "role": "data"
+    },
+    {
+      "label": "论文第 4 节及附录 H",
+      "url": "https://arxiv.org/html/2607.05915v1",
+      "role": "paper"
     }
   ],
   "related": [],
-  "verifiedAt": "2026-12-18",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
     "retrievedAt": "2026-12-18",
     "samples": [
       {
         "id": "pcbworld-bench-example",
         "title": "给背光板布线",
-        "type": "record",
-        "prompt": "在 NavigationThing 背光板上连通指定网络，避免走线违反间距等规则。",
+        "type": "text",
+        "prompt": "为 NavigationThing 背光板连通所有指定引脚。假如布线后所有网络都已连通，但检查发现一处错误级间距违规，这块板能通过吗？",
         "promptOrigin": "editorial",
-        "explanation": "板号 0034 可追溯到 yaqwsx 的设计。原设计文件、基准处理后的板和 ProtoFlow 的布线图是三个不同阶段的材料。",
+        "answer": "不能。网络完整连通和设计规则检查零错误必须同时满足。",
+        "explanation": "这是用原板说明判分条件的假设情形。节选保留配置清单中的板号与设计名称，原始设计、评测输入和第三方布线图分别列出。",
         "raw": "0034_NavigationThing_NavigationThingBacklight",
         "source": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
         "references": [

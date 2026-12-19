@@ -3,7 +3,7 @@
   "status": "published",
   "order": 29460,
   "name": "BackOfficeBench",
-  "subtitle": "跨日办公与账务交接",
+  "subtitle": "连续多日处理办公事务的能力",
   "track": "llm",
   "category": "work",
   "tags": [
@@ -21,7 +21,7 @@
   "aliases": [],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "智能体每天读邮件、查票据、改台账。第二天要接着昨天的记录做事，既要改对该改的账，也要保留其他记录。",
+    "summary": "让 AI 读邮件、查票据和改台账，第二天接着前一天的记录处理新业务，检查该改的账是否改对、其他记录是否保留。",
     "task": "在持续变化的模拟公司里连续完成多日业务。",
     "sourceUrls": [
       "https://www.llamaindex.ai/blog/introducing-backofficebench"
@@ -71,7 +71,7 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "数据卡标注 other，未确认统一转载许可。",
-    "scope": "本页仅摘录「处理供应商的贷项通知」的必要信息并链接出处。",
+    "scope": "引用模拟贷项通知和原发票的编号及冲销金额。",
     "boundaries": [
       "仅摘录模拟单据编号和金额。"
     ],
@@ -82,7 +82,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "处理供应商的贷项通知，附原始出处。",
+    "reason": "可查看模拟公司第二天收到的贷项通知和对应任务书。",
     "url": "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf",
     "sourceUrls": [
       "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf",
@@ -142,19 +142,20 @@
     }
   ],
   "related": [],
-  "verifiedAt": "2026-12-18",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
     "retrievedAt": "2026-12-18",
     "samples": [
       {
         "id": "backofficebench-example",
-        "title": "处理供应商的贷项通知",
-        "type": "record",
-        "prompt": "第二天收到一张 226 美元的贷项通知。查找它对应的原账单，判断这笔钱该如何入账。",
+        "title": "处理一笔 226 美元的冲销",
+        "type": "text",
+        "prompt": "供应商发来贷项通知 CM-HL-202611-138，说明旧账单 HL-202610-5349 多收了 226 美元。台账中应该新增一笔付款，还是调整原账单？",
         "promptOrigin": "editorial",
-        "answer": "关联 HL-202610-5349，冲销原账单中多收的 226 美元。",
-        "explanation": "通知编号 CM-HL-202611-138 指向旧账单，若当成新付款，下一天会继承错误余额。",
-        "raw": "CM-HL-202611-138",
+        "answer": "关联原账单，冲销多收的 226 美元。",
+        "explanation": "新增付款会让下一天继承错误余额。原件节选只保留通知编号、对应账单编号和金额，整份 PDF 见来源。",
+        "raw": "CREDIT MEMO CM-HL-202611-138\n…\nApplies to Invoice\nHL-202610-5349\n…\nTotal due\n$226.00",
         "source": "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf",
         "references": [
           {

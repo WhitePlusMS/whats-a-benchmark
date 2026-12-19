@@ -1,13 +1,13 @@
 {
   "benchmarkId": "chexpert",
-  "reviewedAt": "2026-12-18",
-  "contentSha256": "3a2de86ee22e2ed2558407941d75fc43d0a7ce767f209ca7ae99c533ba08b2ae",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "7426898ea63165fc9b17366123f1ecc08801a16781478bb20268cabdcf359852",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "给出同一次检查的胸片，模型要结合不同视角，为多种影像表现分别给出出现的概率。",
+        "summary": "给 AI 同一次检查的多张胸片，让它分别估计多种影像表现出现的概率。结果仅用于评测，不用于诊断。",
         "task": "根据胸片为各项观察独立预测概率。",
         "sourceUrls": [
           "https://stanfordmlgroup.github.io/competitions/chexpert/",
@@ -15,8 +15,8 @@
         ]
       },
       "observed": {
-        "location": "竞赛任务说明",
-        "finding": "胸片按检查预测多项观察。"
+        "location": "竞赛任务描述与论文图 1",
+        "finding": "同次检查多视角输入，目标是分别输出多种观察的概率。"
       },
       "evidence": [
         "https://stanfordmlgroup.github.io/competitions/chexpert/",
@@ -48,7 +48,7 @@
       "field": "dataProfile",
       "status": "passed",
       "claim": {
-        "summary": "一行对应一次检查，观察标签可同时为阳性。",
+        "summary": "一次检查可以有多项观察结果，正式测试标签由放射科医师确定。",
         "disclosure": "partial",
         "scale": [
           "正式测试标签有 500 次检查、14 项观察。"
@@ -57,10 +57,10 @@
           "训练、验证和测试分开。"
         ],
         "fields": [
-          "Study",
-          "Cardiomegaly",
-          "Lung Opacity",
-          "Support Devices"
+          "检查标识",
+          "心脏增大",
+          "肺部阴影",
+          "医疗辅助装置"
         ],
         "files": [],
         "sourceUrls": [
@@ -69,8 +69,8 @@
         ]
       },
       "observed": {
-        "location": "测试 CSV 表头与 Study 列",
-        "finding": "去重后 500 个检查，去掉 Study 后还有 14 列。",
+        "location": "groundtruth.csv 表头和 Study 列",
+        "finding": "测试表有 500 个检查标识，除标识外含 14 个标签列。",
         "scaleNumbers": [
           "500",
           "14"
@@ -112,22 +112,24 @@
       "claim": {
         "status": "restricted",
         "license": "受 Stanford 数据使用条款约束。",
-        "scope": "本页仅摘录「同一次检查有哪些阳性标签」的必要信息并链接出处。",
+        "scope": "摘录图 1 中的部分标签和预测概率，胸片保留在原论文中。",
         "boundaries": [
           "只列测试标签，不转载患者影像。"
         ],
         "sourceUrls": [
           "https://stanfordmlgroup.github.io/competitions/chexpert/",
-          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+          "https://arxiv.org/pdf/1901.07031v1#page=1"
         ]
       },
       "observed": {
-        "location": "竞赛数据条款",
-        "finding": "标签可见不等于获得临床图像分发权。"
+        "location": "原论文图 1 及竞赛数据入口",
+        "finding": "引用标签与示例数值，影像和正式测试标注保留在各自来源。"
       },
       "evidence": [
         "https://stanfordmlgroup.github.io/competitions/chexpert/",
-        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+        "https://arxiv.org/pdf/1901.07031v1#page=1"
       ],
       "reason": null
     },
@@ -136,18 +138,20 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "同一次检查有哪些阳性标签，附原始出处。",
-        "url": "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+        "reason": "可从原论文图 1 对照两张胸片与模型的多项概率输出。",
+        "url": "https://arxiv.org/pdf/1901.07031v1#page=1",
         "sourceUrls": [
-          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+          "https://arxiv.org/pdf/1901.07031v1#page=1",
+          "https://stanfordmlgroup.github.io/competitions/chexpert/"
         ]
       },
       "observed": {
-        "location": "groundtruth.csv 第一条",
-        "finding": "patient64741/study1 有四个 1，其他为 0。"
+        "location": "原论文第 1 页图 1 的 Model 输出",
+        "finding": "按图中的标签连线核对心脏增大 0.01、肺不张 0.06、胸腔积液 0.49，均为示例预测。"
       },
       "evidence": [
-        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+        "https://arxiv.org/pdf/1901.07031v1#page=1",
+        "https://stanfordmlgroup.github.io/competitions/chexpert/"
       ],
       "reason": null
     },
@@ -156,7 +160,7 @@
       "status": "passed",
       "claim": {
         "name": "五项目标 AUROC",
-        "description": "原竞赛选定五项目标，分别根据模型概率与参考标签计算 ROC 曲线下面积，再取均值。",
+        "description": "原竞赛分别计算肺不张、心脏增大、肺实变、肺水肿和胸腔积液这 5 项的 ROC 曲线下面积（AUROC），再取平均。分数越高，模型越能把阳性检查排在阴性检查之前。",
         "direction": "higher",
         "sourceUrls": [
           "https://stanfordmlgroup.github.io/competitions/chexpert/",
@@ -164,8 +168,8 @@
         ]
       },
       "observed": {
-        "location": "竞赛 Evaluation",
-        "finding": "主排名取五个指定目标的 AUROC 均值。"
+        "location": "竞赛 Evaluation 和原论文",
+        "finding": "竞赛聚焦肺不张、心脏增大、肺实变、肺水肿及胸腔积液的 AUROC。"
       },
       "evidence": [
         "https://stanfordmlgroup.github.io/competitions/chexpert/",

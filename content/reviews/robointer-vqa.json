@@ -1,22 +1,22 @@
 {
   "benchmarkId": "robointer-vqa",
-  "reviewedAt": "2026-12-18",
-  "contentSha256": "b99726ef1b44f7181482cd79201fbe173b635e9be1b5c64fe947b3e09ad86a69",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "ce605a2668909043dec1780d98d6d1555297fa4a3986169d60518f7f4f9d8fa4",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "给定机械臂看到的画面和最终目标，模型要判断当前状态，用短语说出下一步能执行的动作。",
-        "task": "在视觉问答中检验空间、时间和操作规划能力。",
+        "summary": "让 AI 根据机械臂的画面和目标，找出物体位置、判断动作是否可行，并说出接下来该做什么。",
+        "task": "在真实操作记录上回答空间定位、时序理解和步骤规划问题。",
         "sourceUrls": [
           "https://arxiv.org/abs/2602.09973",
           "https://arxiv.org/html/2602.09973"
         ]
       },
       "observed": {
-        "location": "论文 RoboInter-VQA",
-        "finding": "视觉问答和闭环动作评估分离。"
+        "location": "论文 VQA 任务划分",
+        "finding": "同时考查空间和时间理解，规划只是子任务。"
       },
       "evidence": [
         "https://arxiv.org/abs/2602.09973",
@@ -29,7 +29,7 @@
       "status": "passed",
       "claim": {
         "input": "一个或多个时刻的观测以及目标指令。",
-        "output": "按子任务输出短语、动作选项或成败判断。",
+        "output": "根据任务给出位置、运动轨迹、动作选项、成败判断或描述下一步的短语。",
         "environment": "使用已有操作记录离线作答。",
         "sourceUrls": [
           "https://arxiv.org/html/2602.09973",
@@ -37,8 +37,8 @@
         ]
       },
       "observed": {
-        "location": "task_planning.json 的 conversations",
-        "finding": "人类问题要求短语，输入列出八张图片。"
+        "location": "论文表 3 及规划标注",
+        "finding": "空间生成、轨迹、选择和短语的输出不同。"
       },
       "evidence": [
         "https://arxiv.org/html/2602.09973",
@@ -114,7 +114,7 @@
       "claim": {
         "status": "restricted",
         "license": "RoboInter、DROID 和 RH20T 按各自许可使用。",
-        "scope": "本页仅摘录「桌上的毛巾下一步怎么处理」的必要信息并链接出处。",
+        "scope": "节选规划题的步骤与帧索引，中文说明概述其中的操作状态。",
         "boundaries": [
           "仅展示定位字段和目标步骤，不转载图像包。"
         ],
@@ -123,8 +123,8 @@
         ]
       },
       "observed": {
-        "location": "数据卡来源条款",
-        "finding": "需分别遵守原始数据使用条件。"
+        "location": "数据卡 License",
+        "finding": "图像包沿用上游权利，站内仅摘录帧索引与步骤。"
       },
       "evidence": [
         "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/README.md"
@@ -136,18 +136,22 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "桌上的毛巾下一步怎么处理，附原始出处。",
+        "reason": "保留连续八帧的编号和目标步骤，原图在规划验证集压缩包中。",
         "url": "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
         "sourceUrls": [
-          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json"
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/image/val/planning.zip",
+          "https://arxiv.org/html/2602.09973"
         ]
       },
       "observed": {
-        "location": "6927_exterior_image_1_left 首题",
-        "finding": "帧号从 148 至 297，目标步骤为叠桌上毛巾。"
+        "location": "75200_exterior_image_1_left#Planning_Task#2",
+        "finding": "八帧在 85 至 103 间，已读取第 85、95、103 帧。白布位于桌面，参考下一步为拿起桌上的布。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json"
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/image/val/planning.zip",
+        "https://arxiv.org/html/2602.09973"
       ],
       "reason": null
     },
@@ -155,16 +159,16 @@
       "field": "metric",
       "status": "passed",
       "claim": {
-        "name": "分任务问答表现",
-        "description": "按任务类型分别评估短语规划、动作选项和成败判断。选择与判断题检查答案是否正确，短语题按论文对应规则单独评价。",
-        "direction": "higher",
+        "name": "定位命中率、轨迹距离、答题准确率与 BLEU",
+        "description": "空间定位按交并比大于 0.1 的比例计分。选择和判断题按准确率计，轨迹用动态时间规整距离（DTW），越小越好。生成规划短语时，比较预测与参考表述中连续词组的重合程度，取 BLEU-1 至 BLEU-4 的平均分。",
+        "direction": "mixed",
         "sourceUrls": [
           "https://arxiv.org/html/2602.09973"
         ]
       },
       "observed": {
-        "location": "论文 §4 的 VQA 实验",
-        "finding": "空间、时间和规划任务分列，未用统一字符串匹配替代所有指标。"
+        "location": "论文表 3 与表 17",
+        "finding": "空间定位按 IoU 门槛，轨迹 DTW，选择和判断按准确率，规划生成取 BLEU-1 至 BLEU-4 的平均分。"
       },
       "evidence": [
         "https://arxiv.org/html/2602.09973"

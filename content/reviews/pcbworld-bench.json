@@ -1,21 +1,21 @@
 {
   "benchmarkId": "pcbworld-bench",
-  "reviewedAt": "2026-12-18",
-  "contentSha256": "d70343aab29089a5df4d554dfaec4118c51a32bc914e2bd32585cc5738128561",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "0b4a16de96a049fa11268f27b258622113bfa6bc0bee61ffebab3909d4bf9b92",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "给定电路板上已摆好的元件和待连接的引脚，系统要布好全部线路，同时通过间距等设计规则检查。",
+        "summary": "给 AI 一块已经摆好元件的电路板，让它连通指定引脚，并通过线距等设计规则检查。",
         "task": "在固定板面和约束下完成走线。",
         "sourceUrls": [
           "https://arxiv.org/abs/2607.05915v1"
         ]
       },
       "observed": {
-        "location": "论文 PCBWorld-Bench",
-        "finding": "评价走线后的电路板。"
+        "location": "论文 PCBWorld-Bench 及数据分类",
+        "finding": "评测自动布线，覆盖合成与真实设计。"
       },
       "evidence": [
         "https://arxiv.org/abs/2607.05915v1"
@@ -48,13 +48,13 @@
       "field": "dataProfile",
       "status": "passed",
       "claim": {
-        "summary": "真实板按难度列出测试清单。",
+        "summary": "D1 和 D2 分别是网格与非网格合成板。D3 来自真实开源设计，按规模分为小、中、大三档。",
         "disclosure": "partial",
         "scale": [
-          "D3-A 有 99 块测试板，D3-B 有 10 块。"
+          "原论文的真实板语料包含 679 块板。共同实验选用小型板 99 块、中型板 10 块。"
         ],
         "splits": [
-          "按配置的 test 名录选板。"
+          "固定配置的 easy、medium、hard 对应 D3-A、D3-B 和 D3-C。使用 test 清单评估，不能把兼容用的 train 清单算作额外训练板。"
         ],
         "fields": [
           "板号",
@@ -64,22 +64,23 @@
         "files": [],
         "sourceUrls": [
           "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
-          "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md"
+          "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+          "https://arxiv.org/html/2607.05915v1"
         ]
       },
       "observed": {
-        "location": "d3.json 的 test 列表",
-        "finding": "easy 有 99 项，medium 有 10 项。不把 train 兼容名录相加。",
+        "location": "论文数据划分、主表与 d3.json",
+        "finding": "语料为 679 块真实板，主实验的两个测试子集分别为 99、10。hard 为另一档，不能相加作为论文主表分母。",
         "scaleNumbers": [
-          "3",
+          "679",
           "99",
-          "3",
           "10"
         ]
       },
       "evidence": [
         "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
-        "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md"
+        "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+        "https://arxiv.org/html/2607.05915v1"
       ],
       "reason": null
     },
@@ -113,7 +114,7 @@
       "claim": {
         "status": "restricted",
         "license": "上游 NavigationThing 项目标注 MIT。",
-        "scope": "本页仅摘录「给背光板布线」的必要信息并链接出处。",
+        "scope": "保留真实板配置名和原设计的作者信息。",
         "boundaries": [
           "第三方布线结果图单独链接，保留原作者署名。"
         ],
@@ -123,8 +124,8 @@
         ]
       },
       "observed": {
-        "location": "NavigationThing 与 ProtoFlow 结果页",
-        "finding": "原板项目与外部重新布线的来源不同。"
+        "location": "原板和第三方结果",
+        "finding": "保留上游项目署名及设计名，第三方图只提供链接。"
       },
       "evidence": [
         "https://github.com/yaqwsx/NavigationThing/blob/576cd698c76250eaad0d0546ca25271c10f60a49/hw/NavigationThingBacklight.kicad_pcb",
@@ -137,7 +138,7 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "给背光板布线，附原始出处。",
+        "reason": "可对照背光板的原始设计、评测配置和第三方布线图。",
         "url": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
         "sourceUrls": [
           "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
@@ -147,8 +148,8 @@
         ]
       },
       "observed": {
-        "location": "配置名 0034",
-        "finding": "清单中的 NavigationThingBacklight 与上游文件同名，可另查第三方 SVG。"
+        "location": "0034_NavigationThing_NavigationThingBacklight",
+        "finding": "配置与 KiCad 原板对应，错误级违规是用于演示验收条件的假设。"
       },
       "evidence": [
         "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
@@ -163,20 +164,22 @@
       "status": "passed",
       "claim": {
         "name": "Clean Pass",
-        "description": "全部网络连通且 KiCad 设计规则检查没有错误级违规，才算该板通过。统计通过板占比，单次和多次尝试分开。",
+        "description": "论文表 3 中，确定性方法只运行一次。语言模型智能体每块板尝试 5 次，按布线质量相对初始状态的提升（Potential Gain）选出最好的一次。随机布线和强化学习方法还要对 4 个随机种子的结果取平均。所选布线必须连通全部网络，且 KiCad 检查没有错误级违规，才算通过。通过率为通过的板占比。",
         "direction": "higher",
         "sourceUrls": [
           "https://arxiv.org/abs/2607.05915v1",
-          "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md"
+          "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+          "https://arxiv.org/html/2607.05915v1"
         ]
       },
       "observed": {
-        "location": "论文 Clean Pass",
-        "finding": "完整连通与零错误级违规同时成立。"
+        "location": "论文表 3 与附录 H",
+        "finding": "确定性方法一次，语言模型一轮五次尝试，随机方法取四个种子的均值。多次尝试按最大 Potential Gain 选定结果，再检查连通和零错误。"
       },
       "evidence": [
         "https://arxiv.org/abs/2607.05915v1",
-        "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md"
+        "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+        "https://arxiv.org/html/2607.05915v1"
       ],
       "reason": null
     }
