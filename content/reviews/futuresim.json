@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "futuresim",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "991a69cf29e9e3582adaa2d3905a0dd87552414017b0fc5f6f35bf9ea5219215",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 按日期查阅当时已公开的新闻，预测事件结果，再随新消息调整候选答案和概率。",
+        "task": "随模拟日期推进，更新候选答案及其概率。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.15188",
+          "https://openforecaster.github.io/futuresim/",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "作者页 · Brier skill score 公式与时间步",
+        "finding": "框架按历史日期开放信息，保留预测轨迹。原文 “We prompt agents to maximize the sum of brier skill score over time-steps, which incentivizes correctness, calibration, as well as timeliness of predictions.”"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.15188",
+        "https://openforecaster.github.io/futuresim/",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "带起止日期的问题和当日已公开的资料。",
+        "output": "各时点的预测答案和概率。",
+        "environment": "按历史时间检索，不能提前看到未来报道。",
+        "sourceUrls": [
+          "https://github.com/OpenForecaster/futuresim",
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "仿真框架 README、OpenForesight · Al Jazeera 2026 Q1",
+        "finding": "公开问题带起始和结算字段，框架将检索与问题市场分开。"
+      },
+      "evidence": [
+        "https://github.com/OpenForecaster/futuresim",
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "这里统计 Al Jazeera 的一个季度文件，其他季度单列。",
+        "disclosure": "partial",
+        "scale": [
+          "季度示例文件有 330 道题。"
+        ],
+        "splits": [],
+        "fields": [
+          "qid",
+          "question_title",
+          "question_start_date",
+          "resolution_date",
+          "answer"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://openforecaster.github.io/futuresim/"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · 2026 Q1 Parquet 元数据与首行",
+        "finding": "330 行。首条 qid 891998 的 question_start_date 为 2026-01-02，resolution_date 为 2026-01-09，表中无 start 列。",
+        "scaleNumbers": [
+          "330"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://openforecaster.github.io/futuresim/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从 OpenForesight 获取问题，按框架说明配置历史检索。"
+        ],
+        "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、仿真框架 README",
+        "finding": "公开分片可直接读取，检索环境需另行配置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "未确认新闻及赛事材料的统一转载许可。",
+        "scope": "仅摘录题目、日期和结果，不转载新闻正文。",
+        "boundaries": [
+          "不转载新闻正文。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、仿真框架 README",
+        "finding": "公开问题和框架分别托管，未据代码许可推断新闻授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可对照首题的预测起点、结算日期和女子网球协会公布的决赛对阵。",
+        "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、WTA 布里斯班决赛记录",
+        "finding": "qid 891998 的参考答案与 WTA 决赛双方对应。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "首选命中率与 Brier 技能分",
+        "description": "首选命中率看排第一的答案是否正确。每个时间点，把正确答案的目标概率设为 1，其余设为 0。用 1 减去各项预测概率与目标之差的平方和，得到该时点的 Brier 技能分。任务鼓励提高各时点的累计得分，越早把高概率给对答案越有利。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://openforecaster.github.io/futuresim/",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "FutureSim · BSS(p,y) 公式及下方例子",
+        "finding": "每步以 1 减去各候选与真实标签之差的平方和。未列出正确答案时仍以零概率计入。逐步累计，另报 Top 1。"
+      },
+      "evidence": [
+        "https://openforecaster.github.io/futuresim/",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "futuresim",
+  "status": "published",
+  "order": 30010,
+  "name": "FutureSim",
+  "subtitle": "动态事件预测",
+  "track": "llm",
+  "category": "agents",
+  "tags": [
+    "事件预测",
+    "时间推理"
+  ],
+  "publisher": "OpenForecaster 团队",
+  "brandIds": [
+    "openforecaster"
+  ],
+  "year": 2026,
+  "version": "OpenForesight 2026 Q1 示例",
+  "kind": "original",
+  "aliases": [],
+  "researchStatus": "pass-with-limitations",
+  "releaseDate": "2026-05-14",
+  "officialDefinition": {
+    "summary": "AI 按日期查阅当时已公开的新闻，预测事件结果，再随新消息调整候选答案和概率。",
+    "task": "随模拟日期推进，更新候选答案及其概率。",
+    "sourceUrls": [
+      "https://arxiv.org/abs/2605.15188",
+      "https://openforecaster.github.io/futuresim/",
+      "https://github.com/OpenForecaster/futuresim"
+    ]
+  },
+  "taskContract": {
+    "input": "带起止日期的问题和当日已公开的资料。",
+    "output": "各时点的预测答案和概率。",
+    "environment": "按历史时间检索，不能提前看到未来报道。",
+    "sourceUrls": [
+      "https://github.com/OpenForecaster/futuresim",
+      "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet"
+    ]
+  },
+  "dataProfile": {
+    "summary": "这里统计 Al Jazeera 的一个季度文件，其他季度单列。",
+    "disclosure": "partial",
+    "scale": [
+      "季度示例文件有 330 道题。"
+    ],
+    "splits": [],
+    "fields": [
+      "qid",
+      "question_title",
+      "question_start_date",
+      "resolution_date",
+      "answer"
+    ],
+    "files": [],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+      "https://openforecaster.github.io/futuresim/"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+    "requirements": [
+      "从 OpenForesight 获取问题，按框架说明配置历史检索。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+      "https://github.com/OpenForecaster/futuresim"
+    ]
+  },
+  "reusePolicy": {
+    "status": "unknown",
+    "license": "未确认新闻及赛事材料的统一转载许可。",
+    "scope": "仅摘录题目、日期和结果，不转载新闻正文。",
+    "boundaries": [
+      "不转载新闻正文。"
+    ],
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+      "https://github.com/OpenForecaster/futuresim"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "可对照首题的预测起点、结算日期和女子网球协会公布的决赛对阵。",
+    "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+    "sourceUrls": [
+      "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+      "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+    ]
+  },
+  "metric": {
+    "name": "首选命中率与 Brier 技能分",
+    "description": "首选命中率看排第一的答案是否正确。每个时间点，把正确答案的目标概率设为 1，其余设为 0。用 1 减去各项预测概率与目标之差的平方和，得到该时点的 Brier 技能分。任务鼓励提高各时点的累计得分，越早把高概率给对答案越有利。",
+    "direction": "higher",
+    "sourceUrls": [
+      "https://openforecaster.github.io/futuresim/",
+      "https://github.com/OpenForecaster/futuresim"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "数据中的结算日期与实际比赛日期可能不同，不能直接用结算日推断新闻何时可见。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "FutureSim 论文",
+      "url": "https://arxiv.org/abs/2605.15188",
+      "role": "paper"
+    },
+    {
+      "label": "作者榜单与季度结果",
+      "url": "https://openforecaster.github.io/futuresim/",
+      "role": "leaderboard"
+    },
+    {
+      "label": "仿真框架 README",
+      "url": "https://github.com/OpenForecaster/futuresim",
+      "role": "code"
+    },
+    {
+      "label": "OpenForesight · Al Jazeera 2026 Q1",
+      "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "label": "WTA 布里斯班决赛记录",
+      "url": "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001",
+      "role": "data"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sampleSet": {
+    "retrievedAt": "2026-12-19",
+    "samples": [
+      {
+        "id": "futuresim-example",
+        "title": "谁将进入布里斯班女单决赛",
+        "type": "record",
+        "prompt": "从 1 月 2 日开始跟踪比赛，预测 1 月 11 日决赛中萨巴伦卡的对手。",
+        "promptOrigin": "editorial",
+        "answer": "玛尔塔·科斯秋克（Marta Kostyuk）。",
+        "explanation": "结算时核对对手身份。期间的预测还要看模型何时把较高概率给了正确人选。",
+        "raw": {
+          "qid": "891998",
+          "question_title": "Who will Aryna Sabalenka face in the Brisbane International women’s singles final by January 11, 2026?",
+          "question_start_date": "2026-01-02",
+          "resolution_date": "2026-01-09",
+          "answer": "Marta Kostyuk"
+        },
+        "source": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "references": [
+          {
+            "label": "WTA 布里斯班决赛记录",
+            "url": "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+          }
+        ],
+        "license": "未确认新闻及赛事材料的统一转载许可。不转载新闻正文。",
+        "split": "2026 年第一季度 · 首条记录",
+        "excerpt": true
+      }
+    ]
+  }
+}

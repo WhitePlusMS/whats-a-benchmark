@@ -15,7 +15,7 @@
     "surge-ai"
   ],
   "year": 2026,
-  "version": "Surge v1.1（目录标注）与 AA 独立评测",
+  "version": "Surge 目录 v1.1 与 AA 评测 v1.1",
   "kind": "original",
   "aliases": [
     "GDP PDF",
@@ -35,13 +35,14 @@
   "taskContract": {
     "input": "专业问题及其配套 PDF，可能包含数据表、曲线图、脚注或合同条款。",
     "output": "用文档证据作答，满足题目要求的格式和细节。",
-    "environment": "Surge 用服务商文档接口输入 PDF；AA 用抽取文本并视模型能力提供页图，只作答一轮，不使用工具。",
+    "environment": "Surge 使用服务商的文档接口。AA v1.1 使用断网的 Stirrup 沙箱，模型自行从 PDF 提取文本、运行 OCR 或渲染页面，支持图片输入的模型还可查看图像。",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://huggingface.co/datasets/surgeai/GDP.pdf",
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
       "https://arxiv.org/html/2607.11192v3#S3.T5",
-      "https://github.com/surge-ai/gdp-pdf"
+      "https://github.com/surge-ai/gdp-pdf",
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
     ]
   },
   "dataProfile": {
@@ -49,7 +50,7 @@
     "disclosure": "partial",
     "scale": [
       "100 项任务、10 个专业领域。",
-      "材料共 4,592 页，评分细则共 1,275 条。"
+      "原始材料共 4,592 页，原版评分细则共 1,275 条。AA v1.1 改写了 11 题的 40 条细则。"
     ],
     "splits": [
       "100 项保留测试任务；公开论文表格与 AA 案例只是部分示例。"
@@ -80,7 +81,7 @@
   "reusePolicy": {
     "status": "permitted",
     "license": "所选arXiv:2607.11192v3论文表格按CC BY 4.0及Surge作者归属展示；不代表底层数据集许可。",
-    "scope": "展示 Surge 论文表 5 的三条原表行；另用中文介绍一条 AA 公开任务，只链接原文件，不复制题面、模型回答、判分细则或第三方 PDF。",
+    "scope": "保留论文表 5 三条公开记录和两条 AA 题意概述，第三方 PDF 仅链接。",
     "boundaries": [
       "HF题集访问受限；公开论文任务概述不等于完整可复现输入。",
       "仓库synthetic placeholder与原真实GDP.pdf任务分开，不能用相同零件号建立身份映射。"
@@ -94,19 +95,21 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "可查看三条论文任务概述，以及一条 AA 实测案例的题意和同题 PDF。完整题集并未镜像。",
+    "reason": "可查看三条论文任务概述和两条 AA 公开案例，附对应文档入口。",
     "url": "https://surgehq.ai/benchmarks/gdp-pdf",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
       "https://arxiv.org/html/2607.11192v3#S3.T5",
       "https://arxiv.org/abs/2607.11192v3",
       "https://creativecommons.org/licenses/by/4.0/",
-      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
+      "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+      "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/03d543ff-bdae-448c-9f3a-39d0ea1b2597_b5d91c2a-227e-49e9-a6a0-c47576e333ae_37489717-0a7b-4bb3-ab0a-89eb8ba9fff5.pdf",
+      "https://github.com/surge-ai/gdp-pdf/tree/9a4a907/tasks/finance_investing_14482bbd"
     ]
   },
   "metric": {
-    "name": "All-pass / Mean Pass（AA 实施）",
-    "description": "AA 每题独立作答五次。All-pass 是 500 次作答中所有细则均通过的比例；Mean Pass 先算每次的细则通过率，再对任务和重复等权平均。",
+    "name": "All-pass / Criterion Pass Rate（AA v1.1）",
+    "description": "100 题各独立作答 5 次，每条细则按多数评审意见判定。All-pass 是全部细则都通过的作答占 500 次的比例。Criterion Pass Rate 先算每次作答通过的细则比例，再对各题及各次作答等权平均。报错或缺失的作答记 0 分。",
     "direction": "higher",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -117,11 +120,9 @@
   },
   "limitations": [
     {
-      "text": "AA 费用不包含裁判、PDF 预处理和 OCR；其时间估计不是端到端工作耗时。",
+      "text": "模型需要自己从文档取证，低分可能来自页面读取、表格定位或后续推理。",
       "sourceUrls": [
-        "https://surgehq.ai/benchmarks/gdp-pdf",
-        "https://huggingface.co/datasets/surgeai/GDP.pdf",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
       ]
     },
     {
@@ -133,23 +134,16 @@
   ],
   "interpretation": {
     "judge": {
-      "text": "AA 用 GPT-5.6 Luna（medium）逐条独立判细则，裁判不看 PDF；Surge 现行榜使用 Gemini 3.5 Flash。",
+      "text": "AA v1.1 每题独立作答五次。每份作答交给能读原 PDF 的 GPT-6 Luna（medium）评审五次，每条条件按多数意见判定。全部条件通过才算该次 All-pass。",
       "sourceUrls": [
-        "https://surgehq.ai/benchmarks/gdp-pdf",
-        "https://huggingface.co/datasets/surgeai/GDP.pdf",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
-        "https://github.com/surge-ai/gdp-pdf"
+        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks"
       ]
     },
     "comparison": {
-      "text": "Surge 曾更换数据。下列论文和 AA 示例均未确认对应 Surge v1.1。比较成绩时请先核对数据版本、文档输入、裁判和指标。",
+      "text": "AA 智能指数 v5.0.2 采用旧协议，模型读取预先提取的文本并单轮作答，另报 Mean Pass。v5.1 采用 GDP.pdf v1.1，保留原任务与 PDF，改由模型自行读文件，副指标为 Criterion Pass Rate。Surge 的版本号独立于 AA。",
       "sourceUrls": [
-        "https://surgehq.ai/benchmarks/gdp-pdf",
-        "https://huggingface.co/datasets/surgeai/GDP.pdf",
-        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-        "https://surgehq.ai/benchmarks",
-        "https://huggingface.co/datasets/surgeai/GDP.pdf/commit/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541"
+        "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+        "https://github.com/surge-ai/gdp-pdf/tree/9a4a907/tasks/finance_investing_14482bbd"
       ]
     },
     "disclosure": {
@@ -217,6 +211,16 @@
       "label": "Surge 更换 GDP.pdf 数据的提交",
       "url": "https://huggingface.co/datasets/surgeai/GDP.pdf/commit/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541",
       "role": "data"
+    },
+    {
+      "label": "Surge · FDIC 任务目录",
+      "url": "https://github.com/surge-ai/gdp-pdf/tree/9a4a907/tasks/finance_investing_14482bbd",
+      "role": "data"
+    },
+    {
+      "label": "FDIC 季度报告 · 第 1 至 3、11、19 至 21 页",
+      "url": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/03d543ff-bdae-448c-9f3a-39d0ea1b2597_b5d91c2a-227e-49e9-a6a0-c47576e333ae_37489717-0a7b-4bb3-ab0a-89eb8ba9fff5.pdf",
+      "role": "data"
     }
   ],
   "related": [],
@@ -280,10 +284,38 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
-    "retrievedAt": "2026-12-01",
+    "retrievedAt": "2026-12-19",
     "samples": [
+      {
+        "id": "fdic-quarterly-briefing",
+        "title": "向董事会汇报银行业季度表现",
+        "type": "record",
+        "prompt": "根据 FDIC 2024 年第二季度报告为董事会写简报。说明全行业净利润及环比变化、净息差走势和不同贷款的资产质量。比较社区银行与全行业的盈利和信贷质量，再查找旧金山地区与全国的可比数据。",
+        "promptOrigin": "editorial",
+        "answer": "可核对的要点包括全行业净利润 715 亿美元，环比增加 73 亿美元，净息差下降 1 个基点至 3.16%。社区银行净利润 64 亿美元，环比增加 1.1%，净息差上升 7 个基点至 3.30%。全行业逾期至少 90 天或停止计息的贷款占 0.91%，社区银行为 0.61%。非自用商业房地产贷款的该项比例为 1.77%，信用卡净核销率为 4.82%。旧金山地区的资产回报率为 1.47%，全行业为 1.20%。",
+        "explanation": "第 1 至 3 页和第 19 至 21 页分别报告全行业与社区银行数据。第 11 页表 III-A 按地区列出资产回报率。逾期或停息贷款占比反映问题贷款的存量，净核销率反映已确认的损失，比较时要区分这两类指标。",
+        "raw": {
+          "publicTaskId": "e2f3114a-83de-469c-b2e8-dc2b6d7dadf1",
+          "title": "FDIC quarterly banking briefing",
+          "domain": "Finance/Investing"
+        },
+        "source": "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+        "references": [
+          {
+            "label": "FDIC 报告原件",
+            "url": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/03d543ff-bdae-448c-9f3a-39d0ea1b2597_b5d91c2a-227e-49e9-a6a0-c47576e333ae_37489717-0a7b-4bb3-ab0a-89eb8ba9fff5.pdf"
+          },
+          {
+            "label": "Surge 任务目录",
+            "url": "https://github.com/surge-ai/gdp-pdf/tree/9a4a907/tasks/finance_investing_14482bbd"
+          }
+        ],
+        "license": "中文概述及报告定位，原始 PDF 仅链接。",
+        "split": "AA v1.1 · FDIC quarterly banking briefing",
+        "excerpt": true
+      },
       {
         "id": "official-paper-case-gdp-pdf-manufacturing",
         "title": "钛合金管钻孔的钻头轮廓建议",

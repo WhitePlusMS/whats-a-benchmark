@@ -16,7 +16,7 @@
   ],
   "year": 2026,
   "releaseDate": "2026-07-16",
-  "version": "首版",
+  "version": "首版与 v1.1 公开示例",
   "kind": "original",
   "aliases": [
     "Chartography Benchmark"
@@ -25,21 +25,25 @@
   "verifiedAt": "2026-12-01",
   "researchStatus": "partial",
   "officialDefinition": {
-    "summary": "根据工程、金融或医疗图表读数并比较趋势，答案落在专家划定的范围内才算正确。",
+    "summary": "AI 阅读工程、金融或医疗图表，提取数值或比较趋势，再按专家给出的答案或允许误差判分。",
     "task": "读取图表图像并回答问题；问题可能要求提取、估算、比较或组合图表信息。",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
       "https://arxiv.org/abs/2608.10677",
-      "https://surgehq.ai/blog/chartography"
+      "https://surgehq.ai/blog/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "taskContract": {
     "input": "一张图表图像和对应文本问题。",
-    "output": "以文本交付读数、比较结果或题目要求的领域判断，单位与精度按题目。",
-    "environment": "静态图表问答，官方用 Inspect AI 编排评测；运行时应对齐裁判模型、重复次数和配置。",
+    "output": "按指定单位与精度作答。v1.1 工程题要求将答案单独写入 answer.md，不附解题过程。",
+    "environment": "首版用 Inspect AI 编排图表问答。v1.1 公开任务采用 Harbor 格式，任务目录包含说明、带图表的容器环境和评分代码。",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
-      "https://huggingface.co/datasets/surgeai/chartography"
+      "https://huggingface.co/datasets/surgeai/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "dataProfile": {
@@ -49,30 +53,33 @@
       "正式数据集包含 100 个任务、12 个领域。"
     ],
     "splits": [
-      "Hugging Face 数据集显示单一 test split；未声明训练集或验证集。"
+      "正式评测共 100 题，v1.1 只公开 2 道示例题。"
     ],
     "fields": [
       "任务记录包含 task_id、prompt、golden_answer、chart_path、domain_combined、source_type 和 source_url。"
     ],
     "files": [
-      "正式图表和记录托管于 surgeai/chartography Hugging Face 数据集。",
+      "v1.1 的两道公开题各含 instruction.md、task.toml、environment/ 和 tests/。",
       "GitHub 的 task_packs/sample_charts/ 有两个 dry-run 虚构样例；src/chartography/ 为评测实现。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
-      "https://github.com/surge-ai/chartography"
+      "https://github.com/surge-ai/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "公开论文、文章和代码可阅；Hugging Face 正式集的匿名访问未获授权，不能从示例推断完整数据的访问条件。"
+      "v1.1 公开了 100 题中的 2 题。可逐题查看任务说明和评分配置，完整题集的申请方式见数据卡。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
-      "https://github.com/surge-ai/chartography"
+      "https://github.com/surge-ai/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ],
-    "url": "https://huggingface.co/datasets/surgeai/chartography"
+    "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1"
   },
   "reusePolicy": {
     "status": "restricted",
@@ -86,28 +93,33 @@
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
       "https://github.com/surge-ai/chartography",
-      "https://surgehq.ai/terms-of-service"
+      "https://surgehq.ai/terms-of-service",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "两道作者公开图表题，分别为工程设计与风向统计。可打开仅含同题图的入口先做题，再展开参考答案；不冒充已核验的正式测试集数据行。",
+    "reason": "下游防护宽度题已对应到 v1.1 任务目录，风向统计题保留论文图例。",
     "sourceUrls": [
       "https://surgehq.ai/blog/chartography",
       "https://huggingface.co/datasets/surgeai/chartography",
       "https://arxiv.org/html/2608.10677v1#S5.F3",
-      "https://arxiv.org/html/2608.10677v1#S5.F5"
+      "https://arxiv.org/html/2608.10677v1#S5.F5",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml"
     ],
     "url": "https://surgehq.ai/blog/chartography"
   },
   "metric": {
     "name": "准确率",
-    "description": "评测器报告 accuracy/mean：由一次模型裁判调用判断最终答案是否匹配标准答案的比例；裁判看到问题、标准答案和模型回应，但不看图表。排行榜配置建议每题 10 次运行，并报告 Pass@1、Pass@10 与 10 次全通过率；同一批运行可计算 Pass@K 和 K 次全通过率。论文另报告每题 20 次计分试验的 mean Pass@1，不与榜单的 10 次配置混用。准确率受裁判模型与任务运行配置影响。",
+    "description": "v1.1 由评审模型对照专家答案，数值题按题目给定的容差判分。首版 Inspect AI 的准确率是判对题目的比例，评审读取题目、参考答案和回复，不看原图。首版榜单建议每题运行 10 次，另报 Pass@1、Pass@10 和 10 次全通过率。论文的 mean Pass@1 基于每题 20 次试验。",
     "direction": "higher",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
       "https://arxiv.org/abs/2608.10677",
-      "https://surgehq.ai/benchmarks/chartography"
+      "https://surgehq.ai/benchmarks/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "limitations": [
@@ -171,6 +183,26 @@
       "label": "论文图 5 · 同题风玫瑰图与参考答案",
       "url": "https://arxiv.org/html/2608.10677v1#S5.F5",
       "role": "paper"
+    },
+    {
+      "label": "Chartography v1.1 · 工程题目录",
+      "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+      "role": "data"
+    },
+    {
+      "label": "原任务说明",
+      "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+      "role": "data"
+    },
+    {
+      "label": "原评分配置",
+      "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml",
+      "role": "code"
+    },
+    {
+      "label": "Chartography v1.1 数据卡",
+      "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md",
+      "role": "data"
     }
   ],
   "researchNotes": [
@@ -211,9 +243,16 @@
         "https://arxiv.org/html/2608.10677v1#S5.F4",
         "https://huggingface.co/datasets/surgeai/chartography"
       ]
+    },
+    {
+      "text": "工程题 379cb4d1 的管径为 48 英寸，流量为每秒 73 立方英尺。评分配置给出 30 英尺，接受 29 至 31 英尺。",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml"
+      ]
     }
   ],
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-19",
   "sampleSet": {
     "retrievedAt": "2026-12-01",
     "samples": [
@@ -222,13 +261,13 @@
         "title": "工程图表：下游防护宽度",
         "type": "text",
         "promptOrigin": "editorial",
-        "prompt": "请打开同题工程图。出水管直径 48 英寸、流量 73 立方英尺每秒，问下游块石防护铺面的最小宽度是多少英尺？",
-        "raw": "30 feet",
-        "answer": "30 feet\n作者接受区间：29–31 英尺",
-        "explanation": "题目要的是铺面宽度，而不是防护长度或块石粒径。原始数据区仅引公开答案短句；完整题图和评分说明见作者论文。",
-        "source": "https://surgehq.ai/blog/chartography",
+        "prompt": "请打开同题工程图。出水管直径 48 英寸、流量 73 立方英尺每秒，问下游块石防护铺面的最小宽度是多少英尺？结果四舍五入到整数英尺，只将答案写入 answer.md。",
+        "raw": "Write only the answer itself, with no explanation.",
+        "answer": "30 英尺。",
+        "explanation": "请读下游铺面的宽度，留意别误读为长度或块石粒径。评分配置接受 29 至 31 英尺。",
+        "source": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
         "license": "本站用中文整理案例及公开数值，未转载博客英文题面及原图。数据卡许可不自动覆盖第三方图表。",
-        "split": "official blog Example 1 · engineering design chart · no dataset row id exposed",
+        "split": "v1.1 · stem_civil_environmental_engineering_379cb4d1",
         "excerpt": true,
         "references": [
           {
@@ -238,6 +277,18 @@
           {
             "label": "查看论文图 3 的同题原图",
             "url": "https://arxiv.org/html/2608.10677v1#S5.F3"
+          },
+          {
+            "label": "v1.1 工程题目录",
+            "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1"
+          },
+          {
+            "label": "题目文件",
+            "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md"
+          },
+          {
+            "label": "评分配置与容差",
+            "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml"
           }
         ]
       },
