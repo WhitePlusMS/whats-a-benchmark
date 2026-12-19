@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "robofac",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "02a573980f7f69e66e519f4f9ea3c69e7bbe0dd06e8e2fd20bf5f4bf9f38204a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 看机械臂执行任务的录像，指出最先出错的步骤，解释失败原因并提出改进办法。",
+        "task": "从视频识别操作目标、错误类别与出错步骤。",
+        "sourceUrls": [
+          "https://mint-sjtu.github.io/RoboFAC.io/",
+          "https://arxiv.org/abs/2505.12224v1"
+        ]
+      },
+      "observed": {
+        "location": "项目及论文的失败分析任务",
+        "finding": "除识别故障外，还要定位最早出错步骤和解释原因。"
+      },
+      "evidence": [
+        "https://mint-sjtu.github.io/RoboFAC.io/",
+        "https://arxiv.org/abs/2505.12224v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "操作视频和对应问题。",
+        "output": "选项、原因说明或改进建议。",
+        "environment": "离线观看仿真或真机录像后答题。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+          "https://arxiv.org/abs/2505.12224v1"
+        ]
+      },
+      "observed": {
+        "location": "真机标注 annos",
+        "finding": "同一视频下分错误识别、定位和解释等问题。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+        "https://arxiv.org/abs/2505.12224v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "同一条失败轨迹可以配有多种问题。",
+        "disclosure": "partial",
+        "scale": [
+          "作者报告 9,440 条失败轨迹和 78,623 组问答。"
+        ],
+        "splits": [
+          "仿真与真机分开，示例取真机测试标注。"
+        ],
+        "fields": [
+          "video",
+          "task",
+          "annos"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2505.12224v1",
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json"
+        ]
+      },
+      "observed": {
+        "location": "论文数据概览",
+        "finding": "轨迹与问答为全数据统计，不能当作真机测试规模。",
+        "scaleNumbers": [
+          "9440",
+          "78623"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2505.12224v1",
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按测试标注里的 video 字段查找同一回合录像。"
+        ],
+        "url": "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/realworld_data/so100_insert_cylinder_error/videos/chunk-000/observation.images.above/episode_000000.mp4"
+        ]
+      },
+      "observed": {
+        "location": "真机 split0 首个 video 路径",
+        "finding": "上视相机文件可直接定位。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/realworld_data/so100_insert_cylinder_error/videos/chunk-000/observation.images.above/episode_000000.mp4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "仓库数据卡标注 MIT。",
+        "scope": "保留录像路径、任务标识和失败定位标注，按原顺序用中文转述五个选项。",
+        "boundaries": [
+          "第三方场景和视频只链接原始发布。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/README.md",
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/realworld_data/so100_insert_cylinder_error/videos/chunk-000/observation.images.above/episode_000000.mp4"
+        ]
+      },
+      "observed": {
+        "location": "数据卡与真机录像记录",
+        "finding": "保留定位字段与单句标注，选项用中文概述，录像链接指向原站。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/README.md",
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/realworld_data/so100_insert_cylinder_error/videos/chunk-000/observation.images.above/episode_000000.mp4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "同一条真机录像可对照失败类别和出错步骤。",
+        "url": "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+          "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/realworld_data/so100_insert_cylinder_error/videos/chunk-000/observation.images.above/episode_000000.mp4"
+        ]
+      },
+      "observed": {
+        "location": "annos_per_video_split0.json · 9b43fc5b 的 Failure locating 与 Failure explanation",
+        "finding": "五个候选依次涉及盒子、方块、积木、圆柱、插头。原标注为伸向桌上圆柱，对应第四项，位置偏差只在展开回答后说明。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/test_qa_realworld/annos_per_video_split0.json",
+        "https://huggingface.co/datasets/MINT-SJTU/RoboFAC-dataset/blob/d18353ab36db82ff888ebc9e8485c9fa77e1b25b/realworld_data/so100_insert_cylinder_error/videos/chunk-000/observation.images.above/episode_000000.mp4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分类正确率与开放题得分",
+        "description": "检测、类别识别和步骤定位按正确率计。开放题由裁判评价正确性、相关性和完整性，取平均后换算成百分制。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/MINT-SJTU/RoboFAC/blob/638eb5320d409e4072710a0db26f1c0d68cef3de/evaluation/eval.py#L168-L217",
+          "https://arxiv.org/abs/2505.12224v1"
+        ]
+      },
+      "observed": {
+        "location": "eval.py 开放题评分",
+        "finding": "分类题按匹配判对，生成题用三个维度合成。"
+      },
+      "evidence": [
+        "https://github.com/MINT-SJTU/RoboFAC/blob/638eb5320d409e4072710a0db26f1c0d68cef3de/evaluation/eval.py#L168-L217",
+        "https://arxiv.org/abs/2505.12224v1"
+      ],
+      "reason": null
+    }
+  ]
+}

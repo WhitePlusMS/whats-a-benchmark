@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "robointer-vqa",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "18e987c0057e83147f8619993f62c1519b87941ddf447302ad12b14929c52a4f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 根据机械臂的画面和目标，找出物体位置、判断动作是否可行，并说出接下来该做什么。",
+        "task": "在真实操作记录上回答空间定位、时序理解和步骤规划问题。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.09973",
+          "https://arxiv.org/html/2602.09973"
+        ]
+      },
+      "observed": {
+        "location": "论文 VQA 任务划分",
+        "finding": "同时考查空间和时间理解，规划只是子任务。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.09973",
+        "https://arxiv.org/html/2602.09973"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一个或多个时刻的观测以及目标指令。",
+        "output": "根据任务给出位置、运动轨迹、动作选项、成败判断或描述下一步的短语。",
+        "environment": "使用已有操作记录离线作答。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.09973",
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json"
+        ]
+      },
+      "observed": {
+        "location": "论文表 3 及规划标注",
+        "finding": "空间生成、轨迹、选择和短语的输出不同。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.09973",
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "规划任务的对话标注给出帧列表和目标步骤。",
+        "disclosure": "partial",
+        "scale": [
+          "规划验证集的短语任务含 10,806 条标注。"
+        ],
+        "splits": [
+          "本例为 Task_planning 下的 planning 验证集。"
+        ],
+        "fields": [
+          "id",
+          "images",
+          "select_frame",
+          "instruction",
+          "task_steps_i"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/tree/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45"
+        ]
+      },
+      "observed": {
+        "location": "Task_planning/meta/val/planning",
+        "finding": "该文件数组含 10806 条，只计短语规划。",
+        "scaleNumbers": [
+          "10806"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/tree/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按任务目录分别取标注和图像包，使用前核对上游条款。"
+        ],
+        "url": "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/tree/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/tree/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45",
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json"
+        ]
+      },
+      "observed": {
+        "location": "发布目录 meta 与 image",
+        "finding": "题目与图像按标识及帧号关联。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/tree/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45",
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "RoboInter、DROID 和 RH20T 按各自许可使用。",
+        "scope": "节选规划题的步骤与帧索引，中文说明概述其中的操作状态。",
+        "boundaries": [
+          "仅展示定位字段和目标步骤，不转载图像包。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/README.md"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 License",
+        "finding": "图像包沿用上游权利，站内仅摘录帧索引与步骤。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "案例列出按时间顺序抽取的八帧画面的编号和目标步骤，原图可在规划任务验证集压缩包中查看。",
+        "url": "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+          "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/image/val/planning.zip",
+          "https://arxiv.org/html/2602.09973"
+        ]
+      },
+      "observed": {
+        "location": "task_planning.json · 75200_exterior_image_1_left#Planning_Task#2",
+        "finding": "抽帧编号为 85、88、90、93、95、98、100、103。第 85、95、103 帧均可见桌上白布，参考步骤为拿起白布。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/meta/val/planning/task_planning.json",
+        "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA/blob/08c58d2efa0fd9ea2963a509290d08cf0d4c8f45/Task_planning/image/val/planning.zip",
+        "https://arxiv.org/html/2602.09973"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "定位命中率、轨迹距离、答题准确率与 BLEU",
+        "description": "空间定位按交并比大于 0.1 的比例计分。选择和判断题按准确率计，轨迹用动态时间规整距离（DTW），越小越好。生成规划短语时，比较预测与参考表述中连续词组的重合程度，取 BLEU-1 至 BLEU-4 的平均分。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.09973"
+        ]
+      },
+      "observed": {
+        "location": "论文表 3 与表 17",
+        "finding": "空间定位按 IoU 门槛，轨迹 DTW，选择和判断按准确率，规划生成取 BLEU-1 至 BLEU-4 的平均分。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.09973"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -120,10 +120,11 @@
   },
   "metric": {
     "name": "加权 Decision Score / Symmetry Score",
-    "description": "Decision Score：单题为 50×[1+c−(p−c)²]，c 为所选答案是否正确（1/0），p 为其概率；五项按题平均，Paperclip 例外按文档平均。五项 Decision Score 联合选择正确性与所选答案置信度：确定且正确为 100，确定且错误为 0，Omniscience/HLE 保留拒答概率并使分数趋向 50。Paperclip 每文档仅在全部 15 答案正确时算对，置信度取 15 个所选概率的乘积。Symmetry Score 以等义表述是否保持同一选择和高于随机基线的概率幅度计算；选项改变或缺答得零，否则概率波动越小分越高。最后按六项权重汇总。",
+    "description": "Decision Score：单题为 50×[1+c−(p−c)²]，c 为所选答案是否正确（1/0），p 为其概率；五项按题平均，Paperclip 例外按文档平均。五项 Decision Score 联合选择正确性与所选答案置信度：确定且正确为 100，确定且错误为 0，Omniscience/HLE 保留拒答概率并使分数趋向 50。Paperclip 每文档仅在全部 15 答案正确时算对，置信度取 15 个所选概率的乘积。Symmetry Score 以等义表述是否保持同一选择和高于随机基线的概率幅度计算；选项改变或真正缺失回答时得零，否则概率波动越小分越高。在 Symmetry 中，模型拒答或服务商拦截均算作已回答。同一题的所有表述都拒答得 1 分，只有部分表述拒答得 0 分。最后按六项权重汇总。",
     "direction": "higher",
     "sourceUrls": [
-      "https://artificialanalysis.ai/methodology/decision-index/"
+      "https://artificialanalysis.ai/methodology/decision-index/",
+      "https://artificialanalysis.ai/methodology/decision-index#symmetry"
     ]
   },
   "limitations": [
@@ -201,6 +202,11 @@
       "url": "https://huggingface.co/datasets/allenai/wildguardmix",
       "label": "WildGuardMix 上游原始数据：其中 wildguardtest 为测试配置",
       "role": "data"
+    },
+    {
+      "label": "AA-Symmetry 拒答与全通过规则",
+      "url": "https://artificialanalysis.ai/methodology/decision-index#symmetry",
+      "role": "definition"
     }
   ],
   "related": [
@@ -230,7 +236,7 @@
     }
   ],
   "verifiedAt": "2026-11-13",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-19",
   "releaseDate": "2026-11",
   "interpretation": {
     "judge": {
@@ -241,9 +247,10 @@
       ]
     },
     "comparison": {
-      "text": "Accuracy 区不是指数主分：Paperclip 显示 all-pass；When2Call 显示准确率；Omniscience 与 HLE 各把原 15% 拆成 10% 准确率和 5% 非幻觉率；Symmetry 显示全表述同选项且每选项概率差不超过 5 个百分点的 all-pass。Brier 更低更好，只汇总五项正确性任务并重归一化权重，不含 Symmetry。",
+      "text": "Accuracy 区不是指数主分：Paperclip 显示 all-pass；When2Call 显示准确率；Omniscience 与 HLE 各把原 15% 拆成 10% 准确率和 5% 非幻觉率；Symmetry 显示全表述同选项且每选项概率差不超过 5 个百分点的 all-pass。所有表述都拒答也计入全通过，部分拒答不通过。这只说明回答一致，不能说明回答正确或有用。Brier 更低更好，只汇总五项正确性任务并重归一化权重，不含 Symmetry。",
       "sourceUrls": [
-        "https://artificialanalysis.ai/methodology/decision-index/"
+        "https://artificialanalysis.ai/methodology/decision-index/",
+        "https://artificialanalysis.ai/methodology/decision-index#symmetry"
       ]
     },
     "disclosure": {

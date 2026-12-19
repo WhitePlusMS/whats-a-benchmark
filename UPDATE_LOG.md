@@ -1,5 +1,36 @@
 # 更新说明
 
+## 2026-12-19 · PR #178 终审修订及四项案例改进
+
+- content/brands.json 和 content/assets/logos/casia.png 改用中国科学院自动化研究所官网 ia_logo.png，核对下载文件与原件一致。PureDocBench 沿用 casia 引用，在 Chrome 中验证白色所名在原蓝底上完整可见。
+- 以下卡片均位于 content/benchmarks/。finebench.json 移除题面中的演奏线索，robofac.json 恢复原顺序的五个候选步骤，避免标题与题面泄露答案。lohosearch.json 根据论文附录 D 重新整理三条线索，按题目要求以专辑名作答，检索过程放入解析。everydaybench.json 用购物、租房和 API 价格比较说明任务范围。robointer-vqa.json 改为按时间抽帧。
+- aa-3d-v2-0.json 和 aa-3d.json 统一展示官方名称 AA-3D v2，沿用原卡片 ID 和路径。旧版举重案例的入评规则引用改为首发文章，保留其他案例内容和作品链接。
+- miplib-2017.json 以 rail01 的 x1 系数计算目标值和两条等式的变化。pcbworld-bench.json 用 ProtoFlow 的 D3-A 0034 号板实测记录代替假设违规，分别比较走线长度、过孔和通过条件。chexpert.json 区分论文图 1 的预测概率和独立测试集的专家标注，增加第 3、第 6 条记录的五项标签对照，省去检查标识。
+- roboprocessbench.json 改用两条可复原的正式 T11 题目。移除带答案的 content/assets/images/roboprocessbench-gear-878.jpg，新增同目录 roboprocessbench-005093-{197,200,203,206}.jpg 和 roboprocessbench-005094-{566,569,572,575}.jpg。对照 REASSEMBLE 录像 2025-01-10-15-39-56 的手部相机、时间戳和动作分段，按原题索引抽帧，标明 CC BY 4.0、作者和转存方式。两题均可选答后查看参考答案。
+- content/reviews/ 中上述 10 张新卡的同名 JSON 同步更新字段证据与内容校验值。全站保持 670 张卡，案例由 1,194 增至 1,196。未改动应用组件及评测程序。
+
+## 2026-12-19 · PR #178 独立复核后补齐案例与 MIPLIB 2017
+
+- 在 content/benchmarks/ 和 content/reviews/ 新增 miplib-2017.json。确认传统求解器有同类条目后，收录 240 个实例的基准集。用 rail01 原始模型复算二元变量与约束数量，结合参考解解释可行性和最优性。content/brands.json 记录联合工作组成员 ZIB 的来源，content/assets/logos/zuse-institute-berlin.svg 保留其官网标识。
+- 复核本次已新增的 26 份 content/benchmarks/ 同名 JSON，调整副标题、题面、出处和评分说明，区分原题、中文转述、论文演示和作者标注。content/reviews/ 同步更新 26 份同名核验记录，便于逐字段追溯。
+  - qivd、mtedx、finebench、liveav-bench、puredocbench、fr-bench-pdf2md 对齐题号、翻译、画面时间标记及文档页码。finebench 使用能直接核对动作的原图链接。
+  - video2world、scan-anything-1-0、bench2dex、handson、univtac、dexjoco、vla-replica、robofac、roboprocessbench、robointer-vqa、roborefit 分清任务、场景、观察和执行结果。核对作者示例、动作顺序和判定条件。新增 content/assets/images/roboprocessbench-gear-878.jpg 展示作者公开的装配图卡，注明含答案、出处和 CC BY 4.0 署名。
+  - everydaybench、chexpert、pcbworld-bench、lohosearch、backofficebench、rewardbench-2 补充可核对的题目线索、标签与评分范围。将论文示例和实际测试记录分开说明。仅概述受限内容。
+  - harvey-lab-2-0、livebench-2-0、aa-3d-v2-0 说明律师偏好与评分模型的分工、七类权重与单题要求、交互作品性能门槛。同步修订 harvey-lab、livebench、aa-3d、arena-agent、arena-webdev、aa-decision-index-v2-1 六张原卡的版本说明、来源和评分口径，保留已有案例。
+- 第二轮复核后，aa-3d.json 改用首发文章及官方差异表说明旧版。roboprocessbench.json 明示图卡编号未匹配正式评测记录。pcbworld-bench.json 区分确定性、随机及语言模型的运行次数。miplib-2017.json 引用 RIFT 对全部 240 个实例的智能体实验，说明时限、目标差距和系统级结果的适用范围。同步更新相应新卡的字段核验及 rewardbench-2.json 四份候选回答的中文摘要。
+- 本次 PR 累计新增 24 项评测和 3 张独立版本卡、28 个案例、19 个标识与 2 张案例原图。站点共 670 张卡、1,194 个案例。未改变页面组件和评分程序，未重跑第三方模型评测。
+
+## 2026-12-19 · 新增 23 项评测、3 张独立版本卡，更新 3 项现有评测
+
+- 对照 12 月 18 日候选资料与发布方原件，在 content/benchmarks/ 为下列 ID 各新增一个同名 JSON。每张卡给出任务、输入输出、数据规模、访问与复用条件、评分、局限和一个可追溯案例。MIPLIB 2017 继续暂缓。
+  - 视听与文档类包括 qivd、mtedx、finebench、liveav-bench、puredocbench、fr-bench-pdf2md。区分实时答题时机、离线翻译、帧级动作、公开示例包和逐页文档检查。
+  - 具身类包括 video2world、scan-anything-1-0、bench2dex、handson、univtac、dexjoco、vla-replica、robofac、roboprocessbench、robointer-vqa、roborefit。分开记录场景重建、真机与仿真执行、看图推理，不将示范量当成测试回合数。
+  - 其他任务包括 everydaybench、chexpert、pcbworld-bench、lohosearch、backofficebench、rewardbench-2。保留严格通过条件、标签口径和评分单位。只转述公开内容，未解码受限题目。
+- 新增 harvey-lab-2-0、livebench-2-0、aa-3d-v2-0，分别采用公开案卷、已退役浏览器任务和可玩弹珠台任务书。因评判方法或环境有变化，在 harvey-lab.json、livebench.json、aa-3d.json 补充版本互链，保留旧协议和案例。
+- 在 arena-agent.json 区分历史 Bash Reliability 与现行六项工具信号。在 aa-decision-index-v2-1.json 补充 Symmetry 全拒答、部分拒答与全通过率的关系。在 arena-webdev.json 补充 3D 子榜筛选机制与键盘配置器对战，保留已有示例。
+- content/reviews/ 同步新增上述 26 个 ID 的同名逐字段核验记录，保留证据位置和规模统计，未修改存量核验基线。content/brands.json 和 content/assets/logos/ 新增 18 个项目或机构标识及出处，其余使用已有标识。content/assets/images/roborefit-testa-000000.jpg 为按 CC BY 4.0 署名的原始彩色图。未打包整套题库、视频或第三方应用。
+- 公开卡片由 643 增至 669，样例由 1,166 增至 1,193。核对原始资料和公开评分规则，未重新运行各项模型评测或复现榜单。
+
 ## 2026-12-16 · 补齐 PR #177 的图标、样本数量与副标题
 
 - content/brands.json 登记 Microsoft 的官方 GitHub 头像、Bluejay Labs 与 MLCommons 的官网图标、STRABLE 项目页图标。src/content/schema.ts 仅允许这四个品牌各自对应的已核实直链。图片由发布方托管，网络不可用时沿用文字回退。

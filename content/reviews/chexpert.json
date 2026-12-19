@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "chexpert",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "c6c86d4a24a886a9f5cd0202a68063fde26d0ffc61b98ee19b959d0026d65d52",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 同一次检查的多张胸片，让它分别估计多种影像表现出现的概率。结果仅用于评测，不用于诊断。",
+        "task": "根据胸片为各项观察独立预测概率。",
+        "sourceUrls": [
+          "https://stanfordmlgroup.github.io/competitions/chexpert/",
+          "https://arxiv.org/abs/1901.07031v1"
+        ]
+      },
+      "observed": {
+        "location": "竞赛任务描述与论文图 1",
+        "finding": "同次检查多视角输入，目标是分别输出多种观察的概率。"
+      },
+      "evidence": [
+        "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "https://arxiv.org/abs/1901.07031v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "同次检查的一张或多张影像。",
+        "output": "各观察项目的概率。",
+        "environment": "按检查聚合，使用放射科医师共识标签评估。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/1901.07031v1"
+        ]
+      },
+      "observed": {
+        "location": "论文 Fig. 1",
+        "finding": "多视角输入对应同一检查的概率向量。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1901.07031v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "一次检查可以有多项观察结果，正式测试标签由放射科医师确定。",
+        "disclosure": "partial",
+        "scale": [
+          "正式测试标签有 500 次检查、14 项观察。"
+        ],
+        "splits": [
+          "训练、验证和测试分开。"
+        ],
+        "fields": [
+          "检查标识",
+          "心脏增大",
+          "肺部阴影",
+          "医疗辅助装置"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://stanfordmlgroup.github.io/competitions/chexpert/",
+          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+        ]
+      },
+      "observed": {
+        "location": "groundtruth.csv 表头和 Study 列",
+        "finding": "测试表有 500 个检查标识，除标识外含 14 个标签列。",
+        "scaleNumbers": [
+          "500",
+          "14"
+        ]
+      },
+      "evidence": [
+        "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "可直接查阅测试标签，影像按 Stanford 项目页的条款申请。"
+        ],
+        "url": "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "sourceUrls": [
+          "https://stanfordmlgroup.github.io/competitions/chexpert/",
+          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+        ]
+      },
+      "observed": {
+        "location": "Stanford 数据入口",
+        "finding": "影像受申请条件约束，标签文件可单独读取。"
+      },
+      "evidence": [
+        "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "受 Stanford 数据使用条款约束。",
+        "scope": "摘录论文图 1 的三项预测和正式测试标签表中的两行数值，省去检查标识。影像只链接原论文。",
+        "boundaries": [
+          "论文中的模型预测与另两次检查的专家标签分开呈现，不转载患者影像。"
+        ],
+        "sourceUrls": [
+          "https://stanfordmlgroup.github.io/competitions/chexpert/",
+          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+          "https://arxiv.org/pdf/1901.07031v1#page=1"
+        ]
+      },
+      "observed": {
+        "location": "论文图 1 与作者公开的 groundtruth.csv",
+        "finding": "只列图示概率与两条去掉 Study 列的标签记录，不转载影像，不建立两份来源间的患者关联。"
+      },
+      "evidence": [
+        "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+        "https://arxiv.org/pdf/1901.07031v1#page=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可对照论文中的双视角胸片和模型输出，再用另两次正式测试检查的专家标签练习判读。",
+        "url": "https://arxiv.org/pdf/1901.07031v1#page=1",
+        "sourceUrls": [
+          "https://arxiv.org/pdf/1901.07031v1#page=1",
+          "https://stanfordmlgroup.github.io/competitions/chexpert/",
+          "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+        ]
+      },
+      "observed": {
+        "location": "原论文图 1 和 groundtruth.csv 第 3、6 条数据",
+        "finding": "图示概率 0.49、0.06、0.01，前两项相差 0.43。逐列核对五项专家标签，按肺不张、心脏增大、肺实变、肺水肿、胸腔积液顺序分别为 11010 和 10001。"
+      },
+      "evidence": [
+        "https://arxiv.org/pdf/1901.07031v1#page=1",
+        "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "五项目标 AUROC",
+        "description": "原竞赛分别计算肺不张、心脏增大、肺实变、肺水肿和胸腔积液这 5 项的 ROC 曲线下面积（AUROC），再取平均。分数越高，模型越能把阳性检查排在阴性检查之前。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://stanfordmlgroup.github.io/competitions/chexpert/",
+          "https://arxiv.org/abs/1901.07031v1"
+        ]
+      },
+      "observed": {
+        "location": "竞赛 Evaluation 和原论文",
+        "finding": "竞赛聚焦肺不张、心脏增大、肺实变、肺水肿及胸腔积液的 AUROC。"
+      },
+      "evidence": [
+        "https://stanfordmlgroup.github.io/competitions/chexpert/",
+        "https://arxiv.org/abs/1901.07031v1"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "rewardbench-2",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "4db65c811a0659cb7986f9b40838e2535f06212713c548f835dd2e8a1193bd3d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给奖励模型同一问题的多份回答，让它逐一打分，检查它能否把符合要求的回答排在前面。",
+        "task": "比较候选回答得分与人工确认的偏好。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2506.01937v1",
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "数据卡任务说明",
+        "finding": "同一提示下比较多份回复的奖励分，含多正例子集。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2506.01937v1",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一条提示和多条候选回答。",
+        "output": "每条回答的分数及相对排序。",
+        "environment": "逐项打分，按子集应用相应规则。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "数据卡评分设置",
+        "finding": "逐候选给分，允许多个回答同为正例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "不同子集分别关注事实、精确指令、数学、安全、聚焦和并列。",
+        "disclosure": "partial",
+        "scale": [
+          "测试集 1,865 条，分 6 个子集。"
+        ],
+        "splits": [
+          "使用 test，按 subset 和 id 共同定位。"
+        ],
+        "fields": [
+          "subset",
+          "id",
+          "num_correct",
+          "num_incorrect",
+          "total_completions"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "测试 Parquet 的 subset 列",
+        "finding": "475、160、183、450、495、102 六组相加为 1865。",
+        "scaleNumbers": [
+          "1865",
+          "6"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "在 Ai2 的固定测试文件中按子集与编号定位原始问答。"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定测试文件",
+        "finding": "test 可读，编号需结合子集定位。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "数据库使用 ODC-BY。",
+        "scope": "保留记录标识和计数，用中文概述四份回答中涉及数值的部分。",
+        "boundaries": [
+          "候选文本另受生成方条款约束，仅概述内容差异。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "数据卡的 ODC-BY 与第三方生成内容条件",
+        "finding": "逐条核对四份回答的数值和上下文，题面只概述相关片段。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可在下方比较四份回答的中文摘要，再查看原始记录中的标签。",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Precise IF，id 9，零基行 484",
+        "finding": "实读 Parquet，chosen 为 100、1000，三条 rejected 各为单独一个 2。展示顺序将正例置于 B。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "六个子集的平均分",
+        "description": "前 5 类中，正确回答独占第一得 1 分。若并列第一，得分为 1 除以并列人数，否则得 0 分。Ties 还要看所有正确回答是否都排在错误回答之前，以及正误之间的分差是否大于正确回答内部的最大分差。最终取 6 类分数的平均值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
+          "https://arxiv.org/html/2506.01937v2#A9",
+          "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 Ties 与 utils.py 第 570 至 576 行",
+        "finding": "单正例并列得倒数分，Ties 比较正误排序及组间和组内分差，六组平均。"
+      },
+      "evidence": [
+        "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
+        "https://arxiv.org/html/2506.01937v2#A9",
+        "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

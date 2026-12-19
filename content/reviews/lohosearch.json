@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "lohosearch",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "339cc92736fe2f9c399a17288bd1f5eb74ea8474fb807388d7adb35825fecda0",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 分散在歌曲、人物和教育经历中的线索，让它逐条查证，找出能同时满足这些条件的对象。",
+        "task": "用网页检索回答需要多步推理的短答案问题。",
+        "sourceUrls": [
+          "https://tech.meituan.com/2026/07/24/LongCat-LoHoSearch.html",
+          "https://arxiv.org/abs/2606.12837v1"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 构题流程",
+        "finding": "检索不同分支的事实以约束同一对象。"
+      },
+      "evidence": [
+        "https://tech.meituan.com/2026/07/24/LongCat-LoHoSearch.html",
+        "https://arxiv.org/abs/2606.12837v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言问题与搜索工具。",
+        "output": "能同时符合各分支约束的短答案。",
+        "environment": "运行时不提供出题使用的知识图谱。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.12837v1",
+          "https://arxiv.org/html/2606.12837v1#A4"
+        ]
+      },
+      "observed": {
+        "location": "论文构题与附录 D",
+        "finding": "构题时有图，解题者需自行检索。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.12837v1",
+        "https://arxiv.org/html/2606.12837v1#A4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "固定文件包含密文问题、密文答案与披露提醒。",
+        "disclosure": "partial",
+        "scale": [
+          "CSV 含 544 条记录。"
+        ],
+        "splits": [
+          "以发布文件为准，案例来自论文。"
+        ],
+        "fields": [
+          "question",
+          "answer",
+          "canary"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv"
+        ]
+      },
+      "observed": {
+        "location": "CSV 表头和行数",
+        "finding": "表头下 544 条，包含 canary 字段。",
+        "scaleNumbers": [
+          "544"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "可下载密文文件，按作者约定使用，公开案例见附录。"
+        ],
+        "url": "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv",
+          "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定发布文件",
+        "finding": "能读取列及密文，未解码。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv",
+        "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "数据卡标注 MIT，并附题目披露限制。",
+        "scope": "仅引用论文附录 D 的公开示例，中文概述三条线索并列出论文给出的专辑名。",
+        "boundaries": [
+          "不公开数据行的明文题目或答案。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/README.md",
+          "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv",
+          "https://arxiv.org/html/2606.12837v1#A4"
+        ]
+      },
+      "observed": {
+        "location": "论文附录 D 与数据卡披露说明",
+        "finding": "仅使用论文已经公开的 Case 1，题面为中文转述，未展开加密数据。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/README.md",
+        "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv",
+        "https://arxiv.org/html/2606.12837v1#A4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "论文附录 D 公开了一道专辑检索题，可以先按三条线索查证，再对照作者给出的专辑名。",
+        "url": "https://arxiv.org/html/2606.12837v1#A4",
+        "sourceUrls": [
+          "https://arxiv.org/html/2606.12837v1#A4"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 附录 D · Case 1",
+        "finding": "问题要求识别专辑。三组线索分别指向曲目、同名获奖者和制作人的专业，论文答案为 The Best of No Angels。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2606.12837v1#A4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "短答案正确率",
+        "description": "初版基线用两套判题提示，分别由 GPT-4.1 和 Qwen2.5-32B 判断答案，再平均两组结果。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.12837v1",
+          "https://arxiv.org/html/2606.12837v1#A4"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 判题设置",
+        "finding": "两套裁判的结果取平均，未套用外部系统成绩。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.12837v1",
+        "https://arxiv.org/html/2606.12837v1#A4"
+      ],
+      "reason": null
+    }
+  ]
+}

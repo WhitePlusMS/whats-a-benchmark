@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "backofficebench",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "f0eaa80f073660ff6bcae8e7c19406d8e1caad59f9e547ad2efba774fe561b7c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 读邮件、查票据和改台账，第二天接着前一天的记录处理新业务，检查该改的账是否改对、其他记录是否保留。",
+        "task": "在持续变化的模拟公司里连续完成多日业务。",
+        "sourceUrls": [
+          "https://www.llamaindex.ai/blog/introducing-backofficebench"
+        ]
+      },
+      "observed": {
+        "location": "发布公告跨日模拟说明",
+        "finding": "前日修改会保留到后一天，检查记录和业务状态。"
+      },
+      "evidence": [
+        "https://www.llamaindex.ai/blog/introducing-backofficebench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "当天来件、历史记录和业务规则。",
+        "output": "更新后的文件、台账和业务状态。",
+        "environment": "模拟工作台按日推进，保留前一天的业务结果。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/instruction.md",
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/tests/scoring.py#L425-L435"
+        ]
+      },
+      "observed": {
+        "location": "Meridian instruction.md",
+        "finding": "同一会话处理连续月末业务。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/instruction.md",
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/tests/scoring.py#L425-L435"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "按公司组织连续工作日，每天有独立的检查条件。",
+        "disclosure": "partial",
+        "scale": [
+          "20 家模拟公司，71 个工作日，5,304 份文档。"
+        ],
+        "splits": [
+          "test 按公司和日期组织。"
+        ],
+        "fields": [
+          "公司标识",
+          "工作日",
+          "来件",
+          "检查项"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/companies.jsonl",
+          "https://www.llamaindex.ai/blog/introducing-backofficebench"
+        ]
+      },
+      "observed": {
+        "location": "companies.jsonl 与公告",
+        "finding": "测试清单涵盖二十家公司，工作日与文档分开计数。",
+        "scaleNumbers": [
+          "20",
+          "71",
+          "5304"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/companies.jsonl",
+        "https://www.llamaindex.ai/blog/introducing-backofficebench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开公司清单可定位任务目录、每日来件和评分脚本。"
+        ],
+        "url": "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/companies.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/companies.jsonl",
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/instruction.md"
+        ]
+      },
+      "observed": {
+        "location": "公司清单与任务目录",
+        "finding": "公司标识能定位到每日文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/companies.jsonl",
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/instruction.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "数据卡标注 other，未确认统一转载许可。",
+        "scope": "引用模拟贷项通知和原发票的编号及冲销金额。",
+        "boundaries": [
+          "仅摘录模拟单据编号和金额。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/README.md",
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf"
+        ]
+      },
+      "observed": {
+        "location": "数据卡与 day2 贷项通知",
+        "finding": "只引用业务定位及金额，不复制 PDF。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/README.md",
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可查看模拟公司第二天收到的贷项通知和对应任务书。",
+        "url": "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf",
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/instruction.md"
+        ]
+      },
+      "observed": {
+        "location": "Meridian 第 2 日的 CREDIT MEMO",
+        "finding": "通知 CM-HL-202611-138 指向 HL-202610-5349，金额 226 美元，要求抵扣未结发票。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/environment/roomdesk/package/tasks/day2/incoming/files/inbox/2026-11-30/drive/04%20Invoices/Hennepin%20%26%20Lindholm%20credit%20memo%20CM-HL-202611-138.pdf",
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/instruction.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "单日与全程通过率",
+        "description": "每日所有布尔检查都通过才算该日成功。一家公司所有工作日都通过才算整段业务完成。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/tests/scoring.py#L425-L435",
+          "https://www.llamaindex.ai/blog/introducing-backofficebench"
+        ]
+      },
+      "observed": {
+        "location": "scoring.py 第 425 至 435 行与发布说明",
+        "finding": "每日逐项检查，再看公司是否每天都通过。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/BackOfficeBench/blob/a9ad8f5180d0dcef8e4455c7ee15d3a0881ec96d/tasks/pta-medtech-desk/tests/scoring.py#L425-L435",
+        "https://www.llamaindex.ai/blog/introducing-backofficebench"
+      ],
+      "reason": null
+    }
+  ]
+}
