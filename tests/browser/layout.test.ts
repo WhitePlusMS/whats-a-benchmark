@@ -782,3 +782,15 @@ await page.goto(origin+"/benchmarks/aa-intelligence-index-v5-1/#composition")
 await page.locator("#composition[open] table").waitFor()
 assert.match(await page.locator(".lesson-how").getAttribute("href")??"",/^\/benchmarks\/.+\/#score$/)
 })
+
+test("长串引用在手机展开详情后可换行", async t => {
+  const page = await visit("/benchmarks/tau2-bench/");
+  t.after(() => page.close());
+  await page.locator(".lesson-layout").waitFor();
+  await page.getByRole("button", {name: "展开全部详情"}).click();
+  await page.locator("#sources[open]").waitFor();
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({width, height: 844});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), String(width));
+  }
+});

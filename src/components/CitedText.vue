@@ -29,4 +29,13 @@ const parts = computed(() => splitCitationTail(props.text));
 .citation-tail {
   white-space: nowrap;
 }
+/* 窄屏优先整体换行。连续引用长于一行时，允许在单元内部折行。 */
+@media (max-width: 920px) {
+  .citation-tail {
+    display: inline-block;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 </style>
