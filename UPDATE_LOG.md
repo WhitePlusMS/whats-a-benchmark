@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-19 · 同步阅读模式的卡片说明与核验记录
+
+- content/benchmarks/ 下列 58 个同名 JSON 中，更新了 50 处样例说明、13 处解读、3 处许可范围的界面措辞、2 处核验说明和 2 处任务导读。删除已下线的作答或展开答案提示，保留任务、原始记录、标注、附件和许可实质。
+- aa-lcr、aa-personalitybench、aishell-4、alignbench、anli、arena-hard-v2、arena、audio-decision-bench、banking77、benchcad、big-finance-benchmark、browsecomp、chartqapro、chess-puzzles、clinc150、compmat-bench、contractnli、crossmodal-3600、cruxeval、dayjob-tax、decision-lcr、deepresearch-bench-ii、drop、facts-parametric、finsearchcomp、fleurs、frontierscience-research、harvey-lab、hover、hscodecomp、human-eval、humanitys-sixth-sense、ifmtbench、imo-answerbench、imo-proofbench、longbench-v2、maeb、matharena-brokenarxiv、medguardbench、mentalhealthbench、mmau、mmmlu、nisqa-speech-quality-corpus、ocrbench-v2、omni-extract-bench、pope、roboflow-vision-evals、roboprocessbench、screenspot-pro、simplebench、small-overlapping-speech-bench、squad、textvqa、ui-vision、voice-arena-dictation-bench、wildasr、winogrande、workspace-bench-lite。
+- content/reviews/roboprocessbench.json 同步新版 sampleAccess.reason。逐字段比对七项主张，仅该 UI 说明发生变动。用本地 T11 两条记录核对 C Pull、D Release 及每题四帧图像的浏览器解码后，更新核验指纹。保留原来源核验日期和事实证据，未重新审计外部论文。
+- 按主线逐字段核对，本批与短题名批次合计涉及 64 张卡，样例 ID、原题、选项、答案、原始数据、媒体、记录来源与许可文件均无变化。npm run validate 通过。
+
 ## 2026-12-19 · 按定稿替换详情与案例阅读流程
 
 - src/views/DetailView.vue、src/components/BenchmarkDetailHeader.vue、DetailNavigation.vue、DetailScore.vue、DetailData.vue 重组为标题加案例、评分解读、数据与来源三段。保留独立标题行、站点操作与归档提示，把任务、版本、指数组成、许可、核验范围和引用编排到对应段落。使用中文页面语言保持出处编号字体一致。
