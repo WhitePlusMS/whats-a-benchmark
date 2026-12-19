@@ -2,62 +2,27 @@
 
 .featured-in > a {
   display: inline-flex;
-  gap: 6px;
+  gap: var(--ui-space-icon);
   align-items: center;
   background: var(--accent-softer);
   border: 1px solid var(--accent-border);
   border-radius: 5px;
   padding: 5px 9px;
-  font-size: 11px;
+  font-size: var(--ui-text-fine);
   color: var(--text-secondary);
 }
 .detail-page {
+  /* 首屏先用 CSS 预留位置。挂载后采用顶栏和导航实际占用的高度。 */
+  --reader-sticky-top: var(--header-height);
+  --reader-nav-item: 52px;
+  --reader-nav-height: calc(var(--reader-nav-item) + 1px);
+  --anchor-offset: calc(
+    var(--reader-sticky-top) + var(--reader-nav-height) +
+      var(--reader-anchor-gap)
+  );
+  scroll-margin-top: var(--anchor-offset);
   max-width: 1180px;
-  padding-top: 32px;
-}
-.detail-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 0;
-  padding: 14px 0;
-  border-block: 1px solid var(--border);
-  font-size: 12px;
-}
-.detail-facts > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 7px;
-  min-width: 0;
-}
-.detail-facts dt {
-  color: var(--muted);
-}
-.detail-facts dd {
-  margin: 0;
-  color: var(--text-strong);
-  font-size: inherit;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.detail-facts .status-dot {
-  align-self: center;
-}
-.detail-facts .status-dot.warn {
-  color: var(--evidence-text);
-}
-.detail-facts .status-dot.bad {
-  color: var(--status-bad);
-}
-.detail-nav {
-  position: sticky;
-  top: 64px;
-  z-index: 20;
-  display: flex;
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
-  white-space: nowrap;
+  padding-top: var(--ui-space-2xl);
 }
 .detail-section {
   scroll-margin-top: var(--anchor-offset);
@@ -73,7 +38,7 @@
   color: var(--text-strong);
 }
 .task-description {
-  font-size: 15px;
+  font-size: var(--reader-text-prompt);
   line-height: 1.95;
   max-width: 880px;
   color: var(--text-secondary);
@@ -81,8 +46,8 @@
 /* 指数复用详情页面，只增加适用于窄屏的表格容器。 */
 .composition-scroll {
   overflow-x: auto;
-  margin-top: 18px;
-  border: 1px solid var(--border);
+  margin-top: var(--reader-space-block);
+  border: var(--reader-rule);
   border-radius: 9px;
 }
 .composition-table {
@@ -90,13 +55,13 @@
   min-width: 620px;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--ui-text-small);
   line-height: 1.8;
 }
 .composition-table th,
 .composition-table td {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border);
+  padding: var(--reader-space-compact) var(--reader-space-block);
+  border-bottom: var(--reader-rule);
   vertical-align: top;
 }
 .composition-table thead {
@@ -110,53 +75,12 @@
   white-space: nowrap;
 }
 .source-subheading h3 {
-  font-size: 16px;
+  font-size: var(--ui-text-label);
 }
 .source-subheading p {
-  margin-top: 6px;
+  margin-top: var(--ui-space-icon);
   color: var(--muted);
-  font-size: 12px;
-}
-.source-entry {
-  min-width: 0;
-  border-bottom: 1px solid var(--border);
-}
-.source-main {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 18px;
-  align-items: start;
-  gap: 10px;
-  min-height: 68px;
-  padding: 14px 6px;
-  border-radius: var(--ui-control-radius);
-}
-.source-number {
-  padding-top: 2px;
-  font-size: 11px;
-  color: var(--accent-text);
-  font-family: monospace;
-}
-.source-list strong {
-  font-weight: 600;
-  display: block;
-  color: var(--text-strong);
-  font-size: var(--ui-text-body);
-  line-height: 1.5;
-}
-.source-list small {
   font-size: var(--ui-text-meta);
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-.source-verification {
-  display: inline-block;
-  white-space: nowrap;
-}
-.source-main > svg {
-  margin-top: 2px;
-  color: var(--muted);
 }
 .featured-in {
   display: flex;
@@ -166,180 +90,61 @@
   margin-top: 22px;
 }
 .featured-in > span {
-  font-size: 11px;
+  font-size: var(--ui-text-fine);
   color: var(--muted);
 }
-.source-main > span:nth-child(2) {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.source-locations {
-  border-top: 1px solid var(--border);
-  padding: 10px 6px 12px 46px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.source-locations summary,
 .research-notes summary {
   cursor: pointer;
   font-weight: 600;
 }
-.source-locations ul,
 .research-notes ul {
-  padding-left: 18px;
-}
-.source-locations li + li {
-  margin-top: 10px;
-}
-.source-locations a {
-  color: var(--accent-text);
-  overflow-wrap: anywhere;
-}
-.source-main:hover,
-.source-main:focus-visible {
-  background: var(--surface);
+  padding-left: var(--reader-space-block);
 }
 .composition-samples {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: var(--reader-gap);
+  margin-top: var(--ui-space-lg);
 }
 .composition-samples a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  gap: var(--ui-space-sm);
+  padding: 9px var(--ui-space-md);
+  border: var(--reader-rule);
+  border-radius: var(--ui-control-radius);
   background: var(--surface);
   color: var(--accent-text);
-  font-size: 13px;
+  font-size: var(--ui-text-small);
 }
 .research-notes {
-  margin-top: 24px;
-  padding: 18px 20px;
-  border: 1px solid var(--border);
+  margin-top: var(--ui-space-xl);
+  padding: var(--reader-space-block) var(--ui-space-lg);
+  border: var(--reader-rule);
   border-radius: 8px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--ui-text-small);
   overflow-wrap: anywhere;
 }
 .research-notes > p {
-  margin-top: 14px;
+  margin-top: var(--reader-space-compact);
 }
 .research-notes li + li {
-  margin-top: 16px;
+  margin-top: var(--ui-space);
 }
 @media (max-width: 700px) {
   .detail-page {
-    padding-top: 22px;
+    --reader-nav-item: 46px;
+    padding-top: var(--reader-heading-inset);
   }
   .case-section-heading {
     font-size: 21px;
   }
   #samples {
-    padding-top: 14px;
+    padding-top: var(--reader-space-compact);
   }
-}
-.review-meta summary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 13px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-  cursor: pointer;
-  list-style: none;
-  min-height: 22px;
-  overflow-wrap: anywhere;
-}
-.review-meta summary::-webkit-details-marker {
-  display: none;
-}
-.review-meta summary span + span {
-  border-left: 1px solid var(--border-strong);
-  padding-left: 13px;
-}
-.review-meta summary b {
-  display: inline-flex;
-  align-items: center;
-  color: var(--accent-text);
-  font-weight: 550;
-  gap: 3px;
-}
-.review-meta[open] summary svg {
-  transform: rotate(180deg);
 }
 .detail-page #samples > .task-description + .lesson {
-  margin-top: 16px;
-}
-.publication-line {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 24px;
-  margin-top: 15px;
-}
-.publication-line .review-meta {
-  margin: 0;
-  flex: 1 1 360px;
-  min-width: 0;
-}
-.publication-line .review-meta summary {
-  min-height: 37px;
-}
-.publication-line .review-meta summary span {
-  max-width: 100%;
-}
-.publication-line .review-meta .detail-facts {
-  margin: 7px 0 8px;
-  border-bottom: 0;
-  padding: 12px 0 0;
-}
-.detail-page .publication-line .benchmark-header-actions {
-  margin: 0;
-  gap: 18px;
-  min-height: 37px;
-  display: flex;
-  align-items: center;
-}
-.detail-page .publication-line button {
-  min-height: 37px;
-  font-size: 13px;
-}
-.detail-page .publication-line .benchmark-header-compare {
-  border: 1px solid var(--accent-border);
-  color: var(--accent-text);
-  background: var(--surface);
-  border-radius: 7px;
-  padding-inline: 12px;
-}
-.detail-page .publication-line .benchmark-header-compare:hover,
-.detail-page .publication-line .benchmark-header-compare[aria-pressed="true"] {
-  background: var(--accent-softer);
-}
-@media (max-width: 700px) {
-  .review-meta summary {
-    gap: 5px 8px;
-  }
-  .publication-line {
-    margin-top: 12px;
-    gap: 5px;
-  }
-  .publication-line .review-meta {
-    flex-basis: 100%;
-  }
-  .publication-line .review-meta summary {
-    min-height: 30px;
-  }
-  .detail-page .publication-line button {
-    min-height: 41px;
-  }
-  .detail-page .publication-line .benchmark-header-actions {
-    gap: 15px;
-  }
+  margin-top: var(--ui-space);
 }

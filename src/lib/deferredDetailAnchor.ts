@@ -66,10 +66,7 @@ export function shouldWaitForDetailLayout(
   return hasEntryRequest && (hasHash || restoreSaved);
 }
 
+/** 与原生锚点共用浏览器解析过的 scroll-margin，包含真实顶栏、导航和留白。 */
 export function detailOffset(page: Element) {
-  return (
-    (document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 64) +
-    (page.querySelector<HTMLElement>(".detail-nav")?.offsetHeight ?? 53) +
-    10
-  );
+  return Number.parseFloat(getComputedStyle(page).scrollMarginTop);
 }

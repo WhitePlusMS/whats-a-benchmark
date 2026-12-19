@@ -48,3 +48,90 @@ const labels = computed(() => ({
     </button>
   </nav>
 </template>
+
+<style scoped>
+.detail-nav {
+  position: sticky;
+  top: var(--reader-sticky-top);
+  z-index: 20;
+  display: flex;
+  border-bottom: var(--reader-rule);
+  font-weight: 600;
+  white-space: nowrap;
+  gap: var(--ui-space-2xl);
+  align-items: center;
+  margin-top: 0;
+  padding: 0;
+  background: var(--page-background);
+  box-shadow: 0 -2px var(--page-background);
+}
+.detail-nav > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--reader-nav-item);
+  line-height: 22px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: var(--ui-text-body);
+}
+.detail-nav > a.active,
+.detail-nav > a:hover {
+  color: var(--accent-text);
+}
+.detail-nav > a.active:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--accent-text);
+  border-radius: 3px;
+}
+.detail-nav button {
+  margin-left: auto;
+  display: inline-flex;
+  gap: var(--ui-space-icon);
+  align-items: center;
+  min-height: 38px;
+  color: var(--muted);
+  font-size: var(--ui-text-small);
+  font-weight: 500;
+}
+.detail-nav button em {
+  font-style: normal;
+}
+.detail-nav button:hover {
+  color: var(--accent-text);
+}
+@media (max-width: 700px) {
+  .detail-nav {
+    gap: var(--reader-space-block);
+  }
+  .detail-nav > a {
+    font-size: var(--ui-text-small);
+  }
+  .detail-nav button {
+    font-size: var(--ui-text-meta);
+    gap: 3px;
+    min-height: 42px;
+  }
+  .detail-nav button em {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .detail-nav {
+    gap: 15px;
+  }
+  .detail-nav button span {
+    display: none;
+  }
+  .detail-nav button {
+    padding-inline: 3px;
+  }
+}
+</style>

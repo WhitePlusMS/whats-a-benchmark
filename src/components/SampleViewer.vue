@@ -195,7 +195,13 @@ onMounted(() => {
     }"
     aria-label="案例"
   >
-    <header class="lesson-head">
+    <header
+      class="lesson-head"
+      :class="{
+        'compact-switcher':
+          data.samples.length > 1 && menuText(current) === current.title,
+      }"
+    >
       <h2 translate="no" aria-live="polite">{{ current.title }}</h2>
       <div v-if="data.samples.length > 1" class="lesson-pages">
         <button

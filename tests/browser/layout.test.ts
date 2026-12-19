@@ -951,3 +951,89 @@ test("切回桌面时筛选栏尚未挂载，列表仍占正文列", async (t) =
   assert.ok(dimensions[0] > 0);
   assert.equal(dimensions[1], dimensions[0]);
 });
+
+test("调整公共变量后，案例、评分、数据和任务行同步采用新规范", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  await page.locator(".lesson-layout").waitFor();
+  const applied = await page.evaluate(() => {
+    const style = document.documentElement.style;
+    style.setProperty("--reader-panel-radius", "19px");
+    style.setProperty("--reader-heading-inset", "29px");
+    style.setProperty("--ui-text-body", "17px");
+    return {
+      radii: [".reader-scores", ".reader-ledger", ".task-row", ".lesson"].map(
+        (s) => getComputedStyle(document.querySelector(s)!).borderTopLeftRadius,
+      ),
+      padding: [
+        ".lesson-head",
+        ".task-row > summary",
+        ".reader-ledger summary",
+      ].map((s) => getComputedStyle(document.querySelector(s)!).paddingLeft),
+      body: [".lesson-why", ".reader-score-left p", ".data-lede"].map(
+        (s) => getComputedStyle(document.querySelector(s)!).fontSize,
+      ),
+    };
+  });
+  assert.deepEqual(applied.radii, ["19px", "19px", "19px", "20px"]);
+  assert.deepEqual(applied.padding, ["29px", "29px", "29px"]);
+  assert.deepEqual(applied.body, ["17px", "17px", "17px"]);
+});
+
+test("顶栏和导航独立增高后，吸顶、目录、引用和展开补偿仍对齐", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  // 保留足够的页尾滚动空间，才能测量最后一个引用的实际顶边。
+  await page.setViewportSize({ width: 1360, height: 460 });
+  await page.locator(".lesson-layout").waitFor();
+  const all = page.locator(".detail-nav button");
+  await all.click();
+  await page.locator("#sources[open]").waitFor();
+  await page.addStyleTag({
+    content: ".site-header {height: 88px} .detail-nav {min-height: 72px}",
+  });
+  await page.waitForFunction(() => {
+    const header = document.querySelector(".site-header")!;
+    const nav = document.querySelector(".detail-nav")!;
+    const score = document.getElementById("score")!;
+    const expected =
+      header.getBoundingClientRect().height +
+      nav.getBoundingClientRect().height +
+      10;
+    return getComputedStyle(score).scrollMarginTop === expected + "px";
+  });
+  const scoreLink = page.locator('.detail-nav a[href$="#score"]');
+  await scoreLink.click();
+  await page
+    .locator('.detail-nav a[href$="#score"][aria-current="location"]')
+    .waitFor();
+  const aligned = async (selector: string) => {
+    await page.waitForFunction(
+      (selector) => {
+        const header = document
+          .querySelector(".site-header")!
+          .getBoundingClientRect();
+        const nav = document
+          .querySelector(".detail-nav")!
+          .getBoundingClientRect();
+        const row = document.querySelector(selector)?.getBoundingClientRect();
+        return (
+          Math.abs(nav.top - header.bottom) < 1 &&
+          !!row &&
+          Math.abs(row.top - nav.bottom - 10) < 1
+        );
+      },
+      selector,
+      { timeout: 6000 },
+    );
+  };
+  await aligned("#score");
+  await all.click();
+  await page.locator("#sources:not([open])").waitFor({ state: "attached" });
+  await aligned("#score");
+  const cite = page.locator('#score a[href*="#source-"]').first();
+  const id = new URL((await cite.getAttribute("href"))!, page.url()).hash;
+  await cite.click();
+  await page.locator("#sources[open]").waitFor();
+  await aligned(id);
+});

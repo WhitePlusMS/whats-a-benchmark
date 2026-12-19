@@ -33,11 +33,15 @@ function assetCaption(asset: SampleAsset) {
     ? asset.description || asset.label
     : asset.caption;
 }
+const imageGroup = computed(
+  () =>
+    props.assets.length > 1 && props.assets.every((a) => a.kind === "image"),
+);
 const groupCredit = computed(() => {
   const list = props.assets;
   const first = list[0];
   if (
-    list.length < 2 ||
+    !imageGroup.value ||
     first.kind !== "image" ||
     !first.source ||
     !list.every((a) => a.kind === "image" && a.source === first.source)
@@ -57,7 +61,14 @@ function captionText(a: SampleAsset) {
 }
 </script>
 <template>
-  <div class="sample-assets" :class="{ 'sample-assets-overview': overview }">
+  <div
+    class="sample-assets"
+    :class="{
+      'sample-assets-overview': overview,
+      'image-group': imageGroup,
+      'image-quad': imageGroup && assets.length === 4,
+    }"
+  >
     <figure
       v-for="asset in assets"
       :key="`${asset.kind}:${asset.path}:${retryToken || ''}`"
@@ -84,9 +95,7 @@ function captionText(a: SampleAsset) {
           loading="lazy"
           @error="markAssetFailed(asset.path, $event)"
         /><span class="image-action"
-          ><Icon name="image" :size="15" />点击放大<span
-            >{{ asset.width }} × {{ asset.height }}</span
-          ></span
+          ><Icon name="image" :size="15" />点击放大</span
         >
       </button>
       <audio
@@ -165,9 +174,9 @@ function captionText(a: SampleAsset) {
 </template>
 <style scoped>
 .sample-assets {
-  margin: 20px 0;
+  margin: var(--ui-space-lg) 0;
   display: grid;
-  gap: 16px;
+  gap: var(--ui-space);
 }
 .sample-media {
   margin: 0;
@@ -178,8 +187,10 @@ function captionText(a: SampleAsset) {
   max-width: 100%;
   padding: 0;
   text-align: left;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: var(--reader-rule);
+  position: relative;
+  width: 100%;
+  border-radius: var(--reader-control-radius);
   overflow: hidden;
   background: var(--surface);
 }
@@ -189,25 +200,21 @@ function captionText(a: SampleAsset) {
 .image-action {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-icon);
+  position: absolute;
+  inset: auto 5px 5px auto;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity var(--motion-fast);
   min-height: 38px;
-  padding: 6px 10px;
+  padding: var(--ui-space-icon) var(--reader-gap);
   color: var(--accent-text);
-  font-size: 12px;
+  font-size: var(--ui-text-meta);
   background: var(--surface-subtle);
-}
-.image-action > span {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.sample-image-button img {
-  border-radius: 0;
 }
 @media (max-width: 700px) {
   .image-action {
-    min-height: 44px;
+    min-height: var(--ui-touch-target);
   }
 }
 .sample-media img,
@@ -215,7 +222,17 @@ function captionText(a: SampleAsset) {
   max-width: 100%;
   height: auto;
   display: block;
-  border-radius: 6px;
+  border-radius: var(--ui-control-radius);
+}
+.sample-media .sample-image-button img {
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 0;
+}
+.sample-image-button:hover .image-action,
+.sample-image-button:focus-visible .image-action {
+  opacity: 1;
 }
 .sample-media video {
   /* 小分辨率原片也需要足够大的原生播放控件。 */
@@ -228,10 +245,7 @@ function captionText(a: SampleAsset) {
 .sample-assets-overview .sample-media:not(.image-media) {
   grid-column: 1 / -1;
 }
-.sample-assets-overview .sample-image-button,
-.sample-assets-overview img {
-  width: 100%;
-}
+
 .sample-assets-overview video {
   width: 100%;
   max-height: 320px;
@@ -257,32 +271,71 @@ function captionText(a: SampleAsset) {
   width: 100%;
   max-width: 680px;
 }
-.sample-media figcaption,
-.media-source {
-  margin-top: 8px;
-  font-size: 12px;
+.sample-media figcaption {
+  line-height: var(--reader-leading-caption);
+  margin-top: var(--ui-space-sm);
+  font-size: var(--ui-text-meta);
   color: var(--muted);
 }
 .sample-file {
   display: inline-flex;
 }
 .media-error {
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: var(--ui-space-md);
+  border: var(--reader-rule);
+  border-radius: var(--ui-control-radius);
   color: var(--muted);
 }
 .media-transcript {
-  margin-top: 12px;
+  margin-top: var(--ui-space-md);
 }
 .media-transcript summary {
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--ui-text-meta);
   font-weight: 600;
 }
 .media-transcript pre {
-  margin-top: 10px;
+  margin-top: var(--reader-gap);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.media-source {
+  min-height: 0;
+  margin-top: var(--ui-space-xs);
+  font-size: var(--reader-text-credit);
+  display: inline-flex;
+  color: var(--muted);
+}
+.lesson-credit {
+  display: flex;
+  gap: var(--ui-space-xs);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--reader-text-credit);
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 7px;
+}
+.lesson-credit:hover {
+  color: var(--accent-text);
+}
+
+.sample-assets.image-group {
+  margin-bottom: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-md) var(--reader-space-compact);
+}
+.image-group figcaption {
+  margin: 5px 0 0;
+}
+.sample-assets.image-quad {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--reader-gap);
+}
+@media (max-width: 1050px) {
+  .sample-assets.image-quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 </style>

@@ -1,5 +1,18 @@
 # 更新说明
 
+## 2026-12-19 · 补充公共样式的维护及验收规范
+
+- artifacts/2026-12-19-detail-reader/SPEC.md 第 6 节记录基础变量、阅读变量、组件私有样式的职责和修改入口，明确禁止按评测 ID 或截图坐标定位，补充原生断点及滚动定位的验收方法。
+- 在正式页面临时覆盖字号、内距、圆角及顶栏和导航高度，公共样式传播与锚点补偿检查通过。测试使用短视口保证目标有足够的页尾空间，不改变产品页面。
+
+## 2026-12-19 · 统一详情和案例的设计变量及组件样式
+
+- src/styles/tokens.css、base.css、layout.css 补齐全站文字与间距级别，页眉和菜单共用顶栏高度。新增 src/styles/reader-tokens.css，由 sample-viewer.css 随详情或指南加载，统一阅读字号、行距、分隔线、圆角及内容留白，保留定稿中不同职责的视觉尺寸。
+- src/components/BenchmarkDetailHeader.vue、DetailNavigation.vue、SourceList.vue 接管各自的标题、发布信息、吸顶导航和出处排版。src/styles/detail.css、detail-reading.css 移除重复覆盖和单独的锚点偏移值，合并窄屏规则，统一折叠行、正文和评分样式。
+- src/components/SampleViewer.vue、SampleMedia.vue、src/styles/sample-viewer.css 根据短题名和媒体类型决定布局，图片组与放大按钮由媒体组件负责，保留完整的图片描述与来源。src/styles/swe-bench-pilot.css 接管图解内部图注，公共组件不依赖具体评测。
+- src/composables/detailReading.ts、src/lib/deferredDetailAnchor.ts 以顶栏与导航的实测高度更新定位线，原生锚点、路由和章节高亮共用计算结果。清理旧的固定高度补偿，保留定稿的章节和页底判断容差。
+- tests/browser/layout.test.ts 增加变更变量后不同区块同步更新、吸顶高度变化后跳转引用与批量展开的实测。此次变更以 a34190d 为基线，未修改卡片数据、原文、许可或媒体文件。
+
 ## 2026-12-19 · 补充目录跨断点回归证据
 
 - artifacts/2026-12-19-detail-reader/QA.md 补充 Linux 校验失败链接、筛选栏缺失时 190 / 743 px 的前后宽度和十轮无等待复测。更新 CSS 包体数据与本机 31 项浏览器全通过结果。重建完整静态站后，三张详情页截图连续两次逐像素差异均为 0。
