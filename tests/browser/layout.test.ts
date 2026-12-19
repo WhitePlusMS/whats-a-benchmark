@@ -793,6 +793,17 @@ test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏�
   };
   await cite.click();
   await check();
+  // 暂停旧动画，避免自然结束被误判为再次点击取消了它。
+  const first = await page.evaluateHandle(() => {
+    const animation = document.activeElement!
+      .getAnimations()
+      .find((a) => a.id === "detail-citation")!;
+    animation.pause();
+    return animation;
+  });
+  await cite.click();
+  await page.waitForFunction((a) => a.playState === "idle", first);
+  await check();
   await page.locator("#sources > summary").click();
   await cite.click();
   await check();
@@ -871,7 +882,22 @@ test("直达嵌套来源，展开全文后切题保留内层状态", async (t) =
     .first()
     .getAttribute("id");
   assert.ok(id);
-  await page.goto(page.url() + "#" + id);
+  const order = await page.locator("#sources").evaluateHandle((outer) => {
+    const changes: string[] = [];
+    const observer = new MutationObserver((records) => {
+      for (const event of records)
+        changes.push(event.target === outer ? "sources" : "location");
+      observer.disconnect();
+    });
+    observer.observe(outer, { subtree: true, attributeFilter: ["open"] });
+    return changes;
+  });
+  await page
+    .locator('#score a[href$="#' + id + '"]')
+    .first()
+    .evaluate((link: HTMLAnchorElement) => link.click());
+  await page.locator("#sources[open] .source-locations[open]").first().waitFor();
+  assert.deepEqual(await order.jsonValue(), ["sources", "location"]);
   await page.reload();
   await page
     .locator("#sources[open] .source-locations[open] li[id='" + id + "']")

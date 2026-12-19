@@ -1,9 +1,11 @@
 /** 收起的段落必须先展开，才能测量落点并聚焦链接。 */
 export function prepareAnchorTarget(hash: string) {
   const target = document.getElementById(hash.slice(1));
+  const folds: HTMLDetailsElement[] = [];
   for (let node = target; node; node = node.parentElement) {
-    if (node instanceof HTMLDetailsElement) node.open = true;
+    if (node instanceof HTMLDetailsElement) folds.push(node);
   }
+  for (const fold of folds.reverse()) fold.open = true;
 
   const page = target?.closest(".detail-page");
   if (page && target?.closest(".reader-row")) focusDetailCitation(target);
