@@ -1,13 +1,13 @@
 {
   "benchmarkId": "interactionbench",
   "reviewedAt": "2026-12-19",
-  "contentSha256": "f9ceb652ac48a577fed1ec7f72a4a3c84f8508255036fc28266d01f1ca7731a9",
+  "contentSha256": "6debd1e7e60bff7a2df5ba18d3cf04ad70c0cace0c7390d1ff9e22a49648c7f6",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "用户让助手在狗上床时提醒。它要持续看视频，等事件真的发生才开口。",
+        "summary": "AI 持续观看视频，根据用户要求回答问题、发送提醒或更新进展，条件未满足时保持安静。",
         "task": "回答问题、触发提醒或持续更新，必要时全程保持安静。",
         "sourceUrls": [
           "https://arxiv.org/abs/2610.05775",
@@ -15,8 +15,8 @@
         ]
       },
       "observed": {
-        "location": "论文与交互类型、作者评分代码说明",
-        "finding": "论文同时测试响应时机与不应响应的场景。"
+        "location": "论文摘要 · 视频助手的应答条件",
+        "finding": "论文同时测试响应时机与不应响应的场景。原文 “A video assistant must speak when its instruction warrants a response and stay silent otherwise.”"
       },
       "evidence": [
         "https://arxiv.org/abs/2610.05775",
@@ -114,7 +114,7 @@
       "claim": {
         "status": "unknown",
         "license": "未确认所有视频的二次分发许可。",
-        "scope": "仅概述任务和必要的核验字段，原件见来源。",
+        "scope": "仅摘录指令和带时间的参考回答，视频保留原链接。",
         "boundaries": [
           "保留数据仓库中的原片链接。"
         ],
@@ -138,7 +138,7 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "test · HI_qYgbGen8#0。可查看「狗上床时提醒我」及出处。",
+        "reason": "可对照原视频、用户指令和作者标注的提醒时刻。",
         "url": "https://huggingface.co/datasets/InteractionBench/InteractionBench/blob/ae2b9436f1731a1f7c65e49bb18e209450271289/items.jsonl#L344",
         "sourceUrls": [
           "https://huggingface.co/datasets/InteractionBench/InteractionBench/blob/ae2b9436f1731a1f7c65e49bb18e209450271289/items.jsonl#L344",
@@ -162,7 +162,7 @@
       "status": "passed",
       "claim": {
         "name": "实时交互得分",
-        "description": "一般交互同时考查内容、及时性和静默合规，用调和平均合并。延迟会降低及时性，过早或重复发言会降低静默合规分。",
+        "description": "普通题先对及时性和静默合规得分取调和平均，再与内容准确率取算术平均。连续评论题只看内容准确率，纯静默题只看静默合规得分。",
         "direction": "higher",
         "sourceUrls": [
           "https://github.com/Espere-1119-Song/InteractionBench#metric",
@@ -170,8 +170,8 @@
         ]
       },
       "observed": {
-        "location": "作者评分代码说明、论文与交互类型",
-        "finding": "作者分别列内容、响应延迟与静默约束，并区分特殊题型。"
+        "location": "作者仓库 README · Metric 的 Total 公式及下一句",
+        "finding": "Total = mean(Accuracy, harmonic_mean(TA, SC))。评论题只计 Accuracy，纯静默题只计 SC。"
       },
       "evidence": [
         "https://github.com/Espere-1119-Song/InteractionBench#metric",

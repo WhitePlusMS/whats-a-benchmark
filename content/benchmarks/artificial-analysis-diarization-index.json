@@ -3,7 +3,7 @@
   "status": "published",
   "order": 30120,
   "name": "Artificial Analysis Diarization Index",
-  "subtitle": "分清每个词是谁说的",
+  "subtitle": "多人对话的说话人归属错误率",
   "track": "specialized",
   "category": "speech-asr",
   "tags": [
@@ -24,7 +24,7 @@
   "researchStatus": "pass-with-limitations",
   "releaseDate": "2026-12-10",
   "officialDefinition": {
-    "summary": "几个人共用一个麦克风开会，转写接口要分清每一个词是谁说的。",
+    "summary": "AI 转写多人英语对话，给每个词标注说话人，再与参考标注对照，统计分错或漏标的比例。",
     "task": "根据语音时间和说话人标签检查逐词归属。",
     "sourceUrls": [
       "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
@@ -71,7 +71,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "Microsoft NOTSOFAR-1 示例标注 CC BY 4.0。",
-    "scope": "仅概述任务和必要的核验字段，原件见来源。",
+    "scope": "仅摘录官方对示例的说明，会议录音保留微软数据集的来源标注。",
     "boundaries": [
       "仅链接该段录音，许可范围不扩展至私有对话。"
     ],
@@ -82,7 +82,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "官方非计分音频 · 第三段。可查看「共用一支麦克风的会议」及出处。",
+    "reason": "可试听三段公开录音中的会议片段。发布方未提供这段录音的逐词答案，也未用它计分。",
     "url": "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
     "sourceUrls": [
       "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
@@ -92,7 +92,7 @@
   },
   "metric": {
     "name": "词级说话人归属错误率 WDER",
-    "description": "参考词被归错人或对应时刻未找到发言人都算错。分别汇总 2 人、3 至 4 人、5 至 8 人三档错误率，再等权平均。",
+    "description": "参考词归错人或未匹配到说话人都算错。v1.1 中，如果多人和一个词重叠的时间并列最长，只有正确说话人在其中，且所有并列者在该词期间都确实发言，才算正确。分别计算 2 人、3 至 4 人、5 至 8 人三组的错误率，再取等权平均。",
     "direction": "lower",
     "sourceUrls": [
       "https://artificialanalysis.ai/methodology/speech-to-text#diarization-evaluation"
@@ -123,7 +123,24 @@
       "role": "definition"
     }
   ],
-  "related": [],
+  "related": [
+    {
+      "id": "aa-wer",
+      "label": "AA-WER",
+      "detail": "AA-WER 检查转写的词是否正确，WDER 检查词归给了谁。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index"
+      ]
+    },
+    {
+      "id": "notsofar-1",
+      "label": "NOTSOFAR-1",
+      "detail": "第三段试听来自微软会议语料，未用于计算该指数。",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index"
+      ]
+    }
+  ],
   "verifiedAt": "2026-12-19",
   "updatedAt": "2026-12-19",
   "sampleSet": {
@@ -133,15 +150,10 @@
         "id": "artificial-analysis-diarization-index-example",
         "title": "共用一支麦克风的会议",
         "type": "record",
-        "prompt": "听 Microsoft NOTSOFAR-1 的会议节选，标明每段话是谁说的。",
+        "prompt": "试听 Microsoft NOTSOFAR-1 的会议片段，按时间标出每个词是谁说的。多人同时开口时，留意各自的发言区间。",
         "promptOrigin": "editorial",
-        "answer": "输出应包含各词的时间和说话人。该节选没有公开完整逐词答案。",
-        "explanation": "只看转写文字无法判断说话人是否分对。这段录音用于演示，不计入榜单。",
-        "raw": {
-          "source": "Microsoft NOTSOFAR-1",
-          "scored": false,
-          "clip": 3
-        },
+        "explanation": "这段录音仅供试听，不参与计分，也没有公开逐词参考答案。即使转写的文字正确，把词分给了另一位发言人仍会记错。",
+        "raw": "An in-person meeting on one shared microphone.",
         "source": "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
         "references": [
           {

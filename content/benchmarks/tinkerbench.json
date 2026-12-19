@@ -3,7 +3,7 @@
   "status": "published",
   "order": 30050,
   "name": "TinkerBench",
-  "subtitle": "用有限预算训练小模型",
+  "subtitle": "预算内的小模型训练",
   "track": "llm",
   "category": "agents",
   "tags": [
@@ -23,7 +23,7 @@
   "researchStatus": "pass-with-limitations",
   "releaseDate": "2026-12-18",
   "officialDefinition": {
-    "summary": "让智能体训练一个小模型去完成新任务，同时看它做得多好、每次使用要花多少钱。",
+    "summary": "AI 在预算内训练一个小模型，再用训练时没见过的题目检查它的答题质量和使用成本。",
     "task": "在预算内选择底模、准备数据、微调并交付学生模型。",
     "sourceUrls": [
       "https://thinkingmachines.ai/news/tinkerbench/"
@@ -31,7 +31,7 @@
   },
   "taskContract": {
     "input": "训练预算、任务说明和可用示例。",
-    "output": "把最终检查点写入 model.json，学生模型接受留出测试。",
+    "output": "将训练后模型的检查点地址写入 model.json，供评测程序加载模型。",
     "environment": "SVG 重建题有 250 美元训练额度。AA 另用 Stirrup，每次最多 22 小时。",
     "sourceUrls": [
       "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
@@ -39,10 +39,10 @@
     ]
   },
   "dataProfile": {
-    "summary": "公开样例用于理解输入和输出格式，实际检查使用留出数据。",
+    "summary": "训练示例展示输入和目标输出，评测另用未参与训练的数据。",
     "disclosure": "partial",
     "scale": [
-      "AA 评测有 20 项任务，每项运行 2 次。"
+      "共 20 项任务，其中 10 项公开。AA 对每项任务运行 2 次。"
     ],
     "splits": [],
     "fields": [
@@ -70,7 +70,7 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "未确认全部训练材料的统一授权。",
-    "scope": "仅概述任务和必要的核验字段，原件见来源。",
+    "scope": "仅展示模型地址的填写示例，图片和矢量文件见原任务。",
     "boundaries": [
       "原图及参考文件均链接至作者仓库。"
     ],
@@ -81,7 +81,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "公开示例 · svg-reconstruction。可查看「从图片还原矢量图」及出处。",
+    "reason": "可对照示例图片、对应的 SVG 文件和训练任务规定的交付格式。",
     "url": "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
     "sourceUrls": [
       "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
@@ -91,7 +91,7 @@
   },
   "metric": {
     "name": "Pareto Lift",
-    "description": "比较微调模型在质量和推理成本上，相对未训练底模新增了多少优势区域，再对重复与任务取平均。零分表示没有增加优势。",
+    "description": "在不同的推理成本下，比较微调模型与原模型能达到的最佳质量。把微调后新增的质量与成本优势按面积计分，再对各次运行和任务取平均。没有改善时得 0 分。",
     "direction": "higher",
     "sourceUrls": [
       "https://thinkingmachines.ai/news/tinkerbench/",
@@ -145,13 +145,9 @@
         "type": "record",
         "prompt": "用示例图片和对应的矢量文件训练小模型，让它面对新图片也能写出静态 SVG。",
         "promptOrigin": "editorial",
-        "answer": "训练智能体交付检查点。学生模型每次只输出一份符合指定语法的 SVG。",
+        "answer": "训练完成后，把检查点地址写入 /app/model.json。评测程序加载该模型后，每张新图片只生成一份符合要求的静态 SVG。",
         "explanation": "对照 00.png 和 00.svg 可看懂格式。测试时比较渲染效果，同时计算推理成本。",
-        "raw": {
-          "input": "00.png",
-          "reference": "00.svg",
-          "budget_usd": 250
-        },
+        "raw": "{\"checkpoint\": \"tinker://.../sampler_weights/...\"}",
         "source": "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
         "references": [
           {

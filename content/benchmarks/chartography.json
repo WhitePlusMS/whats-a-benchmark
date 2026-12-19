@@ -35,11 +35,13 @@
   },
   "taskContract": {
     "input": "一张图表图像和对应文本问题。",
-    "output": "以文本交付读数、比较结果或题目要求的领域判断，单位与精度按题目。",
+    "output": "按指定单位与精度作答。v1.1 工程题要求将答案单独写入 answer.md，不附解题过程。",
     "environment": "静态图表问答，官方用 Inspect AI 编排评测；运行时应对齐裁判模型、重复次数和配置。",
     "sourceUrls": [
       "https://github.com/surge-ai/chartography",
-      "https://huggingface.co/datasets/surgeai/chartography"
+      "https://huggingface.co/datasets/surgeai/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml"
     ]
   },
   "dataProfile": {
@@ -49,7 +51,7 @@
       "正式数据集包含 100 个任务、12 个领域。"
     ],
     "splits": [
-      "Hugging Face 数据集显示单一 test split；未声明训练集或验证集。"
+      "正式评测共 100 题，v1.1 只公开 2 道示例题。"
     ],
     "fields": [
       "任务记录包含 task_id、prompt、golden_answer、chart_path、domain_combined、source_type 和 source_url。"
@@ -60,18 +62,20 @@
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
-      "https://github.com/surge-ai/chartography"
+      "https://github.com/surge-ai/chartography",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "可从 v1.1 的工程题目录查看原任务和评分配置。旧数据入口的访问限制需另行核对。"
+      "v1.1 公开了 100 题中的 2 题。可逐题查看任务说明和评分配置，完整题集的申请方式见数据卡。"
     ],
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
       "https://github.com/surge-ai/chartography",
-      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1"
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ],
     "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1"
   },
@@ -87,7 +91,8 @@
     "sourceUrls": [
       "https://huggingface.co/datasets/surgeai/chartography",
       "https://github.com/surge-ai/chartography",
-      "https://surgehq.ai/terms-of-service"
+      "https://surgehq.ai/terms-of-service",
+      "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
     ]
   },
   "sampleAccess": {
@@ -190,6 +195,11 @@
       "label": "原评分配置",
       "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml",
       "role": "code"
+    },
+    {
+      "label": "Chartography v1.1 数据卡",
+      "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md",
+      "role": "data"
     }
   ],
   "researchNotes": [
@@ -248,13 +258,13 @@
         "title": "工程图表：下游防护宽度",
         "type": "text",
         "promptOrigin": "editorial",
-        "prompt": "请打开同题工程图。出水管直径 48 英寸、流量 73 立方英尺每秒，问下游块石防护铺面的最小宽度是多少英尺？",
-        "raw": "30 feet",
-        "answer": "30 feet\n作者接受区间：29–31 英尺",
-        "explanation": "题目要的是铺面宽度，而不是防护长度或块石粒径。原始数据区仅引公开答案短句；完整题图和评分说明见作者论文。",
-        "source": "https://surgehq.ai/blog/chartography",
+        "prompt": "请打开同题工程图。出水管直径 48 英寸、流量 73 立方英尺每秒，问下游块石防护铺面的最小宽度是多少英尺？结果四舍五入到整数英尺，只将答案写入 answer.md。",
+        "raw": "Write only the answer itself, with no explanation.",
+        "answer": "30 英尺。",
+        "explanation": "请读下游铺面的宽度，留意别误读为长度或块石粒径。评分配置接受 29 至 31 英尺。",
+        "source": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
         "license": "本站用中文整理案例及公开数值，未转载博客英文题面及原图。数据卡许可不自动覆盖第三方图表。",
-        "split": "official blog Example 1 · engineering design chart · no dataset row id exposed",
+        "split": "v1.1 · stem_civil_environmental_engineering_379cb4d1",
         "excerpt": true,
         "references": [
           {

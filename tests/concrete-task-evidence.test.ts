@@ -241,7 +241,36 @@ test("AA v5.1 四组等权，物理评测取代 CritPt，案例来自成员卡",
   }
   const entries = await Promise.all(members.map(({ id }) => load(id)));
   const catalog = new Map(entries.map(({ item }) => [item.id, item]));
-  assert.equal(compositionSample(item, catalog)?.id, "automationbench-aa");
+  const selected = compositionSample(item, catalog);
+  assert.equal(selected?.id, "automationbench-aa");
+  const tasks = entries.find(({ item }) => item === selected)?.sampleFile;
+  assert.ok(selected && tasks);
+  assert.equal(tasks.samples[0].id, "finance-overdue-jigsaw");
+  assert.ok(tasks.samples.some(({ id }) => id === "official-case-automationbench-aa"));
+  const { shown } = await renderDefault(selected, tasks, item.id);
+  assert.match(shown, /HC-4001/);
+  assert.match(selected.taskContract.environment, /50 轮/);
+  assert.match(selected.metric.description, /报错.*0 分/);
+});
+
+test("公开案例保留源字段和嵌套结构，试听片段没有虚构答案", async () => {
+  const first = async (id: string) => (await load(id)).sampleFile!.samples[0];
+  const forecast = (await first("futuresim")).raw;
+  assert.ok(forecast && typeof forecast === "object");
+  assert.equal(forecast.question_start_date, "2026-01-02");
+  assert.ok(!("start" in forecast));
+  assert.deepEqual((await first("charades")).raw, {
+    id: "K8MZH",
+    actions: "c104 1.70 8.00",
+  });
+  const alert = (await first("interactionbench")).raw;
+  assert.ok(alert && typeof alert === "object");
+  assert.deepEqual(alert.answers, [
+    { time_s: 26.9, content: "On the bed", evidence_time_s: null },
+  ]);
+  const demo = await first("artificial-analysis-diarization-index");
+  assert.equal(demo.answer, undefined);
+  assert.match(demo.explanation ?? "", /不参与计分/);
 });
 
 test("AA v5.0.2 九项权重不漂移，默认复用完整正式任务而非指数自造题", async () => {

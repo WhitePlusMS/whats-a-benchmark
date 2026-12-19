@@ -108,8 +108,8 @@
     ]
   },
   "metric": {
-    "name": "All-pass / Mean Pass（AA 实施）",
-    "description": "AA 每题独立作答五次。All-pass 是 500 次作答中所有细则均通过的比例；Mean Pass 先算每次的细则通过率，再对任务和重复等权平均。",
+    "name": "All-pass / Criterion Pass Rate（AA v1.1）",
+    "description": "100 题各独立作答 5 次，每条细则按多数评审意见判定。All-pass 是全部细则都通过的作答占 500 次的比例。Criterion Pass Rate 先算每次作答通过的细则比例，再对各题及各次作答等权平均。报错或缺失的作答记 0 分。",
     "direction": "higher",
     "sourceUrls": [
       "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -218,7 +218,7 @@
       "role": "data"
     },
     {
-      "label": "FDIC 季度报告 · 第 1 页",
+      "label": "FDIC 季度报告 · 第 1 至 3、11、19 至 21 页",
       "url": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/03d543ff-bdae-448c-9f3a-39d0ea1b2597_b5d91c2a-227e-49e9-a6a0-c47576e333ae_37489717-0a7b-4bb3-ab0a-89eb8ba9fff5.pdf",
       "role": "data"
     }
@@ -289,6 +289,34 @@
     "retrievedAt": "2026-12-19",
     "samples": [
       {
+        "id": "fdic-quarterly-briefing",
+        "title": "向董事会汇报银行业季度表现",
+        "type": "record",
+        "prompt": "根据 FDIC 2024 年第二季度报告为董事会写简报。说明全行业净利润及环比变化、净息差走势和不同贷款的资产质量。比较社区银行与全行业的盈利和信贷质量，再查找旧金山地区与全国的可比数据。",
+        "promptOrigin": "editorial",
+        "answer": "可核对的要点包括全行业净利润 715 亿美元，环比增加 73 亿美元，净息差下降 1 个基点至 3.16%。社区银行净利润 64 亿美元，环比增加 1.1%，净息差上升 7 个基点至 3.30%。全行业逾期至少 90 天或停止计息的贷款占 0.91%，社区银行为 0.61%。非自用商业房地产贷款的该项比例为 1.77%，信用卡净核销率为 4.82%。旧金山地区的资产回报率为 1.47%，全行业为 1.20%。",
+        "explanation": "第 1 至 3 页和第 19 至 21 页分别报告全行业与社区银行数据。第 11 页表 III-A 按地区列出资产回报率。逾期或停息贷款占比反映问题贷款的存量，净核销率反映已确认的损失，比较时要区分这两类指标。",
+        "raw": {
+          "publicTaskId": "e2f3114a-83de-469c-b2e8-dc2b6d7dadf1",
+          "title": "FDIC quarterly banking briefing",
+          "domain": "Finance/Investing"
+        },
+        "source": "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
+        "references": [
+          {
+            "label": "FDIC 报告原件",
+            "url": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/03d543ff-bdae-448c-9f3a-39d0ea1b2597_b5d91c2a-227e-49e9-a6a0-c47576e333ae_37489717-0a7b-4bb3-ab0a-89eb8ba9fff5.pdf"
+          },
+          {
+            "label": "Surge 任务目录",
+            "url": "https://github.com/surge-ai/gdp-pdf/tree/9a4a907/tasks/finance_investing_14482bbd"
+          }
+        ],
+        "license": "中文概述及报告定位，原始 PDF 仅链接。",
+        "split": "AA v1.1 · FDIC quarterly banking briefing",
+        "excerpt": true
+      },
+      {
         "id": "official-paper-case-gdp-pdf-manufacturing",
         "title": "钛合金管钻孔的钻头轮廓建议",
         "type": "record",
@@ -349,34 +377,6 @@
         ],
         "license": "引用 AA 公开案例的 ID、分类、标题和文件链接；题面为中文整理，不复制英文原文、模型输出、裁判细则或附件。",
         "split": "AA 官方公开案例 · Task 4 · 历史示例，未核定为 Surge v1.1",
-        "excerpt": true
-      },
-      {
-        "id": "fdic-quarterly-briefing",
-        "title": "向董事会汇报银行业季度表现",
-        "type": "record",
-        "prompt": "为董事会概括季度盈利、净息差与资产质量，并给出报告中的数字依据。",
-        "promptOrigin": "editorial",
-        "answer": "报告首页给出的 2024 年第二季度净利润为 715 亿美元，比上一季度增加 73 亿美元。",
-        "explanation": "71.5 billion 是当季总额，7.3 billion 是环比增量。两项数字只核验盈利部分，完整简报还需说明息差与资产质量。",
-        "raw": {
-          "task_id": "e2f3114a-83de-469c-b2e8-dc2b6d7dadf1",
-          "page": 1,
-          "net_income_usd_billion": 71.5
-        },
-        "source": "https://artificialanalysis.ai/evaluations/gdp-pdf#example-tasks",
-        "references": [
-          {
-            "label": "FDIC 报告原件",
-            "url": "https://artificialanalysiscdn.com/evaluations/gdp-pdf/3d3981fb7ace5d0e551f6f45b5c98e5d6b599541/03d543ff-bdae-448c-9f3a-39d0ea1b2597_b5d91c2a-227e-49e9-a6a0-c47576e333ae_37489717-0a7b-4bb3-ab0a-89eb8ba9fff5.pdf"
-          },
-          {
-            "label": "Surge 任务目录",
-            "url": "https://github.com/surge-ai/gdp-pdf/tree/9a4a907/tasks/finance_investing_14482bbd"
-          }
-        ],
-        "license": "中文概述及报告定位，原始 PDF 仅链接。",
-        "split": "AA v1.1 · FDIC quarterly banking briefing",
         "excerpt": true
       }
     ]

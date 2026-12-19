@@ -3,7 +3,7 @@
   "status": "published",
   "order": 30020,
   "name": "RuneBench",
-  "subtitle": "在游戏中自主练级",
+  "subtitle": "游戏中的自主规划与操作",
   "track": "llm",
   "category": "agents",
   "tags": [
@@ -22,7 +22,7 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "AI 自己找树、选工具、规划路线，在限定时间里提高角色的伐木效率。",
+    "summary": "AI 用代码控制游戏角色，在限定时间内尝试不同策略，提高技能经验的增长速度或赚取金币。",
     "task": "用代码操作游戏角色完成单项技能或金币挑战。",
     "sourceUrls": [
       "https://maxbittker.github.io/runebench/",
@@ -71,7 +71,7 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "未确认游戏美术及录像的转载授权。",
-    "scope": "仅概述任务和必要的核验字段，原件见来源。",
+    "scope": "仅摘录本次伐木的等级、经验和峰值速率，录像由作者托管。",
     "boundaries": [
       "视频保留作者链接。"
     ],
@@ -82,7 +82,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "作者运行 · Codex 5.3。可查看「半小时内提高伐木效率」及出处。",
+    "reason": "可查看伐木任务说明、逐次采样记录和同一次挑战的录像。",
     "url": "https://github.com/MaxBittker/runebench/blob/506b9086a89e64ca2a809ff743cb674bd18bd48a/results/skills-30m/codex53.json",
     "sourceUrls": [
       "https://github.com/MaxBittker/runebench/blob/506b9086a89e64ca2a809ff743cb674bd18bd48a/results/skills-30m/codex53.json",
@@ -92,7 +92,7 @@
   },
   "metric": {
     "name": "峰值经验速率",
-    "description": "技能榜以 15 秒为窗口找出最高经验增长速率。金币任务另按金币目标比较。",
+    "description": "技能任务每隔 15 秒采样一次。将相邻两次的经验增量乘以 4 换算成每分钟增量，再除以游戏速度倍率 8 和经验倍率 25，取最高值。金币任务另按金币目标计分。",
     "direction": "higher",
     "sourceUrls": [
       "https://maxbittker.github.io/runebench/",
@@ -101,9 +101,10 @@
   },
   "limitations": [
     {
-      "text": "技能、时限和服务器设置都会影响结果，单项峰值不能当作开放世界综合分。",
+      "text": "RuneScapeBench 仅作检索线索。Prime Intellect 报告汇总了 30 分钟开放世界挑战的技能对数分，无法与这里单项技能的每分钟经验峰值直接比较。",
       "sourceUrls": [
-        "https://maxbittker.github.io/runebench/"
+        "https://www.primeintellect.ai/papers/intellect-4.pdf",
+        "https://github.com/MaxBittker/runebench/blob/506b9086a89e64ca2a809ff743cb674bd18bd48a/generate-tasks.ts#L155-L166"
       ]
     }
   ],
@@ -127,6 +128,11 @@
       "label": "同场伐木录像",
       "url": "https://rs-videos.bjj.nyc/30m/codex53/woodcutting.mp4",
       "role": "data"
+    },
+    {
+      "label": "Prime Intellect 报告中的 RuneScapeBench",
+      "url": "https://www.primeintellect.ai/papers/intellect-4.pdf",
+      "role": "paper"
     }
   ],
   "related": [],
@@ -141,8 +147,8 @@
         "type": "record",
         "prompt": "从 1 级、0 经验开始，在半小时内寻找高效的伐木策略。",
         "promptOrigin": "editorial",
-        "answer": "这次记录达到 77 级，累计 218,187 经验，峰值速率字段为 338。",
-        "explanation": "比较固定窗口内的经验增长。结尾的经验总量无法直接还原峰值。",
+        "answer": "这次挑战达到 77 级，累计获得 218,187 点经验。折算后的峰值为每分钟 338 点经验。",
+        "explanation": "经验增长最快的 15 秒增加了 16,875 点。按 16,875 × 4 ÷ 8 ÷ 25 计算，结果为 337.5，取整后与记录中的 338 一致。",
         "raw": {
           "finalXp": 218187,
           "finalLevel": 77,

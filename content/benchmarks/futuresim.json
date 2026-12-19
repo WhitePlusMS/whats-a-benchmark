@@ -3,7 +3,7 @@
   "status": "published",
   "order": 30010,
   "name": "FutureSim",
-  "subtitle": "随新闻修正预测",
+  "subtitle": "动态事件预测",
   "track": "llm",
   "category": "agents",
   "tags": [
@@ -21,7 +21,7 @@
   "researchStatus": "pass-with-limitations",
   "releaseDate": "2026-05-14",
   "officialDefinition": {
-    "summary": "比赛还没打完，AI 要按当时能读到的新闻预测决赛对手，之后再根据新赛果修正判断。",
+    "summary": "AI 按日期查阅当时已公开的新闻，预测事件结果，再随新消息调整候选答案和概率。",
     "task": "随模拟日期推进，更新候选答案及其概率。",
     "sourceUrls": [
       "https://arxiv.org/abs/2605.15188",
@@ -48,7 +48,7 @@
     "fields": [
       "qid",
       "question_title",
-      "start",
+      "question_start_date",
       "resolution_date",
       "answer"
     ],
@@ -72,7 +72,7 @@
   "reusePolicy": {
     "status": "unknown",
     "license": "未确认新闻及赛事材料的统一转载许可。",
-    "scope": "仅概述任务和必要的核验字段，原件见来源。",
+    "scope": "仅摘录题目、日期和结果，不转载新闻正文。",
     "boundaries": [
       "不转载新闻正文。"
     ],
@@ -83,7 +83,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "2026 Q1 · 第 0 行。可查看「谁将进入布里斯班女单决赛」及出处。",
+    "reason": "可对照首题的预测起点、结算日期和女子网球协会公布的决赛对阵。",
     "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
     "sourceUrls": [
       "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
@@ -92,7 +92,7 @@
   },
   "metric": {
     "name": "首选命中率与 Brier 技能分",
-    "description": "首选命中率检查排第一的答案。Brier 技能分按概率误差相对基准的改善衡量，给错误答案过高把握会受罚。",
+    "description": "首选命中率看排第一的答案是否正确。每个时间点，把正确答案的目标概率设为 1，其余设为 0。用 1 减去各项预测概率与目标之差的平方和，得到该时点的 Brier 技能分。任务鼓励提高各时点的累计得分，越早把高概率给对答案越有利。",
     "direction": "higher",
     "sourceUrls": [
       "https://openforecaster.github.io/futuresim/",
@@ -150,7 +150,10 @@
         "answer": "玛尔塔·科斯秋克（Marta Kostyuk）。",
         "explanation": "结算时核对对手身份。期间的预测还要看模型何时把较高概率给了正确人选。",
         "raw": {
-          "qid": 891998,
+          "qid": "891998",
+          "question_title": "Who will Aryna Sabalenka face in the Brisbane International women’s singles final by January 11, 2026?",
+          "question_start_date": "2026-01-02",
+          "resolution_date": "2026-01-09",
           "answer": "Marta Kostyuk"
         },
         "source": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
@@ -161,7 +164,7 @@
           }
         ],
         "license": "未确认新闻及赛事材料的统一转载许可。不转载新闻正文。",
-        "split": "2026 Q1 · 第 0 行",
+        "split": "2026 年第一季度 · 首条记录",
         "excerpt": true
       }
     ]
