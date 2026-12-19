@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-19 · 评测详情页定稿与重构基准
+
+- 在 artifacts/2026-12-19-detail-reader/ 增加 PLAN.md、SPEC.md 及 desktop.png、mobile.png、expanded.png，分别记录三段式详情页的重构步骤、交互与排版约束、桌面及手机默认态和展开态。三张截图均来自定稿原型，可用于比对成品，不参与站点构建。
+- 基于主线 4a74011 的 681 张卡和 1,209 条自有案例实施。定稿原型只有 670 张卡，不把离线快照当成正式内容源。
+
 ## 2026-12-19 · PR #178 终审修订及四项案例改进
 
 - content/brands.json 和 content/assets/logos/casia.png 改用中国科学院自动化研究所官网 ia_logo.png，核对下载文件与原件一致。PureDocBench 沿用 casia 引用，在 Chrome 中验证白色所名在原蓝底上完整可见。
