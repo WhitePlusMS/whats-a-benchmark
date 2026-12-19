@@ -16,7 +16,7 @@
 - automationbench-aa.json 恢复每次 50 轮与报错记零规则，补全催收、审批和汇总条件。gdp-pdf.json 恢复 Criterion Pass Rate、缺失和错误处理，按 FDIC 原报告补社区银行及地区比较。两卡把新版题目前置并保留旧编号。aa-intelligence-index-v5-1.json 说明默认成员案例。
 - chartography.json 补 2 道公开题的范围、任务 ID、交付文件和判分容差。gaia2.json 区分原版与派生版访问条件、翻译限制和评审设置。enterpriseops-gym.json 恢复四个验收对象的数组并明确设备迁移条件。frontierphysics.json 分开说明例题入口和 AA 采用范围。
 - content/reviews/ 更新九张新卡、AA v5.1、Gaia2、EnterpriseOps-Gym、NOTSOFAR-1 的同名记录，补原句、定位、实读数字与内容指纹。tests/concrete-task-evidence.test.ts 检查默认展示、历史题号、源字段结构和无参考答案的示例。
-- Arena Agent 现行工具信号由 #178 维护，本轮不重复修改。未重新运行第三方评测。
+- Arena Agent 现行工具信号由 #178 维护，本轮不重复修改。试合并 7c9645d 时发现 arena-agent.json 的更新日期冲突，统一采用 12 月 19 日，保留两边各自的数据和评分说明。未重新运行第三方评测。
 
 ## 2026-12-19 · 补齐九项评测与 AA 智能指数 v5.1
 
