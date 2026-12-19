@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-19 · 删除图解内已失效的移动端选择器
+
+- `src/styles/roboquest-pilot.css` 移除 `.image-action > span` 隐藏规则。公共图片按钮已不再渲染该文字节点，全库检索未发现其他调用。删除此规则不会改变图片、图注或放大按钮的显示。
+
 ## 2026-12-19 · 还原来源标题的悬停下划线
 
 - `src/styles/reader-tokens.css`、`src/styles/detail-reading.css`、`src/components/SourceList.vue` 共用 `--reader-underline-offset`。将鼠标移到来源标题时原本的 3 px 下划线偏移由浏览器默认值恢复，仍仅标题文字带下划线。
