@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-19 · 修复 WorldArena 画面无法在 Chrome 解码
+
+- content/benchmarks/worldarena.json 的两条案例改用 H.264 播放文件，三段图注明确标明转码。保留原始采集数据、样例编号、官方链接、许可、核验说明与文件大小记录，未用原型副本。
+- 在 content/assets/videos/ 中从原始 MP4V 本地转码新增 worldarena2-clean-table-ep0-h264.mp4、worldarena2-insert-cam-high-h264.mp4、worldarena2-insert-tactile-h264.mp4。FFmpeg 9.0.2 使用 libx264、CRF 17、fast、yuv420p、faststart。原文件保留。逐段解码前后均为 562 / 696 / 696 帧，分别为 640×480、640×480、400×700，时长未变。
+- tests/browser/layout.test.ts 对支持 H.264 的浏览器增加双案例三段视频加载与播放回归。缺少系统解码器时单独记录跳过，避免把格式兼容性错误当成来源缺失。
+
 ## 2026-12-19 · 保持首页按需加载
 
 - 在独立的主线构建和 PR 预览中核对浏览器请求。src/main.ts 改从 src/lib/deferredDetailAnchor.ts 复用定位高度计算，src/composables/detailReading.ts 保留详情视图独有的 Vue 状态与监听。避免首页因入口静态导入详情组合函数而拆出额外的 Vue 运行时请求。

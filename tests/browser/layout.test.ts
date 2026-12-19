@@ -906,3 +906,30 @@ test("缺答记录说明边界，无短题名时在中等宽度并排切题", as
     assert.ok(header.width <= header.available, String(width));
   }
 });
+
+test("WorldArena 两条任务的三段视频均可解码", async (t) => {
+  const page = await visit("/benchmarks/worldarena/");
+  t.after(() => page.close());
+  const supportsH264 = await page.evaluate(() =>
+    document.createElement("video").canPlayType('video/mp4; codecs="avc1.64001F"'),
+  );
+  if (!supportsH264) return t.skip("当前浏览器未提供 H.264 解码器");
+  const menu = page.getByRole("combobox", { name: "选择案例" });
+  await menu.waitFor();
+  for (const index of [0, 1]) {
+    if (index) await menu.selectOption({ index });
+    await page.waitForFunction((count) => {
+      const videos = document.querySelectorAll<HTMLVideoElement>(".lesson-main video");
+      return videos.length === count && Array.from(videos).every((el) => el.videoWidth && el.videoHeight);
+    }, index + 1, { timeout: 12000 });
+    for (const video of await page.locator(".lesson-main video").all()) {
+      const played = await video.evaluate(async (el: HTMLVideoElement) => {
+        el.muted = true;
+        await el.play();
+        el.pause();
+        return el.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !el.error;
+      });
+      assert.ok(played);
+    }
+  }
+});
