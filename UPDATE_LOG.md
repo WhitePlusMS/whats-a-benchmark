@@ -7,6 +7,10 @@
 - seed-tts-eval.json 分开列出作者说明的英文 1,000 条、普通话 2,000 条和固定镜像清单的 1,088 条、2,020 条，补普通话清单链接。按四字段记录与唯一编号分别计数，未推断差异原因。content/reviews/ 下六份同名记录同步指纹，另更新 Seed-TTS 规模、查证位置和证据。
 - npm run validate 通过。用本地 Chrome 回读七个详情页，七个图标均成功解码并核对截图。390 和 1440 像素宽度下副标题均未溢出，Seed-TTS 两组数量均已显示。
 
+## 2026-12-19 · 保留间隔号检索
+
+- content/benchmarks/automationbench-aa-1-5.json 恢复历史检索写法「AutomationBench · AA」。搜索会保留间隔号，缺少该别名时查询无结果。同步 content/reviews/automationbench-aa-1-5.json 内容指纹，tests/search.test.ts 验证原写法定位到 1.5，旧版精确检索保持不变。
+
 ## 2026-12-19 · PR #179 独立复审后的版本与证据修订
 
 - content/benchmarks/automationbench-aa.json 恢复 1.0.6 的 657 题、单次执行和三个历史案例。新增 automationbench-aa-1-5.json 独立记录更换后的 100 题及三次运行，迁入公开催款示例并标明不计分。两版本互链，通用名称指向新版。

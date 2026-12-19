@@ -21,6 +21,7 @@ test("指数、AA实施与原版名称各自识别，Terminal-Bench版本不混�
     ["GDPval", "gdpval"],
     ["CritPt", "critpt"],
     ["AutomationBench-AA", "automationbench-aa-1-5"],
+    ["AutomationBench · AA", "automationbench-aa-1-5"],
     ["AutomationBench-AA 1.0.6", "automationbench-aa"],
     ["AutomationBench", "automationbench"],
     ["Terminal-Bench 3.0", "terminal-bench-3"],
