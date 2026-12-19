@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { useRoute } from "vue-router";
 import type { SourceReferenceGroup } from "../lib/sourceReferences";
 import { sourceRoleLabels } from "../content/labels";
 import Icon from "./Icon.vue";
 import { formatDate } from "../lib/displayFormats";
 defineProps<{ groups: SourceReferenceGroup[] }>();
-const route = useRoute();
 </script>
 <template>
   <div class="source-list">
@@ -35,13 +33,7 @@ const route = useRoute();
         </span>
         <Icon name="up" :size="18" />
       </a>
-      <details
-        v-if="group.locations.length"
-        class="source-locations"
-        :open="
-          group.locations.some((location) => route.hash === `#${location.id}`)
-        "
-      >
+      <details v-if="group.locations.length" class="source-locations">
         <summary>其他段落定位 · {{ group.locations.length }}</summary>
         <ul>
           <li

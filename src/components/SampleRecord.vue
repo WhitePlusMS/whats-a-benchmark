@@ -44,23 +44,25 @@ const uid = useId();
       >原始来源 <Icon name="up" :size="15"
     /></a>
   </div>
-  <div :id="uid + '-raw'" class="lesson-expand" v-if="rawOpen">
-    <p v-if="rawNote">{{ rawNote }}</p>
-    <p v-else-if="current.gridTask">原始网格包含参考输出。</p>
-    <p v-if="current.excerpt">
-      以下是原始数据节选，摘录范围和出处见「记录与许可」。
-    </p>
-    <pre
-      class="lesson-json"
-      tabindex="0"
-      aria-label="原始数据"
-      translate="no"
-      >{{
-        typeof current.raw === "string"
-          ? current.raw
-          : JSON.stringify(current.raw, null, 2)
-      }}</pre
-    >
+  <div :id="uid + '-raw'" class="lesson-expand" :hidden="!rawOpen">
+    <template v-if="rawOpen">
+      <p v-if="rawNote">{{ rawNote }}</p>
+      <p v-else-if="current.gridTask">原始网格包含参考输出。</p>
+      <p v-if="current.excerpt">
+        以下是原始数据节选，摘录范围和出处见「记录与许可」。
+      </p>
+      <pre
+        class="lesson-json"
+        tabindex="0"
+        aria-label="原始数据"
+        translate="no"
+        >{{
+          typeof current.raw === "string"
+            ? current.raw
+            : JSON.stringify(current.raw, null, 2)
+        }}</pre
+      >
+    </template>
   </div>
   <div :id="uid + '-evidence'" :hidden="!recordOpen" class="lesson-expand">
     <dl>

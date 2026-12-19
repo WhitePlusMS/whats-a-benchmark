@@ -35,6 +35,8 @@ const labels = computed(() => ({
     </RouterLink>
     <button
       type="button"
+      aria-controls="samples score data"
+      :aria-expanded="allShown"
       @click="$emit('toggle')"
       :aria-label="allShown ? '收起全部详情' : '展开全部详情'"
       :title="allShown ? '收起全部详情' : '展开全部详情'"

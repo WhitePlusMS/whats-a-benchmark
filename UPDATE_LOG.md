@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-19 · 按工程与需求两轮独立审查修复详情阅读
+
+- src/composables/detailReading.ts 监听路由锚点，处理页底滚动位置相同的章节跳转。src/components/SourceList.vue 移除内层开关对路由的绑定，由引用定位统一开合，避免换题后来源被关闭。
+- src/components/DetailScore.vue 在每项版本关系旁保留完整依据，不因任务说明或版本变化引用过同一文献而省略。src/lib/scoreParagraphs.ts 独立处理长指标分段，DetailData.vue 整理导入顺序。
+- src/components/SampleViewer.vue 对没有参考答案的普通案例恢复整理、节选、公开记录三类说明，保留专项说明、具身及步骤例的处理。SampleRecord.vue 为原始数据保留可关联的容器，仅展开时渲染原文。DetailNavigation.vue 补齐全局按钮关联目标与展开状态。
+- src/styles/sample-viewer.css 替换无效的嵌套 :has()，431 至 700 像素无独立短名的多例可并排。src/views/DetailView.vue 仅在详情加载 detail.css、detail-reading.css，src/styles/main.css 移除全站导入，shared.css 继续供术语等页面使用面包屑。detail.css 和 sample-viewer.css 删除失效选择器。
+- tests/detail-resources.test.ts 覆盖 165 字、85 字分段边界和全库说明还原。tests/browser/layout.test.ts 对照完整关系引用，实测切题、页底定位、缺答、断点、控件关联和图解结果。tests 下 gsm8k、human-eval、mmlu-pro、mmmlu 对应的四个 -experience.test.ts 删除重复匹配模板源码的断言。
+
 ## 2026-12-19 · 修正手机长引用与图注排版
 
 - src/components/CitedText.vue 在窄屏先把句尾及引用当作整体，只有超过可用宽度时才允许内部换行。修复全量手机检查中 15 张卡展开详情后出现的横向滚动。

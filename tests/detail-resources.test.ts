@@ -1,3 +1,4 @@
+import { scoreParagraphs } from "../src/lib/scoreParagraphs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { allBenchmarks, byId } from "./fixtures/fullCatalog";
@@ -82,5 +83,26 @@ test("所有站内案例可按 ID 唯一选择，借用记录指向真实成员"
     );
     for (const sample of file.samples)
       assert.ok((sample.shortTitle ?? sample.title).trim(), item.id);
+  }
+});
+
+test("评分说明只在达到长度的完整句末分段，保留全部字符", () => {
+  const first = "甲".repeat(84) + "。";
+  const second = "乙".repeat(79) + "。";
+  const short = first + second.slice(1);
+  assert.deepEqual(scoreParagraphs(short), [short]);
+  assert.deepEqual(scoreParagraphs(first + second), [first, second]);
+  const line = "甲".repeat(83) + "。";
+  assert.deepEqual(scoreParagraphs(line + "好。" + second), [
+    line + "好。",
+    second,
+  ]);
+  assert.deepEqual(scoreParagraphs("x".repeat(170)), ["x".repeat(170)]);
+  for (const card of allBenchmarks) {
+    assert.equal(
+      scoreParagraphs(card.metric.description).join(""),
+      card.metric.description,
+      card.id,
+    );
   }
 });

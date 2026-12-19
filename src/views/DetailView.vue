@@ -223,7 +223,8 @@ useHead(() => {
       </details>
     </section>
 
-    <DetailScore :item="item" /><DetailData :item="item" />
+    <DetailScore :item="item" />
+    <DetailData :item="item" />
   </div>
   <div
     v-else-if="!route.meta.failedDetails?.length"
@@ -233,3 +234,6 @@ useHead(() => {
     <RouterLink to="/" class="primary-button">返回评测目录</RouterLink>
   </div>
 </template>
+
+<style src="../styles/detail.css"></style>
+<style src="../styles/detail-reading.css"></style>

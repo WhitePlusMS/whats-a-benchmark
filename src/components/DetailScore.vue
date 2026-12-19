@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import CitedText from "./CitedText.vue";
-const { item } = defineProps<{ item: Benchmark }>();
+import { scoreParagraphs } from "../lib/scoreParagraphs";
 import {
   Scale,
   ChevronDown,
@@ -20,6 +20,7 @@ import { discoveryLinks } from "../lib/comparisonGuide";
 import { formatPercent } from "../lib/displayFormats";
 import Icon from "./Icon.vue";
 import ScoreTerms from "./ScoreTerms.vue";
+const { item } = defineProps<{ item: Benchmark }>();
 const links = computed(() => discoveryLinks(item));
 const suggested = computed(() => links.value.comparisons);
 const readingLinks = computed(() => links.value.reading);
@@ -32,10 +33,6 @@ const scoreContext = computed(() =>
     .map((note) => note?.text)
     .join(" "),
 );
-const relationEvidenceExclusions = computed(() => [
-  ...(item.officialDefinition.sourceUrls || []),
-  ...(item.interpretation?.versionChanges?.sourceUrls || []),
-]);
 const comparisonNote = computed(() => item.interpretation?.comparison);
 const allLimits = computed(() => item.limitations);
 const firstLimit = computed(() => allLimits.value[0]);
@@ -48,17 +45,7 @@ const versionNames = computed(
     [...new Set(item.related.map((r) => r.label))].filter(Boolean).join("、") ||
     "版本变化与影响",
 );
-const scoreParagraphs = computed(() => {
-  const text = item.metric.description;
-  if (text.length < 165) return [text];
-  const parts = text.split(/(?<=。)/u).filter(Boolean);
-  return parts.reduce<string[]>((groups, sentence) => {
-    const n = groups.length;
-    if (!n || groups[n - 1].length >= 85) groups.push(sentence);
-    else groups[n - 1] += sentence;
-    return groups;
-  }, []);
-});
+const paragraphs = computed(() => scoreParagraphs(item.metric.description));
 </script>
 <template>
   <section id="score" class="detail-section reader-section">
@@ -88,13 +75,11 @@ const scoreParagraphs = computed(() => {
             }}
           </span>
         </div>
-        <p v-for="(part, i) in scoreParagraphs" :key="i">
+        <p v-for="(part, i) in paragraphs" :key="i">
           <CitedText
             :text="part"
             :sources="item.sources"
-            :urls="
-              i === scoreParagraphs.length - 1 ? item.metric.sourceUrls : []
-            "
+            :urls="i === paragraphs.length - 1 ? item.metric.sourceUrls : []"
           />
         </p>
         <p v-if="item.interpretation?.judge" class="judge-line">
@@ -287,7 +272,6 @@ const scoreParagraphs = computed(() => {
                   :text="r.detail"
                   :sources="item.sources"
                   :urls="r.sourceUrls"
-                  :exclude-urls="relationEvidenceExclusions"
                 />
               </dd>
             </template>

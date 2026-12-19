@@ -58,6 +58,17 @@ const {
 const notes = computed(() =>
   sampleNotes(props.item.id, current.value?.id ?? ""),
 );
+const missingAnswer = computed(() => {
+  const sample = current.value;
+  if (!sample || sample.answer) return;
+  if (notes.value.answer) return notes.value.answer;
+  if (props.item.embodied || sample.walkthrough) return;
+  if (sample.promptOrigin === "editorial")
+    return "本站整理的任务说明未附参考答案，可展开原始数据核对。";
+  return sample.excerpt
+    ? "本页节选不含参考答案，完整任务见原始来源。"
+    : "此公开记录未附参考答案，完成标准见评分方法。";
+});
 const mediaRetryToken = ref("");
 const menuText = (sample: TaskSample) => sample.shortTitle ?? sample.title;
 const answerText = computed(() => {
@@ -320,9 +331,7 @@ onMounted(() => {
           </template>
           <h3>案例解读</h3>
           <p class="lesson-why">{{ current.explanation }}</p>
-          <p v-if="!current.answer && notes.answer" class="lesson-why">
-            {{ notes.answer }}
-          </p>
+          <p v-if="missingAnswer" class="lesson-why">{{ missingAnswer }}</p>
           <p v-if="notes.correction" class="lesson-why">
             {{ notes.correction }}
           </p>

@@ -450,7 +450,6 @@ test("HumanEval 在案例卡内显示可选图解，参考结果直接显示，�
   assert.match(pilot, /不执行 Python/);
   assert.match(pilot, /v-if="testsRevealed"/);
   assert.match(pilot, /record\.test/);
-  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.match(sampleNotes("human-eval", "").raw ?? "", /含参考代码与测试/);
   assert.match(viewer, /<SampleRecord/);
   assert.match(scene, /:data-scene="kind"/);

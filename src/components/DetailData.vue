@@ -2,7 +2,6 @@
 import { computed } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import CitedText from "./CitedText.vue";
-const { item } = defineProps<{ item: Benchmark }>();
 import {
   Database,
   ChevronDown,
@@ -21,6 +20,7 @@ import { groupSourceReferences } from "../lib/sourceReferences";
 import { profileAnchor } from "../lib/search";
 import { detailResources, accessTitle } from "../lib/detailResources";
 import SourceList from "./SourceList.vue";
+const { item } = defineProps<{ item: Benchmark }>();
 const resourceLinks = computed(() => detailResources(item));
 const dataAccessLinkLabel = computed(() => accessTitle(item));
 const featuredIn = computed(() =>

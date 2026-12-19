@@ -139,16 +139,12 @@ test("GSM8K 跨页深链和无hash返回等案例布局，失败亦能完成，�
   assert.ok(viewer.includes("reload"));
 });
 
-test("GSM8K 仅下载题保留时间轴，参考结果由公共案例卡展示", async () => {
-  const [pilot, viewer] = await Promise.all([
-    read("src/components/Gsm8kPilot.vue"),
-    read("src/components/SampleViewer.vue"),
-  ]);
+test("GSM8K 仅下载题保留时间轴，原始数据提示含参考推导", async () => {
+  const pilot = await read("src/components/Gsm8kPilot.vue");
   assert.ok(pilot.includes('v-if="sample.timeline"'));
   assert.deepEqual(fixture.samples.filter(s => s.timeline).map(s => s.id), ["public-test-7"]);
   assert.deepEqual(fixture.samples[4].timeline?.phases.map(p => p.minutes), [40, 20, 100]);
   assert.match(sampleNotes("gsm8k", "").raw ?? "", /含参考推导与答案/);
-  assert.match(viewer, /current\.answer && !current\.gridTask/);
 });
 
 test("GSM8K 参考结果直接展示，比例图不受标签布局压缩", async () => {
@@ -158,7 +154,6 @@ test("GSM8K 参考结果直接展示，比例图不受标签布局压缩", async
     read("src/styles/gsm8k-scene.css"),
   ]);
   assert.doesNotMatch(pilot, /:revealed/);
-  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.ok(!viewer.includes('v-show="showAnswer"'));
 
   assert.match(css, /\.gsm-timeline\s*\{[^}]*display: grid/s);

@@ -309,13 +309,12 @@ test("MMMLU 图解只展示当前样例的推导", async () => {
     }
   }
 });
-test("MMMLU integration retains deferred layout, source distinction and answer gating", async () => {
-  const [main, detail, pilot, viewer, card, css] = await Promise.all(
+test("MMMLU integration retains deferred layout, source distinction and pilot registration", async () => {
+  const [main, detail, pilot, card, css] = await Promise.all(
     [
       "src/main.ts",
       "src/views/DetailView.vue",
       "src/components/MmmluPilot.vue",
-      "src/components/SampleViewer.vue",
       "src/components/BenchmarkCard.vue",
       "src/styles/mmmlu-pilot.css",
     ].map(read),
@@ -325,7 +324,6 @@ test("MMMLU integration retains deferred layout, source distinction and answer g
   assert.ok(pilots["mmmlu"]?.component);
   assert.match(card, /#samples/);
   assert.match(pilot, /v-if="entry"/);
-  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.doesNotMatch(css, /(?:animation|transition):/);
   assert.ok(css.includes("var(--accent-text)"));
   const anchor = createDeferredDetailAnchor();

@@ -208,7 +208,6 @@ test("MMLU-Pro 使用案例卡的只读选项和参考结果，原始 CoT 仍可
   assert.doesNotMatch(detail, /MmluProPilot/);
   assert.match(card, /#samples/);
   assert.match(viewer, /current\.options/);
-  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.match(sampleNotes("mmlu-pro", "").raw ?? "", /数据集公开答案与示范/);
   assert.match(viewer, /notes\.correction/);
 });

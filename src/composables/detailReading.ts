@@ -1,9 +1,11 @@
-import { ref, onMounted, onUnmounted, type Ref } from "vue";
+import { useRoute } from "vue-router";
+import { watch, ref, onMounted, onUnmounted, type Ref } from "vue";
 
 export const sections = ["samples", "score", "data"] as const;
 export type DetailSection = (typeof sections)[number];
 
 export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
+  const route = useRoute();
   const activeSection = ref<DetailSection>("samples");
   const allShown = ref(false);
   const rows = () =>
@@ -44,13 +46,16 @@ export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
       const scoreTop =
         page.querySelector("#score")?.getBoundingClientRect().top ?? 0;
       active =
-        location.hash === "#score" && scoreTop >= threshold - 65
+        route.hash === "#score" && scoreTop >= threshold - 65
           ? "score"
           : "data";
     }
     activeSection.value = active;
   }
+  // 短页的评分和数据可能共用页底，切换锚点不会触发 scroll。
+  watch(() => route.hash, syncScroll, { flush: "post" });
   onMounted(() => {
+    updateFolds();
     window.addEventListener("scroll", syncScroll, { passive: true });
     window.addEventListener("resize", syncScroll);
     syncScroll();
