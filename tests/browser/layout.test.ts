@@ -933,3 +933,21 @@ test("WorldArena 两条任务的三段视频均可解码", async (t) => {
     }
   }
 });
+
+test("切回桌面时筛选栏尚未挂载，列表仍占正文列", async (t) => {
+  const page = await visit("/media/?view=list");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1024, height: 850 });
+  await page.locator(".atlas-layout > .filters").waitFor();
+  await page.locator(".list-view .benchmark-card").first().waitFor();
+  const dimensions = await page.locator(".atlas-layout").evaluate((layout) => {
+    const results = layout.querySelector<HTMLElement>(".results-section")!;
+    const filters = layout.querySelector<HTMLElement>(".filters")!;
+    const width = results.clientWidth;
+    // 同步模拟 CSS 已切回双栏、matchMedia 尚未恢复筛选栏的那一帧。
+    filters.remove();
+    return [width, results.clientWidth];
+  });
+  assert.ok(dimensions[0] > 0);
+  assert.equal(dimensions[1], dimensions[0]);
+});
