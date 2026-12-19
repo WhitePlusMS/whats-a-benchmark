@@ -3,7 +3,8 @@ import { copyText } from "../lib/clipboard";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { kindLabels } from "../content/catalog";
 import { benchmarkDetailIntros } from "../content/benchmarkDetailIntros";
-import { sampleAction } from "../lib/sampleAccess";
+import { dataAccessLabels, researchStatusLabels } from "../content/labels";
+import { formatDate } from "../lib/displayFormats";
 import type { Benchmark } from "../types/benchmark";
 import Icon from "./Icon.vue";
 import PublisherMarks from "./PublisherMarks.vue";
@@ -35,7 +36,13 @@ const titleStart = computed(() =>
     ? props.item.name.slice(0, -titleAccent.value.length)
     : props.item.name,
 );
-const action = computed(() => sampleAction(props.item));
+const statusTone = computed(() => {
+  const status = props.item.researchStatus;
+  if (status === "blocked") return "bad";
+  if (status === "partial" || status === "pass-with-limitations") return "warn";
+  return "ok";
+});
+
 const lead = computed(() => intro.value?.lead ?? props.item.subtitle);
 const summary = computed(
   () => intro.value?.summary ?? props.item.officialDefinition.summary,
@@ -66,7 +73,9 @@ function buildMarkdownSummary(): string {
 
 async function copyMarkdown() {
   if (copyTimer) clearTimeout(copyTimer);
-  copyState.value = await copyText(buildMarkdownSummary()) ? "copied" : "failed";
+  copyState.value = (await copyText(buildMarkdownSummary()))
+    ? "copied"
+    : "failed";
   copyTimer = setTimeout(() => {
     copyState.value = "idle";
   }, 2400);
@@ -94,45 +103,71 @@ onBeforeUnmount(() => {
     <p v-if="summary !== lead" class="benchmark-header-summary">
       {{ summary }}
     </p>
-    <div class="benchmark-header-actions">
-      <a href="#samples" class="primary-button">
-        {{ action }}
-        <Icon name="down" :size="16" />
-      </a>
-      <a href="#score" class="benchmark-header-link">
-        了解评分方式 <Icon name="down" :size="15" />
-      </a>
-      <button
-        v-if="item.status === 'published'"
-        type="button"
-        class="benchmark-header-compare"
-        :aria-pressed="selected"
-        @click="$emit('toggle')"
-      >
-        <Icon name="compare" :size="17" />
-        {{ selected ? "已加入对比" : "加入对比" }}
-      </button>
-      <button
-        type="button"
-        class="benchmark-header-copy"
-        :class="{ copied: copyState === 'copied' }"
-        @click="copyMarkdown"
-      >
-        <Icon :name="copyState === 'copied' ? 'tick' : 'copy'" :size="15" />
-        {{
-          copyState === "copied"
-            ? "已复制 Markdown"
-            : copyState === "failed"
-              ? "复制失败"
-              : "复制 Markdown 摘要"
-        }}
-      </button>
+    <div class="publication-line">
+      <details class="review-meta">
+        <summary>
+          <span translate="no">{{ item.publisher }}</span
+          ><span v-if="item.releaseDate || item.year">{{
+            item.releaseDate ? formatDate(item.releaseDate) : item.year
+          }}</span
+          ><b>版本与核验 <Icon name="down" :size="14" /></b>
+        </summary>
+        <dl class="detail-facts">
+          <div>
+            <dt>评测版本</dt>
+            <dd class="mono" translate="no">{{ item.version }}</dd>
+          </div>
+          <div>
+            <dt>数据访问</dt>
+            <dd>{{ dataAccessLabels[item.dataAccess.status] }}</dd>
+          </div>
+          <div>
+            <dt>资料核验日期</dt>
+            <dd>
+              <time class="mono" :datetime="item.verifiedAt">{{
+                formatDate(item.verifiedAt)
+              }}</time>
+            </dd>
+          </div>
+          <div>
+            <dt>资料核验状态</dt>
+            <dd class="status-dot" :class="statusTone">
+              {{ researchStatusLabels[item.researchStatus] }}
+            </dd>
+          </div>
+        </dl>
+      </details>
+      <div class="benchmark-header-actions">
+        <button
+          v-if="item.status === 'published'"
+          type="button"
+          class="benchmark-header-compare"
+          :aria-pressed="selected"
+          @click="$emit('toggle')"
+        >
+          <Icon name="compare" :size="17" />
+          {{ selected ? "已加入对比" : "加入对比" }}
+        </button>
+        <button
+          type="button"
+          class="benchmark-header-copy"
+          :class="{ copied: copyState === 'copied' }"
+          @click="copyMarkdown"
+        >
+          <Icon :name="copyState === 'copied' ? 'tick' : 'copy'" :size="15" />
+          {{
+            copyState === "copied"
+              ? "已复制 Markdown"
+              : copyState === "failed"
+                ? "复制失败"
+                : "复制 Markdown 摘要"
+          }}
+        </button>
+      </div>
     </div>
     <p v-if="intro?.notice" class="benchmark-header-note">
-      {{ intro.notice.text }}<a
-        :href="intro.notice.url"
-        target="_blank"
-        rel="noreferrer"
+      {{ intro.notice.text
+      }}<a :href="intro.notice.url" target="_blank" rel="noreferrer"
         >核对官方说明 ↗</a
       >
     </p>
@@ -188,10 +223,7 @@ onBeforeUnmount(() => {
   gap: 8px 20px;
   margin-top: 21px;
 }
-.benchmark-header-actions .primary-button {
-  gap: 8px;
-}
-.benchmark-header-link,
+
 .benchmark-header-compare,
 .benchmark-header-copy {
   display: inline-flex;
@@ -201,7 +233,6 @@ onBeforeUnmount(() => {
   font-size: 13px;
   font-weight: 600;
 }
-.benchmark-header-link,
 .benchmark-header-compare[aria-pressed="true"],
 .benchmark-header-copy.copied {
   color: var(--accent-text);
@@ -210,7 +241,6 @@ onBeforeUnmount(() => {
 .benchmark-header-copy {
   color: var(--text-secondary);
 }
-.benchmark-header-link:hover,
 .benchmark-header-compare:hover,
 .benchmark-header-copy:hover {
   color: var(--text-strong);

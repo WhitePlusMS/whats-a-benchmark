@@ -193,8 +193,8 @@ test("Search Room 明确区分本站收录范围和官方说明，并保留原�
     "utf8",
   );
   assert.match(pilot, /重新加载媒体/);
-  assert.match(viewer, /:href="current.source"/);
+  assert.match(viewer, /<SampleRecord/);
   assert.match(viewer, /!hasVisualMedia/);
   assert.match(viewer, /@click="retryMedia"/);
-  assert.match(viewer, /重新加载本条记录媒体/);
+  assert.match(viewer, /重新加载媒体/);
 });

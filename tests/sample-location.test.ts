@@ -54,7 +54,6 @@ test("样例在详情页同步 URL，在指南中只修改查看器状态", asyn
   await nextTick();
   assert.equal(viewer.current.value?.id, "second:id");
   assert.equal(viewer.mode.value, "raw");
-  viewer.showAnswer.value = true;
   // 模拟换题后立即切原始模式，后一次 replace 应保留刚选的题目。
   const select = location.selectSample(0);
   const mode = location.setMode("raw");
@@ -62,7 +61,6 @@ test("样例在详情页同步 URL，在指南中只修改查看器状态", asyn
   await nextTick();
   assert.equal(router.currentRoute.value.query.sample, "first/id");
   assert.equal(router.currentRoute.value.query.sampleView, "raw");
-  assert.equal(viewer.showAnswer.value, false);
   router.back();
   await new Promise<void>((resolve) => setImmediate(resolve));
   assert.equal(viewer.current.value?.id, "second:id");

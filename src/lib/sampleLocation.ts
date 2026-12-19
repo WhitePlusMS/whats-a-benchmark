@@ -19,7 +19,7 @@ export function resolveSampleIndex(
   return samples.findIndex(task => task.id === sample);
 }
 
-/** URL 只保存题目 ID 与阅读模式，答案和选项仍是本地临时状态。 */
+/** URL 记录案例 ID 和原始数据是否展开。 */
 export function createSampleLocation(
   router: Router,
   viewer: Viewer,

@@ -139,7 +139,7 @@ test("GSM8K 跨页深链和无hash返回等案例布局，失败亦能完成，�
   assert.ok(viewer.includes("reload"));
 });
 
-test("GSM8K 仅下载题保留时间轴，答案仍由公共案例卡揭示", async () => {
+test("GSM8K 仅下载题保留时间轴，参考结果由公共案例卡展示", async () => {
   const [pilot, viewer] = await Promise.all([
     read("src/components/Gsm8kPilot.vue"),
     read("src/components/SampleViewer.vue"),
@@ -148,17 +148,17 @@ test("GSM8K 仅下载题保留时间轴，答案仍由公共案例卡揭示", as
   assert.deepEqual(fixture.samples.filter(s => s.timeline).map(s => s.id), ["public-test-7"]);
   assert.deepEqual(fixture.samples[4].timeline?.phases.map(p => p.minutes), [40, 20, 100]);
   assert.match(sampleNotes("gsm8k", "").raw ?? "", /含参考推导与答案/);
-  assert.match(viewer, /current\.answer && showAnswer/);
+  assert.match(viewer, /current\.answer && !current\.gridTask/);
 });
 
-test("GSM8K 参考答案仅主动揭示时挂载，比例图不受标签布局压缩", async () => {
+test("GSM8K 参考结果直接展示，比例图不受标签布局压缩", async () => {
   const [pilot, viewer, css] = await Promise.all([
     read("src/components/Gsm8kPilot.vue"),
     read("src/components/SampleViewer.vue"),
     read("src/styles/gsm8k-scene.css"),
   ]);
-  assert.ok(pilot.includes(':revealed="revealed"'));
-  assert.match(viewer, /current\.answer && showAnswer/);
+  assert.doesNotMatch(pilot, /:revealed/);
+  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.ok(!viewer.includes('v-show="showAnswer"'));
 
   assert.match(css, /\.gsm-timeline\s*\{[^}]*display: grid/s);
@@ -175,7 +175,7 @@ test("GSM8K 窄屏时间轴保留比例但将完整阶段说明移到独立可�
     read("src/components/Gsm8kScene.vue"),
     read("src/styles/gsm8k-scene.css"),
   ]);
-  assert.ok(scene.includes("props.revealed ? phase.minutes : 1"));
+  assert.ok(scene.includes("phase.minutes"));
   assert.ok(scene.includes("时间轴说明，单位为分钟"));
   assert.deepEqual(fixture.samples[4].timeline?.phases.map(p => p.label), ["首次下载", "系统重启", "完整重下"]);
   assert.match(css, /\.gsm-time-key\s*\{[^}]*display: grid/s);

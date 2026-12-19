@@ -147,14 +147,10 @@ test("选题与原始模式共享可还原地址，媒体重试保留本题答�
         try {
           await settle();
           const index = 1 + (pick % (ids.length - 1));
-          viewer.showAnswer.value = true;
           await Promise.all([
             location.selectSample(index),
             location.setMode("raw"),
           ]);
-          assert.equal(viewer.showAnswer.value, false);
-          viewer.showAnswer.value = true;
-          viewer.selectedOption.value = 1;
           const url = router.currentRoute.value.fullPath;
           const shared = router.resolve(url);
           assert.deepEqual(shared.query, {
@@ -169,19 +165,14 @@ test("选题与原始模式共享可还原地址，媒体重试保留本题答�
           assert.deepEqual(viewer.failedAssets.value, []);
           assert.equal(viewer.current.value?.id, ids[index]);
           assert.equal(viewer.mode.value, "raw");
-          assert.equal(viewer.showAnswer.value, true);
-          assert.equal(viewer.selectedOption.value, 1);
           assert.equal(router.currentRoute.value.fullPath, url);
           router.back();
           await settle();
           assert.equal(viewer.current.value?.id, ids[0]);
-          assert.equal(viewer.selectedOption.value, null);
           router.forward();
           await settle();
           assert.equal(viewer.current.value?.id, ids[index]);
           assert.equal(viewer.mode.value, "raw");
-          assert.equal(viewer.selectedOption.value, 1);
-          assert.equal(viewer.showAnswer.value, false);
           await router.push({ path, query: { sample: [ids[0], ids[1]] } });
           assert.equal(viewer.current.value, undefined);
         } finally {

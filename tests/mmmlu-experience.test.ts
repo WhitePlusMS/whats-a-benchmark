@@ -264,7 +264,7 @@ test("MMMLU records fail explicitly and independent retries recover real fixture
   await settle();
   assert.equal(lower.error.value, false);
 });
-test("MMMLU scene server-rendering hides all explanations until explicitly revealed", async () => {
+test("MMMLU 图解只展示当前样例的推导", async () => {
   const filename = new URL("../src/components/MmmluScene.vue", import.meta.url)
     .pathname;
   const { descriptor } = parse(await read("src/components/MmmluScene.vue"), {
@@ -296,14 +296,10 @@ test("MMMLU scene server-rendering hides all explanations until explicitly revea
   ).default;
   const secret = ["总次数", "120 ÷ 5 = 24", "零点集是", "陈述 1 为假"];
   for (const [i, c] of mmmluCases.entries()) {
-    const hidden = await renderToString(
-      createSSRApp(component, { kind: c.kind, revealed: false }),
-    );
-    for (const text of secret) assert.equal(hidden.includes(text), false);
     const shown = await renderToString(
-      createSSRApp(component, { kind: c.kind, revealed: true }),
+      createSSRApp(component, { kind: c.kind }),
     );
-    assert.ok(shown.includes(secret[i]!));
+    for (const [index,label] of secret.entries()) assert.equal(shown.includes(label),index===i);
     assert.ok(shown.includes("本站数学图解"));
     if (c.kind === "permutation") {
       assert.equal(
@@ -328,8 +324,8 @@ test("MMMLU integration retains deferred layout, source distinction and answer g
   assert.match(detail, /pilots\[/);
   assert.ok(pilots["mmmlu"]?.component);
   assert.match(card, /#samples/);
-  assert.match(pilot, /v-if="entry && revealed"/);
-  assert.match(viewer, /current\.answer && showAnswer/);
+  assert.match(pilot, /v-if="entry"/);
+  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.doesNotMatch(css, /(?:animation|transition):/);
   assert.ok(css.includes("var(--accent-text)"));
   const anchor = createDeferredDetailAnchor();

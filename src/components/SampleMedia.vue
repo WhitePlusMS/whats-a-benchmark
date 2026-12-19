@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { mediaPresentation } from "../content/mediaPresentation";
 import type { SampleAsset } from "../content/schema";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { mediaUrl, isCurrentMediaEvent } from "../lib/mediaRetry";
 import Icon from "./Icon.vue";
 import SampleImageDialog from "./SampleImageDialog.vue";
@@ -33,6 +33,28 @@ function assetCaption(asset: SampleAsset) {
     ? asset.description || asset.label
     : asset.caption;
 }
+const groupCredit = computed(() => {
+  const list = props.assets;
+  const first = list[0];
+  if (
+    list.length < 2 ||
+    first.kind !== "image" ||
+    !first.source ||
+    !list.every((a) => a.kind === "image" && a.source === first.source)
+  )
+    return;
+  const suffix = first.caption?.split(" · ").slice(1).join(" · ");
+  if (
+    suffix &&
+    list.every((a) => a.kind === "image" && a.caption?.endsWith(" · " + suffix))
+  )
+    return { label: suffix, link: first.source, cut: suffix.length + 3 };
+  return { label: "查看媒体原始来源", link: first.source, cut: 0 };
+});
+function captionText(a: SampleAsset) {
+  const text = assetCaption(a);
+  return groupCredit.value?.cut ? text?.slice(0, -groupCredit.value.cut) : text;
+}
 </script>
 <template>
   <div class="sample-assets" :class="{ 'sample-assets-overview': overview }">
@@ -42,7 +64,8 @@ function assetCaption(asset: SampleAsset) {
       class="sample-media"
       :class="{
         'image-media': asset.kind === 'image',
-        'fixed-video': asset.kind === 'video' && mediaPresentation[asset.path]?.aspectRatio,
+        'fixed-video':
+          asset.kind === 'video' && mediaPresentation[asset.path]?.aspectRatio,
       }"
       :style="{ '--media-ratio': mediaPresentation[asset.path]?.aspectRatio }"
     >
@@ -103,7 +126,7 @@ function assetCaption(asset: SampleAsset) {
         媒体加载失败，请通过原始来源查看。
       </p>
       <figcaption v-if="assetCaption(asset)">
-        {{ assetCaption(asset) }}
+        {{ captionText(asset) }}
       </figcaption>
       <details
         v-if="
@@ -115,7 +138,7 @@ function assetCaption(asset: SampleAsset) {
         <pre>{{ asset.transcript }}</pre>
       </details>
       <a
-        v-if="asset.source"
+        v-if="asset.source && !groupCredit"
         class="text-link media-source"
         :href="asset.source"
         target="_blank"
@@ -124,7 +147,14 @@ function assetCaption(asset: SampleAsset) {
       /></a>
     </figure>
   </div>
-  <SampleImageDialog
+  <a
+    v-if="groupCredit"
+    class="lesson-credit"
+    :href="groupCredit.link"
+    target="_blank"
+    rel="noreferrer"
+    >{{ groupCredit.label }} <Icon name="up" :size="13" /></a
+  ><SampleImageDialog
     v-if="openedImage"
     :key="openedImage.path"
     v-model="imageOpen"

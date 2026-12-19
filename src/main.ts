@@ -1,5 +1,11 @@
+import { detailOffset } from "./composables/detailReading";
 import { categoryPages } from "./content/categories";
-import { contentPages, homeRedirects, notFoundPath, routeViewKey } from "./lib/pages";
+import {
+  contentPages,
+  homeRedirects,
+  notFoundPath,
+  routeViewKey,
+} from "./lib/pages";
 import { ViteSSG } from "vite-ssg";
 import "@fontsource-variable/inter";
 import { nextTick, ref } from "vue";
@@ -10,9 +16,17 @@ import {
 } from "./lib/deferredDetailAnchor";
 import { samplePreviewKey } from "./composables/samplePreview";
 import App from "./App.vue";
-import { directory, directoryById, perTrack, type TrackId } from "./content/directory";
+import {
+  directory,
+  directoryById,
+  perTrack,
+  type TrackId,
+} from "./content/directory";
 import { comparisonSelection } from "./lib/featuredComparisons";
-import { healthcareCategoryId, legacyHealthcarePath } from "./content/healthcareRoute";
+import {
+  healthcareCategoryId,
+  legacyHealthcarePath,
+} from "./content/healthcareRoute";
 import { catalogNavigationKey } from "./composables/catalogNavigation";
 import "./styles/main.css";
 
@@ -32,7 +46,9 @@ export const createApp = ViteSSG(
     base: import.meta.env.BASE_URL,
     routes: [
       ...contentPages(directory).map(({ path, ...meta }) => ({
-        path, meta, component: views[meta.kind],
+        path,
+        meta,
+        component: views[meta.kind],
       })),
       // Keep inbound SPA links working without a second public catalog page.
       {
@@ -43,8 +59,14 @@ export const createApp = ViteSSG(
           hash: to.hash,
         }),
       },
-      ...homeRedirects.map(path => ({ path, redirect: { path: "/", hash: "" } })),
-      { path: notFoundPath, component: () => import("./views/NotFoundView.vue") },
+      ...homeRedirects.map((path) => ({
+        path,
+        redirect: { path: "/", hash: "" },
+      })),
+      {
+        path: notFoundPath,
+        component: () => import("./views/NotFoundView.vue"),
+      },
       {
         path: "/:pathMatch(.*)*",
         component: () => import("./views/NotFoundView.vue"),
@@ -62,14 +84,21 @@ export const createApp = ViteSSG(
     });
     // Resolve required data before mounting or moving a deep-link anchor.
     let pending: AbortController | undefined;
-    router.beforeEach(() => { pending?.abort(); });
+    router.beforeEach(() => {
+      pending?.abort();
+    });
     router.beforeResolve(async (to, from) => {
-      const guideExample = to.meta.kind === "guide"
-        ? (await import("./content/guideExamples")).availableGuideExamples()[0]
-        : undefined;
-      const ids = to.meta.benchmarkId ? [String(to.meta.benchmarkId)]
-        : guideExample ? [guideExample.benchmarkId]
-        : comparisonSelection(to) ?? [];
+      const guideExample =
+        to.meta.kind === "guide"
+          ? (
+              await import("./content/guideExamples")
+            ).availableGuideExamples()[0]
+          : undefined;
+      const ids = to.meta.benchmarkId
+        ? [String(to.meta.benchmarkId)]
+        : guideExample
+          ? [guideExample.benchmarkId]
+          : (comparisonSelection(to) ?? []);
       if (!ids.length) return;
       const controller = new AbortController();
       pending = controller;
@@ -92,13 +121,19 @@ export const createApp = ViteSSG(
         return { path, query: to.query, hash: to.hash, replace: true };
       if (typeof to.query.category === "string") {
         const { category, ...query } = to.query;
-        const page = categoryPages.find(p => p.category.id === category && p.track === to.meta.track);
-        if (page) return { path: page.path, query, hash: to.hash, replace: true };
+        const page = categoryPages.find(
+          (p) => p.category.id === category && p.track === to.meta.track,
+        );
+        if (page)
+          return { path: page.path, query, hash: to.hash, replace: true };
       }
       // A newly entered detail page settles when its case viewer renders.
       detailAnchor.cancel();
       const benchmark = directoryById.get(String(to.meta.benchmarkId ?? ""));
-      if ((to.path !== from.path || from.meta.failedDetails?.length) && benchmark?.awaitSample) {
+      if (
+        (to.path !== from.path || from.meta.failedDetails?.length) &&
+        benchmark?.awaitSample
+      ) {
         detailAnchor.begin(to.fullPath);
       }
       const leaving = from.meta.track;
@@ -166,17 +201,43 @@ export const createApp = ViteSSG(
         to.hash === "#samples" &&
         (to.query.sample !== from.query.sample ||
           to.query.sampleView !== from.query.sampleView)
-      ) return false;
+      )
+        return false;
       if (to.hash) {
         // 精确引用可能在折叠的来源定位中；先展开祖先，刷新深链接也能到达。
         const target = document.getElementById(to.hash.slice(1));
         for (let parent = target; parent; parent = parent.parentElement)
           if (parent instanceof HTMLDetailsElement) parent.open = true;
-        const offset = Number.parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue(
-            "--anchor-offset",
-          ),
-        );
+        const page = target?.closest(".detail-page");
+        if (target && page && target.closest(".reader-row")) {
+          const link = target.matches("a,button")
+            ? target
+            : target.querySelector<HTMLElement>(":scope > a");
+          link?.focus({ preventScroll: true });
+          const highlight = link ?? target;
+          for (const animation of highlight.getAnimations())
+            if (animation.id === "detail-citation") animation.cancel();
+          highlight.animate?.(
+            [
+              {
+                backgroundColor: "var(--evidence-bg)",
+                boxShadow: "inset 3px 0 var(--evidence-border)",
+              },
+              {
+                backgroundColor: "var(--evidence-bg)",
+                boxShadow: "inset 3px 0 var(--evidence-border)",
+              },
+            ],
+            { duration: 2400, id: "detail-citation" },
+          );
+        }
+        const offset = page
+          ? detailOffset(page)
+          : Number.parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue(
+                "--anchor-offset",
+              ),
+            );
         return {
           el: to.hash,
           top: offset,

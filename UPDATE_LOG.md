@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-19 · 按定稿替换详情与案例阅读流程
+
+- src/views/DetailView.vue、src/components/BenchmarkDetailHeader.vue、DetailNavigation.vue、DetailScore.vue、DetailData.vue 重组为标题加案例、评分解读、数据与来源三段。保留独立标题行、站点操作与归档提示，把任务、版本、指数组成、许可、核验范围和引用编排到对应段落。使用中文页面语言保持出处编号字体一致。
+- src/composables/detailReading.ts、src/lib/detailResources.ts、src/main.ts 负责跟随滚动高亮、正文批量开合、位置补偿、资源排序和引用定位。复用原编号、加载就绪逻辑和取消机制，保留资料集合中未列入来源的链接。
+- src/components/SampleViewer.vue、SampleRecord.vue、SampleMedia.vue、SampleWalkthrough.vue、src/composables/sampleViewer.ts、src/lib/sampleLocation.ts、src/views/GuideView.vue、src/content/guideExamples.ts 改用原位展开记录与许可、参考结果和解读，移除通用作答状态。多例用前后按钮与原生选择框，保留单例、失效 ID 恢复、媒体重试和借用成员的地址。删除 src/lib/samplePickerLabel.ts，题名不再按显示宽度截字。
+- src/content/interactivePilots.ts 及 src/components/ 下 ArcTask.vue、Gsm8kPilot.vue、Gsm8kScene.vue、MmmluPilot.vue、MmmluScene.vue 移除过时的全局揭示分支，保留各图解自己的交互与题号约束。src/styles/ 下 detail.css、detail-reading.css、main.css、sample-viewer.css、mmmlu-pilot.css 和 motion.css 替换旧导航、题目和资源布局，清理不再挂载的样式。
+- tests/ 下 sample-viewer、sample-viewer-lifecycle、sample-location、sample-properties、arc-experience、bfcl-experience、gsm8k-experience、human-eval-experience、mmlu-pro-experience、mmmlu-experience、roboquest-experience、concrete-task-evidence 对应 .test.ts 文件更新结果、原始数据、图解、草稿及真实案例断言。新增 detail-resources.test.ts 检查资源、片段、所有本地样例 ID，扩充 browser/layout.test.ts 的切题、历史、引用、单例和指数测试。
+
 ## 2026-12-19 · 补齐多案例选择框短标题
 
 - 在 content/benchmarks/ 下的 aa-multilingual-index.json、arena-vision.json、bigym-2.json、ladder.json、mmlu-pro.json、small-overlapping-speech-bench.json、terminal-bench-science-0-1.json 按原型补充 37 个 shortTitle。使用卡片和记录 ID 匹配，避免不同题目在选择框中显示相同的截断文字。

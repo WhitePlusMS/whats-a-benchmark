@@ -5,7 +5,7 @@ import {
   permutationPower,
   type MmmluCase,
 } from "../content/mmmluExperience";
-const props = defineProps<{ kind: MmmluCase["kind"]; revealed: boolean }>();
+defineProps<{ kind: MmmluCase["kind"] }>();
 const level = ref(0),
   power = ref(0),
   element = ref(0),
@@ -23,49 +23,7 @@ const activeNode = computed(() => permutationPower(1, power.value));
 </script>
 <template>
   <div class="mm-scene" :class="`mm-scene-${kind}`">
-    <div class="mm-scene-label">
-      {{
-        revealed ? "本站数学图解 · 非官方解析" : "原题里的对象 · 尚未揭示解答"
-      }}
-    </div>
-    <template v-if="!revealed">
-      <div
-        v-if="kind === 'field'"
-        class="mm-generators"
-        aria-label="题目给出三个根式，次数尚待求解"
-      >
-        <span>√2</span><span>√3</span><span>√18</span><b>Q → Q(√2, √3, √18)</b>
-        <p>三个根式，真的带来三次独立扩张吗？</p>
-      </div>
-      <div v-else-if="kind === 'permutation'" class="mm-input-diagram">
-        <div class="mm-symbols">
-          <span v-for="n in 5" :key="n">{{ n }}</span>
-        </div>
-        <b>(1 2 5 4) ∘ (2 3)</b>
-        <p>先作用右侧置换。要数的是子群在 S₅ 中的指数。</p>
-      </div>
-      <div v-else-if="kind === 'roots'" class="mm-input-diagram">
-        <b>f(x) = x⁵ + 3x³ + x² + 2x</b>
-        <div class="mm-symbols">
-          <span v-for="n in [0, 1, 2, 3, 4]" :key="n">{{ n }}</span>
-        </div>
-        <p>Z₅ 只有这五个元素。哪些代入后余数为零？</p>
-      </div>
-      <div v-else class="mm-input-diagram">
-        <div class="mm-nested">
-          <b>G</b>
-          <div>
-            <b>H</b>
-            <div><b>K</b></div>
-          </div>
-        </div>
-        <p>包含关系看得见，正规性可以直接传递吗？</p>
-      </div>
-      <p class="mm-unrevealed">
-        先选一个选项，或直接打开下方图解核对。本站不运行模型。
-      </p>
-    </template>
-    <template v-else-if="kind === 'field'">
+    <div class="mm-scene-label">本站数学图解 · 非官方解析</div><template v-if="kind === 'field'">
       <h4>多一个写法，不一定多一个维度。</h4>
       <div class="mm-control-row" role="group" aria-label="选择域扩张层级">
         <button

@@ -47,7 +47,7 @@ const sourceText = computed(() =>
         >
       </summary>
       <p>
-        保留来源文本与格式；上方中文导读和片段标题由本站整理。完整记录字段可切换至“原始数据”。
+        保留来源文本与格式；上方中文导读和片段标题由本站整理。展开「原始数据」可核对完整记录字段。
       </p>
       <pre tabindex="0" aria-label="来源原文" translate="no">{{
         sourceText

@@ -199,7 +199,7 @@ test("MMLU-Pro unknown ids are explicit and case selection shares URL/history/ra
   assert.equal(index.value, 0);
   scope.stop();
 });
-test("MMLU-Pro 使用案例卡的选项和按需揭示，原始 CoT 仍可切换查看", async () => {
+test("MMLU-Pro 使用案例卡的只读选项和参考结果，原始 CoT 仍可切换查看", async () => {
   const [detail, viewer, card] = await Promise.all([
     read("src/views/DetailView.vue"),
     read("src/components/SampleViewer.vue"),
@@ -208,9 +208,9 @@ test("MMLU-Pro 使用案例卡的选项和按需揭示，原始 CoT 仍可切换
   assert.doesNotMatch(detail, /MmluProPilot/);
   assert.match(card, /#samples/);
   assert.match(viewer, /current\.options/);
-  assert.match(viewer, /current\.answer && showAnswer/);
+  assert.match(viewer, /current\.answer && !current\.gridTask/);
   assert.match(sampleNotes("mmlu-pro", "").raw ?? "", /数据集公开答案与示范/);
-  assert.match(viewer, /公开解释纠错/);
+  assert.match(viewer, /notes\.correction/);
 });
 
 async function settle() {

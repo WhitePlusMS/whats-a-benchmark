@@ -173,12 +173,11 @@ test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶�
       const nav = await detailNav.boundingBox();
       const bar = await header.boundingBox();
       assert.ok(nav && bar);
-      if (width > 700)
-        assert.ok(
+      assert.ok(
           Math.abs(nav.y - bar.y - bar.height) <= 1,
           JSON.stringify({ width, nav, bar }),
         );
-      else assert.ok(nav.y + nav.height < bar.y + bar.height);
+      assert.ok(nav.x >= 0 && nav.x+nav.width <= width);
     },
   );
 });
@@ -271,7 +270,7 @@ test("从空对比页进入精选组合，单列样例失败可独立重试", as
 test("推荐对比可切题、还原相同参数并搜索第三项", async (t) => {
   const page = await visit("/benchmarks/swe-bench/");
   t.after(() => page.close());
-  await page.locator(".suggested-pairs a").filter({hasText: "SWE-bench Verified"}).click();
+  await page.locator(".compare-inline a").filter({hasText: "SWE-bench Verified"}).click();
   const first = page.locator(".example").first();
   await first.locator(".prompt").waitFor();
   const title = await first.locator("h3").innerText();
@@ -325,9 +324,9 @@ test("F4：每张详情的版本关系和引用编号均指向该关系的原始
     const actual = await page.evaluate((html) => {
       const doc = new DOMParser().parseFromString(html, "text/html");
       return Array.from(
-        doc.querySelectorAll("#relations .relation-item"),
+        doc.querySelectorAll("#relations .related-pairs dd"),
         (row) => ({
-          target: row.querySelector(".relation-link")?.getAttribute("href"),
+          target: row.querySelector(":scope > a")?.getAttribute("href"),
           sources: Array.from(
             row.querySelectorAll(".evidence-links a"),
             (link) => {
@@ -424,23 +423,27 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
       const doc = new DOMParser().parseFromString(html, "text/html");
       const link = doc.querySelector("#samples .external-sample > a");
       return {
-        title: doc.querySelector("#samples h2")?.textContent?.trim(),
+        title: doc.querySelector(".detail-nav a")?.textContent?.trim(),
+        sections: Array.from(doc.querySelectorAll<HTMLAnchorElement>(".detail-nav a"),a=>"#"+a.getAttribute("href")?.split("#")[1]),
+        heading: doc.querySelector("#samples h2")?.textContent?.trim(),
         url: link?.getAttribute("href"),
         action: link?.textContent?.trim(),
         emptyGroup: Array.from(
-          doc.querySelectorAll(".profile-grid article"),
-        ).some((card) => !card.querySelector("li")),
+          doc.querySelectorAll("#profile dd"),
+        ).some((card) => !card.querySelector("p")),
       };
     }, html);
     assert.equal(
       actual.title,
       item.composition
-        ? "组成评测的样例"
+        ? "组成案例"
         : item.sampleAccess.status === "local"
           ? "真实案例"
-          : "样例与获取方式",
+          : "样例获取",
       item.id,
     );
+    assert.deepEqual(actual.sections, ["#samples","#score","#data"], item.id);
+    assert.ok(actual.heading, item.id);
     assert.equal(actual.emptyGroup, false, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
       assert.equal(
@@ -647,7 +650,7 @@ test("术语从目录进入解释页并可到具体评分，手机无横向溢�
   await page.locator("#score").waitFor();
 });
 
-test("交互图解可加载，限定题目和主动揭示的答案遵循原有展示条件", async () => {
+test("交互图解可加载，保留题号限制且无需先点答案", async () => {
   const { pilots } = await import("../../src/content/interactivePilots");
   const { benchmarkPath } = await import("../../src/lib/paths");
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -661,11 +664,8 @@ test("交互图解可加载，限定题目和主动揭示的答案遵循原有�
       const path = benchmarkPath(id);
       await page.goto(origin + path + (id === "gsm8k" ? "?sample=public-test-7" : ""));
       await page.locator("[data-v-app]").waitFor();
-      const visual = page.locator("#samples .case-visual").first();
-      if (id === "mmmlu") {
-        assert.equal(await visual.isVisible(), false);
-        await page.locator("#samples .answer-button").click();
-      }
+      const visual = page.locator('#samples .case-visual, #samples .task-walkthrough > [class$="-pilot"]').first();
+      assert.equal(await page.getByRole("button",{name:"查看参考答案"}).count(),0);
       await visual.waitFor({ timeout: 10000 });
       assert.ok((await visual.innerText()).trim(), id);
       if (id === "gsm8k") await visual.locator("summary").click();
@@ -688,7 +688,7 @@ test("手机学习菜单、六类案例、分数练习与术语回链", async t 
   assert.equal(buttons.length, 6);
   for (const button of buttons) {
     await button.click();
-    await page.locator("#guide-example .sample-viewer:not(.sample-preview)").waitFor();
+    await page.locator("#guide-example .lesson:not(.sample-preview)").waitFor();
     await page.locator("#guide-example .score-terms a").first().waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
@@ -701,3 +701,84 @@ test("手机学习菜单、六类案例、分数练习与术语回链", async t 
   await page.locator("#score .score-terms a").filter({hasText:"字符错误率"}).click();
   await page.waitForURL(origin + "/glossary/cer/");
 });
+
+
+test("阅读案例保留切题历史，折叠操作只影响正文",async t=>{
+const page=await visit("/benchmarks/3dsrbench/?keep=1")
+t.after(()=>page.close())
+const next=page.getByRole("button",{name:"下一个案例"})
+await next.waitFor()
+assert.ok(await page.getByRole("button",{name:"上一个案例"}).isDisabled())
+assert.equal(await page.locator(".lesson-result").count(),0)
+await next.click()
+await page.waitForURL(/sample=3dsrbench-height-vin6ms3j/)
+assert.equal(await page.getByRole("combobox",{name:"选择案例"}).inputValue(),"1")
+assert.equal(await page.locator(".lesson-options input").count(),0)
+assert.match(await page.locator(".lesson-result").innerText(),/^B/)
+const raw=page.getByRole("button",{name:"原始数据",exact:true})
+const record=page.getByRole("button",{name:"记录与许可"})
+await record.click()
+await raw.click()
+await page.waitForURL(/sampleView=raw/)
+assert.equal(new URL(page.url()).searchParams.get("keep"),"1")
+await page.locator(".lesson-json").waitFor()
+assert.ok(await page.locator(".lesson-prompt").isVisible())
+await page.getByRole("button",{name:"展开全部详情"}).click()
+await page.locator("#license[open]").waitFor()
+assert.equal(await page.locator(".review-meta[open]").count(),0)
+await page.getByRole("button",{name:"收起全部详情"}).click()
+assert.equal(await record.getAttribute("aria-expanded"),"true")
+assert.equal(await raw.getAttribute("aria-expanded"),"true")
+await next.click()
+await page.waitForURL(/sample=3dsrbench-orientation-dhql175b/)
+assert.ok(await next.isDisabled())
+assert.equal(await record.getAttribute("aria-expanded"),"false")
+assert.equal(await raw.getAttribute("aria-expanded"),"false")
+await page.goBack()
+await page.locator(".lesson-json").waitFor()
+assert.equal(await page.getByRole("combobox",{name:"选择案例"}).inputValue(),"1")
+})
+
+test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏无溢出",async t=>{
+const page=await visit("/benchmarks/3dsrbench/")
+t.after(()=>page.close())
+await page.locator(".lesson-pages").waitFor()
+const cite=page.locator('#score a[href*="#source-"]').first()
+const target=new URL(await cite.getAttribute("href")??"",page.url()).hash
+assert.match(target,/^#source-/)
+const check=async()=>{
+await page.locator("#sources[open]").waitFor()
+await page.waitForFunction(hash=>{
+ const el=document.getElementById(hash.slice(1))
+ if(!el)return false
+ const box=el.getBoundingClientRect()
+ return box.top>=document.querySelector(".detail-nav")!.getBoundingClientRect().bottom && box.bottom<=innerHeight+1
+},target)
+}
+await cite.click()
+await check()
+await page.locator("#sources > summary").click()
+await cite.click()
+await check()
+await page.reload()
+await check()
+for(const width of [320,390,768,1024,1360,1440]){
+ await page.setViewportSize({width,height:844})
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width))
+ assert.equal(await page.locator(".detail-nav a").count(),3)
+}
+})
+
+test("单例、失效编号、申请入口和指数组成按字段显示",async t=>{
+const page=await visit("/benchmarks/scan-anything-1-0/?sample=invalid")
+t.after(()=>page.close())
+await page.getByRole('button',{name:'查看第一个案例'}).click()
+await page.locator(".lesson-main").waitFor()
+assert.equal(await page.locator(".lesson-pages").count(),0)
+await page.goto(origin+"/benchmarks/hle-diamond/")
+await page.getByRole("link",{name:"查看申请入口"}).first().waitFor()
+assert.equal(await page.locator(".lesson").count(),0)
+await page.goto(origin+"/benchmarks/aa-intelligence-index-v5-1/#composition")
+await page.locator("#composition[open] table").waitFor()
+assert.match(await page.locator(".lesson-how").getAttribute("href")??"",/^\/benchmarks\/.+\/#score$/)
+})

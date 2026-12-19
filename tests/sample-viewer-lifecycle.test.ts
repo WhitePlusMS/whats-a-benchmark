@@ -28,7 +28,6 @@ interface HostNode {
   children: HostNode[];
   parent: HostNode | null;
   style: { display: string };
-  querySelectorAll: () => Array<{ pause: () => void }>;
 }
 function node(tag: string, text = ""): HostNode {
   return {
@@ -38,7 +37,6 @@ function node(tag: string, text = ""): HostNode {
     children: [],
     parent: null,
     style: { display: "" },
-    querySelectorAll: () => [],
   };
 }
 function remove(child: HostNode) {
@@ -77,6 +75,7 @@ const renderer = createRenderer<HostNode, HostNode>({
   remove,
 });
 function text(element: HostNode): string {
+  if (element.tag === "#comment") return "";
   return element.text + element.children.map(text).join("");
 }
 function find(
@@ -93,6 +92,9 @@ function find(
 async function component(
   path = "components/SampleViewer.vue",
 ): Promise<Component> {
+  return (await import(await componentUrl(path))).default;
+}
+async function componentUrl(path: string): Promise<string> {
   const url = new URL(`../src/${path}`, import.meta.url);
   const { descriptor } = parse(await readFile(url, "utf8"));
   let code = compileScript(descriptor, {
@@ -100,6 +102,13 @@ async function component(
     inlineTemplate: true,
   })
     .content.replace(
+      /from ["']\.\/SampleRecord\.vue["']/,
+      path === "components/SampleViewer.vue"
+        ? "from " +
+            JSON.stringify(await componentUrl("components/SampleRecord.vue"))
+        : "",
+    )
+    .replace(
       /import (\w+) from ["']\.{1,2}\/[^"']+\.vue["'];/g,
       "const $1 = { render() { return null; } };",
     )
@@ -120,11 +129,7 @@ async function component(
       module: ts.ModuleKind.ESNext,
     },
   }).outputText;
-  return (
-    await import(
-      "data:text/javascript;base64," + Buffer.from(code).toString("base64")
-    )
-  ).default;
+  return "data:text/javascript;base64," + Buffer.from(code).toString("base64");
 }
 
 test("同题切换原始数据保留练习实例、草稿及撤销历史，换题重新创建", async (t) => {
@@ -190,36 +195,38 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
     if (typeof handler === "function") handler();
     await settle();
   }
-  const reading = find(
-    root,
-    (element) => element.props.class === "sample-reading",
-  );
+  const raw = () => find(root, (el) => el.props.class === "lesson-json");
+  const reading = find(root, (el) => el.props.class === "lesson-main");
   assert.ok(reading);
-  let pauses = 0;
-  reading.querySelectorAll = () => [
-    {
-      pause: () => {
-        pauses++;
+  await fc.assert(
+    fc.asyncProperty(
+      fc.string(),
+      fc.array(fc.string()),
+      fc.integer({ min: 1, max: 4 }),
+      async (answer, previous, rounds) => {
+        draft.value = answer;
+        history.value = [...previous];
+        for (let round = 1; round <= rounds; round++) {
+          await click("原始数据");
+          assert.ok(raw());
+          assert.equal(
+            find(root, (el) => el.props.class === "lesson-main"),
+            reading,
+          );
+          assert.equal(unmounts, 0);
+          await click("原始数据");
+          assert.equal(raw(), undefined);
+          assert.equal(mounts, 1);
+          assert.equal(draft.value, answer);
+          assert.deepEqual(history.value, previous);
+        }
       },
+    ),
+    {
+      numRuns: 12,
+      examples: [["my handwritten answer", ["previous answer"], 1]],
     },
-  ];
-  await fc.assert(fc.asyncProperty(fc.string(), fc.array(fc.string()), fc.integer({ min: 1, max: 4 }),
-    async (answer, previous, rounds) => {
-      draft.value = answer;
-      history.value = [...previous];
-      const initialPauses = pauses;
-      for (let round = 1; round <= rounds; round++) {
-        await click("原始数据");
-        assert.equal(reading.style.display, "none");
-        assert.equal(pauses, initialPauses + round);
-        assert.equal(unmounts, 0);
-        await click("任务内容");
-        assert.equal(reading.style.display, "");
-        assert.equal(mounts, 1);
-        assert.equal(draft.value, answer);
-        assert.deepEqual(history.value, previous);
-      }
-    }), { numRuns: 12, examples: [["my handwritten answer", ["previous answer"], 1]] });
+  );
   await router.push({
     path: "/benchmarks/ifeval/",
     query: { sample: source.sampleSet.samples[1].id },
@@ -232,7 +239,9 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
 
 test("指南在默认案例撤回后选择仍有详情的案例，全部撤回后仍能阅读评分说明", async (t) => {
   // 草稿在生成阶段已经排除，模拟查看器实际读到的公开目录。
-  const { availableGuideExamples } = await import("../src/content/guideExamples");
+  const { availableGuideExamples } = await import(
+    "../src/content/guideExamples"
+  );
   const { byId } = await import("../src/content/catalog");
   const examples = availableGuideExamples();
   assert.ok(examples.length > 0);
@@ -248,7 +257,9 @@ test("指南在默认案例撤回后选择仍有详情的案例，全部撤回�
     })),
   });
   await router.push("/guide/");
-  router.currentRoute.value.meta.details = (await import("./fixtures/fullCatalog")).byId;
+  router.currentRoute.value.meta.details = (
+    await import("./fixtures/fullCatalog")
+  ).byId;
   for (const [index, example] of examples.entries()) {
     byId.delete(example.benchmarkId);
     const app = createSSRApp(Guide).use(router).use(createHead());
@@ -263,7 +274,7 @@ test("指南在默认案例撤回后选择仍有详情的案例，全部撤回�
   }
 });
 
-test("LiveBench 的真实记录在切到原始数据前提示答案，展开后与 ground_truth 一致", async (t) => {
+test("LiveBench 的真实记录直接展示与 ground_truth 一致的结果", async (t) => {
   const file: SampleFile = JSON.parse(
     await readFile(".generated/public/samples/livebench.json", "utf8"),
   );
@@ -296,20 +307,10 @@ test("LiveBench 的真实记录在切到原始数据前提示答案，展开后�
       query: { sample: sample.id },
     });
     await nextTick();
-    assert.match(text(root), /原始数据含参考答案/, sample.id);
-    assert.doesNotMatch(text(root), /未附参考答案/);
-    assert.equal(
-      find(root, (el) => el.props.class === "answer-content"),
-      undefined,
+    assert.doesNotMatch(text(root), /查看参考答案|未附参考答案/);
+    const answer = find(root, (el) =>
+      String(el.props.class).includes("lesson-result"),
     );
-    const reveal = find(
-      root,
-      (el) => el.tag === "button" && text(el).includes("查看参考答案"),
-    );
-    assert.ok(reveal && typeof reveal.props.onClick === "function");
-    reveal.props.onClick();
-    await nextTick();
-    const answer = find(root, (el) => el.props.class === "answer-content");
     assert.ok(answer);
     assert.equal(text(answer), sample.raw.ground_truth);
   }

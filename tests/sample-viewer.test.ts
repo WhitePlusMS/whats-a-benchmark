@@ -80,13 +80,11 @@ test("more than six source records remain selectable without leaking the previou
     ),
   )!;
   await settle();
-  viewer.showAnswer.value = true;
   viewer.mode.value = "raw";
   viewer.index.value = 8;
   assert.equal(viewer.current.value?.id, "case-9");
   assert.deepEqual(viewer.current.value?.raw, { record_id: 9 });
   assert.equal(viewer.current.value?.answer, "Answer 9");
-  assert.equal(viewer.showAnswer.value, false);
   assert.equal(viewer.mode.value, "read");
 });
 
@@ -104,8 +102,6 @@ test("sample viewer preserves interaction across modes and resets when selecting
     ),
   )!;
   await settle();
-  viewer.selectedOption.value = 1;
-  viewer.showAnswer.value = true;
   viewer.markAssetFailed("images/first.png");
   viewer.markAssetFailed("images/first.png");
   viewer.markAssetFailed("unrelated.png");
@@ -113,23 +109,17 @@ test("sample viewer preserves interaction across modes and resets when selecting
   await nextTick();
   viewer.mode.value = "read";
   assert.deepEqual([...viewer.failedAssets.value], ["images/first.png"]);
-  assert.equal(viewer.selectedOption.value, 1);
-  assert.equal(viewer.showAnswer.value, true);
   viewer.mode.value = "raw";
   viewer.index.value = 1;
   assert.equal(viewer.current.value?.id, "second");
   assert.equal(viewer.mode.value, "read");
-  assert.equal(viewer.selectedOption.value, null);
-  assert.equal(viewer.showAnswer.value, false);
   assert.deepEqual([...viewer.failedAssets.value], []);
   viewer.markAssetFailed("images/first.png");
   assert.deepEqual([...viewer.failedAssets.value], []);
-  viewer.selectedOption.value = 2;
   viewer.index.value = 0;
-  assert.equal(viewer.selectedOption.value, 1);
-  assert.equal(viewer.showAnswer.value, false);
+  assert.equal(viewer.current.value?.id, "first");
   viewer.index.value = 1;
-  assert.equal(viewer.selectedOption.value, 2);
+  assert.equal(viewer.current.value?.id, "second");
 });
 
 test("sample viewer resets on retry and benchmark changes, and never loads before enabled", async (t) => {
@@ -154,16 +144,12 @@ test("sample viewer resets on retry and benchmark changes, and never loads befor
   await settle();
   viewer.index.value = 1;
   viewer.markAssetFailed("images/second.png");
-  viewer.showAnswer.value = true;
-  viewer.selectedOption.value = 1;
   viewer.mode.value = "raw";
   viewer.reload();
   await settle();
   assert.equal(requests, 2);
   assert.equal(viewer.index.value, 0);
   assert.equal(viewer.mode.value, "read");
-  assert.equal(viewer.showAnswer.value, false);
-  assert.equal(viewer.selectedOption.value, null);
   assert.deepEqual([...viewer.failedAssets.value], []);
   viewer.index.value = 1;
   viewer.mode.value = "raw";
@@ -227,8 +213,6 @@ test("media-only retries preserve the current interaction and remain repeatable 
   )!;
   await settle();
   viewer.index.value = 1;
-  viewer.showAnswer.value = true;
-  viewer.selectedOption.value = 1;
   otherViewer.markAssetFailed("images/first.png");
   const record = viewer.current.value;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -247,8 +231,6 @@ test("media-only retries preserve the current interaction and remain repeatable 
     assert.equal(viewer.mode.value, "raw");
     assert.equal(viewer.index.value, 1);
     assert.equal(viewer.current.value, record);
-    assert.equal(viewer.showAnswer.value, true);
-    assert.equal(viewer.selectedOption.value, 1);
     assert.deepEqual([...otherViewer.failedAssets.value], ["images/first.png"]);
     viewer.mode.value = "read";
   }

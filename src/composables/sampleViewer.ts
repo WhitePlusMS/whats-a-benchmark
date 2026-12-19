@@ -16,22 +16,11 @@ export function useSampleViewer(
   const current = computed(() => data.value?.samples[index.value]);
   const state = reactive({
     mode: "read" as "read" | "raw",
-    showAnswer: false,
     failedAssets: [] as string[],
   });
-  const choices = reactive(new Map<string, number>());
-  const selectedOption = computed({
-    get: () => choices.get(current.value?.id ?? "") ?? null,
-    set(value: number) {
-      if (current.value) choices.set(current.value.id, value);
-    },
-  });
-
-  // 换题后允许返回继续作答，只有加载新题集才清除原来记录的选项。
   watch(
     data,
     () => {
-      choices.clear();
       index.value = 0;
     },
     { flush: "sync" },
@@ -40,7 +29,6 @@ export function useSampleViewer(
     current,
     () => {
       state.mode = "read";
-      state.showAnswer = false;
       state.failedAssets = [];
     },
     { flush: "sync" },
@@ -54,12 +42,12 @@ export function useSampleViewer(
       state.failedAssets.push(path);
   }
 
-  // 只重试当前媒体，不重新获取样例或改变模式、答案与选题。
+  // 只重试当前媒体，不重新获取样例或改变当前记录和阅读状态。
   function retryMedia() {
     state.failedAssets = [];
   }
 
-  const { mode, showAnswer } = toRefs(state);
+  const { mode } = toRefs(state);
   return {
     data,
     error,
@@ -67,8 +55,6 @@ export function useSampleViewer(
     index,
     current,
     mode,
-    showAnswer,
-    selectedOption,
     // 展示模式切换不会清除此状态；媒体重试、切题或重新加载会清除。
     failedAssets: computed(() => readonly(state.failedAssets)),
     markAssetFailed,

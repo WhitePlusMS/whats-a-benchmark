@@ -252,12 +252,10 @@ test("ARC 上下选题共享 URL，刷新恢复，前进后退回到正确题目
   await settle();
   assert.equal(viewer.current.value?.id, "00576224");
   assert.equal(viewer.mode.value, "raw");
-  viewer.showAnswer.value = true;
   await openSampleLink(router, "007bbfb7", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "007bbfb7");
   assert.equal(viewer.mode.value, "read");
-  assert.equal(viewer.showAnswer.value, false);
   assert.equal(router.currentRoute.value.hash, "");
   assert.equal(router.currentRoute.value.query.from, "catalog");
   await location.selectSample(3);
@@ -267,11 +265,9 @@ test("ARC 上下选题共享 URL，刷新恢复，前进后退回到正确题目
     "009d5c81",
   );
   assert.equal(router.currentRoute.value.hash, "#samples");
-  viewer.showAnswer.value = true;
   router.back();
   await settle();
   assert.equal(viewer.current.value?.id, "007bbfb7");
-  assert.equal(viewer.showAnswer.value, false);
   router.back();
   await settle();
   assert.equal(viewer.current.value?.id, "00576224");
@@ -312,7 +308,8 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
       read("src/views/DetailView.vue"),
       read("src/components/BenchmarkCard.vue"),
     ]);
-  assert.match(rawViewer, /:href="current.source"/);
+  const record = await read("src/components/SampleRecord.vue");
+  assert.match(record, /:href="current.source"/);
   assert.match(pilot, /:sample-id="sample.id"/);
   assert.match(pilot, /不将放大后的画面对齐/);
   assert.match(practice, /v-if="referenceVisible" class="arc-reference"/);
@@ -326,7 +323,7 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
   assert.match(editor, /ArrowDown/);
   assert.match(editor, /role="gridcell"/);
   assert.doesNotMatch(styles, /animation:/);
-  assert.match(rawViewer, /含参考输出/);
+  assert.match(record, /含参考输出/);
   assert.match(rawViewer, /没有匹配此编号的样例/);
   assert.match(shared, /<ArcGrid/);
   assert.match(details, /pilots\[/);
@@ -403,15 +400,12 @@ test("ARC 首题揭晓后经过未知编号再返回，原题查看器也重新�
     return viewer;
   })!;
   await settle();
-  viewer.showAnswer.value = true;
   await router.push("/benchmarks/arc-agi-2/?sample=missing");
   await nextTick();
   assert.equal(viewer.index.value, -1);
-  assert.equal(viewer.showAnswer.value, false);
   await openSampleLink(router, "6e19193c", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "6e19193c");
-  assert.equal(viewer.showAnswer.value, false);
 });
 
 test("ARC 作答与参考使用同一格尺度，较宽参考只在局部滚动", async () => {
