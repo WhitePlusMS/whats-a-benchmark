@@ -321,13 +321,16 @@ function captionText(a: SampleAsset) {
   color: var(--accent-text);
 }
 
-.sample-assets.image-group {
+/* 第二份材料为图片时收紧图注和组尾，混排仍保留视频或文件的原布局。 */
+.sample-assets:has(> .image-media:nth-child(2)) {
   margin-bottom: 0;
+}
+.sample-assets:has(> .image-media:nth-child(2)) .image-media figcaption {
+  margin: 5px 0 0;
+}
+.sample-assets.image-group {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ui-space-md) var(--reader-space-compact);
-}
-.image-group figcaption {
-  margin: 5px 0 0;
 }
 .sample-assets.image-quad {
   grid-template-columns: repeat(4, minmax(0, 1fr));

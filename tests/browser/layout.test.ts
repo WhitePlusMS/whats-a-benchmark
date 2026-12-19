@@ -959,9 +959,15 @@ test("调整公共变量后，案例、评分、数据和任务行同步采用�
   const applied = await page.evaluate(() => {
     const style = document.documentElement.style;
     style.setProperty("--reader-panel-radius", "19px");
+    style.setProperty("--reader-border-width", "3px");
     style.setProperty("--reader-heading-inset", "29px");
     style.setProperty("--ui-text-body", "17px");
     return {
+      innerRadius: getComputedStyle(
+        document.querySelector(".reader-score-right")!,
+      ).borderTopRightRadius,
+      border: getComputedStyle(document.querySelector(".lesson")!)
+        .borderTopWidth,
       radii: [".reader-scores", ".reader-ledger", ".task-row", ".lesson"].map(
         (s) => getComputedStyle(document.querySelector(s)!).borderTopLeftRadius,
       ),
@@ -975,7 +981,9 @@ test("调整公共变量后，案例、评分、数据和任务行同步采用�
       ),
     };
   });
-  assert.deepEqual(applied.radii, ["19px", "19px", "19px", "20px"]);
+  assert.deepEqual(applied.radii, ["19px", "19px", "19px", "22px"]);
+  assert.equal(applied.innerRadius, "16px");
+  assert.equal(applied.border, "3px");
   assert.deepEqual(applied.padding, ["29px", "29px", "29px"]);
   assert.deepEqual(applied.body, ["17px", "17px", "17px"]);
 });
@@ -1036,4 +1044,95 @@ test("顶栏和导航独立增高后，吸顶、目录、引用和展开补偿�
   await cite.click();
   await page.locator("#sources[open]").waitFor();
   await aligned(id);
+  const sourceTitle = page.locator("#sources .source-main strong").first();
+  await sourceTitle.hover();
+  assert.deepEqual(
+    await sourceTitle.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.textDecorationLine, style.textUnderlineOffset];
+    }),
+    ["underline", "3px"],
+  );
+});
+
+test("纯图组与混合媒体共用图注间距，只有纯图组切换多列", async (t) => {
+  const page = await visit("/benchmarks/roboprocessbench/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1360, height: 900 });
+  const spacing = async () => {
+    const group = page.locator(".lesson-main .sample-assets").first();
+    await group.locator(".image-media figcaption").first().waitFor();
+    return group.evaluate((el) => ({
+      bottom: getComputedStyle(el).marginBottom,
+      caption: getComputedStyle(el.querySelector(".image-media figcaption")!)
+        .marginTop,
+      columns: getComputedStyle(el).gridTemplateColumns.split(" ").length,
+    }));
+  };
+  const images = await spacing();
+  assert.deepEqual(images, { bottom: "0px", caption: "5px", columns: 4 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.deepEqual(await spacing(), { ...images, columns: 2 });
+  for (const id of ["meta-world", "vima-bench"]) {
+    await page.goto(origin + "/benchmarks/" + id + "/");
+    assert.deepEqual(await spacing(), { ...images, columns: 1 }, id);
+  }
+});
+
+test("调整锚点留白不改变章节高亮的 46px 提前量", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1360, height: 460 });
+  await page.locator(".lesson-layout").waitFor();
+  await page.addStyleTag({
+    content: ".detail-page {--reader-anchor-gap: 30px}",
+  });
+  await page.locator('.detail-nav a[href$="#score"]').click();
+  await page.waitForFunction(() => {
+    const nav = document.querySelector(".detail-nav")!.getBoundingClientRect();
+    return (
+      Math.abs(
+        document.getElementById("score")!.getBoundingClientRect().top -
+          nav.bottom -
+          30,
+      ) < 1
+    );
+  });
+  for (const [distance, section] of [
+    [52, "samples"],
+    [44, "score"],
+  ] as const) {
+    await page.evaluate((distance) => {
+      const nav = document
+        .querySelector(".detail-nav")!
+        .getBoundingClientRect();
+      const score = document.getElementById("score")!.getBoundingClientRect();
+      window.scrollBy({
+        top: score.top - nav.bottom - distance,
+        behavior: "instant",
+      });
+    }, distance);
+    await page
+      .locator(
+        '.detail-nav a[href$="#' + section + '"][aria-current="location"]',
+      )
+      .waitFor({ timeout: 6000 });
+  }
+});
+
+test("切换到图解中的多图案例后，桌面和手机沿用公共双列布局", async (t) => {
+  const page = await visit("/benchmarks/roboquest/");
+  t.after(() => page.close());
+  await page.locator(".lesson-select select").selectOption("1");
+  const group = page.locator(".rq-observation .sample-assets");
+  await group.waitFor();
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(
+      await group.evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+      ),
+      2,
+    );
+  }
 });

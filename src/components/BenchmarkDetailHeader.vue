@@ -261,7 +261,7 @@ onBeforeUnmount(() => {
   line-height: var(--reader-leading-label);
   cursor: pointer;
   list-style: none;
-  min-height: 22px;
+  min-height: var(--publication-action-height);
   overflow-wrap: anywhere;
 }
 .review-meta summary::-webkit-details-marker {
@@ -293,9 +293,6 @@ onBeforeUnmount(() => {
   margin: 0;
   flex: 1 1 360px;
   min-width: 0;
-}
-.publication-line .review-meta summary {
-  min-height: var(--publication-action-height);
 }
 .publication-line .review-meta summary span {
   max-width: 100%;
@@ -356,6 +353,7 @@ onBeforeUnmount(() => {
     font-size: clamp(32px, 8vw, 42px);
   }
   .review-meta summary {
+    min-height: 30px;
     gap: 5px var(--ui-space-sm);
   }
   .publication-line {
@@ -364,9 +362,6 @@ onBeforeUnmount(() => {
   }
   .publication-line .review-meta {
     flex-basis: 100%;
-  }
-  .publication-line .review-meta summary {
-    min-height: 30px;
   }
   .publication-line .benchmark-header-actions {
     gap: 15px;

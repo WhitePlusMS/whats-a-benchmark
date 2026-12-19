@@ -71,6 +71,10 @@ const missingAnswer = computed(() => {
 });
 const mediaRetryToken = ref("");
 const menuText = (sample: TaskSample) => sample.shortTitle ?? sample.title;
+const switcherTitle = computed(() => {
+  const sample = current.value;
+  if (sample && sample.shortTitle !== sample.title) return sample.shortTitle;
+});
 const answerText = computed(() => {
   const s = current.value;
   if (!s?.options || !s.answer || !/^[A-Z]$/.test(s.answer)) return;
@@ -198,8 +202,7 @@ onMounted(() => {
     <header
       class="lesson-head"
       :class="{
-        'compact-switcher':
-          data.samples.length > 1 && menuText(current) === current.title,
+        'compact-switcher': data.samples.length > 1 && !switcherTitle,
       }"
     >
       <h2 translate="no" aria-live="polite">{{ current.title }}</h2>
@@ -215,14 +218,12 @@ onMounted(() => {
         </button>
         <label class="lesson-select">
           <span aria-hidden="true"
-            >{{ menuText(current) === current.title ? "案例 " : ""
+            >{{ switcherTitle ? "" : "案例 "
             }}{{ index + 1 }} / {{ data.samples.length }}</span
           >
-          <strong
-            v-if="menuText(current) !== current.title"
-            aria-hidden="true"
-            >{{ menuText(current) }}</strong
-          >
+          <strong v-if="switcherTitle" aria-hidden="true">{{
+            switcherTitle
+          }}</strong>
           <Icon name="down" :size="16" />
           <select
             :value="index"

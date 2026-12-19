@@ -1,4 +1,3 @@
-import { detailOffset } from "../lib/deferredDetailAnchor";
 import { useRoute } from "vue-router";
 import { watch, ref, type Ref } from "vue";
 
@@ -6,16 +5,13 @@ export const sections = ["samples", "score", "data"] as const;
 export type DetailSection = (typeof sections)[number];
 
 // 定稿的滚动容差，单位为 CSS px。它们与页眉、导航和锚点留白的尺寸无关。
-const sectionLead = 36;
+const sectionLead = 46;
 const scoreTolerance = 65;
 const pageEndTolerance = 3;
 
-function activationLine(page: HTMLElement) {
-  return detailOffset(page) + sectionLead;
-}
-
 export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
   const route = useRoute();
+  let activationLine = sectionLead;
   const activeSection = ref<DetailSection>("samples");
   const allShown = ref(false);
   const rows = () =>
@@ -36,7 +32,7 @@ export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
     const open = !allShown.value;
     for (const row of rows()) row.open = open;
     updateFolds();
-    if (section && top !== undefined && top <= activationLine(page)) {
+    if (section && top !== undefined && top <= activationLine) {
       const delta = section.getBoundingClientRect().top - top;
       if (delta) window.scrollBy({ top: delta, behavior: "instant" });
     }
@@ -45,11 +41,10 @@ export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
   function syncScroll() {
     const page = root.value;
     if (!page) return;
-    const threshold = activationLine(page);
     let active: DetailSection = "samples";
     for (const id of sections) {
       const rect = page.querySelector("#" + id)?.getBoundingClientRect();
-      if (rect && rect.top <= threshold) active = id;
+      if (rect && rect.top <= activationLine) active = id;
     }
     if (
       window.scrollY + window.innerHeight >=
@@ -58,7 +53,7 @@ export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
       const scoreTop =
         page.querySelector("#score")?.getBoundingClientRect().top ?? 0;
       active =
-        route.hash === "#score" && scoreTop >= threshold - scoreTolerance
+        route.hash === "#score" && scoreTop >= activationLine - scoreTolerance
           ? "score"
           : "data";
     }
@@ -77,14 +72,11 @@ export function useDetailReading(root: Readonly<Ref<HTMLElement | null>>) {
       // 锚点与导航共用 CSS 的测量结果，折叠、换行及字号变化后重新计算。
       const measure = () => {
         if (root.value !== page) return;
-        page.style.setProperty(
-          "--reader-sticky-top",
-          header.getBoundingClientRect().height + "px",
-        );
-        page.style.setProperty(
-          "--reader-nav-height",
-          nav.getBoundingClientRect().height + "px",
-        );
+        const headerHeight = header.getBoundingClientRect().height;
+        const navHeight = nav.getBoundingClientRect().height;
+        activationLine = headerHeight + navHeight + sectionLead;
+        page.style.setProperty("--reader-sticky-top", headerHeight + "px");
+        page.style.setProperty("--reader-nav-height", navHeight + "px");
         syncScroll();
       };
       const observer = new ResizeObserver(measure);

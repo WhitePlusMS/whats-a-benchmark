@@ -103,13 +103,13 @@
 | 想调整的内容 | 修改入口 | 验收方法 |
 |---|---|---|
 | 全站文字、间距、触控面积、顶栏高度 | [tokens.css](../../src/styles/tokens.css) 的 `--ui-*` 与 `--header-height` | 同时检查目录、详情和指南。已发布的色彩变量继续随亮暗主题生效 |
-| 阅读字号、正文与图注行高、标题及内容缩进、面板圆角 | [reader-tokens.css](../../src/styles/reader-tokens.css) 的 `--reader-*` | 改一次检查案例、任务、评分、数据及嵌入指南。面板内圆角、案例外圆角由基准半径和边框推导 |
+| 阅读字号、正文与图注行高、标题及内容缩进、面板圆角 | [reader-tokens.css](../../src/styles/reader-tokens.css) 的 `--reader-*` | 改一次检查案例、任务、评分、数据及嵌入指南。面板内圆角、案例外圆角由基准半径和 `--reader-border-width` 推导 |
 | 详情页的分段、折叠行、评分面板 | [detail.css](../../src/styles/detail.css) 与 [detail-reading.css](../../src/styles/detail-reading.css) | 行内距、正文内距、评分内距在对应容器定义，窄屏在同一断点覆盖。标题、导航、来源列表的内部样式归各自组件 |
 | 案例布局和媒体 | [sample-viewer.css](../../src/styles/sample-viewer.css)、[SampleMedia.vue](../../src/components/SampleMedia.vue) | 用内容类型、数量、短题名及可用宽度决定呈现。特有图解只在自己的作用域调整，禁止在通用外框里给特定评测追加补丁 |
 
 相同职责使用同一个变量。不同职责可以有不同的默认值，例如标题、记录和案例正文分别使用 22、23、24 px 的横向内距。局部列比例、单个图标大小及媒体本身的宽高保留在负责它们的组件。媒体查询沿用原生 CSS，在 1050、920、820、700 px 分别处理图组、评分、案例和手机排版，431–700 px 的紧凑选择框由组件按内容启用。检查断点两侧及长内容，禁止隐藏文字来对齐截图。
 
-顶栏和导航挂载后由 `ResizeObserver` 读取实际高度，CSS 用两者及 `--reader-anchor-gap` 计算 `--anchor-offset`。原生定位和 Vue 路由共享浏览器实际解析的偏移量。章节高亮和批量展开共用同一条判断线。第 7 节的提前量与短页容差属于交互规则，保留在 [detailReading.ts](../../src/composables/detailReading.ts)，无需随页眉高度修改。
+顶栏和导航挂载后由 `ResizeObserver` 读取实际高度，CSS 用两者及 `--reader-anchor-gap` 计算 `--anchor-offset`。原生定位和 Vue 路由共享浏览器实际解析的偏移量。章节高亮和批量展开共用同一条判断线，只取实测总高加 46 px，调整锚点留白不改变高亮时机。第 7 节的提前量与短页容差属于交互规则，保留在 [detailReading.ts](../../src/composables/detailReading.ts)，无需随页眉高度修改。
 
 ### 3DSRBench 默认态定位表
 

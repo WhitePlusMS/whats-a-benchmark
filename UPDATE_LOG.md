@@ -1,5 +1,23 @@
 # 更新说明
 
+## 2026-12-19 · 还原来源标题的悬停下划线
+
+- `src/styles/reader-tokens.css`、`src/styles/detail-reading.css`、`src/components/SourceList.vue` 共用 `--reader-underline-offset`。将鼠标移到来源标题时原本的 3 px 下划线偏移由浏览器默认值恢复，仍仅标题文字带下划线。
+- `tests/browser/layout.test.ts` 在引用跳转后真实悬停，检查下划线与距离。`src/components/SampleViewer.vue` 同时简化短题名返回条件和模板换行，不改变选择器行为。
+
+## 2026-12-19 · 独立复核后统一图组、边框和章节判断
+
+- `src/styles/roboquest-pilot.css` 删除会覆盖公共图组的三列与单列旧规则。切换到第二例仍沿用 `SampleMedia.vue` 的两列排版，普通卡片不需要按名称适配。
+- `src/styles/reader-tokens.css` 增加 `--reader-border-width`，`src/styles/detail.css`、`src/styles/detail-reading.css`、`src/styles/sample-viewer.css` 让导航预留高度和内外圆角随真实边框变化，默认仍为 1 px 边框。删除窄屏选择框的重复字号。
+- `src/composables/detailReading.ts` 以顶栏与导航实测高度直接加 46 px 计算高亮与折叠判断线。锚点留白只控制滚动落点。`artifacts/2026-12-19-detail-reader/SPEC.md` 明确两个独立规则。
+- `src/components/BenchmarkDetailHeader.vue` 合并审核行最小高度，删除从未生效的 22 px。`src/components/SampleViewer.vue` 用同一个短题名计算结果决定是否显示题名、案例前缀及紧凑排版。
+- `tests/browser/layout.test.ts` 将边框改成 3 px 检查内外圆角，将锚点留白改成 30 px 检查高亮边界，并验证切到第二例后的双列图组。
+
+## 2026-12-19 · 统一纯图组与混排案例的图注节奏
+
+- src/components/SampleMedia.vue 将前两份材料中的图片组合间距与纯图网格分开。旧版混排条目中，第二份为图片时图注和组尾保持紧凑。恢复该通用规则，防止视频或附件使正文增加 23 至 29 px，保留标题与原始顺序。
+- tests/browser/layout.test.ts 增加纯图组四列到两列以及视频与图片混排的图注、末尾留白和列数断言。
+
 ## 2026-12-19 · 补充公共样式的维护及验收规范
 
 - artifacts/2026-12-19-detail-reader/SPEC.md 第 6 节记录基础变量、阅读变量、组件私有样式的职责和修改入口，明确禁止按评测 ID 或截图坐标定位，补充原生断点及滚动定位的验收方法。

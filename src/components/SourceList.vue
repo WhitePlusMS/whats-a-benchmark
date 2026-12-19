@@ -78,6 +78,7 @@ defineProps<{ groups: SourceReferenceGroup[] }>();
   background: var(--surface);
 }
 .source-main:hover {
+  text-underline-offset: var(--reader-underline-offset);
   background: var(--surface-subtle);
 }
 .source-main:hover strong {
