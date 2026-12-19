@@ -1,5 +1,142 @@
 # 更新说明
 
+## 2026-12-20 · 补充指南独立挂载的回归依据
+
+- `artifacts/2026-12-19-detail-reader/QA.md` 记录 GitHub 发现的相对样式导入问题、两页改用外部样式块的原因和 13 项本地复测结果，保留原始失败链接。
+
+## 2026-12-20 · 通过 Vue 样式区引入共享阅读变量
+
+- `src/views/DetailView.vue`、`src/views/GuideView.vue` 将共享 CSS 的脚本导入改为两页各自的非 scoped 外部样式块。GitHub 验证发现独立挂载测试直接编译 Vue 脚本，无法从内存地址解析相对 CSS。按已有视图样式组织方式加载，保留公共变量、案例独立性和原测试断言，未改测试加载器。
+
+## 2026-12-20 · 记录三项架构修订和最终复核结果
+
+- `artifacts/2026-12-19-detail-reader/QA.md` 增加跨页对照、独立加载实验、锚点顺序及高亮重启的检验结果，注明全库对照和最终测试对应的提交、截图采样差异及模拟设备范围。工程规范和需求审核均回查到 `dc988b0`，无遗留项。此步骤只改文档。
+
+## 2026-12-20 · 按从外到内顺序打开资料，并验证重复点击的提示重启
+
+- `src/lib/anchorTarget.ts` 按开发规范先收集目标所在的折叠层，再从最外层打开至目标，替换基线的由内向外顺序，保持最终展开状态、聚焦和滚动位置。
+- `tests/browser/layout.test.ts` 用浏览器的属性变化记录验证外层资料先于内层定位打开，刷新后仍定位到同一链接。暂停首次高亮，再次点击时确认旧动画被取消并出现新的高亮，避免把自然结束误作重新启动。
+
+## 2026-12-20 · 稳定指南间距的测量时机
+
+- `tests/browser/layout.test.ts` 仅在应用挂载后的指南节点读取计算样式。消除静态节点被替换时偶发的空读数，不延时、不放松间距断言。
+
+## 2026-12-20 · 明确跨页回归和阅读模块归属
+
+- `artifacts/2026-12-19-detail-reader/SPEC.md` 记录样式引入、页面范围、滚动调度及锚点处理的分工，便于后续扩展。`tests/browser/layout.test.ts` 分别用独立页面检查两档宽度，增加文档加载时间断言，防止刷新页面意外清除样式导致误判。
+
+## 2026-12-20 · 隔离指南间距、阅读变量和锚点定位
+
+- `src/styles/detail.css` 给两档案例区间距限定 `.detail-page`，避免从详情页站内进入指南时给同名 `#samples` 多加 19 或 14 px 顶部内距。详情各自保留原值。
+- `src/views/DetailView.vue`、`src/views/GuideView.vue` 显式引入公共阅读变量。`src/styles/sample-viewer.css` 删除间接导入，`src/styles/reader-tokens.css` 说明加载归属。案例尚未渲染时导航、标题和评分也能取得原有变量。
+- `src/lib/anchorTarget.ts` 集中处理折叠项展开、详情引用聚焦、重复定位时取消上次高亮、显示 2400 ms 的提示及滚动偏移。`src/main.ts` 只负责调度定位，保留原等待、取消、历史恢复、换题和跨页滚动策略。`src/lib/deferredDetailAnchor.ts` 移除原偏移函数，专注就绪与恢复判断。
+
+## 2026-12-20 · 补充跨页间距和引用定位的回归用例
+
+- `tests/browser/layout.test.ts` 对照直接访问指南和从详情站内跳转两种路径，分别在 1360、390 px 检查指南间距，并锁定详情原有 19、14 px 顶部内距。扩展来源直达、重复点击和刷新用例，检查焦点与单个高亮动画，另检查内层引用的链接焦点。
+
+## 2026-12-19 · 记录公共样式重构的独立复审与浏览器对照
+
+- `artifacts/2026-12-19-detail-reader/QA.md` 分别记录工程规范、需求符合性两轮检查及失效样式清理回查。两位独立审核者确认至 `b16fa65` 均无遗留项，保留初版详情改造的历史记录。
+- 记录 681 页在 1,440 组卡片与宽度组合下的默认和展开状态，以及 301 个页面 667 次切题的双宽度对照。所测布局均一致。列明 36 项本地 Chrome 测试、定稿边缘像素及图片重复采样波动，区分各次构建和验收的覆盖范围。本步骤仅修改文档。
+
+## 2026-12-19 · 删除图解内已失效的移动端选择器
+
+- `src/styles/roboquest-pilot.css` 移除 `.image-action > span` 隐藏规则。公共图片按钮已不再渲染该文字节点，全库检索未发现其他调用。删除此规则不会改变图片、图注或放大按钮的显示。
+
+## 2026-12-19 · 还原来源标题的悬停下划线
+
+- `src/styles/reader-tokens.css`、`src/styles/detail-reading.css`、`src/components/SourceList.vue` 共用 `--reader-underline-offset`。将鼠标移到来源标题时原本的 3 px 下划线偏移由浏览器默认值恢复，仍仅标题文字带下划线。
+- `tests/browser/layout.test.ts` 在引用跳转后真实悬停，检查下划线与距离。`src/components/SampleViewer.vue` 同时简化短题名返回条件和模板换行，不改变选择器行为。
+
+## 2026-12-19 · 独立复核后统一图组、边框和章节判断
+
+- `src/styles/roboquest-pilot.css` 删除会覆盖公共图组的三列与单列旧规则。切换到第二例仍沿用 `SampleMedia.vue` 的两列排版，普通卡片不需要按名称适配。
+- `src/styles/reader-tokens.css` 增加 `--reader-border-width`，`src/styles/detail.css`、`src/styles/detail-reading.css`、`src/styles/sample-viewer.css` 让导航预留高度和内外圆角随真实边框变化，默认仍为 1 px 边框。删除窄屏选择框的重复字号。
+- `src/composables/detailReading.ts` 以顶栏与导航实测高度直接加 46 px 计算高亮与折叠判断线。锚点留白只控制滚动落点。`artifacts/2026-12-19-detail-reader/SPEC.md` 明确两个独立规则。
+- `src/components/BenchmarkDetailHeader.vue` 合并审核行最小高度，删除从未生效的 22 px。`src/components/SampleViewer.vue` 用同一个短题名计算结果决定是否显示题名、案例前缀及紧凑排版。
+- `tests/browser/layout.test.ts` 将边框改成 3 px 检查内外圆角，将锚点留白改成 30 px 检查高亮边界，并验证切到第二例后的双列图组。
+
+## 2026-12-19 · 统一纯图组与混排案例的图注节奏
+
+- src/components/SampleMedia.vue 将前两份材料中的图片组合间距与纯图网格分开。旧版混排条目中，第二份为图片时图注和组尾保持紧凑。恢复该通用规则，防止视频或附件使正文增加 23 至 29 px，保留标题与原始顺序。
+- tests/browser/layout.test.ts 增加纯图组四列到两列以及视频与图片混排的图注、末尾留白和列数断言。
+
+## 2026-12-19 · 补充公共样式的维护及验收规范
+
+- artifacts/2026-12-19-detail-reader/SPEC.md 第 6 节记录基础变量、阅读变量、组件私有样式的职责和修改入口，明确禁止按评测 ID 或截图坐标定位，补充原生断点及滚动定位的验收方法。
+- 在正式页面临时覆盖字号、内距、圆角及顶栏和导航高度，公共样式传播与锚点补偿检查通过。测试使用短视口保证目标有足够的页尾空间，不改变产品页面。
+
+## 2026-12-19 · 统一详情和案例的设计变量及组件样式
+
+- src/styles/tokens.css、base.css、layout.css 补齐全站文字与间距级别，页眉和菜单共用顶栏高度。新增 src/styles/reader-tokens.css，由 sample-viewer.css 随详情或指南加载，统一阅读字号、行距、分隔线、圆角及内容留白，保留定稿中不同职责的视觉尺寸。
+- src/components/BenchmarkDetailHeader.vue、DetailNavigation.vue、SourceList.vue 接管各自的标题、发布信息、吸顶导航和出处排版。src/styles/detail.css、detail-reading.css 移除重复覆盖和单独的锚点偏移值，合并窄屏规则，统一折叠行、正文和评分样式。
+- src/components/SampleViewer.vue、SampleMedia.vue、src/styles/sample-viewer.css 根据短题名和媒体类型决定布局，图片组与放大按钮由媒体组件负责，保留完整的图片描述与来源。src/styles/swe-bench-pilot.css 接管图解内部图注，公共组件不依赖具体评测。
+- src/composables/detailReading.ts、src/lib/deferredDetailAnchor.ts 以顶栏与导航的实测高度更新定位线，原生锚点、路由和章节高亮共用计算结果。清理旧的固定高度补偿，保留定稿的章节和页底判断容差。
+- tests/browser/layout.test.ts 增加变更变量后不同区块同步更新、吸顶高度变化后跳转引用与批量展开的实测。此次变更以 a34190d 为基线，未修改卡片数据、原文、许可或媒体文件。
+
+## 2026-12-19 · 补充目录跨断点回归证据
+
+- artifacts/2026-12-19-detail-reader/QA.md 补充 Linux 校验失败链接、筛选栏缺失时 190 / 743 px 的前后宽度和十轮无等待复测。更新 CSS 包体数据与本机 31 项浏览器全通过结果。重建完整静态站后，三张详情页截图连续两次逐像素差异均为 0。
+
+## 2026-12-19 · 修复从手机切回桌面时目录正文短暂挤入筛选列
+
+- GitHub 校验 50498924878 的第 16 项在 1024 px 的媒体列表报告 AA-3D 三处裁切。本地连续测量复现 46 / 0 / 219 px 的卡内列宽。CSS 已进入双栏时，matchMedia 监听尚未恢复筛选栏，网格自动放置会把结果挤进 190 px 的第一列。
+- src/styles/catalog.css 将结果区固定到最后一列。tests/browser/layout.test.ts 模拟筛选栏暂未挂载，断言结果区宽度不变。保留原来逐卡逐档检查，未增加等待或放宽容差。
+
+## 2026-12-19 · 记录详情页复原验收与独立评审
+
+- artifacts/2026-12-19-detail-reader/QA.md 新增正式构建与定稿的尺寸、逐像素差异和重复截图波动，记录两位独立评审的发现、修复与回归，标明桌面 Chrome 模拟触屏和本地子路径预览的验证范围。PLAN.md、SPEC.md 更新实施状态并链接验收结果，开发清单保留为后续回归步骤。
+- 最终代码构建还原 681 张卡、755 个静态页和 404。347 项自动化测试、30 项浏览器测试通过。全量检查 1,209 条自有案例、34 次成员案例展示和 233 项附件，逐项核对 218 张卡的版本关系及引用。三张成品在最后一次截图与原基准文件逐字节相同。
+
+## 2026-12-19 · 修复 WorldArena 画面无法在 Chrome 解码
+
+- content/benchmarks/worldarena.json 的两条案例改用 H.264 播放文件，三段图注明确标明转码。保留原始采集数据、样例编号、官方链接、许可、核验说明与文件大小记录，未用原型副本。
+- 在 content/assets/videos/ 中从原始 MP4V 本地转码新增 worldarena2-clean-table-ep0-h264.mp4、worldarena2-insert-cam-high-h264.mp4、worldarena2-insert-tactile-h264.mp4。FFmpeg 9.0.2 使用 libx264、CRF 17、fast、yuv420p、faststart。原文件保留。逐段解码前后均为 562 / 696 / 696 帧，分别为 640×480、640×480、400×700，时长未变。
+- tests/browser/layout.test.ts 对支持 H.264 的浏览器增加双案例三段视频加载与播放回归。缺少系统解码器时单独记录跳过，避免把格式兼容性错误当成来源缺失。
+
+## 2026-12-19 · 保持首页按需加载
+
+- 在独立的主线构建和 PR 预览中核对浏览器请求。src/main.ts 改从 src/lib/deferredDetailAnchor.ts 复用定位高度计算，src/composables/detailReading.ts 保留详情视图独有的 Vue 状态与监听。避免首页因入口静态导入详情组合函数而拆出额外的 Vue 运行时请求。
+
+## 2026-12-19 · 按工程与需求两轮独立审查修复详情阅读
+
+- src/composables/detailReading.ts 监听路由锚点，处理页底滚动位置相同的章节跳转。src/components/SourceList.vue 移除内层开关对路由的绑定，由引用定位统一开合，避免换题后来源被关闭。
+- src/components/DetailScore.vue 在每项版本关系旁保留完整依据，不因任务说明或版本变化引用过同一文献而省略。src/lib/scoreParagraphs.ts 独立处理长指标分段，DetailData.vue 整理导入顺序。
+- src/components/SampleViewer.vue 对没有参考答案的普通案例恢复整理、节选、公开记录三类说明，保留专项说明、具身及步骤例的处理。SampleRecord.vue 为原始数据保留可关联的容器，仅展开时渲染原文。DetailNavigation.vue 补齐全局按钮关联目标与展开状态。
+- src/styles/sample-viewer.css 替换无效的嵌套 :has()，431 至 700 像素无独立短名的多例可并排。src/views/DetailView.vue 仅在详情加载 detail.css、detail-reading.css，src/styles/main.css 移除全站导入，shared.css 继续供术语等页面使用面包屑。detail.css 和 sample-viewer.css 删除失效选择器。
+- tests/detail-resources.test.ts 覆盖 165 字、85 字分段边界和全库说明还原。tests/browser/layout.test.ts 对照完整关系引用，实测切题、页底定位、缺答、断点、控件关联和图解结果。tests 下 gsm8k、human-eval、mmlu-pro、mmmlu 对应的四个 -experience.test.ts 删除重复匹配模板源码的断言。
+
+## 2026-12-19 · 修正手机长引用与图注排版
+
+- src/components/CitedText.vue 在窄屏先把句尾及引用当作整体，只有超过可用宽度时才允许内部换行。修复全量手机检查中 15 张卡展开详情后出现的横向滚动。
+- src/styles/sample-viewer.css 对齐定稿图注行高和图片放大按钮，消除桌面与手机默认态的累计高度差。tests/browser/layout.test.ts 增加 τ²-Bench 的 320、390、768 像素展开回归。
+
+## 2026-12-19 · 同步阅读模式的卡片说明与核验记录
+
+- content/benchmarks/ 下列 58 个同名 JSON 中，更新了 50 处样例说明、13 处解读、3 处许可范围的界面措辞、2 处核验说明和 2 处任务导读。删除已下线的作答或展开答案提示，保留任务、原始记录、标注、附件和许可实质。
+- aa-lcr、aa-personalitybench、aishell-4、alignbench、anli、arena-hard-v2、arena、audio-decision-bench、banking77、benchcad、big-finance-benchmark、browsecomp、chartqapro、chess-puzzles、clinc150、compmat-bench、contractnli、crossmodal-3600、cruxeval、dayjob-tax、decision-lcr、deepresearch-bench-ii、drop、facts-parametric、finsearchcomp、fleurs、frontierscience-research、harvey-lab、hover、hscodecomp、human-eval、humanitys-sixth-sense、ifmtbench、imo-answerbench、imo-proofbench、longbench-v2、maeb、matharena-brokenarxiv、medguardbench、mentalhealthbench、mmau、mmmlu、nisqa-speech-quality-corpus、ocrbench-v2、omni-extract-bench、pope、roboflow-vision-evals、roboprocessbench、screenspot-pro、simplebench、small-overlapping-speech-bench、squad、textvqa、ui-vision、voice-arena-dictation-bench、wildasr、winogrande、workspace-bench-lite。
+- content/reviews/roboprocessbench.json 同步新版 sampleAccess.reason。逐字段比对七项主张，仅该 UI 说明发生变动。用本地 T11 两条记录核对 C Pull、D Release 及每题四帧图像的浏览器解码后，更新核验指纹。保留原来源核验日期和事实证据，未重新审计外部论文。
+- 按主线逐字段核对，本批与短题名批次合计涉及 64 张卡，样例 ID、原题、选项、答案、原始数据、媒体、记录来源与许可文件均无变化。npm run validate 通过。
+
+## 2026-12-19 · 按定稿替换详情与案例阅读流程
+
+- src/views/DetailView.vue、src/components/BenchmarkDetailHeader.vue、DetailNavigation.vue、DetailScore.vue、DetailData.vue 重组为标题加案例、评分解读、数据与来源三段。保留独立标题行、站点操作与归档提示，把任务、版本、指数组成、许可、核验范围和引用编排到对应段落。使用中文页面语言保持出处编号字体一致。
+- src/composables/detailReading.ts、src/lib/detailResources.ts、src/main.ts 负责跟随滚动高亮、正文批量开合、位置补偿、资源排序和引用定位。复用原编号、加载就绪逻辑和取消机制，保留资料集合中未列入来源的链接。
+- src/components/SampleViewer.vue、SampleRecord.vue、SampleMedia.vue、SampleWalkthrough.vue、src/composables/sampleViewer.ts、src/lib/sampleLocation.ts、src/views/GuideView.vue、src/content/guideExamples.ts 改用原位展开记录与许可、参考结果和解读，移除通用作答状态。多例用前后按钮与原生选择框，保留单例、失效 ID 恢复、媒体重试和借用成员的地址。删除 src/lib/samplePickerLabel.ts，题名不再按显示宽度截字。
+- src/content/interactivePilots.ts 及 src/components/ 下 ArcTask.vue、Gsm8kPilot.vue、Gsm8kScene.vue、MmmluPilot.vue、MmmluScene.vue 移除过时的全局揭示分支，保留各图解自己的交互与题号约束。src/styles/ 下 detail.css、detail-reading.css、main.css、sample-viewer.css、mmmlu-pilot.css 和 motion.css 替换旧导航、题目和资源布局，清理不再挂载的样式。
+- tests/ 下 sample-viewer、sample-viewer-lifecycle、sample-location、sample-properties、arc-experience、bfcl-experience、gsm8k-experience、human-eval-experience、mmlu-pro-experience、mmmlu-experience、roboquest-experience、concrete-task-evidence 对应 .test.ts 文件更新结果、原始数据、图解、草稿及真实案例断言。新增 detail-resources.test.ts 检查资源、片段、所有本地样例 ID，扩充 browser/layout.test.ts 的切题、历史、引用、单例和指数测试。
+
+## 2026-12-19 · 补齐多案例选择框短标题
+
+- 在 content/benchmarks/ 下的 aa-multilingual-index.json、arena-vision.json、bigym-2.json、ladder.json、mmlu-pro.json、small-overlapping-speech-bench.json、terminal-bench-science-0-1.json 按原型补充 37 个 shortTitle。使用卡片和记录 ID 匹配，避免不同题目在选择框中显示相同的截断文字。
+- 逐文件回读验证仅增加短题名，未改变顺序、完整标题、原文、答案或许可。npm run validate 通过，681 张卡、1,209 条案例、22 份报告。
+
+## 2026-12-19 · 评测详情页定稿与重构基准
+
+- 在 artifacts/2026-12-19-detail-reader/ 增加 PLAN.md、SPEC.md 及 desktop.png、mobile.png、expanded.png，分别记录三段式详情页的重构步骤、交互与排版约束、桌面及手机默认态和展开态。三张截图均来自定稿原型，可用于比对成品，不参与站点构建。
+- 基于主线 4a74011 的 681 张卡和 1,209 条自有案例实施。定稿原型只有 670 张卡，不把离线快照当成正式内容源。
+
 ## 2026-12-19 · PR #178 终审修订及四项案例改进
 
 - content/brands.json 和 content/assets/logos/casia.png 改用中国科学院自动化研究所官网 ia_logo.png，核对下载文件与原件一致。PureDocBench 沿用 casia 引用，在 Chrome 中验证白色所名在原蓝底上完整可见。

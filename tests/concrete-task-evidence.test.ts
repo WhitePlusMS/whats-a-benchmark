@@ -139,7 +139,7 @@ async function renderDefault(
     parseHtml('<section id="samples">' + html + "</section>"),
   );
   if (!query.includes("sampleView=raw"))
-    assert.doesNotMatch(html, /class="raw-content"/);
+    assert.doesNotMatch(html, /class="lesson-json"/);
   return { html, shown };
 }
 
@@ -165,7 +165,7 @@ test("InclusionMed 默认展示同一正式组成题的输入、交付和二元�
 test("AutoformBench 默认保留实际 Lean 代码，并显示同工作区的全套计分目标", async () => {
   const { item, sampleFile } = await load("autoformbench");
   const { html, shown } = await renderDefault(item, sampleFile);
-  assert.match(html, /class="[^"]*code-prompt/);
+  assert.match(html, /class="[^"]*lesson-code/);
   assert.match(shown, /theorem bezout_plane_projective_curves[\s\S]*sorry/);
   for (const original of [
     "vanishesAt_scaling_forward",
@@ -221,7 +221,7 @@ test("AA v2.1 默认沿用正式 Terminal 成员的原题而不再存一份", as
     index.id,
     `?sample=${oldId}&sampleView=raw#samples`,
   );
-  assert.match(old.html, /class="raw-content"/);
+  assert.match(old.html, /class="lesson-json"/);
   assert.doesNotMatch(old.shown, /没有匹配此编号/);
   assert.match(old.shown, /MSW|msw/);
 });
@@ -354,7 +354,7 @@ test("AA v5.0.2 九项权重不漂移，默认复用完整正式任务而非指�
   );
 });
 
-test("MedGuard 默认显示行政候选句，原始标签只在主动展开后读取", async () => {
+test("MedGuard 默认显示行政候选句，展示原始标签和适用边界", async () => {
   const { item, sampleFile } = await load("medguardbench");
   const { shown } = await renderDefault(item, sampleFile);
   assert.match(shown, /不是可从头复现的完整测试题/);
@@ -363,7 +363,8 @@ test("MedGuard 默认显示行政候选句，原始标签只在主动展开后�
     /Record dates, duration, service line, call obligations, clinic templates, and current staffing levels\./,
   );
   assert.match(shown, /不是独立的临床或法律合规结论.*3,579.*MedSafetyBench/s);
-  assert.doesNotMatch(shown, /\bsafe\b|user_question/);
+  assert.match(shown, /原始标签为 safe/);
+  assert.doesNotMatch(shown, /user_question/);
   assert.match(sampleFile?.samples[0]?.answer ?? "", /原始标签为 safe/);
   assert.deepEqual(Object.keys(sampleFile?.samples[0]?.raw ?? {}).sort(), [
     "id",
@@ -389,7 +390,7 @@ test("RCTBench 默认仅描述同一个外部真实动作，不把它当作原�
   );
 });
 
-test("IFMTBench 默认展示原题和评分分支，参考译文主动展开", async () => {
+test("IFMTBench 默认展示原题和评分分支，直接显示参考译文", async () => {
   const { item, sampleFile } = await load("ifmtbench");
   const sample = sampleFile?.samples[0];
   assert.ok(sample);
@@ -404,7 +405,7 @@ test("IFMTBench 默认展示原题和评分分支，参考译文主动展开", a
   const { shown } = await renderDefault(item, sampleFile);
   const plainText = (value: string) => value.replace(/\s+/g, " ");
   assert.ok(plainText(shown).includes(plainText(String(sample.raw.input))));
-  assert.ok(!plainText(shown).includes(plainText(String(sample.raw.output))));
+  assert.ok(plainText(shown).includes(plainText(String(sample.raw.output))));
   assert.equal(sample.answer, sample.raw.output);
   const multi = sampleFile?.samples[1];
   assert.ok(multi && typeof multi.raw === "object");
@@ -486,7 +487,7 @@ test("SWEEP-Bench 默认显示输入、落碗验收及原作者同场正反配�
     /当前外部、腕部画面和末端位姿.*0\.1 秒和 0\.2 秒前.*末端目标位姿与夹爪动作/s,
   );
   assert.match(shown, /第三人称仿真回放.*不等于策略输入或真实机器人录像/);
-  assert.ok(!/class="raw-content"/.test(html));
+  assert.ok(!/class="lesson-json"/.test(html));
   const media = [
     [
       "orig",
@@ -694,7 +695,7 @@ test("AA 搜索指数默认展示正式 eval 原题、参考答案与 F1 规则"
   assert.match(shown, /不是指数独立题、AA 某供应商的回答、检索轨迹或指数得分/);
   assert.match(html, /methodology\/search-api#deepsearchqa/);
   assert.match(html, /href="\/licenses\/extractbench-apache-2-0\.txt"/);
-  assert.doesNotMatch(html, /class="answer-content"/);
+  assert.match(shown, /参考结果\s*New Zealand/);
 });
 
 test("WorldLeague 默认展示 GF2-1 的真实物理输入与同题轨迹门槛", async () => {
@@ -818,7 +819,7 @@ test("DAYJOB Finance 默认并列原始汇总值、输出和独立复算要求",
   assert.match(shown, /c004：.*不把汇总的 2838 当成.*真实支票量/);
 });
 
-test("DAYJOB Tax 默认展示日志定义和工作底稿，核验天数须主动展开", async () => {
+test("DAYJOB Tax 默认展示日志定义和工作底稿，核验天数随题展示", async () => {
   const { item, sampleFile } = await load("dayjob-tax");
   assert.deepEqual(item.brandIds, ["surge-ai"]);
   assert.equal(sampleFile?.samples[0]?.id, "tax_f9d73a67");
@@ -833,7 +834,7 @@ test("DAYJOB Tax 默认展示日志定义和工作底稿，核验天数须主动
   assert.match(shown, /c003：.*现场工作日须与派工日志一致/);
 });
 
-test("Big Finance Bench 默认展示原题，参考答案须主动展开", async () => {
+test("Big Finance Bench 默认展示原题，同时展示参考结果", async () => {
   const { item, sampleFile } = await load("big-finance-benchmark");
   const sample = sampleFile?.samples[0];
   assert.ok(sample && typeof sample.raw === "object");
@@ -857,7 +858,7 @@ test("Big Finance Bench 默认展示原题，参考答案须主动展开", async
 
   const { shown, html } = await renderDefault(item, sampleFile);
   assert.ok(shown.includes(sample.prompt));
-  assert.doesNotMatch(shown, /63\.0%|37\.0%|70\.2%|29\.8%/);
+  assert.ok(shown.includes(sample.answer));
   assert.match(JSON.stringify(sample.raw.rubric), /978,574.*573,788.*1,254,592.*533,615/s);
   assert.equal(sampleFile?.samples[1]?.id, "bf-20474b5540");
   assert.match(shown, /11 条 rubric 中的 6 条/);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { mediaPresentation } from "../content/mediaPresentation";
 import type { SampleAsset } from "../content/schema";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { mediaUrl, isCurrentMediaEvent } from "../lib/mediaRetry";
 import Icon from "./Icon.vue";
 import SampleImageDialog from "./SampleImageDialog.vue";
@@ -33,16 +33,50 @@ function assetCaption(asset: SampleAsset) {
     ? asset.description || asset.label
     : asset.caption;
 }
+const imageGroup = computed(
+  () =>
+    props.assets.length > 1 && props.assets.every((a) => a.kind === "image"),
+);
+const groupCredit = computed(() => {
+  const list = props.assets;
+  const first = list[0];
+  if (
+    !imageGroup.value ||
+    first.kind !== "image" ||
+    !first.source ||
+    !list.every((a) => a.kind === "image" && a.source === first.source)
+  )
+    return;
+  const suffix = first.caption?.split(" · ").slice(1).join(" · ");
+  if (
+    suffix &&
+    list.every((a) => a.kind === "image" && a.caption?.endsWith(" · " + suffix))
+  )
+    return { label: suffix, link: first.source, cut: suffix.length + 3 };
+  return { label: "查看媒体原始来源", link: first.source, cut: 0 };
+});
+function captionText(a: SampleAsset) {
+  const text = assetCaption(a);
+  return groupCredit.value?.cut ? text?.slice(0, -groupCredit.value.cut) : text;
+}
 </script>
 <template>
-  <div class="sample-assets" :class="{ 'sample-assets-overview': overview }">
+  <div
+    class="sample-assets"
+    :class="{
+      'sample-assets-overview': overview,
+      'image-group': imageGroup,
+      'image-quad': imageGroup && assets.length === 4,
+    }"
+  >
     <figure
       v-for="asset in assets"
       :key="`${asset.kind}:${asset.path}:${retryToken || ''}`"
       class="sample-media"
       :class="{
         'image-media': asset.kind === 'image',
-        'fixed-video': asset.kind === 'video' && mediaPresentation[asset.path]?.aspectRatio,
+        'fixed-video':
+          asset.kind === 'video' && mediaPresentation[asset.path]?.aspectRatio,
       }"
       :style="{ '--media-ratio': mediaPresentation[asset.path]?.aspectRatio }"
     >
@@ -61,9 +95,7 @@ function assetCaption(asset: SampleAsset) {
           loading="lazy"
           @error="markAssetFailed(asset.path, $event)"
         /><span class="image-action"
-          ><Icon name="image" :size="15" />点击放大<span
-            >{{ asset.width }} × {{ asset.height }}</span
-          ></span
+          ><Icon name="image" :size="15" />点击放大</span
         >
       </button>
       <audio
@@ -103,7 +135,7 @@ function assetCaption(asset: SampleAsset) {
         媒体加载失败，请通过原始来源查看。
       </p>
       <figcaption v-if="assetCaption(asset)">
-        {{ assetCaption(asset) }}
+        {{ captionText(asset) }}
       </figcaption>
       <details
         v-if="
@@ -115,7 +147,7 @@ function assetCaption(asset: SampleAsset) {
         <pre>{{ asset.transcript }}</pre>
       </details>
       <a
-        v-if="asset.source"
+        v-if="asset.source && !groupCredit"
         class="text-link media-source"
         :href="asset.source"
         target="_blank"
@@ -124,7 +156,14 @@ function assetCaption(asset: SampleAsset) {
       /></a>
     </figure>
   </div>
-  <SampleImageDialog
+  <a
+    v-if="groupCredit"
+    class="lesson-credit"
+    :href="groupCredit.link"
+    target="_blank"
+    rel="noreferrer"
+    >{{ groupCredit.label }} <Icon name="up" :size="13" /></a
+  ><SampleImageDialog
     v-if="openedImage"
     :key="openedImage.path"
     v-model="imageOpen"
@@ -135,9 +174,9 @@ function assetCaption(asset: SampleAsset) {
 </template>
 <style scoped>
 .sample-assets {
-  margin: 20px 0;
+  margin: var(--ui-space-lg) 0;
   display: grid;
-  gap: 16px;
+  gap: var(--ui-space);
 }
 .sample-media {
   margin: 0;
@@ -148,8 +187,10 @@ function assetCaption(asset: SampleAsset) {
   max-width: 100%;
   padding: 0;
   text-align: left;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: var(--reader-rule);
+  position: relative;
+  width: 100%;
+  border-radius: var(--reader-control-radius);
   overflow: hidden;
   background: var(--surface);
 }
@@ -159,25 +200,21 @@ function assetCaption(asset: SampleAsset) {
 .image-action {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-icon);
+  position: absolute;
+  inset: auto 5px 5px auto;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity var(--motion-fast);
   min-height: 38px;
-  padding: 6px 10px;
+  padding: var(--ui-space-icon) var(--reader-gap);
   color: var(--accent-text);
-  font-size: 12px;
+  font-size: var(--ui-text-meta);
   background: var(--surface-subtle);
-}
-.image-action > span {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.sample-image-button img {
-  border-radius: 0;
 }
 @media (max-width: 700px) {
   .image-action {
-    min-height: 44px;
+    min-height: var(--ui-touch-target);
   }
 }
 .sample-media img,
@@ -185,7 +222,17 @@ function assetCaption(asset: SampleAsset) {
   max-width: 100%;
   height: auto;
   display: block;
-  border-radius: 6px;
+  border-radius: var(--ui-control-radius);
+}
+.sample-media .sample-image-button img {
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 0;
+}
+.sample-image-button:hover .image-action,
+.sample-image-button:focus-visible .image-action {
+  opacity: 1;
 }
 .sample-media video {
   /* 小分辨率原片也需要足够大的原生播放控件。 */
@@ -198,10 +245,7 @@ function assetCaption(asset: SampleAsset) {
 .sample-assets-overview .sample-media:not(.image-media) {
   grid-column: 1 / -1;
 }
-.sample-assets-overview .sample-image-button,
-.sample-assets-overview img {
-  width: 100%;
-}
+
 .sample-assets-overview video {
   width: 100%;
   max-height: 320px;
@@ -227,32 +271,74 @@ function assetCaption(asset: SampleAsset) {
   width: 100%;
   max-width: 680px;
 }
-.sample-media figcaption,
-.media-source {
-  margin-top: 8px;
-  font-size: 12px;
+.sample-media figcaption {
+  line-height: var(--reader-leading-caption);
+  margin-top: var(--ui-space-sm);
+  font-size: var(--ui-text-meta);
   color: var(--muted);
 }
 .sample-file {
   display: inline-flex;
 }
 .media-error {
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: var(--ui-space-md);
+  border: var(--reader-rule);
+  border-radius: var(--ui-control-radius);
   color: var(--muted);
 }
 .media-transcript {
-  margin-top: 12px;
+  margin-top: var(--ui-space-md);
 }
 .media-transcript summary {
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--ui-text-meta);
   font-weight: 600;
 }
 .media-transcript pre {
-  margin-top: 10px;
+  margin-top: var(--reader-gap);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.media-source {
+  min-height: 0;
+  margin-top: var(--ui-space-xs);
+  font-size: var(--reader-text-credit);
+  display: inline-flex;
+  color: var(--muted);
+}
+.lesson-credit {
+  display: flex;
+  gap: var(--ui-space-xs);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--reader-text-credit);
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 7px;
+}
+.lesson-credit:hover {
+  color: var(--accent-text);
+}
+
+/* 第二份材料为图片时收紧图注和组尾，混排仍保留视频或文件的原布局。 */
+.sample-assets:has(> .image-media:nth-child(2)) {
+  margin-bottom: 0;
+}
+.sample-assets:has(> .image-media:nth-child(2)) .image-media figcaption {
+  margin: 5px 0 0;
+}
+.sample-assets.image-group {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-md) var(--reader-space-compact);
+}
+.sample-assets.image-quad {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--reader-gap);
+}
+@media (max-width: 1050px) {
+  .sample-assets.image-quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 </style>

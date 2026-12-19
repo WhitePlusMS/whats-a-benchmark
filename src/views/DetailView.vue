@@ -1,39 +1,31 @@
 <script setup lang="ts">
-import { interpretationFields } from "../content/interpretation";
-import ScoreTerms from "../components/ScoreTerms.vue";
-import { guideRoot, glossaryRoot, benchmarkPath } from "../lib/paths";
+import { benchmarkPath } from "../lib/paths";
+import { ListChecks, ChevronDown } from "@lucide/vue";
+import DetailNavigation from "../components/DetailNavigation.vue";
+import DetailScore from "../components/DetailScore.vue";
+import DetailData from "../components/DetailData.vue";
+import { useDetailReading } from "../composables/detailReading";
 import { classification } from "../content/tracks";
-import {
-  computed,
-  nextTick,
-  onMounted,
-  onUnmounted,
-  ref,
-  watch,
-} from "vue";
+import { computed, useTemplateRef } from "vue";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
 import { benchmarkHead, pageHead } from "../lib/pageHead";
-import { byId, categoryById, getBenchmarkTrack, TRACK_META_BY_ID } from "../content/catalog";
 import {
-  dataAccessLabels,
-  disclosureLabels,
-  researchStatusLabels,
-  reusePolicyLabels,
-} from "../content/labels";
-import { releases } from "../content/releases";
+  byId,
+  categoryById,
+  getBenchmarkTrack,
+  TRACK_META_BY_ID,
+} from "../content/catalog";
 import { categoryPath } from "../content/categories";
-import { discoveryLinks } from "../lib/comparisonGuide";
+
 import { useComparison } from "../composables/compare";
 import { useCatalogNavigation } from "../composables/catalogNavigation";
-import { groupSourceReferences } from "../lib/sourceReferences";
+
 import { compositionSample, sampleSectionTitle } from "../lib/sampleAccess";
-import { formatDate, formatPercent } from "../lib/displayFormats";
-import { profileAnchor } from "../lib/search";
+
 import CitedText from "../components/CitedText.vue";
-import SourceList from "../components/SourceList.vue";
-import Icon from "../components/Icon.vue";
+
 import SampleViewer from "../components/SampleViewer.vue";
 import BenchmarkDetailHeader from "../components/BenchmarkDetailHeader.vue";
 import { detailAnchor } from "../lib/deferredDetailAnchor";
@@ -55,117 +47,21 @@ const categoryName = computed(() => {
   if (!benchmark) return;
   return categoryById.get(classification(benchmark).category)?.name;
 });
-const statusTone = computed(() => {
-  const status = item.value?.researchStatus;
-  if (status === "blocked") return "bad";
-  if (status === "partial" || status === "pass-with-limitations") return "warn";
-  return "ok";
-});
-const scoreInterpretation = computed(() => {
-  const reading = item.value?.interpretation;
-  return interpretationFields.filter(field => field.anchor === "score").flatMap(field => {
-    const note = reading?.[field.key];
-    return note ? [{ ...field, ...note }] : [];
-  });
-});
-const featuredIn = computed(() =>
-  releases.filter(
-    (release) => item.value && release.benchmarkIds.includes(item.value.id),
-  ),
-);
+const root = useTemplateRef<HTMLElement>("detailPage");
+const { activeSection, allShown, toggleFolds, updateFolds } =
+  useDetailReading(root);
 const { selected, toggle } = useComparison();
 const { trackLocations } = useCatalogNavigation();
-const links = computed(() => item.value && discoveryLinks(item.value));
-const readingLinks = computed(() => links.value?.reading ?? []);
-const suggested = computed(() => links.value?.comparisons ?? []);
-const activeSection = ref("samples");
-let sectionObserver: IntersectionObserver | undefined;
-function observeSections() {
-  sectionObserver?.disconnect();
-  if (typeof IntersectionObserver === "undefined") return;
-  const sections = document.querySelectorAll<HTMLElement>(
-    ".detail-page > .detail-section[id]",
-  );
-  if (!sections.length) return;
-  sectionObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          activeSection.value = entry.target.id;
-          break;
-        }
-      }
-    },
-    { rootMargin: "-148px 0px -60% 0px", threshold: 0 },
-  );
-  sections.forEach((section) => sectionObserver?.observe(section));
-}
-onMounted(() => {
-  observeSections();
-});
-watch(
-  () => item.value?.id,
-  async () => {
-    activeSection.value = "samples";
-    await nextTick();
-    observeSections();
-  },
-);
-onUnmounted(() => {
-  sectionObserver?.disconnect();
-});
-const sourceGroups = computed(() =>
-  groupSourceReferences(item.value?.sources || []),
-);
-const officialSources = computed(() =>
-  sourceGroups.value.filter((group) => !group.vendorReport),
-);
-const vendorReports = computed(() =>
-  sourceGroups.value.filter((group) => group.vendorReport),
-);
-const allProfileGroups = computed(() =>
-  item.value
-    ? [
-        { label: "规模", values: item.value.dataProfile.scale },
-        { label: "数据划分", values: item.value.dataProfile.splits },
-        { label: "主要字段", values: item.value.dataProfile.fields },
-        { label: "文件与目录", values: item.value.dataProfile.files },
-      ]
-    : [],
-);
-const profileGroups = computed(() =>
-  allProfileGroups.value.filter((group) => group.values.length),
-);
-const missingProfileLabels = computed(() =>
-  allProfileGroups.value
-    .filter((group) => !group.values.length)
-    .map((group) => group.label),
-);
-const dataAccessUrl = computed(
-  () => item.value?.dataAccess.url || item.value?.dataAccess.sourceUrls[0],
-);
-const dataAccessLinkLabel = computed(() =>
-  item.value?.composition
-    ? "查看指数方法说明"
-    : item.value?.dataAccess.url
-      ? "打开官方数据入口"
-      : "查看官方访问说明",
-);
 const sampleTitle = computed(
   () => item.value && sampleSectionTitle(item.value),
 );
 const constituentSample = computed(
-  () => item.value && route.meta.details && compositionSample(item.value, route.meta.details, route.query.sample),
+  () =>
+    item.value &&
+    route.meta.details &&
+    compositionSample(item.value, route.meta.details, route.query.sample),
 );
-// 数据获取与交叉导航只补充新出处，已在相邻概况/定义/版本说明中注明的来源不重列。
-const accessEvidenceExclusions = computed(() => [
-  ...(item.value?.dataProfile.sourceUrls || []),
-  ...(dataAccessUrl.value ? [dataAccessUrl.value] : []),
-]);
-const relationEvidenceExclusions = computed(() => [
-  ...(item.value?.officialDefinition.sourceUrls || []),
-  ...(item.value?.interpretation?.versionChanges?.sourceUrls || []),
-]);
+useHead({ htmlAttrs: { lang: "zh-CN" } });
 useHead(() => {
   const entry = item.value;
   return entry
@@ -175,17 +71,31 @@ useHead(() => {
 </script>
 
 <template>
-  <DetailLoadError v-if="route.meta.failedDetails?.length" :ids="route.meta.failedDetails"
-    @retry="router.replace({ path: route.path, query: route.query, hash: route.hash, force: true })" />
-  <div v-if="item" class="container detail-page">
+  <DetailLoadError
+    v-if="route.meta.failedDetails?.length"
+    :ids="route.meta.failedDetails"
+    @retry="
+      router.replace({
+        path: route.path,
+        query: route.query,
+        hash: route.hash,
+        force: true,
+      })
+    "
+  />
+  <div
+    v-if="item"
+    class="container detail-page"
+    ref="detailPage"
+    @toggle.capture="updateFolds"
+  >
     <nav class="breadcrumbs" aria-label="面包屑">
       <RouterLink :to="trackLocations[getBenchmarkTrack(item)].value"
         >返回目录</RouterLink
       ><span>/</span>
-      <RouterLink
-        :to="categoryPath(classification(item).category)"
-        >{{ categoryName }}</RouterLink
-      >
+      <RouterLink :to="categoryPath(classification(item).category)">{{
+        categoryName
+      }}</RouterLink>
       <span>/</span><span translate="no">{{ item.name }}</span>
     </nav>
     <aside v-if="item.status === 'archived'" class="info-banner" role="note">
@@ -198,118 +108,27 @@ useHead(() => {
       :selected="selected.includes(item.id)"
       @toggle="toggle(item.id)"
     />
-    <dl class="detail-facts">
-      <div>
-        <dt>发布方</dt>
-        <dd translate="no">{{ item.publisher }}</dd>
-      </div>
-      <div>
-        <dt>{{ item.releaseDate ? "版本发布日期" : "首次发布年份" }}</dt>
-        <dd class="num">
-          <time v-if="item.releaseDate" :datetime="item.releaseDate">{{
-            formatDate(item.releaseDate)
-          }}</time
-          ><template v-else>{{ item.year || "尚未核实" }}</template>
-        </dd>
-      </div>
-      <div>
-        <dt>评测版本</dt>
-        <dd class="mono" translate="no">{{ item.version }}</dd>
-      </div>
-      <div>
-        <dt>数据访问</dt>
-        <dd>{{ dataAccessLabels[item.dataAccess.status] }}</dd>
-      </div>
-      <div>
-        <dt>资料核验日期</dt>
-        <dd>
-          <time class="mono" :datetime="item.verifiedAt">{{
-            formatDate(item.verifiedAt)
-          }}</time>
-        </dd>
-      </div>
-      <div>
-        <dt>资料核验状态</dt>
-        <dd class="status-dot" :class="statusTone">
-          {{ researchStatusLabels[item.researchStatus] }}
-        </dd>
-      </div>
-    </dl>
-    <nav v-if="suggested.length" class="suggested-pairs" aria-label="推荐对比">
-      <strong><Icon name="compare" :size="17" />推荐对比</strong>
-      <RouterLink v-for="pair in suggested" :key="pair.id" :to="pair.to" :title="pair.reason">
-        <span translate="no">{{ pair.name }}</span><Icon name="up" :size="14" />
-      </RouterLink>
-      <RouterLink v-if="links?.group" :to="links.group.path" :title="links.group.question"
-        :aria-label="'组合对比：' + links.group.question">
-        组合对比<Icon name="up" :size="14" />
-      </RouterLink>
-    </nav>
-    <nav class="detail-nav" aria-label="详情导航">
-      <a
-        href="#samples"
-        :class="{ active: activeSection === 'samples' }"
-        :aria-current="activeSection === 'samples' ? 'location' : undefined"
-        @click="activeSection = 'samples'"
-        >{{ sampleTitle }}</a
-      >
-      <a
-        href="#definition"
-        :class="{ active: activeSection === 'definition' }"
-        :aria-current="activeSection === 'definition' ? 'location' : undefined"
-        @click="activeSection = 'definition'"
-        >测什么</a
-      ><a
-        href="#task"
-        :class="{ active: activeSection === 'task' }"
-        :aria-current="activeSection === 'task' ? 'location' : undefined"
-        @click="activeSection = 'task'"
-        >具体任务</a
-      >
-      <a
-        v-if="item.composition"
-        href="#composition"
-        :class="{ active: activeSection === 'composition' }"
-        :aria-current="activeSection === 'composition' ? 'location' : undefined"
-        @click="activeSection = 'composition'"
-        >指数组成</a
-      >
-      <a
-        href="#score"
-        :class="{ active: activeSection === 'score' }"
-        :aria-current="activeSection === 'score' ? 'location' : undefined"
-        @click="activeSection = 'score'"
-        >评分与比较</a
-      ><a
-        href="#data"
-        :class="{ active: activeSection === 'data' }"
-        :aria-current="activeSection === 'data' ? 'location' : undefined"
-        @click="activeSection = 'data'"
-        >数据与许可</a
-      >
-      <a
-        v-if="item.related.length || item.interpretation?.versionChanges"
-        href="#relations"
-        :class="{ active: activeSection === 'relations' }"
-        :aria-current="activeSection === 'relations' ? 'location' : undefined"
-        @click="activeSection = 'relations'"
-        >版本关系</a
-      ><a
-        href="#sources"
-        :class="{ active: activeSection === 'sources' }"
-        :aria-current="activeSection === 'sources' ? 'location' : undefined"
-        @click="activeSection = 'sources'"
-        >参考资料</a
-      >
-    </nav>
 
+    <DetailNavigation
+      :first="
+        item.composition
+          ? '组成案例'
+          : item.sampleAccess.status === 'local'
+            ? '真实案例'
+            : '样例获取'
+      "
+      :active="activeSection"
+      :all-shown="allShown"
+      @toggle="toggleFolds"
+    />
     <section id="samples" class="detail-section">
-      <div id="task-walkthrough" class="case-section-heading">
-        <div>
-          <p class="case-benchmark-name" translate="no">{{ item.name }}</p>
-          <h2>{{ sampleTitle }}</h2>
-        </div>
-        <a href="#score" class="text-link">评分方式 <Icon name="down" :size="16" /></a>
+      <div id="task-walkthrough">
+        <h2
+          class="case-section-heading"
+          v-if="item.composition || item.sampleAccess.status !== 'local'"
+        >
+          {{ sampleTitle }}
+        </h2>
       </div>
       <template v-if="item.composition">
         <!-- 组成项没有站内样例时，只展示入口，不承诺下方存在真实案例。 -->
@@ -332,7 +151,12 @@ useHead(() => {
               >{{ constituentSample.name }}</RouterLink
             >，原题、答案与许可由该组成项提供。
           </p>
-          <SampleViewer :key="constituentSample.id" :item="constituentSample" :detail-id="item.id" @settled="reportSamplesReady" />
+          <SampleViewer
+            :key="constituentSample.id"
+            :item="constituentSample"
+            :detail-id="item.id"
+            @settled="reportSamplesReady"
+          />
         </template>
         <div class="composition-samples">
           <RouterLink
@@ -352,385 +176,65 @@ useHead(() => {
         :wide-visual="!!pilot && pilot.wide !== false"
         @settled="reportSamplesReady"
       >
-        <template v-if="pilot" #visual="{ sample, showAnswer }">
+        <template v-if="pilot" #visual="{ sample }">
           <KeepAlive :include="pilot.cache ? undefined : []">
             <component
               :is="pilot.component"
               :key="sample.id"
               :sample="sample"
-              v-bind="
-                pilot.reveal
-                  ? { revealed: showAnswer }
-                  : {}
-              "
             />
           </KeepAlive>
         </template>
       </SampleViewer>
-    </section>
-
-    <section id="definition" class="detail-section">
-      <h2>测什么</h2>
-      <p class="task-description">
-        <CitedText
-          :text="item.officialDefinition.task"
-          :sources="item.sources"
-          :urls="item.officialDefinition.sourceUrls"
-        />
-      </p>
-    </section>
-    <section id="task" class="detail-section">
-      <h2>
-        <CitedText
-          text="具体任务"
-          :sources="item.sources"
-          :urls="item.taskContract.sourceUrls"
-          :exclude-urls="item.officialDefinition.sourceUrls"
-        />
-      </h2>
-      <div class="contract-grid">
-        <article>
-          <small>模型收到什么</small>
-          <p>{{ item.taskContract.input }}</p>
-        </article>
-        <article>
-          <small>需要完成什么</small>
-          <p>{{ item.taskContract.output }}</p>
-        </article>
-        <article>
-          <small>工具与运行条件</small>
-          <p>{{ item.taskContract.environment }}</p>
-        </article>
-      </div>
-    </section>
-    <section v-if="item.composition" id="composition" class="detail-section">
-      <h2>
-        指数组成 · <span translate="no">{{ item.version }}</span>
-      </h2>
-      <p class="task-description">
-        <CitedText
-          text="权重表示各项对总分的贡献；计分与换算见下表。不同版本的总分不能直接混比。"
-          :sources="item.sources"
-          :urls="item.composition.sourceUrls"
-        />
-      </p>
-      <div
-        class="composition-scroll"
-        tabindex="0"
-        aria-label="指数组成表，可横向滚动"
-      >
-        <table class="composition-table">
-          <thead>
-            <tr>
-              <th scope="col">能力分组</th>
-              <th scope="col">评测</th>
-              <th scope="col">权重</th>
-              <th scope="col">计分口径</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="component in item.composition.items" :key="component.id">
-              <td>{{ component.group }}</td>
-              <th scope="row">
-                <RouterLink
-                  :to="benchmarkPath(component.id)"
-                  class="text-link"
-                  translate="no"
-                  >{{ byId.get(component.id)?.name }}</RouterLink
-                >
-              </th>
-              <td>{{ formatPercent(component.weight / (item.composition.totalWeight ?? 100)) }}</td>
-              <td>{{ component.detail }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="score" class="detail-section">
-      <h2>评分与比较条件</h2>
-      <div class="score-layout">
-        <div class="metric-panel">
-          <small>主要指标</small>
-          <h3 translate="no">{{ item.metric.name }}</h3>
-          <span>{{
-            item.metric.direction === "higher"
-              ? "↑ 通常越高越好"
-              : item.metric.direction === "lower"
-                ? "↓ 通常越低越好"
-                : "各分项方向不同"
-          }}</span>
-          <p>
+      <details class="reader-row task-row" id="definition">
+        <summary>
+          <ListChecks class="row-sign" :size="19" />
+          <strong>任务要求</strong>
+          <span class="row-caption"
+            ><span class="task-prefix">模型输出　</span
+            >{{ item.taskContract.output }}</span
+          >
+          <ChevronDown class="row-arrow" :size="17" />
+        </summary>
+        <div id="task" class="reader-inset">
+          <p class="reader-overview">
             <CitedText
-              :text="item.metric.description"
+              :text="item.officialDefinition.task"
               :sources="item.sources"
-              :urls="item.metric.sourceUrls"
+              :urls="item.officialDefinition.sourceUrls"
             />
           </p>
-        </div>
-        <div
-          v-if="scoreInterpretation.length || item.limitations.length"
-          class="caveat-panel"
-        >
-          <div
-            v-for="row in scoreInterpretation"
-            :key="row.key"
-            class="score-reading"
-          >
-            <h3>{{ row.label }}</h3>
-            <p>
-              <CitedText
-                :text="row.text"
-                :sources="item.sources"
-                :urls="row.sourceUrls"
-              />
-            </p>
-          </div>
-          <h3 v-if="item.limitations.length">适用范围与限制</h3>
-          <ul v-if="item.limitations.length">
-            <li v-for="note in item.limitations" :key="note.text">
-              <p>
-                <CitedText
-                  :text="note.text"
-                  :sources="item.sources"
-                  :urls="note.sourceUrls"
-                />
-              </p>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <ScoreTerms
-        :item="item"
-        :context="[...scoreInterpretation, ...item.limitations].map(row => row.text).join(' ')"
-      />
-      <RouterLink :to="guideRoot + '#metrics'" class="text-link score-guide"
-        >分数怎么比较</RouterLink>
-      <RouterLink :to="glossaryRoot" class="text-link score-guide">评测术语</RouterLink>
-    </section>
-
-    <section id="data" class="detail-section">
-      <div class="section-title-row">
-        <h2>数据与许可</h2>
-        <span class="small-badge">{{
-          disclosureLabels[item.dataProfile.disclosure]
-        }}</span>
-      </div>
-      <p class="task-description">
-        <CitedText
-          :text="item.dataProfile.summary"
-          :sources="item.sources"
-          :urls="item.dataProfile.sourceUrls"
-        />
-      </p>
-      <div v-if="profileGroups.length" class="profile-grid">
-        <article v-for="group in profileGroups" :key="group.label">
-          <small>{{ group.label }}</small>
-          <ul>
-            <li
-              v-for="value in group.values"
-              :id="profileAnchor(item.id, value)"
-              :key="value"
-            >{{ value }}</li>
-          </ul>
-        </article>
-      </div>
-      <p
-        v-if="
-          missingProfileLabels.length &&
-          !item.composition &&
-          item.dataProfile.disclosure === 'not-public'
-        "
-        class="profile-missing"
-      >
-        官方未公开：{{ missingProfileLabels.join("、") }}。可通过下方官方资料核对。
-      </p>
-      <div v-if="item.interpretation?.disclosure" class="data-disclosure">
-        <h3>公开核验范围</h3>
-        <p>
-          <CitedText
-            :text="item.interpretation.disclosure.text"
-            :sources="item.sources"
-            :urls="item.interpretation.disclosure.sourceUrls"
-          />
-        </p>
-      </div>
-      <div class="policy-grid">
-        <article>
-          <div class="section-title-row">
-            <h3>
-              <CitedText
-                text="怎样获取数据"
-                :sources="item.sources"
-                :urls="item.dataAccess.sourceUrls"
-                :exclude-urls="accessEvidenceExclusions"
-              />
-            </h3>
-            <span class="small-badge">{{
-              dataAccessLabels[item.dataAccess.status]
-            }}</span>
-          </div>
-          <ul v-if="item.dataAccess.requirements.length">
-            <li
-              v-for="requirement in item.dataAccess.requirements"
-              :key="requirement"
-            >
-              {{ requirement }}
-            </li>
-          </ul>
-          <a
-            v-if="dataAccessUrl"
-            :href="dataAccessUrl"
-            target="_blank"
-            rel="noreferrer"
-            class="text-link"
-            >{{ dataAccessLinkLabel }} <Icon name="up" :size="16"
-          /></a>
-        </article>
-        <article>
-          <div class="section-title-row">
-            <h3>能否使用这些数据</h3>
-            <span class="small-badge">{{
-              reusePolicyLabels[item.reusePolicy.status]
-            }}</span>
-          </div>
-          <dl class="policy-definition">
-            <dt>许可记录</dt>
+          <dl class="reading-pairs">
+            <dt>模型输入</dt>
+            <dd>{{ item.taskContract.input }}</dd>
+            <dt>预期输出</dt>
+            <dd>{{ item.taskContract.output }}</dd>
+            <dt>运行条件</dt>
             <dd>
               <CitedText
-                :text="item.reusePolicy.license"
+                :text="item.taskContract.environment"
                 :sources="item.sources"
-                :urls="item.reusePolicy.sourceUrls"
+                :urls="item.taskContract.sourceUrls"
+                :exclude-urls="item.officialDefinition.sourceUrls"
               />
             </dd>
-            <dt>适用范围</dt>
-            <dd>{{ item.reusePolicy.scope }}</dd>
           </dl>
-          <ul v-if="item.reusePolicy.boundaries.length">
-            <li v-for="boundary in item.reusePolicy.boundaries" :key="boundary">
-              {{ boundary }}
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section
-      v-if="item.related.length || item.interpretation?.versionChanges"
-      id="relations"
-      class="detail-section"
-    >
-      <h2>版本与衍生评测</h2>
-      <div v-if="item.interpretation?.versionChanges" class="version-reading">
-        <p>
-          <CitedText
-            :text="item.interpretation.versionChanges.text"
-            :sources="item.sources"
-            :urls="item.interpretation.versionChanges.sourceUrls"
-          />
-        </p>
-      </div>
-      <div v-if="item.related.length" class="relation-list">
-        <article
-          v-for="relation in item.related"
-          :key="relation.id"
-          class="relation-item"
-        >
-          <RouterLink :to="benchmarkPath(relation.id)" class="relation-link"
-            ><span class="small-badge">{{ relation.label }}</span>
-            <div>
-              <h3 translate="no">{{ byId.get(relation.id)?.name }}</h3>
-            </div>
-          </RouterLink>
-          <p>
-            <CitedText
-              :text="relation.detail"
-              :sources="item.sources"
-              :urls="relation.sourceUrls"
-              :exclude-urls="relationEvidenceExclusions"
-            />
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section v-if="item.embodied?.resources?.length" class="detail-section">
-      <h2>相关资源</h2>
-      <div class="relation-list">
-        <article
-          v-for="resource in item.embodied.resources"
-          :key="resource.url"
-          class="relation-item"
-        >
-          <a
-            :href="resource.url"
-            target="_blank"
-            rel="noreferrer"
-            class="relation-link"
-            ><span class="small-badge">{{ resource.type }}</span>
-            <h3>{{ resource.label }}</h3></a
-          >
-        </article>
-      </div>
-    </section>
-
-    <section v-if="readingLinks.length" class="detail-section">
-      <h2>同类评测</h2>
-      <div class="relation-list">
-        <article v-for="entry in readingLinks" :key="entry.id" class="relation-item">
-          <RouterLink :to="benchmarkPath(entry.id)" class="relation-link">
-            <h3 translate="no">{{ entry.name }}</h3>
-          </RouterLink>
-          <p>{{ entry.reason }} · {{ entry.subtitle }}</p>
-        </article>
-      </div>
-    </section>
-    <section id="sources" class="detail-section">
-      <h2>参考资料</h2>
-      <p class="section-intro">正文引用编号对应以下原始资料。</p>
-      <SourceList :groups="officialSources" />
-      <template v-if="vendorReports.length">
-        <div class="source-subheading">
-          <h3>模型发布资料中的引用</h3>
-          <p>这些资料记录模型发布采用的评测，不用于定义评测本身。</p>
         </div>
-        <SourceList :groups="vendorReports" />
-      </template>
-      <div v-if="featuredIn.length" class="featured-in">
-        <span>相关模型发布资料</span>
-        <a
-          v-for="release in featuredIn"
-          :key="release.id"
-          :href="release.url"
-          target="_blank"
-          rel="noreferrer"
-          translate="no"
-          >{{ release.title }}</a
-        >
-      </div>
-      <details
-        v-if="item.researchNotes?.length"
-        id="research"
-        class="research-notes"
-      >
-        <summary>资料核验记录 · {{ item.researchNotes.length }} 项</summary>
-        <p>仅记录资料核对范围与来源依据。</p>
-        <ul>
-          <li v-for="note in item.researchNotes" :key="note.text">
-            <p>
-              <CitedText
-                :text="note.text"
-                :sources="item.sources"
-                :urls="note.sourceUrls"
-              />
-            </p>
-          </li>
-        </ul>
       </details>
     </section>
+
+    <DetailScore :item="item" />
+    <DetailData :item="item" />
   </div>
-  <div v-else-if="!route.meta.failedDetails?.length" class="container empty-state">
+  <div
+    v-else-if="!route.meta.failedDetails?.length"
+    class="container empty-state"
+  >
     <h1>没有找到这个评测</h1>
     <RouterLink to="/" class="primary-button">返回评测目录</RouterLink>
   </div>
 </template>
+
+<style src="../styles/reader-tokens.css"></style>
+<style src="../styles/detail.css"></style>
+<style src="../styles/detail-reading.css"></style>

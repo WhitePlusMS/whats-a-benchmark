@@ -8,7 +8,8 @@ import { useSampleViewer } from "../composables/sampleViewer";
 import { createSampleLocation } from "../lib/sampleLocation";
 import { sampleNotes } from "../content/sampleNotes";
 import { pilots } from "../content/interactivePilots";
-import { samplePickerLabel } from "../lib/samplePickerLabel";
+import SampleRecord from "./SampleRecord.vue";
+import { benchmarkPath } from "../lib/paths";
 import { sampleExternalUrl } from "../lib/sampleAccess";
 import { nextMediaRetryToken } from "../lib/mediaRetry";
 import Icon from "./Icon.vue";
@@ -20,18 +21,15 @@ const props = defineProps<{
   item: Benchmark;
   detailId?: string;
   wideVisual?: boolean;
+  guide?: boolean;
 }>();
 const emit = defineEmits<{ settled: [] }>();
 const slots = defineSlots<{
-  visual?(props: { sample: TaskSample; showAnswer: boolean }): unknown;
+  visual?(props: { sample: TaskSample }): unknown;
 }>();
 const pilot = computed(() => pilots[props.item.id]);
-const hasVisualMedia = computed(
-  () => !!slots.visual && pilot.value?.media,
-);
-const hasVisualGrid = computed(
-  () => !!slots.visual && pilot.value?.grid,
-);
+const hasVisualMedia = computed(() => !!slots.visual && pilot.value?.media);
+const hasVisualGrid = computed(() => !!slots.visual && pilot.value?.grid);
 const baseUrl = import.meta.env.BASE_URL;
 const ready = ref(false);
 const initial = useSamplePreview(props.item);
@@ -53,37 +51,45 @@ const {
   index,
   current,
   mode,
-  showAnswer,
-  selectedOption,
   failedAssets,
   markAssetFailed,
   retryMedia: retryViewerMedia,
 } = viewer;
-const notes = computed(() => sampleNotes(props.item.id, current.value?.id ?? ""));
-const rawHasAnswer = computed(
-  () => !!(current.value?.answer || current.value?.gridTask),
+const notes = computed(() =>
+  sampleNotes(props.item.id, current.value?.id ?? ""),
 );
-const showExplanation = computed(
-  () =>
-    mode.value === "raw" ||
-    showAnswer.value ||
-    !(current.value?.options && current.value.answer),
-);
-const mediaRetryToken = ref("");
-const readingBody = ref<HTMLElement>();
-const switchedSample = ref(false);
-watch(current, (next, previous) => {
-  switchedSample.value = !!next && !!previous && next.id !== previous.id;
+const missingAnswer = computed(() => {
+  const sample = current.value;
+  if (!sample || sample.answer) return;
+  if (notes.value.answer) return notes.value.answer;
+  if (props.item.embodied || sample.walkthrough) return;
+  if (sample.promptOrigin === "editorial")
+    return "本站整理的任务说明未附参考答案，可展开原始数据核对。";
+  return sample.excerpt
+    ? "本页节选不含参考答案，完整任务见原始来源。"
+    : "此公开记录未附参考答案，完成标准见评分方法。";
 });
-watch(mode, (value) => {
-  // 隐藏媒体时停止播放但保留进度，避免阅读原始数据时仍在后台发声。
-  if (value === "raw")
-    readingBody.value
-      ?.querySelectorAll<HTMLMediaElement>("audio, video")
-      .forEach((media) => media.pause());
+const mediaRetryToken = ref("");
+const menuText = (sample: TaskSample) => sample.shortTitle ?? sample.title;
+const switcherTitle = computed(() => {
+  const sample = current.value;
+  if (sample && sample.shortTitle !== sample.title) return sample.shortTitle;
+});
+const answerText = computed(() => {
+  const s = current.value;
+  if (!s?.options || !s.answer || !/^[A-Z]$/.test(s.answer)) return;
+  const label = s.options[s.answer.charCodeAt(0) - 65];
+  return label?.length <= 64 ? label : undefined;
+});
+watch(current, () => {
+  mediaRetryToken.value = "";
 });
 function retryMedia() {
-  if (current.value?.assets?.some(asset => mediaPresentation[asset.path]?.refreshOnRetry))
+  if (
+    current.value?.assets?.some(
+      (asset) => mediaPresentation[asset.path]?.refreshOnRetry,
+    )
+  )
     mediaRetryToken.value = nextMediaRetryToken();
   retryViewerMedia();
 }
@@ -154,12 +160,17 @@ onMounted(() => {
     <p>请重试，或通过参考资料查看原始任务。</p>
     <button class="primary-button" @click="reload">重新加载</button>
   </div>
-  <div v-else-if="!data && preview" class="sample-viewer sample-preview">
-    <div class="sample-question">
-      <h3 translate="no">{{ preview.title }}</h3>
+  <div v-else-if="!data && preview" class="lesson sample-preview">
+    <div class="lesson-main">
+      <h2 translate="no">{{ preview.title }}</h2>
       <p v-if="preview.promptOrigin === 'editorial'">本站根据官方案例整理</p>
-      <pre class="prompt-text" translate="no" :class="{ 'code-prompt': preview.type === 'code' }">{{ preview.prompt }}</pre>
-      <ol v-if="preview.options?.length" class="answer-options" type="A">
+      <pre
+        class="lesson-prompt"
+        translate="no"
+        :class="{ 'lesson-code': preview.type === 'code' }"
+        >{{ preview.prompt }}</pre
+      >
+      <ol v-if="preview.options?.length" class="preview-options" type="A">
         <li v-for="(option, i) in preview.options" :key="i">{{ option }}</li>
       </ol>
     </div>
@@ -167,307 +178,194 @@ onMounted(() => {
   <div v-else-if="!data" class="sample-loading motion-loading" role="status">
     正在加载样例…
   </div>
-  <div v-else class="sample-viewer">
-    <div class="sample-toolbar">
-      <div
-        v-if="current"
-        class="sample-tabs motion-segments"
-        role="group"
-        aria-label="样例展示方式"
-      >
+  <div v-else-if="!current" class="empty-state" role="status">
+    <p>没有匹配此编号的样例，请重新选择。</p>
+    <button class="secondary-button" @click="selectSample(0)">
+      查看第一个案例
+    </button>
+  </div>
+  <section
+    v-else
+    class="lesson"
+    :class="{
+      'lesson-linear': wideVisual || hasVisualGrid || current.walkthrough,
+      'lesson-prose':
+        !current.options?.length &&
+        !current.assets?.length &&
+        !current.gridTask &&
+        !current.walkthrough &&
+        !$slots.visual &&
+        current.type !== 'code',
+    }"
+    aria-label="案例"
+  >
+    <header
+      class="lesson-head"
+      :class="{
+        'compact-switcher': data.samples.length > 1 && !switcherTitle,
+      }"
+    >
+      <h2 translate="no" aria-live="polite">{{ current.title }}</h2>
+      <div v-if="data.samples.length > 1" class="lesson-pages">
         <button
-          :class="{ active: mode === 'read' }"
-          :aria-pressed="mode === 'read'"
-          @click="setMode('read')"
-        >
-          任务内容</button
-        ><button
-          :class="{ active: mode === 'raw' }"
-          :aria-pressed="mode === 'raw'"
-          :aria-describedby="
-            rawHasAnswer ? 'sample-raw-note-' + item.id : undefined
-          "
-          @click="setMode('raw')"
-        >
-          原始数据
-        </button>
-      </div>
-      <div v-if="data.samples.length > 1 || !current" class="sample-picker">
-        <button
-          class="sample-step"
+          type="button"
           aria-label="上一个案例"
           title="上一个案例"
-          :disabled="index <= 0"
+          :disabled="index === 0"
           @click="selectSample(index - 1)"
         >
           <Icon name="back" :size="17" />
         </button>
-        <select
-          :value="index"
-          @change="
-            selectSample(Number(($event.target as HTMLSelectElement).value))
-          "
-          aria-label="选择样例"
-          name="sample"
-          autocomplete="off"
-        >
-          <option v-if="!current" :value="-1" disabled>选择有效样例</option>
-          <option v-for="(task, i) in data?.samples" :key="task.id" :value="i">
-            {{ i + 1 }}. {{ samplePickerLabel(task) }}
-          </option>
-        </select>
+        <label class="lesson-select">
+          <span aria-hidden="true"
+            >{{ switcherTitle ? "" : "案例 "
+            }}{{ index + 1 }} / {{ data.samples.length }}</span
+          >
+          <strong v-if="switcherTitle" aria-hidden="true">{{
+            switcherTitle
+          }}</strong>
+          <Icon name="down" :size="16" />
+          <select
+            :value="index"
+            aria-label="选择案例"
+            @change="
+              selectSample(Number(($event.target as HTMLSelectElement).value))
+            "
+          >
+            <option v-for="(s, i) in data.samples" :key="s.id" :value="i">
+              {{ i + 1 }}. {{ menuText(s) }}
+            </option>
+          </select>
+        </label>
         <button
-          class="sample-step sample-next"
+          type="button"
           aria-label="下一个案例"
           title="下一个案例"
-          :disabled="index >= (data?.samples.length || 0) - 1"
+          class="mirror"
+          :disabled="index + 1 === data.samples.length"
           @click="selectSample(index + 1)"
         >
           <Icon name="back" :size="17" />
         </button>
       </div>
-    </div>
-    <p
-      v-if="rawHasAnswer"
-      :id="'sample-raw-note-' + item.id"
-      class="sample-raw-note"
-    >
-      原始数据含参考答案。
-    </p>
-    <p v-if="!current" class="empty-state" role="status">
-      没有匹配此编号的样例，请重新选择。
-    </p>
-    <div
-      v-else
-      class="sample-body"
-      :class="{ 'sample-body-wide': wideVisual && mode === 'read' }"
-    >
-      <div class="sample-question">
-        <div class="section-line">
-          <span class="sample-count" aria-live="polite" aria-atomic="true"
-            >样例 {{ index + 1 }} / {{ data?.samples.length }}</span
-          ><span class="small-badge">{{
-            item.embodied
-              ? "来源记录 · 本站解读"
-              : current.promptOrigin === "editorial"
-                ? "官方公开案例 · 本站解读"
-                : current.excerpt
-                  ? "原始记录节选"
-                  : "公开样例"
-          }}</span>
-        </div>
-        <h3 :key="current.id" :class="{ 'motion-case-title': switchedSample }" translate="no">
-          {{ current.title }}
-        </h3>
-        <!-- 同一道题切换展示方式只隐藏阅读区，保留草稿、画板和撤销历史。 -->
-        <div ref="readingBody" v-show="mode === 'read'" class="sample-reading">
-          <div v-if="failedAssets.length" class="sample-media-retry">
-            <button type="button" class="secondary-button" @click="retryMedia">
-              重新加载本条记录媒体
-            </button>
-          </div>
-          <SampleWalkthrough
-            v-if="current.walkthrough"
-            :key="`${item.id}:${current.id}`"
-            :sample="current"
-          >
-            <SampleMedia
-              v-if="item.embodied && current.assets && !hasVisualMedia"
-              overview
-              :failed-assets="failedAssets"
-              :retry-token="mediaRetryToken"
-              @asset-error="markAssetFailed"
-              :assets="current.assets"
-              :title="current.title"
-            />
-            <div v-if="$slots.visual" class="case-visual">
-              <slot name="visual" :sample="current" :show-answer="showAnswer" />
-            </div>
-          </SampleWalkthrough>
-          <template v-else>
-            <p class="prompt-label">
-              {{
-                item.embodied
-                  ? "任务与记录"
-                  : current.promptOrigin === "editorial"
-                    ? "具体任务 · 本站根据官方案例整理"
-                    : current.gridTask
-                      ? "操作说明 · 本站整理"
-                      : "原题内容"
-              }}
-            </p>
-            <pre
-              class="prompt-text"
-              translate="no"
-              :class="{ 'code-prompt': current.type === 'code' }"
-              >{{ current.prompt }}</pre
-            >
-          </template>
+    </header>
+    <div class="lesson-layout">
+      <div class="lesson-main">
+        <button
+          v-if="failedAssets.length"
+          class="secondary-button"
+          @click="retryMedia"
+        >
+          重新加载媒体
+        </button>
+        <SampleWalkthrough
+          v-if="current.walkthrough"
+          :key="current.id"
+          :sample="current"
+        >
           <SampleMedia
-            v-if="
-              current.assets &&
-              !hasVisualMedia &&
-              !(current.walkthrough && item.embodied)
-            "
+            v-if="item.embodied && current.assets && !hasVisualMedia"
+            overview
             :failed-assets="failedAssets"
             :retry-token="mediaRetryToken"
             @asset-error="markAssetFailed"
-            :key="`${item.id}:${current.id}`"
             :assets="current.assets"
             :title="current.title"
           />
-          <ArcTask
-            v-if="current.gridTask && !hasVisualGrid"
-            :task="current.gridTask"
-            :show-answer="showAnswer"
-          />
-          <div v-if="$slots.visual && !current.walkthrough" class="case-visual">
-            <slot name="visual" :sample="current" :show-answer="showAnswer" />
+          <slot v-if="$slots.visual" name="visual" :sample="current" />
+        </SampleWalkthrough>
+        <template v-else>
+          <div class="lesson-kicker">
+            {{
+              current.gridTask
+                ? "操作说明"
+                : current.promptOrigin === "editorial" || item.embodied
+                  ? "任务"
+                  : "原题"
+            }}
           </div>
-          <fieldset v-if="current.options" class="sample-options">
-            <legend>选项</legend>
-            <ol class="answer-options" type="A">
-              <li
-                v-for="(option, i) in current.options"
-                :key="i"
-                :class="{ 'option-selected': selectedOption === i }"
-              >
-                <label>
-                  <input
-                    v-model="selectedOption"
-                    type="radio"
-                    :name="`sample-option-${item.id}`"
-                    :value="i"
-                  />
-                  <span>{{ option }}</span>
-                </label>
-              </li>
-            </ol>
-          </fieldset>
-          <button
-            v-if="current.answer && !hasVisualGrid"
-            class="answer-button"
-            @click="showAnswer = !showAnswer"
-            :aria-expanded="showAnswer"
-            :aria-controls="`sample-answer-${item.id}`"
-          >
-            <Icon name="down" :size="16" />{{
-              showAnswer ? "收起参考答案" : "查看参考答案"
-            }}
-          </button>
           <pre
-            v-if="current.answer && showAnswer && !hasVisualGrid"
-            :id="`sample-answer-${item.id}`"
-            class="answer-content"
+            class="lesson-prompt"
+            :class="{ 'lesson-code': current.type === 'code' }"
             translate="no"
-            >{{ current.answer }}</pre
-          >
-          <p
-            v-if="!current.answer && !item.embodied && !current.walkthrough"
-            class="muted"
-          >
-            {{
-              notes.answer ?? (current.promptOrigin === "editorial"
-                  ? "本站根据官方资料整理了任务说明。本条未附参考答案，可切换到「原始数据」查看节选。"
-                  : current.excerpt
-                    ? "本页节选不含参考答案，完整任务见原始来源。"
-                    : "此公开记录未附参考答案，完成标准见评分方法。")
-            }}
-          </p>
-        </div>
-        <template v-if="mode === 'raw'">
-          <p v-if="notes.raw" class="muted">{{ notes.raw }}</p>
-          <p v-else-if="current.gridTask" class="muted">原始网格含参考输出。</p>
-          <p v-if="notes.correction" class="muted">
-            <strong>公开解释纠错：</strong>{{ notes.correction }}
-          </p>
-          <p class="muted">
-            {{
-              current.excerpt
-                ? "以下为原始数据节选。摘录范围和出处见「记录与许可」。"
-                : "以下为该样例的原始数据，保留来源格式和内容。"
-            }}
-          </p>
-          <pre
-            class="raw-content"
-            tabindex="0"
-            aria-label="原始数据"
-            translate="no"
-            >{{
-              typeof current.raw === "string"
-                ? current.raw
-                : JSON.stringify(current.raw, null, 2)
-            }}</pre
+            >{{ current.prompt }}</pre
           >
         </template>
+        <SampleMedia
+          v-if="
+            current.assets &&
+            !hasVisualMedia &&
+            !(current.walkthrough && item.embodied)
+          "
+          :key="current.id"
+          :failed-assets="failedAssets"
+          :retry-token="mediaRetryToken"
+          @asset-error="markAssetFailed"
+          :assets="current.assets"
+          :title="current.title"
+        />
+        <ArcTask
+          v-if="current.gridTask && !hasVisualGrid"
+          :task="current.gridTask"
+        />
+        <div v-if="$slots.visual && !current.walkthrough" class="case-visual">
+          <slot name="visual" :sample="current" />
+        </div>
+        <ol
+          v-if="current.options?.length"
+          class="lesson-options"
+          :class="{
+            'lesson-long-options': current.options.some((o) => o.length > 36),
+          }"
+          aria-label="候选项"
+        >
+          <li v-for="(opt, i) in current.options" :key="i">
+            <span>{{ String.fromCharCode(65 + i) }}</span>
+            <div translate="no">{{ opt }}</div>
+          </li>
+        </ol>
       </div>
-      <aside class="sample-insight">
-        <div v-if="current.references?.length">
-          <span class="insight-heading">本条记录的参考网页</span>
-          <ul>
-            <li v-for="reference in current.references" :key="reference.url">
-              <a
-                :href="reference.url"
-                target="_blank"
-                rel="noreferrer"
-                class="text-link"
-                >{{ reference.label }}</a
-              >
-            </li>
-          </ul>
+      <aside class="lesson-guide">
+        <div class="lesson-inside">
+          <template v-if="current.answer && !current.gridTask">
+            <div class="lesson-eyebrow">
+              <Icon name="tick" :size="17" />参考结果
+            </div>
+            <pre
+              class="lesson-result"
+              :class="{ 'long-answer': current.answer.length > 100 }"
+              translate="no">{{current.answer}}<span v-if="answerText">　{{answerText}}</span></pre>
+          </template>
+          <h3>案例解读</h3>
+          <p class="lesson-why">{{ current.explanation }}</p>
+          <p v-if="missingAnswer" class="lesson-why">{{ missingAnswer }}</p>
+          <p v-if="notes.correction" class="lesson-why">
+            {{ notes.correction }}
+          </p>
+          <a
+            v-if="!detailId"
+            class="lesson-how"
+            :href="guide ? '#metrics' : '#score'"
+            >查看评分方式 <Icon name="down" :size="15"
+          /></a>
+          <RouterLink
+            v-else
+            class="lesson-how"
+            :to="benchmarkPath(item.id) + '#score'"
+            >查看组成评测的评分方式 <Icon name="up" :size="15"
+          /></RouterLink>
         </div>
-        <template v-if="showExplanation">
-          <span class="insight-heading">{{
-            item.embodied ? "怎样理解这条记录" : "怎样理解这道题"
-          }}</span>
-          <p>{{ current.explanation }}</p>
-        </template>
-        <a
-          :href="current.source"
-          target="_blank"
-          rel="noreferrer"
-          class="text-link"
-          >查看原始来源 <Icon name="up" :size="16"
-        /></a>
-        <details :key="current.id" class="sample-provenance">
-          <summary>记录与许可</summary>
-          <dl>
-            <dt>
-              {{
-                current.promptOrigin === "editorial"
-                  ? "本页案例编号"
-                  : "记录编号"
-              }}
-            </dt>
-            <dd translate="no">{{ current.id }}</dd>
-            <dt>数据划分</dt>
-            <dd>{{ current.split }}</dd>
-            <dt>展示方式</dt>
-            <dd>
-              {{
-                current.promptOrigin === "editorial"
-                  ? "任务说明由本站整理，原始数据保留来源格式及内容，删节范围另行说明"
-                  : current.excerpt
-                    ? "节选，完整内容见来源"
-                    : "保留原题语言，中文解读由本站整理"
-              }}
-            </dd>
-            <dt>出处与许可</dt>
-            <dd>
-              {{ current.license }}
-              <a
-                v-if="current.licensePath"
-                :href="`${baseUrl}${current.licensePath}`"
-                target="_blank"
-                rel="noreferrer"
-                class="text-link"
-                >阅读许可原文 <Icon name="up" :size="16"
-              /></a>
-            </dd>
-          </dl>
-        </details>
       </aside>
     </div>
-  </div>
+
+    <SampleRecord
+      :key="current.id"
+      :current="current"
+      :embodied="!!item.embodied"
+      :raw-open="mode === 'raw'"
+      :raw-note="notes.raw"
+      @toggle="setMode(mode === 'raw' ? 'read' : 'raw')"
+    />
+  </section>
 </template>
-<style scoped src="../styles/sample-viewer.css"></style>
+<style src="../styles/sample-viewer.css"></style>

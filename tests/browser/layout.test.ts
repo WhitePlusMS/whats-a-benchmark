@@ -5,6 +5,7 @@ import { after, before, test } from "node:test";
 import * as fc from "fast-check";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { preview, type PreviewServer } from "vite";
+import { readSampleFile } from "../../src/composables/sampleLoader";
 import { allBenchmarks, byId } from "../fixtures/fullCatalog";
 
 let server: PreviewServer;
@@ -173,12 +174,11 @@ test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶�
       const nav = await detailNav.boundingBox();
       const bar = await header.boundingBox();
       assert.ok(nav && bar);
-      if (width > 700)
-        assert.ok(
+      assert.ok(
           Math.abs(nav.y - bar.y - bar.height) <= 1,
           JSON.stringify({ width, nav, bar }),
         );
-      else assert.ok(nav.y + nav.height < bar.y + bar.height);
+      assert.ok(nav.x >= 0 && nav.x+nav.width <= width);
     },
   );
 });
@@ -271,7 +271,7 @@ test("从空对比页进入精选组合，单列样例失败可独立重试", as
 test("推荐对比可切题、还原相同参数并搜索第三项", async (t) => {
   const page = await visit("/benchmarks/swe-bench/");
   t.after(() => page.close());
-  await page.locator(".suggested-pairs a").filter({hasText: "SWE-bench Verified"}).click();
+  await page.locator(".compare-inline a").filter({hasText: "SWE-bench Verified"}).click();
   const first = page.locator(".example").first();
   await first.locator(".prompt").waitFor();
   const title = await first.locator("h3").innerText();
@@ -325,9 +325,9 @@ test("F4：每张详情的版本关系和引用编号均指向该关系的原始
     const actual = await page.evaluate((html) => {
       const doc = new DOMParser().parseFromString(html, "text/html");
       return Array.from(
-        doc.querySelectorAll("#relations .relation-item"),
+        doc.querySelectorAll("#relations .related-pairs dd"),
         (row) => ({
-          target: row.querySelector(".relation-link")?.getAttribute("href"),
+          target: row.querySelector(":scope > a")?.getAttribute("href"),
           sources: Array.from(
             row.querySelectorAll(".evidence-links a"),
             (link) => {
@@ -341,17 +341,11 @@ test("F4：每张详情的版本关系和引用编号均指向该关系的原始
         }),
       );
     }, html);
-    const nearby = new Set([
-      ...item.officialDefinition.sourceUrls,
-      ...(item.interpretation?.versionChanges?.sourceUrls ?? []),
-    ]);
     assert.deepEqual(
       actual,
       item.related.map((relation) => ({
         target: "/benchmarks/" + relation.id + "/",
-        sources: [...new Set(relation.sourceUrls)].filter(
-          (url) => !nearby.has(url),
-        ),
+        sources: [...new Set(relation.sourceUrls)],
       })),
       item.id,
     );
@@ -424,23 +418,27 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
       const doc = new DOMParser().parseFromString(html, "text/html");
       const link = doc.querySelector("#samples .external-sample > a");
       return {
-        title: doc.querySelector("#samples h2")?.textContent?.trim(),
+        title: doc.querySelector(".detail-nav a")?.textContent?.trim(),
+        sections: Array.from(doc.querySelectorAll<HTMLAnchorElement>(".detail-nav a"),a=>"#"+a.getAttribute("href")?.split("#")[1]),
+        heading: doc.querySelector("#samples h2")?.textContent?.trim(),
         url: link?.getAttribute("href"),
         action: link?.textContent?.trim(),
         emptyGroup: Array.from(
-          doc.querySelectorAll(".profile-grid article"),
-        ).some((card) => !card.querySelector("li")),
+          doc.querySelectorAll("#profile dd"),
+        ).some((card) => !card.querySelector("p")),
       };
     }, html);
     assert.equal(
       actual.title,
       item.composition
-        ? "组成评测的样例"
+        ? "组成案例"
         : item.sampleAccess.status === "local"
           ? "真实案例"
-          : "样例与获取方式",
+          : "样例获取",
       item.id,
     );
+    assert.deepEqual(actual.sections, ["#samples","#score","#data"], item.id);
+    assert.ok(actual.heading, item.id);
     assert.equal(actual.emptyGroup, false, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
       assert.equal(
@@ -647,7 +645,7 @@ test("术语从目录进入解释页并可到具体评分，手机无横向溢�
   await page.locator("#score").waitFor();
 });
 
-test("交互图解可加载，限定题目和主动揭示的答案遵循原有展示条件", async () => {
+test("交互图解可加载，保留题号限制且无需先点答案", async () => {
   const { pilots } = await import("../../src/content/interactivePilots");
   const { benchmarkPath } = await import("../../src/lib/paths");
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -661,13 +659,20 @@ test("交互图解可加载，限定题目和主动揭示的答案遵循原有�
       const path = benchmarkPath(id);
       await page.goto(origin + path + (id === "gsm8k" ? "?sample=public-test-7" : ""));
       await page.locator("[data-v-app]").waitFor();
-      const visual = page.locator("#samples .case-visual").first();
-      if (id === "mmmlu") {
-        assert.equal(await visual.isVisible(), false);
-        await page.locator("#samples .answer-button").click();
-      }
+      const visual = page.locator('#samples .case-visual, #samples .task-walkthrough > [class$="-pilot"]').first();
+      assert.equal(await page.getByRole("button",{name:"查看参考答案"}).count(),0);
       await visual.waitFor({ timeout: 10000 });
       assert.ok((await visual.innerText()).trim(), id);
+      const data = readSampleFile(
+        JSON.parse(await readFile("dist/samples/" + id + ".json", "utf8")), id,
+      );
+      const selected = new URL(page.url()).searchParams.get("sample");
+      const sample = selected ? data.samples.find(s => s.id === selected) : data.samples[0];
+      assert.ok(sample, id);
+      const result = page.locator(".lesson-result");
+      if (sample.answer && !sample.gridTask)
+        assert.ok((await result.textContent())?.startsWith(sample.answer), id);
+      else assert.equal(await result.count(), 0, id);
       if (id === "gsm8k") await visual.locator("summary").click();
     }
     assert.deepEqual(errors, []);
@@ -688,7 +693,7 @@ test("手机学习菜单、六类案例、分数练习与术语回链", async t 
   assert.equal(buttons.length, 6);
   for (const button of buttons) {
     await button.click();
-    await page.locator("#guide-example .sample-viewer:not(.sample-preview)").waitFor();
+    await page.locator("#guide-example .lesson:not(.sample-preview)").waitFor();
     await page.locator("#guide-example .score-terms a").first().waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
@@ -700,4 +705,508 @@ test("手机学习菜单、六类案例、分数练习与术语回链", async t 
   await page.getByRole("link", {name:"FLEURS", exact:true}).click();
   await page.locator("#score .score-terms a").filter({hasText:"字符错误率"}).click();
   await page.waitForURL(origin + "/glossary/cer/");
+});
+
+test("阅读案例保留切题历史，折叠操作只影响正文", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/?keep=1");
+  t.after(() => page.close());
+  const next = page.getByRole("button", { name: "下一个案例" });
+  await next.waitFor();
+  assert.ok(
+    await page.getByRole("button", { name: "上一个案例" }).isDisabled(),
+  );
+  assert.equal(await page.locator(".lesson-result").count(), 0);
+  await next.click();
+  await page.waitForURL(/sample=3dsrbench-height-vin6ms3j/);
+  assert.equal(
+    await page.getByRole("combobox", { name: "选择案例" }).inputValue(),
+    "1",
+  );
+  assert.equal(await page.locator(".lesson-options input").count(), 0);
+  assert.match(await page.locator(".lesson-result").innerText(), /^B/);
+  const raw = page.getByRole("button", { name: "原始数据", exact: true });
+  const record = page.getByRole("button", { name: "记录与许可" });
+  for (const button of [raw, record, page.locator(".detail-nav button")]) {
+    assert.equal(await button.getAttribute("aria-expanded"), "false");
+    assert.ok(
+      await button.evaluate((el) =>
+        el
+          .getAttribute("aria-controls")
+          ?.split(" ")
+          .every((id) => document.getElementById(id)),
+      ),
+    );
+  }
+  await record.click();
+  await raw.click();
+  await page.waitForURL(/sampleView=raw/);
+  assert.equal(new URL(page.url()).searchParams.get("keep"), "1");
+  await page.locator(".lesson-json").waitFor();
+  assert.ok(await page.locator(".lesson-prompt").isVisible());
+  await page.getByRole("button", { name: "展开全部详情" }).click();
+  await page.locator("#license[open]").waitFor();
+  assert.equal(await page.locator(".review-meta[open]").count(), 0);
+  await page.getByRole("button", { name: "收起全部详情" }).click();
+  assert.equal(await record.getAttribute("aria-expanded"), "true");
+  assert.equal(await raw.getAttribute("aria-expanded"), "true");
+  await next.click();
+  await page.waitForURL(/sample=3dsrbench-orientation-dhql175b/);
+  assert.ok(await next.isDisabled());
+  assert.equal(await record.getAttribute("aria-expanded"), "false");
+  assert.equal(await raw.getAttribute("aria-expanded"), "false");
+  await page.goBack();
+  await page.locator(".lesson-json").waitFor();
+  assert.equal(
+    await page.getByRole("combobox", { name: "选择案例" }).inputValue(),
+    "1",
+  );
+});
+
+test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏无溢出", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  await page.locator(".lesson-pages").waitFor();
+  const cite = page.locator('#score a[href*="#source-"]').first();
+  const target = new URL((await cite.getAttribute("href")) ?? "", page.url())
+    .hash;
+  assert.match(target, /^#source-/);
+  const check = async () => {
+    await page.locator("#sources[open]").waitFor();
+    await page.waitForFunction((hash) => {
+      const link = document.activeElement;
+      return (
+        link?.id === hash.slice(1) &&
+        link.getAnimations().filter((a) => a.id === "detail-citation").length ===
+          1
+      );
+    }, target);
+    await page.waitForFunction((hash) => {
+      const el = document.getElementById(hash.slice(1));
+      if (!el) return false;
+      const box = el.getBoundingClientRect();
+      return (
+        box.top >=
+          document.querySelector(".detail-nav")!.getBoundingClientRect()
+            .bottom && box.bottom <= innerHeight + 1
+      );
+    }, target);
+  };
+  await cite.click();
+  await check();
+  // 暂停旧动画，避免自然结束被误判为再次点击取消了它。
+  const first = await page.evaluateHandle(() => {
+    const animation = document.activeElement!
+      .getAnimations()
+      .find((a) => a.id === "detail-citation")!;
+    animation.pause();
+    return animation;
+  });
+  await cite.click();
+  await page.waitForFunction((a) => a.playState === "idle", first);
+  await check();
+  await page.locator("#sources > summary").click();
+  await cite.click();
+  await check();
+  await page.reload();
+  await check();
+  for (const width of [320, 390, 768, 1024, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      String(width),
+    );
+    assert.equal(await page.locator(".detail-nav a").count(), 3);
+  }
+});
+
+test("单例、失效编号、申请入口和指数组成按字段显示", async (t) => {
+  const page = await visit("/benchmarks/scan-anything-1-0/?sample=invalid");
+  t.after(() => page.close());
+  await page.getByRole("button", { name: "查看第一个案例" }).click();
+  await page.locator(".lesson-main").waitFor();
+  assert.equal(await page.locator(".lesson-pages").count(), 0);
+  await page.goto(origin + "/benchmarks/hle-diamond/");
+  await page.getByRole("link", { name: "查看申请入口" }).first().waitFor();
+  assert.equal(await page.locator(".lesson").count(), 0);
+  await page.goto(
+    origin + "/benchmarks/aa-intelligence-index-v5-1/#composition",
+  );
+  await page.locator("#composition[open] table").waitFor();
+  assert.match(
+    (await page.locator(".lesson-how").getAttribute("href")) ?? "",
+    /^\/benchmarks\/.+\/#score$/,
+  );
+});
+
+test("长串引用在手机展开详情后可换行", async (t) => {
+  const page = await visit("/benchmarks/tau2-bench/");
+  t.after(() => page.close());
+  await page.locator(".lesson-layout").waitFor();
+  await page.getByRole("button", { name: "展开全部详情" }).click();
+  await page.locator("#sources[open]").waitFor();
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+      String(width),
+    );
+  }
+});
+
+test("短页在页底切换章节时，高亮跟随地址", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1360, height: 1200 });
+  await page.locator(".lesson-pages").waitFor();
+  for (const id of ["data", "score", "data"]) {
+    const link = page.locator('.detail-nav a[href$="#' + id + '"]');
+    await link.click();
+    await page
+      .locator('.detail-nav a[href$="#' + id + '"][aria-current="location"]')
+      .waitFor({ timeout: 5000 });
+  }
+});
+
+test("直达嵌套来源，展开全文后切题保留内层状态", async (t) => {
+  const page = await visit("/benchmarks/alignbench/");
+  t.after(() => page.close());
+  await page.locator(".lesson-pages").waitFor();
+  const id = await page
+    .locator(".source-locations li[id]")
+    .first()
+    .getAttribute("id");
+  assert.ok(id);
+  const order = await page.locator("#sources").evaluateHandle((outer) => {
+    const changes: string[] = [];
+    const observer = new MutationObserver((records) => {
+      for (const event of records)
+        changes.push(event.target === outer ? "sources" : "location");
+      observer.disconnect();
+    });
+    observer.observe(outer, { subtree: true, attributeFilter: ["open"] });
+    return changes;
+  });
+  await page
+    .locator('#score a[href$="#' + id + '"]')
+    .first()
+    .evaluate((link: HTMLAnchorElement) => link.click());
+  await page.locator("#sources[open] .source-locations[open]").first().waitFor();
+  assert.deepEqual(await order.jsonValue(), ["sources", "location"]);
+  await page.reload();
+  await page
+    .locator("#sources[open] .source-locations[open] li[id='" + id + "']")
+    .waitFor({ timeout: 7000 });
+  await page.waitForFunction(
+    (id) =>
+      document.getElementById(id)?.querySelector(":scope > a") ===
+      document.activeElement,
+    id,
+  );
+  const button = page.locator(".detail-nav button");
+  await button.click();
+  await page.locator('.detail-nav button[aria-expanded="true"]').waitFor();
+  await page.getByRole("button", { name: "下一个案例" }).click();
+  await page.waitForURL(/sample=.+#samples/);
+  assert.equal(
+    await page
+      .locator(".reader-row:not([open]), .bibliography details:not([open])")
+      .count(),
+    0,
+  );
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  await page.locator("#sources summary").first().click();
+  await page.locator('.detail-nav button[aria-expanded="false"]').waitFor();
+});
+
+test("缺答记录说明边界，无短题名时在中等宽度并排切题", async (t) => {
+  const page = await visit("/benchmarks/aa-briefcase/");
+  t.after(() => page.close());
+  await page.locator(".lesson-layout").waitFor();
+  assert.match(
+    await page.locator(".lesson-guide").innerText(),
+    /本页节选不含参考答案/,
+  );
+  await page.goto(origin + "/benchmarks/aa-lcr/");
+  await page.locator(".lesson-pages").waitFor();
+  for (const width of [430, 431, 600, 700, 701]) {
+    await page.setViewportSize({ width, height: 840 });
+    const sideBySide = width >= 431 && width <= 700;
+    const header = await page.locator(".lesson-head").evaluate((el) => ({
+      display: getComputedStyle(el).display,
+      width: document.documentElement.scrollWidth,
+      available: document.documentElement.clientWidth,
+    }));
+    assert.equal(header.display, sideBySide ? "grid" : "flex", String(width));
+    assert.ok(header.width <= header.available, String(width));
+  }
+});
+
+test("WorldArena 两条任务的三段视频均可解码", async (t) => {
+  const page = await visit("/benchmarks/worldarena/");
+  t.after(() => page.close());
+  const supportsH264 = await page.evaluate(() =>
+    document.createElement("video").canPlayType('video/mp4; codecs="avc1.64001F"'),
+  );
+  if (!supportsH264) return t.skip("当前浏览器未提供 H.264 解码器");
+  const menu = page.getByRole("combobox", { name: "选择案例" });
+  await menu.waitFor();
+  for (const index of [0, 1]) {
+    if (index) await menu.selectOption({ index });
+    await page.waitForFunction((count) => {
+      const videos = document.querySelectorAll<HTMLVideoElement>(".lesson-main video");
+      return videos.length === count && Array.from(videos).every((el) => el.videoWidth && el.videoHeight);
+    }, index + 1, { timeout: 12000 });
+    for (const video of await page.locator(".lesson-main video").all()) {
+      const played = await video.evaluate(async (el: HTMLVideoElement) => {
+        el.muted = true;
+        await el.play();
+        el.pause();
+        return el.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !el.error;
+      });
+      assert.ok(played);
+    }
+  }
+});
+
+test("切回桌面时筛选栏尚未挂载，列表仍占正文列", async (t) => {
+  const page = await visit("/media/?view=list");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1024, height: 850 });
+  await page.locator(".atlas-layout > .filters").waitFor();
+  await page.locator(".list-view .benchmark-card").first().waitFor();
+  const dimensions = await page.locator(".atlas-layout").evaluate((layout) => {
+    const results = layout.querySelector<HTMLElement>(".results-section")!;
+    const filters = layout.querySelector<HTMLElement>(".filters")!;
+    const width = results.clientWidth;
+    // 同步模拟 CSS 已切回双栏、matchMedia 尚未恢复筛选栏的那一帧。
+    filters.remove();
+    return [width, results.clientWidth];
+  });
+  assert.ok(dimensions[0] > 0);
+  assert.equal(dimensions[1], dimensions[0]);
+});
+
+test("调整公共变量后，案例、评分、数据和任务行同步采用新规范", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  await page.locator(".lesson-layout").waitFor();
+  const applied = await page.evaluate(() => {
+    const style = document.documentElement.style;
+    style.setProperty("--reader-panel-radius", "19px");
+    style.setProperty("--reader-border-width", "3px");
+    style.setProperty("--reader-heading-inset", "29px");
+    style.setProperty("--ui-text-body", "17px");
+    return {
+      innerRadius: getComputedStyle(
+        document.querySelector(".reader-score-right")!,
+      ).borderTopRightRadius,
+      border: getComputedStyle(document.querySelector(".lesson")!)
+        .borderTopWidth,
+      radii: [".reader-scores", ".reader-ledger", ".task-row", ".lesson"].map(
+        (s) => getComputedStyle(document.querySelector(s)!).borderTopLeftRadius,
+      ),
+      padding: [
+        ".lesson-head",
+        ".task-row > summary",
+        ".reader-ledger summary",
+      ].map((s) => getComputedStyle(document.querySelector(s)!).paddingLeft),
+      body: [".lesson-why", ".reader-score-left p", ".data-lede"].map(
+        (s) => getComputedStyle(document.querySelector(s)!).fontSize,
+      ),
+    };
+  });
+  assert.deepEqual(applied.radii, ["19px", "19px", "19px", "22px"]);
+  assert.equal(applied.innerRadius, "16px");
+  assert.equal(applied.border, "3px");
+  assert.deepEqual(applied.padding, ["29px", "29px", "29px"]);
+  assert.deepEqual(applied.body, ["17px", "17px", "17px"]);
+});
+
+test("顶栏和导航独立增高后，吸顶、目录、引用和展开补偿仍对齐", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  // 保留足够的页尾滚动空间，才能测量最后一个引用的实际顶边。
+  await page.setViewportSize({ width: 1360, height: 460 });
+  await page.locator(".lesson-layout").waitFor();
+  const all = page.locator(".detail-nav button");
+  await all.click();
+  await page.locator("#sources[open]").waitFor();
+  await page.addStyleTag({
+    content: ".site-header {height: 88px} .detail-nav {min-height: 72px}",
+  });
+  await page.waitForFunction(() => {
+    const header = document.querySelector(".site-header")!;
+    const nav = document.querySelector(".detail-nav")!;
+    const score = document.getElementById("score")!;
+    const expected =
+      header.getBoundingClientRect().height +
+      nav.getBoundingClientRect().height +
+      10;
+    return getComputedStyle(score).scrollMarginTop === expected + "px";
+  });
+  const scoreLink = page.locator('.detail-nav a[href$="#score"]');
+  await scoreLink.click();
+  await page
+    .locator('.detail-nav a[href$="#score"][aria-current="location"]')
+    .waitFor();
+  const aligned = async (selector: string) => {
+    await page.waitForFunction(
+      (selector) => {
+        const header = document
+          .querySelector(".site-header")!
+          .getBoundingClientRect();
+        const nav = document
+          .querySelector(".detail-nav")!
+          .getBoundingClientRect();
+        const row = document.querySelector(selector)?.getBoundingClientRect();
+        return (
+          Math.abs(nav.top - header.bottom) < 1 &&
+          !!row &&
+          Math.abs(row.top - nav.bottom - 10) < 1
+        );
+      },
+      selector,
+      { timeout: 6000 },
+    );
+  };
+  await aligned("#score");
+  await all.click();
+  await page.locator("#sources:not([open])").waitFor({ state: "attached" });
+  await aligned("#score");
+  const cite = page.locator('#score a[href*="#source-"]').first();
+  const id = new URL((await cite.getAttribute("href"))!, page.url()).hash;
+  await cite.click();
+  await page.locator("#sources[open]").waitFor();
+  await aligned(id);
+  const sourceTitle = page.locator("#sources .source-main strong").first();
+  await sourceTitle.hover();
+  assert.deepEqual(
+    await sourceTitle.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.textDecorationLine, style.textUnderlineOffset];
+    }),
+    ["underline", "3px"],
+  );
+});
+
+test("纯图组与混合媒体共用图注间距，只有纯图组切换多列", async (t) => {
+  const page = await visit("/benchmarks/roboprocessbench/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1360, height: 900 });
+  const spacing = async () => {
+    const group = page.locator(".lesson-main .sample-assets").first();
+    await group.locator(".image-media figcaption").first().waitFor();
+    return group.evaluate((el) => ({
+      bottom: getComputedStyle(el).marginBottom,
+      caption: getComputedStyle(el.querySelector(".image-media figcaption")!)
+        .marginTop,
+      columns: getComputedStyle(el).gridTemplateColumns.split(" ").length,
+    }));
+  };
+  const images = await spacing();
+  assert.deepEqual(images, { bottom: "0px", caption: "5px", columns: 4 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.deepEqual(await spacing(), { ...images, columns: 2 });
+  for (const id of ["meta-world", "vima-bench"]) {
+    await page.goto(origin + "/benchmarks/" + id + "/");
+    assert.deepEqual(await spacing(), { ...images, columns: 1 }, id);
+  }
+});
+
+test("调整锚点留白不改变章节高亮的 46px 提前量", async (t) => {
+  const page = await visit("/benchmarks/3dsrbench/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 1360, height: 460 });
+  await page.locator(".lesson-layout").waitFor();
+  await page.addStyleTag({
+    content: ".detail-page {--reader-anchor-gap: 30px}",
+  });
+  await page.locator('.detail-nav a[href$="#score"]').click();
+  await page.waitForFunction(() => {
+    const nav = document.querySelector(".detail-nav")!.getBoundingClientRect();
+    return (
+      Math.abs(
+        document.getElementById("score")!.getBoundingClientRect().top -
+          nav.bottom -
+          30,
+      ) < 1
+    );
+  });
+  for (const [distance, section] of [
+    [52, "samples"],
+    [44, "score"],
+  ] as const) {
+    await page.evaluate((distance) => {
+      const nav = document
+        .querySelector(".detail-nav")!
+        .getBoundingClientRect();
+      const score = document.getElementById("score")!.getBoundingClientRect();
+      window.scrollBy({
+        top: score.top - nav.bottom - distance,
+        behavior: "instant",
+      });
+    }, distance);
+    await page
+      .locator(
+        '.detail-nav a[href$="#' + section + '"][aria-current="location"]',
+      )
+      .waitFor({ timeout: 6000 });
+  }
+});
+
+test("切换到图解中的多图案例后，桌面和手机沿用公共双列布局", async (t) => {
+  const page = await visit("/benchmarks/roboquest/");
+  t.after(() => page.close());
+  await page.locator(".lesson-select select").selectOption("1");
+  const group = page.locator(".rq-observation .sample-assets");
+  await group.waitFor();
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(
+      await group.evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+      ),
+      2,
+    );
+  }
+});
+
+test("从详情进入指南时案例区的间距与直接访问一致", async (t) => {
+  for (const width of [1360, 390]) {
+    const page = await visit("/guide/");
+    t.after(() => page.close());
+    // 等待应用接管静态页面，避免从已替换的预渲染节点读取样式。
+    const guide = page.locator("[data-v-app] #samples.guide-examples");
+    const spacing = () =>
+      guide.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.paddingTop, style.marginTop];
+      });
+    await page.setViewportSize({ width, height: 844 });
+    const direct = await spacing();
+    assert.equal(direct[0], "0px");
+    await page.goto(origin + "/benchmarks/3dsrbench/");
+    await page.locator(".lesson-layout").waitFor();
+    assert.equal(
+      await page
+        .locator("#samples")
+        .evaluate((el) => getComputedStyle(el).paddingTop),
+      width === 1360 ? "19px" : "14px",
+    );
+    // 整页刷新会清掉详情样式，必须确认站内跳转沿用了同一文档。
+    const loadedAt = await page.evaluate(() => performance.timeOrigin);
+    await page
+      .locator('a[href="/guide/"]')
+      .first()
+      .evaluate((link: HTMLAnchorElement) => link.click());
+    await page.waitForURL(origin + "/guide/");
+    assert.equal(await page.evaluate(() => performance.timeOrigin), loadedAt);
+    assert.deepEqual(await spacing(), direct, String(width));
+  }
 });

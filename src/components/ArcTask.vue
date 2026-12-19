@@ -3,7 +3,6 @@ import ArcGrid from "./ArcGrid.vue";
 import type { TaskSample } from "../types/benchmark";
 defineProps<{
   task: NonNullable<TaskSample["gridTask"]>;
-  showAnswer: boolean;
 }>();
 </script>
 <template>
@@ -25,11 +24,9 @@ defineProps<{
         <figure v-for="side in ['input', 'output'] as const" :key="side">
           <figcaption>{{ side === "input" ? "输入" : "输出" }}</figcaption>
           <ArcGrid
-            v-if="side === 'input' || p < task.train.length || showAnswer"
             :grid="pair[side]"
             :label="`${p < task.train.length ? '示范' : '测试'}网格${side === 'input' ? '输入' : '输出'}`"
           />
-          <div v-else class="arc-hidden">?<small>展开参考答案查看</small></div>
         </figure>
       </div>
     </section>
@@ -67,21 +64,5 @@ defineProps<{
   display: block;
   background: var(--surface-sunken);
   border-radius: 4px;
-}
-.arc-hidden {
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-softer);
-  border: 1px dashed var(--accent-border);
-  font-size: 38px;
-  border-radius: 6px;
-  color: var(--muted-tint);
-}
-.arc-hidden small {
-  font-size: 11px;
-  margin-top: 8px;
 }
 </style>

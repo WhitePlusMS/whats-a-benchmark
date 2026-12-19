@@ -392,7 +392,7 @@ test("BFCL independent loaders recover after a real failed request", async (t) =
 test("BFCL 在真实案例中提供工具与可展开的官方调用标注", async () => {
   const [detail, viewer, pilot] = await Promise.all([
     read("src/views/DetailView.vue"),
-    read("src/components/SampleViewer.vue"),
+    read("src/components/SampleRecord.vue"),
     read("src/components/BfclPilot.vue"),
   ]);
   assert.match(detail, /pilots\[/);

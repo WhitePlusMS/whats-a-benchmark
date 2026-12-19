@@ -3,11 +3,10 @@ import { computed } from "vue";
 import type { TaskSample } from "../types/benchmark";
 const props = defineProps<{
   timeline: NonNullable<TaskSample["timeline"]>;
-  revealed: boolean;
 }>();
 const columns = computed(() =>
   props.timeline.phases
-    .map((phase) => `minmax(0, ${props.revealed ? phase.minutes : 1}fr)`)
+    .map((phase) => `minmax(0, ${phase.minutes}fr)`)
     .join(" "),
 );
 </script>
@@ -15,12 +14,12 @@ const columns = computed(() =>
   <div class="gsm-scene" :aria-label="timeline.title">
     <div class="gsm-scene-head">
       <span>数量关系图 · 本站示意</span
-      ><span>{{ revealed ? "参考推导已展开" : "先读已知条件" }}</span>
+      ><span>参考推导已展开</span>
     </div>
     <div class="gsm-file">
       <span :style="{ width: timeline.progress + '%' }"
         >{{ timeline.progressLabel }}
-        {{ revealed ? timeline.progressDetail : "" }}</span
+        {{ timeline.progressDetail }}</span
       >
       <span>{{ timeline.remainingLabel }}</span>
     </div>
@@ -33,10 +32,10 @@ const columns = computed(() =>
         <b>{{ phase.label }}</b>
         <strong
           ><span class="gsm-time-full">{{
-            revealed || phase.given ? phase.minutes + " 分钟" : "耗时 ?"
+            phase.minutes + " 分钟"
           }}</span>
           <span class="gsm-time-compact">{{
-            revealed || phase.given ? phase.minutes : "?"
+            phase.minutes
           }}</span></strong
         >
         <small>{{ phase.hint }}</small>
@@ -46,13 +45,13 @@ const columns = computed(() =>
       <div v-for="(phase, i) in timeline.phases" :key="phase.label">
         <dt>{{ i + 1 }}. {{ phase.label }}</dt>
         <dd>
-          {{ revealed || phase.given ? phase.minutes + " 分钟" : "耗时待求" }} ·
+          {{ phase.minutes + " 分钟" }} ·
           {{ phase.hint }}
         </dd>
       </div>
     </dl>
     <p class="gsm-scene-note">
-      {{ revealed ? timeline.solution : timeline.note }}
+      {{ timeline.solution }}
     </p>
   </div>
 </template>

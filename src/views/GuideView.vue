@@ -112,7 +112,7 @@ function alignInitialScoreAnchor() {
         </div>
         <p class="guide-example-summary">{{ active.summary }}</p>
         <DetailLoadError v-if="failed" :ids="[active.benchmarkId]" @retry="retry++" />
-        <SampleViewer
+        <SampleViewer guide
           v-if="item"
           :item="item"
           @settled="alignInitialScoreAnchor"
@@ -203,4 +203,5 @@ function alignInitialScoreAnchor() {
   </div>
 </template>
 
+<style src="../styles/reader-tokens.css"></style>
 <style scoped src="../styles/guide.css"></style>

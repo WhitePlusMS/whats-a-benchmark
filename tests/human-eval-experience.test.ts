@@ -349,12 +349,10 @@ test("HumanEval 上下共用题目URL，保留查询参数、支持刷新/前进
   await settle();
   assert.equal(viewer.current.value?.id, "HumanEval/4");
   assert.equal(viewer.mode.value, "raw");
-  viewer.showAnswer.value = true;
   await openSampleLink(router, "HumanEval/5", "push");
   await nextTick();
   assert.equal(viewer.current.value?.id, "HumanEval/5");
   assert.equal(viewer.mode.value, "read");
-  assert.equal(viewer.showAnswer.value, false);
   assert.equal(router.currentRoute.value.hash, "");
   assert.equal(router.currentRoute.value.query.from, "catalog");
   await location.selectSample(1);
@@ -374,14 +372,11 @@ test("HumanEval 上下共用题目URL，保留查询参数、支持刷新/前进
   router.forward();
   await settle();
   assert.equal(viewer.current.value?.id, "HumanEval/5");
-  viewer.showAnswer.value = true;
   await router.push("/benchmarks/human-eval/?sample=missing");
   await nextTick();
   assert.equal(viewer.index.value, -1);
-  assert.equal(viewer.showAnswer.value, false);
   await openSampleLink(router, "HumanEval/5", "push");
   await nextTick();
-  assert.equal(viewer.showAnswer.value, false);
   await Promise.all([
     location.selectSample(0),
     location.selectSample(2),
@@ -431,7 +426,6 @@ test("HumanEval 记录失败后重试恢复URL选题且不继承参考状态", a
   await settle();
   assert.equal(viewer.error.value, false);
   assert.equal(currentId(), "HumanEval/3");
-  viewer.showAnswer.value = true;
   failed = true;
   viewer.reload();
   await settle();
@@ -440,10 +434,9 @@ test("HumanEval 记录失败后重试恢复URL选题且不继承参考状态", a
   viewer.reload();
   await settle();
   assert.equal(currentId(), "HumanEval/3");
-  assert.equal(viewer.showAnswer.value, false);
 });
 
-test("HumanEval 在案例卡内显示可选图解，公开测试和参考答案分别揭示", async () => {
+test("HumanEval 在案例卡内显示可选图解，参考结果直接显示，公开测试按需展开", async () => {
   const read = (path: string) =>
     readFile(new URL("../" + path, import.meta.url), "utf8");
   const [pilot, scene, css, viewer, detail] = await Promise.all([
@@ -457,9 +450,8 @@ test("HumanEval 在案例卡内显示可选图解，公开测试和参考答案�
   assert.match(pilot, /不执行 Python/);
   assert.match(pilot, /v-if="testsRevealed"/);
   assert.match(pilot, /record\.test/);
-  assert.match(viewer, /current\.answer && showAnswer/);
   assert.match(sampleNotes("human-eval", "").raw ?? "", /含参考代码与测试/);
-  assert.match(viewer, /:href="current.source"/);
+  assert.match(viewer, /<SampleRecord/);
   assert.match(scene, /:data-scene="kind"/);
   assert.doesNotMatch(css, /animation:/);
   assert.match(css, /focus-visible/);
