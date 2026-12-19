@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-19 · 补齐多案例选择框短标题
+
+- 在 content/benchmarks/ 下的 aa-multilingual-index.json、arena-vision.json、bigym-2.json、ladder.json、mmlu-pro.json、small-overlapping-speech-bench.json、terminal-bench-science-0-1.json 按原型补充 37 个 shortTitle。使用卡片和记录 ID 匹配，避免不同题目在选择框中显示相同的截断文字。
+- 逐文件回读验证仅增加短题名，未改变顺序、完整标题、原文、答案或许可。npm run validate 通过，681 张卡、1,209 条案例、22 份报告。
+
 ## 2026-12-19 · 评测详情页定稿与重构基准
 
 - 在 artifacts/2026-12-19-detail-reader/ 增加 PLAN.md、SPEC.md 及 desktop.png、mobile.png、expanded.png，分别记录三段式详情页的重构步骤、交互与排版约束、桌面及手机默认态和展开态。三张截图均来自定稿原型，可用于比对成品，不参与站点构建。
