@@ -100,7 +100,7 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "铁路实例提供模型片段，可对照原始文件和官方最优值。",
+    "reason": "铁路调度实例 rail01 展示了一个二元变量在目标函数和两条约束中的系数，可直接据此计算。",
     "url": "https://miplib.zib.de/instance_details_rail01.html",
     "sourceUrls": [
       "https://miplib.zib.de/instance_details_rail01.html",
@@ -181,12 +181,12 @@
     "samples": [
       {
         "id": "rail01",
-        "title": "铁路轨道分配方案怎样才算最优",
+        "title": "切换一个铁路调度变量会改变什么",
         "type": "text",
-        "prompt": "rail01 含 117,527 个二元变量和 46,843 条约束。某个方案给出了与参考值相同的目标值，却违反了一条轨道分配约束。它能被算作最优解吗？",
+        "prompt": "铁路调度模型 rail01 中，二元变量 x1 在目标函数中的系数为 −0.4700089，在两条等式约束 c1、c2 中的系数分别为 1 和 −1。\n\n假设原方案满足全部约束，且 x1 为 0。只把 x1 改为 1，目标值和两条等式左侧各变多少？改后的方案还可行吗？",
         "promptOrigin": "editorial",
-        "answer": "不能。必须先满足全部约束。官方解文件将 rail01 标为已证明最优，参考目标值为 −70.5699643。",
-        "explanation": "每个二元变量只能取 0 或 1。节选展示变量 x1 对目标和两条约束的贡献，并保留官方参考值。检查任一方案都需要完整模型，不能仅凭目标值判断可行性。",
+        "answer": "目标值减少 0.4700089。c1 左侧增加 1，c2 左侧减少 1。两条等式的右侧都没有变，因此新方案同时违反这两条约束，不可行。",
+        "explanation": "在原始 MPS 文件里，ROWS 中的 E 表示等式。COLUMNS 中同一变量的每个系数乘以变量的变化量，就是它对相应行的影响。末行来自官方参考解表，给出完整模型的最优值，不能当作这次改动的起始值。",
         "raw": "NAME          rail01\nROWS\n N  obj\n E  c1\n E  c2\n…\nCOLUMNS\n    MARK0000  'MARKER'                 'INTORG'\n    x1        obj                    -0.4700089\n    x1        c1                              1\n    x1        c2                             -1\n…\n=opt=      rail01                                   -70.5699643",
         "source": "https://miplib.zib.de/instance_details_rail01.html",
         "references": [

@@ -1,13 +1,13 @@
 {
   "benchmarkId": "roboprocessbench",
   "reviewedAt": "2026-12-19",
-  "contentSha256": "c839e6084135eb96db4db9be8860a1441842aad736f870f84b3d795741980144",
+  "contentSha256": "987f8e5971bc638458e59e420dbad19b39d724baad1589f1bd5dda98bb2d436c",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "给 AI 一帧或连续几帧机械臂画面，让它判断当前阶段、排列动作顺序或预测下一步操作。",
+        "summary": "给 AI 一帧或按时间顺序抽取的多帧机械臂画面，让它判断当前阶段、排列动作顺序或预测下一步操作。",
         "task": "考察对操作阶段、先后顺序和后续动作的理解。",
         "sourceUrls": [
           "https://arxiv.org/abs/2606.13040v1",
@@ -15,8 +15,8 @@
         ]
       },
       "observed": {
-        "location": "ProcessData-Eval 任务分类",
-        "finding": "阶段、时序和下一步动作都用画面和选项考查。"
+        "location": "论文和 ProcessData-Eval 的 T11 记录",
+        "finding": "有单帧和多帧任务，示例为按时间顺序抽取的多帧输入。"
       },
       "evidence": [
         "https://arxiv.org/abs/2606.13040v1",
@@ -91,21 +91,23 @@
       "claim": {
         "status": "public",
         "requirements": [
-          "可下载评测标注。案例图卡可直接查看，复现实验所需的完整视频要按上游数据集条款另行取得。"
+          "可下载带有录像编号、相机和帧号的评测标注。复现画面还需按各上游数据集的条件取得录像。"
         ],
         "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/tree/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92",
         "sourceUrls": [
-          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/tree/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92",
-          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl"
+          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
+          "https://researchdata.tuwien.at/records/0ewrv-8cb44",
+          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv"
         ]
       },
       "observed": {
-        "location": "发布目录 splits 和 examples",
-        "finding": "标注与任务图卡可访问，完整上游帧缓存未随库提供。"
+        "location": "processdata_eval.jsonl 与上游 data.zip",
+        "finding": "评测标注提供录像编号、相机和帧号。实际读取 data/2025-01-10-15-39-56.h5 中的 hand 录像和分段标注。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/tree/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92",
-        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl"
+        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
+        "https://researchdata.tuwien.at/records/0ewrv-8cb44",
+        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv"
       ],
       "reason": null
     },
@@ -115,25 +117,25 @@
       "claim": {
         "status": "permitted",
         "license": "RoboProcessBench 原创问答与 REASSEMBLE 画面均采用 CC BY 4.0。",
-        "scope": "只展示官方图卡 878 及其选项与答案。",
+        "scope": "展示两条正式评测记录的题目与选项中文译文、标注节选，以及按标注从同一段 REASSEMBLE 手部录像抽取的八帧画面。",
         "boundaries": [
           "其他任务涉及不同的上游数据集，须分别查看许可。"
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/tree/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92",
-          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/examples/task_cards/T11_Next_Primitive_Prediction_REASSEMBLE.jpg",
+          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
           "https://researchdata.tuwien.at/records/0ewrv-8cb44",
           "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv",
           "https://creativecommons.org/licenses/by/4.0/"
         ]
       },
       "observed": {
-        "location": "asset_licenses.csv 和 REASSEMBLE 1.0.0 的 rights",
-        "finding": "问答元数据及 REASSEMBLE 上游均标 CC BY 4.0。使用原站图卡，保留来源和署名。"
+        "location": "固定发布、许可清单 REASSEMBLE 行和 TU Wien 数据记录",
+        "finding": "作者问答与上游视频均采用 CC BY 4.0。标出作者、来源、翻译、抽帧及 JPEG 转存。"
       },
       "evidence": [
         "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/tree/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92",
-        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/examples/task_cards/T11_Next_Primitive_Prediction_REASSEMBLE.jpg",
+        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
         "https://researchdata.tuwien.at/records/0ewrv-8cb44",
         "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv",
         "https://creativecommons.org/licenses/by/4.0/"
@@ -145,26 +147,24 @@
       "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "作者公开的审查图卡展示了四帧画面、动作选项和答案。878 是图卡编号，在当前评测集中未找到相同拍摄时间的记录。",
-        "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/examples/task_cards/T11_Next_Primitive_Prediction_REASSEMBLE.jpg",
+        "reason": "同一次操作分成拆卸和放置两道题。每道题按标注展示四帧画面，可先选出下一步动作，再展开参考答案。",
+        "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
         "sourceUrls": [
-          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/examples/task_cards/T11_Next_Primitive_Prediction_REASSEMBLE.jpg",
+          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
           "https://researchdata.tuwien.at/records/0ewrv-8cb44",
           "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv",
-          "https://creativecommons.org/licenses/by/4.0/",
-          "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl"
+          "https://creativecommons.org/licenses/by/4.0/"
         ]
       },
       "observed": {
-        "location": "Manual Audit Card 878 与 processdata_eval.jsonl",
-        "finding": "图卡注明大齿轮装配、T11 和 C Align。在 9,051 条评测记录中未匹配到该时间戳，正式编号 pb_v1_eval_000878 对应 GM-100 的 T4。"
+        "location": "正式评测 pb_v1_eval_005093、005094 和上游录像 2025-01-10-15-39-56 的 hand、segments_info",
+        "finding": "逐帧对照手部相机的时间戳。197、200、203、206 在第 1 段 Grasp 内，下一步是 C Pull。566、569、572、575 在第 2 段 Approach 内，下一步是 D Release。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/examples/task_cards/T11_Next_Primitive_Prediction_REASSEMBLE.jpg",
+        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
         "https://researchdata.tuwien.at/records/0ewrv-8cb44",
         "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv",
-        "https://creativecommons.org/licenses/by/4.0/",
-        "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl"
+        "https://creativecommons.org/licenses/by/4.0/"
       ],
       "reason": null
     },

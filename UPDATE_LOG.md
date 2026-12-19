@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2026-12-19 · PR #178 终审修订及四项案例改进
+
+- content/brands.json 和 content/assets/logos/casia.png 改用中国科学院自动化研究所官网 ia_logo.png，核对下载文件与原件一致。PureDocBench 沿用 casia 引用，在 Chrome 中验证白色所名在原蓝底上完整可见。
+- 以下卡片均位于 content/benchmarks/。finebench.json 移除题面中的演奏线索，robofac.json 恢复原顺序的五个候选步骤，避免标题与题面泄露答案。lohosearch.json 根据论文附录 D 重新整理三条线索，按题目要求以专辑名作答，检索过程放入解析。everydaybench.json 用购物、租房和 API 价格比较说明任务范围。robointer-vqa.json 改为按时间抽帧。
+- aa-3d-v2-0.json 和 aa-3d.json 统一展示官方名称 AA-3D v2，沿用原卡片 ID 和路径。旧版举重案例的入评规则引用改为首发文章，保留其他案例内容和作品链接。
+- miplib-2017.json 以 rail01 的 x1 系数计算目标值和两条等式的变化。pcbworld-bench.json 用 ProtoFlow 的 D3-A 0034 号板实测记录代替假设违规，分别比较走线长度、过孔和通过条件。chexpert.json 区分论文图 1 的预测概率和独立测试集的专家标注，增加第 3、第 6 条记录的五项标签对照，省去检查标识。
+- roboprocessbench.json 改用两条可复原的正式 T11 题目。移除带答案的 content/assets/images/roboprocessbench-gear-878.jpg，新增同目录 roboprocessbench-005093-{197,200,203,206}.jpg 和 roboprocessbench-005094-{566,569,572,575}.jpg。对照 REASSEMBLE 录像 2025-01-10-15-39-56 的手部相机、时间戳和动作分段，按原题索引抽帧，标明 CC BY 4.0、作者和转存方式。两题均可选答后查看参考答案。
+- content/reviews/ 中上述 10 张新卡的同名 JSON 同步更新字段证据与内容校验值。全站保持 670 张卡，案例由 1,194 增至 1,196。未改动应用组件及评测程序。
+
 ## 2026-12-19 · PR #178 独立复核后补齐案例与 MIPLIB 2017
 
 - 在 content/benchmarks/ 和 content/reviews/ 新增 miplib-2017.json。确认传统求解器有同类条目后，收录 240 个实例的基准集。用 rail01 原始模型复算二元变量与约束数量，结合参考解解释可行性和最优性。content/brands.json 记录联合工作组成员 ZIB 的来源，content/assets/logos/zuse-institute-berlin.svg 保留其官网标识。

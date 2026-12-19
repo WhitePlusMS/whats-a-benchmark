@@ -72,7 +72,7 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "上游 NavigationThing 项目标注 MIT。",
-    "scope": "保留真实板配置名和原设计的作者信息。",
+    "scope": "保留评测配置中的板号、原作者署名和第三方公开的单板布线统计，结果图仅链接原站。",
     "boundaries": [
       "第三方布线结果图单独链接，保留原作者署名。"
     ],
@@ -83,8 +83,8 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "可对照背光板的原始设计、评测配置和第三方布线图。",
-    "url": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
+    "reason": "可对照 D3-A 的 0034 号背光板、原始设计和 ProtoFlow 公布的单板布线结果。",
+    "url": "https://www.protoflow.ai/benchmarks/pcbworld-bench",
     "sourceUrls": [
       "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
       "https://github.com/yaqwsx/NavigationThing/blob/576cd698c76250eaad0d0546ca25271c10f60a49/hw/NavigationThingBacklight.kicad_pcb",
@@ -160,30 +160,30 @@
     "samples": [
       {
         "id": "pcbworld-bench-example",
-        "title": "给背光板布线",
+        "title": "背光板重新布线后节省了多少走线",
         "type": "text",
-        "prompt": "为 NavigationThing 背光板连通所有指定引脚。假如布线后所有网络都已连通，但检查发现一处错误级间距违规，这块板能通过吗？",
+        "prompt": "NavigationThing 背光板需要完成 14 处连接。参考设计用了 52 毫米走线，未打过孔。ProtoFlow 用时 68 秒，走线 45 毫米，过孔数为 0，记录显示 Clean Pass 1 of 1。\n\n新布线比参考设计缩短了多少毫米、约百分之几？它是否增加了过孔？从通过记录还能确认哪些条件？",
         "promptOrigin": "editorial",
-        "answer": "不能。网络完整连通和设计规则检查零错误必须同时满足。",
-        "explanation": "这是用原板说明判分条件的假设情形。节选保留配置清单中的板号与设计名称，原始设计、评测输入和第三方布线图分别列出。",
-        "raw": "0034_NavigationThing_NavigationThingBacklight",
-        "source": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
+        "answer": "走线缩短了 7 毫米，约占参考长度的 13.5%。两种方案都没有使用过孔。该次布线连通了全部网络，且设计规则检查没有错误级违规。",
+        "explanation": "按参考设计的长度计算缩短比例。Clean Pass 由连通性和设计规则检查共同决定，走线长度和过孔数用于比较布线质量。这里是 ProtoFlow 在一块板上的公开结果，不能据此推算整个 D3 测试集的通过率。",
+        "raw": "NavigationThingBacklight (D3-A, board 0034)\nClean Pass 1 of 1 · 68 s · 0 vias, 45 mm of track (reference: 0 vias, 52 mm) · 14 connections, 22 x 8 mm",
+        "source": "https://www.protoflow.ai/benchmarks/pcbworld-bench",
         "references": [
+          {
+            "label": "作者 D3 测试清单",
+            "url": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json"
+          },
           {
             "label": "yaqwsx 原板文件",
             "url": "https://github.com/yaqwsx/NavigationThing/blob/576cd698c76250eaad0d0546ca25271c10f60a49/hw/NavigationThingBacklight.kicad_pcb"
-          },
-          {
-            "label": "ProtoFlow 布线记录",
-            "url": "https://www.protoflow.ai/benchmarks/pcbworld-bench"
           },
           {
             "label": "ProtoFlow 结果图",
             "url": "https://www.protoflow.ai/benchmarks/pcbworld/0034.svg"
           }
         ],
-        "license": "上游 NavigationThing 项目标注 MIT。第三方布线结果图单独链接，保留原作者署名。",
-        "split": "D3 · 0034",
+        "license": "原设计 © 2016 Jan Mrázek（MIT）。仅摘录 ProtoFlow 公布的布线统计，改布后的电路板图在原站查看。",
+        "split": "ProtoFlow 单板结果 · D3-A · 0034",
         "excerpt": true
       }
     ]

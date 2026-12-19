@@ -72,9 +72,9 @@
   "reusePolicy": {
     "status": "restricted",
     "license": "受 Stanford 数据使用条款约束。",
-    "scope": "摘录图 1 中的部分标签和预测概率，胸片保留在原论文中。",
+    "scope": "摘录论文图 1 的三项预测和正式测试标签表中的两行数值，省去检查标识。影像只链接原论文。",
     "boundaries": [
-      "只列测试标签，不转载患者影像。"
+      "论文中的模型预测与另两次检查的专家标签分开呈现，不转载患者影像。"
     ],
     "sourceUrls": [
       "https://stanfordmlgroup.github.io/competitions/chexpert/",
@@ -84,11 +84,12 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "可从原论文图 1 对照两张胸片与模型的多项概率输出。",
+    "reason": "可对照论文中的双视角胸片和模型输出，再用另两次正式测试检查的专家标签练习判读。",
     "url": "https://arxiv.org/pdf/1901.07031v1#page=1",
     "sourceUrls": [
       "https://arxiv.org/pdf/1901.07031v1#page=1",
-      "https://stanfordmlgroup.github.io/competitions/chexpert/"
+      "https://stanfordmlgroup.github.io/competitions/chexpert/",
+      "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv"
     ]
   },
   "metric": {
@@ -140,12 +141,12 @@
     "samples": [
       {
         "id": "chexpert-fig1",
-        "title": "同一组胸片如何得到多项概率",
+        "title": "从两张胸片读出同一次检查的预测",
         "type": "text",
-        "prompt": "打开原论文图 1，查看同一次检查的两张胸片。模型需要在心脏增大、肺不张和胸腔积液中只选一项吗？",
+        "prompt": "打开论文第 1 页图 1，沿着两张胸片对应的输出分支，找出 Cardiomegaly（心脏增大）、Atelectasis（肺不张）和 Pleural Effusion（胸腔积液）的预测概率。哪项最高？它比第二高的项目高多少个百分点？",
         "promptOrigin": "editorial",
-        "answer": "不用。图中三项的预测概率分别为 0.01、0.06 和 0.49。",
-        "explanation": "同一张胸片允许出现多种表现，所以各项概率不必相加等于 1。节选来自图 1 的三条输出分支，图中数值是预测值，不能用作专家标签。",
+        "answer": "胸腔积液为 0.49，肺不张为 0.06，心脏增大为 0.01。最高的胸腔积液比第二位的肺不张高 43 个百分点。",
+        "explanation": "正位和侧位胸片属于同一次检查。模型为不同观察项分别输出概率，多项表现可以同时存在。图中给出的是模型预测，无法据此确定专家的标注。",
         "raw": "Cardiomegaly 0.01\nAtelectasis 0.06\nPleural Effusion 0.49",
         "source": "https://arxiv.org/pdf/1901.07031v1#page=1",
         "references": [
@@ -156,6 +157,26 @@
         ],
         "license": "Irvin 等，CheXpert 图 1。仅列图中标签与数值，未转载影像或患者资料。",
         "split": "原论文图 1 · 模型输出示意",
+        "excerpt": true
+      },
+      {
+        "id": "chexpert-test-3-6",
+        "title": "两次检查有哪些共同的阳性标签",
+        "type": "text",
+        "promptOrigin": "editorial",
+        "prompt": "查看原始数据中的两行专家标注。1 表示该项为阳性，0 表示阴性。请只比较竞赛评分的五项，即肺不张、心脏增大、肺实变、肺水肿和胸腔积液。\n\n哪一项在两次检查中都为阳性？哪些项只在其中一次为阳性？哪一项两次都为阴性？",
+        "answer": "共同阳性的是肺不张。只有第一行标注了心脏增大和肺水肿，只有第二行标注了胸腔积液。肺实变两次都为阴性。",
+        "explanation": "在 14 列标签中按名称找到五个评分项，再逐列比较。Lung Opacity（肺部阴影）也出现在两行中，但它不属于这五项。这两行来自独立的测试检查，不能用来核对论文图 1 的预测。",
+        "raw": "No Finding,Enlarged Cardiomediastinum,Cardiomegaly,Lung Opacity,Lung Lesion,Edema,Consolidation,Pneumonia,Atelectasis,Pneumothorax,Pleural Effusion,Pleural Other,Fracture,Support Devices\n0,1,1,1,0,1,0,0,1,0,0,0,0,0\n0,0,0,1,0,0,0,0,1,0,1,0,0,1",
+        "source": "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+        "references": [
+          {
+            "label": "Stanford 竞赛",
+            "url": "https://stanfordmlgroup.github.io/competitions/chexpert/"
+          }
+        ],
+        "license": "CheXpert 作者公开的测试标签。仅摘录表头和两行标签，省略 Study 列，不含影像。",
+        "split": "test · 第 3 和第 6 条数据（不计表头）",
         "excerpt": true
       }
     ]
