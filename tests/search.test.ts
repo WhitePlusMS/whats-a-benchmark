@@ -8,8 +8,13 @@ function firstId(query: string) {
 
 test("指数、AA实施与原版名称各自识别，Terminal-Bench版本不混合", () => {
   const expected = new Map([
-    ["AA 智能指数", "aa-intelligence-index-v5-0-2"],
+    ["AA 智能指数", "aa-intelligence-index-v5-1"],
     ["AA-Briefcase", "aa-briefcase"],
+    ["TinkerBench-AA", "tinkerbench"],
+    ["RuneScapeBench", "runebench"],
+    ["Omni-Interactive", "omniinteract"],
+    ["ProactiveQA", "proactivevideoqa"],
+    ["ProactiveBench", "proactivevideoqa"],
     ["AA-Omniscience", "aa-omniscience"],
     ["AA-LCR", "aa-lcr"],
     ["GDP.pdf", "gdp-pdf"],
@@ -92,10 +97,10 @@ test("国内模型发布页中的新增名称能唯一识别，版本不会串�
 
 test("AA 指数通用名称优先新版，完整旧版名称仍可查找", () => {
   const cases = new Map([
-    ["Artificial Analysis Intelligence Index", "aa-intelligence-index-v5-0-2"],
-    ["AA Index", "aa-intelligence-index-v5-0-2"],
-    ["AA Intelligence Index", "aa-intelligence-index-v5-0-2"],
-    ["Artificial Analysis 智能指数", "aa-intelligence-index-v5-0-2"],
+    ["Artificial Analysis Intelligence Index", "aa-intelligence-index-v5-1"],
+    ["AA Index", "aa-intelligence-index-v5-1"],
+    ["AA Intelligence Index", "aa-intelligence-index-v5-1"],
+    ["Artificial Analysis 智能指数", "aa-intelligence-index-v5-1"],
     ["AA Intelligence Index v5.0.2", "aa-intelligence-index-v5-0-2"],
     [
       "Artificial Analysis Intelligence Index v5.0.1",
@@ -154,7 +159,7 @@ test("AA 搜索指数与智能指数及组成评测的目录入口保持独立",
   for (const query of ["Artificial Analysis Search Index", "AA Search Index", "Search API Bench"]) {
     assert.equal(searchBenchmarks(query, "specialized")[0]?.id, "artificial-analysis-search-index");
   }
-  assert.equal(firstId("AA Index"), "aa-intelligence-index-v5-0-2");
+  assert.equal(firstId("AA Index"), "aa-intelligence-index-v5-1");
   assert.equal(firstId("DeepSearchQA"), "deepsearchqa");
 });
 

@@ -7,6 +7,16 @@
 - seed-tts-eval.json 分开列出作者说明的英文 1,000 条、普通话 2,000 条和固定镜像清单的 1,088 条、2,020 条，补普通话清单链接。按四字段记录与唯一编号分别计数，未推断差异原因。content/reviews/ 下六份同名记录同步指纹，另更新 Seed-TTS 规模、查证位置和证据。
 - npm run validate 通过。用本地 Chrome 回读七个详情页，七个图标均成功解码并核对截图。390 和 1440 像素宽度下副标题均未溢出，Seed-TTS 两组数量均已显示。
 
+## 2026-12-19 · 补齐九项评测与 AA 智能指数 v5.1
+
+- 对照主线 8960876 和同期 PR #178，以下文件只处理本轮缺项。content/benchmarks/ 新增 futuresim.json、runebench.json、gamedevbench.json、tinkerbench.json、scale-psi-bench.json，分别展示预测修订、伐木轨迹、运行场景、预算内微调及跨日退款。另增 charades.json、av-speakerbench.json、interactionbench.json、artificial-analysis-diarization-index.json，区分动作起止、音高辨认、主动提醒和逐词说话人归属。每项附一条可定位案例，会议音频明确标为非计分示例。
+- 同目录新增 aa-intelligence-index-v5-1.json，更新 aa-intelligence-index-v5-0-2.json 的别名和版本关联。通用搜索定位 v5.1，旧版精确检索、成员、权重和链接保留。新版九项成员按四组等权汇总，科学组引入 FrontierPhysics。
+- automationbench-aa.json 与 gdp-pdf.json 保留旧案例，补新版催款、FDIC 报告和新评分流程。frontierphysics.json 区分原版 56 题与 AA 54 题。gaia2.json 新增三语收藏任务，enterpriseops-gym.json 新增伦敦设备迁移及四项验收，均保留旧题。
+- chartography.json 补工程题目录、说明与评分配置，video-mme-v2.json 区分逐题和成组分。omniinteract.json、proactivevideoqa.json 增加报告中的检索别名。arena-agent.json 仅补 10k 公开子集、Alignment 与结果字段示例，六项工具评分由 #178 维护。
+- content/brands.json 登记 content/assets/logos/ 下的 openforecaster.svg、max-bittker.jpg、thinking-machines-lab.png、av-speakerbench.png、upenn.png。RuneBench 使用作者头像，AV-SpeakerBench 按原比例缩小，其余卡片复用已有项目或机构标识。第三方音视频、原始数据包和 PDF 仅链接。
+- content/reviews/ 为以上十张新页面各增加同名逐字段核验文件，更新 gaia2.json 和 enterpriseops-gym.json 的案例证据及摘要。tests/search.test.ts、tests/catalog-properties.test.ts 覆盖通用名、别名与历史版本。tests/concrete-task-evidence.test.ts 检查 v5.1 成员、权重及案例复用。
+- 本分支相对主线由 643 张公开卡增至 653 张，案例由 1,166 增至 1,179 个。未复跑模型、仿真或第三方排行榜。
+
 ## 2026-12-16 · 新增 7 张评测卡片及配套核验记录
 
 - 下列文件分别位于 content/benchmarks/ 和 content/reviews/。每张卡片补充任务、规模、数据入口、复用范围、判分规则、局限与一个可追溯案例。同名核验记录列出七个字段的查证位置、发现、规模数字、证据链接与内容指纹。

@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "futuresim",
+  "reviewedAt": "2026-12-19",
+  "contentSha256": "73affb50426d1c1e07ff912f0c48b871256eb4501d6283cab0ced73fcb736ee1",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "比赛还没打完，AI 要按当时能读到的新闻预测决赛对手，之后再根据新赛果修正判断。",
+        "task": "随模拟日期推进，更新候选答案及其概率。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.15188",
+          "https://openforecaster.github.io/futuresim/",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "FutureSim 论文、作者榜单与季度结果、仿真框架 README",
+        "finding": "框架按历史日期开放信息，保留预测轨迹。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.15188",
+        "https://openforecaster.github.io/futuresim/",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "带起止日期的问题和当日已公开的资料。",
+        "output": "各时点的预测答案和概率。",
+        "environment": "按历史时间检索，不能提前看到未来报道。",
+        "sourceUrls": [
+          "https://github.com/OpenForecaster/futuresim",
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "仿真框架 README、OpenForesight · Al Jazeera 2026 Q1",
+        "finding": "公开问题带起始和结算字段，框架将检索与问题市场分开。"
+      },
+      "evidence": [
+        "https://github.com/OpenForecaster/futuresim",
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "这里统计 Al Jazeera 的一个季度文件，其他季度单列。",
+        "disclosure": "partial",
+        "scale": [
+          "季度示例文件有 330 道题。"
+        ],
+        "splits": [],
+        "fields": [
+          "qid",
+          "question_title",
+          "start",
+          "resolution_date",
+          "answer"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://openforecaster.github.io/futuresim/"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、作者榜单与季度结果",
+        "finding": "读取该 Parquet 得到 330 行，作者榜另列不同季度。",
+        "scaleNumbers": [
+          "330"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://openforecaster.github.io/futuresim/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从 OpenForesight 获取问题，按框架说明配置历史检索。"
+        ],
+        "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、仿真框架 README",
+        "finding": "公开分片可直接读取，检索环境需另行配置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "未确认新闻及赛事材料的统一转载许可。",
+        "scope": "仅概述任务和必要的核验字段，原件见来源。",
+        "boundaries": [
+          "不转载新闻正文。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、仿真框架 README",
+        "finding": "公开问题和框架分别托管，未据代码许可推断新闻授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "2026 Q1 · 第 0 行。可查看「谁将进入布里斯班女单决赛」及出处。",
+        "url": "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+          "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+        ]
+      },
+      "observed": {
+        "location": "OpenForesight · Al Jazeera 2026 Q1、WTA 布里斯班决赛记录",
+        "finding": "qid 891998 的参考答案与 WTA 决赛双方对应。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nikhilchandak/OpenForesight/blob/b1dd53e03d63952ba1b0b3201dce502730eb9b23/data/aljazeera2026Q1-00000-of-00001.parquet",
+        "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "首选命中率与 Brier 技能分",
+        "description": "首选命中率检查排第一的答案。Brier 技能分按概率误差相对基准的改善衡量，给错误答案过高把握会受罚。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://openforecaster.github.io/futuresim/",
+          "https://github.com/OpenForecaster/futuresim"
+        ]
+      },
+      "observed": {
+        "location": "作者榜单与季度结果、仿真框架 README",
+        "finding": "作者榜把 Top 1 和 Brier 分列，概率分会随时间变化。"
+      },
+      "evidence": [
+        "https://openforecaster.github.io/futuresim/",
+        "https://github.com/OpenForecaster/futuresim"
+      ],
+      "reason": null
+    }
+  ]
+}

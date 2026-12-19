@@ -30,7 +30,8 @@ function routerFixture() {
 
 test("AA 指数通用名优先当前版，带版本的分享名称始终定位原版", () => {
   for (const [prefix, suffix, expected] of [
-    ["AA Intelligence Index", "", "aa-intelligence-index-v5-0-2"],
+    ["AA Intelligence Index", "", "aa-intelligence-index-v5-1"],
+    ["AA Intelligence Index", "v5.1", "aa-intelligence-index-v5-1"],
     ["AA Intelligence Index", "v5.0.2", "aa-intelligence-index-v5-0-2"],
     ["AA Intelligence Index", "v5.0.1", "aa-intelligence-index-v5-0-1"],
     [

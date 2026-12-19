@@ -226,6 +226,24 @@ test("AA v2.1 默认沿用正式 Terminal 成员的原题而不再存一份", as
   assert.match(old.shown, /MSW|msw/);
 });
 
+test("AA v5.1 四组等权，物理评测取代 CritPt，案例来自成员卡", async () => {
+  const { item, sampleFile } = await load("aa-intelligence-index-v5-1");
+  const members = item.composition!.items;
+  assert.equal(members.length, 9);
+  assert.equal(sampleFile, undefined);
+  assert.equal(members.some(({ id }) => id === "critpt-v2"), false);
+  assert.equal(members.find(({ id }) => id === "frontierphysics")?.weight, 10);
+  for (const group of ["知识工作", "编程", "科学", "通用"]) {
+    const total = members
+      .filter((member) => member.group === group)
+      .reduce((sum, member) => sum + member.weight, 0);
+    assert.equal(total, 25);
+  }
+  const entries = await Promise.all(members.map(({ id }) => load(id)));
+  const catalog = new Map(entries.map(({ item }) => [item.id, item]));
+  assert.equal(compositionSample(item, catalog)?.id, "automationbench-aa");
+});
+
 test("AA v5.0.2 九项权重不漂移，默认复用完整正式任务而非指数自造题", async () => {
   const { item: index, sampleFile: native } = await load(
     "aa-intelligence-index-v5-0-2",

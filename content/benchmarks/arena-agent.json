@@ -41,7 +41,7 @@
     ]
   },
   "dataProfile": {
-    "summary": "持续产生真实会话；公开HF提供模型级汇总及历史快照，不是完整原始会话集。",
+    "summary": "官方持续发布模型级汇总和历史快照，另有 Agent Arena 10k 会话子集。",
     "disclosure": "partial",
     "scale": [
       "现行综合指数采用 Task Completion、Praise vs Complaint、Steerability、Bash Reliability 四项信号。",
@@ -54,9 +54,13 @@
       "score、score_ci_lower/upper、session_count、observation_count、leaderboard_publish_date。"
     ],
     "files": [
-      "官方数据集提供按榜单和信号组织的 Parquet 快照，不含完整会话或附件。"
+      "官方数据集提供按榜单和信号组织的 Parquet 快照，不含完整会话或附件。",
+      "10k 的 outcomes 分片有 160,092 条结果记录。同一会话可有多条结果。另有 300 条筛选出的 Alignment 问题，不用于估计总体错误率。"
     ],
     "sourceUrls": [
+      "https://arena.ai/blog/agent-arena-paper",
+      "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/README.md",
+      "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet",
       "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
       "https://arena.ai/resources/agent-arena-signals",
       "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet"
@@ -65,12 +69,15 @@
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "榜单、方法与公开汇总可查；本次未取得完整原始任务/执行轨迹。"
+      "榜单、方法与公开汇总可查；本次未取得完整原始任务/执行轨迹。",
+      "可从 10k 数据卡查看公开子集。其覆盖范围与全流量榜单不同。"
     ],
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
     "sourceUrls": [
       "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
-      "https://arena.ai/blog/agent-arena-methodology"
+      "https://arena.ai/blog/agent-arena-methodology",
+      "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/README.md",
+      "https://arena.ai/blog/agent-arena-paper"
     ]
   },
   "reusePolicy": {
@@ -88,12 +95,13 @@
   },
   "sampleAccess": {
     "status": "local",
-    "reason": "展示官方匿名案例摘要。保留 Agent Mode 体验入口，原始会话与文件未公开。",
+    "reason": "保留匿名任务摘要。10k 分片的零基第 21 行为 task_outcome_explicit，标注 success、1.0。该行只用于解释字段，与下方租约示例无对应关系。",
     "url": "https://arena.ai/agent",
     "sourceUrls": [
       "https://arena.ai/blog/agent-arena-methodology",
       "https://help.arena.ai/articles/5432423882-how-to-use-agent-mode",
-      "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories"
+      "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories",
+      "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet"
     ]
   },
   "metric": {
@@ -117,6 +125,21 @@
     }
   ],
   "sources": [
+    {
+      "label": "Agent Arena 10k 与 Alignment 数据说明",
+      "url": "https://arena.ai/blog/agent-arena-paper",
+      "role": "release"
+    },
+    {
+      "label": "Agent Arena 10k 固定数据卡",
+      "url": "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/README.md",
+      "role": "data"
+    },
+    {
+      "label": "outcomes · 固定训练分片",
+      "url": "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet",
+      "role": "data"
+    },
     {
       "url": "https://arena.ai/leaderboard/agent",
       "label": "Agent Arena 官方入口",
@@ -175,7 +198,7 @@
   ],
   "related": [],
   "verifiedAt": "2026-12-13",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-18",
   "releaseDate": "2026-06-04",
   "interpretation": {
     "judge": {
