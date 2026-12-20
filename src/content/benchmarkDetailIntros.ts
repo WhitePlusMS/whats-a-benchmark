@@ -1,3 +1,5 @@
+import { osworld21 } from "./osworld21";
+
 interface BenchmarkDetailIntro {
   notice?: { text: string; url: string };
   context: string;
@@ -10,6 +12,7 @@ interface BenchmarkDetailIntro {
 export const benchmarkDetailIntros: Partial<
   Record<string, BenchmarkDetailIntro>
 > = {
+  [osworld21.id]: osworld21.intro,
   "arc-agi-2": {
     context: "抽象推理 · 从示范迁移到新输入",
     accent: "-2",

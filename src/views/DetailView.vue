@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { osworld21 } from "../content/osworld21";
 import { benchmarkPath } from "../lib/paths";
 import { ListChecks, ChevronDown } from "@lucide/vue";
 import DetailNavigation from "../components/DetailNavigation.vue";
@@ -123,6 +124,28 @@ useHead(() => {
     />
     <section id="samples" class="detail-section">
       <div id="task-walkthrough">
+        <div v-if="item.id === osworld21.id" class="osworld-case">
+          <h2 class="case-section-heading">{{ osworld21.example.title }}</h2>
+          <p class="task-description">{{ osworld21.example.task }}</p>
+          <p class="task-description">
+            <CitedText
+              :text="osworld21.example.scoring"
+              :sources="item.sources"
+              :urls="[osworld21.example.source]"
+            />
+          </p>
+          <p class="task-description">
+            <strong>怎么看分数？</strong>平均得分 50 分，不能推断 AI 完整做完了半数任务。要看有多少题全部达标，请看严格完成率。
+          </p>
+          <h2 class="case-section-heading">从 2.0 到 2.1 改了什么？</h2>
+          <p class="task-description">
+            <CitedText
+              :text="osworld21.version"
+              :sources="item.sources"
+              :urls="[osworld21.release]"
+            />
+          </p>
+        </div>
         <h2
           class="case-section-heading"
           v-if="item.composition || item.sampleAccess.status !== 'local'"

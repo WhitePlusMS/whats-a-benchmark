@@ -14,7 +14,7 @@ const sources = {
   guide: ["src/views/GuideView.vue", "src/content/guideExamples.ts"],
   about: ["src/views/AboutView.vue"],
   compare: ["src/views/CompareView.vue", "src/lib/featuredComparisons.ts"],
-  detail: [],
+  detail: ["src/content/osworld21.ts"],
 };
 
 // Use committed content history, never checkout mtimes or the deployment clock.
@@ -62,6 +62,7 @@ export function sitemapDates(entries: readonly ContentEntry[]) {
     const file = "content/benchmarks/" + entry.id + ".json";
     const route = benchmarkPath(entry.id).slice(1);
     include(route, file);
+    if (entry.id === "osworld-2-1") include(route, sources.detail[0]);
     for (const member of entry.composition?.items ?? [])
       include(route, "content/benchmarks/" + member.id + ".json");
     if (entry.id === "gsm8k") include(route, "content/publication/gsm8k.json");
