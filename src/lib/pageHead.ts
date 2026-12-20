@@ -1,3 +1,4 @@
+import { osworld21 } from "../content/osworld21";
 import { benchmarkPath } from "./paths";
 import { classification } from "../content/tracks";
 import { categoryPages } from "../content/categories";
@@ -122,15 +123,13 @@ export function catalogHead(
 }
 
 export function benchmarkHead(entry: Benchmark, track: TrackMeta) {
-  const {
-    name,
-    id,
-    officialDefinition: { summary },
-  } = entry;
+  const { name, id } = entry;
+  const detail = id === osworld21.id ? osworld21 : undefined;
+  const summary = detail?.intro.summary ?? entry.officialDefinition.summary;
   const parent = categoryPages.find(p => p.category.id === classification(entry).category);
   const directory = new URL(track.path.slice(1), root).href;
   return pageHead(
-    name,
+    detail?.title ?? name,
     summary.startsWith(name) ? summary : name + "：" + summary,
     benchmarkPath(id),
     "WebPage",
