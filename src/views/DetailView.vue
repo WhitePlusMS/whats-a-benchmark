@@ -258,14 +258,6 @@ useHead(() => {
   </div>
 </template>
 
-<style>
-.osworld-case .task-description {
-  margin: 0 0 var(--reader-gap);
-}
-.osworld-case .task-description:last-child {
-  margin-bottom: 2rem;
-}
-</style>
 <style src="../styles/reader-tokens.css"></style>
 <style src="../styles/detail.css"></style>
 <style src="../styles/detail-reading.css"></style>
