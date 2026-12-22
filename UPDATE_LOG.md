@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-22 · 接入 VibeFriends 作品数据统计
+
+- 在 Vue 3、Vite 与 Vite SSG 共享的 index.html 页头加入一份 VibeFriends 延迟加载脚本，供站点页面统计访问数据。作品 ID 和浏览器接入标识仅通过脚本的 data 属性传递，目标 Origin 为 https://benchmark.wplus.top。
+- UPDATE_LOG.md 记录接入范围与发布结果。本次代码改动限于共享页头，沿用主分支触发的 Coolify 自动部署。
+
 ## 2026-12-20 · OSWorld 2.1 单页搜索实验
 
 - 基于主分支 6f35cb7 单独发布 OSWorld 2.1。实验统计从新版被重新抓取后开始，计划 2027 年 1 月 3 日复查。
