@@ -71,10 +71,13 @@ jobs:
             echo "No accepted China IndexNow snapshot available. All current URLs will be submitted."
           fi
       - name: Notify IndexNow after successful rsync deploy
+        id: indexnow
+        continue-on-error: true
         run: node --experimental-strip-types scripts/indexnow.ts notify
         env:
           SITE_URL: https://benchmark.wplus.top
       - uses: actions/upload-artifact@v4
+        if: steps.indexnow.outcome == 'success'
         with:
           name: indexnow-cn-accepted
           path: indexnow-last.json
