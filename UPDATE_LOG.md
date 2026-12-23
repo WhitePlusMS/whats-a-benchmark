@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-23 · 切换国内站为 GitHub Actions + GHCR 镜像构建
+
+- 修改原因：Coolify 原先依赖本地种子镜像 `localhost/benchmark-seed:d9dcedd`，每天 08:00 被 `force_docker_cleanup` 误删导致 Webhook 部署持续失败（`503 Service Unavailable`），且浅克隆导致 `sitemap.xml` 缺少 `<lastmod>`。
+- 新增文件：
+  - `.github/workflows/deploy-cn.yml`：使用完整 Git 历史（`fetch-depth: 0`）在 GitHub Actions 构建 `BASE_PATH=/ SITE_URL=https://benchmark.wplus.top`，推送 `ghcr.io/whiteplusms/whats-a-benchmark:latest` 与短 SHA 标签，并在配置 `COOLIFY_WEBHOOK` 时自动触发 Coolify 部署。
+  - `Dockerfile`：基于 `nginx:alpine-slim` 仅打包成品 `dist` 与 `nginx.conf`。
+  - `nginx.conf`：开启 `charset utf-8;`、`gzip`、`absolute_redirect off;`、`404.html` 错误页与 `/assets/` 30 天不可变缓存。
+  - `.dockerignore`：仅发送 `Dockerfile`、`nginx.conf`、`dist` 到构建上下文。
+- 影响范围：不改动 `.github/workflows/pages.yml`（GitHub Pages 镜像照常运行）。
+
 ## 2026-12-23 · 添加 Google Search Console 所有权验证标签
 
 - 修改原因：在 Google Search Console 为 `https://benchmark.wplus.top/` 完成 URL 前缀属性验证。
