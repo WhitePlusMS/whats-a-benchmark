@@ -1,5 +1,18 @@
 # 更新说明
 
+## 2026-12-23 · 在 main 最新单栏阅读页增加无 walkthrough 导读兜底（本地预览，未上线）
+
+- 修改原因：基于远程最新 `main`（`e7ee382`，含 #180 新版单栏阅读页重构），让未编写 `walkthrough` 的样例先呈现中文导读和结构化输入/输出卡片，长原题默认折叠预览并可展开。
+- 修改文件：`src/components/SampleViewer.vue`、`src/styles/sample-viewer.css`。
+- 修改内容：
+  - 未配置 `walkthrough` 的样例统一启用 `lesson-linear` 单栏上下布局，不再退化为左右分栏或整屏英文墙。
+  - 顶部复用 `current.explanation` 作为中文导读，并复用 `item.taskContract` 的 `input`/`output` 渲染「模型拿到什么 / 需要交付什么」双栏卡片。
+  - 原题超过 300 字符或 8 行时默认收起预览（`max-height: 156px` + 渐隐遮罩），提供「展开完整原题 / 收起完整原题」按钮；切换案例自动重置。
+  - 底部 `lesson-guide` 避免重复显示已上移的 `explanation`。
+- 影响范围：仅影响无 `walkthrough` 的样例阅读态；已有 `walkthrough` 与 `*Pilot.vue` 的精修样例保持原样，未修改任何内容 JSON，未提交、未推送。
+- 顺手修复：`src/components/SampleWalkthrough.vue` 中 `.task-original` 原先只有 `padding-top: 15px` 缺少 `padding-bottom`，导致「查看来源节选」文字紧贴下方分隔线；现改为 `padding: 14px 0;`（最后一项 `padding-bottom: 0;`），使上下间距对称。
+- 全面核查全站 `.vue`/`.css` 中 `border-top` + `padding-top` 与 `<details>` 规则：无其他相邻 `<details>` 贴线问题；另发现 `SampleWalkthrough.vue` 的 `.task-checks` 缺少下边距，导致「怎样才算完成」与下方插槽图示（如 SWE-bench Verified 图注）紧贴，已补 `margin: 0 0 22px;`。
+
 ## 2026-12-22 · 接入 VibeFriends 作品数据统计
 
 - 在 Vue 3、Vite 与 Vite SSG 共享的 index.html 页头加入一份 VibeFriends 延迟加载脚本，供站点页面统计访问数据。作品 ID 和浏览器接入标识仅通过脚本的 data 属性传递，目标 Origin 为 https://benchmark.wplus.top。

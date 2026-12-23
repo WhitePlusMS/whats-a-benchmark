@@ -70,6 +70,30 @@ const missingAnswer = computed(() => {
     : "此公开记录未附参考答案，完成标准见评分方法。";
 });
 const mediaRetryToken = ref("");
+const promptExpanded = ref(false);
+const useFallbackGuide = computed(
+  () => !!current.value && !current.value.walkthrough,
+);
+const showFallbackExplanation = computed(
+  () => useFallbackGuide.value && !!current.value?.explanation,
+);
+const fallbackContract = computed(() => {
+  if (!useFallbackGuide.value) return null;
+  const { input, output } = props.item.taskContract;
+  if (!input && !output) return null;
+  return { input, output };
+});
+const isLongPrompt = computed(() => {
+  const prompt = current.value?.prompt ?? "";
+  return prompt.length > 300 || prompt.split(/\r?\n/).length > 8;
+});
+const showGuideAside = computed(
+  () =>
+    !showFallbackExplanation.value ||
+    (!!current.value?.answer && !current.value?.gridTask) ||
+    !!missingAnswer.value ||
+    !!notes.value.correction,
+);
 const menuText = (sample: TaskSample) => sample.shortTitle ?? sample.title;
 const switcherTitle = computed(() => {
   const sample = current.value;
@@ -83,6 +107,7 @@ const answerText = computed(() => {
 });
 watch(current, () => {
   mediaRetryToken.value = "";
+  promptExpanded.value = false;
 });
 function retryMedia() {
   if (
@@ -188,8 +213,10 @@ onMounted(() => {
     v-else
     class="lesson"
     :class="{
-      'lesson-linear': wideVisual || hasVisualGrid || current.walkthrough,
+      'lesson-linear':
+        wideVisual || hasVisualGrid || current.walkthrough || useFallbackGuide,
       'lesson-prose':
+        !useFallbackGuide &&
         !current.options?.length &&
         !current.assets?.length &&
         !current.gridTask &&
@@ -275,21 +302,52 @@ onMounted(() => {
           <slot v-if="$slots.visual" name="visual" :sample="current" />
         </SampleWalkthrough>
         <template v-else>
-          <div class="lesson-kicker">
-            {{
-              current.gridTask
-                ? "操作说明"
-                : current.promptOrigin === "editorial" || item.embodied
-                  ? "任务"
-                  : "原题"
-            }}
+          <p v-if="showFallbackExplanation" class="lesson-fallback-summary">
+            {{ current.explanation }}
+          </p>
+          <dl v-if="fallbackContract" class="lesson-fallback-contract">
+            <div v-if="fallbackContract.input">
+              <dt>模型拿到什么</dt>
+              <dd>{{ fallbackContract.input }}</dd>
+            </div>
+            <div v-if="fallbackContract.output">
+              <dt>需要交付什么</dt>
+              <dd>{{ fallbackContract.output }}</dd>
+            </div>
+          </dl>
+          <div class="lesson-fallback-prompt">
+            <div class="lesson-kicker">
+              {{
+                current.gridTask
+                  ? "操作说明"
+                  : current.promptOrigin === "editorial" || item.embodied
+                    ? "任务"
+                    : "原题"
+              }}
+            </div>
+            <div
+              class="lesson-prompt-frame"
+              :class="{ 'is-collapsed': isLongPrompt && !promptExpanded }"
+            >
+              <pre
+                class="lesson-prompt"
+                :class="{ 'lesson-code': current.type === 'code' }"
+                translate="no"
+                >{{ current.prompt }}</pre
+              >
+            </div>
+            <button
+              v-if="isLongPrompt"
+              type="button"
+              class="lesson-prompt-toggle"
+              :aria-expanded="promptExpanded"
+              @click="promptExpanded = !promptExpanded"
+            >
+              <Icon name="down" :size="15" />{{
+                promptExpanded ? "收起完整原题" : "展开完整原题"
+              }}
+            </button>
           </div>
-          <pre
-            class="lesson-prompt"
-            :class="{ 'lesson-code': current.type === 'code' }"
-            translate="no"
-            >{{ current.prompt }}</pre
-          >
         </template>
         <SampleMedia
           v-if="
@@ -325,7 +383,7 @@ onMounted(() => {
           </li>
         </ol>
       </div>
-      <aside class="lesson-guide">
+      <aside v-if="showGuideAside" class="lesson-guide">
         <div class="lesson-inside">
           <template v-if="current.answer && !current.gridTask">
             <div class="lesson-eyebrow">
@@ -336,8 +394,10 @@ onMounted(() => {
               :class="{ 'long-answer': current.answer.length > 100 }"
               translate="no">{{current.answer}}<span v-if="answerText">　{{answerText}}</span></pre>
           </template>
-          <h3>案例解读</h3>
-          <p class="lesson-why">{{ current.explanation }}</p>
+          <template v-if="!showFallbackExplanation">
+            <h3>案例解读</h3>
+            <p class="lesson-why">{{ current.explanation }}</p>
+          </template>
           <p v-if="missingAnswer" class="lesson-why">{{ missingAnswer }}</p>
           <p v-if="notes.correction" class="lesson-why">
             {{ notes.correction }}

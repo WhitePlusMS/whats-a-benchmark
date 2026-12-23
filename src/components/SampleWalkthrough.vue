@@ -123,7 +123,7 @@ const sourceText = computed(() =>
   overflow: auto;
 }
 .task-checks {
-  margin-top: 0;
+  margin: 0 0 22px;
   padding-left: 14px;
   border-left: 3px solid var(--accent-border-strong);
 }
@@ -145,13 +145,17 @@ const sourceText = computed(() =>
 }
 .task-original {
   border-top: 1px solid var(--border);
-  padding-top: 15px;
+  padding: 14px 0;
+}
+.task-original:last-child {
+  padding-bottom: 0;
 }
 .task-original summary {
   cursor: pointer;
   color: var(--accent-text);
   font-size: 12px;
   line-height: 1.8;
+  padding: 2px 0;
 }
 .task-original summary span {
   color: var(--muted);
