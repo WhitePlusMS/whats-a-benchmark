@@ -4527,3 +4527,16 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 ## 2026-12-13 · 公安联网备案填表核对
 
 - 仅追加 UPDATE_LOG.md。按腾讯云和阿里云指南核对接入商、域名服务商与日期字段。核实 AboutView.vue、ExploreView.vue 存在浏览器本地搜索，提示按属地要求确认交互服务分类。未取得注册商查询结果，需以域名证书核对。未填写或提交政务表单，未修改网站和服务器。
+
+## 2026-12-23 · 新增 5 项评测与 2 个发布方标识
+
+- 新增评测卡片（order 30140–30180）：`modal-bench`（llm / coding）、`aa-inboxbench`（llm / agents）、`frontiercutbench`（media / video-3d-gen）、`hiddenbench`（llm / agents）、`pipecat-stt-benchmark`（specialized / speech-asr），均附对应的 `content/reviews/<id>.json` 核验记录。
+- 新增品牌与纯矢量 SVG 标识：`content/assets/logos/modal.svg`、`content/assets/logos/pipecat.svg`，登记至 `content/brands.json`（`modal` 设为 `wide: true`）；其余复用现有 `artificial-analysis`、`einsia-lab`、`cmu`。
+- 展示与案例：`modal-bench`、`hiddenbench`、`pipecat-stt-benchmark` 均补全 `sampleSet` 及结构化 `walkthrough` 导读（含 `summary`、`input`、`output`、`checks`、精确连续原文 `excerpts` 与 `note`）；`aa-inboxbench` 保持 `private` 不重建私有内容；`frontiercutbench` 标注 `gated` 并附论文图 7/图 8 核验说明。
+- 说明：`npm run validate` 已通过（686 条公开评测、1212 个样例、22 份报告）；正在/完成 `npm test` 与 `npm run build` 验收。
+- 预览精修：缩短 `modal-bench` 的 `officialDefinition.summary` 避免桌面端单字孤行折行；将 `pipecat-stt-benchmark` 案例说明中的「上方官方 Hugging Face Viewer 链接」改为准确的「下方「原始来源」（官方 Hugging Face Viewer）」并同步更新两份 `content/reviews/*.json` 哈希。
+- 新增通用声明式图解架构（避免每条评测手写独立 Vue 组件）：在 `src/content/schema.ts` 增加 `diagramSchema`（支持 `weights` / `clues` / `timeline` 三种积木，同时挂在 `entryStructure` 与 `sampleSchema`）；新增 `src/components/SampleDiagram.vue` 复用全站主题变量与深浅色规范；在 `src/components/SampleViewer.vue`（`SampleWalkthrough` 插槽及无导读 fallback 区域）与 `src/views/DetailView.vue`（无本地 `sampleSet` 的评测详情页）接入。
+- 为本次新增的 5 条评测全部配置 `diagram` 数据：`modal-bench`（`weights`：前置必过 gate + 6 项加权条）、`aa-inboxbench`（`timeline`：10 分钟模拟时钟与 `pass^3`）、`frontiercutbench`（`weights`：三层等权九类宏平均）、`hiddenbench`（`clues`：4 条私有线索排除干扰项汇总至 `West City`）、`pipecat-stt-benchmark`（`timeline`：推流 → `speech_end` → `TTFS` → `Semantic WER`），同步更新 `content/reviews/*.json` 哈希。
+- 首屏入口与体验精修：在 `src/components/BenchmarkDetailHeader.vue` 新增轻量的「获取数据集 / 申请数据集 / 数据未公开」与「GitHub 仓库」（自动过滤 `raw.githubusercontent.com`）快捷入口，兼顾工程师直达与普通读者阅读节奏；在 `src/components/DetailNavigation.vue` 增加 `padding-inline: 2px` 与 `overflow-x: auto` 修复约 938px 宽度吸顶导航左侧微裁；在 `src/components/SampleDiagram.vue` 为 `timeline` 步骤间补上 `→` 方向箭头（窄屏自动旋转为向下箭头）。
+- `pipecat-stt-benchmark` 样板打磨：下载并校验 CC-BY-4.0 官方原始录音 `content/assets/audio/pipecat-stt-row6.wav`（235,256 B，SHA-256 `a9477670c444307b458fbbe85857268a6c8cbcc3105376e1c14b8a2a3211509b`），改为站内直接可播的 `type: "audio"` 案例；补入可浏览 GitHub 仓库地址、`Claude Sonnet 5.5` 评委、`Perfect`、`stop_secs` 及 2026-11 `us-west-2` 代表性量级；同时精简 `pipecat-stt-benchmark`、`modal-bench`、`hiddenbench` 中 `diagram` 与 `walkthrough` 的重复备注，并为 `hiddenbench` 补入可浏览 GitHub 仓库链接。同步更新 `content/reviews/*.json`。
+- 强化未公开状态视觉识别（复用 `tokens.css` 既有 `--evidence-bg` / `--evidence-border` / `--evidence-text` / `--status-warn` 琥珀警示变量，自动适配深浅色）：在 `src/components/BenchmarkDetailHeader.vue` 将「数据未公开」标签升级为带圆点的琥珀警示样式；在 `src/components/SampleViewer.vue` 与 `src/styles/sample-viewer.css` 为 `sampleAccess.status === "private"` 的说明框新增「样例未公开」琥珀标签与左侧警示色条。
