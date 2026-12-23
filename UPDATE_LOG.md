@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-23 · 为 benchmark.wplus.top 接入 IndexNow 与 Traefik 301 永久重定向
+
+- 修改原因：补齐独立域名主动推送与永久 HTTPS 重定向，并清理闲置的 `TCR_PASSWORD` GitHub Secret。
+- 修改内容：
+  - `.github/workflows/deploy-cn.yml`：在 `rsync` 部署成功后复用 `scripts/indexnow.ts` 通知 `https://benchmark.wplus.top/`（独立缓存键 `indexnow-cn-ownership-v1` 与快照 `indexnow-cn-accepted`，不与 GitHub Pages 冲突）。
+  - 服务器 `/data/coolify/proxy/dynamic/benchmark-redirect.yaml`：为 `benchmark.wplus.top` 添加 `http → https` 的 `301 Moved Permanently` 热加载规则（排除 `/.well-known/acme-challenge/`）。
+  - 已删除不再使用的 GitHub Secret `TCR_PASSWORD`。
+
 ## 2026-12-23 · 国内站改为 Coolify nginx:alpine 挂载 + GitHub Actions 增量 rsync 部署
 
 - 修改原因：实测 `dist` 达 163 MB（2,858 个文件，含大量视频/高清图片），单层整包推送到广州 TCR（10 分钟超时）或从上海拉取 GHCR（2 分钟卡死）均过于缓慢；参考同机 `trivios-brouter` 的 `/srv/...` bind mount 模式，彻底摆脱 `benchmark-seed` 与跨境整包传输。

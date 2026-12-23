@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +29,14 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
+          SITE_URL: https://benchmark.wplus.top
+      - uses: actions/cache@v4
+        with:
+          path: indexnow-key
+          key: indexnow-cn-ownership-v1
+      - name: Prepare IndexNow ownership and content hashes
+        run: node --import tsx scripts/indexnow.ts prepare
+        env:
           SITE_URL: https://benchmark.wplus.top
       - name: Configure SSH
         env:
@@ -50,3 +59,24 @@ jobs:
           rsync -az \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             nginx.conf "${DEPLOY_USER}@${DEPLOY_HOST}:/srv/benchmark/nginx.conf"
+      - name: Restore the last accepted IndexNow snapshot (China site)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-cn-accepted&per_page=100" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id) | .id // empty')
+          if [ -n "$artifact" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/indexnow-cn.zip"
+            unzip -p "$RUNNER_TEMP/indexnow-cn.zip" indexnow-last.json > indexnow-last.json
+          else
+            echo "No accepted China IndexNow snapshot available. All current URLs will be submitted."
+          fi
+      - name: Notify IndexNow after successful rsync deploy
+        run: node --experimental-strip-types scripts/indexnow.ts notify
+        env:
+          SITE_URL: https://benchmark.wplus.top
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-cn-accepted
+          path: indexnow-last.json
+          retention-days: 90
+          if-no-files-found: error
