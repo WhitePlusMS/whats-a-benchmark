@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-23 · 添加百度搜索资源平台所有权验证标签
+
+- 修改原因：完成 `https://benchmark.wplus.top/` 在百度搜索资源平台的站点验证。
+- 修改文件：`index.html`。
+- 修改内容：在 `<head>` 中加入 `<meta name="baidu-site-verification" content="codeva-dBZs9vyNd7" />`。
+
 ## 2026-12-23 · 为 benchmark.wplus.top 接入 IndexNow 与 Traefik 301 永久重定向
 
 - 修改原因：补齐独立域名主动推送与永久 HTTPS 重定向，并清理闲置的 `TCR_PASSWORD` GitHub Secret。
