@@ -1,4 +1,4 @@
-name: Build and push China site image (TCR)
+name: Build and deploy China site (rsync)
 
 on:
   push:
@@ -9,12 +9,8 @@ concurrency:
   group: deploy-cn
   cancel-in-progress: false
 
-env:
-  REGISTRY: ccr.ccs.tencentyun.com
-  IMAGE_NAME: ccr.ccs.tencentyun.com/wplus/whats-a-benchmark
-
 jobs:
-  build-and-push:
+  build-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -33,26 +29,24 @@ jobs:
         env:
           BASE_PATH: /
           SITE_URL: https://benchmark.wplus.top
-      - name: Log in to Tencent Cloud TCR
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.TCR_USERNAME || '100005993097' }}
-          password: ${{ secrets.TCR_PASSWORD }}
-      - name: Build and push Docker image
-        run: |
-          SHORT_SHA="$(git rev-parse --short HEAD)"
-          docker build -t "$IMAGE_NAME:latest" -t "$IMAGE_NAME:sha-$SHORT_SHA" .
-          docker push "$IMAGE_NAME:latest"
-          docker push "$IMAGE_NAME:sha-$SHORT_SHA"
-      - name: Trigger Coolify deploy webhook
-        if: env.COOLIFY_WEBHOOK != ''
+      - name: Configure SSH
         env:
-          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
-          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
-          if [ -n "$COOLIFY_TOKEN" ]; then
-            curl -fsSL -X POST "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
-          else
-            curl -fsSL -X POST "$COOLIFY_WEBHOOK"
-          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+      - name: Sync dist and nginx.conf incrementally via rsync
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          rsync -az --delete \
+            --exclude='50x.html' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:/srv/benchmark/dist/"
+          rsync -az \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            nginx.conf "${DEPLOY_USER}@${DEPLOY_HOST}:/srv/benchmark/nginx.conf"

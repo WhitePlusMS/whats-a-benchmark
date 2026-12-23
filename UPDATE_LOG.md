@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2026-12-23 · 国内站改为 Coolify nginx:alpine 挂载 + GitHub Actions 增量 rsync 部署
+
+- 修改原因：实测 `dist` 达 163 MB（2,858 个文件，含大量视频/高清图片），单层整包推送到广州 TCR（10 分钟超时）或从上海拉取 GHCR（2 分钟卡死）均过于缓慢；参考同机 `trivios-brouter` 的 `/srv/...` bind mount 模式，彻底摆脱 `benchmark-seed` 与跨境整包传输。
+- 修改与新增：
+  - 服务器：创建 `/srv/benchmark/dist`（从现有容器本地拷贝打底）与 `/srv/benchmark/nginx.conf`；在 Coolify 将 `whats-a-benchmark` 切换为官方 `nginx:alpine` 镜像并挂载上述两条路径（`AutoDeploy` 关闭，域名/HTTPS/日志仍由 Coolify 管理）。
+  - `.github/workflows/deploy-cn.yml`：保留完整 Git 历史（`fetch-depth: 0`）构建 `BASE_PATH=/ SITE_URL=https://benchmark.wplus.top`，改为通过专用部署密钥增量 `rsync` 同步 `dist/` 与 `nginx.conf`。
+  - 删除不再使用的 `Dockerfile` 和 `.dockerignore`。
+- 影响范围：后续推送 `main` 仅增量传输变动文件，无需重启容器即可生效；`sitemap.xml` 的 `<lastmod>` 完整恢复。不影响 `trivios-app`、`trivios-brouter` 和 GitHub Pages 镜像。
+
 ## 2026-12-23 · 将国内站镜像仓库从 GHCR 切换至腾讯云 TCR 个人版
 
 - 修改原因：上海服务器实测拉取 `ghcr.io` 大镜像层超过 2 分钟无进展；同城访问腾讯云 TCR 个人版（`ccr.ccs.tencentyun.com`）握手仅 `0.07s`。
