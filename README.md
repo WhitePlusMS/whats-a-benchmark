@@ -4,10 +4,10 @@
 
 English · [简体中文](README_ZH.md)
 
-**Website:** [https://whiteplusms.github.io/whats-a-benchmark](https://whiteplusms.github.io/whats-a-benchmark)
+**Website:** [https://benchmark.wplus.top/](https://benchmark.wplus.top/) (primary site) · [https://whiteplusms.github.io/whats-a-benchmark/](https://whiteplusms.github.io/whats-a-benchmark/) (overseas mirror)
 
 <p align="center">
-  <a href="https://whiteplusms.github.io/whats-a-benchmark">
+  <a href="https://benchmark.wplus.top/">
     <img src="assets/readme/hero-en.gif" width="100%" alt="what's a benchmark? — an AI benchmark reference illustrating tasks, examples, and scoring with the original HumanEval/0 example">
   </a>
 </p>
@@ -51,7 +51,7 @@ Coverage includes coding, mathematical and logical reasoning, knowledge, agents 
 
 ## A concrete example
 
-[HumanEval](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/human-eval/) asks models to complete Python functions from signatures and descriptions, then pass unit tests. The HumanEval/0 excerpt in the cover asks whether any two numbers are closer than a given threshold: for `[1.0, 2.0, 3.0]` and a threshold of `0.5`, the example's expected result is `False`.
+[HumanEval](https://benchmark.wplus.top/benchmarks/human-eval/) asks models to complete Python functions from signatures and descriptions, then pass unit tests. The HumanEval/0 excerpt in the cover asks whether any two numbers are closer than a given threshold: for `[1.0, 2.0, 3.0]` and a threshold of `0.5`, the example's expected result is `False`.
 
 The entry also explains `pass@k`, sampling and testing conditions, and links to original sources. The example explains the task; the scoring notes help readers interpret the result in a model report.
 
@@ -59,18 +59,18 @@ The entry also explains `pass@k`, sampling and testing conditions, and links to 
 
 ## Usage
 
-1. Open the [website](https://whiteplusms.github.io/whats-a-benchmark) and search for a benchmark or browse by capability.
+1. Open the [website](https://benchmark.wplus.top/) and search for a benchmark or browse by capability.
 2. Open an entry to read its task description, explore available examples, and understand its scoring.
 3. Select two or three related benchmarks to compare tasks and evaluation conditions, and copy the comparison URL to share it.
 4. Follow the source links for the original material, or use the reading guides to explore further.
 
 ## Finding a benchmark from an old research link
 
-If a `docs/research/` link has expired, search the [catalog](https://whiteplusms.github.io/whats-a-benchmark/) by name or open a public entry below for its sources.
+If a `docs/research/` link has expired, search the [catalog](https://benchmark.wplus.top/) by name or open a public entry below for its sources.
 
-- [HumanEval](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/human-eval/) · [SWE-bench Pro](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/swe-bench-pro/) · [Aider Polyglot](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/aider-polyglot/)
-- [Terminal-Bench 2.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/terminal-bench-2-1/) · [DeepSWE v1.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/deep-swe-v1-1/) · [Agents’ Last Exam](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/agents-last-exam/)
-- [FrontierCode 1.1 Main](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/frontiercode-1-1-main/) · [MRCR v2 (DeepMind)](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/mrcr-v2/) · [HealthBench Hard](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/healthbench-hard/)
+- [HumanEval](https://benchmark.wplus.top/benchmarks/human-eval/) · [SWE-bench Pro](https://benchmark.wplus.top/benchmarks/swe-bench-pro/) · [Aider Polyglot](https://benchmark.wplus.top/benchmarks/aider-polyglot/)
+- [Terminal-Bench 2.1](https://benchmark.wplus.top/benchmarks/terminal-bench-2-1/) · [DeepSWE v1.1](https://benchmark.wplus.top/benchmarks/deep-swe-v1-1/) · [Agents’ Last Exam](https://benchmark.wplus.top/benchmarks/agents-last-exam/)
+- [FrontierCode 1.1 Main](https://benchmark.wplus.top/benchmarks/frontiercode-1-1-main/) · [MRCR v2 (DeepMind)](https://benchmark.wplus.top/benchmarks/mrcr-v2/) · [HealthBench Hard](https://benchmark.wplus.top/benchmarks/healthbench-hard/)
 
 ## Sources
 

@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-23 · 将 README 在线访问主入口切换至 benchmark.wplus.top
+
+- 修改原因：集中外链信号到独立域名主站，同时保留 GitHub Pages 作为海外镜像入口。
+- 修改文件：`README_ZH.md`、`README.md`。
+- 修改内容：顶部在线访问栏与文内示例/目录/研究链接统一指向 `https://benchmark.wplus.top/`，并在顶部标注 `https://whiteplusms.github.io/whats-a-benchmark/` 为海外镜像。
+
 ## 2026-12-23 · 第一期基础 SEO 修复（统一 lang、预留 CANONICAL_URL、生成 llms.txt）
 
 - 修改原因：修复首页与非详情页 SSG 渲染为 `<html lang="en">` 的问题；为后续主域名收口预留完整的 `CANONICAL_URL` 身份开关；自动生成 `llms.txt` 并同步产物校验白名单。

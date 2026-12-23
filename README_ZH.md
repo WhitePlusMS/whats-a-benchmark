@@ -4,10 +4,10 @@
 
 [English](README.md) · 简体中文
 
-**在线访问：** [https://whiteplusms.github.io/whats-a-benchmark](https://whiteplusms.github.io/whats-a-benchmark)
+**在线访问：** [https://benchmark.wplus.top/](https://benchmark.wplus.top/)（国内主站） · [https://whiteplusms.github.io/whats-a-benchmark/](https://whiteplusms.github.io/whats-a-benchmark/)（海外镜像）
 
 <p align="center">
-  <a href="https://whiteplusms.github.io/whats-a-benchmark">
+  <a href="https://benchmark.wplus.top/">
     <img src="assets/readme/hero.gif" width="100%" alt="到底测什么？AI 与大模型评测资料库，以 HumanEval/0 的真实题目节选依次说明任务、样例和评分方法">
   </a>
 </p>
@@ -51,7 +51,7 @@
 
 ## 一个具体例子
 
-[HumanEval](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/human-eval/) 要求模型根据函数签名和说明补全 Python 函数，并通过单元测试。封面使用的 HumanEval/0 节选要求判断一组数字中是否存在距离小于阈值的两个数：输入 `[1.0, 2.0, 3.0]`、阈值 `0.5`，题目给出的预期结果是 `False`。
+[HumanEval](https://benchmark.wplus.top/benchmarks/human-eval/) 要求模型根据函数签名和说明补全 Python 函数，并通过单元测试。封面使用的 HumanEval/0 节选要求判断一组数字中是否存在距离小于阈值的两个数：输入 `[1.0, 2.0, 3.0]`、阈值 `0.5`，题目给出的预期结果是 `False`。
 
 条目同时说明 `pass@k` 的含义、采样与测试条件，并提供原始资料链接。样例帮助理解任务；评分说明帮助理解模型报告中的结果。
 
@@ -59,18 +59,18 @@
 
 ## 使用方式
 
-1. 打开[网站](https://whiteplusms.github.io/whats-a-benchmark)，搜索评测名称或按能力分类浏览。
+1. 打开[网站](https://benchmark.wplus.top/)，搜索评测名称或按能力分类浏览。
 2. 打开评测详情，阅读任务说明、查看可用样例，了解评分方法。
 3. 选择两到三项相关评测，比较任务和评测条件，需要分享时复制对比链接。
 4. 沿着来源链接查看原始资料，或通过阅读指南继续了解评测。
 
 ## 从旧研究链接找到评测
 
-如果旧的 `docs/research/` 链接失效，可在[评测目录](https://whiteplusms.github.io/whats-a-benchmark/)按名称搜索，或直接查看以下公开页面及原始出处。
+如果旧的 `docs/research/` 链接失效，可在[评测目录](https://benchmark.wplus.top/)按名称搜索，或直接查看以下公开页面及原始出处。
 
-- [HumanEval](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/human-eval/) · [SWE-bench Pro](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/swe-bench-pro/) · [Aider Polyglot](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/aider-polyglot/)
-- [Terminal-Bench 2.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/terminal-bench-2-1/) · [DeepSWE v1.1](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/deep-swe-v1-1/) · [Agents’ Last Exam](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/agents-last-exam/)
-- [FrontierCode 1.1 Main](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/frontiercode-1-1-main/) · [MRCR v2 (DeepMind)](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/mrcr-v2/) · [HealthBench Hard](https://whiteplusms.github.io/whats-a-benchmark/benchmarks/healthbench-hard/)
+- [HumanEval](https://benchmark.wplus.top/benchmarks/human-eval/) · [SWE-bench Pro](https://benchmark.wplus.top/benchmarks/swe-bench-pro/) · [Aider Polyglot](https://benchmark.wplus.top/benchmarks/aider-polyglot/)
+- [Terminal-Bench 2.1](https://benchmark.wplus.top/benchmarks/terminal-bench-2-1/) · [DeepSWE v1.1](https://benchmark.wplus.top/benchmarks/deep-swe-v1-1/) · [Agents’ Last Exam](https://benchmark.wplus.top/benchmarks/agents-last-exam/)
+- [FrontierCode 1.1 Main](https://benchmark.wplus.top/benchmarks/frontiercode-1-1-main/) · [MRCR v2 (DeepMind)](https://benchmark.wplus.top/benchmarks/mrcr-v2/) · [HealthBench Hard](https://benchmark.wplus.top/benchmarks/healthbench-hard/)
 
 ## 资料来源
 
