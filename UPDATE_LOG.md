@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-23 · 添加 Google Search Console 所有权验证标签
+
+- 修改原因：在 Google Search Console 为 `https://benchmark.wplus.top/` 完成 URL 前缀属性验证。
+- 修改文件：`index.html`。
+- 修改内容：在 `<head>` 中加入 `<meta name="google-site-verification" content="OOBOAsvb15QRqSIc1RcsbVp9JeEK3yfBgZlYPkezpXw" />`。
+- 备注：复测 `github.io` 已生效 `<html lang="zh-CN">` 与 `/llms.txt`（200）；`benchmark.wplus.top` 暂未更新，需确认 Coolify 构建状态。
+
 ## 2026-12-23 · 将 README 在线访问主入口切换至 benchmark.wplus.top
 
 - 修改原因：集中外链信号到独立域名主站，同时保留 GitHub Pages 作为海外镜像入口。
