@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-23 · 将国内站镜像仓库从 GHCR 切换至腾讯云 TCR 个人版
+
+- 修改原因：上海服务器实测拉取 `ghcr.io` 大镜像层超过 2 分钟无进展；同城访问腾讯云 TCR 个人版（`ccr.ccs.tencentyun.com`）握手仅 `0.07s`。
+- 修改文件：`.github/workflows/deploy-cn.yml`。
+- 修改内容：镜像目标改为 `ccr.ccs.tencentyun.com/wplus/whats-a-benchmark`（公有仓库），推送凭证读取 `TCR_PASSWORD`（用户名默认 `100005993097` 或读取 `TCR_USERNAME`）。
+
 ## 2026-12-23 · 切换国内站为 GitHub Actions + GHCR 镜像构建
 
 - 修改原因：Coolify 原先依赖本地种子镜像 `localhost/benchmark-seed:d9dcedd`，每天 08:00 被 `force_docker_cleanup` 误删导致 Webhook 部署持续失败（`503 Service Unavailable`），且浅克隆导致 `sitemap.xml` 缺少 `<lastmod>`。
