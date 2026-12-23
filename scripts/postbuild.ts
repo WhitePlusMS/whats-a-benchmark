@@ -18,6 +18,7 @@ export async function finishSite(directory: string) {
   const workspace = await loadContent();
   const benchmarks = workspace.entries;
   const siteUrl = resolveSiteUrl(process.env.SITE_URL);
+  const canonicalRoot = resolveSiteUrl(process.env.CANONICAL_URL || process.env.SITE_URL);
   await copyFile("assets/brand/benchmark-icon.png", join(directory, "assets/benchmark-icon.png"));
 
   // Pages needs an actual 404.html; known routes already have their own index.html.
@@ -39,6 +40,7 @@ export async function finishSite(directory: string) {
     const route = page.path.slice(1);
     const html = await readFile(`${directory}/${route}index.html`, "utf8");
     assert(html.includes("<h1"), `Missing prerendered content: ${route}`);
+    assert(/<html\b[^>]*\blang="zh-CN"/i.test(html), `Missing zh-CN html lang: ${route}`);
     const head = parseFragment(html.slice(0, html.indexOf("</head>")));
     const pageTitles: string[] = [];
     const summaries: string[] = [];
@@ -58,7 +60,7 @@ export async function finishSite(directory: string) {
         const graph: unknown = JSON.parse(json.value);
         assert(graph && typeof graph === "object" && "@graph" in graph && Array.isArray(graph["@graph"]), route);
         const nodes = graph["@graph"];
-        assert.equal(nodes[1]?.url, new URL(route, siteUrl).href, route);
+        assert.equal(nodes[1]?.url, new URL(route, canonicalRoot).href, route);
         assert(nodes.some(node => node["@type"] === "Person" && node["@id"] === nodes[0]?.publisher?.["@id"]), "缺少站点发布者：" + route);
         schemas++;
       }
@@ -71,13 +73,13 @@ export async function finishSite(directory: string) {
     }
     assert(pageTitles.length === 1 && pageTitles[0] && !titles.has(pageTitles[0]), "缺少或重复标题：" + route);
     assert(summaries.length === 1 && summaries[0] && !descriptions.has(summaries[0]), "缺少或重复摘要：" + route);
-    const url = new URL(route, siteUrl).href;
+    const url = new URL(route, canonicalRoot).href;
     assert.deepEqual(canonical, [url], "标准网址错误：" + route);
     assert.equal(social.get("og:url"), url, route);
     assert.equal(social.get("og:title"), pageTitles[0], route);
     assert.equal(social.get("og:description"), summaries[0], route);
     assert.equal(social.get("twitter:title"), pageTitles[0], route);
-    assert(social.get("og:image")?.startsWith(siteUrl.href), "缺少分享图：" + route);
+    assert(social.get("og:image")?.startsWith(canonicalRoot.href), "缺少分享图：" + route);
     assert.equal(schemas, 1, "缺少或重复结构化数据：" + route);
     assert(!html.includes("正在加载样例…"), "首题未预渲染：" + route);
     const group = starters.find(entry => entry.path.slice(1) === route);
@@ -168,6 +170,30 @@ location.replace(target.href);
     await writeFile(
       join(directory, "robots.txt"),
       `User-agent: *\nAllow: /\nSitemap: ${root}sitemap.xml\n`,
+    );
+    const llmsRoot = canonicalRoot.href;
+    await writeFile(
+      join(directory, "llms.txt"),
+      [
+        "# 到底测什么？（What's a Benchmark?）",
+        "",
+        "> 面向中文用户的 AI 评测知识库：通过真实案例、评分方法、版本脉络与官方资料，拆解大模型、具身智能、媒体生成和专用与性能评测。",
+        "",
+        "## 评测目录",
+        `- [大模型评测](${llmsRoot})`,
+        `- [具身评测](${new URL("embodied/", llmsRoot).href})`,
+        `- [媒体生成](${new URL("media/", llmsRoot).href})`,
+        `- [专用与性能](${new URL("specialized/", llmsRoot).href})`,
+        "",
+        "## 学习资源与站点信息",
+        `- [评测入门](${new URL("guide/", llmsRoot).href})`,
+        `- [评测术语](${new URL("glossary/", llmsRoot).href})`,
+        `- [评测对比](${new URL("compare/", llmsRoot).href})`,
+        `- [关于与收录规范](${new URL("about/", llmsRoot).href})`,
+        `- [站点地图](${root}sitemap.xml)`,
+        "- [GitHub 仓库](https://github.com/WhitePlusMS/whats-a-benchmark)",
+        "",
+      ].join("\n"),
     );
   }
   await verifyBuild(process.cwd(), directory, workspace);

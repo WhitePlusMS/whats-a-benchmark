@@ -1,5 +1,17 @@
 # 更新说明
 
+## 2026-12-23 · 第一期基础 SEO 修复（统一 lang、预留 CANONICAL_URL、生成 llms.txt）
+
+- 修改原因：修复首页与非详情页 SSG 渲染为 `<html lang="en">` 的问题；为后续主域名收口预留完整的 `CANONICAL_URL` 身份开关；自动生成 `llms.txt` 并同步产物校验白名单。
+- 修改文件：
+  - `src/lib/pageHead.ts`：`pageHead()`（含 `noindex` 分支）统一返回 `htmlAttrs: { lang: "zh-CN" }`；站点身份根域名改为 `resolveSiteUrl(VITE_CANONICAL_URL || VITE_SITE_URL)`，默认未设置时与原行为一致，开启时统一 `canonical`、`og:url`、`og:image` 与 JSON-LD 身份标识。
+  - `src/views/DetailView.vue`：移除重复的 `useHead({ htmlAttrs: { lang: "zh-CN" } })`。
+  - `vite.config.ts`：注入 `import.meta.env.VITE_CANONICAL_URL`（读自 `process.env.CANONICAL_URL || ""`）。
+  - `scripts/postbuild.ts`：新增全站 `<html lang="zh-CN">` 断言；`canonical`/`og:url`/JSON-LD 校验对齐 `canonicalRoot`；设置 `SITE_URL` 时生成 `dist/llms.txt`。
+  - `scripts/verify-public-output.ts`：构建白名单加入 `llms.txt`。
+  - `tests/discovery.test.ts`：新增 `pageHead` 的 `zh-CN` 语言属性回归测试。
+- 影响范围：默认构建模式下两站仍各自保持独立 `canonical`；全站 HTML 语言属性统一为 `zh-CN`；设置 `SITE_URL` 时额外输出 `llms.txt`。未修改线上 DNS、Coolify 或 GitHub Actions 配置。
+
 ## 2026-12-23 · 在 main 最新单栏阅读页增加无 walkthrough 导读兜底（本地预览，未上线）
 
 - 修改原因：基于远程最新 `main`（`e7ee382`，含 #180 新版单栏阅读页重构），让未编写 `walkthrough` 的样例先呈现中文导读和结构化输入/输出卡片，长原题默认折叠预览并可展开。

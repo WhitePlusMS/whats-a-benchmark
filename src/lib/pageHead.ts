@@ -7,7 +7,9 @@ import type { Benchmark } from "../types/benchmark";
 import type { TrackMeta } from "../content/directory";
 
 const siteName = "到底测什么？";
-const root = resolveSiteUrl(import.meta.env?.VITE_SITE_URL);
+const root = resolveSiteUrl(
+  import.meta.env?.VITE_CANONICAL_URL || import.meta.env?.VITE_SITE_URL,
+);
 const image = new URL("assets/benchmark-icon.png", root).href;
 const maintainer = {
   "@type": "Person",
@@ -35,6 +37,7 @@ export function pageHead(
   const title = path === "/" ? siteName + " · AI 评测知识库" : name + " · " + siteName;
   if (!path)
     return {
+      htmlAttrs: { lang: "zh-CN" },
       title,
       meta: [
         { name: "robots", content: "noindex" },
@@ -74,6 +77,7 @@ export function pageHead(
     "og:type": kind === "Article" ? "article" : "website",
   };
   return {
+    htmlAttrs: { lang: "zh-CN" },
     title,
     link: [{ rel: "canonical", href: url }],
     meta: [

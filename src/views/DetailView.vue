@@ -62,7 +62,6 @@ const constituentSample = computed(
     route.meta.details &&
     compositionSample(item.value, route.meta.details, route.query.sample),
 );
-useHead({ htmlAttrs: { lang: "zh-CN" } });
 useHead(() => {
   const entry = item.value;
   return entry

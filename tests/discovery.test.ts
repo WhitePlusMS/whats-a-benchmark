@@ -16,6 +16,7 @@ import { discoveryLinks } from "../src/lib/comparisonGuide";
 import { filterCatalog, parseCatalogQuery } from "../src/lib/catalogQuery";
 import { pageDigest } from "../scripts/indexnow-snapshot";
 import { changes, submit } from "../scripts/indexnow";
+import { pageHead } from "../src/lib/pageHead";
 
 test("分类页没有空目录，每个公开评测恰好归属一页", () => {
   assert.equal(
@@ -184,4 +185,12 @@ test("术语识别按词条去重，区分多次尝试的两种口径和英文�
   assert.deepEqual(matchingTerms("pass^2"), ["pass-hat-k"]);
   assert.deepEqual(matchingTerms("CER / wer"), ["cer", "wer"]);
   assert.deepEqual(matchingTerms("power CERT F10 velocity"), []);
+});
+
+test("pageHead 统一声明 zh-CN 语言属性并支持索引与 noindex 分支", () => {
+  const home = pageHead("首页", "测试描述", "/");
+  assert.deepEqual(home.htmlAttrs, { lang: "zh-CN" });
+  const missing = pageHead("页面未找到", "未找到", "");
+  assert.deepEqual(missing.htmlAttrs, { lang: "zh-CN" });
+  assert.ok(missing.meta.some((m) => "name" in m && m.name === "robots" && m.content === "noindex"));
 });

@@ -88,7 +88,7 @@ export async function verifyPublicFiles(
     if (!build) return true;
     // 静态路由与打包器拥有这些位置，其余文件必须来自公开素材清单。
     return !(htmlFiles.has(name) || name.startsWith("assets/") ||
-      [".vite/ssr-manifest.json", "404.html", ".nojekyll", "robots.txt", "sitemap.xml"].includes(name));
+      [".vite/ssr-manifest.json", "404.html", ".nojekyll", "robots.txt", "sitemap.xml", "llms.txt"].includes(name));
   });
   assert.deepEqual(
     actual,

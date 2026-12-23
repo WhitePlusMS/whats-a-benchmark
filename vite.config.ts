@@ -8,6 +8,7 @@ const base = process.env.BASE_PATH || "/";
 export default defineConfig({
   define: {
     "import.meta.env.VITE_SITE_URL": JSON.stringify(process.env.SITE_URL || ""),
+    "import.meta.env.VITE_CANONICAL_URL": JSON.stringify(process.env.CANONICAL_URL || ""),
   },
   plugins: [
     vue(),
