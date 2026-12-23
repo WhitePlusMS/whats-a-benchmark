@@ -16,6 +16,7 @@ env:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -38,21 +39,12 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ secrets.TCR_USERNAME || '100005993097' }}
           password: ${{ secrets.TCR_PASSWORD }}
-      - name: Extract Docker metadata
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.IMAGE_NAME }}
-          tags: |
-            type=raw,value=latest
-            type=sha,format=short
-      - name: Build and push image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+      - name: Build and push Docker image
+        run: |
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          docker build -t "$IMAGE_NAME:latest" -t "$IMAGE_NAME:sha-$SHORT_SHA" .
+          docker push "$IMAGE_NAME:latest"
+          docker push "$IMAGE_NAME:sha-$SHORT_SHA"
       - name: Trigger Coolify deploy webhook
         if: env.COOLIFY_WEBHOOK != ''
         env:
