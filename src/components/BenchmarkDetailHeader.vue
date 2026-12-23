@@ -48,6 +48,46 @@ const summary = computed(
   () => intro.value?.summary ?? props.item.officialDefinition.summary,
 );
 
+// 头部快捷入口：让工程师首屏就能定位数据集与可浏览的代码仓库，不把完整许可说明堆到首屏。
+const quickDatasetLink = computed(() => {
+  const url = props.item.dataAccess.url;
+  if (!url) return null;
+  const label =
+    props.item.dataAccess.status === "gated"
+      ? "申请数据集"
+      : props.item.dataAccess.status === "public"
+        ? "获取数据集"
+        : "数据入口";
+  return { url, label };
+});
+const quickCodeLink = computed(() => {
+  const candidate = props.item.sources.find((source) => {
+    if (source.role !== "code") return false;
+    if (source.url === props.item.dataAccess.url) return false;
+    try {
+      const host = new URL(source.url).hostname;
+      // 跳过 raw.githubusercontent.com 等纯文本源码链接，优先展示可浏览仓库。
+      return host !== "raw.githubusercontent.com";
+    } catch {
+      return false;
+    }
+  });
+  if (!candidate) return null;
+  let hostLabel = "代码仓库";
+  try {
+    const host = new URL(candidate.url).hostname;
+    if (host === "github.com" || host.endsWith(".github.com"))
+      hostLabel = "GitHub 仓库";
+  } catch {
+    /* 保留默认文案 */
+  }
+  return { url: candidate.url, label: hostLabel };
+});
+const showPrivateBadge = computed(
+  () =>
+    !quickDatasetLink.value && props.item.dataAccess.status === "private",
+);
+
 function buildMarkdownSummary(): string {
   const b = props.item;
   const pageUrl =
@@ -138,6 +178,29 @@ onBeforeUnmount(() => {
         </dl>
       </details>
       <div class="benchmark-header-actions">
+        <a
+          v-if="quickDatasetLink"
+          class="benchmark-header-resource"
+          :href="quickDatasetLink.url"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {{ quickDatasetLink.label }}
+          <Icon name="up" :size="14" />
+        </a>
+        <span v-else-if="showPrivateBadge" class="benchmark-header-private">
+          数据未公开
+        </span>
+        <a
+          v-if="quickCodeLink"
+          class="benchmark-header-resource"
+          :href="quickCodeLink.url"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {{ quickCodeLink.label }}
+          <Icon name="up" :size="14" />
+        </a>
         <button
           v-if="item.status === 'published'"
           type="button"
@@ -226,13 +289,50 @@ onBeforeUnmount(() => {
 }
 
 .benchmark-header-compare,
-.benchmark-header-copy {
+.benchmark-header-copy,
+.benchmark-header-resource {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: var(--publication-action-height);
   font-size: var(--ui-text-small);
   font-weight: 600;
+}
+.benchmark-header-resource {
+  padding-inline: 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--reader-control-radius);
+  background: var(--surface-subtle);
+  color: var(--text-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.benchmark-header-resource:hover {
+  border-color: var(--accent-border-strong);
+  color: var(--accent-text);
+  background: var(--accent-softer);
+}
+.benchmark-header-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--publication-action-height);
+  padding-inline: 11px;
+  border: 1px solid var(--evidence-border);
+  border-radius: var(--reader-control-radius);
+  background: var(--evidence-bg);
+  color: var(--evidence-text);
+  font-size: var(--ui-text-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.benchmark-header-private::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-warn);
+  flex-shrink: 0;
 }
 .benchmark-header-compare[aria-pressed="true"],
 .benchmark-header-copy.copied {

@@ -61,9 +61,14 @@ const labels = computed(() => ({
   gap: var(--ui-space-2xl);
   align-items: center;
   margin-top: 0;
-  padding: 0;
+  padding: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--page-background);
   box-shadow: 0 -2px var(--page-background);
+}
+.detail-nav::-webkit-scrollbar {
+  display: none;
 }
 .detail-nav > a {
   position: relative;

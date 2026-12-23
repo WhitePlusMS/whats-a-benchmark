@@ -28,6 +28,7 @@ import { compositionSample, sampleSectionTitle } from "../lib/sampleAccess";
 import CitedText from "../components/CitedText.vue";
 
 import SampleViewer from "../components/SampleViewer.vue";
+import SampleDiagram from "../components/SampleDiagram.vue";
 import BenchmarkDetailHeader from "../components/BenchmarkDetailHeader.vue";
 import { detailAnchor } from "../lib/deferredDetailAnchor";
 import { pilots } from "../content/interactivePilots";
@@ -208,6 +209,7 @@ useHead(() => {
           </KeepAlive>
         </template>
       </SampleViewer>
+      <SampleDiagram v-if="item.diagram" :diagram="item.diagram" />
       <details class="reader-row task-row" id="definition">
         <summary>
           <ListChecks class="row-sign" :size="19" />

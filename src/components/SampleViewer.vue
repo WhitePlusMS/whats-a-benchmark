@@ -17,6 +17,7 @@ import ArcTask from "./ArcTask.vue";
 import SampleMedia from "./SampleMedia.vue";
 import CitedText from "./CitedText.vue";
 import SampleWalkthrough from "./SampleWalkthrough.vue";
+import SampleDiagram from "./SampleDiagram.vue";
 const props = defineProps<{
   item: Benchmark;
   detailId?: string;
@@ -146,7 +147,16 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div v-if="item.sampleAccess.status !== 'local'" class="external-sample">
+  <div
+    v-if="item.sampleAccess.status !== 'local'"
+    class="external-sample"
+    :class="{ 'is-private': item.sampleAccess.status === 'private' }"
+  >
+    <span
+      v-if="item.sampleAccess.status === 'private'"
+      class="private-sample-badge"
+      >样例未公开</span
+    >
     <template v-if="item.embodied?.taskExample">
       <h3>{{ item.embodied.taskExample.title }}</h3>
       <ol>
@@ -300,6 +310,10 @@ onMounted(() => {
             :title="current.title"
           />
           <slot v-if="$slots.visual" name="visual" :sample="current" />
+          <SampleDiagram
+            v-else-if="current.diagram"
+            :diagram="current.diagram"
+          />
         </SampleWalkthrough>
         <template v-else>
           <p v-if="showFallbackExplanation" class="lesson-fallback-summary">
@@ -366,8 +380,12 @@ onMounted(() => {
           v-if="current.gridTask && !hasVisualGrid"
           :task="current.gridTask"
         />
-        <div v-if="$slots.visual && !current.walkthrough" class="case-visual">
-          <slot name="visual" :sample="current" />
+        <div
+          v-if="!current.walkthrough && ($slots.visual || current.diagram)"
+          class="case-visual"
+        >
+          <slot v-if="$slots.visual" name="visual" :sample="current" />
+          <SampleDiagram v-else-if="current.diagram" :diagram="current.diagram" />
         </div>
         <ol
           v-if="current.options?.length"

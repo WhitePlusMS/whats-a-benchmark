@@ -215,6 +215,70 @@ export const sampleAssetSchema = z.discriminatedUnion("kind", [
     source: assetSource,
   }),
 ]);
+// 通用的声明式小图解积木：避免为每个评测单独编写 Vue 组件。
+export const diagramSchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("weights"),
+    title: text,
+    gate: text.optional(),
+    items: z
+      .array(
+        z.strictObject({
+          label: text,
+          value: z.number().positive(),
+          display: text,
+          detail: text.optional(),
+        }),
+      )
+      .min(2)
+      .max(8),
+    note: text.optional(),
+  }),
+  z.strictObject({
+    kind: z.literal("clues"),
+    title: text,
+    shared: z
+      .strictObject({
+        label: text,
+        detail: text,
+      })
+      .optional(),
+    items: z
+      .array(
+        z.strictObject({
+          label: text,
+          detail: text,
+          outcome: text.optional(),
+          tone: z.enum(["clue", "eliminated", "keep"]).optional(),
+        }),
+      )
+      .min(2)
+      .max(6),
+    verdict: z.strictObject({
+      label: text,
+      detail: text,
+    }),
+    note: text.optional(),
+  }),
+  z.strictObject({
+    kind: z.literal("timeline"),
+    title: text,
+    steps: z
+      .array(
+        z.strictObject({
+          label: text,
+          detail: text.optional(),
+          badge: text.optional(),
+          tone: z.enum(["input", "process", "gate", "output"]).optional(),
+        }),
+      )
+      .min(2)
+      .max(6),
+    note: text.optional(),
+  }),
+]);
+export type SampleDiagram = z.infer<typeof diagramSchema>;
+
 export const sampleSchema = z
   .strictObject({
     id: text,
@@ -274,6 +338,7 @@ export const sampleSchema = z
     split: text,
     excerpt: z.boolean(),
     assets: z.array(sampleAssetSchema).min(1).max(8).optional(),
+    diagram: diagramSchema.optional(),
     timeline: z.strictObject({
       title: text,
       progress: z.number().positive().max(100),
@@ -545,6 +610,7 @@ const entryStructure = z
       ),
     verifiedAt: date,
     updatedAt: date.optional(),
+    diagram: diagramSchema.optional(),
     sampleSet: sampleSetSchema.optional(),
   });
 
