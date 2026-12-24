@@ -113,6 +113,22 @@ test("六张榜单卡在首屏都有可读的概况", () => {
   }
 });
 
+test("样例来源与官方入口相同则访问页不重复展示官方按钮", () => {
+  const openAsr = card("open-asr-leaderboard");
+  assert.notEqual(
+    openAsr.sampleAccess.url,
+    openAsr.sampleSet?.samples[0]?.source,
+  );
+  for (const id of [
+    "aa-capability-indexes",
+    "factory-enterprise-intelligence-index",
+    "epoch-automation-reports",
+  ]) {
+    const entry = card(id);
+    assert.equal(entry.sampleAccess.url, entry.sampleSet?.samples[0]?.source, id);
+  }
+});
+
 test("Epoch Automation Reports 使用官方 prompt 与单题分数，并标为非全榜", () => {
   const entry = card("epoch-automation-reports");
   assert.equal(entry.releaseDate, "2026-11-17");

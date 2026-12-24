@@ -10,7 +10,10 @@ import { sampleNotes } from "../content/sampleNotes";
 import { pilots } from "../content/interactivePilots";
 import SampleRecord from "./SampleRecord.vue";
 import { benchmarkPath } from "../lib/paths";
-import { sampleExternalUrl } from "../lib/sampleAccess";
+import {
+  sampleEntryMatchesSource,
+  sampleExternalUrl,
+} from "../lib/sampleAccess";
 import { nextMediaRetryToken } from "../lib/mediaRetry";
 import Icon from "./Icon.vue";
 import ArcTask from "./ArcTask.vue";
@@ -134,11 +137,17 @@ watch(
 // 没有可直接展示的样例时，仍提供对应栏目的官方依据。
 // `url` 表示具体数据/申请入口；回退到 sourceUrls 时只称“官方说明”，避免误导为可下载数据。
 const externalUrl = computed(() => sampleExternalUrl(props.item));
+const sameAsSampleSource = computed(
+  () => props.accessOnly && sampleEntryMatchesSource(props.item),
+);
+const showExternalLink = computed(
+  () => !!externalUrl.value && !sameAsSampleSource.value,
+);
 const externalLinkLabel = computed(() =>
   props.item.sampleAccess.status === "gated"
     ? "查看申请入口"
     : props.item.sampleAccess.url
-      ? "查看官方样例入口"
+      ? "查看官方入口"
       : "查看官方说明",
 );
 const canSubmitDownloadedSample = computed(
@@ -178,8 +187,11 @@ onMounted(() => {
         :exclude-urls="externalUrl ? [externalUrl] : []"
       />
     </p>
+    <p v-if="sameAsSampleSource" class="task-description">
+      官方入口与本条记录来源相同，见“站内案例”。
+    </p>
     <a
-      v-if="externalUrl"
+      v-if="showExternalLink"
       class="secondary-button"
       :href="externalUrl"
       target="_blank"

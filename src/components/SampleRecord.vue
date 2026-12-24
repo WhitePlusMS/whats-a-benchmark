@@ -41,7 +41,7 @@ const uid = useId();
       <Icon name="files" :size="15" />记录与许可 <Icon name="down" :size="13" />
     </button>
     <a :href="current.source" target="_blank" rel="noreferrer"
-      >原始来源 <Icon name="up" :size="15"
+      >本条记录来源 <Icon name="up" :size="15"
     /></a>
   </div>
   <div :id="uid + '-raw'" class="lesson-expand" :hidden="!rawOpen">

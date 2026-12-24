@@ -622,6 +622,7 @@ const entryStructure = z
 // 发布详情只携带样例元数据，题集由独立请求加载。
 export const publishedBenchmarkSchema = entryStructure.omit({ sampleSet: true }).extend({
   sampleCount: z.number().int().nonnegative(),
+  sampleSource: https.optional(),
   includedOn: date.optional(),
 });
 export type PublishedBenchmark = z.infer<typeof publishedBenchmarkSchema>;

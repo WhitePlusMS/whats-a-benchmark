@@ -447,12 +447,29 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
         item.sampleAccess.status === "gated"
           ? "查看申请入口"
           : item.sampleAccess.url
-            ? "查看官方样例入口"
+            ? "查看官方入口"
             : "查看官方说明",
         item.id,
       );
     }
   }
+});
+
+test("样例来源与官方入口同源时不重复显示官方按钮", async (t) => {
+  const page = await visit("/benchmarks/open-asr-leaderboard/");
+  t.after(() => page.close());
+  const openLink = page.locator("#sample-access .external-sample > a");
+  await openLink.waitFor();
+  assert.equal((await openLink.innerText()).trim(), "查看官方入口");
+
+  await page.goto(origin + "/benchmarks/aa-capability-indexes/");
+  await page.locator("#sample-access .external-sample").waitFor();
+  assert.equal(await page.locator("#sample-access .external-sample > a").count(), 0);
+  assert.match(
+    await page.locator("#sample-access .external-sample").innerText(),
+    /官方入口与本条记录来源相同/,
+  );
+  assert.match(await page.locator("#samples").innerText(), /本条记录来源/);
 });
 
 test("首页只请求附近标识，滚动到远处后可以加载和解码", async t => {
