@@ -101,4 +101,46 @@ export const benchmarkDetailIntros: Partial<
     summary:
       "智能体需要在任务环境中使用工具、处理文件并交付结果。每道任务都有自己的验证方式，成绩反映模型与运行框架共同完成任务的表现。",
   },
+  "open-asr-leaderboard": {
+    context: "语音识别 · 三轨公开榜单",
+    accent: "",
+    lead: "不是新题库，是一张三轨 ASR 榜单。",
+    summary:
+      "Hugging Face 维护的开放 ASR 榜单，按英文短音频、英文长音频、多语种短音频三轨，分别比较词错误率（WER，越低越好）与实时倍速（RTFx，越高越快）。论文 v4 记录 12 个既有数据集、86 个系统、26 家机构；2026-05 新增不公开私有轨，默认不计入公开主榜。LibriSpeech 只是其中一个成员数据集。",
+  },
+  "higgsfield-arena-code-to-video-llm": {
+    context: "代码生成视频 · 真人盲选",
+    accent: "",
+    lead: "同一个提示，模型写代码，真人盲选视频。",
+    summary:
+      "Higgsfield Arena 的 Code to Video (LLM) 专项榜：模型写代码渲染视频，真人匿名成对投票，按 Elo、胜率与票数展示。当前票数持续增长；目前没有可核验的正式对局，宣传流程视频不是计分案例。",
+  },
+  "aa-capability-indexes": {
+    context: "行业指数 · 六榜分开",
+    accent: "",
+    lead: "六个行业，各算各的加权指数。",
+    summary:
+      "AA Capability Indexes v1.1 把既有评测按 O*NET 风格的任务频率加权，合成财会、战略运营、法律、医疗健康、工程、经济学六张行业榜。六榜权重不同、不合并成统一总分；医疗健康由 6 项能力、5 套评测组成。",
+  },
+  "factory-enterprise-intelligence-index": {
+    context: "企业开发 · 任务组合",
+    accent: "",
+    lead: "61 道企业开发题，来自五个上游。",
+    summary:
+      "Factory Enterprise Intelligence Index v1.0 从 Terminal-Bench 4.1、DeepSWE 1.1、SlopCodeBench、DevOps-Gym、SkillsBench 1.1 筛出 61 项企业开发任务，每题 K=3 次运行并报 avg@3，另列 Factory credits/task。不是 61 道新题；通过率越高越好，credits 越低越好。",
+  },
+  "harness-leaderboard": {
+    context: "编码智能体 · 运行框架比较",
+    accent: "",
+    lead: "同一个模型，换 harness，看谁把事做完。",
+    summary:
+      "Harness Leaderboard 比较同一模型、权重和 reasoning effort 下不同编码智能体 harness 的通过率。底层是 Terminal-Bench 2.1 与 DeepSWE 1.1，每任务 3 次尝试，报 95% CI；当前 v0.1.22，25 个公开 harness、7 个模型。",
+  },
+  "epoch-automation-reports": {
+    context: "Epoch 工作 · 人工评审",
+    accent: "",
+    lead: "不是选择题：交图、交分析、交研究。",
+    summary:
+      "Epoch Automation Reports 从 Epoch 自己的图形设计、数据洞察、数据中心研究和研究工作取题，模型交付图、分析或研究文档，员工按 rubric 评分。首轮 11 题、5 类，当前 4 类、6 个系统；单题 62.5% 不是全榜。",
+  },
 };
