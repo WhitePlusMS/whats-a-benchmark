@@ -3,6 +3,8 @@ import { embodiedGroups, embodiedTopicIds, topicsByGroup } from "./embodiedCateg
 import { z } from "zod";
 import { verificationDateFromLabel } from "../lib/sourceReferences";
 import { sampleSourceText } from "../lib/sampleSourceText";
+import { metricDirectionIssue } from "./metricDirection";
+import { sampleMediaIssue } from "./sampleMedia";
 
 // One definition drives validation and TypeScript types without rewriting original text.
 const text = z.string().refine((value) => value.trim().length > 0, "不能为空");
@@ -399,6 +401,8 @@ export const sampleSchema = z
         "assets",
         `${requiredAssetKind} 题型必须提供对应的真实媒体附件`,
       );
+    const mediaIssue = sampleMediaIssue(sample);
+    if (mediaIssue) check(false, "assets", mediaIssue);
     if (sample.type === "grid")
       check(!!sample.answer, "answer", "网格答案需要展开提示");
   });
@@ -695,6 +699,13 @@ export const entrySchema = entryStructure
       }
     }
     checkUrls(["metric", "sourceUrls"], entry.metric.sourceUrls);
+    const metricIssue = metricDirectionIssue(entry.metric);
+    if (metricIssue)
+      ctx.addIssue({
+        code: "custom",
+        path: ["metric", "direction"],
+        message: metricIssue,
+      });
     entry.limitations.forEach((item, index) =>
       checkUrls(["limitations", index, "sourceUrls"], item.sourceUrls),
     );

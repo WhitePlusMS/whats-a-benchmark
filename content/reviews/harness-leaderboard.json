@@ -1,24 +1,28 @@
 {
   "benchmarkId": "harness-leaderboard",
   "reviewedAt": "2026-12-24",
-  "contentSha256": "b125a99dd86443fc04bd341bc16829e4d752253308b1d5842f4978de3a85a396",
+  "contentSha256": "27d973eac3b63e1e7cbd42cffa06a6b5735d60814001929ec1240c411d96b2ab",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "同一个模型换用不同的编码智能体工具，比较谁在 Terminal-Bench 和 DeepSWE 这组编程任务上更稳；不是新题库。",
-        "task": "固定模型推理档位，换用不同编码智能体框架，比较它们在同一组 Terminal-Bench 和 DeepSWE 任务上的通过率。",
+        "summary": "同一个模型换不同编码智能体 harness，在 Terminal-Bench 2.1 与 DeepSWE 1.1 上比较通过率。",
+        "task": "同一模型、权重和 reasoning effort 下，换不同编码智能体 harness，在 Terminal-Bench 2.1 与 DeepSWE 1.1 上比较通过率；每任务 3 次尝试，报 95% CI；不是新题库。",
         "sourceUrls": [
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
         ]
       },
       "observed": {
-        "location": "官方定义与来源页",
-        "finding": "已对照官方定义、任务描述与版本说明。"
+        "location": "Harness Leaderboard README（v0.1.22）与方法",
+        "finding": "同一模型、权重与 effort 换 harness；Terminal-Bench 2.1 + DeepSWE 1.1；三次尝试；95% CI；不是新题库。"
       },
       "evidence": [
-        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
       ],
       "reason": null
     },
@@ -26,21 +30,23 @@
       "field": "taskContract",
       "status": "passed",
       "claim": {
-        "input": "模型推理档位、harness 版本与底层 Terminal-Bench/DeepSWE 任务。",
-        "output": "模型在各任务上的结果；Harness Hub 按两个 benchmark 的通过率做宏平均。",
-        "environment": "同一模型可换不同 harness；基础设施异常单列。",
+        "input": "模型、权重、reasoning effort、harness 版本，以及 Terminal-Bench 2.1 与 DeepSWE 1.1 任务。",
+        "output": "每题结果与通过率；按 benchmark 宏平均，附 95% CI、成本、时间和异常标记。",
+        "environment": "同一模型、权重和 effort 换 harness；每任务 3 次尝试；基础设施异常重试后单列；读取答案或作弊计失败；Harbor 与 HF 基础设施运行。",
         "sourceUrls": [
           "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
         ]
       },
       "observed": {
-        "location": "官方任务与环境说明",
-        "finding": "已核对输入、输出与运行环境。"
+        "location": "README Method in short",
+        "finding": "每任务三次尝试；宏平均 resolve rate；基础设施失败重试后单列；读取答案或作弊计失败；成本与时间单列。"
       },
       "evidence": [
         "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
-        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
       ],
       "reason": null
     },
@@ -48,38 +54,48 @@
       "field": "dataProfile",
       "status": "passed",
       "claim": {
-        "summary": "历史版本的编码智能体运行框架榜。",
+        "summary": "同一模型、权重和 effort 下比较 harness；底层为 Terminal-Bench 2.1 与 DeepSWE 1.1；当前 25 个公开 harness、7 个模型；不是新题库。",
         "disclosure": "partial",
         "scale": [
-          "历史版本快照；底层为 Terminal-Bench 与 DeepSWE。",
-          "旧五模型汇总为 52.3，非当前榜。"
+          "当前 v0.1.22（2026-12-23）；DeepSWE 采用 108 题；每任务 3 次尝试。",
+          "25 个公开 harness、7 个模型（含 reasoning effort 档位）。"
         ],
         "splits": [
-          "按 Terminal-Bench 与 DeepSWE 两个底层 benchmark 汇总。"
+          "两个 benchmark 分别跑；按 benchmark 宏平均；不设独立题目。"
         ],
         "fields": [
-          "模型、推理档位、harness 版本、通过率与异常次。"
+          "模型、reasoning effort、harness 版本、每题三次结果、95% CI、成本、时间、异常和作弊标记。"
         ],
         "files": [
-          "Harness Hub Space 的 README、CHANGELOG 与逐试次 CSV。"
+          "公开 trials CSV、运行记录与轨迹；榜单 Space；代码仓库。"
         ],
         "sourceUrls": [
           "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
           "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv",
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
         ]
       },
       "observed": {
-        "location": "官方数据规模与披露页",
-        "finding": "已核对公开规模、划分与披露范围。",
+        "location": "README、CHANGELOG v0.1.22 与 v0.1.17",
+        "finding": "25 个公开 harness、7 个模型；DeepSWE 108 题；当前 v0.1.22（2026-12-23）；不含旧 52.3 与 Studio Mori。",
         "scaleNumbers": [
-          "52.3"
+          "0.1",
+          "22",
+          "2026",
+          "12",
+          "23",
+          "108",
+          "3",
+          "25",
+          "7"
         ]
       },
       "evidence": [
         "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
         "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv",
-        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
       ],
       "reason": null
     },
@@ -87,25 +103,25 @@
       "field": "dataAccess",
       "status": "passed",
       "claim": {
-        "status": "partial",
+        "status": "public",
         "requirements": [
-          "榜单 Space 和逐试次 CSV 可查。",
-          "Studio Mori 使用 v0.1.7 的 198 题自测，不是正式上榜。"
+          "榜单 Space、公开 trials 与轨迹、代码仓库可查。",
+          "部分运行由所有者私有启动；缺失文件有审计披露。"
         ],
         "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
         "sourceUrls": [
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
           "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
           "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv"
         ]
       },
       "observed": {
-        "location": "官方数据访问入口",
-        "finding": "已核对访问方式与限制。"
+        "location": "README 公开文件/结果说明",
+        "finding": "榜单、trials、轨迹与代码仓库公开；部分运行由所有者私有启动，缺失文件有审计披露。"
       },
       "evidence": [
-        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
         "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
         "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv"
       ],
       "reason": null
@@ -114,12 +130,12 @@
       "field": "reusePolicy",
       "status": "passed",
       "claim": {
-        "status": "unknown",
-        "license": "Harness Hub Space 未为全部原始题与结果声明统一许可。",
-        "scope": "本站只整理公开榜单方法、版本和逐试次入口。",
+        "status": "restricted",
+        "license": "Space 代码 Apache-2.0；Terminal-Bench 与 DeepSWE 任务许可各自不同；轨迹再发布条款未统一。",
+        "scope": "只整理方法、榜单和入口；不复制任务或轨迹。",
         "boundaries": [
-          "不是新题库；基础设施异常不计分。",
-          "只链原题和结果。"
+          "底层任务许可各自不同，代码许可不能替代。",
+          "公开 trial 不等于可再发布所有轨迹和输出。"
         ],
         "sourceUrls": [
           "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
@@ -127,8 +143,8 @@
         ]
       },
       "observed": {
-        "location": "官方许可或条款页",
-        "finding": "已核对复用许可与转载边界。"
+        "location": "README/frontmatter 与上游任务许可",
+        "finding": "Space 代码 Apache-2.0；底层 Terminal-Bench 与 DeepSWE 任务许可不同；不复制任务与轨迹。"
       },
       "evidence": [
         "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
@@ -140,23 +156,23 @@
       "field": "sampleAccess",
       "status": "passed",
       "claim": {
-        "status": "local",
-        "reason": "添加了 chess-best-move 上游题；只展示任务，未附静态答案。",
-        "url": "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv",
+        "status": "official",
+        "reason": "Harness Leaderboard 由 Terminal-Bench 2.1 与 DeepSWE 1.1 组成，没有独立题集；站内样例来自组成项成员。",
+        "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
         "sourceUrls": [
           "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
-          "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv",
-          "https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/75e413481704ae0e8f4ed49c1f00f52613fefdc8/tasks/chess-best-move/instruction.md"
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
         ]
       },
       "observed": {
-        "location": "官方案例入口",
-        "finding": "已核对样例入口、媒体与许可边界。"
+        "location": "README 公开结果与 composition 成员",
+        "finding": "Harness Leaderboard 无独立题集；由 Terminal-Bench 2.1 与 DeepSWE 1.1 组成；样例取成员卡，不单独造题。"
       },
       "evidence": [
         "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
-        "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv",
-        "https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/75e413481704ae0e8f4ed49c1f00f52613fefdc8/tasks/chess-best-move/instruction.md"
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
       ],
       "reason": null
     },
@@ -164,21 +180,21 @@
       "field": "metric",
       "status": "passed",
       "claim": {
-        "name": "通过率宏平均",
-        "description": "Terminal-Bench 2.1 与 DeepSWE 1.1 通过率宏平均；版本、运行配置、平均分和异常次分开；52.3 是旧五模型汇总。",
+        "name": "通过率宏平均（95% CI）",
+        "description": "Terminal-Bench 2.1 与 DeepSWE 1.1 的通过率宏平均；每任务 3 次尝试；95% bootstrap CI；基础设施失败重试后单列；读取答案或作弊计失败；另列全对、至少一次、成本和时间。",
         "direction": "higher",
         "sourceUrls": [
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
-          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+          "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
         ]
       },
       "observed": {
-        "location": "官方评分说明",
-        "finding": "已核对指标定义、方向与聚合口径。"
+        "location": "README Score 与 CHANGELOG",
+        "finding": "通过率宏平均越高越好；95% bootstrap CI；三次尝试；基础设施异常单列；作弊计失败。"
       },
       "evidence": [
-        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
-        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+        "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
       ],
       "reason": null
     }

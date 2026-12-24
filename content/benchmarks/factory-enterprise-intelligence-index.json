@@ -9,7 +9,9 @@
     "企业开发",
     "任务组合",
     "通过率",
-    "指数"
+    "指数",
+    "avg@3",
+    "credits"
   ],
   "publisher": "Factory",
   "brandIds": [
@@ -17,87 +19,93 @@
   ],
   "year": 2026,
   "releaseDate": "2026-12-08",
-  "version": "v1.0",
+  "version": "v1.0（2026-12-08）",
   "kind": "suite",
   "aliases": [
     "Factory Enterprise Index",
-    "Factory EII"
+    "Factory EII",
+    "FEII"
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "从五个编程评测里挑出 61 道企业开发题，看模型做真实企业开发任务的成功率；不是 61 道新题。",
-    "task": "从五个编程评测中筛出 61 道企业开发题，模型每题运行三次，按平均通过率汇总；不是 61 道新题。",
+    "summary": "从五个上游评测筛出 61 道企业开发任务，按三次平均通过率比较模型，并单列每任务 credits；不是新题。",
+    "task": "模型在 Factory harness 上完成 61 项企业开发任务；每题 K=3 次独立运行，报 avg@3 与范围；另列 credits/task；不是新题库。",
     "sourceUrls": [
-      "https://factory.com/news/factory-enterprise-intelligence-index"
+      "https://factory.com/news/factory-enterprise-intelligence-index",
+      "https://factory.com/enterprise-intelligence-index"
     ]
   },
   "taskContract": {
-    "input": "61 项企业开发任务，来自五个上游 benchmark。",
-    "output": "模型提交的代码或结果；Factory 按每题三次运行的平均通过率汇总。",
-    "environment": "沿用各上游任务环境；不是 61 道新题。",
+    "input": "61 项企业开发任务，来自 Terminal-Bench 4.1、DeepSWE 1.1、SlopCodeBench、DevOps-Gym、SkillsBench 1.1。",
+    "output": "代码或任务结果；K=3 次平均通过率与 credits/task。",
+    "environment": "Factory harness；沿用上游任务环境；每题 K=3 次；基础设施和验证器错误标为未测并排除；Factory 自测。",
     "sourceUrls": [
       "https://factory.com/news/factory-enterprise-intelligence-index",
       "https://factory.com/enterprise-intelligence-index#changelog"
     ]
   },
   "dataProfile": {
-    "summary": "61 项筛选任务来自五个上游，不是 61 道全新题。",
+    "summary": "61 项企业开发任务，来自五个上游；不是新题集；每题 K=3 次运行，报 avg@3；另列 Factory credits/task；Factory harness 自测。",
     "disclosure": "partial",
     "scale": [
-      "v1.0 共 61 项：Terminal-Bench 4.1 26、DeepSWE 1.1 14、SlopCodeBench 10、DevOps-Gym 6、SkillsBench 1.1 5。",
-      "三次平均通过率；Factory 自测 10 个模型。"
+      "v1.0 共 61 项、五个上游：Terminal-Bench 4.1 26、DeepSWE 1.1 14、SlopCodeBench 10、DevOps-Gym 6、SkillsBench 1.1 5。",
+      "每题 K=3 次运行；Factory 自测 10 个模型。"
     ],
     "splits": [
-      "不设独立 train/test；沿用上游任务划分。"
+      "不设独立 train/test；沿用上游任务划分；v1.0 为当前版本。"
     ],
     "fields": [
-      "任务 ID、三次运行通过率、credits。"
+      "任务 ID、上游来源、K=3 次通过率、avg@3 与范围、credits/task。"
     ],
     "files": [
-      "五个上游 benchmark 的固定任务版本。"
+      "五个上游 benchmark 的固定任务版本；Factory 文章与 changelog；不复制 61 题全文。"
     ],
     "sourceUrls": [
       "https://factory.com/news/factory-enterprise-intelligence-index",
+      "https://factory.com/enterprise-intelligence-index",
       "https://factory.com/enterprise-intelligence-index#changelog"
     ]
   },
   "dataAccess": {
     "status": "partial",
     "requirements": [
-      "官方文章与 changelog 可查。",
-      "61 项来自五个上游，Factory 自测 10 模型；未见外部同指数复跑。"
+      "Factory 官方文章、版本历史与榜单可查。",
+      "61 项来自五个上游；Factory 通过自家 harness 自测；未验证外部同指数复跑。"
     ],
-    "url": "https://factory.com/news/factory-enterprise-intelligence-index",
+    "url": "https://factory.com/enterprise-intelligence-index",
     "sourceUrls": [
       "https://factory.com/news/factory-enterprise-intelligence-index",
-      "https://factory.com/enterprise-intelligence-index#changelog"
+      "https://factory.com/enterprise-intelligence-index",
+      "https://factory.com/enterprise-intelligence-index#changelog",
+      "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5"
     ]
   },
   "reusePolicy": {
     "status": "unknown",
     "license": "Factory 文章与上游任务有各自许可。",
-    "scope": "本站只整理公开组合结构、成员和结果，不复制 61 题全文。",
+    "scope": "只整理组合结构、成员和结果；不复制 61 题全文。",
     "boundaries": [
-      "上游原卡与任务许可不因组合页而改变。",
-      "不是 61 道全新题。"
+      "上游任务许可各自不同；不是 61 道全新题。",
+      "Factory harness 是评测实现的一部分。"
     ],
     "sourceUrls": [
       "https://factory.com/news/factory-enterprise-intelligence-index"
     ]
   },
   "sampleAccess": {
-    "status": "local",
-    "reason": "添加了 vllm-deepseek-streaming 上游题；只展示任务和作者成绩。",
+    "status": "official",
+    "reason": "成员示例：vllm-deepseek-streaming（Terminal-Bench 4.1，Factory EII 26 项之一）；Factory EII 没有独立题集；不把一条上游题当整个指数案例。",
     "url": "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5",
     "sourceUrls": [
+      "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5",
       "https://factory.com/news/factory-enterprise-intelligence-index",
-      "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5"
+      "https://factory.com/enterprise-intelligence-index"
     ]
   },
   "metric": {
-    "name": "三次平均通过率 + credits",
-    "description": "61 项筛选任务，每题三次平均通过率并列 credits；不是 61 道全新题。",
-    "direction": "higher",
+    "name": "三次平均通过率与 Factory credits/task",
+    "description": "每题 K=3 次独立运行，报 avg@3 与范围；通过率越高越好；credits/task 是成本，越低越好；不是 61 道新题；不是通用能力总分。",
+    "direction": "mixed",
     "sourceUrls": [
       "https://factory.com/news/factory-enterprise-intelligence-index",
       "https://factory.com/enterprise-intelligence-index#changelog"
@@ -105,93 +113,120 @@
   },
   "limitations": [
     {
-      "text": "Factory 自测 10 模型，未见外部同指数复跑。",
+      "text": "Factory 自测，未见外部同指数复跑。",
       "sourceUrls": [
+        "https://factory.com/news/factory-enterprise-intelligence-index",
         "https://factory.com/enterprise-intelligence-index#changelog"
       ]
     },
     {
-      "text": "不把 Kimi 单题 3/3、2/3、1/3 当整榜或其他运行框架分。",
+      "text": "61 项来自五个上游，不是新题；上游任务许可各自不同。",
       "sourceUrls": [
-        "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5"
+        "https://factory.com/news/factory-enterprise-intelligence-index"
+      ]
+    },
+    {
+      "text": "通过率与 credits/task 方向不同，不能合成一个总分。",
+      "sourceUrls": [
+        "https://factory.com/news/factory-enterprise-intelligence-index"
+      ]
+    },
+    {
+      "text": "模型、effort 和日期要固定；v1.0 是 living baseline。",
+      "sourceUrls": [
+        "https://factory.com/enterprise-intelligence-index#changelog",
+        "https://factory.com/enterprise-intelligence-index"
       ]
     }
   ],
   "interpretation": {
     "judge": {
-      "text": "三次平均通过率 + credits；程序化上游验证。",
+      "text": "Factory harness 跑任务，程序化上游验证；K=3 次 avg@3；credits 是成本。",
       "sourceUrls": [
         "https://factory.com/news/factory-enterprise-intelligence-index",
         "https://factory.com/enterprise-intelligence-index#changelog"
       ]
     },
     "comparison": {
-      "text": "Factory 自测 10 模型；Kimi 单题 3/3、2/3、1/3 不是整榜。",
+      "text": "通过率与 credits 分开看；不要用单题结果代表整指数；不是 61 道新题。",
       "sourceUrls": [
-        "https://aihot.news/items/um0w20znu53rsuvwpwr7c75mb",
+        "https://factory.com/news/factory-enterprise-intelligence-index",
         "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5"
       ]
     },
     "disclosure": {
-      "text": "61 项来自五个上游；不是 61 道全新题。",
+      "text": "组合、成员与计数公开；完整 61 题沿五个上游查看；Factory 自测 10 个模型。",
       "sourceUrls": [
         "https://factory.com/news/factory-enterprise-intelligence-index",
-        "https://factory.com/enterprise-intelligence-index#changelog"
+        "https://factory.com/enterprise-intelligence-index"
+      ]
+    },
+    "versionChanges": {
+      "text": "v1.0（2026-12-08）；living baseline。",
+      "sourceUrls": [
+        "https://factory.com/enterprise-intelligence-index#changelog",
+        "https://factory.com/news/factory-enterprise-intelligence-index"
       ]
     }
   },
   "sources": [
     {
-      "label": "Factory 首发文章",
+      "label": "Factory EII 首发文章",
       "url": "https://factory.com/news/factory-enterprise-intelligence-index",
       "role": "definition"
     },
     {
-      "label": "Factory 版本历史",
-      "url": "https://factory.com/enterprise-intelligence-index#changelog",
-      "role": "data"
+      "label": "Factory EII 官方榜",
+      "url": "https://factory.com/enterprise-intelligence-index",
+      "role": "leaderboard"
     },
     {
-      "label": "vllm-deepseek-streaming 上游题",
+      "label": "Factory EII 版本历史",
+      "url": "https://factory.com/enterprise-intelligence-index#changelog",
+      "role": "release"
+    },
+    {
+      "label": "vllm-deepseek-streaming 成员题",
       "url": "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5",
       "role": "data"
-    },
-    {
-      "label": "AIHOT Factory 报道",
-      "url": "https://aihot.news/items/um0w20znu53rsuvwpwr7c75mb",
-      "role": "vendor-report"
     }
   ],
-  "related": [],
+  "related": [
+    {
+      "id": "terminal-bench-4-1",
+      "label": "Terminal-Bench 4.1",
+      "detail": "Factory EII 成员：26 项（43%）。",
+      "sourceUrls": [
+        "https://factory.com/news/factory-enterprise-intelligence-index"
+      ]
+    },
+    {
+      "id": "deep-swe-v1-1",
+      "label": "DeepSWE 1.1",
+      "detail": "Factory EII 成员：14 项（23%）。",
+      "sourceUrls": [
+        "https://factory.com/news/factory-enterprise-intelligence-index"
+      ]
+    },
+    {
+      "id": "skillsbench",
+      "label": "SkillsBench 1.1",
+      "detail": "Factory EII 成员：5 项（8%）；指数还含 SlopCodeBench 10 项、DevOps-Gym 6 项。",
+      "sourceUrls": [
+        "https://factory.com/news/factory-enterprise-intelligence-index"
+      ]
+    }
+  ],
   "verifiedAt": "2026-12-24",
   "updatedAt": "2026-12-24",
-  "sampleSet": {
-    "retrievedAt": "2026-12-24",
-    "samples": [
-      {
-        "id": "vllm-deepseek-streaming",
-        "title": "Terminal-Bench：修复流式文本与工具调用解析",
-        "type": "code",
-        "promptOrigin": "editorial",
-        "prompt": "Factory 图 7 指向的 vllm-deepseek-streaming 任务：修复流式文本与工具调用解析顺序，让验证器测试通过。",
-        "raw": "Factory 图 7 指向 vllm-deepseek-streaming：修复流式文本与工具调用解析顺序，验证器测试验收。",
-        "answer": "作者同题 Kimi K3.1 Pro 低/高/最高档 3/3、2/3、1/3；不是整榜。",
-        "explanation": "Factory 图 7 指向的上游 Terminal-Bench 题；只展示任务和作者成绩，不是 61 项整体结果。",
-        "source": "https://factory.com/news/factory-enterprise-intelligence-index",
-        "references": [
-          {
-            "label": "Factory 首发文章",
-            "url": "https://factory.com/news/factory-enterprise-intelligence-index"
-          },
-          {
-            "label": "vllm-deepseek-streaming 上游题",
-            "url": "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5"
-          }
-        ],
-        "license": "只链上游题、报告和规则；保留各上游原卡。",
-        "split": "fixed upstream Terminal-Bench task",
-        "excerpt": true
-      }
-    ]
-  }
+  "researchNotes": [
+    {
+      "text": "2026-12-24 重写：补 v1.0 五套件计数、K=3/avg@3、credits；metric 改为 mixed（通过率 vs credits）；样例改为 Harbor 官方成员入口；删除图 7 转述和单题成绩。",
+      "sourceUrls": [
+        "https://factory.com/news/factory-enterprise-intelligence-index",
+        "https://factory.com/enterprise-intelligence-index",
+        "https://hub.harborframework.com/orgs/terminal-bench/tasks/vllm-deepseek-streaming/5"
+      ]
+    }
+  ]
 }

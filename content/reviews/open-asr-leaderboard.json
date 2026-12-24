@@ -1,26 +1,28 @@
 {
   "benchmarkId": "open-asr-leaderboard",
   "reviewedAt": "2026-12-24",
-  "contentSha256": "899e0dc2b916afbba5e0b014aa1a3d07d2e6a94905ea006d134d43fe998f9347",
+  "contentSha256": "e4187d51f197494c53ab561ed16de4f03fad8660f9618db90c14e75ae6f61980",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "把语音转成文字，比较哪个语音识别模型听得更准；短句、长句和多语言分别算词错误率（WER）。",
-        "task": "输入语音并输出逐字转录；按短英语、长英语和多语种三条轨道分别计算词错误率（WER）。",
+        "summary": "Hugging Face 的开放 ASR 榜单，按英文短音频、英文长音频和多语种三轨比较 WER 与 RTFx。",
+        "task": "输入语音并输出逐字转录；在英文短音频（<30 秒）、英文长音频（>30 秒）和多语种短音频三条轨道上，用统一文本归一化计算 WER 并按轨道平均，另报 RTFx；成员是既有数据集，不是新题库。",
         "sourceUrls": [
           "https://arxiv.org/abs/2510.06961",
-          "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about"
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+          "https://huggingface.co/blog/open-asr-leaderboard"
         ]
       },
       "observed": {
-        "location": "官方定义与来源页",
-        "finding": "已对照官方定义、任务描述与版本说明。"
+        "location": "arXiv 2510.06961 v4 摘要与 §2；HF 2025-11 博客",
+        "finding": "三轨为英文短音频、英文长音频、多语种短音频；论文 v4 记录 12 个数据集、86 个系统、26 家机构。"
       },
       "evidence": [
         "https://arxiv.org/abs/2510.06961",
-        "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about"
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+        "https://huggingface.co/blog/open-asr-leaderboard"
       ],
       "reason": null
     },
@@ -28,21 +30,23 @@
       "field": "taskContract",
       "status": "passed",
       "claim": {
-        "input": "短英语、长英语、多语种三条轨道的语音输入。",
-        "output": "逐字转录。",
-        "environment": "同一运行环境下，按语种适用口径归一化转录后计 WER，三条轨道分别报告。",
+        "input": "三条轨道的语音输入：英文短音频（<30 秒）、英文长音频（>30 秒）、多语种短音频（当前德语、法语、意大利语、西班牙语、葡萄牙语）。",
+        "output": "逐字转录文本。",
+        "environment": "统一文本归一化后计算 WER；同一环境测量 RTFx；公开主榜按轨道对各数据集取平均；2026-05 起另有不公开私有轨，默认不计入公开主榜。",
         "sourceUrls": [
           "https://arxiv.org/abs/2510.06961",
-          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+          "https://huggingface.co/blog/open-asr-leaderboard"
         ]
       },
       "observed": {
-        "location": "官方任务与环境说明",
-        "finding": "已核对输入、输出与运行环境。"
+        "location": "论文 §2.1–2.3 与 §2.5",
+        "finding": "输入音频、输出逐字转写；WER 统一归一化后按轨道宏平均；RTFx 另报；外部 PR 提交脚本、HF 验证运行。"
       },
       "evidence": [
         "https://arxiv.org/abs/2510.06961",
-        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+        "https://huggingface.co/blog/open-asr-leaderboard"
       ],
       "reason": null
     },
@@ -50,38 +54,49 @@
       "field": "dataProfile",
       "status": "passed",
       "claim": {
-        "summary": "三轨 ASR 榜单，成员来自已有公开语音数据集。",
+        "summary": "Open ASR 是榜单，不是新题集：公开主榜按三条轨道聚合 12 个既有数据集；2026-05 另加不公开的私有数据轨，默认主榜仍按公开数据平均。",
         "disclosure": "partial",
         "scale": [
-          "三轨：短英语、长英语、多语种。",
-          "LibriSpeech test.clean 首条 34.955 秒。"
+          "公开主榜 12 个数据集（论文 v4 摘要口径）；3 条轨道：英文短音频、英文长音频、多语种短音频。",
+          "论文 v4 记录 86 个系统、2026-03-27 的 26 家机构快照；榜单继续增长。"
         ],
         "splits": [
-          "按短英语、长英语和多语种分轨。"
+          "英文短音频：ESB 数据集（AMI、Earnings22、GigaSpeech、LibriSpeech clean/other、SPGISpeech、TED-LIUM v3、VoxPopuli）。",
+          "多语种短音频：CoVoST-2、FLEURS、MLS；英文长音频：CORAAL、Earnings21、Earnings22、TED-LIUM v3（Earnings22、TED-LIUM v3 跨短/长轨）。"
         ],
         "fields": [
-          "音频、参考转录、WER 与运行环境。"
+          "音频、参考转录、数据集与轨道标签；公开榜报告 WER 与 RTFx；私有轨只公开汇总指标。"
         ],
         "files": [
-          "LibriSpeech、FLEURS 等已有 ASR 数据集的固定版本。"
+          "聚合测试数据集 hf-audio/open-asr-leaderboard；各成员数据卡；评测代码仓库 huggingface/open_asr_leaderboard。"
         ],
         "sourceUrls": [
           "https://arxiv.org/abs/2510.06961",
-          "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about",
-          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+          "https://huggingface.co/blog/open-asr-leaderboard",
+          "https://huggingface.co/blog/open-asr-leaderboard-private-data"
         ]
       },
       "observed": {
-        "location": "官方数据规模与披露页",
-        "finding": "已核对公开规模、划分与披露范围。",
+        "location": "论文 Table 1 与 HF 聚合数据卡",
+        "finding": "公开主榜 12 个数据集；ESB、Multilingual、Long-form 三组；论文 v4 记录 86 个系统；2026-05 私有轨另列。",
         "scaleNumbers": [
-          "34.955"
+          "12",
+          "4",
+          "3",
+          "4",
+          "86",
+          "2026",
+          "03",
+          "27",
+          "26"
         ]
       },
       "evidence": [
         "https://arxiv.org/abs/2510.06961",
-        "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about",
-        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+        "https://huggingface.co/blog/open-asr-leaderboard",
+        "https://huggingface.co/blog/open-asr-leaderboard-private-data"
       ],
       "reason": null
     },
@@ -89,22 +104,26 @@
       "field": "dataAccess",
       "status": "passed",
       "claim": {
-        "status": "public",
+        "status": "partial",
         "requirements": [
-          "固定数据卡与成员数据集可公开浏览。",
-          "音频只通过链接获取，不保留临时缓存签名地址。"
+          "公开主榜的榜单、聚合数据卡和成员数据卡可查。",
+          "私有轨数据不公开，由 Hugging Face 运行；默认不计入公开主榜。"
         ],
-        "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+        "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
         "sourceUrls": [
-          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+          "https://huggingface.co/blog/open-asr-leaderboard-private-data"
         ]
       },
       "observed": {
-        "location": "官方数据访问入口",
-        "finding": "已核对访问方式与限制。"
+        "location": "HF Space、数据卡与 2026-05 私有轨公告",
+        "finding": "公开主榜与数据卡可查；私有轨不公开，由 HF 运行，默认不计入公开主榜。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+        "https://huggingface.co/blog/open-asr-leaderboard-private-data"
       ],
       "reason": null
     },
@@ -113,22 +132,24 @@
       "status": "passed",
       "claim": {
         "status": "unknown",
-        "license": "各成员数据集与上游语料有各自许可；固定数据卡登记 LibriSpeech CC BY 4.0。",
-        "scope": "本站只整理公开三轨协议和榜单入口，不复制音频。",
+        "license": "各成员数据集许可不同；聚合数据卡与代码仓库各有条款；LibriSpeech 等单条音频的许可不能外推为全部成员。",
+        "scope": "只整理榜单协议、版本和入口；不复制成员音频或完整数据。",
         "boundaries": [
-          "音频与参考转录需逐数据集核对许可。",
-          "不保留临时缓存签名地址。"
+          "12 个数据集分属不同上游，需逐个核对许可。",
+          "私有轨数据不公开，不能把公开数据卡当作其授权。"
         ],
         "sourceUrls": [
-          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+          "https://arxiv.org/abs/2510.06961"
         ]
       },
       "observed": {
-        "location": "官方许可或条款页",
-        "finding": "已核对复用许可与转载边界。"
+        "location": "HF 数据卡与论文 §2.2 许可列",
+        "finding": "成员数据集许可不同；LibriSpeech 等单条许可不能外推；只整理协议和入口。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+        "https://arxiv.org/abs/2510.06961"
       ],
       "reason": null
     },
@@ -136,23 +157,23 @@
       "field": "sampleAccess",
       "status": "passed",
       "claim": {
-        "status": "local",
-        "reason": "添加了 LibriSpeech test.clean 第 0 条真实转写样例；音频只通过链接获取。",
-        "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+        "status": "official",
+        "reason": "Open ASR 没有独立题集；样例来自 12 个成员数据集。官方榜单和聚合数据卡可查看；不把单条 LibriSpeech 记录当作整个榜单的案例。",
+        "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
         "sourceUrls": [
-          "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about",
-          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
-          "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=librispeech&split=test.clean&offset=0&length=1"
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+          "https://huggingface.co/blog/open-asr-leaderboard"
         ]
       },
       "observed": {
-        "location": "官方案例入口",
-        "finding": "已核对样例入口、媒体与许可边界。"
+        "location": "HF Space、聚合数据卡与论文 §2",
+        "finding": "榜单无独立题集；样例来自 12 个成员数据集；不把 LibriSpeech 单行当整个榜单案例；官方入口可查看。"
       },
       "evidence": [
-        "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about",
-        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
-        "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=librispeech&split=test.clean&offset=0&length=1"
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
+        "https://huggingface.co/blog/open-asr-leaderboard"
       ],
       "reason": null
     },
@@ -160,21 +181,21 @@
       "field": "metric",
       "status": "passed",
       "claim": {
-        "name": "WER（三轨分别报告）",
-        "description": "归一化转写后按语种适用口径计 WER；三轨分开，同环境运行；不要把各轨模型平均名次称作 WER。",
-        "direction": "higher",
+        "name": "WER 与 RTFx（三轨分别报告）",
+        "description": "WER 在统一文本归一化后计算，再按轨道对各数据集取平均，越低越好；RTFx = 音频总时长 / 转写时间，越高越快。三轨分别报告，不合成一个总名次；2026-05 私有轨默认不计入公开主榜。",
+        "direction": "mixed",
         "sourceUrls": [
           "https://arxiv.org/abs/2510.06961",
-          "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about"
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
         ]
       },
       "observed": {
-        "location": "官方评分说明",
-        "finding": "已核对指标定义、方向与聚合口径。"
+        "location": "论文 §2.3 与 HF Space WER/RTFx 说明",
+        "finding": "WER 越低越好；RTFx 越高越好；按轨道分别报告，不合成总名次；私有轨默认不计入。"
       },
       "evidence": [
         "https://arxiv.org/abs/2510.06961",
-        "https://hf-audio-open-asr-leaderboard.hf.space/?tab=about"
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
       ],
       "reason": null
     }

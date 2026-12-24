@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-24 · 修复六张榜单/指数卡与内容护栏
+
+- 修改原因：六张 intake 卡把“榜单/指数/竞技场/报告”写成了“单个 benchmark 加一条成员数据”；Open ASR 的 WER 方向写反，Harness 停在 v0.1.16，部分案例没有音频/视频/原题，核验记录是批量模板。
+- 修改内容：
+  - 重写 `open-asr-leaderboard`、`higgsfield-arena-code-to-video-llm`、`aa-capability-indexes`、`factory-enterprise-intelligence-index`、`harness-leaderboard`、`epoch-automation-reports` 六张卡：补齐榜单定义、成员/权重、指标方向、版本与来源；移除无法核验的成员/宣传/转述样例；Harness 改用 `composition` 连接 Terminal-Bench 2.1 与 DeepSWE 1.1；Epoch 改用官方完整 prompt 并标明单题分不是全榜。
+  - 新增 `src/content/metricDirection.ts` 与 `src/content/sampleMedia.ts`，接入 `entrySchema`：拦截 WER/延迟/credits 方向写反、听/看媒体却没有附件。
+  - `scripts/new-card-review.ts` 拒绝模板化的核验位置/结论；六份 review 改为字段级具体证据。
+  - 新增 `tests/guardrails.test.ts`、`tests/leaderboard-cards.test.ts`，并在 `tests/content.test.ts` 增加模板核验回归；更新 `docs/CONTENT_MAINTENANCE.md` 的榜单/指数写法。
+- 影响范围：公开条目仍为 692 条；六个详情页的样例/评分/版本内容变化；后续新卡会受方向、媒体和核验模板校验。
+
 ## 2026-12-23 · 添加百度搜索资源平台所有权验证标签
 
 - 修改原因：完成 `https://benchmark.wplus.top/` 在百度搜索资源平台的站点验证。

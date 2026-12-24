@@ -131,6 +131,18 @@ test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直�
   const unrelated = structuredClone(review);
   unrelated.results[0].evidence = ["https://example.org/unrelated"];
   assert.throws(() => checkReview(entry, unrelated), /未登记/);
+  const cannedLocation = structuredClone(review);
+  cannedLocation.results[0].observed = {
+    location: "官方定义与来源页",
+    finding: "已核对输入、输出与运行环境。",
+  };
+  assert.throws(() => checkReview(entry, cannedLocation), /核验位置过于笼统/);
+  const cannedFinding = structuredClone(review);
+  cannedFinding.results[0].observed = {
+    location: "原始论文 §2",
+    finding: "已对照官方定义、任务描述与版本说明。",
+  };
+  assert.throws(() => checkReview(entry, cannedFinding), /核验结论过于笼统/);
   assert.throws(() => checkReview({ ...entry, version: "新版本" }, review), /内容已变更/);
   const wrong = structuredClone(draft);
   wrong.dataProfile.scale = ["9,999,999 张图，999 种语言。"];
