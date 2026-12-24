@@ -3,7 +3,7 @@ import type { Benchmark } from "../types/benchmark";
 
 export function sampleSectionTitle(item: Benchmark) {
   if (item.composition) return "组成案例";
-  return item.sampleAccess.status === "local" ? "真实案例" : "站内样例";
+  return item.sampleAccess.status === "local" ? "真实案例" : "站内案例";
 }
 
 /** 按真实动作命名；许可或申请状态先展示获取说明。 */

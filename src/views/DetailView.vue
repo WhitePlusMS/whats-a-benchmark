@@ -198,7 +198,7 @@ useHead(() => {
         </template>
       </SampleViewer>
       <div v-else class="empty-state">
-        <p>本站暂未收录站内样例。</p>
+        <p>本站暂未收录站内案例。</p>
         <RouterLink
           class="secondary-button"
           :to="{ path: route.path, query: route.query, hash: '#sample-access' }"
@@ -243,8 +243,10 @@ useHead(() => {
       </details>
     </section>
 
-    <section id="sample-access" class="detail-section">
-      <h2 class="case-section-heading">样例获取</h2>
+    <section id="sample-access" class="detail-section reader-section">
+      <div class="reader-title">
+        <h2>样例获取</h2>
+      </div>
       <SampleViewer
         :key="item.id + '-sample-access'"
         :item="item"

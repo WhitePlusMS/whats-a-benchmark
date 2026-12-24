@@ -428,7 +428,7 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
         ).some((card) => !card.querySelector("p")),
       };
     }, html);
-    assert.equal(actual.title, "样例", item.id);
+    assert.equal(actual.title, "案例", item.id);
     assert.deepEqual(
       actual.sections,
       ["#samples", "#sample-access", "#score", "#data"],
