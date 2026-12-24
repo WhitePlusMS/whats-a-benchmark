@@ -26,15 +26,6 @@ export function sampleExternalUrl(item: Benchmark) {
   return item.sampleAccess.url || item.sampleAccess.sourceUrls[0];
 }
 
-/** Whether the card's official entry is the same URL as its first on-site sample record. */
-export function sampleEntryMatchesSource(item: {
-  sampleAccess: Pick<Benchmark["sampleAccess"], "url" | "sourceUrls">;
-  sampleSource?: string;
-}) {
-  const official = item.sampleAccess.url || item.sampleAccess.sourceUrls[0];
-  return !!item.sampleSource && official === item.sampleSource;
-}
-
 /** 指数只展示明确组成项的原样例；普通关联、子集和衍生关系不继承题目。 */
 export function compositionSample<T extends { id: string; sampleCount: number; sampleAccess: Pick<Benchmark["sampleAccess"], "status"> }>(
   item: { id: string; composition?: { items: { id: string }[] } },

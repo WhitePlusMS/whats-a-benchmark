@@ -287,7 +287,6 @@ export function publicProjection(
       ...entry,
       includedOn: inclusionDates.get(entry.id),
       sampleCount: sampleSet?.samples.length || 0,
-      sampleSource: sampleSet?.samples[0]?.source,
     }));
   const brandIds = new Set(
     workspace.entries.flatMap((entry) => entry.brandIds),

@@ -434,6 +434,7 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
       ["#samples", "#sample-access", "#score", "#data"],
       item.id,
     );
+    assert.ok(actual.url, item.id);
     assert.ok(actual.heading, item.id);
     assert.equal(actual.emptyGroup, false, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
@@ -455,21 +456,30 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
   }
 });
 
-test("样例来源与官方入口同源时不重复显示官方按钮", async (t) => {
+test("样例获取始终有官方按钮，记录来源在样例底部", async (t) => {
   const page = await visit("/benchmarks/open-asr-leaderboard/");
   t.after(() => page.close());
-  const openLink = page.locator("#sample-access .external-sample > a");
-  await openLink.waitFor();
-  assert.equal((await openLink.innerText()).trim(), "查看官方入口");
-
-  await page.goto(origin + "/benchmarks/aa-capability-indexes/");
-  await page.locator("#sample-access .external-sample").waitFor();
-  assert.equal(await page.locator("#sample-access .external-sample > a").count(), 0);
-  assert.match(
-    await page.locator("#sample-access .external-sample").innerText(),
-    /官方入口与本条记录来源相同/,
+  assert.equal(
+    await page.locator("#sample-access .external-sample > a").count(),
+    1,
   );
-  assert.match(await page.locator("#samples").innerText(), /本条记录来源/);
+  assert.equal(
+    await page.locator("#samples .lesson-foot").first().locator("a").count(),
+    0,
+  );
+  assert.equal(
+    (await page.locator("#samples .lesson-record-source a").innerText()).trim(),
+    "本条记录来源",
+  );
+  await page.goto(origin + "/benchmarks/aa-capability-indexes/");
+  assert.equal(
+    await page.locator("#sample-access .external-sample > a").count(),
+    1,
+  );
+  assert.equal(
+    (await page.locator("#sample-access .external-sample > a").innerText()).trim(),
+    "查看官方入口",
+  );
 });
 
 test("首页只请求附近标识，滚动到远处后可以加载和解码", async t => {

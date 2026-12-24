@@ -40,9 +40,6 @@ const uid = useId();
     >
       <Icon name="files" :size="15" />记录与许可 <Icon name="down" :size="13" />
     </button>
-    <a :href="current.source" target="_blank" rel="noreferrer"
-      >本条记录来源 <Icon name="up" :size="15"
-    /></a>
   </div>
   <div :id="uid + '-raw'" class="lesson-expand" :hidden="!rawOpen">
     <template v-if="rawOpen">
@@ -106,5 +103,10 @@ const uid = useId();
         >{{ refLink.label }} ↗</a
       >
     </div>
+  </div>
+  <div class="lesson-foot lesson-record-source">
+    <a :href="current.source" target="_blank" rel="noreferrer"
+      >本条记录来源 <Icon name="up" :size="15"
+    /></a>
   </div>
 </template>
