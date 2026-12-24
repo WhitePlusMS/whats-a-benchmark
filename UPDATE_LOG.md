@@ -4,8 +4,9 @@
 
 - 修改原因：六张 intake 卡把“榜单/指数/竞技场/报告”写成了“单个 benchmark 加一条成员数据”；Open ASR 的 WER 方向写反，Harness 停在 v0.1.16，部分案例没有音频/视频/原题，核验记录是批量模板。
 - 修改内容：
-  - 重写 `open-asr-leaderboard`、`higgsfield-arena-code-to-video-llm`、`aa-capability-indexes`、`factory-enterprise-intelligence-index`、`harness-leaderboard`、`epoch-automation-reports` 六张卡：补齐榜单定义、成员/权重、指标方向、版本与来源；移除无法核验的成员/宣传/转述样例；Harness 改用 `composition` 连接 Terminal-Bench 2.1 与 DeepSWE 1.1；Epoch 改用官方完整 prompt 并标明单题分不是全榜。
+  - 重写 `open-asr-leaderboard`、`higgsfield-arena-code-to-video-llm`、`aa-capability-indexes`、`factory-enterprise-intelligence-index`、`harness-leaderboard`、`epoch-automation-reports` 六张卡：补齐榜单定义、成员/权重、指标方向、版本与来源；移除无法核验的宣传/转述样例；Harness 改用 `composition` 连接 Terminal-Bench 2.1 与 DeepSWE 1.1；Epoch 改用官方完整 prompt 并标明单题分不是全榜。
   - 六张详情页首屏补充 `benchmarkDetailIntros` 编辑说明，避免核心信息只藏在折叠区；Open ASR 首屏直接显示三轨、12 个数据集、86 个系统、WER/RTFx 与私有轨。
+  - 对照现有 `AA Multilingual Index`、`AA Speech-to-Speech Index v2.1`、`InclusionMed Index` 等卡，恢复 AA Capability Indexes、Open ASR、Factory EII 的成员样例（标题/说明明确标注成员，来源固定到 CSV、数据集版本或 Terminal-Bench commit）；Higgsfield 保持样例获取，Harness 保持组成案例，Epoch 保持真实案例。首屏说明保留。
   - 新增 `src/content/metricDirection.ts` 与 `src/content/sampleMedia.ts`，接入 `entrySchema`：拦截 WER/延迟/credits 方向写反、听/看媒体却没有附件。
   - `scripts/new-card-review.ts` 拒绝模板化的核验位置/结论；六份 review 改为字段级具体证据。
   - 新增 `tests/guardrails.test.ts`、`tests/leaderboard-cards.test.ts`，并在 `tests/content.test.ts` 增加模板核验回归；更新 `docs/CONTENT_MAINTENANCE.md` 的榜单/指数写法。
