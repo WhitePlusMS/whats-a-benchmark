@@ -328,7 +328,7 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
   assert.match(shared, /<ArcGrid/);
   assert.match(details, /pilots\[/);
   assert.ok(pilots["arc-agi-2"]?.component);
-  assert.match(card, /#samples/);
+  assert.match(card, /sampleTarget\(item\)/);
 });
 
 test("ARC 非首格绘色不会重置键盘 Tab 位置，实际尺寸变动才重置", async () => {

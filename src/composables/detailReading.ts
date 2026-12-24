@@ -1,7 +1,7 @@
 import { useRoute } from "vue-router";
 import { watch, ref, type Ref } from "vue";
 
-export const sections = ["samples", "score", "data"] as const;
+export const sections = ["samples", "sample-access", "score", "data"] as const;
 export type DetailSection = (typeof sections)[number];
 
 // 定稿的滚动容差，单位为 CSS px。它们与页眉、导航和锚点留白的尺寸无关。

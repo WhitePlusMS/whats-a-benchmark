@@ -537,7 +537,7 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   const [card] = publicProjection(workspace).catalog;
   assert.equal(card?.status, "published");
   assert.equal(card.sampleCount, 0);
-  assert.equal(sampleAction(card), "查看样例获取方式");
+  assert.equal(sampleAction(card), "查看样例获取");
   files = await listFiles(output);
   assert(!files.includes("samples/gsm8k.json") && !files.includes(shared.path));
   assert(!files.includes("licenses/gsm8k.txt"));

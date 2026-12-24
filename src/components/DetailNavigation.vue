@@ -2,19 +2,18 @@
 import { ChevronsDownUp, ChevronsUpDown } from "@lucide/vue";
 import { sections, type DetailSection } from "../composables/detailReading";
 import { useRoute } from "vue-router";
-import { computed } from "vue";
 const route = useRoute();
-const props = defineProps<{
-  first: string;
+defineProps<{
   active: DetailSection;
   allShown: boolean;
 }>();
 defineEmits<{ toggle: [] }>();
-const labels = computed(() => ({
-  samples: props.first,
+const labels = {
+  samples: "样例",
+  "sample-access": "样例获取",
   score: "评分解读",
   data: "数据与来源",
-}));
+} as const;
 </script>
 <template>
   <nav class="detail-nav" aria-label="详情导航">
@@ -35,7 +34,7 @@ const labels = computed(() => ({
     </RouterLink>
     <button
       type="button"
-      aria-controls="samples score data"
+      aria-controls="samples sample-access score data"
       :aria-expanded="allShown"
       @click="$emit('toggle')"
       :aria-label="allShown ? '收起全部详情' : '展开全部详情'"

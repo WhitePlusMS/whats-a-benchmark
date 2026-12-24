@@ -23,6 +23,7 @@ const props = defineProps<{
   detailId?: string;
   wideVisual?: boolean;
   guide?: boolean;
+  accessOnly?: boolean;
 }>();
 const emit = defineEmits<{ settled: [] }>();
 const slots = defineSlots<{
@@ -37,7 +38,10 @@ const initial = useSamplePreview(props.item);
 const preview = computed(() => initial?.previews?.[props.item.id]);
 const viewer = useSampleViewer(
   () => props.item.id,
-  () => ready.value && props.item.sampleAccess.status === "local",
+  () =>
+    ready.value &&
+    !props.accessOnly &&
+    props.item.sampleAccess.status === "local",
   baseUrl,
 );
 const { selectSample, setMode } = createSampleLocation(
@@ -148,7 +152,7 @@ onMounted(() => {
 </script>
 <template>
   <div
-    v-if="item.sampleAccess.status !== 'local'"
+    v-if="accessOnly || item.sampleAccess.status !== 'local'"
     class="external-sample"
     :class="{ 'is-private': item.sampleAccess.status === 'private' }"
   >

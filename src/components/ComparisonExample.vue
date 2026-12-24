@@ -3,6 +3,7 @@ import { benchmarkPath } from "../lib/paths";
 import { computed, ref } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
+import { sampleTarget } from "../lib/sampleAccess";
 import { useSamplePreview } from "../composables/samplePreview";
 import { useSampleLoader } from "../composables/sampleLoader";
 import Icon from "./Icon.vue";
@@ -20,7 +21,7 @@ const current = computed(() => data.value?.samples[index.value] ?? initial?.prev
 const destination = computed(() => ({
   path: benchmarkPath(props.item.id),
   query: { sample: current.value?.id },
-  hash: "#samples",
+  hash: sampleTarget(props.item),
 }));
 </script>
 
@@ -79,7 +80,13 @@ const destination = computed(() => ({
     </div>
     <p v-else>正在读取样例…</p>
     <RouterLink class="text-link" :to="destination"
-      >{{ current ? "查看案例与出处" : "查看样例说明" }}
+      >{{
+        current
+          ? "查看案例与出处"
+          : item.composition
+            ? "查看组成案例"
+            : "查看样例获取"
+      }}
       <Icon name="up" :size="15"
     /></RouterLink>
   </article>

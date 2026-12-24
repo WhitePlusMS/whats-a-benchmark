@@ -111,13 +111,6 @@ useHead(() => {
     />
 
     <DetailNavigation
-      :first="
-        item.composition
-          ? '组成案例'
-          : item.sampleAccess.status === 'local'
-            ? '真实案例'
-            : '样例获取'
-      "
       :active="activeSection"
       :all-shown="allShown"
       @toggle="toggleFolds"
@@ -146,12 +139,7 @@ useHead(() => {
             />
           </p>
         </div>
-        <h2
-          class="case-section-heading"
-          v-if="item.composition || item.sampleAccess.status !== 'local'"
-        >
-          {{ sampleTitle }}
-        </h2>
+        <h2 class="case-section-heading">{{ sampleTitle }}</h2>
       </div>
       <template v-if="item.composition">
         <!-- 组成项没有站内样例时，只展示入口，不承诺下方存在真实案例。 -->
@@ -193,7 +181,7 @@ useHead(() => {
         </div>
       </template>
       <SampleViewer
-        v-else
+        v-else-if="item.sampleAccess.status === 'local'"
         :key="item.id"
         :item="item"
         :wide-visual="!!pilot && pilot.wide !== false"
@@ -209,6 +197,14 @@ useHead(() => {
           </KeepAlive>
         </template>
       </SampleViewer>
+      <div v-else class="empty-state">
+        <p>本站暂未收录站内样例。</p>
+        <RouterLink
+          class="secondary-button"
+          :to="{ path: route.path, query: route.query, hash: '#sample-access' }"
+          >查看样例获取</RouterLink
+        >
+      </div>
       <SampleDiagram v-if="item.diagram" :diagram="item.diagram" />
       <details class="reader-row task-row" id="definition">
         <summary>
@@ -245,6 +241,15 @@ useHead(() => {
           </dl>
         </div>
       </details>
+    </section>
+
+    <section id="sample-access" class="detail-section">
+      <h2 class="case-section-heading">样例获取</h2>
+      <SampleViewer
+        :key="item.id + '-sample-access'"
+        :item="item"
+        access-only
+      />
     </section>
 
     <DetailScore :item="item" />

@@ -2,17 +2,24 @@ import { legacySampleLinks } from "../content/legacySampleLinks";
 import type { Benchmark } from "../types/benchmark";
 
 export function sampleSectionTitle(item: Benchmark) {
-  if (item.composition) return "组成评测的样例";
-  return item.sampleAccess.status === "local" ? "真实案例" : "样例与获取方式";
+  if (item.composition) return "组成案例";
+  return item.sampleAccess.status === "local" ? "真实案例" : "站内样例";
 }
 
 /** 按真实动作命名；许可或申请状态先展示获取说明。 */
 type SampleLink = { composition?: unknown; sampleAccess: Pick<Benchmark["sampleAccess"], "status">; embodied?: { taskExample?: unknown } };
 export function sampleAction(item: SampleLink) {
-  if (item.composition) return "查看组成样例";
+  if (item.composition) return "查看组成案例";
   if (item.sampleAccess.status === "local") return "查看真实案例";
   if (item.embodied?.taskExample) return "查看任务示例";
-  return "查看样例获取方式";
+  return "查看样例获取";
+}
+
+/** 站内案例进入样例页；没有站内案例时进入始终存在的样例获取页。 */
+export function sampleTarget(item: SampleLink) {
+  return item.composition || item.sampleAccess.status === "local"
+    ? "#samples"
+    : "#sample-access";
 }
 
 export function sampleExternalUrl(item: Benchmark) {

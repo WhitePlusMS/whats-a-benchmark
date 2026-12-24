@@ -416,7 +416,7 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
     );
     const actual = await page.evaluate((html) => {
       const doc = new DOMParser().parseFromString(html, "text/html");
-      const link = doc.querySelector("#samples .external-sample > a");
+      const link = doc.querySelector("#sample-access .external-sample > a");
       return {
         title: doc.querySelector(".detail-nav a")?.textContent?.trim(),
         sections: Array.from(doc.querySelectorAll<HTMLAnchorElement>(".detail-nav a"),a=>"#"+a.getAttribute("href")?.split("#")[1]),
@@ -428,16 +428,12 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
         ).some((card) => !card.querySelector("p")),
       };
     }, html);
-    assert.equal(
-      actual.title,
-      item.composition
-        ? "组成案例"
-        : item.sampleAccess.status === "local"
-          ? "真实案例"
-          : "样例获取",
+    assert.equal(actual.title, "样例", item.id);
+    assert.deepEqual(
+      actual.sections,
+      ["#samples", "#sample-access", "#score", "#data"],
       item.id,
     );
-    assert.deepEqual(actual.sections, ["#samples","#score","#data"], item.id);
     assert.ok(actual.heading, item.id);
     assert.equal(actual.emptyGroup, false, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
@@ -817,7 +813,7 @@ test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏�
       ),
       String(width),
     );
-    assert.equal(await page.locator(".detail-nav a").count(), 3);
+    assert.equal(await page.locator(".detail-nav a").count(), 4);
   }
 });
 
@@ -993,7 +989,7 @@ test("切回桌面时筛选栏尚未挂载，列表仍占正文列", async (t) =
 });
 
 test("调整公共变量后，案例、评分、数据和任务行同步采用新规范", async (t) => {
-  const page = await visit("/benchmarks/3dsrbench/");
+  const page = await visit("/benchmarks/pipecat-stt-benchmark/");
   t.after(() => page.close());
   await page.locator(".lesson-layout").waitFor();
   const applied = await page.evaluate(() => {
@@ -1139,7 +1135,7 @@ test("调整锚点留白不改变章节高亮的 46px 提前量", async (t) => {
     );
   });
   for (const [distance, section] of [
-    [52, "samples"],
+    [52, "sample-access"],
     [44, "score"],
   ] as const) {
     await page.evaluate((distance) => {
