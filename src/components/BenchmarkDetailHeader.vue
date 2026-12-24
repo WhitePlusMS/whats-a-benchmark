@@ -45,7 +45,10 @@ const statusTone = computed(() => {
 
 const lead = computed(() => intro.value?.lead ?? props.item.subtitle);
 const summary = computed(
-  () => intro.value?.summary ?? props.item.officialDefinition.summary,
+  () =>
+    intro.value?.summary ??
+    props.item.officialDefinition.overview ??
+    props.item.officialDefinition.summary,
 );
 
 // 头部快捷入口：让工程师首屏就能定位数据集与可浏览的代码仓库，不把完整许可说明堆到首屏。

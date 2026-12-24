@@ -5,7 +5,7 @@
 - 修改原因：六张 intake 卡把“榜单/指数/竞技场/报告”写成了“单个 benchmark 加一条成员数据”；Open ASR 的 WER 方向写反，Harness 停在 v0.1.16，部分案例没有音频/视频/原题，核验记录是批量模板。
 - 修改内容：
   - 重写 `open-asr-leaderboard`、`higgsfield-arena-code-to-video-llm`、`aa-capability-indexes`、`factory-enterprise-intelligence-index`、`harness-leaderboard`、`epoch-automation-reports` 六张卡：补齐榜单定义、成员/权重、指标方向、版本与来源；移除无法核验的宣传/转述样例；Harness 改用 `composition` 连接 Terminal-Bench 2.1 与 DeepSWE 1.1；Epoch 改用官方完整 prompt 并标明单题分不是全榜。
-  - 六张详情页首屏补充 `benchmarkDetailIntros` 编辑说明，避免核心信息只藏在折叠区；Open ASR 首屏直接显示三轨、12 个数据集、86 个系统、WER/RTFx 与私有轨。
+  - 六张详情页首屏的长说明移入卡片 JSON 的 `officialDefinition.overview`；详情头部直接显示 overview，`benchmarkDetailIntros.ts` 不再为这六条硬编码。Open ASR 首屏显示三轨、12 个数据集、86 个系统、WER/RTFx 与私有轨。
   - 对照现有 `AA Multilingual Index`、`AA Speech-to-Speech Index v2.1`、`InclusionMed Index` 等卡，恢复 AA Capability Indexes、Open ASR、Factory EII 的成员样例（标题/说明明确标注成员，来源固定到 CSV、数据集版本或 Terminal-Bench commit）；Higgsfield 保持官方入口，Harness 保持组成案例，Epoch 保持真实案例。首屏说明保留。
   - 详情页固定拆分 `案例` 与 `样例获取` 两个 tab：`案例` 内按真实案例/组成案例/无站内案例空态显示；`样例获取` 始终展示 `sampleAccess` 的原因、状态与官方入口，并复用平台 `reader-section`/`reader-title` 的栏目标题间距。目录按钮按状态分别跳转，`样例获取` 不再作为第三种案例状态。
   - 新增 `src/content/metricDirection.ts` 与 `src/content/sampleMedia.ts`，接入 `entrySchema`：拦截 WER/延迟/credits 方向写反、听/看媒体却没有附件。

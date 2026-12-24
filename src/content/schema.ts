@@ -581,6 +581,7 @@ const entryStructure = z
     officialDefinition: z.strictObject({
       summary: text,
       task: text,
+      overview: text.optional(),
       sourceUrls: evidenceUrls,
     }),
     taskContract: z.strictObject({

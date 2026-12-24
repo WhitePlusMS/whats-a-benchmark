@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { benchmarkDetailIntros } from "../src/content/benchmarkDetailIntros";
 import { entrySchema } from "../src/content/schema";
 
 function card(id: string) {
@@ -99,7 +98,7 @@ test("Harness Leaderboard 用 composition 连接两个上游，并更新到 v0.1
   assert.match(entry.dataProfile.scale.join(" "), /7 个模型/);
 });
 
-test("六张榜单卡在首屏都有可读的榜单说明", () => {
+test("六张榜单卡在首屏都有可读的概况", () => {
   for (const id of [
     "open-asr-leaderboard",
     "higgsfield-arena-code-to-video-llm",
@@ -108,9 +107,9 @@ test("六张榜单卡在首屏都有可读的榜单说明", () => {
     "harness-leaderboard",
     "epoch-automation-reports",
   ]) {
-    const intro = benchmarkDetailIntros[id];
-    assert.ok(intro, id);
-    assert.ok(intro.summary.length >= 60, `${id} intro summary too short`);
+    const overview = card(id).officialDefinition.overview;
+    assert.ok(overview, id);
+    assert.ok(overview.length >= 60, `${id} overview too short`);
   }
 });
 
