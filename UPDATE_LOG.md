@@ -1,5 +1,16 @@
 # 更新说明
 
+## 2026-12-24 · 新增十张跨模态、具身与记忆评测卡片
+
+- 修改原因：按 AIHOT 候选中尚未落地的顺序，补充十张评测卡，覆盖连续视频计数、多机器人调度、铁路重排、语音合成、音频推理、机器人操作、端到端工作与智能体记忆。
+- 修改内容：
+  - 新增 `repcount-a`、`league-of-robot-runners-2024`、`displib`、`ztts2-eval`、`higgs-multilingual-eval`、`mmar`、`mmau-pro`、`remote-labor-index`、`agentforgetbench`、`robocoliseum-season-2`。
+  - 每张卡补齐官方定义、任务合同、数据画像、访问与复用限制、指标方向、限制项、版本关系和来源；同时写入 `officialDefinition.overview`，不再另写代码级首屏说明。
+  - 每张卡加入一条标明成员/边界、固定来源与许可的 record 样例；多模态与音频卡保留文本/元数据，不把参考音频或原题录音冒充模型输出。`sampleAccess` 保持 local，`reusePolicy` 对仍受第三方素材限制的卡片标为 restricted 或 unknown。
+  - 生成十份字段级核验记录；审查数据后同步更新 `content/reviews`。
+  - 独立复核后修正：DISPLIB 首发日期与年份、RLI 改用 Automation Rate 且四项均越高越好、ZTTS2 规模与 in-the-wild 路径、LoRR 主赛规模与 Start-Kit/PlanViz MIT、RepCount 的 val 前缀及固定 CSV 切分、MMAU-Pro 的 2025-08-19 日期、RoboColiseum 的 v2 引用。
+- 影响范围：公开条目从 692 增至 702，样例从 1,216 增至 1,226；详情页仍使用通用组件，静态页面由 766 增至 776。
+
 ## 2026-12-24 · 修复六张榜单/指数卡与内容护栏
 
 - 修改原因：六张 intake 卡把“榜单/指数/竞技场/报告”写成了“单个 benchmark 加一条成员数据”；Open ASR 的 WER 方向写反，Harness 停在 v0.1.16，部分案例没有音频/视频/原题，核验记录是批量模板。

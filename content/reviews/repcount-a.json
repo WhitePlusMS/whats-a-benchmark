@@ -1,0 +1,194 @@
+{
+  "benchmarkId": "repcount-a",
+  "reviewedAt": "2026-12-24",
+  "contentSha256": "dbc1f12e90e425e9a75f18a38cebb76ff712d64c7c0b57eb889411100a1dea61",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从连续视频中观察重复动作并报告次数；Part-A 为 1,041 段公开视频，按 Off-By-One 与 MAE 评估。",
+        "task": "输入连续视频片段和目标动作类别，输出该动作完成的次数。RepCount 原论文把 Part-A 的 1,041 段公开视频划分为 train/val/test，Part-B 的 410 段独立采集用于泛化验证；Part-A 是 RepCount-A 的来源。",
+        "overview": "RepCount-A 取 RepCount 的 Part-A 1,041 段公开视频，观察重复动作并输出次数。原论文报告 Off-By-One（次数差不超过 1 的样本占比）和按参考次数归一化的 MAE；Part-B 410 段不加入 Part-A 分母。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2204.01018",
+          "https://svip-lab.github.io/dataset/RepCount_dataset",
+          "https://github.com/SvipRepetitionCounting/TransRAC/blob/68bdd4daa60ed7c3174a7f6bf86f6537b6fa0979/open_set/new_test.csv"
+        ]
+      },
+      "observed": {
+        "location": "TransRAC 论文 v1 图 1(d)、表 1 与 RepCount 数据说明",
+        "finding": "Part-A 1,041 段、Part-B 410 段；原版报 Off-By-One 与归一化 MAE；图 1(d) 只给两段参考周期。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2204.01018",
+        "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "https://github.com/SvipRepetitionCounting/TransRAC/blob/68bdd4daa60ed7c3174a7f6bf86f6537b6fa0979/open_set/new_test.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "连续视频片段与目标动作类别；Part-A 来自公开视频的 1,041 段。",
+        "output": "动作次数；流式协议还要求按播放进度持续更新计数。",
+        "environment": "原论文使用完整视频并报告 Off-By-One 与归一化 MAE；2026-05-11 的 TML 流式评测逐步喂入视频，取倒数第二次标注动作之后的最后报数，按容差 1 次判定。Part-B 410 段独立于 Part-A。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2204.01018",
+          "https://thinkingmachines.ai/blog/interaction-models/#benchmarks",
+          "https://openai.com/index/introducing-gpt-live-1-2/#evaluation-notes"
+        ]
+      },
+      "observed": {
+        "location": "论文 §5.1 与 Thinking Machines Lab 流式说明",
+        "finding": "原版看完整视频；流式取倒数第二次标注动作后的最后报数，按容差 1 判断。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2204.01018",
+        "https://thinkingmachines.ai/blog/interaction-models/#benchmarks",
+        "https://openai.com/index/introducing-gpt-live-1-2/#evaluation-notes"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Part-A 有 1,041 段公开视频，Part-B 另有 410 段独立采集；Part-B 不进入 Part-A 的评测分母。",
+        "disclosure": "partial",
+        "scale": [
+          "Part-A 1,041 段公开视频，按 train/val/test 划分；Part-B 410 段另列。",
+          "原论文报告 Off-By-One 与归一化 MAE；Part-B 410 段独立于 Part-A。"
+        ],
+        "splits": [
+          "Part-A 的来源、训练/验证/测试划分与 Part-B 的独立泛化集分开记录。"
+        ],
+        "fields": [
+          "视频片段、动作类别、参考次数与动作时间标注。"
+        ],
+        "files": [
+          "RepCount 作者数据说明页；TransRAC 固定仓库的切分文件与评测说明。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2204.01018",
+          "https://svip-lab.github.io/dataset/RepCount_dataset",
+          "https://github.com/SvipRepetitionCounting/TransRAC/blob/68bdd4daa60ed7c3174a7f6bf86f6537b6fa0979/open_set/new_test.csv"
+        ]
+      },
+      "observed": {
+        "location": "论文表 1、RepCount 作者数据说明与固定 open_set/new_test.csv",
+        "finding": "Part-A 分 train/val/test；Part-B 410 段独立采集，不并入 Part-A；固定 CSV 250 行前缀为 stu/train/test/val。",
+        "scaleNumbers": [
+          "1041",
+          "410",
+          "410"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2204.01018",
+        "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "https://github.com/SvipRepetitionCounting/TransRAC/blob/68bdd4daa60ed7c3174a7f6bf86f6537b6fa0979/open_set/new_test.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Part-A/B 的数据说明和固定代码仓库可访问；具体视频素材仍受原视频来源许可约束。"
+        ],
+        "url": "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "sourceUrls": [
+          "https://svip-lab.github.io/dataset/RepCount_dataset",
+          "https://github.com/SvipRepetitionCounting/TransRAC/blob/68bdd4daa60ed7c3174a7f6bf86f6537b6fa0979/open_set/new_test.csv"
+        ]
+      },
+      "observed": {
+        "location": "RepCount 作者数据说明与固定仓库",
+        "finding": "Part-A/B 说明与 open_set/new_test.csv 可访问；视频素材来源另核。"
+      },
+      "evidence": [
+        "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "https://github.com/SvipRepetitionCounting/TransRAC/blob/68bdd4daa60ed7c3174a7f6bf86f6537b6fa0979/open_set/new_test.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "TransRAC 代码、Part-A/B 标注与公开视频素材的许可需要分别核对；本卡只展示论文文字、参考周期与来源定位。",
+        "scope": "整理 Part-A/Part-B 的定义、计数协议和论文示例；不转载视频帧或完整题库。",
+        "boundaries": [
+          "Part-B 的 410 段不能并入 Part-A 的总数或分母。",
+          "论文图例中的第三方视频帧归原视频作者，需回到原视频确认素材许可。"
+        ],
+        "sourceUrls": [
+          "https://svip-lab.github.io/dataset/RepCount_dataset",
+          "https://arxiv.org/abs/2204.01018"
+        ]
+      },
+      "observed": {
+        "location": "TransRAC 固定仓库与数据说明",
+        "finding": "代码、数据集与第三方视频许可分开；卡内只保留文本与参考周期。"
+      },
+      "evidence": [
+        "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "https://arxiv.org/abs/2204.01018"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内保留论文 Figure 1(d) 的前平举示例与两段参考周期，用来说明一个动作内的计数边界；视频帧在论文原图，官方与流式入口见来源。",
+        "url": "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "sourceUrls": [
+          "https://arxiv.org/pdf/2204.01018#page=2",
+          "https://svip-lab.github.io/dataset/RepCount_dataset",
+          "https://thinkingmachines.ai/blog/interaction-models/#benchmarks",
+          "https://openai.com/index/introducing-gpt-live-1-2/#evaluation-notes"
+        ]
+      },
+      "observed": {
+        "location": "论文第 2 页图 1(d)",
+        "finding": "前平举两段参考周期 0.60–5.69 s、8.33–10.71 s；图例未给完整视频 ID、划分与总次数。"
+      },
+      "evidence": [
+        "https://arxiv.org/pdf/2204.01018#page=2",
+        "https://svip-lab.github.io/dataset/RepCount_dataset",
+        "https://thinkingmachines.ai/blog/interaction-models/#benchmarks",
+        "https://openai.com/index/introducing-gpt-live-1-2/#evaluation-notes"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Off-By-One（越高越好）与归一化 MAE（越低越好）",
+        "description": "原版 Off-By-One 是 |预测次数−参考次数|≤1 的样本占比，越高越好；归一化 MAE 按参考次数缩放，越低越好。流式版本取最后报数并按容差 1 次判断，不能把两种协议混成一个分数。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2204.01018",
+          "https://thinkingmachines.ai/blog/interaction-models/#benchmarks"
+        ]
+      },
+      "observed": {
+        "location": "论文 §5.1 与 Thinking Machines Lab 流式说明",
+        "finding": "原版为 Off-By-One 与归一化 MAE；流式为最后报数容差 1。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2204.01018",
+        "https://thinkingmachines.ai/blog/interaction-models/#benchmarks"
+      ],
+      "reason": null
+    }
+  ]
+}
