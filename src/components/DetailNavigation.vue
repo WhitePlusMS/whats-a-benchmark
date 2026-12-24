@@ -9,7 +9,7 @@ defineProps<{
 }>();
 defineEmits<{ toggle: [] }>();
 const labels = {
-  samples: "案例",
+  samples: "站内案例",
   "sample-access": "样例获取",
   score: "评分解读",
   data: "数据与来源",
