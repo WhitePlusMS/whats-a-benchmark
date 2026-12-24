@@ -23,16 +23,16 @@
   ],
   "researchStatus": "pass-with-limitations",
   "officialDefinition": {
-    "summary": "控制模型推理档位，比较编码智能体运行框架在 Terminal-Bench 2.1 和 DeepSWE 1.1 上的通过率。",
-    "task": "固定模型与推理档位，换用不同 harness；按两个 benchmark 的通过率宏平均排名。",
+    "summary": "同一个模型换用不同的编码智能体工具，比较谁在 Terminal-Bench 和 DeepSWE 这组编程任务上更稳；不是新题库。",
+    "task": "固定模型推理档位，换用不同编码智能体框架，比较它们在同一组 Terminal-Bench 和 DeepSWE 任务上的通过率。",
     "sourceUrls": [
       "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
     ]
   },
   "taskContract": {
-    "input": "模型推理档位、harness 版本与底层 benchmark。",
-    "output": "Terminal-Bench 2.1 与 DeepSWE 1.1 的通过率宏平均。",
-    "environment": "Harness Hub 版本化的运行配置；基础设施异常次单列。",
+    "input": "模型推理档位、harness 版本与底层 Terminal-Bench/DeepSWE 任务。",
+    "output": "模型在各任务上的结果；Harness Hub 按两个 benchmark 的通过率做宏平均。",
+    "environment": "同一模型可换不同 harness；基础设施异常单列。",
     "sourceUrls": [
       "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
       "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
@@ -87,8 +87,8 @@
     ]
   },
   "sampleAccess": {
-    "status": "official",
-    "reason": "官方榜单逐试次 CSV 与 chess-best-move 原题可查；只链原题和结果。",
+    "status": "local",
+    "reason": "添加了 chess-best-move 上游题；只展示任务，未附静态答案。",
     "url": "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv",
     "sourceUrls": [
       "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
@@ -179,5 +179,34 @@
   ],
   "related": [],
   "verifiedAt": "2026-12-24",
-  "updatedAt": "2026-12-24"
+  "updatedAt": "2026-12-24",
+  "sampleSet": {
+    "retrievedAt": "2026-12-24",
+    "samples": [
+      {
+        "id": "chess-best-move",
+        "title": "Terminal-Bench：棋盘图中的白方最优走法",
+        "type": "text",
+        "promptOrigin": "editorial",
+        "prompt": "输入棋盘图，当前白方走；把白方最优走法写到 move.txt，格式如 e2e4。",
+        "raw": "The file chess_board.png has an image of a chess board. It is currently white to move. Write the best move for white to play to /app/move.txt in the form [src][dst], for example, e2e4 or h1h8. If there are multiple winning moves, print them all, one per line.",
+        "answer": "原题未附静态答案；需从棋盘图求白方最优走法。",
+        "explanation": "Harness Leaderboard 底层的 chess-best-move 原题；只展示任务，榜单同题 Copilot CLI 三次计分未过、一次基础设施异常不计分。",
+        "source": "https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/75e413481704ae0e8f4ed49c1f00f52613fefdc8/tasks/chess-best-move/instruction.md",
+        "references": [
+          {
+            "label": "chess-best-move 原题",
+            "url": "https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/75e413481704ae0e8f4ed49c1f00f52613fefdc8/tasks/chess-best-move/instruction.md"
+          },
+          {
+            "label": "Harness Leaderboard README",
+            "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+          }
+        ],
+        "license": "只链原题和结果；版本、运行配置、平均分、异常次分开。",
+        "split": "Terminal-Bench 2.1 task",
+        "excerpt": true
+      }
+    ]
+  }
 }
