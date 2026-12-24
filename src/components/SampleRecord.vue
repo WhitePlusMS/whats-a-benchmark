@@ -104,9 +104,4 @@ const uid = useId();
       >
     </div>
   </div>
-  <div class="lesson-foot lesson-record-source">
-    <a :href="current.source" target="_blank" rel="noreferrer"
-      >本条记录来源 <Icon name="up" :size="15"
-    /></a>
-  </div>
 </template>

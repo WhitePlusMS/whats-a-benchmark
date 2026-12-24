@@ -308,8 +308,10 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
       read("src/views/DetailView.vue"),
       read("src/components/BenchmarkCard.vue"),
     ]);
+  const data = await read("src/components/DetailData.vue");
   const record = await read("src/components/SampleRecord.vue");
-  assert.match(record, /:href="current.source"/);
+  assert.match(data, /:href="sampleSource"/);
+  assert.match(details, /:sample-source="sampleSource"/);
   assert.match(pilot, /:sample-id="sample.id"/);
   assert.match(pilot, /不将放大后的画面对齐/);
   assert.match(practice, /v-if="referenceVisible" class="arc-reference"/);

@@ -456,7 +456,7 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
   }
 });
 
-test("样例获取始终有官方按钮，记录来源在样例底部", async (t) => {
+test("样例获取始终有官方按钮，记录来源在数据与来源", async (t) => {
   const page = await visit("/benchmarks/open-asr-leaderboard/");
   t.after(() => page.close());
   assert.equal(
@@ -467,9 +467,13 @@ test("样例获取始终有官方按钮，记录来源在样例底部", async (t
     await page.locator("#samples .lesson-foot").first().locator("a").count(),
     0,
   );
+  const recordSource = page.locator("#data a.reader-helper").filter({
+    hasText: "本条记录来源",
+  });
+  await recordSource.waitFor();
   assert.equal(
-    (await page.locator("#samples .lesson-record-source a").innerText()).trim(),
-    "本条记录来源",
+    await recordSource.getAttribute("href"),
+    "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
   );
   await page.goto(origin + "/benchmarks/aa-capability-indexes/");
   assert.equal(

@@ -7,7 +7,7 @@ import DetailScore from "../components/DetailScore.vue";
 import DetailData from "../components/DetailData.vue";
 import { useDetailReading } from "../composables/detailReading";
 import { classification } from "../content/tracks";
-import { computed, useTemplateRef } from "vue";
+import { computed, ref, useTemplateRef, watch } from "vue";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
@@ -43,6 +43,17 @@ const pilot = computed(() => item.value && pilots[item.value.id]);
 const entryToken = detailAnchor.token(route.fullPath);
 function reportSamplesReady() {
   detailAnchor.settled(entryToken);
+}
+const sampleSource = ref("");
+watch(
+  () => item.value?.id,
+  () => {
+    sampleSource.value = "";
+  },
+  { immediate: true },
+);
+function reportSampleSource(source: string) {
+  sampleSource.value = source;
 }
 const categoryName = computed(() => {
   const benchmark = item.value;
@@ -167,6 +178,7 @@ useHead(() => {
             :item="constituentSample"
             :detail-id="item.id"
             @settled="reportSamplesReady"
+            @sample-source="reportSampleSource"
           />
         </template>
         <div class="composition-samples">
@@ -186,6 +198,7 @@ useHead(() => {
         :item="item"
         :wide-visual="!!pilot && pilot.wide !== false"
         @settled="reportSamplesReady"
+        @sample-source="reportSampleSource"
       >
         <template v-if="pilot" #visual="{ sample }">
           <KeepAlive :include="pilot.cache ? undefined : []">
@@ -255,7 +268,7 @@ useHead(() => {
     </section>
 
     <DetailScore :item="item" />
-    <DetailData :item="item" />
+    <DetailData :item="item" :sample-source="sampleSource" />
   </div>
   <div
     v-else-if="!route.meta.failedDetails?.length"

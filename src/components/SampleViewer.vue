@@ -25,7 +25,7 @@ const props = defineProps<{
   guide?: boolean;
   accessOnly?: boolean;
 }>();
-const emit = defineEmits<{ settled: [] }>();
+const emit = defineEmits<{ settled: []; "sample-source": [source: string] }>();
 const slots = defineSlots<{
   visual?(props: { sample: TaskSample }): unknown;
 }>();
@@ -114,6 +114,13 @@ watch(current, () => {
   mediaRetryToken.value = "";
   promptExpanded.value = false;
 });
+watch(
+  current,
+  (sample) => {
+    if (!props.accessOnly) emit("sample-source", sample?.source ?? "");
+  },
+  { immediate: true },
+);
 function retryMedia() {
   if (
     current.value?.assets?.some(

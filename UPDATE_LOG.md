@@ -8,7 +8,7 @@
   - 六张详情页首屏的长说明移入卡片 JSON 的 `officialDefinition.overview`；详情头部直接显示 overview，`benchmarkDetailIntros.ts` 不再为这六条硬编码。Open ASR 首屏显示三轨、12 个数据集、86 个系统、WER/RTFx 与私有轨。
   - 对照现有 `AA Multilingual Index`、`AA Speech-to-Speech Index v2.1`、`InclusionMed Index` 等卡，恢复 AA Capability Indexes、Open ASR、Factory EII 的成员样例（标题/说明明确标注成员，来源固定到 CSV、数据集版本或 Terminal-Bench commit）；Higgsfield 保持官方入口，Harness 保持组成案例，Epoch 保持真实案例。首屏说明保留。
   - 详情页固定拆分 `站内案例` 与 `样例获取` 两个 tab：`站内案例` 内按真实案例/组成案例/无站内案例空态显示；`样例获取` 始终展示 `sampleAccess` 的原因、状态与官方入口，并复用平台 `reader-section`/`reader-title` 的栏目标题间距。目录按钮按状态分别跳转，`样例获取` 不再作为第三种案例状态。
-  - 样例记录的 `原始来源` 改为 `本条记录来源`，并移到样例记录底部；`样例获取` 始终保留官方入口按钮（不再按来源去重）；默认按钮文案改为 `查看官方入口`。
+  - 样例记录的 `原始来源` 改为 `本条记录来源`，并移到 `数据与来源`，跟随当前样例更新；`样例获取` 始终保留官方入口按钮（不再按来源去重）；默认按钮文案改为 `查看官方入口`。
   - 新增 `src/content/metricDirection.ts` 与 `src/content/sampleMedia.ts`，接入 `entrySchema`：拦截 WER/延迟/credits 方向写反、听/看媒体却没有附件。
   - `scripts/new-card-review.ts` 拒绝模板化的核验位置/结论；六份 review 改为字段级具体证据。
   - 新增 `tests/guardrails.test.ts`、`tests/leaderboard-cards.test.ts`，并在 `tests/content.test.ts` 增加模板核验回归；更新 `docs/CONTENT_MAINTENANCE.md` 的榜单/指数写法。

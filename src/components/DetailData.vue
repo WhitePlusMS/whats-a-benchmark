@@ -20,7 +20,10 @@ import { groupSourceReferences } from "../lib/sourceReferences";
 import { profileAnchor } from "../lib/search";
 import { detailResources, accessTitle } from "../lib/detailResources";
 import SourceList from "./SourceList.vue";
-const { item } = defineProps<{ item: Benchmark }>();
+const { item, sampleSource } = defineProps<{
+  item: Benchmark;
+  sampleSource?: string;
+}>();
 const resourceLinks = computed(() => detailResources(item));
 const dataAccessLinkLabel = computed(() => accessTitle(item));
 const featuredIn = computed(() =>
@@ -108,6 +111,15 @@ const licenseSummary = computed(() => {
         :sources="item.sources"
         :urls="item.dataProfile.sourceUrls"
       />
+    </p>
+    <p v-if="sampleSource" class="data-lede">
+      <a
+        :href="sampleSource"
+        target="_blank"
+        rel="noreferrer"
+        class="reader-helper"
+        >本条记录来源 <ArrowUpRight :size="15"
+      /></a>
     </p>
     <div class="reader-ledger">
       <details class="reader-row" id="profile">
