@@ -222,6 +222,7 @@ export const diagramSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("weights"),
     title: text,
+    gateLabel: text.optional(),
     gate: text.optional(),
     items: z
       .array(
@@ -230,10 +231,11 @@ export const diagramSchema = z.discriminatedUnion("kind", [
           value: z.number().positive(),
           display: text,
           detail: text.optional(),
+          benchmarkId: idSchema.optional(),
         }),
       )
       .min(2)
-      .max(8),
+      .max(16),
     note: text.optional(),
   }),
   z.strictObject({

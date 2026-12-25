@@ -17,7 +17,7 @@ import ArcTask from "./ArcTask.vue";
 import SampleMedia from "./SampleMedia.vue";
 import CitedText from "./CitedText.vue";
 import SampleWalkthrough from "./SampleWalkthrough.vue";
-import SampleDiagram from "./SampleDiagram.vue";
+import SampleDiagram from "./benchmarks/diagrams/SampleDiagram.vue";
 const props = defineProps<{
   item: Benchmark;
   detailId?: string;
@@ -82,12 +82,6 @@ const useFallbackGuide = computed(
 const showFallbackExplanation = computed(
   () => useFallbackGuide.value && !!current.value?.explanation,
 );
-const fallbackContract = computed(() => {
-  if (!useFallbackGuide.value) return null;
-  const { input, output } = props.item.taskContract;
-  if (!input && !output) return null;
-  return { input, output };
-});
 const isLongPrompt = computed(() => {
   const prompt = current.value?.prompt ?? "";
   return prompt.length > 300 || prompt.split(/\r?\n/).length > 8;
@@ -330,16 +324,6 @@ onMounted(() => {
           <p v-if="showFallbackExplanation" class="lesson-fallback-summary">
             {{ current.explanation }}
           </p>
-          <dl v-if="fallbackContract" class="lesson-fallback-contract">
-            <div v-if="fallbackContract.input">
-              <dt>模型拿到什么</dt>
-              <dd>{{ fallbackContract.input }}</dd>
-            </div>
-            <div v-if="fallbackContract.output">
-              <dt>需要交付什么</dt>
-              <dd>{{ fallbackContract.output }}</dd>
-            </div>
-          </dl>
           <div class="lesson-fallback-prompt">
             <div class="lesson-kicker">
               {{

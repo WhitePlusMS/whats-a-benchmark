@@ -127,15 +127,16 @@ const labels = {
     display: none;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 430px) {
   .detail-nav {
-    gap: 15px;
+    gap: 14px;
   }
   .detail-nav button span {
     display: none;
   }
   .detail-nav button {
-    padding-inline: 3px;
+    padding-inline: 4px;
+    flex-shrink: 0;
   }
 }
 </style>
