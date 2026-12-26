@@ -1,5 +1,30 @@
 # 更新说明
 
+## 2026-12-24 · 新增十张跨模态、具身与记忆评测卡片
+
+- 修改原因：按 AIHOT 候选中尚未落地的顺序，补充十张评测卡，覆盖连续视频计数、多机器人调度、铁路重排、语音合成、音频推理、机器人操作、端到端工作与智能体记忆。
+- 修改内容：
+  - 新增 `repcount-a`、`league-of-robot-runners-2024`、`displib`、`ztts2-eval`、`higgs-multilingual-eval`、`mmar`、`mmau-pro`、`remote-labor-index`、`agentforgetbench`、`robocoliseum-season-2`。
+  - 每张卡补齐官方定义、任务合同、数据画像、访问与复用限制、指标方向、限制项、版本关系和来源；同时写入 `officialDefinition.overview`，不再另写代码级首屏说明。
+  - 每张卡加入一条标明成员/边界、固定来源与许可的 record 样例；多模态与音频卡保留文本/元数据，不把参考音频或原题录音冒充模型输出。`sampleAccess` 保持 local，`reusePolicy` 对仍受第三方素材限制的卡片标为 restricted 或 unknown。
+  - 生成十份字段级核验记录；审查数据后同步更新 `content/reviews`。
+  - 独立复核后修正：DISPLIB 首发日期与年份、RLI 改用 Automation Rate 且四项均越高越好、ZTTS2 规模与 in-the-wild 路径、LoRR 主赛规模与 Start-Kit/PlanViz MIT、RepCount 的 val 前缀及固定 CSV 切分、MMAU-Pro 的 2025-08-19 日期、RoboColiseum 的 v2 引用。
+- 影响范围：公开条目从 692 增至 702，样例从 1,216 增至 1,226；详情页仍使用通用组件，静态页面由 766 增至 776。
+
+## 2026-12-24 · 修复六张榜单/指数卡与内容护栏
+
+- 修改原因：六张 intake 卡把“榜单/指数/竞技场/报告”写成了“单个 benchmark 加一条成员数据”；Open ASR 的 WER 方向写反，Harness 停在 v0.1.16，部分案例没有音频/视频/原题，核验记录是批量模板。
+- 修改内容：
+  - 重写 `open-asr-leaderboard`、`higgsfield-arena-code-to-video-llm`、`aa-capability-indexes`、`factory-enterprise-intelligence-index`、`harness-leaderboard`、`epoch-automation-reports` 六张卡：补齐榜单定义、成员/权重、指标方向、版本与来源；移除无法核验的宣传/转述样例；Harness 改用 `composition` 连接 Terminal-Bench 2.1 与 DeepSWE 1.1；Epoch 改用官方完整 prompt 并标明单题分不是全榜。
+  - 六张详情页首屏的长说明移入卡片 JSON 的 `officialDefinition.overview`；详情头部直接显示 overview，`benchmarkDetailIntros.ts` 不再为这六条硬编码。Open ASR 首屏显示三轨、12 个数据集、86 个系统、WER/RTFx 与私有轨。
+  - 对照现有 `AA Multilingual Index`、`AA Speech-to-Speech Index v2.1`、`InclusionMed Index` 等卡，恢复 AA Capability Indexes、Open ASR、Factory EII 的成员样例（标题/说明明确标注成员，来源固定到 CSV、数据集版本或 Terminal-Bench commit）；Higgsfield 保持官方入口，Harness 保持组成案例，Epoch 保持真实案例。首屏说明保留。
+  - 详情页固定拆分 `站内案例` 与 `样例获取` 两个 tab：`站内案例` 内按真实案例/组成案例/无站内案例空态显示；`样例获取` 始终展示 `sampleAccess` 的原因、状态与官方入口，并复用平台 `reader-section`/`reader-title` 的栏目标题间距。目录按钮按状态分别跳转，`样例获取` 不再作为第三种案例状态。
+  - 样例记录的 `原始来源` 改为 `本条记录来源`，并移到 `数据与来源`，跟随当前样例更新；`样例获取` 始终保留官方入口按钮（不再按来源去重）；默认按钮文案改为 `查看官方入口`。
+  - 新增 `src/content/metricDirection.ts` 与 `src/content/sampleMedia.ts`，接入 `entrySchema`：拦截 WER/延迟/credits 方向写反、听/看媒体却没有附件。
+  - `scripts/new-card-review.ts` 拒绝模板化的核验位置/结论；六份 review 改为字段级具体证据。
+  - 新增 `tests/guardrails.test.ts`、`tests/leaderboard-cards.test.ts`，并在 `tests/content.test.ts` 增加模板核验回归；更新 `docs/CONTENT_MAINTENANCE.md` 的榜单/指数写法。
+- 影响范围：公开条目仍为 692 条；六个详情页的样例/评分/版本内容变化；后续新卡会受方向、媒体和核验模板校验。
+
 ## 2026-12-23 · 添加百度搜索资源平台所有权验证标签
 
 - 修改原因：完成 `https://benchmark.wplus.top/` 在百度搜索资源平台的站点验证。
@@ -4527,3 +4552,34 @@ RelArena Alpha 从带时间戳的关系表预测未来窗口的实体结果，�
 ## 2026-12-13 · 公安联网备案填表核对
 
 - 仅追加 UPDATE_LOG.md。按腾讯云和阿里云指南核对接入商、域名服务商与日期字段。核实 AboutView.vue、ExploreView.vue 存在浏览器本地搜索，提示按属地要求确认交互服务分类。未取得注册商查询结果，需以域名证书核对。未填写或提交政务表单，未修改网站和服务器。
+
+## 2026-12-23 · 新增 5 项评测与 2 个发布方标识
+
+- 新增评测卡片（order 30140–30180）：`modal-bench`（llm / coding）、`aa-inboxbench`（llm / agents）、`frontiercutbench`（media / video-3d-gen）、`hiddenbench`（llm / agents）、`pipecat-stt-benchmark`（specialized / speech-asr），均附对应的 `content/reviews/<id>.json` 核验记录。
+- 新增品牌与纯矢量 SVG 标识：`content/assets/logos/modal.svg`、`content/assets/logos/pipecat.svg`，登记至 `content/brands.json`（`modal` 设为 `wide: true`）；其余复用现有 `artificial-analysis`、`einsia-lab`、`cmu`。
+- 展示与案例：`modal-bench`、`hiddenbench`、`pipecat-stt-benchmark` 均补全 `sampleSet` 及结构化 `walkthrough` 导读（含 `summary`、`input`、`output`、`checks`、精确连续原文 `excerpts` 与 `note`）；`aa-inboxbench` 保持 `private` 不重建私有内容；`frontiercutbench` 标注 `gated` 并附论文图 7/图 8 核验说明。
+- 说明：`npm run validate` 已通过（686 条公开评测、1212 个样例、22 份报告）；正在/完成 `npm test` 与 `npm run build` 验收。
+- 预览精修：缩短 `modal-bench` 的 `officialDefinition.summary` 避免桌面端单字孤行折行；将 `pipecat-stt-benchmark` 案例说明中的「上方官方 Hugging Face Viewer 链接」改为准确的「下方「原始来源」（官方 Hugging Face Viewer）」并同步更新两份 `content/reviews/*.json` 哈希。
+- 新增通用声明式图解架构（避免每条评测手写独立 Vue 组件）：在 `src/content/schema.ts` 增加 `diagramSchema`（支持 `weights` / `clues` / `timeline` 三种积木，同时挂在 `entryStructure` 与 `sampleSchema`）；新增 `src/components/SampleDiagram.vue` 复用全站主题变量与深浅色规范；在 `src/components/SampleViewer.vue`（`SampleWalkthrough` 插槽及无导读 fallback 区域）与 `src/views/DetailView.vue`（无本地 `sampleSet` 的评测详情页）接入。
+- 为本次新增的 5 条评测全部配置 `diagram` 数据：`modal-bench`（`weights`：前置必过 gate + 6 项加权条）、`aa-inboxbench`（`timeline`：10 分钟模拟时钟与 `pass^3`）、`frontiercutbench`（`weights`：三层等权九类宏平均）、`hiddenbench`（`clues`：4 条私有线索排除干扰项汇总至 `West City`）、`pipecat-stt-benchmark`（`timeline`：推流 → `speech_end` → `TTFS` → `Semantic WER`），同步更新 `content/reviews/*.json` 哈希。
+- 首屏入口与体验精修：在 `src/components/BenchmarkDetailHeader.vue` 新增轻量的「获取数据集 / 申请数据集 / 数据未公开」与「GitHub 仓库」（自动过滤 `raw.githubusercontent.com`）快捷入口，兼顾工程师直达与普通读者阅读节奏；在 `src/components/DetailNavigation.vue` 增加 `padding-inline: 2px` 与 `overflow-x: auto` 修复约 938px 宽度吸顶导航左侧微裁；在 `src/components/SampleDiagram.vue` 为 `timeline` 步骤间补上 `→` 方向箭头（窄屏自动旋转为向下箭头）。
+- `pipecat-stt-benchmark` 样板打磨：下载并校验 CC-BY-4.0 官方原始录音 `content/assets/audio/pipecat-stt-row6.wav`（235,256 B，SHA-256 `a9477670c444307b458fbbe85857268a6c8cbcc3105376e1c14b8a2a3211509b`），改为站内直接可播的 `type: "audio"` 案例；补入可浏览 GitHub 仓库地址、`Claude Sonnet 5.5` 评委、`Perfect`、`stop_secs` 及 2026-11 `us-west-2` 代表性量级；同时精简 `pipecat-stt-benchmark`、`modal-bench`、`hiddenbench` 中 `diagram` 与 `walkthrough` 的重复备注，并为 `hiddenbench` 补入可浏览 GitHub 仓库链接。同步更新 `content/reviews/*.json`。
+- 强化未公开状态视觉识别（复用 `tokens.css` 既有 `--evidence-bg` / `--evidence-border` / `--evidence-text` / `--status-warn` 琥珀警示变量，自动适配深浅色）：在 `src/components/BenchmarkDetailHeader.vue` 将「数据未公开」标签升级为带圆点的琥珀警示样式；在 `src/components/SampleViewer.vue` 与 `src/styles/sample-viewer.css` 为 `sampleAccess.status === "private"` 的说明框新增「样例未公开」琥珀标签与左侧警示色条。
+
+## 2026-12-25 · 为后两批 16 张新卡补齐通用 diagram 图解
+
+- 全部复用既有 `diagramSchema` 与 `src/components/SampleDiagram.vue`（未改组件源码），按各卡已核验事实补齐 `item.diagram` 并同步更新对应 `content/reviews/<id>.json` 的 `contentSha256`（保留原审读结论与观察记录）：
+  - `weights`（4 张）：`factory-enterprise-intelligence-index`（61 题 5 上游占比）、`harness-leaderboard`（双基准 50/50 宏平均）、`epoch-automation-reports`（Graphic design 单题 rubric 60/20/20）、`robocoliseum-season-2`（50 配置数量比例 + 等权 25% 说明）。
+  - `clues`（2 张）：`mmar`（mix-music-speech 四选一示例）、`agentforgetbench`（mg-stress-001 记忆更新与保留示例）。
+  - `timeline`（10 张）：`open-asr-leaderboard`、`higgsfield-arena-code-to-video-llm`、`aa-capability-indexes`、`repcount-a`、`league-of-robot-runners-2024`、`displib`、`ztts2-eval`、`higgs-multilingual-eval`、`mmau-pro`、`remote-labor-index`。
+- 补齐 5 张新卡的官方标识：新增 `zyphra.svg`、`displib.png`（`wide: true`）、`league-of-robot-runners.png`、`mmar.png`、`svip-lab.png` 至 `content/assets/logos/` 并登记到 `content/brands.json`，绑定至 `ztts2-eval`、`displib`、`league-of-robot-runners-2024`、`mmar`、`repcount-a` 并同步 `content/reviews/*.json` 哈希。`agentforgetbench` 因仓库无项目 Logo 且论文声明系作者个人行为不代表 Meta，按规范保留纯文字不借用 Meta 标识。
+- 单卡排版预览实验（仅对 `factory-enterprise-intelligence-index` 生效，未影响其余 701 张卡）：在 `src/views/DetailView.vue` 将「核心事实条（数据开放 / 任务来源 / 核心指标 / 评测方式 / 核验状态）」和 `构成与机制` 图解提前至 `站内案例` 之前；精简 `officialDefinition.overview` 为一句通俗说明；同步 `content/reviews/factory-enterprise-intelligence-index.json`。
+- 两项通用 bug 修复：`src/content/schema.ts` 与 `src/components/SampleDiagram.vue` 为 `weights` 增加可选 `gateLabel`（不再把运行口径硬编码成「前置必过」）；`src/components/SampleViewer.vue` 在 `kind === "suite"` 且无 `walkthrough` 时不再把整套指数的 `taskContract` 塞进单道成员例题的「模型拿到什么 / 需要交付什么」框。
+- 全面上线三层分层架构（顶层定制 `custom/` + 中层精品通用积木 `diagrams/` + 底层干净默认模板）：
+  - 新建 `src/components/benchmarks/diagrams/`：`SampleDiagram.vue`（分发器）、`WeightsDiagram.vue`（含顶层堆叠总览条、主题同色系阶梯透明度、可点击 `benchmarkId` 成员链接与自定义 `gateLabel`）、`TimelineDiagram.vue`（贯穿圆点的连续水平/竖向轨道线，区分输入/门槛/输出节点）、`CluesDiagram.vue`（带分隔线与配色徽标的汇总推理卡），并删除旧 `src/components/SampleDiagram.vue`。
+  - 新建 `src/components/benchmarks/custom/README.md` 约定后续高热度个性化 Vue 放置规范（既有 11 个 `*Pilot.vue` 暂保持原路径以控制本分支 diff）。
+  - `src/content/schema.ts` 为 `weights.items` 增加可选 `benchmarkId`，并将上限放宽至 16 项以兼容全部 `composition` 指数。
+  - `src/views/DetailView.vue` 将核心事实条（置于吸顶标签栏上方，私有评测自动琥珀高亮）推广至全站 702 张卡；将 `item.diagram` 与 13 张既有 `composition` 指数卡自动派生的可跳转 `weights` 权重图统一前置至 `站内案例` 之前（`构成与机制`）。
+  - 按「宁缺毋滥」原则清理 5 张不适配通用框图的新卡（`mmar`、`ztts2-eval`、`higgs-multilingual-eval`、`repcount-a`、`mmau-pro`）；为 `factory-enterprise-intelligence-index`、`harness-leaderboard` 补齐 `benchmarkId` 成员直达链接；修正 `harness-leaderboard`（`评测协议`）、`frontiercutbench`（`零分门槛`）、`robocoliseum-season-2`（`比较口径`）、`epoch-automation-reports`（`评分方式`）的 `gateLabel`。同步更新 10 份 `content/reviews/*.json` 哈希。
+- 细节打磨：`src/views/DetailView.vue` 将核心事实条 `shortMetric` 截断阈值由 20 放宽至 32 字（避免 `Factory EII` 截断为 `Factory cr…`）；`src/components/DetailNavigation.vue` 将隐藏「展开」文字的窄屏断点由 `365px` 调整为 `430px`，避免 `390px` 手机上 4 个标签挤压裁切按钮。
+- 统一全站案例卡片渲染口径：移除 `src/components/SampleViewer.vue` 中将整套评测 `taskContract` 兜底塞进无 `walkthrough` 单题卡片的 `fallbackContract` 逻辑及对应死样式（`src/styles/sample-viewer.css`）；此后只有自带单题 `walkthrough` 的卡片才显示「模型拿到什么 / 需要交付什么 / 怎样才算完成」，其余 500+ 张普通案例统一走干净的「说明 → 原题/任务（长文可展开）→ 参考结果 → 原始数据/许可」结构。

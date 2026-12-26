@@ -7,7 +7,8 @@ import DetailScore from "../components/DetailScore.vue";
 import DetailData from "../components/DetailData.vue";
 import { useDetailReading } from "../composables/detailReading";
 import { classification } from "../content/tracks";
-import { computed, useTemplateRef } from "vue";
+import { dataAccessLabels, researchStatusLabels } from "../content/labels";
+import { computed, ref, useTemplateRef, watch } from "vue";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
@@ -28,6 +29,9 @@ import { compositionSample, sampleSectionTitle } from "../lib/sampleAccess";
 import CitedText from "../components/CitedText.vue";
 
 import SampleViewer from "../components/SampleViewer.vue";
+import SampleDiagram from "../components/benchmarks/diagrams/SampleDiagram.vue";
+import type { SampleDiagram as SampleDiagramData } from "../content/schema";
+import { kindLabels } from "../content/catalog";
 import BenchmarkDetailHeader from "../components/BenchmarkDetailHeader.vue";
 import { detailAnchor } from "../lib/deferredDetailAnchor";
 import { pilots } from "../content/interactivePilots";
@@ -43,6 +47,17 @@ const entryToken = detailAnchor.token(route.fullPath);
 function reportSamplesReady() {
   detailAnchor.settled(entryToken);
 }
+const sampleSource = ref("");
+watch(
+  () => item.value?.id,
+  () => {
+    sampleSource.value = "";
+  },
+  { immediate: true },
+);
+function reportSampleSource(source: string) {
+  sampleSource.value = source;
+}
 const categoryName = computed(() => {
   const benchmark = item.value;
   if (!benchmark) return;
@@ -56,6 +71,73 @@ const { trackLocations } = useCatalogNavigation();
 const sampleTitle = computed(
   () => item.value && sampleSectionTitle(item.value),
 );
+// 全站统一的核心事实条：只读取现有结构化字段，不强行编造缺失项。
+const directionArrow: Record<string, string> = {
+  higher: "↑",
+  lower: "↓",
+  mixed: "↕",
+};
+const shortMetric = computed(() => {
+  const b = item.value;
+  if (!b) return "";
+  const raw = b.metric.name
+    .replace(/（(?:越高越好|越低越好|分项方向不同)）/g, "")
+    .trim();
+  const arrow = directionArrow[b.metric.direction] ?? "";
+  return `${raw.length > 32 ? raw.slice(0, 31) + "…" : raw}${arrow ? " " + arrow : ""}`;
+});
+const shortScale = computed(() => {
+  const b = item.value;
+  if (!b) return "";
+  if (b.composition) return `${b.composition.items.length} 个组成评测`;
+  const line = b.dataProfile.scale[0]?.trim();
+  if (!line) return "";
+  // 只取首句短描述，避免把整段背景文案塞进一行事实条。
+  const first = line.split(/[；。]/)[0]?.trim() ?? "";
+  if (!first || first.length > 24) return "";
+  return first;
+});
+const factItems = computed(() => {
+  const b = item.value;
+  if (!b) return [];
+  const items: { label: string; value: string; warn?: boolean }[] = [
+    {
+      label: "数据开放",
+      value: dataAccessLabels[b.dataAccess.status],
+      warn: b.dataAccess.status === "private",
+    },
+    { label: "评测类型", value: kindLabels[b.kind] },
+  ];
+  if (shortScale.value)
+    items.push({ label: "参考规模", value: shortScale.value });
+  items.push(
+    { label: "核心指标", value: shortMetric.value },
+    { label: "核验状态", value: researchStatusLabels[b.researchStatus] },
+  );
+  return items;
+});
+// 优先展示卡片自带的结构图；已有 composition 的指数卡自动派生可跳转权重图（零 JSON 改动）。
+const overviewDiagram = computed<SampleDiagramData | undefined>(() => {
+  const b = item.value;
+  if (!b) return undefined;
+  if (b.diagram) return b.diagram;
+  if (!b.composition || b.composition.items.length < 2 || b.composition.items.length > 16)
+    return undefined;
+  const total = b.composition.totalWeight ?? 100;
+  return {
+    kind: "weights",
+    title: `指数组成与权重（共 ${b.composition.items.length} 项）`,
+    gateLabel: "组合口径",
+    gate: "由既有成员评测按权重汇总而成，点击成员名称可直达对应卡片",
+    items: b.composition.items.map((comp) => ({
+      label: byId.get(comp.id)?.name ?? comp.id,
+      value: comp.weight,
+      display: `${((comp.weight / total) * 100).toFixed(total === 100 ? 0 : 1)}%`,
+      detail: comp.group,
+      benchmarkId: byId.has(comp.id) ? comp.id : undefined,
+    })),
+  };
+});
 const constituentSample = computed(
   () =>
     item.value &&
@@ -109,18 +191,29 @@ useHead(() => {
       @toggle="toggle(item.id)"
     />
 
+    <dl v-if="factItems.length" class="fact-strip" aria-label="核心事实">
+      <div
+        v-for="fact in factItems"
+        :key="fact.label"
+        :class="{ 'is-warn': fact.warn }"
+      >
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+    </dl>
     <DetailNavigation
-      :first="
-        item.composition
-          ? '组成案例'
-          : item.sampleAccess.status === 'local'
-            ? '真实案例'
-            : '样例获取'
-      "
       :active="activeSection"
       :all-shown="allShown"
       @toggle="toggleFolds"
     />
+    <section
+      v-if="overviewDiagram"
+      class="detail-section overview-first-section"
+      aria-label="构成与机制"
+    >
+      <h2 class="case-section-heading overview-heading">构成与机制</h2>
+      <SampleDiagram :diagram="overviewDiagram" />
+    </section>
     <section id="samples" class="detail-section">
       <div id="task-walkthrough">
         <div v-if="item.id === osworld21.id" class="osworld-case">
@@ -145,12 +238,7 @@ useHead(() => {
             />
           </p>
         </div>
-        <h2
-          class="case-section-heading"
-          v-if="item.composition || item.sampleAccess.status !== 'local'"
-        >
-          {{ sampleTitle }}
-        </h2>
+        <h2 class="case-section-heading">{{ sampleTitle }}</h2>
       </div>
       <template v-if="item.composition">
         <!-- 组成项没有站内样例时，只展示入口，不承诺下方存在真实案例。 -->
@@ -178,6 +266,7 @@ useHead(() => {
             :item="constituentSample"
             :detail-id="item.id"
             @settled="reportSamplesReady"
+            @sample-source="reportSampleSource"
           />
         </template>
         <div class="composition-samples">
@@ -192,11 +281,12 @@ useHead(() => {
         </div>
       </template>
       <SampleViewer
-        v-else
+        v-else-if="item.sampleAccess.status === 'local'"
         :key="item.id"
         :item="item"
         :wide-visual="!!pilot && pilot.wide !== false"
         @settled="reportSamplesReady"
+        @sample-source="reportSampleSource"
       >
         <template v-if="pilot" #visual="{ sample }">
           <KeepAlive :include="pilot.cache ? undefined : []">
@@ -208,6 +298,14 @@ useHead(() => {
           </KeepAlive>
         </template>
       </SampleViewer>
+      <div v-else class="empty-state">
+        <p>本站暂未收录站内案例。</p>
+        <RouterLink
+          class="secondary-button"
+          :to="{ path: route.path, query: route.query, hash: '#sample-access' }"
+          >查看样例获取</RouterLink
+        >
+      </div>
       <details class="reader-row task-row" id="definition">
         <summary>
           <ListChecks class="row-sign" :size="19" />
@@ -245,8 +343,19 @@ useHead(() => {
       </details>
     </section>
 
+    <section id="sample-access" class="detail-section reader-section">
+      <div class="reader-title">
+        <h2>样例获取</h2>
+      </div>
+      <SampleViewer
+        :key="item.id + '-sample-access'"
+        :item="item"
+        access-only
+      />
+    </section>
+
     <DetailScore :item="item" />
-    <DetailData :item="item" />
+    <DetailData :item="item" :sample-source="sampleSource" />
   </div>
   <div
     v-else-if="!route.meta.failedDetails?.length"
@@ -260,3 +369,45 @@ useHead(() => {
 <style src="../styles/reader-tokens.css"></style>
 <style src="../styles/detail.css"></style>
 <style src="../styles/detail-reading.css"></style>
+<style scoped>
+.fact-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  margin: 0 0 18px;
+  border: var(--reader-rule);
+  border-radius: 10px;
+  background: var(--border);
+  overflow: hidden;
+}
+.fact-strip > div {
+  padding: 11px 14px;
+  background: var(--surface-subtle);
+}
+.fact-strip > div.is-warn {
+  background: var(--evidence-bg);
+}
+.fact-strip > div.is-warn dd {
+  color: var(--evidence-text);
+}
+.fact-strip dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  margin: 0 0 3px;
+}
+.fact-strip dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.overview-first-section {
+  padding-top: 19px;
+}
+.overview-heading {
+  margin: 0 0 6px;
+}
+</style>

@@ -1,0 +1,220 @@
+{
+  "benchmarkId": "displib",
+  "reviewedAt": "2026-12-24",
+  "contentSha256": "b3e1d777adb8c7947c88a6882a1b3a88b148502349b505f859c55e96a23a779b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给定铁路线路、延误与资源约束，重排列车操作顺序和时刻，提交可行方案与费用。",
+        "task": "输入铁路线路、列车、候选操作、共享资源与延误条件，输出各操作及其开始/结束时间。验证器检查资源占用与释放、操作顺序、时间窗等约束，再对可行解计算目标费用。",
+        "overview": "DISPLIB 是铁路中断后的调度基准。官网示例 swi_1 包含 4 列车、326 个候选操作和 115 个去重资源；delayed-train 解包含 296 个提交事件。验证器先看方案是否可行，再按 11 个目标项合计费用；费用不是总运行时间，也不证明方案最优或适合真实铁路运营。",
+        "sourceUrls": [
+          "https://displib.github.io/",
+          "https://arxiv.org/abs/2509.12254v1",
+          "https://displib.github.io/problems/swi_1.json",
+          "https://displib.github.io/solutions/swi_1_delayed-train.json",
+          "https://displib.github.io/displib_verify_v0_3.zip"
+        ]
+      },
+      "observed": {
+        "location": "DISPLIB 官网、论文 v1 与 swi_1",
+        "finding": "swi_1 为 4 列车、326 候选操作、115 资源；delayed-train 解 296 事件；费用按 11 项目标合计。"
+      },
+      "evidence": [
+        "https://displib.github.io/",
+        "https://arxiv.org/abs/2509.12254v1",
+        "https://displib.github.io/problems/swi_1.json",
+        "https://displib.github.io/solutions/swi_1_delayed-train.json",
+        "https://displib.github.io/displib_verify_v0_3.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "线路/网络拓扑、列车、候选操作、共享资源、时间窗与延误输入；swi_1 为 4 列车、326 个候选操作、115 个资源。",
+        "output": "带顺序和起止时间的操作事件；官网 delayed-train 解含 296 个事件。",
+        "environment": "Windows 可用的官网验证器 v0.3 自带 10 个测试；检查资源占用/释放、操作顺序、时间窗与开始上界，再计算 11 项目标费用。",
+        "sourceUrls": [
+          "https://displib.github.io/",
+          "https://arxiv.org/abs/2509.12254v1",
+          "https://displib.github.io/problems/swi_1.json",
+          "https://displib.github.io/solutions/swi_1_delayed-train.json",
+          "https://displib.github.io/displib_verify_v0_3.zip"
+        ]
+      },
+      "observed": {
+        "location": "官网验证器 v0.3 与 swi_1 文件",
+        "finding": "检查资源占用/释放、时间窗、开始上界；首事件 0→1 负对照被拒。"
+      },
+      "evidence": [
+        "https://displib.github.io/",
+        "https://arxiv.org/abs/2509.12254v1",
+        "https://displib.github.io/problems/swi_1.json",
+        "https://displib.github.io/solutions/swi_1_delayed-train.json",
+        "https://displib.github.io/displib_verify_v0_3.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官网公开测试实例与解；swi_1 为 4 列车、326 个候选操作、115 个去重资源，delayed-train 解含 296 个事件。",
+        "disclosure": "partial",
+        "scale": [
+          "swi_1 输入 4 列车、326 个候选操作、115 个去重资源；delayed-train 解 296 个事件。",
+          "官网验证器 v0.3 自带 10 个测试；目标值按 11 个目标项合计费用。"
+        ],
+        "splits": [
+          "官网测试实例与 2025 竞赛实例分开；swi_1 是官方示例，不等同竞赛最终榜。"
+        ],
+        "fields": [
+          "线路/操作/资源/时间窗；解中的列车、操作、开始与结束时间；官网验证器的可行性检查和目标费用。"
+        ],
+        "files": [
+          "swi_1.json、swi_1_delayed-train.json、displib_verify_v0_3.zip。"
+        ],
+        "sourceUrls": [
+          "https://displib.github.io/",
+          "https://displib.github.io/problems/swi_1.json",
+          "https://displib.github.io/solutions/swi_1_delayed-train.json",
+          "https://displib.github.io/displib_verify_v0_3.zip",
+          "https://displib.github.io/competition_2025.html"
+        ]
+      },
+      "observed": {
+        "location": "swi_1.json、delayed-train.json 与验证器",
+        "finding": "输入 55,809 B；解 23,047 B；验证器自带 10 个测试；目标值按 11 项合计。",
+        "scaleNumbers": [
+          "1",
+          "4",
+          "326",
+          "115",
+          "296",
+          "0.3",
+          "10",
+          "11"
+        ]
+      },
+      "evidence": [
+        "https://displib.github.io/",
+        "https://displib.github.io/problems/swi_1.json",
+        "https://displib.github.io/solutions/swi_1_delayed-train.json",
+        "https://displib.github.io/displib_verify_v0_3.zip",
+        "https://displib.github.io/competition_2025.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官网测试实例、示例解与验证器可下载；2025 竞赛接受另按竞赛规则提交。"
+        ],
+        "url": "https://displib.github.io/",
+        "sourceUrls": [
+          "https://displib.github.io/",
+          "https://displib.github.io/problems/swi_1.json",
+          "https://displib.github.io/solutions/swi_1_delayed-train.json",
+          "https://displib.github.io/displib_verify_v0_3.zip",
+          "https://displib.github.io/competition_2025.html"
+        ]
+      },
+      "observed": {
+        "location": "DISPLIB 官网与 2025 竞赛页",
+        "finding": "测试实例、示例解和验证器可下载；2025 竞赛另列。"
+      },
+      "evidence": [
+        "https://displib.github.io/",
+        "https://displib.github.io/problems/swi_1.json",
+        "https://displib.github.io/solutions/swi_1_delayed-train.json",
+        "https://displib.github.io/displib_verify_v0_3.zip",
+        "https://displib.github.io/competition_2025.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "DISPLIB 实例、解、验证器与论文的许可需要分别核对；本卡只保留示例字段摘要和来源链接。",
+        "scope": "整理铁路调度协议、可行性检查和 swi_1 示例；不转载完整实例库或解库。",
+        "boundaries": [
+          "swi_1 是官网示例，不是竞赛最终成绩。",
+          "费用由 11 个项目合计，不等同总运行时间。",
+          "验证器判定可行不等于证明最优、可执行或真实铁路运营安全。"
+        ],
+        "sourceUrls": [
+          "https://displib.github.io/",
+          "https://arxiv.org/abs/2509.12254v1",
+          "https://displib.github.io/displib_verify_v0_3.zip"
+        ]
+      },
+      "observed": {
+        "location": "DISPLIB 官网、论文与验证器",
+        "finding": "实例、解、验证器与论文许可分别核对；卡内只保留摘要。"
+      },
+      "evidence": [
+        "https://displib.github.io/",
+        "https://arxiv.org/abs/2509.12254v1",
+        "https://displib.github.io/displib_verify_v0_3.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内保留 swi_1 的 delayed-train 示例字段：第 0 列车操作 1 最短持续 54，两个资源各有 10 的释放延迟，解中下一操作从 120 开始；完整输入与解在官网。",
+        "url": "https://displib.github.io/",
+        "sourceUrls": [
+          "https://displib.github.io/problems/swi_1.json",
+          "https://displib.github.io/solutions/swi_1_delayed-train.json",
+          "https://displib.github.io/displib_verify_v0_3.zip"
+        ]
+      },
+      "observed": {
+        "location": "swi_1 第 0 列车操作 1 与 delayed-train 解",
+        "finding": "最短持续 54、两个资源释放延迟 10；下一操作从 120 开始。"
+      },
+      "evidence": [
+        "https://displib.github.io/problems/swi_1.json",
+        "https://displib.github.io/solutions/swi_1_delayed-train.json",
+        "https://displib.github.io/displib_verify_v0_3.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "可行性优先与 11 项目标费用",
+        "description": "验证器先判断方案是否满足资源、操作、时间窗与开始上界等约束；可行解再按 11 个目标项合计计算费用，费用越低越好。不可行方案不进入费用比较；费用不是总运行时间。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2509.12254v1",
+          "https://displib.github.io/",
+          "https://displib.github.io/displib_verify_v0_3.zip"
+        ]
+      },
+      "observed": {
+        "location": "官网验证器与论文",
+        "finding": "先判断可行性再算 11 项目标费用；费用不是总运行时间。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2509.12254v1",
+        "https://displib.github.io/",
+        "https://displib.github.io/displib_verify_v0_3.zip"
+      ],
+      "reason": null
+    }
+  ]
+}

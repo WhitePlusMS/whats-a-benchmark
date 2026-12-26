@@ -308,8 +308,10 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
       read("src/views/DetailView.vue"),
       read("src/components/BenchmarkCard.vue"),
     ]);
+  const data = await read("src/components/DetailData.vue");
   const record = await read("src/components/SampleRecord.vue");
-  assert.match(record, /:href="current.source"/);
+  assert.match(data, /:href="sampleSource"/);
+  assert.match(details, /:sample-source="sampleSource"/);
   assert.match(pilot, /:sample-id="sample.id"/);
   assert.match(pilot, /不将放大后的画面对齐/);
   assert.match(practice, /v-if="referenceVisible" class="arc-reference"/);
@@ -328,7 +330,7 @@ test("ARC 保留原始矩阵与来源入口；参考只在明确揭示后渲染�
   assert.match(shared, /<ArcGrid/);
   assert.match(details, /pilots\[/);
   assert.ok(pilots["arc-agi-2"]?.component);
-  assert.match(card, /#samples/);
+  assert.match(card, /sampleTarget\(item\)/);
 });
 
 test("ARC 非首格绘色不会重置键盘 Tab 位置，实际尺寸变动才重置", async () => {

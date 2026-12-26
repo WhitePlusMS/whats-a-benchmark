@@ -416,7 +416,7 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
     );
     const actual = await page.evaluate((html) => {
       const doc = new DOMParser().parseFromString(html, "text/html");
-      const link = doc.querySelector("#samples .external-sample > a");
+      const link = doc.querySelector("#sample-access .external-sample > a");
       return {
         title: doc.querySelector(".detail-nav a")?.textContent?.trim(),
         sections: Array.from(doc.querySelectorAll<HTMLAnchorElement>(".detail-nav a"),a=>"#"+a.getAttribute("href")?.split("#")[1]),
@@ -428,16 +428,13 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
         ).some((card) => !card.querySelector("p")),
       };
     }, html);
-    assert.equal(
-      actual.title,
-      item.composition
-        ? "组成案例"
-        : item.sampleAccess.status === "local"
-          ? "真实案例"
-          : "样例获取",
+    assert.equal(actual.title, "站内案例", item.id);
+    assert.deepEqual(
+      actual.sections,
+      ["#samples", "#sample-access", "#score", "#data"],
       item.id,
     );
-    assert.deepEqual(actual.sections, ["#samples","#score","#data"], item.id);
+    assert.ok(actual.url, item.id);
     assert.ok(actual.heading, item.id);
     assert.equal(actual.emptyGroup, false, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
@@ -451,12 +448,42 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
         item.sampleAccess.status === "gated"
           ? "查看申请入口"
           : item.sampleAccess.url
-            ? "查看官方样例入口"
+            ? "查看官方入口"
             : "查看官方说明",
         item.id,
       );
     }
   }
+});
+
+test("样例获取始终有官方按钮，记录来源在数据与来源", async (t) => {
+  const page = await visit("/benchmarks/open-asr-leaderboard/");
+  t.after(() => page.close());
+  assert.equal(
+    await page.locator("#sample-access .external-sample > a").count(),
+    1,
+  );
+  assert.equal(
+    await page.locator("#samples .lesson-foot").first().locator("a").count(),
+    0,
+  );
+  const recordSource = page.locator("#data a.reader-helper").filter({
+    hasText: "本条记录来源",
+  });
+  await recordSource.waitFor();
+  assert.equal(
+    await recordSource.getAttribute("href"),
+    "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+  );
+  await page.goto(origin + "/benchmarks/aa-capability-indexes/");
+  assert.equal(
+    await page.locator("#sample-access .external-sample > a").count(),
+    1,
+  );
+  assert.equal(
+    (await page.locator("#sample-access .external-sample > a").innerText()).trim(),
+    "查看官方入口",
+  );
 });
 
 test("首页只请求附近标识，滚动到远处后可以加载和解码", async t => {
@@ -817,7 +844,7 @@ test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏�
       ),
       String(width),
     );
-    assert.equal(await page.locator(".detail-nav a").count(), 3);
+    assert.equal(await page.locator(".detail-nav a").count(), 4);
   }
 });
 
@@ -993,7 +1020,7 @@ test("切回桌面时筛选栏尚未挂载，列表仍占正文列", async (t) =
 });
 
 test("调整公共变量后，案例、评分、数据和任务行同步采用新规范", async (t) => {
-  const page = await visit("/benchmarks/3dsrbench/");
+  const page = await visit("/benchmarks/pipecat-stt-benchmark/");
   t.after(() => page.close());
   await page.locator(".lesson-layout").waitFor();
   const applied = await page.evaluate(() => {
@@ -1139,7 +1166,7 @@ test("调整锚点留白不改变章节高亮的 46px 提前量", async (t) => {
     );
   });
   for (const [distance, section] of [
-    [52, "samples"],
+    [52, "sample-access"],
     [44, "score"],
   ] as const) {
     await page.evaluate((distance) => {

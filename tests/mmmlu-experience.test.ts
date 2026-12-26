@@ -322,7 +322,7 @@ test("MMMLU integration retains deferred layout, source distinction and pilot re
   assert.match(main, /benchmark\?\.awaitSample/);
   assert.match(detail, /pilots\[/);
   assert.ok(pilots["mmmlu"]?.component);
-  assert.match(card, /#samples/);
+  assert.match(card, /sampleTarget\(item\)/);
   assert.match(pilot, /v-if="entry"/);
   assert.doesNotMatch(css, /(?:animation|transition):/);
   assert.ok(css.includes("var(--accent-text)"));

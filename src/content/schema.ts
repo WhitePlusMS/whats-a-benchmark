@@ -3,6 +3,8 @@ import { embodiedGroups, embodiedTopicIds, topicsByGroup } from "./embodiedCateg
 import { z } from "zod";
 import { verificationDateFromLabel } from "../lib/sourceReferences";
 import { sampleSourceText } from "../lib/sampleSourceText";
+import { metricDirectionIssue } from "./metricDirection";
+import { sampleMediaIssue } from "./sampleMedia";
 
 // One definition drives validation and TypeScript types without rewriting original text.
 const text = z.string().refine((value) => value.trim().length > 0, "不能为空");
@@ -215,6 +217,72 @@ export const sampleAssetSchema = z.discriminatedUnion("kind", [
     source: assetSource,
   }),
 ]);
+// 通用的声明式小图解积木：避免为每个评测单独编写 Vue 组件。
+export const diagramSchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("weights"),
+    title: text,
+    gateLabel: text.optional(),
+    gate: text.optional(),
+    items: z
+      .array(
+        z.strictObject({
+          label: text,
+          value: z.number().positive(),
+          display: text,
+          detail: text.optional(),
+          benchmarkId: idSchema.optional(),
+        }),
+      )
+      .min(2)
+      .max(16),
+    note: text.optional(),
+  }),
+  z.strictObject({
+    kind: z.literal("clues"),
+    title: text,
+    shared: z
+      .strictObject({
+        label: text,
+        detail: text,
+      })
+      .optional(),
+    items: z
+      .array(
+        z.strictObject({
+          label: text,
+          detail: text,
+          outcome: text.optional(),
+          tone: z.enum(["clue", "eliminated", "keep"]).optional(),
+        }),
+      )
+      .min(2)
+      .max(6),
+    verdict: z.strictObject({
+      label: text,
+      detail: text,
+    }),
+    note: text.optional(),
+  }),
+  z.strictObject({
+    kind: z.literal("timeline"),
+    title: text,
+    steps: z
+      .array(
+        z.strictObject({
+          label: text,
+          detail: text.optional(),
+          badge: text.optional(),
+          tone: z.enum(["input", "process", "gate", "output"]).optional(),
+        }),
+      )
+      .min(2)
+      .max(6),
+    note: text.optional(),
+  }),
+]);
+export type SampleDiagram = z.infer<typeof diagramSchema>;
+
 export const sampleSchema = z
   .strictObject({
     id: text,
@@ -274,6 +342,7 @@ export const sampleSchema = z
     split: text,
     excerpt: z.boolean(),
     assets: z.array(sampleAssetSchema).min(1).max(8).optional(),
+    diagram: diagramSchema.optional(),
     timeline: z.strictObject({
       title: text,
       progress: z.number().positive().max(100),
@@ -334,6 +403,8 @@ export const sampleSchema = z
         "assets",
         `${requiredAssetKind} 题型必须提供对应的真实媒体附件`,
       );
+    const mediaIssue = sampleMediaIssue(sample);
+    if (mediaIssue) check(false, "assets", mediaIssue);
     if (sample.type === "grid")
       check(!!sample.answer, "answer", "网格答案需要展开提示");
   });
@@ -512,6 +583,7 @@ const entryStructure = z
     officialDefinition: z.strictObject({
       summary: text,
       task: text,
+      overview: text.optional(),
       sourceUrls: evidenceUrls,
     }),
     taskContract: z.strictObject({
@@ -545,6 +617,7 @@ const entryStructure = z
       ),
     verifiedAt: date,
     updatedAt: date.optional(),
+    diagram: diagramSchema.optional(),
     sampleSet: sampleSetSchema.optional(),
   });
 
@@ -629,6 +702,13 @@ export const entrySchema = entryStructure
       }
     }
     checkUrls(["metric", "sourceUrls"], entry.metric.sourceUrls);
+    const metricIssue = metricDirectionIssue(entry.metric);
+    if (metricIssue)
+      ctx.addIssue({
+        code: "custom",
+        path: ["metric", "direction"],
+        message: metricIssue,
+      });
     entry.limitations.forEach((item, index) =>
       checkUrls(["limitations", index, "sourceUrls"], item.sourceUrls),
     );

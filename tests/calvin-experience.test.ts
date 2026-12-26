@@ -328,7 +328,7 @@ test("CALVIN integration includes anchors, local state reset and accessible narr
   assert.match(detail, /pilots\[/);
   assert.ok(pilots["calvin"]?.component);
   assert.match(viewer, /没有匹配此编号的样例/);
-  assert.match(card, /#samples/);
+  assert.match(card, /sampleTarget\(item\)/);
   assert.match(pilot, /<CalvinWorkbench/);
   assert.match(bench, /step.value = 0/);
   assert.match(bench, /frame.value = 0/);

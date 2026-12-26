@@ -17,13 +17,15 @@ import ArcTask from "./ArcTask.vue";
 import SampleMedia from "./SampleMedia.vue";
 import CitedText from "./CitedText.vue";
 import SampleWalkthrough from "./SampleWalkthrough.vue";
+import SampleDiagram from "./benchmarks/diagrams/SampleDiagram.vue";
 const props = defineProps<{
   item: Benchmark;
   detailId?: string;
   wideVisual?: boolean;
   guide?: boolean;
+  accessOnly?: boolean;
 }>();
-const emit = defineEmits<{ settled: [] }>();
+const emit = defineEmits<{ settled: []; "sample-source": [source: string] }>();
 const slots = defineSlots<{
   visual?(props: { sample: TaskSample }): unknown;
 }>();
@@ -36,7 +38,10 @@ const initial = useSamplePreview(props.item);
 const preview = computed(() => initial?.previews?.[props.item.id]);
 const viewer = useSampleViewer(
   () => props.item.id,
-  () => ready.value && props.item.sampleAccess.status === "local",
+  () =>
+    ready.value &&
+    !props.accessOnly &&
+    props.item.sampleAccess.status === "local",
   baseUrl,
 );
 const { selectSample, setMode } = createSampleLocation(
@@ -77,12 +82,6 @@ const useFallbackGuide = computed(
 const showFallbackExplanation = computed(
   () => useFallbackGuide.value && !!current.value?.explanation,
 );
-const fallbackContract = computed(() => {
-  if (!useFallbackGuide.value) return null;
-  const { input, output } = props.item.taskContract;
-  if (!input && !output) return null;
-  return { input, output };
-});
 const isLongPrompt = computed(() => {
   const prompt = current.value?.prompt ?? "";
   return prompt.length > 300 || prompt.split(/\r?\n/).length > 8;
@@ -109,6 +108,13 @@ watch(current, () => {
   mediaRetryToken.value = "";
   promptExpanded.value = false;
 });
+watch(
+  current,
+  (sample) => {
+    if (!props.accessOnly) emit("sample-source", sample?.source ?? "");
+  },
+  { immediate: true },
+);
 function retryMedia() {
   if (
     current.value?.assets?.some(
@@ -133,7 +139,7 @@ const externalLinkLabel = computed(() =>
   props.item.sampleAccess.status === "gated"
     ? "查看申请入口"
     : props.item.sampleAccess.url
-      ? "查看官方样例入口"
+      ? "查看官方入口"
       : "查看官方说明",
 );
 const canSubmitDownloadedSample = computed(
@@ -146,7 +152,16 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div v-if="item.sampleAccess.status !== 'local'" class="external-sample">
+  <div
+    v-if="accessOnly || item.sampleAccess.status !== 'local'"
+    class="external-sample"
+    :class="{ 'is-private': item.sampleAccess.status === 'private' }"
+  >
+    <span
+      v-if="item.sampleAccess.status === 'private'"
+      class="private-sample-badge"
+      >样例未公开</span
+    >
     <template v-if="item.embodied?.taskExample">
       <h3>{{ item.embodied.taskExample.title }}</h3>
       <ol>
@@ -300,21 +315,15 @@ onMounted(() => {
             :title="current.title"
           />
           <slot v-if="$slots.visual" name="visual" :sample="current" />
+          <SampleDiagram
+            v-else-if="current.diagram"
+            :diagram="current.diagram"
+          />
         </SampleWalkthrough>
         <template v-else>
           <p v-if="showFallbackExplanation" class="lesson-fallback-summary">
             {{ current.explanation }}
           </p>
-          <dl v-if="fallbackContract" class="lesson-fallback-contract">
-            <div v-if="fallbackContract.input">
-              <dt>模型拿到什么</dt>
-              <dd>{{ fallbackContract.input }}</dd>
-            </div>
-            <div v-if="fallbackContract.output">
-              <dt>需要交付什么</dt>
-              <dd>{{ fallbackContract.output }}</dd>
-            </div>
-          </dl>
           <div class="lesson-fallback-prompt">
             <div class="lesson-kicker">
               {{
@@ -366,8 +375,12 @@ onMounted(() => {
           v-if="current.gridTask && !hasVisualGrid"
           :task="current.gridTask"
         />
-        <div v-if="$slots.visual && !current.walkthrough" class="case-visual">
-          <slot name="visual" :sample="current" />
+        <div
+          v-if="!current.walkthrough && ($slots.visual || current.diagram)"
+          class="case-visual"
+        >
+          <slot v-if="$slots.visual" name="visual" :sample="current" />
+          <SampleDiagram v-else-if="current.diagram" :diagram="current.diagram" />
         </div>
         <ol
           v-if="current.options?.length"

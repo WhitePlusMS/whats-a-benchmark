@@ -10,6 +10,25 @@ const fields = [
   "officialDefinition", "taskContract", "dataProfile", "dataAccess",
   "reusePolicy", "sampleAccess", "metric",
 ] as const;
+// 这些是批量生成脚本留下的模板占位，不是对来源的独立核验。
+const genericLocations = new Set([
+  "官方定义与来源页",
+  "官方任务与环境说明",
+  "官方数据规模与披露页",
+  "官方数据访问入口",
+  "官方许可或条款页",
+  "官方案例入口",
+  "官方评分说明",
+]);
+const genericFindings = new Set([
+  "已对照官方定义、任务描述与版本说明。",
+  "已核对输入、输出与运行环境。",
+  "已核对公开规模、划分与披露范围。",
+  "已核对访问方式与限制。",
+  "已核对复用许可与转载边界。",
+  "已核对样例入口、媒体与许可边界。",
+  "已核对指标定义、方向与聚合口径。",
+]);
 const text = z.string().trim().min(1);
 const resultSchema = z.strictObject({
   field: z.enum(fields),
@@ -77,6 +96,10 @@ export function checkReview(entry: ContentEntry, input: unknown) {
     seen.add(field);
     if (status !== "passed" || reason !== null)
       throw new Error(field + " 核验未通过，请先解决或移除未证实的主张");
+    if (genericLocations.has(observed.location.trim()))
+      throw new Error(field + " 核验位置过于笼统，请写明具体来源位置");
+    if (genericFindings.has(observed.finding.trim()))
+      throw new Error(field + " 核验结论过于笼统，请写明具体事实");
     if (!evidence.every(url => entry[field].sourceUrls.includes(url)))
       throw new Error(field + " 核验依据未登记在该字段的来源中");
     if (field === "dataProfile") {

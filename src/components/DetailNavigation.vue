@@ -2,19 +2,18 @@
 import { ChevronsDownUp, ChevronsUpDown } from "@lucide/vue";
 import { sections, type DetailSection } from "../composables/detailReading";
 import { useRoute } from "vue-router";
-import { computed } from "vue";
 const route = useRoute();
-const props = defineProps<{
-  first: string;
+defineProps<{
   active: DetailSection;
   allShown: boolean;
 }>();
 defineEmits<{ toggle: [] }>();
-const labels = computed(() => ({
-  samples: props.first,
+const labels = {
+  samples: "站内案例",
+  "sample-access": "样例获取",
   score: "评分解读",
   data: "数据与来源",
-}));
+} as const;
 </script>
 <template>
   <nav class="detail-nav" aria-label="详情导航">
@@ -35,7 +34,7 @@ const labels = computed(() => ({
     </RouterLink>
     <button
       type="button"
-      aria-controls="samples score data"
+      aria-controls="samples sample-access score data"
       :aria-expanded="allShown"
       @click="$emit('toggle')"
       :aria-label="allShown ? '收起全部详情' : '展开全部详情'"
@@ -61,9 +60,14 @@ const labels = computed(() => ({
   gap: var(--ui-space-2xl);
   align-items: center;
   margin-top: 0;
-  padding: 0;
+  padding: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--page-background);
   box-shadow: 0 -2px var(--page-background);
+}
+.detail-nav::-webkit-scrollbar {
+  display: none;
 }
 .detail-nav > a {
   position: relative;
@@ -123,15 +127,16 @@ const labels = computed(() => ({
     display: none;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 430px) {
   .detail-nav {
-    gap: 15px;
+    gap: 14px;
   }
   .detail-nav button span {
     display: none;
   }
   .detail-nav button {
-    padding-inline: 3px;
+    padding-inline: 4px;
+    flex-shrink: 0;
   }
 }
 </style>

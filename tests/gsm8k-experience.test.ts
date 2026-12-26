@@ -161,7 +161,7 @@ test("GSM8K 参考结果直接展示，比例图不受标签布局压缩", async
 
 test("目录案例按钮直达唯一案例区", async () => {
   const card = await read("src/components/BenchmarkCard.vue");
-  assert.match(card, /#samples/);
+  assert.match(card, /sampleTarget\(item\)/);
   assert.doesNotMatch(card, /#task-walkthrough/);
 });
 

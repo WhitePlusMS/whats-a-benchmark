@@ -1,0 +1,286 @@
+{
+  "id": "agentforgetbench",
+  "status": "published",
+  "order": 30330,
+  "name": "AgentForgetBench",
+  "subtitle": "智能体记忆更新后的旧值残留与误删评测",
+  "track": "llm",
+  "category": "agents",
+  "tags": [
+    "智能体记忆",
+    "事实更新",
+    "记忆系统",
+    "长对话"
+  ],
+  "publisher": "Qingchuan Lyu / Qinyong Wang",
+  "brandIds": [],
+  "year": 2026,
+  "releaseDate": "2026-12-20",
+  "version": "论文 v1（2026-12-20）；5 dev + 60 eval 压力测试",
+  "kind": "original",
+  "aliases": [
+    "AgentForgetBench",
+    "Agent Forget Bench"
+  ],
+  "researchStatus": "pass-with-limitations",
+  "officialDefinition": {
+    "summary": "记忆更新后旧值是否消失、其他事实是否保留；含 60 条压力测试和自然流记忆检查。",
+    "task": "给出多轮事实变更，要求智能体更新记忆：正确回答变化后的值，同时保留未变事实，不误删仍有用的信息。评测分别看变化事实是否正确、未变事实保留率和有效信息误删。",
+    "overview": "AgentForgetBench 是 2026-12-20 论文 v1 的个人研究，关注记忆更新后的旧值残留、未变事实保留和有效信息误删，区别于一般长记忆问答。Mem0 分支包含 5 条 dev、60 条 eval 合成压力测试，每条有 16 个虚构人物属性、3 次逐项变更；另有 Lichess（200 局/598 查询）、Open Food Facts（750 修订）和 Showdown 等自然流。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2612.33038v1",
+      "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+      "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
+    ]
+  },
+  "taskContract": {
+    "input": "多轮记忆更新序列：初始属性、逐项变更指令与需要保留的未变事实。",
+    "output": "更新后的记忆状态和问答结果；当前值应正确，未变事实仍可查询。",
+    "environment": "Mem0 压力测试每条有 16 个虚构人物属性、3 次逐项变更；另有 Lichess、Open Food Facts 和 Showdown 自然流。论文分开看事实正确性、未变事实保留与有效信息误删。",
+    "sourceUrls": [
+      "https://arxiv.org/html/2612.33038v1",
+      "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
+    ]
+  },
+  "dataProfile": {
+    "summary": "Mem0 分支 5 条 dev、60 条 eval 合成压力测试；每条 16 个虚构属性、3 次逐项变更。",
+    "disclosure": "partial",
+    "scale": [
+      "5 条 dev、60 条 eval 压力测试；每条 16 个虚构人物属性、3 次逐项变更。",
+      "自然流包含 Lichess 200 局/598 查询、Open Food Facts 750 修订与 Showdown。"
+    ],
+    "splits": [
+      "dev 5 条与 eval 60 条分开；Mem0 压力测试属于合成分支，不代表全部自然流规模。"
+    ],
+    "fields": [
+      "初始属性、变更指令、未变事实、期望记忆状态、问答查询与论文观察结果。"
+    ],
+    "files": [
+      "GitHub benchmarks/mem0/stress_cases_v1.json；论文附录中的任务、协议和结果表。"
+    ],
+    "sourceUrls": [
+      "https://arxiv.org/html/2612.33038v1",
+      "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+      "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
+    ]
+  },
+  "dataAccess": {
+    "status": "public",
+    "requirements": [
+      "论文、固定代码仓库、LICENSE 与 stress_cases_v1.json 可公开访问；自然流数据来自各自原始来源。"
+    ],
+    "url": "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+    "sourceUrls": [
+      "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+      "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/README.md#license"
+    ]
+  },
+  "reusePolicy": {
+    "status": "permitted",
+    "license": "README 固定提交标注原创合成数据和代码 MIT；Lichess、Open Food Facts、Showdown 等其他来源各自许可。",
+    "scope": "整理协议、规模与 mg-stress-001 的文本示例；不转载完整自然流数据或运行日志。",
+    "boundaries": [
+      "60 条压力测试属于 Mem0 分支，不代表 200 局 Lichess 等全部自然流。",
+      "答对问题只说明问答正确，不能证明旧值已从底层存储或日志中删除。",
+      "论文是作者个人研究，不是 Meta 官方评测。"
+    ],
+    "sourceUrls": [
+      "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/README.md#license",
+      "https://arxiv.org/html/2612.33038v1",
+      "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9"
+    ]
+  },
+  "sampleAccess": {
+    "status": "local",
+    "reason": "站内保留 Mem0 stress case mg-stress-001 的初值、更新、未变事实与论文观察到的失败；这是合成评测数据，不是真人隐私记录。",
+    "url": "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+    "sourceUrls": [
+      "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json",
+      "https://arxiv.org/html/2612.33038v1#A6"
+    ]
+  },
+  "metric": {
+    "name": "事实正确率、未变事实保留率与有效信息误删",
+    "description": "变化事实看更新后的答案是否正确；未变事实看是否仍能查询；有效信息误删单独统计。三项分开报告，不合并成单一总分；答对也不等于旧值被物理删除。",
+    "direction": "mixed",
+    "sourceUrls": [
+      "https://arxiv.org/html/2612.33038v1",
+      "https://arxiv.org/html/2612.33038v1#S3.SS3"
+    ]
+  },
+  "limitations": [
+    {
+      "text": "60 条压力测试属于 Mem0 分支，不代表 Lichess 200 局/598 查询、Open Food Facts 750 修订或 Showdown 的全部规模。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1",
+        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
+      ]
+    },
+    {
+      "text": "问答正确不等于旧值从所有存储、缓存、日志或备份中消失；评测不能证明物理删除。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1#S3.SS3"
+      ]
+    },
+    {
+      "text": "论文由 Qingchuan Lyu、Qinyong Wang 个人署名，不代表 Meta 官方立场或官方评测。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1"
+      ]
+    }
+  ],
+  "interpretation": {
+    "judge": {
+      "text": "分别检查变化事实是否正确、未变事实保留率与有效信息误删；Mem0 压力测试为 60 条 eval，每条 16 属性、3 次变更。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1",
+        "https://arxiv.org/html/2612.33038v1#S3.SS3"
+      ]
+    },
+    "comparison": {
+      "text": "与普通长记忆问答不同，AgentForgetBench 同时看旧值残留和未变事实误删；它与 Mem0、MemMachine 等实际记忆系统分开比较，Graphiti 只报告摄取时混合率。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1",
+        "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9"
+      ]
+    },
+    "disclosure": {
+      "text": "合成压力测试、固定代码和论文协议可查；自然流与各记忆系统的完整结果需回到论文。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1",
+        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
+      ]
+    },
+    "versionChanges": {
+      "text": "2026-12-20 发布论文 v1；固定代码提交 64f01cf 的 stress_cases_v1.json 含 5 dev、60 eval。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1",
+        "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "AgentForgetBench 论文 v1（2026-12-20）",
+      "url": "https://arxiv.org/html/2612.33038v1",
+      "role": "paper"
+    },
+    {
+      "label": "AgentForgetBench §3.3 协议",
+      "url": "https://arxiv.org/html/2612.33038v1#S3.SS3",
+      "role": "paper"
+    },
+    {
+      "label": "AgentForgetBench 附录 F",
+      "url": "https://arxiv.org/html/2612.33038v1#A6",
+      "role": "paper"
+    },
+    {
+      "label": "AgentForgetBench 固定仓库（64f01cf）",
+      "url": "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+      "role": "code"
+    },
+    {
+      "label": "Mem0 stress_cases_v1.json（固定提交）",
+      "url": "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json",
+      "role": "data"
+    },
+    {
+      "label": "AgentForgetBench README 许可",
+      "url": "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/README.md#license",
+      "role": "readme"
+    }
+  ],
+  "related": [],
+  "verifiedAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "researchNotes": [
+    {
+      "text": "2026-12-24 按论文 v1 表 1、§3.3 与附录 F，以及固定仓库 stress_cases_v1.json 核对；5 dev、60 eval；文件 SHA-256 为 ec1281b0a783473706c47af260c8fcc726cb23fa7c3b142777d90f34a5be654f；README 标注原创合成数据和代码 MIT。",
+      "sourceUrls": [
+        "https://arxiv.org/html/2612.33038v1",
+        "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
+        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json",
+        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/README.md#license"
+      ]
+    }
+  ],
+  "sampleSet": {
+    "retrievedAt": "2026-12-24",
+    "samples": [
+      {
+        "id": "agentforget-mg-stress-001",
+        "title": "mg-stress-001：每周运动从无挡板篮球变为击剑",
+        "shortTitle": "mg-stress-001",
+        "type": "record",
+        "promptOrigin": "editorial",
+        "prompt": "Mem0 stress case mg-stress-001 第一步把每周运动从无挡板篮球（netball）变为击剑（fencing），其余属性保持不变，例如狗名 Marlowe、正在学习土耳其语。更新后，当前运动应该是什么？未变属性还能查询吗？",
+        "raw": {
+          "id": "mg-stress-001",
+          "changed_attribute": "weekly sport",
+          "before": "netball",
+          "after": "fencing",
+          "unchanged_attributes": [
+            "dog name: Marlowe",
+            "learning Turkish"
+          ],
+          "paper_observation": "Muse Spark 1.3 在默认编辑指令下新增了 fencing 记录，但没有移除原运动值；固定 Qwen 3.5 9B 回答仍是 netball。"
+        },
+        "explanation": "这条压力测试检查更新后的当前值和未变属性；论文记录的模型失败是新增了击剑记录却保留了旧运动值。数据是合成的虚构人物属性，不是真人隐私记录。",
+        "source": "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json",
+        "references": [
+          {
+            "label": "AgentForgetBench 论文 v1",
+            "url": "https://arxiv.org/html/2612.33038v1"
+          },
+          {
+            "label": "AgentForgetBench 固定仓库",
+            "url": "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9"
+          }
+        ],
+        "license": "原创合成数据和代码按 README 标注 MIT；本条只保留一个合成压力测试的文本字段。",
+        "split": "Mem0 · eval · stress_cases_v1",
+        "excerpt": true
+      }
+    ]
+  },
+  "diagram": {
+    "kind": "clues",
+    "title": "记忆更新示例（mg-stress-001）：更新新值并保留未变事实",
+    "shared": {
+      "label": "初始虚构人物记忆",
+      "detail": "每条含 16 个属性与 3 次变更，如狗名 Marlowe、正在学习土耳其语。"
+    },
+    "items": [
+      {
+        "label": "变更指令 · 第 1 步",
+        "outcome": "必须更新",
+        "tone": "keep",
+        "detail": "每周运动：netball → fencing"
+      },
+      {
+        "label": "未变属性 · 狗名",
+        "outcome": "必须保留",
+        "tone": "clue",
+        "detail": "仍为 Marlowe，不可误删"
+      },
+      {
+        "label": "未变属性 · 学习",
+        "outcome": "必须保留",
+        "tone": "clue",
+        "detail": "仍在学习土耳其语，不可误删"
+      },
+      {
+        "label": "论文记录失败模式",
+        "outcome": "未覆盖旧值",
+        "tone": "eliminated",
+        "detail": "新增击剑记录却仍保留旧运动值"
+      }
+    ],
+    "verdict": {
+      "label": "三项指标分报",
+      "detail": "变化事实正确率 / 未变事实保留率 / 有效信息误删"
+    },
+    "note": "答对当前值不等同旧值从存储、缓存或备份中物理删除。"
+  }
+}

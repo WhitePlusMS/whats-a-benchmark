@@ -7,7 +7,7 @@ import type { CatalogSummary } from "../lib/catalogDelivery";
 import { kindLabels } from "../content/catalog";
 import { researchStatusLabels } from "../content/labels";
 import { useComparison } from "../composables/compare";
-import { sampleAction } from "../lib/sampleAccess";
+import { sampleAction, sampleTarget } from "../lib/sampleAccess";
 import { formatDate } from "../lib/displayFormats";
 import { benchmarkSearchTarget } from "../lib/search";
 import Icon from "./Icon.vue";
@@ -73,7 +73,7 @@ const { selected, toggle } = useComparison();
     </div>
     <div class="card-actions">
       <RouterLink
-        :to="benchmarkPath(item.id) + '#samples'"
+        :to="benchmarkPath(item.id) + sampleTarget(item)"
         :class="{ 'is-local': item.sampleAccess.status === 'local' }"
         ><Icon v-if="eagerLogo || nearby" name="book" :size="14" /><span v-else class="book-space" aria-hidden="true" /> {{ sampleAction(item)
         }}<span

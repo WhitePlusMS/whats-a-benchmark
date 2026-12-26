@@ -390,14 +390,14 @@ test("BFCL independent loaders recover after a real failed request", async (t) =
   assert.equal(lower.error.value, false);
 });
 test("BFCL 在真实案例中提供工具与可展开的官方调用标注", async () => {
-  const [detail, viewer, pilot] = await Promise.all([
+  const [detail, data, pilot] = await Promise.all([
     read("src/views/DetailView.vue"),
-    read("src/components/SampleRecord.vue"),
+    read("src/components/DetailData.vue"),
     read("src/components/BfclPilot.vue"),
   ]);
   assert.match(detail, /pilots\[/);
   assert.ok(pilots["bfcl"]?.component);
-  assert.match(viewer, /:href="current.source"/);
+  assert.match(data, /:href="sampleSource"/);
   assert.match(pilot, /record\.function/);
   assert.match(pilot, /<details v-if="annotation"/);
   assert.match(pilot, /bfclSource\(entry, true\)/);
