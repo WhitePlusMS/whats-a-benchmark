@@ -2,6 +2,9 @@
 
 ## 2026-12-26 · 六卡结构迁移试点
 
+- 复核 281c2aa 的构建，702 个 ID 的目录顺序、收录日和检索文本一致，581 个案例包和 792 个静态资源摘要一致。781 份 HTML 的路径、去脚本样式后提取的正文及锚链接无差异。对照 ca28291 和候选构建，在媒体解码稳定后检查 24 组全页截图，98,796,060 像素中 0 个差异。382 项 Node 测试、11 项 Python 测试、38 项本地布局测试通过。
+- GitHub 首轮布局回归中，首页远处标识在水合后失去节点引用。修改 `tests/browser/layout.test.ts`，先记录未加载标识对应的卡片地址和序号，滚动与解码时重新定位同一张卡的标识，保留首批请求数和图片指纹检查。未更改页面实现。
+
 - 将 `content/benchmarks/` 下 3dsrbench、arena、gsm8k、harness-leaderboard、libero、pipecat-stt-benchmark 六个平层文件迁入各自目录的 benchmark.json。新增 `content/pilot-tags.json`、5 份 `content/models/` 模型版本和六卡目录内的 7 份 evaluations 摘录。事实、引用、讲解、案例分开，中文按现有页面需要投影。英文为部分讲解与案例，未开语言切换。696 张平层卡、现行授权清单、素材、Vue、CSS 和路由保持原样。
 - 新增 `scripts/pilot-entry.ts`、`pilot-facts.ts`、`pilot-samples.ts`、`pilot-scores.ts` 并接入 `content-pipeline.ts`。校验身份、任务、主指标、资料、案例、来源和成绩，按同一份组合成员权重生成图解。成绩仅输出到 .generated/scores 内部双向索引。Arena 清掉一处行末换行，Harness 删除与名称相同的别名。旧审读先通过校验，再逐字段断言唯一变化是该重复别名，复核所有声明后仅更新 `content/reviews/harness-leaderboard.json` 的内容摘要。
 - 更新 `scripts/catalog-inclusion.ts`、`sitemap-dates.ts` 继承老路径日期；`content-maintenance.ts` 阻止平层命令误写试点，试点直接编辑主档；`new-card-review.ts`、`verify_gsm8k.py` 使用新投影。调整 `.github/workflows/pr-ci.yml`，在 Python 离线核验前安装 Node 依赖，并让内容与管道改动触发布局回归。
