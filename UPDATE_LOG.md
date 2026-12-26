@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-27 全量迁移验收与来源核对
+
+- 新增 `scripts/inspect-visual.mjs` 和 `tests/inspect-visual.test.mjs`。对双向复拍仍有差异的场景做独立诊断，分别保留页面尺寸、正文、媒体文件、解码帧、缓冲区间与像素位置，区分同页波动和稳定差异。原始对照不覆盖，不设置像素容差。
+- 新增 `scripts/migration-overview.mjs` 和 `tests/migration-overview.test.mjs`。离线页面按 ID 汇集截图、初审、复核、正文补查和逐字段修订建议。双路径产物按真实别名数组、同页预加载 URL 次数及详情哈希配对解释差异，保留原始报告。建议与已应用修改分开展示，暂缓项不重复记入待补建议。
+- 更新 `scripts/review-audit.mjs`、`tests/review-audit.test.ts`，新增 `tests/review-audit.test.mjs`。逐个读取批量网页结果，区分检索摘要和有正文的页面，过滤报错、网页拦截与空正文。逐条检查来源、版本和五个维度，并单列需补查的卡片。新增回归验证真实批量正文与失败请求，补查不自动判为通过。
+- 更新 `package.json`，将上述工具及复拍工具的 JavaScript 测试一并纳入默认测试。已通过 433 项 Node 测试（含离线审核页浏览器操作）和 11 项 Python 测试。全量截图及逐卡来源核对继续独立执行。此批仅调整离线验收工具及测试，未替换任何卡片事实、样例或线上页面。
+
 ## 2026-12-27 · 修复离线核验脚本模块路径
 
 - CI 51997212604 暴露 scripts/verify_gsm8k.py 内嵌的 Node 导入仍指向旧试点模块。改用 benchmark-entry、benchmark-samples 及正式导出，继续通过生产投影还原审核所需的案例，不变更来源及许可。重跑 11 项 Python 离线测试全部通过，系统 Chrome 的 38 项布局与交互测试通过。

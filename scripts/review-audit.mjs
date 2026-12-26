@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 const baselinePath = '.scratch/full/baseline.json';
@@ -53,10 +54,24 @@ function siteReferences(card) {
   return entries;
 }
 
-function usableResult(result) {
-  return result?.type === 'text_result' && pageKey(result.url) && nonempty(result.snippet)
-    && !/^(?:internal error|failed to|error\b|access denied|forbidden|page not found|just a moment)/i.test(result.title ?? '')
-    && !/^(?:failed to|internal error|\(\d{3}\)|could not (?:open|fetch)|not safe to open|access denied|403 forbidden|404 not found)/i.test(result.snippet.trim());
+const errorPage = /^(?:internal (?:server )?error|failed to|error\b|access (?:denied|restricted)|forbidden|(?:page )?not found|could not (?:open|fetch)|not safe to open|bad gateway|service unavailable|too many requests|unauthorized|(?:http(?: error)?\s*)?\(?[45]\d\d\b|页面不存在|访问被拒绝|请求失败)/i;
+const interstitial = /^(?:redirect(?:ing)?\b|just a moment|(?:verify(?:ing)?|checking) your browser|verify (?:you|that)|attention required|captcha|sign in\b|log in\b|security check|please wait|enable javascript)/i;
+
+// CLI 操作只描述一批请求中的一项。正文证据必须来自单条返回值，不能用同批其他页面或请求地址补全。
+function classifyResult(result) {
+  if (result?.type !== 'text_result' || result.error || result.failed || result.status_code >= 400
+    || (result.status !== undefined && !['completed', 'success', 200].includes(result.status))) return '错误或非文本';
+  if ([result.title, result.snippet].some((value) => nonempty(value)
+    && (errorPage.test(value.trim()) || interstitial.test(value.trim())))) return '错误或拦截页';
+  if (!pageKey(result.url) || !nonempty(result.snippet) || !nonempty(result.ref_id)) return '缺少网页证据';
+  const snippet = result.snippet.trim();
+  if (/^turn\d+view\d+$/.test(result.ref_id)) {
+    const lines = /^Total lines:\s*([1-9]\d*)$/i.exec(snippet);
+    return lines && Number.isSafeInteger(Number(lines[1])) ? '正文' : '无有效正文';
+  }
+  if (/^turn\d+(?:search|academia|news|reddit|youtube)\d+$/.test(result.ref_id)
+    && !/^Total lines:/i.test(snippet)) return '检索摘要';
+  return '未证实';
 }
 
 function readTimeline(raw, file, issue) {
@@ -90,21 +105,24 @@ function readTimeline(raw, file, issue) {
     web.push({ action, at, lineNumber });
     const results = list(item.results);
     const queries = [...new Set([action?.query, ...list(action?.queries)].filter(nonempty))];
-    const searchResults = results.filter(usableResult).map((result) => result.url);
-    const target = pageKey(action?.url);
-    const pageResults = action?.type === 'open_page' && target
-      ? results.filter((result) => usableResult(result) && pageKey(result.url) === target && !/search\d+$/.test(result.ref_id ?? ''))
-      : [];
-    if (action?.type === 'search' && queries.length && searchResults.length) searches.push(at);
-    for (const result of pageResults) opened.push({ url: result.url, at });
+    const completed = !item.error && (item.status === undefined || item.status === 'completed')
+      && ['search', 'open_page', 'other', 'find_in_page'].includes(action?.type);
+    const evidence = results.map((result) => ({
+      url: result?.url ?? '', title: result?.title ?? '', ref: result?.ref_id ?? '',
+      kind: completed ? classifyResult(result) : '操作未成功',
+      lines: nonempty(result?.snippet) && /^Total lines:\s*\d+$/i.test(result.snippet.trim()) ? result.snippet.trim() : '',
+    }));
+    const pageResults = evidence.filter(({ kind }) => kind === '正文');
+    if (action?.type === 'search' && queries.length && evidence.some(({ kind }) => kind === '检索摘要')) searches.push(at);
+    for (const url of new Set(pageResults.map((result) => result.url))) opened.push({ url, at });
     events.push({ at, type: action?.type ?? 'unknown', queries, target: action?.url ?? '',
-      results: results.map((result) => ({ url: result?.url ?? '', title: result?.title ?? '', ref: result?.ref_id ?? '' })),
+      results: evidence,
       searched: searches.at(-1) === at, opened: pageResults.length > 0 });
   }
   return { events, searches, opened, web, turnEnd, lastMessage };
 }
 
-function reviewCard(card, resultText, eventsText, readErrors) {
+export function reviewCard(card, resultText, eventsText, readErrors = []) {
   const resultFile = `${auditPath}/${card.id}.json`;
   const eventsFile = `${auditPath}/${card.id}.events`;
   const issues = [...readErrors];
@@ -129,6 +147,7 @@ function reviewCard(card, resultText, eventsText, readErrors) {
   }
   const last = timeline.lastMessage;
   const precedingWeb = timeline.web.filter(({ lineNumber }) => !last || lineNumber < last.lineNumber);
+  if (precedingWeb.length !== timeline.web.length) issue('pending', 'late-web', '存在最终回复之后的网页操作', eventsFile);
   if (validResult && last && timeline.turnEnd > last.lineNumber) {
     try {
       const reply = decode(last.text);
@@ -152,7 +171,7 @@ function reviewCard(card, resultText, eventsText, readErrors) {
   const searched = timeline.searches.filter((at) => preceding.has(at));
   const opened = timeline.opened.filter(({ at }) => preceding.has(at));
   if (!searched.length) issue('pending', 'search-unverified', '未记录带有效结果的已完成检索', eventsFile);
-  if (!opened.length) issue('pending', 'open-unverified', '未记录成功打开且返回内容的明确操作', eventsFile);
+  if (!opened.length) issue('pending', 'open-unverified', '未记录可核对 URL 的有效网页正文', eventsFile);
 
   const checks = list(result?.checks).map((check, index) => {
     const at = `${resultFile}#/checks/${index}`;
@@ -178,7 +197,7 @@ function reviewCard(card, resultText, eventsText, readErrors) {
       return { url, openedAt, site };
     });
     return { at, field, dimension, result: resultValue, finding, location, source: check?.source ?? '', sources,
-      evidenced: Boolean(dimension && resultValue && nonempty(location) && nonempty(finding)
+      evidenced: Boolean(dimension && resultValue === 'supported' && nonempty(location) && nonempty(finding)
         && sources.length === 1 && sources[0].openedAt.length && sources[0].site.length) };
   });
 
@@ -215,6 +234,7 @@ function reviewCard(card, resultText, eventsText, readErrors) {
     : !validResult ? 'uncovered' : issues.length ? 'pending' : 'documented';
   return { id: card.id, name: card.name ?? card.id, version: card.version ?? '', status, verdict,
     resultAvailable: validResult, action: result?.action ?? '', checkedAt: result?.checkedAt ?? '', searched, opened,
+    hasEvents: eventsText !== undefined, webCount: precedingWeb.length,
     missingDimensions, unevidencedDimensions, checks, issues, events: timeline.events };
 }
 
@@ -227,7 +247,7 @@ function renderRow(row) {
     ${check.sources.map(({ url, openedAt, site }) => `<p>${escape(url)}<br>打开：${escape(openedAt.join('、') || '未证实')}<br>基线：${escape(site.map(({ path, url: siteUrl }) => `${path} ${siteUrl}`).join('、') || '无对应')}</p>`).join('')}</li>`).join('');
   const events = row.events.map((event) => `<li>${escape(event.at)} · ${escape(event.type)}${event.searched ? ' · 有检索结果' : ''}${event.opened ? ' · 已打开' : ''}
     <p>${escape([event.target, ...event.queries].filter(Boolean).join(' · '))}</p>
-    <p>${escape(event.results.map(({ title, url, ref }) => [ref, title, url].filter(Boolean).join(' ')).join('\n'))}</p></li>`).join('');
+    <p>${escape(event.results.map(({ title, url, ref, kind, lines }) => [ref, kind, lines, title, url].filter(Boolean).join(' ')).join('\n'))}</p></li>`).join('');
   return `<details class="card" id="card-${escape(row.id)}" data-status="${row.status}" data-issues="${escape(row.issues.map(({ code }) => code).join(' '))}">
     <summary><strong>${escape(row.name)}</strong> <span>${escape(row.id)}</span> <b>${statusNames[row.status]}</b></summary>
     <section><p>${escape(row.version)}</p><p>Luna 裁决 ${escape(row.verdict ?? '无')} · ${escape(row.checkedAt)}${row.action ? ` · ${escape(row.action)}` : ''}</p>
@@ -273,12 +293,34 @@ li{margin:.4rem 0} .card[data-status=conflict] b{color:#9e221d} .card[data-statu
 </style>
 <header><h1>联网核查证据复核</h1><p>快照生成于 ${escape(summary.generatedAt)}。本报告核对 Luna 的本地操作和引用记录。证据链齐全仍需人工核实发现、来源权威性和许可结论。</p>
 <p>${Object.entries(statusNames).map(([key, label]) => `${label} ${summary.statusCounts[key]}`).join(' · ')}</p>
-<p>搜索摘要、打开失败、页面内查找和未明确标注的网页操作均单独保留。URL 按页面比对，忽略锚点及末尾斜杠，保留查询参数。</p></header>
+<p>有检索 ${summary.searchedCount} 张 · 有正文 ${summary.openedCount} 张 · 已有日志但无有效正文 ${summary.noBodyCount} 张 · 缺日志 ${summary.missingEventsCount} 张</p>
+<p>按每条结果的 view 引用、正行数与返回 URL 核对页面。搜索摘要不算正文。忽略锚点及末尾斜杠，保留查询参数。正文记录只能证明工具返回了页面，无法证明每项结论。</p>
+<details><summary>已有日志但无有效正文的 ID</summary><p>${escape(summary.noBodyIds.join('、') || '无')}</p></details></header>
 <main><div class="filters"><label>搜索<input id="search" type="search" placeholder="卡片、来源或发现"></label>
 <label>复核状态<select id="status"><option value="">全部</option>${Object.entries(statusNames).map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></label>
 <label>问题类型<select id="issue"><option value="">全部</option>${Object.entries(summary.issueCounts).map(([code, count]) => `<option value="${escape(code)}">${escape(summary.issueLabels[code])}（${count}）</option>`).join('')}</select></label></div>
 <p id="count" role="status">显示 ${rows.length} / ${rows.length} 张</p>${rows.map(renderRow).join('\n')}</main>
 <script>${script}</script></html>\n`;
+}
+
+export function webSummary(rows) {
+  const groups = {
+    searched: (row) => row.searched.length > 0,
+    opened: (row) => row.opened.length > 0,
+    noBody: (row) => row.hasEvents && !row.opened.length,
+    missingEvents: (row) => !row.hasEvents,
+    noWeb: (row) => row.hasEvents && !row.webCount,
+    openedWithoutSearch: (row) => row.opened.length > 0 && !row.searched.length,
+    searchWithoutBody: (row) => row.searched.length > 0 && !row.opened.length,
+    unverifiedSource: (row) => row.issues.some(({ code }) => code === 'source-not-opened'),
+  };
+  const summary = {};
+  for (const [key, matches] of Object.entries(groups)) {
+    const ids = rows.filter(matches).map(({ id }) => id);
+    summary[key + 'Count'] = ids.length;
+    summary[key + 'Ids'] = ids;
+  }
+  return summary;
 }
 
 function collectReport() {
@@ -328,13 +370,13 @@ function collectReport() {
   const baselineIds = new Set(baseline.map(({ id }) => id));
   const summary = { generatedAt: new Date().toISOString(), capturedAt, baselinePath, auditPath, total: rows.length,
     statusCounts, issueCounts, issueLabels, resultCount: rows.filter(({ resultAvailable }) => resultAvailable).length,
-    searchedCount: rows.filter(({ searched }) => searched.length).length, openedCount: rows.filter(({ opened }) => opened.length).length,
+    ...webSummary(rows),
     uncoveredIds: rows.filter(({ resultAvailable }) => !resultAvailable).map(({ id }) => id),
     incompleteEvidenceIds: rows.filter((row) => !row.resultAvailable || !row.searched.length || !row.opened.length || row.unevidencedDimensions.length).map(({ id }) => id),
     conflicts: rows.flatMap(({ id, issues }) => issues.filter(({ level }) => level === 'conflict').map((issue) => ({ id, ...issue }))),
     otherFiles: [...files.keys()].filter((file) => !baselineIds.has(file.replace(/\.(json|events)$/, ''))).sort(),
-    cards: rows.map(({ id, status, verdict, resultAvailable, searched, opened, missingDimensions, unevidencedDimensions, issues }) =>
-      ({ id, status, verdict, resultAvailable, searched, opened, missingDimensions, unevidencedDimensions, issues })) };
+    cards: rows.map(({ id, status, verdict, resultAvailable, hasEvents, webCount, searched, opened, missingDimensions, unevidencedDimensions, issues }) =>
+      ({ id, status, verdict, resultAvailable, hasEvents, webCount, searched, opened, missingDimensions, unevidencedDimensions, issues })) };
   return { rows, summary };
 }
 
@@ -360,6 +402,16 @@ function writeReport(html, summary) {
   }
 }
 
-const { rows, summary } = collectReport();
-writeReport(renderHtml(rows, summary), summary);
-console.log(`已扫描 ${summary.total} 张卡，读取有效结果 ${summary.resultCount} 份，报告见 ${outputPath}`);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { rows, summary } = collectReport();
+  if (process.argv.includes('--ids')) {
+    console.log(JSON.stringify(webSummary(rows), null, 2));
+  } else {
+    const readOnly = process.env.REVIEW_AUDIT_READ_ONLY === '1';
+    if (!readOnly) writeReport(renderHtml(rows, summary), summary);
+    console.log(`已扫描 ${summary.total} 张卡，读取有效结果 ${summary.resultCount} 份，${readOnly ? '只读核查' : '报告见 ' + outputPath}`);
+    console.log(`有检索 ${summary.searchedCount}，有正文 ${summary.openedCount}，其中缺检索 ${summary.openedWithoutSearchCount}，缺日志 ${summary.missingEventsCount}`);
+    console.log(`已有日志但无有效正文 ${summary.noBodyCount}，ID ${summary.noBodyIds.join('、') || '无'}`);
+    console.log(`其中无网页操作 ${summary.noWebCount}，ID ${summary.noWebIds.join('、') || '无'}`);
+  }
+}

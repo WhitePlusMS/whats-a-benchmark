@@ -115,7 +115,7 @@ test('preserves baseline order, acceptance boundaries and conflict locations wit
   assert.deepEqual(await readdir(join(root, output)), ['index.html', 'summary.json']);
 });
 
-test('requires successful explicit search and opening, a matching site URL and five distinct evidenced checks', async (context) => {
+test('requires search, actual page results, a matching site URL and five distinct evidenced checks', async (context) => {
   const root = await fixture(context, ['failed', 'other', 'new-url', 'incomplete', 'claimed']);
   const failed = { type: 'open_page', url: source };
   const other = { type: 'other' };
@@ -132,9 +132,12 @@ test('requires successful explicit search and opening, a matching site URL and f
   await audit(root, 'claimed', { events: [item('web_search', { action: emptySearch, results: [pageResult] }), openEvent],
     actions: [emptySearch, open], checks: checks.map((check) => ({ ...check, location: '' })) });
   const summary = await generate(root);
-  assert.equal(summary.statusCounts.pending, 5);
-  assert.equal(summary.statusCounts.documented, 0);
-  assert.deepEqual(summary.cards.slice(0, 2).map(({ opened }) => opened.length), [0, 0]);
+  assert.equal(summary.statusCounts.pending, 4);
+  assert.equal(summary.statusCounts.documented, 1);
+  // The CLI labels a batch as "other". Only its successful view result carries the page evidence.
+  assert.deepEqual(summary.cards.slice(0, 2).map(({ opened }) => opened.length), [0, 1]);
+  assert.equal(summary.cards[1].status, 'documented');
+  assert.equal(summary.cards[1].opened[0].url, source);
   assert.ok(summary.cards[2].issues.some(({ code }) => code === 'source-not-on-card'));
   assert.equal(summary.cards[2].unevidencedDimensions.length, 5);
   assert.ok(summary.cards[3].issues.some(({ code }) => code === 'incomplete-events'));
