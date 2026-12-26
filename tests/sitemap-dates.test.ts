@@ -76,4 +76,17 @@ test("目录迁移保留页面日期，后续内容修改更新受影响的页�
   write("content/benchmarks/libero/assets/images/first.png", "frame");
   commit(5);
   assert.equal(sitemapDates(entries, root).get("benchmarks/libero/"), "2026-12-05T00:00:00.000Z");
+
+  write("content/categories.json", '[{"id":"coding"}]');
+  commit(6);
+  const categories = "content/dictionaries/categories.json";
+  rmSync(join(root, "content/categories.json"));
+  write(categories, '[{"id":"coding"}]');
+  commit(7);
+  assert.equal(sitemapDates(entries, root).get(""), "2026-12-06T00:00:00.000Z");
+  write(categories, '[{"id":"coding","name":"Coding"}]');
+  commit(8);
+  const updated = sitemapDates(entries, root);
+  assert.equal(updated.get(""), "2026-12-08T00:00:00.000Z");
+  assert.equal(updated.get("benchmarks/libero/"), "2026-12-05T00:00:00.000Z");
 });

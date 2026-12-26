@@ -60,8 +60,7 @@ async function fixture(t: TestContext) {
     recursive: true,
   });
   await cp("public/favicon.svg", join(root, "public/favicon.svg"));
-  await cp("content/categories.json", join(root, "content/categories.json"));
-  await cp("content/brands.json", join(root, "content/brands.json"));
+  await cp("content/dictionaries", join(root, "content/dictionaries"), { recursive: true });
   await writeJson(join(root, "content/releases.json"), []);
   await writeJson(join(root, "content/verification-baseline.json"), [
     "mmlu-pro", "second", "suite", "referrer", "gsm8k",
@@ -699,9 +698,9 @@ test("严格校验未知字段、真实日期、重复品牌、资源缺失和�
     sourceUrl: "https://example.org",
     assetUrl: "https://example.org/logo",
   };
-  await writeJson(join(root, "content/brands.json"), [brand, brand]);
+  await writeJson(join(root, "content/dictionaries/brands.json"), [brand, brand]);
   await assert.rejects(loadContent(root), /重复 ID/);
-  await cp("content/brands.json", join(root, "content/brands.json"));
+  await cp("content/dictionaries/brands.json", join(root, "content/dictionaries/brands.json"));
   entry.sampleSet!.samples[0]!.licensePath = "licenses/missing.txt";
   await writeJson(path, entry);
   await assert.rejects(loadContent(root), /missing.txt/);

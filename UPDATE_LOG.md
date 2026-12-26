@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-27 · 集中管理品牌、分类和标签字典
+
+- 将 `content/brands.json`、`content/categories.json` 和 `content/pilot-tags.json` 原样迁入 `content/dictionaries/`，分别命名为 `brands.json`、`categories.json` 和 `tags.json`。品牌图片仍在 `content/assets/logos/`。标签字典继续服务六张试点卡，其他卡片不迁移。
+- 更新 `scripts/content-pipeline.ts` 的读入和校验提示、`scripts/pilot-entry.ts` 的标签引用和 `tests/content.test.ts` 的测试目录。保持构建输出、前端读取路径和发布 URL 不变。
+- 更新 `scripts/sitemap-dates.ts` 和 `tests/sitemap-dates.test.ts`，按 Git 历史追溯分类字典实际修改日期，避免仅改路径就刷新所有目录页。已验证字典原样迁移、后续编辑日期和 702 张卡内容校验。
+
 ## 2026-12-26 · 案例随评测归档，Logo 集中维护
 
 - `content/benchmarks/` 下的 3dsrbench、arena、gsm8k、libero、pipecat-stt-benchmark 从 benchmark.json 移出案例，新增同目录 samples.json。17 条原始案例、采集日期、中英文讲解随卡维护。没有独立案例的 Harness 不建空文件。将 3DSRBench 图片、LIBERO 视频和首尾帧、Pipecat 音频共 5 份专属素材从 `content/assets/` 移至对应卡的 `assets/`。保留公共 `content/brands.json`、`content/assets/logos/`、许可正文与其余 696 张卡的路径。

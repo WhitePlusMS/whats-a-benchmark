@@ -2,7 +2,7 @@ import { z } from "zod";
 import { entrySchema, idSchema, sourceSchema, type ContentEntry } from "../src/content/schema";
 import { pilotFacts } from "./pilot-facts";
 import { type PilotSampleFile, projectSamples } from "./pilot-samples";
-import tags from "../content/pilot-tags.json" with { type: "json" };
+import tags from "../content/dictionaries/tags.json" with { type: "json" };
 
 export const pilotBenchmarkIds: ReadonlySet<string> = new Set([
   "gsm8k",

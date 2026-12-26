@@ -92,13 +92,13 @@ export async function loadContent(
 ): Promise<ContentWorkspace> {
   const categories = parse(
     z.array(categorySchema).min(1),
-    await readJson(join(root, "content/categories.json")),
-    "content/categories.json",
+    await readJson(join(root, "content/dictionaries/categories.json")),
+    "content/dictionaries/categories.json",
   );
   const brands = parse(
     z.array(brandSchema),
-    await readJson(join(root, "content/brands.json")),
-    "content/brands.json",
+    await readJson(join(root, "content/dictionaries/brands.json")),
+    "content/dictionaries/brands.json",
   );
   const releases = parse(
     z.array(releaseSchema),
@@ -106,8 +106,8 @@ export async function loadContent(
     "content/releases.json",
   );
   // 主类和专题共用 category 查询参数，ID 必须在两个层级内全局唯一。
-  unique([...categories, ...embodiedGroups].flatMap((category) => [category, ...(category.topics ?? [])]), "content/categories.json");
-  unique(brands, "content/brands.json");
+  unique([...categories, ...embodiedGroups].flatMap((category) => [category, ...(category.topics ?? [])]), "content/dictionaries/categories.json");
+  unique(brands, "content/dictionaries/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
   const pilotMetrics = new Map<string, { id: string; unit?: string; direction?: string }[]>();
@@ -228,7 +228,7 @@ export async function loadContent(
     if (!("file" in brand)) continue;
     const bytes = await readFile(await sourceAssetPath(root, brand.file));
     if (!bytes.length)
-      throw new Error(`content/brands.json → ${brand.id}.file: 空文件`);
+      throw new Error(`content/dictionaries/brands.json → ${brand.id}.file: 空文件`);
     if (
       brand.file.endsWith(".svg") &&
       (!bytes.toString().includes("<svg") ||
@@ -237,7 +237,7 @@ export async function loadContent(
         ))
     )
       throw new Error(
-        `content/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
+        `content/dictionaries/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
       );
   }
   const workspace = { documents, entries, categories, brands, releases, pilotScores, directoryIds: new Set(pilotMetrics.keys()) };
