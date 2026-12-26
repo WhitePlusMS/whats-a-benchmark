@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-26 · 案例随评测归档，Logo 集中维护
+
+- `content/benchmarks/` 下的 3dsrbench、arena、gsm8k、libero、pipecat-stt-benchmark 从 benchmark.json 移出案例，新增同目录 samples.json。17 条原始案例、采集日期、中英文讲解随卡维护。没有独立案例的 Harness 不建空文件。将 3DSRBench 图片、LIBERO 视频和首尾帧、Pipecat 音频共 5 份专属素材从 `content/assets/` 移至对应卡的 `assets/`。保留公共 `content/brands.json`、`content/assets/logos/`、许可正文与其余 696 张卡的路径。
+- `scripts/pilot-entry.ts`、`pilot-samples.ts`、`content-pipeline.ts`、`new-card-review.ts`、`verify_gsm8k.py`、`verify-public-output.ts` 改为分文件校验和发布。检查案例状态与文件一致性、双语案例 ID、附件地址冲突与目录边界，保持线上媒体 URL 不变。GSM8K 核验分别记录主档和案例文件摘要。`scripts/sitemap-dates.ts` 跟踪案例与专属素材变动。
+- 更新 `tests/fixtures/benchmark.ts`、`tests/content.test.ts`、`tests/pilot-entry.test.ts`、`tests/pilot-samples.test.ts`、`tests/sitemap-dates.test.ts`、`tests/test_verification_records.py` 和 `tests/test_verify_gsm8k.py`，核对两份输入、许可和标识归属、媒体落盘、内容校验和历史日期。构建验证 702 条记录、776 个静态页与 404。六卡桌面和手机共 24 组截图与主线基线一致。未上线或全量迁移。
+
 ## 2026-12-26 · 六卡结构迁移试点
 
 - 复核 281c2aa 的构建，702 个 ID 的目录顺序、收录日和检索文本一致，581 个案例包和 792 个静态资源摘要一致。781 份 HTML 的路径、去脚本样式后提取的正文及锚链接无差异。对照 ca28291 和候选构建，在媒体解码稳定后检查 24 组全页截图，98,796,060 像素中 0 个差异。382 项 Node 测试、11 项 Python 测试、38 项本地布局测试通过。

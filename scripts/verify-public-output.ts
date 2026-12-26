@@ -14,7 +14,8 @@ import {
   loadContent,
   publicProjection,
   publishedLogos,
-  referencedAssets,
+  assetSources,
+  sourceAssetPath,
   type ContentWorkspace,
 } from "./content-pipeline";
 
@@ -72,7 +73,8 @@ export async function verifyPublicFiles(
   const { logos, brands } = await publishedLogos(root, publicProjection(workspace).brands);
   const manifest: unknown = JSON.parse(await readFile(join(root, ".generated/brands.json"), "utf8"));
   assert.deepEqual(manifest, JSON.parse(JSON.stringify(brands)), "品牌图片清单不一致");
-  const assets = referencedAssets(workspace).filter(file => !logos.has(file));
+  const sources = assetSources(workspace);
+  const assets = [...sources.keys()].filter(file => !logos.has(file));
   const expected = [
     "favicon.svg",
     ...(await verifyCatalogDelivery(directory, workspace, root)),
@@ -99,7 +101,7 @@ export async function verifyPublicFiles(
     assert.ok(bytes.equals(await readFile(join(directory, file))), `发布标识内容不一致：${file}`);
   }
   for (const file of ["favicon.svg", ...assets]) {
-    const source = file === "favicon.svg" ? join(root, "public", file) : join(root, "content/assets", file);
+    const source = file === "favicon.svg" ? join(root, "public", file) : await sourceAssetPath(root, file, sources.get(file));
     const [original, published] = await Promise.all([readFile(source), readFile(join(directory, file))]);
     assert.ok(original.equals(published), `发布附件内容不一致：${file}`);
   }

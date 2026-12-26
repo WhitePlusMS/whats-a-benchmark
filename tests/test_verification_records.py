@@ -28,7 +28,7 @@ class RecordTests(unittest.TestCase):
 
     def test_public_3dsrbench_scoring_copy(self):
         path = ROOT / "content/benchmarks/3dsrbench/benchmark.json"
-        card = project_pilot_card(path.read_bytes())
+        card = project_pilot_card(path.read_bytes(), path.with_name("samples.json").read_bytes())
         steps = card["embodied"]["taskExample"]["steps"]
         self.assertIn("VIN6MS3J-flip-1 归入 VIN6MS3J-flip", steps[2])
         self.assertIn("原图组与翻转图组分别计分", card["metric"]["description"])
@@ -38,7 +38,7 @@ class RecordTests(unittest.TestCase):
 
     def test_libero_rollout_cannot_be_sourced_from_a_training_episode(self):
         path = ROOT / "content/benchmarks/libero/benchmark.json"
-        card = project_pilot_card(path.read_bytes())
+        card = project_pilot_card(path.read_bytes(), path.with_name("samples.json").read_bytes())
         record = json.loads((DIRECTORY / "libero.json").read_bytes())
         finding, = record["results"]
         self.assertEqual(finding["status"], "passed")

@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { pilotSamplesSchema, pilotSampleTextsSchema, projectSamples } from "../scripts/pilot-samples";
-import { pilotSchema } from "../scripts/pilot-entry";
+import { pilotSamplesSchema, pilotSampleTextsSchema, projectSamples, pilotSampleFileSchema } from "../scripts/pilot-samples";
 
 test("projectSamples 从原文取题面与答案，并按 ID 关联展示文本", () => {
   const fact = {
@@ -49,12 +48,12 @@ const cards = {
 };
 test("17 条双语案例共用原文、授权与本地素材", () => {
   for (const [id, count] of Object.entries(cards)) {
-    const file = new URL(`../content/benchmarks/${id}/benchmark.json`, import.meta.url);
-    const { samples, text } = pilotSchema.parse(JSON.parse(readFileSync(file, "utf8")));
-    assert.ok(samples && text["zh-CN"].samples && text.en?.samples);
+    const file = new URL(`../content/benchmarks/${id}/samples.json`, import.meta.url);
+    const { samples, text } = pilotSampleFileSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+    assert.ok(samples && text["zh-CN"] && text.en);
     assert.equal(samples.length, count, id);
-    const chinese = projectSamples(samples, text["zh-CN"].samples);
-    const english = projectSamples(samples, text.en.samples);
+    const chinese = projectSamples(samples, text["zh-CN"]);
+    const english = projectSamples(samples, text.en);
     assert.deepEqual(
       english.map(({ raw, license }) => ({ raw, license })),
       chinese.map(({ raw, license }) => ({ raw, license })),
@@ -65,7 +64,7 @@ test("17 条双语案例共用原文、授权与本地素材", () => {
         assert.ok(existsSync(new URL(sample.licensePath, assetRoot)), sample.licensePath);
       }
       for (const asset of sample.assets ?? []) {
-        const path = new URL(asset.path, assetRoot);
+        const path = new URL("assets/" + asset.path, file);
         assert.ok(existsSync(path), asset.path);
         if (asset.kind === "audio") {
           const audio = readFileSync(path);

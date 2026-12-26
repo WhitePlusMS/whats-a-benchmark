@@ -1,4 +1,5 @@
-import { projectPilot,pilotBenchmarkIds } from "./pilot-entry";
+import { readPilotSamples } from "./pilot-samples";
+import { projectPilot, pilotBenchmarkIds } from "./pilot-entry";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -78,7 +79,7 @@ export async function prepareReview(root: string, id: string) {
     const pilot = pilotBenchmarkIds.has(id);
     const source = join(root, "content/benchmarks", pilot ? id + "/benchmark.json" : id + ".json");
     const draft = z.record(z.string(), z.unknown()).parse(JSON.parse(await readFile(source, "utf8")));
-    const entry = pilot ? projectPilot(draft) : entrySchema.parse({ ...draft, status: "published", archiveNote: undefined });
+    const entry = pilot ? projectPilot(draft, readPilotSamples(join(root, "content/benchmarks", id))) : entrySchema.parse({ ...draft, status: "published", archiveNote: undefined });
     if (entry.id !== id) throw new Error("核验 ID 必须与文件名一致");
     const directory = join(root, "content/reviews");
     await mkdir(directory, { recursive: true });

@@ -290,53 +290,6 @@
     }
   ],
   "primaryMetricId": "semanticWer",
-  "samplesRetrievedAt": "2026-12-23",
-  "samples": [
-    {
-      "id": "b980f45a-7289-f63f-0923-2fe102deb8c2",
-      "taskId": "transcribe",
-      "usage": "dataset-record",
-      "resourceId": "speech",
-      "locator": {
-        "config": "default",
-        "split": "train",
-        "rowIndex": 6
-      },
-      "excerpt": true,
-      "raw": {
-        "sample_id": "b980f45a-7289-f63f-0923-2fe102deb8c2",
-        "duration_seconds": 7.350375,
-        "transcription": "The little green light on my laptop charger isn't on anymore, so"
-      },
-      "refs": [
-        "s8"
-      ],
-      "type": "audio",
-      "source": "https://huggingface.co/datasets/pipecat-ai/stt-benchmark-data/viewer/default/train?row=6",
-      "license": "HF 数据卡标注 CC-BY-4.0（上游音频来自 smart-turn-data-v3.1-train）；代码为 BSD 2-Clause。",
-      "split": "default/train · row[6]",
-      "answerField": "transcription",
-      "references": [
-        "https://huggingface.co/datasets/pipecat-ai/stt-benchmark-data/viewer/default/train?row=6",
-        "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fstt-benchmark-data&config=default&split=train&offset=6&length=1&revision=ea9d721efd21d6a15d7956f804070ac560936fda"
-      ],
-      "assets": [
-        {
-          "kind": "audio",
-          "path": "audio/pipecat-stt-row6.wav",
-          "source": "https://huggingface.co/datasets/pipecat-ai/stt-benchmark-data/viewer/default/train?row=6",
-          "bytes": 235256,
-          "sha256": "a9477670c444307b458fbbe85857268a6c8cbcc3105376e1c14b8a2a3211509b"
-        }
-      ],
-      "walkthrough": {
-        "sourceField": "transcription",
-        "excerpts": [
-          "The little green light on my laptop charger isn't on anymore, so"
-        ]
-      }
-    }
-  ],
   "text": {
     "zh-CN": {
       "subtitle": "流式语音转写的语义准确与延迟",
@@ -442,63 +395,7 @@
             "s2"
           ]
         }
-      ],
-      "samples": {
-        "b980f45a-7289-f63f-0923-2fe102deb8c2": {
-          "title": "未说完的英语句子：保持原意且不擅自补全",
-          "shortTitle": "未完结句流式转写",
-          "explanation": "说话人在 \"so\" 处停住。评测既看语义是否还原（忽略标点、缩写与口头语），也看 VAD 判定停说后多久才收到最后一段转写。",
-          "prompt": "实时转写这段 7.35 秒的 16 kHz 单声道英语对话，保留未说完的句子原貌。",
-          "referenceLabels": [
-            "官方 Viewer · row 6",
-            "Datasets Server API · row 6"
-          ],
-          "media": {
-            "audio/pipecat-stt-row6.wav": {
-              "caption": "row[6] 原始录音 · 7.35 秒 · 16 kHz 单声道 WAV（CC-BY-4.0）"
-            }
-          },
-          "walkthrough": {
-            "summary": "点击下方播放器先听一遍原声：说话人停在 “so”，考察流式 STT 能否准确转写且不脑补后半句。",
-            "input": "16 kHz 单声道英语对话音频，在 Pipecat 管道内实时推流。",
-            "output": "流式返回的最终转写文本（参考答案止于 \"so\"）。",
-            "checks": [
-              "Semantic WER（Claude Sonnet 5.5 评委）仅计影响理解的语义错误；0% 计入 Perfect。",
-              "TTFS 为末段转写到达减去 speech_end；有完成信号看中位数，无信号需等接近 P99。"
-            ],
-            "note": "失败或断连样本不计入 WER、Perfect 与 TTFS。原始音频许可为 CC-BY-4.0，未做剪辑或转码。",
-            "excerptLabels": [
-              "官方参考转写（止于未说完的 so）"
-            ]
-          },
-          "diagram": {
-            "kind": "timeline",
-            "title": "流式评测链路",
-            "steps": [
-              {
-                "label": "实时推流",
-                "badge": "7.35 s",
-                "tone": "input"
-              },
-              {
-                "label": "VAD 判定停说",
-                "badge": "− stop_secs",
-                "tone": "gate"
-              },
-              {
-                "label": "TTFS 计时",
-                "badge": "P50 / P95 / P99",
-                "tone": "process"
-              },
-              {
-                "label": "语义判分",
-                "badge": "Claude 评委",
-                "tone": "output"
-              }
-            ]
-          }
-        }
-      }
+      ]
     },
     "en": {
       "summary": "Measures semantic accuracy and the time to the final transcript in streaming English speech recognition.",
@@ -510,63 +407,7 @@
       "guide": [
         "Negation, names and numbers can change meaning. Compare mean and pooled errors separately. Equivalent wording and punctuation do not count as errors.",
         "Coval stt-v3 and Inworld Realtime STT-1.5 also use this conversation set."
-      ],
-      "samples": {
-        "b980f45a-7289-f63f-0923-2fe102deb8c2": {
-          "title": "A speaker stops mid-sentence",
-          "shortTitle": "Unfinished speech",
-          "explanation": "The speaker stops at “so”. A faithful transcript leaves the sentence unfinished.",
-          "prompt": "Transcribe the speech without completing the unfinished thought.",
-          "referenceLabels": [
-            "Official Viewer · row 6",
-            "Datasets Server API · row 6"
-          ],
-          "media": {
-            "audio/pipecat-stt-row6.wav": {
-              "caption": "Original WAV, mono at 16 kHz"
-            }
-          },
-          "walkthrough": {
-            "summary": "Listen to the original audio. The speaker stops at “so”.",
-            "input": "16 kHz mono English audio streamed in real time through Pipecat.",
-            "output": "The final streaming transcript, which ends at “so” in the reference.",
-            "checks": [
-              "Semantic WER counts meaning-changing errors using Claude Sonnet 5.5 as judge. A 0% error is counted as Perfect.",
-              "TTFS measures time from speech_end to the final transcript. Use the median for engines with a completion signal and a value near P99 for engines without one."
-            ],
-            "excerptLabels": [
-              "Official reference transcript"
-            ],
-            "note": "Failures and disconnects are excluded from WER, Perfect and TTFS. The original CC-BY-4.0 audio remains intact."
-          },
-          "diagram": {
-            "kind": "timeline",
-            "title": "Streaming evaluation",
-            "steps": [
-              {
-                "label": "Stream the audio",
-                "badge": "7.35 s",
-                "tone": "input"
-              },
-              {
-                "label": "Detect end of speech",
-                "badge": "− stop_secs",
-                "tone": "gate"
-              },
-              {
-                "label": "Measure TTFS",
-                "badge": "P50 / P95 / P99",
-                "tone": "process"
-              },
-              {
-                "label": "Score meaning",
-                "badge": "Claude judge",
-                "tone": "output"
-              }
-            ]
-          }
-        }
-      }
+      ]
     }
   }
 }

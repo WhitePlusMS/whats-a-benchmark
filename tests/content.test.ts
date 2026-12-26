@@ -25,6 +25,7 @@ import { replaceOutput } from "../scripts/replace-output";
 import { withContentWorkspaceLock } from "../scripts/content-workspace-lock";
 import { readPilotBenchmarkFixture } from "./fixtures/benchmark";
 import {
+  assetSources,
   loadContent,
   generateContent,
   replaceGenerated,
@@ -477,6 +478,25 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
   await verifyPublicFiles(join(root, ".generated/public"), workspace, root);
   await setStatus(root, "mmlu-pro", "published");
   assert.equal((await loadContent(root)).entries[0]?.archiveNote, undefined);
+});
+
+test("试点媒体归卡片，许可与 Logo 全站共享，同一公开路径不能来自不同目录", () => {
+  const card = readPilotBenchmarkFixture("libero");
+  const entries = [card];
+  const workspace = {
+    entries, documents: entries, categories: [], releases: [],
+    brands: [{ id: "libero", name: "LIBERO", file: "logos/libero.png",
+      sourceUrl: "https://example.org", assetUrl: "https://example.org/libero.png" }],
+    directoryIds: new Set([card.id]),
+  };
+  const paths = assetSources(workspace);
+  assert.equal(paths.get("videos/libero-episode0-reconstructed.mp4"), card.id);
+  for (const file of ["logos/libero.png", "licenses/robodojo-apache-2.txt"]) {
+    assert.ok(paths.has(file));
+    assert.equal(paths.get(file), undefined);
+  }
+  entries.push({ ...card, id: "another-card" });
+  assert.throws(() => assetSources(workspace), /发布附件地址冲突/);
 });
 
 test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {

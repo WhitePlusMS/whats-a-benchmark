@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
 import { idSchema, sampleAssetSchema, sampleSchema } from "../src/content/schema";
 import type { TaskSample } from "../src/content/schema";
@@ -126,6 +128,26 @@ const sampleTextSchema = z.strictObject({
 });
 
 export const pilotSampleTextsSchema = z.record(text, sampleTextSchema);
+
+export const pilotSampleFileSchema = z.strictObject({
+  retrievedAt: z.iso.date(),
+  samples: pilotSamplesSchema,
+  text: z.strictObject({
+    "zh-CN": pilotSampleTextsSchema,
+    en: pilotSampleTextsSchema.optional(),
+  }),
+});
+export type PilotSampleFile = z.infer<typeof pilotSampleFileSchema>;
+
+export function readPilotSamples(directory: string): PilotSampleFile | undefined {
+  const file = join(directory, "samples.json");
+  try {
+    return pilotSampleFileSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined;
+    throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
 
 function rawText(raw: TaskSample["raw"], field: string, encoded = false): string {
   const value = text.parse(sampleSourceText(raw, field));

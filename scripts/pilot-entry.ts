@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { entrySchema, idSchema, sourceSchema, type ContentEntry } from "../src/content/schema";
 import { pilotFacts } from "./pilot-facts";
-import { pilotSamplesSchema, pilotSampleTextsSchema, projectSamples } from "./pilot-samples";
+import { type PilotSampleFile, projectSamples } from "./pilot-samples";
 import tags from "../content/pilot-tags.json" with { type: "json" };
 
 export const pilotBenchmarkIds: ReadonlySet<string> = new Set([
@@ -45,7 +45,6 @@ const zh = z.strictObject({
   diagram: z.strictObject({ title: word, gate: word, gateLabel: word, note: word }).optional(),
   resources: z.array(z.strictObject({ label: word, type: word, sourceRef: word })).optional(),
   taskExample: z.strictObject({ title: word, steps: words, note: word, sourceRef: word }).optional(),
-  samples: pilotSampleTextsSchema.optional(),
 });
 const english = z.strictObject({
   summary: word,
@@ -54,7 +53,6 @@ const english = z.strictObject({
   limits: words,
   guide: words.optional(),
   relations: labels.optional(),
-  samples: pilotSampleTextsSchema.optional(),
 });
 
 export const pilotSchema = z.strictObject({
@@ -101,8 +99,6 @@ export const pilotSchema = z.strictObject({
     })
     .optional(),
   embodied: z.strictObject({ categoryId: idSchema, topicId: idSchema }).optional(),
-  samplesRetrievedAt: z.iso.date().optional(),
-  samples: pilotSamplesSchema.optional(),
   text: z.strictObject({ "zh-CN": zh, en: english.optional() }),
 });
 type Card = z.infer<typeof pilotSchema>;
@@ -125,7 +121,7 @@ function match(keys: string[], values: Record<string, unknown> | undefined, fiel
 }
 
 // 只解析结构内声明的引用。原始样例可能自带同名字段，不扫描 raw。
-function validateFacts(c: Card, source: (key: string) => string) {
+function validateFacts(c: Card, source: (key: string) => string, examples?: PilotSampleFile) {
   const metric = index(c.metrics, "metric");
   const resource = index(c.resources, "resource");
   const task = index(c.tasks ?? [], "task");
@@ -154,7 +150,7 @@ function validateFacts(c: Card, source: (key: string) => string) {
   if (p?.telemetryResourceId) resource(p.telemetryResourceId);
   p?.population?.forEach((group) => group.forMetrics.forEach(metric));
   c.disclosure.refs.forEach(source);
-  for (const s of c.samples ?? []) {
+  for (const s of examples?.samples ?? []) {
     task(s.taskId);
     resource(s.resourceId);
     s.refs?.forEach(source);
@@ -163,12 +159,12 @@ function validateFacts(c: Card, source: (key: string) => string) {
   return primary;
 }
 
-export function publishPilot(c: Card): ContentEntry {
+export function publishPilot(c: Card, examples?: PilotSampleFile): ContentEntry {
   const t = c.text["zh-CN"];
   const source = index(c.sources, "source");
   const url = (ref: string) => source(ref).url;
   const urls = (r: string[]) => r.map(url);
-  const primary = validateFacts(c, url);
+  const primary = validateFacts(c, url, examples);
   if (c.aliases?.includes(c.name)) throw Error("别名不能重复主名称");
   if (c.tagIds.some((id) => !Object.hasOwn(glossary, id))) throw Error("标签 ID 不存在");
   const accessInfo = ({ status, sourceRef, refs }: z.infer<typeof access>) => ({
@@ -194,13 +190,9 @@ export function publishPilot(c: Card): ContentEntry {
   if (!!c.composition !== !!t.diagram) throw Error("成员图解与组合结构不一致");
   if (!!c.embodied !== !!t.resources || (!c.embodied && t.taskExample))
     throw Error("具身任务与资源不匹配");
-  if (
-    !!c.samples !== !!c.samplesRetrievedAt ||
-    !!c.samples !== !!t.samples ||
-    (!c.samples && c.text.en?.samples)
-  )
-    throw Error("样例与采集日期、文案不匹配");
-  if (c.samples && c.text.en?.samples) projectSamples(c.samples, c.text.en.samples);
+  if ((c.access.examples.status === "local") !== !!examples)
+    throw Error("本地案例状态与 samples.json 不匹配");
+  if (examples?.text.en) projectSamples(examples.samples, examples.text.en);
   const totalWeight = members.reduce((sum, m) => sum + m.weight, 0);
   const entry = {
     id: c.id,
@@ -292,15 +284,15 @@ export function publishPilot(c: Card): ContentEntry {
           },
         }
       : {}),
-    ...(c.samples && t.samples
+    ...(examples
       ? {
-          sampleSet: { retrievedAt: c.samplesRetrievedAt, samples: projectSamples(c.samples, t.samples) },
+          sampleSet: { retrievedAt: examples.retrievedAt, samples: projectSamples(examples.samples, examples.text["zh-CN"]) },
         }
       : {}),
   };
   return entrySchema.parse(entry);
 }
 
-export function projectPilot(value: unknown): ContentEntry {
-  return publishPilot(pilotSchema.parse(value));
+export function projectPilot(value: unknown, examples?: PilotSampleFile): ContentEntry {
+  return publishPilot(pilotSchema.parse(value), examples);
 }

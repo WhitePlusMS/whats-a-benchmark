@@ -7,6 +7,11 @@ import { execFileSync } from "node:child_process";
 import type { ContentEntry } from "../src/content/schema";
 import { catalogIdFromPath } from "./catalog-inclusion";
 
+function pageContentId(file: string) {
+  return catalogIdFromPath(file) ??
+    /^content\/benchmarks\/([a-z0-9-]+)\/(?:samples\.json|assets\/.+)$/.exec(file)?.[1];
+}
+
 const sources = {
   catalog: ["content/categories.json", "src/content/categories.ts", "src/content/tracks.ts", "src/content/embodiedCategories.ts"],
   glossary: ["src/content/glossary.ts", "src/content/termIds.ts", "src/views/GlossaryView.vue", "src/components/TermLab.vue", "src/lib/termExamples.ts", "src/lib/alignTranscript.ts",
@@ -61,13 +66,13 @@ export function sitemapDates(entries: readonly SitemapEntry[], root = process.cw
     const deleted = new Set(changes.filter(([status]) => status === "D").map(([, file]) => file));
     const moved = new Set<string>();
     for (const [status, file] of changes) {
-      const id = catalogIdFromPath(file);
+      const id = pageContentId(file);
       if (status === "A" && id && file.endsWith("/benchmark.json") &&
         deleted.has(`content/benchmarks/${id}.json`))
         moved.add(id);
     }
     for (const [, file] of changes) {
-      const id = catalogIdFromPath(file);
+      const id = pageContentId(file);
       if (id) {
         if (!moved.has(id) && !cards.has(id)) cards.set(id, stamp);
       } else if (!files.has(file)) {

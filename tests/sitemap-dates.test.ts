@@ -70,4 +70,10 @@ test("目录迁移保留页面日期，后续内容修改更新受影响的页�
   for (const route of dependentPages)
     assert.equal(afterEdit.get(route), "2026-12-03T00:00:00.000Z", route);
   assert.equal(afterEdit.get("benchmarks/gsm8k/"), "2026-12-02T00:00:00.000Z");
+  write("content/benchmarks/libero/samples.json", "{}");
+  commit(4);
+  assert.equal(sitemapDates(entries, root).get("benchmarks/libero/"), "2026-12-04T00:00:00.000Z");
+  write("content/benchmarks/libero/assets/images/first.png", "frame");
+  commit(5);
+  assert.equal(sitemapDates(entries, root).get("benchmarks/libero/"), "2026-12-05T00:00:00.000Z");
 });

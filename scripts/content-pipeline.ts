@@ -33,12 +33,14 @@ import {
 import { replaceOutput } from "./replace-output";
 import { gsm8kPublication } from "./gsm8k-publication";
 import { pilotSchema, publishPilot, pilotBenchmarkIds } from "./pilot-entry";
+import { readPilotSamples } from "./pilot-samples";
 import { loadPilotScores } from "./pilot-scores";
 import { checkReview } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
 export interface ContentWorkspace {
+  directoryIds?: ReadonlySet<string>;
   pilotScores?: Awaited<ReturnType<typeof loadPilotScores>>;
   documents: ContentDocument[];
   entries: ContentEntry[];
@@ -118,7 +120,7 @@ export async function loadContent(
       const card = parse(pilotSchema, await readJson(join(root, file)), file);
       if (card.id !== name) throw new Error(`${file} → id 与目录名不一致`);
       try {
-        documents.push(publishPilot(card));
+        documents.push(publishPilot(card, readPilotSamples(dirname(join(root, file)))));
       } catch (error) {
         throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`);
       }
@@ -238,14 +240,14 @@ export async function loadContent(
         `content/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
       );
   }
-  const workspace = { documents, entries, categories, brands, releases, pilotScores };
-  for (const file of referencedAssets(workspace)) {
-    const path = await sourceAssetPath(root, file);
+  const workspace = { documents, entries, categories, brands, releases, pilotScores, directoryIds: new Set(pilotMetrics.keys()) };
+  for (const [file, owner] of assetSources(workspace)) {
+    const path = await sourceAssetPath(root, file, owner);
     const bytes = await readFile(path);
-    if (!bytes.length) throw new Error(`content/assets/${file}: 空文件`);
+    if (!bytes.length) throw new Error(`${path}: 空文件`);
     if ((await stat(path)).size > MAX_PUBLISHED_ASSET_BYTES)
       throw new Error(
-        `content/assets/${file}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
+        `${path}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
   }
   const baseline = new Set(z.array(z.string()).parse(
@@ -263,8 +265,11 @@ export async function loadContent(
   return workspace;
 }
 // Resolve asset symlinks too: a content reference must not read outside the asset root.
-async function sourceAssetPath(root: string, file: string): Promise<string> {
-  const assetRoot = await realpath(join(root, "content/assets"));
+export async function sourceAssetPath(root: string, file: string, owner?: string): Promise<string> {
+  const content = await realpath(join(root, "content"));
+  const assetRoot = owner ? join(content, "benchmarks", owner, "assets") : join(content, "assets");
+  if (relative(assetRoot, await realpath(assetRoot)) !== "")
+    throw new Error(`非法资源根目录: ${assetRoot}`);
   const path = await realpath(join(assetRoot, file));
   const rel = relative(assetRoot, path);
   if (
@@ -277,27 +282,35 @@ async function sourceAssetPath(root: string, file: string): Promise<string> {
     throw new Error(`非法资源路径: ${file}`);
   return path;
 }
+// 对外地址固定。各卡媒体只从所属目录读取，Logo 和许可文本由全站共用。
+export function assetSources(workspace: ContentWorkspace) {
+  const owners = new Map<string, string | undefined>();
+  const add = (file: string | undefined, owner?: string) => {
+    if (!file) return;
+    if (owners.has(file) && owners.get(file) !== owner)
+      throw new Error(`发布附件地址冲突 ${file}，请为不同来源使用不同文件名`);
+    owners.set(file, owner);
+  };
+  const ids = new Set(workspace.entries.flatMap(entry => entry.brandIds));
+  for (const brand of workspace.brands)
+    if (ids.has(brand.id) && "file" in brand) add(brand.file);
+  for (const entry of workspace.entries) {
+    const owner = workspace.directoryIds?.has(entry.id) ? entry.id : undefined;
+    for (const sample of entry.sampleSet?.samples ?? []) {
+      add(sample.licensePath);
+      for (const asset of sample.assets ?? []) {
+        add(asset.path, owner);
+        if (asset.kind === "video") {
+          add(asset.poster, owner);
+          add(asset.captions?.path, owner);
+        }
+      }
+    }
+  }
+  return owners;
+}
 export function referencedAssets(workspace: ContentWorkspace): string[] {
-  const ids = new Set(workspace.entries.flatMap((entry) => entry.brandIds));
-  return [
-    ...new Set([
-      ...workspace.brands
-        .filter((brand) => ids.has(brand.id))
-        .flatMap((brand) => ("file" in brand ? [brand.file] : [])),
-      ...workspace.entries.flatMap((entry) =>
-        (entry.sampleSet?.samples || []).flatMap((sample) =>
-          [
-            sample.licensePath,
-            ...(sample.assets || []).flatMap((asset) => [
-              asset.path,
-              asset.kind === "video" ? asset.poster : undefined,
-              asset.kind === "video" ? asset.captions?.path : undefined,
-            ]),
-          ].filter((file): file is string => !!file),
-        ),
-      ),
-    ]),
-  ].sort();
+  return [...assetSources(workspace).keys()].sort();
 }
 export function publicProjection(
   workspace: ContentWorkspace,
@@ -419,12 +432,12 @@ async function generateContentWithLock(root: string) {
       const body = JSON.stringify({ benchmarkId: entry.id, ...entry.sampleSet });
       await writeFile(join(samples, `${entry.id}.json`), body + "\n");
     }
-    for (const file of referencedAssets(workspace)) {
+    for (const [file, owner] of assetSources(workspace)) {
       const logo = logos.get(file);
       const destination = join(next, "public", logo?.file ?? file);
       await mkdir(dirname(destination), { recursive: true });
       if (logo) await writeFile(destination, logo.bytes);
-      else await copyFile(await sourceAssetPath(root, file), destination);
+      else await copyFile(await sourceAssetPath(root, file, owner), destination);
     }
     await writeFile(join(next, "public/favicon.svg"), favicon);
   });

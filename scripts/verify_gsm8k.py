@@ -33,15 +33,17 @@ REVIEWED_CODE = "c22b81bccaaebfd1123be296e8b3c3dca3ddc704c46b70bf4a50603bb627e19
 REVIEWED_DESCRIPTION = "fe0d815b3d382b1a99a64d6abb242e4fc89d1da4cfe1e7ff79f8648f574fadb8"
 
 
-def project_pilot_card(body: bytes):
+def project_pilot_card(body: bytes, samples: bytes):
     completed = subprocess.run(
         ["node", "--import", "tsx", "--input-type=module", "--eval", """
 import { readFileSync } from "node:fs";
 import { projectPilot } from "./scripts/pilot-entry.ts";
-process.stdout.write(JSON.stringify(projectPilot(JSON.parse(readFileSync(0, "utf8")))));
+import { pilotSampleFileSchema } from "./scripts/pilot-samples.ts";
+const [card, examples] = JSON.parse(readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(projectPilot(card, pilotSampleFileSchema.parse(examples))));
 """],
         cwd=ROOT,
-        input=body,
+        input=b"[" + body + b"," + samples + b"]",
         capture_output=True,
     )
     if completed.returncode:
@@ -237,14 +239,16 @@ def main():
     ctx = VerificationContext()
     now = datetime.now(timezone.utc)
     run_id = now.strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex
-    card_hash = None
+    card_hash = sample_hash = None
     try:
         body = args.card.read_bytes()
         card_hash = sha256(body).hexdigest()
-        findings = verify(project_pilot_card(body), ctx)
+        samples = args.card.with_name("samples.json").read_bytes()
+        sample_hash = sha256(samples).hexdigest()
+        findings = verify(project_pilot_card(body, samples), ctx)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         findings = [result("card", "failed", "readable GSM8K JSON", str(exc), [], "INVALID_INPUT")]
-    report = dict(runId=run_id, startedAt=now.isoformat(), benchmarkId="gsm8k", cardSHA256=card_hash,
+    report = dict(runId=run_id, startedAt=now.isoformat(), benchmarkId="gsm8k", cardSHA256=card_hash, samplesSHA256=sample_hash,
                   verifierSHA256=sha256(Path(__file__).read_bytes()).hexdigest(), evidence=ctx.evidence, results=findings)
     args.reports.mkdir(parents=True, exist_ok=True)
     path = args.reports / f"{run_id}.json"
