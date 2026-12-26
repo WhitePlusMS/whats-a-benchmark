@@ -2,6 +2,11 @@
 
 ## 2026-12-26 · 六卡结构迁移试点
 
+- 将 `content/benchmarks/` 下 3dsrbench、arena、gsm8k、harness-leaderboard、libero、pipecat-stt-benchmark 六个平层文件迁入各自目录的 benchmark.json。新增 `content/pilot-tags.json`、5 份 `content/models/` 模型版本和六卡目录内的 7 份 evaluations 摘录。事实、引用、讲解、案例分开，中文按现有页面需要投影。英文为部分讲解与案例，未开语言切换。696 张平层卡、现行授权清单、素材、Vue、CSS 和路由保持原样。
+- 新增 `scripts/pilot-entry.ts`、`pilot-facts.ts`、`pilot-samples.ts`、`pilot-scores.ts` 并接入 `content-pipeline.ts`。校验身份、任务、主指标、资料、案例、来源和成绩，按同一份组合成员权重生成图解。成绩仅输出到 .generated/scores 内部双向索引。Arena 清掉一处行末换行，Harness 删除与名称相同的别名。旧审读先通过校验，再逐字段断言唯一变化是该重复别名，复核所有声明后仅更新 `content/reviews/harness-leaderboard.json` 的内容摘要。
+- 更新 `scripts/catalog-inclusion.ts`、`sitemap-dates.ts` 继承老路径日期；`content-maintenance.ts` 阻止平层命令误写试点，试点直接编辑主档；`new-card-review.ts`、`verify_gsm8k.py` 使用新投影。调整 `.github/workflows/pr-ci.yml`，在 Python 离线核验前安装 Node 依赖，并让内容与管道改动触发布局回归。
+- 新增 `scripts/pilot-visual.mjs` 和 `pilot-visual.html`，固定浏览器渲染参数并等待媒体帧，比较六卡 × 两个视口 × 默认和展开两种状态。生成的截图、原始统计和滑动对照报告保存在本地 docs 目录。新增 `tests/pilot-*.test.ts`、`tests/content-maintenance-pilot.test.ts`、`tests/sitemap-dates.test.ts`、`tests/fixtures/benchmark.ts`。更新 tests 下 catalog-inclusion、catalog-quality-gates、content、gsm8k-experience、leaderboard-cards、libero-experience、libero-interaction、pr46-audit-regression 的测试及 test_verification_records.py、test_verify_gsm8k.py，覆盖新路径、负例、来源、案例、排名、日期和分数反查。
+
 - 从主线 ca28291 开始独立试点。范围限定 GSM8K、Arena、3DSRBench、Harness、LIBERO、Pipecat STT。先核验数据语义和公开边界，再比较桌面与手机的逐像素差异。全量迁移另行确认。
 
 ## 2026-12-24 · 新增十张跨模态、具身与记忆评测卡片

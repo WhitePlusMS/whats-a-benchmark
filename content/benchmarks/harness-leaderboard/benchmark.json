@@ -1,0 +1,440 @@
+{
+  "id": "harness-leaderboard",
+  "name": "Harness Leaderboard",
+  "publisher": "Harness Hub",
+  "kind": "suite",
+  "aliases": [
+    "Harness Leaderboard v0.1.22"
+  ],
+  "categoryId": "coding",
+  "tagIds": [
+    "coding-agents",
+    "harnesses",
+    "leaderboard",
+    "pass-rate",
+    "95-ci",
+    "cost"
+  ],
+  "brandIds": [
+    "harness-hub"
+  ],
+  "order": 30230,
+  "verifiedAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "researchStatus": "pass-with-limitations",
+  "year": 2026,
+  "releaseDate": "2026-12-23",
+  "version": {
+    "key": "v0.1.22",
+    "events": [
+      {
+        "type": "release",
+        "date": "2026-12-23",
+        "refs": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "role": "leaderboard",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+    },
+    {
+      "id": "s2",
+      "role": "definition",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+    },
+    {
+      "id": "s3",
+      "role": "release",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md"
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "url": "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/copilot-cli/flint_default/terminal-bench-2.1/trials.csv"
+    },
+    {
+      "id": "s5",
+      "role": "code",
+      "url": "https://github.com/huggingface/harness-leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s2",
+      "s3",
+      "s1"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s4",
+      "s1"
+    ],
+    "scoring": [
+      "s2",
+      "s3"
+    ]
+  },
+  "disclosure": {
+    "status": "partial",
+    "refs": [
+      "s2",
+      "s3",
+      "s4",
+      "s1"
+    ]
+  },
+  "access": {
+    "data": {
+      "status": "public",
+      "refs": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "sourceRef": "s1"
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "refs": [
+        "s2",
+        "s3",
+        "s1"
+      ],
+      "sourceRef": "s1"
+    }
+  },
+  "protocol": {
+    "vary": [
+      "harnessVersion"
+    ],
+    "holdFixed": [
+      "model",
+      "weights",
+      "reasoningEffort"
+    ],
+    "environment": [
+      "Harbor",
+      "Hugging Face"
+    ],
+    "attemptsPerTask": 3,
+    "infrastructureFailure": "retry-then-report-separately",
+    "cheating": "fail",
+    "refs": [
+      "s2",
+      "s3",
+      "s1",
+      "s4"
+    ],
+    "checks": "programmatic",
+    "telemetryResourceId": "trials"
+  },
+  "resources": [
+    {
+      "id": "leaderboard",
+      "kind": "leaderboard",
+      "coverage": [
+        {
+          "value": 25,
+          "unit": "public-harness"
+        },
+        {
+          "value": 7,
+          "unit": "model",
+          "note": "includes-effort-variants"
+        }
+      ],
+      "access": {
+        "status": "public",
+        "sourceRef": "s1",
+        "refs": [
+          "s2"
+        ]
+      },
+      "refs": [
+        "s3"
+      ]
+    },
+    {
+      "id": "trials",
+      "kind": "run-log",
+      "formats": [
+        "CSV",
+        "trajectories"
+      ],
+      "fields": [
+        "model",
+        "reasoningEffort",
+        "harnessVersion",
+        "attemptResults",
+        "confidenceInterval",
+        "cost",
+        "duration",
+        "exceptions",
+        "cheating"
+      ],
+      "access": {
+        "status": "partial",
+        "sourceRef": "s4",
+        "requirements": [
+          "partial-private-runs"
+        ],
+        "refs": [
+          "s1",
+          "s2"
+        ]
+      },
+      "rights": {
+        "state": "unknown",
+        "reason": "trace-terms-unknown",
+        "refs": [
+          "s1",
+          "s2"
+        ]
+      }
+    },
+    {
+      "id": "software",
+      "kind": "code",
+      "access": {
+        "status": "public",
+        "sourceRef": "s5"
+      },
+      "rights": {
+        "name": "Apache-2.0",
+        "refs": [
+          "s2"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "memberPassRate",
+      "direction": "higher",
+      "unit": "percent",
+      "scope": "member"
+    },
+    {
+      "id": "score",
+      "direction": "higher",
+      "unit": "percent",
+      "uncertainty": {
+        "method": "bootstrap",
+        "confidence": 0.95
+      },
+      "calculation": "macro-mean",
+      "input": "memberPassRate"
+    },
+    {
+      "id": "allPassed",
+      "direction": "higher",
+      "scope": "task",
+      "unit": "boolean"
+    },
+    {
+      "id": "anyPassed",
+      "direction": "higher",
+      "scope": "task",
+      "unit": "boolean"
+    },
+    {
+      "id": "cost",
+      "direction": "lower",
+      "requiresReportedUnit": true
+    },
+    {
+      "id": "elapsed",
+      "direction": "lower",
+      "requiresReportedUnit": true
+    }
+  ],
+  "primaryMetricId": "score",
+  "composition": {
+    "refs": [
+      "s2",
+      "s3"
+    ],
+    "members": [
+      {
+        "entryId": "terminal-bench-2-1",
+        "version": "2.1",
+        "weight": 1
+      },
+      {
+        "entryId": "deep-swe-v1-1",
+        "version": "1.1",
+        "selection": {
+          "count": 108,
+          "unit": "task",
+          "since": "v0.1.17"
+        },
+        "weight": 1
+      }
+    ]
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "编码智能体运行框架榜",
+      "version": "v0.1.22（2026-12-23）",
+      "sourceLabels": {
+        "s1": "Harness Leaderboard 官方 Space",
+        "s2": "Harness Leaderboard README",
+        "s3": "Harness Leaderboard CHANGELOG",
+        "s4": "Harness 公开 trials CSV",
+        "s5": "Harness Leaderboard 代码"
+      },
+      "summary": "同一个模型换不同编码智能体 harness，在 Terminal-Bench 2.1 与 DeepSWE 1.1 上比较通过率。",
+      "task": "同一模型、权重和 reasoning effort 下，换不同编码智能体 harness，在 Terminal-Bench 2.1 与 DeepSWE 1.1 上比较通过率；每任务 3 次尝试，报 95% CI；不是新题库。",
+      "overview": "Harness Leaderboard 比较同一模型、权重和 reasoning effort 下不同编码智能体 harness 的通过率。底层是 Terminal-Bench 2.1 与 DeepSWE 1.1，每任务 3 次尝试，报 95% CI；当前 v0.1.22，25 个公开 harness、7 个模型。",
+      "instructions": {
+        "input": "模型、权重、reasoning effort、harness 版本，以及 Terminal-Bench 2.1 与 DeepSWE 1.1 任务。",
+        "output": "每题结果与通过率；按 benchmark 宏平均，附 95% CI、成本、时间和异常标记。",
+        "environment": "同一模型、权重和 effort 换 harness；每任务 3 次尝试；基础设施异常重试后单列；读取答案或作弊计失败；Harbor 与 HF 基础设施运行。"
+      },
+      "dataset": {
+        "summary": "同一模型、权重和 effort 下比较 harness；底层为 Terminal-Bench 2.1 与 DeepSWE 1.1；当前 25 个公开 harness、7 个模型；不是新题库。",
+        "scale": [
+          "当前 v0.1.22（2026-12-23）；DeepSWE 采用 108 题；每任务 3 次尝试。",
+          "25 个公开 harness、7 个模型（含 reasoning effort 档位）。"
+        ],
+        "splits": [
+          "两个 benchmark 分别跑；按 benchmark 宏平均；不设独立题目。"
+        ],
+        "fields": [
+          "模型、reasoning effort、harness 版本、每题三次结果、95% CI、成本、时间、异常和作弊标记。"
+        ],
+        "files": [
+          "公开 trials CSV、运行记录与轨迹；榜单 Space；代码仓库。"
+        ]
+      },
+      "requirements": [
+        "榜单 Space、公开 trials 与轨迹、代码仓库可查。",
+        "部分运行由所有者私有启动；缺失文件有审计披露。"
+      ],
+      "reuse": {
+        "license": "Space 代码 Apache-2.0；Terminal-Bench 与 DeepSWE 任务许可各自不同；轨迹再发布条款未统一。",
+        "scope": "只整理方法、榜单和入口；不复制任务或轨迹。",
+        "boundaries": [
+          "底层任务许可各自不同，代码许可不能替代。",
+          "公开 trial 不等于可再发布所有轨迹和输出。"
+        ]
+      },
+      "examples": "Harness Leaderboard 由 Terminal-Bench 2.1 与 DeepSWE 1.1 组成，没有独立题集；站内样例来自组成项成员。",
+      "scoring": {
+        "name": "通过率宏平均（95% CI）",
+        "description": "Terminal-Bench 2.1 与 DeepSWE 1.1 的通过率宏平均；每任务 3 次尝试；95% bootstrap CI；基础设施失败重试后单列；读取答案或作弊计失败；另列全对、至少一次、成本和时间。"
+      },
+      "limits": [
+        {
+          "text": "动态榜单；harness、模型和 effort 版本会变。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "基础设施异常重试后单列；读取答案或作弊计失败。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "三次尝试仍有噪声；用 95% CI 和 ties 解释。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "跨模型、跨版本或跨 harness 不可直接比；成本和时间另列。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "程序化 verifier 评分；通过率；不是人工或模型裁判。",
+          "refs": [
+            "s2"
+          ]
+        },
+        "comparison": {
+          "text": "同一模型、权重和 effort；换 harness；三次尝试；宏平均；不要用旧快照或单题代替。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        "disclosure": {
+          "text": "公开 trials 与轨迹；缺失文件有审计披露；模型、effort 和版本要一起看。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        },
+        "versionChanges": {
+          "text": "当前 v0.1.22（2026-12-23）；DeepSWE 采用 108 题；榜单继续更新。",
+          "refs": [
+            "s3"
+          ]
+        }
+      },
+      "researchNotes": [
+        {
+          "text": "2026-12-24 重写：更新至 v0.1.22；用 composition 指向 Terminal-Bench 2.1 与 DeepSWE 1.1；移除旧 52.3/Studio Mori 快照和独立 chess 样例。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "members": {
+        "terminal-bench-2-1": {
+          "group": "Terminal-Bench 2.1",
+          "detail": "任务通过率；每任务 3 次尝试。",
+          "annotation": "宏平均"
+        },
+        "deep-swe-v1-1": {
+          "group": "DeepSWE 1.1",
+          "detail": "任务通过率；自 v0.1.17 起采用 108 题。",
+          "annotation": "108 题"
+        }
+      },
+      "diagram": {
+        "title": "双基准等权宏平均结构（v0.1.22）",
+        "gate": "控制同一模型、权重与 reasoning effort，仅更换 harness；每题 3 次尝试",
+        "note": "另附 95% bootstrap CI、成本、时间与异常重试标记；读取答案或作弊计失败。",
+        "gateLabel": "评测协议"
+      }
+    },
+    "en": {
+      "summary": "Compares coding harnesses with the model, weights and reasoning effort held fixed.",
+      "task": "Run each member task three times, changing the harness. Inspect programmatic checks, costs, duration and failures.",
+      "limits": [
+        "Compare harnesses only with the same model, weights, effort and board version. Check intervals and ties."
+      ],
+      "guide": [
+        "Equal weights prevent a larger task set from dominating. The linked task only illustrates the format."
+      ]
+    }
+  }
+}

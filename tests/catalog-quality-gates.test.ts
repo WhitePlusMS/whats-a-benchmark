@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import type { ContentEntry, TaskSample } from "../src/content/schema";
+import { pilotBenchmarkIds, readBenchmarkFixture } from "./fixtures/benchmark";
 
 const ROOT = process.cwd();
 const BENCHMARKS_DIR = path.join(ROOT, "content", "benchmarks");
@@ -27,14 +29,23 @@ const DEFENSIVE_BOILERPLATE_RE =
 const UNPINNED_GITHUB_RAW_RE =
   /^https:\/\/(?:raw\.githubusercontent\.com|github\.com)\/[^/]+\/[^/]+\/(?:blob|raw|tree)\/(?:main|master)\//;
 
-const nonPr54Files = fs
-  .readdirSync(BENCHMARKS_DIR)
-  .filter((f) => f.endsWith(".json") && !PR54_BENCHMARK_IDS.has(f.replace(/\.json$/, "")));
+const nonPr54Ids = [...new Set([
+  ...fs.readdirSync(BENCHMARKS_DIR)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => file.slice(0, -5)),
+  ...pilotBenchmarkIds,
+])].filter((id) => !PR54_BENCHMARK_IDS.has(id));
+
+type QualitySample = Partial<Pick<TaskSample,
+  "source" | "raw" | "answer" | "explanation" | "prompt" | "license" | "walkthrough"
+>> & { type?: string; alt?: string };
+type QualityCard = Partial<Pick<ContentEntry, "officialDefinition" | "limitations" | "researchNotes">> & {
+  sampleSet?: { samples?: QualitySample[] };
+};
 
 test("All non-PR54 cards keep officialDefinition.summary <= 80 chars and clean non-empty limitations", () => {
-  for (const file of nonPr54Files) {
-    const id = file.replace(/\.json$/, "");
-    const card = JSON.parse(fs.readFileSync(path.join(BENCHMARKS_DIR, file), "utf8"));
+  for (const id of nonPr54Ids) {
+    const card = readBenchmarkFixture(id) as QualityCard;
     const summary: string = card.officialDefinition?.summary ?? "";
     assert.ok(summary.length > 0 && summary.length <= 80, `${id} summary length=${summary.length}`);
 
@@ -51,10 +62,9 @@ test("All non-PR54 cards keep officialDefinition.summary <= 80 chars and clean n
 });
 
 test("All non-PR54 cards pin sample.source, forbid *_excerpt keys, and avoid spoilers/dup explanations/boilerplate", () => {
-  for (const file of nonPr54Files) {
-    const id = file.replace(/\.json$/, "");
-    const card = JSON.parse(fs.readFileSync(path.join(BENCHMARKS_DIR, file), "utf8"));
-    const samples: Array<Record<string, any>> = card.sampleSet?.samples ?? [];
+  for (const id of nonPr54Ids) {
+    const card = readBenchmarkFixture(id) as QualityCard;
+    const samples = card.sampleSet?.samples ?? [];
     const seenExplanations = new Set<string>();
 
     for (const [idx, sample] of samples.entries()) {
@@ -98,7 +108,7 @@ test("All non-PR54 cards pin sample.source, forbid *_excerpt keys, and avoid spo
         seenExplanations.add(sample.explanation);
       }
 
-      for (const field of ["prompt", "explanation", "license"]) {
+      for (const field of ["prompt", "explanation", "license"] as const) {
         if (typeof sample[field] === "string") {
           assert.doesNotMatch(
             sample[field],

@@ -1,11 +1,11 @@
 import copy
 import json
 import unittest
-from pathlib import Path
 
 from jsonschema import ValidationError
 
 from scripts.validate_verification_records import CONTRACT, DIRECTORY, validate_manual
+from scripts.verify_gsm8k import ROOT, project_pilot_card
 
 
 class RecordTests(unittest.TestCase):
@@ -27,8 +27,8 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(observed["overallPercent"], 50.0)
 
     def test_public_3dsrbench_scoring_copy(self):
-        path = Path(__file__).resolve().parents[1] / "content/benchmarks/3dsrbench.json"
-        card = json.loads(path.read_bytes())
+        path = ROOT / "content/benchmarks/3dsrbench/benchmark.json"
+        card = project_pilot_card(path.read_bytes())
         steps = card["embodied"]["taskExample"]["steps"]
         self.assertIn("VIN6MS3J-flip-1 归入 VIN6MS3J-flip", steps[2])
         self.assertIn("原图组与翻转图组分别计分", card["metric"]["description"])
@@ -37,7 +37,8 @@ class RecordTests(unittest.TestCase):
             self.assertNotIn(old, json.dumps(card, ensure_ascii=False))
 
     def test_libero_rollout_cannot_be_sourced_from_a_training_episode(self):
-        card = json.loads((DIRECTORY.parents[2] / "content/benchmarks/libero.json").read_bytes())
+        path = ROOT / "content/benchmarks/libero/benchmark.json"
+        card = project_pilot_card(path.read_bytes())
         record = json.loads((DIRECTORY / "libero.json").read_bytes())
         finding, = record["results"]
         self.assertEqual(finding["status"], "passed")

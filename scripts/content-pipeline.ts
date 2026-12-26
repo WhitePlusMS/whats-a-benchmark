@@ -32,11 +32,14 @@ import {
 
 import { replaceOutput } from "./replace-output";
 import { gsm8kPublication } from "./gsm8k-publication";
+import { pilotSchema, publishPilot, pilotBenchmarkIds } from "./pilot-entry";
+import { loadPilotScores } from "./pilot-scores";
 import { checkReview } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
 export interface ContentWorkspace {
+  pilotScores?: Awaited<ReturnType<typeof loadPilotScores>>;
   documents: ContentDocument[];
   entries: ContentEntry[];
   categories: Category[];
@@ -105,7 +108,23 @@ export async function loadContent(
   unique(brands, "content/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
-  for (const name of (await readdir(join(root, "content/benchmarks"))).sort()) {
+  const pilotMetrics = new Map<string, { id: string; unit?: string; direction?: string }[]>();
+  const files = await readdir(join(root, "content/benchmarks"), { withFileTypes: true });
+  for (const item of files.sort((a, b) => a.name.localeCompare(b.name))) {
+    const name = item.name;
+    if (item.isDirectory()) {
+      if (!pilotBenchmarkIds.has(name)) throw new Error("非试点目录 " + name);
+      const file = `content/benchmarks/${name}/benchmark.json`;
+      const card = parse(pilotSchema, await readJson(join(root, file)), file);
+      if (card.id !== name) throw new Error(`${file} → id 与目录名不一致`);
+      try {
+        documents.push(publishPilot(card));
+      } catch (error) {
+        throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+      pilotMetrics.set(card.id, card.metrics);
+      continue;
+    }
     if (!name.endsWith(".json")) continue;
     const file = `content/benchmarks/${name}`;
     const value = overrides.has(name)
@@ -124,6 +143,7 @@ export async function loadContent(
     documents.push(doc);
   }
   unique(documents, "content/benchmarks");
+  const pilotScores = pilotMetrics.size ? await loadPilotScores(root, pilotMetrics) : undefined;
   const authorEntries = documents
     .filter((doc): doc is ContentEntry => doc.status !== "draft")
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
@@ -140,7 +160,7 @@ export async function loadContent(
   const publishedIds = new Set(entries.map((doc) => doc.id));
   const brandIds = new Set(brands.map((brand) => brand.id));
   for (const doc of documents) {
-    const file = `content/benchmarks/${doc.id}.json`;
+    const file = pilotMetrics.has(doc.id) ? `content/benchmarks/${doc.id}/benchmark.json` : `content/benchmarks/${doc.id}.json`;
     for (const id of doc.brandIds || [])
       checkReference(brandIds.has(id), file, "brandIds", id);
     for (const relation of doc.related || [])
@@ -218,7 +238,7 @@ export async function loadContent(
         `content/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
       );
   }
-  const workspace = { documents, entries, categories, brands, releases };
+  const workspace = { documents, entries, categories, brands, releases, pilotScores };
   for (const file of referencedAssets(workspace)) {
     const path = await sourceAssetPath(root, file);
     const bytes = await readFile(path);
@@ -382,6 +402,13 @@ async function generateContentWithLock(root: string) {
   console.info(`[logos] ${logos.size} files, ${before} → ${after} bytes`);
   await replaceGenerated(root, async (next) => {
     await writeCatalogDelivery(next, projection.catalog);
+    // These are excerpts for pilot verification, never part of public/ or the homepage.
+    if (workspace.pilotScores) {
+      for (const [id, scores] of workspace.pilotScores.byBenchmark)
+        await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
+      for (const [id, scores] of workspace.pilotScores.byModel)
+        await writeJson(join(next, "scores/by-model", id + ".json"), scores);
+    }
     for (const [name, value] of Object.entries(projection))
       await writeJson(join(next, `${name}.json`), value);
     const samples = join(next, "public/samples");

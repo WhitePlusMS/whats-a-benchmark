@@ -23,6 +23,7 @@ import { sampleAction } from "../src/lib/sampleAccess";
 import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
 import { replaceOutput } from "../scripts/replace-output";
 import { withContentWorkspaceLock } from "../scripts/content-workspace-lock";
+import { readPilotBenchmarkFixture } from "./fixtures/benchmark";
 import {
   loadContent,
   generateContent,
@@ -480,7 +481,7 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
 
 test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   const { root, path } = await fixture(t);
-  const author = entrySchema.parse(await readJson("content/benchmarks/gsm8k.json"));
+  const author = readPilotBenchmarkFixture("gsm8k");
   const candidate = structuredClone(author);
   const samples = candidate.sampleSet!.samples;
   const primary = { kind: "file", path: "files/pilot-only.txt", label: "独占" } as const;

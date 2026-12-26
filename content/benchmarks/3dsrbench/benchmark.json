@@ -1,0 +1,583 @@
+{
+  "id": "3dsrbench",
+  "name": "3DSRBench",
+  "publisher": "Johns Hopkins University (CCVL) et al.",
+  "kind": "original",
+  "aliases": [
+    "3D Spatial Reasoning Benchmark"
+  ],
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "tagIds": [
+    "3d-reasoning",
+    "viewpoint-change",
+    "visual-question-answering",
+    "robustness",
+    "embodied-reasoning"
+  ],
+  "brandIds": [
+    "ccvl-jhu"
+  ],
+  "order": 28018,
+  "verifiedAt": "2026-12-11",
+  "researchStatus": "pass-with-limitations",
+  "year": 2025,
+  "releaseDate": "2024-12-10",
+  "version": {
+    "key": "v1",
+    "events": [
+      {
+        "type": "recorded-release",
+        "date": "2024-12-10",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "type": "conference",
+        "date": "2025",
+        "venue": "ICCV",
+        "refs": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "role": "paper",
+      "url": "https://arxiv.org/abs/2412.07825"
+    },
+    {
+      "id": "s2",
+      "role": "definition",
+      "url": "https://3dsrbench.github.io/"
+    },
+    {
+      "id": "s3",
+      "role": "data",
+      "url": "https://3dsrbench.github.io/assets/images/hssd_eg2.png"
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench"
+    },
+    {
+      "id": "s5",
+      "role": "readme",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/README.md"
+    },
+    {
+      "id": "s6",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet"
+    },
+    {
+      "id": "s7",
+      "role": "code",
+      "url": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/compute_3drbench_results_circular.py"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s5"
+    ],
+    "instructions": [
+      "s5",
+      "s7"
+    ],
+    "dataset": [
+      "s5",
+      "s6",
+      "s2"
+    ],
+    "scoring": [
+      "s7",
+      "s5"
+    ]
+  },
+  "disclosure": {
+    "status": "complete",
+    "refs": [
+      "s5",
+      "s6",
+      "s2"
+    ]
+  },
+  "access": {
+    "data": {
+      "status": "public",
+      "refs": [
+        "s4",
+        "s2"
+      ],
+      "sourceRef": "s4"
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s6",
+        "s3"
+      ],
+      "sourceRef": "s6"
+    }
+  },
+  "tasks": [
+    {
+      "id": "visualChoice",
+      "inputs": [
+        {
+          "modality": "image",
+          "count": 1
+        },
+        {
+          "modality": "text",
+          "language": "en",
+          "optionCounts": [
+            2,
+            4
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "modality": "text",
+          "format": "option-letter"
+        }
+      ],
+      "resourceIds": [
+        "annotations",
+        "synthetic",
+        "scorer"
+      ],
+      "environment": {
+        "mode": "single-image",
+        "tool": "VLMEvalKit"
+      },
+      "refs": [
+        "s5",
+        "s7"
+      ]
+    }
+  ],
+  "protocol": {
+    "transformations": [
+      {
+        "name": "CircularEval",
+        "operation": "rotate-options"
+      },
+      {
+        "name": "FlipEval",
+        "operation": "mirror-x",
+        "groupSeparately": true
+      }
+    ],
+    "refs": [
+      "s1",
+      "s5",
+      "s7"
+    ],
+    "grouping": "strip-round-suffix-keep-flip"
+  },
+  "resources": [
+    {
+      "id": "paper",
+      "kind": "study-population",
+      "counts": [
+        {
+          "group": "MS-COCO",
+          "value": 2100,
+          "unit": "question"
+        },
+        {
+          "group": "HSSD",
+          "value": 672,
+          "unit": "question"
+        }
+      ],
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "annotations",
+      "kind": "dataset",
+      "revision": "5c90e422b68d0484d50a3ff06b3096ea7d288026",
+      "partitions": [
+        {
+          "split": "test",
+          "file": "3dsrbench_v1-00000-of-00001.parquet",
+          "value": 5157,
+          "unit": "row",
+          "includes": [
+            {
+              "filter": "-flip",
+              "value": 2532
+            }
+          ]
+        }
+      ],
+      "categoryCounts": {
+        "height": 1,
+        "location": 3,
+        "orientation": 3,
+        "multi_object": 5
+      },
+      "fields": [
+        "index",
+        "question",
+        "A",
+        "B",
+        "C",
+        "D",
+        "answer",
+        "category",
+        "image_source",
+        "image_url"
+      ],
+      "formats": [
+        "Parquet",
+        "CSV",
+        "VLMEvalKit TSV",
+        "CircularEval TSV",
+        "coco_images.zip"
+      ],
+      "access": {
+        "status": "public",
+        "sourceRef": "s4",
+        "refs": [
+          "s2"
+        ]
+      },
+      "rights": {
+        "name": "CC-BY-4.0",
+        "refs": [
+          "s5"
+        ],
+        "appliesTo": [
+          "annotations",
+          "question-text"
+        ]
+      },
+      "sampleSourceRef": "s6",
+      "credit": {
+        "by": "ccvl/3DSRBench · CC BY 4.0",
+        "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+        "note": {
+          "zh-CN": "问答与标注。实拍图只链接原站。",
+          "en": "Question text and annotations. Photographs are linked only."
+        }
+      }
+    },
+    {
+      "id": "synthetic",
+      "kind": "illustration",
+      "name": "HSSD camera viewpoints",
+      "access": {
+        "status": "public",
+        "sourceRef": "s3",
+        "refs": [
+          "s2"
+        ]
+      },
+      "credit": {
+        "by": "3DSRBench · HSSD · Figure 2",
+        "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+        "note": {
+          "zh-CN": "官方合成视角图，转为 WebP。",
+          "en": "Official simulated viewpoints converted to WebP."
+        }
+      }
+    },
+    {
+      "id": "scorer",
+      "kind": "code",
+      "file": "compute_3drbench_results_circular.py",
+      "access": {
+        "status": "public",
+        "sourceRef": "s7"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "accuracy",
+      "direction": "higher",
+      "unit": "percent",
+      "breakdowns": [
+        "overall",
+        "group",
+        "category"
+      ],
+      "calculation": "CircularEval",
+      "requiresAllRotations": true,
+      "name": {
+        "zh-CN": "CircularEval 分组准确率",
+        "en": "Grouped accuracy"
+      }
+    }
+  ],
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "samplesRetrievedAt": "2026-12-06",
+  "samples": [
+    {
+      "id": "3dsrbench-hssd-viewpoints-fig2",
+      "taskId": "visualChoice",
+      "usage": "illustration",
+      "resourceId": "synthetic",
+      "locator": {
+        "figure": 2
+      },
+      "excerpt": true,
+      "raw": "https://3dsrbench.github.io/assets/images/hssd_eg2.png",
+      "type": "image",
+      "promptOrigin": "editorial",
+      "source": "https://3dsrbench.github.io/assets/images/hssd_eg2.png",
+      "license": "3DSRBench 官方项目页 Figure 2（CC-BY-4.0 论文/数据集配图；HSSD 合成场景渲染图）。",
+      "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+      "split": "synthetic · Figure 2 · common vs uncommon viewpoints",
+      "assets": [
+        {
+          "kind": "image",
+          "path": "images/3dsrbench-hssd-viewpoints.webp",
+          "width": 2400,
+          "height": 335,
+          "source": "https://3dsrbench.github.io/assets/images/hssd_eg2.png"
+        }
+      ]
+    },
+    {
+      "id": "3dsrbench-height-vin6ms3j",
+      "taskId": "visualChoice",
+      "usage": "dataset-record",
+      "resourceId": "annotations",
+      "locator": {
+        "split": "test",
+        "rowIndex": 0
+      },
+      "excerpt": true,
+      "raw": {
+        "index": "VIN6MS3J",
+        "question": "Consider the real-world 3D locations of the objects. Which object has a higher location?",
+        "A": "baseball glove",
+        "B": "red hat of the person in red in the back",
+        "C": null,
+        "D": null,
+        "answer": "B",
+        "category": "height_higher",
+        "image_source": "MS-COCO",
+        "image_url": "http://images.cocodataset.org/train2017/000000557944.jpg"
+      },
+      "type": "choice",
+      "source": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+      "license": "CC-BY-4.0 · ccvl/3DSRBench（问答文本与标签）；上游 MS-COCO 实拍图像未在本地转载。",
+      "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+      "split": "test · row[0] · height_higher",
+      "promptField": "question",
+      "answerField": "answer",
+      "optionFields": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "3dsrbench-orientation-dhql175b",
+      "taskId": "visualChoice",
+      "usage": "dataset-record",
+      "resourceId": "annotations",
+      "locator": {
+        "split": "test",
+        "rowIndex": 3092
+      },
+      "excerpt": true,
+      "raw": {
+        "index": "DHQL175B",
+        "question": "Consider the real-world 3D locations and orientations of the objects. Which side of the teddy bear is facing the camera?",
+        "A": "front",
+        "B": "left",
+        "C": "back",
+        "D": "right",
+        "answer": "D",
+        "category": "orientation_viewpoint",
+        "image_source": "MS-COCO",
+        "image_url": "http://images.cocodataset.org/train2017/000000468659.jpg"
+      },
+      "type": "choice",
+      "source": "https://huggingface.co/datasets/ccvl/3DSRBench/resolve/5c90e422b68d0484d50a3ff06b3096ea7d288026/3dsrbench_v1-00000-of-00001.parquet",
+      "license": "CC-BY-4.0 · ccvl/3DSRBench（问答文本与标签）；上游 MS-COCO 实拍图像未在本地转载。",
+      "licensePath": "licenses/3dsrbench-cc-by-4-0.txt",
+      "split": "test · row[3092] · orientation_viewpoint",
+      "promptField": "question",
+      "answerField": "answer",
+      "optionFields": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "三维空间位置与视角判断能力",
+      "version": "3DSRBench v1（Parquet 5,157 行含翻转增广；论文含 2,100 真实 + 672 合成题）",
+      "sourceLabels": {
+        "s1": "3DSRBench 论文（ICCV 2025 / arXiv:2412.07825）",
+        "s2": "3DSRBench 官方项目页",
+        "s3": "3DSRBench 官方 HSSD 合成视角对比图（Figure 2）",
+        "s4": "ccvl/3DSRBench Hugging Face 数据集",
+        "s5": "3DSRBench 固定数据卡与 CC-BY-4.0 声明（5c90e422）",
+        "s6": "3DSRBench 固定 Parquet 数据文件（5c90e422）",
+        "s7": "3DSRBench CircularEval 汇总脚本（5c90e422）"
+      },
+      "summary": "给 AI 一张场景照片和一道选择题，问物体谁更高、朝向哪边、彼此怎么摆放，再换成少见的角度重问一遍。",
+      "task": "结合单张真实场景图像或不同相机 6D 视角渲染的合成室内图像，回答涵盖高度、位置、朝向及多物体三维关系的 12 类细分选择题，并通过选项轮换考查作答一致性，通过水平翻转扩充评测题目。",
+      "instructions": {
+        "input": "单张场景图像（实拍 MS-COCO 图像或 HSSD 多视角合成图像）以及二选一或四选一英文三维空间推理选择题。",
+        "output": "单个正确选项字母（A、B、C 或 D）。",
+        "environment": "静态单图视觉问答评测；官方提供兼容 VLMEvalKit 的 `3dsrbench_v1_vlmevalkit_circular.tsv` 与 `compute_3drbench_results_circular.py` 评测脚本。"
+      },
+      "dataset": {
+        "summary": "论文包含 2,100 道 MS-COCO 人工标注题与 672 道 HSSD 多视角合成题；HF Parquet 公开 5,157 行含翻转增广评测数据。",
+        "scale": [
+          "HF 公开 `3dsrbench_v1-00000-of-00001.parquet` 共 5,157 行（含 2,532 条 `-flip` 增广行），覆盖 height（1 类）、location（3 类）、orientation（3 类）与 multi_object（5 类）共 12 个细分 `category`。"
+        ],
+        "splits": [
+          "HF 公开单一 `test` split（`3dsrbench_v1-00000-of-00001.parquet`）；官方项目页另阐述 3DSRBench-real（MS-COCO）与常见/非常见相机 6D 视角两套 HSSD 合成评测切分。"
+        ],
+        "fields": [
+          "index、question、A、B、C、D、answer、category、image_source、image_url。"
+        ],
+        "files": [
+          "ccvl/3DSRBench 提供 Parquet、CSV、VLMEvalKit TSV、CircularEval TSV、coco_images.zip 与结果汇总脚本。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 数据集 ccvl/3DSRBench 公开提供全部标注文件、VLMEvalKit 评测 TSV 与评估脚本，无需审批即可下载。"
+      ],
+      "reuse": {
+        "license": "CC-BY-4.0 · ccvl/3DSRBench 数据卡声明基准标注采用 Creative Commons Attribution 4.0 International；真实图像索引指向 MS-COCO（原始 Flickr 图像各自许可）。",
+        "scope": "展示官方项目页发布的 HSSD 合成多视角对比示例图，以及固定修订 Parquet 中的两条 CC-BY-4.0 选择题文本记录。",
+        "boundaries": [
+          "不本地转存或再分发未逐张核实原始摄影许可的 MS-COCO / Flickr 实拍图片，实拍原图仅通过原始 `image_url` 引用。"
+        ]
+      },
+      "examples": "提供官方项目页 HSSD 合成视角对比示意图，以及来自固定版本 Parquet 的二元高度比较与四选一朝向判断两条 CC-BY-4.0 原题。",
+      "scoring": {
+        "name": "按题号分组的准确率（CircularEval 汇总脚本）",
+        "description": "固定版本 5c90e42 的脚本将同组各轮的命中值相乘，再对各组得分取平均，以百分比报告总体、4 个大类及 12 个细分类别的准确率。分组键保留 -flip，因此原图组与翻转图组分别计分。"
+      },
+      "limits": [
+        {
+          "text": "公开 Parquet 提供 5,157 行基于 MS-COCO 的题项，HSSD 多视角合成切分另行描述。比较成绩时，需核对所用切分、是否使用翻转增广，以及是否要求所有选项轮换都答对。",
+          "refs": [
+            "s6",
+            "s7"
+          ]
+        }
+      ],
+      "publisher": "Johns Hopkins University（CCVL）等",
+      "resources": [
+        {
+          "label": "3DSRBench 官方项目页",
+          "type": "项目主页",
+          "sourceRef": "s2"
+        },
+        {
+          "label": "3DSRBench 论文（ICCV 2025 / arXiv:2412.07825）",
+          "type": "论文",
+          "sourceRef": "s1"
+        },
+        {
+          "label": "ccvl/3DSRBench Hugging Face 数据集",
+          "type": "数据集",
+          "sourceRef": "s4"
+        }
+      ],
+      "taskExample": {
+        "title": "选项轮换、图像翻转与结果汇总（3DSRBench v1）",
+        "steps": [
+          "论文用 CircularEval 轮换选项顺序，同一道题在所有轮次都答对才算通过。",
+          "FlipEval 水平翻转图像生成新题。左右关系题的答案可能随之改变，高度比较等问题的答案通常相同。",
+          "固定版本汇总脚本检查题号倒数第二个字符。若为连字符，就截去末尾两个字符：VIN6MS3J-1 归入 VIN6MS3J，VIN6MS3J-flip-1 归入 VIN6MS3J-flip。原图与翻转图分别成组。"
+        ],
+        "note": "Hugging Face 公开 Parquet 含 5,157 行含翻转增广的 MS-COCO 题项；官方项目页另展示基于 HSSD 渲染的常见与非常见相机 6D 视角对比定性示例。",
+        "sourceRef": "s7"
+      },
+      "samples": {
+        "3dsrbench-hssd-viewpoints-fig2": {
+          "title": "HSSD 合成切分定性对比：常见视角与非常见 6D 视角",
+          "shortTitle": "HSSD 合成多视角示例",
+          "explanation": "该官方 Figure 2 展示了 3DSRBench 合成视角鲁棒性评测的设计核心：两幅图像来自同一 3D 场景与相同朝向问答，但仰拍视角改变二维图像中物体的左右投影关系，促使模型必须还原真实三维空间坐标系。",
+          "prompt": "对比同一 HSSD 合成客厅场景在常见（平视眼高）与非常见（低仰角仰拍）相机 6D 视角下的图像，站到扶手椅所在位置并沿扶手椅朝向面向前方时，判断落地灯位于观察者左侧还是右侧。",
+          "media": {
+            "images/3dsrbench-hssd-viewpoints.webp": {
+              "alt": "3DSRBench 官方项目页 Figure 2：左右对比同一 HSSD 合成客厅场景在常见视角与非常见仰拍视角下的问答与 GPT-4o 作答表现。",
+              "caption": "官方项目页 HSSD 合成场景常见/非常见相机视角对比图（2400×335 WebP，白底无损合成自 hssd_eg2.png）。"
+            }
+          }
+        },
+        "3dsrbench-height-vin6ms3j": {
+          "title": "Height Higher：比较三维空间中物体的高度位置",
+          "shortTitle": "三维高度比较选择题",
+          "explanation": "该题属于 `height_higher` 类别（Parquet 第 0 行 `VIN6MS3J`，配对翻转题为 `VIN6MS3J-flip`）：要求模型忽略近景大、远景小的二维透视错觉，在真实三维世界重力高度轴上比较前景棒球手套与后排人物红帽的相对高度。"
+        },
+        "3dsrbench-orientation-dhql175b": {
+          "title": "Orientation Viewpoint：判定泰迪熊面向相机的一侧",
+          "shortTitle": "三维朝向判断选择题",
+          "explanation": "该题属于 `orientation_viewpoint` 四选一类别（Parquet 第 3092 行 `DHQL175B`）：要求结合物体自身前后左右固有局部坐标系与相机观察视线，判断目标物体哪一侧正朝向相机。"
+        }
+      }
+    },
+    "en": {
+      "summary": "Tests 3D relations from a single image and checks whether viewpoint changes affect the answer.",
+      "task": "How high is an object, where is it, and which way does it face? Choose an option for one image.",
+      "scoring": "Select an option for each rotation. A group passes only if every rotation is correct. Mirrored questions form separate groups.",
+      "limits": [
+        "Image and question counts are distinct. The real-image release and simulated HSSD views have different populations. Compare only matching splits and flip protocols."
+      ],
+      "guide": [
+        "Mirroring can reverse left and right, but does not generally reverse height.",
+        "Strip the round suffix. VIN6MS3J-1 belongs to VIN6MS3J, while VIN6MS3J-flip-1 belongs to VIN6MS3J-flip."
+      ],
+      "samples": {
+        "3dsrbench-hssd-viewpoints-fig2": {
+          "title": "Common and unusual views of the same room",
+          "shortTitle": "HSSD multiview example",
+          "explanation": "The official HSSD illustration compares camera positions. It is not a row from the real-image split.",
+          "prompt": "Stand at the armchair and face forward. Which side is the lamp on? The same scene is shown from eye level and from below.",
+          "media": {
+            "images/3dsrbench-hssd-viewpoints.webp": {
+              "caption": "Official HSSD Figure 2. Usual and unusual camera views.",
+              "alt": "Official HSSD Figure 2. Usual and unusual camera views."
+            }
+          }
+        },
+        "3dsrbench-height-vin6ms3j": {
+          "title": "Which object is higher?",
+          "shortTitle": "3D height comparison",
+          "explanation": "Use height in the scene. Vertical location in the picture alone can be misleading."
+        },
+        "3dsrbench-orientation-dhql175b": {
+          "title": "Which side of the teddy bear faces the camera?",
+          "shortTitle": "3D orientation question",
+          "explanation": "Judge the orientation from the camera viewpoint. The photograph stays at its original source."
+        }
+      }
+    }
+  }
+}

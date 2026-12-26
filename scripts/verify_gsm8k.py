@@ -11,6 +11,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 from uuid import uuid4
 
 from jsonschema import Draft202012Validator
@@ -30,6 +31,22 @@ SPLITS = [(config, split) for config in ("main", "socratic") for split in ("trai
 # The exact upstream file and Chinese explanation reviewed together in the pilot.
 REVIEWED_CODE = "c22b81bccaaebfd1123be296e8b3c3dca3ddc704c46b70bf4a50603bb627e197"
 REVIEWED_DESCRIPTION = "fe0d815b3d382b1a99a64d6abb242e4fc89d1da4cfe1e7ff79f8648f574fadb8"
+
+
+def project_pilot_card(body: bytes):
+    completed = subprocess.run(
+        ["node", "--import", "tsx", "--input-type=module", "--eval", """
+import { readFileSync } from "node:fs";
+import { projectPilot } from "./scripts/pilot-entry.ts";
+process.stdout.write(JSON.stringify(projectPilot(JSON.parse(readFileSync(0, "utf8")))));
+"""],
+        cwd=ROOT,
+        input=body,
+        capture_output=True,
+    )
+    if completed.returncode:
+        raise ValueError(completed.stderr.decode("utf-8", errors="replace").strip())
+    return json.loads(completed.stdout)
 
 
 @dataclass(frozen=True)
@@ -214,7 +231,7 @@ def verify(card, ctx):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--card", type=Path, default=ROOT / "content/benchmarks/gsm8k.json")
+    parser.add_argument("--card", type=Path, default=ROOT / "content/benchmarks/gsm8k/benchmark.json")
     parser.add_argument("--reports", type=Path, default=ROOT / "artifacts/verification/gsm8k")
     args = parser.parse_args()
     ctx = VerificationContext()
@@ -224,7 +241,7 @@ def main():
     try:
         body = args.card.read_bytes()
         card_hash = sha256(body).hexdigest()
-        findings = verify(json.loads(body), ctx)
+        findings = verify(project_pilot_card(body), ctx)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         findings = [result("card", "failed", "readable GSM8K JSON", str(exc), [], "INVALID_INPUT")]
     report = dict(runId=run_id, startedAt=now.isoformat(), benchmarkId="gsm8k", cardSHA256=card_hash,

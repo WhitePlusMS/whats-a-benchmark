@@ -1,6 +1,7 @@
 import { appendFile, writeFile, rename, unlink, link, rm } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
+import { pilotBenchmarkIds } from "./pilot-entry";
 import { idSchema } from "../src/content/schema";
 import { readJson, loadContent, deletionImpact } from "./content-pipeline";
 import { withContentWorkspaceLock } from "./content-workspace-lock";
@@ -10,8 +11,12 @@ function record(value: unknown): Record<string, unknown> {
     throw new Error("内容文件必须是对象");
   return value as Record<string, unknown>;
 }
-const entryPath = (root: string, id: string) =>
-  join(root, "content/benchmarks", `${idSchema.parse(id)}.json`);
+function writableEntryPath(root: string, id: string) {
+  idSchema.parse(id);
+  if (pilotBenchmarkIds.has(id))
+    throw new Error(`试点卡片 ${id} 请直接维护 content/benchmarks/${id}/benchmark.json。此命令仅用于平层卡片。`);
+  return join(root, "content/benchmarks", `${id}.json`);
+}
 async function logChange(root: string, message: string) {
   try {
     await appendFile(
@@ -28,7 +33,7 @@ async function logChange(root: string, message: string) {
 }
 export async function createDraft(root: string, id: string) {
   return withContentWorkspaceLock(root, async () => {
-    const path = entryPath(root, id);
+    const path = writableEntryPath(root, id);
     const template = record(
       await readJson(join(root, "content/templates/benchmark.json")),
     );
@@ -51,7 +56,7 @@ export async function setStatus(
   note?: string,
 ) {
   return withContentWorkspaceLock(root, async () => {
-    const path = entryPath(root, id);
+    const path = writableEntryPath(root, id);
     const value = { ...record(await readJson(path)), status };
     const next: Record<string, unknown> = value;
     if (status === "archived") next.archiveNote = note;
@@ -76,13 +81,14 @@ export async function inspectDeletion(root: string, id: string) {
 }
 export async function deleteEntry(root: string, id: string) {
   return withContentWorkspaceLock(root, async () => {
+    const path = writableEntryPath(root, id);
     const impact = await inspectDeletion(root, id);
     if (impact.references.length)
       throw new Error(
         `暂不能删除 ${id}，请先处理引用：\n${impact.references.join("\n")}`,
       );
     // Delete exactly one authoring file. Shared assets are not removed implicitly.
-    await unlink(entryPath(root, id));
+    await unlink(path);
     await logChange(
       root,
       `删除 content/benchmarks/${id}.json；重新构建将移除页面、样例及失去引用的公开附件，共享素材源文件保留`,

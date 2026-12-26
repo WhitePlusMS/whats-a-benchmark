@@ -1,18 +1,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { entrySchema, sampleSchema } from "../src/content/schema";
+import { sampleSchema } from "../src/content/schema";
 import { sampleSourceText } from "../src/lib/sampleSourceText";
+import { readPilotBenchmarkFixture } from "./fixtures/benchmark";
 
-const entry = entrySchema.parse(
-  JSON.parse(
-    readFileSync(
-      new URL("../content/benchmarks/libero.json", import.meta.url),
-      "utf8",
-    ),
-  ),
-);
+const entry = readPilotBenchmarkFixture("libero");
 const [demo, run] = entry.sampleSet!.samples;
 
 test("LIBERO defaults to train; third-party result stays independent and external-only", () => {
