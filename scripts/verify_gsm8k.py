@@ -37,10 +37,10 @@ def project_pilot_card(body: bytes, samples: bytes):
     completed = subprocess.run(
         ["node", "--import", "tsx", "--input-type=module", "--eval", """
 import { readFileSync } from "node:fs";
-import { projectPilot } from "./scripts/pilot-entry.ts";
-import { pilotSampleFileSchema } from "./scripts/pilot-samples.ts";
+import { projectBenchmark } from "./scripts/benchmark-entry.ts";
+import { benchmarkSampleFileSchema } from "./scripts/benchmark-samples.ts";
 const [card, examples] = JSON.parse(readFileSync(0, "utf8"));
-process.stdout.write(JSON.stringify(projectPilot(card, pilotSampleFileSchema.parse(examples))));
+process.stdout.write(JSON.stringify(projectBenchmark(card, benchmarkSampleFileSchema.parse(examples))));
 """],
         cwd=ROOT,
         input=b"[" + body + b"," + samples + b"]",

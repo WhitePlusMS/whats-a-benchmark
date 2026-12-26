@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-27 · 修复离线核验脚本模块路径
+
+- CI 51997212604 暴露 scripts/verify_gsm8k.py 内嵌的 Node 导入仍指向旧试点模块。改用 benchmark-entry、benchmark-samples 及正式导出，继续通过生产投影还原审核所需的案例，不变更来源及许可。重跑 11 项 Python 离线测试全部通过，系统 Chrome 的 38 项布局与交互测试通过。
+
 ## 2026-12-27 · 全站目录迁移及独立复核
 
 - 将 content/benchmarks 下余下 696 份平层卡迁入各自的 benchmark.json，六张试点同步使用显式发布状态和本地化标签。576 份案例拆成 samples.json。227 个专属媒体路径随卡归档，GraspNet、SuctionNet 共用的一张场景图存 content/assets/shared。保留原发布路径和许可，模型及成绩没有新增模拟值。
