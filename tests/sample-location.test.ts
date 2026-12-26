@@ -1,6 +1,6 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import { openSampleLink } from "./fixtures/sampleLink";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { effectScope, nextTick } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
@@ -9,7 +9,6 @@ import {
   createSampleLocation,
 } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
-import { entrySchema } from "../src/content/schema";
 
 test("样例在详情页同步 URL，在指南中只修改查看器状态", async (t) => {
   const fixture: SampleFile = {
@@ -140,14 +139,7 @@ test("Hy-Nomas 与 τ-Voice 在无查询参数时直接展示有证据的任务�
   ];
   for (const fixture of fixtures) {
     await t.test(fixture.benchmarkId, async (subtest) => {
-      const entry = entrySchema.parse(
-        JSON.parse(
-          readFileSync(
-            `content/benchmarks/${fixture.benchmarkId}.json`,
-            "utf8",
-          ),
-        ),
-      );
+      const entry = readBenchmarkFixture(fixture.benchmarkId);
       assert(entry.sampleSet);
       const route = `/benchmarks/${fixture.benchmarkId}/`;
       const router = createRouter({

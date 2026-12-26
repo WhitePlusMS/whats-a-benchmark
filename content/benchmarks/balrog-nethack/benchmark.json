@@ -1,0 +1,164 @@
+{
+  "id": "balrog-nethack",
+  "status": "published",
+  "name": "BALROG · NetHack",
+  "publisher": "BALROG 作者团队（Davide Paglieri 等）",
+  "aliases": [
+    "BALROG NetHack",
+    "NetHackChallenge-v0",
+    "BALROG · NetHack (原生协议)"
+  ],
+  "kind": "subset",
+  "categoryId": "agents",
+  "brandIds": [
+    "balrog-ai"
+  ],
+  "order": 27266,
+  "year": 2024,
+  "releaseDate": "2024-11-20",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/html/2411.13543v2#A6.SS2",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://balrogai.com/index.html",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/balrog-ai/experiments",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/html/2607.20064v3#S3.SS2",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s3"
+    ],
+    "instructions": [
+      "s4"
+    ],
+    "dataset": [
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s4",
+      "refs": [
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "随机地牢探索与路线规划",
+      "tags": [
+        "长程智能体",
+        "游戏环境",
+        "记忆与规划",
+        "部分可观测"
+      ],
+      "version": "原生协议（NetHackChallenge-v0）",
+      "sourceLabels": {
+        "s1": "BALROG 论文附录 F.2 · NetHack 进度评分",
+        "s2": "BALROG 官方榜单",
+        "s3": "官方榜单仓库 balrog-ai/experiments",
+        "s4": "固定提交轨迹 NetHackChallenge-v0",
+        "s5": "PRO-LONG 论文 §3.2 协议对照"
+      },
+      "summary": "在 NetHack 里根据每回合的地图、背包和状态决定按键，按人类通关概率折算探索进度。",
+      "task": "智能体以文本/符号观测为输入、按键动作为输出，在数千步回合内尽量深入地牢并提升官方 Progression 指标。",
+      "instructions": {
+        "input": "NetHack Learning Environment 每步输出的地形、角色状态、背包与游戏消息观测。",
+        "output": "单步离散动作指令，按官方日志先执行动作、再记录下一步观测的原生交互循环。",
+        "environment": "原生协议与保留跨回合记忆或改动无效动作回退的论文衍生协议（如 PRO-LONG）不可混比分数。"
+      },
+      "dataset": {
+        "summary": "官方榜单仓库公开多模型在 `NetHackChallenge-v0` 上的逐局 JSON 结果与 CSV 动作轨迹日志。",
+        "scale": [
+          "多组随机种子下的完整长程地牢回合轨迹与汇总指标。"
+        ],
+        "splits": [
+          "按提交模型与环境划分（`NetHackChallenge-v0_run_00.json` 等）。"
+        ],
+        "fields": [
+          "`progression`、`episode_return`、`num_steps`、`depth`、`score`、`highest_achievement`。"
+        ],
+        "files": [
+          "`balrog-ai/experiments` 仓库保存各提交模型的运行结果与轨迹日志。"
+        ]
+      },
+      "requirements": [
+        "GitHub 官方榜单仓库公开提交轨迹与汇总 JSON/CSV。"
+      ],
+      "reuse": {
+        "license": "`balrog-ai/experiments` 仓库未单列统一 LICENSE 文件，轨迹再发布许可尚未确认。",
+        "scope": "保留官方榜单入口与固定提交轨迹链接，不直接转载整局动作日志原文。",
+        "boundaries": [
+          "Duke PRO-LONG 与 Stanford AutoMem 等改造协议与原生榜单协议分数不可直接对比。"
+        ]
+      },
+      "examples": "官方榜单仓库公开完整逐局 JSON 与 CSV 轨迹（如 `NetHackChallenge-v0_run_00.json`，progression=0.2061、num_steps=971），轨迹许可待确认故直接指向源仓库。",
+      "scoring": {
+        "name": "任务推进率（Progression）",
+        "description": "分别将单局游戏中到达的最大地牢深度和最高经验等级按人类数据换算为估计通关概率，再取两者中的较高值，作为标准化任务进度。该指标与游戏原生分数分开。"
+      },
+      "limits": [
+        {
+          "text": "不同研究对 NetHack 的随机种子数、无效动作回退及跨局记忆设置各异，改造协议与原生协议不可混比。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "环境具有高度随机性与长程延迟反馈，单局方差较大。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "id": "doclaynet",
+  "status": "published",
+  "name": "DocLayNet",
+  "publisher": "IBM Research（Deep Search 团队）",
+  "aliases": [
+    "DocLayNet v1",
+    "DocLayNet v1.2"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "vision-ocr",
+  "brandIds": [
+    "ibm-research"
+  ],
+  "order": 26000,
+  "year": 2022,
+  "releaseDate": "2022-06-02",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2206.01062",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/DS4SD/DocLayNet",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/DS4SD/DocLayNet/blob/main/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s7",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/index.cfm",
+      "role": "definition"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/opendatalab/DocLayout-YOLO",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://arxiv.org/html/2611.37727",
+      "role": "paper"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s10",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s6",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "文档页面的版面区域检测",
+      "tags": [
+        "文档理解",
+        "版面分析",
+        "目标检测"
+      ],
+      "version": "论文原始评测；站内样例取自官方 DocLayNet v1.2 分发版 test 划分",
+      "sourceLabels": {
+        "s1": "原论文（arXiv 首次提交 2022-06-02）",
+        "s2": "IBM Research 官方项目",
+        "s3": "DocLayNet v1.2 固定数据说明",
+        "s4": "固定发布快照与测试分片",
+        "s5": "同题 test 行索引 3003（从 0 起）",
+        "s6": "CDLA-Permissive-1.0 许可全文",
+        "s7": "FAA 航图用户指南项目页（非样例版次）",
+        "s8": "DocLayout-YOLO 独立采用",
+        "s9": "Granite Docling V2 评估协议，表 5 与表 8",
+        "s10": "官方 DocLayNet v1.2 数据卡"
+      },
+      "summary": "给 AI 一张文档页面图，要它标出页眉、正文、表格、图片等版面区域各在哪里，再按框的重叠程度计算平均精度。",
+      "task": "对一张页面图像预测各版面元素的类别及边界框。",
+      "instructions": {
+        "input": "单页文档图像。",
+        "output": "每个检测区域的类别、边界框和置信分数。",
+        "environment": "沿用发布方固定的文档级训练、验证和测试划分，避免同一文档的相似页面跨集合。"
+      },
+      "dataset": {
+        "summary": "原始数据集有 80,863 张不同页面，含六类文档来源。v1.2 分发版保留测试标签并另带单页 PDF。",
+        "scale": [
+          "80,863 张不同页面；6 类文档、11 种版面标签。"
+        ],
+        "splits": [
+          "v1.2 固定分发版：训练 69,375 页、验证 6,489 页、测试 4,999 页。"
+        ],
+        "fields": [
+          "image、bboxes、category_id、segmentation、area、metadata、pdf、pdf_cells、modalities。"
+        ],
+        "files": [
+          "data/test-*：官方 v1.2 测试分片。"
+        ]
+      },
+      "requirements": [
+        "阅读单条记录不需运行作者代码；全量下载与单条展示分开。"
+      ],
+      "reuse": {
+        "license": "CDLA-Permissive-1.0（作者数据集）；站内附许可全文。",
+        "scope": "仅展示官方分发的一张 FAA 文档页面及同题人工标签节选。",
+        "boundaries": [
+          "不搬运原整册 PDF，不将数据许可延伸到发布方 Logo 或其他第三方材料。"
+        ]
+      },
+      "examples": "展示官方 test 同一条记录的页面图和版面检测标注。",
+      "scoring": {
+        "name": "COCO mAP（按交并比评价版面框）",
+        "description": "原论文报告 COCO 风格 mAP@0.50:0.95：按类别匹配预测框与基准框，在 0.50 到 0.95 间每隔 0.05 取一个交并比阈值，再按类别和阈值汇总平均精度；不是 OCR 转写分。"
+      },
+      "limits": [
+        {
+          "text": "原论文的表 1 显示，三人重复标注的页面中，图片和表格的两两标注一致性低于页脚等类型；正确的框边界有时也存在标注分歧。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "保留 v1.2 test 从 0 起的第 3003 行。固定分发修订 0daf931 的页面图、元数据、18 个框及类别与站内样例一致；展示节选不含 PDF 单元内容与分割字段。",
+          "refs": [
+            "s3",
+            "s5"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "DocLayout-YOLO 在 DocLayNet 上评估检测框。Granite Docling V2 报告中，基于 DocLang 重标的数据用不同的文档解析协议，分数不可与原始检测 mAP 横比；内部 DocLayNet v2 也不是公开的 v1.2 分发版。",
+          "refs": [
+            "s8",
+            "s9",
+            "s3"
+          ]
+        }
+      }
+    }
+  }
+}

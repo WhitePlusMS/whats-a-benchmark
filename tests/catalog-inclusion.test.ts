@@ -56,11 +56,29 @@ test("收录日期取主线纳入时间，北京时区，后续编辑或删后�
     commit("2026-11-03T00:00:00Z", "delete", "commit");
     add("early", "{}");
     commit("2026-11-04T00:00:00Z", "restore", "commit");
+    const beforeMigration = loadCatalogInclusion(root);
+    mkdirSync(join(root, "content/benchmarks/early"));
+    writeFileSync(join(root, "content/benchmarks/early/benchmark.json"), '{"schemaVersion":1}');
+    writeFileSync(join(root, "content/benchmarks/early/samples.json"), "{}");
+    git("rm", "content/benchmarks/early.json");
+    git("add", "content/benchmarks");
+    commit("2026-11-05T00:00:00Z", "migrate", "commit");
+    assert.deepEqual(loadCatalogInclusion(root), beforeMigration);
+    assert.equal(git("show", "HEAD^:content/benchmarks/early.json"), "{}");
+    mkdirSync(join(root, "content/benchmarks/folder-only"));
+    writeFileSync(join(root, "content/benchmarks/folder-only/benchmark.json"), "{}");
+    writeFileSync(join(root, "content/benchmarks/folder-only/notes.json"), "{}");
+    mkdirSync(join(root, "content/benchmarks/not-a-card"));
+    writeFileSync(join(root, "content/benchmarks/not-a-card/notes.json"), "{}");
+    writeFileSync(join(root, "content/benchmarks/not--an-id.json"), "{}");
+    git("add", "content/benchmarks");
+    commit("2026-11-06T17:00:00Z", "new card and notes", "commit");
     assert.deepEqual(
       [...loadCatalogInclusion(root)],
       [
         ["early", "2026-09-24"],
         ["later", "2026-11-01"],
+        ["folder-only", "2026-11-07"],
       ],
     );
     const shallow = join(root, "shallow");

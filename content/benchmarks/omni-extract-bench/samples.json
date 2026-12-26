@@ -1,0 +1,149 @@
+{
+  "retrievedAt": "2026-12-01",
+  "samples": [
+    {
+      "id": "omni-extract-bench-micro1-acs-packet",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "doc_id": "06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl",
+        "doc_path": "pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf",
+        "gt_path": "gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json",
+        "suite": "micro1",
+        "pages": 30,
+        "scanned": false,
+        "gold_chars": 132905,
+        "table_rows": [
+          186,
+          152,
+          141,
+          137,
+          81,
+          5
+        ],
+        "num_values": 4546,
+        "num_null": 1,
+        "max_depth": 2,
+        "schema": {
+          "title": "Census Profile Packet Full Data Export",
+          "description": "Schema for migrating a Census profile packet into structured metadata and complete profile-table rows. Use the printed packet as the only source, and apply the field-level normalization rules so independently extracted outputs can be compared cell by cell.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cover_geography_label",
+            "packet_title",
+            "issuing_agency_name",
+            "contact_name",
+            "contact_email",
+            "contact_phone_number",
+            "census_reference_year",
+            "acs_estimate_period",
+            "profile_geography_name",
+            "profile_footer_date",
+            "census_total_population_number",
+            "acs_total_population_estimate",
+            "acs_total_housing_units_estimate",
+            "profile_index_entries",
+            "census_demographic_profile_rows",
+            "acs_social_characteristics_rows",
+            "acs_economic_characteristics_rows",
+            "acs_housing_characteristics_rows",
+            "acs_demographic_housing_estimate_rows"
+          ]
+        },
+        "gold": {
+          "cover_geography_label": "Redmond city, WA",
+          "packet_title": "Sample Tables",
+          "issuing_agency_name": "U.S. Census Bureau",
+          "census_reference_year": 2010,
+          "acs_estimate_period": "2009-2013",
+          "profile_geography_name": "Redmond city, Washington",
+          "profile_footer_date": "10/05/2015",
+          "census_total_population_number": 54144,
+          "acs_total_population_estimate": 55505,
+          "acs_total_housing_units_estimate": 24874,
+          "profile_index_entries": [
+            {
+              "profile_identifier": "DP-1",
+              "profile_title": "Demographic Profile",
+              "program_group": "2010 Census",
+              "row_order": 1,
+              "start_page_number": 3
+            }
+          ],
+          "census_demographic_profile_rows": [
+            {
+              "number_value": 54144,
+              "percent_value": 100,
+              "row_order": 1,
+              "section_heading": "SEX AND AGE",
+              "subject_label": "Total population"
+            }
+          ],
+          "acs_demographic_housing_estimate_rows": [
+            {
+              "estimate_margin_of_error": 62,
+              "estimate_value": 55505,
+              "percent_margin_of_error": "(X)",
+              "percent_value": 55505,
+              "row_order": 1,
+              "section_heading": "SEX AND AGE",
+              "subject_label": "Total population"
+            }
+          ]
+        }
+      },
+      "source": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
+      "license": "MIT（© 2026 Micro1，suite=micro1 的上游许可）；数据集整体标 CC BY 4.0，本行按逐 suite 许可以 MIT 展示。",
+      "licensePath": "licenses/omni-extract-bench-micro1-mit.txt",
+      "split": "manifest.parquet 第 1 行（offset=0）· suite=micro1 · 无 train/test 划分",
+      "excerpt": true,
+      "references": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf",
+        "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/docs/METRIC_SPEC.md",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/pdfs/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.pdf#page=27"
+      ],
+      "walkthrough": {
+        "sourceField": "/schema/description",
+        "excerpts": [
+          "Schema for migrating a Census profile packet into structured metadata and complete profile-table rows.",
+          "Use the printed packet as the only source, and apply the field-level normalization rules so independently extracted outputs can be compared cell by cell."
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "omni-extract-bench-micro1-acs-packet": {
+        "title": "人口普查剖面包：从 PDF 抽取表格与元数据",
+        "shortTitle": "人口普查剖面包",
+        "explanation": "难点不是抄出几个数字，而是让每个数字与正确的表、行名和误差列对齐。JSON Schema 约束输出结构，评分器会区分误读、漏抽与编造。",
+        "prompt": "同一份 30 页人口普查剖面包 PDF，按该行自带的内联 Schema 交出完整 JSON：封面元数据、剖面索引与五张剖面表的所有数据行。表格行的顺序不要求与印刷顺序一致，但每行的 Subject 标签、Estimate 与 Margin of Error 必须逐单元格对齐；符号单元格照符号抄，空格单元格留 null。",
+        "answer": "{\n  \"packet_title\": \"Sample Tables\",\n  \"acs_estimate_period\": \"2009-2013\",\n  \"acs_total_population_estimate\": 55505,\n  \"acs_demographic_housing_estimate_rows\": [\n    {\n      \"estimate_margin_of_error\": 62,\n      \"estimate_value\": 55505,\n      \"percent_margin_of_error\": \"(X)\",\n      \"percent_value\": 55505,\n      \"row_order\": 1,\n      \"section_heading\": \"SEX AND AGE\",\n      \"subject_label\": \"Total population\"\n    }\n  ]\n}",
+        "referenceLabels": [
+          "同一文档的官方 gold 标注（完整参考答案）",
+          "同 id 的 PDF 原件（未转载）",
+          "评分规范 METRIC_SPEC.md",
+          "查看 ACS 人口表（原 PDF 第 27 页）"
+        ],
+        "walkthrough": {
+          "summary": "manifest.parquet 第 1 行（offset=0）：doc_id 与 suite=micro1 指向 pdfs/ 下 30 页 PDF，schema 列内联该文档专属 Schema，gt_path 指向 gold JSON。",
+          "input": "内联 Schema 标题：Census Profile Packet Full Data Export。description 原文：Schema for migrating a Census profile packet into structured metadata and complete profile-table rows. Use the printed packet as the only source, and apply the field-level normalization rules so independently extracted outputs can be compared cell by cell.\n字段级规则举例（acs_estimate_period 的 description 原文）：Emit the range as printed with a single hyphen between years and no surrounding spaces; collapse other repeated whitespace. Null only if no ACS estimate period is printed.",
+          "output": "提交遵循内联 Schema 的 JSON，填写封面元数据、剖面索引和五组剖面表。参考值和部分参考数据行见折叠区。",
+          "checks": [
+            "Schema 共 19 个必填字段且 additionalProperties=false：cover_geography_label、packet_title、issuing_agency_name、contact_name、contact_email、contact_phone_number、census_reference_year、acs_estimate_period、profile_geography_name、profile_footer_date、census_total_population_number、acs_total_population_estimate、acs_total_housing_units_estimate、profile_index_entries，以及五组剖面行数组。",
+            "每个剖面行数组的元素要 7 个必填子字段：row_order、section_heading、subject_label、estimate_value、estimate_margin_of_error、percent_value、percent_margin_of_error。",
+            "保持数字与符号的类型区分；按 Schema 处理括号内空格，不能把非数字符号当作空值。",
+            "确定性评分器逐个比较字段；若非空真值没有被抽出，记为漏抽。"
+          ],
+          "excerptLabels": [
+            "内联 Schema 的任务说明",
+            "同一说明中的字段级归一化要求"
+          ],
+          "note": "原始数据保留清单首行、Schema 顶层字段和部分对应真值，省略封面联系信息；没有转载 PDF。"
+        }
+      }
+    }
+  }
+}

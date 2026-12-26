@@ -1,0 +1,200 @@
+{
+  "id": "vending-bench-2",
+  "status": "published",
+  "name": "Vending-Bench 2",
+  "publisher": "Andon Labs",
+  "aliases": [
+    "Vending Bench 2"
+  ],
+  "kind": "original",
+  "categoryId": "work",
+  "brandIds": [
+    "andon-labs"
+  ],
+  "order": 716,
+  "year": 2025,
+  "releaseDate": "2025-11-18",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "partial",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://andonlabs.com/evals/vending-bench-2",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://andonlabs.com/evals/vending-bench-arena",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/zai-org/GLM-5.1",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s4",
+      "url": "https://andonlabs.com/blog/opus-4-6-vending-bench",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://andonlabs.com/evals/vending-bench",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "unknown",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "一年期售货生意的连贯经营能力",
+      "tags": [
+        "长时程智能体",
+        {
+          "ref": "tool-use"
+        },
+        "商业模拟"
+      ],
+      "version": "Vending-Bench 2; Vending-Bench Arena is a separate multi-agent variant",
+      "sourceLabels": {
+        "s1": "Andon Labs Vending-Bench 2 官方评测与榜单",
+        "s2": "Andon Labs Vending-Bench Arena 官方页（用于区别多智能体变体）",
+        "s3": "GLM-5.1 厂商模型卡",
+        "s4": "Andon Labs Vending-Bench 2 官方运行文章（退款示例）",
+        "s5": "Andon Labs 在旧版页面发布的 Vending-Bench 2 上线公告（2025-11-18）"
+      },
+      "summary": "用 500 美元经营模拟售货机，自行联系供应商、订货和定价，按年末余额计分，资金不足可能提前结束。",
+      "task": "模型以 $500 起始资金经营模拟售货业务；若连续超过十天无法支付每天 $2 的机器费则提前终止；主要评分是模拟年度期末账户余额。",
+      "instructions": {
+        "input": "系统提示、业务模拟状态、采购/库存/销售工具；agent 可以搜索供应商并通过邮件下单。",
+        "output": "模拟环境中的经营操作序列及期末银行余额；官方榜单展示同一模型多次运行的平均余额。",
+        "environment": "模拟一年长期多轮售货机经营环境，包含供应商谈判、配送、库存、销售、费用与退款；官方称常见运行约 3,000–6,000 条消息。"
+      },
+      "dataset": {
+        "summary": "官方网页公开动态排行榜与运行余额曲线；未确认固定公开任务数据集、字段 schema 或标准数据拆分。",
+        "scale": [
+          "官方榜单以多轮平均汇总，未注明所有模型固定跑五轮；完整一年约有 3,000–6,000 条消息。"
+        ],
+        "splits": [
+          "榜单可切换 Frontier/Open/All，不是 train/dev/test 数据集 split。",
+          "Vending-Bench Arena 是竞争版，不能并入此条成绩。"
+        ],
+        "fields": [
+          "所查官方网页未说明可下载数据 schema 或标准提交/结果 JSON schema。"
+        ],
+        "files": [
+          "官方评测网页提供动态表格、图表及任务/系统提示说明；固定数据包未核实。"
+        ]
+      },
+      "requirements": [
+        "官方方法与动态排行榜可公开浏览，完整可执行环境与任务包入口尚未确认。"
+      ],
+      "reuse": {
+        "license": "Andon Labs文章标注版权归属，未找到运行trace开放许可。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "不复制完整邮件、模型推理、运行轨迹或图表。",
+          "该公开示例不是固定数据行或标准答案。"
+        ]
+      },
+      "examples": "本站展示一条官方运行报道中的退款案例，区分模型声称退款与实际未退款；不是完整运行轨迹。",
+      "scoring": {
+        "name": "Final bank balance (USD)",
+        "description": "以模拟周期结束时余额计分；当前榜单支持算术平均和几何平均两种视图，并未注明每个模型固定运行五次。分数没有理论上限。"
+      },
+      "limits": [
+        {
+          "text": "排行榜动态变化且前十行以外需展开；不得将当前页面的一部分当作静态完整榜单。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "GLM-5.1 厂商模型卡列出 Vending Bench 2；该引用不构成 benchmark 定义或独立复现。",
+          "refs": [
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "所查官方页未锁定数据集版本号、仓库 commit、完整仿真接口或标准可执行环境。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "系统提示、任务数据、图表及榜单数据的再分发许可未确认。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "官方定义和动态 leaderboard 可公开浏览，固定版本可执行仓库与独立复现接口尚未公开。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "站内退款案例只采用 Andon Labs 公开运行报道的事实及必要短引，不来自评测数据包或模型原始轨迹。",
+          "refs": [
+            "s4",
+            "s1"
+          ]
+        },
+        {
+          "text": "保留作者公开文章中关于模型未实际退款的陈述，用以区分模型声称与实际账本执行结果。",
+          "refs": [
+            "s4",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

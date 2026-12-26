@@ -1,0 +1,189 @@
+{
+  "id": "coffeebench",
+  "status": "published",
+  "name": "CoffeeBench",
+  "publisher": "Sakana AI、KPMG AZSA LLC",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "work",
+  "brandIds": [
+    "sakana-ai"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-11-13",
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://pub.sakana.ai/coffeebench/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2606.16613v2",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://pub.sakana.ai/coffeebench/trajectories/run.html?id=main__Sonnet55__s0",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/summary.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://pub.sakana.ai/coffeebench/trajectories/data/runs/main__Sonnet55__s0/deals.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/SakanaAI/CoffeeBench/blob/5b9c11b9c72df46a273302a1ebeef969ec013c8c/analysis/valto_coffeebench_report_artifact.json",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s4",
+      "s5"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4",
+        "s5",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4",
+        "s3",
+        "s1"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "vending-bench-2",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "模拟供应链中的长期经营能力",
+      "tags": [
+        "供应链",
+        "模拟经营",
+        "多智能体"
+      ],
+      "version": "v2",
+      "sourceLabels": {
+        "s1": "CoffeeBench 项目与主榜",
+        "s2": "CoffeeBench 论文 v2",
+        "s3": "烘焙商 A 的单局回放",
+        "s4": "种子 0 结算摘要",
+        "s5": "种子 0 逐笔交易",
+        "s6": "Valto 早期对照实验报告"
+      },
+      "summary": "AI 经营一家咖啡烘焙商，与其他模拟企业交易，自行采购、定价和收款，按 90 天的净收益评分。",
+      "task": "主榜让被测模型经营烘焙商 A，从农场采购生豆，烘焙后卖给零售商，争取提高期末净收益。",
+      "instructions": {
+        "input": "企业账本、市场报价、交易与交付记录，以及其他企业发来的消息。",
+        "output": "通过终端下达采购、生产、销售等指令，由模拟器结算收入和费用。",
+        "environment": "Harbor 为每家企业提供独立容器，mini-SWE-agent 操作命令行。其余五家企业由 Claude Sonnet 5.5 驱动。"
+      },
+      "dataset": {
+        "summary": "市场由两家农场、两家烘焙商和两家零售商组成。",
+        "scale": [
+          "主榜每局 90 个模拟日，每个受测模型使用 3 个随机种子。"
+        ],
+        "splits": [
+          "主榜按烘焙商净收益排名，另行研究绩效目标对行为的影响。"
+        ],
+        "fields": [
+          "meta 记录模型、角色和种子，deals 记录买卖双方、数量和单价，final 保存各企业结算。"
+        ],
+        "files": [
+          "summary.json",
+          "deals.json"
+        ]
+      },
+      "requirements": [
+        "可直接浏览回放或读取同一运行目录下的交易和结算文件。复现实验另需容器与模型服务。"
+      ],
+      "reuse": {
+        "license": "未确认回放和交易档案的整体转载许可。",
+        "scope": "中文整理单笔交易及同局账本数字。",
+        "boundaries": [
+          "不复制原始轨迹、对话或网页素材，不将评测记录用于训练。"
+        ]
+      },
+      "examples": "从一笔生豆采购看整局利润，按公开记录整理输入与验收依据。",
+      "scoring": {
+        "name": "烘焙商净收益",
+        "description": "模拟器从收入中扣除销货成本、运营成本和利息支出，再加利息收入。期末存货按成本与近期市价的较低值计价。主榜报告三局均值和标准差。"
+      },
+      "limits": [
+        {
+          "text": "交易对手和市场规则由实验设定，模拟收益不能直接预测真实企业的利润。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Valto 在 7 月的早期环境中只完成一组成对的 90 天模型实验，报告明确说明无法归因，也不能视为 11 月 v2 的复跑。",
+          "refs": [
+            "s6",
+            "s1"
+          ]
+        }
+      ],
+      "relations": {
+        "vending-bench-2": {
+          "label": "长期经营对照",
+          "detail": "CoffeeBench 聚焦供应链中多家自主经营的企业如何议价和履约。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "voice-code-bench",
+  "status": "published",
+  "name": "VoiceCodeBench",
+  "publisher": "BeSimple AI",
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "besimple"
+  ],
+  "order": 2208,
+  "year": 2026,
+  "releaseDate": "2026-05-01",
+  "verifiedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "mixed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://besimple.ai/blogs/voice-code-bench/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2608.28916",
+      "role": "definition"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/audio/001.wav",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s2",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "语音转写中的号码与网址还原",
+      "tags": [
+        {
+          "ref": "speech-recognition"
+        },
+        "实体识别",
+        "语音转写"
+      ],
+      "version": "VoiceCodeBench",
+      "sourceLabels": {
+        "s1": "官方资料",
+        "s2": "作者数据入口",
+        "s3": "固定版本实际读取的记录",
+        "s4": "固定版本数据卡与指标口径",
+        "s5": "VoiceCodeBench 论文",
+        "s6": "同题原始录音"
+      },
+      "summary": "给 AI 一段工作场景录音，里面夹着邮箱、文件路径和产品编号，让它转成文字，再看这些信息能否一字不差写出来。",
+      "task": "输入语音，输出保留结构化实体的转写。",
+      "instructions": {
+        "input": "英语工作场景的人声录音，包含电话号码、网址、文件路径或命令等结构化实体。",
+        "output": "语音识别系统生成转写；评测程序检查能否从转写中恢复目标实体，并计算 CTEM、TSR 与 WER。",
+        "environment": "主设置只向系统提供音频，不提供目标实体列表、领域标签、自定义词表或额外纠错。"
+      },
+      "dataset": {
+        "summary": "评测语音识别是否准确恢复代码、号码等结构化实体。",
+        "scale": [
+          "300 条英语人声录音、1482 个目标实体、8 个领域。",
+          "固定版本含 85 个匿名说话人 ID；音频合计约 5.587 小时。"
+        ],
+        "splits": [
+          "作者将 300 条全部归入 test，不提供训练划分。"
+        ],
+        "fields": [
+          "file_name",
+          "audio_id",
+          "language",
+          "domain",
+          "scenario",
+          "difficulty",
+          "transcripts",
+          "entities"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "公开 test 标注可取自 metadata.jsonl，原始录音位于同版本的 data/audio/。"
+      ],
+      "reuse": {
+        "license": "非音频材料为 MIT；音频采用单独条款，不得用于声音克隆并须保留许可。",
+        "scope": "原始数据及权利以官方文件与各来源授权为准。",
+        "boundaries": [
+          "开放下载和允许转载为不同事项。"
+        ]
+      },
+      "examples": "可按样例链接听作者公开的同题录音，并查看原始元数据与参考转写。",
+      "scoring": {
+        "name": "CTEM、TSR 与 WER",
+        "description": "CTEM 是正确恢复的目标实体占比；TSR 是全部目标实体都正确的录音占比。辅助 WER 接受实体的朗读式或规范式写法，其余词按词级编辑距离计算。CTEM、TSR 越高越好，WER 越低越好。"
+      },
+      "limits": [
+        {
+          "text": "这是英语结构化实体恢复的诊断集，不是通用语音识别质量指标，也不用于说话人识别。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "重取并对照固定版本的首条标注与 34.92 秒同题 WAV；音频走作者外链，未镜像，也未重新运行模型。",
+          "refs": [
+            "s2",
+            "s3",
+            "s6"
+          ]
+        }
+      ]
+    }
+  }
+}

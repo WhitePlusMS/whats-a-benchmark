@@ -1,0 +1,210 @@
+{
+  "id": "egoplan-bench2",
+  "status": "published",
+  "name": "EgoPlan-Bench2",
+  "publisher": "腾讯 PCG ARC Lab 与香港大学（HKU MMLab）",
+  "aliases": [
+    "EgoPlan2"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "tencent"
+  ],
+  "order": 28019,
+  "year": 2024,
+  "releaseDate": "2024-12-05",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2412.04447",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://qiulu66.github.io/egoplanbench2/",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/qiulu66/EgoPlan-Bench2",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "instructions": [
+      "s4",
+      "s6"
+    ],
+    "dataset": [
+      "s6",
+      "s4"
+    ],
+    "scoring": [
+      "s4",
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s3",
+        "s5",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s6"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "task-planning"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "第一视角日常任务的动作规划",
+      "tags": [
+        "任务规划",
+        "第一视角",
+        "长程规划",
+        {
+          "ref": "video-understanding"
+        },
+        {
+          "ref": "embodied-reasoning"
+        }
+      ],
+      "version": "EgoPlan-Bench2（1,321 道第一视角四选一规划题，4 大领域 / 24 细分场景）",
+      "sourceLabels": {
+        "s1": "EgoPlan-Bench2 论文（arXiv:2412.04447）",
+        "s2": "EgoPlan-Bench2 官方项目页",
+        "s3": "qiulu66/EgoPlan-Bench2 官方仓库",
+        "s4": "EgoPlan-Bench2 仓库 README（5c75ffff）",
+        "s5": "qiulu66/EgoPlan-Bench2 Hugging Face 数据集",
+        "s6": "EgoPlan-Bench2 固定标注文件 EgoPlan-Bench2.json（21d21960）"
+      },
+      "summary": "给 AI 一段第一视角视频、当前画面和一句任务目标，让它判断进展，再从四个候选动作里选出下一步该做的。",
+      "task": "输入第一视角连续历史任务视频片段、当前末帧观察与自然语言任务目标，要求模型从四项候选动作中选出最契合当前进度与环境约束的下一步合理操作。",
+      "instructions": {
+        "input": "截至当前观察帧的第一视角 Ego4D 任务历史视频片段、自然语言任务目标（`task_goal`）以及 A/B/C/D 四个候选下一步动作。",
+        "output": "仅输出唯一最合理的下一步动作选项字母（A、B、C 或 D）。",
+        "environment": "离线第一视角视频多选动作规划评测；官方提供图像型模型（InternVL-2）与视频型模型（LongVA）评测脚本及多模态 CoT 提示词管线。"
+      },
+      "dataset": {
+        "summary": "EgoPlan-Bench2.json 收录 1,321 道经人工复核的四选一第一视角规划题，涵盖 4 大生活与工作领域共 24 个细分场景。",
+        "scale": [
+          "共 1,321 道四选一评测题，按领域分布为 Daily life（439）、Work（404）、Hobbies（295）与 Recreation（183），涵盖 24 个细粒度日常与工坊场景。"
+        ],
+        "splits": [
+          "单一公开评测集 EgoPlan-Bench2.json（1,321 题），对应视频索引全部源自 Ego4D。"
+        ],
+        "fields": [
+          "sample_id、domain、scenario、task_goal、choice_a、choice_b、choice_c、choice_d、golden_choice_idx、answer、task_start_frame、current_observation_frame、task_progress_metadata。"
+        ],
+        "files": [
+          "Hugging Face qiulu66/EgoPlan-Bench2 公开 EgoPlan-Bench2.json 标注文件；GitHub 仓库提供 InternVL-2/LongVA 评测与 CoT 提示脚本。"
+        ]
+      },
+      "requirements": [
+        "EgoPlan-Bench2.json 规划标注文件可在 Hugging Face 公开下载；但配套第一视角原始视频依赖受门禁控制的 Ego4D 数据集，须通过 Ego4D 官方协议申请权限后下载。"
+      ],
+      "reuse": {
+        "license": "qiulu66/EgoPlan-Bench2 仓库与 Hugging Face 数据卡均未声明独立开源许可证；配套第一视角视频资产受 Ego4D 访问协议约束。",
+        "scope": "按官方文件核实规划任务字段与步骤结构，仅以中文任务说明与帧区间参数摘录形式展示样例，不转载 Ego4D 视频或完整原始题库。",
+        "boundaries": [
+          "严禁本地保存或再分发 Ego4D 视频帧，完整评测与原始选项文本须从官方 Hugging Face 与 Ego4D 授权入口获取。"
+        ]
+      },
+      "examples": "展示从固定版本 EgoPlan-Bench2.json 提取的 Hobbies/baking 与 Work/blacksmith 两道规划任务参数与有序历史动作元数据，并附中文任务解读。",
+      "scoring": {
+        "name": "多项选择准确率（Accuracy）",
+        "description": "模型根据统一提问模板从 A/B/C/D 四个候选动作中输出单个选项字母，与 `golden_choice_idx` 比对计算总体准确率以及 4 大领域（Daily life、Work、Hobbies、Recreation）与 24 个细分场景准确率。"
+      },
+      "limits": [
+        {
+          "text": "全部评测视频依托受控 Ego4D 原始数据下载与帧切片；同时 GitHub 与 Hugging Face 仓库均未附带显式开源 LICENSE 文件，二次分发评测子集与衍生标注时需额外核实授权边界。",
+          "refs": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "label": "EgoPlan-Bench2 官方项目页",
+          "type": "项目主页",
+          "sourceRef": "s2"
+        },
+        {
+          "label": "EgoPlan-Bench2 论文（arXiv:2412.04447）",
+          "type": "论文",
+          "sourceRef": "s1"
+        },
+        {
+          "label": "qiulu66/EgoPlan-Bench2 官方 GitHub 仓库",
+          "type": "GitHub 仓库",
+          "sourceRef": "s3"
+        },
+        {
+          "label": "qiulu66/EgoPlan-Bench2 Hugging Face 标注文件",
+          "type": "数据集",
+          "sourceRef": "s5"
+        }
+      ],
+      "taskExample": {
+        "title": "第一视角任务进度追踪与下一步动作规划（Hobbies / baking）",
+        "steps": [
+          "给定自然语言任务目标（如 `prepare bread`）以及从 `task_start_frame`（23383）至 `current_observation_frame`（23978）的第一视角 Ego4D 历史视频片段。",
+          "模型依据画面中已执行的有序动作进度（如 `scoop dough` → `knead dough` → `place dough on plate` → `add oil` → `turn on sink tap` → `wash hands`）理解当前环境状态。",
+          "从四项候选动作（choice_a 至 choice_d）中选出为完成任务目标下一步最合理的操作选项字母。"
+        ],
+        "note": "EgoPlan-Bench2.json 记录任务目标、历史步骤时间戳与四选一候选动作元数据；对应第一视角原始视频须依据 Ego4D 官方许可协议另行获取。",
+        "sourceRef": "s6"
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@ import { z } from "zod";
 import { loadCatalogInclusion } from "./catalog-inclusion";
 import { withContentWorkspaceLock } from "./content-workspace-lock";
 import {
-  entrySchema,
+  idSchema,
   draftSchema,
   categorySchema,
   brandSchema,
@@ -32,11 +32,16 @@ import {
 
 import { replaceOutput } from "./replace-output";
 import { gsm8kPublication } from "./gsm8k-publication";
+import { benchmarkSchema, publishBenchmark } from "./benchmark-entry";
+import { readBenchmarkSamples } from "./benchmark-samples";
+import { loadEvaluationScores } from "./evaluation-scores";
 import { checkReview } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
 export interface ContentWorkspace {
+  sharedAssets?: ReadonlyMap<string, ReadonlySet<string>>;
+  evaluationScores?: Awaited<ReturnType<typeof loadEvaluationScores>>;
   documents: ContentDocument[];
   entries: ContentEntry[];
   categories: Category[];
@@ -87,13 +92,13 @@ export async function loadContent(
 ): Promise<ContentWorkspace> {
   const categories = parse(
     z.array(categorySchema).min(1),
-    await readJson(join(root, "content/categories.json")),
-    "content/categories.json",
+    await readJson(join(root, "content/dictionaries/categories.json")),
+    "content/dictionaries/categories.json",
   );
   const brands = parse(
     z.array(brandSchema),
-    await readJson(join(root, "content/brands.json")),
-    "content/brands.json",
+    await readJson(join(root, "content/dictionaries/brands.json")),
+    "content/dictionaries/brands.json",
   );
   const releases = parse(
     z.array(releaseSchema),
@@ -101,29 +106,38 @@ export async function loadContent(
     "content/releases.json",
   );
   // 主类和专题共用 category 查询参数，ID 必须在两个层级内全局唯一。
-  unique([...categories, ...embodiedGroups].flatMap((category) => [category, ...(category.topics ?? [])]), "content/categories.json");
-  unique(brands, "content/brands.json");
+  unique([...categories, ...embodiedGroups].flatMap((category) => [category, ...(category.topics ?? [])]), "content/dictionaries/categories.json");
+  unique(brands, "content/dictionaries/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
-  for (const name of (await readdir(join(root, "content/benchmarks"))).sort()) {
-    if (!name.endsWith(".json")) continue;
-    const file = `content/benchmarks/${name}`;
-    const value = overrides.has(name)
-      ? overrides.get(name)
-      : await readJson(join(root, file));
-    const isDraft =
-      typeof value === "object" &&
-      value !== null &&
-      "status" in value &&
-      value.status === "draft";
-    const doc = isDraft
-      ? parse(draftSchema, value, file)
-      : parse(entrySchema, value, file);
-    if (name !== `${doc.id}.json`)
-      throw new Error(`${file} → id: 必须与文件名一致，已有 ID 请保持稳定`);
-    documents.push(doc);
+  const metricsByBenchmark = new Map<string, { id: string; unit?: string; direction?: string }[]>();
+  const sharedAssets = new Map<string, ReadonlySet<string>>();
+  const files = await readdir(join(root, "content/benchmarks"), { withFileTypes: true });
+  for (const item of files.sort((a, b) => a.name.localeCompare(b.name))) {
+    const name = item.name;
+    if (!item.isDirectory() || !idSchema.safeParse(name).success)
+      throw new Error("content/benchmarks 下只允许以评测 ID 命名的目录: " + name);
+    const path = name + "/benchmark.json";
+    const file = "content/benchmarks/" + path;
+    const value = overrides.has(path) ? overrides.get(path) : await readJson(join(root, file));
+    if (typeof value !== "object" || !value || !("id" in value) || value.id !== name)
+      throw new Error(file + " → id 与目录名不一致");
+    if ("status" in value && value.status === "draft") {
+      documents.push(parse(draftSchema, value, file));
+      continue;
+    }
+    const card = parse(benchmarkSchema, value, file);
+    try {
+      const samples = readBenchmarkSamples(dirname(join(root, file)));
+      if (samples?.sharedAssets) sharedAssets.set(card.id, new Set(samples.sharedAssets));
+      documents.push(publishBenchmark(card, samples));
+    } catch (error) {
+      throw new Error(file + ": " + (error instanceof Error ? error.message : String(error)));
+    }
+    metricsByBenchmark.set(card.id, card.metrics);
   }
   unique(documents, "content/benchmarks");
+  const evaluationScores = metricsByBenchmark.size ? await loadEvaluationScores(root, metricsByBenchmark) : undefined;
   const authorEntries = documents
     .filter((doc): doc is ContentEntry => doc.status !== "draft")
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
@@ -140,7 +154,7 @@ export async function loadContent(
   const publishedIds = new Set(entries.map((doc) => doc.id));
   const brandIds = new Set(brands.map((brand) => brand.id));
   for (const doc of documents) {
-    const file = `content/benchmarks/${doc.id}.json`;
+    const file = `content/benchmarks/${doc.id}/benchmark.json`;
     for (const id of doc.brandIds || [])
       checkReference(brandIds.has(id), file, "brandIds", id);
     for (const relation of doc.related || [])
@@ -206,7 +220,7 @@ export async function loadContent(
     if (!("file" in brand)) continue;
     const bytes = await readFile(await sourceAssetPath(root, brand.file));
     if (!bytes.length)
-      throw new Error(`content/brands.json → ${brand.id}.file: 空文件`);
+      throw new Error(`content/dictionaries/brands.json → ${brand.id}.file: 空文件`);
     if (
       brand.file.endsWith(".svg") &&
       (!bytes.toString().includes("<svg") ||
@@ -215,17 +229,17 @@ export async function loadContent(
         ))
     )
       throw new Error(
-        `content/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
+        `content/dictionaries/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
       );
   }
-  const workspace = { documents, entries, categories, brands, releases };
-  for (const file of referencedAssets(workspace)) {
-    const path = await sourceAssetPath(root, file);
+  const workspace = { documents, entries, categories, brands, releases, evaluationScores, sharedAssets };
+  for (const [file, owner] of assetSources(workspace)) {
+    const path = await sourceAssetPath(root, file, owner);
     const bytes = await readFile(path);
-    if (!bytes.length) throw new Error(`content/assets/${file}: 空文件`);
+    if (!bytes.length) throw new Error(`${path}: 空文件`);
     if ((await stat(path)).size > MAX_PUBLISHED_ASSET_BYTES)
       throw new Error(
-        `content/assets/${file}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
+        `${path}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
   }
   const baseline = new Set(z.array(z.string()).parse(
@@ -243,8 +257,11 @@ export async function loadContent(
   return workspace;
 }
 // Resolve asset symlinks too: a content reference must not read outside the asset root.
-async function sourceAssetPath(root: string, file: string): Promise<string> {
-  const assetRoot = await realpath(join(root, "content/assets"));
+export async function sourceAssetPath(root: string, file: string, owner?: string): Promise<string> {
+  const content = await realpath(join(root, "content"));
+  const assetRoot = owner === "@shared" ? join(content, "assets", "shared") : owner ? join(content, "benchmarks", owner, "assets") : join(content, "assets");
+  if (relative(assetRoot, await realpath(assetRoot)) !== "")
+    throw new Error(`非法资源根目录: ${assetRoot}`);
   const path = await realpath(join(assetRoot, file));
   const rel = relative(assetRoot, path);
   if (
@@ -257,27 +274,38 @@ async function sourceAssetPath(root: string, file: string): Promise<string> {
     throw new Error(`非法资源路径: ${file}`);
   return path;
 }
+// 对外地址固定。各卡媒体只从所属目录读取，Logo 和许可文本由全站共用。
+export function assetSources(workspace: ContentWorkspace) {
+  const owners = new Map<string, string | undefined>();
+  const add = (file: string | undefined, owner?: string) => {
+    if (!file) return;
+    if (owners.has(file) && owners.get(file) !== owner)
+      throw new Error(`发布附件地址冲突 ${file}，请为不同来源使用不同文件名`);
+    owners.set(file, owner);
+  };
+  const ids = new Set(workspace.entries.flatMap(entry => entry.brandIds));
+  for (const brand of workspace.brands)
+    if (ids.has(brand.id) && "file" in brand) add(brand.file);
+  for (const entry of workspace.entries) {
+    const shared = workspace.sharedAssets?.get(entry.id);
+    const addMedia = (path?: string) => {
+      if (path) add(path, shared?.has(path) ? "@shared" : entry.id);
+    };
+    for (const sample of entry.sampleSet?.samples ?? []) {
+      add(sample.licensePath);
+      for (const asset of sample.assets ?? []) {
+        addMedia(asset.path);
+        if (asset.kind === "video") {
+          addMedia(asset.poster);
+          addMedia(asset.captions?.path);
+        }
+      }
+    }
+  }
+  return owners;
+}
 export function referencedAssets(workspace: ContentWorkspace): string[] {
-  const ids = new Set(workspace.entries.flatMap((entry) => entry.brandIds));
-  return [
-    ...new Set([
-      ...workspace.brands
-        .filter((brand) => ids.has(brand.id))
-        .flatMap((brand) => ("file" in brand ? [brand.file] : [])),
-      ...workspace.entries.flatMap((entry) =>
-        (entry.sampleSet?.samples || []).flatMap((sample) =>
-          [
-            sample.licensePath,
-            ...(sample.assets || []).flatMap((asset) => [
-              asset.path,
-              asset.kind === "video" ? asset.poster : undefined,
-              asset.kind === "video" ? asset.captions?.path : undefined,
-            ]),
-          ].filter((file): file is string => !!file),
-        ),
-      ),
-    ]),
-  ].sort();
+  return [...assetSources(workspace).keys()].sort();
 }
 export function publicProjection(
   workspace: ContentWorkspace,
@@ -302,11 +330,11 @@ export function deletionImpact(workspace: ContentWorkspace, id: string) {
   const references = [
     ...workspace.documents
       .filter((doc) => doc.composition?.items.some((item) => item.id === id))
-      .map((doc) => `content/benchmarks/${doc.id}.json → composition.items`),
+      .map((doc) => `content/benchmarks/${doc.id}/benchmark.json → composition.members`),
     ...workspace.documents.flatMap((doc) =>
       (doc.related || [])
         .filter((r) => r.id === id)
-        .map(() => `content/benchmarks/${doc.id}.json → related`),
+        .map(() => `content/benchmarks/${doc.id}/benchmark.json → relations`),
     ),
     ...workspace.releases
       .filter((release) => release.benchmarkIds.includes(id))
@@ -382,6 +410,13 @@ async function generateContentWithLock(root: string) {
   console.info(`[logos] ${logos.size} files, ${before} → ${after} bytes`);
   await replaceGenerated(root, async (next) => {
     await writeCatalogDelivery(next, projection.catalog);
+    // Score indexes are isolated build artifacts and stay out of the public catalog.
+    if (workspace.evaluationScores) {
+      for (const [id, scores] of workspace.evaluationScores.byBenchmark)
+        await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
+      for (const [id, scores] of workspace.evaluationScores.byModel)
+        await writeJson(join(next, "scores/by-model", id + ".json"), scores);
+    }
     for (const [name, value] of Object.entries(projection))
       await writeJson(join(next, `${name}.json`), value);
     const samples = join(next, "public/samples");
@@ -392,12 +427,12 @@ async function generateContentWithLock(root: string) {
       const body = JSON.stringify({ benchmarkId: entry.id, ...entry.sampleSet });
       await writeFile(join(samples, `${entry.id}.json`), body + "\n");
     }
-    for (const file of referencedAssets(workspace)) {
+    for (const [file, owner] of assetSources(workspace)) {
       const logo = logos.get(file);
       const destination = join(next, "public", logo?.file ?? file);
       await mkdir(dirname(destination), { recursive: true });
       if (logo) await writeFile(destination, logo.bytes);
-      else await copyFile(await sourceAssetPath(root, file), destination);
+      else await copyFile(await sourceAssetPath(root, file, owner), destination);
     }
     await writeFile(join(next, "public/favicon.svg"), favicon);
   });

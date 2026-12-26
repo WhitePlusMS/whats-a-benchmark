@@ -1,0 +1,159 @@
+{
+  "id": "interactionbench",
+  "status": "published",
+  "name": "InteractionBench",
+  "publisher": "University of Pennsylvania 等",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "upenn"
+  ],
+  "order": 30100,
+  "year": 2026,
+  "releaseDate": "2026-10-05",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2610.05775",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/InteractionBench/InteractionBench/blob/ae2b9436f1731a1f7c65e49bb18e209450271289/items.jsonl#L344",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/InteractionBench/InteractionBench/blob/ae2b9436f1731a1f7c65e49bb18e209450271289/annotations/author/HI_qYgbGen8.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/InteractionBench/InteractionBench/blob/ae2b9436f1731a1f7c65e49bb18e209450271289/videos/author/HI_qYgbGen8.mp4",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/Espere-1119-Song/InteractionBench#metric",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s5"
+    ],
+    "instructions": [
+      "s2",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s5",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "实时视频中的应答时机判断",
+      "tags": [
+        "流式视频",
+        "主动交互"
+      ],
+      "version": "公开测试版",
+      "sourceLabels": {
+        "s1": "论文与交互类型",
+        "s2": "测试清单第 344 行",
+        "s3": "同题事件标注",
+        "s4": "作者视频",
+        "s5": "作者评分代码说明"
+      },
+      "summary": "AI 持续观看视频，根据用户要求回答问题、发送提醒或更新进展，条件未满足时保持安静。",
+      "task": "回答问题、触发提醒或持续更新，必要时全程保持安静。",
+      "instructions": {
+        "input": "连续视频和带时间的用户要求。",
+        "output": "带时间的回答、提醒，或保持静默。",
+        "environment": "视频按时间推进，系统要判断什么时候有足够证据作答。"
+      },
+      "dataset": {
+        "summary": "同一段视频可以有多个请求。",
+        "scale": [
+          "812 个视频对应 1,060 条交互，其中 69 条要求全程静默。"
+        ],
+        "splits": [],
+        "fields": [
+          "item_id",
+          "video_id",
+          "is_negative",
+          "question_time_s",
+          "answers"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可按题号读取测试清单与逐视频事件文件。"
+      ],
+      "reuse": {
+        "license": "未确认所有视频的二次分发许可。",
+        "scope": "仅摘录指令和带时间的参考回答，视频保留原链接。",
+        "boundaries": [
+          "保留数据仓库中的原片链接。"
+        ]
+      },
+      "examples": "可对照原视频、用户指令和作者标注的提醒时刻。",
+      "scoring": {
+        "name": "实时交互得分",
+        "description": "普通题先对及时性和静默合规得分取调和平均，再与内容准确率取算术平均。连续评论题只看内容准确率，纯静默题只看静默合规得分。"
+      },
+      "limits": [
+        {
+          "text": "纯静默题与连续评论题有各自的规则，不能只按最后一句是否正确来评估。",
+          "refs": [
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

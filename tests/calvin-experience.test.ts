@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import { pilots } from "../src/content/interactivePilots";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
@@ -28,8 +29,10 @@ import { useSampleLoader } from "../src/composables/sampleLoader";
 import type { SampleFile } from "../src/types/benchmark";
 const read = (p: string) =>
   readFile(new URL("../" + p, import.meta.url), "utf8");
-const source = JSON.parse(await read("content/benchmarks/calvin.json"));
-const fixture: SampleFile = { benchmarkId: "calvin", ...source.sampleSet };
+const source = readBenchmarkFixture("calvin");
+const { sampleSet } = source;
+assert.ok(sampleSet);
+const fixture: SampleFile = { benchmarkId: "calvin", ...sampleSet };
 const records = calvinCases.map(
   (c, i) => readCalvinRecord(fixture.samples[i].raw, c.kind)!,
 );
@@ -38,16 +41,22 @@ test("CALVIN four real records retain raw values, licenses and historical verifi
   const preservedHash = createHash("sha256")
     .update(
       JSON.stringify([
-        source.sampleSet,
+        sampleSet,
         source.verifiedAt,
         source.researchNotes,
         source.reusePolicy,
-      ]),
+      ], (_key, value: unknown) =>
+        value && typeof value === "object" && !Array.isArray(value)
+          ? Object.fromEntries(Object.keys(value).sort().map(key => [
+              key, (value as Record<string, unknown>)[key],
+            ]))
+          : value,
+      ),
     )
     .digest("hex");
   assert.equal(
     preservedHash,
-    "3f9332bfc8ad4ec81df4836126cf9565b71945d5635e4a1d6df2a513b9e1937c",
+    "22cb5ede4b1cd567389d64706897d322671202fa6ed74f512f69308219cd45cc",
   );
   assert.equal(source.reusePolicy.status, "unknown");
   assert.equal(records.length, 4);
@@ -66,13 +75,13 @@ test("CALVIN rejects missing/malformed records rather than fabricated substitute
   const changed = JSON.parse(fixture.samples[0].raw as string);
   changed[1][0] = "other";
   assert.equal(readCalvinRecord(changed, "chain"), null);
-  const pink = structuredClone(fixture.samples[1].raw) as any;
+  const pink = structuredClone(fixture.samples[1].raw) as { first_frame: Record<string, unknown> };
   pink.first_frame["state.ee_pos"] = [Infinity, 0, 0];
   assert.equal(readCalvinRecord(pink, "pink"), null);
-  const door = structuredClone(fixture.samples[2].raw) as any;
+  const door = structuredClone(fixture.samples[2].raw) as { frames: { frame_index: number }[] };
   door.frames[1].frame_index = 31;
   assert.equal(readCalvinRecord(door, "door"), null);
-  const frame = structuredClone(fixture.samples[3].raw) as any;
+  const frame = structuredClone(fixture.samples[3].raw) as { robot_obs: unknown[] };
   frame.robot_obs.pop();
   assert.equal(readCalvinRecord(frame, "frame"), null);
 });

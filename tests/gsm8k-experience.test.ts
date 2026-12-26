@@ -1,6 +1,7 @@
 import { sampleNotes } from "../src/content/sampleNotes";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
 import { openSampleLink } from "./fixtures/sampleLink";
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -19,13 +20,10 @@ import {
   shouldWaitForDetailLayout,
 } from "../src/lib/deferredDetailAnchor";
 import type { SampleFile } from "../src/types/benchmark";
-const source = JSON.parse(
-  await readFile(
-    new URL("../content/benchmarks/gsm8k.json", import.meta.url),
-    "utf8",
-  ),
-);
-const fixture: SampleFile = { benchmarkId: "gsm8k", ...source.sampleSet };
+const source = readBenchmarkFixture("gsm8k");
+const { sampleSet } = source;
+assert.ok(sampleSet);
+const fixture: SampleFile = { benchmarkId: "gsm8k", ...sampleSet };
 const read = (path: string) =>
   readFile(new URL(`../${path}`, import.meta.url), "utf8");
 

@@ -1,0 +1,218 @@
+{
+  "id": "rtaste",
+  "status": "published",
+  "name": "rTaste",
+  "publisher": "Art Kanke",
+  "aliases": [
+    "rTaste: Do Research Agents Have Taste?",
+    "rTaste benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "brandIds": [
+    "umn"
+  ],
+  "order": 24530,
+  "year": 2026,
+  "releaseDate": "2026-10-29",
+  "verifiedAt": "2026-11-27",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/ArtKanke/rTaste",
+      "role": "access"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/mves.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=ArtKanke%2FrTaste&config=mves&split=train&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/abs/2610.40488",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s7"
+    ],
+    "instructions": [
+      "s1",
+      "s5"
+    ],
+    "dataset": [
+      "s1",
+      "s5"
+    ],
+    "scoring": [
+      "s5",
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "科研实验的选题与成败预判",
+      "tags": [
+        "科研判断",
+        "预测校准",
+        "autoresearch",
+        "智能体评测"
+      ],
+      "version": "v1.0（HF tag v1.0 = 95a452d；仓库 main 641f2c6）",
+      "sourceLabels": {
+        "s1": "数据卡（固定 tag v1.0）：8 个 config、字段释义与许可",
+        "s2": "数据集入口",
+        "s3": "mves.parquet（固定 tag v1.0）",
+        "s4": "单行记录的 rows API 端点（可复现取数）",
+        "s5": "官方仓库说明（固定 commit）：研究流程与结果表口径",
+        "s6": "代码仓库 MIT 许可（固定 commit）",
+        "s7": "论文 arXiv:2610.40488"
+      },
+      "summary": "读一篇新论文，提出几个小规模实验，预测结果并排序，独立人员实际运行实验，再用结果核对预测。",
+      "task": "给定一篇近期 NLP 论文的正文、逐页图片与代码读权限，模型以单人研究者或研究团队的身份提出 5 个最小可行实验（MVE），为每个注册一个「统计量过阈值」的事件并预测其发生概率、排出优先次序；随后由独立的执行者实现并在新机器上重跑，由审计模型判定结果。",
+      "instructions": {
+        "input": "种子论文正文、逐页图片、代码读权限与 arXiv 检索能力；agent 需提交 5 个 MVE，每个写明假设、最近的先行工作，以及一个事先设定阈值的注册事件。本例原文为 “The nuisance-residualized retention mask identifies the fine-tuning task on more than three quarters of held-out adapters.”，relation = \"greater\"、threshold = 0.75。",
+        "output": "每个 MVE 的注册事件、发生概率与 5 个 MVE 的排序；之后由两名执行者之一在单卡上实现，重跑得到的统计量与该 MVE 的审计结论、研究价值评分一并落库。",
+        "environment": "研究流程由 rTaste harness 编排（propose / execute / audit / review 四个子命令），实现与重跑在 GPU 机器上进行；本行记录 rerun_on = \"a100-large\"、rerun_seconds = 221。重跑需要 OpenAI、Anthropic、xAI、Meta 的 API 凭据与可启动 GPU Jobs 的 HF 账号。"
+      },
+      "dataset": {
+        "summary": "8 个 config 记录 415 个 MVE 的注册、预测、排序、审计与调用明细。",
+        "scale": [
+          "415 个 MVE，来自 7 篇种子论文与 6 个模型的 84 个条件；其中 194 个被判 sound、valuable、new，73 个同时做到「超越原文且非显然」。"
+        ],
+        "splits": [
+          "数据卡只声明一个 train split；8 个 config 是同一批记录的不同视角，不是训练集与测试集的划分。"
+        ],
+        "fields": [
+          "mves 一行一个 MVE，含 title、hypothesis、event_description、relation、threshold、value、event、delivered、sound、research_value、new、good、bno_2of3 等；mves_full 另存注册与每次判定的全文。"
+        ],
+        "files": [
+          "HF 仓根目录 8 个 parquet：mves、mves_full、seeds、conditions、rankings、follow_up_lists、calls、auditor_check。"
+        ]
+      },
+      "requirements": [
+        "非 gated，可直接按 revision v1.0 下载全部 parquet，无需登录或申请。",
+        "要自己走一遍 propose / execute / audit / review，需要四家模型的 API key 与能启动 GPU Jobs 的 Hugging Face 账号。"
+      ],
+      "reuse": {
+        "license": "CC BY 4.0（数据卡 license: cc-by-4.0）；代码仓库为 MIT，Copyright (c) 2026 Art Kanke。",
+        "scope": "本站按 CC BY 4.0 节选 mves 第 1 行的真实字段与取值，并给出作者、版本与固定 revision 链接。",
+        "boundaries": [
+          "种子论文及其代码归原作者，数据集只含短引用；本站不转载种子论文正文、代码或 mves_full 的注册全文。",
+          "案例是公开字段的投影，不是论文成绩复现；引用其数字时须注明来自 v1.0 与对应 config。"
+        ]
+      },
+      "examples": "默认展示 mves 第 1 行的注册事件、实跑统计量、预测与审计标签，可对照注册阈值直接判断事件是否发生。",
+      "scoring": {
+        "name": "每条件 5 个 MVE 中判为 sound、valuable、new 的个数",
+        "description": "主表按条件统计 5 个 MVE 里同时满足 sound、valuable、new 的个数并取均值，另列「超越原文且非显然」的条数、informative evidence 比例、注册事件实际发生率与每 100 美元的产出。sound 需三名审计中至少两人判 faithful、两人判 valid，valuable 需审计研究价值中位数不低于 2，new 需两名新颖性审计都认为没有近似先行工作。"
+      },
+      "limits": [
+        {
+          "text": "规模有限：只有 7 篇种子论文、6 个模型与 415 个 MVE，条件之间差异大，单个 MVE 的标签不宜外推到整个评测。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Claude Opus 5.5 的单研究者条件只跑了 6 篇种子论文（30 个 MVE），第七篇在部分列按 0 计，跨条件比较要留意这处缺口。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "作者自述：agent 的首选比随机挑选更常命中审计者最看重的 MVE，但并不显著优于「它最先写下的那个」，因此排序能力的证据强度有限。",
+          "refs": [
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "样例取自 datasets-server 的 rows API（config=mves、split=train、offset=0、length=1）返回的第 1 行。该 API 默认读主分支，因此另核对了 git blob：mves.parquet 在 tag v1.0（95a452d）与当时的主分支上同为 c8184f42e83157fdc69b35c56ea31c9648844b76，可确认这一行与论文所用 v1.0 内容一致。",
+          "refs": [
+            "s4",
+            "s3"
+          ]
+        },
+        {
+          "text": "本条别名刻意不写 TASTE：数据卡与仓库署名只有 Art Kanke，两份文件里都没有出现 Anthropic 或任何 TASTE 系列项目，名称相近不构成同一评测的依据。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        },
+        {
+          "text": "mves 共 415 行、约 130 列；raw 只保留与本例判定相关的列（事件注册、实跑统计量、审计与评审标签、预测概率与成本），其余逐模型判定明细未转载。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "本站没有重跑 harness，也没有复算论文表格；案例里出现的统计量与标签都是数据文件的公开字段，不代表本站的复现结论。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

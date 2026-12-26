@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import test from "node:test";
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 
 const PR46_IDS = [
   "aime-2024",
@@ -54,8 +53,7 @@ interface BenchmarkDoc {
 }
 
 function readBenchmark(id: string): BenchmarkDoc {
-  const path = join(process.cwd(), "content/benchmarks", `${id}.json`);
-  return JSON.parse(readFileSync(path, "utf8")) as BenchmarkDoc;
+  return readBenchmarkFixture(id) as BenchmarkDoc;
 }
 
 test("PR #46 34 张评测卡满足摘要长度、固定来源与真实 raw 键名约束", () => {

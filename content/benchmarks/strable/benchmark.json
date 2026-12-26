@@ -1,0 +1,175 @@
+{
+  "id": "strable",
+  "status": "published",
+  "name": "STRABLE",
+  "publisher": "Inria SODA 等研究团队",
+  "aliases": [
+    "STRABLE Benchmark"
+  ],
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "research",
+  "brandIds": [
+    "strable"
+  ],
+  "order": 29300,
+  "year": 2026,
+  "releaseDate": "2026-05-12",
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2605.12292v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://soda-inria.github.io/strable/",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/soda-inria/strable/blob/ca9bec436ae8b910c5c93e985302852c349cf7e9/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/data.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/strablebench/STRABLE/blob/d4cbc5f5aeccd9439bacafbccf8a217b80e52720/chocolate-bar-ratings/config.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/html/2605.12292v1",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s3",
+      "s6"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s5",
+      "s4"
+    ],
+    "scoring": [
+      "s3",
+      "s6"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s5",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "混合文本和数值的表格预测",
+      "tags": [
+        "表格预测",
+        "字符串特征",
+        "分类与回归"
+      ],
+      "version": "论文版 · 108 张表",
+      "sourceLabels": {
+        "s1": "STRABLE 论文",
+        "s2": "作者项目页",
+        "s3": "官方工具、数据划分与评分",
+        "s4": "巧克力评分原始表",
+        "s5": "评分目标与题型",
+        "s6": "论文评测协议"
+      },
+      "summary": "一张表里既有数字，又有品牌名、产地和自由书写的评语。AI 要利用这些信息预测缺失的评分或类别。",
+      "task": "从带标签的行学习，在留出的行上预测目标列。",
+      "instructions": {
+        "input": "包含原始字符串与数值的表格、目标列和训练行索引。",
+        "output": "分类任务返回各类概率，回归任务返回预测数值。",
+        "environment": "按官方工具提供的三折划分训练和评测。"
+      },
+      "dataset": {
+        "summary": "涵盖健康、食品、能源等领域，字符串既可能是固定类别，也可能是自然语言。",
+        "scale": [
+          "108 张表，每张按 3 折评估。"
+        ],
+        "splits": [
+          "每折划分训练行与测试行。"
+        ],
+        "fields": [
+          "target_name",
+          "task",
+          "Rating",
+          "Cocoa Percent"
+        ],
+        "files": [
+          "config.json",
+          "data.parquet"
+        ]
+      },
+      "requirements": [
+        "可下载成员表与配置，使用 STRABLE 工具读取划分。"
+      ],
+      "reuse": {
+        "license": "评测工具使用 BSD 3-Clause，成员表保留各自来源。",
+        "scope": "本站仅转述公开任务，提供原始记录定位。",
+        "boundaries": [
+          "节选食品表的一行事实，未打包上游数据。"
+        ]
+      },
+      "examples": "混合产地的巧克力落在哪个评分档？，附原始出处。",
+      "scoring": {
+        "name": "ROC AUC 与 R²",
+        "description": "分类用 ROC AUC 衡量模型区分不同类别的能力，回归用 R² 衡量数值预测相对均值基线的改善。按表和折记录结果，两者均越高越好。"
+      },
+      "limits": [
+        {
+          "text": "表格间的字段含义和文本长度差异很大，一张表的表现不能代表全部任务。",
+          "refs": [
+            "s2",
+            "s6"
+          ]
+        }
+      ]
+    }
+  }
+}

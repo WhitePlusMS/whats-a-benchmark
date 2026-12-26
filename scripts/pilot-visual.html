@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六卡像素回归</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eff3f7; color: #142338; font: 15px/1.55 system-ui, sans-serif; }
+  main { max-width: 1520px; margin: auto; padding: 24px 16px; }
+  h1 { margin: 0 0 12px; font-size: 26px; }
+  .controls, .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .modes { margin: 12px 0; }
+  select, button { font: inherit; color: inherit; background: white; border: 1px solid #aebdcb; border-radius: 5px; padding: 5px 9px; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { background: #163d68; border-color: #163d68; color: white; }
+  :focus-visible { outline: 2px solid #0864bb; outline-offset: 2px; }
+  #stats { margin: 12px 0; font-variant-numeric: tabular-nums; }
+  .scroller { max-height: 75vh; overflow: auto; border: 1px solid #aebdcb; background: #dae2ea; }
+  #stage { position: relative; margin: 0 auto; background: #dae2ea; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .layer img { display: block; height: auto; }
+  #divider { position: absolute; top: 0; bottom: 0; width: 2px; background: #132c46; box-shadow: 0 0 0 1px white; }
+  #split { width: min(45vw, 280px); accent-color: #163d68; vertical-align: middle; }
+  summary { cursor: pointer; }
+  details { margin: 12px 0; }
+  [hidden] { display: none !important; }
+  header { background:#102f44;color:white;padding:18px max(16px,calc(50% - 744px));display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap }
+  header h1 {font-size:21px;margin:0}
+  #total { color:#aeefe2;font-variant-numeric:tabular-nums }
+  main {padding-top:16px}
+  #stats {font-size:14px;color:#40566b}
+  #stage {touch-action:pan-y;cursor:ew-resize}
+  #divider:before {content:'↔';display:block;width:32px;line-height:32px;text-align:center;border-radius:50%;background:#006d64;color:white;position:sticky;top:125px;margin:110px 0 0 -15px}
+  #stage img {pointer-events:none}
+  button[aria-pressed="true"] { background:#006d64;border-color:#006d64 }
+  .scroller {background:#dce5eb;border-radius:8px;max-height:74vh}
+  #matrix {display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  #matrix button {text-align:left;font-size:13px}
+  #matrix b{display:block}
+  @media(max-width:620px){main{padding:10px 7px}header{gap:4px;padding:10px}select,button{font-size:13px}.controls,.modes{gap:6px}#stats,#total{font-size:12px}}
+</style>
+</head>
+<body>
+<header><h1>六张评测卡 · 迁移前后</h1><span id="total"></span></header>
+<main>
+  <div class="controls">
+    <label>卡片 <select id="card"></select></label>
+    <label>视口 <select id="viewport"></select></label>
+    <label>状态 <select id="state"></select></label>
+  </div>
+  <div class="modes" aria-label="截图模式">
+    <button type="button" data-mode="split" aria-pressed="true">滑动对比</button>
+    <button type="button" data-mode="before" aria-pressed="false">基线</button>
+    <button type="button" data-mode="after" aria-pressed="false">候选</button>
+    <button type="button" data-mode="diff" aria-pressed="false">差异高亮</button>
+    <label id="slider">左侧基线 <input id="split" type="range" min="0" max="100" value="50" aria-label="基线显示比例"> 右侧候选</label>
+  </div>
+  <p id="stats" role="status"></p>
+  <div class="scroller" tabindex="0" aria-label="全页截图，可以滚动浏览">
+    <div id="stage">
+      <div class="layer" id="after"><img alt="候选截图"></div>
+      <div class="layer" id="before"><img alt="基线截图"></div>
+      <div class="layer" id="diff"><img alt="像素差异图，玫红色表示变化"></div>
+      <div id="divider" aria-hidden="true"></div>
+    </div>
+  </div>
+  <details><summary>查看全部 24 组结果</summary><div id="matrix"></div></details>
+  <details>
+    <summary>统计口径与截图环境</summary>
+    <p>截图以左上角对齐。三个 RGB 通道任一值变化即计为差异。只有一张截图覆盖的像素也计为差异。差异图用玫红色标出变化。</p>
+    <p id="environment"></p>
+    <a href="stats.json">原始统计 JSON</a>
+  </details>
+</main>
+<script type="application/json" id="data">__PILOT_DATA__</script>
+<script>
+  const byId = id => document.getElementById(id)
+  const { rows, baseline, candidate } = JSON.parse(byId('data').textContent)
+  const card = byId('card')
+  const viewport = byId('viewport')
+  const state = byId('state')
+  const split = byId('split')
+  const stage = byId('stage')
+  const scroller = stage.parentElement
+  const controls = document.querySelectorAll('[data-mode]')
+  const dimensions = row => row.viewport.width + '×' + row.viewport.height
+  let mode = 'split'
+  let current
+
+  for (const slug of new Set(rows.map(row => row.slug))) card.add(new Option(slug, slug))
+  const sum = key => rows.reduce((n,row) => n+row[key],0).toLocaleString('zh-CN')
+  byId('total').textContent = rows.filter(r=>!r.changed).length+' / '+rows.length+' 组完全一致　·　'+sum('total')+' 像素中 '+sum('changed')+' 个不同'
+  for(const row of rows){
+    const button=document.createElement('button')
+    const label=document.createElement('b')
+    label.textContent=row.slug
+    button.append(label, row.viewport.width+' · '+(row.state==='default'?'默认':'展开')+' · '+row.changed+' px')
+    button.onclick=()=>{
+      card.value=row.slug;viewport.value=dimensions(row);state.value=row.state
+      updateScene()
+      window.scrollTo(0,0)
+    }
+    byId('matrix').append(button)
+  }
+  for (const size of new Set(rows.map(dimensions))) viewport.add(new Option(size, size))
+  state.add(new Option('默认全页', 'default'))
+  state.add(new Option('详情展开全页', 'expanded'))
+  byId('environment').textContent = '基线 Chromium ' + baseline.browser + ' · 候选 Chromium ' +
+    candidate.browser + '。视口固定、浅色模式、禁用动画、拦截外网并等待字体就绪。'
+
+  function updateMode() {
+    const sliding = mode === 'split'
+    byId('slider').hidden = !sliding
+    byId('divider').hidden = !sliding
+    byId('divider').style.left = split.value + '%'
+    byId('before').style.clipPath = sliding ? 'inset(0 ' + (100 - Number(split.value)) + '% 0 0)' : ''
+    byId('after').style.clipPath = sliding ? 'inset(0 0 0 ' + split.value + '%)' : ''
+    for (const name of ['before', 'after', 'diff']) {
+      byId(name).hidden = mode !== name && !(sliding && name !== 'diff')
+    }
+    for (const button of controls) button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
+  }
+
+  function updateScene() {
+    current = rows.find(row => row.slug === card.value && dimensions(row) === viewport.value && row.state === state.value)
+    stage.style.width = 'min(100%, ' + current.width + 'px)'
+    stage.style.aspectRatio = current.width + ' / ' + current.height
+    const widths = { before: current.beforeWidth, after: current.afterWidth, diff: current.width }
+    for (const name of ['before', 'after', 'diff']) {
+      const image = byId(name).firstElementChild
+      image.src = current[name]
+      image.style.width = (100 * widths[name] / current.width) + '%'
+    }
+    const number = value => value.toLocaleString('zh-CN')
+    const percent = current.percent.toLocaleString('zh-CN', { maximumSignificantDigits: 6 })
+    byId('stats').textContent = '差异 ' + number(current.changed) + ' / ' + number(current.total) +
+      ' 像素（' + percent + '%） · 基线 ' + current.beforeWidth + '×' + current.beforeHeight +
+      ' · 候选 ' + current.afterWidth + '×' + current.afterHeight
+    scroller.scrollTop = 0
+  }
+
+  for (const select of [card, viewport, state]) select.addEventListener('change', updateScene)
+  for (const button of controls) button.addEventListener('click', () => {
+    mode = button.dataset.mode
+    updateMode()
+  })
+  split.addEventListener('input', updateMode)
+  function slide(event) {
+    if(mode!=='split')return
+    const rect=stage.getBoundingClientRect()
+    split.value=100*(event.clientX-rect.left)/rect.width
+    updateMode()
+  }
+  stage.addEventListener('pointerdown',event=>{stage.setPointerCapture(event.pointerId);slide(event)})
+  stage.addEventListener('pointermove',event=>{if(stage.hasPointerCapture(event.pointerId))slide(event)})
+  updateScene()
+  updateMode()
+</script>
+</body>
+</html>

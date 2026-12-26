@@ -1,0 +1,188 @@
+{
+  "id": "simplebench",
+  "status": "published",
+  "name": "SimpleBench",
+  "publisher": "SimpleBench Team",
+  "aliases": [
+    "Simple Bench",
+    "AI Explained SimpleBench"
+  ],
+  "kind": "original",
+  "categoryId": "reasoning",
+  "brandIds": [
+    "simplebench"
+  ],
+  "order": 1220,
+  "year": 2024,
+  "releaseDate": "2024-10-31",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://simple-bench.com/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://signaltonoise.beehiiv.com/p/openai-fights-simple-with-simple-contradictory-leaks-dev-day",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://drive.google.com/file/d/1mddNFK5UbBFVr3oDftd2Kyc6D8TFctfe/view",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s7",
+      "url": "https://epoch.ai/benchmarks/simplebench",
+      "role": "leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s4",
+      "s5"
+    ],
+    "dataset": [
+      "s1",
+      "s4",
+      "s7",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s5",
+      "s7"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s5",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "日常情境中的时空与社交推理",
+      "tags": [
+        "常识推理",
+        "文字多选"
+      ],
+      "version": "技术说明 v1 · 完整题集与 10 道公开样题",
+      "sourceLabels": {
+        "s1": "SimpleBench 官方说明与榜单",
+        "s2": "作者发布 v1 技术说明（2024-10-31）",
+        "s3": "作者 v1 技术说明原链接",
+        "s4": "固定官方公开样题（10 题）",
+        "s5": "固定公开运行脚本",
+        "s6": "固定仓库 MIT 许可",
+        "s7": "Epoch AI 整理的官方榜单记录"
+      },
+      "summary": "给 AI 一段日常情境的文字和六个选项，考时空关系、社交常识和容易被字面带偏的陷阱题，要求选出唯一合理的答案。",
+      "task": "回答包含空间、时间、社会理解与语言陷阱的文字多选题。",
+      "instructions": {
+        "input": "文字情境和六个选项，选出其中一个；模型不接收参考答案。",
+        "output": "选项字母 A–F；公开 runner 抽取所选字母并与该题评分键比较。",
+        "environment": "固定版公开 runner 默认单次回答（温度 0.7、top-p 0.95）；设置多次回复时走多数投票，不等同榜单 AVG@5。"
+      },
+      "dataset": {
+        "summary": "完整榜单评测 213 题。作者另发布 10 道公开样题与运行脚本，不能用公开子集代替完整榜。",
+        "scale": [
+          "全量榜单 213 题；可下载的官方公开子集 10 题，本站展示其中 7 题。"
+        ],
+        "splits": [
+          "公开子集不能替代完整私有评测范围。"
+        ],
+        "fields": [
+          "公开文件顶层为 eval_data；每条记录只有 question_id、prompt 和 answer，选项已写入 prompt。"
+        ],
+        "files": [
+          "simple_bench_public.json 保存 10 个公开问题；run_benchmark.py 负责请求模型、抽取选项和多数投票。"
+        ]
+      },
+      "requirements": [
+        "公开 10 题文件无需申请；运行模型须自行配置对应 API。未取得完整 213 题。"
+      ],
+      "reuse": {
+        "license": "MIT · Copyright (c) 2024 simple-bench；固定版本仓库没有对公开 eval_data 题目另列排除条款。",
+        "scope": "官方 simple_bench_public.json 中所选完整公开记录，保留原 prompt（含选项）和 answer；不把公开子集当作完整私有评测集。",
+        "boundaries": []
+      },
+      "examples": "七条官方公开题均展示 A–F 选项和参考答案；原始数据保留逐题完整 prompt 与评分键。",
+      "scoring": {
+        "name": "准确率与AVG@5",
+        "description": "单次回答用选项答案匹配评分，官网榜单展示AVG@5；仓库的多次回复多数投票属于另一聚合方式，不能把二者视为同一指标。"
+      },
+      "limits": [
+        {
+          "text": "官网83.7%人类基线来自9名参与者，小样本不能当作稳定人口基线。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "公开 runner 按选项键判定，重复回复可采用多数投票；官网 AVG@5 是五次运行均分，不是多数票结果。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        },
+        "comparison": {
+          "text": "比较前固定完整榜单或 10 题公开子集、重复次数和聚合方式；九人的 83.7% 基线属于小样本人类实验。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

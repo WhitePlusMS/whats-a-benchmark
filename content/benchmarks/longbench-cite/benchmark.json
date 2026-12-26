@@ -1,0 +1,215 @@
+{
+  "id": "longbench-cite",
+  "status": "published",
+  "name": "LongBench-Cite",
+  "publisher": "THUDM / LongCite 作者团队",
+  "aliases": [
+    "LongBench Cite",
+    "长文问答引用",
+    "LQAC"
+  ],
+  "kind": "derivative",
+  "categoryId": "context",
+  "brandIds": [
+    "thudm"
+  ],
+  "order": 371,
+  "year": 2024,
+  "releaseDate": "2024-09-04",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2409.02897v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://aclanthology.org/2025.findings-acl.264/",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://raw.githubusercontent.com/THUDM/LongCite/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://www.gao.gov/products/gao-18-319",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://www.gao.gov/copyright",
+      "role": "readme"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_cite.py",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_correct.py",
+      "role": "code"
+    },
+    {
+      "id": "s10",
+      "url": "https://www.gao.gov/assets/gao-18-319.pdf",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s4",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s8",
+      "s9"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s6",
+        "s7",
+        "s1",
+        "s10"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "长文档问答与逐句引用",
+      "tags": [
+        "长文本",
+        "文档问答",
+        "证据引用"
+      ],
+      "version": "首发评测",
+      "sourceLabels": {
+        "s1": "首发论文 v1",
+        "s2": "正式论文",
+        "s3": "官方仓库与评测说明（固定提交）",
+        "s4": "官方原始评测文件（固定提交）",
+        "s5": "评测 JSON 直链",
+        "s6": "GAO 原始报告",
+        "s7": "GAO 著作权说明",
+        "s8": "官方引用评分脚本",
+        "s9": "官方答案正确性评分脚本",
+        "s10": "GAO-18-319 报告原件与版权说明"
+      },
+      "summary": "读完长文后回答问题，给每句结论标出对应原文，分别检查答案是否正确、引文能否支持结论。",
+      "task": "读给定长文，回答问题，并为相应陈述标明支持它的原文句段。",
+      "instructions": {
+        "input": "待回答问题及给定长文，评测时对原文句子编号以定位证据。",
+        "output": "带细粒度证据引用的答案或摘要。",
+        "environment": "给定上下文问答而非开放式网页搜索；发布的评测文件与 LongCite-45k 训练数据分开。"
+      },
+      "dataset": {
+        "summary": "官方文件提供长上下文、问题和参考答案等字段，包含多个来源的数据子集。",
+        "scale": [
+          "固定文件中的 1,000 条评测记录分属六个子集；英文 585 条，中文 415 条。",
+          "GovReport、HotpotQA、DuReader 和 MultiFieldQA 中文各 200 条；MultiFieldQA 英文 150 条，LongBench-Chat 50 条。"
+        ],
+        "splits": [
+          "LongBench-Cite 的独立评测文件，不是 LongCite-45k 训练数据。"
+        ],
+        "fields": [
+          "idx、dataset、language、query、context、answer、few_shot_scores。"
+        ],
+        "files": [
+          "LongBench-Cite/LongBench-Cite.json。"
+        ]
+      },
+      "requirements": [
+        "可直接打开固定版评测数据；原报告可在 GAO 查阅。"
+      ],
+      "reuse": {
+        "license": "本例所节选的报告正文与参考摘要为 GAO 自撰美国政府材料；论文另标 CC BY 4.0。",
+        "scope": "仅展示此记录的原题、GAO 正文与参考摘要极小节选。",
+        "boundaries": [
+          "不据此推定其他子集或第三方材料具有同样版权状态；不转载完整题库。"
+        ]
+      },
+      "examples": "可对照同一条正式评测记录查看英文原题、报告摘录和参考答案节选。",
+      "scoring": {
+        "name": "回答正确性与引用 F1",
+        "description": "正确性由 GPT‑4o 对照参考答案判定；引用分别衡量证据能否支持陈述、需要证据的陈述是否被覆盖，并报告引用 F1。"
+      },
+      "limits": [
+        {
+          "text": "固定脚本的最终平均分不含 MultiFieldQA 的中文、英文两组；解读总分时须区分平均分与完整题库的覆盖范围。",
+          "refs": [
+            "s8",
+            "s9"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本站只展示原文的一小段，用来观察真实输入格式；不把节选当作完整的一页摘要题，也不代跑或公布单题分数。",
+          "refs": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "text": "固定版中的 idx 813 属于 gov_report。参考摘要节选是原数据中的参考内容，不是作者标注的唯一证据句编号或模型实跑结果。",
+          "refs": [
+            "s4",
+            "s10"
+          ]
+        }
+      ]
+    }
+  }
+}

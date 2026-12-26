@@ -1,0 +1,187 @@
+{
+  "id": "lifescibench",
+  "status": "published",
+  "name": "LifeSciBench",
+  "publisher": "OpenAI / 生命科学专家",
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "ai4s",
+  "brandIds": [
+    "openai"
+  ],
+  "order": 606,
+  "year": 2026,
+  "verifiedAt": "2026-10-19",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://openai.com/index/introducing-life-sci-bench/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://cdn.openai.com/pdf/b4299379-0a97-4ffa-8b9b-c3fbb299caa9/lifescibench_preprint.pdf",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://openai.com/index/gpt-6-astra/",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s4",
+      "url": "https://openai.com/index/gpt-5-6/",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s2",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实生命科学任务处理能力",
+      "tags": [
+        "科学研究",
+        "生命科学",
+        "专家 rubric"
+      ],
+      "version": "Gold v1",
+      "sourceLabels": {
+        "s1": "OpenAI: Introducing LifeSciBench",
+        "s2": "论文附录 A.4 与 §6",
+        "s3": "GPT-6 Astra 官方成绩表与版本脚注",
+        "s4": "GPT-5.6 官方成绩表"
+      },
+      "summary": "给 AI 一道真实的生命科学工作请求，常附图表或序列文件，要它像资深研究员那样判断，再由专家评分表逐条打分。",
+      "task": "模型完成单轮生命科学研究工作任务，结合上下文和可选附件作出分析或研究产物回答，并按任务专属专家 rubric 评分。",
+      "instructions": {
+        "input": "单轮科学研究问题、上下文和可选附件；附件类型可包括序列、分子结构、表格、PDF、仪器输出及显微/凝胶图像。",
+        "output": "自由文本或科学产物回答；rubric 按科学主张、计算、决策、论证、限制条件和格式逐项评分。",
+        "environment": "论文评测为单轮，不允许追问或纠正，并允许 unrestricted Internet browsing；复现需记录浏览及附件处理条件。"
+      },
+      "dataset": {
+        "summary": "LifeSciBench 有 750 个 expert-authored tasks，覆盖 7 类 workflow 和 7 个生命科学领域，含 1,062 个附件与 19,020 项 rubric criteria。",
+        "scale": [
+          "750 个任务、7 类 workflow、7 个生命科学领域；1,062 个附件、19,020 项 rubric criteria；37 题提供 URL，53% 题目需至少一个附件。"
+        ],
+        "splits": [
+          "论文未声明公开 train/dev/test 切分；公开论文和精选示例不等于完整 750 题数据包。"
+        ],
+        "fields": [
+          "每题由 prompt、可选支持材料和专属 rubric 构成；完整数据 schema 未公开。"
+        ],
+        "files": [
+          "任务附件类型可包括序列、分子结构、表格、PDF、仪器输出及图像；完整任务包未公开。"
+        ]
+      },
+      "requirements": [
+        "目前可访问 OpenAI 介绍和论文；未找到完整任务、rubric 与附件的公开下载入口，公开材料可能受许可、隐私、专有信息或生物安全因素限制。"
+      ],
+      "reuse": {
+        "license": "OpenAI论文/介绍页未给任务文本或artifact单独再利用许可。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "不复制Visium数据、附件或详细rubric。",
+          "论文公开示例不代表整套benchmark许可。"
+        ]
+      },
+      "examples": "2 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+      "scoring": {
+        "name": "专家 rubric 评分",
+        "description": "Normalized rubric score：每个回答获得的 rubric 分除以该题满分，再对题目等权平均，保留部分得分。\nTask pass rate：回答达到该题专属 rubric 分的 70% 阈值的题目比例。应与 normalized score 并报，因为获得部分分不代表达到任务级通过门槛。\n论文另按 workflow、domain、artifact 类型、rubric 类别和回答格式分层；该类子组结果应保留各子集大小并考虑小样本波动。"
+      },
+      "limits": [
+        {
+          "text": "全量任务、附件、标准 rubric、grading 实现和版本化数据包的公开访问与授权条件未公开说明。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        },
+        {
+          "text": "每项附件所含第三方文章、数据库、临床/专有信息及文件格式的逐项许可未提供统一清单。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "生物安全审查具体排除了哪些任务或附件未披露；不得从公开示例推断未公开附件内容。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "论文可公开任务示例中可见的具体内容仍应逐项遵循作者/原始材料的权利与安全限制；本站本记录不复刻这些内容。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 1 条，现有 2 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：恢复空间转录组实际连续题文，并补AAV9官方网页演示的具体研究条件；不采用只有五词的弱候选，不复制未授权附件/参考回答。 展示记录1→2条；核验日期不是发布日期。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

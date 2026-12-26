@@ -1,0 +1,166 @@
+{
+  "id": "itbench-aa",
+  "status": "published",
+  "name": "ITBench-AA",
+  "publisher": "Artificial Analysis",
+  "aliases": [
+    "ITBench-AA SRE"
+  ],
+  "kind": "derivative",
+  "categoryId": "research",
+  "brandIds": [
+    "artificial-analysis"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-05-27",
+  "verifiedAt": "2026-11-13",
+  "updatedAt": "2026-11-13",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://artificialanalysis.ai/evaluations/itbench-aa",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://artificialanalysis.ai/articles/itbench-aa-launch",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#itbench-aa",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/ITBench-AA/blob/76df38a82288f75ba9e41dc8c515033332497473/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/ITBench-AA/blob/76df38a82288f75ba9e41dc8c515033332497473/sre/data.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/ITBench-AA/blob/76df38a82288f75ba9e41dc8c515033332497473/sre/Scenario-31/alerts/alerts_in_alerting_state_2025-12-15T175655.720371Z.json",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s3",
+      "s4"
+    ],
+    "instructions": [
+      "s3",
+      "s4"
+    ],
+    "dataset": [
+      "s4",
+      "s5",
+      "s3"
+    ],
+    "scoring": [
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s4",
+      "refs": [
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "从故障快照定位真正出问题的组件",
+      "tags": [
+        "SRE",
+        "根因分析",
+        "运维代理"
+      ],
+      "version": "AA SRE；固定数据 76df38a",
+      "sourceLabels": {
+        "s1": "AA 评测定义与公开入口",
+        "s2": "AA 首发文章与日期",
+        "s3": "AA 当前实施方法",
+        "s4": "AA 固定数据卡与 CC BY 4.0",
+        "s5": "实际读取的固定 40 行 sre/test JSONL",
+        "s6": "Scenario-31 固定真实告警快照"
+      },
+      "summary": "根据故障告警、日志和调用记录找出引发故障的组件，漏掉根因记零分，多报无关组件也扣分。",
+      "task": "读取集群离线观测数据，返回最小的独立致因集合。",
+      "instructions": {
+        "input": "alerts、events、traces、metrics、logs 和 topology 等离线快照。",
+        "output": "/home/user/agent_output.json：contributing_factors 中的 namespace/Kind/name 以及理由和证据。",
+        "environment": "AA Stirrup shell 沙箱；最多 100 turns，每题 3 次；不是直接操作线上集群修复故障。"
+      },
+      "dataset": {
+        "summary": "正式 59 项含 40 项公开及 19 项私有留出；固定公开 JSONL 实读 40 行。",
+        "scale": [
+          "59 正式任务 = 40 public + 19 private。"
+        ],
+        "splits": [
+          "HF sre 配置 / test split；已发布行的 source_split 全为 public。"
+        ],
+        "fields": [
+          "id_aa、scenario_id、category、source_split、scenario_root、ground_truth_yaml。"
+        ],
+        "files": [
+          "sre/data.jsonl；场景目录另提供离线观测文件。"
+        ]
+      },
+      "requirements": [
+        "40 项公开可下载；19 项留出题不包含在公开仓库。"
+      ],
+      "reuse": {
+        "license": "固定 AA 数据卡声明 CC BY 4.0。",
+        "scope": "本站节选公开 Scenario-31 的参考根因与传播关系，注明 IBM 原 ITBench 和 AA 发布版本。",
+        "boundaries": [
+          "许可声明针对公开发布数据，不能推断私有 19 项也可取得。",
+          "不分发完整观测文件或集群环境。"
+        ]
+      },
+      "examples": "站内展示已核对的公开具体任务，原始材料与本站说明分开。",
+      "scoring": {
+        "name": "根因集合严格覆盖后的 precision",
+        "description": "GPT-5.5（medium）仅归一化实体名和别名；确定性匹配先合并等价实体。遗漏任何根因组得 0；全部覆盖后按 TP/(TP+FP) 惩罚多报；每题 3 次后平均。"
+      },
+      "limits": [
+        {
+          "text": "离线诊断分数不能解释为在线修复成功率；公开样例不代表私有留出题已公开。",
+          "refs": [
+            "s4",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

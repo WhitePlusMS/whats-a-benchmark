@@ -1,0 +1,198 @@
+{
+  "id": "cruxeval",
+  "status": "published",
+  "name": "CRUXEval",
+  "publisher": "Meta AI 与 MIT CSAIL 作者团队",
+  "aliases": [
+    "CRUXEval-I",
+    "CRUXEval-O",
+    "CRUX Eval"
+  ],
+  "kind": "original",
+  "categoryId": "coding",
+  "brandIds": [
+    "meta"
+  ],
+  "order": 1980,
+  "year": 2024,
+  "releaseDate": "2024-01-05",
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/facebookresearch/cruxeval",
+      "role": "code"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2401.03065v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/README.md",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+      "role": "definition"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/facebookresearch/cruxeval/blob/main/LICENSE",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s3",
+      "s1"
+    ],
+    "scoring": [
+      "s2",
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "jev-decision-index",
+      "refs": [
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "读短代码推断输入或输出",
+      "tags": [
+        "代码推理",
+        "Python",
+        "输入输出推理"
+      ],
+      "version": "原始 800 条测试记录",
+      "sourceLabels": {
+        "s1": "作者官方仓库",
+        "s2": "首版论文",
+        "s3": "作者原始记录文件",
+        "s4": "作者数据许可",
+        "s5": "Decision Index 0.3 成员口径",
+        "s6": "inclusionAI 模型卡：公开复现结果",
+        "s7": "作者原始 MIT 版权与许可"
+      },
+      "summary": "给 AI 一个短小的 Python 函数和已知的输入或输出，让它算出另一端，答案要用 Python 执行验证。",
+      "task": "给定函数和一端的值，推断另一端。",
+      "instructions": {
+        "input": "原版 Python 函数和已知输入（O）或已知输出（I）。",
+        "output": "O 预测输出；I 给出任一能产生目标输出的合法输入。",
+        "environment": "原评测器用 Python 执行检查函数与候选值。"
+      },
+      "dataset": {
+        "summary": "短 Python 函数与执行验证的输入输出对；同一记录可用于两个方向的推断。",
+        "scale": [
+          "800 条 test 原记录。同一批函数与输入输出对组成 I、O 两种任务。"
+        ],
+        "splits": [
+          "固定官方 test 共 800 条；I、O 使用同一批记录，题面给出的字段不同。"
+        ],
+        "fields": [
+          "id、code、input、output。"
+        ],
+        "files": [
+          "固定官方 test.jsonl。"
+        ]
+      },
+      "requirements": [
+        "官方公开数据。可从案例定位对应原始行。"
+      ],
+      "reuse": {
+        "license": "MIT；原始 Python 函数、参数与输出由 CRUXEval 作者发布。",
+        "scope": "只展示一条原始记录和本站中文任务说明，保留出处与授权说明。",
+        "boundaries": [
+          "不分发完整数据集，不把衍生协议当成原版。"
+        ]
+      },
+      "examples": "可直接查看原始题目输入和参考答案。",
+      "scoring": {
+        "name": "原始任务正确率",
+        "description": "I 与 O 分别报告 pass@1。I 的候选输入执行后要得到给定输出；O 的候选输出需与程序实际输出一致。Decision Index 0.3 使用固定选择项和子集准确率，不能直接等同原始自由回答成绩。"
+      },
+      "limits": [
+        {
+          "text": "这些是短程序，不代表仓库级软件工程；Decision Index 使用转换后的选择题。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "2024-01-05 是作者首版预印本日期；卡片采用官方固定数据记录，并不把数据仓库创立日期当作首发日。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        }
+      },
+      "relations": {
+        "jev-decision-index": {
+          "label": "被公开指数采用",
+          "detail": "该复现套件选取或改写原题，必须按具体协议解释指数成绩。"
+        }
+      }
+    }
+  }
+}

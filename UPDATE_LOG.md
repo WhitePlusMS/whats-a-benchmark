@@ -1,5 +1,59 @@
 # 更新说明
 
+## 2026-12-27 全量迁移验收结果与内容审核边界
+
+- 本次仅补充 `UPDATE_LOG.md` 的验收结论。结构与工具截至 `04f58d10`，主分支基线为 `ca282918`，未合并、未发布。702 个独立目录含 581 份案例文件、1,226 个案例。迁移前后语义对照无未解释差异。
+- 中国站根路径和 Pages 子路径分别构建。两边对照均保留 702 份搜索数据、581 份案例、825 份发布资源与 776 项站点地图日期。相对主分支，44 张卡移除同名别名，Arena 一处尾部换行影响了详情哈希，部分预加载链接发生等量重排。
+- 本地 `docs/schema-phase-0/full-review/` 的 `index.html`、`screens.html`、`pixel-evidence.json` 汇总 777 条路由的 5,916 个场景。初拍 5,544 组逐像素一致，202 组双向复拍一致，144 组在第三轮两次跨版本比较一致，26 组在视频完整缓冲或动画同帧时一致。原始 93 组差异和 279 组波动保留，无裁切、遮盖或像素容差。截图对应冻结的结构构建，最终构建与它的 56 份 JS/CSS 字节一致，结构产物对照只剩预加载次序和已恢复的站点地图日期。
+- Luna 逐张联网初审。693 张有有效网页正文，9 张另行补读。233 张独立复核中，127 张属于初审误读，12 张依据不足，3 张暂缓，91 张有候选修订。初审仅 2 张满足五项来源、正文及日志严格对应，不能把覆盖率视为事实准确率。
+- 本地 `content-review.zip` 随验收页面保留修订理由、原值与候选值。78 张独立副本修订通过整库校验、406 项测试、生产构建和 38 项浏览器回归。13 张涉及既有审读凭据，保持独立待审。上述文案均未写入本次结构分支，离线报告、截图与修订包不进入发布目录。
+
+## 2026-12-27 全量迁移验收与来源核对
+
+- 新增 `scripts/inspect-visual.mjs` 和 `tests/inspect-visual.test.mjs`。对双向复拍仍有差异的场景做独立诊断，分别保留页面尺寸、正文、媒体文件、解码帧、缓冲区间与像素位置，区分同页波动和稳定差异。原始对照不覆盖，不设置像素容差。
+- 新增 `scripts/migration-overview.mjs` 和 `tests/migration-overview.test.mjs`。离线页面按 ID 汇集截图、初审、复核、正文补查和逐字段修订建议。双路径产物按真实别名数组、同页预加载 URL 次数及详情哈希配对解释差异，保留原始报告。建议与已应用修改分开展示，暂缓项不重复记入待补建议。
+- 更新 `scripts/review-audit.mjs`、`tests/review-audit.test.ts`，新增 `tests/review-audit.test.mjs`。逐个读取批量网页结果，区分检索摘要和有正文的页面，过滤报错、网页拦截与空正文。逐条检查来源、版本和五个维度，并单列需补查的卡片。新增回归验证真实批量正文与失败请求，补查不自动判为通过。
+- 更新 `package.json`，将上述工具及复拍工具的 JavaScript 测试一并纳入默认测试。已通过 433 项 Node 测试（含离线审核页浏览器操作）和 11 项 Python 测试。全量截图及逐卡来源核对继续独立执行。此批仅调整离线验收工具及测试，未替换任何卡片事实、样例或线上页面。
+
+## 2026-12-27 · 修复离线核验脚本模块路径
+
+- CI 51997212604 暴露 scripts/verify_gsm8k.py 内嵌的 Node 导入仍指向旧试点模块。改用 benchmark-entry、benchmark-samples 及正式导出，继续通过生产投影还原审核所需的案例，不变更来源及许可。重跑 11 项 Python 离线测试全部通过，系统 Chrome 的 38 项布局与交互测试通过。
+
+## 2026-12-27 · 全站目录迁移及独立复核
+
+- 将 content/benchmarks 下余下 696 份平层卡迁入各自的 benchmark.json，六张试点同步使用显式发布状态和本地化标签。576 份案例拆成 samples.json。227 个专属媒体路径随卡归档，GraspNet、SuctionNet 共用的一张场景图存 content/assets/shared。保留原发布路径和许可，模型及成绩没有新增模拟值。
+- 消除 43 张卡片中与主名完全相同的重复别名。13 份 content/reviews 摘要仅在原哈希通过且逐卡投影除该别名外一致后重算，未改审读结论、证据、审读日期及 verification-baseline.json。逐项 ID 保存在本地 .scratch/full/conversion.json。
+- 重构 scripts/content-pipeline.ts、内容主档、案例及成绩校验、src/content/schema.ts、content/templates/benchmark.json、scripts/content-maintenance.ts、scripts/content-cli.ts、scripts/new-card-review.ts 和相关测试。草稿仅校验身份及引用，发布时执行整卡审读和授权检查；独立图解与组合权重解耦，允许混合方向、无二级专题、网格及文件，成绩按披露与条件隔离。
+- 离线校验覆盖 702 张卡、1,226 条案例和 22 份报告。逐卡联网复核在隔离目录运行，不进入站点。未经证实的事实不自动改写，截图、生产构建与增量验收独立记录。本分支不合并、不部署。
+- 统一使用 scripts/benchmark-entry.ts、benchmark-facts.ts、benchmark-samples.ts、evaluation-scores.ts，删除试点白名单和平层读取。全部 702 张卡的披露证据与数据集引用逐项相等，统一复用 evidence.dataset。content/dictionaries/tags.json 增至 54 个公共双语标签，卡片按原顺序混排引用与本地关键词。README.md 与 README_ZH.md 同步新目录及录入命令。
+- scripts/catalog-inclusion.ts 和 sitemap-dates.ts 跟踪原路径及字典、媒体依赖，识别样例独立成文件的等价变更。带有 Catalog-Migration 标记且有实际迁移的结构提交在逐卡验收通过后继承旧日期。后续内容变更正常计时。
+- scripts/verify-migration.ts 比较两个独立源快照，scripts/compare-migration.mjs 核对实际公开产物。scripts/content-browser.mjs 提供离线文件浏览，scripts/full-visual* 与 recheck-visual.mjs 支持双主题全量截图、差异和双重复拍，scripts/review-audit.mjs 汇总隔离联网核查记录。tests/ 中对应的目录读写、成绩、引用、资源、逐卡事实、首收与日期测试随之更新。
+- 修复正式构建发现的可选字段序列化差异。28 处导读摘要、18 处导读来源字段及具身资源/专题未提供时不再生成值为 undefined 的键。702 个投影全部通过 JSON 往返严格比较。已完成 TypeScript、403 项 Node 测试、额外 3 项结构回归及 11 项 Python 测试，全站生产构建覆盖 776 条路由和 404。全量截图与来源审核仍在执行。
+
+## 2026-12-27 · 集中管理品牌、分类和标签字典
+
+- 将 `content/brands.json`、`content/categories.json` 和 `content/pilot-tags.json` 原样迁入 `content/dictionaries/`，分别命名为 `brands.json`、`categories.json` 和 `tags.json`。品牌图片仍在 `content/assets/logos/`。标签字典继续服务六张试点卡，其他卡片不迁移。
+- 更新 `scripts/content-pipeline.ts` 的读入和校验提示、`scripts/pilot-entry.ts` 的标签引用和 `tests/content.test.ts` 的测试目录。保持构建输出、前端读取路径和发布 URL 不变。
+- 更新 `scripts/sitemap-dates.ts` 和 `tests/sitemap-dates.test.ts`，按 Git 历史追溯分类字典实际修改日期，避免仅改路径就刷新所有目录页。已验证字典原样迁移、后续编辑日期和 702 张卡内容校验。
+
+## 2026-12-26 · 案例随评测归档，Logo 集中维护
+
+- `content/benchmarks/` 下的 3dsrbench、arena、gsm8k、libero、pipecat-stt-benchmark 从 benchmark.json 移出案例，新增同目录 samples.json。17 条原始案例、采集日期、中英文讲解随卡维护。没有独立案例的 Harness 不建空文件。将 3DSRBench 图片、LIBERO 视频和首尾帧、Pipecat 音频共 5 份专属素材从 `content/assets/` 移至对应卡的 `assets/`。保留公共 `content/brands.json`、`content/assets/logos/`、许可正文与其余 696 张卡的路径。
+- `scripts/pilot-entry.ts`、`pilot-samples.ts`、`content-pipeline.ts`、`new-card-review.ts`、`verify_gsm8k.py`、`verify-public-output.ts` 改为分文件校验和发布。检查案例状态与文件一致性、双语案例 ID、附件地址冲突与目录边界，保持线上媒体 URL 不变。GSM8K 核验分别记录主档和案例文件摘要。`scripts/sitemap-dates.ts` 跟踪案例与专属素材变动。
+- 更新 `tests/fixtures/benchmark.ts`、`tests/content.test.ts`、`tests/pilot-entry.test.ts`、`tests/pilot-samples.test.ts`、`tests/sitemap-dates.test.ts`、`tests/test_verification_records.py` 和 `tests/test_verify_gsm8k.py`，核对两份输入、许可和标识归属、媒体落盘、内容校验和历史日期。构建验证 702 条记录、776 个静态页与 404。六卡桌面和手机共 24 组截图与主线基线一致。未上线或全量迁移。
+
+## 2026-12-26 · 六卡结构迁移试点
+
+- 复核 281c2aa 的构建，702 个 ID 的目录顺序、收录日和检索文本一致，581 个案例包和 792 个静态资源摘要一致。781 份 HTML 的路径、去脚本样式后提取的正文及锚链接无差异。对照 ca28291 和候选构建，在媒体解码稳定后检查 24 组全页截图，98,796,060 像素中 0 个差异。382 项 Node 测试、11 项 Python 测试、38 项本地布局测试通过。
+- GitHub 首轮布局回归中，首页远处标识在水合后失去节点引用。修改 `tests/browser/layout.test.ts`，先记录未加载标识对应的卡片地址和序号，滚动与解码时重新定位同一张卡的标识，保留首批请求数和图片指纹检查。未更改页面实现。
+
+- 将 `content/benchmarks/` 下 3dsrbench、arena、gsm8k、harness-leaderboard、libero、pipecat-stt-benchmark 六个平层文件迁入各自目录的 benchmark.json。新增 `content/pilot-tags.json`、5 份 `content/models/` 模型版本和六卡目录内的 7 份 evaluations 摘录。事实、引用、讲解、案例分开，中文按现有页面需要投影。英文为部分讲解与案例，未开语言切换。696 张平层卡、现行授权清单、素材、Vue、CSS 和路由保持原样。
+- 新增 `scripts/pilot-entry.ts`、`pilot-facts.ts`、`pilot-samples.ts`、`pilot-scores.ts` 并接入 `content-pipeline.ts`。校验身份、任务、主指标、资料、案例、来源和成绩，按同一份组合成员权重生成图解。成绩仅输出到 .generated/scores 内部双向索引。Arena 清掉一处行末换行，Harness 删除与名称相同的别名。旧审读先通过校验，再逐字段断言唯一变化是该重复别名，复核所有声明后仅更新 `content/reviews/harness-leaderboard.json` 的内容摘要。
+- 更新 `scripts/catalog-inclusion.ts`、`sitemap-dates.ts` 继承老路径日期；`content-maintenance.ts` 阻止平层命令误写试点，试点直接编辑主档；`new-card-review.ts`、`verify_gsm8k.py` 使用新投影。调整 `.github/workflows/pr-ci.yml`，在 Python 离线核验前安装 Node 依赖，并让内容与管道改动触发布局回归。
+- 新增 `scripts/pilot-visual.mjs` 和 `pilot-visual.html`，固定浏览器渲染参数并等待媒体帧，比较六卡 × 两个视口 × 默认和展开两种状态。生成的截图、原始统计和滑动对照报告保存在本地 docs 目录。新增 `tests/pilot-*.test.ts`、`tests/content-maintenance-pilot.test.ts`、`tests/sitemap-dates.test.ts`、`tests/fixtures/benchmark.ts`。更新 tests 下 catalog-inclusion、catalog-quality-gates、content、gsm8k-experience、leaderboard-cards、libero-experience、libero-interaction、pr46-audit-regression 的测试及 test_verification_records.py、test_verify_gsm8k.py，覆盖新路径、负例、来源、案例、排名、日期和分数反查。
+
+- 从主线 ca28291 开始独立试点。范围限定 GSM8K、Arena、3DSRBench、Harness、LIBERO、Pipecat STT。先核验数据语义和公开边界，再比较桌面与手机的逐像素差异。全量迁移另行确认。
+
 ## 2026-12-24 · 新增十张跨模态、具身与记忆评测卡片
 
 - 修改原因：按 AIHOT 候选中尚未落地的顺序，补充十张评测卡，覆盖连续视频计数、多机器人调度、铁路重排、语音合成、音频推理、机器人操作、端到端工作与智能体记忆。

@@ -1,0 +1,245 @@
+{
+  "id": "datacenterbench-tier-1",
+  "status": "published",
+  "name": "DataCenterBench Tier 1",
+  "publisher": "Robocurve",
+  "aliases": [
+    "DataCenterBench",
+    "DataCenter Bench Tier 1"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "robocurve"
+  ],
+  "order": 24270,
+  "year": 2026,
+  "releaseDate": "2026-10-28",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/knob.md",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://robocurve.org/datacenterbench/data/export-results.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://robocurve.org/datacenterbench/",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s6",
+      "url": "https://robocurve.org/datacenterbench/methods",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s5",
+      "s6"
+    ],
+    "instructions": [
+      "s1",
+      "s6"
+    ],
+    "dataset": [
+      "s1",
+      "s4",
+      "s6"
+    ],
+    "scoring": [
+      "s1",
+      "s4",
+      "s6"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s2",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "bimanual-dexterous"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "数据中心维护动作的双臂操作能力",
+      "tags": [
+        {
+          "ref": "manipulation"
+        },
+        {
+          "ref": "bimanual-manipulation"
+        },
+        "具身智能",
+        {
+          "ref": "model-judge"
+        },
+        {
+          "ref": "bimanual-coordination"
+        }
+      ],
+      "version": "v1.0.0（tag v1.0.0 = 59bdd147；发布运行 2026-10-21、10-22 与 10-27 重跑）",
+      "sourceLabels": {
+        "s1": "官方仓库说明与 10 题提示词表（固定版）",
+        "s2": "旋钮任务页：提示词、布置、rubric（固定版）",
+        "s3": "MIT 许可原文（固定版）",
+        "s4": "官方结果导出（逐次分数、成本与区间）",
+        "s5": "结果页与逐题说明",
+        "s6": "方法说明：裁判、计分与重跑规则"
+      },
+      "summary": "把维护手册里的开关、旋钮、插拔充电器等单步动作搭成台架，模型只能看三路相机画面自己动手，裁判比对前后照片打分。",
+      "task": "从厂商手册取出单步维护动作，改造成桌面台架任务（旋钮、开关、钥匙、保护盖、滑块、数字键盘、拔插充电器、接网线、压线入卡扣），固定布置，每模型每题 3 次 trial。",
+      "instructions": {
+        "input": "模型只拿到一句英文提示词，以及每步之后三路相机（顶部与两腕）的 224×224 画面；看不到 rubric、板面说明或器材清单。",
+        "output": "用双臂完成一个物理动作，不提交文本交付物；分数取决于起始照片与机械臂归位后结束照片的差异。",
+        "environment": "I2RT YAM 双臂 + Inspect Robots 0.58.0/0.59.0 + inspect-robots-yam 0.36.0；末端位置控制、25% 最大速度、电机 65 °C 上限、每次 ≤40 次模型调用与 900 控制步、无时限。"
+      },
+      "dataset": {
+        "summary": "10 道任务全部公开：提示词、rubric、逐次结果与视频都在官方发布范围内，官方导出明确说没有 holdout。",
+        "scale": [
+          "10 道任务，每道计 27 次 trial（9 个模型 × 3 次），合计 270 次计分记录。"
+        ],
+        "splits": [
+          "没有训练/测试划分；官方称这十题就是全部，另在筹备后续 Tier 的私有题集。"
+        ],
+        "fields": [
+          "每题含 task_id、一句 instruction、所用 rig、评分档位（5 题为 0/1，5 题为 0/0.5/1），各模型另带逐次分数、用时与成本字段。"
+        ],
+        "files": [
+          "仓库内是 README、docs/tasks/ 下 10 个任务页、docs/equipment.md 与含裁判实现的 Python 包；站点另给汇总导出 export-results.json 与逐 trial 记录。"
+        ]
+      },
+      "requirements": [
+        "仓库、任务页与结果导出无需登录即可读取；实机复跑要自备 YAM 双臂，用裁判判分还需 OPENAI_API_KEY 与 ANTHROPIC_API_KEY。"
+      ],
+      "reuse": {
+        "license": "MIT，© 2026 Robocurve（仓库 LICENSE 原文）。",
+        "scope": "只转载 README 的 10 题提示词表、docs/tasks/knob.md 全文与官方导出的所选字段，并保留出处、版权与手册引文归属。",
+        "boundaries": [
+          "任务页引用的厂商手册段落不属于 MIT 授权范围，只按短引处理，不整段转载。",
+          "不转载三路相机 setup 照片、器材购买链接与逐 trial 视频；本站没有实机，也没有复跑裁判。"
+        ]
+      },
+      "examples": "默认展示 DC-knob 的逐字提示词、板面布置、三档 rubric，以及官方导出里该题的逐次实跑分数。",
+      "scoring": {
+        "name": "avg@3（十题平均）",
+        "description": "每次 trial 由两名模型裁判从三路相机的起始与结束照片给出档位分，两人一致才算；分歧、UNSURE 或失败由人评。题目分为 3 次均值，总分为十题均值，另附按任务重采样的 95% 区间。"
+      },
+      "limits": [
+        {
+          "text": "官方 Limitations 自述：本榜只测单个物理步骤，不是完整维护作业，不覆盖电气隔离、接线端接、仪器测量与故障查找；道具简化了设备外观、阻力与空间约束，也未验证台架成绩与真实设备性能的关系。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "text": "每题只在一台 rig 上跑：官方说 rig 之间的差异（相机角度、道具固定的牢固程度）算进该题难度、不做平均，所以同一分数里混着装置差异。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "每题只有 3 次 trial，官方自述按 3 次运行算的区间很宽（t 分布自由度 2），并提醒差几个分数点的排名不可靠；同一份导出里 GPT-6 Astra 三次整轮分数都是 0.4、跨轮标准误为 0，而按任务重采样的 95% 区间是 0.1667–0.65，两者描述不同波动来源。",
+          "refs": [
+            "s4",
+            "s6",
+            "s5"
+          ]
+        },
+        {
+          "text": "224×224 的运行帧进不了裁判：--grader datacenterbench_judges 只送至少 640 px 宽的帧；README 称用 224×224 帧判同样三个 trial 时，六次里有五次答 UNSURE、第六次判错。官方另指出部分失败（如误读旋钮角度）可能就来自这个分辨率。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        },
+        {
+          "text": "成本字段不能混用：同一条 GPT-6 Astra 记录里 cost_per_task_usd 为 19.1184，cost_per_task_usd_page_est 为 3.1864，相差约六倍；官方说明估价含 OpenAI ultrafast 的 6 倍与 Claude fast mode 的 2 倍加价。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "10 题里有 5 题按 0/1 记分、5 题按 0/0.5/1 记分，0.5 只表示「动了一部分」，不能换算成完成度百分比。",
+          "refs": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "版本锚点：tag v1.0.0 对应提交 59bdd147040bb47227a20d8336ead3d4fdca27dd。本次直读 README.md（9,194 B）、docs/tasks/knob.md（2,457 B）、LICENSE 与站点导出 export-results.json（80,076 B）；未下载三路相机照片、未搭 YAM 实机、",
+          "refs": [
+            "s1",
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "text": "与本站既有研究记录的关系：docs/research/2026-11-09-robotics-evaluation-platforms.md 第 46–56 行已记录本榜的成本字段差异与 270 次计分；本次按导出文件逐字段复核，19.1184 / 3.1864 与 270 次均属实，档位口径也与该文一致——官方 score_levels 与方法页都写 5 题为 0/1、5 题为 0/0.5/1。",
+          "refs": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "text": "站点导出的 generated_at 为 2026-10-27T17:01:58-07:00，run_dates 为 2026-10-21 与 2026-10-22，rerun_dates 为 2026-10-27；结果页署名日期为 October 28, 2026，本条 releaseDate 取该署名日。",
+          "refs": [
+            "s4",
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "id": "rxr",
+  "status": "published",
+  "name": "Room-Across-Room",
+  "publisher": "Google Research",
+  "aliases": [
+    "RxR-VLN",
+    "RxR-CE",
+    "RxR",
+    "Room-Across-Room (RxR)"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "google-research"
+  ],
+  "order": 28020,
+  "year": 2020,
+  "releaseDate": "2020-10",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2010.07954",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/google-research-datasets/RxR",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s1"
+    ],
+    "dataset": [
+      "s3",
+      "s5"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "r2r",
+      "refs": [
+        "s3"
+      ]
+    }
+  ],
+  "embodied": {
+    "categoryId": "navigation"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多语言指令下的室内导航能力",
+      "tags": [
+        {
+          "ref": "navigation"
+        },
+        "视觉语言导航",
+        {
+          "ref": "multilingual"
+        }
+      ],
+      "version": "RxR v1（EMNLP 2020，含 guide / follower / pose_trace 与 marky-mT5 扩展）",
+      "sourceLabels": {
+        "s1": "RxR 论文（EMNLP 2020, arXiv:2010.07954）",
+        "s2": "google-research-datasets/RxR 官方仓库",
+        "s3": "RxR 官方 README（固定提交 d22df594）",
+        "s4": "RxR CC-BY-4.0 许可文件（固定提交 d22df594）",
+        "s5": "RxR val_seen 引导标注（rxr_val_seen_guide.jsonl.gz）"
+      },
+      "summary": "给 AI 英语、印地语或泰卢固语的路线说明，让它在真实住宅场景里走到指定位置停下，按终点距离和路线相似度判分。",
+      "task": "智能体根据人类录制并转写的多语言路线指令及沿途全景视觉观察，在 Matterport3D 室内导航图中移动并在目标附近停止。",
+      "instructions": {
+        "input": "多语言导航指令（en-IN、en-US、hi-IN、te-IN）、起始全景视点、初始朝向 heading（弧度），以及当前视点视觉观察。",
+        "output": "在 Matterport3D 离散视点导航图中选择下一视点并决定何时停止，生成完整导航路径。",
+        "environment": "基于 Matterport3D 真实室内扫描的离散全景视点仿真环境；扩展数据另附引导者与跟随者相机位姿轨迹。"
+      },
+      "dataset": {
+        "summary": "包含引导标注、跟随标注、位姿轨迹与文本特征四类组件，覆盖英语、印地语与泰卢固语长程导航路线。",
+        "scale": [
+          "官方完整数据集包约 161 GB（含 18.6 GB 位姿轨迹与 142.5 GB 多语言 BERT 特征）；rxr_val_seen_guide.jsonl.gz 实测包含 8,813 条引导标注。"
+        ],
+        "splits": [
+          "官方引导标注划分为 train、val_seen、val_unseen、test_standard 与 test_challenge；val_seen 实测含 en-IN 1,960 条、en-US 979 条、hi-IN 2,898 条与 te-IN 2,976 条。"
+        ],
+        "fields": [
+          "引导记录包含 split、instruction_id、annotator_id、language、path_id、scan、path、heading、instruction、timed_instruction 与 edit_distance。"
+        ],
+        "files": [
+          "官方存储桶提供 rxr_*_guide.jsonl.gz、rxr_*_follower.jsonl.gz 及 pose_traces / text_features 压缩包；Matterport3D 场景须按原条款单独获取。"
+        ]
+      },
+      "requirements": [
+        "RxR 多语言标注与轨迹 JSONL 可公开下载；底层 Matterport3D 三维扫描环境须依据 Matterport3D Terms of Use 单独申请。"
+      ],
+      "reuse": {
+        "license": "RxR 标注数据采用 CC-BY-4.0（google-research-datasets/RxR LICENSE）；底层 Matterport3D 场景遵循独立非商业条款。",
+        "scope": "展示 CC-BY-4.0 协议下的多语言引导指令文本、视点路径 ID 与初始朝向字段，不复制或再分发 Matterport3D 扫描图像或网格。",
+        "boundaries": [
+          "使用 Matterport3D 视觉渲染或全景画面时须单独遵守 Matterport3D Terms of Use。",
+          "复用 RxR 文本标注须保留 CC-BY-4.0 署名与许可文本。"
+        ]
+      },
+      "examples": "提供官方 CC-BY-4.0 rxr_val_seen_guide.jsonl.gz 中的英语、印地语与泰卢固语真实引导路径样本；Matterport3D 场景画面保留在官方渠道。",
+      "scoring": {
+        "name": "导航成功率（SR）、路径加权成功率（SPL）与轨迹对齐度（nDTW / sDTW）",
+        "description": "除最终测地误差（NE < 3 米计为 SR）与路径效率（SPL）外，RxR 针对非最短路径和长程指令特点引入动态时间规整指标 DTW、nDTW 与 sDTW 衡量实际轨迹与参考路径的时空一致性。"
+      },
+      "limits": [
+        {
+          "text": "引导路径常包含绕行与地标指引，单纯依赖最短路径指标 SPL 无法充分衡量指令遵循过程，需结合 nDTW 与 sDTW 联合评估；此外离散视点（RxR）与连续环境（RxR-CE）的结果不可直接混比。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-06 下载并解压核验 rxr_val_seen_guide.jsonl.gz（8,347,604 字节，SHA-256 69f0e5c91183a1f39849b26366c9ca4b2983c6f78a7ca06ca0ecce9eabe167ab），实测共 8,813 条记录（en-IN 1,960、en-US 979、hi-IN 2,898、te-IN 2,976）。",
+          "refs": [
+            "s5",
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "r2r": {
+          "label": "前序基准",
+          "detail": "相比 R2R，RxR 扩充约十倍规模并引入英语、印地语和泰卢固语指令及词级时空对齐。"
+        }
+      },
+      "resources": [
+        {
+          "label": "原始论文（arXiv:2010.07954）",
+          "type": "论文",
+          "sourceRef": "s1"
+        },
+        {
+          "label": "google-research-datasets/RxR 官方仓库",
+          "type": "代码仓库",
+          "sourceRef": "s2"
+        },
+        {
+          "label": "RxR 官方轨迹可视化动图（merged.gif）",
+          "type": "官方演示",
+          "url": "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/merged.gif"
+        },
+        {
+          "label": "RxR val_seen 引导标注（rxr_val_seen_guide.jsonl.gz）",
+          "type": "数据集",
+          "sourceRef": "s5"
+        }
+      ],
+      "taskExample": {
+        "title": "RxR 多语言引导导航回合流程",
+        "steps": [
+          "从指定 Matterport3D 场景 scan 与初始朝向 heading 出发，读取对应语言（en-IN / en-US / hi-IN / te-IN）的路线指令。",
+          "结合当前全景视点视觉观察，沿多语言地标提示在离散全景视点之间逐步移动并调整朝向。",
+          "到达目标地标并触发停止动作后，对照参考视点序列评估测地误差（NE < 3 米）、SPL 与 nDTW / sDTW 时空对齐度。"
+        ],
+        "note": "步骤依据 google-research-datasets/RxR 固定提交 README 中的数据字段与指标定义整理。",
+        "sourceRef": "s3"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { readBenchmarkSampleFixture } from "./fixtures/benchmark";
 import { pilots } from "../src/content/interactivePilots";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
@@ -27,13 +28,7 @@ import {
   createSampleLocation,
 } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
-const source = JSON.parse(
-  await readFile(
-    new URL("../content/benchmarks/arc-agi-2.json", import.meta.url),
-    "utf8",
-  ),
-);
-const fixture: SampleFile = { benchmarkId: "arc-agi-2", ...source.sampleSet };
+const fixture: SampleFile = readBenchmarkSampleFixture("arc-agi-2");
 const settle = async () => {
   await new Promise<void>((resolve) => setImmediate(resolve));
   await nextTick();

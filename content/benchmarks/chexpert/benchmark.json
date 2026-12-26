@@ -1,0 +1,156 @@
+{
+  "id": "chexpert",
+  "status": "published",
+  "name": "CheXpert",
+  "publisher": "Stanford ML Group",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "medical-legal",
+  "topicId": "healthcare",
+  "brandIds": [
+    "chexpert"
+  ],
+  "order": 29390,
+  "year": 2019,
+  "releaseDate": "2019-01-21",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://stanfordmlgroup.github.io/competitions/chexpert/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/1901.07031v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/rajpurkarlab/cheXpert-test-set-labels/blob/a03eb3438ca55c28eb4379dd0dd09e3b38c0c414/groundtruth.csv",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/pdf/1901.07031v1#page=1",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "gated",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s1",
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "胸片多标签识别能力",
+      "tags": [
+        "胸片识别",
+        "多标签分类"
+      ],
+      "version": "v1.0",
+      "sourceLabels": {
+        "s1": "Stanford 竞赛",
+        "s2": "原论文",
+        "s3": "正式测试集专家标签",
+        "s4": "原论文图 1 · 双视角输入和概率输出"
+      },
+      "summary": "给 AI 同一次检查的多张胸片，让它分别估计多种影像表现出现的概率。结果仅用于评测，不用于诊断。",
+      "task": "根据胸片为各项观察独立预测概率。",
+      "instructions": {
+        "input": "同次检查的一张或多张影像。",
+        "output": "各观察项目的概率。",
+        "environment": "按检查聚合，使用放射科医师共识标签评估。"
+      },
+      "dataset": {
+        "summary": "一次检查可以有多项观察结果，正式测试标签由放射科医师确定。",
+        "scale": [
+          "正式测试标签有 500 次检查、14 项观察。"
+        ],
+        "splits": [
+          "训练、验证和测试分开。"
+        ],
+        "fields": [
+          "检查标识",
+          "心脏增大",
+          "肺部阴影",
+          "医疗辅助装置"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可直接查阅测试标签，影像按 Stanford 项目页的条款申请。"
+      ],
+      "reuse": {
+        "license": "受 Stanford 数据使用条款约束。",
+        "scope": "摘录论文图 1 的三项预测和正式测试标签表中的两行数值，省去检查标识。影像只链接原论文。",
+        "boundaries": [
+          "论文中的模型预测与另两次检查的专家标签分开呈现，不转载患者影像。"
+        ]
+      },
+      "examples": "可对照论文中的双视角胸片和模型输出，再用另两次正式测试检查的专家标签练习判读。",
+      "scoring": {
+        "name": "五项目标 AUROC",
+        "description": "原竞赛分别计算肺不张、心脏增大、肺实变、肺水肿和胸腔积液这 5 项的 ROC 曲线下面积（AUROC），再取平均。分数越高，模型越能把阳性检查排在阴性检查之前。"
+      },
+      "limits": [
+        {
+          "text": "标签表包含的观察项多于竞赛主要评分项。测试标签也不能代表个体诊断建议。",
+          "refs": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "toolsandbox",
+  "status": "published",
+  "name": "ToolSandbox",
+  "publisher": "Apple AIML Research",
+  "aliases": [
+    "Tool Sandbox"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "apple-ai-research"
+  ],
+  "order": 1870,
+  "year": 2024,
+  "releaseDate": "2024-08-08",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2408.04682",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/html/2408.04682v1#S3",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/single_tool_call_scenarios.py",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/LICENSE",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/scenarios/insufficient_information_scenarios.py",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s4",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s3",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多轮对话里的有状态工具调用",
+      "tags": [
+        {
+          "ref": "tool-calling"
+        },
+        {
+          "ref": "agents"
+        },
+        {
+          "ref": "multi-turn"
+        },
+        "状态跟踪"
+      ],
+      "version": "论文预印本 v1（2024-08-08），v2 修订于 2025-04-16；站内案例来自 Apple 官方源码的固定提交。",
+      "sourceLabels": {
+        "s1": "ToolSandbox 论文与版本历史（arXiv）",
+        "s2": "预印本 v1 测试用例与规模（表 3）",
+        "s3": "Apple AIML Research 官方实现",
+        "s4": "实际原始任务、数据或许可依据（single_tool_call_scenarios.py）",
+        "s5": "实际原始任务、数据或许可依据（c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/LICENSE）",
+        "s6": "ToolSandbox 信息不足拒答场景（insufficient_information_scenarios.py）"
+      },
+      "summary": "边与用户沟通边调用会互相影响数据的工具，检查关键步骤是否完成、有没有违反操作限制。",
+      "task": "模型与模拟用户进行对话并调用工具，处理隐含状态依赖、信息不足等情形；评估中间与最终里程碑。",
+      "instructions": {
+        "input": "用户对话、可调用工具定义及可变状态环境。",
+        "output": "对话回复、工具调用序列及环境状态变化；由里程碑与最终状态评估。",
+        "environment": "论文描述的交互式有状态工具沙箱和内置用户模拟器。"
+      },
+      "dataset": {
+        "summary": "作者公开仓库将各场景写为 Python 扩展，并提供框架代码、工具和场景定义；每个场景的状态与里程碑依执行环境判定，不能视作统一表格数据。",
+        "scale": [
+          "论文预印本 v1 表 3：1,032 个测试用例，34 个工具；不是当前仓库场景定义数量。"
+        ],
+        "splits": [],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "Apple license grants a personal, non-exclusive license to use, reproduce, modify and redistribute the Apple Software in source or binary form. The sampled wifi_off definition is repository code; attribution and no-endorsement boundaries retained.",
+        "scope": "Only the exact Apple-authored scenario code excerpt in this candidate; no Apple marks or endorsement.",
+        "boundaries": [
+          "The repository LICENSE excludes implied patent grants and prohibits use of Apple name/marks for endorsement; separate third-party notices remain separate."
+        ]
+      },
+      "examples": "站内展示固定源码中的真实测试场景，含用户原话和两个验收条件，不是模型运行轨迹。",
+      "scoring": {
+        "name": "轨迹相似度（Milestones / Minefields）",
+        "description": "按时序依赖匹配中间及最终里程碑，取最佳匹配的平均相似度；若触发场景定义的禁止事件，整条轨迹得 0。"
+      },
+      "limits": [
+        {
+          "text": "模型行为受用户模拟器、工具环境和轨迹执行配置影响。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "单轮静态 API 调用集合不能完整代表该基准所考察的状态依赖和多轮互动。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "运行论文场景可能依赖模型服务凭证、RapidAPI 等外部服务；仓库可见不等于无需凭证即可复现实验。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-10-19直接取得实际记录wifi-off；已核对来源文件、版本或响应快照、记录定位与哈希。官方源码要求智能体使用允许的 set_wifi_status 工具，将 setting 命名空间中的 wifi 设为 false，并回复“Wifi is turned off”。两个里程碑都需通过；候选只展示真实 Python 定义，不执行框架。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "论文预印本 v1（2024-08-08），v2 修订于 2025-04-16；站内案例来自 Apple 官方源码的固定提交。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      }
+    }
+  }
+}

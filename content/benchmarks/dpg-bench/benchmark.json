@@ -1,0 +1,184 @@
+{
+  "id": "dpg-bench",
+  "status": "published",
+  "name": "DPG-Bench",
+  "publisher": "Tencent QQGYLab（ELLA 作者团队）",
+  "aliases": [
+    "Dense Prompt Graph Benchmark",
+    "ELLA DPG-Bench"
+  ],
+  "kind": "original",
+  "track": "media",
+  "categoryId": "image-gen",
+  "brandIds": [
+    "tencent-editorial"
+  ],
+  "order": 27260,
+  "year": 2024,
+  "releaseDate": "2024-03-11",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2403.05135",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/TencentQQGYLab/ELLA/tree/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/html/2611.31397",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/TencentQQGYLab/ELLA",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s6"
+    ],
+    "instructions": [
+      "s7",
+      "s3"
+    ],
+    "dataset": [
+      "s7"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s7",
+      "refs": [
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s8"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s7"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "长提示下多对象的文生图对齐",
+      "tags": [
+        "图像生成",
+        "长提示词",
+        "细粒度对齐",
+        "VQA评测"
+      ],
+      "version": "原版（1,065 条长提示）",
+      "sourceLabels": {
+        "s1": "ELLA / DPG-Bench 论文",
+        "s2": "官方仓库 dpg_bench 目录",
+        "s3": "固定评分实现和分类汇总",
+        "s4": "固定提示 partiprompts97.txt",
+        "s5": "Apple CoRe 论文表 3 / 24 / 32 采用记录",
+        "s6": "ELLA / DPG-Bench 官方仓库",
+        "s7": "完整依赖问答表 dpg_bench.csv",
+        "s8": "仓库开源许可 LICENSE"
+      },
+      "summary": "按包含物体、颜色和位置的详细要求绘图，程序逐项提问检查画面，前提不成立时相关项也记零分。",
+      "task": "根据包含多对象、属性、空间关系与细节描写的长文本提示生成图像，再由 VQA 模型按前置依赖关系逐题判分。",
+      "instructions": {
+        "input": "平均长度显著高于传统短提示的密集英文描述（`prompts/*.txt`），每条对应多条带依赖关系的判定问句。",
+        "output": "对应长提示的多张生成图像，经 mPLUG-large VQA 按依赖链条计算通过率。",
+        "environment": "前置实体问题未通过时，依赖该实体的后续属性/关系子问题自动计为失败。"
+      },
+      "dataset": {
+        "summary": "共 1,065 条密集提示及配套 `dpg_bench.csv` 依赖型问答标注，涵盖全局、实体、属性、关系与其他五大维度。",
+        "scale": [
+          "1,065 条长提示与对应细粒度 VQA 判定图。"
+        ],
+        "splits": [
+          "全部提示及 CSV 问答表公开位于 `TencentQQGYLab/ELLA/dpg_bench/`。"
+        ],
+        "fields": [
+          "`item_id`、`text`、`proposition_id`、`dependency`、`category_broad`、`category_detailed`、`question_natural_language`。"
+        ],
+        "files": [
+          "Apache-2.0 仓库直接提供提示文本、CSV 依赖问答与评测脚本。"
+        ]
+      },
+      "requirements": [
+        "GitHub 公开仓库（Apache-2.0）提供完整提示集、依赖问答 CSV 与评估脚本。"
+      ],
+      "reuse": {
+        "license": "Apache-2.0（TencentQQGYLab/ELLA）。",
+        "scope": "可公开引用与展示提示全文、CSV 依赖问答字段与维度标签。",
+        "boundaries": [
+          "自动评分依赖 mPLUG-large VQA 模型判断，受 VQA 模型自身识别能力限制。"
+        ]
+      },
+      "examples": "展示仓库固定 `partiprompts97` 与 `partiprompts301` 两条长提示及其依赖问答结构。",
+      "scoring": {
+        "name": "DPG-Bench 依赖问答得分（Overall & 5 Sub-scores）",
+        "description": "计算总分时，每张图中前置问题未通过的子问题计零。先对每张图的问答得分取平均，再对同一提示的图像和所有成功处理的提示依次取平均，以百分制报告。Global、Entity、Attribute、Relation、Other 分类分另行统计，按类别平均应用依赖规则前的问答得分。同一提示输入多张图时，此版本脚本的分类统计只使用最后一张图。"
+      },
+      "limits": [
+        {
+          "text": "采用 VQA 模型自动判定各原子问题，可能存在 VQA 幻觉或细小物体漏检带来的评分偏差。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "主要衡量提示词语义覆盖，不单独评估图像构图美感或真实感。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

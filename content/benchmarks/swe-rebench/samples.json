@@ -1,0 +1,198 @@
+{
+  "retrievedAt": "2026-11-30",
+  "samples": [
+    {
+      "id": "swe-rebench-spectree-64",
+      "type": "code",
+      "promptOrigin": "editorial",
+      "raw": {
+        "instance_id": "0b01001001__spectree-64",
+        "repo": "0b01001001/spectree",
+        "base_commit": "a091fab020ac26548250c907bae0855273a98778",
+        "version": "0.3",
+        "problem_statement": "[BUG]description for query paramters can not show in swagger ui\nHi, when I add a description for a schema used in query, it can not show in swagger ui but can show in Redoc\r\n```py\r\n@HELLO.route('/', methods=['GET'])\r\n@api.validate(query=HelloForm)\r\ndef hello():\r\n    \"\"\"\r\n    hello 注释\r\n    :return:\r\n    \"\"\"\r\n   return 'ok'\r\n\r\nclass HelloForm(BaseModel):\r\n    \"\"\"\r\n    hello表单\r\n    \"\"\"\r\n    user: str # 用户名称\r\n    msg: str = Field(description='msg test', example='aa')\r\n    index: int\r\n    data: HelloGetListForm\r\n    list: List[HelloListForm]\r\n```\r\n\r\n![截屏2020-10-12 下午7 54 52](https://user-images.githubusercontent.com/60063723/95743785-de70f480-0cc4-11eb-857b-fffd3d7e9cdd.png)\r\n![截屏2020-10-12 下午7 53 59](https://user-images.githubusercontent.com/60063723/95743805-e5980280-0cc4-11eb-99ae-11e6439bae02.png)\r\n\r\n\r\n",
+        "meta": {
+          "commit_name": "head_commit",
+          "failed_lite_validators": [
+            "has_hyperlinks",
+            "has_media",
+            "has_many_modified_files",
+            "has_many_hunks"
+          ],
+          "has_test_patch": true,
+          "is_lite": false,
+          "llm_score": {
+            "difficulty_score": 1,
+            "issue_text_score": 2,
+            "test_score": 0
+          },
+          "num_modified_files": 2
+        },
+        "license_name": "Apache License 2.0"
+      },
+      "source": "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+      "license": "CC BY 4.0 · Nebius SWE-rebench数据卡；本条上游0b01001001/spectree为Apache License 2.0，对应base_commit许可已附。原问题和meta保留，外链截图未镜像。",
+      "licensePath": "licenses/0b01001001-spectree-d6b71c2372.txt",
+      "split": "原版 default/test / 固定分片 / 第 1 行 / 0b01001001__spectree-64",
+      "excerpt": true,
+      "references": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+        "https://raw.githubusercontent.com/0b01001001/spectree/a091fab020ac26548250c907bae0855273a98778/LICENSE"
+      ]
+    },
+    {
+      "id": "12rambau__sepal_ui-347",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "instance_id": "12rambau__sepal_ui-347",
+        "repo": "12rambau/sepal_ui",
+        "base_commit": "4554f35da3fab21c32c35c4bd557ecfdec9c60c5",
+        "version": "2.9",
+        "problem_statement": "display a loading statebar when a layer is loading in the map \n## issue \r\nI experienced some issues with the FCDM module as the map is super slow to load (it uses a adaptative buffer, the more you zoom the slower it gets it's a nightmare). The consequence is that the user clicks frantically on the `zoom` `unzoom` btn and the layer never fully loads and they eventually break the app.\r\n\r\nI've looked into the loading widgets that exists in ipyleaflet and that's not very elegant (from my perspective).\r\n\r\n## current implementation\r\n\r\nI came up with the idea of overwriting the `add_layer` method to add a `StateBar` at the top left corner for every layer and dynamically show them when the tile are reloading. overwritting the `add_layer` method is super versatile as it's the basic function called by all the others (`add_ee_layer`, `addLayer`, `add_raster_layer` ... etc). \r\n\r\n- user doesn't change anything in the way object are added to the map\r\n- each time you add a layer, it adds a statebar writting \"loading \\<whatever\\>\"\r\n- the statebare is shown whenever the layer is loading (thank you traitlets)\r\n\r\n## questions\r\n\r\n- should we remove them when the layer is removed (overwritting remove_layer as well) ?\r\n- should the statebar always be displayed (and instead of changing viz, we could change loading trait) ?\r\n- do you think it could be useful in general ? \r\n\r\n## demo \r\n\r\nHere is a gif demo and the the code I used. \r\n\r\n\r\n![feature_demo](https://user-images.githubusercontent.com/12596392/142245503-4b78f635-9700-468c-9202-fa04a13de4b8.gif)\r\n\r\n```python\r\nfrom sepal_ui.mapping import SepalMap\r\nfrom sepal_ui import sepalwidgets as sw \r\nfrom ipyleaflet import WidgetControl\r\nimport ee\r\n\r\nee.Initialize()\r\n\r\n# create a custom statebar\r\nclass StateBar(sw.StateBar):\r\n    \r\n    def __init__(self, **kwargs):\r\n        \r\n        name = kwargs.pop(\"layer\", \"layer\")\r\n        kwargs[\"_metadata\"] = {\"layer\": name} \r\n        \r\n        super().__init__(**kwargs)\r\n        \r\n        self.msg = f\"Loading {name}\"\r\n        self.loading = True\r\n        \r\n    def activate(self, change):\r\n        \r\n        if change['new']:\r\n            self.show()\r\n        else:\r\n            self.hide()\r\n            \r\n        return\r\n\r\n# define a custom Map class\r\nclass Map(SepalMap):\r\n    \r\n    layer_state_list = []\r\n    \r\n    def add_layer(self, l):\r\n        \r\n        # call the original function\r\n        super().add_layer(l)\r\n        \r\n        # add a layer state object \r\n        state = StateBar(layer=l.name)\r\n        self.layer_state_list += [state]\r\n        self.add_control(WidgetControl(widget=state, position='topleft'))\r\n        \r\n        # link it to the layer state\r\n        #layer = next(l for l in self.layers if l.name == name)\r\n        l.observe(state.activate, \"loading\")\r\n        \r\n        return\r\n\r\n# create the map and zoom on congo\r\ntest_map = Map()\r\ntest_map.zoom = 10\r\ntest_map.center = [5.703447982149503, 28.32275390625] \r\n\r\n# load hansen & al ddataset\r\ndataset = ee.Image('UMD/hansen/global_forest_change_2020_v1_8')\r\ntreeCoverVisParam = {\r\n  \"bands\": ['treecover2000'],\r\n  \"min\": 0,\r\n  \"max\": 100,\r\n  \"palette\": ['black', 'green']\r\n}\r\ntest_map.addLayer(dataset, treeCoverVisParam, 'tree cover')\r\n\r\n# load the S2 RGB product (SR)\r\ndef maskS2clouds(image):\r\n\r\n    qa = image.select('QA60');\r\n    \r\n    # Bits 10 and 11 are clouds and cirrus, respectively.\r\n    cloudBitMask = 1 << 10;\r\n    cirrusBitMask = 1 << 11;\r\n\r\n    # Both flags should be set to zero, indicating clear conditions.\r\n    mask = (\r\n        qa\r\n        .bitwiseAnd(cloudBitMask).eq(0)\r\n        .And(qa.bitwiseAnd(cirrusBitMask).eq(0))\r\n    )\r\n\r\n    return image.updateMask(mask).divide(10000)\r\n\r\ndataset = (\r\n    ee.ImageCollection('COPERNICUS/S2_SR')\r\n    .filterDate('2020-01-01', '2020-01-30')\r\n    .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE',20))\r\n    .map(maskS2clouds)\r\n)\r\n\r\nvisualization = {\r\n  \"min\": 0.0,\r\n  \"max\": 0.3,\r\n  \"bands\": ['B4', 'B3', 'B2'],\r\n}\r\n\r\ntest_map.addLayer(dataset.mean(), visualization, 'RGB')\r\n\r\n# display the map\r\ntest_map\r\n```\r\n",
+        "meta": {
+          "commit_name": "head_commit",
+          "failed_lite_validators": [
+            "has_hyperlinks",
+            "has_media",
+            "has_added_files",
+            "has_many_modified_files",
+            "has_many_hunks"
+          ],
+          "has_test_patch": true,
+          "is_lite": false,
+          "llm_score": {
+            "difficulty_score": 2,
+            "issue_text_score": 1,
+            "test_score": 3
+          },
+          "num_modified_files": 3
+        },
+        "license_name": "MIT License"
+      },
+      "source": "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+      "license": "CC BY 4.0 · Nebius SWE-rebench数据卡；本条上游12rambau/sepal_ui为MIT License，对应base_commit许可已附。原问题和meta保留，外链截图未镜像。",
+      "licensePath": "licenses/12rambau-sepal-ui-bca6a309d4.txt",
+      "split": "原版 default/test / 固定分片 / 第 2 行 / 12rambau__sepal_ui-347",
+      "excerpt": true,
+      "references": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+        "https://raw.githubusercontent.com/12rambau/sepal_ui/4554f35da3fab21c32c35c4bd557ecfdec9c60c5/LICENSE.txt"
+      ]
+    },
+    {
+      "id": "12rambau__sepal_ui-411",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "instance_id": "12rambau__sepal_ui-411",
+        "repo": "12rambau/sepal_ui",
+        "base_commit": "179bd8d089275c54e94a7614be7ed03d298ef532",
+        "version": "2.6",
+        "problem_statement": "add a disabled trait on the datepicker\nI'm currently coding it in a module and the process of disabling a datepicker is uterly boring. I think we could add an extra trait to the layout and pilot the enabling and disabling directly from the built-in widget\r\n\r\n\r\n```python\r\nself.w_start = sw.DatePicker(label=\"start\", v_model=None)\r\n\r\n# disable both the slots (hidden to everyone) and the menu \r\nself.w_start.menu.v_slots[0][\"children\"].disabled = True\r\nself.w_start.menu.disabled = True\r\n```\r\n",
+        "meta": {
+          "commit_name": "head_commit",
+          "failed_lite_validators": [
+            "has_many_modified_files",
+            "has_many_hunks"
+          ],
+          "has_test_patch": true,
+          "is_lite": false,
+          "llm_score": {
+            "difficulty_score": 1,
+            "issue_text_score": 0,
+            "test_score": 2
+          },
+          "num_modified_files": 2
+        },
+        "license_name": "MIT License"
+      },
+      "source": "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+      "license": "CC BY 4.0 · Nebius SWE-rebench数据卡；本条上游12rambau/sepal_ui为MIT License，对应base_commit许可已附。原问题和meta保留，外链截图未镜像。",
+      "licensePath": "licenses/12rambau-sepal-ui-bca6a309d4.txt",
+      "split": "原版 default/test / 固定分片 / 第 3 行 / 12rambau__sepal_ui-411",
+      "excerpt": true,
+      "references": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+        "https://raw.githubusercontent.com/12rambau/sepal_ui/179bd8d089275c54e94a7614be7ed03d298ef532/LICENSE.txt"
+      ]
+    },
+    {
+      "id": "12rambau__sepal_ui-416",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "instance_id": "12rambau__sepal_ui-416",
+        "repo": "12rambau/sepal_ui",
+        "base_commit": "8b76805db051d6d15024bd9ec2d78502cd92132e",
+        "version": "2.6",
+        "problem_statement": "Interact with navigation drawers\nSometimes is useful to pass some data from the module model to the app environment and so far we do not have this implementation.\r\n\r\nWe can add two simple methods to the drawers so they can update their state with icons, badges, and so.\r\n",
+        "meta": {
+          "commit_name": "head_commit",
+          "failed_lite_validators": [
+            "has_many_modified_files",
+            "has_many_hunks"
+          ],
+          "has_test_patch": true,
+          "is_lite": false,
+          "llm_score": {
+            "difficulty_score": 1,
+            "issue_text_score": 2,
+            "test_score": 3
+          },
+          "num_modified_files": 2
+        },
+        "license_name": "MIT License"
+      },
+      "source": "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+      "license": "CC BY 4.0 · Nebius SWE-rebench数据卡；本条上游12rambau/sepal_ui为MIT License，对应base_commit许可已附。原问题和meta保留，外链截图未镜像。",
+      "licensePath": "licenses/12rambau-sepal-ui-bca6a309d4.txt",
+      "split": "原版 default/test / 固定分片 / 第 4 行 / 12rambau__sepal_ui-416",
+      "excerpt": true,
+      "references": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+        "https://raw.githubusercontent.com/12rambau/sepal_ui/8b76805db051d6d15024bd9ec2d78502cd92132e/LICENSE.txt"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "swe-rebench-spectree-64": {
+        "title": "Spectree query schema 描述",
+        "explanation": "交付目标：Swagger UI 中的查询参数说明应与 Redoc 一样可见。",
+        "prompt": "用户在 query schema 上为字段添加描述后，Swagger UI 不显示、Redoc 显示；任务涉及 Spectree 参数描述文档输出。\n\n原始记录开头：[BUG]description for query paramters can not show in swagger ui",
+        "referenceLabels": [
+          "固定原版 test 分片",
+          "上游基准提交的项目许可"
+        ]
+      },
+      "12rambau__sepal_ui-347": {
+        "title": "sepal_ui 图层加载状态",
+        "explanation": "交付目标：地图图层仍在加载时应显示状态反馈，避免用户误以为系统没有响应。",
+        "prompt": "地图图层加载期间应显示 loading statebar；原 issue 指出用户反复缩放会影响慢加载图层的状态。\n\n原始记录开头：display a loading statebar when a layer is loading in the map",
+        "referenceLabels": [
+          "固定原版 test 分片",
+          "上游基准提交的项目许可"
+        ]
+      },
+      "12rambau__sepal_ui-411": {
+        "title": "sepal_ui 日期选择禁用trait",
+        "explanation": "交付目标：日期选择器应能由模块显式禁用及恢复，不要求手工改动布局。",
+        "prompt": "请求为 DatePicker 增加 disabled trait，使调用方可从内置 widget 控制日期选择器启停。\n\n原始记录开头：add a disabled trait on the datepicker",
+        "referenceLabels": [
+          "固定原版 test 分片",
+          "上游基准提交的项目许可"
+        ]
+      },
+      "12rambau__sepal_ui-416": {
+        "title": "sepal_ui navigation drawer状态同步",
+        "explanation": "交付目标：导航抽屉应允许模块更新图标、徽标等状态。",
+        "prompt": "请求导航抽屉向应用环境暴露更新状态的方法，以便模块模型更新图标、徽标等状态。\n\n原始记录开头：Interact with navigation drawers",
+        "referenceLabels": [
+          "固定原版 test 分片",
+          "上游基准提交的项目许可"
+        ]
+      }
+    }
+  }
+}

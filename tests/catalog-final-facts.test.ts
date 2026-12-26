@@ -1,13 +1,8 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { entrySchema } from "../src/content/schema";
 
-function card(id: string) {
-  return entrySchema.parse(JSON.parse(
-    readFileSync(new URL("../content/benchmarks/" + id + ".json", import.meta.url), "utf8"),
-  ));
-}
+const card = readBenchmarkFixture;
 
 test("OpenVibeEval 的现行方法使用系数 8", () => {
   const entry = card("openvibeeval");

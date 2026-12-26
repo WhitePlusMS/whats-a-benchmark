@@ -1,0 +1,158 @@
+{
+  "id": "lohosearch",
+  "status": "published",
+  "name": "LoHoSearch",
+  "publisher": "美团 LongCat",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "agents",
+  "brandIds": [
+    "longcat"
+  ],
+  "order": 29450,
+  "year": 2026,
+  "releaseDate": "2026-06-11",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://tech.meituan.com/2026/07/24/LongCat-LoHoSearch.html",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2606.12837v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/LoHoSearch.csv",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2606.12837v1#A4",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/meituan-longcat/LoHoSearch/blob/f4f79d4327d2fb50c07fc11f71d48afb2cd4aaf4/README.md",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s4"
+    ],
+    "dataset": [
+      "s3"
+    ],
+    "scoring": [
+      "s2",
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s5",
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多条线索交叉检索能力",
+      "tags": [
+        "长链搜索",
+        "证据核对"
+      ],
+      "version": "论文 v1 评测协议",
+      "sourceLabels": {
+        "s1": "LongCat 项目介绍",
+        "s2": "初版论文",
+        "s3": "固定数据文件",
+        "s4": "附录 D 公开案例",
+        "s5": "数据卡"
+      },
+      "summary": "给 AI 分散在歌曲、人物和教育经历中的线索，让它逐条查证，找出能同时满足这些条件的对象。",
+      "task": "用网页检索回答需要多步推理的短答案问题。",
+      "instructions": {
+        "input": "自然语言问题与搜索工具。",
+        "output": "能同时符合各分支约束的短答案。",
+        "environment": "运行时不提供出题使用的知识图谱。"
+      },
+      "dataset": {
+        "summary": "固定文件包含密文问题、密文答案与披露提醒。",
+        "scale": [
+          "CSV 含 544 条记录。"
+        ],
+        "splits": [
+          "以发布文件为准，案例来自论文。"
+        ],
+        "fields": [
+          "question",
+          "answer",
+          "canary"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可下载密文文件，按作者约定使用，公开案例见附录。"
+      ],
+      "reuse": {
+        "license": "数据卡标注 MIT，并附题目披露限制。",
+        "scope": "仅引用论文附录 D 的公开示例，中文概述三条线索并列出论文给出的专辑名。",
+        "boundaries": [
+          "不公开数据行的明文题目或答案。"
+        ]
+      },
+      "examples": "论文附录 D 公开了一道专辑检索题，可以先按三条线索查证，再对照作者给出的专辑名。",
+      "scoring": {
+        "name": "短答案正确率",
+        "description": "初版基线用两套判题提示，分别由 GPT-4.1 和 Qwen2.5-32B 判断答案，再平均两组结果。"
+      },
+      "limits": [
+        {
+          "text": "搜索工具、调用次数和裁判配置都会影响可比性。",
+          "refs": [
+            "s1",
+            "s2",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

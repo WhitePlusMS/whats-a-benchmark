@@ -1,0 +1,169 @@
+{
+  "id": "bluejay-callm",
+  "status": "published",
+  "name": "CALLM",
+  "publisher": "Bluejay Labs",
+  "aliases": [
+    "Conversational AI LLM Bench",
+    "Bluejay CALLM"
+  ],
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "agents",
+  "brandIds": [
+    "bluejay-labs"
+  ],
+  "order": 29290,
+  "year": 2026,
+  "releaseDate": "2026-11-13",
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://getbluejay.ai/blog/introducing-callm-the-conversational-ai-llm-bench",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://research.getbluejay.ai/benchmarks/callm/methodology",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://research.getbluejay.ai/benchmarks/callm/tasks/customer-support/T2-H3",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/bluejay-ai-dev/callm-bench/blob/e9499f0c9138e2e4ca64ca48e35827078683df9b/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://research.getbluejay.ai/benchmarks/callm/leaderboard",
+      "role": "leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s2",
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "模拟来电中的客服业务办理",
+      "tags": [
+        "客服智能体",
+        {
+          "ref": "tool-calling"
+        },
+        {
+          "ref": "multi-turn"
+        }
+      ],
+      "version": "Bluejay Labs 首发版",
+      "sourceLabels": {
+        "s1": "Bluejay 首发公告",
+        "s2": "模拟通话与验收规则",
+        "s3": "零售退货任务和对话",
+        "s4": "官方环境与 MIT 许可",
+        "s5": "模型成绩与延迟"
+      },
+      "summary": "模拟来电里夹着听写错误。AI 要听懂顾客想办什么，调用工具完成操作，还要在多次通话中稳定办对。",
+      "task": "在医疗、法律和零售客服环境中完成指定业务。",
+      "instructions": {
+        "input": "带模拟听写噪声的来电文字、客服规则及可用工具。",
+        "output": "逐轮回复、工具调用、必要的转接和最终业务记录。",
+        "environment": "使用模拟来电者与独立业务环境，每次重新执行任务。"
+      },
+      "dataset": {
+        "summary": "同一批固定业务分别重复执行，检查结果是否稳定。",
+        "scale": [
+          "180 项任务，每项 5 次，每个模型共 900 通。"
+        ],
+        "splits": [
+          "按行业、业务场景和难度组织。"
+        ],
+        "fields": [
+          "任务编号",
+          "工具参数",
+          "转接顺序",
+          "数据库终态"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "官网可看代表性轨迹，复跑环境见官方仓库。"
+      ],
+      "reuse": {
+        "license": "官方环境代码使用 MIT 许可。",
+        "scope": "本站仅转述公开任务，提供原始记录定位。",
+        "boundaries": [
+          "仅转述模拟业务，不转载网页录音或完整客服对话。"
+        ]
+      },
+      "examples": "顾客想退掉上周买的耳机，附原始出处。",
+      "scoring": {
+        "name": "pass⁵",
+        "description": "单次要同时通过工具与参数、规定转接顺序和数据库终态检查。五次全通过才算完成一项，最后计算完成的任务占比。"
+      },
+      "limits": [
+        {
+          "text": "这里的输入是文字。首个回复或工具调用的延迟不能直接当作用户听见声音的等待时间。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

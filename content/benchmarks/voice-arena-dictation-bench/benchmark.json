@@ -1,0 +1,187 @@
+{
+  "id": "voice-arena-dictation-bench",
+  "status": "published",
+  "name": "Voice Arena Dictation Bench",
+  "publisher": "Voice Arena",
+  "aliases": [
+    "Voice Arena Dictation Benchmark",
+    "VoiceArena Dictation Dataset",
+    "Dictation Bench"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "voice-arena"
+  ],
+  "order": 604,
+  "year": 2026,
+  "releaseDate": "2026-11",
+  "verifiedAt": "2026-12-05",
+  "updatedAt": "2026-12-05",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://voicearena.com/dictation-bench",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://voicearena.com/__l5e/assets-v1/e3b73104-9f2c-436d-bd32-6bc81deff56e/VoiceArena_Dictation_Benchmark_Methodology.pdf",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/data/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/VoiceArenaAI/AMEND/tree/69c8b9d5ba75c48bca58f1c3d50fb4683123378a",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://wisprflow.ai/research/voice-arena",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s8",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4"
+    ],
+    "instructions": [
+      "s2",
+      "s4"
+    ],
+    "dataset": [
+      "s5",
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s6"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s4",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s8"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "带改口的口述整理成可用文稿",
+      "tags": [
+        {
+          "ref": "speech-recognition"
+        },
+        "口述转写",
+        {
+          "ref": "english"
+        }
+      ],
+      "version": "公开 test；榜单统计另列",
+      "sourceLabels": {
+        "s1": "Voice Arena 官方听写榜单",
+        "s2": "官方方法白皮书（2026 年 11 月）",
+        "s3": "作者公开数据集入口",
+        "s4": "固定版本：划分、字段与许可",
+        "s5": "原始 Parquet：公开 test 第 3 行 dict_0014",
+        "s6": "固定版 AMEND 评分工具",
+        "s7": "Wispr Flow 采用 Voice Arena 结果的研究报告",
+        "s8": "CC BY-NC 4.0 许可证"
+      },
+      "summary": "把有重复、口头语和中途改口的美式英语口述整理成稿，统计评审认为无需再编辑的比例。",
+      "task": "听一段口述，转成说话者最终想写下来的文本，不回答录音中的问题。",
+      "instructions": {
+        "input": "英语口述音频，可能含语气词、重启和临时改口。",
+        "output": "可直接使用的英文文本，保留最终意图并规范数字、网址和标点等书写形式。",
+        "environment": "官方方法是在桌面端比较听写工具的最终草稿，不是给模型文字提示后问答。"
+      },
+      "dataset": {
+        "summary": "作者公开 test 有 151 段美式英语录音，每段有逐字转录和意图文本。",
+        "scale": [
+          "151 段；约 0.73 小时，覆盖七种口述用途。"
+        ],
+        "splits": [
+          "公开 default/test：151 段；榜单整套及此次案例的计分成员身份未核实。"
+        ],
+        "fields": [
+          "本例选取 id、domain、audio_length_s、spoken_text、intended_text 以及同题录音。"
+        ],
+        "files": [
+          "固定版本 data/test-00000-of-00001.parquet，第 3 行（从 0 计为 2）。"
+        ]
+      },
+      "requirements": [
+        "固定公开 test 免登录读取，不能据此假定当前榜单完整数据可取得。"
+      ],
+      "reuse": {
+        "license": "Voice Arena 作者公开数据集：CC BY-NC 4.0。",
+        "scope": "站内仅非商业展示一条公开测试记录和同一段音频。音频从下载的 FLAC 转码为 MP3；不剪辑，不保存人口属性字段。",
+        "boundaries": [
+          "数据许可不等于榜单、其他语料或品牌的转载许可。"
+        ]
+      },
+      "examples": "可直接听公开测试录音，逐字稿在原始数据，参考结果列出意图文本。",
+      "scoring": {
+        "name": "ZER（越高越好）及 AMEND（越低越好）",
+        "description": "论文的 ZER 是无需编辑的草稿比例：五位模型评委中至少三位认为无需改动。AMEND 衡量需要编辑的字符比例，主结果使用 Claude Opus 5.5。公开评分工具不等于用单评委复现五票 ZER。"
+      },
+      "limits": [
+        {
+          "text": "此评价侧重美式英语桌面口述文本，不能外推到其他语言、会议转写或单纯逐字识别。榜单成绩与公开 test 规模不同；公开样例不是某工具的实测输出。",
+          "refs": [
+            "s4",
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

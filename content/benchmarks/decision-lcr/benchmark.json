@@ -1,0 +1,180 @@
+{
+  "id": "decision-lcr",
+  "status": "published",
+  "name": "Decision LCR",
+  "publisher": "Subquadratic",
+  "aliases": [
+    "Decision LCR v1.0",
+    "SubQ Decision LCR"
+  ],
+  "kind": "derivative",
+  "categoryId": "context",
+  "brandIds": [
+    "subquadratic"
+  ],
+  "order": 24611,
+  "year": 2026,
+  "releaseDate": "2026-10-12",
+  "verifiedAt": "2026-12-03",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/subq-ai/decision-lcr",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/subquadratic-ai/decision-longctx-evals/blob/f598fd2010a9c978e0ac072c238c63226fbebb91/docs/decision-lcr.md",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/subq-ai/decision-lcr/blob/b92d3923886a13f8cc9c6acd10ef733d07d5d167/items.jsonl#L46",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/subq-ai/decision-lcr/blob/b92d3923886a13f8cc9c6acd10ef733d07d5d167/documents.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/tree/9a77ef56b717057ade24ceab4d273712a0b4f19e",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/sammy143/decision-models-eval#experiment-2-results",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s7",
+      "url": "https://subq.ai/introducing-subq-snap",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s7"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "长文多部分选择题的整题全对率",
+      "tags": [
+        "长文本",
+        "多文档",
+        {
+          "ref": "multiple-choice"
+        }
+      ],
+      "version": "首发公开协议 / 100 题",
+      "sourceLabels": {
+        "s1": "发布方数据卡与评分",
+        "s2": "正式方法固定版",
+        "s3": "题目与答案固定版",
+        "s4": "文档固定清单",
+        "s5": "原版数据入口",
+        "s6": "外部全量文档对照",
+        "s7": "10 月 12 日首发报告"
+      },
+      "summary": "把 AA-LCR 的长文档题改成多项选择，AI 要为每个小问挑一个选项，同一题所有小问都答对才算通过。",
+      "task": "阅读长文档后，从每个子问题的备选答案中选择一项。",
+      "instructions": {
+        "input": "按清单顺序装配的长文档、题面与候选选项。",
+        "output": "为同一题的每个部分选出一个答案。",
+        "environment": "按三个选项轮转顺序独立评估；文档来自固定 AA-LCR 版本。"
+      },
+      "dataset": {
+        "summary": "100 个问题拆成 118 个子题；测试题与文档清单公开，原文档不由该数据卡提供。",
+        "scale": [
+          "100 题、118 个子题；报道的上下文范围约为 72K–115K tokens。"
+        ],
+        "splits": [
+          "items.jsonl 是 test；documents.json 指明原文档顺序与校验值。"
+        ],
+        "fields": [
+          "question_id、part、instructions、question、options、answer、canary。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "从发布方取得题目与文档清单；原始财报另遵循其来源条款。"
+      ],
+      "reuse": {
+        "license": "题目与选项为 Apache 2.0。",
+        "scope": "本站展示同题 A、B 的原始字段和中文说明；附参考选项。",
+        "boundaries": [
+          "上游众多文档分别授权；本站不镜像其全文。"
+        ]
+      },
+      "examples": "默认展示同一题 42 的两部分问题和所需文档类型，并列出参考选项。",
+      "scoring": {
+        "name": "整题全对率（AON）",
+        "description": "每轮内同题所有子问题均答对才得分；先平均三个轮转，再平均 100 题。"
+      },
+      "limits": [
+        {
+          "text": "多项选择的分数不可与 AA-LCR 开放式回答、AA Decision Index 或其他版本直接比较。",
+          "refs": [
+            "s1",
+            "s7"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "发布方的首发比较是 Snap 整文 74.0、Jev 分块 48.0，输入策略不同。另有外部使用同协议评估的公开记录，不把对照转述为本站实跑。",
+          "refs": [
+            "s7"
+          ]
+        }
+      }
+    }
+  }
+}

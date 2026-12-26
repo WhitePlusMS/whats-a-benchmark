@@ -1,10 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-
-const ROOT = process.cwd();
-const BENCHMARKS_DIR = path.join(ROOT, "content", "benchmarks");
+import { listBenchmarkFixtureIds, readBenchmarkFixture } from "./fixtures/benchmark";
 
 // PR #54 has its own dedicated stacked PR branches (tests/pr54-audit-regression.test.ts).
 // Excluding those 50 IDs here keeps Stage 1-4 branches conflict-free with PR #54 until merged.
@@ -27,14 +23,12 @@ const DEFENSIVE_BOILERPLATE_RE =
 const UNPINNED_GITHUB_RAW_RE =
   /^https:\/\/(?:raw\.githubusercontent\.com|github\.com)\/[^/]+\/[^/]+\/(?:blob|raw|tree)\/(?:main|master)\//;
 
-const nonPr54Files = fs
-  .readdirSync(BENCHMARKS_DIR)
-  .filter((f) => f.endsWith(".json") && !PR54_BENCHMARK_IDS.has(f.replace(/\.json$/, "")));
+const nonPr54Ids = listBenchmarkFixtureIds().filter((id) => !PR54_BENCHMARK_IDS.has(id));
 
 test("All non-PR54 cards keep officialDefinition.summary <= 80 chars and clean non-empty limitations", () => {
-  for (const file of nonPr54Files) {
-    const id = file.replace(/\.json$/, "");
-    const card = JSON.parse(fs.readFileSync(path.join(BENCHMARKS_DIR, file), "utf8"));
+  assert.ok(nonPr54Ids.length > 0);
+  for (const id of nonPr54Ids) {
+    const card = readBenchmarkFixture(id);
     const summary: string = card.officialDefinition?.summary ?? "";
     assert.ok(summary.length > 0 && summary.length <= 80, `${id} summary length=${summary.length}`);
 
@@ -51,10 +45,9 @@ test("All non-PR54 cards keep officialDefinition.summary <= 80 chars and clean n
 });
 
 test("All non-PR54 cards pin sample.source, forbid *_excerpt keys, and avoid spoilers/dup explanations/boilerplate", () => {
-  for (const file of nonPr54Files) {
-    const id = file.replace(/\.json$/, "");
-    const card = JSON.parse(fs.readFileSync(path.join(BENCHMARKS_DIR, file), "utf8"));
-    const samples: Array<Record<string, any>> = card.sampleSet?.samples ?? [];
+  for (const id of nonPr54Ids) {
+    const card = readBenchmarkFixture(id);
+    const samples = card.sampleSet?.samples ?? [];
     const seenExplanations = new Set<string>();
 
     for (const [idx, sample] of samples.entries()) {
@@ -74,8 +67,8 @@ test("All non-PR54 cards pin sample.source, forbid *_excerpt keys, and avoid spo
         }
       }
 
+      const alt = "alt" in sample && typeof sample.alt === "string" ? sample.alt : "";
       if (
-        sample.type !== "mcq" &&
         sample.type !== "choice" &&
         typeof sample.answer === "string" &&
         sample.answer.length >= 3
@@ -85,7 +78,7 @@ test("All non-PR54 cards pin sample.source, forbid *_excerpt keys, and avoid spo
           `${id}.samples[${idx}].explanation leaks answer`,
         );
         assert.ok(
-          !(sample.alt ?? "").includes(sample.answer),
+          !alt.includes(sample.answer),
           `${id}.samples[${idx}].alt leaks answer`,
         );
       }
@@ -98,7 +91,7 @@ test("All non-PR54 cards pin sample.source, forbid *_excerpt keys, and avoid spo
         seenExplanations.add(sample.explanation);
       }
 
-      for (const field of ["prompt", "explanation", "license"]) {
+      for (const field of ["prompt", "explanation", "license"] as const) {
         if (typeof sample[field] === "string") {
           assert.doesNotMatch(
             sample[field],

@@ -1,0 +1,240 @@
+{
+  "id": "artificial-analysis-search-index",
+  "status": "published",
+  "name": "Artificial Analysis Search Index",
+  "publisher": "Artificial Analysis",
+  "aliases": [
+    "AA Search Index",
+    "Artificial Analysis 搜索指数",
+    "AA 搜索指数",
+    "Search API Bench"
+  ],
+  "kind": "suite",
+  "track": "specialized",
+  "categoryId": "infra-perf",
+  "brandIds": [
+    "artificial-analysis"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-08-18",
+  "verifiedAt": "2026-11-25",
+  "updatedAt": "2026-11-25",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://artificialanalysis.ai/articles/search-api",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://artificialanalysis.ai/methodology/search-api",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://artificialanalysis.ai/methodology/search-api#index-components",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://artificialanalysis.ai/methodology/search-api#deepsearchqa",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://artificialanalysis.ai/agents/search-api",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/google/deepsearchqa/blob/b2623f8653065c2672de6d941fc5434cd652376c/DSQA-full.csv",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/google/deepsearchqa/blob/b2623f8653065c2672de6d941fc5434cd652376c/README.md",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s5"
+    ],
+    "dataset": [
+      "s3",
+      "s7"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s5",
+      "refs": [
+        "s2",
+        "s5",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s2",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s6",
+      "refs": [
+        "s4",
+        "s6"
+      ]
+    }
+  },
+  "composition": {
+    "refs": [
+      "s3",
+      "s1"
+    ],
+    "members": [
+      {
+        "entryId": "deepsearchqa",
+        "weight": 1
+      },
+      {
+        "entryId": "browsecomp",
+        "weight": 1
+      },
+      {
+        "entryId": "aa-omniscience",
+        "weight": 1
+      }
+    ]
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "搜索 API 的答题质量提升",
+      "tags": [
+        {
+          "ref": "composite-index"
+        },
+        "搜索 API",
+        "网页检索",
+        "供应商对比"
+      ],
+      "version": "官方 Search API 方法（未标版本号）",
+      "sourceLabels": {
+        "s1": "2026-08-18 AA 搜索指数首发",
+        "s2": "AA 搜索 API 官方方法",
+        "s3": "三项评测范围与指标",
+        "s4": "AA 实施的 DeepSearchQA 评测范围",
+        "s5": "AA 搜索 API 官方榜单",
+        "s6": "Google 固定公开 eval 文件 DSQA-full.csv",
+        "s7": "Google 固定数据卡与 Apache-2.0 声明"
+      },
+      "summary": "让同一个模型分别接入不同搜索服务，比较联网和不联网时的答题表现，三项问答指标等权计分。",
+      "task": "比较同一个智能体配接不同搜索 API 时的回答质量，另以同模型不搜索的一次作答作基线。",
+      "instructions": {
+        "input": "三个组成集各自的检索或事实问题；指数不另出题。常规供应商通过检索与网页读取工具提供外部信息。",
+        "output": "提交单个答案或答案集合，由该组成项的规则判分；Stirrup 流程未在 25 轮内提交最终答案则计零。",
+        "environment": "常规供应商使用固定 GPT-5.6 Luna（medium）与 Stirrup，最多 25 轮，搜索每次最多 10 条结果。无搜索基线直接单次作答；榜单另列使用 OpenAI 自带搜索工具的一次调用，不走 Stirrup。"
+      },
+      "dataset": {
+        "summary": "使用完整公开 DeepSearchQA eval（900 题）、私有 AA-Omniscience（600 题）和 BrowseComp 困难子集（200 题）。",
+        "scale": [
+          "DeepSearchQA：900 题；AA-Omniscience：6 个领域各 100 题；BrowseComp：从 1,266 题中取困难的 200 题。"
+        ],
+        "splits": [
+          "DeepSearchQA 为完整公开 eval；AA-Omniscience 为私有保留题；BrowseComp 记作 n200，本站未推定逐题成员。"
+        ],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [
+        "官方公开方法和榜单；Google 完整 eval 可下载。AA-Omniscience 600 题未公开，不能用公开示例代替；本站没有已核对的 BrowseComp n200 逐题清单。"
+      ],
+      "reuse": {
+        "license": "指数不单独发布统一题库或许可；所展示的 DeepSearchQA 原题及参考答案适用 Google 数据卡声明的 Apache-2.0。",
+        "scope": "由成员页复用一条 Google 公开原题与参考答案；不复制 AA 供应商运行输出或题目引用的第三方网页。",
+        "boundaries": [
+          "不将许可扩展到其他组成题集、第三方网页、检索轨迹或评审输出。"
+        ]
+      },
+      "examples": "默认展示完整公开 eval 中已有的 DeepSearchQA 原题和 Google 标注；它不是指数独立题、AA 某供应商的运行记录或指数得分。",
+      "scoring": {
+        "name": "三项答案质量指标等权平均",
+        "description": "DeepSearchQA 取题均 F1，BrowseComp 取简短答案准确率，AA-Omniscience 取准确率（不是 Net Score 或幻觉率）。三项各占三分之一，结果用 0–100 表示；成本与耗时单列，不计入质量指数。"
+      },
+      "limits": [
+        {
+          "text": "比较的是固定模型和流程下的搜索 API，不是模型排行榜；结果不代表换用其他模型或流程后仍保持同样排序。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        },
+        {
+          "text": "只有 DeepSearchQA 在这里使用完整公开 eval；不能把 AA-Omniscience 公开例题或 BrowseComp 原版示例当成各自运行子集的题。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "三项均由 GPT-5.6 Luna（medium）按各组成项规则判分；答题模型也固定为 GPT-5.6 Luna（medium）。",
+          "refs": [
+            "s2"
+          ]
+        },
+        "comparison": {
+          "text": "对照同模型无搜索基线观察回答质量增益；成本和耗时独立用于取舍，不当作指数权重。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        "versionChanges": {
+          "text": "2026-08-18 是指数首发日期。当前榜单会增加供应商、更新结果；榜单数据日期不等于指数发布或新版本。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      },
+      "members": {
+        "deepsearchqa": {
+          "group": "深度检索问答",
+          "detail": "完整公开 eval 900 题；单次作答，由裁判对答案项计 F1，再按题平均。默认案例是该范围内的一道原题。"
+        },
+        "browsecomp": {
+          "group": "困难网页检索",
+          "detail": "1,266 题中的困难 n200，比较简短答案准确率；本站未核对逐题成员。"
+        },
+        "aa-omniscience": {
+          "group": "事实问答",
+          "detail": "私有 600 道保留题，6 个领域各 100 题；只计准确率，不用 Net Score 或幻觉率。"
+        }
+      }
+    }
+  }
+}

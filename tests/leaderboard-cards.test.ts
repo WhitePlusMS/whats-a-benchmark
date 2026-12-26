@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { entrySchema } from "../src/content/schema";
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 
 function card(id: string) {
-  return entrySchema.parse(JSON.parse(readFileSync(
-    new URL("../content/benchmarks/" + id + ".json", import.meta.url), "utf8",
-  )));
+  return entrySchema.parse(readBenchmarkFixture(id));
 }
 
 test("Open ASR 首屏介绍榜单，LibriSpeech 只作为标注清楚的成员记录", () => {

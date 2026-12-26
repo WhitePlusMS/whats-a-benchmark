@@ -1,0 +1,205 @@
+{
+  "id": "blink",
+  "status": "published",
+  "name": "BLINK",
+  "publisher": "BLINK 论文作者团队",
+  "aliases": [
+    "BLINK Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "blink-benchmark"
+  ],
+  "order": 1470,
+  "year": 2024,
+  "releaseDate": "2024-04-18",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://zeyofu.github.io/blink/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/html/2404.12390v4",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2404.12390",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/zeyofu/BLINK_Benchmark",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/eval/evaluate.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/eval/saved_outputs/GPT4V/Multi-view%20Reasoning.json",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/OasisYang/Wild6D",
+      "role": "access"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct#visual-perception",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s11",
+      "url": "https://github.com/facebookresearch/MMRB2/blob/7ff0552cf298441af5ebbabea634b682ef04afee/benchmark/reasoning_response_only.json",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s5",
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s7"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s6",
+        "s9"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5",
+        "s9",
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "一眼就能看出的视觉感知",
+      "tags": [
+        {
+          "ref": "visual-reasoning"
+        },
+        "空间关系",
+        "图像比较"
+      ],
+      "version": "原版 · 采用论文 v4 的数据口径",
+      "sourceLabels": {
+        "s1": "BLINK 官方项目",
+        "s2": "BLINK 论文 v4",
+        "s3": "首版预印本",
+        "s4": "官方评测与评分仓库",
+        "s5": "原始数据集",
+        "s6": "同题官方双图 · 验证集第 1 条",
+        "s7": "作者评分脚本",
+        "s8": "官方 GPT-4V 的同题存档",
+        "s9": "两帧上游 Wild6D",
+        "s10": "Microsoft Phi-4-multimodal 正式评测",
+        "s11": "Meta MMRB2 · 同题响应偏好（不是 BLINK 分数）"
+      },
+      "summary": "给 AI 一张或多张图片配一道选择题，问相对深度、两图对应、多视角方向等，按每类题的准确率看成绩。",
+      "task": "观察题目给出的视觉材料，从选项中选出符合图片证据的判断。",
+      "instructions": {
+        "input": "按子任务给出一至多张图像、问题和选项。",
+        "output": "选出一个答案，供评分器核对。",
+        "environment": "视觉问答；按子任务计算正确率，再对各子任务等权平均。"
+      },
+      "dataset": {
+        "summary": "原论文 v4 表 1 报告 1,901 条验证、1,906 条测试题。",
+        "scale": [
+          "14 个视觉子任务。"
+        ],
+        "splits": [
+          "当前示例来自 val，不是 test。HF 描述与论文的测试计数有差异，本卡按论文表 1。"
+        ],
+        "fields": [
+          "idx",
+          "question",
+          "image_1",
+          "image_2",
+          "choices",
+          "answer"
+        ],
+        "files": [
+          "HF 数据查看器提供图像和验证题；官方仓库保存验证及测试的预测记录。"
+        ]
+      },
+      "requirements": [
+        "原题双图可到作者查看器看。本站不转载来自 Wild6D 的帧。"
+      ],
+      "reuse": {
+        "license": "BLINK 数据卡标 Apache-2.0；Wild6D 原图的复用不由此继承。",
+        "scope": "转述问题并展示原始选项及标签；双图仅用官方查看器链接。",
+        "boundaries": [
+          "不转载原图或 Meta 生成的裁切图。"
+        ]
+      },
+      "examples": "可读真实验证题及原选项；完成题目需打开作者托管的同题原图。",
+      "scoring": {
+        "name": "各子任务准确率的宏平均",
+        "description": "对每个子任务比较抽取的选项和金标，然后等权平均；不是把所有记录合在一起算总体正确率。"
+      },
+      "limits": [
+        {
+          "text": "两帧方向判断不等于估计准确的相机位姿或外参。Microsoft 模型卡的总表与细表不可混用。",
+          "refs": [
+            "s2",
+            "s10"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "contractnli",
+  "status": "published",
+  "name": "ContractNLI",
+  "publisher": "Yuta Koreeda、Christopher D. Manning（Hitachi America / Stanford NLP）",
+  "aliases": [
+    "Contract NLI",
+    "合同自然语言推断"
+  ],
+  "kind": "original",
+  "categoryId": "medical-legal",
+  "topicId": "law",
+  "brandIds": [
+    "stanford-nlp"
+  ],
+  "order": 1983,
+  "year": 2021,
+  "releaseDate": "2021-10-05",
+  "verifiedAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://stanfordnlp.github.io/contract-nli/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2110.01799v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/domallen/ContractNLI/blob/c008640dcd0f63434e59d379dde5b3a4d513dea7/test.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://stanfordnlp.github.io/contract-nli/#license",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://aclanthology.org/2021.findings-emnlp.164/",
+      "role": "paper"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+      "role": "definition"
+    },
+    {
+      "id": "s9",
+      "url": "https://arxiv.org/html/2110.01799#S4.SS2",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s3"
+    ],
+    "scoring": [
+      "s2",
+      "s1",
+      "s9"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "jev-decision-index",
+      "refs": [
+        "s7",
+        "s8"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "判断合同条款并指出原文依据",
+      "tags": [
+        "合同审阅",
+        "自然语言推断",
+        "证据定位"
+      ],
+      "version": "原始 ContractNLI",
+      "sourceLabels": {
+        "s1": "作者项目入口",
+        "s2": "首版论文",
+        "s3": "作者原始数据",
+        "s4": "定位案例的固定数据",
+        "s5": "原数据许可",
+        "s6": "ACL 正式论文",
+        "s7": "inclusionAI 模型卡：公开采用记录",
+        "s8": "Decision Index 0.3 协议",
+        "s9": "原论文 §4.2 计分定义"
+      },
+      "summary": "逐条判断英文保密协议支持、反驳还是没有提到指定说法，并标出原文依据，结果不构成法律意见。",
+      "task": "对每个命题作三分类，并定位支持或反驳它的文本片段。",
+      "instructions": {
+        "input": "一份英文保密协议及预定义命题。",
+        "output": "Entailment、Contradiction 或 NotMentioned；对已提及命题标出证据片段。",
+        "environment": "离线文本审阅，不提供法律结论或办理合同事务。"
+      },
+      "dataset": {
+        "summary": "围绕保密协议（NDA）的固定命题，判断合同原文是否支持、否定或没有提及该命题，并定位原文证据。",
+        "scale": [
+          "论文报告共 607 份合同，17 个预定义命题。"
+        ],
+        "splits": [
+          "作者公开 train、dev 与 test；固定官方 test.json 实读 123 份合同。"
+        ],
+        "fields": [
+          "documents、labels；合同含 text、spans、annotation_sets；单命题标注含 choice 和 spans。"
+        ],
+        "files": [
+          "作者 ZIP 内含 train.json、dev.json、test.json、LICENSE、TERMS 等。"
+        ]
+      },
+      "requirements": [
+        "作者公开发布；可按案例定位作者原始测试数据。"
+      ],
+      "reuse": {
+        "license": "CC BY 4.0；按照作者包 LICENSE 与 TERMS 署名。",
+        "scope": "按作者许可和署名要求，仅展示以下测试片段及对应标注。",
+        "boundaries": [
+          "不复制完整题库，不把原版样例当成衍生版本的同一条实际跑分记录。"
+        ]
+      },
+      "examples": "站内展示作者提供的测试输入和参考答案。",
+      "scoring": {
+        "name": "推断准确率与证据定位 mAP / P@R80",
+        "description": "三分类报告准确率，另报告支持和矛盾两类 F1；证据定位报告平均精度均值 mAP，以及召回率达到 80% 时的精确率 P@R80。"
+      },
+      "limits": [
+        {
+          "text": "只覆盖英文保密协议和固定命题，不代表一般合同审查，也不是法律意见。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "relations": {
+        "jev-decision-index": {
+          "label": "被公开指数采用",
+          "detail": "指数适配原任务；本站展示原版测试记录，不把它等同于本次模型跑分的题目。"
+        }
+      }
+    }
+  }
+}

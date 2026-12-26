@@ -1,0 +1,221 @@
+{
+  "id": "finbenchmark",
+  "status": "published",
+  "name": "Finance Benchmark",
+  "publisher": "FinanceBenchmark 项目",
+  "aliases": [
+    "FinBenchmark",
+    "FinanceBenchmark (finbenchmark.ai)",
+    "FinanceBenchmark"
+  ],
+  "kind": "original",
+  "categoryId": "work",
+  "brandIds": [
+    "finbenchmark"
+  ],
+  "order": 442,
+  "year": 2026,
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://finbenchmark.ai/methodology",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/gaschwanden/finbenchmark",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://finbenchmark.ai/",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/gaschwanden/finbenchmark/blob/main/harness/finbench/schemas.py",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/gaschwanden/finbenchmark/tree/main/tasks",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/gaschwanden/finbenchmark/main/TASKS.md",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://raw.githubusercontent.com/gaschwanden/finbenchmark/cd6e04b41189f54b4195cea116486d2fef6ca70a/TASKS.md",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/gaschwanden/finbenchmark/blob/cd6e04b41189f54b4195cea116486d2fef6ca70a/LICENSE",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s2",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s2",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s8"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s2",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "金融知识与数值计算的准确性",
+      "tags": [
+        {
+          "ref": "finance"
+        },
+        "业务工作",
+        "数值验证",
+        "代码执行",
+        "综合指标"
+      ],
+      "version": "Harness 0.2.0；v1 / v2 / v2.1 / v3",
+      "sourceLabels": {
+        "s1": "FinanceBenchmark 官方方法",
+        "s2": "FinanceBenchmark 官方仓库",
+        "s3": "FinanceBenchmark 官方榜单",
+        "s4": "FinanceBenchmark 官方任务和结果 schema",
+        "s5": "FinanceBenchmark 官方任务目录",
+        "s6": "已核验官方来源 · data",
+        "s7": "2026-10-19 核验的官方原始记录",
+        "s8": "2026-10-19 核验的官方原始记录"
+      },
+      "summary": "题目涉及金融知识选择、数值计算、衍生品定价和信贷承销，AI 要交出一个能被机器核对的选择、数值或代码。",
+      "task": "完成资本计算、衍生品定价、信贷、估值和投资组合等任务。",
+      "instructions": {
+        "input": "金融情景、任务参数和相关材料。",
+        "output": "按 type 返回选择答案、数值、可执行代码、符合 output_schema 的 JSON、Markdown 表格、SQL 或政策/rubric 回答；评分器提取 parsed_answer。",
+        "environment": "官方 harness；方法页描述温度 0、每题 3 次运行，按任务容差或参考实现验证。"
+      },
+      "dataset": {
+        "summary": "仓库全集列出 119 题、17 类；v2 方法页对应 73 题、8 域。不同 task set 不能混用。",
+        "scale": [
+          "仓库全任务目录：119 题、17 类；v2：73 题、8 域。"
+        ],
+        "splits": [
+          "每类有 3 个保留任务，公开目录并非完整榜单评测集。"
+        ],
+        "fields": [
+          "Task 核心字段为 id、category、type、prompt；可选 context、answer、choices、tolerance、reference_fn、params_seed、difficulty、source。",
+          "v3 扩展 business_function、modality、output_schema、rubric、expected_json、expected_markdown_table、adversarial_tags、private_holdout；答案和 reference_fn 属于验证依据。",
+          "TaskAttempt 记录 task_id、run_index、raw_response、parsed_answer、passed、score、error、latency_ms、input_tokens、output_tokens、confidence 和 abstained。"
+        ],
+        "files": [
+          "tasks/<category>/tasks.json；quant 另有 tasks_v21.json。harness/finbench/reference_answers.py 与 scoring.py 实现参考数值和判分。",
+          "results/ 的 RunResult 保存 harness_version、task_set_version、runs_per_task、temperature、category_scores 和每次 attempts。"
+        ]
+      },
+      "requirements": [
+        "公开任务可读取；保留任务位于未随仓库发布的目录。"
+      ],
+      "reuse": {
+        "license": "MIT · Copyright (c) 2026 Gideon Aschwanden；适用于官方仓库的作者原创任务文档。",
+        "scope": "所选 TASKS.md 中作者发布的合成数据任务及概念题；不转载 IFRS 等第三方标准正文。",
+        "boundaries": [
+          "原始目录的正确选项、数值与容差保持原值；不声称本次运行过评分器。"
+        ]
+      },
+      "examples": "5 条案例来自作者公开任务目录，可查看原题及参考值；公开案例不能代表榜单中的保留任务。",
+      "scoring": {
+        "name": "Tasks passed / Finance Index",
+        "description": "Tasks passed 是三次尝试中至少成功一次的题目占比，官网将其称为 Pass@1，不能解释为标准单次成功率。Finance Index 对未饱和类别等权平均；另报三次成功次数均值和 95% bootstrap 置信区间。"
+      },
+      "limits": [
+        {
+          "text": "官网 Pass@1 的命名与常见单次成功率含义不同；比较须同时说明 task set 和运行次数。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "身份由 finbenchmark.ai 的官方 GitHub 链接核实；与 FinanceBench 和 financebenchmark.ai 不是同一条目。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "5 条案例核对至作者固定版 TASKS.md，来自其中的 v1 知识与分析任务。保留每题原始 Markdown 和作者标记，仅在本站单独整理题面与参考答案；未运行评分器或接触保留任务。",
+          "refs": [
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "text": "作者仓库已记录 2026 年 7 月的结果；不同任务集与 harness 更新并行，未确认本卡项目的统一首发日期。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "按题型使用答案匹配、数值容差、参考函数或结构验证；每次 passed/score/error 单独保存，先区分 API 错误与答案失败。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        },
+        "comparison": {
+          "text": "官网 Pass@1 实为三次至少成功一次；同时读取 consistency 与 task_set_version，Finance Index 对未饱和类别等权，不能用总正确题数反推。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      }
+    }
+  }
+}

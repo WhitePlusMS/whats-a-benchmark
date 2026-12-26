@@ -1,0 +1,201 @@
+{
+  "id": "warc-bench",
+  "status": "published",
+  "name": "WARC-Bench",
+  "publisher": "Uniphore",
+  "aliases": [
+    "WARCBench",
+    "WARC Bench"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "uniphore"
+  ],
+  "order": 24250,
+  "year": 2025,
+  "releaseDate": "2025-10-10",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/pyproject.toml",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/LICENSE-BrowserGym",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2510.09872",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://sanjari-orb.github.io/warc-bench/",
+      "role": "access"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test_whitelist.json",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s4",
+      "s7"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s1",
+        "s7"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "网页存档回放中的短程界面操作",
+      "tags": [
+        "网页操作",
+        "WARC 存档",
+        "GUI 智能体",
+        "程序化判分"
+      ],
+      "version": "未编号版本 · main 180f07ce",
+      "sourceLabels": {
+        "s1": "WARC-Bench 仓库说明（固定版）",
+        "s2": "MIT 许可声明（pyproject）",
+        "s3": "vendor 的 BrowserGym 许可",
+        "s4": "test 划分任务配置（固定版）",
+        "s5": "论文（arXiv 2510.09872）",
+        "s6": "项目站",
+        "s7": "固定版本参与测试的 192 个任务 ID"
+      },
+      "summary": "在可回放的网页存档中操作，例如把滑块拖到 75%，任务结束后由脚本检查界面状态。",
+      "task": "任务给一句界面目标（如把侧栏滑块拖到 75%），智能体在回放的存档页面里操作，结束时由该任务的断言脚本核对页面状态。",
+      "instructions": {
+        "input": "一条短程界面目标，外加该任务绑定的 .wacz 存档与起始 URL；goal 文本通常只描述要达成的界面状态。",
+        "output": "浏览器内的实际操作（点击、输入、滚动、拖拽等），任务结束时页面状态须满足该任务的断言脚本。",
+        "environment": "WARC 回放服务器加 Playwright Chromium，经 BrowserGym 环境注册；每个任务对应一个存档文件。"
+      },
+      "dataset": {
+        "summary": "论文和 README 报告共 438 项；固定版测试配置有 201 条记录（200 个不同任务 ID），其中白名单保留 192 个 ID。",
+        "scale": [
+          "README 记 438 个任务，覆盖日期选择、容器滚动、下拉菜单、多步表单与动态内容等子任务类型。"
+        ],
+        "splits": [
+          "实验分别报告开发与测试成功率；固定版测试白名单保留 192 个 ID，不等于配置文件原始行数。"
+        ],
+        "fields": [
+          "每条任务含 task_id、env（存档路径 data_path、起始 URL）、goal 与 eval（eval_type 与 evaluate_scripts 断言脚本）。"
+        ],
+        "files": [
+          "benchmark*.json 任务配置，以及 environments/web_archives/<站点>/ 下的 .wacz 存档，例如 svelte_toolbar.wacz。"
+        ]
+      },
+      "requirements": [
+        "仓库公开、无需登录即可读任务配置与断言脚本；本地跑测需自建 WARC 回放服务器并安装 Playwright Chromium。"
+      ],
+      "reuse": {
+        "license": "MIT（README 的 License 节与 pyproject 的 license = {text = \"MIT\"}；作者字段记为 Orby Team）。",
+        "scope": "仅转载一条公开任务的配置字段（task_id、goal、起始 URL、存档路径与断言脚本）及 README 中与该机制相关的说明。",
+        "boundaries": [
+          "仓库在该 commit 下没有根 LICENSE 文件，MIT 只由 README 与 pyproject 声明；本站据此标注，不代作者补写版权行。",
+          "vendor 进仓库的三个 BrowserGym 文件按 Apache-2.0（Copyright 2024 ServiceNow）单独授权，不在 MIT 范围内。",
+          ".wacz 存档内的页面内容版权属于各原始站点，MIT 不覆盖其再发布。"
+        ]
+      },
+      "examples": "展示 benchmark_test.json 首条任务（online.0）的完整配置与断言脚本，完整 WARC 存档及浏览器环境需按官方仓库说明获取。",
+      "scoring": {
+        "name": "轨迹级成功率（程序化 reward）",
+        "description": "README 的模型表按轨迹级成功率给分，取 3 次运行平均；CUA 表示经模型自带的计算机操作脚手架运行。"
+      },
+      "limits": [
+        {
+          "text": "README 的 192 个测试任务与同版本白名单一致。原始测试配置另有 201 条记录、200 个不同 ID；online.206 出现两次，不能把配置行数当成实际计分题数。",
+          "refs": [
+            "s1",
+            "s4",
+            "s7"
+          ]
+        },
+        {
+          "text": "test 成绩只在白名单列出的任务上有效，README 说明白名单文件同时记录被排除的任务及原因。",
+          "refs": [
+            "s1",
+            "s7"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "固定 commit 180f07ce 的 benchmark_test.json 由 raw.githubusercontent.com 实抓，129,101 字节；逐条键名一致，本条取第 1 条 online.0。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "取证笔记曾把顶层 environments/benchmark.json 当作路径，该路径在仓库中不存在；任务配置实际在 src/orby/subtask_benchmark/environments/ 下。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}
