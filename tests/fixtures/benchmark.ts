@@ -1,17 +1,30 @@
+import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { readPilotSamples } from "../../scripts/pilot-samples";
-import { readFileSync } from "node:fs";
-import { projectPilot, pilotBenchmarkIds } from "../../scripts/pilot-entry";
+import { readBenchmarkSamples } from "../../scripts/benchmark-samples";
+import { readFileSync, readdirSync } from "node:fs";
+import { projectBenchmark } from "../../scripts/benchmark-entry";
 
-export { pilotBenchmarkIds };
 const directory = new URL("../../content/benchmarks/", import.meta.url);
 
-export function readPilotBenchmarkFixture(id: string) {
-  const path = new URL(`${id}/benchmark.json`, directory);
-  return projectPilot(JSON.parse(readFileSync(path, "utf8")), readPilotSamples(fileURLToPath(new URL(".", path))));
+export function listBenchmarkFixtureIds() {
+  return readdirSync(directory, { withFileTypes: true })
+    .filter((item) => item.isDirectory())
+    .map((item) => item.name)
+    .sort();
 }
 
-export function readBenchmarkFixture(id: string): unknown {
-  if (pilotBenchmarkIds.has(id)) return readPilotBenchmarkFixture(id);
-  return JSON.parse(readFileSync(new URL(`${id}.json`, directory), "utf8"));
+export function readBenchmarkFixtureText(id: string) {
+  return readFileSync(new URL(`${id}/benchmark.json`, directory), "utf8");
+}
+
+export function readBenchmarkFixture(id: string) {
+  const cardDirectory = new URL(`${id}/`, directory);
+  const value: unknown = JSON.parse(readBenchmarkFixtureText(id));
+  return projectBenchmark(value, readBenchmarkSamples(fileURLToPath(cardDirectory)));
+}
+
+export function readBenchmarkSampleFixture(id: string) {
+  const { sampleSet } = readBenchmarkFixture(id);
+  assert.ok(sampleSet, `${id} 应有样例`);
+  return { benchmarkId: id, ...sampleSet };
 }

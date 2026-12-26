@@ -1,0 +1,228 @@
+{
+  "id": "frontier-memory",
+  "status": "published",
+  "name": "FrontierMemory",
+  "publisher": "Letta",
+  "aliases": [
+    "Frontier Memory"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "brandIds": [
+    "letta"
+  ],
+  "order": 24260,
+  "year": 2026,
+  "releaseDate": "2026-10-21",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.frontiermemory.com/blog/v1/",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://www.frontiermemory.com/changelog/",
+      "role": "release"
+    },
+    {
+      "id": "s4",
+      "url": "https://www.frontiermemory.com/tasks/awilix-release-tier-explicit/",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://www.frontiermemory.com/tasks/",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/letta-ai/frontier-memory-corpus",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://hub.harborframework.com/datasets/letta-ai/frontier-memory",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://x.com/Letta_AI/status/2112957074644873289",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "gated",
+      "sourceRef": "s6",
+      "refs": [
+        "s2",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2",
+        "s1",
+        "s4",
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "智能体记忆对任务完成率的提升",
+      "tags": [
+        {
+          "ref": "long-term-memory"
+        },
+        "智能体记忆",
+        "持续学习"
+      ],
+      "version": "FrontierMemory 1.0 首发；榜单 v1.1 语料；公开工具默认 v1.2",
+      "sourceLabels": {
+        "s1": "FrontierMemory 1.0 研究博客",
+        "s2": "官方仓库说明（固定版）",
+        "s3": "变更日志（语料 v1.1）",
+        "s4": "单题页（Awilix Release Tier）",
+        "s5": "15 题清单",
+        "s6": "gated 语料数据集",
+        "s7": "Harbor Hub 任务包 v1.2",
+        "s8": "Letta 首发公告"
+      },
+      "summary": "一个智能体整理过去的任务记录，另一个读取这些记忆，再看编程和办公任务的通过率是否提高。",
+      "task": "记忆系统先读取固定轨迹语料、写出记忆目录；再由任务智能体用该目录尝试 15 道下游任务，按 verifier 判定通过，并与无记忆对照比较。",
+      "instructions": {
+        "input": "固定语料（版本化的轨迹集）与 15 个目标任务；记忆生成阶段只允许访问记忆模型的 API。",
+        "output": "一个记忆目录，随后是任务智能体在各任务上的交付物，是否通过由任务自带的 verifier 判定。",
+        "environment": "Harbor 任务，可用 Docker 或 Modal；记忆生成限 6 小时，期间禁止网页浏览。"
+      },
+      "dataset": {
+        "summary": "15 道下游任务改编自 DeepSWE、SkillsBench、AutomationBench、APEX-Agents、EnterpriseOps-Gym 和 BigCodeBench。",
+        "scale": [
+          "15 道下游任务；榜单日志记 v1.1 有 750 条轨迹；固定版工具 README 记 800 条，默认用 v1.2 语料。"
+        ],
+        "splits": [
+          "1.0 首发协议、榜单 v1.1 和工具默认 v1.2 不混用；v1.1 榜单更新后用新语料重跑各组。"
+        ],
+        "fields": [
+          "官方单题页分别列出任务、为何需要记忆、额外验收规则及按模型组合和推理强度展示的结果。"
+        ],
+        "files": [
+          "语料默认标签 v1.2；下游任务包为 Harbor Hub 中的 letta-ai/frontier-memory（v1.2 标签）。"
+        ]
+      },
+      "requirements": [
+        "HF 语料需接受条款并登录后才能读；官方条款限评估用途，并限制在 gated 存储库之外再发布。Harbor 任务包是独立入口。"
+      ],
+      "reuse": {
+        "license": "代码为 Apache-2.0（© 2026 Letta）；语料在 HF 标 cc-by-4.0，但为 gated，需接受条款。",
+        "scope": "只转述公开单题页上的任务与验收，并保留一小段验收原文；不展示轨迹内容或内部记忆。",
+        "boundaries": [
+          "HF 条款限制语料用途为评估，不用于训练或微调，也不能在公开存储库转载。",
+          "Apache-2.0 只覆盖相应代码；改编任务的原始许可见仓库 THIRD_PARTY_NOTICES.md。"
+        ]
+      },
+      "examples": "可在站内阅读 Awilix 同题的变更目标和验收条件；完整历史轨迹不公开，展示不是可运行任务包。",
+      "scoring": {
+        "name": "严格任务通过率",
+        "description": "各任务用自身 verifier 判定成功或失败，并与无记忆条件对照。v1.1 榜单的汇总分取三次独立运行的均值，并报告标准差。"
+      },
+      "limits": [
+        {
+          "text": "单题页同时显示不同记忆模型、任务模型和推理强度，表内组合的平均分不是模型整体能力。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "1.0 博客、v1.1 语料与 v1.2 任务包是三代口径，跨代分数不可直接比较。",
+          "refs": [
+            "s3",
+            "s2",
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "单题页、博客与 changelog 均于 2026-11-27 实抓；单题页 HTML 410,850 字节，去掉脚本与标签后取正文节选。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "语料本体未下载：HF 元数据的 gated 为 auto，需接受条款后才能读取轨迹或记忆样本。",
+          "refs": [
+            "s6"
+          ]
+        },
+        {
+          "text": "2026-12-01 对照发布公告、官方任务页、榜单变更日志和固定仓库。保留原 Awilix 案例及入口；将重复的长引用改为同题转述，验收只保留短引，避免默认页面给出源轨迹里的参考策略。800 是公开索引的输入文件数和当前固定说明（未单独读取受控轨迹正文或验证 v1.1 的 750 条内容）。",
+          "refs": [
+            "s8",
+            "s4",
+            "s6",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "2026-10-21 是 Letta 公布 1.0 的日期；10 月 29 日公布 v1.1 语料及榜单重跑。固定工具文档的默认语料及 Harbor 任务包都已到 v1.2，不把首发日期作后两版日期。",
+          "refs": [
+            "s8",
+            "s1",
+            "s3",
+            "s2",
+            "s7"
+          ]
+        }
+      }
+    }
+  }
+}

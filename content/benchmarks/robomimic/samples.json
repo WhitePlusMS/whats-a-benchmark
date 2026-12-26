@@ -1,0 +1,147 @@
+{
+  "retrievedAt": "2026-12-06",
+  "samples": [
+    {
+      "id": "robomimic-tool-hang-sim-config",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "repo": "ARISE-Initiative/robomimic",
+        "revision": "d309eaecc18acf4152a830a895a6984b8ac71b05",
+        "tasks": [
+          "lift",
+          "can",
+          "square",
+          "transport",
+          "tool_hang",
+          "lift_real",
+          "can_real",
+          "tool_hang_real"
+        ],
+        "rollout": {
+          "enabled": true,
+          "n": 50,
+          "horizon": 400,
+          "rate": 50,
+          "terminate_on_success": true
+        },
+        "observation_low_dim": [
+          "robot0_eef_pos",
+          "robot0_eef_quat",
+          "robot0_gripper_qpos",
+          "object"
+        ],
+        "tool_hang_cameras": [
+          "side_view",
+          "wrist_view"
+        ]
+      },
+      "source": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json",
+      "license": "MIT · Stanford Vision and Learning Lab / ARISE Initiative。",
+      "licensePath": "licenses/robomimic-mit.txt",
+      "split": "Tool Hang (PH) · 200 条专家示教",
+      "excerpt": true,
+      "assets": [
+        {
+          "kind": "video",
+          "path": "videos/robomimic-tool-hang.mp4",
+          "source": "https://robomimic.github.io/assets/videos/playback_tool_hang_se_trim.mp4"
+        }
+      ]
+    },
+    {
+      "id": "robomimic-can-obs-and-real",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "dataset_types": {
+          "MG": {
+            "source": "SAC agent checkpoints",
+            "rollouts_per_ckpt": 300,
+            "lift_total": 1500,
+            "can_total": 3900
+          },
+          "PH": {
+            "operators": 1,
+            "demos_per_task": 200
+          },
+          "MH": {
+            "operators": 6,
+            "tiers": [
+              "worse",
+              "okay",
+              "better"
+            ],
+            "demos_per_task": 300
+          },
+          "Paired": {
+            "task": "can",
+            "pairs": 100,
+            "total_demos": 200
+          }
+        },
+        "study_real_bc_rnn_success_rate": {
+          "Lift_Real": 0.967,
+          "Can_Real": 0.733,
+          "Can_Real_no_wrist": 0.433,
+          "Tool_Hang_Real": 0.033
+        }
+      },
+      "source": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/scripts/download_datasets.py",
+      "license": "MIT · Stanford Vision and Learning Lab / ARISE Initiative。",
+      "licensePath": "licenses/robomimic-mit.txt",
+      "split": "Can (Sim / Real) · 多模态观测与实机评测",
+      "excerpt": true,
+      "assets": [
+        {
+          "kind": "video",
+          "path": "videos/robomimic-obs-can.mp4",
+          "source": "https://robomimic.github.io/assets/videos/obs_can_trim.mp4"
+        },
+        {
+          "kind": "video",
+          "path": "videos/robomimic-can-real.mp4",
+          "source": "https://robomimic.github.io/assets/videos/can_eval_success_bright.mp4"
+        },
+        {
+          "kind": "image",
+          "path": "images/robomimic-dataset-overview.png",
+          "width": 1863,
+          "height": 920,
+          "source": "https://robomimic.github.io/assets/images/dataset_overview.png"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "robomimic-tool-hang-sim-config": {
+        "title": "高精度装配仿真任务：Tool Hang (PH) 与标准配置",
+        "explanation": "展示 robomimic Tool Hang (PH) 官方仿真演示录像与默认 bc.json 评测及观测配置字段。",
+        "prompt": "机器人需抓取 L 形工具并精准插挂至支架细杆上，属于 robomimic 中难度最高的多阶段精密插入装配仿真任务；默认训练配置采用 50 回合、400 步上限与成功即终止评测协议。",
+        "media": {
+          "videos/robomimic-tool-hang.mp4": {
+            "caption": "robomimic 官方研究页 Tool Hang (PH) 仿真任务演示录像。"
+          }
+        }
+      },
+      "robomimic-can-obs-and-real": {
+        "title": "视觉观测与真机迁移：Can (Sim Obs / Real Eval)",
+        "explanation": "汇总 robomimic 官方研究页的 Can 视觉观测流、Can (Real) 实机 73.3% 成功率视频片段以及三类数据来源示意图。",
+        "prompt": "对比 Can 任务在仿真中的前视与腕部双相机视觉输入，以及 BC-RNN 策略在物理机械臂上的真实抓放执行与数据采集体量划分（MG / PH / MH）。",
+        "media": {
+          "videos/robomimic-obs-can.mp4": {
+            "caption": "Can 任务仿真双视角观测输入示例（前视主视角与腕部相机）。"
+          },
+          "videos/robomimic-can-real.mp4": {
+            "caption": "Can (Real) 真机评测实拍录像（官方论文 BC-RNN 成功率 73.3%）。"
+          },
+          "images/robomimic-dataset-overview.png": {
+            "alt": "robomimic 三类数据集构成示意图：Machine Generated (MG)、Proficient Human (PH) 与 Multi-Human (MH)",
+            "caption": "robomimic 三种示教数据来源与每任务轨迹规模对比图。"
+          }
+        }
+      }
+    }
+  }
+}

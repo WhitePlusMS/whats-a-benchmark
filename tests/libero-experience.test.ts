@@ -3,9 +3,9 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 import { sampleSchema } from "../src/content/schema";
 import { sampleSourceText } from "../src/lib/sampleSourceText";
-import { readPilotBenchmarkFixture } from "./fixtures/benchmark";
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 
-const entry = readPilotBenchmarkFixture("libero");
+const entry = readBenchmarkFixture("libero");
 const [demo, run] = entry.sampleSet!.samples;
 
 test("LIBERO defaults to train; third-party result stays independent and external-only", () => {

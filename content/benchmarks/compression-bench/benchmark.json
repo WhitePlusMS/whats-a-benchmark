@@ -1,0 +1,164 @@
+{
+  "id": "compression-bench",
+  "status": "published",
+  "name": "compression_bench",
+  "publisher": "Meta",
+  "aliases": [
+    "Compression Bench"
+  ],
+  "kind": "original",
+  "categoryId": "coding",
+  "brandIds": [
+    "compression-bench"
+  ],
+  "order": 28201,
+  "year": 2026,
+  "verifiedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/src/compression_bench/corpora.py#L118-L130",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/facebookresearch/compression_bench/blob/ed0eedad49d4bcbad4c82687f61338695e9a803e/results/cedict/gpt-6-2-astra__12hmax_gpt-6-2-astra.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://facebookresearch.github.io/compression_bench/",
+      "role": "leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s4"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "写最小程序逐字节还原整个文件",
+      "tags": [
+        "代码优化",
+        "无损压缩",
+        "WebAssembly"
+      ],
+      "version": "公开十项语料与 12 小时榜",
+      "sourceLabels": {
+        "s1": "项目说明与运行方式",
+        "s2": "语料定义",
+        "s3": "cedict 单次运行记录",
+        "s4": "官方榜单和语料列表"
+      },
+      "summary": "给 AI 一份现成文件，让它写个 WebAssembly 程序，按原样吐出每个字节，再比较程序缩到多小。",
+      "task": "把数据和还原逻辑一起放进一个 WebAssembly 模块，在指定资源预算内输出完整文件。",
+      "instructions": {
+        "input": "一份固定语料及运行时接口、内存与指令限制。",
+        "output": "提交 submission.wasm，运行后通过 env.emit 按原顺序输出所有字节。",
+        "environment": "固定 Wasmtime 环境执行。公开榜采用 mini-SWE-agent，每题行动时间上限 12 小时。"
+      },
+      "dataset": {
+        "summary": "每种语料独立计分，覆盖词典、网页代码、日志、音频和模型权重等。",
+        "scale": [
+          "10 项文件还原任务"
+        ],
+        "splits": [
+          "每份文件对应一个实例"
+        ],
+        "fields": [
+          "corpus 标识语料，module_bytes 是提交大小，mismatched_bytes 记录错配量。"
+        ],
+        "files": [
+          "cedict_ts.u8 是词典任务使用的文件。"
+        ]
+      },
+      "requirements": [
+        "按语料分别下载上游数据，再运行构建命令生成评测文件。"
+      ],
+      "reuse": {
+        "license": "项目代码 MIT，语料分别适用上游许可",
+        "scope": "评测程序与下载的原始文件分别管理。",
+        "boundaries": [
+          "这里只列尺寸和运行结果，未分发词典内容。"
+        ]
+      },
+      "examples": "可对照词典文件大小、模块大小和错配记录复算压缩比。",
+      "scoring": {
+        "name": "压缩比的调和平均数",
+        "description": "先验证程序能否完整还原文件，再用原文件字节数除以程序字节数。总榜对各文件压缩比取调和平均。"
+      },
+      "limits": [
+        {
+          "text": "专为一个文件写的还原程序无法直接代表在未知文件上的通用压缩效果。",
+          "refs": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "比较榜单时需对齐时间、指令和内存预算。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      }
+    }
+  }
+}

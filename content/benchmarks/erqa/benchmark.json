@@ -1,0 +1,188 @@
+{
+  "id": "erqa",
+  "status": "published",
+  "name": "ERQA",
+  "publisher": "Google DeepMind",
+  "aliases": [
+    "Embodied Reasoning QA"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "google-deepmind"
+  ],
+  "order": 28008,
+  "year": 2025,
+  "releaseDate": "2025-03-25",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/embodiedreasoning/ERQA",
+      "role": "code"
+    },
+    {
+      "id": "s2",
+      "url": "https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2503.20020",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/LICENSE",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3",
+      "s2"
+    ],
+    "instructions": [
+      "s4",
+      "s7"
+    ],
+    "dataset": [
+      "s4",
+      "s6"
+    ],
+    "scoring": [
+      "s7"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s8"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s5",
+        "s6"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实物理场景中的具身推理",
+      "tags": [
+        {
+          "ref": "embodied-reasoning"
+        },
+        "轨迹推理",
+        "动作推理",
+        "空间指向",
+        {
+          "ref": "visual-question-answering"
+        }
+      ],
+      "version": "Gemini Robotics 初版随附 ERQA（400 题 TFRecord）",
+      "sourceLabels": {
+        "s1": "ERQA 官方 GitHub 仓库",
+        "s2": "Gemini Robotics 官方发布博客",
+        "s3": "Gemini Robotics 技术报告（arXiv:2503.20020）",
+        "s4": "ERQA 仓库 README（5bba4882）",
+        "s5": "ERQA 官方 TFRecord 数据文件（5bba4882）",
+        "s6": "ERQA 官方加载脚本（5bba4882）",
+        "s7": "ERQA 官方评测脚本（5bba4882）",
+        "s8": "ERQA CC-BY-4.0 许可（5bba4882）"
+      },
+      "summary": "给 AI 一张或多张真实场景照片和一道四选一题，考它判断物体位置、指向和空间关系，只按选项字母对不对判分。",
+      "task": "输入单张或多张真实场景图像以及对应问题与 A/B/C/D 选项，直接输出唯一正确选项字母。",
+      "instructions": {
+        "input": "经 TFRecord 解析得到的单张或多张 JPEG/PNG 图像（按 `visual_indices` 交错排布）与带选项的英文问题文本。",
+        "output": "仅输出单个正确选项字母（A、B、C 或 D），不附带多余文本。",
+        "environment": "静态多模态具身推理评测；官方 `eval_harness.py` 支持单图与多图题型及各 `question_type` 分项统计。"
+      },
+      "dataset": {
+        "summary": "官方 `data/erqa.tfrecord` 以 TF Example 形式封装真实机器人与日常物理场景多项选择题。",
+        "scale": [
+          "官方发布包含约 400 道具身推理多项选择题，覆盖轨迹推理、动作推理、指向、多视角等能力维度。"
+        ],
+        "splits": [
+          "单一评测集（`data/erqa.tfrecord`），无独立公开训练划分。"
+        ],
+        "fields": [
+          "question、image/encoded、answer、question_type、visual_indices。"
+        ],
+        "files": [
+          "embodiedreasoning/ERQA 仓库提供 `data/erqa.tfrecord`、`loading_example.py` 与 `eval_harness.py`。"
+        ]
+      },
+      "requirements": [
+        "公开仓库直接包含 `data/erqa.tfrecord` 数据文件、解析示例脚本及评测脚本。"
+      ],
+      "reuse": {
+        "license": "CC-BY-4.0 · embodiedreasoning/ERQA 仓库根目录 LICENSE 声明采用 Creative Commons Attribution 4.0 International。",
+        "scope": "从固定 commit SHA 的官方 `data/erqa.tfrecord` 解码展示两条原题文本、选项、答案标签及原始图像。",
+        "boundaries": [
+          "仅收录官方原版 ERQA（`embodiedreasoning/ERQA`），不含外部社区衍生的 ERQA-Plus 变体。"
+        ]
+      },
+      "examples": "已从官方固定 commit 的 `data/erqa.tfrecord` 直接解码出轨迹推理与空间指向两条图文选择题。",
+      "scoring": {
+        "name": "精确匹配准确率（Exact-Match Accuracy）",
+        "description": "官方 `eval_harness.py` 将模型输出去除末尾句号与首尾空白并转小写后，与单字母 `answer` 做严格字符串相等匹配；同时分别汇报单图题、多图题及各 `question_type` 准确率。"
+      },
+      "limits": [
+        {
+          "text": "官方评测脚本采用去除句号后的单字母精确匹配，若模型输出包含多余解释文本而未做选项抽取会被判错；此外部分外部榜单存在非官方重构或衍生扩展版本，横向比较需确认使用原始 `erqa.tfrecord` 口径。",
+          "refs": [
+            "s7",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

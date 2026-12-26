@@ -1,0 +1,190 @@
+{
+  "id": "frames",
+  "status": "published",
+  "name": "FRAMES",
+  "publisher": "Google DeepMind",
+  "aliases": [
+    "Factuality Retrieval And reasoning MEasurement Set",
+    "FRAMES benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "brandIds": [
+    "google-deepmind"
+  ],
+  "order": 600,
+  "year": 2024,
+  "releaseDate": "2024-09-19",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2409.12941",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://aclanthology.org/2025.naacl-long.243/",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "跨多篇维基百科文章的多跳问答",
+      "tags": [
+        "RAG",
+        {
+          "ref": "retrieval"
+        },
+        "多跳问答"
+      ],
+      "version": "原版 test；数据修订 58d9fb6",
+      "sourceLabels": {
+        "s1": "Google FRAMES 固定版本数据卡",
+        "s2": "Google FRAMES 固定 test.tsv",
+        "s3": "FRAMES 论文（2024-09）",
+        "s4": "FRAMES 正式论文（NAACL 2025）"
+      },
+      "summary": "每道题都要在 2 到 15 篇维基百科文章里找线索，把分散的事实拼起来才能答对，只看最终答案对不对。",
+      "task": "将事实可靠性、检索和推理放在端到端 RAG 问答任务中检验。",
+      "instructions": {
+        "input": "自然语言问题；参考答案、参考网页和推理标签作为评测数据提供，不默认随问题输入。",
+        "output": "针对问题给出自由文本答案。",
+        "environment": "检索配置属于实验条件：无检索、BM25、oracle 文档与多步检索不能视为同一协议。"
+      },
+      "dataset": {
+        "summary": "公开测试集包含问题、参考答案、证据网页和推理类型；证据文章正文不随 TSV 发布。",
+        "scale": [
+          "824 道问题；每题涉及 2–15 篇文章。"
+        ],
+        "splits": [
+          "test.tsv：原版测试集。"
+        ],
+        "fields": [
+          "空列名（行索引）",
+          "Prompt",
+          "Answer",
+          "wikipedia_link_1…wikipedia_link_11+",
+          "reasoning_types",
+          "wiki_links"
+        ],
+        "files": [
+          "test.tsv"
+        ]
+      },
+      "requirements": [
+        "公开 test.tsv 可直接读取；固定版本 58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef。"
+      ],
+      "reuse": {
+        "license": "Google 数据卡声明 Apache-2.0。",
+        "scope": "本站展示测试集原始记录及其证据链接，不转载 Wikipedia 正文。",
+        "boundaries": [
+          "数据卡许可不等于所有链接网页或媒体采用相同许可。"
+        ]
+      },
+      "examples": "站内展示已核对的公开具体任务，原始材料与本站说明分开。",
+      "scoring": {
+        "name": "最终答案准确率",
+        "description": "原论文用模型裁判判断自由文本回答是否与参考答案等价，并统计答对比例，不要求逐字匹配。"
+      },
+      "limits": [
+        {
+          "text": "Wikipedia 证据页会更新。检索实验应区分 Wikipedia 快照、实时页面及直接提供参考文章的条件。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "text": "检索条件会影响准确率：无检索、BM25、多步检索和直接提供参考文章不能作为同一条件比较。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "固定 test.tsv 共 824 行，已逐字段核对站内 3 条测试记录和各自的参考 URL。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "text": "2024-09-19 为首次公开的预印本及数据版本；正式论文于 2025 年 NAACL 发表。",
+          "refs": [
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "作者用 Gemini 1.5 Pro（0514）核验模型自动判分与人工评分的一致性；其他榜单可能采用不同裁判。",
+          "refs": [
+            "s4"
+          ]
+        }
+      }
+    }
+  }
+}

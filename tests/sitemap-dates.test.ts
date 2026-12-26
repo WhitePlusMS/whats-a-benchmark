@@ -90,3 +90,68 @@ test("目录迁移保留页面日期，后续内容修改更新受影响的页�
   assert.equal(updated.get(""), "2026-12-08T00:00:00.000Z");
   assert.equal(updated.get("benchmarks/libero/"), "2026-12-05T00:00:00.000Z");
 });
+
+test("共享媒体、品牌素材和标签搬迁保留日期，实际修改只传播到引用方", (context) => {
+  const root = mkdtempSync(join(tmpdir(), "sitemap-shared-"));
+  context.after(() => rmSync(root, { recursive: true, force: true }));
+  const git = (args: string[], env = process.env) =>
+    execFileSync("git", args, { cwd: root, stdio: "pipe", env });
+  const write = (file: string, data: string) => {
+    const path = join(root, file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, data);
+  };
+  const commit = (day: number) => {
+    git(["add", "-A"]);
+    const date = `2026-12-0${day}T00:00:00Z`;
+    git(["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", date],
+      { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
+  };
+  const sampleSet = {
+    samples: [{
+      licensePath: "licenses/demo.txt",
+      assets: [{ kind: "image", path: "images/shared.png", alt: "截图", width: 1, height: 1 }],
+    }],
+  } satisfies NonNullable<Parameters<typeof sitemapDates>[0][number]["sampleSet"]>;
+  const entries = [
+    { id: "media", status: "published", category: "reasoning", sampleSet, brandIds: ["demo"] },
+    { id: "literal", status: "published", category: "reasoning" },
+  ] satisfies Parameters<typeof sitemapDates>[0];
+  const route = "benchmarks/media/";
+  const other = "benchmarks/literal/";
+  const card = '{"text":{"zh-CN":{"tags":[{"ref":"vision"}]}}}';
+  const tag = '{"vision":{"zh-CN":"视觉","en":"Vision"}}';
+  git(["init", "-q"]);
+  write("content/benchmarks/media.json", "{}");
+  write("content/benchmarks/literal/benchmark.json", '{"text":{"zh-CN":{"tags":["图像"]}}}');
+  write("content/assets/images/shared.png", "image");
+  write("content/assets/licenses/demo.txt", "license");
+  write("content/assets/logos/demo.svg", "logo");
+  write("content/brands.json", '[{"id":"demo","file":"logos/demo.svg"}]');
+  write("content/pilot-tags.json", tag);
+  commit(1);
+  const first = sitemapDates(entries, root);
+  rmSync(join(root, "content/benchmarks/media.json"));
+  write("content/benchmarks/media/benchmark.json", card);
+  write("content/benchmarks/media/samples.json", "{}");
+  rmSync(join(root, "content/assets/images/shared.png"));
+  write("content/assets/shared/images/shared.png", "image");
+  rmSync(join(root, "content/pilot-tags.json"));
+  write("content/dictionaries/tags.json", tag);
+  commit(2);
+  assert.deepEqual(sitemapDates(entries, root), first);
+  write("content/assets/shared/images/shared.png", "replaced image");
+  commit(3);
+  assert.equal(sitemapDates(entries, root).get(route), "2026-12-03T00:00:00.000Z");
+  write("content/assets/licenses/demo.txt", "replaced license");
+  commit(4);
+  assert.equal(sitemapDates(entries, root).get(route), "2026-12-04T00:00:00.000Z");
+  write("content/assets/logos/demo.svg", "replaced logo");
+  commit(5);
+  assert.equal(sitemapDates(entries, root).get(route), "2026-12-05T00:00:00.000Z");
+  write("content/dictionaries/tags.json", '{"vision":{"zh-CN":"图像","en":"Vision"}}');
+  commit(6);
+  const dates = sitemapDates(entries, root);
+  assert.equal(dates.get(route), "2026-12-06T00:00:00.000Z");
+  assert.equal(dates.get(other), first.get(other));
+});

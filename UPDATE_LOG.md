@@ -1,5 +1,16 @@
 # 更新说明
 
+## 2026-12-27 · 全站目录迁移及独立复核
+
+- 将 content/benchmarks 下余下 696 份平层卡迁入各自的 benchmark.json，六张试点同步使用显式发布状态和本地化标签。576 份案例拆成 samples.json。227 个专属媒体路径随卡归档，GraspNet、SuctionNet 共用的一张场景图存 content/assets/shared。保留原发布路径和许可，模型及成绩没有新增模拟值。
+- 消除 43 张卡片中与主名完全相同的重复别名。13 份 content/reviews 摘要仅在原哈希通过且逐卡投影除该别名外一致后重算，未改审读结论、证据、审读日期及 verification-baseline.json。逐项 ID 保存在本地 .scratch/full/conversion.json。
+- 重构 scripts/content-pipeline.ts、内容主档、案例及成绩校验、src/content/schema.ts、content/templates/benchmark.json、scripts/content-maintenance.ts、scripts/content-cli.ts、scripts/new-card-review.ts 和相关测试。草稿仅校验身份及引用，发布时执行整卡审读和授权检查；独立图解与组合权重解耦，允许混合方向、无二级专题、网格及文件，成绩按披露与条件隔离。
+- 离线校验覆盖 702 张卡、1,226 条案例和 22 份报告。逐卡联网复核在隔离目录运行，不进入站点。未经证实的事实不自动改写，截图、生产构建与增量验收独立记录。本分支不合并、不部署。
+- 统一使用 scripts/benchmark-entry.ts、benchmark-facts.ts、benchmark-samples.ts、evaluation-scores.ts，删除试点白名单和平层读取。全部 702 张卡的披露证据与数据集引用逐项相等，统一复用 evidence.dataset。content/dictionaries/tags.json 增至 54 个公共双语标签，卡片按原顺序混排引用与本地关键词。README.md 与 README_ZH.md 同步新目录及录入命令。
+- scripts/catalog-inclusion.ts 和 sitemap-dates.ts 跟踪原路径及字典、媒体依赖，识别样例独立成文件的等价变更。带有 Catalog-Migration 标记且有实际迁移的结构提交在逐卡验收通过后继承旧日期。后续内容变更正常计时。
+- scripts/verify-migration.ts 比较两个独立源快照，scripts/compare-migration.mjs 核对实际公开产物。scripts/content-browser.mjs 提供离线文件浏览，scripts/full-visual* 与 recheck-visual.mjs 支持双主题全量截图、差异和双重复拍，scripts/review-audit.mjs 汇总隔离联网核查记录。tests/ 中对应的目录读写、成绩、引用、资源、逐卡事实、首收与日期测试随之更新。
+- 修复正式构建发现的可选字段序列化差异。28 处导读摘要、18 处导读来源字段及具身资源/专题未提供时不再生成值为 undefined 的键。702 个投影全部通过 JSON 往返严格比较。已完成 TypeScript、403 项 Node 测试、额外 3 项结构回归及 11 项 Python 测试，全站生产构建覆盖 776 条路由和 404。全量截图与来源审核仍在执行。
+
 ## 2026-12-27 · 集中管理品牌、分类和标签字典
 
 - 将 `content/brands.json`、`content/categories.json` 和 `content/pilot-tags.json` 原样迁入 `content/dictionaries/`，分别命名为 `brands.json`、`categories.json` 和 `tags.json`。品牌图片仍在 `content/assets/logos/`。标签字典继续服务六张试点卡，其他卡片不迁移。

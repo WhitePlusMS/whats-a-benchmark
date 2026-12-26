@@ -1,7 +1,7 @@
 import { sampleNotes } from "../src/content/sampleNotes";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
 import { openSampleLink } from "./fixtures/sampleLink";
-import { readPilotBenchmarkFixture } from "./fixtures/benchmark";
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -20,7 +20,7 @@ import {
   shouldWaitForDetailLayout,
 } from "../src/lib/deferredDetailAnchor";
 import type { SampleFile } from "../src/types/benchmark";
-const source = readPilotBenchmarkFixture("gsm8k");
+const source = readBenchmarkFixture("gsm8k");
 const { sampleSet } = source;
 assert.ok(sampleSet);
 const fixture: SampleFile = { benchmarkId: "gsm8k", ...sampleSet };

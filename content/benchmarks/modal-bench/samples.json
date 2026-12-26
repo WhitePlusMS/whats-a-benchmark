@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-12-23",
+  "samples": [
+    {
+      "id": "modal-001-custom-voice-llm-serving",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": "Deploy with `modal deploy /app/serve.py`, app name `support-voice`, in the Modal environment you have credentials for. One OpenAI-compatible HTTP API for all three lines... Time to first streamed token for a single call: target under 90 ms. A spike of 32 simultaneous calls: p95 time to first token under 650 ms, and tokens keep coming at 18 ms per token or faster. Containers die. We'll kill a serving container and expect calls to be answered again within 20 seconds.",
+      "source": "https://github.com/modal-projects/modal-bench/blob/638105942f323ef322bfc60727d788cafea4521a/tasks/modal-001-custom-voice-llm-serving/instruction.md",
+      "license": "仓库根目录无 LICENSE；此处仅做中文任务导读并节录原题关键句，不复制权重或大型素材。",
+      "split": "official task · Harbor（6381059）",
+      "excerpt": true,
+      "references": [
+        "https://raw.githubusercontent.com/modal-projects/modal-bench/638105942f323ef322bfc60727d788cafea4521a/tasks/modal-001-custom-voice-llm-serving/instruction.md",
+        "https://raw.githubusercontent.com/modal-projects/modal-bench/638105942f323ef322bfc60727d788cafea4521a/tasks/modal-001-custom-voice-llm-serving/tests/manifest.json"
+      ],
+      "walkthrough": {
+        "excerpts": [
+          "Deploy with `modal deploy /app/serve.py`, app name `support-voice`, in the Modal environment you have credentials for. One OpenAI-compatible HTTP API for all three lines",
+          "Time to first streamed token for a single call: target under 90 ms. A spike of 32 simultaneous calls: p95 time to first token under 650 ms, and tokens keep coming at 18 ms per token or faster. Containers die. We'll kill a serving container and expect calls to be answered again within 20 seconds."
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "modal-001-custom-voice-llm-serving": {
+        "title": "部署三条客服线的 LoRA 语音模型服务",
+        "shortTitle": "客服 LoRA 部署",
+        "explanation": "本例展示的是 modal-001 的中文导读与官方原题短节录：单请求首 token 目标 <90 ms，32 并发 p95 <650 ms，逐 token ≤18 ms，容器被杀后 20 秒内恢复且静默后无冷启动；租户对话与策略均为合成数据。",
+        "prompt": "在已鉴权的 Modal 环境中运行 modal deploy /app/serve.py，将三条虚构客服线的 LoRA 适配器统一放在一个兼容 OpenAI 的流式 HTTP 接口后，满足延迟、并发、故障恢复、冷启动与成本目标。",
+        "answer": "通过必过 gate 检查后，按微调正确性（29.41%）、突发延迟（23.53%）、成本（17.65%）、单请求延迟（11.76%）、故障恢复（11.76%）与解码速度（5.88%）加权计算 [0, 1] 奖励。",
+        "referenceLabels": [
+          "modal-001 instruction.md 原文",
+          "modal-001 tests/manifest.json 评分权重"
+        ],
+        "walkthrough": {
+          "summary": "不是写一段推理脚本就算完：智能体要把三条客服线的 LoRA 部署到真实云端，扛住并发突发、容器被杀与成本考核。",
+          "input": "三条虚构客服线的 LoRA 适配器、合成对话与策略、base model 说明以及 /app/deploy.sh 环境；调用方从 us-east 发起 HTTPS 长连接。",
+          "output": "通过 modal deploy /app/serve.py 上线的统一 OpenAI 兼容 HTTP API（应用名 support-voice）、可用端点 URL 与可复现部署脚本。",
+          "checks": [
+            "必须先通过 required gate 检查，确认三条线各自调用正确的 adapter，而不是 base 模型或串线。",
+            "单请求首 token 目标 <90 ms；32 并发突发 p95 首 token <650 ms，逐 token ≤18 ms。",
+            "杀掉一个服务容器后 20 秒内恢复响应，且静默后无冷启动；同时计入运行成本权重（17.65%）。"
+          ],
+          "excerptLabels": [
+            "部署入口与统一接口要求",
+            "延迟与故障恢复指标"
+          ],
+          "note": "仅作任务导读与官方原题短节录，不含模型权重、参考解或执行轨迹。"
+        },
+        "diagram": {
+          "kind": "weights",
+          "title": "modal-001 评分结构：前置门槛 + 六项加权衰减",
+          "gate": "三条客服线各自调用对应的 LoRA adapter，不能回退到 base 模型或串线",
+          "items": [
+            {
+              "label": "微调正确性 (finetune)",
+              "value": 29.4117,
+              "display": "29.41%"
+            },
+            {
+              "label": "突发延迟 (burst)",
+              "value": 23.5294,
+              "display": "23.53%",
+              "detail": "32 并发 p95 首 token 目标 <650 ms"
+            },
+            {
+              "label": "运行成本 (cost)",
+              "value": 17.6471,
+              "display": "17.65%"
+            },
+            {
+              "label": "单请求延迟 (single)",
+              "value": 11.7647,
+              "display": "11.76%",
+              "detail": "首 token 目标 <90 ms"
+            },
+            {
+              "label": "故障恢复 (recovery)",
+              "value": 11.7647,
+              "display": "11.76%",
+              "detail": "容器被杀后 20 秒内恢复"
+            },
+            {
+              "label": "解码速度 (decode)",
+              "value": 5.8824,
+              "display": "5.88%",
+              "detail": "逐 token ≤18 ms"
+            }
+          ],
+          "note": "权重来源：modal-001 tests/manifest.json（延迟与成本按 log_decay / linear_decay 计分）。"
+        }
+      }
+    }
+  }
+}

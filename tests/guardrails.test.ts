@@ -1,5 +1,5 @@
+import { readBenchmarkFixture, readBenchmarkSampleFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { entrySchema, sampleSchema } from "../src/content/schema";
 import { metricDirectionIssue } from "../src/content/metricDirection";
@@ -26,9 +26,7 @@ test("听音频/看视频的样例必须带对应媒体", () => {
 });
 
 test("schema 把指标方向和媒体要求接入所有卡片", () => {
-  const asr = entrySchema.parse(JSON.parse(readFileSync(
-    new URL("../content/benchmarks/open-asr-leaderboard.json", import.meta.url), "utf8",
-  )));
+  const asr = readBenchmarkFixture("open-asr-leaderboard");
   const wrongDirection = entrySchema.safeParse({
     ...asr,
     metric: { ...asr.metric, name: "WER（三轨分别报告）", direction: "higher" },
@@ -37,10 +35,7 @@ test("schema 把指标方向和媒体要求接入所有卡片", () => {
   if (!wrongDirection.success)
     assert.ok(wrongDirection.error.issues.some(issue => issue.path.join(".") === "metric.direction"));
 
-  const epoch = JSON.parse(readFileSync(
-    new URL("../content/benchmarks/epoch-automation-reports.json", import.meta.url), "utf8",
-  ));
-  const sample = epoch.sampleSet.samples[0];
+  const sample = readBenchmarkSampleFixture("epoch-automation-reports").samples[0];
   const missingAudio = sampleSchema.safeParse({
     ...sample,
     prompt: "听这段 3 秒的英语录音，转写出来。",

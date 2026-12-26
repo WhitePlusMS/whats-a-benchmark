@@ -1,12 +1,8 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { entrySchema } from "../src/content/schema";
 
-function readCard(id: string) {
-  const path = new URL("../content/benchmarks/" + id + ".json", import.meta.url);
-  return entrySchema.parse(JSON.parse(readFileSync(path, "utf8")));
-}
+const readCard = readBenchmarkFixture;
 
 test("PushT 单步奖励与 500 回合记录分别解释", () => {
   const card = readCard("pusht");

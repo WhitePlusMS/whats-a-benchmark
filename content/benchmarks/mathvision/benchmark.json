@@ -1,0 +1,220 @@
+{
+  "id": "mathvision",
+  "status": "published",
+  "name": "MATH-Vision",
+  "publisher": "MATH-Vision 作者团队",
+  "aliases": [
+    "MATH-V"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "mathvision-project"
+  ],
+  "order": 2724,
+  "year": 2024,
+  "releaseDate": "2024-02-22",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/YerongLi/MathVision",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/MathLLMs/MathVision",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/MathLLMs/MathVision/blob/11fe880400c565c9ce3674c458227973f85452d8/data/test-00000-of-00001-3532b8d3f1b4047a.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/abs/2402.14804",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://mathllm.github.io/mathvision/",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/mathllm/MATH-V/blob/96ba562222af7a3206b6c3cdd0cd63df1e963971/evaluation/evaluate.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s6",
+      "s7"
+    ],
+    "scoring": [
+      "s1",
+      "s8"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s2",
+        "s3",
+        "s6",
+        "s7"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "竞赛数学题的读图求解能力",
+      "tags": [
+        {
+          "ref": "official-materials"
+        },
+        {
+          "ref": "evaluation-data"
+        }
+      ],
+      "version": "官方公开版本",
+      "sourceLabels": {
+        "s1": "作者仓库",
+        "s2": "作者数据集查看器",
+        "s3": "官方 test 第 1 条记录及原始图像",
+        "s4": "作者预印本",
+        "s5": "作者项目与排行榜",
+        "s6": "固定原版 test 数据",
+        "s7": "固定原版 testmini 数据",
+        "s8": "固定评分脚本"
+      },
+      "summary": "题目来自真实数学竞赛，每题都要看图；给 AI 图和题面，让它算出数值或选出选项，再和标准答案比对。",
+      "task": "结合题目图像和文本求解数学问题。",
+      "instructions": {
+        "input": "数学竞赛题目文字及关联图像；部分题目提供选项。",
+        "output": "根据题目要求给出数值、表达式或选择答案，结合图中信息推理。",
+        "environment": "官方 test 包含 3,040 题，testmini 为 304 题子集；比较时须区分划分和评测方法。"
+      },
+      "dataset": {
+        "summary": "test 3,040 题，16 个数学领域，5 个难度等级。",
+        "scale": [
+          "test 3,040 题，16 个数学领域，5 个难度等级。"
+        ],
+        "splits": [
+          "test：3,040 题，覆盖 16 个学科、5 个难度。",
+          "testmini：test 的 304 题子集，16 个学科各 19 题，作者用它开展人工对照；不能与 test 分数混比。"
+        ],
+        "fields": [
+          "id",
+          "question",
+          "options",
+          "image",
+          "answer",
+          "solution",
+          "level",
+          "subject"
+        ],
+        "files": [
+          "data/test.jsonl 与 data/testmini.jsonl 保存题目字段；images/ 存放配套图像。"
+        ]
+      },
+      "requirements": [
+        "按数据行的 image 字段获取同题图像，按 test 或 testmini 单独评估。"
+      ],
+      "reuse": {
+        "license": "数据卡标注 MIT；竞赛题原始素材可能涉及第三方权利。",
+        "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
+        "boundaries": [
+          "题目依赖图像，单独展示文字和答案无法完整复现；图像的第三方权利须另行核实。"
+        ]
+      },
+      "examples": "两道真实题均提供作者仓库的同题图像直链；题图与竞赛上游权利独立，不在本站复制。",
+      "scoring": {
+        "name": "准确率",
+        "description": "原版先提取最终答案，再将选项标签、选项值或可等价的数学答案与参考标注比较，报告整体及分学科、分难度准确率。"
+      },
+      "limits": [
+        {
+          "text": "题目依赖图像，单独展示文字和答案无法完整复现；图像的第三方权利须另行核实。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-11-05 读取官方 test 行接口第 0 行并下载其 decoded_image：1176 × 178，SHA-256 6f4b5c2759816ed1e46d783e12ea31ba03aa3dc62d15eb3d820a8879caebfac2；查看原图后确认页面所述数字序列，未复制图像。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-11-06 实读官方 test row0/id1，恢复 raw.question 问号与 <image1> 之间的原始换行；其他已展示字段匹配，中文解读和答案60不变。未新增题图，原图第三方权利及完整视觉输入边界保持。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "作者项目页把实验结果标为 2024-02-21；可核验的预印本发布为 2024-02-22，作者明确公告数据在 Hugging Face 可获取为 02-23。",
+          "refs": [
+            "s5",
+            "s4",
+            "s2"
+          ]
+        },
+        {
+          "text": "复核固定作者版本 test 与 testmini：304 条子集记录与全集逐项一致。重新查看题 1 和题 46 的原始图片；只链接，不转载竞赛配图，",
+          "refs": [
+            "s6",
+            "s7"
+          ]
+        }
+      ]
+    }
+  }
+}

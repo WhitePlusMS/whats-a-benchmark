@@ -1,0 +1,178 @@
+{
+  "id": "pcbworld-bench",
+  "status": "published",
+  "name": "PCBWorld-Bench",
+  "publisher": "LG AI Research 等",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "research",
+  "topicId": "chips",
+  "brandIds": [
+    "lg-ai-research"
+  ],
+  "order": 29440,
+  "year": 2026,
+  "releaseDate": "2026-07-07",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2607.05915v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/d3.json",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/LGAI-Research/PCBWorld/blob/57738250415db0d409f44aca36dd43af25432971/configs/datasets/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/yaqwsx/NavigationThing/blob/576cd698c76250eaad0d0546ca25271c10f60a49/hw/NavigationThingBacklight.kicad_pcb",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://www.protoflow.ai/benchmarks/pcbworld-bench",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s6",
+      "url": "https://www.protoflow.ai/benchmarks/pcbworld/0034.svg",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/html/2607.05915v1",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s7"
+    ],
+    "scoring": [
+      "s1",
+      "s3",
+      "s7"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "电路板自动布线能力",
+      "tags": [
+        "电路板",
+        "自动布线"
+      ],
+      "version": "论文首发版 · 含合成板和真实板",
+      "sourceLabels": {
+        "s1": "PCBWorld 论文",
+        "s2": "D3 板卡清单",
+        "s3": "作者数据说明",
+        "s4": "yaqwsx 原板文件",
+        "s5": "ProtoFlow 布线记录",
+        "s6": "ProtoFlow 结果图",
+        "s7": "论文第 4 节及附录 H"
+      },
+      "summary": "给 AI 一块已经摆好元件的电路板，让它连通指定引脚，并通过线距等设计规则检查。",
+      "task": "在固定板面和约束下完成走线。",
+      "instructions": {
+        "input": "元件布局、网络连接表、板层和设计约束。",
+        "output": "可供 KiCad 检查的布线结果。",
+        "environment": "在 PCBWorld 中完成布线，检查连通性和设计规则。"
+      },
+      "dataset": {
+        "summary": "D1 和 D2 分别是网格与非网格合成板。D3 来自真实开源设计，按规模分为小、中、大三档。",
+        "scale": [
+          "原论文的真实板语料包含 679 块板。共同实验选用小型板 99 块、中型板 10 块。"
+        ],
+        "splits": [
+          "固定配置的 easy、medium、hard 对应 D3-A、D3-B 和 D3-C。使用 test 清单评估，不能把兼容用的 train 清单算作额外训练板。"
+        ],
+        "fields": [
+          "板号",
+          "难度",
+          "板文件名"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "按清单和作者说明取得处理后的输入，上游设计仅用于追溯。"
+      ],
+      "reuse": {
+        "license": "上游 NavigationThing 项目标注 MIT。",
+        "scope": "保留评测配置中的板号、原作者署名和第三方公开的单板布线统计，结果图仅链接原站。",
+        "boundaries": [
+          "第三方布线结果图单独链接，保留原作者署名。"
+        ]
+      },
+      "examples": "可对照 D3-A 的 0034 号背光板、原始设计和 ProtoFlow 公布的单板布线结果。",
+      "scoring": {
+        "name": "Clean Pass",
+        "description": "论文表 3 中，确定性方法只运行一次。语言模型智能体每块板尝试 5 次，按布线质量相对初始状态的提升（Potential Gain）选出最好的一次。随机布线和强化学习方法还要对 4 个随机种子的结果取平均。所选布线必须连通全部网络，且 KiCad 检查没有错误级违规，才算通过。通过率为通过的板占比。"
+      },
+      "limits": [
+        {
+          "text": "通过检查不能保证实际制板后的电气性能。",
+          "refs": [
+            "s1",
+            "s3",
+            "s2",
+            "s4",
+            "s5",
+            "s6"
+          ]
+        }
+      ]
+    }
+  }
+}

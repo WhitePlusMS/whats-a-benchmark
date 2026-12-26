@@ -1,0 +1,197 @@
+{
+  "id": "where2place",
+  "status": "published",
+  "name": "Where2Place",
+  "publisher": "University of Washington 与 NVIDIA（RoboPoint 作者团队）",
+  "aliases": [
+    "Where2Place Benchmark",
+    "RoboPoint Where2Place"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "nvidia"
+  ],
+  "order": 28003,
+  "year": 2024,
+  "releaseDate": "2024-06",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2406.10721",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://robo-point.github.io",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/wentaoyuan/RoboPoint",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/LICENSE",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s5"
+    ],
+    "instructions": [
+      "s5",
+      "s8"
+    ],
+    "dataset": [
+      "s5",
+      "s6",
+      "s7"
+    ],
+    "scoring": [
+      "s8"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5",
+        "s9"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s6",
+        "s7"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "杂乱场景里找可放置的空位",
+      "tags": [
+        "空间可供性",
+        "空位指向",
+        {
+          "ref": "visual-question-answering"
+        },
+        "区域定位",
+        {
+          "ref": "embodied-reasoning"
+        }
+      ],
+      "version": "Where2Place 初版（100 张真实场景图及点/框两套测试题）",
+      "sourceLabels": {
+        "s1": "RoboPoint 论文（arXiv:2406.10721）",
+        "s2": "RoboPoint 官方项目页",
+        "s3": "RoboPoint 官方仓库",
+        "s4": "wentao-yuan/where2place 官方数据集",
+        "s5": "Where2Place 固定数据卡（54e4be46）",
+        "s6": "Where2Place point_questions.jsonl（97bf68d8）",
+        "s7": "Where2Place bbox_questions.jsonl（97bf68d8）",
+        "s8": "Where2Place 官方评测脚本 summarize_vqa.py（206cb1e0）",
+        "s9": "RoboPoint Apache-2.0 许可（206cb1e0）"
+      },
+      "summary": "给 AI 一张真实房间或桌面的照片和一句方位指令，让它指出能放东西的位置，指出的点落在可用区域就算对。",
+      "task": "给定单张真实场景图像与描述空位关系的自然语言指令（支持 seen 与 unseen 两类空间关系），输出落在目标空域内的归一化二维点集或边界框坐标。",
+      "instructions": {
+        "input": "真实室内杂乱桌面或房间 RGB 图像（640×480）及空间空位定位问题文本。",
+        "output": "point 题输出归一化点坐标列表 `[(x1, y1), (x2, y2), ...]`；bbox 题输出归一化边界框 `(min_x, max_x, min_y, max_y)`，坐标均位于 `[0, 1]`。",
+        "environment": "静态单图视觉空间可供性评测；通过 `RoboPoint` 仓库 `model_vqa.py` 与 `summarize_vqa.py` 离线解析坐标并对照二值掩码计算命中率。"
+      },
+      "dataset": {
+        "summary": "100 张作者实拍杂乱环境图像，每张均配有二值空位掩码与点定位、框定位两份测试题。",
+        "scale": [
+          "共 100 张真实环境图像，对应 100 条点定位问题与 100 条边界框定位问题，按空间关系是否见于训练分布划分为 `seen` 与 `unseen`。"
+        ],
+        "splits": [
+          "单一测试集（100 张图，含 `seen` 与 `unseen` 两个类别标签），分别以 `point_questions.jsonl` 和 `bbox_questions.jsonl` 提供两种输出格式评测。"
+        ],
+        "fields": [
+          "question_id、image、text、category，以及对应 `masks/` 目录下的真值二值掩码图。"
+        ],
+        "files": [
+          "Hugging Face 仓库包含 `images/00.jpg`–`99.jpg`、`masks/00.png`–`99.png`、`point_questions.jsonl` 与 `bbox_questions.jsonl`。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 公开提供全部图像、真值掩码与问题 JSONL，评测代码位于 wentaoyuan/RoboPoint 仓库。"
+      ],
+      "reuse": {
+        "license": "Apache-2.0 · wentao-yuan/where2place 数据卡与 wentaoyuan/RoboPoint 仓库均声明采用 Apache-2.0。",
+        "scope": "展示固定版本 `point_questions.jsonl`（第 0 条 unseen）与 `bbox_questions.jsonl`（第 1 条 seen）的原题、原始图像及真值二值掩码。",
+        "boundaries": [
+          "不打包或镜像全部 100 张测试图像与掩码集。"
+        ]
+      },
+      "examples": "提供 point（unseen）与 bbox（seen）两条原题的输入 RGB 图像、JSONL 原字段及评分用真值二值掩码。",
+      "scoring": {
+        "name": "掩码内平均命中率（Mask Point Accuracy）",
+        "description": "官方 `summarize_vqa.py` 用正则提取预测结果中的归一化坐标，按 640×480 图像尺寸投影至像素位置（边界框则展开为框内全像素集合），统计落在真值掩码白色区域内的点占比均值。"
+      },
+      "limits": [
+        {
+          "text": "该基准仅含 100 张静态单帧图像且无深度或相机内参输入；官方 `summarize_vqa.py` 依赖正则解析固定元组格式并在代码里默认图像宽高为 640×480，不同模型若输出格式不匹配或未按 `point`/`bbox` 拆分对比，结果会失真。",
+          "refs": [
+            "s8",
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

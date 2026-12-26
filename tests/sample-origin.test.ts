@@ -1,12 +1,10 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { entrySchema } from "../src/content/schema";
 
 test("editorial prompts preserve structured source excerpts without widening media permissions", () => {
-  const entry = entrySchema.parse(
-    JSON.parse(readFileSync("content/benchmarks/finbenchmark.json", "utf8")),
-  );
+  const entry = readBenchmarkFixture("finbenchmark");
   // 本测试检验“编辑性记录片段”，不依赖目录第一题恰好采用哪种题型。
   // 真实目录可以恢复为完整选择题；夹具仍须去掉选择题专用选项。
   const sourceSample = entry.sampleSet!.samples[0]!;

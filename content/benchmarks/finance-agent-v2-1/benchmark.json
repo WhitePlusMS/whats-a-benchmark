@@ -1,0 +1,189 @@
+{
+  "id": "finance-agent-v2-1",
+  "status": "published",
+  "name": "Finance Agent v2.1",
+  "publisher": "Vals AI",
+  "aliases": [
+    "Finance Agent 2.1",
+    "FAB v2.1"
+  ],
+  "kind": "derivative",
+  "categoryId": "work",
+  "brandIds": [
+    "vals-ai"
+  ],
+  "order": 2859,
+  "year": 2026,
+  "releaseDate": "2026-10-19",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.vals.ai/benchmarks/fabv2-1",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://www.vals.ai/benchmarks/fabv2",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/vals-ai/finance_agent/blob/b17c8b1a6311197e750726f8b40934022c6f34c4/questions.csv",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/vals-ai/finance-agent-v2/blob/88867d772a7a4d0e0299985760f3fb338f352c0e/data/public.csv",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/vals-ai/finance-agent-v2/blob/88867d772a7a4d0e0299985760f3fb338f352c0e/LICENSE",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s4"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s3",
+        "s5",
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "finance-agent",
+      "refs": [
+        "s3",
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "多份财报交叉核对与计算",
+      "tags": [
+        "财务分析",
+        "信息检索",
+        "数值计算"
+      ],
+      "version": "Vals Index v2.2 采用版本",
+      "sourceLabels": {
+        "s1": "Vals AI 本版方法、成绩与示例",
+        "s2": "Vals Index 官方版本历史（2026-10-19）",
+        "s3": "旧版归档方法",
+        "s4": "Vals AI v2.1 发布的公开题",
+        "s5": "Vals AI 官方仓库同一份公开题与评分",
+        "s6": "官方仓库 MIT 许可"
+      },
+      "summary": "给 AI 一道要跨多份财报才能回答的研究题，要求它找到依据、统一口径、算准数字，并只给出一个确定答案。",
+      "task": "检索、核对和计算公司财务数据，给出明确的研究答案。",
+      "instructions": {
+        "input": "财务研究题和可通过工具读取的公开公司文件。",
+        "output": "每个问题给出一种明确答案，不能用多种候选值回避判断。",
+        "environment": "共用六种检索、计算和历史价格工具；单题两小时，超时为零。"
+      },
+      "dataset": {
+        "summary": "正式榜单只用 449 道未公开测试题；27 道公开题与 450 道可授权验证题另分。",
+        "scale": [
+          "公开 27 道、验证 450 道、正式测试 449 道。"
+        ],
+        "splits": [
+          "Public 27；Private Validation 450；Test 449。"
+        ],
+        "fields": [
+          "财务问题",
+          "加权检查项",
+          "必答项"
+        ],
+        "files": [
+          "公开 questions.csv 含原题和逐项评分；榜单私有测试不公开。"
+        ]
+      },
+      "requirements": [
+        "公开题与运行框架可查；验证题需联系发布方申请许可，榜单测试题不公开。"
+      ],
+      "reuse": {
+        "license": "正式测试数据未公开。",
+        "scope": "本站可展示同一 MIT 仓库许可覆盖的公开 CSV 节选；不转载私有验证或正式测试。",
+        "boundaries": [
+          "不以 v2 公开题冒充 v2.1 正式测试。"
+        ]
+      },
+      "examples": "展示发布方 v2.1 重新发布的 Public 分区题，不属于正式榜单 Test。",
+      "scoring": {
+        "name": "必答项门控的加权部分分",
+        "description": "任何必答项失败则该题为零；否则按严重度加权计分。全通过率单独报告。"
+      },
+      "limits": [
+        {
+          "text": "评委和题目、评分规则都有修改，不能与 Finance Agent v2 直接比较。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "发布方对 MiniMax-M4 报告 66.67%，采用 GPT-6.1 Sol、Gemini 3.8 Flash 与 Claude Sonnet 5.5 三评委。这是官方总体成绩。页面日期依据 Vals Index v2.2 的公开采用记录。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "relations": {
+        "finance-agent": {
+          "label": "旧版站内卡片",
+          "detail": "保留旧版协议和原有案例，不将旧版样例当成本版计分记录。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "retrievedAt": "2026-12-06",
+  "samples": [
+    {
+      "id": "ewmbench-semantics-caption-prompt",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "repo": "AgibotTech/EWMBench",
+        "revision": "3a5531c0e6b6be51431251ed5617b9e48c852098",
+        "vlm_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "anomaly_rule": "There should be no human hands in the video; if human hands appear, note them as abnormal and a violation of logical constraints.",
+        "output_schema": {
+          "General": "Brief description on tasks the robotic is performing.",
+          "Events": "Chronological list of all actions.",
+          "Logical_Constraints": "Key actions, their constraints, and whether they are satisfied.",
+          "Overall_Constraints": "True if the logical constraints are satisfied, false otherwise."
+        },
+        "semantics_eval_configs": [
+          {
+            "metric_type": "BLEUScore",
+            "key": "General",
+            "bleu_n_gram": 4
+          },
+          {
+            "metric_type": "CLIPScore",
+            "key": "General",
+            "clip_ckpt": "openai/clip-vit-base-patch16"
+          }
+        ]
+      },
+      "source": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/caption.py",
+      "license": "CC-BY-NC-SA-4.0 · AgibotTech/EWMBench（仅摘录公开代码配置与提示结构）。",
+      "split": "semantics 维度 · Qwen2.5-VL + BLEU-4 / CLIPScore",
+      "excerpt": true,
+      "references": [
+        "https://huggingface.co/datasets/agibot-world/EWMBench"
+      ]
+    },
+    {
+      "id": "ewmbench-trajectory-and-scene-config",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "repo": "AgibotTech/EWMBench",
+        "revision": "3a5531c0e6b6be51431251ed5617b9e48c852098",
+        "trajectory_consistency": {
+          "invalid_ratio_cutoff": 0.8,
+          "dynamics_formula": "0.007 * vel_score + 0.003 * acc_score",
+          "normalization_max": {
+            "hsd_max": 24.979,
+            "dyn_max": 22.519,
+            "ndtw_max": 50.202
+          }
+        },
+        "scene_consistency": {
+          "backbone": "finetuned DINOv2 (518px padded patch tokens)",
+          "frame_formula": "(sim_pre + sim_fir) / 2"
+        },
+        "diversity": {
+          "backbone": "CLIP ViT-B/32 (224px)",
+          "metric": "mean(1 - cos_sim) across episode trials"
+        }
+      },
+      "source": "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/EWMBench/trajectory_consistency.py",
+      "license": "CC-BY-NC-SA-4.0 · AgibotTech/EWMBench（仅摘录公开评测指标计算参数）。",
+      "split": "trajectory_consistency & scene_consistency & diversity 维度",
+      "excerpt": true,
+      "references": [
+        "https://github.com/AgibotTech/EWMBench/blob/3a5531c0e6b6be51431251ed5617b9e48c852098/config.yaml"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "ewmbench-semantics-caption-prompt": {
+        "title": "语义对齐与逻辑约束评测提示词规范（caption.py）",
+        "explanation": "取自 AgibotTech/EWMBench/EWMBench/caption.py 与 semantics.py 的官方评估提示词及输出字段结构，原始视频样本需从 Hugging Face 官方数据集读取。",
+        "prompt": "EWMBench 使用 Qwen2.5-VL-7B-Instruct 对顶视角机器人视频执行四项结构化解析，显式检查是否误生成人类手部、动作先后顺序与物理障碍约束，随后与真值描述计算 BLEU-4 与 CLIPScore。",
+        "referenceLabels": [
+          "EWMBench 公开视频数据集（Hugging Face）"
+        ]
+      },
+      "ewmbench-trajectory-and-scene-config": {
+        "title": "轨迹一致性（HSD/DYN/NDTW）与场景一致性评测参数",
+        "explanation": "汇总 AgibotTech/EWMBench 中 trajectory_consistency.py、scene_consistency.py 与 config.yaml 的核心算法参数与归一化上界。",
+        "prompt": "EWMBench 基于微调 YOLO-World 提取的二维夹爪轨迹计算 Hausdorff 空间距离（hsd）、速度/加速度动力学分布（dyn）与归一化动态时间规整（ndtw），并结合微调 DINOv2 特征衡量帧间视觉稳定性。",
+        "referenceLabels": [
+          "EWMBench config.yaml（GitHub 固定提交）"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "arena-search",
+  "status": "published",
+  "name": "Search Arena",
+  "publisher": "Arena / LMArena",
+  "aliases": [
+    "Arena Search",
+    "LMArena Search Arena",
+    "search-arena-24k",
+    "search-arena-v1-7k"
+  ],
+  "kind": "subset",
+  "categoryId": "agents",
+  "brandIds": [
+    "arena"
+  ],
+  "order": 600,
+  "year": 2025,
+  "releaseDate": "2025-03-18",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arena.ai/leaderboard/chat/search",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s2",
+      "url": "https://arena.ai/blog/search-arena",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://arena.ai/blog/search-arena-update",
+      "role": "release"
+    },
+    {
+      "id": "s8",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s3"
+    ],
+    "dataset": [
+      "s3",
+      "s4",
+      "s6"
+    ],
+    "scoring": [
+      "s5",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s4",
+        "s5",
+        "s8"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s3",
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实联网问答的用户偏好",
+      "tags": [
+        "联网搜索",
+        {
+          "ref": "human-preferences"
+        },
+        "时效性"
+      ],
+      "version": "持续更新的专项榜单",
+      "sourceLabels": {
+        "s1": "Search Arena 官方入口",
+        "s2": "官方首发与搜索偏好方法",
+        "s3": "固定24k数据卡与分层许可",
+        "s4": "固定7k历史发布数据卡",
+        "s5": "公开评分与历史快照规则",
+        "s6": "7k 固定原始对战数据（Parquet，约 67 MB）",
+        "s7": "2025-07-23 新站正式入口公告",
+        "s8": "用户提示 CC BY 4.0"
+      },
+      "summary": "让两个匿名联网模型回答同一个真实问题，用户按检索是否准、来源是否可靠、回答好不好用来投票，再折算成相对偏好分。",
+      "task": "联网获取相关资料并回答用户问题，由用户给出相对偏好。",
+      "instructions": {
+        "input": "真实、多语言、可多轮的搜索问题。",
+        "output": "两个匿名模型各自联网作答，可附来源。平台记录用户偏好（A、B、平局或两者都差），没有统一参考答案。",
+        "environment": "在Arena搜索模式匿名对比；历史研究使用引用格式标准化/随机化分析潜在身份泄漏与格式影响。"
+      },
+      "dataset": {
+        "summary": "历史 24k 数据卡报告 24,069 个会话和 12,652 个偏好票，收集于 2025-03-18 至 05-08；两者都不是现行榜单规模。",
+        "scale": [
+          "另一个 7k 快照实读 7,000 条带票对战，取自 2025-03-18 至 04-13。两个快照日期有重叠，不相加计算独立题数。"
+        ],
+        "splits": [
+          "两个HF发布均default/test；是日志发布标签，不是训练用途承诺。"
+        ],
+        "fields": [
+          "messages_a/b、人类偏好（部分缺失）、时间戳、系统和搜索轨迹元数据、语言/意图标注。"
+        ],
+        "files": [
+          "7k：data/search-arena-v1-preference-7k.parquet · 66,812,584 字节 · SHA-256 93876af7803e8daee4ba02338a4d012c77249f18af2230862bd84f4d9fa047be。"
+        ]
+      },
+      "requirements": [
+        "历史匿名数据公开；现行全部会话不等于已发布历史快照。"
+      ],
+      "reuse": {
+        "license": "所选用户提示 CC BY 4.0；仅附原记录的匿名投票标记。模型回答不适用此许可。",
+        "scope": "仅节选两条无个人资料的原始用户提问和匿名票标记，不转载两侧回答、用户标识或引用网页正文。",
+        "boundaries": [
+          "即使官方已做 PII 脱敏，对外展示仍须逐条核验并排除个人资料与受限模型回答。",
+          "许可仅指本站所选节选；模型输出另依各提供商条款，公开汇总榜另标 CC BY 4.0。"
+        ]
+      },
+      "examples": "站内展示两条历史对战的原始提问和实际匿名投票；因答案条款另计，两侧模型回答不在站内重发，故不是完整回放。",
+      "scoring": {
+        "name": "Arena Score（成对人类偏好）",
+        "description": "按对战票以Bradley–Terry体系估计相对偏好，并报告区间；style-control与非控制快照须区分。偏好不是引用正确率或事实全对率。"
+      },
+      "limits": [
+        {
+          "text": "引用数、篇幅与偏好相关，不足以证明信息正确；实时网页变化使历史回答不能视作今日事实。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "按首篇官方文章，首批对战始于 2025-03-18，研究公告发于 2025-04-15；2025-07-23 是新版 LMArena 站点开放 Search Arena，不是评测首次出现。",
+          "refs": [
+            "s2",
+            "s7"
+          ]
+        }
+      }
+    }
+  }
+}

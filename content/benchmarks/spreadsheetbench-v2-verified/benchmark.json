@@ -1,0 +1,186 @@
+{
+  "id": "spreadsheetbench-v2-verified",
+  "status": "published",
+  "name": "SpreadsheetBench 2 Verified",
+  "publisher": "中国人民大学 · 蚂蚁集团 · Aptura AI",
+  "aliases": [
+    "SpreadsheetBench v2 Verified",
+    "SSB2 Verified"
+  ],
+  "kind": "derivative",
+  "categoryId": "work",
+  "brandIds": [
+    "ruckb-reasoning"
+  ],
+  "order": 451,
+  "year": 2026,
+  "releaseDate": "2026-12-03",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://spreadsheetbench.github.io/blog/spreadsheetbench-2-verified/",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/RUCKBReasoning/SpreadsheetBench-2",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/resolve/11bbddcf0034ac421c0741d8ff1aab2395d27f03/spreadsheetbench-2-verified.zip",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "spreadsheetbench-v2",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "金融工作簿建模、修复和填表",
+      "tags": [
+        "Excel",
+        "财务建模",
+        "工作簿修复"
+      ],
+      "version": "Verified · 247 项 XLSX",
+      "sourceLabels": {
+        "s1": "作者首发报告、具体案例与评测结果",
+        "s2": "作者仓库和验证说明",
+        "s3": "发布数据卡及 MIT 标注",
+        "s4": "固定 Verified 数据集压缩包"
+      },
+      "summary": "给 AI 待填或带错的金融工作簿，交回重算后的 xlsx；目标单元格全对、未要求改的内容没动才算通过。",
+      "task": "在输入 XLSX 中完成指定修改，交付满足参考值和保留约束的工作簿。",
+      "instructions": {
+        "input": "任务指令和待填或含错误的 XLSX 工作簿。",
+        "output": "可重算的 XLSX；补所需公式和数据，保留题目没有要求修改的内容。",
+        "environment": "作者提供 mini-SWE-agent/Harbor 运行入口；验证版将输入、参考和提交的副本在固定 LibreOffice 环境重算。"
+      },
+      "dataset": {
+        "summary": "247 项：Debugging 99、Financial Modeling 67、Template 81；不含原版的可视化任务。",
+        "scale": [
+          "247 个 Verified 任务"
+        ],
+        "splits": [
+          "Debugging 99 / Financial_Model 67 / Template 81（评测类别，不是训练划分）。"
+        ],
+        "fields": [
+          "id",
+          "instruction",
+          "spreadsheet_path",
+          "golden_response_path",
+          "answer_position"
+        ],
+        "files": [
+          "三个任务目录，每类有 dataset.json 和配对 XLSX。"
+        ]
+      },
+      "requirements": [
+        "可下载完整 Verified 压缩包；本站仅显示这一题的局部输入及参考节选。"
+      ],
+      "reuse": {
+        "license": "作者发布数据卡标 MIT。",
+        "scope": "本站保留任务记录及同题 Q1 数值和参考公式节选，未复制任一完整工作簿。",
+        "boundaries": [
+          "不将 MIT 授权外推至源网站或其他版本材料。"
+        ]
+      },
+      "examples": "展示 Verified 正式 Template 评测的一题；问法、输入和参考均来自同一题的版本化资料。",
+      "scoring": {
+        "name": "通过率",
+        "description": "按整题是否通过计分。用同一流程重算输入、参考及输出；在标注区域里检查值与需保留的单元格，个别故障类型另检查锚点或是否移除硬编码。"
+      },
+      "limits": [
+        {
+          "text": "用不同 harness、预算或重算环境时，不能把通过率的差别完全归于模型。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Verified 去掉可视化类，且更改指令、参考、题集与 grader；不能与旧版总分直接横比。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "作者报告 Sonnet 5.5（max，mini-SWE-agent）在 Verified 247 题为 64.78%；本站样例展示参考工作簿节选，不代表该模型单题实跑。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "relations": {
+        "spreadsheetbench-v2": {
+          "label": "SpreadsheetBench 2 原版",
+          "detail": "Verified 更改了任务、参考工作簿与验收规则，原版成绩不直接横比。"
+        }
+      }
+    }
+  }
+}

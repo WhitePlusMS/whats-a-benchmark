@@ -1,0 +1,178 @@
+{
+  "id": "medcalc-bench-verified",
+  "status": "published",
+  "name": "MedCalc-Bench Verified",
+  "publisher": "Nikhil Khandekar 等（MedCalc-Bench Verified 维护者）",
+  "aliases": [
+    "MedCalc-Bench-Verified"
+  ],
+  "kind": "derivative",
+  "categoryId": "medical-legal",
+  "topicId": "healthcare",
+  "brandIds": [
+    "nlm"
+  ],
+  "order": 473,
+  "year": 2025,
+  "releaseDate": "2025-12-14",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nikhilk7153/MedCalc-Bench-Verified/releases",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified/blob/v1.0.8/test_data.csv",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s5",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "从题面提取数值并完成临床计算",
+      "tags": [
+        {
+          "ref": "healthcare"
+        },
+        "数值计算"
+      ],
+      "version": "Verified；可固定到 v1.0.8，不是早期 MedCalc-Bench v1.2",
+      "sourceLabels": {
+        "s1": "作者首次公开版本与 v1.0.8 发布说明",
+        "s2": "官方数据卡、字段和许可",
+        "s3": "固定测试文件 v1.0.8",
+        "s4": "Google MedGemma 2 正式评测",
+        "s5": "CC BY-SA 4.0 许可"
+      },
+      "summary": "从病历信息计算指定数值、日期或时长，按题型和允许的误差核对结果，不作为用药建议。",
+      "task": "回答每条记录指定的计算问题。",
+      "instructions": {
+        "input": "文本题面，含待计算问题和用来提取变量的信息。",
+        "output": "给出数值及单位，或指定类别。",
+        "environment": "可比较直接作答与先生成程序再计算；Google 报告处理方式见模型发布。"
+      },
+      "dataset": {
+        "summary": "固定 v1.0.8 测试 CSV 1,100 行。",
+        "scale": [
+          "固定 v1.0.8 测试 CSV 1,100 行。"
+        ],
+        "splits": [
+          "train、test、one_shot；这里展示固定 test 示例。"
+        ],
+        "fields": [
+          "问题、题面、参考答案及数值允许范围。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "test、train、one_shot 有公开入口；本例为模板生成记录。"
+      ],
+      "reuse": {
+        "license": "作者数据为 CC BY-SA 4.0；本站示例和中文改编沿同一许可。",
+        "scope": "模板题和本站中文改编按 CC BY-SA 4.0 分享。",
+        "boundaries": [
+          "test、train、one_shot 有公开入口；本例为模板生成记录。"
+        ]
+      },
+      "examples": "本站展示一条可追溯的真实记录；完整数据从官方入口获取。",
+      "scoring": {
+        "name": "准确率",
+        "description": "按题的输出类型与参考答案比较；数字题使用记录中的允许上下界。"
+      },
+      "limits": [
+        {
+          "text": "模板题中的计算结果是评测答案，不是实际健康或用药建议；直接作答与程序辅助须分开看。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "日期为作者最早正式版本。本站展示 v1.0.8 测试记录。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "Google 模型卡报告 MedGemma 2 4B 为 59.1%、26B MoE 为 72.8%；模型卡未明示所用的 v1.0.8 文件修订。",
+          "refs": [
+            "s4"
+          ]
+        }
+      }
+    }
+  }
+}

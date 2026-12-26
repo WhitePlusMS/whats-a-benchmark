@@ -1,0 +1,179 @@
+{
+  "id": "mmsi-bench",
+  "status": "published",
+  "name": "MMSI-Bench",
+  "publisher": "上海人工智能实验室（OpenRobotLab）与香港中文大学等",
+  "aliases": [
+    "MMSI"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "internrobotics"
+  ],
+  "order": 28007,
+  "year": 2025,
+  "releaseDate": "2025-05-29",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2505.23764",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/Sage-PhysicalAI/MMSI-Bench",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/Sage-PhysicalAI/MMSI-Bench/13e58a2b8b30d880d7e8a1e4a6aa1c0feda94cac/README.md",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s5"
+    ],
+    "instructions": [
+      "s3",
+      "s6"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s1"
+    ],
+    "scoring": [
+      "s3",
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s4"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多张照片间的方位与运动推理",
+      "tags": [
+        "多图空间推理",
+        {
+          "ref": "viewpoint-change"
+        },
+        "运动感知",
+        {
+          "ref": "visual-question-answering"
+        },
+        {
+          "ref": "embodied-reasoning"
+        }
+      ],
+      "version": "1,000 题测试集（2025-10 补充人类耗时与难度标注）",
+      "sourceLabels": {
+        "s1": "MMSI-Bench 论文（arXiv:2505.23764）",
+        "s2": "RunsenXu/MMSI-Bench 官方数据集",
+        "s3": "MMSI-Bench 固定数据卡（ec7c92bf）",
+        "s4": "MMSI-Bench 固定 TSV 数据（ec7c92bf）",
+        "s5": "Sage-PhysicalAI/MMSI-Bench 官方评测仓库",
+        "s6": "MMSI-Bench 仓库 README（13e58a2b）"
+      },
+      "summary": "给 AI 同一场景的几张连续照片，问相机往哪移动、物体在哪个方位、两样东西谁更大，每题选一个答案，答对计分。",
+      "task": "结合同一场景的多张图像与四选一空间问题，追踪相机运动、重建跨帧位置关系或比较物体几何尺寸并选出唯一正确答案。",
+      "instructions": {
+        "input": "多张同一物理场景图像序列（2 张及以上）与带 A/B/C/D 选项的英文空间推理题干。",
+        "output": "四选一字母答案（A / B / C / D）。",
+        "environment": "静态多图视觉问答；可通过 VLMEvalKit 或 LMMs-Eval 进行标准多图推理评测。"
+      },
+      "dataset": {
+        "summary": "6 位 3D 视觉研究者从逾 12 万张图像中人工筛选构造 1,000 道测试题，每题附带推理解析。",
+        "scale": [
+          "test split 共 1,000 道四选一多图空间推理题。"
+        ],
+        "splits": [
+          "仅含单一 `test` split（1,000 题）；2025-10-23 新增了归一化人类作答耗时与难度分级（easy/medium/hard）。"
+        ],
+        "fields": [
+          "Parquet 含 id、images、question_type、question、answer、thought、mean_normed_duration_seconds、difficulty；TSV 含 index、image、question、answer、category。"
+        ],
+        "files": [
+          "Hugging Face 提供 `MMSI_Bench.parquet` 与 `MMSI_bench.tsv`。"
+        ]
+      },
+      "requirements": [
+        "完整 1,000 题测试集在 Hugging Face 公开下载，评测接入代码在 Sage-PhysicalAI/MMSI-Bench（及 VLMEvalKit）公开。"
+      ],
+      "reuse": {
+        "license": "RunsenXu/MMSI-Bench 数据卡声明整体数据发布采用 CC-BY-4.0 许可；上游图像源自公开及自采多源三维数据，仍受各自原始来源条款约束。",
+        "scope": "展示固定版本 `MMSI_bench.tsv` 中两道代表性双图空间选择题的题干、选项、真值及对应输入图像序列。",
+        "boundaries": [
+          "不打包或再分发完整 1,000 题镜像，并提醒上游多源图像各自原始许可条款继续有效。"
+        ]
+      },
+      "examples": "提供运动感知（camera）与相机-物体位置关系（cam-object）两道双图多项选择题及成对原图。",
+      "scoring": {
+        "name": "多项选择准确率（Accuracy）",
+        "description": "使用 VLMEvalKit 标准多图 MCQ 评测管线，比对模型输出选项字母与金标 `answer`，计算 1,000 题总体正确率及各空间子类别正确率。"
+      },
+      "limits": [
+        {
+          "text": "该基准全部 1,000 题为单一公开测试集，缺乏独立隐藏验证集；模型回答若出现多图输入顺序或答案抽取格式差异（如直接输出字母 vs 思维链后抽取），会影响 VLMEvalKit 评测分数。",
+          "refs": [
+            "s3",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

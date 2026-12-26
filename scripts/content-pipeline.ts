@@ -18,7 +18,7 @@ import { z } from "zod";
 import { loadCatalogInclusion } from "./catalog-inclusion";
 import { withContentWorkspaceLock } from "./content-workspace-lock";
 import {
-  entrySchema,
+  idSchema,
   draftSchema,
   categorySchema,
   brandSchema,
@@ -32,16 +32,16 @@ import {
 
 import { replaceOutput } from "./replace-output";
 import { gsm8kPublication } from "./gsm8k-publication";
-import { pilotSchema, publishPilot, pilotBenchmarkIds } from "./pilot-entry";
-import { readPilotSamples } from "./pilot-samples";
-import { loadPilotScores } from "./pilot-scores";
+import { benchmarkSchema, publishBenchmark } from "./benchmark-entry";
+import { readBenchmarkSamples } from "./benchmark-samples";
+import { loadEvaluationScores } from "./evaluation-scores";
 import { checkReview } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
 export interface ContentWorkspace {
-  directoryIds?: ReadonlySet<string>;
-  pilotScores?: Awaited<ReturnType<typeof loadPilotScores>>;
+  sharedAssets?: ReadonlyMap<string, ReadonlySet<string>>;
+  evaluationScores?: Awaited<ReturnType<typeof loadEvaluationScores>>;
   documents: ContentDocument[];
   entries: ContentEntry[];
   categories: Category[];
@@ -110,42 +110,34 @@ export async function loadContent(
   unique(brands, "content/dictionaries/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
-  const pilotMetrics = new Map<string, { id: string; unit?: string; direction?: string }[]>();
+  const metricsByBenchmark = new Map<string, { id: string; unit?: string; direction?: string }[]>();
+  const sharedAssets = new Map<string, ReadonlySet<string>>();
   const files = await readdir(join(root, "content/benchmarks"), { withFileTypes: true });
   for (const item of files.sort((a, b) => a.name.localeCompare(b.name))) {
     const name = item.name;
-    if (item.isDirectory()) {
-      if (!pilotBenchmarkIds.has(name)) throw new Error("非试点目录 " + name);
-      const file = `content/benchmarks/${name}/benchmark.json`;
-      const card = parse(pilotSchema, await readJson(join(root, file)), file);
-      if (card.id !== name) throw new Error(`${file} → id 与目录名不一致`);
-      try {
-        documents.push(publishPilot(card, readPilotSamples(dirname(join(root, file)))));
-      } catch (error) {
-        throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`);
-      }
-      pilotMetrics.set(card.id, card.metrics);
+    if (!item.isDirectory() || !idSchema.safeParse(name).success)
+      throw new Error("content/benchmarks 下只允许以评测 ID 命名的目录: " + name);
+    const path = name + "/benchmark.json";
+    const file = "content/benchmarks/" + path;
+    const value = overrides.has(path) ? overrides.get(path) : await readJson(join(root, file));
+    if (typeof value !== "object" || !value || !("id" in value) || value.id !== name)
+      throw new Error(file + " → id 与目录名不一致");
+    if ("status" in value && value.status === "draft") {
+      documents.push(parse(draftSchema, value, file));
       continue;
     }
-    if (!name.endsWith(".json")) continue;
-    const file = `content/benchmarks/${name}`;
-    const value = overrides.has(name)
-      ? overrides.get(name)
-      : await readJson(join(root, file));
-    const isDraft =
-      typeof value === "object" &&
-      value !== null &&
-      "status" in value &&
-      value.status === "draft";
-    const doc = isDraft
-      ? parse(draftSchema, value, file)
-      : parse(entrySchema, value, file);
-    if (name !== `${doc.id}.json`)
-      throw new Error(`${file} → id: 必须与文件名一致，已有 ID 请保持稳定`);
-    documents.push(doc);
+    const card = parse(benchmarkSchema, value, file);
+    try {
+      const samples = readBenchmarkSamples(dirname(join(root, file)));
+      if (samples?.sharedAssets) sharedAssets.set(card.id, new Set(samples.sharedAssets));
+      documents.push(publishBenchmark(card, samples));
+    } catch (error) {
+      throw new Error(file + ": " + (error instanceof Error ? error.message : String(error)));
+    }
+    metricsByBenchmark.set(card.id, card.metrics);
   }
   unique(documents, "content/benchmarks");
-  const pilotScores = pilotMetrics.size ? await loadPilotScores(root, pilotMetrics) : undefined;
+  const evaluationScores = metricsByBenchmark.size ? await loadEvaluationScores(root, metricsByBenchmark) : undefined;
   const authorEntries = documents
     .filter((doc): doc is ContentEntry => doc.status !== "draft")
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
@@ -162,7 +154,7 @@ export async function loadContent(
   const publishedIds = new Set(entries.map((doc) => doc.id));
   const brandIds = new Set(brands.map((brand) => brand.id));
   for (const doc of documents) {
-    const file = pilotMetrics.has(doc.id) ? `content/benchmarks/${doc.id}/benchmark.json` : `content/benchmarks/${doc.id}.json`;
+    const file = `content/benchmarks/${doc.id}/benchmark.json`;
     for (const id of doc.brandIds || [])
       checkReference(brandIds.has(id), file, "brandIds", id);
     for (const relation of doc.related || [])
@@ -240,7 +232,7 @@ export async function loadContent(
         `content/dictionaries/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
       );
   }
-  const workspace = { documents, entries, categories, brands, releases, pilotScores, directoryIds: new Set(pilotMetrics.keys()) };
+  const workspace = { documents, entries, categories, brands, releases, evaluationScores, sharedAssets };
   for (const [file, owner] of assetSources(workspace)) {
     const path = await sourceAssetPath(root, file, owner);
     const bytes = await readFile(path);
@@ -267,7 +259,7 @@ export async function loadContent(
 // Resolve asset symlinks too: a content reference must not read outside the asset root.
 export async function sourceAssetPath(root: string, file: string, owner?: string): Promise<string> {
   const content = await realpath(join(root, "content"));
-  const assetRoot = owner ? join(content, "benchmarks", owner, "assets") : join(content, "assets");
+  const assetRoot = owner === "@shared" ? join(content, "assets", "shared") : owner ? join(content, "benchmarks", owner, "assets") : join(content, "assets");
   if (relative(assetRoot, await realpath(assetRoot)) !== "")
     throw new Error(`非法资源根目录: ${assetRoot}`);
   const path = await realpath(join(assetRoot, file));
@@ -295,14 +287,17 @@ export function assetSources(workspace: ContentWorkspace) {
   for (const brand of workspace.brands)
     if (ids.has(brand.id) && "file" in brand) add(brand.file);
   for (const entry of workspace.entries) {
-    const owner = workspace.directoryIds?.has(entry.id) ? entry.id : undefined;
+    const shared = workspace.sharedAssets?.get(entry.id);
+    const addMedia = (path?: string) => {
+      if (path) add(path, shared?.has(path) ? "@shared" : entry.id);
+    };
     for (const sample of entry.sampleSet?.samples ?? []) {
       add(sample.licensePath);
       for (const asset of sample.assets ?? []) {
-        add(asset.path, owner);
+        addMedia(asset.path);
         if (asset.kind === "video") {
-          add(asset.poster, owner);
-          add(asset.captions?.path, owner);
+          addMedia(asset.poster);
+          addMedia(asset.captions?.path);
         }
       }
     }
@@ -335,11 +330,11 @@ export function deletionImpact(workspace: ContentWorkspace, id: string) {
   const references = [
     ...workspace.documents
       .filter((doc) => doc.composition?.items.some((item) => item.id === id))
-      .map((doc) => `content/benchmarks/${doc.id}.json → composition.items`),
+      .map((doc) => `content/benchmarks/${doc.id}/benchmark.json → composition.members`),
     ...workspace.documents.flatMap((doc) =>
       (doc.related || [])
         .filter((r) => r.id === id)
-        .map(() => `content/benchmarks/${doc.id}.json → related`),
+        .map(() => `content/benchmarks/${doc.id}/benchmark.json → relations`),
     ),
     ...workspace.releases
       .filter((release) => release.benchmarkIds.includes(id))
@@ -415,11 +410,11 @@ async function generateContentWithLock(root: string) {
   console.info(`[logos] ${logos.size} files, ${before} → ${after} bytes`);
   await replaceGenerated(root, async (next) => {
     await writeCatalogDelivery(next, projection.catalog);
-    // These are excerpts for pilot verification, never part of public/ or the homepage.
-    if (workspace.pilotScores) {
-      for (const [id, scores] of workspace.pilotScores.byBenchmark)
+    // Score indexes are isolated build artifacts and stay out of the public catalog.
+    if (workspace.evaluationScores) {
+      for (const [id, scores] of workspace.evaluationScores.byBenchmark)
         await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
-      for (const [id, scores] of workspace.pilotScores.byModel)
+      for (const [id, scores] of workspace.evaluationScores.byModel)
         await writeJson(join(next, "scores/by-model", id + ".json"), scores);
     }
     for (const [name, value] of Object.entries(projection))

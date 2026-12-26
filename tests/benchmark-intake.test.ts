@@ -1,13 +1,8 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
-import { entrySchema } from "../src/content/schema";
 
-function card(id: string) {
-  return entrySchema.parse(JSON.parse(readFileSync(
-    new URL("../content/benchmarks/" + id + ".json", import.meta.url), "utf8",
-  )));
-}
+const card = readBenchmarkFixture;
 
 test("语音指数展示可追溯的成员任务，不把指数说明当成题目", () => {
   const index = card("aa-speech-to-speech-index-v2-1");

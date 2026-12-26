@@ -1,0 +1,202 @@
+{
+  "id": "livekit-eot-bench",
+  "status": "published",
+  "name": "LiveKit EoT Benchmark",
+  "publisher": "LiveKit",
+  "aliases": [
+    "LiveKit End-of-Turn Benchmark",
+    "EoT Bench",
+    "LiveKit VAD",
+    "语音回合结束检测",
+    "LiveKit EoT Bench"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "livekit"
+  ],
+  "order": 27240,
+  "year": 2026,
+  "releaseDate": "2026-11-13",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "mixed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://livekit.com/benchmarks/eot-bench",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s2",
+      "url": "https://livekit.com/blog/solving-end-of-turn-detection",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/livekit/eot-bench-data/commits/main",
+      "role": "release"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/#end-of-turn-detection",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s9",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s4"
+    ],
+    "instructions": [
+      "s2",
+      "s7"
+    ],
+    "dataset": [
+      "s4",
+      "s5",
+      "s3"
+    ],
+    "scoring": [
+      "s2",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s9",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "语音里判断用户是否说完",
+      "tags": [
+        "语音",
+        "实时语音交互",
+        "回合结束检测"
+      ],
+      "version": "公开数据 v1.1（初始数据上传：2026-06-09）",
+      "sourceLabels": {
+        "s1": "LiveKit 官方评测与结果",
+        "s2": "官方发布：回合结束检测与计分",
+        "s3": "官方数据入口",
+        "s4": "固定 v1.1 数据卡",
+        "s5": "固定阿拉伯语 validation 分片",
+        "s6": "数据上传与版本历史",
+        "s7": "固定代码与计分实现",
+        "s8": "Mistral 独立采用说明",
+        "s9": "数据 CC BY 4.0"
+      },
+      "summary": "给 AI 一段用户说话录音，让它判断是真说完还是句中停顿；判早了抢话、判晚了冷场，两种代价一起算。",
+      "task": "处理同一条用户音频上的停顿；句中继续等待，真正结束后尽快判定。",
+      "instructions": {
+        "input": "用户语音及适用政策所用的对话上下文。",
+        "output": "何时结束用户轮次的预测或事件。",
+        "environment": "统一数据下比较不同实时结束判定策略的取舍；单跑一条音频不能得出总体表现。"
+      },
+      "dataset": {
+        "summary": "公开 v1.1 是抽样子集：14 种语言，7,342 条；不是完整基准。",
+        "scale": [
+          "公开 validation 7,342 条。其中 v1.1 新增 800 条口音英语和 1,088 条短语音；后者有 544 条止于句中停顿，无结束标注。"
+        ],
+        "splits": [
+          "all/validation 与语言子配置共用结构；本站这条出自 ar/validation、general。"
+        ],
+        "fields": [
+          "id、audio、language、duration、silence_spans、words、messages、cohort。"
+        ],
+        "files": [
+          "data/ar/validation-00000-of-00001.parquet"
+        ]
+      },
+      "requirements": [
+        "此入口的 v1.1 默认数据是公开样本，不推定与第三方报告所用完整集合相同。"
+      ],
+      "reuse": {
+        "license": "音频与标注由 LiveKit 按 CC BY 4.0 发布；评测代码 Apache-2.0。",
+        "scope": "仅收录同一记录的完整短音频和原始停顿标注。",
+        "boundaries": [
+          "音频从原单声道 WAV 转码 MP3，未裁切或变速；时间标注以原音频为准。"
+        ]
+      },
+      "examples": "可直接试听固定公开版中的阿拉伯语语音，判断哪些停顿不该触发结束。",
+      "scoring": {
+        "name": "误截断率与回合结束延迟",
+        "description": "在不同策略设置下观察误截断率与检测延迟的关系。固定某项预算时，另一项越低越好；没有可与不同预算直接互换的单一准确率。"
+      },
+      "limits": [
+        {
+          "text": "不同策略和时延预算下的结果不能直接比较；公开抽样不等于完整基准。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "初始公开数据于 2026-06-09 上传，页面发布日期标 v1.1 上传日。Mistral 的 Voxtral 技术文章使用 LiveKit 评测家族，但未注明数据修订、公开子集或该录音是否计入。",
+          "refs": [
+            "s6",
+            "s4",
+            "s8"
+          ]
+        }
+      ]
+    }
+  }
+}

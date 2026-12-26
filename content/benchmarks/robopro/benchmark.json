@@ -1,0 +1,278 @@
+{
+  "id": "robopro",
+  "status": "published",
+  "name": "RoboPRO",
+  "publisher": "RoboPRO 作者团队",
+  "aliases": [
+    "RoboPRO Benchmark",
+    "RoboPro"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "robopro"
+  ],
+  "order": 24430,
+  "year": 2026,
+  "releaseDate": "2026-11-20",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2611.26971",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/robopro-bench/RoboPRO/tree/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/TASKS.md",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/bench_envs/office/put_mouse_on_pad.py",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/bench_task_config/bench_demo_office_clean.yml",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://huggingface.co/datasets/RoboPRO/RoboPRO_data/blob/main/README.md",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4"
+    ],
+    "instructions": [
+      "s1",
+      "s7"
+    ],
+    "dataset": [
+      "s4",
+      "s7",
+      "s9"
+    ],
+    "scoring": [
+      "s7",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s3",
+        "s9"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s8",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s6",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "robotwin-2",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "bimanual-dexterous"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "双臂抓取的抗扰动与避障能力",
+      "tags": [
+        "机器人操作",
+        "双臂",
+        "鲁棒性",
+        "扰动评测",
+        {
+          "ref": "bimanual-coordination"
+        },
+        {
+          "ref": "long-horizon-tasks"
+        }
+      ],
+      "version": "80 tasks × 4 场景 · 仓库 b3cd13a · SAPIEN 钉死 3.0.0b1",
+      "sourceLabels": {
+        "s1": "官方仓库说明（固定版）",
+        "s2": "论文（arXiv:2611.26971）",
+        "s3": "仓库固定快照入口",
+        "s4": "任务表 TASKS.md（固定版）",
+        "s5": "样例任务判定代码（固定版）",
+        "s6": "干净场景评测配置（固定版）",
+        "s7": "评测流程与冻结 seed 说明（固定版）",
+        "s8": "MIT 许可（固定版）",
+        "s9": "演示数据卡（CC BY 4.0）"
+      },
+      "summary": "双臂机器人要把物品放到指定位置，逐步增加杂物、改变说法或模糊画面，检查是否完成及有无误碰。",
+      "task": "每个任务有干净场景与 10 档物体堆积扰动（d6 至 d15）：策略按任务语言指令操作 Aloha-AgileX 双臂完成动作，按 check_success 判定成功。",
+      "instructions": {
+        "input": "任务 YAML（episode 数、embodiment、扰动与相机设置）加任务代码里声明的目标物体与目标位姿，以及该 (task, config) 的冻结 seed 列表。",
+        "output": "策略 rollout 的每个 episode 结果：_result.txt 汇总成功率，_episodes.jsonl 记逐 episode 成功与碰撞统计。",
+        "environment": "SAPIEN 加 CuRobo 的 RoboTwin 2.0 派生运行时，Aloha-AgileX 双臂；评测须用 sapien==3.0.0b1，换版本会改变物理与渲染。"
+      },
+      "dataset": {
+        "summary": "80 个任务分布在 Study、Office、KitchenL、KitchenS 四个场景，另有三轴扰动配置。",
+        "scale": [
+          "每任务 200 个演示 episode（100 干净加 10 档扰动各 10 个），合计 16,000 个 episode；HF 数据卡记 15,999 个。"
+        ],
+        "splits": [
+          "评测优先用冻结 seed 文件 benchmark/eval_seeds/<task>/<config>.txt（存在时跳过实时专家校验），没有则退回从 st_seed 扫描；seed 从 40000 起，*_clean 20 个、其余配置 2 个。"
+        ],
+        "fields": [
+          "配置 YAML 记 episode_num、embodiment、obstacle_density、相机与采集项；任务表按 Study、Office、KitchenL、KitchenS 各 20 行列出描述、代码名与 Atomic 或 Compositional 类型。"
+        ],
+        "files": [
+          "任务代码在 benchmark/bench_envs/<scene>/<task>.py，配置在 benchmark/bench_task_config/*.yml，评测脚本在 eval/，采集配置在 collect/。"
+        ]
+      },
+      "requirements": [
+        "任务代码与配置在 GitHub 公开；演示数据在 Hugging Face 公开，不 gated。复跑需约 15 GB 资产、CUDA 与 Vulkan 环境。"
+      ],
+      "reuse": {
+        "license": "MIT，© 2025-2026 RoboPRO authors；演示数据另为 CC BY 4.0。",
+        "scope": "转载 Office 任务的判定代码片段、干净场景配置全文与任务表，并保留署名。",
+        "boundaries": [
+          "sim/ 是 RoboTwin 2.0 的修改版，遵循其 MIT 声明；openpi 子模块为 Apache-2.0，不在本仓 MIT 授权内。",
+          "assets/ 与 CuRobo 各自条款，本站不转载任何资产或网格。",
+          "本站没有安装环境或跑评测，不给出任何成功率。"
+        ]
+      },
+      "examples": "默认展示 Office #6 的判定代码、任务语言描述与干净场景配置原文。",
+      "scoring": {
+        "name": "逐任务成功率（冻结 seed）",
+        "description": "按 check_success 在冻结 seed 列表上逐 episode 判定成功，汇总为每个 (task, config) 的成功率；_result.txt 记时间戳、指令类型、seed 列表与成功率，双环境客户端另写逐 episode 成功与碰撞统计。"
+      },
+      "limits": [
+        {
+          "text": "SAPIEN 必须为 3.0.0b1，换版本会改变物理与渲染，成功率不可比。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "演示 episode 数与数据卡口径略有出入：任务表写每任务 200 个、合计 16,000，HF 数据卡写 15,999 个 episode。",
+          "refs": [
+            "s4",
+            "s9"
+          ]
+        },
+        {
+          "text": "同一 seed 在干净与各扰动档下目标位姿相同，只有周围杂物变化；因此扰动档之间的差异不能解释为目标位置不同。",
+          "refs": [
+            "s7"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "版本锚定 git ls-remote 的 refs/heads/main = b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c。只读了 README、TASKS.md、eval/README.md、一个 Office 任务代码、一个配置 YAML 与许可文件，未下载资产或数据。",
+          "refs": [
+            "s3",
+            "s1"
+          ]
+        },
+        {
+          "text": "本轮没有逐一确认每个 (task, config) 都存在 eval_seeds 文件；评测取集顺序是环境包优先、其次 seed 文件、否则退回扫描模式，所以「冻结 seed」只在文件存在时成立。",
+          "refs": [
+            "s7"
+          ]
+        },
+        {
+          "text": "本站没有安装环境、资产或运行评测，页面不含成功率，也不复现作者的数字。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "relations": {
+        "robotwin-2": {
+          "label": "运行时来源",
+          "detail": "RoboPRO 的仿真运行时是 RoboTwin 2.0 的修改版；80 个任务、扰动档与成功判据均为 RoboPRO 自有，成绩不可与 RoboTwin 2.0 互相替代。"
+        }
+      },
+      "resources": [
+        {
+          "label": "评测配置（固定版）",
+          "type": "YAML",
+          "sourceRef": "s6"
+        },
+        {
+          "label": "任务表（固定版）",
+          "type": "Markdown",
+          "sourceRef": "s4"
+        },
+        {
+          "label": "评测流程与冻结 seed 说明（固定版）",
+          "type": "Markdown",
+          "sourceRef": "s7"
+        }
+      ],
+      "taskExample": {
+        "title": "官方任务：Office #6 Put the mouse on the mousepad",
+        "steps": [
+          "在桌面上随机放置鼠标，并按随机选定的颜色放置一个 6 cm × 6 cm 的目标色块。",
+          "按鼠标当前位置选择左臂或右臂，从桌面抓取鼠标。",
+          "抬起 10 cm 后把鼠标挂到该夹爪上。",
+          "以 align 约束把鼠标放到目标位姿，接近段 0.05 m、最后一段 0.005 m。",
+          "check_success：鼠标与目标位姿的水平误差都小于 2 cm，且左右夹爪均张开。"
+        ],
+        "note": "步骤取自该任务的官方演示脚本 play_once 与 check_success，是参考动作顺序，不是策略轨迹或模型结果。",
+        "sourceRef": "s5"
+      }
+    }
+  }
+}

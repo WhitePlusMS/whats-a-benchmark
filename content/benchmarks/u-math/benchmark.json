@@ -1,0 +1,175 @@
+{
+  "id": "u-math",
+  "status": "published",
+  "name": "U-MATH",
+  "publisher": "Toloka AI · Gradarius",
+  "aliases": [
+    "University-Level Math Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "reasoning",
+  "brandIds": [
+    "toloka"
+  ],
+  "order": 2859,
+  "year": 2024,
+  "releaseDate": "2024-12-04",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/toloka/umath",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/toloka/umath/resolve/7210f97b3f21122c3a90126935e966ca7d8951b6/data/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2412.03205v1",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/Toloka/u-math",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/Toloka/u-math/blob/main/judge_u_math.py",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s3",
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "大学数学的开放式求解",
+      "tags": [
+        "大学数学",
+        "自由作答",
+        "图文推理"
+      ],
+      "version": "论文首版 · 固定公开测试集",
+      "sourceLabels": {
+        "s1": "Toloka 官方数据卡与许可",
+        "s2": "固定测试数据",
+        "s3": "首版论文与日期",
+        "s4": "作者评测仓库",
+        "s5": "作者判分脚本",
+        "s6": "腾讯混元 Hy4 Base 模型卡"
+      },
+      "summary": "题目取自大学课程教材，覆盖六个科目，约两成配图；AI 自由写出解题过程和答案，由模型裁判对照参考解判对错。",
+      "task": "解答微积分、代数等大学数学问题，给出可和参考解对照的答案。",
+      "instructions": {
+        "input": "英文数学题面，部分记录另带配图。",
+        "output": "自由形式的解答和最终结果；作者推理提示要求将最终答案放入 LaTeX 方框。",
+        "environment": "同一公开测试集按学科及是否带图分别统计；给定模型和裁判配置后再比较。"
+      },
+      "dataset": {
+        "summary": "1100 道大学数学题，包含 6 个课程主题；另有用于评估判分模型的 μ-MATH，不属于这 1100 题。",
+        "scale": [
+          "1100 道"
+        ],
+        "splits": [
+          "test：1100 道，按学科及是否带图细分。"
+        ],
+        "fields": [
+          "uuid",
+          "subject",
+          "has_image",
+          "image",
+          "problem_statement",
+          "golden_answer"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可从作者数据集下载测试 Parquet。"
+      ],
+      "reuse": {
+        "license": "MIT（作者数据卡）",
+        "scope": "本站采用作者发布的两条无图记录，不使用第三方图片。",
+        "boundaries": []
+      },
+      "examples": "两条测试记录均保留原始题文和参考答案，可切换原始数据核对 UUID。",
+      "scoring": {
+        "name": "准确率",
+        "description": "官方脚本用语言模型对照解答与参考答案判断，提取二元判定后统计正确率；不是统一按字符串精确匹配。"
+      },
+      "limits": [
+        {
+          "text": "带图题和纯文本题的结果不能混用；更换裁判或提示后不宜直接横比。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "腾讯混元在 Hy4 Base 的 5-shot 表中报告 U-MATH 71.6；该条属于基础模型表，不是 Hy4 Chat 的成绩，也不据此推断其裁判配置。",
+          "refs": [
+            "s6"
+          ]
+        }
+      ]
+    }
+  }
+}

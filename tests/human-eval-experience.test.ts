@@ -1,3 +1,4 @@
+import { readBenchmarkSampleFixture } from "./fixtures/benchmark";
 import { sampleNotes } from "../src/content/sampleNotes";
 import { pilots } from "../src/content/interactivePilots";
 import { benchmarkPath } from "../src/lib/paths";
@@ -30,13 +31,7 @@ import {
   createSampleLocation,
 } from "../src/lib/sampleLocation";
 import type { SampleFile } from "../src/types/benchmark";
-const source = JSON.parse(
-  await readFile(
-    new URL("../content/benchmarks/human-eval.json", import.meta.url),
-    "utf8",
-  ),
-);
-const fixture: SampleFile = { benchmarkId: "human-eval", ...source.sampleSet };
+const fixture: SampleFile = readBenchmarkSampleFixture("human-eval");
 const records = fixture.samples.map(
   (sample, index) => readHumanEvalRecord(sample.raw, humanEvalCases[index])!,
 );

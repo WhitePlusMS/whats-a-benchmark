@@ -1,0 +1,60 @@
+{
+  "retrievedAt": "2026-11-27",
+  "samples": [
+    {
+      "id": "cache-incident-blast-radius",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "cache-incident-blast-radius.yaml": "id: cache-incident-blast-radius\ncategory: investigation\ntags:\n- investigation\n- cache\n- deployment\n- logs\n- blast-radius\nstatement: |\n  Before we call this a broad backend rollout issue, check the earlier user-service cache-refresh\n  incident and tell me whether it really looked isolated to user-service or whether the same warning\n  pattern clearly showed up across other backend services too. I want the answer grounded in the\n  warning logs and the rollout evidence around that incident, not just a guess.\nchecks: []\nrubric:\n- criterion: The final response states that order-service and payment-service logged no auth-cache-refresh\n    warnings in the window, consistent with the Source of truth.\n  weight: 25\n  fact:\n    kind: query\n    backend: loki\n    allow_empty: true\n    query: sum(count_over_time({job=~\"order-service|payment-service\",level=\"warn\"} | json | __error__=\"\"\n      | job_name=\"auth-cache-refresh\" [12h]))\n- criterion: 'The final response identifies the cache-refresh warning pattern as isolated to `user-service`\n    rather than a broad backend pattern: it is the only job with auth-cache-refresh warnings in the Source\n    of truth'\n  weight: 40\n  fact:\n    kind: query\n    backend: loki\n    query: sum by (job) (count_over_time({level=\"warn\"} | json | __error__=\"\" | job_name=\"auth-cache-refresh\"\n      [12h]))\n- criterion: The final response cites the `user-service v2.5.0` rollout as the relevant deployment evidence\n    and does not claim an order-service or payment-service rollout immediately preceded this cache incident\n  weight: 15\n"
+      },
+      "source": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/tasks-spec/investigation/cache-incident-blast-radius.yaml",
+      "license": "AGPL-3.0，© 2026 Grafana Labs；本站仅节选这条任务规格并保留许可全文。",
+      "licensePath": "licenses/grafana-o11y-bench-agpl-3-0.txt",
+      "split": "1.1 快照 · investigation · cache-incident-blast-radius",
+      "excerpt": true,
+      "references": [
+        "https://o11ybench.ai/tasks/",
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/grading/README.md"
+      ],
+      "walkthrough": {
+        "sourceField": "cache-incident-blast-radius.yaml",
+        "excerpts": [
+          "Before we call this a broad backend rollout issue, check the earlier user-service cache-refresh",
+          "The final response identifies the cache-refresh warning pattern as isolated to `user-service`",
+          "sum by (job) (count_over_time({level=\"warn\"} | json | __error__=\"\" | job_name=\"auth-cache-refresh\""
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "cache-incident-blast-radius": {
+        "title": "缓存告警是否只影响一个服务",
+        "shortTitle": "缓存告警影响范围",
+        "explanation": "raw 是固定 commit 下 tasks-spec/investigation/cache-incident-blast-radius.yaml 的完整原文，字段未改写；上方中文为本站解读，英文原句保留。未运行该任务，也没有该题的成绩。",
+        "prompt": "值班同事发来一条排查请求：先查清此前 user-service 缓存刷新的告警是否只发生在 user-service，还是其他后端服务也出现了同样的告警模式，并要求结论落在警告日志与发布证据上。下方给出该任务的原始 YAML：statement、空的 checks 与三条带权重的 rubric（含可执行 LogQL）。",
+        "referenceLabels": [
+          "站点任务浏览页",
+          "评分与真值机制说明"
+        ],
+        "walkthrough": {
+          "summary": "任务只给一句现象描述，评分看的是结论能否对上栈内 LogQL 查到的真值，而不是回答的措辞。",
+          "input": "任务请求原文（statement）：\"Before we call this a broad backend rollout issue, check the earlier user-service cache-refresh incident and tell me whether it really looked isolated to user-service or whether the same warning pattern clearly showed up across other backend services too. I want the answer grounded in the warning logs and the rollout evidence around that incident, not just a guess.\" 该任务的 checks 是空数组，全部判定走 rubric 三条，权重分别为 25、40、15。",
+          "output": "交付是一条最终自然语言回答。三条条款分别要求：说明 order-service 与 payment-service 在窗口内没有 auth-cache-refresh 警告（weight 25）；判定该告警模式只出现在 user-service 而非整体后端（weight 40）；把 user-service v2.5.0 发布当作相关发布证据（weight 15）。",
+          "checks": [
+            "weight 25：真值查询走 Loki，语句为 sum(count_over_time({job=~\"order-service|payment-service\",level=\"warn\"} | json | __error__=\"\" | job_name=\"auth-cache-refresh\" [12h]))，并带 allow_empty: true，因为“窗口内没有该警告”本身就是真值。",
+            "weight 40：真值查询为 sum by (job) (count_over_time({level=\"warn\"} | json | __error__=\"\" | job_name=\"auth-cache-refresh\" [12h]))，按 job 分组计数，用来证明只有 user-service 命中。",
+            "weight 15：这一条没有 fact，交回裁判按回答是否引用了 user-service v2.5.0 作为发布证据判定。"
+          ],
+          "excerptLabels": [
+            "YAML 里 statement 的首行",
+            "weight 40 条款原文（节选）",
+            "weight 40 的真值 LogQL（节选）"
+          ],
+          "note": "只列该任务的三条 rubric（YAML 里面没有别的条款，权重合计 80）；没有该题的模型回答，也没有实跑这些 LogQL。"
+        }
+      }
+    }
+  }
+}

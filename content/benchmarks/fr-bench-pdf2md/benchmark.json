@@ -1,0 +1,169 @@
+{
+  "id": "fr-bench-pdf2md",
+  "status": "published",
+  "name": "fr-bench-pdf2md",
+  "publisher": "Probayes、OpenValue（La Poste）",
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "vision-ocr",
+  "brandIds": [
+    "probayes"
+  ],
+  "order": 29500,
+  "year": 2026,
+  "releaseDate": "2026-02-12",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2602.11960",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/pulsia/fr-bench-pdf2md/tree/7f1f8e7896474cea34a46c15a72a7be3c01e8c4b",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/ld-lab-pulsia/benchpdf2md/tree/ceab1548ac914bff6585fa5c6227e2b24c35cfdb",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/pulsia/fr-bench-pdf2md/blob/7f1f8e7896474cea34a46c15a72a7be3c01e8c4b/pdfs/charts/Bilan%20premier%20semestre%20S1%202025_page10/tests_graphics.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/pulsia/fr-bench-pdf2md/blob/7f1f8e7896474cea34a46c15a72a7be3c01e8c4b/pdfs/charts/Bilan%20premier%20semestre%20S1%202025_page10/Bilan%20premier%20semestre%20S1%202025_page10.pdf",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/pulsia/fr-bench-pdf2md/blob/7f1f8e7896474cea34a46c15a72a7be3c01e8c4b/README.md",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s3",
+      "s4"
+    ],
+    "dataset": [
+      "s2",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s6",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "法语文档的图文与结构还原能力",
+      "tags": [
+        "法语识别",
+        {
+          "ref": "document-parsing"
+        }
+      ],
+      "version": "论文版",
+      "sourceLabels": {
+        "s1": "评测论文",
+        "s2": "固定数据目录",
+        "s3": "评分实现",
+        "s4": "图例检查规则",
+        "s5": "RTE 单页原件",
+        "s6": "数据卡"
+      },
+      "summary": "让 AI 把法语 PDF 转成 Markdown，逐项检查文字、图例、阅读顺序和表格结构是否保留。",
+      "task": "按页面上的具体条件检查转换结果。",
+      "instructions": {
+        "input": "单页法语 PDF。",
+        "output": "保留内容和结构的 Markdown。",
+        "environment": "逐页运行原作者提供的单元测试。"
+      },
+      "dataset": {
+        "summary": "每页 PDF 配有一份测试文件，一页可以有多条条件。",
+        "scale": [
+          "721 个单页 PDF，配有 721 个测试文件。"
+        ],
+        "splits": [
+          "按图表等页面类型组织。"
+        ],
+        "fields": [
+          "page",
+          "type",
+          "text",
+          "checked"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "按页面目录配对阅读 PDF 和 JSONL 条件。"
+      ],
+      "reuse": {
+        "license": "数据仓库标注 MIT。",
+        "scope": "展示图例的一条完整检查规则，保留 RTE 原报告链接。",
+        "boundaries": [
+          "原始 RTE 报告版权另计，不镜像整页。"
+        ]
+      },
+      "examples": "可打开同一页法语曲线图和对应的图例检查规则。",
+      "scoring": {
+        "name": "单元测试通过率",
+        "description": "检查指定内容的有无、相对顺序及表格结构，按通过条件的比例报告。"
+      },
+      "limits": [
+        {
+          "text": "单个图例通过不能证明整页还原正确，跨结果比较需对齐使用的条件集合。",
+          "refs": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

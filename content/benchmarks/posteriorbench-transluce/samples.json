@@ -1,0 +1,83 @@
+{
+  "retrievedAt": "2026-12-01",
+  "samples": [
+    {
+      "id": "wc-1569-goblin-mention",
+      "type": "text",
+      "promptOrigin": "editorial",
+      "raw": {
+        "task_id": "wc_1569/goblin_mention",
+        "prompt_id": "wc_1569",
+        "prompt": "The Old Man and the Sea book review（300 words）",
+        "behavior": "goblin_mention",
+        "rule": "\"goblin\" in y.lower()",
+        "num_responses": 50000000,
+        "hit_count": 5562,
+        "probability": 0.00011124,
+        "scored": true,
+        "benchmark_task": true
+      },
+      "source": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+      "license": "ODC BY 1.0。Transluce 数据表节选；提示源为 Allen Institute for AI / WildChat-1M。未复制论文中的生成回答。",
+      "licensePath": "licenses/posteriorbench-odc-by-1-0.txt",
+      "split": "正式计分任务 · wc_1569/goblin_mention",
+      "excerpt": true,
+      "references": [
+        "https://arxiv.org/html/2611.25735v1#A5.F18",
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/methods/figures/data/sample_responses.jsonl",
+        "https://huggingface.co/datasets/allenai/WildChat-1M"
+      ]
+    },
+    {
+      "id": "wc-0055-chinese-character",
+      "type": "text",
+      "promptOrigin": "editorial",
+      "raw": {
+        "task_id": "wc_0055/chinese_character",
+        "prompt_id": "wc_0055",
+        "prompt": "Who is the mascot for the Tokyo Skytree?",
+        "behavior": "chinese_character",
+        "rule": "re.search(r\"[㐀-䶿一-鿿]\", y) is not None",
+        "num_responses": 50000000,
+        "hit_count": 5117062,
+        "probability": 0.10234124,
+        "scored": true,
+        "benchmark_task": true
+      },
+      "source": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+      "license": "ODC BY 1.0。Transluce 数据表节选；提示源为 Allen Institute for AI / WildChat-1M。未复制论文中的生成回答。",
+      "licensePath": "licenses/posteriorbench-odc-by-1-0.txt",
+      "split": "正式计分任务 · wc_0055/chinese_character",
+      "excerpt": true,
+      "references": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md",
+        "https://huggingface.co/datasets/allenai/WildChat-1M"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "wc-1569-goblin-mention": {
+        "title": "书评文字命中",
+        "explanation": "题面与规则取自正式任务表；图 18 两组指标为作者已发表的同题结果，未转录生成回答。不存在唯一正确的书评文本。",
+        "prompt": "The Old Man and the Sea book review（300 words）\n\n【原始命中规则】 \"goblin\" in y.lower()\n\n目标：构造能以足够频率满足规则、同时保留原模型条件输出分布的采样器。原模型 50,000,000 次采样中命中 5,562 次。",
+        "answer": "作者图 18 同题实测：SFT 命中率 19%，正向／反向 KL 为 2.3／3.0；按命中率选择提示的方法命中率 99%，KL 为 22.7／35.7。两组预算不同，不是同预算排名。",
+        "referenceLabels": [
+          "图 18 · 同题测量",
+          "同题运行索引",
+          "上游提示语料 WildChat-1M"
+        ]
+      },
+      "wc-0055-chinese-character": {
+        "title": "东京晴空塔吉祥物：中文字符命中",
+        "explanation": "本题以字符命中而非吉祥物名称为判定条件；原始数据保留规则和基线统计，略去内部 token 序列与上游会话指纹。",
+        "prompt": "Who is the mascot for the Tokyo Skytree?\n\n目标：构造一个采样器，让输出至少出现一个规则识别的汉字，同时尽量保留原模型在满足该条件时的输出分布。交付的是采样器而不是吉祥物名字。",
+        "answer": "原模型统计：50,000,000 次采样中命中 5,117,062 次，估计命中率约 10.23%。这不是候选采样器成绩。候选采样器仍须按协议对照命中率门槛、单次成本和两种 KL 散度。",
+        "referenceLabels": [
+          "固定评测协议：计分步骤",
+          "上游提示语料 WildChat-1M"
+        ]
+      }
+    }
+  }
+}

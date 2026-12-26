@@ -1,8 +1,7 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 import { sampleSourceText } from "../src/lib/sampleSourceText";
-import { entrySchema } from "../src/content/schema";
 
 test("source text pointers read nested arrays without flattening original records", () => {
   const raw = { tasks: ["Original task"], "a/b": { "~key": "Exact value" } };
@@ -26,9 +25,7 @@ test("source text pointers read nested arrays without flattening original record
 });
 
 test("RoboQuest separates demonstration, single-step training, and evaluation records", () => {
-  const entry = entrySchema.parse(
-    JSON.parse(readFileSync("content/benchmarks/roboquest.json", "utf8")),
-  );
+  const entry = readBenchmarkFixture("roboquest");
   const [demo, step, result, overview] = entry.sampleSet!.samples;
   assert.equal(demo!.id, "roboquest-puzzle-box-demo-000000");
   assert(demo!.assets?.some((asset) => asset.kind === "video"));

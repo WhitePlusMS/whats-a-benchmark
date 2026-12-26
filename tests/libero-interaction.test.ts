@@ -2,7 +2,7 @@ import { mediaPresentation } from "../src/content/mediaPresentation";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
 import { openSampleLink } from "./fixtures/sampleLink";
-import { readPilotBenchmarkFixture } from "./fixtures/benchmark";
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -25,7 +25,7 @@ import { useSampleViewer } from "../src/composables/sampleViewer";
 import type { SampleFile } from "../src/types/benchmark";
 const read = (path: string) =>
   readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const { sampleSet } = readPilotBenchmarkFixture("libero");
+const { sampleSet } = readBenchmarkFixture("libero");
 assert.ok(sampleSet);
 const fixture: SampleFile = { benchmarkId: "libero", ...sampleSet };
 

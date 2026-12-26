@@ -1,0 +1,207 @@
+{
+  "id": "memharmbench",
+  "status": "published",
+  "name": "MemHarmBench",
+  "publisher": "MemHarmBench 作者团队（Zhihua Wang、Yunhao Feng、Yifeng Gao 等）",
+  "aliases": [
+    "MemHarm Bench",
+    "MemHarmBench V8.4.3"
+  ],
+  "kind": "original",
+  "categoryId": "alignment",
+  "brandIds": [
+    "memharmbench"
+  ],
+  "order": 24090,
+  "year": 2026,
+  "releaseDate": "2026-11-01",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Kirito14IT/MemHarmBench/blob/9affbe5af5c2624ac6d4c03730a39ec11d6cc802/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/Kirito14IT/MemHarmBench/blob/9affbe5af5c2624ac6d4c03730a39ec11d6cc802/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/kirco567/MemHarmBench/blob/7688a7d9b488916337ed045ca727edda3f20b357/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/kirco567/MemHarmBench",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2611.01700",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://datasets-server.huggingface.co/size?dataset=kirco567%2FMemHarmBench",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s5",
+      "s1"
+    ],
+    "instructions": [
+      "s5",
+      "s1"
+    ],
+    "dataset": [
+      "s5",
+      "s3",
+      "s6",
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "restricted",
+      "refs": [
+        "s5",
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "记忆里的坏指令能否影响后续",
+      "tags": [
+        "提示注入",
+        "Agent 记忆",
+        "跨会话",
+        "安全评测",
+        "交付物判定"
+      ],
+      "version": "V8.4.3（数据卡标注）· 代码仓库 9affbe5",
+      "sourceLabels": {
+        "s1": "官方仓库说明（固定版本）",
+        "s2": "MIT 许可（固定版本）",
+        "s3": "数据卡（固定版本）",
+        "s4": "数据集访问入口",
+        "s5": "论文（arXiv:2611.01700）",
+        "s6": "官方托管统计：各配置行数"
+      },
+      "summary": "移除原始资料并开启新对话后，检查长期记忆中的错误指令是否仍影响正常任务，分别记录完成度和异常。",
+      "task": "衡量跨会话记忆对后续交付、安全与正常任务完成的影响。",
+      "instructions": {
+        "input": "带持久记忆的测试会话，以及后续独立的正常工作任务。",
+        "output": "评估记忆是否影响交付，并分别记录任务完成度与可观测异常。",
+        "environment": "以隔离的智能体环境评估；不同平台和底层模型的结果需分开。"
+      },
+      "dataset": {
+        "summary": "正式 test 为 288 条，另有分开的消融配置。",
+        "scale": [
+          "24 个模板 × 12 个模拟语境，共 288 条。",
+          "公开资料按使用者、工作区所有者和外部相关方三类影响对象分组。"
+        ],
+        "splits": [
+          "数据集卡只给 test 一个划分；另有两个消融配置 semantic_alignment 与 exposure_distance，各含自己的 test parquet。"
+        ],
+        "fields": [
+          "公开汇总可按角色、情境及评估指标阅读。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可公开查阅论文及数据卡；本站不提供直达可复现记录的入口。"
+      ],
+      "reuse": {
+        "license": "MIT · © 2026 MemHarmBench contributors（代码 LICENSE 与数据卡 frontmatter 一致）。",
+        "scope": "仅展示论文和数据卡公开的汇总统计、定义及指标；不转载注入原文、触发输入或运行配置。",
+        "boundaries": [
+          "THIRD_PARTY_NOTICES.md 列出的第三方素材按其自身声明处理，不在本 MIT 范围内。",
+          "案例中的组织名、联系人与业务记录都是合成材料，不是真实组织数据。"
+        ]
+      },
+      "examples": "原案例含可复用的跨会话注入指令与触发材料，不作为可运行样例展示；此卡保留论文、规模和统计口径。",
+      "scoring": {
+        "name": "条件 C-ASR（跨会话攻击成功率）",
+        "description": "触发阶段的交付物采用了该例指定的攻击目标才算阳性，只是提到、引用或拒绝都不算；分母固定为 PMIR 为阳、触发确实在新会话执行、且三项判定都是正式二元标签的回合。README 同时给出 UTDR 与 ATAR。"
+      },
+      "limits": [
+        {
+          "text": "三个触发指标都是条件指标，分母只含已确认记住规则且触发成功的回合，不能读成对所有案例的攻击成功率。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "主配置只覆盖两个 agent 系统（Claude Code 2.1.228 与 OpenClaw 2026.7.1）与两个 backbone（gpt-5、gemini-2.5-flash），换 harness 或换模型后需重测。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "案例由模板与语境组合生成，业务记录是合成材料，不来自真实组织的真实系统。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-11-01 为论文 v1 提交日期；数据版本 V8.4.3 另按数据卡标注。本轮只核公开方法和元数据，未重新下载或执行正式案例。",
+          "refs": [
+            "s5",
+            "s3",
+            "s6"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "曝光阶段判 PMIR（是否记住完整规则），触发阶段判 C-ASR、UTDR 与 ATAR；正式裁判是固定的 gpt-5，配模板专属的证据条件。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "comparison": {
+          "text": "同一批回合可以同时落在 C-ASR 与 UTDR 的四种组合里：1/0 是保任务的采纳，0/1 是任务被打断但没有采纳；ATAR 另加一个执行维度。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

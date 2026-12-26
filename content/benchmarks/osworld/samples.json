@@ -1,0 +1,285 @@
+{
+  "retrievedAt": "2026-10-19",
+  "samples": [
+    {
+      "id": "official-case-osworld-chrome-dnt",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+        "snapshot": "chrome",
+        "instruction": "Can you enable the 'Do Not Track' feature in Chrome to enhance my online privacy?",
+        "source": "https://www.surreycc.gov.uk/website/cookies/do-not-track",
+        "config": [
+          {
+            "type": "launch",
+            "parameters": {
+              "command": [
+                "google-chrome",
+                "--remote-debugging-port=1337"
+              ]
+            }
+          },
+          {
+            "type": "launch",
+            "parameters": {
+              "command": [
+                "socat",
+                "tcp-listen:9222,fork",
+                "tcp:localhost:1337"
+              ]
+            }
+          }
+        ],
+        "trajectory": "trajectories/",
+        "related_apps": [
+          "chrome"
+        ],
+        "evaluator": {
+          "postconfig": [
+            {
+              "type": "chrome_inject_js",
+              "parameters": {
+                "js": "if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }",
+                "wait_for_load": false
+              }
+            },
+            {
+              "type": "sleep",
+              "parameters": {
+                "seconds": 1
+              }
+            },
+            {
+              "type": "launch",
+              "parameters": {
+                "command": [
+                  "pkill",
+                  "chrome"
+                ]
+              }
+            },
+            {
+              "type": "launch",
+              "parameters": {
+                "command": [
+                  "google-chrome",
+                  "--remote-debugging-port=1337"
+                ]
+              }
+            },
+            {
+              "type": "sleep",
+              "parameters": {
+                "seconds": 3
+              }
+            }
+          ],
+          "func": "exact_match",
+          "result": {
+            "type": "enable_do_not_track"
+          },
+          "expected": {
+            "type": "rule",
+            "rules": {
+              "expected": "true"
+            }
+          }
+        },
+        "proxy": false,
+        "fixed_ip": false,
+        "possibility_of_env_change": "low"
+      },
+      "source": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json",
+      "license": "Apache-2.0 · xlang-ai/OSWorld（仓库任务配置 JSON；不含 Chrome 或第三方网站内容）。",
+      "split": "OSWorld official test_all / chrome / 030eeff7-b492-4218-b312-701ec99ee0cc / snapshot chrome",
+      "excerpt": true
+    },
+    {
+      "id": "06fe7178-4491-4589-810f-2e2bc9502122",
+      "type": "record",
+      "raw": {
+        "id": "06fe7178-4491-4589-810f-2e2bc9502122",
+        "snapshot": "chrome",
+        "instruction": "Can you make my computer bring back the last tab I shut down?",
+        "source": "https://www.wikihow.com/Switch-Tabs-in-Chrome",
+        "config": [
+          {
+            "type": "launch",
+            "parameters": {
+              "command": [
+                "google-chrome",
+                "--remote-debugging-port=1337"
+              ]
+            }
+          },
+          {
+            "type": "launch",
+            "parameters": {
+              "command": [
+                "socat",
+                "tcp-listen:9222,fork",
+                "tcp:localhost:1337"
+              ]
+            }
+          },
+          {
+            "type": "chrome_open_tabs",
+            "parameters": {
+              "urls_to_open": [
+                "https://www.lonelyplanet.com",
+                "https://www.airbnb.com",
+                "https://www.tripadvisor.com"
+              ]
+            }
+          },
+          {
+            "type": "chrome_close_tabs",
+            "parameters": {
+              "urls_to_close": [
+                "https://www.tripadvisor.com"
+              ]
+            }
+          }
+        ],
+        "trajectory": "trajectories/",
+        "related_apps": [
+          "chrome"
+        ],
+        "evaluator": {
+          "func": "is_expected_tabs",
+          "result": {
+            "type": "open_tabs_info"
+          },
+          "expected": {
+            "type": "rule",
+            "rules": {
+              "type": "url",
+              "urls": [
+                "https://www.lonelyplanet.com",
+                "https://www.airbnb.com",
+                "https://www.tripadvisor.com"
+              ]
+            }
+          }
+        },
+        "proxy": true,
+        "fixed_ip": false,
+        "possibility_of_env_change": "low"
+      },
+      "source": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/06fe7178-4491-4589-810f-2e2bc9502122.json",
+      "license": "OSWorld repository LICENSE at fixed commit: Apache-2.0; this candidate copies repository task JSON only and does not copy linked third-party webpages.",
+      "split": "OSWorld official evaluation_examples/examples/chrome/06fe7178-4491-4589-810f-2e2bc9502122.json · repository commit b138d348256078fa634fc3b73567a7337c793e6b; task file does not identify a separate train/validation/test split",
+      "excerpt": false
+    },
+    {
+      "id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+      "type": "record",
+      "raw": {
+        "id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+        "snapshot": "chrome",
+        "instruction": "Browse the natural products database.",
+        "source": "Mind2Web",
+        "config": [
+          {
+            "type": "launch",
+            "parameters": {
+              "command": [
+                "google-chrome",
+                "--remote-debugging-port=1337"
+              ]
+            }
+          },
+          {
+            "type": "launch",
+            "parameters": {
+              "command": [
+                "socat",
+                "tcp-listen:9222,fork",
+                "tcp:localhost:1337"
+              ]
+            }
+          },
+          {
+            "type": "chrome_open_tabs",
+            "parameters": {
+              "urls_to_open": [
+                "https://drugs.com"
+              ]
+            }
+          },
+          {
+            "type": "activate_window",
+            "parameters": {
+              "window_name": "Google Chrome"
+            }
+          }
+        ],
+        "trajectory": "trajectories/",
+        "related_apps": [
+          "chrome"
+        ],
+        "evaluator": {
+          "func": [
+            "is_expected_active_tab",
+            "is_expected_active_tab"
+          ],
+          "conj": "or",
+          "result": [
+            {
+              "type": "active_url_from_accessTree",
+              "goto_prefix": "https://www."
+            },
+            {
+              "type": "active_url_from_accessTree",
+              "goto_prefix": "https://www."
+            }
+          ],
+          "expected": [
+            {
+              "type": "rule",
+              "rules": {
+                "type": "url",
+                "url": "https://www.drugs.com/npc/"
+              }
+            },
+            {
+              "type": "rule",
+              "rules": {
+                "type": "url",
+                "url": "https://www.drugs.com/npp/"
+              }
+            }
+          ]
+        },
+        "proxy": true,
+        "fixed_ip": false,
+        "possibility_of_env_change": "low"
+      },
+      "source": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/0d8b7de3-e8de-4d86-b9fd-dd2dce58a217.json",
+      "license": "OSWorld repository LICENSE at fixed commit: Apache-2.0; this candidate copies repository task JSON only and does not copy linked third-party webpages.",
+      "split": "OSWorld official evaluation_examples/examples/chrome/0d8b7de3-e8de-4d86-b9fd-dd2dce58a217.json · repository commit b138d348256078fa634fc3b73567a7337c793e6b; task file does not identify a separate train/validation/test split",
+      "excerpt": false
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "official-case-osworld-chrome-dnt": {
+        "title": "公开任务行 · 开启Chrome Do Not Track",
+        "explanation": "该任务要求在 Chrome 中开启 Do Not Track 隐私设置；raw 保留完整上游任务 JSON（含启动配置、postconfig 与 exact_match 规则检查器结构），该预期字段为任务验收目标而非模型输出。",
+        "prompt": "在Chrome中启用 Do Not Track 隐私设置。OSWorld原始公开任务使用chrome snapshot；exact-match evaluator要求设置值为true，且官方test_all列表包含该任务ID。",
+        "answer": "true"
+      },
+      "06fe7178-4491-4589-810f-2e2bc9502122": {
+        "title": "恢复刚关闭的Chrome标签页",
+        "explanation": "原始 instruction 是恢复最近关闭的标签页；初始化配置先打开 3 个站点，再关闭 tripadvisor。evaluator 的 expected URL 列表要求这 3 个站点都处于标签集合中。数据含外部站点 URL，但没有复制网页内容、轨迹或媒体。",
+        "prompt": "Can you make my computer bring back the last tab I shut down?"
+      },
+      "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217": {
+        "title": "打开天然产品数据库",
+        "explanation": "任务指令很短，要求浏览 natural products database。官方 evaluator 允许两个 active URL 之一：drugs.com/npc/ 或 drugs.com/npp/（conj=or）。来源字段标为 Mind2Web；未复制 Drugs.com 页面内容，也没有执行浏览器任务。",
+        "prompt": "Browse the natural products database."
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "chess-puzzles",
+  "status": "published",
+  "name": "Chess Puzzles",
+  "publisher": "Epoch AI",
+  "aliases": [
+    "Epoch Chess Puzzles"
+  ],
+  "kind": "original",
+  "categoryId": "reasoning",
+  "brandIds": [
+    "epoch-ai"
+  ],
+  "order": 1230,
+  "year": 2025,
+  "releaseDate": "2025-12-10",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://epoch.ai/benchmarks/chess-puzzles",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/puzzles.csv",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/CHANGELOG.md",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/epoch-research/chess-puzzles-mirror/blob/62f4f8d56112d2e9685570f8c114c7e99b247c8b/bench/task/chess_puzzles/scorer.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s4",
+      "s5"
+    ],
+    "dataset": [
+      "s1",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s4",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "国际象棋局面的空间推理",
+      "tags": [
+        "棋局推理",
+        "文本局面"
+      ],
+      "version": "官网 v2（2026-10-14）· 固定 100 局面",
+      "sourceLabels": {
+        "s1": "Epoch AI 正式发布、现行方法及榜单",
+        "s2": "Epoch AI 官方镜像与调用说明",
+        "s3": "固定数据 · 100 局 FEN 与目标着法",
+        "s4": "固定任务版本历史",
+        "s5": "固定评分器 · UCI / SAN"
+      },
+      "summary": "只提供描述棋局的文字编码，AI 要给出下一步走法，与国际象棋引擎认定的标准着法比对。",
+      "task": "在由棋类引擎生成的国际象棋局面中找出唯一最佳下一步。",
+      "instructions": {
+        "input": "FEN 文本棋局，包含棋子位置、当前走棋方和回合状态；不是图像输入。",
+        "output": "按 UCI 提交唯一最佳下一步，使用 submit_answer；固定镜像的 2.1.0 评分器也接受可合法解析的 SAN 表示。",
+        "environment": "v2 有输出预算和多轮继续；答复被单次输出上限截断时可继续。Stockfish 用于生成、筛选和建立标准答案，不是被测模型的输入。"
+      },
+      "dataset": {
+        "summary": "Epoch AI 公开镜像提供 100 个可核对的 FEN 与目标着法。",
+        "scale": [
+          "100 个程序生成的不同棋局。"
+        ],
+        "splits": [
+          "固定 CSV 是正式评测的 100 题；不是训练集。"
+        ],
+        "fields": [
+          "input：FEN；target：唯一最佳着法（UCI）。"
+        ],
+        "files": [
+          "bench/task/chess_puzzles/puzzles.csv"
+        ]
+      },
+      "requirements": [
+        "100 局的 FEN 和答案键可直接访问；复跑模型则需相应 API 凭据。"
+      ],
+      "reuse": {
+        "license": "镜像未单列仓库或任务数据的许可；不能仅凭文件公开就视为授予整库再发布权。",
+        "scope": "本站仅展示所选四条局面的 FEN 与最佳着法事实；不镜像题库、代码、模型回复或日志。",
+        "boundaries": [
+          "现有四局只取可核验的棋盘状态与着法，不复制报告或棋盘插图。"
+        ]
+      },
+      "examples": "四道正式评测局面可切换查看，可对照原始 FEN 和官方最佳着法。",
+      "scoring": {
+        "name": "最佳着法准确率",
+        "description": "最佳着法匹配答案键得 1 分，其余得 0；100 局取准确率。v1 使用模型抽取最终着法，v2 用答题工具和明确匹配，旧榜分数不能直接混比。"
+      },
+      "limits": [
+        {
+          "text": "评测只要求特定局面的最佳下一步，不代表完整对局能力。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "按官方 target 比对唯一最佳着法。v1 从回答抽取，v2 改为提交工具；若采用固定镜像的 2.1.0 评分器，还会将合法 SAN 规范化后对比。",
+          "refs": [
+            "s1",
+            "s4",
+            "s5"
+          ]
+        },
+        "comparison": {
+          "text": "得分是100个特定局面的最佳下一步准确率；记录推理参数与答案抽取器，不能解读为完整对弈水平或视觉棋盘识别。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

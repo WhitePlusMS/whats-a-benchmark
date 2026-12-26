@@ -1,0 +1,186 @@
+{
+  "id": "enterpriseops-gym-aa",
+  "status": "published",
+  "name": "EnterpriseOps-Gym-AA",
+  "publisher": "Artificial Analysis",
+  "aliases": [
+    "Enterprise Ops Gym AA"
+  ],
+  "kind": "derivative",
+  "categoryId": "work",
+  "brandIds": [
+    "artificial-analysis"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-07-08",
+  "verifiedAt": "2026-11-13",
+  "updatedAt": "2026-12-12",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "scoring": [
+      "s3",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "enterpriseops-gym",
+      "refs": [
+        "s4"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "企业系统操作的成功率",
+      "tags": [
+        "企业代理",
+        {
+          "ref": "tool-calling"
+        },
+        "数据库状态"
+      ],
+      "version": "AA oracle",
+      "sourceLabels": {
+        "s1": "AA 评测定义与公开入口",
+        "s2": "AA 首发文章与日期",
+        "s3": "AA 当前实施方法",
+        "s4": "ServiceNow 固定数据卡、oracle 分片数与许可",
+        "s5": "实际读取的固定 calendar oracle Parquet"
+      },
+      "summary": "只提供与任务有关的工具，AI 要在模拟企业系统中办事，每题尝试三次，数据库检查全过才算成功。",
+      "task": "通过 MCP 工具修改业务系统，使任务要求全部成立；不以自然语言宣称完成作为成功。",
+      "instructions": {
+        "input": "业务请求、初始数据库状态和 oracle 模式指定的相关工具。",
+        "output": "数据库中真实产生的日历、工单、权限或其他业务状态变化。",
+        "environment": "AA Stirrup；8 个业务域；每次独立重置数据库，最多 100 turns；每题运行 3 次。"
+      },
+      "dataset": {
+        "summary": "AA 声明采用 1,117 项 oracle 任务；本次读取的固定上游数据卡八域 oracle 合计 649 行，不能当作 AA 全量成员清单。",
+        "scale": [
+          "AA：1,117 任务、512 工具、164 数据表。",
+          "固定公开 oracle 数据卡：649 行；calendar Parquet 实读 61 行。"
+        ],
+        "splits": [
+          "上游 oracle 配置按 calendar、csm、drive、email、hr、hybrid、itsm、teams 分 split；不是训练/测试划分。"
+        ],
+        "fields": [
+          "task_id、domain、user_prompt、selected_tools、verifiers；运行配置另含数据库和 MCP 上下文。"
+        ],
+        "files": [
+          "oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "requirements": [
+        "上游固定公开快照可下载；AA 1,117 项与该快照的完整逐题对应尚未确认。"
+      ],
+      "reuse": {
+        "license": "上游固定数据卡声明 Apache-2.0。",
+        "scope": "本站节选公开合成任务的请求、工具名及判定条件，中文整理。",
+        "boundaries": [
+          "不转载运行 token、用户上下文、数据库全量与缓存。",
+          "公开上游示例未独立证明是 AA 1,117 正式任务成员。"
+        ]
+      },
+      "examples": "站内展示已核对的公开具体任务，原始材料与本站说明分开。",
+      "scoring": {
+        "name": "严格任务成功率（pass@1）",
+        "description": "只有最终数据库的全部 SQL verifiers 通过，该次任务才成功；每题 3 次平均，不是三次任一成功。逐 verifier 通过率为另一辅助指标，不能替代任务成功率。"
+      },
+      "limits": [
+        {
+          "text": "oracle 预先给出相关工具，不包含从干扰工具中检索的难度；AA harness 与提示和上游报告不同。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "公开快照与 AA 正式私有评估集规模存在差异，公开题表现不能直接外推至正式留出集得分。",
+          "refs": [
+            "s4",
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "enterpriseops-gym": {
+          "label": "原始评测",
+          "detail": "原版还提供带干扰工具的设置，便于比较工具选择能力。"
+        }
+      }
+    }
+  }
+}

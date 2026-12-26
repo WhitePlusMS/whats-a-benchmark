@@ -1,0 +1,239 @@
+{
+  "id": "humanitys-sixth-sense",
+  "status": "published",
+  "name": "Humanity's Sixth Sense",
+  "publisher": "Scale AI（与 Elorian、加州大学圣克鲁兹分校合作）",
+  "aliases": [
+    "HSS",
+    "Humanity's Sixth Sense (HSS)",
+    "Scale AI HSS"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "scale"
+  ],
+  "order": 24080,
+  "year": 2026,
+  "releaseDate": "2026-10-06",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2610.08966",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://scale.com/leaderboard/hss",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/ScaleAI/HSS",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://labs.scale.com/leaderboard/hss",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s7"
+    ],
+    "dataset": [
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s6",
+        "s8"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "图片与短视频里的直觉推理",
+      "tags": [
+        {
+          "ref": "visual-reasoning"
+        },
+        {
+          "ref": "video-understanding"
+        },
+        "图像问答",
+        "评分标准",
+        {
+          "ref": "spatial-reasoning"
+        }
+      ],
+      "version": "v2（arXiv:2610.08966v2）· 数据集快照 9add42c5",
+      "sourceLabels": {
+        "s1": "HSS 数据卡（固定版本）",
+        "s2": "data/test.jsonl（固定版本）",
+        "s3": "论文（arXiv:2610.08966）",
+        "s4": "官方排行榜",
+        "s5": "数据集访问入口",
+        "s6": "样例对应图片（未转载）",
+        "s7": "作者榜单与视频输入说明",
+        "s8": "第二题同题视频（作者数据）"
+      },
+      "summary": "给 AI 一张图片或一小段视频和一句问题，问的是人一眼就能看出的隐含信息；答案要满足全部评分要点才算对。",
+      "task": "每题把一张图片或一段短视频与一条人工撰写的问题、一份人写的参考答案和一组可独立核对的标准配对，模型只回答问题。",
+      "instructions": {
+        "input": "一张图片或一段无音轨的视频，以及一条英文问题；证据时间段属于参考标注，不是任务提示。",
+        "output": "一段自然语言回答，没有固定格式要求，由 LLM 裁判对照标准逐条判定。",
+        "environment": "离线问答式评测：媒体与问题随数据集提供，模型答案交给 LLM 裁判打分。"
+      },
+      "dataset": {
+        "summary": "公开 522 条只含 test 的任务，每题配 1 至 7 条评分标准，另附 522 个媒体文件。",
+        "scale": [
+          "522 条任务，其中 288 条用图片、234 条用视频；评分标准合计 723 条。",
+          "作者共撰写 3,466 题，经三轮独立评审一致通过后保留 522 题（15.1%）。"
+        ],
+        "splits": [
+          "只有 test 一个划分，官方未提供训练集或验证集。"
+        ],
+        "fields": [
+          "task_id 唯一标识；domain 与 subdomain 构成 4 域、11 子域的两级分类；prompt 是问题，golden_response 是人写参考答案；rubric_criteria 为 {id, title} 列表，num_criteria 等于其长度；视频题另带 evidence_start/evidence_end 与对应秒数。"
+        ],
+        "files": [
+          "data/test.jsonl 承载全部题目；media/images 与 media/videos 存放媒体本体，其路径由 media_path 给出。"
+        ]
+      },
+      "requirements": [
+        "HF 仓库 gated 为 false，无需登录或申请即可读取题目与媒体。"
+      ],
+      "reuse": {
+        "license": "MIT（数据卡对 prompt、参考答案、评分标准与分类标注的授权）。",
+        "scope": "展示两条 test 记录的题面、参考答案与评分标准；图片与视频只链接作者的数据入口。",
+        "boundaries": [
+          "media/ 下的图片与视频仍归原权利人所有，数据卡明确说 MIT 不适用于它们，本站一个媒体文件也没有转载。",
+          "数据卡声明这是 test 集并要求不要在其上训练，引用时保留该限制。"
+        ]
+      },
+      "examples": "展示一张图片题和一段视频题，均可打开作者提供的同题媒体；同时列出答案与具体评分标准。",
+      "scoring": {
+        "name": "按题正确率（评分标准全中）",
+        "description": "LLM 裁判逐条判定标准是否满足，一题的全部标准都满足才算答对；522 题上的正确率就是主指标，论文所用裁判为 Claude Opus 5。"
+      },
+      "limits": [
+        {
+          "text": "分数经 LLM 裁判产生，数据卡自己把裁判依赖列为限制，并说明论文另报了裁判间一致性与人工核对。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "媒体取自公开网络，可能已经出现在预训练数据里；数据卡只说明问题是为本基准新写的。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "视频题不提供音轨或转录，依赖画外声音才能判断的问题不在评测范围。",
+          "refs": [
+            "s7"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "证据锚点为数据集 sha 9add42c59783cdd0d5b871473374e59f05f2b3cb：test.jsonl 共 522 行，media 下 522 个文件，gated 为 false。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "固定数据集根目录无独立评测脚本。作者排行榜列出评测代码工具包，尚未核到可直接获取的作者代码仓库。",
+          "refs": [
+            "s5",
+            "s7"
+          ]
+        },
+        {
+          "text": "首篇公开预印本为 2026-10-06；v2 在 2026-10-08 修订，补齐 234 条视频题的证据时间窗。卡片案例取固定 v2 数据快照。",
+          "refs": [
+            "s3",
+            "s1"
+          ]
+        },
+        {
+          "text": "核对同题图片及无音轨的视频：图像 4752×3168，视频 1304×596、约 10.6 秒；视频记录的证据窗口为 0–10 秒。只链接作者媒体，未转载或复跑模型。",
+          "refs": [
+            "s2",
+            "s6",
+            "s8"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "由 LLM 裁判按评分标准逐条判满足或不满足，论文中固定使用 Claude Opus 5；因为只留下必需的标准，一题必须全部满足才算对。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      }
+    }
+  }
+}

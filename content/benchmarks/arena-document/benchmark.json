@@ -1,0 +1,191 @@
+{
+  "id": "arena-document",
+  "status": "published",
+  "name": "Document Arena",
+  "publisher": "Arena / LMArena",
+  "aliases": [
+    "Arena Document",
+    "LMArena Document Arena"
+  ],
+  "kind": "subset",
+  "categoryId": "context",
+  "brandIds": [
+    "arena"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-03-03",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arena.ai/leaderboard/chat/document",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s2",
+      "url": "https://arena.ai/blog/march-2026-arena-updates",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://arena.ai/company/leaderboard-changelog",
+      "role": "release"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arena.ai/how-it-works",
+      "role": "definition"
+    },
+    {
+      "id": "s6",
+      "url": "https://help.arena.ai/articles/5595418316-arena-how-to-file-upload",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s3",
+      "s1"
+    ],
+    "instructions": [
+      "s2",
+      "s5",
+      "s6"
+    ],
+    "dataset": [
+      "s4",
+      "s2"
+    ],
+    "scoring": [
+      "s4",
+      "s1",
+      "s5",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "长 PDF 文档问答的用户偏好",
+      "tags": [
+        "PDF",
+        "文档分析",
+        {
+          "ref": "human-preferences"
+        },
+        {
+          "ref": "long-context"
+        }
+      ],
+      "version": "持续更新的专项榜单",
+      "sourceLabels": {
+        "s1": "Document Arena 官方入口",
+        "s2": "PDF任务流程与正式榜发布回顾",
+        "s3": "2026-03-03文档榜上线记录",
+        "s4": "固定document汇总数据卡",
+        "s5": "官方匿名对战流程",
+        "s6": "Arena 官方文件上传指南"
+      },
+      "summary": "用户上传自己的 PDF，让不同模型分别做摘要、提取信息或回答问题，再由投票决定谁在文档榜上排名更高。",
+      "task": "阅读PDF并按需求总结、提取信息或回答问题；不是单张图片理解榜的别名。",
+      "instructions": {
+        "input": "用户上传PDF与分析问题。",
+        "output": "两个匿名模型的文档回答，供用户比较偏好。",
+        "environment": "Arena 对战模式支持上传 PDF；单个文件可上传的上限随模型而异。"
+      },
+      "dataset": {
+        "summary": "真实上传文档驱动的动态评测；公共HF有document/document_style_control模型汇总，不代表原PDF、问题和回答全公开。",
+        "scale": [],
+        "splits": [
+          "汇总latest/full是当前与历史榜快照，不是原始题目test。"
+        ],
+        "fields": [
+          "汇总rating、区间、vote_count、rank、日期。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "公开数据为模型评分、票数、排名等榜单汇总，不包含原始 PDF、提问和两份回答。"
+      ],
+      "reuse": {
+        "license": "官方榜单汇总为 CC BY 4.0；该许可不覆盖未随汇总发布的用户 PDF、提问或模型回答。",
+        "scope": "本站仅中文整理方法与公开入口，不复制用户会话、上传文件或模型作品。",
+        "boundaries": [
+          "公开榜单与汇总数据不等于原始任务已公开；模型许可列也不是评测数据许可。"
+        ]
+      },
+      "examples": "官方发布页提供 Document Arena 操作演示，可了解上传 PDF、比较回答和投票的过程；演示不等于公开的计分案例。",
+      "scoring": {
+        "name": "Arena Score（文档回答偏好）",
+        "description": "用 Bradley–Terry 模型把匿名成对投票汇总为相对评分。公开汇总分为普通版和风格校正版；Arena Score 不是 OCR 或固定答案的正确率。"
+      },
+      "limits": [
+        {
+          "text": "榜单反映实际参与投票的用户及其上传的 PDF；任务分布会变化，不能把排名当作固定文档题集的正确率。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已核对公开榜单汇总及官方操作演示入口，未取得能确认用于计分的完整同题记录（PDF、提问、两份回答和投票）；也未独立复核各模型的 PDF 解析、OCR 和截断。",
+          "refs": [
+            "s4",
+            "s2",
+            "s6"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "官方变更记录于2026-03-03宣布Document榜上线；此前有早期收票阶段，不能把正式榜上线日说成最早接收PDF之日。",
+          "refs": [
+            "s3",
+            "s2"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "rewardbench-2",
+  "status": "published",
+  "name": "RewardBench 2",
+  "publisher": "Allen Institute for AI（Ai2）等",
+  "aliases": [
+    "RewardBench2"
+  ],
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "alignment",
+  "brandIds": [
+    "ai2"
+  ],
+  "order": 29550,
+  "year": 2025,
+  "releaseDate": "2025-06-02",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2506.01937v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/allenai/reward-bench/blob/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py#L570-L576",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2506.01937v2#A9",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/allenai/reward-bench-2/blob/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s5"
+    ],
+    "instructions": [
+      "s5",
+      "s2"
+    ],
+    "dataset": [
+      "s5",
+      "s2"
+    ],
+    "scoring": [
+      "s3",
+      "s4",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "奖励模型的回答排序能力",
+      "tags": [
+        "奖励模型",
+        {
+          "ref": "instruction-following"
+        }
+      ],
+      "version": "第 2 版",
+      "sourceLabels": {
+        "s1": "评测论文",
+        "s2": "固定测试文件",
+        "s3": "并列计分实现",
+        "s4": "附录 I",
+        "s5": "数据卡及评分"
+      },
+      "summary": "给奖励模型同一问题的多份回答，让它逐一打分，检查它能否把符合要求的回答排在前面。",
+      "task": "比较候选回答得分与人工确认的偏好。",
+      "instructions": {
+        "input": "一条提示和多条候选回答。",
+        "output": "每条回答的分数及相对排序。",
+        "environment": "逐项打分，按子集应用相应规则。"
+      },
+      "dataset": {
+        "summary": "不同子集分别关注事实、精确指令、数学、安全、聚焦和并列。",
+        "scale": [
+          "测试集 1,865 条，分 6 个子集。"
+        ],
+        "splits": [
+          "使用 test，按 subset 和 id 共同定位。"
+        ],
+        "fields": [
+          "subset",
+          "id",
+          "num_correct",
+          "num_incorrect",
+          "total_completions"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "在 Ai2 的固定测试文件中按子集与编号定位原始问答。"
+      ],
+      "reuse": {
+        "license": "数据库使用 ODC-BY。",
+        "scope": "保留记录标识和计数，用中文概述四份回答中涉及数值的部分。",
+        "boundaries": [
+          "候选文本另受生成方条款约束，仅概述内容差异。"
+        ]
+      },
+      "examples": "可在下方比较四份回答的中文摘要，再查看原始记录中的标签。",
+      "scoring": {
+        "name": "六个子集的平均分",
+        "description": "前 5 类中，正确回答独占第一得 1 分。若并列第一，得分为 1 除以并列人数，否则得 0 分。Ties 还要看所有正确回答是否都排在错误回答之前，以及正误之间的分差是否大于正确回答内部的最大分差。最终取 6 类分数的平均值。"
+      },
+      "limits": [
+        {
+          "text": "同一编号可能出现在不同子集。多份正确回答的 Ties 规则不能套用单正例算法。",
+          "refs": [
+            "s1",
+            "s5",
+            "s3",
+            "s4",
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

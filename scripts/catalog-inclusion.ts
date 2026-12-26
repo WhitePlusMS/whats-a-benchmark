@@ -8,11 +8,11 @@ const shanghaiDay = new Intl.DateTimeFormat("sv-SE", {
 });
 
 export function catalogIdFromPath(path: string): string | undefined {
-  const match = /^content\/benchmarks\/(?:([a-z0-9-]+)\.json|([a-z0-9-]+)\/benchmark\.json)$/.exec(path);
+  const match = /^content\/benchmarks\/(?:([a-z0-9]+(?:-[a-z0-9]+)*)\.json|([a-z0-9]+(?:-[a-z0-9]+)*)\/benchmark\.json)$/.exec(path);
   return match?.[1] ?? match?.[2];
 }
 
-/** The first commit adding each card to the checked-out first-parent history. */
+/** The first addition of a card ID across both layouts in first-parent history. */
 export function loadCatalogInclusion(root: string): Map<string, string> {
   let shallow: string;
   const git = (...args: string[]) =>

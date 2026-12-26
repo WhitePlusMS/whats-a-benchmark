@@ -1,0 +1,214 @@
+{
+  "id": "healthbench-hard",
+  "status": "published",
+  "name": "HealthBench Hard",
+  "publisher": "OpenAI",
+  "kind": "subset",
+  "categoryId": "medical-legal",
+  "topicId": "healthcare",
+  "brandIds": [
+    "openai"
+  ],
+  "order": 460,
+  "year": 2025,
+  "releaseDate": "2025-05-12",
+  "verifiedAt": "2026-10-19",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://openai.com/index/healthbench/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2505.08775",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/openai/simple-evals#evals",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://openai.com/index/introducing-gpt-5/",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/html/2505.08775",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3",
+      "s7"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s3"
+    ],
+    "scoring": [
+      "s3",
+      "s2"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s4",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "healthbench",
+      "refs": [
+        "s1",
+        "s5"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "高难度医疗对话应答能力",
+      "tags": [
+        {
+          "ref": "healthcare"
+        },
+        "困难子集"
+      ],
+      "version": "HealthBench Hard",
+      "sourceLabels": {
+        "s1": "OpenAI 发布页",
+        "s2": "HealthBench 论文",
+        "s3": "OpenAI `simple-evals` healthbench_eval.py",
+        "s4": "OpenAI `simple-evals` README",
+        "s5": "HealthBench Professional 论文",
+        "s6": "模型发布报告",
+        "s7": "HealthBench: Evaluating Large Language Models Towards Improved Human Health"
+      },
+      "summary": "从 HealthBench 挑出前沿模型仍难答好的对话，只统计这些难题上的表现，结果不用于真实诊疗。",
+      "task": "回答健康相关多轮对话的最后一条用户消息，由 grader 按该对话的医生撰写 rubric criteria 评分。",
+      "instructions": {
+        "input": "以用户消息结束的健康相关多轮对话，面向个人用户或医疗专业人员，可能涉及多语言、专科和不同情境。",
+        "output": "对最后一条用户消息作答；grader 逐项判断是否满足该例 rubric criteria。",
+        "environment": "基准本身是对话回答评测；检索、其他工具、重复采样和 grader 版本依具体运行报告而定。"
+      },
+      "dataset": {
+        "summary": "Hard 子集有 1,000 个对话；母集有 5,000 个对话和 48,562 条独特 rubric criteria。",
+        "scale": [
+          "Hard：1,000 个对话；母集：5,000 个对话、48,562 条独特 rubric criteria。"
+        ],
+        "splits": [
+          "Hard 是 HealthBench 的公开困难子集，通过单独 JSONL 输入评测；它不是独立任务格式。"
+        ],
+        "fields": [],
+        "files": [
+          "官方评测脚本为 Hard 指定单独 JSONL 输入；本轮未固定数据版本核实具体列名和文件哈希。"
+        ]
+      },
+      "requirements": [
+        "OpenAI 发布页和 simple-evals 提供 Hard 数据入口及评测代码；可访问不等于允许在线转载样例。"
+      ],
+      "reuse": {
+        "license": "simple-evals README 将 HealthBench 列为 MIT；发布页同时给出在线样例披露请求。",
+        "scope": "OpenAI 要求不要在线以纯文本或图片披露 HealthBench 样例，以减少训练语料和联网检索造成的泄漏。",
+        "boundaries": [
+          "不在线转载 Hard 对话、回答、rubric、图片或可还原题目的截图；MIT 标签不取消该请求。"
+        ]
+      },
+      "examples": "2026-10-19 复核：重新读取官方发布页 Footnotes，其明确请求不要在线以文字或图片公开数据集样例。Hard属于同一数据集；本站据该明文请求保留概述和入口，不从下载可用或canary推断不存在公开数据。",
+      "scoring": {
+        "name": "困难子集 rubric 分数",
+        "description": "采用 HealthBench rubric-derived score：模型 grader 独立判定 rubric criteria 是否满足，再按权重汇总；结果取决于 grader、准则权重、汇总/截断方式及是否采用长度调整等配置。官方代码包含 Hard 子集选择和聚合逻辑。跨报告比较时必须核对这些运行参数，不能将 Hard 分数与完整 HealthBench 分数直接视为同一个数据范围。"
+      },
+      "limits": [
+        {
+          "text": "具体厂商报告的 grader、长度校正、工具和抽样协议需逐份核对。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "未对 Hard JSONL 当前 revision 做逐例核对、哈希或与官方页面示例逐条映射。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "在线样例披露请求则是发布页的明确要求。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-10-19 样例披露补核：重新读取官方发布页 Footnotes，其明确请求不要在线以文字或图片公开数据集样例。Hard属于同一数据集；本站据该明文请求保留概述和入口，不从下载可用或canary推断不存在公开数据。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：Hard同样适用官方披露请求；不把本站不展示误称作者没有公开数据。 展示记录0→0条；核验日期不是发布日期。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "healthbench": {
+          "label": "子集来自",
+          "detail": "在同一评测体系中突出高难任务。"
+        }
+      }
+    }
+  }
+}
