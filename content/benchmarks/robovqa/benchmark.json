@@ -15,12 +15,12 @@
   "order": 28002,
   "year": 2023,
   "releaseDate": "2023-11",
-  "verifiedAt": "2026-12-06",
+  "verifiedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
       "id": "primary",
-      "direction": "higher"
+      "direction": "lower"
     }
   ],
   "sources": [
@@ -148,7 +148,7 @@
         "s8": "Molmo2-ER-RoboVQA 固定数据卡（55a87731）",
         "s9": "Molmo2-ER-RoboVQA 固定标注文件 robovqa_reasoning_0.json（55a87731）"
       },
-      "summary": "给 AI 一段连续操作录像，边播边问下一步该做什么、刚才那步成没成，开放式回答按与参考答案的文字重合程度计分。",
+      "summary": "根据连续操作录像回答下一步该做什么、刚才是否成功等问题。论文请人判断回答是否正确，公开验证集示例另演示 BLEU。",
       "task": "输入机器人或人类操作视角的连续视频帧序列与自然语言问题，完成未来动作预测、过去行为描述、指令达成判定、可供性判断与多轮思维链推理。",
       "instructions": {
         "input": "操作场景连续视频帧（如 10 Hz 采样 JPEG 序列或 MP4 片段）与结构化前缀问题文本（`User:` / `<PRED:...>` 标记）。",
@@ -156,7 +156,7 @@
         "environment": "离线机器人视频视觉问答评测；官方仓库提供 `Task` 切分器与 `val` 集 BLEU 评测示例。"
       },
       "dataset": {
-        "summary": "跨移动机械臂、人类手部及桌面工具等三种操作形态收集的长程真实视频与人工标注问答对。",
+        "summary": "采集机器人、人单臂操作及人手持抓取工具的视频。人工标注操作片段后自动生成问答。",
         "scale": [
           "涵盖跨三种操作形态的 10 种细粒度推理任务类型（如 `future_prediction`、`past_description`、`success:discrete`、`planning` 等）。"
         ],
@@ -182,8 +182,8 @@
       },
       "examples": "提供官方项目页 CC-BY-4.0 机器人操作演示视频与 `robovqa_reasoning_0.json` 中保留的原始 RoboVQA 任务元数据样本。",
       "scoring": {
-        "name": "BLEU 与离散/二元准确率",
-        "description": "官方示例脚本 `data_loading_and_eval.ipynb` 对开放式长程规划与描述题采用 `sacrebleu` 句子级 BLEU 评分；后续外部评测普遍按 `task` 区分开放文本 BLEU 与二元/离散题准确率分别汇报。"
+        "name": "论文 VQA 人评错误率",
+        "description": "原论文由人工判定测试集 VQA 答案是否正确并报告错误率，另以人工干预率评估长程规划，两者越低越好。公开 notebook 在 val 样本上示范句子级 BLEU，BLEU 越高越好。外部重整版本的计分方式须按各自报告解释。"
       },
       "limits": [
         {

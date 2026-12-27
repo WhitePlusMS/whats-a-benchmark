@@ -16,8 +16,8 @@
   "order": 24574,
   "year": 2025,
   "releaseDate": "2025-05-19",
-  "verifiedAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass",
   "metrics": [
     {
@@ -90,6 +90,11 @@
       "id": "s13",
       "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf",
       "role": "data"
+    },
+    {
+      "id": "s14",
+      "url": "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py",
+      "role": "code"
     }
   ],
   "evidence": {
@@ -105,11 +110,13 @@
       "s2",
       "s3",
       "s4",
-      "s12"
+      "s12",
+      "s14"
     ],
     "scoring": [
       "s6",
-      "s2"
+      "s2",
+      "s14"
     ]
   },
   "disclosure": "complete",
@@ -167,7 +174,8 @@
         "s10": "Ai2 标注许可",
         "s11": "Ai2 公开数据及榜单",
         "s12": "固定版表格测试记录（第 2 行）",
-        "s13": "同题表格输入 PDF"
+        "s13": "同题表格输入 PDF",
+        "s14": "olmOCR 固定脚本 · 基础检查补全"
       },
       "summary": "把 PDF 页面转成 Markdown，检查漏字、页眉页脚混入、阅读顺序以及公式和表格是否正确。",
       "task": "将 PDF 页面转为可读文本或 Markdown，保留页面中的公式、表格和阅读顺序。",
@@ -179,7 +187,7 @@
       "dataset": {
         "summary": "Ai2 发布按页面关联的 PDF 输入和 JSONL 验收记录。",
         "scale": [
-          "1,403 个 PDF、7,010 项单元检查。"
+          "固定版本含 1,403 份 PDF 和 7,019 条 JSONL 记录，其中 7,010 条为内容检查，9 条为显式基础检查。"
         ],
         "splits": [
           "公开评测用例按文档难点分组，例如 arxiv_math、table_tests；不是训练／验证划分。"
@@ -209,7 +217,7 @@
       "examples": "两条真实验收记录可分别对照完整输入 PDF，展示公式保留和表格布局检查。",
       "scoring": {
         "name": "单元检查通过率",
-        "description": "按原始验收记录逐条判通过。公式在文本匹配后可用渲染匹配回退；表格按 Markdown 或 HTML 的单元格与邻接关系判定，不要求输出与参考文件逐字一致。"
+        "description": "按原始验收记录逐条判通过。公式在文本匹配后可用渲染匹配回退；表格按 Markdown 或 HTML 的单元格与邻接关系判定，不要求输出与参考文件逐字一致。评分脚本默认会为缺少基础检查的 PDF 补查。"
       },
       "limits": [
         {

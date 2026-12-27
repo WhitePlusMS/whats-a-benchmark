@@ -15,8 +15,8 @@
   "order": 662,
   "year": 2026,
   "releaseDate": "2026-08-04",
-  "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -127,10 +127,10 @@
         "s7": "M-GATE: Multilingual Grammar, Accuracy in Translation, and Efficiency Benchmark for Large Language Models",
         "s8": "预印本首版日期（2026-08-04）"
       },
-      "summary": "判断疑难句有无错误，检查英文译出再译回后是否保留原意，另比较表达同样内容需要多少词元。",
+      "summary": "判断疑难句有无错误，检查英文译出再译回后是否保留原意，另比较各语言文本平均每个词元能编码多少字符。",
       "task": "识别语言特有的语法问题，将英语译成目标语言再译回，另记录处理效率。",
       "instructions": {
-        "input": "语法：单句、语言名及英语 Yes/No 指令；翻译：共享英语源句，经 29 个目标语言往返；效率：供 tokenizer 计数的文本，非用户自由问答。",
+        "input": "语法：单句、语言名及英语 Yes/No 指令；翻译：共享英语源句，经 29 个目标语言往返；效率：每种语言各自的语法测试句，拼为一条消息。",
         "output": "语法回答 Yes（有语法/拼写问题）或 No；翻译先生成目标语言文本再返回英语；tokenizer 效率由计数得到，不要求模型自行报告 token 数。",
         "environment": "语法逐句运行并解析 Yes/No，失败时 Haiku 4.5 分类；每语言 100 句各含 50 有错/50 无错。往返译文由三提供商裁判评估语义保持，并与专业人类标注验证。"
       },
@@ -158,7 +158,7 @@
       "examples": "两条分别来自 RWS 新闻与论文附录的公开短例，显示实际输入并注明官方语法判定或非计分探针的观测结果；不是正式题库。",
       "scoring": {
         "name": "语法 MCC / F1、翻译评分、Tokenizer 效率",
-        "description": "语法主指标为 Matthews 相关系数（MCC，-1 至 +1），并列报告 F1；二者按温度和重复聚合设置分别计算。翻译对三位裁判成功返回的 1–5 语义保持评分取均值，论文另报告归一化结果；tokenizer 效率以字符/Token 衡量，三类指标分别解释。"
+        "description": "语法主指标为 Matthews 相关系数（MCC，-1 至 +1），并列报告 F1；二者按温度和重复聚合设置分别计算。翻译对三位裁判成功返回的 1–5 语义保持评分取均值，论文另报告归一化结果；分词效率用 Unicode 码点总数除以 API 报告的输入词元数，三类指标分别解释。"
       },
       "limits": [
         {

@@ -16,8 +16,8 @@
   "order": 30190,
   "year": 2023,
   "releaseDate": "2026-05-06",
-  "verifiedAt": "2026-12-24",
-  "updatedAt": "2026-12-24",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -65,28 +65,52 @@
       "id": "s8",
       "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
       "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/29ccead56306d048f4fc6307fd58dfe52781306b/app.py",
+      "role": "code"
+    },
+    {
+      "id": "s10",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=librispeech&split=test.clean&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s11",
+      "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/29ccead56306d048f4fc6307fd58dfe52781306b/init.py#L28",
+      "role": "code"
     }
   ],
   "evidence": {
     "definition": [
       "s1",
       "s2",
-      "s3"
+      "s3",
+      "s4",
+      "s11"
     ],
     "instructions": [
       "s1",
       "s2",
-      "s3"
+      "s3",
+      "s4",
+      "s9",
+      "s11"
     ],
     "dataset": [
       "s1",
       "s5",
       "s3",
-      "s4"
+      "s4",
+      "s11"
     ],
     "scoring": [
       "s1",
-      "s2"
+      "s2",
+      "s4",
+      "s9",
+      "s11"
     ]
   },
   "disclosure": "partial",
@@ -97,7 +121,8 @@
       "refs": [
         "s2",
         "s5",
-        "s4"
+        "s4",
+        "s11"
       ]
     },
     "reuse": {
@@ -114,13 +139,14 @@
         "s2",
         "s8",
         "s5",
-        "s3"
+        "s3",
+        "s10"
       ]
     }
   },
   "text": {
     "zh-CN": {
-      "subtitle": "语音识别三轨公开榜单",
+      "subtitle": "语音识别与转写速度评测",
       "tags": [
         {
           "ref": "speech-recognition"
@@ -131,7 +157,7 @@
         "公开榜单",
         "三轨"
       ],
-      "version": "2023-09 上线；2025-11 三轨；2026-03 论文 v4；2026-05 私有轨",
+      "version": "2023-09 上线，论文 v4 与 2026-05 私有轨，另对照 1.21.0",
       "sourceLabels": {
         "s1": "Open ASR 论文 v4",
         "s2": "Open ASR Leaderboard 官方榜",
@@ -140,18 +166,21 @@
         "s5": "Open ASR 聚合数据卡",
         "s6": "Open ASR 评测代码",
         "s7": "Appen：Open ASR 上线公告",
-        "s8": "Open ASR 聚合数据卡固定版本"
+        "s8": "Open ASR 聚合数据卡固定版本",
+        "s9": "Open ASR 榜单 · 默认 WER 计算代码",
+        "s10": "LibriSpeech · test.clean 第 0 行",
+        "s11": "Open ASR 1.21.0 · 默认评测列"
       },
-      "summary": "Hugging Face 的开放 ASR 榜单，按英文短音频、英文长音频和多语种三轨比较 WER 与 RTFx。",
-      "task": "输入语音并输出逐字转录；在英文短音频（<30 秒）、英文长音频（>30 秒）和多语种短音频三条轨道上，用统一文本归一化计算 WER 并按轨道平均，另报 RTFx；成员是既有数据集，不是新题库。",
-      "overview": "Hugging Face 维护的开放 ASR 榜单，按英文短音频、英文长音频、多语种短音频三轨，分别比较词错误率（WER，越低越好）与实时倍速（RTFx，越高越快）。论文 v4 记录 12 个既有数据集、86 个系统、26 家机构；2026-05 新增不公开私有轨，默认不计入公开主榜。LibriSpeech 只是其中一个成员数据集。",
+      "summary": "把录音转成文字，对照参考文本统计错词、漏词和多写的词，再比较不同模型的转写速度。",
+      "task": "输入语音，输出逐字转录。论文 v4 分英文短音频、英文长音频和多语种短音频三轨，按轨道比较归一化后的 WER，另报 RTFx。",
+      "overview": "让不同的 AI 听同一批录音，把听到的话写成文字。榜单把转写结果和参考文本逐词比对，看谁漏听、听错或多写的词更少，再比较谁转写得更快。",
       "instructions": {
-        "input": "三条轨道的语音输入：英文短音频（<30 秒）、英文长音频（>30 秒）、多语种短音频（当前德语、法语、意大利语、西班牙语、葡萄牙语）。",
+        "input": "论文 v4 的英文短音频、英文长音频和多语种短音频。支持语言随榜单版本扩展。",
         "output": "逐字转录文本。",
-        "environment": "统一文本归一化后计算 WER；同一环境测量 RTFx；公开主榜按轨道对各数据集取平均；2026-05 起另有不公开私有轨，默认不计入公开主榜。"
+        "environment": "统一归一化后计算 WER，在同一环境测量 RTFx。论文分三轨报告，榜单 1.21.0 按所选评测列计算平均 WER。"
       },
       "dataset": {
-        "summary": "Open ASR 是榜单，不是新题集：公开主榜按三条轨道聚合 12 个既有数据集；2026-05 另加不公开的私有数据轨，默认主榜仍按公开数据平均。",
+        "summary": "论文 v4 的三条轨道共涉及 12 个既有数据集。榜单 1.21.0 默认选中九列，其中两列分别汇总私有朗读和对话数据。",
         "scale": [
           "公开主榜 12 个数据集（论文 v4 摘要口径）；3 条轨道：英文短音频、英文长音频、多语种短音频。",
           "论文 v4 记录 86 个系统、2026-03-27 的 26 家机构快照；榜单继续增长。"
@@ -169,7 +198,7 @@
       },
       "requirements": [
         "公开主榜的榜单、聚合数据卡和成员数据卡可查。",
-        "私有轨数据不公开，由 Hugging Face 运行；默认不计入公开主榜。"
+        "私有音频由平台评测，原始音频不公开。1.21.0 默认选中两列私有汇总成绩。"
       ],
       "reuse": {
         "license": "各成员数据集许可不同；聚合数据卡与代码仓库各有条款；LibriSpeech 等单条音频的许可不能外推为全部成员。",
@@ -181,8 +210,8 @@
       },
       "examples": "Open ASR 没有独立题集；站内展示的 LibriSpeech 只是成员记录，用于说明音频到转写的格式；官方榜单和聚合数据卡可查看。",
       "scoring": {
-        "name": "WER 与 RTFx（三轨分别报告）",
-        "description": "WER 在统一文本归一化后计算，再按轨道对各数据集取平均，越低越好；RTFx = 音频总时长 / 转写时间，越高越快。三轨分别报告，不合成一个总名次；2026-05 私有轨默认不计入公开主榜。"
+        "name": "平均词错误率 WER 与实时倍速 RTFx",
+        "description": "主榜按所选评测列的平均 WER 升序排列。2026 年 5 月默认只用公开集。1.21.0 默认九列含两列私有汇总分，私有页按所选分组先求组内均值，再将有值的组等权平均。实时倍速 RTFx 是音频时长除以转写耗时，越高越快。"
       },
       "limits": [
         {
@@ -198,9 +227,10 @@
           ]
         },
         {
-          "text": "2026-05 私有轨数据不公开，默认不计入公开主榜；不能与公开榜混成一个分数。",
+          "text": "2026 年 5 月公告与 12 月榜单默认选择不同。比较排名时须对齐版本和所选列。",
           "refs": [
-            "s4"
+            "s4",
+            "s11"
           ]
         },
         {
@@ -245,18 +275,19 @@
           ]
         },
         "versionChanges": {
-          "text": "2023-09 上线；2025-11 扩多语言与长音频三轨；2026-03 论文 v4；2026-05 私有轨。",
+          "text": "2023 年上线。论文 v4 分三轨报告。2026 年 5 月公告中主榜默认只用公开集，私有页按提供方等权。12 月的 1.21.0 版主榜默认含两列私有汇总分。",
           "refs": [
             "s7",
-            "s3",
             "s1",
-            "s4"
+            "s4",
+            "s9",
+            "s11"
           ]
         }
       },
       "diagram": {
         "kind": "timeline",
-        "title": "三轨并行评测流程（公开主榜 12 个数据集）",
+        "title": "论文 v4 的三轨评测流程（12 个数据集）",
         "steps": [
           {
             "label": "英文短音频",
@@ -278,12 +309,12 @@
           },
           {
             "label": "统一归一化计分",
-            "detail": "三轨分别报告，不合成总名次",
+            "detail": "论文分三轨报告，榜单按所选列计算平均 WER",
             "badge": "WER · RTFx",
             "tone": "output"
           }
         ],
-        "note": "2026-05 起另有不公开私有轨，默认不计入公开主榜；RTFx 仅在同一硬件环境下可比。"
+        "note": "1.21.0 默认纳入两列私有汇总成绩。RTFx 应在同一硬件环境下比较。"
       }
     }
   }

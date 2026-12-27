@@ -1,7 +1,7 @@
 {
   "benchmarkId": "bench2dex",
-  "reviewedAt": "2026-12-19",
-  "contentSha256": "a785514ffd6e4e54b9e5a7909462f5d6d525ab7c44640a4a3061603a9a4f37d1",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "52363bf7501a800c0a23650c7bc0b0aa0b41a10ddd371f9a4460282bafb21a78",
   "results": [
     {
       "field": "officialDefinition",
@@ -15,8 +15,8 @@
         ]
       },
       "observed": {
-        "location": "作者项目和论文任务说明",
-        "finding": "双臂灵巧操作要在多种扰动下连续完成多阶段目标。"
+        "location": "项目页 Benchmark 和论文摘要",
+        "finding": "在多种双手构型上完成长程操作，测试条件可分别改变几何和干扰因素。"
       },
       "evidence": [
         "https://bench2dex.github.io/index.html#evaluation",
@@ -37,8 +37,8 @@
         ]
       },
       "observed": {
-        "location": "附录 A Microwave Bowl Loading",
-        "finding": "按开门、移碗、装入面包、入炉、关门的顺序执行。"
+        "location": "论文任务定义、附录 A 与官网评测设置",
+        "finding": "给定任务和机器人观测，通过连续控制双手完成动作，按手型和条件运行。"
       },
       "evidence": [
         "https://arxiv.org/html/2609.15726v1#S1.T1a.4.17",
@@ -50,14 +50,12 @@
       "field": "dataProfile",
       "status": "passed",
       "claim": {
-        "summary": "每项操作可拆成数个能分别检查的阶段。",
+        "summary": "按任务阶段检查进度。四种泛化评测条件为原始设置（None）、仅几何变化（Equi.）、仅干扰变化（Inv.）及两者组合（Full）。",
         "disclosure": "partial",
         "scale": [
-          "26 项任务、12 种灵巧手，约 1,300 条遥操作示范。"
+          "26 个任务与机器人形态配置，覆盖 12 种灵巧手，约 1,300 条人工遥操作示范。"
         ],
-        "splits": [
-          "按 None、Equi.、Inv. 和 Full 分组。"
-        ],
+        "splits": [],
         "fields": [
           "任务编号",
           "手型",
@@ -67,12 +65,13 @@
         "files": [],
         "sourceUrls": [
           "https://arxiv.org/abs/2609.15726v1",
-          "https://bench2dex.github.io/index.html#evaluation"
+          "https://bench2dex.github.io/index.html#evaluation",
+          "https://arxiv.org/html/2609.15726v1#S1.T1a.4.17"
         ]
       },
       "observed": {
-        "location": "论文数据统计",
-        "finding": "任务和手型分别计数，约一千三百条是示范。",
+        "location": "论文 §3.5、§3.6、附录 A 的任务与手型配置",
+        "finding": "26 组任务与手型设置，覆盖 12 种构型、约 1,300 条示范。四种泛化条件包含无扰动基线。",
         "scaleNumbers": [
           "26",
           "12",
@@ -80,7 +79,7 @@
         ]
       },
       "evidence": [
-        "https://arxiv.org/abs/2609.15726v1",
+        "https://arxiv.org/html/2609.15726v1#S1.T1a.4.17",
         "https://bench2dex.github.io/index.html#evaluation"
       ],
       "reason": null
@@ -100,8 +99,8 @@
         ]
       },
       "observed": {
-        "location": "项目页及论文附录任务表",
-        "finding": "直接定位微波炉任务表行 S1.T1a.4.17，场景图片附独立入口。"
+        "location": "项目页任务表、论文附录任务说明",
+        "finding": "公开说明列出操作、阶段条件与结果，不能据此认定全部仿真资产均可下载。"
       },
       "evidence": [
         "https://bench2dex.github.io/index.html#evaluation",
@@ -125,8 +124,8 @@
         ]
       },
       "observed": {
-        "location": "任务表和场景图",
-        "finding": "仅摘录任务名和炉门条件，未复制模拟器资产。"
+        "location": "论文元信息及附录场景图 44.png",
+        "finding": "能定位论文场景图，未据此确认仿真资产和图片有统一再发布许可。"
       },
       "evidence": [
         "https://arxiv.org/abs/2609.15726v1",
@@ -147,8 +146,8 @@
         ]
       },
       "observed": {
-        "location": "附录 A · UR5+Schunk 微波炉行",
-        "finding": "碗正立、面包留在碗中、碗在炉内且门已关闭。44.png 为场景图文件名。"
+        "location": "论文 Microwave Bowl Loading 任务行及配图",
+        "finding": "放入碗并关闭微波炉门属于该场景的完成要求，案例保留原文节选及定位。"
       },
       "evidence": [
         "https://arxiv.org/html/2609.15726v1#S1.T1a.4.17",
@@ -161,20 +160,21 @@
       "status": "passed",
       "claim": {
         "name": "成功率与阶段进度",
-        "description": "严格成功率统计目标条件持续满足稳定时间的回合比例，默认要求保持 0.5 秒。阶段进度记录已经达到的步骤，哪怕最终没有成功也能反映部分完成情况。按扰动设置分别比较。",
+        "description": "严格成功率看终态条件是否持续满足指定时长，默认 0.5 秒。阶段完成率按依赖关系记录已达到的阶段，后续状态变化不会抹去已记进度。各条件分别比较。",
         "direction": "higher",
         "sourceUrls": [
           "https://bench2dex.github.io/index.html#evaluation",
-          "https://arxiv.org/abs/2609.15726v1"
+          "https://arxiv.org/abs/2609.15726v1",
+          "https://arxiv.org/html/2609.15726v1#S1.T1a.4.17"
         ]
       },
       "observed": {
-        "location": "论文 Evaluation Metrics 及项目协议",
-        "finding": "成功条件须稳定满足，默认 0.5 秒。阶段进度另计。"
+        "location": "项目页评测与论文 §3.5 的终态条件和 LSCR",
+        "finding": "严格成功要求满足稳定时长，默认 0.5 秒。按阶段记录已达到的进度，与终态成功分列。"
       },
       "evidence": [
         "https://bench2dex.github.io/index.html#evaluation",
-        "https://arxiv.org/abs/2609.15726v1"
+        "https://arxiv.org/html/2609.15726v1#S1.T1a.4.17"
       ],
       "reason": null
     }

@@ -1,22 +1,22 @@
 {
   "benchmarkId": "rgb-rag-benchmark",
-  "reviewedAt": "2026-12-16",
-  "contentSha256": "9c00bea731bed2d8ff2e399955269ad6c4036eb09478ec08a173f8c0cdd8e3b6",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "3bed8a2dce799e8396fcff57260fd8eacb463440b4afb61e92927f01873aefda",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
         "summary": "把正确、无关或相互矛盾的资料交给 AI，看它能否找出答案、整合证据，或在资料不足时拒绝猜测。",
-        "task": "问题与检索得到的文段。需交付有依据的答案或说明无法回答。",
+        "task": "根据问题和检索文段作答。资料不足时拒答，反事实场景中须指出事实错误并给出正确答案。",
         "sourceUrls": [
           "https://arxiv.org/abs/2309.01431",
           "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/readme.md"
         ]
       },
       "observed": {
-        "location": "论文 · 摘要 2309.01431 / Retrieval-Augmented Generation Benchmark（RGB） 官方定义 · readme.md",
-        "finding": "检索材料中的信息筛选和整合"
+        "location": "论文摘要和固定 README 的数据分组",
+        "finding": "分别评估抗噪、拒答、信息整合和反事实处理。"
       },
       "evidence": [
         "https://arxiv.org/abs/2309.01431",
@@ -29,8 +29,8 @@
       "status": "passed",
       "claim": {
         "input": "问题与检索得到的文段",
-        "output": "有依据的答案或说明无法回答",
-        "environment": "中英文检索增强问答",
+        "output": "按场景给出答案、说明资料不足，或指出检索文段的事实错误并纠正",
+        "environment": "中英文检索增强问答。反事实任务使用 en_fact 或 zh_fact，本站样例来自普通问答的 en_refine。",
         "sourceUrls": [
           "https://arxiv.org/html/2309.01431v2",
           "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/evalue.py",
@@ -39,13 +39,12 @@
         ]
       },
       "observed": {
-        "location": "论文 · 正文 2309.01431v2 / 任务说明 · evalue.py / 论文 · 摘要 2309.01431 / Retrieval-Augmented Generation Benchmark（RGB） 官方定义 · readme.md",
-        "finding": "混合证据与噪声，检查回答或拒答"
+        "location": "论文的反事实提示、README 的 en_fact 与脚本判断条件",
+        "finding": "反事实任务要求识别材料错误并纠正，普通题和资料不足的输出要求不同。"
       },
       "evidence": [
         "https://arxiv.org/html/2309.01431v2",
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/evalue.py",
-        "https://arxiv.org/abs/2309.01431",
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/readme.md"
       ],
       "reason": null
@@ -75,14 +74,12 @@
         ]
       },
       "observed": {
-        "location": "数据与划分 · en.json / 数据与划分 · data / 论文 · 摘要 2309.01431 / Retrieval-Augmented Generation Benchmark（RGB） 官方定义 · readme.md / 辨别全年和季度交付量 · 原始记录",
-        "finding": "四类独立情境，区分原始及精修数据",
+        "location": "固定仓库 README 的 2024-03 记录及两个英文数据文件",
+        "finding": "精修问答与反事实分属不同文件。公开记录含问题、可接受答案及检索文段。",
         "scaleNumbers": []
       },
       "evidence": [
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en.json",
-        "https://github.com/chen700564/RGB/tree/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data",
-        "https://arxiv.org/abs/2309.01431",
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/readme.md",
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en_refine.json"
       ],
@@ -104,12 +101,11 @@
         ]
       },
       "observed": {
-        "location": "数据与划分 · en.json / 数据与划分 · data / 辨别全年和季度交付量 · 原始记录",
-        "finding": "仓库 data 目录有英文精修记录"
+        "location": "固定仓库 data/en.json 和 data/en_refine.json",
+        "finding": "两份英文文件都可以直接读取，案例来自精修文件。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en.json",
-        "https://github.com/chen700564/RGB/tree/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data",
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en_refine.json"
       ],
       "reason": null
@@ -131,13 +127,12 @@
         ]
       },
       "observed": {
-        "location": "使用条款 · raw.githubusercontent.com / 辨别全年和季度交付量 · 原始记录 / 数据与划分 · en.json",
-        "finding": "按仓库非商业许可记录，省去原文段落"
+        "location": "LICENSE.txt 标题与精修数据中引用的第三方材料",
+        "finding": "仓库采用 CC BY-NC-SA 4.0，检索片段的其他权利仍需单独处理。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/LICENSE.txt",
-        "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en_refine.json",
-        "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en.json"
+        "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en_refine.json"
       ],
       "reason": null
     },
@@ -153,8 +148,8 @@
         ]
       },
       "observed": {
-        "location": "en_refine.json · 第 5 行",
-        "finding": "第 5 行问全年交付量，接受含逗号与不含逗号的写法"
+        "location": "en_refine.json，id 4 的 query 和 answer",
+        "finding": "案例询问 2021 全年特斯拉交付量，可接受带或不带千位逗号的 936172。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/chen700564/RGB/65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615/data/en_refine.json"
@@ -166,7 +161,7 @@
       "status": "passed",
       "claim": {
         "name": "分场景得分",
-        "description": "普通问答检查答案是否包含可接受的写法。全噪声场景另判是否明确表示依据不足。",
+        "description": "普通问答检查每个必答成分是否命中可接受的写法，全噪声场景统计拒答。固定脚本在反事实场景检查回答的识错标志语。识错率以该场景全部回答为分母，纠错率只在已识错回答中计算，未检出时记 0。",
         "direction": "higher",
         "sourceUrls": [
           "https://arxiv.org/html/2309.01431v2",
@@ -174,8 +169,8 @@
         ]
       },
       "observed": {
-        "location": "论文 · 正文 2309.01431v2 / 任务说明 · evalue.py",
-        "finding": "常规匹配与全噪声判断分开"
+        "location": "论文评测段与固定 evalue.py 的 fact_tt、correct_tt、correct_rate",
+        "finding": "识错率以全部该场景记录为分母，纠错率以检出错误记录为分母，未检出时返回 0。普通命中与拒答另计。"
       },
       "evidence": [
         "https://arxiv.org/html/2309.01431v2",

@@ -15,13 +15,13 @@
   "order": 24430,
   "year": 2026,
   "releaseDate": "2026-11-20",
-  "verifiedAt": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
       "id": "primary",
-      "direction": "higher"
+      "direction": "mixed"
     }
   ],
   "sources": [
@@ -69,6 +69,11 @@
       "id": "s9",
       "url": "https://huggingface.co/datasets/RoboPRO/RoboPRO_data/blob/main/README.md",
       "role": "data"
+    },
+    {
+      "id": "s10",
+      "url": "https://raw.githubusercontent.com/robopro-bench/RoboPRO/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/eval_policy_client.py",
+      "role": "code"
     }
   ],
   "evidence": {
@@ -78,7 +83,8 @@
     ],
     "instructions": [
       "s1",
-      "s7"
+      "s7",
+      "s10"
     ],
     "dataset": [
       "s4",
@@ -87,7 +93,9 @@
     ],
     "scoring": [
       "s7",
-      "s5"
+      "s5",
+      "s2",
+      "s10"
     ]
   },
   "disclosure": "partial",
@@ -155,12 +163,13 @@
         "s6": "干净场景评测配置（固定版）",
         "s7": "评测流程与冻结 seed 说明（固定版）",
         "s8": "MIT 许可（固定版）",
-        "s9": "演示数据卡（CC BY 4.0）"
+        "s9": "演示数据卡（CC BY 4.0）",
+        "s10": "双环境客户端 · 逐回合成功与碰撞记录"
       },
       "summary": "双臂机器人要把物品放到指定位置，逐步增加杂物、改变说法或模糊画面，检查是否完成及有无误碰。",
       "task": "每个任务有干净场景与 10 档物体堆积扰动（d6 至 d15）：策略按任务语言指令操作 Aloha-AgileX 双臂完成动作，按 check_success 判定成功。",
       "instructions": {
-        "input": "任务 YAML（episode 数、embodiment、扰动与相机设置）加任务代码里声明的目标物体与目标位姿，以及该 (task, config) 的冻结 seed 列表。",
+        "input": "任务配置、目标物体和目标位姿。默认先加载任务支持的冻结环境包，再尝试冻结种子，均不可用时从指定起点扫描。",
         "output": "策略 rollout 的每个 episode 结果：_result.txt 汇总成功率，_episodes.jsonl 记逐 episode 成功与碰撞统计。",
         "environment": "SAPIEN 加 CuRobo 的 RoboTwin 2.0 派生运行时，Aloha-AgileX 双臂；评测须用 sapien==3.0.0b1，换版本会改变物理与渲染。"
       },
@@ -170,7 +179,7 @@
           "每任务 200 个演示 episode（100 干净加 10 档扰动各 10 个），合计 16,000 个 episode；HF 数据卡记 15,999 个。"
         ],
         "splits": [
-          "评测优先用冻结 seed 文件 benchmark/eval_seeds/<task>/<config>.txt（存在时跳过实时专家校验），没有则退回从 st_seed 扫描；seed 从 40000 起，*_clean 20 个、其余配置 2 个。"
+          "默认先检查冻结环境包（限支持该方式的任务），再检查冻结种子；两者均不可用时从 st_seed 扫描。预收集种子从 40000 起，*_clean 配置 20 个，其余配置 2 个。"
         ],
         "fields": [
           "配置 YAML 记 episode_num、embodiment、obstacle_density、相机与采集项；任务表按 Study、Office、KitchenL、KitchenS 各 20 行列出描述、代码名与 Atomic 或 Compositional 类型。"
@@ -193,8 +202,8 @@
       },
       "examples": "默认展示 Office #6 的判定代码、任务语言描述与干净场景配置原文。",
       "scoring": {
-        "name": "逐任务成功率（冻结 seed）",
-        "description": "按 check_success 在冻结 seed 列表上逐 episode 判定成功，汇总为每个 (task, config) 的成功率；_result.txt 记时间戳、指令类型、seed 列表与成功率，双环境客户端另写逐 episode 成功与碰撞统计。"
+        "name": "成功率（SR）、碰撞率（CR）与无碰撞成功率（HSR）",
+        "description": "论文报告成功率 SR、无碰撞成功率 HSR（越高越好）与碰撞率 CR（越低越好），另分物体和家具碰撞率。运行时读取环境的成功标记。双环境客户端逐回合记录成功与碰撞，未取得碰撞统计时记为 null，不能当作零碰撞。"
       },
       "limits": [
         {

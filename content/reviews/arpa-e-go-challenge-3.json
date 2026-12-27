@@ -1,7 +1,7 @@
 {
   "benchmarkId": "arpa-e-go-challenge-3",
-  "reviewedAt": "2026-12-12",
-  "contentSha256": "2dfc60492c5a3e47569561bbf380e807e8b5dc739c177215efdfebe7dff70ffe",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "f19430ef0dba1594060b22338597425073bc445fe58c58a94ab62a2aa81bba94",
   "results": [
     {
       "field": "officialDefinition",
@@ -15,8 +15,8 @@
         ]
       },
       "observed": {
-        "location": "数据归档摘要与数学定义第 5 页",
-        "finding": "挑战提供合成网络和队伍结果，目标函数围绕满足用电需求后的市场剩余。"
+        "location": "OpenEI 5997 项目描述及规则 §7 表 9 续表",
+        "finding": "求解器在限时内对多时段电网作调度，三组时间上限分别为 600、7200、14400 秒。"
       },
       "evidence": [
         "https://data.openei.org/submissions/5997",
@@ -38,13 +38,12 @@
         ]
       },
       "observed": {
-        "location": "场景 231 顶层字段、配套示例解和工作表 data",
-        "finding": "输入包含 network、reliability 和 time_series_input。对应示例解有逐时状态，两行赛果的 SW 均为 1。"
+        "location": "规则输入输出规范、表 9 AllowSwitching 与 D2 场景文件",
+        "finding": "输入网络、时序和故障信息，输出机组计划与网络状态。切换权限由分组和设置决定。"
       },
       "evidence": [
         "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",
-        "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
-        "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
+        "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip"
       ],
       "reason": null
     },
@@ -73,8 +72,8 @@
         ]
       },
       "observed": {
-        "location": "D2/C3E3N00073D2/scenario_231.json",
-        "finding": "逐个统计 bus、ac_line、dc_line、simple_dispatchable_device，分别得到 73、105、1、205。time_periods 为 48，每段长度为一小时。",
+        "location": "D2/C3E3N00073D2/scenario_231.json 的 network 和 time_series_input",
+        "finding": "对数组计数为 73 个节点、105 条交流线、1 条直流线、205 台可调度设备。时段长度为 48 个一小时。",
         "scaleNumbers": [
           "73",
           "105",
@@ -84,7 +83,6 @@
         ]
       },
       "evidence": [
-        "https://data.openei.org/submissions/5997",
         "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip"
       ],
       "reason": null
@@ -105,8 +103,8 @@
         ]
       },
       "observed": {
-        "location": "OpenEI 提交号 5997 下的 Event 3 资源",
-        "finding": "公开题包可提取 JSON，Excel 的 data 和 sdata 表有对应赛果。"
+        "location": "OpenEI 5997 的 Event 3 Division 2 压缩包和 E3LB 工作簿",
+        "finding": "题包和成绩可公开下载，关联须核对算例、组别和切换条件。"
       },
       "evidence": [
         "https://data.openei.org/submissions/5997",
@@ -130,8 +128,8 @@
         ]
       },
       "observed": {
-        "location": "政府目录的 License 链接",
-        "finding": "许可指向 Creative Commons Attribution 4.0，仅用于该数据集。"
+        "location": "美国政府目录 Challenge 3 元数据的 license 字段",
+        "finding": "该数据集指向 CC BY 4.0，范围不包含参赛软件。"
       },
       "evidence": [
         "https://catalog.data.gov/dataset/arpa-e-grid-optimization-go-competition-challenge-3"
@@ -150,8 +148,8 @@
         ]
       },
       "observed": {
-        "location": "场景 231 的 ac_line[0] 和成绩表 data 第 286、1848 行",
-        "finding": "线路 acl_000 连接 bus_49 和 bus_01。对齐 C3E3N00073D2、231、SW=1 后两队得分分别为 145417234.668322 和 148558393.43583。"
+        "location": "场景 231 的 ac_line 首项及 E3LB 的 data 工作表",
+        "finding": "场景的线路参数可与相同网络和场景行的 objective、runtime 分别核对。"
       },
       "evidence": [
         "https://data.openei.org/files/5997/C3E3.1D2_20230629%20%281%29.zip",
@@ -165,15 +163,15 @@
       "claim": {
         "name": "可行解的市场剩余与运行时间",
         "description": "在同一算例和规则下比较可行解的目标值。市场剩余计入用电价值、成本和约束罚项，越高越好。耗时与单位时间得分另看。",
-        "direction": "mixed",
+        "direction": "higher",
         "sourceUrls": [
           "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",
           "https://data.openei.org/files/5997/E3LB_master_20240605.xlsx"
         ]
       },
       "observed": {
-        "location": "数学定义第 22 页与成绩表 data、sdata",
-        "finding": "公式对成本和罚项作扣减。核对 sdata 第 2、3 行可见按得分除以耗时会改变两队的次序。"
+        "location": "规则 §4.1、§7 表 9 的 Division 行及 E3LB 的 obj vs time",
+        "finding": "所有组的目标是最大化市场剩余。运行时间和衍生效率另列，主指标方向为越高越好。"
       },
       "evidence": [
         "https://data.openei.org/files/5997/Challenge3_Problem_Formulation_20240122.pdf",

@@ -16,8 +16,8 @@
   "order": 28025,
   "year": 2022,
   "releaseDate": "2022-06-17",
-  "verifiedAt": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass",
   "metrics": [
     {
@@ -154,18 +154,18 @@
         "environment": "NVIDIA Isaac Gym（Preview Release 3/4，PhysX 引擎），支持单张 RTX 3090 上 2,048 环境并发、30,000–40,000+ FPS 仿真吞吐；包含 YCB 与 SAPIEN 超过 2,000 个物体资产。"
       },
       "dataset": {
-        "summary": "提供 20 项双臂 ShadowHand YAML 环境配置与 9 项任务的 10 种子 PPO/MAPPO/HAPPO 基准 CSV 学习曲线。",
+        "summary": "提供 20 项双臂 ShadowHand YAML 环境配置与 9 项任务的 PPO、MAPPO、HAPPO 基准回报 CSV。",
         "scale": [
-          "共包含 20 个核心双 ShadowHand 任务环境及 MT1/MT4/MT20、ML1/ML4/ML20 多任务与元学习配置；标准训练评测为 2,048 并行环境、100M 总环境步数与 10 个随机种子。"
+          "共包含 20 个核心双 ShadowHand 任务环境及 MT1/MT4/MT20、ML1/ML4/ML20 多任务与元学习配置。论文单任务曲线使用 2,048 个并行环境和 100M 总环境步数。"
         ],
         "splits": [
-          "单任务按 10 个随机种子统计测试回报；多任务与元强化学习配置划分为 MT1/MT4/MT20 与 ML1/ML4/ML20（含 Train/Test 留出物体与任务泛化集合）。"
+          "单任务公开曲线通常汇总 10 个随机种子，TwoCatchUnderarm 的 MAPPO 曲线标为 9 个。多任务与元强化学习配置包括 MT1/MT4/MT20 与 ML1/ML4/ML20。"
         ],
         "fields": [
           "ShadowHand YAML 配置包含 env（episodeLength、controlFrequencyInv、distRewardScale、successTolerance、observationType）与 task（randomization_params）及 sim.physx 参数。"
         ],
         "files": [
-          "bidexhands/cfg/ 下含 20 个 ShadowHand*.yaml 与 meta_env_cfg/ 下 4 个元学习 YAML；dataset/ 目录存档 9 个任务的 test_rew_10seeds.csv（PPO/MAPPO/HAPPO）。"
+          "bidexhands/cfg/ 下含 20 个 ShadowHand*.yaml，meta_env_cfg/ 下含 4 个 ShadowHandMeta 配置，另有通用配置 shadow_hand_meta.yaml。dataset/ 目录存档 9 项任务的回报 CSV，多数名为 test_rew_10seeds.csv，TwoCatchUnderarm 的 MAPPO 文件名为 test_rew_9seeds.csv。"
         ]
       },
       "requirements": [
@@ -181,8 +181,8 @@
       },
       "examples": "提供官方 Apache-2.0 许可的 ShadowHandBlockStack 基准曲线图与项目封面图，以及 20 项双臂任务配置与观测/动作空间规格摘录；动态演示动图通过官方项目资源链接查看。",
       "scoring": {
-        "name": "平均回合奖励与任务成功率（Average Episode Reward / Success）",
-        "description": "依据各任务密集奖励函数（物体与目标位置及四元数姿态误差、双手句柄距离、抓取成功奖励 reachGoalBonus）统计 100M 步内 10 种子测试平均回合奖励与连续成功次数。"
+        "name": "平均回合奖励（Average Episode Reward）",
+        "description": "各任务按其密集奖励定义计算回合奖励，公开基准 CSV 汇总测试回报。部分环境还记录连续成功次数，供任务内诊断。"
       },
       "limits": [
         {
@@ -229,7 +229,7 @@
         "steps": [
           "在 NVIDIA Isaac Gym 环境中通过 python train.py --task=ShadowHandBlockStack --algo=happo（或 bi.make('ShadowHandOver', 'ppo')）启动 2,048 路 GPU 并行仿真。",
           "双侧 ShadowHand 在 60 Hz 控制频率（episodeLength 250 步）下接收 398+ 维左右手关节、指尖力矩与物体位姿观测（可选深度/点云），输出 40–52 维连续关节与基座控制指令。",
-          "按任务奖励函数与目标容差统计 10 个随机种子、100M 环境步数下的平均回合回报与成功率曲线。"
+          "按任务奖励函数统计平均回合回报，官方基准使用 100M 环境步数。连续成功次数可作为环境内诊断，种子数以对应曲线文件为准。"
         ],
         "note": "步骤依据 PKU-MARL/DexterousHands 固定提交的 README.md、docs/environments.md 与 ShadowHandBlockStack.yaml 整理。",
         "sourceRef": "s7"

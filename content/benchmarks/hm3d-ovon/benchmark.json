@@ -16,7 +16,7 @@
   "order": 28021,
   "year": 2024,
   "releaseDate": "2024-09",
-  "verifiedAt": "2026-12-06",
+  "verifiedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -79,6 +79,21 @@
       "id": "s11",
       "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz",
       "role": "data"
+    },
+    {
+      "id": "s12",
+      "role": "code",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/experiments/transformer_dagger.yaml"
+    },
+    {
+      "id": "s13",
+      "url": "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/experiments/rnn_rl.yaml",
+      "role": "code"
+    },
+    {
+      "id": "s14",
+      "url": "https://raw.githubusercontent.com/facebookresearch/habitat-lab/v0.2.3/habitat-lab/habitat/tasks/nav/nav.py",
+      "role": "code"
     }
   ],
   "evidence": {
@@ -88,7 +103,8 @@
     ],
     "instructions": [
       "s5",
-      "s6"
+      "s6",
+      "s12"
     ],
     "dataset": [
       "s4",
@@ -96,7 +112,10 @@
     ],
     "scoring": [
       "s7",
-      "s1"
+      "s1",
+      "s12",
+      "s13",
+      "s14"
     ]
   },
   "disclosure": "partial",
@@ -159,14 +178,17 @@
         "s8": "HM3D-OVON 任务示意图 ovon_task.jpg（固定提交 8300fcc9）",
         "s9": "nyokoyama/hm3d_ovon 数据集主页",
         "s10": "hm3d_ovon 数据集卡与 MIT 声明（固定提交 f04c7581）",
-        "s11": "hm3d_ovon Episode 归档 hm3d.tar.gz（固定提交 f04c7581）"
+        "s11": "hm3d_ovon Episode 归档 hm3d.tar.gz（固定提交 f04c7581）",
+        "s12": "HM3D-OVON 固定 Transformer DAgger 实验配置（8300fcc）",
+        "s13": "固定 RNN RL 实验配置",
+        "s14": "Habitat-Lab v0.2.3 · 成功距离与 SPL"
       },
-      "summary": "给 AI 一个没见过的房屋三维扫描和一句自由描述的物体名，要它只凭第一视角找到并停下，停在目标一米内才算成功。",
-      "task": "给定任意自由文本指定的物体类别名称，智能体在未见过的室内三维家庭场景中仅依赖第一人称视觉观察探索环境并停在目标有效视点附近。",
+      "summary": "给 AI 一个室内场景和用自然语言指定的物体类别，让它找到匹配物体并主动停下。",
+      "task": "给定自由文本指定的物体类别，智能体探索未见过的室内三维场景并在目标附近停下。",
       "instructions": {
-        "input": "自由文本目标类别（object_category）与智能体第一人称 RGB 视觉观察及里程计位姿（支持 Stretch 360×640 / HFOV 42° 与 LoCoBot 640×480 / HFOV 79° 配置）。",
+        "input": "论文任务定义包含目标类别、第一人称 RGB、深度及里程计。按宽×高表示分辨率，固定提交的 Stretch（360×640，HFOV 42°）与 LoCoBot（640×480，HFOV 79°）任务配置启用 RGB 相机；具体策略使用的观测按实验配置确定。",
         "output": "Habitat 离散导航动作序列（move_forward、turn_left、turn_right、look_up、look_down、stop），单回合上限 500 步，转向与俯仰步长均为 30°。",
-        "environment": "基于 HM3DSem v0.2 语义室内三维扫描的 Habitat 仿真环境，禁止沿墙碰撞滑动（allow_sliding: False）。"
+        "environment": "在 Habitat 仿真中使用 HM3DSem v0.2。Stretch 与 LoCoBot 的基础配置关闭碰撞滑动，固定的 Transformer DAgger 实验配置则允许滑动。"
       },
       "dataset": {
         "summary": "基于 HM3DSem 语义标注构建的开放词汇目标导航集，涵盖 379 个独特家居物体类别与逾 15,000 个标注物体实例。",
@@ -197,7 +219,7 @@
       "examples": "展示官方任务示意图及从 nyokoyama/hm3d_ovon 固定提交 hm3d.tar.gz 提取的 val_seen_synonyms 回合元数据；HM3D 场景网格保留在官方受控通道。",
       "scoring": {
         "name": "导航成功率（Success）与路径长度加权成功率（SPL）",
-        "description": "依据 ovon/measurements/nav.py 实现，距离目标类别及其 children_object_categories 有效视点（VIEW_POINTS）小于 0.1 米时执行 stop 计为成功，并结合最短测地路径计算 SPL。"
+        "description": "论文以距目标物体 1 米内并执行 stop 概述成功区域。固定提交的 Transformer DAgger 与 RNN RL 实验采用另一层实现判据：距目标类别或子类别有效视点（VIEW_POINTS）的测地距离小于 0.25 米并执行 stop 记为成功。SPL 按最短路径长度加权成功率。"
       },
       "limits": [
         {
@@ -248,11 +270,11 @@
         "title": "HM3D-OVON 开放词汇目标导航回合流程",
         "steps": [
           "从 episode JSON 读取自由文本目标类别（如 window curtain、armchair）、HM3D 场景标识及初始位姿 start_position / start_rotation。",
-          "智能体在 HM3DSem 三维扫描环境中接收第一人称 RGB 与传感读数，执行离散导航动作（最多 500 步）。",
-          "当智能体进入目标类别或兼容子类别的有效视点（VIEW_POINTS）0.1 米范围并调用 stop 动作时判定成功，计算 SR 与 SPL。"
+          "智能体接收第一人称 RGB 图像及实验配置指定的其他观测，在 HM3DSem 场景中执行离散导航动作（最多 500 步）。",
+          "固定 Transformer DAgger 实验中，到目标类别或子类别有效视点的最短测地距离小于 0.25 米并调用 stop 才算成功。"
         ],
-        "note": "步骤依据 naokiyokoyama/ovon 固定提交的 objectnav_stretch_hm3d.yaml 与 nav.py 测量实现整理。",
-        "sourceRef": "s5"
+        "note": "步骤依据固定提交的 Stretch 任务配置、Transformer DAgger 实验配置和 OVON 距离测量实现。",
+        "sourceRef": "s12"
       }
     }
   }

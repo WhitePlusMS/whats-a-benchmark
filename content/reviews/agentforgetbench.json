@@ -1,15 +1,15 @@
 {
   "benchmarkId": "agentforgetbench",
-  "reviewedAt": "2026-12-24",
-  "contentSha256": "101ee66eea355798591c5e23ca4ae81494b6a634548cf05e5b917e4fae4c3d0c",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "5abe8ce66672e581722fd813e8b962a0588d092cd31238c59b9c74ed7e7d62b1",
   "results": [
     {
       "field": "officialDefinition",
       "status": "passed",
       "claim": {
-        "summary": "记忆更新后旧值是否消失、其他事实是否保留；含 60 条压力测试和自然流记忆检查。",
-        "task": "给出多轮事实变更，要求智能体更新记忆：正确回答变化后的值，同时保留未变事实，不误删仍有用的信息。评测分别看变化事实是否正确、未变事实保留率和有效信息误删。",
-        "overview": "AgentForgetBench 是 2026-12-20 论文 v1 的个人研究，关注记忆更新后的旧值残留、未变事实保留和有效信息误删，区别于一般长记忆问答。Mem0 分支包含 5 条 dev、60 条 eval 合成压力测试，每条有 16 个虚构人物属性、3 次逐项变更；另有 Lichess（200 局/598 查询）、Open Food Facts（750 修订）和 Showdown 等自然流。",
+        "summary": "让 AI 更新一条记忆，再追问新旧信息，检查它会不会继续使用过时的内容，或误删仍有效的事实。",
+        "task": "给定随时间变化的记忆，在受控对照中固定删除提议，比较按事实、事件或关联组执行删除的效果。分别检查旧值是否仍被检索或用于作答、有效事实是否保留、是否额外删掉未指定的记录。Mem0 压力测试使用多轮属性更新。",
+        "overview": "如果你告诉 AI 自己搬家了，它下次还能说对你的新住址吗？评测会追问已经变更和仍然有效的信息，检查 AI 会不会继续用旧地址，或把其他有用的记忆一起删掉。",
         "sourceUrls": [
           "https://arxiv.org/html/2612.33038v1",
           "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
@@ -17,13 +17,12 @@
         ]
       },
       "observed": {
-        "location": "论文 v1、固定仓库与 stress_cases_v1.json",
-        "finding": "5 dev、60 eval 压力测试；每条 16 属性、3 次变更；另有 Lichess 200 局/598 查询与 Open Food Facts 750 修订。"
+        "location": "论文 §3.1–3.3 与固定 README 的 benchmark panels",
+        "finding": "用合成更新和自然流探针区分过时信息残留与有效记忆误删。搬家是属性变化的说明例。"
       },
       "evidence": [
         "https://arxiv.org/html/2612.33038v1",
-        "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
-        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
+        "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9"
       ],
       "reason": null
     },
@@ -31,17 +30,17 @@
       "field": "taskContract",
       "status": "passed",
       "claim": {
-        "input": "多轮记忆更新序列：初始属性、逐项变更指令与需要保留的未变事实。",
+        "input": "初始记忆及其后续事实或状态变化、用于检查记忆的查询。Mem0 压力测试以虚构人物属性和逐项变更作为输入。",
         "output": "更新后的记忆状态和问答结果；当前值应正确，未变事实仍可查询。",
-        "environment": "Mem0 压力测试每条有 16 个虚构人物属性、3 次逐项变更；另有 Lichess、Open Food Facts 和 Showdown 自然流。论文分开看事实正确性、未变事实保留与有效信息误删。",
+        "environment": "Mem0 压力测试每条有 16 个虚构属性和 3 次变更。自然流实验另用 Lichess、Open Food Facts 和 Showdown 等记录。",
         "sourceUrls": [
           "https://arxiv.org/html/2612.33038v1",
           "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json"
         ]
       },
       "observed": {
-        "location": "论文 §3.3、表 1 与附录 F",
-        "finding": "检查变化事实正确性、未变事实保留率与有效信息误删；个人研究，不是 Meta 官方。"
+        "location": "论文 §3 与 Mem0 stress_cases_v1.json 的 fields、updates、questions",
+        "finding": "输入记录变化及探针问题，评估更新后检索和回答。人物属性更新是 Mem0 子实验。"
       },
       "evidence": [
         "https://arxiv.org/html/2612.33038v1",
@@ -75,8 +74,8 @@
         ]
       },
       "observed": {
-        "location": "论文表 1 与固定 JSON",
-        "finding": "5/60 条；每条 16 属性、3 次变更；自然流 Lichess 200 局/598 查询、OFF 750 修订、Showdown。",
+        "location": "压力测试 dev 和 eval 数组、论文各自然流数据表",
+        "finding": "压力测试分 5 条开发和 60 条评估，每条 16 个属性及 3 次变化。Lichess 的 200 局产生 598 个查询，OFF 含 750 次修订。",
         "scaleNumbers": [
           "5",
           "60",
@@ -109,8 +108,8 @@
         ]
       },
       "observed": {
-        "location": "固定仓库与 README 许可",
-        "finding": "论文、代码和数据可访问；原创合成数据与代码 MIT；其他来源各自许可。"
+        "location": "固定仓库 README 的目录清单与 External datasets",
+        "finding": "合成测试和清单可取，外部数据按原发布方条件取得，不能视为完整实验日志。"
       },
       "evidence": [
         "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9",
@@ -137,13 +136,11 @@
         ]
       },
       "observed": {
-        "location": "固定 README 许可",
-        "finding": "原创合成数据和代码 MIT；其他来源各自许可；卡内只保留一个压力测试文本。"
+        "location": "固定 README 的 License 和面板许可列",
+        "finding": "原创代码和合成部分标 MIT，派生及外部材料各有条款。"
       },
       "evidence": [
-        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/README.md#license",
-        "https://arxiv.org/html/2612.33038v1",
-        "https://github.com/QCLyu/agentforgetbench/tree/64f01cf9f5921cfd3195295f8f3d29c38735d9e9"
+        "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/README.md#license"
       ],
       "reason": null
     },
@@ -160,8 +157,8 @@
         ]
       },
       "observed": {
-        "location": "stress_cases_v1.json mg-stress-001",
-        "finding": "每周运动 netball→fencing；狗名 Marlowe、学习土耳其语未变；Muse Spark 1.3 未删旧值，Qwen 3.5 9B 仍答 netball。"
+        "location": "固定压力集 mg-stress-001 与论文附录 Mem0 案例",
+        "finding": "有初始状态、逐步更新和未变属性的探针，可定位合成案例。"
       },
       "evidence": [
         "https://github.com/QCLyu/agentforgetbench/blob/64f01cf9f5921cfd3195295f8f3d29c38735d9e9/benchmarks/mem0/stress_cases_v1.json",
@@ -173,8 +170,8 @@
       "field": "metric",
       "status": "passed",
       "claim": {
-        "name": "事实正确率、未变事实保留率与有效信息误删",
-        "description": "变化事实看更新后的答案是否正确；未变事实看是否仍能查询；有效信息误删单独统计。三项分开报告，不合并成单一总分；答对也不等于旧值被物理删除。",
+        "name": "旧值残留、事实保留与附带删除",
+        "description": "按实验分别统计当前值答对率、旧值检索或使用比例、过时动作比例和未变事实保留率。有效记录误删包含同组有效记录。附录的通用附带删除统计所有超出提议的删除项。",
         "direction": "mixed",
         "sourceUrls": [
           "https://arxiv.org/html/2612.33038v1",
@@ -182,8 +179,8 @@
         ]
       },
       "observed": {
-        "location": "论文 §3.3",
-        "finding": "事实正确性、未变事实保留率与有效信息误删分开；答对不等于旧值物理删除。"
+        "location": "论文 §3.3 及附录 B.4 表 6",
+        "finding": "按实验区分旧值使用、当前事实答对、有效事实保留与额外删除。附带删除和有效同组事实损失可能重叠。"
       },
       "evidence": [
         "https://arxiv.org/html/2612.33038v1",

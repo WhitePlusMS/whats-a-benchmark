@@ -15,8 +15,8 @@
   "order": 1100,
   "year": 2026,
   "releaseDate": "2026-06-16",
-  "verifiedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -44,6 +44,11 @@
       "id": "s4",
       "url": "https://www.vals.ai/benchmarks/vals_index_v2",
       "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/vals-ai/code-migration-public/tree/017a763fb1d1c66ad1da386aad9ee6ce381225e3",
+      "role": "data"
     }
   ],
   "evidence": {
@@ -54,19 +59,23 @@
       "s1"
     ],
     "dataset": [
-      "s1"
+      "s1",
+      "s3",
+      "s5"
     ],
     "scoring": [
       "s1"
     ]
   },
-  "disclosure": "not-public",
+  "disclosure": "partial",
   "access": {
     "data": {
       "status": "private",
       "sourceRef": "s1",
       "refs": [
-        "s1"
+        "s1",
+        "s3",
+        "s5"
       ]
     },
     "reuse": {
@@ -76,12 +85,12 @@
       ]
     },
     "examples": {
-      "status": "private",
+      "status": "official",
       "refs": [
-        "s1",
         "s3",
-        "s2"
-      ]
+        "s5"
+      ],
+      "sourceRef": "s5"
     }
   },
   "text": {
@@ -96,7 +105,8 @@
         "s1": "Vals AI v1.0 方法与历史榜单",
         "s2": "Vals AI 首发公告（2026-06-16，Code Migration Released）",
         "s3": "Code Migration v1.1（独立评分协议）",
-        "s4": "Vals Index v2 方法与组成"
+        "s4": "Vals Index v2 方法与组成",
+        "s5": "Vals AI · v1 官方公开样例"
       },
       "summary": "给 AI 一份能运行的程序和目标语言，让它交出重写后的源码与构建文件，再用看不到的行为测试核对输出与报错。",
       "task": "读取原程序，在指定目标语言中重写，实现相同行为，并提交可构建的程序。",
@@ -106,9 +116,9 @@
         "environment": "在评测端重新构建并按 CLI 行为校验，检查标准输出、错误、退出状态和持久状态。CLI 每项约 100–400 个隐藏行为测试；代码质量另行诊断。"
       },
       "dataset": {
-        "summary": "方法和模型分数公开；源仓库清单、逐题任务正文及隐藏测试未在 v1.0 官方页公布。",
+        "summary": "v1.0 公开评测方法与成绩。官方另提供 6 个 v1 CLI 任务样例，含迁移指令、源仓库信息与部分测试材料。完整题包和计分测试套件未公开。",
         "scale": [
-          "CLI：30 个公开源仓库，每个迁移到其余四种语言，共 120 个迁移实例；评测网站未发布具体仓库清单。",
+          "CLI：30 个公开源仓库，每个迁移到其余四种语言，共 120 个迁移实例；官方样例只列部分源仓库，完整清单未公开。",
           "COBOL：10 个迁移至 Java 的仓库，含开源程序及为评测构造的业务系统。",
           "每个 CLI 迁移实例约 100–400 个隐藏行为测试。"
         ],
@@ -119,7 +129,7 @@
         "files": []
       },
       "requirements": [
-        "官方标注 Proprietary。方法、榜单和通过率分布可访问；未找到任务包、逐题输入或隐藏测试的公开入口。"
+        "完整评测标为 Proprietary。方法、榜单和 6 个 v1 CLI 样例公开，可查看源仓标识、任务指令与部分测试材料。完整题包、仓库清单和计分测试套件未公开。"
       ],
       "reuse": {
         "license": "官方材料未明确完整任务数据的复用许可；本站不推定公开访问意味着可再发布。",
@@ -129,7 +139,7 @@
           "后续转载题目或媒体前，须核实对应材料的授权范围。"
         ]
       },
-      "examples": "暂无可展示的真实任务。v1.0/v1.1 的公开页面提供方法、模型成绩与分布，不公开逐题迁移指令或源仓库标识；分数不作为样例。",
+      "examples": "Vals AI 在 v1.1 评测页页首链接了 v1 官方公开样例仓库，可查看部分迁移任务及其源仓库标识。",
       "scoring": {
         "name": "隐藏行为测试通过率",
         "description": "按隐藏测试通过比例评分；先对每个CLI源仓库的4种目标语言结果取平均，再将全部40个源仓库等权汇总，因此CLI分项占75%、COBOL分项占25%。页面另展示达到不同测试通过阈值的任务比例；代码质量作为独立诊断，不计入通过率。"

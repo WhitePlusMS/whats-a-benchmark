@@ -11,8 +11,8 @@
   ],
   "order": 458,
   "year": null,
-  "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -25,6 +25,11 @@
       "id": "s1",
       "url": "https://www.vals.ai/benchmarks/medcode",
       "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://www.vals-ai.com/research/measuring-healthcare-ai-where-it-actually-works",
+      "role": "release"
     }
   ],
   "evidence": {
@@ -35,7 +40,8 @@
       "s1"
     ],
     "dataset": [
-      "s1"
+      "s1",
+      "s2"
     ],
     "scoring": [
       "s1"
@@ -75,7 +81,8 @@
       ],
       "version": "官方 2026-10 页面方法",
       "sourceLabels": {
-        "s1": "MedCode 官方定义与方法"
+        "s1": "MedCode 官方定义与方法",
+        "s2": "Vals AI 首发说明 · MedCode 评测样本"
       },
       "summary": "根据脱敏住院病历为主诊断和次诊断填写标准编码，与两位认证编码员标注的答案比对。",
       "task": "整合出院记录、病程和会诊材料，生成一次住院所需的诊断编码。",
@@ -85,9 +92,9 @@
         "environment": "官方温度 1、最大 30k 输出 tokens；由两位认证编码人员标注并协调差异。"
       },
       "dataset": {
-        "summary": "官方描述的数据涵盖 2,755 个主次诊断编码，未明确其与患者记录数的一一对应关系。",
+        "summary": "官方数据含 2,755 份去标识化患者记录，每份均标注主诊断和次诊断编码。",
         "scale": [
-          "页面给出 2,755 的编码规模；不能据此宣称有 2,755 位患者。"
+          "2,755 份去标识化患者记录；官方未另列去重后的患者人数。"
         ],
         "splits": [],
         "fields": [],
@@ -108,11 +115,11 @@
       "examples": "官方未公开可读取的患者级文档/编码样例或下载；仅有方法、模型分项与错误类型图，不能当病例viewer。",
       "scoring": {
         "name": "Accuracy",
-        "description": "官方榜单按诊断编码正确性报告 Accuracy，并区分主次诊断、缺失与错配等结果；未将编码数量解释为整例患者通过率。"
+        "description": "官方榜单按诊断编码正确性报告 Accuracy，并区分主次诊断、缺失与错配等结果；该指标不代表整例住院的通过率。"
       },
       "limits": [
         {
-          "text": "医疗编码准确度只反映此任务；页面未完整给出患者数量和所有分项汇总细则。",
+          "text": "医疗编码准确度只反映此任务；页面未完整给出去重后的患者人数和所有分项汇总细则。",
           "refs": [
             "s1"
           ]
@@ -120,9 +127,10 @@
       ],
       "researchNotes": [
         {
-          "text": "官方 2,755 的单位描述存在歧义，本站保留其编码口径并明确未核实患者记录数量。",
+          "text": "官方首发材料将 2,755 称为样本，方法页明确单位为去标识化患者记录。",
           "refs": [
-            "s1"
+            "s1",
+            "s2"
           ]
         },
         {
@@ -140,7 +148,7 @@
           ]
         },
         "comparison": {
-          "text": "榜单Accuracy是编码正确性；2,755的公开单位是primary/secondary codes而非已核实患者数，不推导整例住院通过率。",
+          "text": "榜单 Accuracy 衡量编码正确性；2,755 是记录数，不能据此推导去重后的患者人数或整例住院通过率。",
           "refs": [
             "s1"
           ]

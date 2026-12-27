@@ -17,8 +17,8 @@
   "order": 27262,
   "year": 2024,
   "releaseDate": "2024-09-25",
-  "verifiedAt": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -46,6 +46,11 @@
       "id": "s4",
       "url": "https://arxiv.org/html/2611.31397#S11.T28",
       "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/html/2412.08614v3#S3.SS3",
+      "role": "paper"
     }
   ],
   "evidence": {
@@ -53,13 +58,16 @@
       "s1"
     ],
     "instructions": [
-      "s2"
+      "s2",
+      "s5",
+      "s1"
     ],
     "dataset": [
       "s2"
     ],
     "scoring": [
-      "s4"
+      "s4",
+      "s5"
     ]
   },
   "disclosure": "complete",
@@ -97,16 +105,17 @@
       ],
       "version": "560 图标准集",
       "sourceLabels": {
-        "s1": "Hugging Face 官方数据集（CC BY 4.0）",
+        "s1": "Hugging Face 官方数据集（标注 CC BY 4.0）",
         "s2": "固定标注文件 anno.json",
         "s3": "同题图像 000000000802.jpg",
-        "s4": "Apple CoRe 论文附录表 28 采用记录"
+        "s4": "Apple CoRe 论文附录表 28 采用记录",
+        "s5": "CompreCap 原论文 v3 · 分项与统一分"
       },
-      "summary": "详细描述一张含多件物品的照片，对照人工标注检查物体、特征和相对位置有没有遗漏或说错。",
-      "task": "输入自然图像并生成详细描述，再由 LLM 裁判对照人工分割级对象清单、短描述与关系标注逐项评分。",
+      "summary": "详细描述一张含多件物品的照片，对照人工标注检查物体、特征和关系（含位置和动作）有没有遗漏或说错。",
+      "task": "输入自然图像并生成详细描述。评测先将描述中的对象与人工标注对象匹配，再由 LLM 裁判评价已匹配对象的属性与定向关系。",
       "instructions": {
         "input": "560 张包含丰富实体与空间布局的场景照片。",
-        "output": "长文本图像描述，按对象召回、属性准确度与空间关系三项分解计分。",
+        "output": "长文本图像描述，按对象覆盖、属性和定向关系（包括空间与动作关系）分别计分。",
         "environment": "需固定裁判模型（如 Apple CoRe 使用 Qwen2.5-7B-Instruct）与提示词模板，避免不同裁判口径混淆。"
       },
       "dataset": {
@@ -121,23 +130,23 @@
           "`image`、`info[]`（含 `category`、`short_description`、`mask_out` 等）。"
         ],
         "files": [
-          "Hugging Face 数据卡标注 CC BY 4.0，含完整标注 JSON 与图像目录。"
+          "Hugging Face 提供标注 JSON 与图像目录，标注采用 CC BY 4.0。"
         ]
       },
       "requirements": [
-        "Hugging Face 公开仓库（CC BY 4.0）提供完整 `anno.json` 与 `images/` 图像文件。"
+        "Hugging Face 公开仓库提供 `anno.json` 和 `images/`。标注采用 CC BY 4.0。"
       ],
       "reuse": {
-        "license": "CC BY 4.0（FanLu31/CompreCap 数据卡）；底层 COCO 原照片单独核实许可。",
+        "license": "标注采用 CC BY 4.0。数据卡要求图像使用遵守 Flickr 条款，具体照片许可需逐张核实。",
         "scope": "可公开引用 `anno.json` 中的对象类别与短描述标注字段。",
         "boundaries": [
           "不同 LLM 裁判模型会对属性/关系宽容度产生差异，跨报告须固定裁判版本。"
         ]
       },
-      "examples": "展示固定版 `anno.json` 中 `000000000802.jpg` 与 `000000333069.jpg` 两条多对象细粒度标注摘要。",
+      "examples": "展示固定版 `anno.json` 中 `000000000802.jpg` 的多对象细粒度标注摘要。",
       "scoring": {
         "name": "对象覆盖 / 属性 / 关系三项评分",
-        "description": "由 LLM 裁判核对生成描述对人工标注对象清单、属性短句及空间关系的覆盖与准确比例。"
+        "description": "对象覆盖由描述中的名词与标注类别进行语义匹配得到。属性和关系由 LLM 裁判按 0–5 分评价后分别取均值。作者论文 v3 的统一分把三项缩放到 0–100 后按 25%、35%、40% 加权。"
       },
       "limits": [
         {

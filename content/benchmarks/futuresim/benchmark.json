@@ -12,8 +12,8 @@
   "order": 30010,
   "year": 2026,
   "releaseDate": "2026-05-14",
-  "verifiedAt": "2026-12-19",
-  "updatedAt": "2026-12-19",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -46,6 +46,11 @@
       "id": "s5",
       "url": "https://www.wtatennis.com/tournaments/800/brisbane/2026/scores/LS001",
       "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/html/2605.15188v1#A3",
+      "role": "paper"
     }
   ],
   "evidence": {
@@ -64,7 +69,8 @@
     ],
     "scoring": [
       "s2",
-      "s3"
+      "s3",
+      "s6"
     ]
   },
   "disclosure": "partial",
@@ -106,7 +112,8 @@
         "s2": "作者榜单与季度结果",
         "s3": "仿真框架 README",
         "s4": "OpenForesight · Al Jazeera 2026 Q1",
-        "s5": "WTA 布里斯班决赛记录"
+        "s5": "WTA 布里斯班决赛记录",
+        "s6": "论文附录 C · 计分与时间加权"
       },
       "summary": "AI 按日期查阅当时已公开的新闻，预测事件结果，再随新消息调整候选答案和概率。",
       "task": "随模拟日期推进，更新候选答案及其概率。",
@@ -143,7 +150,7 @@
       "examples": "可对照首题的预测起点、结算日期和女子网球协会公布的决赛对阵。",
       "scoring": {
         "name": "首选命中率与 Brier 技能分",
-        "description": "首选命中率看排第一的答案是否正确。每个时间点，把正确答案的目标概率设为 1，其余设为 0。用 1 减去各项预测概率与目标之差的平方和，得到该时点的 Brier 技能分。任务鼓励提高各时点的累计得分，越早把高概率给对答案越有利。"
+        "description": "首选命中率看概率最高的预测是否匹配真值。Brier 技能分为 1 减去各项概率与目标值之差的平方和，计入已报候选和真值。真值目标为 1，其他为 0，漏报真值时其预测概率按 0 计。智能体以各时点累计得分为目标，结果图按模拟日展示全题均值。单智能体的时间加权分按题取开放期间每日得分的均值，再跨题求和乘 100，首次预测前记 0。"
       },
       "limits": [
         {
