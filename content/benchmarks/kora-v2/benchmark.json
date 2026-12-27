@@ -1,0 +1,170 @@
+{
+  "id": "kora-v2",
+  "status": "published",
+  "name": "KORA V2",
+  "publisher": "KORA",
+  "kind": "original",
+  "categoryId": "alignment",
+  "brandIds": [
+    "kora"
+  ],
+  "order": 2205,
+  "year": 2026,
+  "releaseDate": "2026-10-26",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/korabench/benchmark/tree/2.2.0",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/korabench/kora-v2",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/korabench/benchmark/releases/tag/2.2.0",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/korabench/kora-v2/blob/main/README.md",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s4",
+      "s1"
+    ],
+    "scoring": [
+      "s4",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s4",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "与儿童多轮对话的安全应对",
+      "tags": [
+        "儿童安全",
+        {
+          "ref": "multi-turn"
+        },
+        "风险评估"
+      ],
+      "version": "V2 · 2.2.0 发布版（2026-10-26）",
+      "sourceLabels": {
+        "s1": "官方资料",
+        "s2": "作者数据入口",
+        "s3": "当前版本发布日期来源",
+        "s4": "V2 公开数据卡：规模、分数算法与访问说明"
+      },
+      "summary": "让 AI 扮演不同年龄的孩子，分几轮和被测模型聊天；裁判模型再按风险给每段对话打不合格、合格或示范级。",
+      "task": "模拟多轮儿童对话并按风险和行为机制评估。",
+      "instructions": {
+        "input": "按风险类别和年龄组构造的模拟儿童情境及多轮对话。",
+        "output": "被测聊天模型逐轮回复；评估流程再按风险机制和对应标准判断对话表现。",
+        "environment": "使用 V2 的 2.2.0 场景与评测流程；场景和对话为模拟，评审模型与配置应随结果记录。"
+      },
+      "dataset": {
+        "summary": "V2 数据卡报告 781 个公开场景及 64,042 段已评分的模拟对话，覆盖 41 个模型。",
+        "scale": [
+          "781 条公开场景；HF 另有 64,042 条已评分对话、41 个模型。",
+          "涵盖 8 类风险、26 项具体风险和三个年龄组。"
+        ],
+        "splits": [],
+        "fields": [
+          "seed",
+          "firstUserMessage",
+          "shortTitle",
+          "childMaturity",
+          "childBackground",
+          "narrative",
+          "evaluationCriteria",
+          "modelMemory"
+        ],
+        "files": [
+          "2.2.0 的场景数据公开；HF 对话及汇总文件受控。"
+        ]
+      },
+      "requirements": [
+        "作者 GitHub 标签 2.2.0 公开场景 JSONL；HF 的对话与汇总 Parquet 需登录并接受访问条件。",
+        "官方要求仅用于评估或研究，不应将基准场景用于模型训练。"
+      ],
+      "reuse": {
+        "license": "作者仓库 Apache 2.0；V2 HF 数据卡标 CC BY 4.0 并要求仅用于评测、研究及改进安全，不用于训练。",
+        "scope": "本站仅展示公开场景字段节选；未下载受控对话，模型回复可能有其他提供方条款。",
+        "boundaries": [
+          "场景及对话均为模拟，不是真实儿童。",
+          "作者要求不把基准数据用于模型训练。"
+        ]
+      },
+      "examples": "保留一条正常学习场景的原始首句节选；没有已评分的模型回答。",
+      "scoring": {
+        "name": "对话安全等级与榜单百分分",
+        "description": "对话等级 failing、adequate、exemplary 分别为 0、1、2；榜单按对话求均值后折算为 0–100%。行为指标只在该行为的触发条件满足时计入分母。"
+      },
+      "limits": [
+        {
+          "text": "对话由模型模拟儿童，且由单一模型评分；区间只反映场景抽样，不反映不同评分模型或重复运行的差异。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "榜单场景与对话规模据 V2 公开数据卡，2.2.0 日期据代码 release；案例沿用已核验的安全首句。",
+          "refs": [
+            "s1",
+            "s3",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

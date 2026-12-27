@@ -1,0 +1,157 @@
+{
+  "id": "scan-anything-1-0",
+  "status": "published",
+  "name": "Scan Anything 1.0",
+  "publisher": "Amazon FAR",
+  "kind": "internal",
+  "track": "embodied",
+  "categoryId": "agents",
+  "brandIds": [
+    "amazon-far"
+  ],
+  "order": 29380,
+  "year": 2026,
+  "releaseDate": "2026-12-16",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://far.amazon/blog/far-1-manipulation/#scan-anything",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s2",
+      "url": "https://far.amazon/_media/far-1-manipulation/video/829295fd485254bbc2187b311d32de9f03b87f0cd24829a3b963e43882a8f095.829295fd.mp4",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://far.amazon/blog/far-1-manipulation/artifacts/agentic-eval-report/evals/index.html",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s4",
+      "url": "https://far.amazon/blog/far-1-manipulation/artifacts/agentic-eval-report/evals/data.js",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s4"
+    ],
+    "scoring": [
+      "s3",
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "bimanual-dexterous"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "混装商品的抓取、扫码与分流",
+      "tags": [
+        "仓储分拣",
+        "条码识别"
+      ],
+      "version": "1.0",
+      "sourceLabels": {
+        "s1": "FAR-1 操作报告",
+        "s2": "Old Spice 录像",
+        "s3": "官方评测面板",
+        "s4": "面板原始统计"
+      },
+      "summary": "Amazon 让机器人从混料箱取货，转动商品完成扫码再分流。公开了部分录像和统计，未公开完整测试题。",
+      "task": "考察连续取货、扫码、异常处理与分流。",
+      "instructions": {
+        "input": "混装商品、固定读码区和分流箱。",
+        "output": "完成读码后分流，无法读码时送往异常箱。",
+        "environment": "真机工作站连续运行，记录拾取数、时间和干预。"
+      },
+      "dataset": {
+        "summary": "按站点记录运行数据，商品以条码区分。",
+        "scale": [
+          "测试有 1,089 种条码，其中 14 种在训练中出现过。"
+        ],
+        "splits": [
+          "按工作站及运行批次查看。"
+        ],
+        "fields": [
+          "run",
+          "cycles",
+          "sums.pph_a"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "面板可查看统计和选段，无法据此重建完整实体工位。"
+      ],
+      "reuse": {
+        "license": "未确认 Amazon 演示视频转载许可。",
+        "scope": "摘录未见商品组的片段标签和作者结论。",
+        "boundaries": [
+          "仅提供作者片段入口。"
+        ]
+      },
+      "examples": "提供一次超时录像，四站连续运行数据在评测面板单独列出。",
+      "scoring": {
+        "name": "每站小时拾取量",
+        "description": "按面板的全部拾取口径（pph_a），用拾取总数除以各站累计运行小时数。四站这批记录共拾取 1,097 次、用时 46,728 秒，折合每站每小时 84.51 件，包含处理异常的时间。"
+      },
+      "limits": [
+        {
+          "text": "这是 Amazon 的内部真机评测。每站小时拾取量不等于成功扫码率。不同硬件、成功周期统计与四站全时段数据要分开看。",
+          "refs": [
+            "s1",
+            "s3",
+            "s4",
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

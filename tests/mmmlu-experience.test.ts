@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import { pilots } from "../src/content/interactivePilots";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
@@ -29,8 +30,10 @@ import { createDeferredDetailAnchor } from "../src/lib/deferredDetailAnchor";
 import type { SampleFile } from "../src/types/benchmark";
 const read = (p: string) =>
   readFile(new URL("../" + p, import.meta.url), "utf8");
-const source = JSON.parse(await read("content/benchmarks/mmmlu.json"));
-const fixture: SampleFile = { benchmarkId: "mmmlu", ...source.sampleSet };
+const source = readBenchmarkFixture("mmmlu");
+const { sampleSet } = source;
+assert.ok(sampleSet);
+const fixture: SampleFile = { benchmarkId: "mmmlu", ...sampleSet };
 const hashes = [
   "cfde148ed563eee9235d8f936d80446083e657d85382321441892a96214b9a09",
   "ef7fb6b0aa6316f8bc559b5ceafd3a59e533d5f6bc1b9a5dc895bd86bc0bb527",
@@ -39,7 +42,7 @@ const hashes = [
 ];
 test("MMMLU preserves four source records, options, answers and original dates", () => {
   assert.equal(source.verifiedAt, "2026-11-30");
-  assert.equal(source.sampleSet.retrievedAt, "2026-11-30");
+  assert.equal(fixture.retrievedAt, "2026-11-30");
   assert.deepEqual(
     fixture.samples.map((s) => s.id),
     mmmluCases.map((c) => c.sampleId),

@@ -1,14 +1,22 @@
-import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readBenchmarkSamples } from "./benchmark-samples";
+import { projectBenchmark } from "./benchmark-entry";
+import { createHash, randomUUID } from "node:crypto";
+import { link, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import { entrySchema, idSchema, type ContentEntry } from "../src/content/schema";
+import { idSchema, type ContentEntry } from "../src/content/schema";
+import { readDirectoryCard, requireContentPath } from "./content-maintenance";
 import { withContentWorkspaceLock } from "./content-workspace-lock";
 
 const fields = [
-  "officialDefinition", "taskContract", "dataProfile", "dataAccess",
-  "reusePolicy", "sampleAccess", "metric",
+  "officialDefinition",
+  "taskContract",
+  "dataProfile",
+  "dataAccess",
+  "reusePolicy",
+  "sampleAccess",
+  "metric",
 ] as const;
 // 这些是批量生成脚本留下的模板占位，不是对来源的独立核验。
 const genericLocations = new Set([
@@ -60,7 +68,7 @@ export function reviewTemplate(entry: ContentEntry) {
     benchmarkId: entry.id,
     reviewedAt: "",
     contentSha256: fingerprint(entry),
-    results: fields.map(field => ({
+    results: fields.map((field) => ({
       field,
       status: "insufficient",
       claim: entry[field],
@@ -72,16 +80,21 @@ export function reviewTemplate(entry: ContentEntry) {
 }
 
 export async function prepareReview(root: string, id: string) {
-  idSchema.parse(id);
   return withContentWorkspaceLock(root, async () => {
-    const source = join(root, "content/benchmarks", id + ".json");
-    const draft = z.record(z.string(), z.unknown()).parse(JSON.parse(await readFile(source, "utf8")));
-    const entry = entrySchema.parse({ ...draft, status: "published", archiveNote: undefined });
-    if (entry.id !== id) throw new Error("核验 ID 必须与文件名一致");
-    const directory = join(root, "content/reviews");
-    await mkdir(directory, { recursive: true });
-    const path = join(directory, id + ".json");
-    await writeFile(path, JSON.stringify(reviewTemplate(entry), null, 2) + "\n", { flag: "wx" });
+    const { directory, card } = await readDirectoryCard(root, id);
+    const candidate: Record<string, unknown> = { ...card, status: "published" };
+    delete candidate.archiveNote;
+    const entry = projectBenchmark(candidate, readBenchmarkSamples(directory));
+    const reviews = join(directory, "..", "..", "reviews");
+    if (!(await requireContentPath(reviews, "directory", true))) await mkdir(reviews);
+    const path = join(reviews, id + ".json");
+    const temporary = join(reviews, `.review-${randomUUID()}.tmp`);
+    try {
+      await writeFile(temporary, JSON.stringify(reviewTemplate(entry), null, 2) + "\n", { flag: "wx" });
+      await link(temporary, path);
+    } finally {
+      await rm(temporary, { force: true });
+    }
     return path;
   });
 }
@@ -100,20 +113,19 @@ export function checkReview(entry: ContentEntry, input: unknown) {
       throw new Error(field + " 核验位置过于笼统，请写明具体来源位置");
     if (genericFindings.has(observed.finding.trim()))
       throw new Error(field + " 核验结论过于笼统，请写明具体事实");
-    if (!evidence.every(url => entry[field].sourceUrls.includes(url)))
+    if (!evidence.every((url) => entry[field].sourceUrls.includes(url)))
       throw new Error(field + " 核验依据未登记在该字段的来源中");
     if (field === "dataProfile") {
       // 由核验人独立录入，模板不从主张复制实测值。保留小数和数字出现顺序。
-      const numbers = entry.dataProfile.scale.flatMap(line =>
-        (line.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g) ?? [])
-          .map(value => value.replaceAll(",", "")),
+      const numbers = entry.dataProfile.scale.flatMap((line) =>
+        (line.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g) ?? []).map((value) =>
+          value.replaceAll(",", ""),
+        ),
       );
       if (!isDeepStrictEqual(observed.scaleNumbers, numbers))
         throw new Error("dataProfile.scale 数字与独立核验值不一致");
     }
-    if (!isDeepStrictEqual(claim, entry[field]))
-      throw new Error(field + " 与已核验主张不一致");
+    if (!isDeepStrictEqual(claim, entry[field])) throw new Error(field + " 与已核验主张不一致");
   }
-  if (review.contentSha256 !== fingerprint(entry))
-    throw new Error("卡片内容已变更，请重新核验");
+  if (review.contentSha256 !== fingerprint(entry)) throw new Error("卡片内容已变更，请重新核验");
 }

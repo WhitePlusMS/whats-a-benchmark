@@ -1,0 +1,181 @@
+{
+  "id": "graphwalks",
+  "status": "published",
+  "name": "GraphWalks",
+  "publisher": "OpenAI",
+  "aliases": [
+    "Graphwalks"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "brandIds": [
+    "openai"
+  ],
+  "order": 1510,
+  "year": 2025,
+  "releaseDate": "2025-04-12",
+  "verifiedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/openai/graphwalks",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_256k_to_1mil.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://openai.com/index/gpt-4-1/",
+      "role": "release"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/NVIDIA-NeMo/Gym/blob/dd09637342d6e87f4067d47481a242f09ffcba60/benchmarks/graphwalks/README.md",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s5"
+    ],
+    "instructions": [
+      "s2",
+      "s5",
+      "s6"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s4",
+      "s2"
+    ],
+    "scoring": [
+      "s2",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "长关系表中的路径推理",
+      "tags": [
+        "图遍历",
+        {
+          "ref": "long-context"
+        }
+      ],
+      "version": "2025-04-12 首发；站内采用 2026 年 2 月勘误后的数据",
+      "sourceLabels": {
+        "s1": "OpenAI 数据主页",
+        "s2": "OpenAI 固定版说明 · 计分与勘误",
+        "s3": "固定短档评测数据 · 750 条",
+        "s4": "固定长档评测数据 · 400 条",
+        "s5": "GPT-4.1 报告 · 评测结果",
+        "s6": "NVIDIA NeMo Gym 第三方运行说明"
+      },
+      "summary": "在一长串单向连接中，找出直接指向目标的所有节点，或从起点出发最少走指定步数才能到达的节点。",
+      "task": "按有向边列表查询直接父节点，或找从起点最少走指定步数才能到达的节点。",
+      "instructions": {
+        "input": "四个作答示范，随后是正式图的有向边及操作要求。",
+        "output": "在最后一行用 Final Answer: [节点列表] 提交；父节点不含目标自身，BFS 不纳入更早已访问的节点或起点。",
+        "environment": "数据按上下文长度分文件；模型输出上限、可用上下文和采用的题集修订都会影响可比性。NeMo Gym 是第三方运行封装，不是原发布方。"
+      },
+      "dataset": {
+        "summary": "OpenAI 发布两份 Parquet；短上下文和超长上下文分开评估。",
+        "scale": [
+          "短档 750 条：parents 400 条、BFS 350 条。",
+          "256K 到 1M 档 400 条；公开数据合计 1,150 条。"
+        ],
+        "splits": [
+          "Hugging Face 文件视图合并为 train；这是发布分组，不表示这些任务是官方训练集。"
+        ],
+        "fields": [
+          "prompt、answer_nodes、prompt_chars、problem_type、date_added。"
+        ],
+        "files": [
+          "graphwalks_128k_and_shorter.parquet；graphwalks_256k_to_1mil.parquet。"
+        ]
+      },
+      "requirements": [
+        "可下载两份 Parquet。比较旧报告与复跑结果时，先确认所用修订和上下文子集。"
+      ],
+      "reuse": {
+        "license": "OpenAI GraphWalks 数据集卡标注 MIT。",
+        "scope": "显示两条来自同一固定短档数据文件的题目及节点答案，归属 OpenAI。",
+        "boundaries": [
+          "数据许可只适用于该公开数据，不外推到第三方封装、标识或媒体。"
+        ]
+      },
+      "examples": "可切换查看真实父节点题和 BFS 第 2 层题。默认展示正式图与操作；原始数据区保留相应完整提示和答案字段。",
+      "scoring": {
+        "name": "节点集合 Precision / Recall / F1",
+        "description": "最后一行解析失败记 0；解析成功则按预测与参考的去重节点集合计算 Precision、Recall 和 F1。两集合均为空时记满分。官方报告按任务类型和上下文档拆分。"
+      },
+      "limits": [
+        {
+          "text": "超长 BFS 可能需要输出大量节点，不同模型的上下文及输出长度上限会影响结果。不同版本与长度档次不直接混比。",
+          "refs": [
+            "s5",
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "数据集 README 记录首发 2025-04-12；GPT-4.1 报告随后于 4 月 14 日公开。官方 2026 年 2 月勘误更正短档 400 道父节点题中的 24 条参考答案，排除误计的目标自身，并明确 BFS 只取指定层、不得重复访问。站内锁定勘误后版本。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        }
+      }
+    }
+  }
+}

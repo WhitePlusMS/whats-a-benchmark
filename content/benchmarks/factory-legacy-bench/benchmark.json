@@ -1,0 +1,204 @@
+{
+  "id": "factory-legacy-bench",
+  "status": "published",
+  "name": "Legacy-Bench",
+  "publisher": "Factory AI",
+  "aliases": [
+    "Legacy Bench",
+    "Factory Legacy Bench",
+    "Factory Legacy-Bench"
+  ],
+  "kind": "original",
+  "categoryId": "coding",
+  "brandIds": [
+    "factory-ai"
+  ],
+  "order": 24200,
+  "year": 2026,
+  "releaseDate": "2026-04-01",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://factory.ai/news/legacy-bench",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/Factory-AI/legacy-bench/tree/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/instruction.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/task.toml",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/tests/test_outputs.py",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/LICENSE",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4"
+    ],
+    "instructions": [
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "dataset": [
+      "s1",
+      "s5",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s6"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s7",
+        "s1",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s5",
+        "s6",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "老旧系统代码的维护与迁移",
+      "tags": [
+        "遗留系统",
+        "COBOL",
+        "Java 7",
+        "调试"
+      ],
+      "version": "公开样例仓 12fa7cf9（10 个 Harbor 样例；全量数百题为申请制）",
+      "sourceLabels": {
+        "s1": "官方仓库说明与样例清单（固定版）",
+        "s2": "发布文章与全量结果",
+        "s3": "模板题目录（固定版）",
+        "s4": "原始题面（固定版）",
+        "s5": "同题任务配置（固定版）",
+        "s6": "同题验收脚本（固定版）",
+        "s7": "Apache-2.0 许可（固定版）"
+      },
+      "summary": "给 AI 一段 COBOL、Java 7 等老旧语言的业务代码和一个任务，让它在容器里改完，再由测试脚本判定。",
+      "task": "每题给出一个遗留系统的故障现象、模块职责与数据文件清单，要求在 Harbor 环境里改代码并通过验收脚本。",
+      "instructions": {
+        "input": "instruction.md 描述故障现象、四个 COBOL 模块职责、copybook 与 /app/data 输入文件，并给出固定格式与编译约束；environment/ 提供代码库、copybook 与 Dockerfile。",
+        "output": "改后的源码，以及 /app/output/ 下按 copybook 布局的定长记录文件。本例 settlement.dat 每条 45 字节、rule606.dat 每条 30 字节，且不允许输出 JSON 或 CSV。",
+        "environment": "Docker 加 Harbor；task.toml 记录 agent 与 verifier 各 300 秒超时、1 CPU、2 GB 内存并允许联网，验收脚本在容器内用 pytest 运行。"
+      },
+      "dataset": {
+        "summary": "README 称全量有数百道题、六个遗留语言族；仓库公开 10 个代表样例。",
+        "scale": [
+          "语言占比为 COBOL 46%、Java 7 32%、BASIC 6%、C89 5%、Fortran 5%、Assembly 5%。",
+          "作者只披露全量为数百题、仓库有 10 个代表样例，未公布确切题数。上面的语言占比是厂商口径，不是这 10 个样例的分布。"
+        ],
+        "splits": [
+          "tasks/ 下共 10 个公开样例目录，本例 3af1fe-cobol-bond-settlement-reconcile 属 COBOL 的 fix/debug；全量题集为申请制。"
+        ],
+        "fields": [
+          "task.toml 记难度、类别、专家与新手耗时估计及资源配额；instruction.md 记现象、交付格式与语言约束。"
+        ],
+        "files": [
+          "environment/ 下有 Dockerfile、copybooks/、src/ 与 generate_data.py，tests/test_outputs.py 是验收脚本，solution/ 放参考解。"
+        ]
+      },
+      "requirements": [
+        "10 个样例无需登录、可直接读取；完整题集需通过 factory.ai/contact 向发布方申请。"
+      ],
+      "reuse": {
+        "license": "Apache-2.0，© 2026 Factory AI, Inc.（仓库 LICENSE）。",
+        "scope": "转载样例题 3af1fe 的 instruction.md 与 task.toml 全文，并保留许可与署名。",
+        "boundaries": [
+          "不转载全量私有题集。该部分本轮未取得，许可也未核到，因此不作任何再发布声明。",
+          "不转载 environment/ 源码、copybook 与验收脚本全文，只在导读里描述其结构与断言名。",
+          "本站没有运行 Docker、Harbor 或 pytest，不给出该题的通过与否。"
+        ]
+      },
+      "examples": "默认展示同题题面原文，含故障现象、模块清单、交付格式与编译约束，以及 task.toml 的资源字段。",
+      "scoring": {
+        "name": "整题通过率（容器内 pytest 验收）",
+        "description": "每题在容器内跑 tests/test_outputs.py，全部断言通过才算解出；README 报告 12 组模型与智能体组合在全量题集上的通过率为 16.9% 至 42.5%。"
+      },
+      "limits": [
+        {
+          "text": "全量题集为申请制，公开的 10 个样例不足以复现榜单。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "版本锚定 git ls-remote 的 refs/heads/main = 12fa7cf969b7a253183388040d566fb353a1ab31。发布日期取自发布文章的 JSON-LD datePublished（2026-04-01），仓库创建时间比它晚一天。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        },
+        {
+          "text": "已核对同题验收脚本中的 45 字节定长记录布局、四条交易数量与编号断言，未运行容器或 pytest。",
+          "refs": [
+            "s6"
+          ]
+        },
+        {
+          "text": "样例内 environment/ 与 solution/ 文件清单取自仓库目录页；私有题集许可尚未核实。",
+          "refs": [
+            "s3",
+            "s7"
+          ]
+        }
+      ]
+    }
+  }
+}

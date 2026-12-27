@@ -1,0 +1,196 @@
+{
+  "id": "refspatial-bench",
+  "status": "published",
+  "name": "RefSpatial-Bench",
+  "publisher": "北京智源人工智能研究院（BAAI）与北京大学等",
+  "aliases": [
+    "Spatial Referring Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "baai"
+  ],
+  "order": 28006,
+  "year": 2025,
+  "releaseDate": "2025-06-04",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://zhoues.github.io/RoboRefer/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2506.04308",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/Zhoues/RoboRefer",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s7",
+      "s8"
+    ],
+    "dataset": [
+      "s3",
+      "s2"
+    ],
+    "scoring": [
+      "s8"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s9"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多步空间关系下的物体与空位定位",
+      "tags": [
+        "空间指代",
+        {
+          "ref": "multi-step-reasoning"
+        },
+        "自由空间定位",
+        "可供性预测",
+        {
+          "ref": "embodied-reasoning"
+        }
+      ],
+      "version": "NeurIPS 2025（RoboRefer 配套基准 · 277 题）",
+      "sourceLabels": {
+        "s1": "RoboRefer 与 RefSpatial-Bench 项目主页",
+        "s2": "RoboRefer 论文（arXiv:2506.04308，NeurIPS 2025）",
+        "s3": "BAAI/RefSpatial-Bench 官方数据集",
+        "s4": "RefSpatial-Bench Location Parquet（d7fa7ed0）",
+        "s5": "RefSpatial-Bench Placement Parquet（d7fa7ed0）",
+        "s6": "Zhoues/RoboRefer 官方仓库",
+        "s7": "官方基准推理脚本（d97a995a）",
+        "s8": "官方掩码命中准确率汇总脚本（d97a995a）",
+        "s9": "Zhoues/RoboRefer Apache-2.0 许可（d97a995a）"
+      },
+      "summary": "给 AI 一张室内照片和一句绕了好几层的方位描述，让它指出目标物体或可放东西空位的坐标点，落进标注区域才算对。",
+      "task": "给定单张室内 RGB 图像与包含 1 至多步空间关系描述的英文指代提示，模型需预测落入目标物体或目标空位真值掩码区域内的二维坐标点。",
+      "instructions": {
+        "input": "640×480 室内场景 RGB 图像（`image`）与指代文本指令（`prompt` + `suffix`，不同模型适配各自坐标提示模板）。",
+        "output": "归一化二维点坐标列表 `[(x1, y1), ...]` 或对应模型格式的 XML / JSON 坐标点。",
+        "environment": "静态空间指代点定位评测；按推理步数 `step` 与三大子任务分别统计命中掩码准确率。"
+      },
+      "dataset": {
+        "summary": "RefSpatial-Bench 共 277 道人工标注测试题，划分为 Location、Placement 与 Unseen 三个 split。",
+        "scale": [
+          "总计 277 条样本：Location 100 条、Placement 100 条、Unseen 77 条。"
+        ],
+        "splits": [
+          "Location 评测物体定位，Placement 评测物体放置空位定位，Unseen 评测训练期未见过的组合空间关系。"
+        ],
+        "fields": [
+          "id、image、mask、object、prompt、suffix、step（空间推理跳数，如 1 步或 3 步）。"
+        ],
+        "files": [
+          "Hugging Face 提供 Parquet 自动转换分支与按子任务组织的 PNG 图像及掩码文件。"
+        ]
+      },
+      "requirements": [
+        "测试集样本与真值掩码在 Hugging Face 公开获取，评测与汇总脚本托管于 Zhoues/RoboRefer 仓库。"
+      ],
+      "reuse": {
+        "license": "BAAI/RefSpatial-Bench 数据卡与 Zhoues/RoboRefer 仓库均声明为 Apache-2.0 许可。",
+        "scope": "展示 Location 与 Placement 两条固定版本样本的原始指令文本、推理步数元数据、输入 PNG 图像与官方真值掩码图。",
+        "boundaries": [
+          "后续扩展版 RefSpatial-Expand-Bench 为独立发布数据集，与本卡收录的 277 题原版基准区分。"
+        ]
+      },
+      "examples": "提供 Location（单步物体指代）与 Placement（3 步空间组合空位定位）两条真实样本的输入图像与真值掩码。",
+      "scoring": {
+        "name": "掩码点命中准确率（Accuracy）",
+        "description": "从模型输出解析预测坐标点（支持 [0,1] 归一化坐标、绝对坐标、Molmo XML 或 Gemini [0,1000] JSON 格式），计算落入真值掩码非零像素的点比例，越界点和空点集记零；解析抛出异常的题被跳过，其余题按均值汇总。"
+      },
+      "limits": [
+        {
+          "text": "不同模型族在官方脚本中使用各自定制的提示模板与坐标解析器（如归一化坐标、像素绝对坐标、XML 与 1000 尺度 JSON）；若跨模型横向比较，需保持各自官方坐标格式一致并核对 Unseen 与整体均分口径。",
+          "refs": [
+            "s7",
+            "s8"
+          ]
+        }
+      ]
+    }
+  }
+}

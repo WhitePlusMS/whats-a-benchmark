@@ -1,0 +1,163 @@
+{
+  "id": "detailcaps-4870",
+  "status": "published",
+  "name": "DetailCaps-4870",
+  "publisher": "Foundation Multimodal Models（CAPTURE 作者团队）",
+  "aliases": [
+    "DetailCaps",
+    "CAPTURE DetailCaps"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "fmm-capture"
+  ],
+  "order": 27264,
+  "year": 2024,
+  "releaseDate": "2024-05-29",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2405.19092",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/foundation-multimodal-models/CAPTURE",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2611.31397#S11.T27",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870/tree/b9f3aa0e154f7b3f5d7ccf83358258f01cbad39d",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s3"
+    ],
+    "dataset": [
+      "s5"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "看图写长描述的信息完整度",
+      "tags": [
+        "图像描述",
+        "细粒度理解",
+        "CAPTURE指标",
+        "中英双语"
+      ],
+      "version": "4,870 图（含 EN/CN 人工精校版）",
+      "sourceLabels": {
+        "s1": "arXiv 论文（2405.19092）",
+        "s2": "官方代码仓库 CAPTURE",
+        "s3": "Hugging Face 数据集 DetailCaps-4870",
+        "s4": "Apple CoRe 论文表 2 / 附录表 27 采用记录",
+        "s5": "b9f3aa0e154f7b3f5d7ccf83358258f01cbad39d"
+      },
+      "summary": "给 AI 一张复杂场景图片，让它写一段详尽的长描述；评分时从中抽出对象、属性和关系，再与多份参考描述逐项比对。",
+      "task": "输入复杂场景图像并生成详细描述，由 CAPTURE 解析核心对象、属性与关系要素后与多份参考描述对齐计分。",
+      "instructions": {
+        "input": "精选自 COCO、SAM、LAION、CC、SBU、Coyo 与 Flickr 的 4,870 张图像。",
+        "output": "长篇图像描述，通过 CAPTURE（结合停用词过滤与软匹配）评估信息覆盖与精确度。",
+        "environment": "Hugging Face 数据集提供原始 Parquet 及中英人工精校版（`refined_EN` / `refined_CN`）。"
+      },
+      "dataset": {
+        "summary": "4,870 张多源图像配 GPT-4V / Gemini-1.5-Pro / GPT-4o 参考描述及中英人工精校版本。",
+        "scale": [
+          "4,870 张图像与多参考长描述标注。"
+        ],
+        "splits": [
+          "提供 `DetailCaps-4870.parquet`、`DetailCaps-4870_refined_EN.parquet`、`DetailCaps-4870_refined_CN.parquet`。"
+        ],
+        "fields": [
+          "内嵌图像二进制、多模型参考描述、基线模型输出与 GPT-4 评审分数。"
+        ],
+        "files": [
+          "单份 Parquet 约 1.96 GB（因内嵌图像），需下载 Parquet 文件后本地解析。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 公开数据集可直接下载 Parquet（因文件约 1.96 GB，在线 rows API 预览会超限）。"
+      ],
+      "reuse": {
+        "license": "数据卡标注 CC BY-NC-SA 4.0（代码 Apache-2.0）；底层图像汇集自多个公开数据源，图像许可须按原源核对。",
+        "scope": "保留官方论文、CAPTURE 评测代码与固定 Parquet 数据入口。",
+        "boundaries": [
+          "底层多源图像许可复杂，不将标注许可直接套用于所有内嵌图像。"
+        ]
+      },
+      "examples": "固定 Parquet 文件约 1.96 GB 且内嵌多源图像，请通过官方 Hugging Face 仓库下载本地查看具体样本。",
+      "scoring": {
+        "name": "CAPTURE（F1 / Precision / Recall）",
+        "description": "抽取核心对象、属性与关系三元组并通过停用词过滤与软匹配计算与参考长描述的对齐得分。"
+      },
+      "limits": [
+        {
+          "text": "原版参考描述由前沿闭源模型辅助生成（后续补充了人工精校版），仍可能带有参考模型偏好。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "CAPTURE 指标侧重核心要素覆盖率，对长文本行文流畅度或幻觉惩罚须结合其他指标解读。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

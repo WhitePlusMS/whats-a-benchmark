@@ -82,6 +82,21 @@
 
 欢迎通过 [GitHub Issues](https://github.com/WhitePlusMS/whats-a-benchmark/issues) 纠正解释、补充评测或提供更准确的资料。反馈时请注明评测名称、需要补充或修正的内容，以及对应的官方来源链接。
 
+### 本地录入与维护
+
+1. 在仓库根目录运行 `npm run content -- new <id>` 创建草稿。用短横线连接小写英文和数字作为 ID。主档是 `content/benchmarks/<id>/benchmark.json`，目录名应与主档的 `id` 一致。按模板填写任务、评分指标、官方来源和证据。
+2. 有案例时，在同目录补充 `samples.json`，记录原始材料、来源与定位、许可和展示内容。专属附件置于 `assets/`，案例里的附件路径相对于该目录。全站公用的许可文本位于 `content/assets/licenses/`，声明为 `sharedAssets` 的案例附件从 `content/assets/shared/` 查找。
+3. 有公开来源的成绩按披露来源存入 `evaluations/<披露ID>.json`，记录来源定位、评测条件和成绩行。模型身份存入 `content/models/`，分类、标签和品牌词表位于 `content/dictionaries/`。可参照 [GSM8K 主档](content/benchmarks/gsm8k/benchmark.json)、[案例](content/benchmarks/gsm8k/samples.json)和[成绩](content/benchmarks/gsm8k/evaluations/meta-llama31.json)。
+4. 运行 `npm run content -- review <id>` 生成待核验记录，核对事实、授权和公开范围。复核通过后以 `npm run content -- publish <id>` 更新状态，然后运行 `npm run validate` 校验内容。
+
+运行 `npm run content -- help` 查看命令。用 `draft <id>` 切回草稿，或用 `archive <id> [本站归档原因]` 归档。删除前先用 `check-delete <id>` 查看引用和影响，确认后才用 `delete <id>` 移除该卡目录。这些子命令都以 `npm run content --` 开头。
+
+### 离线文件验收
+
+在仓库根目录运行 `node scripts/content-browser.mjs`，然后用浏览器打开本地的 `docs/schema-phase-0/full-files.html`。可按评测名称、ID、发布方、JSON 路径或附件路径搜索，查看 JSON 原文，并从「本地附件」定位案例媒体、许可和品牌文件。
+
+HTML 内含完整 JSON，包括草稿和未公开内容，仅供本地验收，已被 Git 忽略。无需启动网站或联网。验收包若要保留附件链接，请让 `docs/schema-phase-0/full-files.html` 与 `content/` 保持仓库中的相对位置。
+
 项目由 [WhitePlusMS](https://github.com/WhitePlusMS) 维护。
 
 [Logo 与品牌素材](assets/brand/README.md) · [页面截图与宣传配图](assets/README.md)

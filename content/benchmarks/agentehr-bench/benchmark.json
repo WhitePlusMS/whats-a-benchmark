@@ -1,0 +1,171 @@
+{
+  "id": "agentehr-bench",
+  "status": "published",
+  "name": "AgentEHR-Bench",
+  "publisher": "上海交通大学 / 上海人工智能实验室（论文作者）",
+  "aliases": [
+    "AgentEHR"
+  ],
+  "kind": "original",
+  "categoryId": "medical-legal",
+  "topicId": "healthcare",
+  "brandIds": [
+    "sjtu-agentehr"
+  ],
+  "order": 471,
+  "year": 2026,
+  "releaseDate": "2026-01-20",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/html/2601.13918",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/dswlingling/AgentEHR-Bench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/BlueZeros/AgentEHR",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "role": "leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "gated",
+      "url": "https://physionet.org/content/mimiciv/",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "restricted",
+      "refs": [
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "从原始电子病历推断临床结论",
+      "tags": [
+        {
+          "ref": "healthcare"
+        },
+        "电子病历"
+      ],
+      "version": "原论文的 Common、Rare 和 MIMIC-III 设置",
+      "sourceLabels": {
+        "s1": "原始论文与任务划分",
+        "s2": "作者配套资料",
+        "s3": "评测实现",
+        "s4": "Google MedGemma 2 正式评测"
+      },
+      "summary": "AI 从电子病历库查询信息，按要求列出诊断或用药记录，与参考答案比对，结果不用于真实诊疗。",
+      "task": "基于数据库检索结果完成一项临床信息决策任务。",
+      "instructions": {
+        "input": "任务问题和供查询的结构化电子病历环境。",
+        "output": "提交对应任务的诊断、检验或其他目标标签。",
+        "environment": "作者通过 Toolbox MCP 提供数据库查询与检索工具。"
+      },
+      "dataset": {
+        "summary": "覆盖诊断、检验、微生物、处方、处置和转科六类。",
+        "scale": [
+          "覆盖诊断、检验、微生物、处方、处置和转科六类。"
+        ],
+        "splits": [
+          "MIMIC-IV-Common、MIMIC-IV-Rare、MIMIC-III；不能混为同一验证划分。"
+        ],
+        "fields": [
+          "问题、目标标签与所关联的病历数据库。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "复现依赖 MIMIC 临床数据的官方授权；公开项目资料不等于底层病历开放转载。"
+      ],
+      "reuse": {
+        "license": "配套资料与底层 MIMIC 病历遵循各自条件；不复制病例、标识符或模型的临床建议。",
+        "scope": "本站只在允许范围内展示任务证据，不提供敏感记录或配置。",
+        "boundaries": [
+          "复现依赖 MIMIC 临床数据的官方授权；公开项目资料不等于底层病历开放转载。"
+        ]
+      },
+      "examples": "模型读取病历数据库并输出任务要求的标签。作者提供配套资料，底层临床记录仍受 MIMIC 访问限制；本站不展示病历题目。",
+      "scoring": {
+        "name": "F1",
+        "description": "比较提交标签与参考标签；Google 分别报告 Common、Rare 两种设置。"
+      },
+      "limits": [
+        {
+          "text": "跨划分结果不能直接合并：Common 和 Rare 的标签频率不同，MIMIC-III 又具有独立的数据库结构。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "日期为论文首个预印本公开日。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "Google 模型卡报告 Common：4B 27.7、26B MoE 30.7；Rare：23.3、26.5，均为 F1。",
+          "refs": [
+            "s4"
+          ]
+        }
+      }
+    }
+  }
+}

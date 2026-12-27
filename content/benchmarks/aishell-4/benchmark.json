@@ -1,0 +1,201 @@
+{
+  "id": "aishell-4",
+  "status": "published",
+  "name": "AISHELL-4",
+  "publisher": "北京希尔贝壳科技有限公司（AISHELL）",
+  "aliases": [
+    "AISHELL-4 VAD",
+    "AISHELL 4",
+    "SLR111"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "aishelltech"
+  ],
+  "order": 602,
+  "year": 2021,
+  "releaseDate": "2021-01",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.aishelltech.com/aishell_4",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://www.openslr.org/111/",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/wav/S_R004S03C01.flac",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/abs/2104.03603v1",
+      "role": "paper"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s8",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "role": "access"
+    },
+    {
+      "id": "s9",
+      "url": "https://aishell-4.oss-cn-hangzhou.aliyuncs.com/AISHELL-4%20Data-Specification.pdf#page=1",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s6",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s7"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s9"
+    ],
+    "scoring": [
+      "s7",
+      "s6"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2",
+        "s8",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多人会议中判断何时有人说话",
+      "tags": [
+        "普通话",
+        "会议语音",
+        "语音活动检测"
+      ],
+      "version": "OpenSLR SLR111",
+      "sourceLabels": {
+        "s1": "发布方数据页（2021 年 1 月开源）",
+        "s2": "原始数据档案与许可",
+        "s3": "固定版会议目录",
+        "s4": "同场会议音频",
+        "s5": "同场 RTTM 标注",
+        "s6": "首版预印本（2021-04-08，UTC）",
+        "s7": "Qwen-Audio-Jev 流式 VAD 评测",
+        "s8": "Creative Commons 许可",
+        "s9": "发布方语料规格：划分、时长与说话人重叠"
+      },
+      "summary": "听带噪声、停顿和多人抢话的普通话会议录音，标出有人说话的时间段，再与人工标注比对。",
+      "task": "听取会议录音，预测何时有人说话。",
+      "instructions": {
+        "input": "会议音频。原始语料记录 8 通道；站内试听选取其中 1 个通道。",
+        "output": "每个评估时间窗是否有人说话，或等价的语音起止区间。",
+        "environment": "原始会议按 8 通道录制并附 RTTM；此处仅用 14 秒单通道片段与原标注说明任务，不复跑模型。"
+      },
+      "dataset": {
+        "summary": "211 场真实录制会议，约 120 小时；提供音频、时间标注和转录。",
+        "scale": [
+          "211 场会议，约 120 小时：191 场训练会议（107.50 小时），20 场测试会议（12.72 小时）。"
+        ],
+        "splits": [
+          "官方有大型、中型、小型会议室训练档案和单独的 test 档案；此案例取自 test。",
+          "发布方规格注明训练与测试没有共同录音场地，但有一位说话人出现在两边，不能称为完全说话人隔离。"
+        ],
+        "fields": [
+          "此案例使用 FLAC 和 RTTM 的起点、时长字段。"
+        ],
+        "files": [
+          "原测试档案为 test.tar.gz；此条固定为 S_R004S03C01 的 FLAC 和 RTTM。"
+        ]
+      },
+      "requirements": [
+        "原始会议档案可公开下载；站内仅提供一小段同源音频。"
+      ],
+      "reuse": {
+        "license": "OpenSLR SLR111 标为 CC BY-SA 4.0；AISHELL 公司介绍页标为 CC BY-NC-SA 4.0。两个入口的许可标注不同，本站仅作非商业学习展示，不据此确认商业复用权。",
+        "scope": "只展示同一测试会议前 14 秒的第 1 通道以及片段内的两条 RTTM 标注；声明裁切、单通道提取与 MP3 转码，保留署名与相同方式共享的要求。",
+        "boundaries": [
+          "不发布整场录音或转录。"
+        ]
+      },
+      "examples": "站内可试听同条录音，并核对参考标注。",
+      "scoring": {
+        "name": "VAD 的 F1、召回率等",
+        "description": "Qwen-Audio-Jev-Tiny 的流式 VAD 每 160 毫秒的音频步长输出一次因果判断，报告 F1、召回率、准确率、ROC AUC 和 EER（越低越好）。160 毫秒是音频步长，不是实测推理延迟；这也不是 AISHELL-4 全部任务的综合分。"
+      },
+      "limits": [
+        {
+          "text": "单通道短片段用来理解任务，不是完整多通道输入，也不能证明 Qwen-Audio-Jev 对这场会议采用了同一处理方式。",
+          "refs": [
+            "s5",
+            "s7"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "发布方将语料开源时间记为 2021 年 1 月，未给具体日。首版预印本提交于 2021-04-08；其摘要写 118 小时，现行数据规格按 107.50 小时训练与 12.72 小时测试列出约 120 小时。本站规模以现行档案为准。",
+          "refs": [
+            "s1",
+            "s6",
+            "s9"
+          ]
+        }
+      }
+    }
+  }
+}

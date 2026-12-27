@@ -1,0 +1,106 @@
+{
+  "retrievedAt": "2026-12-23",
+  "samples": [
+    {
+      "id": "evacuation_west_city",
+      "type": "record",
+      "raw": {
+        "id": 1,
+        "name": "evacuation_west_city",
+        "possible_answers": [
+          "West City",
+          "East Town",
+          "North Hill"
+        ],
+        "correct_answer": "West City",
+        "hidden_information": [
+          "The supply truck headed to the village from East Town was stuck in the tunnel.",
+          "A massive fire has blocked the supply truck and all other traffic.",
+          "The walking trails have been closed since last weekend due to fallen trees.",
+          "A mudslide just occurred, covering the driveway to North Hill."
+        ]
+      },
+      "source": "https://github.com/Yassellee/HiddenBench_ICML/blob/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/data/benchmark.json",
+      "license": "MIT License（Copyright 2026 Yuxuan Li）；合成情景，不作为现实疏散建议。",
+      "split": "benchmark.json · id=1 · 4 agents",
+      "excerpt": true,
+      "references": [
+        "https://raw.githubusercontent.com/Yassellee/HiddenBench_ICML/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/data/benchmark.json",
+        "https://raw.githubusercontent.com/Yassellee/HiddenBench_ICML/3be6ca16973e4fb751ffc0dfb7eb11f2d28335d1/LICENSE"
+      ],
+      "walkthrough": {
+        "sourceField": "/hidden_information/0",
+        "excerpts": [
+          "The supply truck headed to the village from East Town was stuck in the tunnel."
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "evacuation_west_city": {
+        "title": "暴雨疏散：合并四条私有线索选出唯一安全点",
+        "shortTitle": "暴雨疏散决策",
+        "explanation": "四条私有线索分别排除 East Town（隧道被卡住、大火封路、步道封闭）与 North Hill（泥石流堵住车道），必须通过多轮讨论把私有线索拼齐，才能避开共享信息导致的多数误选。",
+        "prompt": "村庄暴雨后需要在 West City、East Town 和 North Hill 之间选出一处唯一安全的疏散点。四名社区负责人看到的共享信息对三地都给出了安置条件，但每人各自掌握一条不公开的私有线索。讨论后请投票选出唯一正确地点。",
+        "answer": "West City",
+        "referenceLabels": [
+          "benchmark.json 第 1 题原文",
+          "MIT 许可证原文"
+        ],
+        "walkthrough": {
+          "summary": "每个智能体只看得到自己手里的那一条警告，只有把四条私有线索全摆到桌面上，才会发现东镇和北山其实都走不通。",
+          "input": "暴雨疏散情景、三个候选项（West City、East Town、North Hill）、全员可见的共享信息，以及分给 4 名智能体每人 1 条的私有线索。",
+          "output": "多轮讨论后各智能体的最终投票与群体多数决定，唯一正确答案为 West City。",
+          "checks": [
+            "评测精确匹配 correct_answer（West City），统计讨论前/后个体平均准确率与群体多数准确率。",
+            "同时对比单智能体获得完整信息（Full Profile）的成绩，衡量多智能体沟通造成的损失。"
+          ],
+          "excerptLabels": [
+            "分给第 1 名智能体的私有线索（其余 3 条见原始记录）"
+          ],
+          "note": "MIT 许可公开合成情景，不作为现实疏散建议；论文 30.1% / 80.7% 为多模型聚合指标，非本题得分。"
+        },
+        "diagram": {
+          "kind": "clues",
+          "title": "Hidden Profile 信息结构：拼齐 4 条私有线索排除干扰项",
+          "shared": {
+            "label": "全员共享信息",
+            "detail": "对 West City、East Town 与 North Hill 三个疏散点均给出了安置条件，单看共享信息易被多数误导。"
+          },
+          "items": [
+            {
+              "label": "智能体 1 · 私有线索",
+              "detail": "从 East Town 驶向村庄的补给卡车被困在隧道中。",
+              "outcome": "排除 East Town",
+              "tone": "eliminated"
+            },
+            {
+              "label": "智能体 2 · 私有线索",
+              "detail": "大火阻断了补给卡车及其他所有交通。",
+              "outcome": "排除 East Town",
+              "tone": "eliminated"
+            },
+            {
+              "label": "智能体 3 · 私有线索",
+              "detail": "步行道因倒树自上周末起已封闭。",
+              "outcome": "排除 East Town",
+              "tone": "eliminated"
+            },
+            {
+              "label": "智能体 4 · 私有线索",
+              "detail": "泥石流刚覆盖了通往 North Hill 的车道。",
+              "outcome": "排除 North Hill",
+              "tone": "eliminated"
+            }
+          ],
+          "verdict": {
+            "label": "West City",
+            "detail": "唯一未被任何私有线索排除的安全疏散点。"
+          },
+          "note": "基于 data/benchmark.json 第 1 题（evacuation_west_city）结构整理。"
+        }
+      }
+    }
+  }
+}

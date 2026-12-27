@@ -1,0 +1,186 @@
+{
+  "id": "browsecomp-plus",
+  "status": "published",
+  "name": "BrowseComp-Plus",
+  "publisher": "BrowseComp-Plus 作者团队",
+  "aliases": [
+    "BrowseComp Plus"
+  ],
+  "kind": "derivative",
+  "categoryId": "agents",
+  "brandIds": [
+    "browsecomp-plus"
+  ],
+  "order": 231,
+  "year": 2025,
+  "releaseDate": "2025-08-08",
+  "verifiedAt": "2026-12-02",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://texttron.github.io/BrowseComp-Plus/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2508.06600v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/texttron/BrowseComp-Plus",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://allenai.org/papers/dr-tulu2",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "restricted",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "browsecomp",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "固定文档库中的可控深度检索",
+      "tags": [
+        "深度检索",
+        "固定语料",
+        "事实问答"
+      ],
+      "version": "原始公开协议",
+      "sourceLabels": {
+        "s1": "作者项目与方法",
+        "s2": "首版论文",
+        "s3": "题库入口与公开披露说明",
+        "s4": "固定文档语料",
+        "s5": "官方代码",
+        "s6": "Ai2 正式采用：Table 1 与附录 A"
+      },
+      "summary": "题面取自 BrowseComp，网页换成固定文档库，AI 只能在这堆材料里检索、拼证据，便于比较搜索方式好坏。",
+      "task": "在固定语料中反复检索和核实证据，回答有唯一简短答案的长程搜索问题。",
+      "instructions": {
+        "input": "原 BrowseComp 的问题子集，以及固定文档库和可替换的检索器。",
+        "output": "问题的最终答案；评测还可单独检查检索和引用。",
+        "environment": "固定网页文本集合，区别于原版的实时互联网搜索。"
+      },
+      "dataset": {
+        "summary": "包括精选的支撑文档和容易误导检索的负例。",
+        "scale": [
+          "830 道来自 BrowseComp 的问题，约 10 万篇文档。"
+        ],
+        "splits": [
+          "该衍生评测采用公开数据卡中标记的测试部分。"
+        ],
+        "fields": [
+          "文档库包含文档 ID、正文与来源 URL。"
+        ],
+        "files": [
+          "题目、答案及相关性标注以混淆形式公开。"
+        ]
+      },
+      "requirements": [
+        "评测方允许按官方流程使用其混淆发布的题库，不要在公开网页转贴明文。"
+      ],
+      "reuse": {
+        "license": "数据卡标注 MIT，并要求不得在网上发布明文评测数据。",
+        "scope": "本站只整理报告中已披露的评测方法与结果。",
+        "boundaries": [
+          "语料文档还可能适用各自原始来源的许可。"
+        ]
+      },
+      "examples": "正式题目以混淆形式发布，作者要求不在网页公开明文；本站不展示正式题目或答案。",
+      "scoring": {
+        "name": "答案准确率",
+        "description": "以最终答案正确率比较配置；检索效果、引用和搜索次数与准确率分开考察。"
+      },
+      "limits": [
+        {
+          "text": "固定语料已围绕题目组织，不能把此结果当成实时网络上的 BrowseComp 成绩；对比需要固定语料和检索器。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "Ai2 的 DR Tulu 2 报告列出独立 BrowseComp-Plus 列，使用固定语料上的 BM25，而不是实时网页；报告中的检索预览设置也不同于原作者默认。",
+          "refs": [
+            "s6"
+          ]
+        }
+      },
+      "relations": {
+        "browsecomp": {
+          "label": "衍生自 BrowseComp",
+          "detail": "题目来自原版子集，固定文档库及检索协议不同。"
+        }
+      }
+    }
+  }
+}

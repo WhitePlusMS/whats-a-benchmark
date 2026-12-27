@@ -1,0 +1,217 @@
+{
+  "id": "shift-crash",
+  "status": "published",
+  "name": "SHIFT-Crash",
+  "publisher": "Luminary",
+  "aliases": [
+    "SHIFT Crash"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "ai4s",
+  "brandIds": [
+    "luminary-shift"
+  ],
+  "order": 1441,
+  "year": 2026,
+  "releaseDate": "2026-04-14",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://luminary.ai/resources/shift-crash-bringing-physics-ai-to-full-vehicle-crashworthiness-prediction/",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample/tree/main/yaris_x00001",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/html/2612.04257v1",
+      "role": "paper"
+    },
+    {
+      "id": "s8",
+      "url": "https://arxiv.org/html/2612.04257v1#A8.SS1",
+      "role": "paper"
+    },
+    {
+      "id": "s9",
+      "url": "https://arxiv.org/html/2612.04257v1#A9.SS1",
+      "role": "paper"
+    },
+    {
+      "id": "s10",
+      "url": "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png",
+      "role": "paper"
+    },
+    {
+      "id": "s11",
+      "url": "https://arxiv.org/html/2612.04257v1/appendix_predictions_parts_yaris.png",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s8"
+    ],
+    "instructions": [
+      "s2",
+      "s8"
+    ],
+    "dataset": [
+      "s2",
+      "s4",
+      "s8"
+    ],
+    "scoring": [
+      "s9",
+      "s7"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "gated",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s4",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2",
+        "s7",
+        "s10"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s10",
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "汽车正面碰撞的变形与应力预测",
+      "tags": [
+        "有限元",
+        "物理仿真"
+      ],
+      "version": "2026 年数据发布；另标 Mistral 的位移评测协议",
+      "sourceLabels": {
+        "s1": "Luminary 数据与模型发布",
+        "s2": "完整数据卡与申请入口",
+        "s3": "作者公开参数文档",
+        "s4": "100 例受控样本包",
+        "s5": "样本包 yaris_x00001 目录",
+        "s6": "Mistral Crashtral 发布",
+        "s7": "Mistral 论文 · 图像复用依据 CC BY 4.0",
+        "s8": "Mistral 位移比较协议",
+        "s9": "Mistral SHIFT-Crash 实验与图 27",
+        "s10": "Mistral 图 27 · 验证结果原图",
+        "s11": "Mistral 图 32 · 同一验证案例的局部图"
+      },
+      "summary": "给模型未变形的车身网格和设计参数，让它直接算出碰撞中每个节点的位移和应力，再与高精度有限元仿真结果逐点比对。",
+      "task": "从初始车身网格及条件预测正面碰撞后指定时刻的结构响应。",
+      "instructions": {
+        "input": "Mistral 比较使用未变形网格节点坐标、材料编码和查询时刻。",
+        "output": "该时刻每个节点的位移向量；Luminary 原数据还保存应力等其他场。",
+        "environment": "离线有限元参考；公开论文的比较不是现场实车试验。"
+      },
+      "dataset": {
+        "summary": "Luminary 数据卡约有 5,200 条 Toyota Yaris 车型参数化有限元仿真。",
+        "scale": [
+          "每条 13 个已存时刻（含静止帧），Mistral 比较使用 12 个非零查询帧。"
+        ],
+        "splits": [
+          "Mistral 另按 80/5/15 划分，报告 4,156 条训练仿真；验证和测试图不代表公开的逐题划分。",
+          "100 条样本包是最初 100 条，并非 Mistral 测试子集。"
+        ],
+        "fields": [
+          "params.json",
+          "merged_surfaces.stl",
+          "merged_surfaces.vtp"
+        ],
+        "files": [
+          "单例目录含几何、参数及场数据。"
+        ]
+      },
+      "requirements": [
+        "完整数据与 100 例样本包均需按作者页面登录并同意条件。公开文档可读，本站未取得网格或数值场。"
+      ],
+      "reuse": {
+        "license": "Luminary 数据包标 CC BY-NC 4.0；Mistral 预印本图 27 为 CC BY 4.0，二者分开。",
+        "scope": "展示 Mistral 论文原图和 Luminary 公开文档中明确列出的少量参数字段，不转载受控原始数据。",
+        "boundaries": [
+          "不能把 Mistral 论文图的许可用于 Luminary 的原始网格与仿真结果。"
+        ]
+      },
+      "examples": "默认可看一条未公开编号的论文验证结果；另可查看发布方给出的具名参数文档示例。两者不是同一条记录。",
+      "scoring": {
+        "name": "位移 L2 误差与折角误差（Mistral 协议）",
+        "description": "将模型节点位移与有限元参考比较；再用相邻壳单元的折角差检验局部折叠是否吻合。"
+      },
+      "limits": [
+        {
+          "text": "位移误差小不意味着局部折叠准确；这是与仿真参考的误差，不是实车安全评级或工程验收阈值。",
+          "refs": [
+            "s7",
+            "s9"
+          ]
+        },
+        {
+          "text": "论文的 7.00 mm 是 Mistral 测试汇总，不是图 27 验证案例的单题分；作者指出与最相近基线的差异小于种子波动。",
+          "refs": [
+            "s9"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "2026-04-14 是 Luminary 发布日期。Mistral 论文于 2026-12-02 公开，同年 12 月 3 日发布 Crashtral 预览。",
+          "refs": [
+            "s1",
+            "s7",
+            "s6"
+          ]
+        }
+      }
+    }
+  }
+}

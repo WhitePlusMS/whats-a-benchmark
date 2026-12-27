@@ -1,0 +1,277 @@
+{
+  "id": "suctionnet-1billion",
+  "status": "published",
+  "name": "SuctionNet-1Billion",
+  "publisher": "GraspNet",
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "graspnet"
+  ],
+  "order": 22115,
+  "year": 2021,
+  "verifiedAt": "2026-11-05",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://graspnet.net/suction",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://graspnet.net/datasets.html",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://drive.google.com/file/d/1BaZ60u5ZkudDlYHvH2mcu2EVfUc9wGK_/view",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://graspnet.net/images/obj_list.pdf",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://graspnet.net/images/robot.gif",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://graspnet.net/images/seal.gif",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://graspnet.net/images/wrench_collision.gif",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/DravenALG/GraspNet-1Billion/blob/1f9db26044cd2a7e629bbb465be3665364cbf2bf/scenes.tar",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://graspnetapi.readthedocs.io/en/latest/_modules/graspnetAPI/graspnet.html",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s9",
+      "s3"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s1",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "graspnet-1billion",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "single-arm-general"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "判断吸盘抓取点能否吸牢物体",
+      "tags": [
+        {
+          "ref": "manipulation"
+        },
+        "RGB-D",
+        "吸盘抓取"
+      ],
+      "version": "官方资料所述版本",
+      "sourceLabels": {
+        "s1": "官方项目与说明",
+        "s2": "共享场景数据说明",
+        "s3": "官方吸盘标签下载包",
+        "s4": "GraspNet 官方物体图册",
+        "s5": "真实机器人吸取演示",
+        "s6": "物体表面密封标签可视化",
+        "s7": "力矩与碰撞标签可视化",
+        "s8": "固定版本共享场景镜像",
+        "s9": "GraspNet 场景划分代码"
+      },
+      "summary": "根据三维深度数据选出吸盘位置和朝向，检查能否密封、承受重力并避免碰到其他物体。",
+      "task": "在 RGB-D 场景中评测机器人吸盘对物体的抓取。",
+      "instructions": {
+        "input": "场景 RGB-D 观测或点云；具体输入取决于方法和评测配置。",
+        "output": "预测吸盘候选接触位置、方向及评分；评测检查密封、重力力矩与碰撞条件。",
+        "environment": "沿用 GraspNet 的真实场景和训练测试划分。"
+      },
+      "dataset": {
+        "summary": "数据和划分与 GraspNet-1Billion 相同，另提供密封、力矩和碰撞标签。",
+        "scale": [
+          "数据和划分与 GraspNet-1Billion 相同，另提供密封、力矩和碰撞标签。"
+        ],
+        "splits": [
+          "train：场景 0000–0099",
+          "test_seen：场景 0100–0129",
+          "test_similar：场景 0130–0159",
+          "test_novel：场景 0160–0189"
+        ],
+        "fields": [
+          "对象密封标签包含 points、normals、indices、collision 和 scores；共享场景另含 RGB、深度及物体姿态标注。"
+        ],
+        "files": [
+          "suction_label.zip 中的 seal_label/{对象编号}_seal.npz；共享场景按场景、相机及帧编号组织。"
+        ]
+      },
+      "requirements": [
+        "以官方数据页面的下载、运行和使用条件为准。"
+      ],
+      "reuse": {
+        "license": "共享场景图按官方非商业、BY-NC-SA 条件展示；官方许可名称和缩写存在差异。",
+        "scope": "仅对所展示的共享场景图按上述条件提供；吸盘标签与其他媒体应按各自来源核对。",
+        "boundaries": [
+          "官方许可名称未写出 ShareAlike，但括号缩写为 BY-NC-SA；本站采用非商业、相同方式共享条件并保留原文链接。",
+          "商业使用请依官方页面联系权利方；官方动画仅链接原发布位置。"
+        ]
+      },
+      "examples": "已读取官方对象吸盘标签、共享训练和测试场景图像，并查看官方实机及标签可视化动画。",
+      "scoring": {
+        "name": "吸盘抓取评测",
+        "description": "官方提供在线评测；具体评分口径以评测工具为准。"
+      },
+      "limits": [
+        {
+          "text": "不同任务、环境和评测协议的结果不能直接混合比较。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-10-29 下载官方 suction_label.zip（10,888,424 字节）；SHA-256 8df042ed51bb4971967f4f9636ac5e7c9e89d8a5b78b2453d74403b344bba694。对象 000 标签包含 4,723 个候选点。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-11-05 下载并查看官方物体图册第 1 页；PDF SHA-256 cecb527371648d4ccd758d4a8fe1218d18360a9a430a35eca0fc9fecbbd5f328。仅提供原图册链接，未复制图片。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "2026-11-05 下载并在浏览器查看官方页面三段动画；按实机、密封、力矩碰撞顺序，SHA-256 分别为 49c21192842e2b4a69cd6f50c4bdf740fe504c389d4ce616552d301bd1c915bf、93b6d64c9bf23b5d501ad05e4feb592a9e0bdfc502c58b43ad07b01c9d39e637、5404ecbfd16c1f4cc4cd8e5fcdb4509bb3f2e3bbfb9e18c1e74a9b5af5e59b2a；未找到轨迹编号和独立许可。",
+          "refs": [
+            "s1",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "text": "2026-11-05 按范围从固定版本场景镜像提取 annotations/0016.xml 并核对 RGB 图；XML 的对象 8 为 035_power_drill.ply。另读取官方 suction_label.zip 中 seal_label/008_seal.npz，points 数组形状为 2979×3，该 NPZ 的 SHA-256 为 b919e22ac8ed2bc08fb9cd3fed825f011ec869051e1a70bd316068d6ae11fd59；未将标签点变换到相机坐标。",
+          "refs": [
+            "s8",
+            "s1",
+            "s3",
+            "s9"
+          ]
+        },
+        {
+          "text": "2026-11-06 从固定版本共享场景镜像按字节范围提取 scenes/scene_0100/kinect/rgb/0194.png；文件 1,154,412 字节，SHA-256 82c854fb71a25bdf1e7c6338e2d301e12a435e210efd2e68632e70200b2a69a9。按官方场景划分，scene_0100 属于 test_seen；此图只提供场景输入，未匹配吸盘标签或运行结果。",
+          "refs": [
+            "s8",
+            "s1",
+            "s9"
+          ]
+        }
+      ],
+      "relations": {
+        "graspnet-1billion": {
+          "label": "共享数据",
+          "detail": "SuctionNet 与 GraspNet 共享场景数据和划分，抓取标签及评测任务不同。"
+        }
+      },
+      "resources": [
+        {
+          "label": "共享场景数据说明",
+          "type": "项目资料",
+          "sourceRef": "s2"
+        },
+        {
+          "label": "SuctionNet 官方吸盘标签包",
+          "type": "数据集",
+          "sourceRef": "s3"
+        },
+        {
+          "label": "官方物体清单（第 1 页）",
+          "type": "对象图册",
+          "url": "https://graspnet.net/images/obj_list.pdf#page=1"
+        },
+        {
+          "label": "真实机器人吸取演示",
+          "type": "官方演示动画",
+          "sourceRef": "s5"
+        },
+        {
+          "label": "物体表面密封标签可视化",
+          "type": "官方演示动画",
+          "sourceRef": "s6"
+        },
+        {
+          "label": "力矩与碰撞标签可视化",
+          "type": "官方演示动画",
+          "sourceRef": "s7"
+        }
+      ]
+    }
+  }
+}

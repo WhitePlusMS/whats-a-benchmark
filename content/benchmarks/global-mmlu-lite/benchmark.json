@@ -1,0 +1,216 @@
+{
+  "id": "global-mmlu-lite",
+  "status": "published",
+  "name": "Global-MMLU-Lite",
+  "publisher": "Cohere Labs",
+  "aliases": [
+    "Global MMLU Lite",
+    "Global-MMLU-Lite v3.0"
+  ],
+  "kind": "derivative",
+  "categoryId": "reasoning",
+  "brandIds": [
+    "cohere"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-05-19",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#global-mmlu-lite",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://artificialanalysis.ai/evaluations/global-mmlu-lite",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/api/datasets/CohereLabs/Global-MMLU-Lite/commits/main",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "global-mmlu",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "entryId": "aa-multilingual-index",
+      "refs": [
+        "s3"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "文化敏感与文化无关题分层对照",
+      "tags": [
+        {
+          "ref": "multilingual"
+        },
+        "知识",
+        "文化分层"
+      ],
+      "version": "v3.0；固定数据修订 36c2fd7",
+      "sourceLabels": {
+        "s1": "Cohere Labs v3.0 固定数据卡",
+        "s2": "固定中文 test parquet",
+        "s3": "AA Global-MMLU-Lite 实施与支持语言",
+        "s4": "AA 官方结果按语言入口",
+        "s5": "Cohere Labs 数据仓库提交历史（V3 Data）"
+      },
+      "summary": "从 Global-MMLU 每种语言各取一半文化敏感题与文化无关题，让 AI 四选一作答，按语言统计正确率。",
+      "task": "在原语言四个选项中选择答案，并可按语言与文化分层分析表现。",
+      "instructions": {
+        "input": "用指定语言呈现题目和四个选项；题目 ID、学科和文化分层等原始标注可用于事后对照，不是作答输入。",
+        "output": "答案字母 A/B/C/D；评测时保留语言和子集条件。",
+        "environment": "原始 test 是测评集，dev 单独提供。AA 独立实施为零样本指令提示、正则提取答案、pass@1；其支持语言范围不等于上游全部 23 种。"
+      },
+      "dataset": {
+        "summary": "固定 v3.0 数据修订的 23 份 test 文件实读，共 9,200 条语言记录，对应 400 个相同 sample_id，而非 9,200 道不同的题。",
+        "scale": [
+          "每语言 400 条：CS 200、CA 200。23 个语言文件的题目 ID 及其文化分层完全一致。",
+          "上游 dev 覆盖 22 种语言，与 test 分开；本站未逐片读取 dev，不将其规模计入测试题数。",
+          "AA 方法列 16 种支持语言，概述规模约 6,000；不是上游全部 9,200 题的统一成绩。"
+        ],
+        "splits": [
+          "zh/test-00000-of-00001.parquet：test，400 行。",
+          "各语言 dev 与 test 分开；不以 dev 冒充测试。"
+        ],
+        "fields": [
+          "sample_id",
+          "question",
+          "option_a…option_d",
+          "answer",
+          "subject",
+          "cultural_sensitivity_label",
+          "is_annotated",
+          "required_knowledge",
+          "reference",
+          "culture",
+          "region",
+          "country"
+        ],
+        "files": [
+          "zh/test-00000-of-00001.parquet · 125,222 字节，SHA-256 87e148156e95948db761c5759e33ca5e1a81ffa8c9163edf58a4c42c86c28299。"
+        ]
+      },
+      "requirements": [
+        "按语言选择固定 revision 的 dev/test 文件。"
+      ],
+      "reuse": {
+        "license": "Cohere Labs 数据卡明确声明 Apache-2.0。",
+        "scope": "展示两条固定中文 test 原始记录，保留作者出处和 Apache-2.0 许可；不转载外部引用。",
+        "boundaries": [
+          "同一题的不同语言属于对应翻译，不应作为不同独立知识问题重复计数。"
+        ]
+      },
+      "examples": "两道中文测试题分别展示文化敏感（CS）和文化无关（CA）的真实原始记录；",
+      "scoring": {
+        "name": "答案准确率（按语言/文化子集）",
+        "description": "对四选一答案评分；AA 用正则提取答案、一次运行的 pass@1。跨语言综合分必须注明实际支持语言，不把 AA 当前支持范围等同上游 23 种语言。"
+      },
+      "limits": [
+        {
+          "text": "CS/CA 标签用于分析已有题目的文化依赖，不能证明测试覆盖全部文化或语言；翻译也不保证跨语言难度完全一致。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "AA 独立评测仅覆盖 16 种语言（约 6,000 题），不能直接等同于上游完整 23 种语言 9,200 条记录的汇总表现。",
+          "refs": [
+            "s4",
+            "s3"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "Lite 首版于 2024-12 发布。V3 数据公开提交于 2026-05-19：新增捷克语、匈牙利语、奥里亚语、斯洛伐克语和塔吉克语，并修订意大利语。本站复核使用其后更新数据卡的同一 v3.0 数据修订，不把文档更新日当成数据发布日。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      },
+      "relations": {
+        "global-mmlu": {
+          "label": "完整版",
+          "detail": "完整版包含约 14K 题的多语言翻译；Lite 是每语言 400 题、CS/CA 平衡的独立轻量配置。"
+        },
+        "aa-multilingual-index": {
+          "label": "AA 多语言指数",
+          "detail": "AA 基于 Lite 的支持语言成绩构建指数；其运行覆盖不等于上游全部语言。"
+        }
+      }
+    }
+  }
+}

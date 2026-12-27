@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -11,7 +12,6 @@ import {
   type TemplateChildNode,
 } from "@vue/compiler-dom";
 import ts from "typescript";
-import { entrySchema } from "../src/content/schema";
 
 async function loadWalkthrough() {
   const componentUrl = new URL(
@@ -97,11 +97,7 @@ test("医疗评测默认任务内容渲染原文：关闭的来源折叠不计�
   const Walkthrough = await loadWalkthrough();
   for (const { id, original, provenance } of cases) {
     await t.test(id, async () => {
-      const entry = entrySchema.parse(
-        JSON.parse(
-          await readFile("content/benchmarks/" + id + ".json", "utf8"),
-        ),
-      );
+      const entry = readBenchmarkFixture(id);
       const sample = entry.sampleSet!.samples[0]!;
       // 详情页静态壳随后加载样例；这里渲染正常“任务内容”使用的生产组件。
       const html = await renderToString(createSSRApp(Walkthrough, { sample }));

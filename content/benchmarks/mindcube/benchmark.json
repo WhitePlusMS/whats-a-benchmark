@@ -1,0 +1,198 @@
+{
+  "id": "mindcube",
+  "status": "published",
+  "name": "MindCube",
+  "publisher": "Northwestern University（MLL Lab）等",
+  "aliases": [
+    "MindCube: Spatial Mental Modeling from Limited Views"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "mindcube"
+  ],
+  "order": 28017,
+  "year": 2025,
+  "releaseDate": "2025-06-26",
+  "verifiedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2506.21458",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://mind-cube.github.io/",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/mll-lab-nu/MindCube",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/MLL-Lab/MindCube",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s7",
+      "url": "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/scripts/run_evaluation.py",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "instructions": [
+      "s4",
+      "s9"
+    ],
+    "dataset": [
+      "s6",
+      "s7",
+      "s4"
+    ],
+    "scoring": [
+      "s8",
+      "s9"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s6",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s7",
+      "refs": [
+        "s7"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "有限视角的空间想象与推理",
+      "tags": [
+        {
+          "ref": "spatial-reasoning"
+        },
+        {
+          "ref": "viewpoint-change"
+        },
+        "认知地图",
+        "多图空间推理",
+        {
+          "ref": "embodied-reasoning"
+        }
+      ],
+      "version": "MindCube 全量 21,154 题（含 MindCube-tinybench 1,050 题评测子集，2026-03 修订）",
+      "sourceLabels": {
+        "s1": "MindCube 论文（arXiv:2506.21458）",
+        "s2": "MindCube 官方项目页",
+        "s3": "mll-lab-nu/MindCube 官方仓库",
+        "s4": "MindCube 仓库 README 与 MIT 声明（b8b7062a）",
+        "s5": "MLL-Lab/MindCube Hugging Face 数据集",
+        "s6": "MindCube HF 数据卡与 MIT 声明（9c941b46）",
+        "s7": "MindCube-tinybench 官方数据 JSONL",
+        "s8": "MindCube 官方评测入口脚本（b8b7062a）",
+        "s9": "MindCube 评估器实现（b8b7062a）"
+      },
+      "summary": "只给 AI 同一场景的几张照片，让它回答看不到的地方：东西在哪、换个位置看是什么样、如果移动过去会怎样。",
+      "task": "输入同一真实场景的 2 至 4 张局部离散视角图像与空间选择题，考察模型对物体空间位置（认知地图）、观察者朝向变换（视角采择）与假设移动后果（心理仿真）的推理能力。",
+      "instructions": {
+        "input": "同一场景的 2 至 4 张有序多视角 RGB 图像（如 front/left/back/right 或多角度环拍）及英文多项选择问题文本。",
+        "output": "对应选项字母（如 A、B、C、D）；若采用 CogMap 脚手架评测，则先输出 10×10 网格认知地图与推理链再给出最终选项字母。",
+        "environment": "静态多图视觉问答评测；官方提供 Raw-QA 基础评测与基于认知地图同构率/相似度的完整 CogMap 评测流程。"
+      },
+      "dataset": {
+        "summary": "全量包含 21,154 道问题与 3,268 张多视角图像，并附带 1,050 题规模的 MindCube-tinybench 快速评测子集。",
+        "scale": [
+          "全量 21,154 题跨 3,268 张图像；官方 MindCube_tinybench.jsonl 包含 1,050 道多选题（among 600 题、around 250 题、rotation 200 题）。"
+        ],
+        "splits": [
+          "公开压缩包 data.zip 包含全量 MindCube.jsonl、训练集 MindCube_train.jsonl 与轻量评测子集 MindCube_tinybench.jsonl。"
+        ],
+        "fields": [
+          "id、category、type、meta_info、question、images、gt_answer、grounded_cogmap、reasoning_chain。"
+        ],
+        "files": [
+          "MLL-Lab/MindCube 仓库提供 data.zip（含 raw/*.jsonl 与 other_all_image/ 多视角图组）；官网 data_viewer 同步托管 MindCube_tinybench.jsonl。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 仓库 MLL-Lab/MindCube 公开提供 data.zip 下载，官网交互浏览端亦直接提供 MindCube_tinybench.jsonl 及配图。"
+      ],
+      "reuse": {
+        "license": "MIT · MLL-Lab/MindCube 数据卡与 mll-lab-nu/MindCube 仓库 README 均声明采用 MIT 许可。",
+        "scope": "从官方 MindCube_tinybench.jsonl 选取 `among`（四视角）与 `around`（三视角）两道多图选择题原题、选项、真值及配套图像展示。",
+        "boundaries": [
+          "不打包或镜像完整 644 MB data.zip 归档，也未收录源自 ScanNet 片段的 `rotation` 子集图像。"
+        ]
+      },
+      "examples": "提供 MindCube_tinybench.jsonl 中 `among` 四视角室内场景与 `around` 三视角户外场景两道多图空间选择题及全部本地视角图像。",
+      "scoring": {
+        "name": "选择题准确率与 CogMap 空间图结构指标",
+        "description": "官方 run_evaluation.py 在 basic 模式下提取选项字母与 `gt_answer` 计算总体及分设定（among/around/rotation）准确率；cogmap 模式下同时评估生成 10×10 网格认知地图的整体相似度与同构率。"
+      },
+      "limits": [
+        {
+          "text": "2026 年 3 月官方代码与数据修正了部分早期数据缺陷，导致新旧版本复现得分存在差异；此外评测结果受是否启用显式认知地图与推理链提示模板影响显著，跨模型对比须对齐提示词设定与数据集版本。",
+          "refs": [
+            "s4",
+            "s9"
+          ]
+        }
+      ]
+    }
+  }
+}

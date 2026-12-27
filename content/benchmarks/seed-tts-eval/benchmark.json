@@ -1,0 +1,177 @@
+{
+  "id": "seed-tts-eval",
+  "status": "published",
+  "name": "Seed-TTS Eval",
+  "publisher": "ByteDance Seed",
+  "aliases": [
+    "seed-tts-eval",
+    "Seed-TTS Objective Evaluation"
+  ],
+  "kind": "original",
+  "track": "media",
+  "categoryId": "audio-music-gen",
+  "brandIds": [
+    "bytedance"
+  ],
+  "order": 29320,
+  "year": 2024,
+  "releaseDate": "2024-06-04",
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "mixed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2406.02430v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/BytedanceSpeech/seed-tts-eval/blob/752f4297f090c46bb1a55a1f7439e5944ddefe8d/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/blob/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/meta.lst#L1",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/blob/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_10119832.wav",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://drive.google.com/file/d/1GlSjVfSHkW3-leKKBlfrjuuTGqQ_xaLP/edit",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/blob/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/meta.lst",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s3"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s5",
+      "s6"
+    ],
+    "scoring": [
+      "s2"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s5",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4",
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "根据参考音色朗读新句子",
+      "tags": [
+        "语音合成",
+        "音色相似度",
+        "零样本"
+      ],
+      "version": "Seed-TTS 零样本客观评测",
+      "sourceLabels": {
+        "s1": "Seed-TTS 论文",
+        "s2": "官方测试集与评分脚本说明",
+        "s3": "英文预处理镜像首行",
+        "s4": "同题参考音频",
+        "s5": "作者发布的测试集归档",
+        "s6": "普通话预处理镜像清单"
+      },
+      "summary": "给 AI 听一小段参考录音，再让它用相似的声音读一句新话。既检查有没有读错字，也检查声音像不像。",
+      "task": "根据参考语音和目标文本生成新语音。",
+      "instructions": {
+        "input": "参考录音、参考文本和要朗读的新句子。",
+        "output": "朗读目标句子的合成音频。",
+        "environment": "按语言运行语音识别和说话人相似度评测脚本。"
+      },
+      "dataset": {
+        "summary": "英文与普通话测试材料分别来自 Common Voice 和 DiDiSpeech-2。",
+        "scale": [
+          "官方说明列出英文 1,000 条、普通话 2,000 条。",
+          "预处理镜像清单中有英文 1,088 条、普通话 2,020 条。"
+        ],
+        "splits": [
+          "按语言分别评测。英文示例来自预处理镜像。两套数量的差异原因尚未确认，比较成绩时需注明使用的清单。"
+        ],
+        "fields": [
+          "样本编号",
+          "参考文本",
+          "参考音频路径",
+          "目标文本"
+        ],
+        "files": [
+          "meta.lst",
+          "seedtts_testset.tar"
+        ]
+      },
+      "requirements": [
+        "作者提供归档入口，单条音频和配对文本可从预处理镜像查看。"
+      ],
+      "reuse": {
+        "license": "评测说明标明原始语料来源，单条声音的再分发许可未核实。",
+        "scope": "本站仅转述公开任务，提供原始记录定位。",
+        "boundaries": [
+          "仅转述配对关系并链接参考音频，不转载录音。"
+        ]
+      },
+      "examples": "用参考音色读出另一句话，附原始出处。",
+      "scoring": {
+        "name": "WER 与 SIM",
+        "description": "把合成音频转写后与目标文本比较，错误率越低越好。再比较合成语音与参考声音的说话人特征，相似度越高越好。"
+      },
+      "limits": [
+        {
+          "text": "识别器也可能听错。音色相近、字词准确仍不能保证语气自然。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

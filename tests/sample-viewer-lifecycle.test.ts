@@ -1,3 +1,4 @@
+import { readBenchmarkSampleFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -133,14 +134,9 @@ async function componentUrl(path: string): Promise<string> {
 }
 
 test("同题切换原始数据保留练习实例、草稿及撤销历史，换题重新创建", async (t) => {
-  const source: { sampleSet: Omit<SampleFile, "benchmarkId"> } = JSON.parse(
-    await readFile(
-      new URL("../content/benchmarks/ifeval.json", import.meta.url),
-      "utf8",
-    ),
-  );
+  const fixture = readBenchmarkSampleFixture("ifeval");
   t.mock.method(globalThis, "fetch", async () =>
-    Response.json({ benchmarkId: "ifeval", ...source.sampleSet }),
+    Response.json(fixture),
   );
   const Viewer = await component();
   const router = createRouter({
@@ -229,7 +225,7 @@ test("同题切换原始数据保留练习实例、草稿及撤销历史，换�
   );
   await router.push({
     path: "/benchmarks/ifeval/",
-    query: { sample: source.sampleSet.samples[1].id },
+    query: { sample: fixture.samples[1].id },
   });
   await settle();
   assert.equal(mounts, 2);

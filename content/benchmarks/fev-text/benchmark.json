@@ -1,0 +1,169 @@
+{
+  "id": "fev-text",
+  "status": "published",
+  "name": "fev-text",
+  "publisher": "AutoGluon / Amazon Science",
+  "aliases": [
+    "fev_text",
+    "AutoGluon fev-text"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "embedding-ts",
+  "brandIds": [
+    "autogluon"
+  ],
+  "order": 27267,
+  "year": 2026,
+  "releaseDate": "2026-10-01",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/autogluon/fev_text_datasets/tree/69b560070eafad69b96b634637425501f113ccb0",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv#L200",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/seasonal_naive_items.csv#L200",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/benchmarks/fev_text/results/chronos-2_items.csv",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/autogluon/fev/blob/576d7d793545c5c4a864d0e11b84f773f8fb9311/LICENSE",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s1"
+    ],
+    "instructions": [
+      "s5"
+    ],
+    "dataset": [
+      "s5"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "读懂事件说明再预测后续数值",
+      "tags": [
+        "时间序列",
+        "多模态预测",
+        "文本条件",
+        "AutoGluon"
+      ],
+      "version": "原版（区别于 fev-bench）",
+      "sourceLabels": {
+        "s1": "Amazon Chronos-3 官方发布文",
+        "s2": "Hugging Face 固定数据集 fev_text_datasets",
+        "s3": "chronos-2 逐题误差第 200 行",
+        "s4": "seasonal_naive 基线第 200 行",
+        "s5": "chronos-2_items.csv",
+        "s6": "LICENSE"
+      },
+      "summary": "给 AI 历史序列和事件说明，如节假日客流、产能变化，让它预测之后各时间点数值，还会混入无关文字看是否被带偏。",
+      "task": "输入历史数值序列及自然语言上下文提示（如节假日客流说明），预测未来留出时间窗口的数值分布。",
+      "instructions": {
+        "input": "时间序列历史观测值、预测步长窗口以及对应的自然语言事件/外部条件文本。",
+        "output": "未来预测窗口的点估计与分位数预测，按 MQL（Mean Quantile Loss）与 MAE 计分。",
+        "environment": "与站内 `fev-bench`、`GIFT-Eval` 属不同基准；支持对照有文本与无文本条件下的误差变化。"
+      },
+      "dataset": {
+        "summary": "Hugging Face 托管固定数据集，并在 `autogluon/fev` 仓库公开逐题预测误差 CSV。",
+        "scale": [
+          "包含航空客流等多场景文本条件时间序列任务与逐项误差结果表。"
+        ],
+        "splits": [
+          "按场景任务与预测窗口（`window`）组织。"
+        ],
+        "fields": [
+          "`model_name`、`task_name`、`item_id`、`window`、`target`、`MQL`、`MAE`。"
+        ],
+        "files": [
+          "Apache-2.0 仓库 `autogluon/fev` 直接保存各基线模型的逐题结果 CSV。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 数据集与 GitHub `autogluon/fev` 仓库公开提供任务数据与结果 CSV。"
+      ],
+      "reuse": {
+        "license": "Apache-2.0（`autogluon/fev` 仓库代码与公开结果 CSV）；原始客流等外部源数据许可另核。",
+        "scope": "可公开引用任务 ID、预测窗口与基线模型的逐题误差记录。",
+        "boundaries": [
+          "目前主要核到 Amazon Chronos-3 自家采用，独立第三方团队复测记录较少。"
+        ]
+      },
+      "examples": "展示固定版 `chronos-2_items.csv` 第 200 行的机场节假日客流预测记录及同窗口季节朴素基线对照。",
+      "scoring": {
+        "name": "MQL / MAE（越低越好）",
+        "description": "统计预测序列在留出窗口上的平均分位数损失（MQL）与平均绝对误差（MAE）。"
+      },
+      "limits": [
+        {
+          "text": "目前公开结果以 Amazon Science 自家 Chronos 系列为主，独立第三方团队同协议复测较少。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "与 `fev-bench`、`GIFT-Eval`、`TIME` 口径不同，误差数值不可跨基准混比。",
+          "refs": [
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

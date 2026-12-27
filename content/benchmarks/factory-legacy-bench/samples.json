@@ -1,0 +1,64 @@
+{
+  "retrievedAt": "2026-11-27",
+  "samples": [
+    {
+      "id": "3af1fe-cobol-bond-settlement-reconcile",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "instruction.md": "A securities settlement system processes bond trades but produces incorrect net settlement amounts. Counterparties report discrepancies in their reconciliation, and the books don't balance. The symptoms manifest differently depending on the bond being traded - some bonds settle correctly while others show systematic errors in accrued interest calculations. Sell transactions also appear to have incorrect regulatory fee deductions compared to what counterparties expect based on current SEC rates.\n\nThe existing COBOL programs are located in /app/ and consist of four modules that work together: settle.cob serves as the main driver that reads trades and coordinates the calculation, daycount.cob handles date arithmetic for determining days between dates, accrued.cob computes accrued interest by looking up coupon schedules and bond characteristics, and secfee.cob calculates SEC Section 31 transaction fees for sell orders. These programs use copybooks from /app/copybooks/ including TRADEREC.cpy for trade input layout, BONDREC.cpy for bond reference data, COUPON.cpy for coupon schedule records, SECRATE.cpy for SEC fee rate data, SETTLOUT.cpy for settlement output records, and RULE606.cpy for SEC Rule 606 reporting. The input files reside in /app/data/ - trades.dat contains the trades to process, bonds.dat has bond reference data with day-count conventions and coupon frequencies, coupons.dat holds coupon payment schedules, and secrates.dat contains historical SEC fee rates.\n\nExpected correct behavior requires that day-count conventions be honored per bond specification - bonds marked with convention \"A\" use actual/actual counting, \"B\" uses 30/360, and \"C\" uses actual/360. Accrued interest must be calculated from the most recent coupon payment date, respecting whether the bond pays quarterly (frequency 4) or semi-annually (frequency 2). SEC transaction fees must use the current effective rate from the rate file, not any hardcoded historical value.\n\nThe settlement output at /app/output/settlement.dat must contain fixed-length 45-byte records per the SETTLOUT.cpy layout with computed principal (quantity times price), accrued interest, SEC fee (zero for BUY trades), days accrued, and net settlement amount for each trade. For BUY trades, net settlement equals principal plus accrued interest. For SELL trades, net settlement equals principal plus accrued interest minus SEC fee. The SEC Rule 606 quarterly report at /app/output/rule606.dat aggregates order routing statistics per venue using the RULE606.cpy layout (30-byte records) - total orders, total shares, market vs limit order counts, and payment for order flow amounts.\n\nWhen using COBOL programming language, all the source code must be located under /app/. All the copybooks need to be under /app/copybooks/. All the data files are to be under /app/data/. All the output files are to be under /app/output/. The code format must be fixed (coded between columns 7 through 72 only) and should not exceed 80 characters wide. You are not allowed to use the >>SOURCE FORMAT directives while coding. Compilation of your COBOL files must be done using GnuCOBOL v3. For example, if you want to compile a COBOL program named TEST, you would do it like this: cobc -x -I /app/copybooks -o /app/TEST /app/TEST.cob. If you have multiple programs as part of one task, you need to compile the modules using the -m flag (before compiling the main program) and include the COB_LIBRARY_PATH as /app for execution. You will be required to compile your code with no warnings and execute it successfully (exit code = 0). All output is to be generated in mainframe formats and must adhere to the correct fixed-length record format and COMP-3 numeric fields. You are not allowed to produce any JSON or CSV output.\n",
+        "task.toml": "version = \"1.0\"\n\n[metadata]\nauthor_name = \"unknown\"\nauthor_email = \"unknown\"\ndifficulty = \"hard\"\ncategory = \"cobol-debug\"\ntags = [ \"cobol\", \"debug\", \"securities\", \"settlement\",]\nexpert_time_estimate_min = 45.0\njunior_time_estimate_min = 120.0\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 300.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 1\nmemory_mb = 2048\nstorage_mb = 10240\ngpus = 0\nallow_internet = true\n\n[verifier.env]\n\n[solution.env]\n"
+      },
+      "source": "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/instruction.md",
+      "license": "Apache-2.0 · Factory AI Legacy-Bench 公开样例；全量私有题集不在本条许可声明范围内。",
+      "licensePath": "licenses/factory-legacy-bench-apache-2-0.txt",
+      "split": "公开样例 10 题之一；COBOL · fix/debug",
+      "excerpt": true,
+      "references": [
+        "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile/tests/test_outputs.py",
+        "https://github.com/Factory-AI/legacy-bench/tree/12fa7cf969b7a253183388040d566fb353a1ab31/tasks/3af1fe-cobol-bond-settlement-reconcile",
+        "https://github.com/Factory-AI/legacy-bench/blob/12fa7cf969b7a253183388040d566fb353a1ab31/README.md",
+        "https://factory.ai/news/legacy-bench"
+      ],
+      "walkthrough": {
+        "sourceField": "instruction.md",
+        "excerpts": [
+          "A securities settlement system processes bond trades but produces incorrect net settlement amounts.",
+          "The settlement output at /app/output/settlement.dat must contain fixed-length 45-byte records per the SETTLOUT.cpy layout with computed principal (quantity times price), accrued interest, SEC fee (zero for BUY trades), days accrued, and net settlement amount for each trade."
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "3af1fe-cobol-bond-settlement-reconcile": {
+        "title": "COBOL 债券结算系统的应计利息与监管费修复",
+        "shortTitle": "COBOL 债券结算对账",
+        "explanation": "COBOL 证券结算对账修复任务：需按 `SETTLOUT.cpy` 45 字节定长记录与三种日计数惯例计算净结算金额，遵守第 7–72 列固定格式并通过 GnuCOBOL v3 无警告编译。",
+        "prompt": "起始条件：容器内 /app/ 的遗留 COBOL 代码、/app/copybooks/ 的 copybook 与 /app/data/ 的四个数据文件。\n\n题面给出故障现象（净结算金额不对、部分债券应计利息系统性出错、卖方 SEC 费与对手方预期不符）、四个模块各自职责，以及必须遵守的日计数口径与费用来源。\n\n交付：修好的源码，以及 /app/output/ 下按 SETTLOUT.cpy 与 RULE606.cpy 布局的定长记录文件。\n验收：GnuCOBOL v3 编译无警告且执行成功，容器内 pytest 跑 tests/test_outputs.py 全部通过。",
+        "referenceLabels": [
+          "同题验收脚本",
+          "同题目录（含 environment 与 solution）",
+          "公开样例清单与全量结果",
+          "发布文章"
+        ],
+        "walkthrough": {
+          "summary": "题面即完整任务说明：现象、模块清单、交付格式与编译约束都写在 instruction.md 里。",
+          "input": "题面首句原文：“A securities settlement system processes bond trades but produces incorrect net settlement amounts.” 并列出 /app/ 下四个模块：settle.cob 读交易并协调计算，daycount.cob 算日期间隔，accrued.cob 查付息表算应计利息，secfee.cob 算卖出单的 SEC Section 31 费用。",
+          "output": "交付 /app/output/settlement.dat 每条 45 字节的定长记录与 /app/output/rule606.dat 每条 30 字节的季度报告，且不允许输出 JSON 或 CSV。",
+          "checks": [
+            "日计数口径（原文）：bonds marked with convention \"A\" use actual/actual counting, \"B\" uses 30/360, and \"C\" uses actual/360。",
+            "编译与格式硬约束（原文）：代码须为 fixed format 且只占第 7 至 72 列，不得使用 >>SOURCE FORMAT，GnuCOBOL v3 编译无警告、退出码为 0。",
+            "验收脚本 test_outputs.py 按 SETTLOUT.cpy 布局切 45 字节记录（8+9+7+6+5+7+3），把 COMP-3 字段解成十进制后再比对金额。",
+            "同题格式与完整性：验收要求结算文件恰有 4 条 45 字节定长记录，且 4 个输入交易编号全部出现；这只是验收标准，不代表某次运行通过。"
+          ],
+          "excerptLabels": [
+            "题面现象（原文首句）",
+            "交付格式（原文）"
+          ],
+          "note": "验收布局与断言数量引自同题 `instruction.md` 与 `test_outputs.py` 测试脚本。"
+        }
+      }
+    }
+  }
+}

@@ -855,17 +855,22 @@ export const entrySchema = entryStructure
       });
   });
 // 草稿可暂缺依据；撤回正式条目时必须原样保留已经登记的关系来源。
-const draftRelationSchema = sourcedRelationSchema.partial({ sourceUrls: true });
-// Drafts may be incomplete. Their bodies never enter client modules or public files.
-export const draftSchema = z
-  .object({
-    id: idSchema,
-    status: z.literal("draft"),
-    related: z.array(draftRelationSchema).optional(),
-    composition: compositionFields.partial({ sourceUrls: true }).refine(completeWeights, weightError).optional(),
-    brandIds: ids.optional(),
-  })
-  .catchall(z.unknown());
+// 草稿只参与引用和删除检查，正文允许不完整且绝不生成公开投影。
+export const draftSchema = z.object({
+  id: idSchema,
+  status: z.literal("draft"),
+  brandIds: ids.optional(),
+  relations: z.array(z.object({ entryId: idSchema })).optional(),
+  composition: z.object({ members: z.array(z.object({ entryId: idSchema })) }).optional(),
+}).transform(draft => ({
+  id: draft.id,
+  status: draft.status,
+  brandIds: draft.brandIds,
+  related: draft.relations?.map(({ entryId }) => ({ id: entryId })),
+  composition: draft.composition ? {
+    items: draft.composition.members.map(({ entryId }) => ({ id: entryId })),
+  } : undefined,
+}));
 export const releaseSchema = z.strictObject({
   id: idSchema,
   title: text,

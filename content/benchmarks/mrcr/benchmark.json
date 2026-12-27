@@ -1,0 +1,242 @@
+{
+  "id": "mrcr",
+  "status": "published",
+  "name": "MRCR",
+  "publisher": "OpenAI",
+  "aliases": [
+    "OpenAI-MRCR",
+    "OpenAI MRCR",
+    "MRCR（OpenAI 公开集）"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "brandIds": [
+    "openai"
+  ],
+  "order": 390,
+  "year": 2025,
+  "releaseDate": "2025-04-12",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/openai/mrcr",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://openai.com/index/gpt-4-1/",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/abs/2409.12640v2",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/openai/mrcr/blob/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=openai%2Fmrcr&config=default&split=train&offset=0&length=3",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/openai/mrcr/commits/main",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s1",
+        "s6"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "mrcr-v2",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "长对话中的同题定位与复现",
+      "tags": [
+        "多轮检索",
+        "相似信息干扰"
+      ],
+      "version": "OpenAI 公开集（2025-04-12 首发）；明确 2 / 4 / 8 needle 与长度切片",
+      "sourceLabels": {
+        "s1": "OpenAI 官方数据卡",
+        "s2": "OpenAI GPT-4.1 发布页",
+        "s3": "Google DeepMind MRCR v2",
+        "s4": "Michelangelo",
+        "s5": "OpenAI MRCR 固定版本 2-needle 数据文件",
+        "s6": "2026-10-19 核验的官方原始记录",
+        "s7": "OpenAI 数据集版本历史与首发日期"
+      },
+      "summary": "一段长对话中反复出现同一写作请求，AI 要按指定次序找回当时的回答，原样复述。",
+      "task": "合成多轮对话中，同一写作请求会重复出现。模型按指定次序找回对应的助手回答，先输出随机前缀，再复现要求的内容。",
+      "instructions": {
+        "input": "合成多轮 messages 对话、指定 needle 次序和随机前缀要求。",
+        "output": "先输出随机前缀，再复现目标回答；前缀不匹配时官方示例计分为零。",
+        "environment": "公开数据含 2、4、8-needle 与不同长度区间；外部复测须固定模型、上下文限制、提示和评分配置。"
+      },
+      "dataset": {
+        "summary": "OpenAI 公布的 MRCR 数据集包含合成多轮对话记录。",
+        "scale": [
+          "2,400 条记录，约 1.39 GB；含 438 种实体和 10 种写作形式。"
+        ],
+        "splits": [
+          "Hugging Face 文件标为 train，按 2、4、8 needle 提供 Parquet；train 是分发标签，不是将这些行用于训练的建议。"
+        ],
+        "fields": [
+          "prompt、answer、random_string_to_prepend、n_needles、desired_msg_index、total_messages、n_chars、date_added。"
+        ],
+        "files": [
+          "Parquet 数据文件；长度区间从 4,096–8,192 至 524,288–1,048,576 tokens。"
+        ]
+      },
+      "requirements": [
+        "OpenAI 的 Hugging Face 数据集公开可浏览/下载，不是受控访问集。数据卡提供 Parquet 文件路径和运行示例；公开可下载不等于所有引用或媒体可忽略许可证条件。"
+      ],
+      "reuse": {
+        "license": "OpenAI Hugging Face 数据卡将该数据集标注为 MIT。",
+        "scope": "所选三条真实公开数据行的完整 prompt 对话字符串、answer 及元数据；保留原格式，不在 raw 中插入编辑省略号。",
+        "boundaries": [
+          "本站三个已展示样例的原始字段与指定固定文件核对一致；不将这项核验外推为全量数据一致。",
+          "这些对话是来源发布的合成任务，不是本站伪造案例或模型运行结果。"
+        ]
+      },
+      "examples": "三条第 0 至 2 行的真实任务；阅读区显示最后的检索要求，原始数据区保留完整对话。",
+      "scoring": {
+        "name": "回答匹配分数",
+        "description": "前缀不正确计 0；前缀正确时移除前缀，用 Python SequenceMatcher 比较输出和参考答案。不同上下文长度和 needle 数分别比较。"
+      },
+      "limits": [
+        {
+          "text": "OpenAI MRCR 与 DeepMind MRCR v2 的题目和评分规则应分别核对。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已固定并核验 train row 0；未下载或哈希校验完整 2,400 条数据文件。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "未独立复现 OpenAI GPT-4.1 发布页中的结果。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "未将 OpenAI MRCR 与 DeepMind MRCR v2 逐样本、逐评分规则比对。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "本站展示一条官方数据记录的明确节选；数据修订、文件代次、行位置和内容哈希见 artifacts/research/mrcr.json。所附许可文本对应官方数据卡或该任务目录 LICENSE。",
+          "refs": [
+            "s5",
+            "s1"
+          ]
+        },
+        {
+          "text": "样例 mrcr-openai-2needle-train-0：这是固定版本中一条真实 2-needle train 记录的节选。原始 prompt 有 772 条消息；此处只保留末尾任务指令与答案开头，随机前缀须原样先输出。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 2 条，现有 3 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s6",
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：完整长提示和答案字符串保留，没有用中文省略句替换原字段；大raw按现有滚动区显示。 展示记录1→3条；核验日期不是发布日期。",
+          "refs": [
+            "s6",
+            "s5",
+            "s1"
+          ]
+        },
+        {
+          "text": "三条展示记录的完整对话、答案及其他字段，已逐项与固定 2needle_0.parquet 的第 0–2 行对齐；旧 Rows API 返回 422，其引用为此前核验记录。",
+          "refs": [
+            "s5",
+            "s7",
+            "s6"
+          ]
+        }
+      ],
+      "relations": {
+        "mrcr-v2": {
+          "label": "同类任务的另一实现",
+          "detail": "DeepMind 发布自己的 MRCR v2 数据、生成与评分代码；不据名称推断两者版本或成绩等价。"
+        }
+      }
+    }
+  }
+}

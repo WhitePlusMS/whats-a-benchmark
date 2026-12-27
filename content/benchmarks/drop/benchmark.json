@@ -1,0 +1,202 @@
+{
+  "id": "drop",
+  "status": "published",
+  "name": "DROP",
+  "publisher": "Allen Institute for AI（Ai2）与论文作者",
+  "aliases": [
+    "Discrete Reasoning Over the content of Paragraphs",
+    "DROP Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "reasoning",
+  "brandIds": [
+    "ai2"
+  ],
+  "order": 24584,
+  "year": 2019,
+  "releaseDate": "2019-03-01",
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://registry.opendata.aws/allenai-drop/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/1903.00161",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Bahrain",
+      "role": "readme"
+    },
+    {
+      "id": "s6",
+      "url": "https://allenai.org/papers/olmicro",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/allenai/allennlp-reading-comprehension/blob/master/allennlp_rc/eval/drop_eval.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s2",
+      "s1",
+      "s7"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "段落阅读中的多步数值推理",
+      "tags": [
+        "阅读理解",
+        "离散推理",
+        "数值推理"
+      ],
+      "version": "原始 DROP 公开开发数据",
+      "sourceLabels": {
+        "s1": "作者项目入口",
+        "s2": "论文与初版日期",
+        "s3": "固定版作者数据与案例定位",
+        "s4": "CC BY-SA 4.0 条款",
+        "s5": "原文 Wikipedia 文章与历史",
+        "s6": "Olmicro 技术报告采用记录",
+        "s7": "Ai2 官方 DROP 评分器"
+      },
+      "summary": "先读一段英文材料，在文中找到多处相关事实，再做加减、计数或排序才能得出答案，答案可以是数字、日期或原文片段。",
+      "task": "读给定英文段落，回答同一条记录的问题。",
+      "instructions": {
+        "input": "作者提供的英文段落和一个对应问题。",
+        "output": "给出题目要求的数值、日期或文本片段。",
+        "environment": "原题按段落问答，参考答案可为数值、日期或一个及多个原文片段；不是后续多选改写。"
+      },
+      "dataset": {
+        "summary": "公开训练集与开发集供研究，官方测试与站内开发集案例分开。",
+        "scale": [
+          "作者 ZIP 实读：训练 77,409 道，开发 9,536 道；官方另有隐藏测试划分。"
+        ],
+        "splits": [
+          "训练、开发、隐藏测试；官方 ZIP 包含训练、开发。"
+        ],
+        "fields": [
+          "按段落 ID 索引；passage、qa_pairs；问答含 query_id、question、answer 的 number/date/spans 和可选 validated_answers。"
+        ],
+        "files": [
+          "官方开发数据见固定下载入口。"
+        ]
+      },
+      "requirements": [
+        "可读取公开开发集；不把开发集当作官方隐藏测试集。"
+      ],
+      "reuse": {
+        "license": "作者数据为 CC BY-SA 4.0；原篇章署名与同许可条件见样例。",
+        "scope": "一条官方 dev 实际段落及同题问答字段，保留原文并注明节选。",
+        "boundaries": [
+          "保留数据作者与原 Wikipedia 文章来源；不重新发布全量文件。"
+        ]
+      },
+      "examples": "案例展示同题的官方原始段落、问题和参考答案。",
+      "scoring": {
+        "name": "Exact Match 与 F1",
+        "description": "兼顾答案规范化后的完全匹配和 F1；多片段答案先对齐，数值答案须与所对照的参考相符。"
+      },
+      "limits": [
+        {
+          "text": "开发集与隐藏测试集不是同一划分；派生协议若改成给定选项的选择题，不能直接比较原始开放问答成绩。",
+          "refs": [
+            "s2",
+            "s6"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "实读作者开发数据并按 DROP dev · history_424 · bffa9823-b220-48d1-a31a-ba54418196c1 核对原段落、问题和答案。固定所取文件 SHA-256：39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "history_424 原文件的 wiki_url 误指 Earl’s Court，原始数据保留该值；站内引用为 Wikipedia 上逐句核对的 Demographics of Bahrain。主答案与一条复核标注不一致，未改写作者记录。",
+          "refs": [
+            "s3",
+            "s5"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "日期为原始论文首版；示例来自作者开发集，不把 Olmicro 的多选改造版与原始离散问答混用。",
+          "refs": [
+            "s2",
+            "s1",
+            "s6"
+          ]
+        }
+      }
+    }
+  }
+}

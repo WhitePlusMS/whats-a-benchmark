@@ -1,10 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-
-const ROOT = process.cwd();
-const BENCHMARKS_DIR = path.join(ROOT, "content", "benchmarks");
+import { readBenchmarkFixture, readBenchmarkSampleFixture } from "./fixtures/benchmark";
 
 const PR54_BENCHMARK_IDS = [
   "api-bank",
@@ -66,9 +62,7 @@ const DEFENSIVE_BOILERPLATE_RE =
 const UNPINNED_GITHUB_RAW_RE =
   /^https:\/\/(?:raw\.githubusercontent\.com|github\.com)\/[^/]+\/[^/]+\/(?:blob|raw|tree)\/(?:main|master)\//;
 
-function loadCard(id: string) {
-  return JSON.parse(fs.readFileSync(path.join(BENCHMARKS_DIR, `${id}.json`), "utf8"));
-}
+const loadCard = readBenchmarkFixture;
 
 test("PR #54 all 50 cards keep officialDefinition.summary <= 80 chars and valid limitations", () => {
   for (const id of PR54_BENCHMARK_IDS) {
@@ -91,7 +85,7 @@ test("PR #54 all 50 cards keep officialDefinition.summary <= 80 chars and valid 
 test("PR #54 all 50 cards pin sample.source, forbid *_excerpt raw keys, and prevent spoilers/boilerplate", () => {
   for (const id of PR54_BENCHMARK_IDS) {
     const card = loadCard(id);
-    const samples: Array<Record<string, any>> = card.sampleSet?.samples ?? [];
+    const samples = card.sampleSet?.samples ?? [];
     const seenExplanations = new Set<string>();
 
     for (const [idx, sample] of samples.entries()) {
@@ -111,8 +105,8 @@ test("PR #54 all 50 cards pin sample.source, forbid *_excerpt raw keys, and prev
         }
       }
 
+      const alt = "alt" in sample && typeof sample.alt === "string" ? sample.alt : "";
       if (
-        sample.type !== "mcq" &&
         sample.type !== "choice" &&
         typeof sample.answer === "string" &&
         sample.answer.length >= 3
@@ -122,7 +116,7 @@ test("PR #54 all 50 cards pin sample.source, forbid *_excerpt raw keys, and prev
           `${id}.samples[${idx}].explanation leaks answer`,
         );
         assert.ok(
-          !(sample.alt ?? "").includes(sample.answer),
+          !alt.includes(sample.answer),
           `${id}.samples[${idx}].alt leaks answer`,
         );
       }
@@ -135,7 +129,7 @@ test("PR #54 all 50 cards pin sample.source, forbid *_excerpt raw keys, and prev
         seenExplanations.add(sample.explanation);
       }
 
-      for (const field of ["prompt", "explanation", "license"]) {
+      for (const field of ["prompt", "explanation", "license"] as const) {
         if (typeof sample[field] === "string") {
           assert.doesNotMatch(
             sample[field],
@@ -168,33 +162,32 @@ test("PR #54 key regression fixes remain intact", () => {
   assert.equal(b3.sampleAccess.status, "restricted");
   assert.equal(b3.sampleSet, undefined);
 
-  const mls = loadCard("mls-bench");
-  assert.ok("task_description.md" in mls.sampleSet.samples[0].raw);
-  assert.ok("score_spec.py" in mls.sampleSet.samples[0].raw);
+  const mls = readBenchmarkSampleFixture("mls-bench").samples[0].raw;
+  assert.ok(mls && typeof mls === "object");
+  assert.ok("task_description.md" in mls);
+  assert.ok("score_spec.py" in mls);
 
-  const ptb = loadCard("posttrainbench");
-  assert.ok((ptb.sampleSet.samples[0].raw as string).includes("\n"));
+  const ptb = readBenchmarkSampleFixture("posttrainbench").samples[0].raw;
+  assert.ok(typeof ptb === "string" && ptb.includes("\n"));
 
-  const osw = loadCard("osworld");
-  assert.ok("config" in osw.sampleSet.samples[0].raw);
-  assert.ok("postconfig" in osw.sampleSet.samples[0].raw.evaluator);
+  const osw = readBenchmarkSampleFixture("osworld").samples[0].raw;
+  assert.ok(osw && typeof osw === "object" && "evaluator" in osw);
+  assert.ok("config" in osw);
+  assert.ok(osw.evaluator && typeof osw.evaluator === "object" && "postconfig" in osw.evaluator);
 
-  const apiBank = loadCard("api-bank");
-  assert.ok(apiBank.sampleSet.samples.length >= 2);
+  assert.ok(readBenchmarkSampleFixture("api-bank").samples.length >= 2);
 
-  const mw = loadCard("mobileworld");
-  assert.ok(mw.sampleSet.samples.length >= 3);
+  assert.ok(readBenchmarkSampleFixture("mobileworld").samples.length >= 3);
 
-  const ts = loadCard("toolsandbox");
-  assert.ok(ts.sampleSet.samples.length >= 2);
+  assert.ok(readBenchmarkSampleFixture("toolsandbox").samples.length >= 2);
 
-  const tb = loadCard("tau-bench");
-  assert.ok(tb.sampleSet.samples.some((s: any) => s.id.includes("airline")));
+  const tb = readBenchmarkSampleFixture("tau-bench");
+  assert.ok(tb.samples.some((sample) => sample.id.includes("airline")));
 
-  const tb2 = loadCard("tau2-bench");
-  assert.ok(tb2.sampleSet.samples.some((s: any) => s.id.includes("retail")));
-  assert.ok(tb2.sampleSet.samples.some((s: any) => s.id.includes("airline")));
+  const tb2 = readBenchmarkSampleFixture("tau2-bench");
+  assert.ok(tb2.samples.some((sample) => sample.id.includes("retail")));
+  assert.ok(tb2.samples.some((sample) => sample.id.includes("airline")));
 
-  const pb = loadCard("physicianbench");
-  assert.ok((pb.sampleSet.samples[0].raw as string).includes("## Deliverables"));
+  const pb = readBenchmarkSampleFixture("physicianbench").samples[0].raw;
+  assert.ok(typeof pb === "string" && pb.includes("## Deliverables"));
 });

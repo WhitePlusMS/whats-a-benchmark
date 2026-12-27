@@ -1,13 +1,9 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { entrySchema, sampleSchema } from "../src/content/schema";
+import { sampleSchema } from "../src/content/schema";
 
-const entry = entrySchema.parse(
-  JSON.parse(
-    readFileSync("content/benchmarks/swe-bench-verified.json", "utf8"),
-  ),
-);
+const entry = readBenchmarkFixture("swe-bench-verified");
 const sample = entry.sampleSet!.samples[0]!;
 
 test("SWE-bench task guides retain all four source records without answer patches", () => {
@@ -101,11 +97,7 @@ test("task guides can cite native source text and normalize line endings only", 
 });
 
 test("Terminal-Bench guides explain native instructions without replacing source prompts", () => {
-  const terminal = entrySchema.parse(
-    JSON.parse(
-      readFileSync("content/benchmarks/terminal-bench-4.json", "utf8"),
-    ),
-  );
+  const terminal = readBenchmarkFixture("terminal-bench-4");
   assert.equal(terminal.sampleSet!.samples.length, 4);
   for (const item of terminal.sampleSet!.samples) {
     assert.equal(item.prompt, item.raw);
@@ -131,10 +123,7 @@ test("Terminal-Bench guides explain native instructions without replacing source
 });
 
 test("语音条目默认在正常任务内容中显示实际字段和验收，官方游戏回放不冒充本地原始数据", () => {
-  const load = (id: string) =>
-    entrySchema.parse(
-      JSON.parse(readFileSync(`content/benchmarks/${id}.json`, "utf8")),
-    );
+  const load = readBenchmarkFixture;
   const banking = load("tau-banking-voice-aa");
   const bankDefault = banking.sampleSet?.samples[0];
   assert.equal(bankDefault?.id, "tau-banking-voice-task-012");

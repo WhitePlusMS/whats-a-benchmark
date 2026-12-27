@@ -1,0 +1,215 @@
+{
+  "id": "pope",
+  "status": "published",
+  "name": "POPE",
+  "publisher": "中国人民大学高瓴人工智能学院 RUC AI Box 作者团队",
+  "aliases": [
+    "Polling-based Object Probing Evaluation",
+    "POPE COCO"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "ruc-ai-box"
+  ],
+  "order": 27243,
+  "year": 2023,
+  "releaseDate": "2023-05-17",
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2305.10355v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/RUCAIBox/POPE",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://cocodataset.org/#explore?id=461331",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://www.flickr.com/photos/dougww/3955838224/",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "role": "access"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s8"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s9",
+        "s6",
+        "s7",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "分辨图中物体是否真的存在",
+      "tags": [
+        {
+          "ref": "visual-question-answering"
+        },
+        "幻觉评测"
+      ],
+      "version": "原始 COCO 协议（Random、Popular、Adversarial）；非 POPE v2",
+      "sourceLabels": {
+        "s1": "POPE 原始论文 v1",
+        "s2": "RUC AI Box 原项目",
+        "s3": "作者固定 Random 数据",
+        "s4": "COCO Explorer · 图像 ID 461331",
+        "s5": "COCO val2014 同题图像",
+        "s6": "Doug Waldron 的原照片及许可",
+        "s7": "照片 CC BY-SA 2.0",
+        "s8": "作者原始评分代码",
+        "s9": "题目仓库 MIT",
+        "s10": "Tether VisionPsy2 模型卡 · POPE (F1)"
+      },
+      "summary": "拿一张图反复问 AI 有没有某个东西，图上真有的物体和故意编的物体混着问，只让它答有或没有，按答对算分。",
+      "task": "给定图像和针对某个物体的存在性问题，回答 yes 或 no。",
+      "instructions": {
+        "input": "同题图像和一条是否含有指定物体的问题。",
+        "output": "一条二元 yes/no 答案。",
+        "environment": "按作者标注的正例及构造的负例评分。Random 随机抽取负例，Popular 侧重常见物体，Adversarial 侧重与图中物体共现的类别。"
+      },
+      "dataset": {
+        "summary": "COCO val2014 实例图像和作者构造的是非题。",
+        "scale": [
+          "这里对应原版 COCO 500 张抽样图；每种负例协议有 3,000 条问答。"
+        ],
+        "splits": [
+          "Random、Popular、Adversarial 是评测协议，不是训练、验证或测试划分。站内例题来自 Random。"
+        ],
+        "fields": [
+          "question_id",
+          "image",
+          "text",
+          "label"
+        ],
+        "files": [
+          "output/coco/coco_pope_random.json：JSONL，文件后缀为 .json。"
+        ]
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "题目仓库 MIT；同题照片《“Suggestions”》由 Doug Waldron 拍摄，CC BY-SA 2.0。",
+        "scope": "本站仅展示经单独核对署名与权利的这一张 COCO JPEG。",
+        "boundaries": [
+          "本站不裁切或重新编码 COCO 原始发布 JPEG，不把数据或代码许可套用到其他图。"
+        ]
+      },
+      "examples": "两条真实 Random 问答共用同一张 COCO 图，每条均附参考答案。",
+      "scoring": {
+        "name": "F1（yes 为正类）",
+        "description": "按二元分类计算 yes 的精确率和召回率，取调和平均；脚本同时报告准确率、精确率、召回率和 yes 的比例。"
+      },
+      "limits": [
+        {
+          "text": "只测试被问到的物体是否存在，不直接衡量长描述中的其他类型幻觉。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "负例选择会改变题目难度；不同协议的数值不能无条件合并比较。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "日期为 arXiv v1 的首次公开日。本站两例来自作者固定版本的原始 COCO Random 文件，不声称出现在某一个模型的运行轨迹中。",
+          "refs": [
+            "s1",
+            "s3",
+            "s10"
+          ]
+        }
+      }
+    }
+  }
+}

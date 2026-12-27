@@ -1,0 +1,210 @@
+{
+  "id": "personamem-v2",
+  "status": "published",
+  "name": "PersonaMem-v2",
+  "publisher": "PersonaMem-v2 论文作者团队",
+  "aliases": [
+    "PersonaMem v2"
+  ],
+  "kind": "derivative",
+  "categoryId": "context",
+  "brandIds": [
+    "personamem-maintainer"
+  ],
+  "order": 1710,
+  "year": 2025,
+  "releaseDate": "2025-12-07",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2512.06688",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/bowen-upenn/PersonaMem-v2",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s3",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "从长对话推断用户偏好",
+      "tags": [
+        {
+          "ref": "long-term-memory"
+        },
+        "偏好推断",
+        "个性化"
+      ],
+      "version": "论文定义版（初次公开日；数据修订需另行固定）",
+      "sourceLabels": {
+        "s1": "arxiv.org - PersonaMem-v2",
+        "s2": "github.com - PersonaMem-v2",
+        "s3": "huggingface.co - PersonaMem-v2",
+        "s4": "已实际读取的原始任务记录",
+        "s5": "固定版数据卡与 CC BY 4.0 许可",
+        "s6": "固定版文字评测 CSV（5,000 条）"
+      },
+      "summary": "从很长的模拟聊天记录中找出没有明说的个人偏好，再看 AI 的回答能否贴合这个人的需求。",
+      "task": "从多会话对话历史推断用户未必明说的偏好，并据此回答个性化问题。",
+      "instructions": {
+        "input": "模拟的多会话用户与助手对话历史，以及追加在历史末尾的当前问题；选择题模式另提供四个候选回答。",
+        "output": "选择题选出符合用户偏好的一个候选；开放式模式生成符合用户偏好的回答。",
+        "environment": "论文比较完整长上下文与逐段更新的压缩记忆；评测时需区分 32k / 128k 上下文、选择题与开放式设置。"
+      },
+      "dataset": {
+        "summary": "论文报告约 1,000 个合成用户角色、300 多种场景、20,000 多项偏好和最长约 128k token 的对话历史；固定版文字评测 CSV 有 5,000 条问答。",
+        "scale": [
+          "1,000个persona；300余场景；20,000余偏好",
+          "5,000个benchmark QA对；最多128k token上下文"
+        ],
+        "splits": [
+          "论文报告 benchmark 5,000、训练 18,000、验证 2,000 个问答对；训练与 benchmark 的 persona 不重叠。",
+          "固定发布版将文本和多模态分别列为 benchmark、train、val；不要把论文所报的训练与验证样本数外推到每个发布文件。"
+        ],
+        "fields": [
+          "persona_id",
+          "user_query",
+          "correct_answer",
+          "incorrect_answers",
+          "topic_query",
+          "preference",
+          "topic_preference",
+          "conversation_scenario",
+          "pref_type",
+          "related_conversation_snippet",
+          "who",
+          "updated",
+          "prev_pref",
+          "total_tokens_in_chat_history_32k",
+          "distance_from_related_snippet_to_query_32k",
+          "chat_history_32k_link"
+        ],
+        "files": [
+          "benchmark/text/benchmark.csv · 固定版文字评测（实读 5,000 条）"
+        ]
+      },
+      "requirements": [
+        "公开下载。运行长上下文评测时，须按记录路径读取对应 32k 或 128k 对话，并把当前 user_query 追加到末尾。图文历史另有配置。"
+      ],
+      "reuse": {
+        "license": "Bowen Jiang 等，PersonaMem-v2 作者数据集 CC BY 4.0；展示文字记录、部分历史消息和参考回答。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+        ]
+      },
+      "examples": "展示两条作者文字测试记录：一条从间接线索判断偏好，一条处理用户撤回历史偏好。",
+      "scoring": {
+        "name": "隐式个性化 accuracy（MCQ与open-ended分别评估）",
+        "description": "选择题判断四个候选中唯一的个性化答案；论文开放式评测由三个独立 GPT-5-Chat 裁判评估回答是否符合标注偏好。两种设置应分别报告。"
+      },
+      "limits": [
+        {
+          "text": "角色、偏好和对话为模型合成，作者未逐条人工核验，并提示仍可能保留刻板印象。结果不能直接当作真实用户长期满意度。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-10-19实际取得记录521；来源响应SHA-256 fef91bbe17463c588978850c703d657f9ca6bce7c03f479c5c6ff30520f6f0f3。HF rows不接受revision参数；观察到的仓库HEAD与本次响应分开记录，未声称已直接对照固定Parquet文件。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "2026-12-01 从作者固定 CSV 核对零起算第 0、34 条。第 0 条保留原数据入口和原始结构；两例默认展示相关历史用户消息与原题，参考回答折叠。从该修订读取文本评测共 5,000 条；未把历史文件、媒体或评测运行当作已复现。",
+          "refs": [
+            "s6",
+            "s5"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "日期依据：2025-12-07，arXiv v1首次提交日（论文公开日期；不等同数据开放日）。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

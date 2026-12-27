@@ -82,6 +82,21 @@ On-site examples depend on public availability and permissions. Each entry expla
 
 Corrections, suggestions for new benchmarks, and clearer sources are welcome through [GitHub Issues](https://github.com/WhitePlusMS/whats-a-benchmark/issues). Include the benchmark name, the information to add or correct, and an official source link.
 
+### Edit content locally
+
+1. From the repository root, run `npm run content -- new <id>` to create a draft. Use lowercase letters and digits separated by hyphens. The main record is `content/benchmarks/<id>/benchmark.json`, and its `id` must match the directory name. Fill in the task, metrics, official sources, and evidence using the template.
+2. Add `samples.json` in the same directory when you have examples. Record the original material, source and locator, license, and display content. Resolve example attachment paths against the benchmark's `assets/` directory. Shared license files live in `content/assets/licenses/`, and attachments listed in `sharedAssets` resolve under `content/assets/shared/`.
+3. Record publicly sourced scores by disclosure in `evaluations/<disclosure-id>.json`, with the source locator, evaluation conditions, and result rows. Store model identities in `content/models/` and category, tag, and brand dictionaries in `content/dictionaries/`. See the [GSM8K record](content/benchmarks/gsm8k/benchmark.json), [examples](content/benchmarks/gsm8k/samples.json), and [scores](content/benchmarks/gsm8k/evaluations/meta-llama31.json).
+4. Run `npm run content -- review <id>` to prepare a review record. Verify the facts, permissions, and publication scope. After review, run `npm run content -- publish <id>` to update the status and `npm run validate` to check the content.
+
+Run `npm run content -- help` for the command list. Use `draft <id>` to return a card to draft or `archive <id> [reason]` to archive it. Before removing a card, use `check-delete <id>` to check references and impact, then use `delete <id>` to remove its directory. Each subcommand starts with `npm run content --`.
+
+### Review files offline
+
+Run `node scripts/content-browser.mjs` from the repository root, then open the local `docs/schema-phase-0/full-files.html` in a browser. Search by benchmark name, ID, publisher, JSON path, or attachment path. Open any result to read the complete JSON, and use the attachment section to locate local media, licenses, and brand files.
+
+The Git-ignored HTML contains the complete JSON, including drafts and unpublished content, for local review. It works without a server or Internet connection. To keep attachment links working in an offline package, preserve the repository layout between `docs/schema-phase-0/full-files.html` and `content/`.
+
 Maintained by [WhitePlusMS](https://github.com/WhitePlusMS).
 
 [Logo and brand assets](assets/brand/README.md) · [Screenshots and promotional images](assets/README.md)

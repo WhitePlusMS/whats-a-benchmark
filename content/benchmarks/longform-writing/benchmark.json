@@ -1,0 +1,239 @@
+{
+  "id": "longform-writing",
+  "status": "published",
+  "name": "Longform Writing",
+  "publisher": "Samuel J. Paech / EQ-bench",
+  "aliases": [
+    "Longform Creative Writing Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "creation",
+  "brandIds": [
+    "eq-bench"
+  ],
+  "order": 651,
+  "year": 2025,
+  "releaseDate": "2026-02-19",
+  "verifiedAt": "2026-10-19",
+  "updatedAt": "2026-11-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/EQ-bench/longform-writing-bench",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://eqbench.com/creative_writing_longform.html",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/EQ-bench/longform-writing-bench/blob/main/core/scoring.py",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/EQ-bench/longform-writing-bench/tree/main/data",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://eqbench.com/results/creative-writing-longform/openrouter__pony-alpha_longform_report.html",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/EQ-bench/longform-writing-bench/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/data/longform_creative_writing_prompts_minimalist.json",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/EQ-bench/longform-writing-bench/blob/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/EQ-bench/longform-writing-bench/blob/main/README.md",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s8"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s3"
+    ],
+    "scoring": [
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "长篇故事的跨章节连贯创作",
+      "tags": [
+        "长篇创作",
+        "故事规划",
+        "叙事一致性",
+        {
+          "ref": "model-judge"
+        }
+      ],
+      "version": "v1.11；2026-02-19 更新",
+      "sourceLabels": {
+        "s1": "官方长篇仓库",
+        "s2": "官方长篇榜单",
+        "s3": "Longform 官方计分实现",
+        "s4": "Longform 官方规划、章节与评分模板",
+        "s5": "EQ-Bench Longform 官方模型报告",
+        "s6": "2026-10-19 核验的官方原始记录",
+        "s7": "2026-10-19 核验的官方原始记录",
+        "s8": "Longform Writing"
+      },
+      "summary": "给 AI 一句极简的故事提示，让它先列计划、写角色档案，再一章章写完整个中篇，最后交给另一个模型按细则打分。",
+      "task": "先头脑风暴、审视计划并建立角色档案，再逐章生成完整中篇故事。",
+      "instructions": {
+        "input": "简短故事提示，以及前序计划、角色档案和已写章节。",
+        "output": "故事计划、角色档案和连续八章正文。",
+        "environment": "官方流程含 5 个规划步骤和 8 个章节生成步骤，章节与整篇分别由模型评分。"
+      },
+      "dataset": {
+        "summary": "官方仓库提供提示模板、评分标准和运行代码；榜单提供长篇输出入口。",
+        "scale": [
+          "默认 8 章，每章约 1,000 词。"
+        ],
+        "splits": [
+          "同一故事从五步规划继续到八章；不是把章节随机划分成训练与测试，评分只汇总已完成且有可解析评分的任务。"
+        ],
+        "fields": [
+          "运行任务保存 chapter_judge_scores、final_judge_scores 和 chapter_staccato_index；聚合结果记录 overall_score_0_20、eqbench_longform_score_0_100、num_tasks_scored、num_tasks_total。"
+        ],
+        "files": [
+          "data/prompt1.txt–prompt5.txt 为五个规划步骤，prompt_chapter_first/intermediate/last.txt 控制首、中、末章。",
+          "criteria_weights.json 与 longform_negative_criteria_*.txt 控制权重和负指标；results/longform_bench_runs.json 保存运行、章节与评委结果。"
+        ]
+      },
+      "requirements": [
+        "按官方环境和提示顺序运行；复现时记录章节数与最终评分权重。"
+      ],
+      "reuse": {
+        "license": "MIT · 官方固定README的License章节明确声明；未发现将作者提示文件排除在外的条款。",
+        "scope": "所选五条作者原创极简提示，保留类别、标题、原始短种子与换行；不覆盖生成故事或外部模型报告。",
+        "boundaries": [
+          "仓库根LICENSE单文件请求404，许可依据是实际README声明，二者不混淆。",
+          "官方报告中的生成章节没有镜像。"
+        ]
+      },
+      "examples": "5条固定版本的完整短写作提示及原始换行可切换；README明确MIT许可，不包含模型生成故事或评分报告。",
+      "scoring": {
+        "name": "章节与整篇综合评分",
+        "description": "当前 v1.11 由 Sonnet 4.6 按 14 项 rubric 评章节与整篇，平均后给 0–100 分；Forced Poetry/Metaphor 加大权重并作 1.7 次幂处理，过量短单句段落触发章节降分。Length 与 Slop 不计入总分，Repetition/Degradation 另作风格和过程诊断。"
+      },
+      "limits": [
+        {
+          "text": "长篇计划和连续生成协议会影响结果；与 Creative Writing v3 的短提示任务不同。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本次核验官方说明与入口，没有运行评测或采集当前模型成绩。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“末日生存：食物短缺下的选择”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→5条；核验日期不是发布日期。",
+          "refs": [
+            "s6",
+            "s5",
+            "s7",
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-11-06 已对照固定来源核验：首条split对齐固定基础提示文件key1，不再冒称特定模型完整运行输入；题文不变。",
+          "refs": [
+            "s6"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "官方活页 v1.11（2026-02-19）使用 Claude Sonnet 4.6，逐章与整篇按 14 项文学 rubric 评价；不能沿用仓库旧 README 的 Sonnet 4 标签。",
+          "refs": [
+            "s2"
+          ]
+        },
+        "comparison": {
+          "text": "确认 NUM_CHAPTERS、裁判、criteria_weights、最终整篇权重及 num_tasks_scored；仅计分已完成任务，缺失覆盖不能被平均分掩盖。",
+          "refs": [
+            "s3",
+            "s1"
+          ]
+        },
+        "disclosure": {
+          "text": "官方仓库提供提示模板、评分标准和运行代码；榜单提供长篇输出入口。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "versionChanges": {
+          "text": "v1.1（2025-08-08）引入 metaphor 重点和短单句段落惩罚；v1.11 将裁判由 Sonnet 4 更新到 4.6。仓库 README 未同步裁判，当前榜单以活页版本为准。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

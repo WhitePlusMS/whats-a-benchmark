@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import { pilots } from "../src/content/interactivePilots";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
@@ -37,8 +38,10 @@ import { createDeferredDetailAnchor } from "../src/lib/deferredDetailAnchor";
 import type { SampleFile } from "../src/types/benchmark";
 const read = (p: string) =>
   readFile(new URL("../" + p, import.meta.url), "utf8");
-const source = JSON.parse(await read("content/benchmarks/ifeval.json"));
-const fixture: SampleFile = { benchmarkId: "ifeval", ...source.sampleSet };
+const source = readBenchmarkFixture("ifeval");
+const { sampleSet } = source;
+assert.ok(sampleSet);
+const fixture: SampleFile = { benchmarkId: "ifeval", ...sampleSet };
 const records = fixture.samples.map((s) => readIfevalRecord(s.raw)!);
 const c = (id: string, text: string, args: Record<string, unknown> = {}) =>
   checkIfevalRule(id, args, text);
@@ -54,7 +57,7 @@ const hashes = [
 test("IFEval retains six original raw records and historical retrieval date", () => {
   assert.equal(source.verifiedAt, "2026-12-01");
   assert.equal(source.releaseDate, "2023-11-14");
-  assert.equal(source.sampleSet.retrievedAt, "2026-10-19");
+  assert.equal(fixture.retrievedAt, "2026-10-19");
   assert.deepEqual(
     fixture.samples.map((s) => s.id),
     ifevalCases.map((c) => c.sampleId),

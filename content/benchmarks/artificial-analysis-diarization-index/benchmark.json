@@ -1,0 +1,170 @@
+{
+  "id": "artificial-analysis-diarization-index",
+  "status": "published",
+  "name": "Artificial Analysis Diarization Index",
+  "publisher": "Artificial Analysis",
+  "aliases": [
+    "AA Diarization Index",
+    "AA 说话人分离指数"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "artificial-analysis"
+  ],
+  "order": 30120,
+  "year": 2026,
+  "releaseDate": "2026-12-10",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://cdn.sanity.io/files/6vfeftx9/articles/cf0bcac28570fb352c85d57a5e97e9f0122f6824.mp3",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://artificialanalysis.ai/methodology/speech-to-text#diarization-evaluation",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s1"
+    ],
+    "dataset": [
+      "s3"
+    ],
+    "scoring": [
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "aa-wer",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "entryId": "notsofar-1",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "多人对话的说话人归属错误率",
+      "tags": [
+        "说话人分离",
+        "会议转写"
+      ],
+      "version": "v1.1",
+      "sourceLabels": {
+        "s1": "v1.1 发布与三段示例",
+        "s2": "Microsoft NOTSOFAR-1 会议节选",
+        "s3": "WDER 与人数分组"
+      },
+      "summary": "AI 转写多人英语对话，给每个词标注说话人，再与参考标注对照，统计分错或漏标的比例。",
+      "task": "根据语音时间和说话人标签检查逐词归属。",
+      "instructions": {
+        "input": "英语多人对话音频，不提示说话人数。",
+        "output": "带时间和说话人标签的转写。",
+        "environment": "用参考词所在的时段检查对应说话人。"
+      },
+      "dataset": {
+        "summary": "包含私有对话和 Microsoft NOTSOFAR-1 会议样本。",
+        "scale": [
+          "97 段英语对话，合计约 6.8 小时，每段有 2 至 8 人。"
+        ],
+        "splits": [],
+        "fields": [
+          "参考词",
+          "发言时段",
+          "说话人"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可听作者示例。完整对话和逐词对齐标注未全部公开。"
+      ],
+      "reuse": {
+        "license": "Microsoft NOTSOFAR-1 示例标注 CC BY 4.0。",
+        "scope": "仅摘录官方对示例的说明，会议录音保留微软数据集的来源标注。",
+        "boundaries": [
+          "仅链接该段录音，许可范围不扩展至私有对话。"
+        ]
+      },
+      "examples": "可试听三段公开录音中的会议片段。发布方未提供这段录音的逐词答案，也未用它计分。",
+      "scoring": {
+        "name": "词级说话人归属错误率 WDER",
+        "description": "参考词归错人或未匹配到说话人都算错。v1.1 中，如果多人和一个词重叠的时间并列最长，只有正确说话人在其中，且所有并列者在该词期间都确实发言，才算正确。分别计算 2 人、3 至 4 人、5 至 8 人三组的错误率，再取等权平均。"
+      },
+      "limits": [
+        {
+          "text": "文字识别正确仍可能认错发言人。WDER 和转录词错误率 WER 衡量的错误不同。",
+          "refs": [
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "aa-wer": {
+          "label": "AA-WER",
+          "detail": "AA-WER 检查转写的词是否正确，WDER 检查词归给了谁。"
+        },
+        "notsofar-1": {
+          "label": "NOTSOFAR-1",
+          "detail": "第三段试听来自微软会议语料，未用于计算该指数。"
+        }
+      }
+    }
+  }
+}

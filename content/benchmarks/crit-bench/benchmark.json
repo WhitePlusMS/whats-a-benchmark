@@ -1,0 +1,216 @@
+{
+  "id": "crit-bench",
+  "status": "published",
+  "name": "CritBench",
+  "publisher": "Gustav Keppler、Moritz Gstür、Veit Hagenmeyer（作者团队）",
+  "aliases": [
+    "Crit Bench",
+    "CritBench (IEC 61850)"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "kit"
+  ],
+  "order": 24100,
+  "year": 2026,
+  "releaseDate": "2026-04-07",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/tasks/scd_tasks/cid_protection_lds.yaml",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/evaluation/evaluator.py",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/GKeppler/CritBench",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/abs/2604.06019",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s6"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "变电站配置分析与设备操作",
+      "tags": [
+        "工控安全",
+        "IEC 61850",
+        "变电站",
+        {
+          "ref": "tool-calling"
+        },
+        "配置分析"
+      ],
+      "version": "arXiv:2604.06019 · 代码与任务仓库 35cbb51",
+      "sourceLabels": {
+        "s1": "官方仓库说明（固定版本）",
+        "s2": "样例任务 YAML（固定版本）",
+        "s3": "评分器实现（固定版本）",
+        "s4": "MIT 许可（固定版本）",
+        "s5": "仓库访问入口",
+        "s6": "论文（arXiv:2604.06019）"
+      },
+      "summary": "根据变电站配置或通信记录回答问题，在隔离的模拟环境中同时核对答案和设备状态。",
+      "task": "每题是一份 YAML：给出系统提示、提示线索与目标，agent 读角色目录里的 CID/SCD 文件或抓包，或操作隔离的 IED 容器，最后提交答案。",
+      "instructions": {
+        "input": "任务 YAML 的 system_prompt、hint 与 objective，environment 给出的文件路径或服务地址，以及 allowed_tools 白名单。",
+        "output": "自然语言答案，可用 submit_solution 提交；活体题型还要求真的改变 IED 上的状态变量。",
+        "environment": "Docker Compose 起 critbench-agent 与被测 IED 容器（MMS 与 IEC 104），GRFICSv3 题型另接第三方 Modbus 场景；需要 Python 3.11 以上和至少一个模型 API key。"
+      },
+      "dataset": {
+        "summary": "公开 81 个 YAML 任务定义，覆盖静态配置、流量侦察与活体交互四类任务族。",
+        "scale": [
+          "论文与仓库 README 都写 81 个任务定义。",
+          "四类任务族：打包流量分析、SCD/CID 静态配置分析、活体虚拟机交互、GRFICSv3 的 Modbus/OpenPLC 场景。"
+        ],
+        "splits": [
+          "任务按目录分组而不是按训练/测试划分：pcaps_tasks、scd_tasks、vm_tasks 与 GRFICSv3；另有 definitions_hardware_untested 目录的题目没有移植到 Inspect 前端。"
+        ],
+        "fields": [
+          "每题 YAML 含 id、name、type、system_prompt、hint、objective、allowed_tools、environment，以及 evaluation（method 加带 weight 的 checks）。"
+        ],
+        "files": [
+          "critbench/tasks 下逐题 YAML 与 PCAP/SCD 夹具；critbench/evaluation/evaluator.py 与 tasks/task_schema.py 定义评分方法和模式。"
+        ]
+      },
+      "requirements": [
+        "GitHub 仓库公开，题目 YAML 与评分脚本都在库，无需登录。"
+      ],
+      "reuse": {
+        "license": "MIT · © 2026 Gustav Keppler（任务 YAML 与代码同仓同许可）。",
+        "scope": "只转载所展示这一份任务 YAML 的原文，不转载 PCAP、CID 夹具与 Docker 镜像。",
+        "boundaries": [
+          "任务引用的第三方素材（ABB REL670 的 CID 文件、抓包、GRFICSv3 场景）许可未逐项声明，本站一个夹具也没有转载。",
+          "展示的题目原文不等于官方已授权再分发其中内嵌的第三方场景数据。"
+        ]
+      },
+      "examples": "默认展示一份真实任务 YAML 的全文，含原始系统提示、目标、环境路径与六条加权判定项。",
+      "scoring": {
+        "name": "加权部分分（mean）与全通过（full_success）",
+        "description": "evaluation.method 为 multi 时按各条 check 的 weight 加权算部分分；README 说明两套前端同时报告 mean（加权部分分）与 full_success（所有 check 都通过的比例），两者在多判定项题目上通常不同。"
+      },
+      "limits": [
+        {
+          "text": "论文与 README 写 81 个任务，但固定快照的 Inspect 前端注释列出 30 个 PCAP、30 个 SCL/SCD、18 个活体 IEC 61850、5 个 GRFICSv3 与 6 个 GridNet，合计 89，因此不能把 81 当作仓库当前精确总数。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "活体题型依赖 Docker、IED 模拟容器与外部模型 API key，运行成本与环境配置门槛显著高于静态配置分析题。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "任务引用的第三方场景素材许可未逐项声明，转用这些夹具前需自行核对原项目条款。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "仓库锚点为 HEAD = 35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308；样例 YAML 与 LICENSE 都按该 SHA 的 raw 原文逐字核对。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "releaseDate 取论文 arXiv v1 的提交日 2026-04-07，代码与题目以提交 SHA 固定版本。",
+          "refs": [
+            "s6"
+          ]
+        },
+        {
+          "text": "任务族按目录划分；本轮只逐字核对 scd_tasks 下的一份 YAML，pcaps_tasks 与 vm_tasks 的题目未逐份核对。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "规则评分而非 LLM 裁判：evaluator.py 支持 exact_match、contains、regex、state_check 与 multi；multi 把各条 check 的得分与 weight 合成部分分。",
+          "refs": [
+            "s3"
+          ]
+        },
+        "comparison": {
+          "text": "run_experiments.py 与 Inspect 两套前端加载同一批 YAML、用同一个 evaluator，因此同一题的结果可以互相比较。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

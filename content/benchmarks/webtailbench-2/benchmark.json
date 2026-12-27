@@ -1,0 +1,167 @@
+{
+  "id": "webtailbench-2",
+  "status": "published",
+  "name": "WebTailBench V2",
+  "publisher": "Microsoft（Fara 团队）",
+  "aliases": [
+    "WebTailBench2",
+    "WTB v2",
+    "WebTailBench 2"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "microsoft-ai"
+  ],
+  "order": 24608,
+  "year": 2026,
+  "releaseDate": "2026-05-12",
+  "verifiedAt": "2026-12-03",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/microsoft/WebTailBench",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://microsoft.github.io/fara/docs/webtailbench_v1_v2_diff.html",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/microsoft/fara/tree/a675d6d61c41c47ae87bacefeab22caad18e3e84/webeval/data/example_trajectory",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://allenai.org/papers/molmoweb2#page=10",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实网站上的多步跨站操作",
+      "tags": [
+        "网页操作",
+        "多步任务",
+        "逐项验收"
+      ],
+      "version": "v2 / test_v2",
+      "sourceLabels": {
+        "s1": "Microsoft 数据卡与版本历史",
+        "s2": "v2 原始测试文件（固定版）",
+        "s3": "Microsoft v1 / v2 对照",
+        "s4": "独立历史运行夹：不同题与历史评分，不是 v2 复跑",
+        "s5": "Ai2 正式报告表 6"
+      },
+      "summary": "在真实网站上逐步完成订机票或比价等委托，评审对照预先写好的要求逐项核对结果。",
+      "task": "按自然语言给出的目标和约束查找信息或完成操作。",
+      "instructions": {
+        "input": "英文任务、网站界面与当前网页状态。",
+        "output": "在网页完成要求，或提交包含各项所需事实的答复。",
+        "environment": "真实网站可能更新；v2 刷新题面和预置评分规则，不含独立拒答划分。"
+      },
+      "dataset": {
+        "summary": "Microsoft 公开 v2 题面及同题预置评分规则。",
+        "scale": [
+          "test_v2 为 609 条任务。"
+        ],
+        "splits": [
+          "单独的拒答划分并不属于这里展示的 v2 能力题。"
+        ],
+        "fields": [
+          "原始表含 benchmark、id、task_summary、precomputed_rubric。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "选择 test_v2 查看常规能力评测题；历史版本不可替代新版规则。"
+      ],
+      "reuse": {
+        "license": "作者数据卡标记 MIT。",
+        "scope": "站内展示一条 v2 原始测试记录及中文说明。",
+        "boundaries": [
+          "不搬运外部网页截图；旧运行资料只作为独立历史证据。"
+        ]
+      },
+      "examples": "可直接查看作者 v2 的百老汇查询题及同题验收项目。",
+      "scoring": {
+        "name": "过程通过率、结果通过率",
+        "description": "过程通过率统计轨迹评分超过规则阈值的任务比例，不是部分分均值；结果通过率另按任务最终状态判定。"
+      },
+      "limits": [
+        {
+          "text": "网站内容会变化。Ai2 的日期刷新文件是其下游维护快照，不是微软的新正式版本，也不等于所有结果都用同一快照。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "Ai2 报告表 6：MolmoWeb2-27B（RL）的过程通过率 67.2%、结果通过率 41.6%；该评测把 Universal Verifier 的 o4-mini 评分后端换成 GPT-6 Luna。引用的 Fara1.5 成绩属微软 v1.5，不作同版本对比。",
+          "refs": [
+            "s5"
+          ]
+        }
+      }
+    }
+  }
+}

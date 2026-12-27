@@ -1,0 +1,167 @@
+{
+  "id": "tinkerbench",
+  "status": "published",
+  "name": "TinkerBench",
+  "publisher": "Thinking Machines Lab / Proximal",
+  "aliases": [
+    "TinkerBench-AA"
+  ],
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "agents",
+  "brandIds": [
+    "thinking-machines-lab"
+  ],
+  "order": 30050,
+  "year": 2026,
+  "releaseDate": "2026-12-18",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://thinkingmachines.ai/news/tinkerbench/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://artificialanalysis.ai/evaluations/tinkerbench-aa#example-tasks",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/instruction.md",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/environment/workspace/examples/scenes/00.png",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/thinking-machines-lab/tinkerbench/blob/ecfd46f751729b53bcdff19cbdfd5e91e2526a2a/tasks/svg-reconstruction/environment/workspace/examples/scenes/00.svg",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s3",
+      "s2",
+      "s6"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s6"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s6"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "预算内的小模型训练",
+      "tags": [
+        "模型微调",
+        "成本优化"
+      ],
+      "version": "公开任务 v1.0 与 AA 评测 v1.2",
+      "sourceLabels": {
+        "s1": "Thinking Machines 发布与评分",
+        "s2": "AA 执行设置与案例",
+        "s3": "SVG 重建任务书",
+        "s4": "训练示例 00.png",
+        "s5": "配对参考 00.svg",
+        "s6": "AA 方法页 · TinkerBench v1.2"
+      },
+      "summary": "AI 在预算内训练一个小模型，再用训练时没见过的题目检查它的答题质量和使用成本。",
+      "task": "在预算内选择底模、准备数据、微调并交付学生模型。",
+      "instructions": {
+        "input": "训练预算、任务说明和可用示例。",
+        "output": "将训练后模型的检查点地址写入 model.json，供评测程序加载模型。",
+        "environment": "公开 SVG 任务的训练预算为 250 美元。AA 采用 v1.2，在 Stirrup 中每次最多运行 22 小时。"
+      },
+      "dataset": {
+        "summary": "训练示例展示输入和目标输出，评测另用未参与训练的数据。",
+        "scale": [
+          "共 20 项任务，其中 10 项公开。作者每项独立运行 3 次，AA 的 v1.2 每项运行 2 次。"
+        ],
+        "splits": [],
+        "fields": [
+          "任务书",
+          "训练示例",
+          "模型检查点"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可读公开任务库和 AA 案例，部分评测任务未公开。"
+      ],
+      "reuse": {
+        "license": "未确认全部训练材料的统一授权。",
+        "scope": "仅展示模型地址的填写示例，图片和矢量文件见原任务。",
+        "boundaries": [
+          "原图及参考文件均链接至作者仓库。"
+        ]
+      },
+      "examples": "可对照示例图片、对应的 SVG 文件和训练任务规定的交付格式。",
+      "scoring": {
+        "name": "Pareto Lift",
+        "description": "把任务表现和推理效率作为两个坐标轴。以原模型尚未覆盖的面积为分母，以微调后新增覆盖的面积为分子，换算成百分制。没有改善得 0 分，填满原有空白得 100 分。最后对各次运行和任务取平均。"
+      },
+      "limits": [
+        {
+          "text": "AA 自行运行智能体，执行框架与原榜有差异，两个榜的分数需要分开看。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

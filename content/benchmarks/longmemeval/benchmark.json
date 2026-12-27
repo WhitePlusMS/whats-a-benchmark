@@ -1,0 +1,233 @@
+{
+  "id": "longmemeval",
+  "status": "published",
+  "name": "LongMemEval",
+  "publisher": "UCLA 与 Tencent AI Lab Seattle 作者团队（论文另列 UCSD 署名）",
+  "aliases": [
+    "LongMemEval-S",
+    "LongMemEval-M",
+    "LongMemEval Oracle"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "brandIds": [
+    "tencent"
+  ],
+  "order": 1600,
+  "year": 2024,
+  "releaseDate": "2024-10-14",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2410.10813",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/xiaowu0162/LongMemEval",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/xiaowu0162/LongMemEval-V2",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2410.10813v1",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf",
+      "role": "paper"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py",
+      "role": "code"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py",
+      "role": "code"
+    },
+    {
+      "id": "s10",
+      "url": "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_retrieval_metrics.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s5",
+      "s7"
+    ],
+    "scoring": [
+      "s1",
+      "s8",
+      "s9",
+      "s10",
+      "s6"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s7"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "跨多场对话的长期记忆与更新",
+      "tags": [
+        {
+          "ref": "long-term-memory"
+        },
+        "信息更新",
+        "跨会话"
+      ],
+      "version": "原版评测；案例采用 2025 年清理版 Oracle 数据",
+      "sourceLabels": {
+        "s1": "arxiv.org - LongMemEval",
+        "s2": "github.com - LongMemEval",
+        "s3": "github.com - LongMemEval",
+        "s4": "arXiv v1 HTML affiliations",
+        "s5": "已实际读取的原始任务记录",
+        "s6": "ICLR 2025 正式论文",
+        "s7": "作者清理版数据卡与分组",
+        "s8": "固定版 QA 裁判代码",
+        "s9": "固定版 QA 汇总代码",
+        "s10": "固定版检索汇总代码"
+      },
+      "summary": "在数十至数百次聊天中找回早期信息，分辨哪些说法后来被更正，资料不足时应说明无法回答。",
+      "task": "针对长时间交互记录回答记忆相关问题。",
+      "instructions": {
+        "input": "多段带日期的用户与助手历史会话，以及针对历史信息的问题；可按具体系统采用检索或直接读取上下文。",
+        "output": "根据历史回答问题；对没有足够依据的问题应弃答。评测将回答与参考答案比较。",
+        "environment": "S、M 提供不同长度的历史；Oracle 只含已标注的证据会话，不保证按时间排列。"
+      },
+      "dataset": {
+        "summary": "使用相同 500 道问题观察不同历史长度下的记忆能力。Oracle 只保留证据会话，不是完整长历史。",
+        "scale": [
+          "500个问题；LongMemEval-S每题约115k tokens",
+          "LongMemEval-M每题500个会话、约1.5M tokens",
+          "固定 Oracle 实读 500 条，含 30 道弃答题。"
+        ],
+        "splits": [
+          "S 和 M 为同一评测的不同历史长度配置；oracle 文件只包含证据会话，不是完整长历史。"
+        ],
+        "fields": [
+          "固定oracle文件字段：question_id、question_type、question、answer、question_date、haystack_session_ids、haystack_sessions、haystack_dates、answer_session_ids。",
+          "这是oracle发布文件的列清单，S/M完整长历史的文件、长度与运行配置另行固定。"
+        ],
+        "files": [
+          "longmemeval_oracle.json：固定修订98d7416c24c778c2fee6e6f3006e7a073259d48f，500条记录；不能将Oracle取样输入直接说成115k或1.5M tokens的完整上下文。"
+        ]
+      },
+      "requirements": [
+        "原有固定 Oracle JSON 可直接读取；作者的数据卡另列 S/M 清理版。"
+      ],
+      "reuse": {
+        "license": "LongMemEval作者数据集卡标注MIT；展示oracle公开记录的字段投影。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+        ]
+      },
+      "examples": "展示原版评测的两条 Oracle 记录：按时间回忆最先发生的事，以及在历史说法更新后回答当前状态。",
+      "scoring": {
+        "name": "问答正确率与弃答准确率；检索另报 Recall@k、NDCG@k",
+        "description": "官方脚本由模型裁判逐题判断回答正确性，弃答题计入问答并另报准确率；检索汇总排除这 30 题。"
+      },
+      "limits": [
+        {
+          "text": "Oracle 已给出证据会话，不能代表含干扰历史的 S/M；跨系统比较还要对齐裁判和可用历史。",
+          "refs": [
+            "s1",
+            "s2",
+            "s6"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-10-19实际取得记录gpt4_2655b836；来源响应SHA-256 821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c。来源文件commit/revision及原始字节哈希见本轮逐项取证。 展示字段、附件及省略范围见样例，未运行任务、训练或评测。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "实读固定 Oracle JSON 的 500 道问题，对照原始日期、各会话索引和证据轮次；保留 Oracle 原数组顺序，不把展示误作一次模型运行。",
+          "refs": [
+            "s5",
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "官方脚本将 GPT-4o 裁判映射到 gpt-4o-2024-08-06。",
+          "refs": [
+            "s8"
+          ]
+        },
+        "versionChanges": {
+          "text": "2024-10-14 是 arXiv 初版提交日；作者于 2025 年 9 月清理历史会话。这里展示清理版 Oracle，和独立的 LongMemEval-V2 不混用。",
+          "refs": [
+            "s1",
+            "s2",
+            "s7"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -496,12 +496,26 @@ test("首页只请求附近标识，滚动到远处后可以加载和解码", as
   const count = await requests();
   assert.ok(count > 0 && count < 80, `首页首批请求了 ${count} 张本地标识`);
   const target = marks.filter({ hasNot: page.locator("img") }).last();
-  const handle = await target.elementHandle({ timeout: 5000 });
-  assert.ok(handle);
-  await handle.scrollIntoViewIfNeeded();
-  const image = await handle.waitForSelector("img", { timeout: 5000 });
-  assert.ok(image);
-  await image.evaluate(node => (node as HTMLImageElement).decode());
+  // 水合可能替换卡片节点。用同一张卡的地址和标识序号定位，加载后不再按“没有 img”筛选。
+  const { href, index } = await target.evaluate(node => {
+    const card = node.closest(".benchmark-card");
+    if (!card) throw new Error("未找到标识所属卡片");
+    return {
+      href: card.querySelector("a.card-title")?.getAttribute("href"),
+      index: Array.from(card.querySelectorAll(".publisher-logo")).indexOf(node),
+    };
+  }, undefined, { timeout: 5000 });
+  assert.ok(href && index >= 0);
+  const logo = page.locator(".benchmark-card").filter({
+    has: page.locator(`a.card-title[href="${href}"]`),
+  }).locator(".publisher-logo").nth(index);
+  await logo.scrollIntoViewIfNeeded({ timeout: 5000 });
+  const image = logo.locator("img");
+  await image.waitFor({ state: "attached", timeout: 5000 });
+  await image.evaluate(node => {
+    if (!(node instanceof HTMLImageElement)) throw new Error("未找到标识图片");
+    return node.decode();
+  });
   assert.match(await page.locator('.benchmark-card img[src^="/logos/"]').first().getAttribute("src") ?? "",
     /\.[a-f0-9]{16}\.(svg|webp|png|jpe?g)$/);
 });

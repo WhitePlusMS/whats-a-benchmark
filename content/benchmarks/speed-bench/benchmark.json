@@ -1,0 +1,228 @@
+{
+  "id": "speed-bench",
+  "status": "published",
+  "name": "SPEED-Bench",
+  "publisher": "SPEED-Bench 论文作者团队；NVIDIA AIPerf 提供集成支持",
+  "aliases": [
+    "SPEED-Bench (AIPerf dataset)",
+    "AIPerf SPEED-Bench（集成称呼，不是独立基准）"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "infra-perf",
+  "brandIds": [
+    "nvidia"
+  ],
+  "order": 1790,
+  "year": 2026,
+  "releaseDate": "2026-02-10",
+  "verifiedAt": "2026-10-19",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2604.09557",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2604.09557v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://docs.nvidia.com/aiperf/dev/tutorials/datasets-inputs/profile-with-speed-bench-dataset",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/ai-dynamo/aiperf/blob/main/docs/tutorials/speed-bench.md",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/nvidia/SPEED-Bench/blob/fa4e669bee2a4393c56aa8ed05a7c667897f9590/qualitative/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/bigcode/humanevalpack/resolve/9a41762f73a8cb23bb5811b73d5aab164efcf378/go/test-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/bigcode/humanevalpack/raw/9a41762f73a8cb23bb5811b73d5aab164efcf378/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/nvidia/SPEED-Bench",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s8"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s8",
+      "refs": [
+        "s8",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "推测解码的实际加速比与吞吐",
+      "tags": [
+        {
+          "ref": "inference-performance"
+        },
+        "推测解码",
+        "吞吐量",
+        "服务评测"
+      ],
+      "version": "arXiv v1 首次提交日为2026-02-10（ID月份虽为2604，但以官方提交历史为准）；当前页面 v2 于2026-05-28 修订，论文与 AIPerf 集成版本需分别记录。",
+      "sourceLabels": {
+        "s1": "SPEED-Bench 论文与修订历史",
+        "s2": "SPEED-Bench 论文首版 · 固定 arXiv v1",
+        "s3": "NVIDIA AIPerf 的 SPEED-Bench 数据集说明",
+        "s4": "NVIDIA AIPerf 集成文档",
+        "s5": "实际原始任务、数据或许可依据",
+        "s6": "实际原始任务、数据或许可依据",
+        "s7": "实际原始任务、数据或许可依据",
+        "s8": "NVIDIA SPEED-Bench 数据卡"
+      },
+      "summary": "用编程、数学和问答请求测试推测解码，比较不同负载下每次接受的草稿长度和每秒输出量。",
+      "task": "将不同领域的真实提示词发送给推理服务，测量推测解码的草稿接受情况，并在不同输入长度和并发下比较吞吐或加速效果。",
+      "instructions": {
+        "input": "Qualitative 部分提供编码、数学、问答等 11 类提示词；Throughput 部分按输入长度和输出熵分组。另需指定目标模型、推测解码方法及服务负载。",
+        "output": "模型生成文本及推测解码接受长度、吞吐或相对基线的加速等测量结果；该基准主要评估推理性能，不以题目答对率作为统一主指标。",
+        "environment": "使用目标模型与推理服务，在不同并发和输入长度下测量；论文使用生产级推理引擎，NVIDIA AIPerf 提供集成。需记录硬件、引擎、采样与基线配置。"
+      },
+      "dataset": {
+        "summary": "SPEED-Bench 包含侧重语义覆盖的 Qualitative 部分和面向不同负载的 Throughput 部分；数量及配置以数据版本为准。",
+        "scale": [
+          "NVIDIA AIPerf 文档列出 Qualitative 共 880 条、11 个领域，每类 80 条。",
+          "AIPerf 文档列出 1K、2K、8K、16K、32K 输入长度各 1,536 条，以及 100K 输入长度 384 条；这些是文档所列集成配置。"
+        ],
+        "splits": [
+          "Qualitative 覆盖编码、数学、多语言、问答、检索增强生成、写作等领域；数据集查看器标为 qualitative / test。",
+          "Throughput 按输入长度和低、中、高输出熵分组，供不同负载与并发设置测量；不要与模型训练划分混同。"
+        ],
+        "fields": [
+          "question_id",
+          "category",
+          "sub_category",
+          "turns",
+          "source",
+          "src_id",
+          "difficulty",
+          "multiturn"
+        ],
+        "files": [
+          "Hugging Face 数据卡提供各配置及 Parquet 数据；部分来源提示词以占位符提供，需按对应来源条件恢复。"
+        ]
+      },
+      "requirements": [
+        "NVIDIA 数据集卡及部分记录可公开查看；完整提示词须遵守 NVIDIA Evaluation Dataset License Agreement 与各上游数据集条款。",
+        "AIPerf 文档说明部分上游提示词需重新获取，其中 HLE 需要单独接受访问条款并认证；具体访问条件以来源为准。"
+      ],
+      "reuse": {
+        "license": "本例Go/27代码前缀按HumanEvalPack固定版本MIT许可展示；实际解码该版本Parquet的Go/27，prompt与SPEED-Bench该行turns[0]逐字节一致（187字符）。NVIDIA数据集整体的Evaluation Dataset License Agreement另行适用，不扩大此例许可。",
+        "scope": "只展示已核对属于MIT上游HumanEvalPack的Go/27前缀及SPEED来源标识。",
+        "boundaries": [
+          "不宣称SPEED-Bench全部数据都采用MIT，不将此代码补全例当作性能测量结果。"
+        ]
+      },
+      "examples": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+      "scoring": {
+        "name": "接受长度 / 吞吐量 / 加速比",
+        "description": "按领域或负载报告草稿接受长度、输出吞吐及相对基线的加速比；比较时记录输入长度、并发、硬件、引擎及推测配置。"
+      },
+      "limits": [
+        {
+          "text": "SPEED-Bench 是基准数据集/评测，不是 AIPerf 工具本身。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "不同服务器、推测解码实现及性能配置下的数值不可直接横向比较。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-10-19直接取得实际记录speed-bench-go-27；已核对来源文件、版本或响应快照、记录定位与哈希。原前缀要求FlipCase反转字母大小写，示例Hello对应hELLO；函数体待补全。SPEED-Bench将它用作qualitative/coding工作负载，该记录没有参考实现，本站没有补写答案。raw保留原始turns、source与src_id=Go/27；已对照固定HumanEvalPack原文件确认该187字符前缀完全一致。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "2026-11-05 复核论文 v2、NVIDIA 数据卡与 AIPerf dev 文档；补充 Qualitative 和 Throughput 的具体构成及访问条件。集成文档数量按其所列配置记录，不推断所有论文版本相同。",
+          "refs": [
+            "s1",
+            "s3",
+            "s8"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "arXiv v1 首次提交日为2026-02-10（ID月份虽为2604，但以官方提交历史为准）；当前页面 v2 于2026-05-28 修订，论文与 AIPerf 集成版本需分别记录。",
+          "refs": [
+            "s2",
+            "s1",
+            "s3"
+          ]
+        }
+      }
+    }
+  }
+}

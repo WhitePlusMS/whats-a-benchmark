@@ -1,0 +1,224 @@
+{
+  "id": "semianalysis-agentx",
+  "status": "published",
+  "name": "SemiAnalysis AgentX 1.0",
+  "publisher": "SemiAnalysis",
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "infra-perf",
+  "brandIds": [
+    "semianalysis-editorial"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-08-24",
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "mixed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX#readme",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/ab357f7daa6ff2739ab24947caf2252125295584/inferencex-e2e/docs/agentx-standalone.md",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://inferencex.semianalysis.com/blog/agentx-inferencexv3-does-cuda-moat",
+      "role": "release"
+    },
+    {
+      "id": "s4",
+      "url": "https://inferencex.semianalysis.com/datasets",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://inferencex.semianalysis.com/about",
+      "role": "definition"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126/blob/23f152f6f0f9399a85901b89a6458def0ef16729/stats.txt",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/stats.txt",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/blob/8fecd2fc56694469f758f0afbbb6335ad3043740/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s10",
+      "url": "https://arxiv.org/html/2612.03253v1#S5",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s4",
+      "s5",
+      "s3"
+    ],
+    "instructions": [
+      "s2",
+      "s4",
+      "s5"
+    ],
+    "dataset": [
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+    ],
+    "scoring": [
+      "s2",
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s9",
+      "refs": [
+        "s9",
+        "s8",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s9"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s8",
+      "refs": [
+        "s8",
+        "s9"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "speed-bench",
+      "refs": [
+        "s4"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "多轮编程会话并发的延迟与吞吐",
+      "tags": [
+        {
+          "ref": "inference-performance"
+        },
+        "并发会话",
+        "前缀缓存"
+      ],
+      "version": "1.0",
+      "sourceLabels": {
+        "s1": "SemiAnalysis 官方结果仓库",
+        "s2": "AgentX 独立回放与指标说明",
+        "s3": "AgentX 1.0 发布公告（镜像）",
+        "s4": "工作负载构建与榜单测试（镜像）",
+        "s5": "AgentX 通用回放协议与指标（镜像）",
+        "s6": "Full 固定统计",
+        "s7": "256k 固定统计",
+        "s8": "256k 会话轨迹",
+        "s9": "256k 数据卡与许可",
+        "s10": "NVIDIA WeaveLayer 论文表 3"
+      },
+      "summary": "并发重放根据脱敏编程会话重建的请求，持续一小时，测量首字延迟、吞吐量和出错率。",
+      "task": "让多个会话并行运行，观察用户等待响应的时间、系统吞吐量与错误率。",
+      "instructions": {
+        "input": "去除原提示、代码和工具内容的会话轨迹，以及并发会话数和随机种子。",
+        "output": "AIPerf 用合成 token 重建各轮请求，通过流式接口记录响应时间、吞吐和错误。",
+        "environment": "官网榜单按并发档预热后测一小时。通用回放协议另列最低 900 秒、默认 1,800 秒，复测应注明具体时长。"
+      },
+      "dataset": {
+        "summary": "Full 和 256k 提供两种上下文规模，统计分别计入主代理和子代理的模型请求。",
+        "scale": [
+          "Full 有 393 条会话、98,827 次模型请求。限制上下文的版本有 393 条会话、68,266 次模型请求。"
+        ],
+        "splits": [
+          "数据卡中的 train 是文件加载标签，此处按会话回放工作负载。"
+        ],
+        "fields": [
+          "id 和 block_size 标明会话及块大小，requests 内含时间 t、输入输出长度和前缀块 hash_ids。"
+        ],
+        "files": [
+          "stats.txt",
+          "traces.jsonl"
+        ]
+      },
+      "requirements": [
+        "可读取公开统计和 JSONL。实际测速还需配置 AIPerf 和兼容的流式推理端点。"
+      ],
+      "reuse": {
+        "license": "256k 固定数据卡声明 Apache-2.0。",
+        "scope": "按 SemiAnalysis 公开轨迹摘录会话标识、块大小和长度统计。",
+        "boundaries": [
+          "数据集许可不自动覆盖官网可视化或第三方引擎的素材。"
+        ]
+      },
+      "examples": "比较相邻两次请求的共享前缀，按公开记录整理输入与验收依据。",
+      "scoring": {
+        "name": "首 token 延迟、输出间隔、吞吐和错误率",
+        "description": "同时比较首 token 等待时间、相邻输出 token 的时间间隔、端到端时延、输出吞吐量和错误率。延迟和错误率越低越好，吞吐量越高越好。"
+      },
+      "limits": [
+        {
+          "text": "合成内容保留调用形态，无法据此判断程序是否写对。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "NVIDIA 的 WeaveLayer 实验在 TP4、16 并发下报告每用户 565 token/s，每 GPU 共 30,667 token/s。后者含输入和输出，不能读成纯生成速度或样例单条请求的成绩。",
+          "refs": [
+            "s10"
+          ]
+        },
+        {
+          "text": "核对成绩时请查 SemiAnalysis 的 InferenceX 官方仓库。旧面板标有“非官方部署”，仅用来查阅历史方法。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      ],
+      "relations": {
+        "speed-bench": {
+          "label": "推理性能对照",
+          "detail": "AgentX 用带子代理和共享前缀的多轮会话衡量系统表现，横向比较需要对齐工作负载。"
+        }
+      }
+    }
+  }
+}

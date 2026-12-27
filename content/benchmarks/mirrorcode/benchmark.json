@@ -1,0 +1,230 @@
+{
+  "id": "mirrorcode",
+  "status": "published",
+  "name": "MirrorCode",
+  "publisher": "Epoch AI / METR",
+  "kind": "original",
+  "categoryId": "coding",
+  "brandIds": [
+    "epoch-ai"
+  ],
+  "order": 1150,
+  "year": 2026,
+  "releaseDate": "2026-06-29",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://epoch.ai/benchmarks/mirrorcode",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/epoch-research/MirrorCode",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2606.30182",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2606.30182v2#A4.SS2",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://epoch.ai/publications/mirrorcode-preliminary-results",
+      "role": "release"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/html/2606.30182v2#A6.F13",
+      "role": "paper"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py",
+      "role": "code"
+    },
+    {
+      "id": "s10",
+      "url": "https://github.com/util-linux/util-linux/tree/82ab7a2b175874c8af845fcbd376ac33b78e30be/tests/ts/cal",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s7"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5",
+        "s9",
+        "s10",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s7",
+      "refs": [
+        "s7",
+        "s8",
+        "s9"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "看不到源码时复现程序功能",
+      "tags": [
+        "黑盒重建",
+        "长程开发"
+      ],
+      "version": "MirrorCode（公开任务集；ML +Private 2L 榜单）",
+      "sourceLabels": {
+        "s1": "Epoch MirrorCode benchmark",
+        "s2": "MirrorCode repository",
+        "s3": "MirrorCode paper",
+        "s4": "论文 v2 附录 D.2 的逐用例匹配规则",
+        "s5": "2026-10-19 核验的官方原始记录",
+        "s6": "Epoch AI 初步结果（2026-04-10）",
+        "s7": "论文 v2：cal 官方示例输入输出",
+        "s8": "固定版 cal 测试输入文件",
+        "s9": "固定版 cal 输入来源说明",
+        "s10": "util-linux 上游测试出处"
+      },
+      "summary": "AI 只能运行参考程序，不能看源码，需要自己试出运行规律并重写程序，隐藏测试会逐项比对两者的输出。",
+      "task": "在无法读取原始实现源码的条件下，根据程序行为和规格重建完整目标程序。",
+      "instructions": {
+        "input": "仅可执行的参考程序、程序文档和可见测试输入；可用任意参数观察原程序输出，但不能读取原源码或上网找实现。",
+        "output": "提交指定语言的完整程序。独立评分时，每条用例的标准输出、标准错误和退出状态都须与参考程序一致。",
+        "environment": "初始任务在断网容器内用 Inspect 工具编写并提交实现。当前榜单每项运行三次，每次上限 100 亿 token 与七天；这不是论文所有运行的统一预算。"
+      },
+      "dataset": {
+        "summary": "公开22个目标程序的材料与运行仓库，另外3个目标保留为私有测试。",
+        "scale": [
+          "论文：25 个程序，22 个公开、3 个私有。公开程序在六种语言下共 132 个程序语言组合。",
+          "独立榜单：选择 Medium 与 Large 的 15 个程序，每个采用两种语言，共 30 个任务组合。"
+        ],
+        "splits": [
+          "公开/私有目标程序是第一层；每个程序的可见/留出测试是第二层。官网报告平均约 34% 留出测试。",
+          "当前榜单按 Medium/Large 另筛目标；cal 为公开 Small 样例，不属于该榜单。"
+        ],
+        "fields": [],
+        "files": [
+          "公开评测脚手架、任务材料及预构建容器。"
+        ]
+      },
+      "requirements": [
+        "从官方GitHub仓库获取公开任务与脚手架，并配置容器运行环境。",
+        "官方建议较长运行使用云端资源。"
+      ],
+      "reuse": {
+        "license": "评测工具根许可证为 MIT；cal 输入记录由作者从 util-linux 测试提取，且参考程序代码另有许可。",
+        "scope": "四条可定位的测试输入数据和一个论文展示输入、输出片段，不镜像可执行参考程序、测试套件或模型轨迹。",
+        "boundaries": [
+          "出现在公开仓库的输入不等同于在每次评测都对作答方可见。",
+          "未用工具许可替代上游源码授权；没有复制上游实现。"
+        ]
+      },
+      "examples": "五条记录来自同一个 Small 目标 cal。首条是论文公布的同一输入与输出；另外四条是带定位的真实程序测试输入，源文件不含输出。不是五个程序任务。",
+      "scoring": {
+        "name": "100%解决比例",
+        "description": "当前榜单选择15个Medium/Large目标程序、每个用2种语言实现，形成30项任务；只有达到100%测试解决条件才计完全成功，并展示统计误差。论文采用不同配置，分数不可直接比较。"
+      },
+      "limits": [
+        {
+          "text": "部分原软件可能出现在模型训练中；官方记忆筛查不能完全排除记忆贡献。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "论文配置与当前榜单配置不同，分数需连同任务范围和预算阅读。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-06-29 是论文首版公开日期；2026-04-10 发布的是初步结果。两者不等同于当前独立榜单的启用日期。",
+          "refs": [
+            "s3",
+            "s6",
+            "s1"
+          ]
+        },
+        {
+          "text": "固定程序测试文件有 172 行；在本站只展示第 1、31、71、171 行。论文示例命令和输出由图 13 另提供。",
+          "refs": [
+            "s7",
+            "s8",
+            "s9"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "评分器逐条比较候选程序和参考程序的标准输出、标准错误与退出状态。包括留出测试在内，每条用例的三项结果均完全一致才算完全解决。",
+          "refs": [
+            "s4"
+          ]
+        },
+        "comparison": {
+          "text": "当前榜是15个Medium/Large目标×2语言的30项，而论文用全25目标、多语言和另一预算；保留目标桶、语言、attempt次数与±SEM。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

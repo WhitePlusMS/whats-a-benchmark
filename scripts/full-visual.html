@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全站像素对比</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #17283a; background: #f1f5f8; font: 15px/1.55 system-ui, sans-serif }
+  header, main { max-width: 1500px; margin: auto; padding: 16px }
+  header { display: flex; gap: 12px 24px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid #c7d1da }
+  h1 { margin: 0; font-size: 23px }
+  a { color: #14606b }
+  .fields, .toolbar, .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+  input, select, button { color: inherit; font: inherit; border: 1px solid #a6b7c3; border-radius: 4px; background: white; padding: 4px 8px }
+  input[type=search] { width: min(100%, 370px) }
+  button { cursor: pointer }
+  button[aria-pressed=true] { background: #164e63; color: white }
+  button:disabled { opacity: .5; cursor: default }
+  .results { overflow: auto; margin: 12px 0 20px }
+  table { width: 100%; border-collapse: collapse; background: white }
+  th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid #dce4eb; white-space: nowrap }
+  td:first-child { width: 55% }
+  td button { border: 0; padding: 1px; text-align: left; background: transparent; color: #164e63 }
+  tr[aria-selected=true] { background: #dceff4 }
+  #message { white-space: pre-wrap; overflow-wrap: anywhere }
+  #stage { position: relative; margin: auto; background: #8797a7 }
+  #stage img { display: block; position: absolute; inset: 0 auto auto 0; height: auto }
+  #scroller { overflow: auto; max-height: 75vh; margin-top: 10px; background: #d7e0e8; border: 1px solid #a6b7c3 }
+  [hidden] { display: none !important }
+  details { margin-top: 16px }
+</style>
+</head>
+<body>
+<header><h1>全站像素对比</h1><span id="summary"></span><a href="stats.json">JSON</a></header>
+<main>
+  <div class="fields">
+    <input type="search" id="query" aria-label="搜索路径和错误" placeholder="搜索路径或错误">
+    <select id="status" aria-label="结果">
+      <option value="anomaly">异常</option><option value="">全部结果</option><option value="changed">像素有差异</option>
+      <option value="unstable">复拍不一致</option><option value="failed">失败</option><option value="routeMismatch">路由变化</option>
+      <option value="pending">待处理</option><option value="identical">一致</option>
+    </select>
+    <select id="kind" aria-label="页面类型"><option value="">全部页面</option><option value="detail">详情页</option><option value="shared">共享页</option></select>
+    <select id="viewport" aria-label="视口"><option value="">全部视口</option><option value="390">手机</option><option value="1440">桌面</option></select>
+    <select id="theme" aria-label="主题"><option value="">全部主题</option><option value="light">浅色</option><option value="dark">深色</option></select>
+    <select id="state" aria-label="展开状态"><option value="">全部状态</option><option value="default">默认</option><option value="expanded">展开</option></select>
+    <select id="order" aria-label="排序"><option value="path">按路径</option><option value="ratio">按差异比例</option><option value="pixels">按差异像素数</option></select>
+  </div>
+  <div class="results">
+    <table><thead><tr><th>页面</th><th>视口</th><th>主题</th><th>状态</th><th>结果</th></tr></thead><tbody id="results"></tbody></table>
+    <p id="empty" hidden>没有匹配的结果。</p>
+    <div class="pager"><button id="previous">上一页</button><span id="pagination" role="status"></span><button id="next">下一页</button></div>
+  </div>
+  <section id="detail" hidden aria-label="选中结果">
+    <p id="message" role="status"></p>
+    <div class="toolbar" id="toolbar">
+      <button type="button" data-view="split" aria-pressed="true">滑动对比</button>
+      <button type="button" data-view="before" aria-pressed="false">基线</button>
+      <button type="button" data-view="after" aria-pressed="false">候选</button>
+      <button type="button" data-view="diff" aria-pressed="false">差异图</button>
+      <input id="slider" type="range" min="0" max="100" value="50" aria-label="左侧基线显示比例">
+    </div>
+    <div id="scroller" tabindex="0" aria-label="全页截图"><div id="stage">
+      <img id="after" alt="候选截图"><img id="before" alt="基线截图"><img id="diff" alt="差异图，白色表示变化">
+    </div></div>
+  </section>
+  <details id="redirects" hidden><summary id="redirect-summary"></summary><ul id="redirect-list"></ul></details>
+  <details><summary>对比口径</summary><p id="method"></p></details>
+</main>
+<script type="application/json" id="data">__FULL_VISUAL_DATA__</script>
+<script>
+  const get = id => document.getElementById(id)
+  const { rows, redirects, engine } = JSON.parse(get('data').textContent)
+  const labels = { identical: '一致', changed: '像素有差异', unstable: '复拍不一致', failed: '失败', pending: '待处理', routeMismatch: '路由变化' }
+  const counts = Object.fromEntries(Object.keys(labels).map(key => [key, 0]))
+  for (const row of rows) counts[row.status]++
+  get('summary').textContent = rows.length.toLocaleString('zh-CN') + ' 组 · ' +
+    Object.keys(labels).map(key => labels[key] + ' ' + counts[key].toLocaleString('zh-CN')).join(' · ')
+  get('method').textContent = 'Chromium ' + engine +
+    '。截图左上角对齐。任一 RGB 通道不同或只有一侧覆盖的像素均计为差异。差异图用白色标记变化。'
+  get('redirects').hidden = redirects.length === 0
+  get('redirects').open = redirects.some(item => item.changed)
+  get('redirect-summary').textContent = '跳转入口 ' + redirects.length + ' 个，变化 ' + redirects.filter(item => item.changed).length + ' 个'
+  for (const item of redirects) {
+    const line = document.createElement('li')
+    line.textContent = item.path + '　' + (item.changed ? (item.before ?? '缺失') + ' → ' + (item.after ?? '缺失') : item.before)
+    get('redirect-list').append(line)
+  }
+
+  const pageSize = 40
+  const buttons = [...document.querySelectorAll('[data-view]')]
+  let offset = 0
+  let selected = null
+  let view = 'split'
+
+  function updateView() {
+    const slider = get('slider')
+    const split = view === 'split'
+    slider.hidden = !split
+    get('before').style.clipPath = split ? 'inset(0 ' + (100 - Number(slider.value)) + '% 0 0)' : ''
+    get('after').style.clipPath = split ? 'inset(0 0 0 ' + slider.value + '%)' : ''
+    for (const name of ['before', 'after', 'diff']) {
+      get(name).hidden = !selected?.[name] || (view !== name && !(split && name !== 'diff'))
+    }
+    for (const button of buttons) {
+      button.disabled = button.dataset.view === 'split' ? !(selected?.before && selected?.after) : !selected?.[button.dataset.view]
+      button.setAttribute('aria-pressed', String(view === button.dataset.view))
+    }
+  }
+
+  function show(row, tableRow) {
+    selected = row
+    for (const entry of get('results').rows) entry.setAttribute('aria-selected', String(entry === tableRow))
+    get('detail').hidden = false
+    const count = row.changed?.toLocaleString('zh-CN')
+    const percent = row.percent?.toLocaleString('zh-CN', { maximumSignificantDigits: 6 })
+    const bounds = row.bounds
+    const difference = bounds ? ' · 差异范围 (' + bounds.minX + ', ' + bounds.minY + ') – (' + bounds.maxX + ', ' + bounds.maxY + ')' : ''
+    get('message').textContent = row.path + ' · ' + labels[row.status] + (row.error ? '\n' + row.error : '') +
+      (count === undefined ? '' : ' · ' + count + ' / ' + row.total.toLocaleString('zh-CN') + ' 像素（' + percent + '%）' +
+        ' · ' + row.beforeWidth + '×' + row.beforeHeight + ' → ' + row.afterWidth + '×' + row.afterHeight + difference)
+    const hasImage = !!(row.width && row.height && row.before && row.after)
+    get('toolbar').hidden = !hasImage
+    get('scroller').hidden = !hasImage
+    for (const [name, width] of [['before', row.beforeWidth], ['after', row.afterWidth], ['diff', row.width]]) {
+      const image = get(name)
+      if (hasImage && row[name]) image.src = row[name]
+      else image.removeAttribute('src')
+      image.style.width = hasImage ? (100 * width / row.width) + '%' : ''
+    }
+    if (hasImage) {
+      get('stage').style.width = 'min(100%, ' + row.width + 'px)'
+      get('stage').style.aspectRatio = row.width + ' / ' + row.height
+      get('scroller').scrollTop = 0
+      if (view === 'diff' && !row.diff) view = 'split'
+      updateView()
+    }
+  }
+
+  function render() {
+    const text = get('query').value.toLowerCase().trim()
+    const status = get('status').value
+    const matching = rows.filter(row => {
+      if (status === 'anomaly' ? !['changed', 'unstable', 'failed', 'routeMismatch'].includes(row.status) : status && row.status !== status) return false
+      for (const name of ['kind', 'theme', 'state']) if (get(name).value && get(name).value !== row[name]) return false
+      if (get('viewport').value && get('viewport').value !== String(row.viewport.width)) return false
+      return !text || (row.path + ' ' + (row.error ?? '')).toLowerCase().includes(text)
+    })
+    const order = get('order').value
+    if (order !== 'path') {
+      const key = order === 'ratio' ? 'percent' : 'changed'
+      matching.sort((left, right) => (right[key] ?? -1) - (left[key] ?? -1))
+    }
+    const list = get('results')
+    list.replaceChildren()
+    const visible = matching.slice(offset, offset + pageSize)
+    for (const row of visible) {
+      const entry = list.insertRow()
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = row.path
+      button.onclick = () => show(row, entry)
+      entry.insertCell().append(button)
+      const result = labels[row.status] + (row.status === 'changed' ? ' · ' + row.percent.toLocaleString('zh-CN', { maximumSignificantDigits: 4 }) + '%' : '')
+      for (const value of [row.viewport.width, row.theme === 'dark' ? '深色' : '浅色', row.state === 'expanded' ? '展开' : '默认', result]) {
+        entry.insertCell().textContent = value
+      }
+    }
+    get('empty').hidden = matching.length > 0
+    get('pagination').textContent = matching.length ? (offset + 1) + '–' + (offset + visible.length) + ' / ' + matching.length : '0'
+    get('previous').disabled = offset === 0
+    get('next').disabled = offset + visible.length >= matching.length
+    get('detail').hidden = true
+    if (visible.length) show(visible.find(row => row === selected) ?? visible[0],
+      list.rows[Math.max(0, visible.findIndex(row => row === selected))])
+  }
+
+  for (const id of ['query', 'status', 'kind', 'viewport', 'theme', 'state', 'order']) {
+    get(id).addEventListener('input', () => { offset = 0; render() })
+  }
+  get('previous').onclick = () => { offset -= pageSize; render() }
+  get('next').onclick = () => { offset += pageSize; render() }
+  get('slider').addEventListener('input', updateView)
+  for (const button of buttons) button.onclick = () => { view = button.dataset.view; updateView() }
+  render()
+</script>
+</body>
+</html>

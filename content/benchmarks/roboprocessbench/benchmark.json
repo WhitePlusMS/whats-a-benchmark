@@ -1,0 +1,184 @@
+{
+  "id": "roboprocessbench",
+  "status": "published",
+  "name": "RoboProcessBench",
+  "publisher": "上海人工智能实验室、浙江大学等",
+  "kind": "original",
+  "track": "embodied",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "shanghai-ai-lab"
+  ],
+  "order": 29520,
+  "year": 2026,
+  "releaseDate": "2026-06-11",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2606.13040v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/tree/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/splits/processdata_eval.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/ProcessBench-2026/RoboProcessBench/blob/main/docs/evaluation_protocol.md",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench/blob/e1ef9c39b8e4311120e3d9b5033c33a80d1abc92/metadata/asset_licenses.csv",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://researchdata.tuwien.at/records/0ewrv-8cb44",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s3",
+      "s2"
+    ],
+    "scoring": [
+      "s4",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s3",
+        "s6",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2",
+        "s3",
+        "s6",
+        "s5",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s6",
+        "s5",
+        "s7"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "task-planning"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "操作阶段识别与下一步动作预测",
+      "tags": [
+        "操作阶段",
+        "时序理解"
+      ],
+      "version": "ProcessData-Eval",
+      "sourceLabels": {
+        "s1": "原论文",
+        "s2": "固定发布",
+        "s3": "评测标注",
+        "s4": "官方计分规则",
+        "s5": "媒体许可清单",
+        "s6": "REASSEMBLE 原始数据与署名",
+        "s7": "CC BY 4.0 条款"
+      },
+      "summary": "给 AI 一帧或按时间顺序抽取的多帧机械臂画面，让它判断当前阶段、排列动作顺序或预测下一步操作。",
+      "task": "考察对操作阶段、先后顺序和后续动作的理解。",
+      "instructions": {
+        "input": "单帧或多帧画面、问题和候选项。",
+        "output": "代表所选答案的字母。",
+        "environment": "按来源、回合和相机还原输入，离线答题。"
+      },
+      "dataset": {
+        "summary": "每行记录给出画面定位和参考选项。",
+        "scale": [
+          "评测集 9,051 道题，分 12 个任务族。"
+        ],
+        "splits": [
+          "评测集与监督训练数据分开。"
+        ],
+        "fields": [
+          "item_id",
+          "source_unit_id",
+          "camera",
+          "frame_indices_json",
+          "answer"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可下载带有录像编号、相机和帧号的评测标注。复现画面还需按各上游数据集的条件取得录像。"
+      ],
+      "reuse": {
+        "license": "RoboProcessBench 原创问答与 REASSEMBLE 画面均采用 CC BY 4.0。",
+        "scope": "展示两条正式评测记录的题目与选项中文译文、标注节选，以及按标注从同一段 REASSEMBLE 手部录像抽取的八帧画面。",
+        "boundaries": [
+          "其他任务涉及不同的上游数据集，须分别查看许可。"
+        ]
+      },
+      "examples": "同一次操作分成拆卸和放置两道题。每道题按标注展示四帧画面，并列出下一步动作的参考答案。",
+      "scoring": {
+        "name": "选择题准确率",
+        "description": "默认以全部评测行为分母，缺帧、无效输出和答错都不得分。整体按题计算，另按任务或来源报告宏平均。"
+      },
+      "limits": [
+        {
+          "text": "不同任务族题量不同，直接平均各族正确率与按题总计会有差异。",
+          "refs": [
+            "s4",
+            "s1",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

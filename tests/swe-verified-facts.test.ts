@@ -1,16 +1,8 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { entrySchema } from "../src/content/schema";
 
-const card = entrySchema.parse(
-  JSON.parse(
-    readFileSync(
-      new URL("../content/benchmarks/swe-bench-verified.json", import.meta.url),
-      "utf8",
-    ),
-  ),
-);
+const card = readBenchmarkFixture("swe-bench-verified");
 
 test("SWE-bench Verified 区分目标测试与回归测试对跳过状态的判定", () => {
   assert.match(card.metric.description, /完全解决的任务数除以 500/);

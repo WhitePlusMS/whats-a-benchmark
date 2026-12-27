@@ -1,0 +1,174 @@
+{
+  "id": "enterpriseops-gym",
+  "status": "published",
+  "name": "EnterpriseOps-Gym",
+  "publisher": "ServiceNow AI",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "work",
+  "brandIds": [
+    "servicenow"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-03",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/html/2603.13594v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/ServiceNow/EnterpriseOps-Gym/blob/271f2c357f763376997dfd16807fcde2474ae41b/data/revised/csm/task_20251205_154853_044_d4a463c3_fce76046.json",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s5"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "enterpriseops-gym-aa",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "按权限操作企业办公系统",
+      "tags": [
+        "企业工作流",
+        "工具选择",
+        "数据库验收"
+      ],
+      "version": "论文 v1 与公开数据快照 c8e538e",
+      "sourceLabels": {
+        "s1": "EnterpriseOps-Gym 原始论文 v1",
+        "s2": "ServiceNow 固定数据卡",
+        "s3": "日历任务 oracle 分片",
+        "s4": "AA 独立实施说明",
+        "s5": "CSM · 伦敦设备迁移原任务"
+      },
+      "summary": "接到日历、邮件或工单请求后，AI 要自己选工具并按权限操作，系统查询数据库核对结果。",
+      "task": "处理日历、邮件、人力资源或工单请求，观察加入无关工具后能否选对操作并完成全部要求。",
+      "instructions": {
+        "input": "员工请求、初始业务状态和一组可调用的工具。",
+        "output": "在系统中建立或修改记录，使任务规定的状态与约束同时成立。",
+        "environment": "Docker 沙箱支持 oracle 模式，仅给出所需工具。另有增加 5、10 或 15 个随机干扰工具的配置。"
+      },
+      "dataset": {
+        "summary": "论文描述整套环境，固定公开数据按工具配置和业务域分片。",
+        "scale": [
+          "论文为 8 个业务域、1,150 项任务。公开 oracle 元数据合计 649 行，其中日历分片 61 行。"
+        ],
+        "splits": [
+          "calendar、csm、drive、email、hr、hybrid、itsm、teams 按业务域划分。"
+        ],
+        "fields": [
+          "task_id 标识任务，user_prompt 给出请求，selected_tools 规定工具，verifiers 保存验收条件。"
+        ],
+        "files": [
+          "oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "requirements": [
+        "公开数据卡和 Parquet 可直接读取。实际执行任务还需部署企业沙箱及工具服务。"
+      ],
+      "reuse": {
+        "license": "固定数据卡声明 Apache-2.0。",
+        "scope": "依据 ServiceNow AI 公开合成任务作中文转述，仅列出任务标识和必要判定条件。",
+        "boundaries": [
+          "不展示联系人邮箱、运行凭据或数据库上下文。"
+        ]
+      },
+      "examples": "可对照日历与客户服务两类任务，检查每一项数据库验收条件。",
+      "scoring": {
+        "name": "任务完成率（pass@1）",
+        "description": "单次执行须满足全部要求和约束，SQL 校验全部通过才得 1 分。原论文对三轮运行的任务完成率取平均，另报逐项校验通过率。"
+      },
+      "limits": [
+        {
+          "text": "固定公开分片不能代表论文的全部任务。Artificial Analysis 另行实施的 1,117 项 oracle 评测也有自己的任务范围。",
+          "refs": [
+            "s2",
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "relations": {
+        "enterpriseops-gym-aa": {
+          "label": "独立实施版",
+          "detail": "AA 使用 oracle 工具集，不能用它的通过率推断加入干扰工具后的表现。"
+        }
+      }
+    }
+  }
+}

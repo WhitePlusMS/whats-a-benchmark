@@ -1,0 +1,33 @@
+{
+  "retrievedAt": "2026-12-05",
+  "samples": [
+    {
+      "id": "robolab-banana-in-bowl",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": "# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\n# SPDX-License-Identifier: Apache-2.0\n\nfrom dataclasses import dataclass\n\nimport isaaclab.envs.mdp as mdp\nfrom isaaclab.managers import TerminationTermCfg as DoneTerm\nfrom isaaclab.utils import configclass\n\nfrom robolab.core.scenes.utils import import_scene\nfrom robolab.core.task.conditionals import object_in_container, pick_and_place\nfrom robolab.core.task.task import Task\n\n\n@configclass\nclass BananaInBowlTerminations:\n    \"\"\"Termination configuration for banana task.\"\"\"\n    time_out = DoneTerm(func=mdp.time_out, time_out=True)\n    success = DoneTerm(\n        func=object_in_container,\n        params={\"object\": \"banana\", \"container\": \"bowl\", \"gripper_name\": \"gripper\", \"tolerance\": 0.0, \"require_contact_with\": True, \"require_gripper_detached\": True}\n    )\n\n@dataclass\nclass BananaInBowlTask(Task):\n    contact_object_list = [\"banana\", \"bowl\", \"table\"]\n    scene = import_scene(\"banana_bowl.usda\", contact_object_list)\n    terminations = BananaInBowlTerminations\n    instruction = {\n        \"default\": \"Pick up the banana and place it in the bowl\",\n        \"vague\": \"Put the fruit in the bowl\",\n        \"specific\": \"Grasp the yellow banana and place it inside the red bowl on the table\",\n    }\n    episode_length_s: int = 50\n    attributes = ['semantics']\n\n    # Updated to use new clean API\n    subtasks = [\n        pick_and_place(\n            object=[\"banana\"],\n            container=\"bowl\",\n            logical=\"all\",\n            score=1.0\n        )\n    ]",
+      "source": "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py",
+      "license": "NVIDIA Corporation & Affiliates，Apache-2.0；任务源码原样展示，场景只作文字摘要。",
+      "licensePath": "licenses/robolab-apache-2-0.txt",
+      "split": "RoboLab-120 官方评测任务库",
+      "excerpt": true,
+      "references": [
+        "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/README.md",
+        "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/assets/scenes/banana_bowl.usda"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "robolab-banana-in-bowl": {
+        "title": "RoboLab-120：把香蕉放进碗里",
+        "explanation": "英文首行为官方默认指令。场景摘要来自同题 USDA，验收来自同题 Python 配置。这里只展示正式任务与判据，不是某次运行的成功记录。",
+        "prompt": "Pick up the banana and place it in the bowl\n\n同题初始场景：banana_bowl.usda。相机观察的是模拟桌面，香蕉和碗起始在两个不同位置。模型需要控制机械臂抓起香蕉并放入碗中。\n\n官方验收：香蕉在碗内并与碗接触，且夹爪已松开；任务设定时限 50 秒。",
+        "referenceLabels": [
+          "同题场景预览（官方任务库）",
+          "同题原始场景配置"
+        ]
+      }
+    }
+  }
+}

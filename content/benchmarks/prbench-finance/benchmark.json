@@ -1,0 +1,276 @@
+{
+  "id": "prbench-finance",
+  "status": "published",
+  "name": "PRBench Finance",
+  "publisher": "Scale AI / PRBench 作者团队",
+  "aliases": [
+    "PRBench 金融",
+    "PRBench · Finance"
+  ],
+  "kind": "subset",
+  "categoryId": "work",
+  "brandIds": [
+    "scale"
+  ],
+  "order": 446,
+  "year": 2025,
+  "releaseDate": "2025-11-13",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://labs.scale.com/papers/prbench",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2511.11562",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/ScaleAI/PRBench",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/scaleapi/PRBench",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/scaleapi/PRBench/blob/main/util.py",
+      "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/scaleapi/PRBench/blob/main/criteria.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://prbench-explorer.vercel.app/",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://huggingface.co/datasets/ScaleAI/PRBench/viewer/default/finance",
+      "role": "data"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/datasets/ScaleAI/PRBench/resolve/01947c6ef913df518e6e52626a7b29f132b12d4f/data/finance-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s11",
+      "url": "https://huggingface.co/datasets/ScaleAI/PRBench/raw/01947c6ef913df518e6e52626a7b29f132b12d4f/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s12",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FPRBench&config=default&split=finance&offset=0&length=100",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s4",
+      "s2"
+    ],
+    "dataset": [
+      "s3",
+      "s5",
+      "s6"
+    ],
+    "scoring": [
+      "s5",
+      "s6",
+      "s7"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s4",
+        "s11"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "prbench",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "金融专业情境中的开放式推理能力",
+      "tags": [
+        {
+          "ref": "finance"
+        },
+        "专业推理",
+        "专家评分",
+        "多轮任务"
+      ],
+      "version": "2025 论文与公开数据；Finance / Legal 分域",
+      "sourceLabels": {
+        "s1": "PRBench 官方介绍",
+        "s2": "PRBench 作者论文",
+        "s3": "PRBench 官方数据卡",
+        "s4": "PRBench 官方评测仓库",
+        "s5": "PRBench 官方末轮生成与汇总实现",
+        "s6": "PRBench 官方权重和计分函数",
+        "s7": "PRBench 官方 criterion 解析",
+        "s8": "PRBench 官方任务 Explorer",
+        "s9": "PRBench Finance 官方逐题 Viewer",
+        "s10": "所选真实记录的固定版本数据文件",
+        "s11": "所选数据快照的许可说明",
+        "s12": "2026-10-19 核验的官方原始记录"
+      },
+      "summary": "金融专家根据真实客户业务出题，AI 提交完整分析，另一个模型按专家列出的要点逐项评分。",
+      "task": "完成金融专业工作情景中的单轮或多轮问题。",
+      "instructions": {
+        "input": "prompt_0–prompt_9、已有 response/model 历史和该轮 reference_texts；代码将参考文本前置到对应 user prompt。rubric 与 scratchpad 用于参考/评分，不作为末轮答题输入。",
+        "output": "针对给定单轮问题或多轮对话的最后一条助手回答；官方默认 sampled 模式只生成末轮，而非重新生成全部历史轮次。",
+        "environment": "evals.py 读取指定 HF split，拼接公开对话历史、生成末轮回答，再按 criterion 调 LLM judge；缓存回答/评分，最终保存 results 与逐题 outputs。"
+      },
+      "dataset": {
+        "summary": "公开金融分项有 600 任务，Hard 子集含 300 任务。",
+        "scale": [
+          "600 个金融任务；其中 Hard 300 个。"
+        ],
+        "splits": [
+          "HF finance 为 600 条，finance_hard 为其中 300 条；两者并非互斥训练/测试划分。"
+        ],
+        "fields": [
+          "task、turns、field、topic、expert；逐轮 prompt_i、response_i、model_i 与 reference_texts_i（最多 10 个 user turn）。",
+          "scratchpad 与 rubric 是参考/评分材料；rubric 经执行器解析为 title、带正负号的 weight 与 criteria_category。另有 economic_pathway、decision_type 和 canary。"
+        ],
+        "files": [
+          "HF data/ 的 finance、legal、finance_hard、legal_hard 发布记录；evals.py 生成/评估，util.py 与 criteria.py 抽取标准和计算分数。",
+          "cache/ 保存模型末轮回答和裁判缓存；results/ 输出 mean_normalized、mean_clipped 和各任务 grades/points/weights 等诊断。"
+        ]
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "官方数据卡标示 CC BY 4.0，官方评分代码仓库标示 MIT。",
+        "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
+        "boundaries": [
+          "保留署名与许可；引用的第三方参考文本仍需核对其来源权利。"
+        ]
+      },
+      "examples": "6 条真实案例可在本站切换查看，原字段及数据入口保留。保留单轮或多轮记录的首轮问题及标签，未重放全部历史；模型回答不作为参考答案。",
+      "scoring": {
+        "name": "金融 rubric score",
+        "description": "金融分项用 true/false 准则满足值乘带符号权重，逐题除以正权重总和，再取题均值并将总体下限截为 0（mean_clipped）。需区分 finance 600 条与 finance_hard 300 条；不是金融答题准确率或跨域综合指数。"
+      },
+      "limits": [
+        {
+          "text": "分域成绩和 Hard 子集分数有不同范围；LLM judge 的版本与配置会影响结果。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本条独立展示 金融分项及 Hard 范围；没有把 Hard 题量再次计入父体系总题量。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "本站所选记录 643796de687003869b5de46a：config=default，split=finance，源文件 SHA-256=4e3d790d00eefdc9ec7090a2e19459e74c1788921c525b3d14ed0dbf1f155dc0，完整原记录 SHA-256=ab9c75dafb07c26e3e0d360a8d75bf2595e6bbfbba26d4db01491c316957baa2。raw 只保留任务和评分字段，排除第三方参考材料/空字段/模型结果；原题未改。",
+          "refs": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "text": "本站所选记录 cc44401239817f46b56b4835：config=default，split=finance，源文件 SHA-256=4e3d790d00eefdc9ec7090a2e19459e74c1788921c525b3d14ed0dbf1f155dc0，完整原记录 SHA-256=29d0f250573db81ee59909827881bd0679e8ab6a5ea7f1a9eff043d6dbc00e07。raw 只保留任务和评分字段，排除第三方参考材料/空字段/模型结果；原题未改。",
+          "refs": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "text": "六条样例逐字段核对固定 finance Parquet，保留原题、来源与原始字段。不同记录保留字段范围不完全相同；只展示第一轮的多轮案例不能替代末轮评测。",
+          "refs": [
+            "s10",
+            "s12",
+            "s11",
+            "s1"
+          ]
+        },
+        {
+          "text": "发布日期采用 Scale Labs 项目页（2025-11-13），与论文次日提交 arXiv（UTC）区分。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "评委读取完整对话和标准，评的是最终助手回应；负权重会扣分，criterion 通过比例不等于论文 mean_clipped。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        },
+        "comparison": {
+          "text": "固定 split、末轮生成或 prefilled 响应来源、评委、工具选项与 trial；官方另有 mean_normalized，不能把它与 mean_clipped 混称同一分数。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        }
+      },
+      "relations": {
+        "prbench": {
+          "label": "属于",
+          "detail": "PRBench 的 金融分项，Hard 子集是其中高难任务。"
+        }
+      }
+    }
+  }
+}

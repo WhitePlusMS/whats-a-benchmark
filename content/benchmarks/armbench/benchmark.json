@@ -1,0 +1,207 @@
+{
+  "id": "armbench",
+  "status": "published",
+  "name": "ARMBench",
+  "publisher": "Amazon（Amazon Robotics）",
+  "aliases": [
+    "Amazon ARMBench",
+    "ARMBench Dataset",
+    "Amazon Robotic Manipulation Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "amazon-science"
+  ],
+  "order": 24410,
+  "year": 2023,
+  "verifiedAt": "2026-11-27",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2303.16382",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/amazon/armbench-object-identification/tree/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/amazon/armbench-object-identification/resolve/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/archive/armbench-object-id-tiny.tar.gz",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/License-CC-BY.txt",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s5",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s1",
+        "s4",
+        "s3"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "real-world-datasets"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "仓库商品的识别与缺陷检测",
+      "tags": [
+        "机器人感知",
+        "仓库物流",
+        "开集识别",
+        "数据集基准"
+      ],
+      "version": "HF 官方再发布 · 子集归档 *-0.1（识别子集 9e0b6e8，2026-10-28 更新）",
+      "sourceLabels": {
+        "s1": "识别子集官方数据卡（固定版，含逐条引文与来源说明）",
+        "s2": "ARMBench 论文（ICRA 2023）",
+        "s3": "识别子集固定快照入口",
+        "s4": "官方 tiny 样本归档",
+        "s5": "CC BY 4.0 许可文件（固定版）"
+      },
+      "summary": "根据仓库拣货照片和参考图库圈出物体、识别商品，或检查图片和视频中的缺陷。",
+      "task": "五个任务：物体分割、物体识别（开集检索与分类，要求给出不确定性）、缺陷检测（图像与视频分成两个下载），以及后续加入的 Stow 成功预测与刀片插入可供性。",
+      "instructions": {
+        "input": "每个拣选目录给容器内照片 PickRGB.jpg、取后照片 ToteWallRGB.jpg 与 OnArmLowRGB.jpg、容器内全部产品的 container.json，以及带多边形和标签的 annotation.json；参考图在 Reference_Images/<product_id>/ 下。",
+        "output": "识别任务输出被拣商品的 product id，分割任务输出多边形，缺陷检测任务输出缺陷判定；官方要求识别类方法同时给出不确定性。",
+        "environment": "官方不发布运行环境与评分实现；识别子集是一个 tar.gz（101.551 GiB）加 3 MB tiny 样本，内含 train-test-split.pickle。"
+      },
+      "dataset": {
+        "summary": "五个任务、六个下载；官方称 235,000 次拣选与 200,000+ 件唯一商品。",
+        "scale": [
+          "官方称 235,000 次拣选活动与 200,000+ 件唯一商品；识别子集归档为 109,039,658,872 字节（101.551 GiB）。"
+        ],
+        "splits": [
+          "识别子集用 train-test-split.pickle 划分；tiny 样本里该文件只有 testset（5 个拣选 id）与 testset-objects（14 个 product id）两个键。"
+        ],
+        "fields": [
+          "annotation.json 以图像文件名为键给多边形顶点，另带 GT_ID；container.json 以 product id 为键记 name、weight 与 dimensions.lengthX/Y/Z。"
+        ],
+        "files": [
+          "每次拣选 5 个文件（三张 RGB 加 container.json、annotation.json）；参考图目录里每个商品最多 6 张，实际张数不等。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 上不 gated，可直接下载归档；本轮只下载了 3,126,329 字节的识别 tiny 样本。"
+      ],
+      "reuse": {
+        "license": "CC BY 4.0，© Amazon Robotics（仓库内 License-CC-BY.txt）。",
+        "scope": "转载识别子集 tiny 样本中一次拣选的容器内图像原文件，以及该拣选的 annotation.json、container.json 原文，并保留署名。",
+        "boundaries": [
+          "不转载 101.551 GiB 完整归档、其他子集、参考图库或 train-test-split.pickle。",
+          "署名须写明 ARMBench、Amazon Robotics 与 CC BY 4.0，不得暗示亚马逊为本站背书。",
+          "本站没有训练或复现任何基线，也不提供评分实现。"
+        ]
+      },
+      "examples": "默认展示一次拣选的容器内照片、同一声明的 GT_ID 与多边形标注字段。",
+      "scoring": {
+        "name": "各子任务自定指标（官方未发布评分实现）",
+        "description": "分割、识别与缺陷检测各用不同的评价方式；官方数据卡明确本子集不发布评分脚本、指标定义或 baseline checkpoint，所以本站不给统一口径，也不给出任何数值。"
+      },
+      "limits": [
+        {
+          "text": "官方未发布该子集的评分脚本、指标定义与 baseline checkpoint，第三方复现只能自定指标。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "官网 https 证书已过期，数据卡据此建议用 arXiv 链接作稳定参照；打不开站点不等于数据不可得。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "官方数字彼此有出入：官网写 200,000+ 件唯一商品，论文摘要写 190,000+，两者都保留不合并。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "版本锚定 HF 识别子集 sha 9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05（lastModified 2026-10-28）。解包 armbench-object-id-tiny.tar.gz 得 83 个成员，只取出 Picks/004017001665774539482；图片 SHA-256 为 DC191677212AD1D8D6B3F99BB188592CC9069968A4545C8772749C0EF09C612C，与归档内文件逐字节相同。",
+          "refs": [
+            "s4",
+            "s3"
+          ]
+        },
+        {
+          "text": "图像尺寸因任务而异：本页展示的识别子集 PickRGB.jpg 为 424×455，与分割子集 tiny 样本的整幅图规格不同。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "label": "识别子集官方再发布仓（固定版）",
+          "type": "Hugging Face dataset",
+          "sourceRef": "s3"
+        },
+        {
+          "label": "官方 3 MB tiny 样本归档",
+          "type": "tar.gz",
+          "sourceRef": "s4"
+        }
+      ]
+    }
+  }
+}

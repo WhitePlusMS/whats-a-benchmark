@@ -1,0 +1,231 @@
+{
+  "id": "legalreasonbench",
+  "status": "published",
+  "name": "LegalReasonBench",
+  "publisher": "micro1",
+  "aliases": [
+    "Legal Reason Bench",
+    "LRB (micro1)"
+  ],
+  "kind": "original",
+  "categoryId": "medical-legal",
+  "topicId": "law",
+  "brandIds": [
+    "micro1"
+  ],
+  "order": 24070,
+  "year": 2026,
+  "verifiedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/steps/assignment-1/instruction.md",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/steps/assignment-1/tests/fixtures/rubric.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/task.toml",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://www.micro1.ai/benchmark/legal-reason-bench",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s5"
+    ],
+    "instructions": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s5"
+    ],
+    "scoring": [
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "读案卷、查法律、写法律文书",
+      "tags": [
+        {
+          "ref": "law"
+        },
+        "多步任务",
+        "法院文件",
+        "专家 rubric",
+        "LLM 裁判"
+      ],
+      "version": "Sample release（5/50 matter）· 初步发布 2026-05；当前版本页面未标日期，数据集快照 1bfa904",
+      "sourceLabels": {
+        "s1": "官方数据卡（固定提交 1bfa904）",
+        "s2": "本例 assignment-1 的 instruction 原文",
+        "s3": "本例 assignment-1 的加权 rubric",
+        "s4": "本例 matter 的 Harbor 任务配置",
+        "s5": "发布方报告页（初步结果 2026-05）"
+      },
+      "summary": "给 AI 一份案卷和委托说明，要它读卷、查法律、写备忘录；每一步都按律师写的加减分条目判对错。",
+      "task": "在一个持久沙箱里按顺序完成同一法律事务的多个 assignment，逐份提交交付文件，再由律师撰写的带符号 rubric 逐条判定。",
+      "instructions": {
+        "input": "每个 assignment 给出案例卷宗（本例 4 份案卷：Resolution Z-23-035、Petition、Order Granting Petition、LCU Project Detail）与一封县检察官的委托说明，并注明书状词数上限；open universe 的 matter 允许联网检索外部法律权威。",
+        "output": "每个 assignment 一份 Markdown 交付，写到 `/app/response<N>.md`；本例要一份给县委员会的法律备忘录，包含命令与案件史、命令的影响、Lee County 的选项、建议，并用完整 Bluebook 引用。",
+        "environment": "Harbor 多步任务：一个持久 `/app` 沙箱（Python、pandoc、poppler-utils、LibreOffice）内按顺序跑 2–5 个 assignment，后续步骤可读前面交付物与附件；公开结果以 OpenCode agent 运行，每 assignment 三小时上限。"
+      },
+      "dataset": {
+        "summary": "公开的是完整评测的 sample：5 个 matter 的可运行 Harbor 多步任务与带符号 rubric，其余 matter 保留。",
+        "scale": [
+          "公开 5 个 matter、15 个 assignment、221 条 criterion（其中 40 条罚分）、40 个 PDF 与 DOCX 附件；完整集另有 45 个 matter 未公开。",
+          "本例 matter 有 2 个 assignment、37 条 criterion，其中 assignment-1 为 25 条（5 条罚分）。"
+        ],
+        "splits": [
+          "公开部分只有 assignments 的 test split，每行对应一个 assignment，没有训练集或开发集；保留的 matter 需联系作者申请。"
+        ],
+        "fields": [
+          "索引列含 matter_id、matter_title、practice_area、research_universe、assignment、num_assignments、assignment_title、prompt、attachments，以及 rubric_count、penalty_count、positive_points。",
+          "Dataset Viewer 的 rubric 列说明每条含 criterion_id、points（罚分为负数）、polarity、irac_section、criterion、source（所依据的权威或案卷定位）与 justification。"
+        ],
+        "files": [
+          "`tasks/<matter>/` 下有 task.toml、environment/Dockerfile 与 steps/assignment-N/（instruction.md、workdir/attachments、tests/fixtures/rubric.json、tests/m1_judge_panel.json）。",
+          "另有 data/assignments/*.parquet 供 Dataset Viewer 使用，以及 `scripts/score_matter.py` 汇总 matter 得分。"
+        ]
+      },
+      "requirements": [
+        "固定提交的内容在 Hugging Face 直接下载，无需登录或申请；完整数据集需联系作者或填写官方咨询表单。",
+        "运行任务需要 Harbor；评分需要三家裁判模型的 API key，任一裁判不可用即判该 assignment 失败。"
+      ],
+      "reuse": {
+        "license": "CC BY 4.0，© 2026 micro1 Inc。",
+        "scope": "可转载本页展示的 instruction 与 rubric 字段，需署名 micro1、注明 CC BY 4.0 并说明是否修改。",
+        "boundaries": [
+          "许可不覆盖案卷引用的公开法律权威、法院记录原文与第三方材料，这些按各自来源核对。",
+          "许可只涉及公开的 5 个 matter，不覆盖保留的 45 个 matter。",
+          "不得把数据或其产出当作法律意见，也不得未经独立验证用于生产决策。"
+        ]
+      },
+      "examples": "站内展示公开 sample 中同一 assignment 的真实 instruction 与 rubric 字段，并链接固定提交的官方原文。",
+      "scoring": {
+        "name": "assignment 得分与 matter 加权得分",
+        "description": "每条 criterion 由三名 LLM 裁判（GPT-5.6 Terra、Claude Sonnet 5、Gemini 3.8 Flash，medium effort）严格多数判定通过与否；assignment 得分等于实得带符号点数除以可用正分，并 clamp 到 [0,1]；matter 得分按点数跨 assignment 加权，由 `scripts/score_matter.py` 计算；榜单再对 matter 等权平均（每 matter 先取三次运行的均值）。Harbor 自带的 multi_step_reward_strategy=\"mean\" 只作诊断。"
+      },
+      "limits": [
+        {
+          "text": "正分与罚分都由三名 LLM 裁判判定。报告写明没有任何模型在任一 matter 上通过全部 criterion，因此若改用「全部 criterion 通过才算解决」的口径，所有模型都会得到 0 分。",
+          "refs": [
+            "s5",
+            "s1"
+          ]
+        },
+        {
+          "text": "数据集卡声明部分 matter 基于真实公开诉讼案卷，公开记录里可能出现真实当事人姓名；数据不构成法律意见，未经独立验证不得用于生产决策，使用也不代表 micro1 背书。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "公开的只是 5/50 的 sample release，其余 45 个 matter 保留；公开部分不足以代表完整集的难度分布或总分。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "版本与日期：报告页自述「初步结果发布于 2026 年 5 月」，并说明当前这一版更新了环境、任务构成与 IRAC 分类，但页面没有给出这一版的具体发布日期，因此本条不填 releaseDate，只记 year 2026 与数据集快照 1bfa904。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "评分结构：rubric 每条 criterion 归入 Issue / Rule / Application / Conclusion 四类，报告称 Rule 与 Application 合计约占正分权重 80%，并把 matter 分为 open universe（可联网检索）与 closed universe（只用案卷）各占一半；本例 certiorari matter 属 open universe。",
+          "refs": [
+            "s5",
+            "s1"
+          ]
+        },
+        {
+          "text": "取样范围：该 matter 共 37 条 criterion，本站只下载并核对了 assignment-1 的 25 条（含 5 条罚分，分值 -15、-10、-20、-15、-30），其余未下载。4 份附件为 PDF 与 DOCX，本站未下载也未核对其内容，rubric 里对案卷页码与原文的引证只能按 rubric 自身的 source 字段转述。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "字段差异：README 的 Dataset Viewer 列说明 rubric 带 irac_section，但本站下载的 assignment-1 rubric 文件实际字段为 name、description、source、justification、metadata、score、polarity、raw_weight，未含 irac_section，因此本页不逐条标注 IRAC 归类。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "裁判是三名 LLM，而非律师逐份阅读：每条 criterion 单独一次调用，裁判只读交付文件，按严格多数决定通过与否，罚分项按是否犯该错误扣分。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        },
+        "comparison": {
+          "text": "评分分两层聚合：matter 内部把各 assignment 的带符号点数按点数加权；榜单再对 matter 取平均（先算同一 matter 三次运行的均值，再对 matter 等权平均）。比较时须固定 agent 与工具条件、三个裁判模型、research universe 与快照版本；不要把 matter 之间也按点数加权，那会偏向 rubric 更大的 matter。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "disclosure": {
+          "text": "公开部分含题目、附件、rubric 与裁判面板配置，第三方可重跑；但只有 5/50 matter 公开，完整集需向作者申请。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

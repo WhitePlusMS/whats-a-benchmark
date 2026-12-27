@@ -1,0 +1,219 @@
+{
+  "id": "grafana-o11y-bench",
+  "status": "published",
+  "name": "Grafana o11y-bench",
+  "publisher": "Grafana Labs",
+  "aliases": [
+    "o11y-bench",
+    "o11ybench"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "brandIds": [
+    "grafana"
+  ],
+  "order": 24240,
+  "year": 2026,
+  "releaseDate": "2026-04-21",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://o11ybench.ai/",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s3",
+      "url": "https://o11ybench.ai/tasks/",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/grading/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/tasks-spec/investigation/cache-incident-blast-radius.yaml",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/grafanalabs/o11y-bench-leaderboard",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://grafana.com/blog/o11y-bench-open-benchmark-for-observability-agents/",
+      "role": "release"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/reporting/summary.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s5"
+    ],
+    "dataset": [
+      "s1",
+      "s5",
+      "s6"
+    ],
+    "scoring": [
+      "s2",
+      "s1",
+      "s9"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s1",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "查日志与链路，判断告警影响范围",
+      "tags": [
+        "可观测性",
+        "SRE 值班",
+        "LogQL",
+        "故障排查"
+      ],
+      "version": "1.1",
+      "sourceLabels": {
+        "s1": "o11y-bench 仓库说明（固定版）",
+        "s2": "榜单与任务站首页",
+        "s3": "站点任务浏览页",
+        "s4": "AGPL-3.0 许可原文",
+        "s5": "评分与真值机制说明",
+        "s6": "本条任务的 YAML 规格",
+        "s7": "榜单提交数据集（Apache-2.0）",
+        "s8": "首发博客（2026-04-21）",
+        "s9": "固定 1.1 版结果汇总逻辑"
+      },
+      "summary": "只给一句值班同事式的请求，比如某服务变慢；AI 自己查指标、日志和调用链，最后答出影响范围，并跟真实数据对上。",
+      "task": "在预置的 Grafana 栈里自行取数：任务只给一句值班口吻的请求，智能体要查 Prometheus、Loki、Tempo 或 Grafana API 得出可核对的结论。",
+      "instructions": {
+        "input": "一条用户口吻的排查或取数请求，通常不提供查询语句，只说明现象、时间范围与要核实的范围。",
+        "output": "一条最终自然语言回答；逐条 rubric 比对结论是否与栈内真值一致，另外执行 checks 里的状态断言。",
+        "environment": "Harbor 任务容器加每个任务各自的 Grafana sidecar 栈（Prometheus、Loki、Tempo），默认通过 mcp-grafana 的 MCP 工具访问，也可换成 gcx CLI 接线。"
+      },
+      "dataset": {
+        "summary": "tasks-spec 目录是题目唯一真源，tasks/ 由它生成；当前版本 64 个任务。",
+        "scale": [
+          "固定 1.1 版共有 64 项：Prometheus 查询 17、Tempo 查询 13、故障排查 11、Loki 查询 10、仪表板 7、Grafana API 6。"
+        ],
+        "splits": [
+          "1.0 与 1.1 的成绩分开排名，提交通道为 submissions/o11y-bench/1.1/<agent>__<model>/；单次运行默认对每个任务跑 3 次尝试。"
+        ],
+        "fields": [
+          "每题 YAML 含 id、category、tags、statement（用户口吻请求）、checks（栈内状态断言）与 rubric（criterion、weight、fact 真值查询）。"
+        ],
+        "files": [
+          "tasks-spec/ 下按类别存放的 YAML 规格，以及 grading/ 下的 verifier.py、checks.py、judge.py、facts.py 与两份裁判提示词。"
+        ]
+      },
+      "requirements": [
+        "仓库与任务规格公开可读，可自行起 Docker 栈重跑；提交榜单需按 HF 提交仓的结构开 PR。"
+      ],
+      "reuse": {
+        "license": "代码与任务规格为 AGPL-3.0，© 2026 Grafana Labs；榜单提交数据另为 Apache-2.0。",
+        "scope": "仅转载本条列出的任务规格节选：一条任务的 statement 与三条 rubric（含 LogQL 真值查询），并保留 AGPL-3.0 许可全文与出处。",
+        "boundaries": [
+          "AGPL-3.0 只覆盖该仓库的代码与任务规格，不覆盖榜单上各模型成绩、第三方提交的 verifier 输出或 Grafana 产品本身。",
+          "本站不再分发完整任务包或 Docker 环境，也不声称对 tasks-spec 有修改权。",
+          "榜单数据集 grafanalabs/o11y-bench-leaderboard 为 Apache-2.0，与仓库的 AGPL-3.0 是两个不同许可，不能混用。"
+        ]
+      },
+      "examples": "默认展示一条公开任务规格：原始排查请求、三条加权评分条款与各自的可执行 LogQL 真值查询。",
+      "scoring": {
+        "name": "Pass^3",
+        "description": "默认每题尝试三次。固定版实现把有效尝试都通过记为一致通过（Pass^3），至少一次通过记为已解（Pass@3）；基础设施错误排除在有效尝试之外。榜单也列出成本与 token。"
+      },
+      "limits": [
+        {
+          "text": "1.0 与 1.1 的成绩不可比，仓库与站点都要求两代分开排名。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "状态断言与事实查询依赖容器化环境；具备可用真值的评分条款逐条调用模型裁判，真值查询失败计为评分错误而非零分，不列入通过率。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "不同 reasoning effort 与不同 agent 接线（默认 agent、OpenCode、gcx CLI）给出的是不同口径的成绩，不能混读。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本条 raw 为固定 commit b66d8cf 下该任务 YAML 的完整原文（1566 字节），由 raw.githubusercontent.com 实抓，未改写字段。",
+          "refs": [
+            "s6"
+          ]
+        },
+        {
+          "text": "站点首页给出 64 题与 Pass^3 口径，本条按该快照记录；本站没有运行任务，没有执行这些 LogQL，也没有该题的模型回答。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

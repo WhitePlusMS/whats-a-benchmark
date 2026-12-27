@@ -1,9 +1,4 @@
-import {
-  createDraft,
-  setStatus,
-  inspectDeletion,
-  deleteEntry,
-} from "./content-maintenance";
+import { createDraft, setStatus, inspectDeletion, deleteEntry } from "./content-maintenance";
 
 import { prepareReview } from "./new-card-review";
 
@@ -11,10 +6,21 @@ const [command, id, ...rest] = process.argv.slice(2);
 try {
   if (!command || command === "help") {
     console.info(
-      "内容维护：\n  npm run content -- new <id>\n  npm run content -- review <id>\n  npm run content -- publish <id>\n  npm run content -- draft <id>\n  npm run content -- archive <id> <本站归档原因>\n  npm run content -- check-delete <id>\n  npm run content -- delete <id>\n新卡填写完整后用 review 生成待核验记录，按 content/reviews/README.md 复核后发布。共享附件不会被删除命令自动清除。",
+      [
+        "npm run content -- new <id>",
+        "npm run content -- review <id>",
+        "npm run content -- publish <id>",
+        "npm run content -- draft <id>",
+        "npm run content -- archive <id> [本站归档原因]",
+        "npm run content -- check-delete <id>",
+        "npm run content -- delete <id>",
+        "主档位于 content/benchmarks/<id>/benchmark.json。填写完整后，用 review 生成待核验记录，复核后再发布。",
+        "用 check-delete 查看引用和影响。delete 移除整张卡片目录，保留共享附件和已有审读记录。",
+      ].join("\n"),
     );
   } else {
     if (!id) throw new Error("缺少评测 ID");
+    if (command !== "archive" && rest.length) throw new Error("收到多余参数");
     const root = process.cwd();
     switch (command) {
       case "new":
@@ -42,9 +48,7 @@ try {
         throw new Error(`未知命令：${command}，使用 npm run content -- help`);
     }
     if (command !== "check-delete" && command !== "review")
-      console.info(
-        "[content] 已保存源文件；执行 npm run build 后更新发布产物。",
-      );
+      console.info("[content] 已保存源文件；执行 npm run build 后更新发布产物。");
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

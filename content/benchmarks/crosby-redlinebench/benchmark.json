@@ -1,0 +1,234 @@
+{
+  "id": "crosby-redlinebench",
+  "status": "published",
+  "name": "Crosby–micro1 RedlineBench",
+  "publisher": "Crosby Legal 与 micro1",
+  "aliases": [
+    "RedlineBench",
+    "Redline Bench",
+    "Crosby RedlineBench"
+  ],
+  "kind": "original",
+  "categoryId": "medical-legal",
+  "topicId": "law",
+  "brandIds": [
+    "crosby-legal"
+  ],
+  "order": 24220,
+  "year": 2026,
+  "releaseDate": "2026-06",
+  "verifiedAt": "2026-11-27",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/crosbylegal/redline-bench/blob/e7de64acb56b2d0d6abf4195ae108b2ca5c65775/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/crosbylegal/redline-bench/blob/e7de64acb56b2d0d6abf4195ae108b2ca5c65775/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/tests/rubrics.json",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/tests/judge.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://intelligence.crosby.ai/benchmark/",
+      "role": "leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s4",
+      "s5"
+    ],
+    "dataset": [
+      "s1",
+      "s5"
+    ],
+    "scoring": [
+      "s1",
+      "s7"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s6"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多轮谈判中的合同改写与批注",
+      "tags": [
+        {
+          "ref": "law"
+        },
+        "合同谈判",
+        "知识工作",
+        "DOCX 修订",
+        "LLM 裁判",
+        "Harbor"
+      ],
+      "version": "无 vN 版本号；固定 HF 数据集 revision eee1b679 与 GitHub main e7de64ac",
+      "sourceLabels": {
+        "s1": "RedlineBench 数据卡与许可声明（固定 revision）",
+        "s2": "复现驱动与评分说明 README（固定 commit）",
+        "s3": "MIT 代码许可与 CC-BY-4.0 数据声明的 LICENSE（固定 commit）",
+        "s4": "同题任务指令 instruction.md（固定 revision）",
+        "s5": "同题 task.toml（固定 revision）",
+        "s6": "同题律师 rubric 集 rubrics.json（固定 revision）",
+        "s7": "同题裁判脚本 judge.py（固定 revision）",
+        "s8": "发布方成绩报告"
+      },
+      "summary": "按己方谈判指引，用 Word 修订对方的合同并解释每处改动，按律师标准评分，不构成法律意见。",
+      "task": "140 个 Harbor 任务按 redline-s{scenario}-t{turn}-g{group}{variant} 组织：3 个 SaaS 或服务类 MSA 场景各有 4 轮，每轮指定代理哪一方，agent 读对方模板与己方 playbook 后用 tracked changes 改写合同，并给每条改动写理由批注。",
+      "instructions": {
+        "input": "environment/app 提供待批注的 contract.docx（第 1 轮是对方干净模板，第 2 轮起已带前手 tracked changes 与评论线程）、grounding/ 下己方 playbook 与共享商业背景，以及 skills/contract-redliner 提供的 5 个工具。",
+        "output": "在原地交付同一份 /output/contract.docx，须能在 Word 的 Review 面板看到带署名的 tracked changes 与批注；task.toml 把 /app/contract.docx 声明为唯一 artifact。",
+        "environment": "Harbor 沙箱：2 CPU / 4 GB 内存，agent 超时 3600 秒，verifier 1200 秒；裁判经 OPENAI_API_KEY、ANTHROPIC_API_KEY、GEMINI_API_KEY 三家密钥调用。"
+      },
+      "dataset": {
+        "summary": "140 个可运行 Harbor 任务，同组任务共享同一模型输入，只替换不同律师写作的 rubric 变体。",
+        "scale": [
+          "140 tasks：场景 1 共 50 题、场景 2 共 40 题、场景 3 共 50 题，跨 4 轮谈判。",
+          "本例 task.toml 记 n_rubrics = 15、n_penalty_rubrics = 0；rubric 权重取 −10 到 10 的整数。"
+        ],
+        "splits": [
+          "单棵扁平 tasks/ 目录；eval.yaml 声明 tasks/test split 与 redline_overall 榜单，评分在 3 场景 × 4 轮的 12 个 cell 上等权。"
+        ],
+        "fields": [
+          "task.toml 记录 scenario_id、platform_scenario_id、platform_task_id、input_group、variant、side、represented_party、counterparty；rubrics.json 每条含 criteria、justification、category、weight。"
+        ],
+        "files": [
+          "environment/app/contract.docx 与 grounding/ 是输入，skills/contract-redliner 提供工具；tests/ 下放 rubrics.json、judge.py 与 attorney_redlines.docx，永不挂载进 agent 环境。"
+        ]
+      },
+      "requirements": [
+        "数据卡 gated=false，无需登录即可按固定 revision 读取 140 个任务包，含 contract.docx、grounding 与 rubrics。"
+      ],
+      "reuse": {
+        "license": "数据 CC-BY-4.0，配套代码 MIT（© 2026 Crosby Legal）；数据卡 License 节与仓库 LICENSE 尾段都声明两者并存。",
+        "scope": "仅转载同题 instruction.md 的 Hard constraints 与 Voice tag 两节、task.toml 全文，以及 rubrics.json 中 4 条律师标准，保留署名与许可。",
+        "boundaries": [
+          "不转载 contract.docx、grounding 下的 playbook PDF、tests/attorney_redlines.docx 黄金件与 judge.py 全文。",
+          "材料主体为虚构的 AgentCo、LargeCo、GiantCo，转载不得暗示真实客户关系或构成法律意见。"
+        ]
+      },
+      "examples": "默认展示同题任务指令的两节原文、task.toml 全文与 4 条律师 rubric，输入、交付与验收同属一个任务。",
+      "scoring": {
+        "name": "redline_overall（0–100 加权通过率）",
+        "description": "每题奖励为 clamp((得分的正权重 − 罚分权重) / 正权重总和)，按 rubric 的二值 PASS/FAIL 累积；同一 input group 内先平均，再对 12 个场景与轮次组合等权平均，得到 0–100 的 redline_overall。默认面板由 openai/gpt-5.4-mini、anthropic/claude-haiku-4-5-20251001、gemini/gemini-3.1-flash-lite 三家多数票判定，裁判模型刻意与被测的四个模型不同族。"
+      },
+      "limits": [
+        {
+          "text": "本项考的是多轮合同红线本身，即真实 DOCX 里的 tracked changes 与评论线程，不含案卷检索、法律检索或法院文书写作。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "判分依赖外部 LLM 裁判：任一裁判鉴权失败会被从投票中剔除、由剩余裁判继续，因此同一稿在不同密钥条件下可能得到不同分数。",
+          "refs": [
+            "s5",
+            "s7"
+          ]
+        },
+        {
+          "text": "140 题中只有 138 题带黄金红线；两个第 4 轮任务按设计没有黄金件，正确动作是接受对方存量编辑并结案。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "版本锚点：HF 数据集 revision eee1b6790982ed1279e86bec7616b662a61993e6（4237 个文件，gated=false）；GitHub main 由 git ls-remote 于 2026-11-27 读得 e7de64acb56b2d0d6abf4195ae108b2ca5c65775。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "日期口径：未找到确切发布日公告，可核实的只有数据卡创建时间 2026-06-15 与最后修改 2026-06-18，故 releaseDate 只写到月。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "取样范围：只读 tasks/redline-s1-t1-g01a 一个任务，约合 1/140；未下载 contract.docx、grounding 文档与 attorney_redlines.docx，未运行 judge.py 或任何复现驱动。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "本页只展示 1 个任务里的 4 条 rubric（该题共 15 条），未运行 judge.py，也没有该任务或任何任务的模型实跑成绩。",
+          "refs": [
+            "s6"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "每条 rubric 由 LLM 裁判给二值判决，面板内严格多数票（3 位中至少 2 位判 PASS 才算 PASS）；裁判先做文档有效性门禁，缺失判决一律按 FAIL 计。",
+          "refs": [
+            "s7"
+          ]
+        }
+      }
+    }
+  }
+}

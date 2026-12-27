@@ -1,0 +1,181 @@
+{
+  "id": "roborefit",
+  "status": "published",
+  "name": "RoboRefIt",
+  "publisher": "清华大学 VL-Grasp 团队",
+  "kind": "original",
+  "track": "embodied",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "tsinghua-university"
+  ],
+  "order": 29540,
+  "year": 2023,
+  "releaseDate": "2023-08-01",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2308.00640",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://luyh20.github.io/RoboRefIt.github.io/",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/luyh20/RoboRefIt/blob/f60abec0f0aa812cc8a13de3fdcbcc63f7563338/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/pdf/2308.00640#page=5",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/luyh20/RoboRefIt/blob/f60abec0f0aa812cc8a13de3fdcbcc63f7563338/annotations/roborefit_testA.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/luyh20/RoboRefIt/viewer/default/testA?row=0",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s3",
+      "s5"
+    ],
+    "scoring": [
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s5",
+        "s1",
+        "s7"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "embodied-reasoning",
+    "topicId": "spatial-vqa"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "按文字描述定位物体的能力",
+      "tags": [
+        "语言指代",
+        "目标定位"
+      ],
+      "version": "VL-Grasp 原版",
+      "sourceLabels": {
+        "s1": "原论文",
+        "s2": "项目页",
+        "s3": "数据说明",
+        "s4": "定位与分割指标",
+        "s5": "测试标注",
+        "s6": "首条图像与掩码",
+        "s7": "CC BY 4.0 许可"
+      },
+      "summary": "给 AI 一张摆有多个物体的照片和一句文字描述，让它用矩形框或像素掩码标出指定物体。",
+      "task": "根据自然语言指代完成图像定位或分割。",
+      "instructions": {
+        "input": "彩色图像和一句目标描述。",
+        "output": "目标边界框或像素级掩码。",
+        "environment": "用同一图像的参考框或掩码检验定位。"
+      },
+      "dataset": {
+        "summary": "同一张图可对应多条指令，另有配对深度图。",
+        "scale": [
+          "testA 含 8,523 条指代，涉及 1,859 张图。"
+        ],
+        "splits": [
+          "分 train、testA 与 testB。"
+        ],
+        "fields": [
+          "sample_id",
+          "image_id",
+          "text",
+          "bbox"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可在数据页查看彩色图、掩码和标注。"
+      ],
+      "reuse": {
+        "license": "数据卡标注 CC BY 4.0。",
+        "scope": "展示带署名的原始彩色图和对应的定位标注。",
+        "boundaries": [
+          "保留清华大学 VL-Grasp 团队署名及原始记录。"
+        ]
+      },
+      "examples": "可直接查看原始彩色图，对照目标框坐标。",
+      "scoring": {
+        "name": "框定位准确率与分割 mIoU",
+        "description": "框与参考框的交并比严格大于 0.5 才算命中，报告命中比例。分割另算预测和参考掩码的平均交并比。"
+      },
+      "limits": [
+        {
+          "text": "只预测一个点的命中率与框定位准确率不能直接互换。",
+          "refs": [
+            "s2",
+            "s1",
+            "s4",
+            "s6",
+            "s5",
+            "s7"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import { sampleNotes } from "../src/content/sampleNotes";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
@@ -23,17 +24,21 @@ import {
 import { createMemoryHistory, createRouter } from "vue-router";
 const read = (p: string) =>
   readFile(new URL("../" + p, import.meta.url), "utf8");
-const source = JSON.parse(await read("content/benchmarks/mmlu-pro.json"));
-const samples = source.sampleSet.samples;
-const records = samples.map((s: any) => readMmluProRecord(s.raw)!);
+const source = readBenchmarkFixture("mmlu-pro");
+const { sampleSet } = source;
+assert.ok(sampleSet);
+const fixture: SampleFile = { benchmarkId: "mmlu-pro", ...sampleSet };
+const { samples } = fixture;
+
+const records = samples.map((sample) => readMmluProRecord(sample.raw)!);
 test("MMLU-Pro preserves all ten original records and historical provenance", () => {
   assert.equal(
     createHash("sha256")
       .update(
         JSON.stringify([
-          samples.map((s: any) => [s.id, s.raw]),
+          samples.map((s) => [s.id, s.raw]),
           source.verifiedAt,
-          source.sampleSet.retrievedAt,
+          sampleSet.retrievedAt,
           source.researchNotes,
         ]),
       )
@@ -42,11 +47,11 @@ test("MMLU-Pro preserves all ten original records and historical provenance", ()
   );
   assert.equal(samples.length, 10);
   assert.deepEqual(
-    records.map((r: any) => r.answer),
+    records.map((r) => r.answer),
     ["H", "E", "J", "E", "F", "B", "B", "B", "A", "I"],
   );
   assert.deepEqual(
-    records.map((r: any) => r.options.length),
+    records.map((r) => r.options.length),
     [10, 9, 10, 9, 10, 4, 10, 8, 8, 9],
   );
 });
@@ -54,7 +59,7 @@ test("MMLU-Pro validates answer mapping and filters only literal N/A placeholder
   for (let i = 0; i < records.length; i++) {
     assert.equal(records[i].questionId, mmluProCases[i].questionId);
     assert.equal(samples[i].id, mmluProCases[i].sampleId);
-    assert.ok(records[i].options.every((o: any) => o.text !== "N/A"));
+    assert.ok(records[i].options.every((o) => o.text !== "N/A"));
     assert.equal(checkMmluPro(records[i], null), "waiting");
     assert.equal(checkMmluPro(records[i], 99), "waiting");
     assert.equal(checkMmluPro(records[i], records[i].answerIndex), "correct");
@@ -67,9 +72,9 @@ test("MMLU-Pro validates answer mapping and filters only literal N/A placeholder
     );
   }
   assert.equal(readMmluProRecord(null), null);
-  assert.equal(readMmluProRecord({ ...samples[0].raw, answer_index: 0 }), null);
+  assert.equal(readMmluProRecord({ ...(samples[0].raw as Record<string, unknown>), answer_index: 0 }), null);
   assert.equal(
-    readMmluProRecord({ ...samples[0].raw, options: ["N/A"] }),
+    readMmluProRecord({ ...(samples[0].raw as Record<string, unknown>), options: ["N/A"] }),
     null,
   );
 });
@@ -130,11 +135,11 @@ test("MMLU-Pro unknown ids are explicit and case selection shares URL/history/ra
   assert.equal(findMmluProCase("bad"), undefined);
   assert.equal(findMmluProCase(["x", "y"]), undefined);
   assert.equal(
-    resolveSampleIndex("mmlu-pro", benchmarkPath("mmlu-pro"), "bad", ({ benchmarkId: "mmlu-pro", ...source.sampleSet } as SampleFile).samples) === -1,
+    resolveSampleIndex("mmlu-pro", benchmarkPath("mmlu-pro"), "bad", ({ benchmarkId: "mmlu-pro", ...sampleSet } as SampleFile).samples) === -1,
     true,
   );
   assert.equal(
-    resolveSampleIndex("mmlu-pro", "/guide/", "bad", ({ benchmarkId: "mmlu-pro", ...source.sampleSet } as SampleFile).samples) === -1,
+    resolveSampleIndex("mmlu-pro", "/guide/", "bad", ({ benchmarkId: "mmlu-pro", ...sampleSet } as SampleFile).samples) === -1,
     false,
   );
   const router = createRouter({
@@ -145,7 +150,7 @@ test("MMLU-Pro unknown ids are explicit and case selection shares URL/history/ra
   await router.isReady();
   const data = ref({
       benchmarkId: "mmlu-pro",
-      ...source.sampleSet,
+      ...sampleSet,
     } as SampleFile),
     index = ref(0),
     mode = ref<"read" | "raw">("read"),
@@ -222,7 +227,7 @@ test("MMLU-Pro independent loaders recover after a real failed request", async (
   t.mock.method(globalThis, "fetch", async () =>
     fail
       ? new Response("", { status: 404 })
-      : Response.json({ benchmarkId: "mmlu-pro", ...source.sampleSet }),
+      : Response.json({ benchmarkId: "mmlu-pro", ...sampleSet }),
   );
   const scope = effectScope();
   t.after(() => scope.stop());
@@ -251,7 +256,7 @@ test("MMLU-Pro independent loaders recover after a real failed request", async (
   await settle();
   assert.deepEqual(upper.data.value, {
     benchmarkId: "mmlu-pro",
-    ...source.sampleSet,
+    ...sampleSet,
   });
   assert.equal(lower.error.value, true);
   lower.reload();

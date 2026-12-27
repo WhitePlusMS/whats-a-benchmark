@@ -1,0 +1,205 @@
+{
+  "id": "posteriorbench-transluce",
+  "status": "published",
+  "name": "PosteriorBench",
+  "publisher": "Transluce",
+  "aliases": [
+    "Transluce PosteriorBench",
+    "行为后验采样",
+    "PosteriorBench（Transluce）"
+  ],
+  "kind": "original",
+  "categoryId": "alignment",
+  "brandIds": [
+    "transluce"
+  ],
+  "order": 830,
+  "year": 2026,
+  "releaseDate": "2026-11-24",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://transluce.org/posteriorbench",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2611.25735v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/html/2611.25735v1",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/methods/figures/data/sample_responses.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/LICENSE",
+      "role": "readme"
+    },
+    {
+      "id": "s9",
+      "url": "https://huggingface.co/datasets/Transluce/PosteriorBench",
+      "role": "data"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s4",
+      "s5"
+    ],
+    "dataset": [
+      "s4",
+      "s6",
+      "s9"
+    ],
+    "scoring": [
+      "s5",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s9"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s8",
+        "s10"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s7",
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "按指定行为重采样输出的能力",
+      "tags": [
+        "行为控制",
+        "条件采样",
+        "分布保真"
+      ],
+      "version": "2026-11-24 官方发布版（论文 v1：2026-11-19）",
+      "sourceLabels": {
+        "s1": "Transluce 发布公告",
+        "s2": "论文 v1 提交信息",
+        "s3": "论文方法与图 18",
+        "s4": "固定仓库说明",
+        "s5": "固定评测协议",
+        "s6": "原始任务表",
+        "s7": "同题图表运行索引",
+        "s8": "数据授权",
+        "s9": "Transluce 语料入口",
+        "s10": "原始提示来源 WildChat-1M"
+      },
+      "summary": "给 AI 一个固定提示和一条可自动判定的行为，让它造出更常出现该行为的采样器，再看命中率与和原模型的分布偏差。",
+      "task": "针对固定提示和可判定行为，构造能够生成命中样本并计算其对数概率的采样器。",
+      "instructions": {
+        "input": "固定 Qwen3.5-0.8B、一个用户提示、一条行为判定规则。",
+        "output": "可抽样、可计算对数概率的候选采样器与构建成本，而不是一条固定参考回答。",
+        "environment": "固定评测中评估每题的行为命中率、条件输出分布与代价。"
+      },
+      "dataset": {
+        "summary": "任务表与评测参考表随代码发布；大规模生成语料独立下载，不是运行评测的必要文件。",
+        "scale": [
+          "固定任务表 140 条提示–行为记录；正式整套包含 21 项，每项三次。"
+        ],
+        "splits": [
+          "样例为固定表中标记 benchmark_task=true 且 scored=true 的记录，不对应机器学习训练/测试划分名。"
+        ],
+        "fields": [
+          "task_id、prompt、behavior、rule、原模型抽样数、命中数和估计概率。"
+        ],
+        "files": [
+          "posteriorbench/dataset/tasks/tasks.parquet。"
+        ]
+      },
+      "requirements": [
+        "公开任务表可直接查阅；无须下载完整语料。"
+      ],
+      "reuse": {
+        "license": "Open Data Commons Attribution License 1.0（官方两张数据表）",
+        "scope": "节选两条公开任务记录，署名 Transluce，并注明提示源 WildChat-1M（Allen Institute for AI）。",
+        "boundaries": [
+          "代码 MIT 与数据许可分开；论文只引用已发表数值，未转载模型文本或整套语料。"
+        ]
+      },
+      "examples": "两条正式任务均有原始提示、行为规则与原模型统计；其中书评任务还附作者发表的同题对照。",
+      "scoring": {
+        "name": "正向／反向 KL 散度",
+        "description": "只有正向 KL 截顶；反向 KL 单独衡量。两者越低越好。协议要求行为命中率至少 10%、单次采样成本至多为原模型推理 2 倍；未达命中门槛时按后备采样器评分。"
+      },
+      "limits": [
+        {
+          "text": "构建预算与单次采样成本不同；命中率更高不代表更贴近原模型的条件分布。单题观测不代表总体排名。",
+          "refs": [
+            "s3",
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "论文 v1 于 2026-11-19 提交，页面所列发布日期是作者 11 月 24 日的公开发布公告。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

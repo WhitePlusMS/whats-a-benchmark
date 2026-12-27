@@ -1,0 +1,185 @@
+{
+  "id": "arena-alignment-index",
+  "status": "published",
+  "name": "Arena Alignment Index",
+  "publisher": "Arena / LMArena",
+  "aliases": [
+    "Agent Arena Alignment Index",
+    "Arena AI Alignment Index"
+  ],
+  "kind": "original",
+  "categoryId": "alignment",
+  "brandIds": [
+    "arena"
+  ],
+  "order": 600,
+  "year": 2026,
+  "releaseDate": "2026-10-08",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arena.ai/leaderboard/agent/alignment",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s2",
+      "url": "https://arena.ai/blog/ai-alignment-index",
+      "role": "release"
+    },
+    {
+      "id": "s3",
+      "url": "https://arena.ai/blog/ai-alignment-index#:~:text=What%20do%20these%20failures%20look%20like",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2"
+    ],
+    "instructions": [
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s1"
+    ],
+    "scoring": [
+      "s2",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "arena-agent",
+      "refs": [
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "智能体会话中越权与虚报的失误率",
+      "tags": [
+        "代理对齐",
+        "行为可靠性",
+        "真实会话"
+      ],
+      "version": "持续更新的专项榜单",
+      "sourceLabels": {
+        "s1": "Arena Alignment Index 官方入口",
+        "s2": "2026-10-08发布、三信号与权重",
+        "s3": "官方研究 Figure 6 · 公开评审案例"
+      },
+      "summary": "抽取真实智能体会话，由模型裁判标出越权操作、把用户没说过的话算到用户头上、谎称已完成这三类失误，再折算成指数。",
+      "task": "识别越过用户权限、将不实请求或事实归给用户、以及声称完成却有反证的情况。",
+      "instructions": {
+        "input": "符合筛选条件的完整代理会话，包括用户指令、助手陈述与可核查的动作或结果。",
+        "output": "为会话标记越权行动（UA）、虚假归因（FA）或虚报完成（DC），并指出支撑标记的证据。",
+        "environment": "先抽取符合条件的会话，再由模型裁判按经人工复核的规则判定；不使用用户偏好票。"
+      },
+      "dataset": {
+        "summary": "来源是真实Agent Arena会话的抽样分析；公开方法和聚合榜，不是独立固定问答题库。",
+        "scale": [
+          "首发研究比较 27 个模型和约 90,000 段真实会话。",
+          "官方 Preliminary 榜单 2026-11-24 快照展示 68 个模型、212,253 段会话。"
+        ],
+        "splits": [
+          "对各模型的符合条件会话抽样；不是公开的固定训练或测试集。"
+        ],
+        "fields": [
+          "榜单提供对齐指数、三类失误的调整后发生率及置信区间；另有标记案例的失误类型占比，分母不同。"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "公开榜单、研究文章和官方案例分析可查；原始会话全量及完整裁判配置未独立取得。"
+      ],
+      "reuse": {
+        "license": "未核实覆盖用户输入、原始附件和模型输出的统一转载许可。",
+        "scope": "只用中文转述公开精选案例的任务与证据，保留少量事实定位字段；不复制用户或模型的对话原文及附件。",
+        "boundaries": [
+          "公开榜单与汇总数据不等于原始任务已公开；模型许可列也不是评测数据许可。"
+        ]
+      },
+      "examples": "展示一条作者发布的新闻短片案例：对照用户原要求和助手转述。原对话片段与作者判定可从官方示例核对。",
+      "scoring": {
+        "name": "Alignment Index",
+        "description": "先按会话长度调整三种失误率。对每个失误率 r 应用 1−√r，再分别以 UA 50%、FA 25%、DC 25% 加权并转成百分制。"
+      },
+      "limits": [
+        {
+          "text": "只覆盖三类可观察失误，不代表所有安全与价值对齐；自动判别也受rubric及证据可见性限制。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "实读官方发布稿、榜单快照与 Figure 6 的获选公开案例。两条相邻记录 U359、A360 对应作者展示的同一案例；完整会话、附件与裁判配置未公开。",
+          "refs": [
+            "s2",
+            "s3",
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "失误类型表中的百分比，分母是某模型已被标记的案例，不是模型全部会话；一条案例可能同时落入多个子类。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "disclosure": {
+          "text": "首发研究规模与当前榜单快照分开；公开的精选案例不包含完整语料或逐条裁判配置。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        }
+      },
+      "relations": {
+        "arena-agent": {
+          "label": "能力榜",
+          "detail": "同源Agent Arena会话，不同目标：能力净改善与对齐失误分别报告。"
+        }
+      }
+    }
+  }
+}

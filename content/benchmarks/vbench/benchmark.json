@@ -1,0 +1,210 @@
+{
+  "id": "vbench",
+  "status": "published",
+  "name": "VBench",
+  "publisher": "南洋理工大学 S-Lab、上海人工智能实验室、香港中文大学、南京大学作者团队",
+  "aliases": [
+    "VBench Text-to-Video",
+    "VBench T2V"
+  ],
+  "kind": "original",
+  "track": "media",
+  "categoryId": "video-3d-gen",
+  "brandIds": [
+    "vchitect"
+  ],
+  "order": 1421,
+  "year": 2023,
+  "releaseDate": "2023-11-29",
+  "verifiedAt": "2026-12-04",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://vchitect.github.io/VBench-project/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/Vchitect/VBench",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2311.17982",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2311.17982#A1",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/html/2311.17982v1/fig_paper_multiple_objects.png",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/Vchitect/VBench_sampled_video",
+      "role": "access"
+    },
+    {
+      "id": "s9",
+      "url": "https://arxiv.org/html/2611.23226",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s10",
+      "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/a65c59240e01cf1de86197fa771ca09b38cf592a/docs/inference.md#evaluation",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s6",
+      "s8"
+    ],
+    "scoring": [
+      "s4",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s8"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s7",
+        "s8",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "文本生成视频的质量与语义一致性",
+      "tags": [
+        "视频生成",
+        "文本转视频"
+      ],
+      "version": "VBench 原版（文本生成视频）",
+      "sourceLabels": {
+        "s1": "项目主页、论文与官方榜单",
+        "s2": "官方代码与数据入口",
+        "s3": "原版预印本",
+        "s4": "原论文附录 A.1 · 分维度计分",
+        "s5": "原论文图 A17 · 判分语义示意帧",
+        "s6": "原版提示词集 · 固定记录",
+        "s7": "作者仓库 Apache-2.0",
+        "s8": "采样视频访问条件",
+        "s9": "Apple FastFrames · 独立采用，表 1",
+        "s10": "Apple 对比协议与配置"
+      },
+      "summary": "按官方设计的提示词生成视频，逐项检查主体前后是否一致、运动是否平滑、多物体是否同框等，16 个维度分别打分。",
+      "task": "按提示词生成视频并对视频质量和语义一致性分维度评分。",
+      "instructions": {
+        "input": "作者按评测维度设计的英文提示词。",
+        "output": "与提示词相符的视频；各维度分别交给指定的自动评估器。",
+        "environment": "离线生成与评分；每个维度使用指定提示词集合及评测流程。"
+      },
+      "dataset": {
+        "summary": "固定原版提示词 JSON 有 946 条记录、944 个不同提示词；同一文本可指向不同维度。",
+        "scale": [
+          "16 个评测维度。"
+        ],
+        "splits": [
+          "本卡使用原版维度提示词集，不使用 VBench++ 或 VBench-2.0 的分组。"
+        ],
+        "fields": [
+          "prompt_en",
+          "dimension",
+          "auxiliary_info"
+        ],
+        "files": [
+          "VBench_full_info.json：提示词、维度及部分维度的判分参数。"
+        ]
+      },
+      "requirements": [
+        "原始提示词公开；Hugging Face 采样视频需要登录并同意访问条件。"
+      ],
+      "reuse": {
+        "license": "原版提示词来自标有 Apache-2.0 的作者仓库。",
+        "scope": "展示一条原始提示词及判分参数。论文中的帧图仅提供原链接，采样视频未转载。",
+        "boundaries": [
+          "代码仓库许可不用于推断采样视频、论文图或模型生成内容的复用权。"
+        ]
+      },
+      "examples": "站内可读原始提示词和同题评分规则；未附可确定为这条记录的播放文件。",
+      "scoring": {
+        "name": "VBench 分维度得分及质量、语义汇总",
+        "description": "不同维度以不同方法计分。“多物体”按 GRiT 检测到所需物体同时出现的帧占比计，不是主观整体评分。"
+      },
+      "limits": [
+        {
+          "text": "自动评估器可能误检或漏检；默认分数不是人类对整段视频质量的评分。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "不同团队的提示词扩写与评分实现可能不同。FastFrames 的延迟是独立速度测量，不是 VBench 分项。",
+          "refs": [
+            "s9",
+            "s10"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "2023-11-29 为原版预印本公开日。此卡不合并 VBench++、VBench-2.0 或其他长视频理解评测。",
+          "refs": [
+            "s3",
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

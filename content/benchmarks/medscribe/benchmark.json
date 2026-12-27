@@ -1,0 +1,160 @@
+{
+  "id": "medscribe",
+  "status": "published",
+  "name": "MedScribe",
+  "publisher": "Vals AI / Protege",
+  "kind": "original",
+  "categoryId": "medical-legal",
+  "topicId": "healthcare",
+  "brandIds": [
+    "vals-ai"
+  ],
+  "order": 460,
+  "year": null,
+  "verifiedAt": "2026-10-19",
+  "updatedAt": "2026-10-20",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.vals.ai/benchmarks/medscribe",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "医患对话转 SOAP 文书",
+      "tags": [
+        "医疗",
+        "文档生成",
+        "结构化记录",
+        "专家评分"
+      ],
+      "version": "官方 2026-10 页面方法",
+      "sourceLabels": {
+        "s1": "MedScribe 官方定义与方法"
+      },
+      "summary": "将医患对话按模板整理成四段病历，对照专家清单检查内容是否准确完整，不能替代医生书写病历。",
+      "task": "依统一模板，将对话内容整理成 Subjective、Objective、Assessment、Plan 四部分记录。",
+      "instructions": {
+        "input": "基于脱敏记录生成的模拟医患对话文本及统一模板。",
+        "output": "SOAP 临床记录。",
+        "environment": "官方温度 1、最大 30k 输出 tokens；LLM judge 对照专家 rubric。"
+      },
+      "dataset": {
+        "summary": "官方披露 100 份文档质量 rubric；80 段对话的真实性研究与完整计分集不是同一统计。",
+        "scale": [
+          "100 份专家 rubric。"
+        ],
+        "splits": [
+          "官方展示对话样例；未核实完整评分集逐项公开。"
+        ],
+        "fields": [],
+        "files": [
+          "模拟对话、模板及专家 rubric。"
+        ]
+      },
+      "requirements": [
+        "可查看官网样例；完整计分材料非公开。"
+      ],
+      "reuse": {
+        "license": "Vals MedScribe页面标为Proprietary；示例transcript未见单独复用许可，真实/模拟状态未说明。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "不复制完整对话、SOAP输出、患者身份信息或rubric。",
+          "不推断示例是真实或模拟病例。"
+        ]
+      },
+      "examples": "1 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+      "scoring": {
+        "name": "Accuracy（rubric）",
+        "description": "依专家 rubric 检查 SOAP 文档质量，并分 SOAP 栏目报告。官方在 3 个样本、180 项检查的评委研究中报告 80.5% 与人类多数意见一致；此一致率不是模型文档准确率。"
+      },
+      "limits": [
+        {
+          "text": "LLM judge 对格式的判断会影响得分；评委一致性研究不能代替完整文档质量结果。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本条按所列官方页面整理，未实际运行评测；完整复现仍需固定任务快照和运行配置。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 0 条，现有 1 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：同ID改为源HTML先出现的Doctor首轮，Patient事实只作解析；逐例真实/模拟类型与再利用许可未确认，没有编SOAP答案。 展示记录1→1条；核验日期不是发布日期。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "模型只读模拟医患对话及统一SOAP模板生成记录，LLM judge对照专家逐项标准；真实脱敏SOAP记录用于构造对话而非作为输出答案给模型。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "comparison": {
+          "text": "100份文档rubric、80段真实/模拟对话真实性研究，以及3样本180检查的80.5%评委一致率是三种统计，后两者不能替代模型文档Accuracy。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

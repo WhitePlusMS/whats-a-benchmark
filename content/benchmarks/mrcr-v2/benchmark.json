@@ -1,0 +1,283 @@
+{
+  "id": "mrcr-v2",
+  "status": "published",
+  "name": "MRCR v2",
+  "publisher": "Google DeepMind",
+  "aliases": [
+    "DeepMind MRCR v2",
+    "Google MRCR v2",
+    "MRCR v2（DeepMind）"
+  ],
+  "kind": "derivative",
+  "categoryId": "context",
+  "brandIds": [
+    "google-deepmind"
+  ],
+  "order": 400,
+  "year": 2026,
+  "releaseDate": "2026-02-19",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://deepmind.google/research/evals/",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2409.12640v2",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/openai/mrcr",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-3-1-pro/",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s8",
+      "url": "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/mrcr_v2/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s10",
+      "url": "https://github.com/google-deepmind/eval_hub/commit/67b7fd29b2205ee0a3226e0d3e5d74140a253b42",
+      "role": "release"
+    },
+    {
+      "id": "s11",
+      "url": "https://github.com/google-deepmind/eval_hub/blob/67b7fd29b2205ee0a3226e0d3e5d74140a253b42/eval_hub/mrcr_v2/run_evaluation.py",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s9"
+    ],
+    "instructions": [
+      "s3",
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s8"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s11"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s8",
+        "s4",
+        "s1"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "mrcr",
+      "refs": [
+        "s5",
+        "s6",
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "对话变长后的原文查找能力",
+      "tags": [
+        "多轮指代",
+        {
+          "ref": "long-context"
+        },
+        "厂商实现"
+      ],
+      "version": "DeepMind eval_hub 公开实现（2026-02-19）；展示 v2p1 的 2-needle 小切片",
+      "sourceLabels": {
+        "s1": "DeepMind 官方 README",
+        "s2": "DeepMind Evals",
+        "s3": "官方下载脚本",
+        "s4": "目录 LICENSE",
+        "s5": "Michelangelo v2",
+        "s6": "OpenAI 官方数据卡",
+        "s7": "Gemini 3.1 Pro 评测方法",
+        "s8": "DeepMind MRCR v2 固定代次 GCS CSV",
+        "s9": "Google DeepMind eval_hub: MRCR V2 README",
+        "s10": "MRCR v2 公开实现首次提交",
+        "s11": "DeepMind 固定版评分脚本"
+      },
+      "summary": "保持查找任务的难度不变，逐渐加长对话，AI 要找回指定的那次回答，先写识别码再复述原文。",
+      "task": "多轮对话中，格式、主题和风格相似的写作请求会重复出现。模型按出现次序找回指定助手回答，先输出专属随机字符串，再复现内容；任务复杂度固定，用于观察上下文增长时的泛化。",
+      "instructions": {
+        "input": "多轮合成对话、目标类别及出现次序、专属随机字符串要求。",
+        "output": "先输出随机字符串，再复现目标助手回答。",
+        "environment": "数据按 needle 数量与 token 长度下载；运行记录须注明评分模式、代码工具是否可用和长度窗口。"
+      },
+      "dataset": {
+        "summary": "官方下载器按 needle 数量和上下文长度提供合成长对话 CSV；README 未给出固定总行数。",
+        "scale": [
+          "站内样例所用 2-needle、4,096–8,192 token 固定 CSV 共 82 条；全套不以这一文件计数。"
+        ],
+        "splits": [
+          "2、4、8-needle 配置；长度约 4K–8M tokens；报告窗口包括 upto_128K 与 at_1M。"
+        ],
+        "fields": [
+          "queries、answer、context_len、answer_token_count、view_ops、num_relevant、answer_context_position、index_positions_of_seeds、relevant_context_positions、sampling_or_scoring。"
+        ],
+        "files": [
+          "CSV 文件名模式：mrcr_v2p1_<n>needle_<length>_dynamic_fewshot_text_style_fast.csv。"
+        ]
+      },
+      "requirements": [
+        "DeepMind 官方 GitHub 仓库公开生成与评分代码，下载脚本从 Google Cloud Storage 拉取 CSV 数据。可以按 needle 数和长度选取数据；未登录可读仓库，实际下载受网络可达性影响。"
+      ],
+      "reuse": {
+        "license": "DeepMind 在 mrcr_v2 目录附 Apache-2.0 LICENSE。",
+        "scope": "所选四条固定 generation 官方 CSV 记录，完整保留 queries、answer 及所有元数据原值。",
+        "boundaries": [
+          "公开文件的合成对话与本站解析分开展示，不在原字段中插入中文删节说明。",
+          "未发布整个数据文件或运行结果。"
+        ]
+      },
+      "examples": "四条固定 CSV 的真实任务；阅读区展示最后一轮请求，原始数据区保留完整对话。",
+      "scoring": {
+        "name": "MRCR 匹配得分",
+        "description": "固定 eval_hub 脚本取目标的前 12 个字符为随机标记；输出找不到标记计 0，找到则取最后一次标记之后的文本，用 SequenceMatcher 与参考正文比较。题目仍要求把标记写在开头，不把代码的容错当作任务要求。"
+      },
+      "limits": [
+        {
+          "text": "常见官方报告使用 8-needle 的累计 128K 或 1M 定点协议；不能把两种汇总方式、其他 needle 数或允许代码工具的成绩直接比较。",
+          "refs": [
+            "s1",
+            "s7"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已固定并哈希校验 2-needle 4,096–8,192 tokens CSV，核验其中一条真实数据行；未逐项审查其他 CSV。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "未确认公开数据总行数、每个子集完整文件清单与逐项题文内容。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "未运行模型或评分脚本，也未将 DeepMind 与 OpenAI 分数对齐。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "本站展示一条官方数据记录的明确节选；数据修订、文件代次、行位置和内容哈希见 artifacts/research/mrcr-v2.json。所附许可文本对应官方数据卡或该任务目录 LICENSE。",
+          "refs": [
+            "s8",
+            "s4"
+          ]
+        },
+        {
+          "text": "样例 mrcr-v2-deepmind-2needle-4096-8192-row-2：这是官方下载 CSV 中一条真实记录。样例保留了原始末尾任务指令和完整目标答案；更长的上下文被明确节略，因此标为摘录。",
+          "refs": [
+            "s8"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 3 条，现有 4 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s8",
+            "s4",
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：完整原始长上下文与目标答案保留，区分同名故事的不同出现次数，不截断原字段冒充整行。 展示记录1→4条；核验日期不是发布日期。",
+          "refs": [
+            "s8",
+            "s4",
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-02-19 是本卡所指 eval_hub 实现的公开日，不是早期 MRCR 方法或内部测试开始时间。现有四条记载与固定 CSV 的第 2、0、3、4 行逐项一致，保留原题、答案和完整 queries；未运行模型。",
+          "refs": [
+            "s10",
+            "s8"
+          ]
+        }
+      ],
+      "relations": {
+        "mrcr": {
+          "label": "同类任务的另一实现",
+          "detail": "OpenAI 公开集与此处 DeepMind 实现分别保留来源；不默认内容或分数等价。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "univtac",
+  "status": "published",
+  "name": "UniVTAC",
+  "publisher": "D-Robotics、南京大学、上海交通大学等",
+  "kind": "original",
+  "track": "embodied",
+  "categoryId": "agents",
+  "brandIds": [
+    "nanjing-university"
+  ],
+  "order": 29420,
+  "year": 2026,
+  "releaseDate": "2026-02-10",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2602.10093v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/byml/UniVTAC/blob/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/univtac/UniVTAC/blob/0dafa10262e22f486f160a55d6f11aeab12d8e7b/instructions/insert_HDMI.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://univtac.github.io/tasks.svg",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/univtac/UniVTAC/blob/0dafa10262e22f486f160a55d6f11aeab12d8e7b/envs/insert_HDMI.py#L109-L116",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s3",
+      "s5"
+    ],
+    "dataset": [
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s5",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "single-arm-general"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "结合视觉与触觉的精细操作能力",
+      "tags": [
+        "视触觉",
+        "精密装配"
+      ],
+      "version": "论文首发版",
+      "sourceLabels": {
+        "s1": "原论文",
+        "s2": "示范数据卡",
+        "s3": "HDMI 指令模板",
+        "s4": "任务示意图",
+        "s5": "HDMI 成功条件"
+      },
+      "summary": "让 AI 控制机械臂提起容器、插接线缆或拔出钥匙，根据画面和接触反馈调整动作。",
+      "task": "考察接触过程中的精细控制。",
+      "instructions": {
+        "input": "操作指令与视触觉观测。",
+        "output": "机械臂连续控制动作。",
+        "environment": "在仿真环境中检查末态位姿。"
+      },
+      "dataset": {
+        "summary": "按任务提供示范，指令另有不同措辞。",
+        "scale": [
+          "8 项任务，每项 100 条示范，共 800 条。"
+        ],
+        "splits": [
+          "指令模板按 seen 与 unseen 分组。"
+        ],
+        "fields": [
+          "任务名",
+          "指令",
+          "相对位姿"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "在数据卡查看示范，具体成功条件见对应环境源码。"
+      ],
+      "reuse": {
+        "license": "示范数据标注 MIT。",
+        "scope": "保留 HDMI 插接任务的一条已见措辞。",
+        "boundaries": [
+          "场景示意图按原站链接展示。"
+        ]
+      },
+      "examples": "可对照 HDMI 指令、场景示意图和仿真器的判定条件。",
+      "scoring": {
+        "name": "成功率",
+        "description": "按每项任务的成功函数判定回合，统计通过比例。插接还要检查方向和末端位置。"
+      },
+      "limits": [
+        {
+          "text": "示范数量不代表评测次数，不能用措辞变化推断场景也变了。",
+          "refs": [
+            "s1",
+            "s2",
+            "s5",
+            "s3",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

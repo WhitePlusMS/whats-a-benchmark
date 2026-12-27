@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -13,7 +14,6 @@ import { renderToString } from "@vue/server-renderer";
 import ts from "typescript";
 import { createSSRApp } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { entrySchema } from "../src/content/schema";
 import { compositionSample } from "../src/lib/sampleAccess";
 import type { Benchmark, SampleFile } from "../src/types/benchmark";
 
@@ -51,14 +51,7 @@ function visibleText(node: RootNode | TemplateChildNode): string {
 }
 
 async function load(id: string) {
-  const data = entrySchema.parse(
-    JSON.parse(
-      await readFile(
-        new URL(`../content/benchmarks/${id}.json`, import.meta.url),
-        "utf8",
-      ),
-    ),
-  );
+  const data = readBenchmarkFixture(id);
   const { sampleSet, ...metadata } = data;
   return {
     item: {
@@ -504,11 +497,11 @@ test("SWEEP-Bench 默认显示输入、落碗验收及原作者同场正反配�
     assert.ok(html.includes(`src="/${video}"`));
     assert.ok(html.includes(`poster="/${poster}"`));
     const bytes = await readFile(
-      new URL("../content/assets/" + video, import.meta.url),
+      new URL("../content/benchmarks/sweep-bench/assets/" + video, import.meta.url),
     );
     assert.equal(createHash("sha256").update(bytes).digest("hex"), digest);
     assert.ok(
-      (await readFile(new URL("../content/assets/" + poster, import.meta.url)))
+      (await readFile(new URL("../content/benchmarks/sweep-bench/assets/" + poster, import.meta.url)))
         .byteLength < 16000,
     );
   }

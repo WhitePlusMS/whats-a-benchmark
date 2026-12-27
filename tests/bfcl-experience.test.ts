@@ -1,3 +1,4 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import { pilots } from "../src/content/interactivePilots";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
@@ -27,14 +28,16 @@ import { useSampleLoader } from "../src/composables/sampleLoader";
 import type { SampleFile } from "../src/types/benchmark";
 const read = (p: string) =>
   readFile(new URL("../" + p, import.meta.url), "utf8");
-const source = JSON.parse(await read("content/benchmarks/bfcl.json"));
-const fixture: SampleFile = { benchmarkId: "bfcl", ...source.sampleSet };
+const source = readBenchmarkFixture("bfcl");
+const { sampleSet } = source;
+assert.ok(sampleSet);
+const fixture: SampleFile = { benchmarkId: "bfcl", ...sampleSet };
 const records = fixture.samples.map((s) => readBfclRecord(s.raw)!);
 test("BFCL preserves five original tasks and historical evidence while separating new answers", () => {
   const preserved = [
-    source.sampleSet.samples.map((s: any) => [s.id, s.raw]),
+    fixture.samples.map((sample) => [sample.id, sample.raw]),
     source.verifiedAt,
-    source.sampleSet.retrievedAt,
+    fixture.retrievedAt,
     source.researchNotes,
   ];
   assert.equal(
@@ -46,9 +49,9 @@ test("BFCL preserves five original tasks and historical evidence while separatin
     records.map((r) => r.id),
   );
   assert.ok(records.every(Boolean));
-  assert.ok(fixture.samples.every((s) => !(s.raw as any).ground_truth));
+  assert.ok(fixture.samples.every((s) => !(s.raw as Record<string, unknown>).ground_truth));
   assert.equal(source.limitations.length, 2);
-  assert.ok(source.researchNotes.some((note: any) => /simple_python 与 multiple/.test(note.text)));
+  assert.ok(source.researchNotes?.some((note) => /simple_python 与 multiple/.test(note.text)));
   assert.match(source.metric.description, /Non-live 10%/);
   assert.ok(
     !source.sampleAccess.sourceUrls.some((u: string) => u.includes("L990")),

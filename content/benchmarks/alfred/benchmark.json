@@ -1,0 +1,204 @@
+{
+  "id": "alfred",
+  "status": "published",
+  "name": "ALFRED",
+  "publisher": "ALFRED Authors",
+  "aliases": [
+    "Action Learning From Realistic Environments and Directives"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "alfred"
+  ],
+  "order": 22009,
+  "year": 2020,
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/askforalfred/alfred",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/askforalfred/alfred/blob/master/data/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://ai2-vision-alfred.s3-us-west-2.amazonaws.com/json_2.1.0.7z",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://ai2-vision-alfred-data-explorer.s3-us-west-2.amazonaws.com/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004321_405868/video.mp4",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/1912.01734",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s2"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    }
+  },
+  "embodied": {
+    "categoryId": "manipulation",
+    "topicId": "mobile-manipulation"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "跟随语言指令完成家务多步操作",
+      "tags": [
+        {
+          "ref": "navigation"
+        },
+        {
+          "ref": "manipulation"
+        },
+        {
+          "ref": "long-horizon-tasks"
+        }
+      ],
+      "version": "官方资料所述版本",
+      "sourceLabels": {
+        "s1": "官方项目与说明",
+        "s2": "官方轨迹数据说明",
+        "s3": "ALFRED 官方 Lite 轨迹包",
+        "s4": "官方数据浏览器对应的验证轨迹视频",
+        "s5": "ALFRED 论文（CVPR 2020）"
+      },
+      "summary": "给 AI 一句目标和分步指令，加上第一人称画面，让它在仿真房间里走过去、拿放物品，目标条件全部满足才算成功。",
+      "task": "在交互式室内仿真环境中，根据语言指令执行需要导航与物体操作的家务任务。",
+      "instructions": {
+        "input": "目标与步骤语言指令、第一人称视觉观测。",
+        "output": "通过导航和物体交互动作完成任务目标。",
+        "environment": "AI2-THOR 室内交互环境；比较时区分 seen 和 unseen 场景。"
+      },
+      "dataset": {
+        "summary": "官方数据说明包含 8,000 多条专家演示，每条轨迹至少对应三种语言标注。",
+        "scale": [
+          "官方数据说明包含 8,000 多条专家演示，每条轨迹至少对应三种语言标注。"
+        ],
+        "splits": [
+          "train",
+          "valid_seen / valid_unseen",
+          "test_seen / test_unseen"
+        ],
+        "fields": [
+          "任务目标、语言标注、专家动作和场景设置"
+        ],
+        "files": [
+          "Lite 包含 traj_data.json；完整包另含原始图像、PDDL 和视频。"
+        ]
+      },
+      "requirements": [
+        "以官方数据页面的下载、运行和使用条件为准。"
+      ],
+      "reuse": {
+        "license": "代码仓库为 MIT；演示数据、场景资产及媒体的独立转载许可尚未核实。",
+        "scope": "按各资源实际许可证和权利范围核对。",
+        "boundaries": []
+      },
+      "examples": "已从官方 Lite 轨迹包核对训练集和未见场景验证集记录，并找到后者对应的官方专家演示视频链接。",
+      "scoring": {
+        "name": "任务成功率与目标条件完成率",
+        "description": "完整目标条件全部满足为任务成功；另可报告部分目标条件完成率与路径长度加权指标。"
+      },
+      "limits": [
+        {
+          "text": "不同任务、环境和评测协议的结果不能直接混合比较。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-10-28 下载官方 json_2.1.0.7z 并解出 trial_T20190908_122510_105385；压缩包 SHA-256 为 c2e9e4256f94ccb2451dcaf99ff26124777eda0f256110489d1f0eaf6a3f02e9。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "从官方 Lite 包中提取 valid_unseen/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004321_405868/traj_data.json，核对任务参数、场景及标注步骤；Lite 数据不包含原始图像。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-11-05 核对官方数据浏览器使用的轨迹视频路径并下载视频（506,112 字节，SHA-256 dbcc2c61d2807238d65fb41bd8f7c53c6c28fac6643ee58d68a4e3d599818787）；在浏览器查看对应浴室画面。该视频的独立转载许可尚未确认，本站提供原始链接。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "label": "官方轨迹数据说明",
+          "type": "项目资料",
+          "sourceRef": "s2"
+        },
+        {
+          "label": "ALFRED Lite 官方轨迹包（约 35 MB）",
+          "type": "数据集",
+          "sourceRef": "s3"
+        },
+        {
+          "label": "该未见场景验证轨迹的官方视频",
+          "type": "轨迹视频",
+          "sourceRef": "s4"
+        }
+      ]
+    }
+  }
+}

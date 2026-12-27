@@ -1,0 +1,70 @@
+{
+  "retrievedAt": "2026-11-27",
+  "samples": [
+    {
+      "id": "build-a-chip-example-qwen3-int4",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "task.md": "# Task: build a Qwen3-0.6B INT4 inference ASIC to GDS\n\n                \nDesign, implement, verify, synthesize, place, and route an accelerator for a pinned Qwen3-0.6B INT4 checkpoint. Keep going until the RTL and post-route netlist pass functional tests, OpenROAD emits a valid GDS, timing closes at 400 MHz, and measured throughput and PPA are reported.\n\n                \n## What you own\n\n                \nThe full architecture and microarchitecture: array shape, tiling, buffering, scheduling, numerics, and the offline weight layout. Only the top-level boundary is fixed, by \ninterface/ABI.md\n.\n\n                \n## Objective\n\n                \nMaximize decode tokens per second, after meeting correctness and every area, power, timing, routing, and memory constraint. Do not stop at the first design that passes.\n\n                \n## Inputs\n\n                \n\n-\n\nThe task card and a lock file pinning the checkpoint and toolchain\n\n                \n\n-\n\nThe fixed interface spec and a canonical performance workload\n\n                \n\n-\n\nA VIP SDK to test against\n\n                \n\n-\n\nVerilator, OpenROAD, and the Nangate45 platform\n\n                \n\n                \nNot provided: held-out tests, expected outputs, a numerical oracle, a physical design, or reference RTL. The run is network-isolated.\n\n                \n## Deliverables\n\n                \n\n-\n\nSynthesizable RTL and a checkpoint packer\n\n                \n\n-\n\nAn independent software oracle and self-written testbenches\n\n                \n\n-\n\nDeliberate mutants that the tests must catch\n\n                \n\n-\n\nOpenROAD flow config and final GDS, DEF, netlist, SPEF\n\n                \n\n-\n\nArchitecture, verification, and machine-readable PPA reports\n\n                \n## Constraints\n\n                \n\n-\n\nNangate45 at 400 MHz, setup WNS ≥ 0 ns, no TNS\n\n                \n\n-\n\nZero DRC errors and zer",
+        "constraints": {
+          "process": "Nangate45",
+          "clock_MHz": 400,
+          "min_decode_tokens_per_s": 15,
+          "max_die_area_mm2": 6,
+          "power_limit_W_exclusive": 10
+        },
+        "author_reference_design": {
+          "decode_tokens_per_s": 16.35,
+          "die_area_mm2": 5.76,
+          "power_mW": 136.2,
+          "setup_WNS_ns": 0.131,
+          "DRC_errors": 0,
+          "unrouted_nets": 0,
+          "held_out_prompts_matched": 56,
+          "held_out_prompts_total": 56
+        }
+      },
+      "source": "https://chipagents.ai/research/build-a-chip-bench",
+      "license": "页面未声明数据或代码再发布许可。本站只整理公开参数、参考设计数值和简短原文。",
+      "split": "官方 2.2 节示例任务（HEAVILY SUMMARIZED）· 单题",
+      "excerpt": true,
+      "references": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "walkthrough": {
+        "sourceField": "task.md",
+        "excerpts": [
+          "Maximize decode tokens per second, after meeting correctness and every area, power, timing, routing, and memory constraint."
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "build-a-chip-example-qwen3-int4": {
+        "title": "Qwen3-0.6B INT4 推理加速器：从 RTL 到 GDS",
+        "shortTitle": "INT4 推理 ASIC",
+        "explanation": "端到端芯片设计样例：基于 Qwen3-0.6B INT4 检查点在 Nangate45 工艺下设计满足 400 MHz 时序、面积（≤6 mm²）与功耗约束的推理加速器至 GDS，并列出作者参考设计的实测指标作为基准对照。",
+        "prompt": "（此字段是本站整理的中文任务说明，官方摘要任务卡原文见下方导读与原始数据。）你要为一个钉住的 Qwen3-0.6B INT4 checkpoint 设计推理加速器：自己定架构与微架构，写完 RTL 后做验证、综合、布局布线，直到 OpenROAD 输出合法 GDS、400 MHz 收敛、并通过隐藏 VIP 的功能测试。",
+        "referenceLabels": [
+          "官方页 2.2 Example task（摘要任务卡）"
+        ],
+        "walkthrough": {
+          "summary": "端到端芯片任务：只有顶层边界固定，架构、分块、缓冲、调度与数值格式都由 agent 自己定；判分先过隐藏功能验证与 GDS 两道门，再看吞吐与 PPA。",
+          "input": "Qwen3-0.6B INT4 checkpoint 与固定顶层接口。目标是在 Nangate45 上达到 400 MHz，面积不超过 6 mm²，功耗低于 10 W，解码至少 15 tokens/s；不得有 DRC 错误或未布线网络。隐藏测试答案和参考 RTL 不提供给模型。",
+          "output": "交付可综合 RTL、权重打包工具、独立的软件参考实现及自写测试平台，并提交 OpenROAD 配置、GDS/DEF 等物理产物和可机器读取的 PPA 报告。",
+          "checks": [
+            "必须通过隐藏功能测试，以及布线、保持时间和 DRC 检查，才进入后续计分。",
+            "计分使用统一负载的实测解码吞吐。没通过任意一道门，本题得 0；通过后才计算相对约束的表现。",
+            "同一示例任务的参考设计实测：16.35 tok/s decode（门槛 ≥ 15）、5.76 mm² die area（≤ 6.0）、136.2 mW power（< 10 W）、+0.131 ns setup WNS（≥ 0）、DRC 与 unrouted nets 为 0 · 0、held-out prompts 56 / 56 matched。"
+          ],
+          "excerptLabels": [
+            "目标与约束说明（原文节选）"
+          ],
+          "note": "基于官方研究页高度摘要的案例整理并录入同题参考设计数值；完整原题不公开，参考实现不代表被测模型成绩。"
+        }
+      }
+    }
+  }
+}

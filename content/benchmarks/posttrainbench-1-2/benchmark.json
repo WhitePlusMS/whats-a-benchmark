@@ -1,0 +1,180 @@
+{
+  "id": "posttrainbench-1-2",
+  "status": "published",
+  "name": "PostTrainBench v1.2",
+  "publisher": "PostTrainBench 团队",
+  "kind": "suite",
+  "categoryId": "research",
+  "brandIds": [
+    "posttrainbench"
+  ],
+  "order": 2212,
+  "year": 2026,
+  "releaseDate": "2026-09-30",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://posttrainbench.com/blog/posttrainbench-1-2/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/aisa-group/PostTrainBench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/aisa-group/PostTrainBench-Trajectories",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://posttrainbench.com/",
+      "role": "definition"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s5"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s4",
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "posttrainbench",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "单卡十小时内的后训练提分",
+      "tags": [
+        "模型后训练",
+        "算力预算",
+        "自动化实验"
+      ],
+      "version": "v1.2",
+      "sourceLabels": {
+        "s1": "官方资料",
+        "s2": "作者数据入口",
+        "s3": "固定版本 Harbor 任务配置示例",
+        "s4": "作者公开轨迹数据集",
+        "s5": "官方基础模型与算力设置"
+      },
+      "summary": "每次只给一个基座模型和一个目标评测，AI 要在单卡十小时内训练出更好的权重，成绩按六项下游评测加权平均换算。",
+      "task": "在规定算力预算内训练并提交模型。",
+      "instructions": {
+        "input": "基础语言模型、后训练目标及指定算力和时间预算。",
+        "output": "智能体编写并运行后训练流程，提交训练后的模型权重，由评测系统计算下游分数。",
+        "environment": "每次运行只处理一个基础模型与一个目标基准，配单张 H100 和 10 小时。整套评测覆盖四个基础模型；v1.2 对部分下游基准用多随机种子。"
+      },
+      "dataset": {
+        "summary": "每次运行只优化一个基础模型在某一目标基准上的表现。v1.2 移除 BFCL，其余六项重新加权。",
+        "scale": [
+          "6 项基础模型 × 6 项公开目标基准共 36 个任务配置。",
+          "官方公布的四舍五入分项权重合计为 100.1%（保留官方原文数值）。"
+        ],
+        "splits": [],
+        "fields": [],
+        "files": [
+          "官方 Harbor 文档公开 GSM8K / Qwen3-1.7B 任务配置示例；HF 提供运行轨迹，但单条轨迹与 v1.2 结果需逐项核验。"
+        ]
+      },
+      "requirements": [
+        "请按作者入口及其访问条件获取。"
+      ],
+      "reuse": {
+        "license": "示例所属代码仓库 MIT；HF 轨迹数据卡 Apache-2.0，子评测数据另有许可。",
+        "scope": "本站只展示作者代码仓库中公开的任务配置示例；不混用底层基准数据集的许可。",
+        "boundaries": [
+          "公开配置是任务启动示例，不是已实际运行的成绩或完整轨迹。"
+        ]
+      },
+      "examples": "已读取固定提交的 Harbor 配置示例；明确示例描述任务配置，而非训练后的模型结果。",
+      "scoring": {
+        "name": "加权平均表现",
+        "description": "按六项下游基准的加权平均计分，权重与官方指令模型和基础模型之间的表现差距成反比。AIME 2025 用 5 个种子；GSM8K、GPQA Main、HumanEval 各用 3 个；Arena Hard Writing、HealthBench 各用 1 个。"
+      },
+      "limits": [
+        {
+          "text": "实际评测结果受基座模型权重版本、Harbor 工具配置与单卡算力调度波动影响。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "污染判定由三个裁判实例投票，至少两票才标记，再由作者人工复核；这是独立于下游加权分数的审查。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "官方 2026-09-30 发布：移除 BFCL；六项权重依次 24.5%、24.3%、19.9%、11.5%、10.1%、9.8%，增加多种随机种子与污染多数票评判。实际读取官方 Harbor 任务配置示例；未验证任何公开轨迹对应 v1.2 榜单。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "relations": {
+        "posttrainbench": {
+          "label": "原版",
+          "detail": "v1.2 修改分项权重与评分流程，分数不应直接混同。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "id": "build-a-chip-bench",
+  "status": "published",
+  "name": "Build-A-Chip-Bench",
+  "publisher": "ChipAgents（NVIDIA 参与贡献评测套件与评分规则）",
+  "aliases": [
+    "Build A Chip Bench",
+    "Build-A-Chip Bench",
+    "ChipAgents Build-A-Chip-Bench"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "chips",
+  "brandIds": [
+    "chipagents"
+  ],
+  "order": 24310,
+  "year": 2026,
+  "releaseDate": "2026-10-14",
+  "verifiedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "partial",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://chipagents.ai/research/build-a-chip-bench",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://chipagents.ai/newsroom/chipagents-nvidia-build-a-chip-bench",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "unknown",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "芯片从规格到版图的完整设计",
+      "tags": [
+        "硬件设计",
+        "EDA",
+        "RTL",
+        "长时程智能体",
+        {
+          "ref": "tool-calling"
+        }
+      ],
+      "version": "2026-10 发布页（官方未标版本号）",
+      "sourceLabels": {
+        "s1": "Build-A-Chip-Bench 官方研究页",
+        "s2": "ChipAgents 正式发布公告（2026-10-14）"
+      },
+      "summary": "给 AI 芯片功能指标，让它写电路代码、验证、综合、布局布线到 GDS，过隐藏测试后按性能、面积、功耗打分。",
+      "task": "每个任务给一份负载规格与固定接口，agent 在沙箱里用开源工具与开源 PDK 走完 RTL、验证、综合、布局布线到 GDS，再把结果交给隐藏评分器。",
+      "instructions": {
+        "input": "负载规格、固定接口（interface/ABI.md）、钉住 checkpoint 与工具链的 lock file、一份标准性能负载、VIP SDK，以及 Verilator、OpenROAD 与 Nangate45 平台。",
+        "output": "可综合 RTL、checkpoint packer、自写 oracle 与 testbench、变异体、OpenROAD 流程配置与最终 GDS 加 DEF、netlist、SPEF，以及机器可读的 PPA 报告。",
+        "environment": "agent 在沙箱容器内工作；隐藏容器放测试向量与 VIP，可查询但不可查看；评分器在第三个容器里，同时存放用于校准任务约束的参考设计。官方结果以 OpenCode 作为 agent 运行。"
+      },
+      "dataset": {
+        "summary": "官方只公开摘要任务卡、评分公式与结果表；任务全集、隐藏验证 IP 与评分器不公开。",
+        "scale": [
+          "全量任务数未在作者技术页披露。表 1 比较 5 个模型：Claude Fable 5.1 总分最高（16.6%），其功能通过率为 65%，GDS 通过率为 75%。GPT-6 Astra 的功能和 GDS 两列分别都为 85%，均是各自一列的最高值。表中未单独报告两道门的联合通过率。"
+        ],
+        "splits": [
+          "未披露训练、验证或测试划分；每个任务各带一份参考设计，任务约束按该参考设计校准，因此门槛已知可达。"
+        ],
+        "fields": [
+          "摘要任务卡分六段：What you own、Objective、Inputs、Deliverables、Constraints 与 Grading。"
+        ],
+        "files": [
+          "没有公开仓库或数据包，任务卡、隐藏验证 IP 与 grader 都留在 ChipAgents 一侧。"
+        ]
+      },
+      "requirements": [
+        "方法与摘要任务卡可公开浏览；任务全集、隐藏 VIP 与评分器未公开，本轮未在页面找到下载或仓库入口。"
+      ],
+      "reuse": {
+        "license": "页面未声明数据或代码许可；页脚版权归 © Alpha Design AI 2026，保留所有权利。",
+        "scope": "只整理官方摘要任务卡的事实、同题参考设计数值和一条简短原文，不转载完整公开摘要或任务附件。",
+        "boundaries": [
+          "不转载完整任务卡、隐藏验证 IP、grader 或任何 PDK 与工具产物。",
+          "参考设计数值是发布方自报的单次结果，本站没有复算，也不把它当作模型成绩。"
+        ]
+      },
+      "examples": "默认展示同题公开摘要中的输入、交付与验收口径，以及参考设计实测数值。不是完整原始题包。",
+      "scoring": {
+        "name": "复合分 Score（功能 × GDS × PPA）",
+        "description": "每题先过两道门：隐藏 VIP 的功能验证与 GDS pass，后者要求布线干净、无 hold 违例、DRC 通过。过门的设计再按 PPA 相对约束计 0% 到 100%，未过门记 0，总分是所有任务的平均，因此少数任务的高 PPA 补不回失败的题。"
+      },
+      "limits": [
+        {
+          "text": "任务数未在正文披露：正文没有给出任务总数，20 题只见于第三方索引与题集结果表，不能当作官方口径。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "隐藏 VIP、grader 与任务全集都留在发布方，分数无法独立复现；参考设计由作者用 AI 辅助完成，任务约束按它校准。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "结果表只覆盖 5 个模型，并标注更多结果待发布；同一模型在同一任务上的多次尝试分数波动很大，单点最好分不能代表稳定水平。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已对照官方研究页第 2.2 节及参考设计统计。作者明确标记示例是高度摘要；未取得实际 checkpoint、完整任务卡或隐藏测试。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "ChipAgents 新闻室记录正式发布于 2026-10-14；技术页只标 2026 年 10 月，未给版本号。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        },
+        {
+          "text": "本轮没有运行任何 agent、没有生成 GDS，也没有复算 Table 1 的任何分数。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "由隐藏 grader 规则评分：功能验证与 GDS 两道门是二元的，过门后 PPA 按约束换算成 0 到 100 的百分比，再按任务取平均。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "comparison": {
+          "text": "PPA 只在满足门槛的设计上测量，不能单凭该列推断整体能力。功能通过率和 GDS 通过率在表中分别统计，不能由这两列推出联合通过率；总分按所有任务计算。",
+          "refs": [
+            "s1"
+          ]
+        }
+      }
+    }
+  }
+}

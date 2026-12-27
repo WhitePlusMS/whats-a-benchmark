@@ -1,0 +1,162 @@
+{
+  "id": "runebench",
+  "status": "published",
+  "name": "RuneBench",
+  "publisher": "Max Bittker",
+  "aliases": [
+    "RuneScapeBench"
+  ],
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "agents",
+  "brandIds": [
+    "max-bittker"
+  ],
+  "order": 30020,
+  "year": 2026,
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://maxbittker.github.io/runebench/",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/MaxBittker/runebench/blob/506b9086a89e64ca2a809ff743cb674bd18bd48a/generate-tasks.ts#L155-L166",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/MaxBittker/runebench/blob/506b9086a89e64ca2a809ff743cb674bd18bd48a/results/skills-30m/codex53.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://rs-videos.bjj.nyc/30m/codex53/woodcutting.mp4",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://www.primeintellect.ai/papers/intellect-4.pdf",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2",
+        "s4"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "游戏中的自主规划与操作",
+      "tags": [
+        {
+          "ref": "long-horizon"
+        },
+        "游戏智能体"
+      ],
+      "version": "技能挑战 · 30 分钟",
+      "sourceLabels": {
+        "s1": "作者技能榜与计分说明",
+        "s2": "任务生成器 · 伐木",
+        "s3": "Codex 5.3 技能轨迹",
+        "s4": "同场伐木录像",
+        "s5": "Prime Intellect 报告中的 RuneScapeBench"
+      },
+      "summary": "AI 用代码控制游戏角色，在限定时间内尝试不同策略，提高技能经验的增长速度或赚取金币。",
+      "task": "用代码操作游戏角色完成单项技能或金币挑战。",
+      "instructions": {
+        "input": "初始角色状态、技能目标和操作接口。",
+        "output": "持续执行操作并产生经验值轨迹。",
+        "environment": "智能体通过 TypeScript SDK 操作仿真游戏服务器。"
+      },
+      "dataset": {
+        "summary": "一份运行文件分技能记录，样本量只指伐木段。",
+        "scale": [
+          "伐木挑战限时 30 分钟，本次运行有 122 个采样点。"
+        ],
+        "splits": [],
+        "fields": [
+          "finalLevel",
+          "finalXp",
+          "peakXpRate",
+          "samples"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "可查看固定任务定义与对应运行的 JSON。"
+      ],
+      "reuse": {
+        "license": "未确认游戏美术及录像的转载授权。",
+        "scope": "仅摘录本次伐木的等级、经验和峰值速率，录像由作者托管。",
+        "boundaries": [
+          "视频保留作者链接。"
+        ]
+      },
+      "examples": "可查看伐木任务说明、逐次采样记录和同一次挑战的录像。",
+      "scoring": {
+        "name": "峰值经验速率",
+        "description": "技能任务每隔 15 秒采样一次。将相邻两次的经验增量乘以 4 换算成每分钟增量，再除以游戏速度倍率 8 和经验倍率 25，取最高值。金币任务另按金币目标计分。"
+      },
+      "limits": [
+        {
+          "text": "RuneScapeBench 仅作检索线索。Prime Intellect 报告汇总了 30 分钟开放世界挑战的技能对数分，无法与这里单项技能的每分钟经验峰值直接比较。",
+          "refs": [
+            "s5",
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

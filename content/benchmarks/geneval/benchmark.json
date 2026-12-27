@@ -1,0 +1,169 @@
+{
+  "id": "geneval",
+  "status": "published",
+  "name": "GenEval",
+  "publisher": "UC Berkeley / AllenAI（Dhruba Ghosh 等）",
+  "aliases": [
+    "GenEval Object-Focused T2I",
+    "GenEval 553"
+  ],
+  "kind": "original",
+  "track": "media",
+  "categoryId": "image-gen",
+  "brandIds": [
+    "geneval"
+  ],
+  "order": 27259,
+  "year": 2023,
+  "releaseDate": "2023-10-17",
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2310.11513",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/djghosh13/geneval",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl#L180",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/html/2611.31397",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s5"
+    ],
+    "dataset": [
+      "s5"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "文生图的对象计数与属性绑定",
+      "tags": [
+        "图像生成",
+        "对象计数",
+        "属性绑定",
+        "空间关系"
+      ],
+      "version": "原版（553 条提示）",
+      "sourceLabels": {
+        "s1": "GenEval NeurIPS/arXiv 论文",
+        "s2": "官方仓库（MIT）",
+        "s3": "固定提示元数据第 180 行",
+        "s4": "Apple CoRe 论文表 3 / 表 24 采用记录",
+        "s5": "完整提示元数据 evaluation_metadata.jsonl",
+        "s6": "仓库开源许可 LICENSE"
+      },
+      "summary": "给 AI 一句要求画两个时钟、或让狗站在泰迪熊右边的短提示，再用目标检测模型核对物体、颜色和位置是否全部满足。",
+      "task": "根据受控模板生成的文本提示生成图像，再由目标检测与分类模型自动校验对象类别、数量、颜色与空间方位。",
+      "instructions": {
+        "input": "包含 1–2 个 COCO 类别及其数量、颜色或相对位置约束的简短英文提示。",
+        "output": "对应提示的生成图像，由 Mask2Former / CLIP 颜色分类器与几何规则逐项检查是否全部满足条件。",
+        "environment": "固定 553 条 `evaluation_metadata.jsonl`，每条通常生成多张候选图后按全条件通过率统计。"
+      },
+      "dataset": {
+        "summary": "共 553 条提示，涵盖单对象、双对象、计数、颜色、空间位置与属性绑定 6 类任务。",
+        "scale": [
+          "553 条结构化提示与对应检测规则。"
+        ],
+        "splits": [
+          "全部 553 条位于 `prompts/evaluation_metadata.jsonl`。"
+        ],
+        "fields": [
+          "每行包含 `tag`、`include`（及可选 `exclude`）约束与 `prompt`。"
+        ],
+        "files": [
+          "MIT 开源仓库直接提供完整提示集与自动评测脚本。"
+        ]
+      },
+      "requirements": [
+        "GitHub 公开仓库（MIT）提供全部 553 条提示元数据与检测评测代码。"
+      ],
+      "reuse": {
+        "license": "MIT（官方代码仓库与 `evaluation_metadata.jsonl`）。",
+        "scope": "可公开引用与展示全部提示文本及结构化约束字段。",
+        "boundaries": [
+          "自动判分依赖固定 Mask2Former 检测器与颜色分类器权重，更换检测器会影响绝对分数。"
+        ]
+      },
+      "examples": "展示仓库固定 `evaluation_metadata.jsonl` 中计数、空间位置与颜色属性绑定三类真实提示与约束结构。",
+      "scoring": {
+        "name": "全条件通过率（Overall / Per-task Accuracy）",
+        "description": "检测图像中出现的目标类别、数量、颜色与相对位置是否同时满足 `include` 且不触发 `exclude`。"
+      },
+      "limits": [
+        {
+          "text": "依赖预训练目标检测器与规则阈值判定，受限于 COCO 80 类词汇且容易受检测器漏检/误检影响。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "提示为模板化短句，主要反映基础对象组合能力，不衡量长文本叙事或美学品质。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -12,7 +12,10 @@ from scripts import verify_gsm8k as pilot
 
 class VerificationTests(unittest.TestCase):
     def setUp(self):
-        self.card = json.loads((pilot.ROOT / "content/benchmarks/gsm8k.json").read_bytes())
+        self.card = pilot.project_pilot_card(
+            (pilot.ROOT / "content/benchmarks/gsm8k/benchmark.json").read_bytes(),
+            (pilot.ROOT / "content/benchmarks/gsm8k/samples.json").read_bytes(),
+        )
         self.card["dataProfile"]["scale"] = [
             f"{c}/{s}：2 条（{c}/{s}-00000-of-00001.parquet）" for c, s in pilot.SPLITS
         ]

@@ -1,0 +1,220 @@
+{
+  "id": "r2r",
+  "status": "published",
+  "name": "Room-to-Room (R2R)",
+  "publisher": "R2R Authors",
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "r2r"
+  ],
+  "order": 21807,
+  "year": 2018,
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://bringmeaspoon.org/",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/1711.07280",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/data/download.sh",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://www.dropbox.com/s/8ye4gqce7v8yzdm/R2R_val_seen.json?dl=1",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://jacobkrantz.github.io/vlnce/data",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://www.dropbox.com/s/p6hlckr70a07wka/R2R_val_unseen.json?dl=1",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s7",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s7",
+      "s6",
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s7"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "refs": [
+        "s3",
+        "s4",
+        "s6"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "r2r-vlnce",
+      "refs": [
+        "s5"
+      ]
+    }
+  ],
+  "embodied": {
+    "categoryId": "navigation"
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "根据自然语言指令进行室内导航",
+      "tags": [
+        {
+          "ref": "navigation"
+        },
+        "室内导航",
+        "语言指令"
+      ],
+      "version": "官方资料所述版本",
+      "sourceLabels": {
+        "s1": "官方项目与说明",
+        "s2": "原始论文",
+        "s3": "R2R 官方下载脚本",
+        "s4": "官方脚本指向的 val_seen 数据文件",
+        "s5": "R2R-CE 官方数据说明",
+        "s6": "官方脚本指向的 val_unseen 数据文件",
+        "s7": "官方 R2R 数据字段与划分说明"
+      },
+      "summary": "给 AI 一段人写的英文路线指令和沿途画面，让它逐个视点走过去并自己决定何时停下，停在终点 3 米内算成功。",
+      "task": "智能体根据人类编写的路线指令和沿途视觉观察，在室内导航图中移动并在目标附近停止。",
+      "instructions": {
+        "input": "自然语言路线指令、起始位置和朝向，以及当前位置的视觉观察。",
+        "output": "在可导航视点之间移动并决定何时停止，产生从起点到终点的导航轨迹。",
+        "environment": "Matterport3D 建筑扫描组成的离散视点仿真环境；val_seen 与 val_unseen 分别检查已见和未见建筑中的泛化。"
+      },
+      "dataset": {
+        "summary": "原论文描述 7,189 条路径和 21,567 条自然语言指令，覆盖 90 个建筑场景。",
+        "scale": [
+          "原论文描述 7,189 条路径和 21,567 条自然语言指令，覆盖 90 个建筑场景。"
+        ],
+        "splits": [
+          "train：训练路径；val_seen：训练中出现过的建筑中的验证路径。",
+          "val_unseen：训练时未见建筑中的验证路径；test：未见建筑中的测试路径。",
+          "本站下载文件包含 val_seen 340 条路径和 val_unseen 783 条路径；前者 339 条各有三条指令、1 条有四条，后者每条均有三条指令。"
+        ],
+        "fields": [
+          "scan 为场景标识；path 为视点标识序列；heading 为初始朝向；distance 为路径距离；instructions 为路径对应的自然语言描述。"
+        ],
+        "files": [
+          "官方脚本分别提供 train、val_seen、val_unseen 和 test JSON 文件。"
+        ]
+      },
+      "requirements": [
+        "以官方数据页面的下载、运行和使用条件为准。"
+      ],
+      "reuse": {
+        "license": "Matterport3D 场景资产有独立使用条款；R2R 标注与图像的再发布许可尚未逐项核实。",
+        "scope": "按各资源实际许可证和权利范围核对。",
+        "boundaries": []
+      },
+      "examples": "展示从官方脚本所指文件取得的 seen 和 unseen 验证路径；中文为本站对指令的整理，未取得对应场景画面。",
+      "scoring": {
+        "name": "导航成功率及路径效率",
+        "description": "导航误差为停止点到目标的最短路径距离；原论文以误差小于 3 米计算成功率。比较时也可报告路径长度加权成功率，并注明 seen / unseen 划分。"
+      },
+      "limits": [
+        {
+          "text": "不同任务、环境和评测协议的结果不能直接混合比较。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-10-29 下载官方脚本指向的 R2R_val_seen.json，共 340 条路径；文件 SHA-256：755633db9d5e64d5ca71d329c5046bb722781a09f0d1d501d7e8d094c83652ec。",
+          "refs": [
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "text": "2026-11-05 下载并读取官方脚本指向的 R2R_val_unseen.json，共 783 条路径；SHA-256 1cc730adc1c098998ac9191462849fc725e0c5336984a35bfbac7d5f044e682c。核对 path_id 4332 的原始指令和路径；未取得该场景图像或运行导航。",
+          "refs": [
+            "s6",
+            "s7"
+          ]
+        }
+      ],
+      "relations": {
+        "r2r-vlnce": {
+          "label": "连续环境衍生评测",
+          "detail": "R2R-CE 将 R2R 移植到 Habitat，导航动作和评测条件不同。"
+        }
+      },
+      "resources": [
+        {
+          "label": "原始论文",
+          "type": "论文",
+          "sourceRef": "s2"
+        },
+        {
+          "label": "R2R val_seen 路径数据",
+          "type": "数据集",
+          "sourceRef": "s4"
+        },
+        {
+          "label": "R2R val_unseen 路径数据",
+          "type": "数据集",
+          "sourceRef": "s6"
+        }
+      ]
+    }
+  }
+}

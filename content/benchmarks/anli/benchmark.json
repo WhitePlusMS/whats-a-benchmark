@@ -1,0 +1,210 @@
+{
+  "id": "anli",
+  "status": "published",
+  "name": "ANLI",
+  "publisher": "Meta FAIR 与合作作者",
+  "aliases": [
+    "Adversarial NLI",
+    "Adversarial Natural Language Inference"
+  ],
+  "kind": "original",
+  "categoryId": "reasoning",
+  "brandIds": [
+    "meta"
+  ],
+  "order": 1982,
+  "year": 2019,
+  "releaseDate": "2019-10-31",
+  "verifiedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "researchStatus": "pass",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/facebookresearch/anli",
+      "role": "code"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/1910.14599v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/facebook/anli",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+      "role": "definition"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/facebookresearch/anli/blob/main/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s8",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ernest_Jones_(retailer)&oldid=876131639",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "role": "access"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/inclusionAI/SingVL_S1_4B?hardware=radeon-740m-32gb",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s5",
+      "s10"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "jev-decision-index",
+      "refs": [
+        "s5",
+        "s6",
+        "s10"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "对抗样本上的文本逻辑推断",
+      "tags": [
+        "常识推理",
+        "自然语言推理"
+      ],
+      "version": "三轮对抗式自然语言推理原版",
+      "sourceLabels": {
+        "s1": "作者官方仓库",
+        "s2": "首版论文",
+        "s3": "作者整理的官方数据",
+        "s4": "固定样例文件",
+        "s5": "Decision Index 0.3 成员与划分",
+        "s6": "inclusionAI SingVL S1 27B · 采用 Decision Index 协议",
+        "s7": "作者数据许可证",
+        "s8": "英文维基百科历史版（前提经 ANLI 改写）",
+        "s9": "上游文字许可条款",
+        "s10": "inclusionAI SingVL S1 4B · 公开逐项成绩"
+      },
+      "summary": "根据英文前提判断一句话是否成立、与前提矛盾或无法确定，出题人会针对模型的错误改写题目。",
+      "task": "判断前提与假设的三种语义关系。",
+      "instructions": {
+        "input": "英文前提及待判断的英文假设。",
+        "output": "返回 entailment、neutral 或 contradiction 中一个标签。",
+        "environment": "离线文本分类。三个采集轮次采用不同对抗模型和上下文来源，结果应注明轮次。"
+      },
+      "dataset": {
+        "summary": "三个采集轮次各有训练、开发和测试划分。测试合计 3,200 条。",
+        "scale": [
+          "三个轮次合计公开测试 3,200 条。"
+        ],
+        "splits": [
+          "test_r1 1,000 条、test_r2 1,000 条、test_r3 1,200 条。",
+          "样例为 test_r1，未混入训练。"
+        ],
+        "fields": [
+          "uid、premise、hypothesis、label、reason。"
+        ],
+        "files": [
+          "plain_text/test_r1-00000-of-00001.parquet：第一轮测试。"
+        ]
+      },
+      "requirements": [
+        "从固定的作者数据文件定位原始记录；不同分组的结果分开比较。"
+      ],
+      "reuse": {
+        "license": "ANLI 标注 CC BY-NC 4.0；本文选例中上游英文维基百科文字单独按 CC BY-SA 3.0 署名。",
+        "scope": "仅展示一条短选例及标签；维基文字单独依 CC BY-SA 署名。",
+        "boundaries": [
+          "只展示精选原始节选，不替代完整作者数据集。"
+        ]
+      },
+      "examples": "阅读区直接展示真实输入；参考结果列出官方标签，可展开原始数据核对。",
+      "scoring": {
+        "name": "分类准确率",
+        "description": "原版比较模型预测与人工标签，按轮报告准确率。Decision Index 0.3 使用 3,200 条测试记录及原标签，但分项报告 Macro-F1，不等同于原准确率。"
+      },
+      "limits": [
+        {
+          "text": "每轮依赖当时的对抗模型和采集机制；不能从一个轮次外推到任意文本领域。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        }
+      ],
+      "relations": {
+        "jev-decision-index": {
+          "label": "Decision Index 0.3 收录协议",
+          "detail": "该版本公开协议使用 ANLI 三轮测试，保留三类原始标签。"
+        }
+      }
+    }
+  }
+}

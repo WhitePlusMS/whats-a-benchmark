@@ -1,0 +1,175 @@
+{
+  "id": "physicianbench",
+  "status": "published",
+  "name": "PhysicianBench",
+  "publisher": "Stanford HealthRex",
+  "kind": "original",
+  "categoryId": "medical-legal",
+  "topicId": "healthcare",
+  "brandIds": [
+    "healthrex"
+  ],
+  "order": 2721,
+  "year": 2026,
+  "releaseDate": "2026-05-04",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/HealthRex/PhysicianBench",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/HealthRex/PhysicianBench/blob/c7efa8fd5b1e4744ada50668efe4b7e84023cbb0/tasks/v1/aortic_aneurysm_cad/instruction.md",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/abs/2605.02240",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://healthrex.github.io/PhysicianBench/",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/HealthRex/PhysicianBench/blob/c7efa8fd5b1e4744ada50668efe4b7e84023cbb0/LICENSE",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "电子病历中的长流程临床操作",
+      "tags": [
+        {
+          "ref": "official-materials"
+        },
+        {
+          "ref": "evaluation-data"
+        }
+      ],
+      "version": "tasks/v1",
+      "sourceLabels": {
+        "s1": "官方仓库与说明",
+        "s2": "固定版本的真实任务说明",
+        "s3": "PhysicianBench 预印本与版本记录",
+        "s4": "作者项目页：任务结构与计分",
+        "s5": "固定任务版本的 Apache 2.0 许可"
+      },
+      "summary": "在评测系统中查阅病例、判断病情、填写医嘱和记录，所有检查项通过才算完成，不用于真实诊疗。",
+      "task": "查询病历、分析临床信息、执行必要操作并撰写记录。",
+      "instructions": {
+        "input": "任务说明和通过 FHIR API 访问的电子病历环境。",
+        "output": "临床行动与文档，由多个检查点评估。",
+        "environment": "每项任务使用隔离的 FHIR 容器与评测工具。"
+      },
+      "dataset": {
+        "summary": "100 个任务、670 个子检查点、21 个专科。",
+        "scale": [
+          "100 个任务、670 个子检查点、21 个专科。"
+        ],
+        "splits": [],
+        "fields": [
+          "任务说明",
+          "检查点",
+          "FHIR 数据"
+        ],
+        "files": [
+          "tasks/v1/<task>/instruction.md",
+          "独立发布的 FHIR Docker 镜像"
+        ]
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "代码仓库 Apache 2.0；FHIR 病历镜像访问和使用条件须另行核实。",
+        "scope": "本站摘录作者 Apache-2.0 仓库中公开任务的非身份字段；FHIR 病历镜像的许可和访问须另核。",
+        "boundaries": [
+          "只摘录任务的工作要求，不复制病人标识、病历记录或 FHIR 镜像。",
+          "临床评测样例并非医疗建议，不应作为患者诊疗依据。"
+        ]
+      },
+      "examples": "从固定提交读取官方任务说明，摘录任务要求并去掉包含个人身份标识的上下文；未取得 FHIR 病历镜像。",
+      "scoring": {
+        "name": "pass@1",
+        "description": "每次尝试须通过该任务的所有检查点才算成功。作者每模型运行三次，报告单次成功率 Pass@1 的均值与标准差、至少一次成功的 Pass@3，以及三次全成功的 Pass³。"
+      },
+      "limits": [
+        {
+          "text": "公开任务说明不等于病历镜像已取得授权；临床任务成绩不构成实际医疗安全证明。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已核对固定提交 c7efa8fd5b1e4744ada50668efe4b7e84023cbb0 中 tasks/v1/aortic_aneurysm_cad/instruction.md 的具体任务入口。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "2026-05-04 为 arXiv 首次提交日期；本站案例对应官方仓库 tasks/v1 的固定提交，不以当前榜单日期替代。",
+          "refs": [
+            "s3",
+            "s2"
+          ]
+        }
+      }
+    }
+  }
+}

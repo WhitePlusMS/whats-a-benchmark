@@ -1,11 +1,9 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { entrySchema } from "../src/content/schema";
 
-async function summary(id: string) {
-  const path = new URL(`../content/benchmarks/${id}.json`, import.meta.url);
-  return entrySchema.parse(JSON.parse(await readFile(path, "utf8"))).officialDefinition.summary;
+function summary(id: string) {
+  return readBenchmarkFixture(id).officialDefinition.summary;
 }
 
 test("AA speech index keeps the components of each historical version", async () => {

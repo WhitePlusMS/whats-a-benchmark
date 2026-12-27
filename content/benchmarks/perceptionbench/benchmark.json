@@ -1,0 +1,161 @@
+{
+  "id": "perceptionbench",
+  "status": "published",
+  "name": "PerceptionBench",
+  "publisher": "Moonshot AI",
+  "aliases": [
+    "Moonshot PerceptionBench"
+  ],
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "multimodal",
+  "brandIds": [
+    "moonshot-ai"
+  ],
+  "order": 29280,
+  "year": 2026,
+  "releaseDate": "2026-07-27",
+  "verifiedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.kimi.ai/blog/perception-bench",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2607.24957v1",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/moonshotai/PerceptionBench/blob/6ba8c3135c7675ad6a5c141536a86b9460c70960/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/moonshotai/PerceptionBench/blob/6ba8c3135c7675ad6a5c141536a86b9460c70960/PerceptionBench.jsonl",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "图像细节辨认与读数",
+      "tags": [
+        "视觉感知",
+        "图像读数",
+        {
+          "ref": "ocr"
+        }
+      ],
+      "version": "Moonshot AI 论文版",
+      "sourceLabels": {
+        "s1": "月之暗面项目与图例",
+        "s2": "视觉感知论文",
+        "s3": "冻结数据卡、许可及评分",
+        "s4": "首条游戏读数题"
+      },
+      "summary": "给 AI 一张图片，问它画面里一个具体的细节，例如游戏当前得分。重点看它能否看对位置、读准数字。",
+      "task": "根据图片给出简短且明确的答案。",
+      "instructions": {
+        "input": "一张或多张图片和一个问题。",
+        "output": "与画面对应的短答案。",
+        "environment": "按统一提示作答，再由指定裁判对照参考答案。"
+      },
+      "dataset": {
+        "summary": "题目覆盖文字识别、空间关系等基础视觉能力。",
+        "scale": [
+          "3,000 道题覆盖 10 类视觉能力。"
+        ],
+        "splits": [
+          "按感知错误类别组织，记录可追溯的上游题号。"
+        ],
+        "fields": [
+          "index",
+          "problem",
+          "answer",
+          "error_category",
+          "source_idx"
+        ],
+        "files": [
+          "PerceptionBench.jsonl"
+        ]
+      },
+      "requirements": [
+        "可在数据集查看问题、编码图像和参考答案。"
+      ],
+      "reuse": {
+        "license": "数据卡声明 CC BY-NC 4.0。",
+        "scope": "本站仅转述公开任务，提供原始记录定位。",
+        "boundaries": [
+          "仅转述问题与参考读数，游戏截图的上游权利另行核实。"
+        ]
+      },
+      "examples": "从游戏画面读出当前得分，附原始出处。",
+      "scoring": {
+        "name": "准确率",
+        "description": "GPT-oss-120B 对照参考答案逐题判断正误，答对题数除以总题数。"
+      },
+      "limits": [
+        {
+          "text": "部分问题沿用上游图片，引用的 ZeroBench 题号只表示图片来源，不能直接比较两个评测的得分。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

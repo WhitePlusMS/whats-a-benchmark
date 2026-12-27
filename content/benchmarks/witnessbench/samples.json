@@ -1,0 +1,61 @@
+{
+  "retrievedAt": "2026-11-27",
+  "samples": [
+    {
+      "id": "witnessbench-public-observation",
+      "type": "record",
+      "promptOrigin": "editorial",
+      "raw": {
+        "docs/harness.md": "## Current Board State\nGrid: 4×4 dot intersections (cursor moves on dots, not in cells) | Agent at row=0, col=3\nLevel: 1/10\nBudget: actions on this level 0 of 300 | reflection calls used 0 of 300\nCoordinates: (row, col), 0-indexed, (0,0) at top-left.\nLegend: @=agent  E=end  Q=colored_square  g=gargoyles\n\nBoard:\n   0 1 2 3 \n 0       @\n      Q   \n 1        \n    g Q Q \n 2        \n    Q     \n 3 E      \n\nStart: (0,3)\nEnd:   (3,0)\n\nCell content:\n  (0,1): square color=6\n  (1,1): square color=6\n  (1,2): square color=10\n  (2,0): square color=6\n  (1,0): gargoyles color=10\n\nColor groups (cells sharing the same color):\n  Squares of color 6: (0,1), (1,1), (2,0)\n  Squares of color 10: (1,2)\n  Gargoyles of color 10: (1,0)"
+      },
+      "source": "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md#L113-L145",
+      "license": "MIT，© 2026 Fleet AI；公开游戏数据的单独许可见 reusePolicy 的边界说明。",
+      "licensePath": "licenses/fleet-witnessbench-mit.txt",
+      "split": "公开训练游戏 ft12，第 1 关的 harness v2 开局；不属于公开验证集，也不是排行榜测试题。",
+      "excerpt": true,
+      "references": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/evaluation.md",
+        "https://witnessbench.ai/"
+      ],
+      "walkthrough": {
+        "sourceField": "docs/harness.md",
+        "excerpts": [
+          "Grid: 4×4 dot intersections (cursor moves on dots, not in cells) | Agent at row=0, col=3",
+          "Legend: @=agent  E=end  Q=colored_square  g=gargoyles",
+          "Color groups (cells sharing the same color):\n  Squares of color 6: (0,1), (1,1), (2,0)\n  Squares of color 10: (1,2)\n  Gargoyles of color 10: (1,0)"
+        ]
+      }
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "witnessbench-public-observation": {
+        "title": "公开游戏 ft12 第 1 关：board-as-text 观测",
+        "shortTitle": "文本棋盘观测",
+        "explanation": "原始数据是固定版 docs/harness.md 的 Current Board State 块，保留 ASCII 棋盘、预算、位置和颜色分组；没有附其他关卡记录。",
+        "prompt": "只拿到棋盘的文本描述：从起点走到终点，试出这个游戏的隐藏规则，并让引擎接受你提交的线路。",
+        "referenceLabels": [
+          "同一棋盘也出现在 README 的「How an agent plays」",
+          "计分公式与 evaluator 差异",
+          "官方榜单（26 个测试游戏）"
+        ],
+        "walkthrough": {
+          "summary": "公开训练游戏 ft12 第 1 关的真实开局。棋盘用文本表示，模型从动作反馈里摸索游戏规则。",
+          "input": "官方文档给出的 ft12 第 1 关首条观测（原文）：Grid: 4×4 dot intersections (cursor moves on dots, not in cells) | Agent at row=0, col=3；Level: 1/10；Legend: @=agent  E=end  Q=colored_square  g=gargoyles；接着是文本棋盘（含 E、@、Q、g 与行列号）、Start: (0,3)、End: (3,0)、Cell content 与 Color groups。其中颜色分组原文是：Squares of color 6: (0,1), (1,1), (2,0)／Squares of color 10: (1,2)／Gargoyles of color 10: (1,0)。像素图不给模型，提示里也没有任何一句解释 gargoyle 做什么。",
+          "output": "一条回复：用 <add>/<delete>/<keep/> 维护至多 15 条规则假设，<plan> 里至多 16 个动作（0 RESET、1 上、2 下、3 左、4 右、5 CONFIRM）；harness 把计划放进引擎执行，再发来新棋盘。",
+          "checks": [
+            "这关由引擎判定：到达终点并提交的线路只有在满足隐藏约束时才通过。",
+            "同一条开局观测标明：本关最多 300 个动作，本回合最多 300 次反思调用；此处两者均未使用。"
+          ],
+          "excerptLabels": [
+            "观测首行：棋盘尺寸与 agent 位置",
+            "图例一行（原文双空格分隔）",
+            "颜色分组四行（原文）"
+          ],
+          "note": "只展示 ft12 的开局与对应判定，不混入验证集任务，不展示模型或本站实跑成绩。"
+        }
+      }
+    }
+  }
+}

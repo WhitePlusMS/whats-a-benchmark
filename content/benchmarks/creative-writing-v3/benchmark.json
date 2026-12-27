@@ -1,0 +1,230 @@
+{
+  "id": "creative-writing-v3",
+  "status": "published",
+  "name": "Creative Writing v3",
+  "publisher": "Samuel J. Paech / EQ-bench",
+  "aliases": [
+    "EQ-Bench Creative Writing Benchmark v3"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "creation",
+  "brandIds": [
+    "eq-bench"
+  ],
+  "order": 650,
+  "year": 2025,
+  "verifiedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/EQ-bench/creative-writing-bench",
+      "role": "readme"
+    },
+    {
+      "id": "s2",
+      "url": "https://eqbench.com/creative_writing.html",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s3",
+      "url": "https://eqbench.com/about.html#creative-writing-v3",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://github.com/EQ-bench/creative-writing-bench/blob/main/data/creative_writing_prompts_v3.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/EQ-bench/creative-writing-bench/tree/main/data",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/EQ-bench/creative-writing-bench/main/data/creative_writing_prompts_v3.json",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://raw.githubusercontent.com/EQ-bench/creative-writing-bench/c7c3ceef54c40a8ae02dc1c2e1a5e40970fe5c0b/data/creative_writing_prompts_v3.json",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/EQ-bench/creative-writing-bench/blob/main/README.md",
+      "role": "readme"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s8"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s7",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "英语创意写作能力",
+      "tags": [
+        "创意写作",
+        {
+          "ref": "model-judge"
+        },
+        "英语",
+        "相对评级"
+      ],
+      "version": "v3 · 按裁判与榜单日期区分",
+      "sourceLabels": {
+        "s1": "官方 v3 仓库",
+        "s2": "官方榜单",
+        "s3": "官方 v3 方法",
+        "s4": "Creative Writing v3 官方提示字段",
+        "s5": "Creative Writing v3 官方数据与裁判材料目录",
+        "s6": "案例原始数据精简字段来源",
+        "s7": "2026-10-19 核验的官方原始记录",
+        "s8": "Creative Writing v3"
+      },
+      "summary": "按指定题材和叙述视角创作英文作品，评审模型既按细则打分，也把不同作品两两比较。",
+      "task": "围绕幽默、爱情、空间关系和特殊叙述视角等创作要求写作；不是对话角色扮演评测。",
+      "instructions": {
+        "input": "writing_prompt 与当轮展开的 seed_modifiers；任务类别和标题是提示元数据，rubric/成对裁判提示用于生成后评分。",
+        "output": "满足提示要求的英语创作文本。",
+        "environment": "每个提示 3 次生成，官方示例温度 0.7、min_p 0.1；先 rubric 评分，再与历史模型邻居双向比较并用修改后的 Glicko-2 求归一化 Elo。"
+      },
+      "dataset": {
+        "summary": "提示、评测代码及部分生成与评级记录公开；最新榜单与仓库结果包可能存在更新时间差异。",
+        "scale": [
+          "32 个提示，3 次生成，共 96 项输出。"
+        ],
+        "splits": [
+          "32 个固定提示各生成 3 次；没有另设 train/dev/test 划分。复现榜单还需同一裁判和历史对比池。"
+        ],
+        "fields": [
+          "creative_writing_prompts_v3.json 以提示 id 为键，每项含 category、title、writing_prompt、seed_modifiers。",
+          "单篇 rubric、成对判断和最终 elo_norm 分开保存；裁判材料不属于写作模型输入。"
+        ],
+        "files": [
+          "data/creative_writing_prompts_v3.json；creative_writing_criteria.txt、negative_criteria.txt、pairwise_prompt.txt 与 judging prompt。",
+          "creative_bench_runs.zip 和 elo_results.zip 是榜单复现的历史对比结果包；results/ 提供逐模型 HTML 报告。"
+        ]
+      },
+      "requirements": [
+        "从官方仓库读取提示与代码；完整复现 Elo 还需相同的历史对比结果和裁判配置。"
+      ],
+      "reuse": {
+        "license": "未核实覆盖题目、参考内容和输出的统一再发布许可证。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "本轮固定README没有明确数据许可，LICENSE路径404；不据旧记录中未证实的MIT说法宣称整套题库可再发布。"
+        ]
+      },
+      "examples": "5条官方写作要求可切换；基础提示中的<SEED>保持字面原值，未冒充展开后的随机运行输入。续写例仅引实际Writing Instructions，前置故事未转载。",
+      "scoring": {
+        "name": "归一化 Elo / Rubric Score",
+        "description": "主要榜单分数为基于成对比较的归一化 Elo；单篇 rubric 分数另列。Slop、重复率和篇幅是附加指标，不是独立评测。"
+      },
+      "limits": [
+        {
+          "text": "裁判偏好和对比池影响相对评分；官方仅评英语写作，不测对话角色扮演。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本次核验官方说明与入口，没有运行评测或采集当前模型成绩。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 4 条，现有 5 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s7",
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：本轮新增4条、撤回0条；已采用的原始字段/连续源片段按证据逐项核对，分别配中文解析。可查看“白帽黑客：约会中的内心独白”等案例；每条的附件缺口与取样范围单独说明。 展示记录1→5条；核验日期不是发布日期。",
+          "refs": [
+            "s7",
+            "s4",
+            "s1"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "指定 LLM 进行单篇 rubric 与双向成对比较；裁判配置要随榜单版本记录。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "comparison": {
+          "text": "区分 Elo、rubric 及风格指标；不同裁判或对比池的分数不能直接当成固定准确率。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "disclosure": {
+          "text": "提示、评测代码及部分生成与评级记录公开；最新榜单与仓库结果包可能存在更新时间差异。",
+          "refs": [
+            "s1"
+          ]
+        },
+        "versionChanges": {
+          "text": "v3 提示与评分不同于 v2；官方 2026-03-01 说明更新了 Elo 裁判，rubric 仍有独立配置。",
+          "refs": [
+            "s3"
+          ]
+        }
+      }
+    }
+  }
+}

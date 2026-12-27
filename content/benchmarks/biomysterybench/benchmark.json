@@ -1,0 +1,206 @@
+{
+  "id": "biomysterybench",
+  "status": "published",
+  "name": "BioMysteryBench",
+  "publisher": "Anthropic",
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "ai4s",
+  "brandIds": [
+    "anthropic"
+  ],
+  "order": 462,
+  "year": 2026,
+  "releaseDate": "2026-07",
+  "verifiedAt": "2026-10-19",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/problems.csv",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/LICENSE",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/README.md",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "gated",
+      "sourceRef": "s2",
+      "refs": [
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实生物数据的分析问答",
+      "tags": [
+        "生物信息学",
+        "科学研究",
+        "数据分析",
+        "工具执行",
+        "客观验证"
+      ],
+      "version": "首发 99 题；官方数据 v11（2026-07）90 题",
+      "sourceLabels": {
+        "s1": "BioMysteryBench 官方研究介绍",
+        "s2": "BioMysteryBench 官方完整数据卡",
+        "s3": "2026-10-19 核验的官方原始记录",
+        "s4": "2026-10-19 核验的官方原始记录",
+        "s5": "2026-10-19 核验的官方原始记录"
+      },
+      "summary": "把真实生物测序数据交给 AI，配分析工具和数据库权限，让它自己找线索答题，只判结论对错，不看分析路线。",
+      "task": "在匿名生物数据中寻找信号，回答关于序列、表达、结构等的分析问题。",
+      "instructions": {
+        "input": "question字段、data/<id>.zip中的匿名生物文件与allowed_domains允许的网络资源；answer_rubric含预期答案，只给评分器。",
+        "output": "满足答案 rubric 的最终结论。",
+        "environment": "容器内生物信息工具，可安装工具并访问允许的数据库；禁止借 accession ID 反查原始研究身份。"
+      },
+      "dataset": {
+        "summary": "首发 99 题（76 人可解、23 人类困难）；官方 v11 审计后删除 9 题、修改 24 题，当前完整集 90 题。",
+        "scale": [
+          "首发 99 题；v11 完整集 90 题。"
+        ],
+        "splits": [
+          "human_solvable是至少一位人类解出的标签，不是train/test划分；76/23属于首发99题，v11删改后不自动沿用该分组题量。"
+        ],
+        "fields": [
+          "id、question、answer_rubric、allowed_domains、human_solvable。"
+        ],
+        "files": [
+          "problems.csv与problems.parquet保存问题/评分元数据；data/<id>.zip为对应匿名生物数据，需获受控访问后解压到求解工作区。"
+        ]
+      },
+      "requirements": [
+        "需登录并接受仅评测用途条件；不得用于训练、微调、强化训练或蒸馏。"
+      ],
+      "reuse": {
+        "license": "Anthropic LICENSE明确题面、answer rubrics和task formulation为CC BY 4.0；上游生物资料权利另行说明。",
+        "scope": "公开preview v11五行原始任务字段与rubric；保留原有发布文章的基因敲除例，不冒充preview成员。",
+        "boundaries": [
+          "v11以hb024/hb035替代hb022/hb053，不将旧版条目混入当前预览。",
+          "未获取完整90题受控集、数据附件或用其训练模型；human_solvable保留作者标注，非本站独立验证。"
+        ]
+      },
+      "examples": "6条可切换：5条公开preview v11完整任务行，加1条发布文章的RNA-seq基因敲除演示。原rubric与human_solvable标注保留，未将文章演示映射成预览行；结构/测序附件没有镜像。",
+      "scoring": {
+        "name": "最终答案正确率",
+        "description": "按可验证结论评分，不按分析路线评分；首发分别报告人类可解与困难题，并平均每题 5 次试验。v11 更改答案与题集，比较时须注明数据版本。"
+      },
+      "limits": [
+        {
+          "text": "首发结果与答案审计后的 v11 数据不直接等同；数据源识别与一般数据库分析的允许边界不同。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "本条按所列官方页面整理，未实际运行评测；完整复现仍需固定任务快照和运行配置。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "本轮核对官方公开案例并以具体任务事实作本站解读；真实官方公开例题；文章未附这道题的原始 RNA-seq 文件、题号或金标准答案，因此本页不补造这些数据。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "2026-10-19 真实记录补核：逐字段核对官方原始响应，本轮去重后新增 5 条，现有 6 条；保留原字段与值，并提供逐条中文解析。文件修订和 HF /rows 响应快照分别记录，不把另行观察的仓库 HEAD 当作 /rows 固定版本。",
+          "refs": [
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "text": "2026-10-19 全量补核结论：preview v11五条原行及rubric/allowed_domains等全字段保留；旧公开文章例单列，未复制受控90题附件。 展示记录1→6条；核验日期不是发布日期。",
+          "refs": [
+            "s1",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "interpretation": {
+        "judge": {
+          "text": "按可验证的最终结论与answer_rubric判正确，分析路线不评分；首发每题五次试验，分人可解/困难报告。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        "comparison": {
+          "text": "固定首发99题或v11的90题；allowed_domains允许常规注释/参考基因组/BLAST，禁止用accession ID反查原研究身份，不可混为全面禁止数据库使用。",
+          "refs": [
+            "s2"
+          ]
+        }
+      }
+    }
+  }
+}

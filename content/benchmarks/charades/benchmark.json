@@ -1,0 +1,160 @@
+{
+  "id": "charades",
+  "status": "published",
+  "name": "Charades",
+  "publisher": "Ai2 等",
+  "kind": "original",
+  "track": "llm",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "ai2"
+  ],
+  "order": 30060,
+  "year": 2016,
+  "releaseDate": "2016-04-06",
+  "verifiedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/1604.01753",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/Charades.zip",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://thinkingmachines.ai/blog/interaction-models/#benchmarks",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/#evaluation-notes",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s5",
+      "url": "https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/Charades_v1.zip",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s2"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1",
+      "s3",
+      "s4"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "室内视频中的动作定位",
+      "tags": [
+        {
+          "ref": "video-understanding"
+        },
+        "动作定位"
+      ],
+      "version": "Charades v1 与流式改编",
+      "sourceLabels": {
+        "s1": "原始论文与动作类别",
+        "s2": "Ai2 标注包与许可",
+        "s3": "Thinking Machines 流式协议",
+        "s4": "OpenAI 评测注 2",
+        "s5": "Charades v1 原视频压缩包（大文件）"
+      },
+      "summary": "AI 观看室内活动视频，识别人物做了哪些动作，并标出每个动作开始和结束的时间。",
+      "task": "识别片中动作并标出出现的区间。",
+      "instructions": {
+        "input": "室内视频和指定的目标动作。",
+        "output": "动作类别，或对应的开始和结束时刻。",
+        "environment": "离线可以看完整段。流式版本先听目标，再边看边报起止。"
+      },
+      "dataset": {
+        "summary": "一段视频可以包含多个动作。",
+        "scale": [
+          "论文共 9,848 段视频、157 类动作，公开测试表有 1,863 条记录。"
+        ],
+        "splits": [],
+        "fields": [
+          "id",
+          "actions",
+          "length"
+        ],
+        "files": []
+      },
+      "requirements": [
+        "从 Ai2 标注包查动作表及对应测试记录。"
+      ],
+      "reuse": {
+        "license": "Charades 数据许可限制再分发。",
+        "scope": "仅摘录视频编号与动作标注，原视频由数据集作者提供。",
+        "boundaries": [
+          "不托管视频、帧图或原始标注表。"
+        ]
+      },
+      "examples": "可在测试表中查找 K8MZH，再对照动作表和视频压缩包中的同名片段。",
+      "scoring": {
+        "name": "分类 mAP 与定位 mIoU",
+        "description": "原版分类对各动作类别的平均精度求均值。流式定位对每次动作的时间区间交并比求均值。"
+      },
+      "limits": [
+        {
+          "text": "实时提醒需要及时开口，离线看完再定位的成绩不能直接用来预测实时表现。",
+          "refs": [
+            "s3",
+            "s4"
+          ]
+        }
+      ]
+    }
+  }
+}

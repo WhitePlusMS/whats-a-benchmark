@@ -18,12 +18,17 @@ import { prepareReview, checkReview, reviewTemplate } from "../scripts/new-card-
 import { spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { join, resolve, dirname } from "node:path";
-import { entrySchema, sampleSchema, sampleSetSchema } from "../src/content/schema";
+import { brandSchema, entrySchema, sampleSchema, sampleSetSchema } from "../src/content/schema";
 import { sampleAction } from "../src/lib/sampleAccess";
 import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
 import { replaceOutput } from "../scripts/replace-output";
 import { withContentWorkspaceLock } from "../scripts/content-workspace-lock";
+import { readBenchmarkFixture, readBenchmarkFixtureText } from "./fixtures/benchmark";
+import { benchmarkSchema, projectBenchmark } from "../scripts/benchmark-entry";
+import { readBenchmarkSamples } from "../scripts/benchmark-samples";
 import {
+  assetSources,
+  sourceAssetPath,
   loadContent,
   generateContent,
   replaceGenerated,
@@ -43,6 +48,18 @@ import {
   verifyBuild,
 } from "../scripts/verify-public-output";
 
+function benchmarkPath(root: string, id: string) {
+  return join(root, "content", "benchmarks", id, "benchmark.json");
+}
+
+function authorFixture(id: string) {
+  return benchmarkSchema.parse(JSON.parse(readBenchmarkFixtureText(id)));
+}
+
+function projectFixture(path: string) {
+  return readJson(path).then(value => projectBenchmark(value, readBenchmarkSamples(dirname(path))));
+}
+
 async function fixture(t: TestContext) {
   const root = await mkdtemp(join(tmpdir(), "whats-a-benchmark-content-"));
   t.after(async () => {
@@ -53,31 +70,43 @@ async function fixture(t: TestContext) {
   });
   await mkdir(join(root, "content/benchmarks"), { recursive: true });
   await mkdir(join(root, "public"), { recursive: true });
-  await cp("content/assets", join(root, "content/assets"), { recursive: true });
   await cp("content/templates", join(root, "content/templates"), {
     recursive: true,
   });
   await cp("public/favicon.svg", join(root, "public/favicon.svg"));
-  await cp("content/categories.json", join(root, "content/categories.json"));
-  await cp("content/brands.json", join(root, "content/brands.json"));
+  const dictionaries = join(root, "content/dictionaries");
+  await mkdir(dictionaries);
+  await cp("content/dictionaries/categories.json", join(dictionaries, "categories.json"));
+  const brandIds = new Set(["openai", "tiger-lab", "google-research"]);
+  const brands = brandSchema.array().parse(await readJson("content/dictionaries/brands.json"))
+    .filter(({ id }) => brandIds.has(id));
+  await writeJson(join(dictionaries, "brands.json"), brands);
+  const sharedFiles = [
+    ...brands.flatMap(brand => "file" in brand ? [brand.file] : []),
+    "licenses/gsm8k.txt",
+    "licenses/crossmodal-3600-06c5f87181c30e00.txt",
+  ];
+  for (const file of sharedFiles) {
+    const source = join("content/assets", file);
+    const target = join(root, source);
+    await mkdir(dirname(target), { recursive: true });
+    await cp(source, target);
+  }
   await writeJson(join(root, "content/releases.json"), []);
   await writeJson(join(root, "content/verification-baseline.json"), [
     "mmlu-pro", "second", "suite", "referrer", "gsm8k",
   ]);
-  const entry = entrySchema.parse(
-    await readJson("content/benchmarks/mmlu-pro.json"),
-  );
-  entry.related = [];
-  await writeJson(join(root, "content/benchmarks/mmlu-pro.json"), entry);
-  return {
-    root,
-    entry,
-    path: join(root, "content/benchmarks/mmlu-pro.json"),
-  };
+  const card = authorFixture("mmlu-pro");
+  delete card.relations;
+  delete card.text["zh-CN"].relations;
+  const path = benchmarkPath(root, card.id);
+  await writeJson(path, card);
+  await cp("content/benchmarks/mmlu-pro/samples.json", join(dirname(path), "samples.json"));
+  return { root, card, path, entry: await projectFixture(path) };
 }
 
 test("正式卡片拒绝空标签、重复标签和仅在空格或句末标点上有区别的简介", async () => {
-  const card = entrySchema.parse(await readJson("content/benchmarks/4dcodebench.json"));
+  const card = readBenchmarkFixture("4dcodebench");
   for (const tags of [[], [" "], ["OCR", " ocr "]])
     assert.equal(entrySchema.safeParse({ ...card, tags }).success, false);
   for (const summary of [card.subtitle, " " + card.subtitle + "。"]) {
@@ -100,12 +129,18 @@ test("新卡豁免名单固定为 a806542 的 597 个存量 ID", async () => {
 
 test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直接写入", async t => {
   const { root } = await fixture(t);
-  const entry = entrySchema.parse(await readJson("content/benchmarks/crossmodal-3600.json"));
-  entry.id = "audit-new-card";
-  entry.name = "Audit New Card 598";
-  entry.researchStatus = "pass";
-  const path = join(root, "content/benchmarks/audit-new-card.json");
-  const draft = { ...entry, status: "draft" };
+  const author = {
+    ...authorFixture("crossmodal-3600"),
+    id: "audit-new-card",
+    name: "Audit New Card 598",
+    researchStatus: "pass" as const,
+  };
+  const path = benchmarkPath(root, author.id);
+  const samples = readBenchmarkSamples(dirname(benchmarkPath(".", "crossmodal-3600")));
+  if (samples) await writeJson(join(dirname(path), "samples.json"), samples);
+  await cp("content/benchmarks/crossmodal-3600/assets", join(dirname(path), "assets"), { recursive: true });
+  const entry = projectBenchmark(author, samples);
+  const draft = { ...author, status: "draft" };
   await writeJson(path, draft);
   await assert.rejects(setStatus(root, entry.id, "published"), /reviews/);
   const file = await prepareReview(root, entry.id);
@@ -145,9 +180,10 @@ test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直�
   assert.throws(() => checkReview(entry, cannedFinding), /核验结论过于笼统/);
   assert.throws(() => checkReview({ ...entry, version: "新版本" }, review), /内容已变更/);
   const wrong = structuredClone(draft);
-  wrong.dataProfile.scale = ["9,999,999 张图，999 种语言。"];
+  const falseScale = ["9,999,999 张图，999 种语言。"];
+  wrong.text["zh-CN"].dataset.scale = falseScale;
   // 即使按错误卡片重建主张和指纹，仍必须与独立取值一致。
-  const wrongEntry = { ...entry, dataProfile: wrong.dataProfile };
+  const wrongEntry = { ...entry, dataProfile: { ...entry.dataProfile, scale: falseScale } };
   const regenerated = reviewTemplate(wrongEntry);
   assert.throws(() => checkReview(wrongEntry, {
     ...review,
@@ -172,11 +208,10 @@ test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直�
 });
 
 test("有来源的出向关系在发布、草稿、恢复发布之间完整保留", async (t) => {
-  const { root, entry, path } = await fixture(t);
-  await writeJson(join(root, "content/benchmarks/second.json"), {
-    ...entry,
-    id: "second",
-  });
+  const { root, card, entry, path } = await fixture(t);
+  const second = benchmarkPath(root, "second");
+  await writeJson(second, { ...card, id: "second" });
+  await cp(join(dirname(path), "samples.json"), join(dirname(second), "samples.json"));
   entry.related = [
     {
       id: "second",
@@ -185,68 +220,89 @@ test("有来源的出向关系在发布、草稿、恢复发布之间完整保�
       sourceUrls: [entry.sources[0]!.url],
     },
   ];
-  await writeJson(path, entry);
+  card.relations = [{ entryId: "second", refs: [card.sources[0].id] }];
+  card.text["zh-CN"].relations = { second: { label: "关联", detail: "保留来源的关系" } };
+  await writeJson(path, card);
   await setStatus(root, entry.id, "draft");
   const withdrawn = await generateContent(root);
   assert(!withdrawn.entries.some((item) => item.id === entry.id));
   assert.deepEqual(
     withdrawn.documents.find((item) => item.id === entry.id)?.related,
-    entry.related,
+    entry.related.map(({ id }) => ({ id })),
   );
+  assert.deepEqual(await readJson(path), { ...card, status: "draft" });
   assert(
     !(await listFiles(join(root, ".generated/public"))).includes(
       "samples/mmlu-pro.json",
     ),
   );
   await setStatus(root, entry.id, "published");
-  assert.deepEqual(entrySchema.parse(await readJson(path)), entry);
+  assert.deepEqual(await projectFixture(path), entry);
 });
 
 test("指数组成参与发布、撤回、投影与删除保护，不产生失效成员链接", async (t) => {
-  const { root, entry } = await fixture(t);
+  const { root, card, entry, path: memberPath } = await fixture(t);
+  const second = benchmarkPath(root, "second");
+  await writeJson(second, { ...card, id: "second" });
+  await cp(join(dirname(memberPath), "samples.json"), join(dirname(second), "samples.json"));
   const suite = {
-    ...entry,
+    ...card,
     id: "suite",
-    sampleSet: undefined,
-    sampleAccess: { ...entry.sampleAccess, status: "unverified" },
+    access: { ...card.access, examples: { ...card.access.examples, status: "unverified" } },
     kind: "suite",
     composition: {
-      items: [
-        { id: entry.id, group: "知识", weight: 100, detail: "按官方规则换算" },
+      members: [
+        { entryId: entry.id, weight: 50 },
+        { entryId: "second", weight: 50 },
       ],
-      sourceUrls: [entry.sources[0]!.url],
+      refs: [card.sources[0].id],
     },
+    text: { ...card.text, "zh-CN": { ...card.text["zh-CN"], members: {
+      [entry.id]: { group: "知识", detail: "按官方规则换算" },
+      second: { group: "任务", detail: "按官方规则换算" },
+    } } },
   };
-  const path = join(root, "content/benchmarks/suite.json");
+  const path = benchmarkPath(root, "suite");
+  const expected = {
+    items: [
+      { id: entry.id, group: "知识", weight: 50, detail: "按官方规则换算" },
+      { id: "second", group: "任务", weight: 50, detail: "按官方规则换算" },
+    ],
+    sourceUrls: [entry.sources[0].url],
+  };
   await writeJson(path, suite);
   const workspace = await generateContent(root);
   assert.deepEqual(
     publicProjection(workspace).catalog.find((item) => item.id === "suite")
       ?.composition,
-    suite.composition,
+    expected,
   );
   assert.match(
     deletionImpact(workspace, entry.id).references.join(" "),
-    /composition.items/,
+    /composition\.members/,
   );
-  await assert.rejects(deleteEntry(root, entry.id), /composition.items/);
+  await assert.rejects(deleteEntry(root, entry.id), /composition\.members/);
   await assert.rejects(setStatus(root, entry.id, "draft"), /composition.items/);
   await setStatus(root, "suite", "draft");
   assert.match(
     deletionImpact(await loadContent(root), entry.id).references.join(" "),
-    /composition.items/,
+    /composition\.members/,
   );
   await setStatus(root, "suite", "published");
   assert.deepEqual(
-    entrySchema.parse(await readJson(path)).composition,
-    suite.composition,
+    (await projectFixture(path)).composition,
+    expected,
   );
   for (const id of ["suite", "missing"]) {
     await writeJson(path, {
       ...suite,
+      text: { ...suite.text, "zh-CN": { ...suite.text["zh-CN"], members: {
+        [id]: { group: "知识", detail: "按官方规则换算" },
+        second: suite.text["zh-CN"].members.second,
+      } } },
       composition: {
         ...suite.composition,
-        items: [{ ...suite.composition.items[0], id }],
+        members: [{ ...suite.composition.members[0], entryId: id }, suite.composition.members[1]],
       },
     });
     await assert.rejects(loadContent(root), /composition.items/);
@@ -254,9 +310,7 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
 });
 
 test("C07 读分解读和指数组成必须有可追溯来源、唯一成员与完整权重", async () => {
-  const entry = entrySchema.parse(
-    await readJson("content/benchmarks/mmlu-pro.json"),
-  );
+  const entry = readBenchmarkFixture("mmlu-pro");
   const sourceUrls = [entry.sources[0]!.url];
   const base = {
     ...entry,
@@ -329,7 +383,7 @@ test("附属日志失败明确警告已完成，不把新建、状态修改或�
   const draftPath = await createDraft(root, "log-test");
   assert((await readFile(draftPath, "utf8")).includes('"draft"'));
   await setStatus(root, "mmlu-pro", "archived", "日志失败测试");
-  assert.equal(entrySchema.parse(await readJson(path)).status, "archived");
+  assert.equal((await projectFixture(path)).status, "archived");
   await deleteEntry(root, "log-test");
   await assert.rejects(readFile(draftPath), { code: "ENOENT" });
   assert.equal(warnings.mock.callCount(), 3);
@@ -366,9 +420,9 @@ test("favicon 缺失或为空时保留整份旧生成结果，恢复输入后正
 test("新增草稿不进入任何生成数据、附件或样例；发布必须先通过完整校验", async (t) => {
   const { root } = await fixture(t);
   await createDraft(root, "new-benchmark");
-  await assert.rejects(createDraft(root, "new-benchmark"), /EEXIST/);
+  await assert.rejects(createDraft(root, "new-benchmark"), { code: "EEXIST" });
   await assert.rejects(createDraft(root, "../escape"));
-  const path = join(root, "content/benchmarks/new-benchmark.json");
+  const path = benchmarkPath(root, "new-benchmark");
   const draft = await readJson(path);
   await assert.rejects(
     setStatus(root, "new-benchmark", "published"),
@@ -378,8 +432,10 @@ test("新增草稿不进入任何生成数据、附件或样例；发布必须�
   await writeJson(path, {
     id: "new-benchmark",
     status: "draft",
-    prompt: "DO_NOT_PUBLISH_DRAFT",
-    sampleSet: { samples: [{ raw: "DO_NOT_PUBLISH_DRAFT" }] },
+    text: { "zh-CN": { summary: "DO_NOT_PUBLISH_DRAFT" } },
+  });
+  await writeJson(join(dirname(path), "samples.json"), {
+    samples: [{ raw: "DO_NOT_PUBLISH_DRAFT" }],
   });
   await mkdir(join(root, "public/samples"), { recursive: true });
   await writeJson(join(root, "public/samples/unreviewed.json"), {
@@ -401,22 +457,18 @@ test("新增草稿不进入任何生成数据、附件或样例；发布必须�
 });
 
 test("更新只改变指定条目的日期与内容，样例不进入目录模块", async (t) => {
-  const { root, entry, path } = await fixture(t);
-  await writeJson(join(root, "content/benchmarks/second.json"), {
-    ...entry,
+  const { root, card, entry, path } = await fixture(t);
+  await writeJson(benchmarkPath(root, "second"), {
+    ...card,
     id: "second",
     verifiedAt: "2026-09-22",
-    sampleSet: undefined,
-    sampleAccess: {
-      ...entry.sampleAccess,
-      status: "restricted",
-      reason: "测试条目已撤回站内样例。",
-    },
+    access: { ...card.access, examples: { ...card.access.examples, status: "restricted" } },
+    text: { ...card.text, "zh-CN": { ...card.text["zh-CN"], examples: "测试条目已撤回站内样例。" } },
   });
-  entry.verifiedAt = "2026-09-23";
-  entry.releaseDate = "2026-09-22";
-  entry.officialDefinition.summary = "已更新的说明";
-  await writeJson(path, entry);
+  card.verifiedAt = "2026-09-23";
+  card.releaseDate = "2026-09-22";
+  card.text["zh-CN"].summary = "已更新的说明";
+  await writeJson(path, card);
   const projection = publicProjection(await generateContent(root));
   assert.equal(
     projection.catalog.find((item) => item.id === "mmlu-pro")?.releaseDate,
@@ -458,14 +510,11 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
       "samples/mmlu-pro.json",
     ),
   );
-  const entry = entrySchema.parse(await readJson(path));
-  delete entry.sampleSet;
-  entry.sampleAccess = {
-    ...entry.sampleAccess,
-    status: "restricted",
-    reason: "测试撤回样例后只保留来源说明。",
-  };
-  await writeJson(path, entry);
+  const card = benchmarkSchema.parse(await readJson(path));
+  card.access.examples.status = "restricted";
+  card.text["zh-CN"].examples = "测试撤回样例后只保留来源说明。";
+  await unlink(join(dirname(path), "samples.json"));
+  await writeJson(path, card);
   workspace = await generateContent(root);
   const files = await listFiles(join(root, ".generated/public"));
   assert(
@@ -478,29 +527,80 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
   assert.equal((await loadContent(root)).entries[0]?.archiveNote, undefined);
 });
 
+test("媒体归属以共享清单为准，同一公开路径不能来自不同目录", async (t) => {
+  const { root } = await fixture(t);
+  const card = readBenchmarkFixture("libero");
+  const entries = [card];
+  const workspace = {
+    entries, documents: entries, categories: [], releases: [],
+    brands: [{ id: "libero", name: "LIBERO", file: "logos/libero.png",
+      sourceUrl: "https://example.org", assetUrl: "https://example.org/libero.png" }],
+  };
+  const paths = assetSources(workspace);
+  assert.equal(paths.get("videos/libero-episode0-reconstructed.mp4"), card.id);
+  for (const file of ["logos/libero.png", "licenses/robodojo-apache-2.txt"]) {
+    assert.ok(paths.has(file));
+    assert.equal(paths.get(file), undefined);
+  }
+  entries.push({ ...card, id: "another-card" });
+  assert.throws(() => assetSources(workspace), /发布附件地址冲突/);
+  const video = "videos/libero-episode0-reconstructed.mp4";
+  const sharedAssets = new Map(entries.map(({ id }) => [id, new Set([video])]));
+  const videoOnlyEntries = entries.map(entry => {
+    assert.ok(entry.sampleSet);
+    return { ...entry, sampleSet: { ...entry.sampleSet, samples: entry.sampleSet.samples.map(sample => ({
+      ...sample, assets: [{ kind: "file" as const, path: video, label: "共享素材" }],
+    })) } };
+  });
+  assert.equal(assetSources({ ...workspace, entries: videoOnlyEntries, sharedAssets }).get(video), "@shared");
+  const sharedPath = join(root, "content/assets/shared", video);
+  await mkdir(dirname(sharedPath), { recursive: true });
+  await writeFile(sharedPath, "shared-media");
+  assert.equal(await readFile(await sourceAssetPath(root, video, "@shared"), "utf8"), "shared-media");
+});
+
 test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   const { root, path } = await fixture(t);
-  const author = entrySchema.parse(await readJson("content/benchmarks/gsm8k.json"));
-  const candidate = structuredClone(author);
-  const samples = candidate.sampleSet!.samples;
+  const author = authorFixture("gsm8k");
+  const source = readBenchmarkFixture("gsm8k");
+  const samples = source.sampleSet!.samples;
+  const input = benchmarkPath(root, "gsm8k");
+  const sampleInput = join(dirname(input), "samples.json");
+  const sampleFile = readBenchmarkSamples(dirname(benchmarkPath(".", "gsm8k")));
+  assert.ok(sampleFile);
   const primary = { kind: "file", path: "files/pilot-only.txt", label: "独占" } as const;
   const shared = { kind: "file", path: "files/pilot-shared.txt", label: "共享" } as const;
-  samples[0]!.assets = [primary, shared];
-  samples[1]!.assets = [shared];
-  for (const asset of [primary, shared])
-    await writeFile(join(root, "content/assets", asset.path), asset.label);
-  const input = join(root, "content/benchmarks/gsm8k.json");
-  await unlink(path);
+  sampleFile.samples[0].assets = [primary, shared].map(({ kind, path }) => ({ kind, path }));
+  sampleFile.samples[1].assets = [{ kind: shared.kind, path: shared.path }];
+  sampleFile.sharedAssets = [shared.path];
+  for (const labels of Object.values(sampleFile.text)) {
+    labels[samples[0].id].media = { [primary.path]: { label: primary.label }, [shared.path]: { label: shared.label } };
+    labels[samples[1].id].media = { [shared.path]: { label: shared.label } };
+  }
+  for (const asset of [primary, shared]) {
+    const directory = asset === shared
+      ? join(root, "content/assets/shared")
+      : join(dirname(input), "assets");
+    const file = join(directory, asset.path);
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, asset.label);
+  }
+  await rm(dirname(path), { recursive: true });
   const output = join(root, ".generated/public");
-  await writeJson(input, candidate);
+  await writeJson(input, author);
+  await writeJson(sampleInput, sampleFile);
   const authorBytes = await readFile(input);
+  const sampleBytes = await readFile(sampleInput);
   const policy = join(root, "content/publication/gsm8k.json");
   await mkdir(dirname(policy));
   const permissions: Record<string, string[]> = Object.fromEntries(samples.map(s => [s.id, []]));
   permissions["0"] = [primary.path, shared.path];
   permissions["1"] = [shared.path];
   await writeJson(policy, { samples: permissions });
-  await generateContent(root);
+  const initial = await generateContent(root);
+  const owners = assetSources(initial);
+  assert.equal(owners.get(primary.path), "gsm8k");
+  assert.equal(owners.get(shared.path), "@shared");
   assert((await listFiles(output)).includes(primary.path));
 
   permissions["0"] = [shared.path];
@@ -542,6 +642,7 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   assert(!files.includes("samples/gsm8k.json") && !files.includes(shared.path));
   assert(!files.includes("licenses/gsm8k.txt"));
   assert.deepEqual(await readFile(input), authorBytes);
+  assert.deepEqual(await readFile(sampleInput), sampleBytes);
 });
 
 test("dist 暂存或换入失败时仍可逐字节读取旧站，重试后完整替换", async t => {
@@ -566,23 +667,21 @@ test("dist 暂存或换入失败时仍可逐字节读取旧站，重试后完整
 });
 
 test("硬删除列出评测、草稿和报告引用；阻止公开内容指向草稿", async (t) => {
-  const { root, entry } = await fixture(t);
-  await writeJson(join(root, "content/benchmarks/referrer.json"), {
-    ...entry,
+  const { root, card, path } = await fixture(t);
+  const referrer = benchmarkPath(root, "referrer");
+  await writeJson(referrer, {
+    ...card,
     id: "referrer",
-    related: [
-      {
-        id: "mmlu-pro",
-        label: "关联",
-        detail: "测试引用",
-        sourceUrls: [entry.sources[0]!.url],
-      },
-    ],
+    relations: [{ entryId: "mmlu-pro", refs: [card.sources[0].id] }],
+    text: { ...card.text, "zh-CN": { ...card.text["zh-CN"], relations: {
+      "mmlu-pro": { label: "关联", detail: "测试引用" },
+    } } },
   });
-  await writeJson(join(root, "content/benchmarks/draft-ref.json"), {
+  await cp(join(dirname(path), "samples.json"), join(dirname(referrer), "samples.json"));
+  await writeJson(benchmarkPath(root, "draft-ref"), {
     id: "draft-ref",
     status: "draft",
-    related: [{ id: "mmlu-pro", label: "关联", detail: "草稿引用" }],
+    relations: [{ entryId: "mmlu-pro" }],
   });
   await writeJson(join(root, "content/releases.json"), [
     {
@@ -601,9 +700,7 @@ test("硬删除列出评测、草稿和报告引用；阻止公开内容指向�
   await assert.rejects(deleteEntry(root, "mmlu-pro"), /referrer|draft-ref/);
   await assert.rejects(setStatus(root, "mmlu-pro", "draft"), /不存在或未发布/);
   assert.equal(
-    entrySchema.parse(
-      await readJson(join(root, "content/benchmarks/mmlu-pro.json")),
-    ).status,
+    (await projectFixture(path)).status,
     "published",
   );
 });
@@ -635,12 +732,15 @@ test("删除后重建不遗留样例；共享原始素材保留；产物检查�
 });
 
 test("发布日期保留有效月份精度，其他日期不放宽", async (t) => {
-  const { root, entry, path } = await fixture(t);
+  const { root, card, path } = await fixture(t);
+  const override = new Map([[`${card.id}/benchmark.json`, { ...card, releaseDate: "2026-01" }]]);
+  assert.equal((await loadContent(root, override)).entries[0]?.releaseDate, "2026-01");
+  assert.deepEqual(await readJson(path), card);
   for (const releaseDate of ["2026-01", "2026-12", "2024-02-29"]) {
-    await writeJson(path, { ...entry, releaseDate });
+    await writeJson(path, { ...card, releaseDate });
     const projection = publicProjection(await generateContent(root));
     assert.equal(
-      projection.catalog.find((item) => item.id === entry.id)?.releaseDate,
+      projection.catalog.find((item) => item.id === card.id)?.releaseDate,
       releaseDate,
     );
   }
@@ -653,24 +753,24 @@ test("发布日期保留有效月份精度，其他日期不放宽", async (t) =
     "2026-04-31",
     "2026-11-00",
   ]) {
-    await writeJson(path, { ...entry, releaseDate });
+    await writeJson(path, { ...card, releaseDate });
     await assert.rejects(loadContent(root), /releaseDate/);
   }
-  await writeJson(path, { ...entry, verifiedAt: "2026-11" });
+  await writeJson(path, { ...card, verifiedAt: "2026-11" });
   await assert.rejects(loadContent(root), /verifiedAt/);
 });
 
 test("严格校验未知字段、真实日期、重复品牌、资源缺失和错名文件", async (t) => {
-  const { root, entry, path } = await fixture(t);
-  await writeJson(path, { ...entry, verifiedAt: "2026-02-30" });
+  const { root, card, path } = await fixture(t);
+  await writeJson(path, { ...card, verifiedAt: "2026-02-30" });
   await assert.rejects(loadContent(root), /verifiedAt/);
-  await writeJson(path, { ...entry, releaseDate: "2026-02-30" });
+  await writeJson(path, { ...card, releaseDate: "2026-02-30" });
   await assert.rejects(loadContent(root), /releaseDate/);
-  await writeJson(path, { ...entry, summray: "拼写错误" });
+  await writeJson(path, { ...card, summray: "拼写错误" });
   await assert.rejects(loadContent(root), /summray/);
-  await writeJson(path, { ...entry, id: "other" });
-  await assert.rejects(loadContent(root), /文件名/);
-  await writeJson(path, entry);
+  await writeJson(path, { ...card, id: "other" });
+  await assert.rejects(loadContent(root), /目录名/);
+  await writeJson(path, card);
   const brand = {
     id: "test-brand",
     name: "Test",
@@ -678,18 +778,20 @@ test("严格校验未知字段、真实日期、重复品牌、资源缺失和�
     sourceUrl: "https://example.org",
     assetUrl: "https://example.org/logo",
   };
-  await writeJson(join(root, "content/brands.json"), [brand, brand]);
+  const brandsPath = join(root, "content/dictionaries/brands.json");
+  const brands = await readJson(brandsPath);
+  await writeJson(brandsPath, [brand, brand]);
   await assert.rejects(loadContent(root), /重复 ID/);
-  await cp("content/brands.json", join(root, "content/brands.json"));
-  entry.sampleSet!.samples[0]!.licensePath = "licenses/missing.txt";
-  await writeJson(path, entry);
+  await writeJson(brandsPath, brands);
+  const sampleFile = readBenchmarkSamples(dirname(path));
+  assert.ok(sampleFile);
+  sampleFile.samples[0].licensePath = "licenses/missing.txt";
+  await writeJson(join(dirname(path), "samples.json"), sampleFile);
   await assert.rejects(loadContent(root), /missing.txt/);
 });
 
 test("题型结构和转载限制在构建前拦截，不让坏数据进入组件", async () => {
-  const entry = entrySchema.parse(
-    await readJson("content/benchmarks/mmlu-pro.json"),
-  );
+  const entry = readBenchmarkFixture("mmlu-pro");
   const sample = entry.sampleSet!.samples[0]!;
   assert.equal(
     sampleSchema.safeParse({ ...sample, options: ["只有一个选项"] }).success,
@@ -788,13 +890,13 @@ test("题型结构和转载限制在构建前拦截，不让坏数据进入组�
 });
 
 test("流水线拒绝赛道与分类或具身配置冲突的条目", async (t) => {
-  const { root, entry, path } = await fixture(t);
-  await writeJson(path, { ...entry, track: "specialized" });
+  const { root, card, path } = await fixture(t);
+  await writeJson(path, { ...card, track: "specialized" });
   await assert.rejects(loadContent(root), /track.*belongs to llm/);
-  await writeJson(path, { ...entry, track: "embodied" });
-  await assert.rejects(loadContent(root), /track.*embodied 赛道条目必须提供 embodied 配置/);
-  await writeJson(path, { ...entry, track: "media", embodied: { category: "navigation" } });
-  await assert.rejects(loadContent(root), /track.*包含 embodied 配置的条目赛道只能为 embodied/);
+  await writeJson(path, { ...card, track: "embodied" });
+  await assert.rejects(loadContent(root), /track.*embodied 赛道条目必须提供 embodied 配置/s);
+  await writeJson(path, { ...card, track: "media", embodied: { categoryId: "navigation" } });
+  await assert.rejects(loadContent(root), /track.*包含 embodied 配置的条目赛道只能为 embodied/s);
 });
 
 test("发布标识损坏不能通过校验，原始品牌素材保持不变", async (t) => {
@@ -934,8 +1036,8 @@ test("C12 两次并发创建同一草稿只有一次成功，原文件保持完�
   assert.equal(outcomes.filter(result => result.status === "fulfilled").length, 1);
   const failure = outcomes.find(result => result.status === "rejected");
   assert.equal((failure?.reason as NodeJS.ErrnoException | undefined)?.code, "EEXIST");
-  const path = join(root, "content/benchmarks/alpha.json");
-  const draft = JSON.parse(await readFile(path, "utf8"));
+  const path = benchmarkPath(root, "alpha");
+  const draft = benchmarkSchema.pick({ id: true }).loose().parse(await readJson(path));
   await writeJson(path, { ...draft, name: "已编辑的草稿" });
   const previous = await readFile(path);
   // 模拟已登记草稿但未清理临时名称，重试也不能截断链接指向的文件。
@@ -948,9 +1050,10 @@ test("C12 两次并发创建同一草稿只有一次成功，原文件保持完�
 
 test("内容生成与草稿创建、删除共用锁，并等待维护中的工作区恢复完整", async (t) => {
   const { root } = await fixture(t);
-  const partial = join(root, "content/benchmarks/partial.json");
+  const partial = benchmarkPath(root, "partial");
   // 模拟维护侧进行中的写入。生成只有等锁释放后才能读目录。
   const { generation, draft, deletion } = await withContentWorkspaceLock(root, async () => {
+    await mkdir(dirname(partial));
     await writeFile(partial, "{");
     const generation = generateContent(root);
     const draft = createDraft(root, "new-draft");
@@ -959,7 +1062,7 @@ test("内容生成与草稿创建、删除共用锁，并等待维护中的工�
     try {
       assert.equal(await Promise.race([pending.then(() => false), sleep(150, true)]), true);
     } finally {
-      await unlink(partial);
+      await rm(dirname(partial), { recursive: true });
     }
     return { generation, draft, deletion };
   });
@@ -980,7 +1083,7 @@ test("进程异常退出保留工作区锁，确认退出并移除锁后可恢�
       import { withContentWorkspaceLock } from "./scripts/content-workspace-lock.ts";
       const root = process.argv[1];
       await withContentWorkspaceLock(root, async () => {
-        await writeFile(join(root, "content/benchmarks/interrupted.json.tmp"), "{");
+        await writeFile(join(root, "content/.interrupted-card.tmp"), "{");
         process.exit(17);
       });
     `,
@@ -1001,12 +1104,12 @@ test("进程异常退出保留工作区锁，确认退出并移除锁后可恢�
 test("C06 三节点组成环被拒绝，解除环后可通过", async (t) => {
   const { root } = await fixture(t);
   for (const [id, member] of [["a","b"], ["b","c"], ["c","a"]]) {
-    await writeJson(join(root, "content/benchmarks", id + ".json"), {
-      id, status: "draft", composition: { items: [{ id: member, group: "组", weight: 100, detail: "项" }] },
+    await writeJson(benchmarkPath(root, id), {
+      id, status: "draft", composition: { members: [{ entryId: member }] },
     });
   }
   await assert.rejects(loadContent(root), /composition.items 循环引用/);
-  await writeJson(join(root, "content/benchmarks/c.json"), { id: "c", status: "draft" });
+  await writeJson(benchmarkPath(root, "c"), { id: "c", status: "draft" });
   await loadContent(root);
 });
 
@@ -1023,7 +1126,7 @@ test("C13 新产物写入一半失败时旧目录逐字节保留", async (t) => 
 });
 
 test("C08 等权三分可精确表示，近似满分或份数不匹配均拒绝", async () => {
-  const entry = entrySchema.parse(await readJson("content/benchmarks/artificial-analysis-search-index.json"));
+  const entry = readBenchmarkFixture("artificial-analysis-search-index");
   const composition = entry.composition!;
   assert.deepEqual(composition.items.map(item => item.weight), [1, 1, 1]);
   assert.equal(composition.totalWeight, 3);
@@ -1034,16 +1137,27 @@ test("C08 等权三分可精确表示，近似满分或份数不匹配均拒绝"
 });
 
 test("F1：撤回再发布保留任意有效的关系来源及其顺序", async t => {
-  const { root, entry, path } = await fixture(t);
-  await writeJson(join(root, "content/benchmarks/second.json"), { ...entry, id: "second" });
-  const urls = entry.sources.map(source => source.url);
-  await fc.assert(fc.asyncProperty(fc.shuffledSubarray(urls, { minLength: 1 }), async sourceUrls => {
-    const related = [{ id: "second", label: "关联", detail: "版本对照", sourceUrls }];
-    await writeJson(path, { ...entry, related });
+  const { root, card, path } = await fixture(t);
+  const second = benchmarkPath(root, "second");
+  await writeJson(second, { ...card, id: "second" });
+  await cp(join(dirname(path), "samples.json"), join(dirname(second), "samples.json"));
+  await fc.assert(fc.asyncProperty(fc.shuffledSubarray(card.sources, { minLength: 1 }), async sources => {
+    const refs = sources.map(({ id }) => id);
+    const candidate = {
+      ...card,
+      relations: [{ entryId: "second", refs }],
+      text: { ...card.text, "zh-CN": { ...card.text["zh-CN"], relations: {
+        second: { label: "关联", detail: "版本对照" },
+      } } },
+    };
+    await writeJson(path, candidate);
     for (const status of ["draft", "published"] as const) {
-      await setStatus(root, entry.id, status);
-      assert.deepEqual(await readJson(path), { ...entry, status, related });
+      await setStatus(root, card.id, status);
+      assert.deepEqual(await readJson(path), { ...candidate, status });
     }
+    assert.deepEqual((await projectFixture(path)).related, [{
+      id: "second", label: "关联", detail: "版本对照", sourceUrls: sources.map(({ url }) => url),
+    }]);
   }), { numRuns: 6 });
 });
 

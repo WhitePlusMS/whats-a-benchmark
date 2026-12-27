@@ -1,6 +1,5 @@
+import { readBenchmarkFixture } from "./fixtures/benchmark";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import test from "node:test";
 
 const PR50_IDS = [
@@ -62,29 +61,7 @@ const PR50_IDS = [
   "xdev-bench-hard",
 ] as const;
 
-interface SampleRecord {
-  id: string;
-  type: string;
-  explanation?: string;
-  answer?: string;
-  source: string;
-  raw?: unknown;
-  walkthrough?: {
-    checks?: string[];
-    note?: string;
-  };
-}
-
-interface BenchmarkDoc {
-  officialDefinition: { summary: string };
-  limitations: { text: string }[];
-  sampleSet?: { samples?: SampleRecord[] };
-}
-
-function readBenchmark(id: string): BenchmarkDoc {
-  const path = join(process.cwd(), "content/benchmarks", `${id}.json`);
-  return JSON.parse(readFileSync(path, "utf8")) as BenchmarkDoc;
-}
+const readBenchmark = readBenchmarkFixture;
 
 test("PR #50 56 张评测卡满足摘要长度、limitations 边界、固定来源与真实 raw 键名约束", () => {
   const siteVoiceInLimitations =

@@ -1,0 +1,236 @@
+{
+  "id": "audio-decision-bench",
+  "status": "published",
+  "name": "AudioDecisionBench-v0",
+  "publisher": "Decagon Labs",
+  "aliases": [
+    "AudioDecisionBench",
+    "Decagon AudioDecisionBench-v0",
+    "ADB-v0"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "decagon-ai"
+  ],
+  "order": 24520,
+  "year": 2026,
+  "releaseDate": "2026-11-24",
+  "verifiedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0",
+      "role": "access"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/eval/benchmark_protocol_v13.py",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/THIRD_PARTY_NOTICES.md",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/LICENSE",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://decagon.ai/blog/audiodecisionbench-and-decibel",
+      "role": "release"
+    },
+    {
+      "id": "s9",
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/viewer/default/test?row=0",
+      "role": "data"
+    },
+    {
+      "id": "s10",
+      "url": "https://github.com/fschmid56/RealDESED#license",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s8"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s1",
+        "s6",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s4",
+        "s1",
+        "s9"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "录音里的时长与内容判断",
+      "tags": [
+        "音频理解",
+        "决策模型",
+        "概率校准",
+        "事件计时"
+      ],
+      "version": "public-v0（HF revision 18925e0；评分脚本 benchmark_protocol_v13.py）",
+      "sourceLabels": {
+        "s1": "数据卡（固定 revision 18925e0）：四项设计、公开划分与评分口径",
+        "s2": "数据集入口",
+        "s3": "公开测试分片 data/test-00000-of-00008.parquet（固定 revision）",
+        "s4": "单行记录的 rows API 端点（可复现取数）",
+        "s5": "评分脚本 benchmark_protocol_v13.py（固定 revision）",
+        "s6": "第三方来源登记 THIRD_PARTY_NOTICES.md（固定 revision）",
+        "s7": "Apache-2.0 许可与范围声明（固定 revision）",
+        "s8": "Decagon 正式发布公告",
+        "s9": "官方数据查看器首行（可试听同题录音）",
+        "s10": "原始 RealDESED 逐录音许可说明"
+      },
+      "summary": "给 AI 一段 30 秒以内的录音、一句问题和一张选项表，要它给每个选项一个概率，按排在第一位的选项算分。",
+      "task": "全量 9,989 条决策题，每条给一段音频、一句问题、可空的上下文文本和一张选项表，模型只看到这些输入，需返回每个选项的概率；发布方公开其中 1,989 条，含答案键与评分脚本。",
+      "instructions": {
+        "input": "30 秒以内的录音、一道问题、可能为空的上下文和带 ID 的选项表。",
+        "output": "每题输出一行 JSON，包含 decision_id 与 probabilities；每个选项 ID 都对应非负概率，全部概率合计为 1，缺行或非法行记错。",
+        "environment": "数据以 8 个 parquet 分片发布，本例取 data/test-00000-of-00008.parquet 第 1 行；评分在仓库内 eval/benchmark_protocol_v13.py 本地运行，另 8,000 条 held out 需邮件申请由发布方代打分。"
+      },
+      "dataset": {
+        "summary": "公开集 1,989 条带答案键、评分脚本与音频；按 345 个 cluster 整块划分公开与隐藏。",
+        "scale": [
+          "全量 9,989 条，公开 1,989 条；345 个 cluster 里 106 个公开、239 个隐藏，公开集覆盖 40 个任务类型中的 32 个。"
+        ],
+        "splits": [
+          "只发布 test 划分，共 8 个 parquet 分片，合计 281,747,284 字节；其余 8,000 条由发布方保留并按申请代打分。"
+        ],
+        "fields": [
+          "列有 decision_id、group_id、audio、instruction、context、record_json；record_json 是紧凑 JSON 字符串，内含 input.options、supervision.probabilities 与 metadata.private_oracle 等构造字段。"
+        ],
+        "files": [
+          "data/test-0000X-of-00008.parquet 存音频 FLAC 与上述列；eval/ 下保存 benchmark_protocol_v13.py（包装 v12 的评分实现）。"
+        ]
+      },
+      "requirements": [
+        "公开部分的题目、音频、答案键与评分脚本可直接下载，无需登录或申请。",
+        "要拿到全量 9,989 条的成绩需发邮件到 dante.everaert@decagon.ai 由发布方代打分。"
+      ],
+      "reuse": {
+        "license": "Apache-2.0（Decagon 自有的题目、选项表、上下文规则、标注、评分代码与文档）；第三方音频、源文本与继承标注保留各自原许可。",
+        "scope": "本站只按 Apache-2.0 展示该行 Decagon 自有的 instruction、选项表、监督概率与构造判定字段，并保留署名与固定 revision 链接。",
+        "boundaries": [
+          "仓库 Apache-2.0 不覆盖第三方音频，本站不转载音频；该行 metadata.license 记录的上游条款为 “CC-BY 4.0 (Attribution License), Author: Saman Burburhosseinbeygi”，若要复用音频须逐片段核对 metadata.license 与 source_licenses.json。",
+          "数据集卡明确写了仓库的 Apache-2.0 标签不会把整套音频合集变成可无条件商用；ESC-50 等来源另有非商业条款。"
+        ]
+      },
+      "examples": "公开测试首题可在作者数据查看器播放同一录音。题面、选项和答案键一并展示，原始计时可在原始数据中核对。",
+      "scoring": {
+        "name": "Expected accuracy（附 Group accuracy、Brier、Log loss）",
+        "description": "主指标 Expected accuracy 取答案键在模型排名第一选项上的权重并对条目平均，主观题因此可以拿到部分得分；另报整组全对率、Brier 与 Log loss（越低越好）和 task-by-context 宏平均。发布方要求连同去音频打分与选项逆序两项对照一起报告，置信区间按 component_id 重采样。"
+      },
+      "limits": [
+        {
+          "text": "公开集只有 1,989 条，覆盖 40 个任务类型中的 32 个且不含会议录音；speaker 相关的 232 条与 speech+event 的 156 条在公开集为 0，因此不能把公开集成绩当成全量 9,989 条的结果。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "本例答案键来自源数据集的带时间标注，同一行 metadata.label_support 写明 “Released timed annotations; derived listening task remains pending perceptual review.”，即该听辨题仍待知觉层面复核。",
+          "refs": [
+            "s4",
+            "s1"
+          ]
+        },
+        {
+          "text": "名称里的 v0 与单题 metadata 的 construction_version=audio-context-v9、dataset_version=coverage-v9 是不同层级的版本号，评分脚本又有自己的 v13，引用成绩时要说明用的是哪一层。",
+          "refs": [
+            "s5",
+            "s1"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "复核 rows API 首行与该固定修订的音频链接，已实际取得同题 FLAC（28.948 秒），未转载。record_json 只按字段展开，不改写取值；",
+          "refs": [
+            "s4",
+            "s3"
+          ]
+        },
+        {
+          "text": "8 个分片的字节数逐个取自 HF 固定 revision 的目录列表，相加得 281,747,284 字节；未做抽样统计，也未核对隐藏部分的内容。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "2026-11-24 为作者首发。上游仓库明确 RealDESED 按录音逐条授权；这里保留作者原始数据查看器和音频来源，不复制录音。",
+          "refs": [
+            "s8",
+            "s9",
+            "s10"
+          ]
+        }
+      ]
+    }
+  }
+}

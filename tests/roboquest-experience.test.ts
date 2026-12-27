@@ -1,3 +1,4 @@
+import { readBenchmarkSampleFixture } from "./fixtures/benchmark";
 import { benchmarkPath } from "../src/lib/paths";
 import { resolveSampleIndex } from "../src/lib/sampleLocation";
 import { openSampleLink } from "./fixtures/sampleLink";
@@ -15,13 +16,7 @@ import {
 } from "../src/lib/sampleLocation";
 import { useSampleViewer } from "../src/composables/sampleViewer";
 import type { SampleFile } from "../src/types/benchmark";
-const source = JSON.parse(
-  await readFile(
-    new URL("../content/benchmarks/roboquest.json", import.meta.url),
-    "utf8",
-  ),
-);
-const fixture: SampleFile = { benchmarkId: "roboquest", ...source.sampleSet };
+const fixture: SampleFile = readBenchmarkSampleFixture("roboquest");
 
 test("RoboQuest 四份独立材料均有对应体验，不混淆未知编号", () => {
   assert.deepEqual(
