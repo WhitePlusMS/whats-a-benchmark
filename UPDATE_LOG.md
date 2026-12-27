@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-28 AIHOT 12 月 27 日收录
+
+- 基于 main 的 392f449a，在独立工作树处理附件的 135 项新增、32 项更新和文末的 Six Easy Tasks。[逐项清单](AIHOT_1227_INTAKE.md) 列出编号、对应卡片路径、修改内容和出处，便于追溯。原 702 张增至 839 张。
+- 在 content/benchmarks/<id>/benchmark.json 新建 137 张，补充或调整 34 张旧卡。31 项更新沿用原 ID。第 162 项新增 aa-intelligence-index-v5-1-1，旧版 aa-intelligence-index-v5-1 保留带版本名称，通用名称指向新版。联动 terminal-bench-4-1、terminal-bench-science-0-1 和 frontierphysics 的执行与验收说明，其中科学终端评测本身也在更新清单。BenchCAD、ViDoRe、Agents’ Last Exam、DeepRSI 的新旧口径在原卡分开说明。RSIBench (AgentExams) 单独收录，避免与 RSI Bench 混为一项。
+- 在 arc-easy/samples.json 保留测试题 Mercury_417466 原始字段、中文题解和选项，在 content/assets/licenses/arc-easy-sample.txt 记录出处、署名、翻译及同许可共享。SciQ 只概括问题并指向原始文件。其他补充或更正的 samples.json 位于 atlas-finance-aa、factory-enterprise-intelligence-index、human-eval、osworld、real5-omnidocbench、remote-labor-index、roboflow-vision-evals、seed-tts-eval 和 senior-swe-bench。未镜像未确认再发布许可的音视频或整套题库。
+- pipecat-stt-benchmark/evaluations/pipecat-202611.json 改用固定版本榜单，并将运行条件按行区分。24 行对应 11 月归档，另 3 行指向 PR 73、75、76。27 个服务的 189 个数值和参评对象均与修改前一致，未虚构测量日期。
+- content/reviews/<id>.json 新增 137 份，刷新 11 份。复用附件逐项资料、分组复核及未改变的既有结论，按字段关联证据并更新指纹。23 张基线旧卡保持原核验机制。未改验证器、基线、前端组件或部署配置。核验覆盖公开描述和材料边界，不代表独立复跑成绩或统一取得素材许可。
+- tests/catalog-properties.test.ts 和 tests/search.test.ts 覆盖通用名、新旧版本和分享链接定位。tests/evaluation-scores.test.ts 检查三条单独披露的服务不会继承归档条件。
+- 本地验收通过内容校验和 433 项测试。构建检查 839 张卡片、1,232 个案例、22 份报告及 913 个静态页面。Chrome 检查 171 个受影响页面的名称、脚本异常及横向溢出，并在 390 像素宽度抽查 6 张。未合并、未部署。
+
 ## 2026-12-27 全量迁移验收结果与内容审核边界
 
 - 本次仅补充 `UPDATE_LOG.md` 的验收结论。结构与工具截至 `04f58d10`，主分支基线为 `ca282918`，未合并、未发布。702 个独立目录含 581 份案例文件、1,226 个案例。迁移前后语义对照无未解释差异。

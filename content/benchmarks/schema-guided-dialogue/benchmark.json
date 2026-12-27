@@ -1,0 +1,133 @@
+{
+  "id": "schema-guided-dialogue",
+  "status": "published",
+  "name": "Schema-Guided Dialogue（SGD）",
+  "publisher": "Google Research",
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "google-research"
+  ],
+  "order": 600,
+  "year": 2019,
+  "verifiedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue",
+      "role": "code"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue/blob/e852981ae34990f4358979625854259302feaa78/test/dialogues_001.json",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/google-research/google-research/blob/b58316bfe718ba898b4a6f332624186b17140061/schema_guided_dst/metrics.py#L245-L295",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s3",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "多轮对话中的意图和状态跟踪",
+      "tags": [
+        "通用智能体",
+        "多轮对话中的意图和状态跟踪"
+      ],
+      "version": "DSTC8 原版",
+      "sourceLabels": {
+        "s1": "Google / DSTC8 官方",
+        "s2": "固定 test 文件",
+        "s3": "固定 metrics.py"
+      },
+      "summary": "从一段多轮对话里持续跟踪用户意图和约定条件，检验模型会不会遗漏前几轮已经说过的信息。",
+      "task": "对话历史与服务的意图、槽位和取值定义。当前轮每项服务的意图与槽位状态。",
+      "instructions": {
+        "input": "对话历史与服务的意图、槽位和取值定义。",
+        "output": "当前轮每项服务的意图与槽位状态。",
+        "environment": "离线对话语料，利用服务 schema 标注，不连接实际业务。"
+      },
+      "dataset": {
+        "summary": "原版覆盖 20 个领域，超过 2 万段对话；所示 test 文件含 128 段。",
+        "scale": [],
+        "splits": [],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "数据发布为 CC BY-SA 4.0。",
+        "scope": "本站提供中文任务概述和原始出处。",
+        "boundaries": [
+          "涉及的外部材料依各自来源的使用条件处理。"
+        ]
+      },
+      "examples": "固定 test/dialogues_001.json 首条 1_00000：用户订午餐时先说日期，随后补充餐厅、城市和中午十二点；参考状态在后续轮次继续保留已确认的日期、位置和人数。",
+      "scoring": {
+        "name": "联合目标准确率（JGA）",
+        "description": "按当前服务框架将槽值正确度相乘，再对框架平均；非分类槽位默认允许模糊匹配。"
+      },
+      "limits": [
+        {
+          "text": "JGA 随测试切分和槽值匹配设置变化。原版与强调历史一致性的 C-JGA 分开比较。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

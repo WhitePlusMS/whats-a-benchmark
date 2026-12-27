@@ -1,0 +1,132 @@
+{
+  "id": "tvgbench",
+  "status": "published",
+  "name": "TVGBench",
+  "publisher": "Time-R1 作者团队（Xu 等）",
+  "kind": "original",
+  "categoryId": "multimodal",
+  "brandIds": [],
+  "order": 600,
+  "year": 2025,
+  "verifiedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/7801b29c93b599b8d0c44138596bdeed-Abstract-Conference.html",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset/blob/356ff43ed6f272a25f487f79f2bc1822849f572a/data/test.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset/blob/356ff43ed6f272a25f487f79f2bc1822849f572a/README.md",
+      "role": "data"
+    }
+  ],
+  "topicId": "understanding",
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s3",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "给视频和文字定位事件发生的时间段",
+      "tags": [
+        "多模态理解与内容创作",
+        "给视频和文字定位事件发生的时间段"
+      ],
+      "version": "Time-R1 原版；Halo 固定衍生测试案例",
+      "sourceLabels": {
+        "s1": "原论文",
+        "s2": "arpagon 固定 test.jsonl",
+        "s3": "协议"
+      },
+      "summary": "给定视频和动作描述，让模型找出动作发生的时间。Halo 衍生版还考查视频里没有该动作的情况。",
+      "task": "视频和一条事件查询。一个或多个时间区间；Halo 的负例可返回空区间。",
+      "instructions": {
+        "input": "视频和一条事件查询。",
+        "output": "一个或多个时间区间；Halo 的负例可返回空区间。",
+        "environment": "原版与 Halo 的查询规则、切分和评分分别执行；Halo 对视频做训练与测试隔离。"
+      },
+      "dataset": {
+        "summary": "原版 800 条查询，覆盖 11 类；所引 Halo 固定测试快照为 164 个视频、288 条记录。",
+        "scale": [],
+        "splits": [],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "Halo 发布数据标注 Apache-2.0；上游视频素材权利独立。",
+        "scope": "本站提供中文任务概述和原始出处。",
+        "boundaries": [
+          "涉及的外部材料依各自来源的使用条件处理。"
+        ]
+      },
+      "examples": "Halo 固定 test.jsonl 第 0 行 tvgbench_hirest_test_-DiQNHSyUfs_p0：在约 80 秒视频中找出把纸巾放进袋里并封好的动作。标注为 32.07 至 48.07 秒。",
+      "scoring": {
+        "name": "R@1（时间 IoU）/ 事件匹配 F1",
+        "description": "原版统计首个区间与参考达到指定 IoU 的比例；Halo 用 0.5 IoU 阈值匹配事件后计算 F1。"
+      },
+      "limits": [
+        {
+          "text": "案例时间来自 Halo 标注；原版定位和 Halo 的无事件判断成绩须分开。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

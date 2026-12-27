@@ -4,7 +4,8 @@
   "name": "HumanEval",
   "publisher": "OpenAI",
   "aliases": [
-    "Human Eval"
+    "Human Eval",
+    "HumanEval+"
   ],
   "kind": "original",
   "categoryId": "coding",
@@ -15,7 +16,7 @@
   "year": 2021,
   "releaseDate": "2021-07-07",
   "verifiedAt": "2026-10-19",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-28",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -93,6 +94,21 @@
       "id": "s14",
       "url": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE",
       "role": "readme"
+    },
+    {
+      "id": "s15",
+      "url": "https://arxiv.org/html/2608.24938",
+      "role": "paper"
+    },
+    {
+      "id": "s16",
+      "url": "https://arxiv.org/abs/2305.01210",
+      "role": "paper"
+    },
+    {
+      "id": "s17",
+      "url": "https://huggingface.co/datasets/evalplus/humanevalplus/blob/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/test.jsonl",
+      "role": "data"
     }
   ],
   "evidence": {
@@ -111,7 +127,10 @@
       "s2",
       "s3",
       "s5",
-      "s4"
+      "s4",
+      "s15",
+      "s16",
+      "s17"
     ],
     "scoring": [
       "s5",
@@ -164,7 +183,10 @@
         "s11": "官方停更声明（固定版本）",
         "s12": "官方执行入口与安全警告（固定版本）",
         "s13": "官方 reliability_guard 安全边界（固定版本）",
-        "s14": "官方 MIT 许可证（固定版本）"
+        "s14": "官方 MIT 许可证（固定版本）",
+        "s15": "ExFold 表 7 与附录 A",
+        "s16": "EvalPlus 原论文",
+        "s17": "固定 HumanEval+ JSONL"
       },
       "summary": "给 AI 一段函数签名和说明，让它补全整个 Python 函数；单元测试没过就算错，再按多次采样估计通过率。",
       "task": "根据函数签名与自然语言功能说明生成Python函数实现，并在整套问题上检验生成代码的功能正确性。",
@@ -198,7 +220,7 @@
           "复用仓库文件时保留适用版权和许可声明并记录 commit；正式大规模镜像前按具体文件核查许可。"
         ]
       },
-      "examples": "站内六题均取自同一固定版官方评测题集。案例展示原始函数签名与说明，可对照官方参考实现，并在原始数据中检查该题的单元测试。",
+      "examples": "站内六题均取自同一固定版官方评测题集。案例展示原始函数签名与说明，可对照官方参考实现，并在原始数据中检查该题的单元测试。 固定增强集 HumanEval/0 仍是原来的阈值判断题。新增一道检查把列表设为 [1, 2, 3, 4, 5]、阈值设为 1.0，参考结果是 False，因为恰等于阈值不满足严格小于。 HumanEval/0 的增强发行在同一道题上记录 1,006 组测试输入及参考结果。",
       "scoring": {
         "name": "pass@k",
         "description": "pass@k：每题采样 n≥k 个程序，若 c 个通过测试，则以无偏估计量 1 − C(n−c,k)/C(n,k) 估计从 k 个样本中至少有一个正确程序的比例，再对题目取平均。它不是简单地把经验 pass@1 代入 1−(1−p)^k。\n论文使用 n=200 并报告 k≤100 的若干值；官方仓库默认展示 pass@1/10/100，并要求每题的生成样本数达到相应 k。\n运行超时、采样方案及温度都会影响结果；必须随数值报告评测条件。运行生成代码的安全隔离也属于协议的一部分。"
@@ -240,7 +262,17 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "interpretation": {
+        "versionChanges": {
+          "text": "HumanEval+ 在同一组 164 道题上增加约 80 倍测试输入。原版和增强版成绩分别解读，使用 Mini 或不同发行版时也应注明。ExFold 报告在 164 题 HumanEval+ 上用 Pass@1。",
+          "refs": [
+            "s15",
+            "s16",
+            "s17"
+          ]
+        }
+      }
     }
   }
 }

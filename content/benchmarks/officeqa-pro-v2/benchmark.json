@@ -12,7 +12,7 @@
   "year": 2026,
   "releaseDate": "2026-08-06",
   "verifiedAt": "2026-11-05",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-28",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -35,6 +35,21 @@
       "id": "s3",
       "url": "https://huggingface.co/datasets/databricks/officeqa-pro-v2",
       "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://www.primeintellect.ai/papers/intellect-4.pdf#page=24",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/PrimeIntellect-ai/prime-tasks/blob/0a28e398890bbf98e8d681e057e58b0e8dab305d/datasets/pi-officeqa-pro-v2/tasks.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/PrimeIntellect-ai/prime-envs/blob/5c0dc4a6ce774e53d9a5874bf52d89412c43a280/environments/search/pi_officeqa_pro_v2/README.md",
+      "role": "readme"
     }
   ],
   "evidence": {
@@ -104,7 +119,10 @@
       "sourceLabels": {
         "s1": "Databricks 官方仓库",
         "s2": "官方发布说明",
-        "s3": "V2 数据集与申请入口"
+        "s3": "V2 数据集与申请入口",
+        "s4": "INTELLECT-4 报告表 6",
+        "s5": "Prime 固定审计任务表",
+        "s6": "Prime OfficeQA Pro V2 固定环境说明"
       },
       "summary": "给 AI 一套更早的联邦收支 PDF 档案，多数题要跨几份文件取数再计算，看它能否迁移到陌生语料。",
       "task": "从大量文件中检索证据并回答需要计算和综合的问题。",
@@ -139,7 +157,7 @@
           "V2 使用另一套语料，不能与 133 题的原版 OfficeQA Pro 成绩当作同题比较。"
         ]
       },
-      "examples": "官方发布文章公开了 3 个 V2 例题；本站保留少量原文短引与中文解读。受控 CSV 和答案键未取得。",
+      "examples": "官方发布文章公开了 3 个 V2 例题；本站保留少量原文短引与中文解读。受控 CSV 和答案键未取得。 Prime 审计版 UID 51 依据美国财政部修订数据，计算个人所得税收入的同比变化占联邦总收入同比变化的份额，再按题定权重平均。Prime 任务表给出的修订参考答案是 47.7172%。",
       "scoring": {
         "name": "准确率",
         "description": "官方发布文章报告采用参考评分函数及 0% 数值容差；评分器会规范化金额、单位等，并对含标签答案使用文本匹配。其他结果须说明所用容差和评测方案。"
@@ -164,6 +182,16 @@
         "officeqa-pro": {
           "label": "OfficeQA Pro 原版",
           "detail": "原版为 133 道问题，V2 为另一套 90 题及不同语料。"
+        }
+      },
+      "interpretation": {
+        "versionChanges": {
+          "text": "Prime 的审计版保留 78 道题，提供 1,485 份可离线检索的文档；Databricks 原版为 90 题、1,435 份文档。Prime 的 44 个辅助 PDF 是替代呈现。",
+          "refs": [
+            "s4",
+            "s5",
+            "s6"
+          ]
         }
       }
     }

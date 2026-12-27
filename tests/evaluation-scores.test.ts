@@ -385,7 +385,26 @@ test("preserves all 281 reported values and omits cards without score data", asy
     effort: "high",
     fixedModel: "Mistral 5 Nano Preview",
   });
-  const latency = byBenchmark.get("pipecat-stt-benchmark")?.rows.find((row) => row.statistic === "p95");
+  const pipecat = byBenchmark.get("pipecat-stt-benchmark");
+  assert.ok(pipecat);
+  const archived = pipecat.rows.filter((row) => row.conditions?.archive);
+  assert.equal(archived.length, 24 * 7);
+  for (const [name, pr] of [
+    ["nova-3-general", 75],
+    ["scribe_v3_live", 76],
+    ["Gemini Transcribe Live 1", 73],
+  ] as const) {
+    const rows: typeof pipecat.rows = pipecat.rows.filter(
+      (row) => row.subject.kind === "service" && row.subject.name === name,
+    );
+    assert.equal(rows.length, 7);
+    for (const row of rows) {
+      assert.equal(row.conditions?.report, "https://github.com/pipecat-ai/stt-benchmark/pull/" + pr);
+      assert.equal(row.conditions?.archive, undefined);
+      assert.equal(row.conditions?.measuredAt, null);
+    }
+  }
+  const latency = pipecat.rows.find((row) => row.statistic === "p95");
   assert.equal(latency?.subject.kind, "service");
   assert.equal(latency?.metricId, "ttfs");
   assert.equal(latency?.unit, "ms");

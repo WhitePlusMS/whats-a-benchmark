@@ -16,8 +16,8 @@
   "order": 29320,
   "year": 2024,
   "releaseDate": "2024-06-04",
-  "verifiedAt": "2026-12-16",
-  "updatedAt": "2026-12-16",
+  "verifiedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -55,6 +55,26 @@
       "id": "s6",
       "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/blob/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/meta.lst",
       "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B#results-on-the-seed-benchmark",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/blob/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/hardcase.lst#L1",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://github.com/sgl-project/sglang-omni/pull/1241",
+      "role": "release"
+    },
+    {
+      "id": "s10",
+      "url": "https://github.com/sgl-project/sglang-omni/issues/1464",
+      "role": "readme"
     }
   ],
   "evidence": {
@@ -119,7 +139,11 @@
         "s3": "英文预处理镜像首行",
         "s4": "同题参考音频",
         "s5": "作者发布的测试集归档",
-        "s6": "普通话预处理镜像清单"
+        "s6": "普通话预处理镜像清单",
+        "s7": "LongCat AudioDiT2 中文 Hard 结果",
+        "s8": "固定转换表中文 Hard 首行",
+        "s9": "SGLang 流式修复运行对照",
+        "s10": "SGLang 首音频时延记录"
       },
       "summary": "给 AI 听一小段参考录音，再让它用相似的声音读一句新话。既检查有没有读错字，也检查声音像不像。",
       "task": "根据参考语音和目标文本生成新语音。",
@@ -158,7 +182,7 @@
           "仅转述配对关系并链接参考音频，不转载录音。"
         ]
       },
-      "examples": "用参考音色读出另一句话，附原始出处。",
+      "examples": "用参考音色读出另一句话，附原始出处。 中文 Hard 的固定公开转换记录 raokouling-0000 给出参考录音和另一段目标绕口令。任务是沿用参考音色合成目标文本。",
       "scoring": {
         "name": "WER 与 SIM",
         "description": "把合成音频转写后与目标文本比较，错误率越低越好。再比较合成语音与参考声音的说话人特征，相似度越高越好。"
@@ -171,7 +195,18 @@
             "s1"
           ]
         }
-      ]
+      ],
+      "interpretation": {
+        "comparison": {
+          "text": "LongCat 模型卡在中文 Hard 上报告 NAR 2-step DMDR 的 CER 为 4.72%。SGLang 另有工程对照，H100 并发 32 的 400 道中文 Hard 记录显示，完整出流从 390 条增至 400 条，p95 断流从 2.822 秒降至 0；另行报告的 p95 首段音频延迟从 8.103 秒升至 16.121 秒。它们分别属于模型评测和服务工程测量。",
+          "refs": [
+            "s7",
+            "s8",
+            "s9",
+            "s10"
+          ]
+        }
+      }
     }
   }
 }
