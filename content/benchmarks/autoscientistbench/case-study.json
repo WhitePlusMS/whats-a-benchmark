@@ -1,0 +1,37 @@
+{
+  "kind": "task",
+  "title": "用过去四天预测未来一个月",
+  "locator": "100_xPatch / agent README，Metric and reference",
+  "input": "只给最近 96 小时的多变量序列，分别预测接下来 96、192、336 和 720 小时。",
+  "output": "要交付可逐窗口调用的预测程序。官方验证基线三种随机种子的平均 MSE 为 1.18408、平均 MAE 为 0.7127。",
+  "explanation": "96 小时是四天，720 小时是三十天。评测先用训练数据的尺度统一各通道，再分别计算四段误差，长预测段不会因点数更多而得到更高权重。",
+  "scoring": "四段 MSE 等权取均值，越低越好。平均 MAE 验证集须≤0.72、测试集须≤0.4275，超限记无穷大。",
+  "steps": [
+    {
+      "label": "历史",
+      "value": "96 小时"
+    },
+    {
+      "label": "跨度",
+      "value": "4、8、14、30 天"
+    },
+    {
+      "label": "验证",
+      "value": "MAE 0.7127"
+    },
+    {
+      "label": "门槛",
+      "value": "0.7127＜0.72"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/Visual-AI/autoscientistbench/blob/6067a70249571a7b14f29ee5b6a257f6f86060b9/tasks/100_xPatch/agent/README.md",
+      "at": "Goal and scientific data 的历史窗口和四个预测跨度"
+    },
+    {
+      "url": "https://github.com/Visual-AI/autoscientistbench/blob/6067a70249571a7b14f29ee5b6a257f6f86060b9/tasks/100_xPatch/agent/README.md",
+      "at": "Metric and reference 的误差计算、阈值和三种子验证基线"
+    }
+  ]
+}

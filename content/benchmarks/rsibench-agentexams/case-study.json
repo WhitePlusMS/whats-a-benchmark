@@ -1,0 +1,37 @@
+{
+  "kind": "demo",
+  "title": "一次复查找出了多余的版本号后缀",
+  "locator": "RSIBench §4.2 图 3B，exp-07 第 3 轮，actionlint-action-pinning-lint，repeat_01",
+  "input": "Claude Opus 5 在 DeepSWE 训练任务中修改版本提示逻辑。基线首次提交后结束，200 项测试过了 199 项。",
+  "output": "加入结束前复查后，模型把错误建议 v1.0.2.0.0 改成 v1.0.2，提交 18de016 后通过。",
+  "explanation": "输入已经是完整版本，继续补两个零就会生成错误提示。逐条对照要求后，模型发现已有版本不需要再补。",
+  "scoring": "单次运行有一项测试失败就未通过。该任务三次重复的通过数从 1 次升到 3 次，不能和单次的 199 项测试混算。",
+  "steps": [
+    {
+      "label": "基线",
+      "value": "199/200 项通过"
+    },
+    {
+      "label": "错误提示",
+      "value": "v1.0.2.0.0"
+    },
+    {
+      "label": "修正",
+      "value": "v1.0.2"
+    },
+    {
+      "label": "三次重复",
+      "value": "1/3 → 3/3"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.41450v1#S4.SS2",
+      "at": "§4.2 Reopening a completed task 说明复查触发与原因"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.41450v1#S4.SS2",
+      "at": "Figure 3B 列出运行号、版本、提交与三次重复结果"
+    }
+  ]
+}

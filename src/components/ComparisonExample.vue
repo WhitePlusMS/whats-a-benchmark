@@ -3,7 +3,7 @@ import { benchmarkPath } from "../lib/paths";
 import { computed, ref } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
-import { sampleTarget } from "../lib/sampleAccess";
+import { sampleAction, sampleTarget } from "../lib/sampleAccess";
 import { useSamplePreview } from "../composables/samplePreview";
 import { useSampleLoader } from "../composables/sampleLoader";
 import Icon from "./Icon.vue";
@@ -49,7 +49,13 @@ const destination = computed(() => ({
         </button>
       </div>
     </header>
-    <div v-if="!local">
+    <div v-if="item.caseStudy">
+      <small>{{ sampleAccessLabels[item.sampleAccess.status] }}</small>
+      <h3>{{ item.caseStudy.title }}</h3>
+      <p>{{ item.caseStudy.input }}</p>
+      <p>{{ item.caseStudy.output }}</p>
+    </div>
+    <div v-else-if="!local">
       <h3>
         {{
           item.composition
@@ -83,9 +89,7 @@ const destination = computed(() => ({
       >{{
         current
           ? "查看案例与出处"
-          : item.composition
-            ? "查看组成案例"
-            : "查看样例获取"
+          : sampleAction(item)
       }}
       <Icon name="up" :size="15"
     /></RouterLink>

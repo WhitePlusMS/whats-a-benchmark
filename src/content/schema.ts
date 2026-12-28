@@ -523,10 +523,27 @@ const entryStructure = z
     sampleSet: sampleSetSchema.optional(),
   });
 
-// 发布详情只携带样例元数据，题集由独立请求加载。
+// 案例解读独立于可下载的题集，不能借此改变原题的访问与许可状态。
+export const caseStudySchema = z.strictObject({
+  kind: z.enum(["task", "demo", "component", "result", "method"]),
+  title: text,
+  locator: text,
+  input: text,
+  output: text,
+  explanation: text,
+  scoring: text,
+  steps: z.array(z.strictObject({ label: text, value: text })).min(3).max(4),
+  sources: z.array(z.strictObject({ url: https, at: text })).min(2).refine(
+    (sources) => new Set(sources.map(({ url, at }) => JSON.stringify([url, at]))).size === sources.length,
+    "来源定位不能重复",
+  ),
+});
+export type CaseStudy = z.infer<typeof caseStudySchema>;
+
 export const publishedBenchmarkSchema = entryStructure.omit({ sampleSet: true }).extend({
   sampleCount: z.number().int().nonnegative(),
   includedOn: date.optional(),
+  caseStudy: caseStudySchema.optional(),
 });
 export type PublishedBenchmark = z.infer<typeof publishedBenchmarkSchema>;
 

@@ -1,0 +1,37 @@
+{
+  "kind": "task",
+  "title": "三笔报销怎样在三个系统里对上？",
+  "locator": "uni-m/Business/business_023，HR-EXP-2026-00006",
+  "input": "模拟报销单包含差旅 8500、餐饮 1500、通话 350 印度卢比，需在 HRMS、BigCapital 和 Twenty CRM 完成处理。",
+  "output": "目标是审批后确认待付 10350 卢比，在 2026 年 4 月 5 日从 Bank Account 付清对应账单，最后把 CRM 记录标为完成。",
+  "explanation": "三笔合计 10350。审批只是确认应付，只有付款关联到同一张账单，账单金额减去已付款才会归零。CRM 还要能追溯到原报销单。",
+  "scoring": "验收脚本有 13 项检查，按通过权重除以总权重计分，全部通过才标 PASS。结清项占 3 分，要求余额绝对值小于 0.01 卢比。",
+  "steps": [
+    {
+      "label": "明细",
+      "value": "8500＋1500＋350"
+    },
+    {
+      "label": "审批后",
+      "value": "待付 10350 卢比"
+    },
+    {
+      "label": "支付后",
+      "value": "余额 0 卢比"
+    },
+    {
+      "label": "归档",
+      "value": "CRM 任务完成"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/UniPat-AI/SaaS-Bench/blob/bc95ed489aa4fc5bc74b0a227568ccd2d1a39756/tasks/uni-m/Business/business_023/description.md",
+      "at": "Task Requirements 第 1–9 步的金额、日期与交付"
+    },
+    {
+      "url": "https://github.com/UniPat-AI/SaaS-Bench/blob/bc95ed489aa4fc5bc74b0a227568ccd2d1a39756/tasks/uni-m/Business/business_023/verify.py",
+      "at": "check_8_bc_bill_fully_paid 与 main 的余额容差、计分及全通过条件"
+    }
+  ]
+}

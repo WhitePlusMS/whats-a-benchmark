@@ -1,14 +1,26 @@
 import { legacySampleLinks } from "../content/legacySampleLinks";
+import type { CaseStudy } from "../content/schema";
 import type { Benchmark } from "../types/benchmark";
 
 export function sampleSectionTitle(item: Benchmark) {
+  if (item.caseStudy?.kind === "method") return "评测方法 · 未公开原题";
+  if (item.caseStudy) return item.caseStudy.kind === "result" ? "实测结果解读" : "案例解读";
   if (item.composition) return "组成案例";
   return item.sampleAccess.status === "local" ? "真实案例" : "站内案例";
 }
 
-/** 按真实动作命名；许可或申请状态先展示获取说明。 */
-type SampleLink = { composition?: unknown; sampleAccess: Pick<Benchmark["sampleAccess"], "status">; embodied?: { taskExample?: unknown } };
+type SampleLink = {
+  caseStudyKind?: CaseStudy["kind"];
+  caseStudy?: CaseStudy;
+  composition?: unknown;
+  sampleAccess: Pick<Benchmark["sampleAccess"], "status">;
+  embodied?: { taskExample?: unknown };
+};
+
 export function sampleAction(item: SampleLink) {
+  const kind = item.caseStudyKind ?? item.caseStudy?.kind;
+  if (kind === "method") return "查看评测方法";
+  if (kind) return kind === "result" ? "查看结果解读" : "查看案例解读";
   if (item.composition) return "查看组成案例";
   if (item.sampleAccess.status === "local") return "查看真实案例";
   if (item.embodied?.taskExample) return "查看任务示例";
@@ -17,7 +29,8 @@ export function sampleAction(item: SampleLink) {
 
 /** 站内案例进入样例页；没有站内案例时进入始终存在的样例获取页。 */
 export function sampleTarget(item: SampleLink) {
-  return item.composition || item.sampleAccess.status === "local"
+  return item.caseStudyKind || item.caseStudy || item.composition ||
+    item.sampleAccess.status === "local"
     ? "#samples"
     : "#sample-access";
 }

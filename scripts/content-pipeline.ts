@@ -10,6 +10,7 @@ import {
   stat,
   realpath,
 } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { resolve, relative, dirname, join, sep, isAbsolute } from "node:path";
 import { createHash } from "node:crypto";
 import { splitBenchmark } from "../src/lib/catalogDelivery";
@@ -18,6 +19,8 @@ import { z } from "zod";
 import { loadCatalogInclusion } from "./catalog-inclusion";
 import { withContentWorkspaceLock } from "./content-workspace-lock";
 import {
+  caseStudySchema,
+  type CaseStudy,
   idSchema,
   draftSchema,
   categorySchema,
@@ -40,6 +43,7 @@ import { checkReview } from "./new-card-review";
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
 export interface ContentWorkspace {
+  caseStudies?: ReadonlyMap<string, CaseStudy>;
   sharedAssets?: ReadonlyMap<string, ReadonlySet<string>>;
   evaluationScores?: Awaited<ReturnType<typeof loadEvaluationScores>>;
   documents: ContentDocument[];
@@ -111,6 +115,7 @@ export async function loadContent(
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
   const metricsByBenchmark = new Map<string, { id: string; unit?: string; direction?: string }[]>();
+  const caseStudies = new Map<string, CaseStudy>();
   const sharedAssets = new Map<string, ReadonlySet<string>>();
   const files = await readdir(join(root, "content/benchmarks"), { withFileTypes: true });
   for (const item of files.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -130,7 +135,13 @@ export async function loadContent(
     try {
       const samples = readBenchmarkSamples(dirname(join(root, file)));
       if (samples?.sharedAssets) sharedAssets.set(card.id, new Set(samples.sharedAssets));
-      documents.push(publishBenchmark(card, samples));
+      const entry = publishBenchmark(card, samples);
+      const studyPath = join(dirname(join(root, file)), "case-study.json");
+      if (existsSync(studyPath)) {
+        if (samples || entry.composition) throw new Error("案例解读不能覆盖原题或组成项");
+        caseStudies.set(card.id, caseStudySchema.parse(await readJson(studyPath)));
+      }
+      documents.push(entry);
     } catch (error) {
       throw new Error(file + ": " + (error instanceof Error ? error.message : String(error)));
     }
@@ -231,7 +242,7 @@ export async function loadContent(
         `content/dictionaries/brands.json → ${brand.id}.file: SVG 含主动或远程内容`,
       );
   }
-  const workspace = { documents, entries, categories, brands, releases, evaluationScores, sharedAssets };
+  const workspace = { documents, entries, categories, brands, releases, evaluationScores, sharedAssets, caseStudies };
   for (const [file, owner] of assetSources(workspace)) {
     const path = await sourceAssetPath(root, file, owner);
     const bytes = await readFile(path);
@@ -313,6 +324,7 @@ export function publicProjection(
     const catalog = workspace.entries.map(({ sampleSet, ...entry }) => ({
       ...entry,
       includedOn: inclusionDates.get(entry.id),
+      ...(workspace.caseStudies?.has(entry.id) && { caseStudy: workspace.caseStudies.get(entry.id) }),
       sampleCount: sampleSet?.samples.length || 0,
     }));
   const brandIds = new Set(

@@ -1,0 +1,37 @@
+{
+  "kind": "task",
+  "title": "异步清理开始了，调用方真的等到结束了吗？",
+  "locator": "离线集 calcom/cal.com PR 8087，issue_index 1",
+  "input": "评审异步导入改动中的一段清理逻辑，循环使用 forEach 执行异步回调。",
+  "output": "金标把未等待清理任务完成列为 Critical，要求指出外层流程可能提前结束，错误也可能漏掉。",
+  "explanation": "每个回调都会产生一个异步结果，循环本身不会等它们结束。即便外层已经返回，删除事件或退款等清理工作仍可能没做完。",
+  "scoring": "离线裁判把评审评论和金标逐项匹配。本条关注是否指出未等待及其影响，同一 PR 的普通导入异常提示是另一条金标。",
+  "steps": [
+    {
+      "label": "循环",
+      "value": "启动多个异步回调"
+    },
+    {
+      "label": "外层",
+      "value": "没有等待完成"
+    },
+    {
+      "label": "后果",
+      "value": "清理可能未完成"
+    },
+    {
+      "label": "金标",
+      "value": "Critical"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/code-review-bench/code-review-bench/blob/343ecc5b815904aea4a1063a898f2325b76f97d0/offline_golden_issues.parquet",
+      "at": "offline_golden_issues 中 PR 8087 的 index 0 与 1"
+    },
+    {
+      "url": "https://github.com/withmartian/code-review-benchmark/blob/2fe7cc4fb993801774b1d39ab7066be6105692b7/README.md",
+      "at": "Offline 小节对人工金标和裁判匹配的定义"
+    }
+  ]
+}

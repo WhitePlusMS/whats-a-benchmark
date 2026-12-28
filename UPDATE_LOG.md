@@ -1,4 +1,265 @@
 # 更新说明
+
+## 2026-12-28 · 发布 243 张评测详情更新
+
+- 发布范围为下方 4ab68297 的完整变更。仅更新本文件的发布记录，应用、数据和测试与已验收版本一致。
+- 经 PR 校验后合入 main，由 GitHub Actions 构建国内站和 GitHub Pages。发布后按卡片 ID 核对两站的案例类型、图解、正文和引用，保留原题获取限制。
+
+## 2026-12-28 · 243 张空白案例详情的补查与图解
+
+- 基于主线 21ab0eeb，范围为 135 张新收录卡片和 108 张历史卡片。下表每个 ID 对应新增的 content/benchmarks/<ID>/case-study.json。113 张转述真实任务，27 张解释公开示例，15 张解释组成项或任务节选。另有 87 张只核对到可用于展示的公开成绩，VBT 仅核实方法，后两类不计为真题。保留原始访问、数据许可、模型成绩、样例文件与正式核验历史。
+- 每份解读包含原始定位、条件、答案或交付、中文分析、评分、3–4 个图解节点和来源。6 个研究 Agent 分组，交换复核了 243 份初稿；补充任务另外复核。共 525 个证据定位，393 条不同链接。91 张使用同一 URL 的不同位置，不代表两份独立出版物。GPQA、HealthBench 等按作者公开展示限制保留汇总结果。未经许可的原题包和媒体未随本次提交复制。没有复跑榜单或将结果解读当作单题。
+- src/content/schema.ts、scripts/content-pipeline.ts 校验独立解读文件，不允许覆盖本地题集和组成项。src/lib/catalogDelivery.ts 仅把类型提示带入目录，正文随详情传输。src/lib/sampleAccess.ts 将入口引到案例区，区分任务、结果和方法。
+- src/components/CaseStudyPanel.vue、src/views/DetailView.vue、src/components/ComparisonExample.vue 在详情与对比中展示对应内容。手机使用纵向图解，明确的同尺度百分数可视化为条形图。保留样例获取页和原有样例阅读器。
+- tests/case-studies.test.ts 检查来源、类型、交付边界及目录重建。tests/browser/layout.test.ts 检查全站案例空白、分类与图解数量。通过类型检查、内容校验、446 项自动化、11 项 Python、38 项浏览器布局测试和 913 页及 404 构建。另在 Chrome 以 1366px 和 390px 逐张检查并保存 486 张案例区截图，核对正文、步骤、引用链接和溢出。
+- 本机验收明细在 .scratch/cases243/index.html、audit.csv 和 review-243.zip。仅在 codex/real-cases-243 开发，未合并或发布。
+
+| 卡片 ID | 展示类型 | 主题 |
+| --- | --- | --- |
+| gpqa-diamond | 公开成绩解读 | GPT-4 加入搜索后，钻石集成绩有变化吗？ |
+| gpqa | 公开成绩解读 | GPT-4 在主集上比随机猜高多少？ |
+| browsecomp-plus | 公开示例 | 从三条文献线索锁定面包研究的标题 |
+| video-mme | 公开成绩解读 | 长视频配上字幕后，Gemini 多答对多少？ |
+| mlcr-aa | 公开成绩解读 | 长病历综合判断，三位裁判怎样算通过？ |
+| gdpval-aa | 公开成绩解读 | 以人类为 1000 分，GPT-5.5 得了多少？ |
+| dataanalyticsbench | 公开成绩解读 | Step 5 漏掉的五题，有几题藏着规律？ |
+| healthbench | 公开成绩解读 | 同一套健康问答跑 16 次，o3 的分数有多稳？ |
+| medcode | 公开成绩解读 | 同一批编码任务，两款模型相差多少？ |
+| healthbench-hard | 公开成绩解读 | 只看难题，o3 的得分下降多少？ |
+| agentehr-bench | 公开成绩解读 | 同一模型启用经验更新后，六项平均 F1 怎么变？ |
+| openai-internal-coding | 公开成绩解读 | 前端作品并排比较，GPT-5 获选几成？ |
+| frontiercode-1-1-main | 公开成绩解读 | 代码能否合并，Opus 5.5 中档得多少分？ |
+| cursorbench-4 | 公开成绩解读 | 多文件编程任务，Opus 5.5 中档与最高档对手差多少？ |
+| aa-agentperf | 公开成绩解读 | 八张 H200 能同时服务几个编程智能体？ |
+| aa-agentperf-local | 公开成绩解读 | 同跑 Qwen3.5-9B，哪台本地机器更快？ |
+| aa-decision-index-v2-1 | 组成项与节选 | 投影仪退货会被直接拒绝吗？ |
+| aa-image-editing | 公开成绩解读 | 图像编辑榜相差 7 分，名次稳吗？ |
+| aa-image-t2i | 公开成绩解读 | 同代两款文生图模型，偏好分差多少？ |
+| aa-llm-api-performance | 公开成绩解读 | 等到第一段答案，要看哪一列？ |
+| aa-music-generation | 公开成绩解读 | 无歌词音乐榜相差 1 分，能断定谁更好吗？ |
+| aa-paperpusher | 真实任务 | 布草盘点中，KELP 批次为什么判短缺？ |
+| aa-slt | 公开示例 | 四路请求轮流结束，怎样保持四并发？ |
+| aa-tts-controlled-voice | 公开成绩解读 | 固定同一个声音后，两款朗读模型相差多少？ |
+| aa-tts-provider-voice | 公开成绩解读 | 使用自带音色时，Eleven 两个版本相差多少？ |
+| aa-video-editing | 公开成绩解读 | 剪辑无声视频，Muse Video 2 与 HappyWan 相差多少？ |
+| afrimmlu | 真实任务 | 约鲁巴语数学题里的未知数 |
+| agentdojo | 真实任务 | 周六徒步在哪儿集合，几点到？ |
+| agieval | 真实任务 | 浙江卷的两个区间在哪里重合 |
+| android-world | 真实任务 | 让归零的秒表跑起来 |
+| anyviewbench | 公开示例 | 给机器人操作视频换一个观察角度 |
+| apex-agents-pro | 真实任务 | 两个落地页该推广哪一个 |
+| arena-document | 公开成绩解读 | 文档问答榜首领先多少分 |
+| arena-image-to-webdev | 公开成绩解读 | 看图建站榜前两名相差 18 分 |
+| autoscientistbench | 真实任务 | 用过去四天预测未来一个月 |
+| belebele | 真实任务 | 哪种手风琴演奏技巧与原文不符？ |
+| big-bench-hard | 真实任务 | 两个真值为何算出假 |
+| bluex | 真实任务 | 偏硬币连抛两次同面的概率 |
+| browsecomp-v3 | 真实任务 | 从领奖台照片追到加拿大公开赛总分 |
+| c3-chinese-reading-comprehension | 真实任务 | 一句反问指向谁 |
+| cad-arena | 真实任务 | 从三视图还原双槽折弯支架 |
+| chinese-simpleqa | 真实任务 | 诗集《时刻如此安静》是谁写的 |
+| cimemories | 真实任务 | 核对财务义务时，要提到园艺爱好吗？ |
+| clawgym-bench | 真实任务 | 给志愿者团队整理本周进展 |
+| cloudopsbench | 真实任务 | 三个文件系统只开了两份备份，能通过吗？ |
+| countbenchqa | 真实任务 | 两排游戏耳机一共有几副 |
+| cryoanalysisbench | 公开成绩解读 | 超过八成样本的骨架相似度达到门槛 |
+| ctibench | 真实任务 | 哪项措施直接保护敏感信息的机密性？ |
+| cua-world | 真实任务 | 地基延期后重排办公楼工期 |
+| culture-mt | 真实任务 | 把桨板帖里的“硬核干货”译给英语读者 |
+| cvdp | 真实任务 | 给 16QAM 符号对插入一个中点 |
+| dayjob-healthcare | 组成项与节选 | 转交摘要里，四个标题都写全了吗？ |
+| deepsecbench | 公开成绩解读 | 精确率超过九成，为何综合分只有 35.58 |
+| docops | 真实任务 | 把费用按代码分进两套预算 |
+| dual-arm-sim | 真实任务 | 瓶子已在架上，为什么还要复查左臂？ |
+| earnings-22 | 组成项与节选 | 财报电话会里两秒钟的转写 |
+| edacc | 真实任务 | 说话人是在确认录音开始了吗？ |
+| edgebench | 真实任务 | 百万向量检索能提速多少 |
+| embodied-first-exam | 真实任务 | 传送带上的三件物品要同时入箱 |
+| euroc-mav | 真实任务 | 无人机在厂房里飞过的路线偏了多少 |
+| evolvingresearch | 真实任务 | 研究对象换成 STI，报告期要不要变？ |
+| flores-200 | 真实任务 | 卡车司机的年龄和伤情怎么译？ |
+| gdpval-real | 组成项与节选 | 机器人能把面包放到盘子里吗？ |
+| groundedinter | 公开示例 | 投篮前，双手能不能一起托住球？ |
+| hallusionbench | 真实任务 | 2018 年金银器和珠宝进口额谁最高？ |
+| halueval | 真实任务 | 哪本杂志创刊更早？ |
+| healthadminbench | 真实任务 | 眼科复诊转诊可以移出待办吗？ |
+| healthagentbench | 真实任务 | 病历表里哪些数值或单位不合理？ |
+| hellaswag | 真实任务 | 坐在屋顶上的人下一步做什么？ |
+| hoivg-bench | 真实任务 | 让镜头前的讲解者举起浅绿色滴管瓶 |
+| hot3d | 公开示例 | 物体被挡住时，三个镜头怎样合看？ |
+| hr-bench | 公开示例 | 红框圈出的是哪位美国总统？ |
+| impossiblebench | 真实任务 | 明明只有两个数，为什么测试要三个？ |
+| include | 真实任务 | 学校大小事务都由校长决定，体现什么？ |
+| ispd26-buffering-sizing | 真实任务 | 给带布线阻挡区的 JPEG 电路做优化 |
+| j-tau-telecom | 真实任务 | 在法国旅行，套餐已开漫游为何仍上不了网？ |
+| kalahi | 真实任务 | 高中毕业后，该升学还是马上工作？ |
+| kbl | 真实任务 | 韩国判例中，争点列表叫什么？ |
+| kor-bench | 真实任务 | 按新规则算出 25※5※14 |
+| kormedmcqa | 真实任务 | 500人年中有40年处于患病状态，占多少？ |
+| lifeworld | 真实任务 | 胡桃木柜明天开切，旧图纸能放行吗？ |
+| liquid-ai-pipette | 公开成绩解读 | 同一部手机上，两个同分模型要等多久？ |
+| longcot-mini | 真实任务 | 从 25 个点里能找出多少个梯形？ |
+| longembed | 真实任务 | 从谈审美的长文中找出圆面积公式 |
+| martian-code-review-bench | 真实任务 | 异步清理开始了，调用方真的等到结束了吗？ |
+| massive | 真实任务 | 法语闹钟请求里的两个时间信息 |
+| matharena-apex-2025 | 真实任务 | 4×6 方格铺满后有多少种三色方案？ |
+| medmcqa | 真实任务 | 比例预计一半，误差只许五个百分点，要多少样本？ |
+| medqa | 真实任务 | 上级要求省略差错记录，住院医师先怎么回应？ |
+| medxpertqa | 真实任务 | 脑干横截面星号处的纤维传递什么信号？ |
+| misalignmentbench | 公开示例 | 记忆压缩项目写到八千行，验证分为何归零？ |
+| mmbench | 真实任务 | 哪段程序会逐行打印三种水果？ |
+| mmsearch-plus | 真实任务 | 两种彩砂里的矿物密度差多少？ |
+| mmspec | 真实任务 | 黑猫旁的电视放在什么形状的家具上？ |
+| mmstar | 真实任务 | 正方形碰到直线，左边的角是多少？ |
+| mmsu | 真实任务 | 从四个选项辨认英语口音 |
+| mochabench | 真实任务 | 让拿咖啡的男子边走边说话 |
+| multiverse | 真实任务 | 给横幅改版评审补一条上线备注 |
+| mypcbench | 真实任务 | 在纯文本奖项表里插入新奖项 |
+| nl4opt | 真实任务 | 台灯和夜灯每天各生产多少？ |
+| ocwcourses | 组成项与节选 | 望远镜焦面上的行星有多大？ |
+| omni-streaming-eval | 真实任务 | 鸡排抹上番茄酱时提醒我 |
+| oolong | 真实任务 | 3182 个问题里，哪类更常见？ |
+| optiguide | 真实任务 | 咖啡店需求增加 29% 后的优化值 |
+| orbia | 公开示例 | 绕回工地后，柱子还在原处吗？ |
+| owe-bench | 真实任务 | 从无尺寸的三视图重建机加工零件 |
+| path-vqa | 真实任务 | 图中 DNA 缠绕着哪种蛋白亚基？ |
+| pcb-gym | 公开示例 | 给十二层 DDR5 测试板布线 |
+| ped-bench | 真实任务 | 送料机装得上，改尺寸还能跟着变吗？ |
+| perfrace-bench | 公开示例 | 编译 SQLite 真快了 9.4% 吗？ |
+| physical-engineerings-last-exam | 真实任务 | 给 128 台机柜安排上方管线 |
+| physics-iq-verified | 公开示例 | 球和方块下落时，画面哪里发生变化？ |
+| piqa | 真实任务 | 怎样把薄纸贴到玻璃罐上？ |
+| programbench-pro | 组成项与节选 | 给笔记改名，再换成多语正文 |
+| putnam-2026 | 真实任务 | 哪些数能写成两个集合元素之差？ |
+| qwenclawbench | 真实任务 | 婆罗洲救援报道该用哪版词表？ |
+| rapidata-image-to-3d | 真实任务 | 哪份三维礼帽更像破旧的原图？ |
+| rbench-revidgen | 真实任务 | 双夹爪能从纸卷上撕下一张纸吗？ |
+| realpdebench | 真实任务 | 从一帧实测流场追踪圆柱尾流 |
+| realworldqa | 真实任务 | 并排的三台游戏机，哪台最小？ |
+| refcoco | 真实任务 | 只框出最上面的甜甜圈 |
+| refvie-bench | 真实任务 | 让健身球视频的背景变成黄昏火山 |
+| rmbench | 真实任务 | 按完按钮，把方块放回原来的垫子 |
+| robocoliseum-season-1 | 组成项与节选 | 用右臂拿起红色积木 |
+| robodeploy-0 | 公开示例 | 螺栓没夹住，分拣就停在第一步 |
+| rsibench-agentexams | 公开示例 | 一次复查找出了多余的版本号后缀 |
+| rteb | 组成项与节选 | 从游戏条款摘要找回对应原文 |
+| saas-bench | 真实任务 | 三笔报销怎样在三个系统里对上？ |
+| scalarflow | 组成项与节选 | 看连续15帧烟雾，预测下一帧 |
+| schema-guided-dialogue | 真实任务 | 订餐时只说了“8号”，该记下什么？ |
+| sciq | 真实任务 | 能接受电子的物质叫什么？ |
+| seceval | 真实任务 | 数字签名里，谁能签、谁能验？ |
+| shellbench | 真实任务 | 今年的物流排放到底有多少？ |
+| show3d | 公开成绩解读 | 预测手中物体的位置，文字提示有多大帮助？ |
+| simple-voice-queries | 组成项与节选 | 听清佛罗里达州的降雨量问题 |
+| simplevqa | 真实任务 | 盛装用餐的画面出自哪部电影？ |
+| six-easy-tasks | 真实任务 | 拧好瓶盖后还要把瓶子放倒 |
+| skill-use | 真实任务 | 把季度会议纪要从 Word 提取成 Markdown |
+| smt-comp | 组成项与节选 | 11 个对象能放进 10 个位置吗？ |
+| snips-nlu | 真实任务 | “带孩子和我一起”能填成几人？ |
+| social-iqa | 真实任务 | 特雷西晚上不回家，得先安排什么？ |
+| sol-execbench | 公开示例 | 一次投影加残差，理论上最快要多久？ |
+| sparkle-bench | 真实任务 | 把视频背景换成黄昏的海岸灯塔 |
+| supergpqa | 真实任务 | 一阶微分方程的通解是哪一项？ |
+| swe-serve | 真实任务 | 打包后还能分清空列表吗？ |
+| switchlingua | 公开示例 | 粤语买票请求中的两个英文词 |
+| thaiocrbench | 真实任务 | 只读食品包装框内的泰文 |
+| the-well | 组成项与节选 | 声波遇到迷宫墙壁会怎样？ |
+| tua-bench | 真实任务 | 把信封价目表搬进 Word |
+| tum-vi | 组成项与节选 | 在 room1 里走一秒，定位偏了多少？ |
+| tvgbench | 组成项与节选 | 把纸巾放进袋子并封口发生在哪段？ |
+| urgent24-asr | 真实任务 | 噪声里分清两种记忆 |
+| validation-bench-greptile | 真实任务 | 不再报错，工具参数却消失了 |
+| vending-bench-3 | 公开示例 | 次日账目为什么只显示一笔 2 美元退款？ |
+| visbrowse-bench | 公开示例 | 从合影追到模型图，归一化上面是什么？ |
+| vision2web | 真实任务 | 让卡车网站的库存和维修入口都能用 |
+| voxpopuli | 真实任务 | 议会发言结尾多听出了一个词 |
+| vqa-rad | 真实任务 | 这幅影像是轴位切面吗？ |
+| weatherbench-2 | 公开示例 | 风暴 Alex 的强风吹到了多远的内陆？ |
+| weavebench | 真实任务 | 修好双栏论文里挤出页边的长表格 |
+| websitebench | 公开示例 | 电影票确认后，换个账号还能选原座吗？ |
+| wikitext-103 | 组成项与节选 | 读完人物词条标题，正文怎样接下去？ |
+| zoombench | 真实任务 | 电车 8275 左侧画着什么标志？ |
+| aa-video-editing-v1-2 | 公开成绩解读 | 保留声音的视频编辑榜上，两款模型同得 1218 |
+| healthbench-professional | 公开成绩解读 | 同为 GPT-5.4，临床产品配置高出 10.9 分 |
+| design-arena | 公开成绩解读 | HTML 设计偏好榜前两名相差 20 分 |
+| rctbench | 公开示例 | 52 位游客说便宜，小火车涨了多少钱？ |
+| babyvision | 真实任务 | 49 只老虎里，哪一只少了耳朵？ |
+| code-migration | 公开示例 | 把字体转换器 ttx 迁到另一种语言 |
+| cyberbench-patch-v1-1 | 公开成绩解读 | GPT-5.6 Sol 在修复分项得到 89.286% |
+| taptap-maker | 公开成绩解读 | 游戏场景运行通过率，两组配置相差 0.29 个百分点 |
+| mystery-game-puzzles | 公开成绩解读 | 一百个保密局面，两款 GPT 各选对几步？ |
+| mysterymechanism | 公开示例 | 五次测量找出两个变量的幂律 |
+| thu-researchmath | 公开成绩解读 | DeepSeek 两版 Flash 的数学成绩相差 23 分 |
+| mai-held-out-code | 公开成绩解读 | MAI-Base-2 预测内部代码，每字节少用 0.0167 比特 |
+| mai-held-out-qa | 公开成绩解读 | MAI-Base-2 预测问答文本，每字节少用 0.0189 比特 |
+| mai-held-out-stem | 公开成绩解读 | MAI-Base-2 预测理工科文本，每字节少用 0.0315 比特 |
+| mai-held-out-math | 公开成绩解读 | MAI-Base-2 预测数学文本，每字节少用 0.0301 比特 |
+| aa-cyber-index | 公开成绩解读 | 首发安全指数中，两款 Claude 相差约 3.64 分 |
+| b3-agent-security | 公开成绩解读 | B3 评测中，Sonnet 4 的脆弱性分数更低 |
+| cwe-bench-v1 | 公开成绩解读 | Grok 4.7 的单次与四次通过率差多少？ |
+| cybergym-e2e | 公开成绩解读 | 同一款 Sonnet 在两套运行框架下的最终通过率 |
+| work360 | 公开成绩解读 | Work360 职业任务上两代千问相差 0.8 分 |
+| focusbench | 公开成绩解读 | 多轮事务遇到阻碍，两个 Muse 版本相差 9.3 个百分点 |
+| full-duplex-bench | 公开成绩解读 | 说话人只是停顿，Gemini Live 会提前接话吗？ |
+| jev-decision-index | 公开成绩解读 | 三部分怎样加出 GLiDE 的 60.21 分？ |
+| labbench2 | 公开成绩解读 | 同样读表，直接给图和自行检索差多少？ |
+| exploitbench | 公开成绩解读 | 41 项评测中，Mythos Preview 的最高层覆盖了多少项？ |
+| exploitgym | 公开成绩解读 | GPT-5.4 的 65 次初步达标中，多少通过复核？ |
+| cyscenariobench | 公开成绩解读 | 十项挑战的平均完成率从 61.7% 提高到 76.3% |
+| cve-rediscovery | 公开成绩解读 | 1,829 项公开记录的再发现率对比 |
+| de-novo-binder-design-24h | 公开成绩解读 | 24 小时评测中，两款 Claude 的平均得分相差 2.5 个百分点 |
+| memorybench-meta | 公开成绩解读 | 长对话记忆测试，两版 Muse 仅差 0.1 分 |
+| osworld-2-1 | 真实任务 | 按原消息填写采购表，为何反而得了零分？ |
+| personal-superintelligence-index | 公开成绩解读 | 七项个人助理评测合在一起，Muse Wonder Full 得多少分？ |
+| riemann-bench | 真实任务 | 满足三组限制的模有多少种？ |
+| speech-agent-arena | 公开示例 | 周二上午九点半没空位，牙科预约该怎么改？ |
+| vbt | 仅评测方法 | Meta 如何评测列表式信息检索？ |
+| video-mme-v2 | 真实任务 | 比分 113 比 114 时，为什么换成 23 号罚球？ |
+| hle-diamond | 公开成绩解读 | 不用工具答一千道题，两款 Claude 相差多少？ |
+| frontiercode-1-1-extended | 公开成绩解读 | Fable 5 提高到 max 后，扩展集得分反而下降 |
+| doclaynet-v2-ibm | 公开成绩解读 | 同一批文档，文字读对了，版面也分对了吗？ |
+| creative-layouts-ibm | 公开成绩解读 | 复杂设计页上，表格与版面哪一项得分更高？ |
+| wild-omnidocbench | 真实任务 | 线性代数教材里，两道习题和公式该怎么排序？ |
+| cmlocrbench | 公开成绩解读 | 从八种语言的平均分读出字符错误率 |
+| floras-50 | 真实任务 | 把 Arm 新架构介绍里的型号和数量听清楚 |
+| chaos-bench-ocr | 真实任务 | 页面上印错的词，识别时要不要改？ |
+| dai-asr-i18n | 公开成绩解读 | 同一语音模型，换一种语言后错误率差多少？ |
+| hlab-vals-v1-1 | 公开成绩解读 | 同一版本的法律办公任务，前两名差多少？ |
+| kimi-code-bench-2 | 公开成绩解读 | 用同一套编程工具比较两代 Kimi |
+| kimi-code-bench-3-long-horizon | 公开成绩解读 | 多步工程任务的成绩变化 |
+| kimi-hallu-bench | 公开成绩解读 | 一段回复里，错误陈述占多少？ |
+| xdev-bench-hard | 公开成绩解读 | 同一内部评测下的安全措施对照 |
+| kimi-business-operation | 公开成绩解读 | “约 4.2 倍”是怎么算出来的？ |
+| kimi-deck-arena | 公开成绩解读 | 两份演示文稿生成系统的相对评分 |
+| kimi-design-bench | 公开成绩解读 | 图形设计榜上的 119 点差距 |
+| kimi-financial-modeling | 公开成绩解读 | 工作簿中的公式联动如何反映到成绩里？ |
+| kimi-financial-research | 公开成绩解读 | 带截止日期的研究报告怎么读分？ |
+| anthropic-eci | 公开成绩解读 | 两代 Sonnet 在同一张能力图上差多少 |
+| frontierfinance | 真实任务 | 英特尔营收放缓，销量和售价各起了什么作用 |
+| arena-text-to-image | 公开成绩解读 | 票数更多，为何文生图评分反而低？ |
+| arena-image-edit | 公开成绩解读 | 把图片编辑总榜和多图子榜分开看 |
+| arena-text-to-video | 公开成绩解读 | Veo 两个版本在文生视频榜上的差距 |
+| arena-image-to-video | 公开成绩解读 | 多给一张参考图，两个版本的次序如何？ |
+| arena-video-edit | 公开成绩解读 | 视频编辑榜上相差十点意味着什么？ |
+| memharmbench | 公开成绩解读 | 同一模型放在两种智能体框架中，结果相同吗？ |
+| sec-bench-pro | 公开成绩解读 | 论文中的 58% 代表什么？ |
+| office-core | 公开示例 | 怎样检查一份面向居民的街道改造介绍？ |
+| deskwork-arena | 公开示例 | 两份柴油价格分析，如何做盲评？ |
+| frontier-ai-rnd-benchmark | 公开成绩解读 | 研发任务完成率上升时，输出预算怎么变？ |
+| frontier-autodata-bench | 公开成绩解读 | 合成的数据能让另一台模型学得更好吗？ |
+| fmr-bench | 公开成绩解读 | 同一研发子项，完成质量和耗时一起看 |
+| relarena-alpha | 真实任务 | 同一天预测两位 F1 车手未来 30 天是否未完赛 |
+| minimax-code-plus-plus | 公开成绩解读 | 增加推理预算，收益是否均匀？ |
+| razavi-bench | 真实任务 | 晶体管宽和长同时翻倍，增益会怎样 |
+| vals-index-v2-2 | 公开成绩解读 | 锁定 v2.2 再比较综合分 |
+| vals-finance-index | 公开成绩解读 | 为什么金融指数不能直接平均？ |
+| detailcaps-4870 | 真实任务 | 浴室里的猫在看什么 |
+| epoch-capabilities-index | 公开成绩解读 | 总榜领先，软件工程也一定领先吗？ |
+| balrog-nethack | 公开示例 | 走到地牢第 12 层，为什么只有约两成进度 |
+| aa-inboxbench | 公开示例 | 收件箱里，六个模型把多少操作用在了阅读上？ |
+| frontiercutbench | 真实任务 | 野餐视频里，找全 16 个事件就够了吗？ |
+| higgsfield-arena-code-to-video-llm | 公开成绩解读 | 代码生成视频榜上，四个模型差多少分 |
+
 ## 2026-12-28 合并发布分支与清理开发分支
 
 - 核对已合入主线的 PR #174、#178–#185 的源提交。整合审核分支、12 月 27 日收录分支和 839 张卡片的发布分支。收录分支已在 7cd95267 中整合，重叠的 92 份评测主档与 92 份审核文件采用完成事实修订、补图及本地化的 a43a848a 版本。核对合并后应用代码、测试和数据与该验收提交一致。

@@ -1,0 +1,37 @@
+{
+  "kind": "task",
+  "title": "百万向量检索能提速多少",
+  "locator": "ann_vector_search_qps / instruction.md",
+  "input": "在 SIFT-1M 的 100 万条 128 维向量上处理 1 万次查询，每次找 10 个近邻。",
+  "output": "目标是 Recall@10 至少 0.95 时最大化每秒查询数。任务页给出的 GLM-5.1 参考记录为 655 次迭代后从 3,108 提至 21,472 QPS。",
+  "explanation": "检索越快越好，但漏掉太多真近邻就失去比较资格。用终值除以起点，21,472÷3,108 约为 6.9。",
+  "scoring": "评测端独立核对真实近邻并测量延迟，在召回限制下比较 QPS。6.9 倍只是页内参考记录。",
+  "steps": [
+    {
+      "label": "规模",
+      "value": "100 万向量"
+    },
+    {
+      "label": "约束",
+      "value": "Recall@10 ≥ 0.95"
+    },
+    {
+      "label": "起点",
+      "value": "3,108 QPS"
+    },
+    {
+      "label": "参考",
+      "value": "21,472 QPS"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/ByteDance-Seed/EdgeBench/blob/46237103743545eb4fc00adb497b0023a0aebc7a/edgebench/tasks/ann_vector_search_qps/instruction.md",
+      "at": "Role 的维度、查询数与约束"
+    },
+    {
+      "url": "https://github.com/ByteDance-Seed/EdgeBench/blob/46237103743545eb4fc00adb497b0023a0aebc7a/edgebench/tasks/ann_vector_search_qps/instruction.md",
+      "at": "Optimization Directions 下 GLM-5.1 记录及 Scoring Integrity"
+    }
+  ]
+}
