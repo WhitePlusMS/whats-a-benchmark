@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "vsi-bench",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "9c7c2f2dfa4992d3daaa380a14861443f2ed0157dddfc211fa3aa4f463700a01",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段第一视角绕行录像，让它回答相对方向、物体数量、距离和房间面积，选择题看对错，估数看误差。",
+        "task": "输入完整室内漫游第一视角视频与空间问题，在配置空间推理（相对方向、相对距离、路径规划、物体出现顺序）与数值估计（物体计数、绝对距离、物体尺寸、房间面积）两大类共 8 项任务上作答。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2412.14171",
+          "https://vision-x-nyu.github.io/thinking-in-space.github.io/",
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要/提交记录；官方仓库 Release；数据卡第155–161行",
+        "finding": "原论文题名、作者及 2024-12-18 首次提交吻合；卡片所称 2024-12-19 发布与官方仓库发布记录吻合。数据卡把手工试点称 Debiased，并说明不是自动 IBP 产物。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2412.14171"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "室内第一视角连续视频（源自 ScanNet、ScanNet++、ARKitScenes 验证集）与英文空间问题文本；选择题另附选项列表。",
+        "output": "选择题直接输出单个选项字母；数值估计题输出单个数字或短语。",
+        "environment": "离线视频视觉问答评测；官方基于 `lmms-eval` 提供 `vsibench` 与 `vsibench_debiased` 两种评测配置。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py",
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评测代码第10–23、43–64、77–86行",
+        "finding": "官方实现将视频、问题及选择项作为输入；选择题按选项字母精确匹配，数值题解析数字后计 MRA。卡片所列八类与代码题型相符。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "源自 288 段真实室内视频的 5,130 条 QA，覆盖家居、办公与工业等室内空间。",
+        "disclosure": "complete",
+        "scale": [
+          "全量 `test` 划分包含 5,130 条问答（ScanNet 2,071 条、ARKitScenes 1,601 条、ScanNet++ 1,458 条），涵盖 8 个核心能力子类（方向子题细分为 easy/medium/hard，共 10 个 `question_type`）。"
+        ],
+        "splits": [
+          "提供 `full`（5,130 条）、`debiased`（人工去偏试点留存 2,362 条）与 `pruned`（试点剔除 2,768 条）三个配置；2025-11 调整过行序，按 `id` 字段对齐。"
+        ],
+        "fields": [
+          "id、dataset、scene_name、question_type、question、options、ground_truth（Parquet 另含 `pruned` 布尔标记）。"
+        ],
+        "files": [
+          "Hugging Face 仓库包含 `test.jsonl`、`test_debiased.parquet`、`test_pruned.parquet` 及三个视频压缩包（`arkitscenes.zip`、`scannet.zip`、`scannetpp.zip`）。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md",
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 test.jsonl 逐行统计 dataset 与 question_type；固定 README → Data Format、Task categories",
+        "finding": "文件共 5130 行，ScanNet 2071、ARKitScenes 1601、ScanNet++ 1458。字段含题目、选项、标签和场景索引。八类能力中方向划成易中难三档，序列化共有十个不同题型。",
+        "scaleNumbers": [
+          "5130",
+          "2071",
+          "1601",
+          "1458",
+          "8",
+          "10"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md",
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 仓库公开提供标注与视频压缩包下载；上游视频素材受各自原始数据集（ScanNet、ScanNet++、ARKitScenes）的非商业研究条款约束。"
+        ],
+        "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench",
+          "https://github.com/vision-x-nyu/thinking-in-space"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据集 → Download、License；作者项目仓库 → Data 和数据脚本",
+        "finding": "公开提供标注和视频归档入口；上游 ScanNet、ScanNet++ 及 ARKitScenes 视频应继续按相应来源的研究使用条件处理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench",
+        "https://github.com/vision-x-nyu/thinking-in-space"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "VSI-Bench 数据卡与 `thinking-in-space` 代码库均声明 Apache-2.0；底层视频分别来自 ARKitScenes（Apple 非商业许可）、ScanNet 与 ScanNet++（非商业研究使用条款）。",
+        "scope": "展示固定修订 `test.jsonl` 中两条问答原题、选项与标签，配套视频通过官方项目页外链访问。",
+        "boundaries": [
+          "不转载或镜像 ScanNet、ScanNet++ 及 ARKitScenes 原始室内视频文件，也不打包全量 5,130 条数据集。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/LICENSE",
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定代码 LICENSE；固定 HF README → License、Data Sources；本地样例",
+        "finding": "数据卡与代码均为 Apache-2.0 声明，视频素材的非商业使用按各自上游条款。两条原题、选项和标签与固定 JSONL 完全匹配，本站仅链接同题视频。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/LICENSE",
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "提供 `test.jsonl` 中同一 ARKitScenes 场景（41069025）的多项选择与数值计数两道原题，视频可由官方项目页直链观看。",
+        "url": "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+          "https://vision-x-nyu.github.io/thinking-in-space.github.io/static/videos/41069025.mp4"
+        ]
+      },
+      "observed": {
+        "location": "固定 test.jsonl → 两条 scene_name=41069025 记录；作者同场景 MP4 入口",
+        "finding": "本地两条原样字段与同一 ARKitScenes 场景的方向选择、物体计数问答各自逐项匹配。视频从作者公开链接直接打开。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/test.jsonl",
+        "https://vision-x-nyu.github.io/thinking-in-space.github.io/static/videos/41069025.mp4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy 与 Mean Relative Accuracy（MRA）",
+        "description": "选择题提取答案后进行不区分大小写的精确匹配。相对方向的易、中、难三档先等权平均再计入总分。数值题用 0.50 至 0.95、步长 0.05 的 10 个置信阈值计算 MRA。阈值 t 下，绝对相对误差不超过 1−t 就计对。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py",
+          "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 utils.py → fuzzy_matching、mean_relative_accuracy、vsibench_aggregate_results；固定数据卡 Evaluation",
+        "finding": "选项归一化后精确匹配，大小写无关。相对方向三档先求均值再合入总分；数值题从 0.50 至 0.95 每隔 0.05 取阈值，固定实现对相对误差 ≤ 1−t 计对，再平均全部阈值。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vision-x-nyu/thinking-in-space/51e089c3ae69b9435e9489058610f5b3964c56a8/lmms_eval/tasks/vsibench/utils.py",
+        "https://huggingface.co/datasets/nyu-visionx/VSI-Bench/resolve/3a6a1cf9ac54c403509b15260897cc6ddc41b408/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

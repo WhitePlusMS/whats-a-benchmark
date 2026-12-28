@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "fleurs",
+  "reviewedAt": "",
+  "contentSha256": "640cb3167f783857165c02b624b0fffe025cc9c5e0eb4bf50e7aca3d3bee593b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "同一批句子有 102 种语言的录音，AI 要转写、识别语种或跨语言检索，各项分别评分。",
+        "task": "以同一批语义平行句的多语录音评测语音识别、语种识别与跨语言检索；作者也将语料用于语音翻译。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs",
+          "https://arxiv.org/abs/2205.12446"
+        ]
+      },
+      "observed": {
+        "location": "原论文摘要、§2 构建和 §4 评测",
+        "finding": "FLEURS 从语义平行的句子构建 102 种语言的语音，以该语料评估 ASR、语种识别、语音翻译与跨语言检索。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/fleurs",
+        "https://arxiv.org/abs/2205.12446"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "指定语言的朗读语音录音；语音识别设置使用录音作为输入，参考转写用于评分。",
+        "output": "将听到的语音转为文字；数据也可用于语言识别等任务，任务和指标应分别标明。",
+        "environment": "按语言与任务指定划分。论文在 test 中使用与训练、开发划分不重叠的说话人；转写以规范化文本为参考。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs",
+          "https://arxiv.org/abs/2205.12446"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第 4.1–4.3 节；数据卡 Supported Tasks",
+        "finding": "论文支持 ASR、语种识别、语音文本检索及翻译用途。卡片将 ASR 输入、识别输出概述为音频转写，符合论文；检索细节仅部分描述。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/fleurs",
+        "https://arxiv.org/abs/2205.12446"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "跨语言语音识别与语音理解评测数据集。",
+        "disclosure": "complete",
+        "scale": [
+          "覆盖 102 种语言，含训练、验证和测试划分。",
+          "原论文约每种语言 12 小时语音监督，实际录音规模因语言而异。"
+        ],
+        "splits": [
+          "从 FLoRes-101 的开发和开发测试文本重新划分；不使用 FLoRes-101 未公开的测试文本。",
+          "固定版本测试 TSV 含英语（en_us）647 条、普通话（cmn_hans_cn）945 条录音记录；同一句可有不同朗读者。"
+        ],
+        "fields": [
+          "id",
+          "audio",
+          "transcription",
+          "raw_transcription",
+          "language"
+        ],
+        "files": [
+          "data/<语言配置>/test.tsv：转写和录音文件名。",
+          "data/<语言配置>/audio/test.tar.gz：该语言测试录音。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs",
+          "https://arxiv.org/abs/2205.12446",
+          "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
+          "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv"
+        ]
+      },
+      "observed": {
+        "location": "原论文数据方法；固定 en_us / cmn_hans_cn 无表头 test.tsv",
+        "finding": "两份无表头 TSV 分别 647、945 条；首条均含编号与 WAV 文件名，是记录而非标题。论文使用 FLORES 的 dev/devtest 重分为评测语料，102 种语言、平均每语种约 12 小时，官方数据配置提供训练、验证和测试。",
+        "scaleNumbers": [
+          "102",
+          "12"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/fleurs",
+        "https://arxiv.org/abs/2205.12446",
+        "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
+        "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "在作者数据卡按语言选取数据和训练、验证、测试划分。"
+        ],
+        "url": "https://huggingface.co/datasets/google/fleurs",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs"
+        ]
+      },
+      "observed": {
+        "location": "Google FLEURS 数据卡的语言配置与 train、validation、test 文件说明",
+        "finding": "作者按地区语言配置发布训练、验证和测试数据，可从官方数据卡选择对应语言和 split。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/fleurs"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据卡标注 CC BY 4.0，复用须标明来源和许可。",
+        "scope": "原始数据及权利以官方文件与各来源授权为准。",
+        "boundaries": [
+          "开放下载和允许转载为不同事项。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · HF 数据卡许可；案例固定版本 TSV/音频归档",
+        "finding": "官方数据卡标注 CC-BY-4.0；论文确认录音来自 FLEURS。卡片两条案例的具体 ID、转写和音频对应关系因固定 TSV 与归档未能访问而无法独立核实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/fleurs"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "英语和普通话各展示一条公开测试记录，均可播放同题录音、对照参考转写并核查原始 TSV 行。",
+        "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv",
+          "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz",
+          "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv",
+          "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/test.tar.gz"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 cmn_hans_cn-1843（444 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/test.tsv"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "字符错误率（CER）",
+        "description": "原论文用规范化字符转写计算各语言的字符错误率。使用 WER 的后续语音识别结果须单独说明；语种识别与检索分数不与 CER 混用。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/fleurs",
+          "https://arxiv.org/abs/2205.12446"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第 2.2、4.1–4.3 节",
+        "finding": "论文 ASR 使用规范化字符计算 CER，越低越好；语种识别用准确率、检索用 P@1，二者越高越好。卡片标明 CER lower 且区分其他任务，吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2205.12446"
+      ],
+      "reason": null
+    }
+  ]
+}

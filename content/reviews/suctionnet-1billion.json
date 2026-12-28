@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "suctionnet-1billion",
+  "reviewedAt": "",
+  "contentSha256": "bb22e9bf96272a3712bc3516b5e5ac96e50acc70eafe67bbd7fc63acb57bff82",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据三维深度数据选出吸盘位置和朝向，检查能否密封、承受重力并避免碰到其他物体。",
+        "task": "在 RGB-D 场景中评测机器人吸盘对物体的抓取。",
+        "sourceUrls": [
+          "https://graspnet.net/suction"
+        ]
+      },
+      "observed": {
+        "location": "项目页｜SuctionNet-1Billion、Dataset labels",
+        "finding": "基于 RGB-D 场景预测吸盘位置与方向。密封标签标记是否可贴合，承载标签标记能否抵抗重力力矩，另有末端碰撞标签。"
+      },
+      "evidence": [
+        "https://graspnet.net/suction"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "场景 RGB-D 观测或点云；具体输入取决于方法和评测配置。",
+        "output": "预测吸盘候选接触位置、方向及评分；评测检查密封、重力力矩与碰撞条件。",
+        "environment": "沿用 GraspNet 的真实场景和训练测试划分。",
+        "sourceUrls": [
+          "https://graspnet.net/suction"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 卡片 taskContract",
+        "finding": "初审线索，原链接或范围待复核。论文定义输入为特定视角 RGB-D 场景、输出为吸盘点与方向；API要求每候选另带预测分数。卡片概述大致吻合。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "数据和划分与 GraspNet-1Billion 相同，另提供密封、力矩和碰撞标签。",
+        "disclosure": "partial",
+        "scale": [
+          "数据和划分与 GraspNet-1Billion 相同，另提供密封、力矩和碰撞标签。"
+        ],
+        "splits": [
+          "train：场景 0000–0099",
+          "test_seen：场景 0100–0129",
+          "test_similar：场景 0130–0159",
+          "test_novel：场景 0160–0189"
+        ],
+        "fields": [
+          "对象密封标签包含 points、normals、indices、collision 和 scores；共享场景另含 RGB、深度及物体姿态标注。"
+        ],
+        "files": [
+          "suction_label.zip 中的 seal_label/{对象编号}_seal.npz；共享场景按场景、相机及帧编号组织。"
+        ],
+        "sourceUrls": [
+          "https://graspnet.net/suction",
+          "https://graspnet.net/datasets.html",
+          "https://graspnetapi.readthedocs.io/en/latest/_modules/graspnetAPI/graspnet.html",
+          "https://drive.google.com/file/d/1BaZ60u5ZkudDlYHvH2mcu2EVfUc9wGK_/view"
+        ]
+      },
+      "observed": {
+        "location": "SuctionNet Format；GraspNet-1Billion 数据页标题与 GraspNetAPI split 代码",
+        "finding": "沿用 GraspNet-1Billion 的 scenes/models 和 190 个场景：训练 0000–0099，三组测试 0100–0129、0130–0159、0160–0189。另提供密封、承载力矩和碰撞标签。",
+        "scaleNumbers": [
+          "1"
+        ]
+      },
+      "evidence": [
+        "https://graspnet.net/suction",
+        "https://graspnet.net/datasets.html",
+        "https://graspnetapi.readthedocs.io/en/latest/_modules/graspnetAPI/graspnet.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://graspnet.net/suction",
+        "sourceUrls": [
+          "https://graspnet.net/suction"
+        ]
+      },
+      "observed": {
+        "location": "项目页｜Download",
+        "finding": "公开提供密封及承载标注、用于评测的稠密点云等数据出口，获取条件以各下载入口为准。"
+      },
+      "evidence": [
+        "https://graspnet.net/suction"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "共享场景图按官方非商业、BY-NC-SA 条件展示；官方许可名称和缩写存在差异。",
+        "scope": "仅对所展示的共享场景图按上述条件提供；吸盘标签与其他媒体应按各自来源核对。",
+        "boundaries": [
+          "官方许可名称未写出 ShareAlike，但括号缩写为 BY-NC-SA；本站采用非商业、相同方式共享条件并保留原文链接。",
+          "商业使用请依官方页面联系权利方；官方动画仅链接原发布位置。"
+        ],
+        "sourceUrls": [
+          "https://graspnet.net/suction",
+          "https://graspnet.net/datasets.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 卡片 cases、reusePolicy",
+        "finding": "官方页将数据、标签、代码、模型列为BY-NC-SA非商业许可；案例具体帧及对象标签对应关系、各动画自身许可范围未由已打开原始页逐项证实。"
+      },
+      "evidence": [
+        "https://graspnet.net/suction"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "已读取官方对象吸盘标签、共享训练和测试场景图像，并查看官方实机及标签可视化动画。",
+        "sourceUrls": [
+          "https://graspnet.net/suction",
+          "https://drive.google.com/file/d/1BaZ60u5ZkudDlYHvH2mcu2EVfUc9wGK_/view",
+          "https://graspnet.net/images/obj_list.pdf",
+          "https://graspnet.net/images/robot.gif",
+          "https://graspnet.net/images/seal.gif",
+          "https://graspnet.net/images/wrench_collision.gif"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 卡片 cases、reusePolicy",
+        "finding": "官方页将数据、标签、代码、模型列为BY-NC-SA非商业许可；案例具体帧及对象标签对应关系、各动画自身许可范围未由已打开原始页逐项证实。"
+      },
+      "evidence": [
+        "https://graspnet.net/suction"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "吸盘抓取评测",
+        "description": "官方提供在线评测；具体评分口径以评测工具为准。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://graspnet.net/suction"
+        ]
+      },
+      "observed": {
+        "location": "项目页｜Online evaluation、Suction grasping baseline",
+        "finding": "官方提供吸盘抓取在线评测和基线代码，考查有效吸取表现；主页没有另给本站所需的汇总公式。"
+      },
+      "evidence": [
+        "https://graspnet.net/suction"
+      ],
+      "reason": null
+    }
+  ]
+}

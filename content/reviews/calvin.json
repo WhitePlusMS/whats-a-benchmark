@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "calvin",
+  "reviewedAt": "",
+  "contentSha256": "d1df85b8cd103b9cbff9d0cf469bd86cddbb787e32dfe7760030051facd8593a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "一次给 AI 五句连续的语言指令，比如开抽屉、拿积木、放进抽屉，让它一路控制机械臂做下去，按连续做成几步计分。",
+        "task": "评估机器人在仿真环境中按照语言指令连续完成操作任务，以及跨环境泛化。",
+        "sourceUrls": [
+          "https://github.com/mees/calvin"
+        ]
+      },
+      "observed": {
+        "location": "CALVIN 官方论文与项目的 Long-horizon language-conditioned policy evaluation",
+        "finding": "模拟工作台包含可操作物体，策略依自然语言完成一串技能，官方按连续完成任务数比较泛化表现。"
+      },
+      "evidence": [
+        "https://github.com/mees/calvin"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "语言指令、视觉观测和机器人状态，依实验设置而定。",
+        "output": "策略依据语言与当前观测输出动作；环境连续更新，成功检查器决定是否进入下一子任务。本站配置与训练摘录没有模型执行结果。",
+        "environment": "仿真桌面操作环境；官方定义 D→D、ABC→D 与 ABCD→D 等环境划分。",
+        "sourceUrls": [
+          "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py",
+          "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/dataset/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 evaluate_policy.py 的 evaluate_sequence、rollout 与官方同提交 dataset/README.md 下载段",
+        "finding": "视觉和状态观测配合语言指令，策略每步给出动作，由仿真更新观测并以任务检查器判断是否推进。官方数据划分列 D→D、ABC→D、ABCD→D；本地配置及训练摘录只含输入资料。"
+      },
+      "evidence": [
+        "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py",
+        "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/dataset/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方数据说明每个环境约 6 小时遥操作 play data。",
+        "disclosure": "partial",
+        "scale": [
+          "官方数据说明每个环境约 6 小时遥操作 play data。"
+        ],
+        "splits": [
+          "D→D",
+          "ABC→D",
+          "ABCD→D",
+          "第三方 KyujinL/CALVIN_ABC 查看器提供标为 validation 的数据帧；发布者未提供数据卡，本站未核实与官方原始文件及具体评测序列的一一对应。"
+        ],
+        "fields": [],
+        "files": [
+          "官方提供 split 下载脚本、debug 数据和校验和。",
+          "OpenBMB 的评测实现公开 1,000 条初始状态和五步子任务序列。"
+        ],
+        "sourceUrls": [
+          "https://github.com/mees/calvin/blob/main/dataset/README.md",
+          "https://github.com/OpenBMB/MiniCPM-Robot/blob/f666593066641d2c0cef06bc17bfb1e954547674/MiniCPM-RobotManip/evaluation/calvin/README.md",
+          "https://huggingface.co/datasets/KyujinL/CALVIN_ABC",
+          "https://huggingface.co/datasets/KyujinL/CALVIN_ABC/tree/0874cd64f0df8dcc3a3534360ca448705e44e954"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 61 字符附近 · dataset Size",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KyujinL/CALVIN_ABC"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://github.com/mees/calvin/blob/main/dataset/README.md",
+        "sourceUrls": [
+          "https://github.com/mees/calvin/blob/main/dataset/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 dataset/README.md → Download",
+        "finding": "作者提供 D→D、ABC→D、ABCD→D 三种划分的直接下载链接，并另发小型 debug 数据和下载脚本。"
+      },
+      "evidence": [
+        "https://github.com/mees/calvin/blob/main/dataset/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "本视频来源的 InternRobotics 转换集数据卡标注 MIT；另一个转换集标注 Apache-2.0。CALVIN 上游演示数据的独立许可尚未核实。",
+        "scope": "本站仅展示第三方公开评测配置、转换轨迹的必要数值字段及中文说明；原转换视频暂停播放器展示，上游演示与素材复用许可仍待核实。",
+        "boundaries": [
+          "许可声明不代表已核实上游所有素材的权利范围。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/InternRobotics/InternData-Calvin_ABC",
+          "https://huggingface.co/datasets/CollisionCode/calvin_d_d_lerobot_v2.1",
+          "https://github.com/OpenBMB/MiniCPM-Robot/blob/f666593066641d2c0cef06bc17bfb1e954547674/MiniCPM-RobotManip/evaluation/calvin/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 388",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/OpenBMB/MiniCPM-Robot/blob/f666593066641d2c0cef06bc17bfb1e954547674/MiniCPM-RobotManip/evaluation/calvin/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留四条可追溯的配置或轨迹字段节选；上游素材许可尚未确认，转换视频仅保留外部来源入口，不在本站播放器展示。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CollisionCode/calvin_d_d_lerobot_v2.1/blob/437ab85fe61d38fb68ac235db9c3965a05cece18/data/chunk-000/episode_000000.parquet",
+          "https://huggingface.co/datasets/CollisionCode/calvin_d_d_lerobot_v2.1",
+          "https://huggingface.co/datasets/InternRobotics/InternData-Calvin_ABC/blob/fd844a43912c1823ff8355873b6f013a5cce127a/data/chunk-000/episode_000000.parquet",
+          "https://huggingface.co/datasets/InternRobotics/InternData-Calvin_ABC/blob/fd844a43912c1823ff8355873b6f013a5cce127a/meta/episodes.jsonl",
+          "https://huggingface.co/datasets/InternRobotics/InternData-Calvin_ABC/blob/fd844a43912c1823ff8355873b6f013a5cce127a/meta/info.json",
+          "https://huggingface.co/datasets/InternRobotics/InternData-Calvin_ABC",
+          "https://github.com/OpenBMB/MiniCPM-Robot/blob/f666593066641d2c0cef06bc17bfb1e954547674/MiniCPM-RobotManip/evaluation/calvin/eval_sequences.json",
+          "https://huggingface.co/datasets/KyujinL/CALVIN_ABC",
+          "https://huggingface.co/datasets/KyujinL/CALVIN_ABC/blob/0874cd64f0df8dcc3a3534360ca448705e44e954/validation.tar.part-000",
+          "https://huggingface.co/datasets/KyujinL/CALVIN_ABC/tree/0874cd64f0df8dcc3a3534360ca448705e44e954"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 calvin-kyujin-validation-0032068。未据此推断授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KyujinL/CALVIN_ABC"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "连续成功长度与成功率@k",
+        "description": "每条五任务链在首个失败处停止，返回此前连续成功数 0–5。成功率@k = 连续成功长度 ≥ k 的链条数 / 总链条数（k=1…5）；平均连续长度为各链长度的平均值。后续未执行的任务不单独重试。须固定环境划分和运行协议，不能只比较五步全通过率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py",
+          "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/utils.py"
+        ]
+      },
+      "observed": {
+        "location": "固定版 evaluate_policy.py 的 evaluate_sequence 和 evaluate_policy；utils.py 的 count_success",
+        "finding": "每条任务链按顺序尝试至首次失败，记录连续成功数；count_success 对每个 k 汇总长度至少为 k 的链数并除以总链数，另取平均完成长度。环境划分和运行条件会影响结果。"
+      },
+      "evidence": [
+        "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py",
+        "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/utils.py"
+      ],
+      "reason": null
+    }
+  ]
+}

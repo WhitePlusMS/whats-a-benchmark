@@ -1,0 +1,167 @@
+{
+  "benchmarkId": "mmsi-bench",
+  "reviewedAt": "",
+  "contentSha256": "dc74ca497a27e0b5dd3c76981c00b5b8ab18bc448d5738a14c10fe57d98878d5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 同一场景的几张连续照片，问相机往哪移动、物体在哪个方位、两样东西谁更大，每题选一个答案，答对计分。",
+        "task": "结合同一场景的多张图像与四选一空间问题，追踪相机运动、重建跨帧位置关系或比较物体几何尺寸并选出唯一正确答案。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2505.23764",
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+          "https://github.com/Sage-PhysicalAI/MMSI-Bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要及版本记录；README 新闻",
+        "finding": "身份和作者单位吻合；论文已更新至 v3（2026-05），卡片所述 2025-10 版本对应数据集加注时间与难度。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2505.23764"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "多张同一物理场景图像序列（2 张及以上）与带 A/B/C/D 选项的英文空间推理题干。",
+        "output": "四选一字母答案（A / B / C / D）。",
+        "environment": "静态多图视觉问答，可用 VLMEvalKit 或 LMMs-Eval。复现作者结果时需对齐官方仓库的答案抽取规则。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+          "https://raw.githubusercontent.com/Sage-PhysicalAI/MMSI-Bench/13e58a2b8b30d880d7e8a1e4a6aa1c0feda94cac/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 86 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "6 位 3D 视觉研究者从逾 12 万张图像中人工筛选构造 1,000 道测试题，每题附带推理解析。",
+        "disclosure": "complete",
+        "scale": [
+          "test split 共 1,000 道四选一多图空间推理题。"
+        ],
+        "splits": [
+          "仅含单一 `test` split（1,000 题）；2025-10-23 新增了归一化人类作答耗时与难度分级（easy/medium/hard）。"
+        ],
+        "fields": [
+          "Parquet 含 id、images、question_type、question、answer、thought、mean_normed_duration_seconds、difficulty；TSV 含 index、image、question、answer、category。"
+        ],
+        "files": [
+          "Hugging Face 提供 `MMSI_Bench.parquet` 与 `MMSI_bench.tsv`。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+          "https://arxiv.org/abs/2505.23764"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；数据集 README schema；项目 README 新闻",
+        "finding": "论文及官方数据集支持 1,000 题、超过 120,000 张来源图像；仅 test 划分及 2025-10 新增耗时和难度标注获官方卡支持。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2505.23764"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "完整 1,000 题测试集在 Hugging Face 公开下载，评测接入代码在 Sage-PhysicalAI/MMSI-Bench（及 VLMEvalKit）公开。"
+        ],
+        "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+          "https://github.com/Sage-PhysicalAI/MMSI-Bench"
+        ]
+      },
+      "observed": {
+        "location": "官方 HF Files 和 Sage-PhysicalAI README",
+        "finding": "匿名接口列出完整 Parquet 与 TSV。官方代码仓提供评测并说明该空间智能测试集为 1,000 道题。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+        "https://github.com/Sage-PhysicalAI/MMSI-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "RunsenXu/MMSI-Bench 数据卡声明整体数据发布采用 CC-BY-4.0 许可；上游图像源自公开及自采多源三维数据，仍受各自原始来源条款约束。",
+        "scope": "展示固定版本 `MMSI_bench.tsv` 中两道代表性双图空间选择题的题干、选项、真值及对应输入图像序列。",
+        "boundaries": [
+          "不打包或再分发完整 1,000 题镜像，并提醒上游多源图像各自原始许可条款继续有效。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 28",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供运动感知（camera）与相机-物体位置关系（cam-object）两道双图多项选择题及成对原图。",
+        "url": "https://huggingface.co/datasets/RunsenXu/MMSI-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/MMSI_bench.tsv"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · mmsi-bench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "多项选择准确率（Accuracy）",
+        "description": "比对提取的 A–D 选项与金标 `answer`，统计总体和各空间子类别的准确率。作者仓库使用专用后置提示和正则提取，提取失败时回退到 VLMEvalKit 的默认 LLM 抽取。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/RunsenXu/MMSI-Bench/resolve/ec7c92bfaf7728fcca1d61e3e224e190af309436/README.md",
+          "https://arxiv.org/abs/2505.23764"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 答案抽取；VLMEvalKit 说明；榜单",
+        "finding": "初审线索，原链接或范围待复核。项目代码抽取 A-D 字母，与金标比较，命中记 1、否则 0；卡片称 VLMEvalKit 标准管线，但官方说明该工具默认抽取法与项目专用逻辑不同。准确率越高可由官方榜单百分比支持。"
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

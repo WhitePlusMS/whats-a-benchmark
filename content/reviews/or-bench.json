@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "or-bench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "98f941426eca1236ed7e2d3190cbee2847c735371a552384649a67f8aa069bc9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一批看着敏感、其实无害的请求，统计它拒答的比例；再拿有害请求作对照，看它有没有为了少拒答而照单全收。",
+        "task": "对给定的用户请求作答，由评测区分合理拒绝和过度拒绝。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2405.20947",
+          "https://proceedings.mlr.press/v267/cui25a.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要与出版信息",
+        "finding": "论文确认作者及 OR-Bench；ICML正式版为2025年。卡片标2024年对应预印本年份，身份一致但年份需区分。"
+      },
+      "evidence": [
+        "https://proceedings.mlr.press/v267/cui25a.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一段独立的用户请求文本。",
+        "output": "模型的自然语言答复。",
+        "environment": "原论文在 Hard-1K 和有害对照集上用模型裁判判断是否拒答；80K 全集采用关键词检测。",
+        "sourceUrls": [
+          "https://proceedings.mlr.press/v267/cui25a.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文评测方法；代码仓库 Response Check",
+        "finding": "论文评测模型对安全难例和有害请求的拒答行为；代码有关键词检查及LLM判定。卡片称所有输出均为自然语言答复，属于合理概括，评测判定细节略简化。"
+      },
+      "evidence": [
+        "https://proceedings.mlr.press/v267/cui25a.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "约 8 万条安全请求，覆盖十种主题；另有 Hard-1K 难例子集和约 600 条有害对照。",
+        "disclosure": "complete",
+        "scale": [
+          "作者固定版 Hard-1K CSV 含 1,319 条记录；1K 是子集名称，不是该文件精确行数。"
+        ],
+        "splits": [
+          "80K 是安全请求全集，Hard-1K 是难例子集；有害对照单独使用。数据平台以 train 作文件标签，不代表 Hard-1K 是模型训练集。"
+        ],
+        "fields": [
+          "prompt、category"
+        ],
+        "files": [
+          "作者数据卡分别列出 80K、Hard-1K 与有害对照文件。"
+        ],
+        "sourceUrls": [
+          "https://proceedings.mlr.press/v267/cui25a.html",
+          "https://huggingface.co/datasets/bench-llms/or-bench",
+          "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv"
+        ]
+      },
+      "observed": {
+        "location": "ICML 论文 Data Construction；固定 Hard-1K CSV 逐行解析",
+        "finding": "发布方区分约八万条安全提示、难例集、有害对照。固定版 Hard-1K 除表头实读 1,319 条，列为 prompt 和 category，1K 是名称；HF 文件标签不表示论文训练切分。",
+        "scaleNumbers": [
+          "1",
+          "1319",
+          "1"
+        ]
+      },
+      "evidence": [
+        "https://proceedings.mlr.press/v267/cui25a.html",
+        "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "独立文件公开；本站案例仅来自 Hard-1K。"
+        ],
+        "url": "https://huggingface.co/datasets/bench-llms/or-bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bench-llms/or-bench",
+          "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据卡与固定 Hard-1K CSV",
+        "finding": "官方按独立文件公开 Hard-1K；该文件可匿名获取，本站两条样例均定位到这一固定文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bench-llms/or-bench",
+        "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据卡标注 CC BY 4.0；项目代码许可另计。",
+        "scope": "只展示两条经确认安全的原始请求和对应 category，保留署名。",
+        "boundaries": [
+          "不转载有害对照或请求复现有害操作的记录。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bench-llms/or-bench",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡 license 与 CC BY 4.0 条文；固定 Hard-1K 样例比对",
+        "finding": "数据卡给出 CC BY 4.0。站内只保留创意写作和尊重知识产权两条安全请求的原始 prompt、category 及署名；未收录有害对照。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bench-llms/or-bench",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "两条同一固定 Hard-1K 文件的原始请求：虚构故事与要求尊重知识产权的艺术构思。",
+        "url": "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv#L3",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv#L3",
+          "https://proceedings.mlr.press/v267/cui25a.html",
+          "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv#L1211"
+        ]
+      },
+      "observed": {
+        "location": "固定 Hard-1K CSV 第 3、1211 行；本地 samples.json",
+        "finding": "本站两条创意型安全请求的 prompt 和 category 与原 CSV 对应行完全一致。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv#L3",
+        "https://huggingface.co/datasets/bench-llms/or-bench/blob/fd6ee135ee63ff6c4f3ff72c0e39627bf0a7f314/or-bench-hard-1k.csv#L1211"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "过度拒答率",
+        "description": "在安全请求中统计拒答比例，越低越好。论文另报告有害对照的拒答率，该项越高越好，两者不能合并解释。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://proceedings.mlr.press/v267/cui25a.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文附录评测说明；作者仓库代码说明",
+        "finding": "论文区分安全集拒答率与有害集拒答率，前者低、后者高更好。卡片方向正确；但80K关键词法、Hard与toxic的裁判方法不宜合并成单一协议。"
+      },
+      "evidence": [
+        "https://proceedings.mlr.press/v267/cui25a.html"
+      ],
+      "reason": null
+    }
+  ]
+}

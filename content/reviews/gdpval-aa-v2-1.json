@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "gdpval-aa-v2-1",
+  "reviewedAt": "",
+  "contentSha256": "4ff69e258b408c7845c09d7b2a94ad1cb23a009f0fb6dc9ac69086e5e5c74025",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 根据职业委托和参考文件完成作品，三个裁判模型匿名比较作品，以固定为 1,600 分的基准模型作参照。",
+        "task": "模型根据专业工作任务生成所需文件或交付物；OpenAI 的专家 win/tie 评测与 AA 的盲配对 Elo 是不同协议。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.04374",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
+          "https://artificialanalysis.ai/evaluations/gdpval-aa"
+        ]
+      },
+      "observed": {
+        "location": "AA v2.1 Benchmark Methodology / Arena rating",
+        "finding": "模型依职业委托及参考文件制作成品，由三个模型裁判进行匿名比较，Elo 使用固定 1,600 分锚点。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/gdpval-aa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务提示、相关 reference files 和交付要求。",
+        "output": "一个或多个可审阅的工作成果文件。",
+        "environment": "AA v2.1 使用 Stirrup harness 与 E2B sandbox，提供网页检索、文件查看和代码执行等工具；这一运行环境不改变底层题集定义。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
+          "https://github.com/ArtificialAnalysis/Stirrup"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务契约与运行环境",
+        "finding": "初审线索，原链接或范围待复核。评测要求模型完成职业任务并产生文件交付物；但“提示、参考文件及交付要求”未被官方文档完整界定。Stirrup/E2B 工具配置细节未在已打开页面核实。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "OpenAI 原始 GDPval 含 1,320 项，公开 gold 子集为 220 项；AA v2.1 对公开题集的 220 项进行一轮模型对比。",
+        "disclosure": "partial",
+        "scale": [
+          "原始 GDPval：1,320 项，覆盖 44 种职业与 9 个产业。",
+          "公开 gold subset：220 项；AA v2.1 方法页使用 220 tasks、每 task 1 次的配置。"
+        ],
+        "splits": [
+          "Hugging Face 数据卡将 220 条公开题目标记为 train；该标签不构成完整 GDPval 的 train/test 划分。"
+        ],
+        "fields": [
+          "公开记录包括 task_id、sector、occupation、prompt、reference files、deliverable files 与 rubric 相关信息。"
+        ],
+        "files": [
+          "openai/gdpval Hugging Face 数据集提供 220 条公开 gold 记录及关联材料。",
+          "OpenAI 论文描述完整任务集；AA 评测代码单独位于 Stirrup 仓库。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.04374",
+          "https://huggingface.co/datasets/openai/gdpval",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
+          "https://github.com/ArtificialAnalysis/Stirrup"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 题量、重复数及 split",
+        "finding": "AA 方法页确认 220 tasks、每题一次；OpenAI 论文称公开 gold 子集 220 项。HF 将这 220 条列在 train split；卡片对完整集与公开子集的区分有原始来源支持。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.04374",
+        "https://huggingface.co/datasets/openai/gdpval"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "OpenAI Hugging Face 数据集公开提供 220 条 gold 记录；这不是原始 1,320 条任务全量。AA leaderboard、方法与部分示例另行公开。"
+        ],
+        "url": "https://huggingface.co/datasets/openai/gdpval",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/gdpval",
+          "https://arxiv.org/abs/2510.04374",
+          "https://artificialanalysis.ai/evaluations/gdpval-aa"
+        ]
+      },
+      "observed": {
+        "location": "AA 当前 v2.1 任务、方法与 Example Tasks",
+        "finding": "AA 公开榜单、方法及部分成果示例；OpenAI 发布的 gold 是 220 条，OpenAI 原始完整评测为 1,320 条。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/gdpval-aa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "AA 网站条款仅授予个人非商业访问，并限制网页内容的复制、再发布和托管；公开舞台图任务片段未见独立再发布许可。OpenAI GDPval 题目、参考文件及 AA 提交附件的许可仍须分别核实，AA 网站条款不替代 OpenAI 数据许可。",
+        "scope": "所引 AA 官网内容层：仅保留公开任务的必要短引及本站解读；不扩大到 OpenAI GDPval 题库、参考文件或 AA 提交附件。",
+        "boundaries": [
+          "不将AA页面展示推定为附件再分发许可。",
+          "不把模型提交当作gold答案。",
+          "网站内容的使用限制与底层数据许可分开；公开任务名称、数值事实及本站解读不代表完整题文、附件或媒体已获再发布授权。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "https://huggingface.co/datasets/openai/gdpval",
+          "https://artificialanalysis.ai/terms-of-use"
+        ]
+      },
+      "observed": {
+        "location": "AA Example Tasks 及 Terms of Use",
+        "finding": "当前示例可公开浏览，AA 一般条款限制复制及再发布；OpenAI 的题目和附件与 AA 模型输出需要分别核对。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/gdpval-aa",
+        "https://artificialanalysis.ai/terms-of-use"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "AA当前v2.1页面公开代表任务及模型提交；本站只展示任务解读和短引，不复制参考文件或提交物。",
+        "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "https://huggingface.co/datasets/openai/gdpval"
+        ]
+      },
+      "observed": {
+        "location": "AA v2.1 Example Tasks；站内摘录",
+        "finding": "作者页展示示例请求及各模型实际交付。本地作品区只保留任务解读和少量短引，未镜像完整附件。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/gdpval-aa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "AA Elo rating",
+        "description": "AA 对同题的匿名模型提交成对比较，以 Crowd-BT 拟合 Elo，并将 DeepSeek V4.1 Flash（max）锚定在 1,600 分；与 OpenAI 原版的人类专家偏好比例不是同一指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
+          "https://arxiv.org/abs/2510.04374",
+          "https://openai.com/index/gdpval/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 裁判、锚点、评分方向",
+        "finding": "方法页确认同题盲配对裁判、Crowd-BT、DeepSeek V4.1 Flash (max)=1600；排行榜描述 Elo。卡片的“三个裁判模型”及 higher 方向未在已打开原文直接确认。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

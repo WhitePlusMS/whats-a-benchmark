@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "bright",
+  "reviewedAt": "",
+  "contentSha256": "95e8215a158c9b80dfe14bd8ef7c7814377f63f5994f49b15fb1a911564efe8c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "围绕真实问答、编程或数学问题检索能支持答案的文档。标准设置按前十条结果的相关性和排序评分，论文另有整页长文档检索实验。",
+        "task": "针对信息需求从领域语料中检索支持回答复杂问题的相关段落。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2407.12883",
+          "https://brightbenchmark.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §2 标准检索和 Long-context retrieval 实验",
+        "finding": "针对需要领域推理的复杂问题返回可支持答案的段落，标准设置以 nDCG@10 衡量；论文另以未切分网页评长文检索并用 Recall@1。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2407.12883"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "跨领域自然语言查询及对应的检索语料。",
+        "output": "返回排序后的语料文档或段落 ID。标准设置对照 gold_ids，长文检索对照 gold_ids_long；不是生成答案并打分。",
+        "environment": "作者项目提供的查询、语料和评估资源；须固定子领域和检索设置。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2407.12883",
+          "https://brightbenchmark.github.io/",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/blob/8c3fa985016abc6b0e914d82dd01950e0669c0b7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者数据文档示例；项目主页短、长文档说明",
+        "finding": "官方字段含 query、gold_ids 与 gold_ids_long；分别对应短文档和长文档检索。卡片所述排序文档 ID 契约基本吻合。"
+      },
+      "evidence": [
+        "https://brightbenchmark.github.io/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "实读固定 examples 配置的 12 份 Parquet，共 1,384 条查询。项目页写 1,385，最初预印本摘要写 1,398；这三个数字不混用，也都不是语料中的文档数。",
+        "disclosure": "partial",
+        "scale": [
+          "固定查询文件：1,384 条，biology 103 条；不把其他配置的生成推理文本计入原查询。"
+        ],
+        "splits": [
+          "examples 按领域分片；documents 和 long_documents 为不同检索粒度的语料。"
+        ],
+        "fields": [
+          "query",
+          "id",
+          "excluded_ids",
+          "gold_ids_long",
+          "gold_ids"
+        ],
+        "files": [
+          "biology-00000-of-00001.parquet · 195,907 字节 · SHA-256 936f849302ddb98ed78f0531e27b5e3da6332a4f9da8f5c230c133a7868339fd。",
+          "economics-00000-of-00001.parquet · 103 条查询（SHA-256 2a79f0f3a881c7c03a258cf8ef8ac2db1ca9080963252d9a020bb45a264aa037）。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2407.12883v1",
+          "https://brightbenchmark.github.io/",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/blob/8c3fa985016abc6b0e914d82dd01950e0669c0b7/README.md",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/tree/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/resolve/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples/biology-00000-of-00001.parquet?download=true",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/resolve/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples/economics-00000-of-00001.parquet?download=true"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；作者主页；作者数据文档 split statistics",
+        "finding": "正式论文为 1,384 条；作者主页写 1,385。作者文档列 12 个集合并称数据均属 test；但未能验证固定 revision 的 Parquet 总数，卡片的精确计数仍不足。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://brightbenchmark.github.io/"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/xlangai/BRIGHT",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2407.12883",
+          "https://brightbenchmark.github.io/",
+          "https://huggingface.co/datasets/xlangai/BRIGHT",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/tree/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples"
+        ]
+      },
+      "observed": {
+        "location": "BRIGHT 发布方数据卡 → 数据配置与文件树；固定 examples 的历史 Parquet 元数据",
+        "finding": "公开原版发布仓库未启用门控；文件树内的 examples Parquet 实际可匿名访问，已取得官方对象头；数据卡也列出查询与语料的不同配置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/xlangai/BRIGHT",
+        "https://huggingface.co/datasets/xlangai/BRIGHT/tree/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "BRIGHT数据卡CC BY 4.0；本条查询原文来自Quinn Culver于2024-02-15的Biology Stack Exchange问题，按CC BY-SA 4.0保留该原文的署名、来源及相同方式共享条件。相关文档ID保留发布者标注；未转载文档全文。",
+        "scope": "保留 Stack Exchange 原作者自写查询（CC BY-SA 4.0）与 BRIGHT 相关性文档 ID，省略嵌套的第三方新闻引文、辅助 reasoning 及语料全文。",
+        "boundaries": [
+          "不把数据卡的CC BY 4.0替代Stack Exchange原文的CC BY-SA条件，也不推定其他语料均适用同一许可。"
+        ],
+        "sourceUrls": [
+          "https://biology.stackexchange.com/questions/114098/claim-in-article-about-why-insects-are-attracted-to-light",
+          "https://stackoverflow.com/help/licensing",
+          "https://huggingface.co/datasets/xlangai/BRIGHT",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/blob/8c3fa985016abc6b0e914d82dd01950e0669c0b7/README.md",
+          "https://creativecommons.org/licenses/by-sa/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 28",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/xlangai/BRIGHT/blob/8c3fa985016abc6b0e914d82dd01950e0669c0b7/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示三条跨领域（生物与经济）原始推理检索查询及对应 gold_ids；已补全原题自写段落并保留 Stack Exchange 署名出处。",
+        "url": "https://huggingface.co/datasets/xlangai/BRIGHT/resolve/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples/biology-00000-of-00001.parquet?download=true",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/xlangai/BRIGHT/resolve/8c3fa985016abc6b0e914d82dd01950e0669c0b7/examples/biology-00000-of-00001.parquet?download=true",
+          "https://huggingface.co/datasets/xlangai/BRIGHT/blob/8c3fa985016abc6b0e914d82dd01950e0669c0b7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 434 字符附近 · examples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/xlangai/BRIGHT/blob/8c3fa985016abc6b0e914d82dd01950e0669c0b7/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "nDCG@10（标准设置）与 recall@1（论文长文档实验）",
+        "description": "标准段落检索用 nDCG@10 对照 gold_ids 衡量前十个结果的排序质量。论文的整页长文档实验以 gold_ids_long 为标注，用 recall@1 评价排在第一位的结果。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2407.12883",
+          "https://brightbenchmark.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4 标准检索与 Long Document Retrieval 实验；项目页 Leaderboard 和长文档榜",
+        "finding": "标准段落检索用 gold_ids 和 nDCG@10 评估前十排序；整页长文检索的 gold_ids_long 对应 recall@1，衡量首条是否命中。两个设置独立比较。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2407.12883",
+        "https://brightbenchmark.github.io/"
+      ],
+      "reason": null
+    }
+  ]
+}

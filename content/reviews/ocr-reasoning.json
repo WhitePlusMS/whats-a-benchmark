@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "ocr-reasoning",
+  "reviewedAt": "",
+  "contentSha256": "33835b076829b9c0daeaa4f40960eff808f9281da171358981f42564c252bc1a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张满是文字的图，比如图表、海报或票据，让它一步步推理再给答案；参考答案带步骤，过程和结果分开评。",
+        "task": "理解图片并给出推理与答案。",
+        "sourceUrls": [
+          "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+          "https://arxiv.org/abs/2505.17163"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文页，标题、作者及版本行",
+        "finding": "名称、作者机构及论文编号相符；论文当前页面为 arXiv:2505.17163v2（2026-05-26），卡片未固定论文修订版。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2505.17163"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "包含文字或图表的图像及相关问题，需要结合文字内容与视觉布局。",
+        "output": "先给出推理，再按题目指定格式提交最终答案；具体格式由标注的 format 字段给出。",
+        "environment": "作者支持 VLMEvalKit。论文把图像输入和只用 OCR 转写的对照实验分开。",
+        "sourceUrls": [
+          "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+          "https://arxiv.org/html/2505.17163"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.3；数据集页字段概览",
+        "finding": "图像文字推理、步骤与最终答案标注属实；论文评估含生成、答案抽取、格式归一化。卡片所述 format 字段及具体字段契约未由论文完整证实。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2505.17163"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "每条标注关联图像、问题和含步骤的参考答案；另给任务类型、语言及答案格式。",
+        "disclosure": "partial",
+        "scale": [
+          "1069 例、6 类核心推理能力、18 类任务。"
+        ],
+        "splits": [
+          "官方 Hugging Face 配置将 annotations.json 定义为 test。原生问答共中文 452 条、英文 617 条。"
+        ],
+        "fields": [
+          "image",
+          "question",
+          "answer",
+          "type",
+          "format",
+          "language"
+        ],
+        "files": [
+          "annotations.json，固定版本 df6bc7b799fde39b6bcffcd5c4205343ce985aa5，共 1,069 条。",
+          "images.zip：原图包，下载和再分发条件不同。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mx262/OCR-Reasoning",
+          "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要与§3.2；数据集页 Split",
+        "finding": "论文及数据集页支持1069题、6类能力、18类任务；数据集页面显示单一 test、约1.07k行。中英文452/617及指定提交哈希下文件内容未核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mx262/OCR-Reasoning"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "标注公开可下载；原图在单独的 ZIP 中，图像版权仍属原提供者。"
+        ],
+        "url": "https://huggingface.co/datasets/mx262/OCR-Reasoning",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mx262/OCR-Reasoning"
+        ]
+      },
+      "observed": {
+        "location": "作者 Hugging Face 数据卡 → 文件说明及数据来源",
+        "finding": "作者单独提供问答标注和原始图像压缩包，并声明底层图像权利由各原始来源保留。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mx262/OCR-Reasoning"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "CC BY-NC-SA 4.0，限非商业；原始素材版权归各原始提供者。",
+        "scope": "展示作者标注的短节选与独立中文说明，遵守非商业、署名与相同方式共享；原图只给作者入口。",
+        "boundaries": [
+          "开放下载和允许转载为不同事项。"
+        ],
+        "sourceUrls": [
+          "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+          "https://huggingface.co/datasets/mx262/OCR-Reasoning",
+          "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 作者仓库 License；数据集页许可",
+        "finding": "作者仓库声明标注数据CC BY-NC-SA 4.0，并指出原始素材版权属原提供者；卡片提醒原图另核权有依据。两条样例索引及对应许可适用范围未逐项核对。"
+      },
+      "evidence": [
+        "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+        "https://huggingface.co/datasets/mx262/OCR-Reasoning"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留 CPU 性能图计数题，另补日历推理题。两题可查看原始标注字段；日历题可到作者页查看同题图和原解析。站内不转载图片。",
+        "url": "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json",
+          "https://ocr-reasoning.github.io/#examples",
+          "https://ocr-reasoning.github.io/static/images/examples/3.png"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 image-22-calendar（51 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mx262/OCR-Reasoning/resolve/df6bc7b799fde39b6bcffcd5c4205343ce985aa5/annotations.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "答案准确率与独立推理评分",
+        "description": "用语言模型提取最终答案，按各题格式归一化，再算准确率。推理过程另由模型裁判对照人工步骤标注评分，两项不能互换。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+          "https://arxiv.org/html/2505.17163"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3.3 Evaluation、Table 4；作者 README → Evaluation",
+        "finding": "先从回答抽取答案，按题目要求归一化并判断正确；推理过程用另一评分流程比较人工步骤标注，独立报告两项结果。"
+      },
+      "evidence": [
+        "https://github.com/SCUT-DLVCLab/OCR-Reasoning",
+        "https://arxiv.org/html/2505.17163"
+      ],
+      "reason": null
+    }
+  ]
+}

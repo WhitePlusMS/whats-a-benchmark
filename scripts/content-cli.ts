@@ -1,6 +1,7 @@
 import { createDraft, setStatus, inspectDeletion, deleteEntry } from "./content-maintenance";
 
 import { prepareReview } from "./new-card-review";
+import { reviewStatus } from "./review-status";
 
 const [command, id, ...rest] = process.argv.slice(2);
 try {
@@ -9,6 +10,7 @@ try {
       [
         "npm run content -- new <id>",
         "npm run content -- review <id>",
+        "npm run content -- review-status [id]  只读查看审读记录和变更字段",
         "npm run content -- publish <id>",
         "npm run content -- draft <id>",
         "npm run content -- archive <id> [本站归档原因]",
@@ -18,6 +20,9 @@ try {
         "用 check-delete 查看引用和影响。delete 移除整张卡片目录，保留共享附件和已有审读记录。",
       ].join("\n"),
     );
+  } else if (command === "review-status") {
+    if (rest.length) throw new Error("收到多余参数");
+    console.info(JSON.stringify(await reviewStatus(process.cwd(), id), null, 2));
   } else {
     if (!id) throw new Error("缺少评测 ID");
     if (command !== "archive" && rest.length) throw new Error("收到多余参数");

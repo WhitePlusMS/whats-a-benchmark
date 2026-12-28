@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "vibeprevisbench",
+  "reviewedAt": "",
+  "contentSha256": "253af93237917006d55af65e576c019db6ef8ef0dd2b67ea2107ab3fb8e72851",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把剧本、照片或参考视频写成 Blender 脚本，重建三维场景并渲染预览，再运行脚本核对结果。",
+        "task": "给定剧本、照片、续接帧或参考视频之一，agent 写并运行 Blender Python，交出可独立重放的场景程序；评测重放后既查场景事实，也查渲染视频里看到的内容。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+          "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 Overview、Task input types 与官方仓库 Evaluate",
+        "finding": "输入包括剧本、照片、续接帧或参考视频，代理交付可重放的 Blender Python 场景；完成后重放并分别核实场景结构和屏幕呈现。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+        "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "四类输入之一：94 个剧本任务、39 个照片任务、23 个续接任务、86 个参考视频任务。文字 brief 在 tasks/<ID>/prompt.txt，结构化规格与媒体哈希在 task.json。",
+        "output": "一个可独立运行的 Blender Python 程序，以及按 output_spec 渲染出的灰模代理视频（帧数、分辨率、机位与切点都由 brief 规定）。",
+        "environment": "Linux + Docker，Python 3.12、ffmpeg/ffprobe 5.1+、Blender 5.2.2；每任务 8 核 16 GB、无 GPU、4 小时预算，沙箱无外网、无外部素材、不能访问评分器。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方仓库 README 第30–40、62–74、154–157行",
+        "finding": "官方仓库描述四类 brief，交付可执行 Blender 场景程序并重放检查场景和代理视频；卡片列出的任务字段和各题规格未能独立核实。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "任务 brief、结构化规格和标注可公开获取：242 个任务，含四类输入、84,406 条可评分事实。215 个第三方图片和视频原文件不随包分发。",
+        "disclosure": "partial",
+        "scale": [
+          "242 个任务：text 94、image 39、continuation 23、video 86；覆盖 7 个场景域与 33 个地点。"
+        ],
+        "splits": [
+          "只有单一 test split（tasks/tasks.jsonl），任务 ID 稳定；212 个任务要求两个以上镜头，194 个含运动镜头，192 个出现两个以上人物。"
+        ],
+        "fields": [
+          "task.json 含 item_id、prompt、media（每项 path 与 sha256）、output_spec（fps、frame_count、preview/final resolution，照片任务另有 orbit 段）。"
+        ],
+        "files": [
+          "tasks/index.json、tasks/<ID>/{prompt.txt,task.json,entities.json}、rubrics/<ID>/{task.json,gt.json,gt_facts.json,checklist.json}、external.json、NOTICE.md、LICENSE、SHA256SUMS。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Benchmark guide、Task input kinds、Files",
+        "finding": "四类任务档分别 94、39、23、86，共 242，覆盖 7 场景域和 33 地点。作者按单一 test 发任务、ID、媒体定位和可评准则，外部媒体单独处理。",
+        "scaleNumbers": [
+          "242",
+          "94",
+          "39",
+          "23",
+          "86",
+          "7",
+          "33"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "任务 brief、task.json 与 rubrics 标注在 Hugging Face 上非 gated，可直接下载。",
+          "215 个第三方输入照片与视频不随仓库分发，需 vpbench.py fetch-media 从原站重建，部分 scan 数据集照片要授权本地副本。"
+        ],
+        "url": "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/NOTICE.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 下载及媒体准备章节、NOTICE 的上游素材条款",
+        "finding": "公开快照提供 brief、task.json 和评分准则；第三方媒体不随评测仓库发布。作者提供取回流程，部分图片需从上游取得授权副本，媒体依其原许可使用。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/NOTICE.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "任务 brief、标注与清单为 CC BY-NC-SA 4.0（© KlingAI Research）。第三方输入媒体不适用该许可，权利留在原主。仓库代码另行 Apache-2.0。",
+        "scope": "仅转载 tasks/B250_135 的 prompt.txt 全文与 task.json 结构、rubrics/B250_135/task.json 的论文版帧数差异，以及 gt_facts.json 的维度计数与 3 个物体事实。",
+        "boundaries": [
+          "CC BY-NC-SA 的 NonCommercial 与 ShareAlike 同时适用：本页为非商业介绍，转载部分沿用同一许可并署名。",
+          "三张输入照片属 ScanNet++，按 ScanNet++ Terms of Use 仅限非商业研究与教学，须从官方站点获取；本站不转载这些图片或任何第三方视频。",
+          "官方明确要求 rubrics/ 对被测 agent 隐藏，本页只给维度计数与 3 个物体事实，不提供可整份喂给 agent 的标注。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/NOTICE.md",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/resolve/5c7500f6e7ceec48ff77c7cc15f46517471f961a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 28",
+        "finding": "从资料中检出许可标记 cc-by-nc-sa-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认显示 B250_135 的原始 brief、task.json 的 output_spec 真实取值，以及该题隐藏标注的维度计数与 3 个物体事实。",
+        "url": "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/prompt.txt",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/prompt.txt",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · vibeprevisbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Scene Check 与 Screen Check 均值",
+        "description": "Scene Check 用规则比对隐藏 GT 事实的九个维度（entities、layout、spaces、picture structure、routes、events、camera、cuts、physical validity），不调模型；Screen Check 让 VLM 只看已通过 Scene Check 的事实来判身份、动作、可见性与叙事。两者均 0–100 分，Overall 为二者均值，失败或缺失提交按 0 计入 242 任务平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Two scores / Evaluation 与官方项目 Scoring",
+        "finding": "Scene Check 以规则核对隐藏 GT 的九类事实，Screen Check 用视觉模型核对 Scene Check 已通过的事实。两项为 0 至 100，Overall 为均值；失败或缺失计 0，统一计入全部 242 项。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

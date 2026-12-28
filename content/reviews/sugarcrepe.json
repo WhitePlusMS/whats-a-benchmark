@@ -1,0 +1,165 @@
+{
+  "benchmarkId": "sugarcrepe",
+  "reviewedAt": "",
+  "contentSha256": "86cf76e5c3109a500dbaccbc1f075d9c01bbb10af4aec5e00546e784cfd801f6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "看一张照片，从两条相似描述中选出正确的一条，题目尽量减少靠语句流畅度或常识猜对的机会。",
+        "task": "给定一张图像与正/负两条仅在对象、属性或关系上存在细微语义差异的英文句子，选出与图像内容相符的描述。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2306.14610",
+          "https://github.com/RAIVNLab/sugar-crepe"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §4.2、§5 与 Table 6，官方 README Benchmark",
+        "finding": "给定一张图，模型从正确英文描述与仅改动对象、属性或关系组合的困难负描述中选一。作者通过人工验证和对抗式细化减少语言伪线索。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2306.14610",
+        "https://github.com/RAIVNLab/sugar-crepe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "COCO 2017 val 图像及对应正样本描述与经过对抗过滤的硬负样本描述。",
+        "output": "二选一图文匹配判定（Accuracy），分 Replace / Swap / Add 三大类共 7 个子集。",
+        "environment": "需自行按官方说明下载 COCO 2017 `val2017` 图像目录并与仓库 `data/*.json` 对齐。",
+        "sourceUrls": [
+          "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 README 的 Benchmark、Installation、Usage、SugarCrepe removes the biases；同提交 main_eval.py 的 data_dict 和 evaluate",
+        "finding": "每张 COCO 2017 验证图比较一个正确描述和一个对抗优化的困难负例。评测器按 Replace、Swap、Add 的七个 JSON 子集报准确率，使用独立下载的 val2017 图像目录。"
+      },
+      "evidence": [
+        "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "包含 `replace_obj`（1,652 条）、`replace_att`、`replace_rel`、`swap_obj`、`swap_att`、`add_obj`、`add_att` 共 7 个 JSON 文件。",
+        "disclosure": "complete",
+        "scale": [
+          "7 个细分组合理解子集（如 `replace_obj` 含 1,652 条，基于 COCO 2017 val）。"
+        ],
+        "splits": [
+          "按 Replace / Swap / Add 三大语义变换类别共 7 个测试集 JSON 组织。"
+        ],
+        "fields": [
+          "`filename`、`caption`（正样本）、`negative_caption`（负样本）。"
+        ],
+        "files": [
+          "MIT 开源仓库提供全部文本 JSON；图像需关联 COCO 2017 `val2017`。"
+        ],
+        "sourceUrls": [
+          "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 28398 字符附近 · number of",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "GitHub 公开仓库（MIT）提供全部 7 个文本负样本 JSON；COCO `val2017` 图像需单独获取。"
+        ],
+        "url": "https://github.com/RAIVNLab/sugar-crepe",
+        "sourceUrls": [
+          "https://github.com/RAIVNLab/sugar-crepe"
+        ]
+      },
+      "observed": {
+        "location": "官方 README → Datasets、Evaluation 及仓库文件列表",
+        "finding": "MIT 仓库公开七种替换、交换和新增条件的文本硬负样本 JSON。原图以 COCO val2017 文件名关联，需由 COCO 单独获取。"
+      },
+      "evidence": [
+        "https://github.com/RAIVNLab/sugar-crepe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT（RAIVNLab/sugar-crepe 仓库文本数据与代码）；底层 COCO 图像遵循原数据集条款。",
+        "scope": "可公开引用与展示全部正/负样本句对及对应 COCO 文件名。",
+        "boundaries": [
+          "二选一图文匹配准确率无法直接衡量长段生成或开放问答能力。"
+        ],
+        "sourceUrls": [
+          "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 MIT LICENSE 及同提交 data/replace_obj.json、swap_att.json、add_obj.json",
+        "finding": "三个本地样例分别与对应文件的键 0 比对，COCO 文件名、原说明句和替换句全部相符。现卡只展示作者发布文本和文件名，没有 COCO 图像附件。"
+      },
+      "evidence": [
+        "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示 `replace_obj`、`swap_att`、`add_obj` 三个核心子集的首条真实句对与 COCO 图像编号。",
+        "url": "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json",
+        "sourceUrls": [
+          "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 replace-obj-0（58 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://github.com/RAIVNLab/sugar-crepe/blob/0047054b243992f0fad63d6f64f7544862daf846/data/replace_obj.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "图文匹配准确率（Accuracy）",
+        "description": "统计模型对正样本描述给出高于硬负样本描述相似度的比例，按 7 个子集分别报告。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2306.14610"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3–4 benchmark construction 与各难负样本的结果表",
+        "finding": "正描述与同图困难负描述成对，模型给真实描述更高的相似度才算正确，按七种扰动类型报告准确率。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2306.14610"
+      ],
+      "reason": null
+    }
+  ]
+}

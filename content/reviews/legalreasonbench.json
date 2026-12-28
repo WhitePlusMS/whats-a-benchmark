@@ -1,0 +1,173 @@
+{
+  "benchmarkId": "legalreasonbench",
+  "reviewedAt": "",
+  "contentSha256": "ace063a421125c43198eba6ebca727f40607358938fc7278383d610c866361d0",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一份案卷和委托说明，要它读卷、查法律、写备忘录；每一步都按律师写的加减分条目判对错。",
+        "task": "在一个持久沙箱里按顺序完成同一法律事务的多个 assignment，逐份提交交付文件，再由律师撰写的带符号 rubric 逐条判定。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+          "https://www.micro1.ai/benchmark/legal-reason-bench"
+        ]
+      },
+      "observed": {
+        "location": "官方首发方法与固定 README Benchmark Structure",
+        "finding": "将同一法律事项的多个作业放在持续工作区按顺序执行，交付连续法律工作的文档，由专家撰写的正负权重准则逐项裁判。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+        "https://www.micro1.ai/benchmark/legal-reason-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "每个 assignment 给出案例卷宗（本例 4 份案卷：Resolution Z-23-035、Petition、Order Granting Petition、LCU Project Detail）与一封县检察官的委托说明，并注明书状词数上限；open universe 的 matter 允许联网检索外部法律权威。",
+        "output": "每个 assignment 一份 Markdown 交付，写到 `/app/response<N>.md`；本例要一份给县委员会的法律备忘录，包含命令与案件史、命令的影响、Lee County 的选项、建议，并用完整 Bluebook 引用。",
+        "environment": "Harbor 多步任务：一个持久 `/app` 沙箱（Python、pandoc、poppler-utils、LibreOffice）内按顺序跑 2–5 个 assignment，后续步骤可读前面交付物与附件；公开结果以 OpenCode agent 运行，每 assignment 三小时上限。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/steps/assignment-1/instruction.md",
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/task.toml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README；固定快照 assignment-1 instruction 链接不可访问",
+        "finding": "sample 原文支持顺序 assignment、同一持久沙箱、按 response 文件提交；所给 assignment-1 的精确输入、交付要求及路径未能从原始文件直接核对。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/steps/assignment-1/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "公开的是完整评测的 sample：5 个 matter 的可运行 Harbor 多步任务与带符号 rubric，其余 matter 保留。",
+        "disclosure": "partial",
+        "scale": [
+          "公开 5 个 matter、15 个 assignment、221 条 criterion（其中 40 条罚分）、40 个 PDF 与 DOCX 附件；完整集另有 45 个 matter 未公开。",
+          "本例 matter 有 2 个 assignment、37 条 criterion，其中 assignment-1 为 25 条（5 条罚分）。"
+        ],
+        "splits": [
+          "公开部分只有 assignments 的 test split，每行对应一个 assignment，没有训练集或开发集；保留的 matter 需联系作者申请。"
+        ],
+        "fields": [
+          "索引列含 matter_id、matter_title、practice_area、research_universe、assignment、num_assignments、assignment_title、prompt、attachments，以及 rubric_count、penalty_count、positive_points。",
+          "Dataset Viewer 的 rubric 列说明每条含 criterion_id、points（罚分为负数）、polarity、irac_section、criterion、source（所依据的权威或案卷定位）与 justification。"
+        ],
+        "files": [
+          "`tasks/<matter>/` 下有 task.toml、environment/Dockerfile 与 steps/assignment-N/（instruction.md、workdir/attachments、tests/fixtures/rubric.json、tests/m1_judge_panel.json）。",
+          "另有 data/assignments/*.parquet 供 Dataset Viewer 使用，以及 `scripts/score_matter.py` 汇总 matter 得分。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+          "https://www.micro1.ai/benchmark/legal-reason-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2431 字符附近 · tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "固定提交的内容在 Hugging Face 直接下载，无需登录或申请；完整数据集需联系作者或填写官方咨询表单。",
+          "运行任务需要 Harbor；评分需要三家裁判模型的 API key，任一裁判不可用即判该 assignment 失败。"
+        ],
+        "url": "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定官方 README Scope、Get access 和评估运行部分",
+        "finding": "固定发布是可供查看的公开任务子集，其余案件须联系作者或使用官方表单申请；官方运行使用 Harbor，固定评估协议要求三家裁判 API 并规定评分故障处理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY 4.0，© 2026 micro1 Inc。",
+        "scope": "可转载本页展示的 instruction 与 rubric 字段，需署名 micro1、注明 CC BY 4.0 并说明是否修改。",
+        "boundaries": [
+          "许可不覆盖案卷引用的公开法律权威、法院记录原文与第三方材料，这些按各自来源核对。",
+          "许可只涉及公开的 5 个 matter，不覆盖保留的 45 个 matter。",
+          "不得把数据或其产出当作法律意见，也不得未经独立验证用于生产决策。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示公开 sample 中同一 assignment 的真实 instruction 与 rubric 字段，并链接固定提交的官方原文。",
+        "url": "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/steps/assignment-1/instruction.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/tasks/lrb-certiorari-quasi-judicial-land-use/steps/assignment-1/instruction.md"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · legalreasonbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "assignment 得分与 matter 加权得分",
+        "description": "每条 criterion 由三名 LLM 裁判（GPT-5.6 Terra、Claude Sonnet 5、Gemini 3.8 Flash，medium effort）严格多数判定通过与否；assignment 得分等于实得带符号点数除以可用正分，并 clamp 到 [0,1]；matter 得分按点数跨 assignment 加权，由 `scripts/score_matter.py` 计算；榜单再对 matter 等权平均（每 matter 先取三次运行的均值）。Harbor 自带的 multi_step_reward_strategy=\"mean\" 只作诊断。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md",
+          "https://www.micro1.ai/benchmark/legal-reason-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4295 字符附近 · Scoring",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/micro1-inc/LegalReasonBench/blob/1bfa904c8f255925baf2610c0f86aa7c05d94ed9/README.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

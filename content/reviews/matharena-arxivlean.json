@@ -1,0 +1,200 @@
+{
+  "benchmarkId": "matharena-arxivlean",
+  "reviewedAt": "",
+  "contentSha256": "e9446a87624abdec74abea7de4ba5996e1e471b97baa8e5ff787fd0971a57b58",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 要用 Lean 补全论文中的数学证明，部分题目也允许反驳命题，提交的推导须通过程序检查。",
+        "task": "三月、六月以补全证明为主。九月和十一月分别要求对 53 个和 50 个冻结 Lean 命题给出证明或反驳。",
+        "sourceUrls": [
+          "https://matharena.ai/arxivlean/",
+          "https://matharena.ai/competitions",
+          "https://matharena.ai/?comp=arxivlean--september"
+        ]
+      },
+      "observed": {
+        "location": "ArXivLean 官方介绍与 MathArena 月度竞赛表",
+        "finding": "将近期数学论文结论转为 Lean 形式化命题，任务是生成能由 Lean 核查的证明。发布方按月份组织评测。"
+      },
+      "evidence": [
+        "https://matharena.ai/arxivlean/",
+        "https://matharena.ai/competitions",
+        "https://matharena.ai/?comp=arxivlean--september"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "六月和十一月均提供自然语言题面及固定 Lean 声明，可按论文编号追溯原文。",
+        "output": "提交可核验的 Lean 代码。九月与十一月允许证明或反驳，由比较器核验提交与冻结命题是否对应，不可增加公理或留下 sorry。",
+        "environment": "三月首发标准运行使用 Axle 与 Lean 4.29.0，Aristotle 的独立环境使用 Lean 4.28.0。九月标准环境为 Lean 4.34.1。十一月为 Lean 4.36.0，可用 Mathlib 和 Tau Ceti。",
+        "sourceUrls": [
+          "https://matharena.ai/arxivlean/",
+          "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivlean.md",
+          "https://matharena.ai/competitions",
+          "https://matharena.ai/?comp=arxivlean--september"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 107 字符附近 · instructions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivlean.md"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "按论文月份划分题集。本站收录六月五条原题与十一月首题中文节选。",
+        "disclosure": "complete",
+        "scale": [
+          "三月首批 41 题，2026-04-21 对外发布；六月批次 46 题，2026-08-25 初次上传；九月批次 53 题，2026-10-16 发布。",
+          "2026 年十一月评估批共 50 题。"
+        ],
+        "splits": [
+          "官方评测记录存于 HF train 标签，不等于模型训练集。",
+          "十一月文件的 train 标签对应正式评估题。"
+        ],
+        "fields": [
+          "六月 7 字段：problem_idx、problem、answer、formal_statement、source、title、authors。",
+          "已核对的五条 answer 等于含 sorry 的 formal_statement，不能当作完整参考证明。"
+        ],
+        "files": [
+          "六月固定版：1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet。",
+          "arxivlean-1126/data/train-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://matharena.ai/competitions",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0326",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0926",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 247 字符附近 · questions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://matharena.ai/competitions"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开数据可读取；要复跑需按具体月份与模型配置匹配 Lean、Mathlib 与工具环境。",
+          "十一月评估题见 arxivlean-1126 固定快照。"
+        ],
+        "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0326",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0926",
+          "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivlean.md",
+          "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/data/train-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定六月、十一月 Parquet 入口及作者 README_arxivlean 运行说明",
+        "finding": "作者公开月度文件，六月与十一月均可按各自修订读取。复现需固定月度数据和 Lean 运行环境。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+        "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivlean.md",
+        "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/data/train-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "arxivlean-0626数据卡声明CC BY-SA 4.0；工具代码和底层资源许可分别适用。",
+        "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
+        "boundaries": [
+          "数据卡许可适用于所列月份数据；引用时应遵守署名和相同方式共享等条件。",
+          "不得把数据卡许可自动扩展至工具代码或其他第三方资源。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md",
+          "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/README.md"
+        ]
+      },
+      "observed": {
+        "location": "六月及十一月固定数据卡的许可元数据",
+        "finding": "两个月份固定数据文件标 CC BY-SA 4.0，许可用于对应月度数据发布。Lean 工具、第三方论文与其他素材按各自许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/arxivlean-0626",
+        "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md",
+        "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "五条六月正式题的原始 Lean 声明、提交要求和对应论文；没有把字段名 answer 当成证明。另附十一月第 1 题中文转述。",
+        "url": "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626/resolve/1ced46a1d45d57c6de242d51c0baf574b96022ea/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/arxivlean-0626/raw/1ced46a1d45d57c6de242d51c0baf574b96022ea/README.md",
+          "https://matharena.ai/?comp=arxivlean--june",
+          "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/data/train-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · 共 50 行；problem_idx=1 的 problem、formal_statement",
+        "finding": "六月固定 Parquet 第 1 条的 natural-language / Lean 对应 Hessian 正定与子水平集凸性，十一月固定 Parquet 共 50 行，问题 1 的自然语言明确恰为 4，Lean 同时要求存在大小为 4 的匹配且所有匹配大小不超过 4。原论文推论 1.2 条件较宽，为至多 4；卡片忠实于冻结评测命题。九月数据说明为 53 条。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/data/train-00000-of-00001.parquet"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "形式化提交通过率",
+        "description": "形式化提交按是否通过校验计分；仅能编译不够，还要严格比对原声明，并通过公理和信任边界检查。不要直接混比不同月份数据或工具配置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://matharena.ai/arxivlean/",
+          "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivlean.md",
+          "https://matharena.ai/competitions",
+          "https://huggingface.co/datasets/MathArena/arxivlean-1126/blob/221321b2c20b3ae10b4dfc1619965790a643bd40/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · HF 数据集第162–164行；MathArena competitions 第96–115行",
+        "finding": "每个经验证的证明或反驳得1分，方向应为越高越好；但卡片把11月环境写作与六月/九月不同配置，需限定版本，不能混比。"
+      },
+      "evidence": [
+        "https://matharena.ai/competitions"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

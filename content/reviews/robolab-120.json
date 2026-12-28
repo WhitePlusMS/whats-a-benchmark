@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "robolab-120",
+  "reviewedAt": "",
+  "contentSha256": "072cca836dd885ff5bcfa605d74e780463c08ec13f682367588c589ae83ec358",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "按自然语言指令控制仿真机械臂抓放、堆叠或整理桌面物品，程序根据最终摆放状态判断是否完成。",
+        "task": "给定语言指令和模拟场景，用机器人策略完成抓放、堆叠、重排等操作。",
+        "sourceUrls": [
+          "https://research.nvidia.com/labs/srl/projects/robolab/",
+          "https://arxiv.org/abs/2604.09860v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 身份与版本",
+        "finding": "论文确认题名、作者机构及v1提交日为2026-04-10；但卡片称“首版预印本日期”，把日期写成版本标识，未给独立基准版本号。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2604.09860v1"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "自然语言指令与仿真观测，观测和动作接口随参评策略配置。",
+        "output": "送入仿真环境的机械臂与夹爪控制动作，而非文字描述。",
+        "environment": "在 Isaac Lab / Isaac Sim 中评测；官方排行榜区分训练时是否用过仿真数据。",
+        "sourceUrls": [
+          "https://research.nvidia.com/labs/srl/projects/robolab/",
+          "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务输入输出",
+        "finding": "初审线索，原链接或范围待复核。论文定义任务为场景与语言指令，观测/动作空间依策略配置；支持仿真机器人策略评测。卡片方向基本吻合，但自动终态成功判据的逐项描述未由所核论文段落确认。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "公开实际计分任务的场景、语言指令与自动成功判据。",
+        "disclosure": "partial",
+        "scale": [
+          "120 个桌面操作任务。每题跑 10 回合的榜单成绩共 1,200 回合，各条目的实际回合数以榜单 N 栏为准。"
+        ],
+        "splits": [
+          "本站案例来自作者基准任务库，不是训练示范、实机记录或单个模型的成绩。"
+        ],
+        "fields": [
+          "instruction",
+          "scene",
+          "terminations",
+          "episode_length_s",
+          "subtasks"
+        ],
+        "files": [
+          "robolab/tasks/benchmark/banana_in_bowl_task.py",
+          "assets/scenes/banana_bowl.usda"
+        ],
+        "sourceUrls": [
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/README.md",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/assets/scenes/banana_bowl.usda",
+          "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 120 任务，10 回合/题协议合计1200",
+        "finding": "论文明确 RoboLab-120；当前 leaderboard 对特定结果显示 10 eps/task，分母 1200=120×10。该结论针对相同配置。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方仓库提供任务定义、场景和运行说明；完整运行需按仓库配置仿真环境及资产。"
+        ],
+        "url": "https://github.com/NVlabs/RoboLab",
+        "sourceUrls": [
+          "https://github.com/NVlabs/RoboLab",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/README.md",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/assets/scenes/banana_bowl.usda"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 README Setup、Object/Scene Assets；固定 robolab/tasks/README.md 的任务表",
+        "finding": "官方仓库公开场景、120 项指令任务及运行说明；完整任务运行需准备 Isaac Sim、场景资产和对应依赖。"
+      },
+      "evidence": [
+        "https://github.com/NVlabs/RoboLab",
+        "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（同题任务定义源码）。",
+        "scope": "展示同题任务源码与据场景整理的初始物体状态；不复制场景资产或官方截图。",
+        "boundaries": [
+          "框架许可不作为第三方物体模型与媒体可重发的依据。"
+        ],
+        "sourceUrls": [
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/LICENSE",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/assets/scenes/banana_bowl.usda"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 73",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示原始任务指令、同题场景配置摘要和实际成功判据；未运行仿真。",
+        "url": "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py",
+        "sourceUrls": [
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/assets/scenes/banana_bowl.usda",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 案例来源与许可",
+        "finding": "固定提交任务源码可见Apache-2.0 SPDX声明，README列任务库共120项；但许可证文件与指定场景资产本次无法打开，不能确认资产许可或卡片所称源码原样展示范围。"
+      },
+      "evidence": [
+        "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "回合成功率",
+        "description": "按任务脚本判定每个回合是否成功，统计完成回合比例；仅与同协议成绩比较。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+          "https://research.nvidia.com/labs/srl/projects/robolab/",
+          "https://github.com/NVlabs/RoboLab/blob/dc3383888b7279b4256312268a35a5f9046c44d3/robolab/tasks/benchmark/banana_in_bowl_task.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评分协议与方向",
+        "finding": "官方榜单列SR%及N/分母，论文将success rate列为核心指标，成功率越高越好有依据；但10回合/题不是统一协议，榜单可见5、10、25、30回合。"
+      },
+      "evidence": [
+        "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    }
+  ]
+}

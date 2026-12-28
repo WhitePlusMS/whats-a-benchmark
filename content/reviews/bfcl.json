@@ -1,0 +1,219 @@
+{
+  "benchmarkId": "bfcl",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "73802afeae6d3bce28162245ed87f94f8e43e05652c68717848e50c58989ae28",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 用户请求和一批函数文档，让它输出能直接执行的调用；没有合适函数时要说明做不了，再比对参考调用判对错。",
+        "task": "模型接收用户请求和函数 schema，输出函数调用及参数；部分任务需执行调用或在无法作答时拒绝。",
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+          "https://openreview.net/pdf?id=2GmDdhBdDk",
+          "https://raw.githubusercontent.com/ShishirPatil/gorilla/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方数据 README 的 BFCL V1 Evaluation、Relevance Evaluation 与 BFCL V3",
+        "finding": "评估模型照函数定义选择合适工具、填写参数，以及无相关工具时不调用。部分任务实际执行函数，多轮任务还评估一系列交互。"
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户问题、可用函数或工具定义；多轮任务还包含先前对话和工具结果。",
+        "output": "一个或多个符合 schema 的函数调用及参数，或规定的拒绝/终止结果。",
+        "environment": "基础任务通过 AST/结构化比较评分；较新的 V4 含网页搜索、memory 和其他 agentic 工具任务。",
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+          "https://openreview.net/pdf?id=2GmDdhBdDk"
+        ]
+      },
+      "observed": {
+        "location": "官方数据 README 的 BFCL V1 Evaluation、V3 Multi-turn 和 V4 Agentic",
+        "finding": "输入为用户问题和函数定义，多轮还依赖之前的对话、调用结果或初始状态。输出一个或多个符合定义的调用，遇不可用工具需放弃调用。基础 AST 类核验调用结构与参数，V4 扩展搜索和记忆等代理任务。"
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "BFCL 持续增加任务类型；V1 的约 2K 题规模不能代表后续 V2–V4 的总规模。",
+        "disclosure": "complete",
+        "scale": [
+          "V1 初始 benchmark 约 2K 条；该规模只对应 V1。",
+          "V2 Live、V3 multi-turn/multi-step 与 V4 Agentic 分别扩展了任务范围。",
+          "AA 端点协议 BFCL v4-500：500 道离线子集，3 次重复，使用上游 2026.3.23 版本。",
+          "AA 手机协议：BFCL v4 non-live 640 题；Multiple 200、Multi-turn base 200、Irrelevance 240，三类各占 1/3。",
+          "站内案例对应的固定 V4 快照中，simple_python 有 400 条，multiple 有 200 条；两类均有同 ID 的调用参数标注。它们只是 V4 的两个类别。"
+        ],
+        "splits": [
+          "官方按 function-call 类别和版本组织任务；未声明一个适用于所有版本的统一 train/dev/test split。"
+        ],
+        "fields": [
+          "基础记录包含 id、question 与 function 定义；多轮任务另有对话上下文和期望工具结果。"
+        ],
+        "files": [
+          "任务以多个 JSON/JSONL 类别文件提供。",
+          "V4 示例文件为 BFCL_v4_simple_python.json。"
+        ],
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md#bfcl-v1",
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+          "https://artificialanalysis.ai/methodology/endpoint-accuracy-index",
+          "https://artificialanalysis.ai/methodology/mobile-device-benchmark-set",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json#L1-L2",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_multiple.json"
+        ]
+      },
+      "observed": {
+        "location": "官方数据 README 的 V1–V4 发布章节与链接的初版发布页；AA 端点与手机方法页；固定快照两个任务 JSONL 及 possible_answer",
+        "finding": "初版发布约两千问答/函数记录；V2 增加 Live，V3 增加多轮多步，V4 增加 Agentic。AA 端点评测 v4-500 以 2026.3.23 版跑 500 题三次；手机协议 640 题，由 Multiple 200、多轮 Base 200、Irrelevance 240 三类等权组成。固定 V4 快照实读 400 条 simple_python 和 200 条 multiple，逐类对照标注文件，ID 集合完全一致。",
+        "scaleNumbers": [
+          "1",
+          "2",
+          "1",
+          "2",
+          "3",
+          "4",
+          "4",
+          "500",
+          "500",
+          "3",
+          "2026.3",
+          "23",
+          "4",
+          "640",
+          "200",
+          "200",
+          "240",
+          "1",
+          "3",
+          "4",
+          "400",
+          "200",
+          "4"
+        ]
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md#bfcl-v1",
+        "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+        "https://artificialanalysis.ai/methodology/endpoint-accuracy-index",
+        "https://artificialanalysis.ai/methodology/mobile-device-benchmark-set",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json#L1-L2",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_multiple.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方代码仓库公开提供评测实现和多类任务文件；具体类别、版本和许可声明应以数据 README 为准。"
+        ],
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方数据 README 的 Getting Started、Data Format 与 Releases；固定提交任务文件",
+        "finding": "仓库公开评测实现与分版本、分类别的数据文件。数据 README 记录数据许可及各版本的内容范围。"
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "官方数据 README 对 benchmark data 标注 Apache-2.0；代码与数据许可范围应分别核对。",
+        "scope": "可按数据 README 中 Apache-2.0 条款复用许可覆盖的公开记录并保留 notice。",
+        "boundaries": [
+          "不同版本和贡献类别可能有各自说明；复用前按具体文件及其上游来源核验。"
+        ],
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定数据 README 的 YAML license 及 License 段",
+        "finding": "快照数据 README 标注 Apache-2.0。复用以该数据范围和许可条件为准，并保留适用许可及声明。"
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5 条真实任务展示可用函数与参考调用，涵盖 simple_python 和 multiple。原任务行与另文件的官方调用标注分开展示；本站局部对照不是完整 BFCL 评测。",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json#L1-L2",
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json#L1-L2",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json"
+        ]
+      },
+      "observed": {
+        "location": "固定任务文件 simple_python 第 1–2 行及 multiple 第 3–5 行；同提交 possible_answer；本地 samples.json",
+        "finding": "本地 5 条任务的完整输入字段都与这两处固定数据一致；对应的参考调用标注可在同提交独立的 possible_answer 文件按原 ID 定位。"
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json#L1-L2",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "类别准确率与版本特定加权汇总",
+        "description": "单轮任务按 AST 结构与 possible_answer 参数候选检查（不以函数返回值为答案）。V4 总体权重为 Non-live 10%、Live 10%、Irrelevance 10%、Multi-turn 30%、Agentic 40%，各类内部另有聚合。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md#evaluation",
+          "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/eval_runner_helper.py",
+          "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 eval_runner_helper.py 的 total_overall_accuracy；ast_checker.py 的 ast_checker 与类别检查；官方数据 README Evaluation",
+        "finding": "在 V4 的单轮 AST 评分下，检查调用结构及允许的参数候选。汇总代码对 Non-live、Live、Irrelevance、Multi-turn 和 Agentic 依次使用 10%、10%、10%、30%、40%，各分组先独立聚合。"
+      },
+      "evidence": [
+        "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md#evaluation",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/eval_runner_helper.py",
+        "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "squad",
+  "reviewedAt": "",
+  "contentSha256": "d337b2e7d7dacb7f9697f02ca3b1608a73f132ae39019e3d8b153a2e03bbac30",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把维基百科的一段文字和问题给 AI，让它从原文里圈出能回答的那一小段，再按与人工答案的完全匹配和词重叠打分。",
+        "task": "读给定英文段落，回答同一条记录的问题。",
+        "sourceUrls": [
+          "https://rajpurkar.github.io/SQuAD-explorer/",
+          "https://arxiv.org/abs/1606.05250"
+        ]
+      },
+      "observed": {
+        "location": "SQuAD 原论文摘要；Stanford 项目页 v1.1 说明",
+        "finding": "给定 Wikipedia 段落和自然语言问题，要求从段落找出答案对应文本。官方使用人工参考答案评估。"
+      },
+      "evidence": [
+        "https://rajpurkar.github.io/SQuAD-explorer/",
+        "https://arxiv.org/abs/1606.05250"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "作者提供的英文段落和一个对应问题。",
+        "output": "从段落选出能回答问题的连续文本片段。",
+        "environment": "这张卡只覆盖 SQuAD 1.1 原始可答题，不是 SQuAD 2.0，也不是后续评测的多选改编。",
+        "sourceUrls": [
+          "https://rajpurkar.github.io/SQuAD-explorer/",
+          "https://arxiv.org/abs/1606.05250"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文PDF第0页摘要、第1页；作者项目页第5、13行",
+        "finding": "论文定义为对应阅读段落中的答案文本片段；项目页称1.1含可回答问答。卡片对英文段落和连续片段的描述相符。"
+      },
+      "evidence": [
+        "https://rajpurkar.github.io/SQuAD-explorer/",
+        "https://arxiv.org/abs/1606.05250"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开训练集与开发集供研究，官方测试与站内开发集案例分开。",
+        "disclosure": "partial",
+        "scale": [
+          "公开训练集 87,599 道，开发集 10,570 道；论文还使用隐藏测试集。"
+        ],
+        "splits": [
+          "train-v1.1.json / dev-v1.1.json / 隐藏 test。"
+        ],
+        "fields": [
+          "title、paragraphs.context、paragraphs.qas；每道含 id、question、answers[].text 和 answer_start。"
+        ],
+        "files": [
+          "官方开发数据见固定下载入口。"
+        ],
+        "sourceUrls": [
+          "https://rajpurkar.github.io/SQuAD-explorer/",
+          "https://arxiv.org/abs/1606.05250",
+          "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json"
+        ]
+      },
+      "observed": {
+        "location": "官方 SQuAD 1.1 下载区、隐藏测试集说明及 train-v1.1.json 和 dev-v1.1.json 的 data[].paragraphs[].qas",
+        "finding": "逐段展开并按问题 ID 去重，训练 87,599 题、开发 10,570 题，原始条数与唯一 ID 数相同。答案含文本与起始位置。官方测试集保密，本站样例来自开发集。",
+        "scaleNumbers": [
+          "87599",
+          "10570"
+        ]
+      },
+      "evidence": [
+        "https://rajpurkar.github.io/SQuAD-explorer/",
+        "https://arxiv.org/abs/1606.05250",
+        "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可读取公开开发集；不把开发集当作官方隐藏测试集。"
+        ],
+        "url": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json",
+        "sourceUrls": [
+          "https://rajpurkar.github.io/SQuAD-explorer/",
+          "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json"
+        ]
+      },
+      "observed": {
+        "location": "Stanford SQuAD 官方下载区与固定 dev-v1.1.json",
+        "finding": "公开下载入口可读取 v1.1 开发集，站内例来自开发集，不属于官方隐藏测试。"
+      },
+      "evidence": [
+        "https://rajpurkar.github.io/SQuAD-explorer/",
+        "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据为 CC BY-SA 4.0；原篇章署名与同许可条件见样例。",
+        "scope": "一条官方 dev 实际段落及同题问答字段，保留原文并注明节选。",
+        "boundaries": [
+          "保留数据作者与原 Wikipedia 文章来源；不重新发布全量文件。"
+        ],
+        "sourceUrls": [
+          "https://rajpurkar.github.io/SQuAD-explorer/",
+          "https://creativecommons.org/licenses/by-sa/4.0/",
+          "https://en.wikipedia.org/wiki/Nikola_Tesla"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1156",
+        "finding": "从资料中检出许可标记 CC BY-SA 4.0 license。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://rajpurkar.github.io/SQuAD-explorer/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "案例展示同题的官方原始段落、问题和参考答案。",
+        "url": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json",
+          "https://rajpurkar.github.io/SQuAD-explorer/"
+        ]
+      },
+      "observed": {
+        "location": "固定 dev-v1.1.json 的 Nikola_Tesla 与 Warsaw 段落及题目 ID",
+        "finding": "两条站内记录分别对应固定开发集的两个原始段落和其中的问答条目，可核对同题问题与人工参考答案。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json",
+        "https://rajpurkar.github.io/SQuAD-explorer/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Exact Match 与 F1",
+        "description": "规范化后的完全匹配，以及预测与人工参考在词项上的 F1；有多个参考时取相应最高匹配分数。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/1606.05250",
+          "https://rajpurkar.github.io/SQuAD-explorer/"
+        ]
+      },
+      "observed": {
+        "location": "官方 v1.1 Evaluation 与 leaderboard；固定开发文件的 answers 列",
+        "finding": "报告规范化的 Exact Match 和词项重叠 F1；同题多个参考答案时按该指标采用最佳匹配。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1606.05250",
+        "https://rajpurkar.github.io/SQuAD-explorer/"
+      ],
+      "reason": null
+    }
+  ]
+}

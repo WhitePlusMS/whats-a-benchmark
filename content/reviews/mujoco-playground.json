@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "mujoco-playground",
+  "reviewedAt": "",
+  "contentSha256": "bd95e100f089eaf13cabeafc49beeda887d252f462e7afbbd969d64709aef268",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "机器人在大量并行仿真场景中练习走路、平衡和抓取，部分任务还测试能否直接把学到的动作用于真机。",
+        "task": "提供从经典控制、四足/双足/人形速度追踪与全身动作模仿，到双臂/灵巧手操作及系统辨识的标准化 GPU 加速强化学习环境与零样本真机部署链路。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2502.08844",
+          "https://playground.mujoco.org/",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题/提交记录；官网 1.0 与 RSS 2025 页面",
+        "finding": "论文确认项目名及 2025 年论文；官网现列 1.0、并单列 RSS 2025 存档。卡片把 RSS 2025 与 v1.1+ 合并成版本描述，不能视为同一套件版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2502.08844",
+        "https://playground.mujoco.org/"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "状态向量观测（含机身线速度/角速度、IMU 投影重力、相对默认姿态的关节位置与速度、上一帧动作及步态相位或参考动作指令；非对称 Critic 另含无噪特权状态），视觉任务支持批量像素渲染输入。",
+        "output": "归一化关节目标位置偏移动作（如 G1 29 自由度全身关节目标 = _default_pose + action * action_scale），以 50 Hz（ctrl_dt=0.02 s）驱动 PD 控制器执行。",
+        "environment": "RSS 2025 冻结套件基于 JAX/MJX（支持 54 个经典控制、运控与操作环境）；主分支 v1.1+ 基于 REAF 与 MuJoCo Warp（支持单 GPU 并行数千仿真实例与 SO-101/G1 真机部署）。",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 5741 字符附近 · input",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "RSS 2025 基准包含 54 个 JAX/MJX 任务（25 项 DM Control Suite、19 项运控、10 项操作），主线 v1.1+ 新增 REAF 全身动作追踪与真机部署任务。",
+        "disclosure": "complete",
+        "scale": [
+          "RSS 2025 目录共注册 54 个环境：dm_control_suite 25 项、locomotion 19 项（覆盖 Unitree G1/Go1/H1、Boston Dynamics Spot、Booster T1、Berkeley Humanoid、OP3、Apollo、Barkour）、manipulation 10 项（覆盖 ALOHA、Franka Panda、LEAP/Aero Hand）。"
+        ],
+        "splits": [
+          "纯在线仿真与真机验证环境（无静态离线训练集）；运控任务区分 flat_terrain 与 rough_terrain 地形设定，并内置域随机化器（domain_randomize）与外力推搡扰动。"
+        ],
+        "fields": [
+          "各环境模块以 default_config() 显式定义仿真步长、控制步长、观测噪声尺度、域随机化区间、奖励权重表及终止条件，同时记录细分奖励项与追踪误差指标。"
+        ],
+        "files": [
+          "通过 PyPI playground 安装或从源码运行 rss2025/ 与 mujoco_playground/tasks/；机器人 MJCF 模型首次加载时自动从 mujoco_menagerie 拉取。"
+        ],
+        "sourceUrls": [
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/__init__.py",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/dm_control_suite/__init__.py",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/manipulation/__init__.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · RSS 2025 官方页面；官网版本对照",
+        "finding": "初审线索，原链接或范围待复核。已访问官方页面未给出 54 项及 25/19/10 分类注册统计，也未证实所述地形划分与在线仿真/真机划分。",
+        "scaleNumbers": []
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖规模、划分及计数单位的同版核查记录。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "全套环境代码、训练脚本、Quickstart Colab 与 Web 演示均完全开源，可直接通过 pip install playground 或 uvx 运行。"
+        ],
+        "url": "https://github.com/google-deepmind/mujoco_playground",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/mujoco_playground",
+          "https://playground.mujoco.org/"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Installation、Getting Started 和 Quickstart Colab",
+        "finding": "官方公开环境代码、训练入口、无需本地安装的 Colab 和网页查看器；可安装 playground 包或通过 uvx 启动。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/mujoco_playground"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "google-deepmind/mujoco_playground 仓库与官方演示素材均采用 Apache-2.0 许可证（RSS 2025 粗糙地形岩石纹理引用 Polyhaven CC0）。",
+        "scope": "展示 Apache-2.0 官方 Unitree G1 全身舞蹈追踪 WebP 演示、套件横幅图及源码中公开的环境与奖励配置参数。",
+        "boundaries": [
+          "Apache-2.0 复用须保留原作者版权与许可文本；演示动图与配置参数反映标准任务设定，实际训练收敛表现取决于算法、随机种子与 GPU 矩阵精度配置。"
+        ],
+        "sourceUrls": [
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/LICENSE",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/README.md",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供 Unitree G1 全身运动追踪（LAFAN 舞蹈）官方 WebP 演示与 REAF 奖励/终止配置，以及 RSS 2025 JAX/MJX G1JoystickFlatTerrain 奖励权重表与套件横幅图。",
+        "url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · mujoco-playground / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "复合任务回报（Episode Return）与全身追踪误差",
+        "description": "按控制步长累加多目标加权奖励（速度/姿态追踪、步态相位与腾空时间、能量与动作平滑惩罚、跌倒终止惩罚）；全身运动追踪同时报告锚点与身体位姿/速度误差（error_anchor_pos、error_body_pos、error_joint_pos 等）。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+          "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/mujoco_playground/tasks/whole_body/tracking/task.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 9004 字符附近 · metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

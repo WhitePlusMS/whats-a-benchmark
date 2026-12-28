@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "finqa",
+  "reviewedAt": "",
+  "contentSha256": "e289d515968506c4f65bda56aa55b17a444b8128690107a2f66c260a8dd2233e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段财报正文、一张表格和一道问题，让它算出答案；评分既看数字对不对，也看计算步骤是否与标准解等价。",
+        "task": "从财报材料定位相关依据，写出可执行计算程序并得到数值答案。",
+        "sourceUrls": [
+          "https://aclanthology.org/2021.emnlp-main.300/"
+        ]
+      },
+      "observed": {
+        "location": "EMNLP FinQA 摘要与任务定义",
+        "finding": "根据财报表格和文字选依据，提交可执行运算程序及数值；分别算执行结果和程序正确率。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2021.emnlp-main.300/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "财报中的表格、前后段落及一条自然语言问题。",
+        "output": "数值答案；程序式系统还可给出由预定义运算组成的推理程序。",
+        "environment": "原版程序执行使用公开代码中的运算与数值归一化规则，区别于只输出自然语言的评测设置。",
+        "sourceUrls": [
+          "https://aclanthology.org/2021.emnlp-main.300/",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README.md 第191–206、255–289行；论文§5.1",
+        "finding": "输入含表前文、表格、表后文和问题；参考标注含程序及执行答案。任务描述大体吻合，输出合同应明确程序是官方预测格式。"
+      },
+      "evidence": [
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者公开训练、验证及有参考的测试数据，另有不附参考的私有测试输入。",
+        "disclosure": "partial",
+        "scale": [
+          "论文统计共 8,281 条问答；固定版公开 test.json 含 1,147 条。"
+        ],
+        "splits": [
+          "train / dev / test；此站样例来自有参考的公开 test.json，不是 private_test.json。"
+        ],
+        "fields": [
+          "id",
+          "pre_text",
+          "post_text",
+          "table",
+          "qa.question",
+          "qa.program",
+          "qa.exe_ans"
+        ],
+        "files": [
+          "dataset/test.json"
+        ],
+        "sourceUrls": [
+          "https://aclanthology.org/2021.emnlp-main.300/",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+        ]
+      },
+      "observed": {
+        "location": "论文 Dataset Statistics；固定 README；固定 test.json 的完整行数核验",
+        "finding": "论文统计 8,281 条问答，固定公开测试数组 1,147 条。官方提供 train、dev、带参考 test，私有输入无参考；记录含财报文本、表格、问题、程序和执行结果。",
+        "scaleNumbers": [
+          "8281",
+          "1147"
+        ]
+      },
+      "evidence": [
+        "https://aclanthology.org/2021.emnlp-main.300/",
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开测试集含答案和程序；私有计分集不公开参考。"
+        ],
+        "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+        "sourceUrls": [
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 public vs private test 及 test.json",
+        "finding": "公开测试随附参考答案和程序，私有测试输入不含参考。"
+      },
+      "evidence": [
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/README.md",
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者仓库 MIT（Copyright (c) 2021 Zhiyu Chen）。",
+        "scope": "展示作者问答标注、计算程序及同题财报数值表格节选；不复制财报页面或全文。",
+        "boundaries": [
+          "仓库许可不代表原始财报全文或图像使用相同许可。"
+        ],
+        "sourceUrls": [
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "公开测试集同题节选，默认可见英文原题和原始表格行。",
+        "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+        "sourceUrls": [
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · finqa / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "执行准确率 / 程序准确率",
+        "description": "分别统计预测程序执行到的结果与标准数值一致的比例，以及预测程序按官方等价判断与参考程序一致的比例。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://aclanthology.org/2021.emnlp-main.300/",
+          "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluate.py第1490–1743、1781–1958行",
+        "finding": "官方脚本分别算执行准确率和程序准确率，均为正确数除预测数；程序准确率用符号化等价比较。方向higher正确。"
+      },
+      "evidence": [
+        "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/code/evaluate/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

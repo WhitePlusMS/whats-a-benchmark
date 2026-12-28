@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "mrcr-v2",
+  "reviewedAt": "",
+  "contentSha256": "acfd4cc2effdeb0d13fa5c08ba6ce6d2d115792ad8c076ef74294ab0875d32a9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "保持查找任务的难度不变，逐渐加长对话，AI 要找回指定的那次回答，先写识别码再复述原文。",
+        "task": "多轮对话中，格式、主题和风格相似的写作请求会重复出现。模型按出现次序找回指定助手回答，先输出专属随机字符串，再复现内容；任务复杂度固定，用于观察上下文增长时的泛化。",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+          "https://deepmind.google/research/evals/",
+          "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/mrcr_v2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "DeepMind MRCR v2 README 开头的任务定义、FEATURES 与 USAGE",
+        "finding": "合成长对话反复用写作形式、主题和风格组合发出请求，每次助手回复不同。最终按次序找回指定回复，先写专属随机字符串；实验以简单任务观察上下文变长时的表现。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "多轮合成对话、目标类别及出现次序、专属随机字符串要求。",
+        "output": "先输出随机字符串，再复现目标助手回答。",
+        "environment": "数据按 needle 数量与 token 长度下载；运行记录须注明评分模式、代码工具是否可用和长度窗口。",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+          "https://deepmind.google/research/evals/"
+        ]
+      },
+      "observed": {
+        "location": "README 的任务定义、USAGE 与 INSTRUCTIONS；下载脚本配置",
+        "finding": "输入是合成对话、目标请求类别与出现次序，以及随机字符串要求；输出为随机字符串后接目标回复。按 needle 和长度选取数据，报告需说明代码工具与使用的评分模式。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+        "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方下载器按 needle 数量和上下文长度提供合成长对话 CSV；README 未给出固定总行数。",
+        "disclosure": "partial",
+        "scale": [
+          "站内样例所用 2-needle、4,096–8,192 token 固定 CSV 共 82 条；全套不以这一文件计数。"
+        ],
+        "splits": [
+          "2、4、8-needle 配置；长度约 4K–8M tokens；报告窗口包括 upto_128K 与 at_1M。"
+        ],
+        "fields": [
+          "queries、answer、context_len、answer_token_count、view_ops、num_relevant、answer_context_position、index_positions_of_seeds、relevant_context_positions、sampling_or_scoring。"
+        ],
+        "files": [
+          "CSV 文件名模式：mrcr_v2p1_<n>needle_<length>_dynamic_fewshot_text_style_fast.csv。"
+        ],
+        "sourceUrls": [
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+          "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+          "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media"
+        ]
+      },
+      "observed": {
+        "location": "固定 generation 1752091035115105 的 CSV 文件名、表头及解析后的数据记录；README 与 download.sh",
+        "finding": "固定文件名标注 2-needle、4,096–8,192 token。用 CSV 解析器逐条读取为 82 条，包含模板列出的 10 个原字段。下载器另列 2、4、8-needle 与约 4K–8M 的长度档；作者报告例含 upto_128K、at_1M。82 仅属于此文件。",
+        "scaleNumbers": [
+          "2",
+          "4096",
+          "8192",
+          "82"
+        ]
+      },
+      "evidence": [
+        "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media",
+        "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+        "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "DeepMind 官方 GitHub 仓库公开生成与评分代码，下载脚本从 Google Cloud Storage 拉取 CSV 数据。可以按 needle 数和长度选取数据；未登录可读仓库，实际下载受网络可达性影响。"
+        ],
+        "url": "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2"
+        ]
+      },
+      "observed": {
+        "location": "DeepMind README INSTRUCTIONS 及 download.sh 的 GCS 配置与取数命令",
+        "finding": "生成及评分代码公开，下载脚本从 GCS 按 needle 数与上下文长度选取 CSV。站内对应的固定云文件有已保存的公开响应。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+        "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "DeepMind 的 mrcr_v2 仓库目录附 Apache-2.0 许可证；所选四条记录源自另行托管的 GCS CSV，其再发布许可未确认。",
+        "scope": "所选四条固定 generation 官方 CSV 记录，完整保留 queries、answer 及所有元数据原值。",
+        "boundaries": [
+          "公开文件的合成对话与本站解析分开展示，不在原字段中插入中文删节说明。",
+          "未发布整个数据文件或运行结果。"
+        ],
+        "sourceUrls": [
+          "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/LICENSE",
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+          "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/mrcr_v2/README.md",
+          "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+          "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media"
+        ]
+      },
+      "observed": {
+        "location": "DeepMind eval_hub/mrcr_v2 的 LICENSE §§1–2、README 首段和 INSTRUCTIONS 第 1 项、download.sh 的 BASE_URL 和 download_files；固定 GCS generation 1752091035115105 的对象元数据及 CSV 零基行 2、0、3、4",
+        "finding": "mrcr_v2 GitHub 目录附 Apache-2.0，README 说明发布内部任务并提供替代版本的生成代码。官方下载器从独立的 mrcr_v2 GCS 桶获取 CSV。固定代次的公开对象元数据没有自定义许可字段。该 CSV 共 82 条，本站四条 raw 和源行的所有列与值逐项一致，包含完整 queries、answer 和元数据。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/LICENSE",
+        "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/mrcr_v2/README.md",
+        "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/download.sh",
+        "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media"
+      ],
+      "reason": "目录许可证未明示覆盖独立托管的这一代 CSV，发布说明、下载脚本和对象元数据也未给出该文件的再发布范围。 原卡 permitted 标记未变，本次未确认其适用于上述素材。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四条固定 CSV 的真实任务；阅读区展示最后一轮请求，原始数据区保留完整对话。",
+        "sourceUrls": [
+          "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media",
+          "https://github.com/google-deepmind/eval_hub/blob/master/eval_hub/mrcr_v2/LICENSE",
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2"
+        ]
+      },
+      "observed": {
+        "location": "固定 GCS CSV 零基数据行 2、0、3、4；本地 samples.json",
+        "finding": "四条 raw 的 queries、answer 与其余元数据逐字段对照保留的固定 CSV 均一致；原始区保留完整对话串，阅读区使用最后一轮请求。"
+      },
+      "evidence": [
+        "https://storage.googleapis.com/download/storage/v1/b/mrcr_v2/o/mrcr_v2p1_2needle_in_(4096%2C8192)_dynamic_fewshot_text_style_fast.csv?generation=1752091035115105&alt=media"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "MRCR 匹配得分",
+        "description": "固定 eval_hub 脚本取目标的前 12 个字符为随机标记；输出找不到标记计 0，找到则取最后一次标记之后的文本，用 SequenceMatcher 与参考正文比较。题目仍要求把标记写在开头，不把代码的容错当作任务要求。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+          "https://deepmind.google/research/evals/",
+          "https://github.com/google-deepmind/eval_hub/blob/67b7fd29b2205ee0a3226e0d3e5d74140a253b42/eval_hub/mrcr_v2/run_evaluation.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 run_evaluation.py L34–76 的 mrcr_v2_metric；README 的任务输出说明",
+        "finding": "脚本用 target[:12] 取随机标记，以 rfind 找到预测里最后一次匹配，找不到则给 0，找到后对标记之后的正文与参考正文计算 SequenceMatcher 比率。任务文档仍要求先输出标记。"
+      },
+      "evidence": [
+        "https://github.com/google-deepmind/eval_hub/blob/67b7fd29b2205ee0a3226e0d3e5d74140a253b42/eval_hub/mrcr_v2/run_evaluation.py",
+        "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2"
+      ],
+      "reason": null
+    }
+  ]
+}

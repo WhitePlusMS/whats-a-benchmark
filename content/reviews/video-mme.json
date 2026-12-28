@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "video-mme",
+  "reviewedAt": "2026-10-21",
+  "contentSha256": "58c69be338be42be984d9592e4b35cc9ce9506bf357687c88407784b434be732",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段 11 秒到 1 小时的视频和一道四选一题，让它只回选项字母；是否给字幕、抽多少帧都会改变成绩。",
+        "task": "理解视频内容并回答四选一问题，按时长、领域等维度报告准确率。",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME",
+          "https://arxiv.org/abs/2405.21075"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README → Introduction、Evaluation Pipeline；论文摘要、§3 Benchmark 和 §4 Evaluation",
+        "finding": "视频介于 11 秒和 1 小时，模型根据视频回答四选一问题。官方提示要求仅返回选项字母，实验区分字幕和帧采样设置，并按时长与内容领域分组报告。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME",
+        "https://arxiv.org/abs/2405.21075"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "视频内容和一道四选一问题；可选择将采样帧对应字幕加入 prompt。",
+        "output": "模型返回选项字母，并整理为官方 JSON 提交格式。",
+        "environment": "按官方流程获取视频/字幕、抽帧并运行模型；记录字幕、帧采样和评测工具设置。",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME",
+          "https://arxiv.org/abs/2405.21075"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset、Evaluation Pipeline → Extract Frames and Subtitles、Prompt、Evaluation；论文 §4.1 Evaluation Setup",
+        "finding": "以视频和四选一题为输入。开启字幕时只加与采样帧时间对应的内容，模型返回 A、B、C 或 D，运行结果按作者给出的分组 JSON 结构整理后交给评测脚本。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME",
+        "https://arxiv.org/abs/2405.21075"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Video-MME 数据由视频、字幕和人工标注问答组成。",
+        "disclosure": "partial",
+        "scale": [
+          "900 段视频、744 份字幕、2,700 个 QA；总时长 254 小时。"
+        ],
+        "splits": [
+          "官方README链接的LMMS-Lab分发版本使用videomme配置，test划分包含2700条问答记录；该分发版本未列出train或validation。",
+          "short、medium、long是视频时长分组，不是train/validation/test划分。"
+        ],
+        "fields": [
+          "video_id",
+          "duration",
+          "domain",
+          "sub_category",
+          "url",
+          "videoID",
+          "question_id",
+          "task_type",
+          "question",
+          "options",
+          "answer"
+        ],
+        "files": [
+          "视频、字幕、问答标注；预测提交采用 JSON。"
+        ],
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME",
+          "https://huggingface.co/datasets/lmms-lab/Video-MME",
+          "https://huggingface.co/api/datasets/lmms-lab/Video-MME"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Introduction、Extract Frames and Subtitles；LMMS-Lab 数据集 → videomme/test 与 API cardData.dataset_info；subtitle.zip 中 SRT 清单",
+        "finding": "作者汇总 900 段、254 小时；LMMS-Lab 公开配置仅有 test，含 2,700 条问答，并列出视频标识、时长、领域、子类、题干、选项和答案等字段。原始字幕包有 744 个互不重复的 SRT 名，全部与分发版视频 ID 匹配。short、medium、long 是时长分组，预测提交是 JSON。",
+        "scaleNumbers": [
+          "900",
+          "744",
+          "2700",
+          "254"
+        ]
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME",
+        "https://huggingface.co/datasets/lmms-lab/Video-MME",
+        "https://huggingface.co/api/datasets/lmms-lab/Video-MME"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "数据入口公开，运行需获取视频、字幕和标注资源，并准备待测模型。"
+        ],
+        "url": "https://github.com/MME-Benchmarks/Video-MME",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset、Evaluation Pipeline",
+        "finding": "作者链接 LMMS-Lab 下载入口，提供视频、字幕与问答标注。实际评测需准备这些对应资源及待测模型，再按运行配置取帧和可选字幕。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "prohibited",
+        "license": "官方数据区限定学术研究、禁止商业用途，并禁止未经事先批准分发、发布、复制、传播或修改数据内容。",
+        "scope": "限制覆盖 Video-MME 数据及标注；本候选不据此推断代码许可范围。",
+        "boundaries": [
+          "视频版权属于各自权利人；复用媒体还须取得官方批准和必要的权利人许可。",
+          "本站只写原创概述并链接官方资源，不转载视频、截帧、字幕、题目或标注。"
+        ],
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset → License；本站卡目录",
+        "finding": "作者限定数据仅用于学术研究，禁止商业使用并要求在分发、发布、复制、传播或修改数据前先获批准；视频版权由各自权利人持有。本站卡只保留原创说明及官方链接。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "reason": "2026-10-19 复核：官方 README 的 Dataset Examples 已公开展示示例，但 Dataset 许可段要求转载任何部分前先获得批准；有公开展示不等于本站可复制。本站保留官方示例入口，不复制视频、题目、字幕或标注。",
+        "url": "https://github.com/MME-Benchmarks/Video-MME#-dataset-examples",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset Examples 及紧接的 Dataset → License；本站卡目录",
+        "finding": "作者 README 可展开查看官方示例，许可段要求任何部分的转载事先获批。本站保留官方入口，卡目录未附视频、截帧、字幕、题目或标注。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "主要指标为多项选择题准确率；官方脚本还返回按视频时长、领域、子类别、任务类型划分的准确率。成绩须标明是否使用字幕、采样帧数/策略和覆盖的 duration 类别，因为这些设置改变输入。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME",
+          "https://arxiv.org/abs/2405.21075"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Evaluation Pipeline、Evaluation 及链接的 eval_your_results.py；论文 §4.1–4.2",
+        "finding": "按模型选项是否与参考答案一致算正确率。作者脚本支持按视频时长、领域、子类别和任务类型汇总。字幕和抽帧会改变输入，比较时需随成绩列明这些配置及覆盖时长。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME",
+        "https://arxiv.org/abs/2405.21075"
+      ],
+      "reason": null
+    }
+  ]
+}

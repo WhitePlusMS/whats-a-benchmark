@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "mirrorcode",
+  "reviewedAt": "",
+  "contentSha256": "54692dd34a507e4b7358bbbec3e3f9e7d0aae1cf1118512009dd4f1605d44e49",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 只能运行参考程序，不能看源码，需要自己试出运行规律并重写程序，隐藏测试会逐项比对两者的输出。",
+        "task": "在无法读取原始实现源码的条件下，根据程序行为和规格重建完整目标程序。",
+        "sourceUrls": [
+          "https://epoch.ai/benchmarks/mirrorcode"
+        ]
+      },
+      "observed": {
+        "location": "Epoch MirrorCode 官网页｜Benchmark setup",
+        "finding": "代理可运行参考程序并观察行为，但不能读取原源码；目标是实现同等程序功能，由隐藏行为测试比较产物。"
+      },
+      "evidence": [
+        "https://epoch.ai/benchmarks/mirrorcode"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "仅可执行的参考程序、程序文档和可见测试输入；可用任意参数观察原程序输出，但不能读取原源码或上网找实现。",
+        "output": "提交指定语言的完整程序。独立评分时，每条用例的标准输出、标准错误和退出状态都须与参考程序一致。",
+        "environment": "初始任务在断网容器内用 Inspect 工具编写并提交实现。当前榜单每项运行三次，每次上限 100 亿 token 与七天；这不是论文所有运行的统一预算。",
+        "sourceUrls": [
+          "https://epoch.ai/benchmarks/mirrorcode",
+          "https://github.com/epoch-research/MirrorCode",
+          "https://arxiv.org/html/2606.30182v2#A4.SS2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第2.1节；官方基准页第153–156行",
+        "finding": "输入含可执行参考程序、文档和可见测试；需重实现 CLI 程序。评分核对 stdout、stderr 输出；卡片额外写退出状态一致，所查官方页面未证实该项。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2606.30182v2#A4.SS2"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "公开22个目标程序的材料与运行仓库，另外3个目标保留为私有测试。",
+        "disclosure": "partial",
+        "scale": [
+          "论文：25 个程序，22 个公开、3 个私有。公开程序在六种语言下共 132 个程序语言组合。",
+          "独立榜单：选择 Medium 与 Large 的 15 个程序，每个采用两种语言，共 30 个任务组合。"
+        ],
+        "splits": [
+          "公开/私有目标程序是第一层；每个程序的可见/留出测试是第二层。官网报告平均约 34% 留出测试。",
+          "当前榜单按 Medium/Large 另筛目标；cal 为公开 Small 样例，不属于该榜单。"
+        ],
+        "fields": [],
+        "files": [
+          "公开评测脚手架、任务材料及预构建容器。"
+        ],
+        "sourceUrls": [
+          "https://epoch.ai/benchmarks/mirrorcode",
+          "https://arxiv.org/abs/2606.30182",
+          "https://arxiv.org/html/2606.30182v2#A6.F13"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要及§2.2；官方基准页第149、156、161–166行",
+        "finding": "论文及官方页支持25个目标、22个公开、3个私有；平均34%留出测试。榜单筛15个中大型目标、两种语言共30项。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://epoch.ai/benchmarks/mirrorcode"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "从官方GitHub仓库获取公开任务与脚手架，并配置容器运行环境。",
+          "官方建议较长运行使用云端资源。"
+        ],
+        "url": "https://github.com/epoch-research/MirrorCode",
+        "sourceUrls": [
+          "https://github.com/epoch-research/MirrorCode"
+        ]
+      },
+      "observed": {
+        "location": "MirrorCode 官方 GitHub｜Setup 与 Task access",
+        "finding": "公开任务和脚手架从仓库取得，环境需容器；对更长运行，作者建议准备云端计算资源。"
+      },
+      "evidence": [
+        "https://github.com/epoch-research/MirrorCode"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "评测工具根许可证为 MIT；cal 输入记录由作者从 util-linux 测试提取，且参考程序代码另有许可。",
+        "scope": "四条可定位的测试输入数据和一个论文展示输入、输出片段，不镜像可执行参考程序、测试套件或模型轨迹。",
+        "boundaries": [
+          "出现在公开仓库的输入不等同于在每次评测都对作答方可见。",
+          "未用工具许可替代上游源码授权；没有复制上游实现。"
+        ],
+        "sourceUrls": [
+          "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE",
+          "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py",
+          "https://github.com/util-linux/util-linux/tree/82ab7a2b175874c8af845fcbd376ac33b78e30be/tests/ts/cal",
+          "https://arxiv.org/html/2606.30182v2#A6.F13"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "五条记录来自同一个 Small 目标 cal。首条是论文公布的同一输入与输出；另外四条是带定位的真实程序测试输入，源文件不含输出。不是五个程序任务。",
+        "url": "https://arxiv.org/html/2606.30182v2#A6.F13",
+        "sourceUrls": [
+          "https://arxiv.org/html/2606.30182v2#A6.F13",
+          "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl",
+          "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal.py"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/mirrorcode/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；mirrorcode-cal-paper-figure-13、public-case-mirrorcode、mirrorcode-month-3mjw、mirrorcode-colorw-reformation-corner-cases-1-week-numbers、mirrorcode-vertical-vSn51",
+        "finding": "首条原文与作者论文公开的 cal 同输入输出示例相符，另外四条各匹配 cal 固定测试输入，源记录和本地均没有把这四项分别当程序任务或附同题输出。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2606.30182v2#A6.F13",
+        "https://github.com/epoch-research/MirrorCode/blob/5c9d7b00b0c6d7609003e33896cd41d28f092fcb/mc/cal/cal_util_linux.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "100%解决比例",
+        "description": "当前榜单选择15个Medium/Large目标程序、每个用2种语言实现，形成30项任务；只有达到100%测试解决条件才计完全成功，并展示统计误差。论文采用不同配置，分数不可直接比较。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://epoch.ai/benchmarks/mirrorcode"
+        ]
+      },
+      "observed": {
+        "location": "Epoch MirrorCode 官网｜Leaderboard Configuration、Results",
+        "finding": "榜单选 15 个 Medium/Large 目标、每个使用两种语言，共 30 项，以 100% 测试通过记解决，展示标准误。论文的范围和配置与当前榜单不同。"
+      },
+      "evidence": [
+        "https://epoch.ai/benchmarks/mirrorcode"
+      ],
+      "reason": null
+    }
+  ]
+}

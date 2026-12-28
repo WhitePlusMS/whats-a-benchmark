@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "swe-clar",
+  "reviewedAt": "",
+  "contentSha256": "f859a2ec58ca8ca9048bba73ba32d04f4df0e0c171340d92bf1ecade01e01cc0",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "只给 AI 一份写得不完整的客户委托，让它先向模拟客户追问细节，再独立把软件做出来，隐藏验收测试全过才算完成。",
+        "task": "Agent 可以向模拟客户追问（客户答复由监督者复核）；随后冻结澄清上下文，独立进行代码实现和需求答题。答题问题和答案不会传给代码实现分支。",
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+          "https://arxiv.org/abs/2610.31854"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 Scenario、Clarification 与三阶段 Evaluation",
+        "finding": "代理从不完整委托开始，同模拟客户澄清；冻结上下文后将实现与理解题分支隔离，答题信息不提供给实现。软件实现按隐藏验收评估。"
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一份不完整的初始客户请求与合成起始工程，其余业务规则须向模拟客户提问获得。",
+        "output": "交付可运行软件，由验收测试判定；独立的需求答题分支另行提交书面回答，不要求先通过代码验收才能获得澄清得分。",
+        "environment": "每题在 Linux x86-64 的 Docker 环境内运行；客户、监督者与裁判由指定模型扮演。",
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/harness/CONTRACT_PROTOCOL.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 环境准备与 CONTRACT_PROTOCOL.md 的澄清、实现及任务问答阶段",
+        "finding": "不完整请求和合成起始工程先交由代理澄清，再分别进行软件实现与需求回答；实现用验收测试，需求回答有自己的判分。固定 Linux x86-64 Docker 运行文档和模型扮演角色说明相符。"
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/harness/CONTRACT_PROTOCOL.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "100 个基于真实自由职业委托重构的绿地任务，每个任务带需求单元与隐藏验收测试。",
+        "disclosure": "complete",
+        "scale": [
+          "100 个任务，需求单元合计 512 个；本例 SWECLAR-013 有 5 个需求单元。"
+        ],
+        "splits": [
+          "全部任务走同一目录；validation 提供参考、等价与故意错误三种实现，用于验证测试本身，不是另外的题目子集。"
+        ],
+        "fields": [
+          "request.md 初始请求、workspace 起始工程、environment.json 运行要求、requirement_units.yaml 需求单元与对应测试。"
+        ],
+        "files": [
+          "SWE-Clar/tasks/SWECLAR-001…100、environments 的 Docker 配方，以及 harness、interaction、audit 运行与判分脚本。"
+        ],
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/SWE-Clar/tasks/SWECLAR-013/evaluation/requirement_units.yaml"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · 标题下数据徽标及导言",
+        "finding": "固定提交 README 标示100任务和512需求单元，并说明任务取自 Upwork 的真实开发委托。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开仓库直接下载，无需登录或申请；构建任务环境需要 Linux x86-64 与 Docker。"
+        ],
+        "url": "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Quick Start 环境准备与构建步骤",
+        "finding": "Upwork 的固定仓库公开源码和任务文件；评测环境构建要求 Linux x86-64 和 Docker，构建阶段可能下载公共依赖。"
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT，© 2026 The SWE-Clar Authors。",
+        "scope": "可转载本页引用的任务请求、需求单元与接口约定，保留版权与许可声明。",
+        "boundaries": [
+          "许可不覆盖任务环境构建时下载的第三方依赖。",
+          "本站未转载 validation 参考实现与验收测试代码，只在需求单元字段中保留其文件路径。"
+        ],
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 SWE-Clar MIT LICENSE、任务 013 原请求与需求文件",
+        "finding": "SWE-Clar 作者的 MIT 文件与任务 013 的发布来源对应。当前一条作者请求匹配官方原文，任务还有五个需求单元，无本地附件。"
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示同一任务的初始客户请求与对应需求单元、接口约定，并链接官方原始记录。",
+        "url": "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/SWE-Clar/tasks/SWECLAR-013/request.md",
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/SWE-Clar/tasks/SWECLAR-013/request.md"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 sweclar-013。未据此推断授权。"
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/SWE-Clar/tasks/SWECLAR-013/request.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "实现得分与澄清得分",
+        "description": "实现分是所有必需验收均通过的任务比例。澄清分把每个需求单元记为 1、0.5 或 0，先在同一任务内取平均，再让每个任务等权。通过需求单元的比例另作诊断，不等于整题通过率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+          "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/docs/EVALUATION_GUIDE.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 Evaluation Guide 的 Implementation score 与 Understanding score",
+        "finding": "实现以任务必需验收全过为成功；理解按需求单元记 1、0.5 或 0，每任务内先平均再跨任务等权。需求单元通过比例是单列诊断。"
+      },
+      "evidence": [
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/README.md",
+        "https://github.com/upwork/SWE-Clar/blob/6de08a3cf1a2c1e0e8ee4effe75346a92ebef712/docs/EVALUATION_GUIDE.md"
+      ],
+      "reason": null
+    }
+  ]
+}

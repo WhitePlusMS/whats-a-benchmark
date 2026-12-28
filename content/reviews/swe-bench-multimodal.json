@@ -1,0 +1,198 @@
+{
+  "benchmarkId": "swe-bench-multimodal",
+  "reviewedAt": "",
+  "contentSha256": "d481b062cbf1b639fcff5673197c44921eec383ff785e9c68993a3788b88164c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据 GitHub 问题描述修改 JavaScript 项目，再用测试验证结果。实例的视觉线索可能出现在问题描述或单元测试中。",
+        "task": "模型依据 GitHub issue 描述与代码仓库上下文提交代码补丁，由测试验证任务是否解决；实例的视觉内容可位于问题描述或单元测试。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.03859",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal",
+          "https://arxiv.org/html/2410.03859"
+        ]
+      },
+      "observed": {
+        "location": "论文 arXiv:2410.03859 摘要与 §2.1 Task Formulation、§2.2 Dataset Curation",
+        "finding": "基准从有视觉交互的 JavaScript 项目抽取真实问题与相关 PR。系统根据问题描述和修复前代码库生成修改，项目测试验证结果。视觉内容可位于问题描述或单元测试。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.03859",
+        "https://arxiv.org/html/2410.03859"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "GitHub 问题描述及对应代码仓库快照，部分问题描述附图片、动图或视频。",
+        "output": "对目标仓库的代码修改/补丁，并由项目测试判定是否解决任务。",
+        "environment": "论文所述 JavaScript 软件项目与测试环境；实际模型运行器会影响结果，不能将单一系统成绩视作基准定义。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.03859",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要、§2.1 Task Formulation 与 §2.2 Dataset Curation；官方 HF 数据集 Dataset Structure",
+        "finding": "输入是 GitHub 问题及对应代码库上下文，部分问题附图片或动图等视觉材料。输出是仓库代码补丁，JavaScript 项目的 F2P 与 P2P 测试负责判定修复与回归。论文把不同模型运行器分别报告。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.03859",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文 v1 摘要列 617 项，正文按开发集 102 项、测试集 517 项合计 619 项。官方指南列开发集 100 项、测试集 500 项。固定公开数据实数分别为 100 和 480。",
+        "disclosure": "partial",
+        "scale": [
+          "论文 v1 摘要报告 617 项，涉及 17 个 JavaScript 库。正文分组相加为 619 项。"
+        ],
+        "splits": [
+          "论文口径：617项；官方指南另列dev 100/test 500。",
+          "固定HF修订实际文件：dev 100、test 480，共580行；与论文和指南的差额原因未核实，不补造删题或版本迁移解释。"
+        ],
+        "fields": [
+          "固定发布包含instance_id、repo、base_commit、version、problem_statement、patch、test_patch、FAIL_TO_PASS、PASS_TO_PASS等任务/评分字段。",
+          "image_assets按patch、problem_statement与test_patch组织图像资源信息；另有image等环境字段。"
+        ],
+        "files": [
+          "核对的HF修订：4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5；计数来自该修订下的dev与test Parquet文件。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.03859",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal",
+          "https://www.swebench.com/SWE-bench/guides/datasets/",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet",
+          "https://arxiv.org/html/2410.03859v1"
+        ]
+      },
+      "observed": {
+        "location": "arXiv HTML v1 标头、Abstract、§2.3 Features 与 Figure 2；官方数据指南 Available Datasets；4e6662d 固定 test 和 dev Parquet 的元数据及 schema",
+        "finding": "论文 v1 摘要写 617 项、17 个 JavaScript 库，§2.3 列 test 517 与 dev 102，合计 619 项。官方指南列 dev 100、test 500。固定 Parquet 实读为 dev 100、test 480，共 580 行。两表含补丁、评测、image 与 image_assets 列。",
+        "scaleNumbers": [
+          "1",
+          "617",
+          "17",
+          "619"
+        ]
+      },
+      "evidence": [
+        "https://www.swebench.com/SWE-bench/guides/datasets/",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet",
+        "https://arxiv.org/html/2410.03859v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开固定 dev 和 test Parquet 可读，附件和项目构建许可分别核对。"
+        ],
+        "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.03859",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "HF 官方数据页及 4e6662d 修订的 test、dev 两个原始 Parquet 响应",
+        "finding": "固定 test 和 dev 两个 Parquet 均可直接公开读取。文件中的外链附件入口与各 JavaScript 项目的构建环境有各自来源。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "SWE-bench 项目仓库声明 MIT。固定 Multimodal 数据发布未单列许可，本站所用上游文字与测试字段的再发布授权尚未确认。",
+        "scope": "展示固定 test 和 dev 两条记录的结构字段、测试名称、BPMN 问题短片段及中文说明。动图和截图仅通过原出处链接查看。",
+        "boundaries": [
+          "论文、框架代码、上游任务文字、附件与测试代码许可不可互相替代。原图或动图仅提供公开原始入口。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet",
+          "https://github.com/Automattic/wp-calypso/issues/20877",
+          "https://github.com/SWE-bench/SWE-bench"
+        ]
+      },
+      "observed": {
+        "location": "SWE-bench 官方仓库 Citation & license；4e6662d5 固定 README 和 test/dev Parquet 中的 bpmn-io__bpmn-js-1638、Automattic__wp-calypso-21409；bpmn-js #1637/#1638、bpmn.io 论坛条款及 Calypso #20877。",
+        "finding": "SWE-bench 项目仓库声明 MIT。4e6662d5 固定数据 README 无许可字段，固定文件树无独立 LICENSE。本站的 BPMN 记录含一个短诊断片段、结构字段与测试名称，WordPress dev 记录含结构字段与三项测试名称。两个本地样例均无媒体资产，BPMN 动图和 WordPress 问题页以链接指向原出处，未随样例转载。"
+      },
+      "evidence": [
+        "https://github.com/SWE-bench/SWE-bench",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet",
+        "https://github.com/Automattic/wp-calypso/issues/20877"
+      ],
+      "reason": "未找到能明确覆盖本站所用上游文字片段与测试字段的单独授权。只链接未复制的 GIF、截图不构成当前缺口；评测仓库 MIT 也不能补齐固定数据或上游文本的权利链。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示固定 test 的 BPMN 标签修复、同题原始断言和官方问题引用的动图入口；另保留明确标记为 dev 的 WordPress 注册流案例。",
+        "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定 test 的 bpmn-io__bpmn-js-1638 和固定 dev 的 Automattic__wp-calypso-21409，按 instance_id 定位",
+        "finding": "BPMN test 行的 base_commit、标签问题节选、删除任务标签的 FAIL_TO_PASS 条目及同题动图链接均与本地样例一致。WordPress dev 行的 base_commit 及三项获取带州国家列表的 FAIL_TO_PASS 条目与本地样例一致。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal/resolve/4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5/data/dev-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "已解决任务数 / 解决率",
+        "description": "以补丁是否通过规定测试衡量问题解决；引用成绩应说明分母、任务split、运行器与仓库提交版本，不能把已解决绝对数量当作不同测试集间可直接比较的比例。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.03859",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.1 Task Formulation 和实验设置的 Metrics 段；官方 HF 数据卡 Data Fields",
+        "finding": "评测器对修改后的代码运行 F2P 与 P2P 判断实例是否解决。论文同时讨论已解决数量和成功解决比例，后者以指定评测任务集为分母，比较时须连同 split、运行器及环境口径说明。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.03859",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal"
+      ],
+      "reason": null
+    }
+  ]
+}

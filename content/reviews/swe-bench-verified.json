@@ -1,0 +1,204 @@
+{
+  "benchmarkId": "swe-bench-verified",
+  "reviewedAt": "2026-11-29",
+  "contentSha256": "39973367d3f295c76bedc9e265ce38ad07924965cabf3d1ce2d61e5b9e449727",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "针对人工筛选的 GitHub 问题，AI 需要修改代码，既解决问题又不影响原有功能。",
+        "task": "根据真实 GitHub issue 在修复前仓库状态上生成补丁，再用测试验证。Verified 是人工质量筛选的 500 项子集；筛选关注问题描述是否明确、FAIL_TO_PASS 测试是否公平，以及其他重大质量问题。",
+        "sourceUrls": [
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified"
+        ]
+      },
+      "observed": {
+        "location": "官方 Hugging Face 数据卡 Dataset Summary 及人工验证方法链接；官方仓库 README 的 SWE-bench Verified 条目",
+        "finding": "Verified 是原 SWE-bench test 中人工验证质量的 500 个真实 issue–PR 配对。选集检查题意是否明确、FAIL_TO_PASS 是否会拒绝有效解和其他重大问题。任务仍需从对应仓库的修复前状态生成补丁并由测试验证。"
+      },
+      "evidence": [
+        "https://github.com/SWE-bench/SWE-bench",
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "problem_statement、固定仓库和 base commit；判分用 FAIL_TO_PASS/PASS_TO_PASS 测试不向 agent 展示。",
+        "output": "可应用于仓库的代码补丁。",
+        "environment": "官方 Docker 评测程序在固定环境中应用补丁并运行目标测试与回归测试，再根据日志按所用版本的判分规则判定任务是否解决。",
+        "sourceUrls": [
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+          "https://openai.com/index/introducing-swe-bench-verified/",
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L109",
+          "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L288-L326"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 What is SWE-bench?；docs/reference/harness.md 的 Evaluation Process 步骤 1–5",
+        "finding": "agent 的正式任务输入是问题陈述与修复前代码库，补丁由 agent 交付。两组判分测试由 Docker harness 在应用补丁后运行并解析日志，评测端测试未列入 agent 题面。"
+      },
+      "evidence": [
+        "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+        "https://openai.com/index/introducing-swe-bench-verified/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Verified 的 test split 为 500 项，覆盖 12 个 Python 仓库；1,699 是构造筛选时人工标注的原 test 样本数，不是 Verified 规模。",
+        "disclosure": "complete",
+        "scale": [
+          "test 500 项、12 个 Python 仓库。",
+          "1,699 项是筛选阶段人工标注池，不是 Verified split 大小。"
+        ],
+        "splits": [
+          "test（500 行）。"
+        ],
+        "fields": [
+          "repo、instance_id、base_commit、patch、test_patch、problem_statement、hints_text、created_at、version、FAIL_TO_PASS、PASS_TO_PASS、environment_setup_commit、difficulty。"
+        ],
+        "files": [
+          "Verified 固定 Parquet 只有 test 500 行；四个站内任务均可按 instance_id 在同一文件定位。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+          "https://openai.com/index/introducing-swe-bench-verified/",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md",
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "c104f840 固定 test Parquet 的行数、repo 列与实际 schema；OpenAI 发布页 Our Approach 的 Annotation Instructions",
+        "finding": "固定 test 确为 500 行、repo 去重为 12 个；实读表结构与卡片列出的 13 个字段相符，包括 difficulty。人工筛查标注的是原 test 随机抽出的 1,699 条，Verified 发布子集为 500 条。四个本地任务均在固定 test 文件。",
+        "scaleNumbers": [
+          "500",
+          "12",
+          "1699"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+        "https://openai.com/index/introducing-swe-bench-verified/",
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Verified 数据集及 SWE-bench 评测代码可公开访问；官方 HF 页面显示 test 500 条，官方 quickstart 提供读取入口。论文/发布页也公开人工标注和方法解释。公开可访问不代表这些第三方 issue、PR、代码、gold patch 与测试都获得统一的公开转载许可。"
+        ],
+        "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md",
+          "https://openai.com/index/introducing-swe-bench-verified/"
+        ]
+      },
+      "observed": {
+        "location": "Verified Hugging Face 数据卡的 test Viewer 与 Files；仓库 Quick Start 的 Accessing the Datasets；OpenAI 发布页 Our Approach",
+        "finding": "官方数据页公开 500 条 test 与 Parquet 入口，仓库 quickstart 提供读取 Verified 的数据集标识，发布页说明人工标注流程并链接相应发布资料。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md",
+        "https://openai.com/index/introducing-swe-bench-verified/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "SWE-bench 评测工具采用 MIT；四条案例的 Astropy 基线源码采用 BSD-3-Clause。固定数据卡未单列 GitHub 问题文本的许可。",
+        "scope": "四条 Astropy 案例保留完整的 problem_statement 字段、任务定位信息和中文说明，不收录参考补丁或测试实现。",
+        "boundaries": [
+          "每条base_commit、repo及对应上游许可保存，不把一个项目的许可外推所有仓库。",
+          "源码问题中原有示例代码/输出是问题输入；没有执行这些命令或断言任务已通过。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/resolve/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/README.md",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE",
+          "https://raw.githubusercontent.com/astropy/astropy/d16bfe05a744909de4b27f5875fe0d4ed41ce607/LICENSE.rst",
+          "https://raw.githubusercontent.com/astropy/astropy/298ccb478e6bf092953bca67a3d29dc6c35f6752/LICENSE.rst",
+          "https://raw.githubusercontent.com/astropy/astropy/6ed769d58d89380ebaa1ef52b300691eefda8928/LICENSE.rst",
+          "https://raw.githubusercontent.com/astropy/astropy/6500928dc0e57be8f06d1162eacc3ba5e2eff692/LICENSE.rst",
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 Dataset Structure 的 problem_statement 定义；固定 test Parquet 的四条 Astropy 实例；评测仓库 LICENSE 及四个 base_commit 的 LICENSE.rst",
+        "finding": "四例的 problem_statement 与固定测试数据逐字一致，覆盖记录的完整问题陈述字段。MIT 对应评测工具，BSD-3-Clause 对应 Astropy 基线源码；固定数据卡没有为 GitHub 问题文本单列许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/resolve/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/README.md",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE",
+        "https://raw.githubusercontent.com/astropy/astropy/d16bfe05a744909de4b27f5875fe0d4ed41ce607/LICENSE.rst",
+        "https://raw.githubusercontent.com/astropy/astropy/298ccb478e6bf092953bca67a3d29dc6c35f6752/LICENSE.rst",
+        "https://raw.githubusercontent.com/astropy/astropy/6ed769d58d89380ebaa1ef52b300691eefda8928/LICENSE.rst",
+        "https://raw.githubusercontent.com/astropy/astropy/6500928dc0e57be8f06d1162eacc3ba5e2eff692/LICENSE.rst",
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四项 Astropy 原题均对照同一个固定 test 文件。页面保留完整的问题陈述字段，并列出各题目标测试与回归测试数量，不转载补丁或测试实现。",
+        "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定 test Parquet 的四个站内 instance_id：problem_statement、repo、base_commit；站内 samples.json",
+        "finding": "四条本地记录均出自各自卡片指定的固定 test 文件。repo、base_commit 和完整问题陈述字段与原表一致；站内未收录参考补丁或测试实现。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/blob/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "完整评测的 resolved rate 为完全解决的任务数除以 500。按所引官方判分实现的 PASS_AND_FAIL 模式，FAIL_TO_PASS 与 PASS_TO_PASS 两组成功比例都要达到 100%，才计入完全解决。两组均认可 PASSED 和 XFAIL（预期失败）。SKIPPED（跳过）只在 PASS_TO_PASS 组计作保持，在 FAIL_TO_PASS 组不计成功。不同论文可能报告 pass@1、不同生成采样数或多轮尝试；应写明计分单位、重复采样规则、预测补丁格式、超时和评测 harness。OpenAI 2024 发布页所报分数是当时模型与 scaffold 的实验快照，不代表当前 leaderboard。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L109",
+          "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L288-L326",
+          "https://openai.com/index/introducing-swe-bench-verified/",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+          "https://github.com/SWE-bench/SWE-bench"
+        ]
+      },
+      "observed": {
+        "location": "固定 grading.py L85–109 及 L288–326；OpenAI 发布页 What is SWE-bench? 与评测结果；官方 harness 说明",
+        "finding": "完整 Verified 的解决率分母为 500。PASS_AND_FAIL 的 F2P 和 P2P 都是满分才记 FULL，两组可计 PASSED 或 XFAIL，SKIPPED 仅计 P2P 维持。OpenAI 发布结果限定为当时列出的模型与 scaffold。"
+      },
+      "evidence": [
+        "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L109",
+        "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L288-L326",
+        "https://openai.com/index/introducing-swe-bench-verified/",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md"
+      ],
+      "reason": null
+    }
+  ]
+}

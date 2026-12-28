@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "shift-crash",
+  "reviewedAt": "",
+  "contentSha256": "d3e2dcdc8c87fa112dfd79ba697f022dd3e96239af3505e8b6796febc06c7c24",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一辆模拟汽车的初始结构，看它能否预测正面碰撞后车身各处如何移动和折叠，再与参考仿真比对。",
+        "task": "从初始车身网格及条件预测正面碰撞后指定时刻的结构响应。",
+        "sourceUrls": [
+          "https://luminary.ai/resources/shift-crash-bringing-physics-ai-to-full-vehicle-crashworthiness-prediction/",
+          "https://arxiv.org/html/2612.04257v1#A8.SS1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评测名称、版本和发布方",
+        "finding": "SHIFT-Crash 是 Luminary 的数据集；论文 v1 标题为 Crashtral，发布于 2026-12-02。称其为“Mistral 位移评测协议”证据不符。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2612.04257v1#A8.SS1"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "Mistral 比较使用未变形网格节点坐标、材料编码和查询时刻。",
+        "output": "Mistral 的公开对比使用指定时刻的节点位移，并从变形后的网格计算折角。Armadillo 还预测壳单元等效应力和有效塑性应变。",
+        "environment": "离线有限元参考；公开论文的比较不是现场实车试验。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+          "https://arxiv.org/html/2612.04257v1#A8.SS1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据字段与比较任务",
+        "finding": "数据卡确认未变形网格、设计参数及逐节点位移/应力等时序场。论文协议还以查询时间、冲击速度和障碍距离作条件；卡片所列协议输入不完整。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+        "https://arxiv.org/html/2612.04257v1#A8.SS1"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Luminary 数据卡约有 5,200 条 Toyota Yaris 车型参数化有限元仿真。",
+        "disclosure": "partial",
+        "scale": [
+          "每条 13 个已存时刻（含静止帧），Mistral 比较使用 12 个非零查询帧。"
+        ],
+        "splits": [
+          "Mistral 另按 80/5/15 划分，报告 4,156 条训练仿真；验证和测试图不代表公开的逐题划分。",
+          "100 条样本包是最初 100 条，并非 Mistral 测试子集。"
+        ],
+        "fields": [
+          "params.json",
+          "merged_surfaces.stl",
+          "merged_surfaces.vtp"
+        ],
+        "files": [
+          "单例目录含几何、参数及场数据。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+          "https://arxiv.org/html/2612.04257v1#A8.SS1"
+        ]
+      },
+      "observed": {
+        "location": "Luminary 数据卡文件结构；Mistral 论文的 SHIFT-Crash 实验；首批 100 条公开样本包说明",
+        "finding": "样本共有 13 个已存时刻，含初始帧。Mistral 使用 12 个非零查询帧，另做 80/5/15 分割并报告 4,156 条训练仿真。公开 100 条包是数据开头的一批。",
+        "scaleNumbers": [
+          "13",
+          "12"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+        "https://arxiv.org/html/2612.04257v1#A8.SS1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "完整数据与 100 例样本包均需按作者页面登录并同意条件。公开文档可读，本站未取得网格或数值场。"
+        ],
+        "url": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample",
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample/tree/main/yaris_x00001"
+        ]
+      },
+      "observed": {
+        "location": "Luminary 完整数据与 100 条样本包的 HF gating 提示",
+        "finding": "两个下载入口都显示需登录并同意作者条件，公开数据卡可单独阅读。站内仅有论文验证图与公开文档参数，未发布网格及仿真数值场。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Luminary 数据包标 CC BY-NC 4.0；Mistral 预印本图 27 为 CC BY 4.0，二者分开。",
+        "scope": "展示 Mistral 论文原图和 Luminary 公开文档中明确列出的少量参数字段，不转载受控原始数据。",
+        "boundaries": [
+          "不能把 Mistral 论文图的许可用于 Luminary 的原始网格与仿真结果。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+          "https://arxiv.org/html/2612.04257v1",
+          "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 70",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2612.04257v1"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认可看一条未公开编号的论文验证结果；另可查看发布方给出的具名参数文档示例。两者不是同一条记录。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png",
+          "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文案例与原始数据许可",
+        "finding": "图 27 是论文中的 SHIFT-Crash 验证案例；论文页面标 CC BY 4.0。Luminary 数据卡标 CC BY-NC 4.0，许可范围须分开。所给图像直链未单独核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "位移 L2 误差与折角误差（Mistral 协议）",
+        "description": "将预测节点位移与有限元参考比较，再用相邻壳单元的折角差检验局部折叠。两项误差均越低越好。论文公开对照报告这两项误差，Armadillo 另有应力与塑性应变输出。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/html/2612.04257v1#A9.SS1",
+          "https://arxiv.org/html/2612.04257v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 指标定义、方向和汇总值",
+        "finding": "论文报告位移 L2 与折角误差，且两者均越低越好；7.00 mm 是测试集汇总。论文来源是 Crashtral，非卡片所称 Mistral 协议。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2612.04257v1#A9.SS1",
+        "https://arxiv.org/html/2612.04257v1"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

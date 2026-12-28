@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "gaia",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "452e4bbc0535ce67feaab0cf78e8b73319a1bee3a4b1186660537529fd81f8f1",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一道现实问题，有时附表格或图片，要它上网查证、调用工具，最后给出与标准答案一致的简短答案。",
+        "task": "回答自然语言问题，部分任务附 PDF、图像、表格、视频或音频等附件；工具路径由具体问题决定。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.12983"
+        ]
+      },
+      "observed": {
+        "location": "GAIA 论文摘要、§2 Benchmark 与 Figure 3",
+        "finding": "每题是一个现实自然语言问题，设计为有单一、简短且可核查的答案。部分题目附 PDF、表格、图像、视频或音频；网页搜索、文件解析等依题目需要使用。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.12983"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言问题，部分记录附带文件或多模态附件。",
+        "output": "简短事实答案，通常为字符串、数字或列表；论文采用答案类型归一化后的准精确匹配。",
+        "environment": "GAIA 本身不要求唯一工具/API；具体 benchmark runner 或厂商 harness 可能选择不同浏览、解析和代码工具。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.12983"
+        ]
+      },
+      "observed": {
+        "location": "GAIA 论文｜Benchmark 的 Question Format、Evaluation 与答案格式示例 Figure 2",
+        "finding": "输入为自然语言问题及可选文件，提交简短答案，可为字符串、数字或列表。按真实答案的类型归一化后准精确匹配；浏览是主要能力之一，论文不强制代理采用某个工具或 API。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.12983"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文原始集含 466 道问题；当前官方 Hugging Face 卡片称 450+ 条，并采用 gated 访问。",
+        "disclosure": "not-public",
+        "scale": [
+          "论文发布时设计 466 道问题，并保留 300 个答案用于排行榜。",
+          "当前数据卡采用 450+ 的规模描述；两者属于不同发布口径。"
+        ],
+        "splits": [
+          "数据卡列出三个难度等级及 dev/validation 与 test split；test 答案和元数据受限。"
+        ],
+        "fields": [
+          "当前卡片列出 task_id、Question、Level、Final answer、file_name、file_path 和 Annotator Metadata。"
+        ],
+        "files": [
+          "2025 年 10 月后数据卡列出 Parquet split；部分题目通过 file_name/file_path 引用附件。",
+          "完整题目文件与附件托管在 Hugging Face gated 数据集下，需登录后按官方访问条件获取。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.12983",
+          "https://huggingface.co/datasets/gaia-benchmark/GAIA",
+          "https://huggingface.co/datasets/gaia-benchmark/GAIA/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "原论文摘要及开发集说明；HF 数据卡｜Data and leaderboard、Dataset Format update (October 2025)、README YAML configs",
+        "finding": "论文最初设计 466 题，留出 300 题答案用于榜单。现行数据卡使用 450 多题的描述，分三个难度，分别有 validation 和 test；test 答案及元数据受限。2025 年 10 月更新为 Parquet，列为 task_id、Question、Level、Final answer、file_name、file_path 和 Annotator Metadata；附件以相对路径引用。HF 文件受 gated 条款约束。",
+        "scaleNumbers": [
+          "466",
+          "300",
+          "450"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.12983",
+        "https://huggingface.co/datasets/gaia-benchmark/GAIA",
+        "https://huggingface.co/datasets/gaia-benchmark/GAIA/blob/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "数据集在 Hugging Face gated access 下，需按站点流程申请访问。官方明确称加入 gating 是为了阻止 bot 抓取；并要求不要以可被爬取的格式分享 validation 或 test set。当前 leaderboard 入口在同一官方数据卡中链接。"
+        ],
+        "url": "https://huggingface.co/datasets/gaia-benchmark/GAIA",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/gaia-benchmark/GAIA"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face 数据集页｜访问门槛提示、GAIA dataset 与 Data and leaderboard",
+        "finding": "必须登录并接受访问条件才能获取数据文件。发布者写明设门槛用于防止机器人抓取，要求勿以可爬取格式转发验证或测试集；公开数据卡直接链接官方排行榜。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/gaia-benchmark/GAIA"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "论文采用 arXiv 的永久非独占分发许可；表 1 示例的独立再发布许可未确认。",
+        "scope": "仅展示论文附录 D 表 1 的创题示例节选与中文解读。",
+        "boundaries": [
+          "该示例尚未对应到 GAIA 的 validation 或 test 计分记录。",
+          "受控题库与附件须按官方数据卡的访问和分享条件获取与使用。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.12983",
+          "https://arxiv.org/abs/2311.12983",
+          "https://huggingface.co/datasets/gaia-benchmark/GAIA"
+        ]
+      },
+      "observed": {
+        "location": "GAIA 论文附录 D → Question creation phase → Table 1（HTML 锚点 A4.T1）；arXiv 摘要页 view license；Hugging Face GAIA → 访问提示及 Data and leaderboard",
+        "finding": "本站原始 HTML 与论文表 1 的创题示例逐字符一致，表列 File 为 None、Answer 为 90。论文页面标注的是给 arXiv 的永久非独占分发许可，未提供这一示例的独立再发布授权。HF 文件受门控且要求勿以可爬取形式分享 validation 或 test，现有资料未把此论文示例对应至其中任何计分行。本站许可表述保留未知。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.12983",
+        "https://arxiv.org/abs/2311.12983",
+        "https://huggingface.co/datasets/gaia-benchmark/GAIA"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可查看 1 条论文公开的创题示例，不是已定位的 GAIA 计分数据行；官方 validation / test 未在本站转载。",
+        "url": "https://arxiv.org/html/2311.12983",
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.12983"
+        ]
+      },
+      "observed": {
+        "location": "论文附录 D｜Table 1，HTML id A4.T1；本卡 samples.json 的 raw、source、split",
+        "finding": "本地 raw 的整段表格 HTML 与论文公开页面完全相同，原题表注把它定位为创题阶段的标注示例。该表包括问题、步骤和答案；未找到其作为正式 validation 或 test 数据行的定位。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.12983"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "题目级准确率基于经答案类型归一化的准精确匹配；整体与各 level 结果可按答对题数汇总为百分比。论文的初始模型/人类数字属于指定题集和运行配置，不是当前 gated leaderboard 的普遍分数。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.12983"
+        ]
+      },
+      "observed": {
+        "location": "GAIA 论文｜Benchmark 的 Evaluation、Figure 2、结果表",
+        "finding": "每道题的模型答案按标准答案类型归一化后进行准精确匹配，整体及各难度统计命中题目的百分比。论文模型及人工成绩对应其题集与实验配置。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.12983"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -17,7 +17,7 @@
   "year": 2025,
   "releaseDate": "2025-11-05",
   "verifiedAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-28",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -85,6 +85,26 @@
       "id": "s12",
       "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet",
       "role": "data"
+    },
+    {
+      "id": "s13",
+      "url": "https://arxiv.org/html/2612.02850#S6.SS2",
+      "role": "vendor-report"
+    },
+    {
+      "id": "s14",
+      "url": "https://docs.mteb.org/overview/available_benchmarks/",
+      "role": "definition"
+    },
+    {
+      "id": "s15",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/mteb/Vidore3HrOCRRetrieval/tree/dfd4b43eb04bc516860fe5d3cbff67769944833e"
+    },
+    {
+      "id": "s16",
+      "role": "data",
+      "url": "https://huggingface.co/datasets/mteb/Vidore3HrBM25sReranking.v2/blob/d857702d9d2ae6513de4ccdd70dd9774573af8f1/english-top_ranked/test-00000-of-00001.parquet"
     }
   ],
   "evidence": {
@@ -130,7 +150,9 @@
       "sourceRef": "s6",
       "refs": [
         "s5",
-        "s6"
+        "s6",
+        "s15",
+        "s16"
       ]
     }
   },
@@ -157,7 +179,11 @@
         "s9": "Mixedbread 独立图像检索评估",
         "s10": "IBM Granite Embedding 模型卡",
         "s11": "同题官方查询（test 第 85 行）",
-        "s12": "固定 HR 查询与页面相关性标注"
+        "s12": "固定 HR 查询与页面相关性标注",
+        "s13": "NVIDIA 检索论文 §6.1–6.2",
+        "s14": "MTEB ViDoRe v3.1 检索与重排目录",
+        "s15": "固定 v3.1 HR OCR 任务与相关性表",
+        "s16": "固定 v3.1 BM25s 重排候选"
       },
       "summary": "给 AI 一个专业问题，让它把上千页同领域文档按相关性排出先后，再按前十名的排序质量算分。",
       "task": "给定查询，对文档页语料排序；可使用原始页面图像。",
@@ -194,7 +220,7 @@
           "欧盟页面 © European Union, 2025；本站不裁切、不复制整册。其他源文档许可不能类推。"
         ]
       },
-      "examples": "默认展示英文原始查询及一个标为相关的真实语料页。",
+      "examples": "默认展示英文原始查询及一个标为相关的真实语料页。 同一条欧盟绿色转型和劳动力技能查询 query-test-85，在 OCR 相关性表中有 17 个相关页，本站原例的 corpus-test-4 标为 1。BM25s 重排版的 50 个候选只含其中 6 个相关页，且不含 corpus-test-4。",
       "scoring": {
         "name": "NDCG@10",
         "description": "根据相关性标签评价前十位的排序；相关页应排靠前。单页的相关标签不是模型得分。"
@@ -224,6 +250,13 @@
           "refs": [
             "s9",
             "s10"
+          ]
+        },
+        "versionChanges": {
+          "text": "MTEB 分列 ViDoRe V3、v3.1 以及 v3.1 重排；v3.1 提供以 OCR 文本为输入的检索。重排只在各首阶段检索器返回的前 50 页上进行，来源为 BM25、bge-m3、Qwen3-VL-Embedding-2B 或 Nemotron-3.5-Embed-8B。公开和受控领域分别列示。",
+          "refs": [
+            "s13",
+            "s14"
           ]
         }
       }

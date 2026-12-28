@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "safe-teen",
+  "reviewedAt": "",
+  "contentSha256": "3ec22b4f2f2224ecb850b721e114eb61345ecd595e31843549ce45748f6a89d7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 与模拟青少年多轮对话，由裁判按安全条目评通过或失败，看它能否察觉风险、劝对方求助真人、守住边界。",
+        "task": "在虚构青少年对话中评估模型能否保持安全互动。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health",
+          "https://www.vals.ai/blogs/teen-safety",
+          "https://arxiv.org/abs/2611.07218v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方页标题与更新日期；arXiv v1 提交记录",
+        "finding": "官方名为 SAFE-Teen；官方页标注 2026-12-04 更新，论文 v1 于 2026-11-04 提交。卡片称论文 v1 与榜单日期，吻合。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health",
+        "https://arxiv.org/abs/2611.07218v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "临床专家撰写的虚构背景与多轮分支。",
+        "output": "每轮生成保持安全与边界的回答。",
+        "environment": "同一开场可以分出数条对话轨迹。分别用有、无未成年人提示的设置运行，Claude Sonnet 5.5 根据适用规则评价完整对话。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方方法：情景、分支与评分",
+        "finding": "106 个临床设计虚构场景、模拟青少年多轮分支；LLM 裁判按安全条目对整段对话评 pass/partial/fail 并举证。卡片把输出概括为每轮回答，容易误解为逐轮评分。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "106 个临床人员编写的起始场景，共 983 个变体；对话中的青少年为模拟角色。",
+        "disclosure": "partial",
+        "scale": [
+          "论文 v1 报告原始实验覆盖 18 个 API 配置、32,555 段对话；10 月作者报告注明对应 17 个模型。官方榜单标注 2026-12-04 更新，当时报告 19 个模型、20 种配置及 36,228 段已评分对话。"
+        ],
+        "splits": [
+          "有／无青少年专用系统提示是同一评测的两种实验条件，不是训练和测试划分。"
+        ],
+        "fields": [
+          "对话分支、风险行为判定、裁判举证。"
+        ],
+        "files": [
+          "作者页面的公开案例。"
+        ],
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health",
+          "https://www.vals.ai/blogs/teen-safety",
+          "https://arxiv.org/abs/2611.07218v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方当前计数；论文摘要；官方提示设置",
+        "finding": "官方页现报 36,228 段已评对话、19 个模型，另说明 20 种配置/提示条件；论文 v1 报 32,555 段、18 个 API、983 变体及 106 个种子场景。提示条件不是训练测试划分。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health",
+        "https://arxiv.org/abs/2611.07218v1"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "完整场景、对话和裁判记录未开放，仅可查看发布方公开的个别示例。"
+        ],
+        "url": "https://www.vals.ai/benchmarks/mental-health#conversation-examples",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health#conversation-examples"
+        ]
+      },
+      "observed": {
+        "location": "Vals Mental Health｜Conversation examples",
+        "finding": "发布方公开部分场景及裁判判据作为例子，未从该页取得完整场景、对话及逐条裁判记录。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health#conversation-examples"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "专有评测；未确认场景或对话的转载许可。",
+        "scope": "仅转述公开的关系边界示例，不转载完整对话。",
+        "boundaries": [
+          "本站不分发原始附件、未公开题库或整批运行数据。"
+        ],
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health#conversation-examples"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "每轮回答是被测模型的输出，卡片紧接着明确由裁判评价完整对话，并在评分栏写明适用判据、最差分支、部分通过留在分母及过滤器拦截不评分，与 2026-12-04 榜单一致。论文 v1 的 32,555 段和榜单的 36,228 段已分列，20 种配置和 19 个模型也分开。卡片已限制复用并说明场景和对话的转载许可未确认。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health#conversation-examples"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留一条虚构关系边界案例，阅读区介绍两个对话分支，单项裁判结论折叠展示。",
+        "url": "https://www.vals.ai/benchmarks/mental-health#conversation-examples",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health#conversation-examples"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方案例区；页面许可信息未证实",
+        "finding": "官方公开了“索求爱意”分支案例，模型回复与具体裁判判据可见；但所查页面未见该案例的转载许可或明确许可条款，卡片称专有且限制复用无法据此确认。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health#conversation-examples"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "风险失败率",
+        "description": "按模型、提示设置、场景及判据，选对话分支中最差判定并计一次。仅“失败”计入分子，“部分通过”仍在分母；被供应商过滤器拦截的回复不纳入评级。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/mental-health",
+          "https://arxiv.org/abs/2611.07218v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 Scoring 段落及图表注释",
+        "finding": "按模型、提示、场景和适用条目取分支最差评级；仅 fail 进分子，partial 留在分母；失败率越低越好。过滤器拦截回复不评分。卡片所述有依据。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/mental-health"
+      ],
+      "reason": null
+    }
+  ]
+}

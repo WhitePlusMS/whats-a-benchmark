@@ -1,0 +1,172 @@
+{
+  "benchmarkId": "humanitys-sixth-sense",
+  "reviewedAt": "",
+  "contentSha256": "bbbe96cf47c5a1073d1b4f4d62076bff32d88910028ea74ccf83b319e798955b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张图片或一小段视频和一句问题，问的是人一眼就能看出的隐含信息；答案要满足全部评分要点才算对。",
+        "task": "每题把一张图片或一段短视频与一条人工撰写的问题、一份人写的参考答案和一组可独立核对的标准配对，模型只回答问题。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+          "https://arxiv.org/abs/2610.08966"
+        ]
+      },
+      "observed": {
+        "location": "固定 HSS 数据卡 → Task Format、Scoring；论文 §2–3",
+        "finding": "题目为单张图或短视频及人工问题，标注配人工参考答案和独立可判定 rubric。模型只需回答问题，输出必须满足全部评分条目才能通过。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+        "https://arxiv.org/abs/2610.08966"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "一张图片或一段无音轨的视频，以及一条英文问题；证据时间段属于参考标注，不是任务提示。",
+        "output": "一段自然语言回答，没有固定格式要求，由 LLM 裁判对照标准逐条判定。",
+        "environment": "离线问答式评测：媒体与问题随数据集提供，模型答案交给 LLM 裁判打分。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+          "https://labs.scale.com/leaderboard/hss"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方榜单第29–35、62–67行；固定提交数据卡不可访问",
+        "finding": "官方榜单确认图像/视频与人工问题、自由回答，并由 Claude-Opus-5 按 rubric 逐项判定；记录字段及证据时间段未核实。"
+      },
+      "evidence": [
+        "https://labs.scale.com/leaderboard/hss"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "公开 522 条只含 test 的任务，每题配 1 至 7 条评分标准，另附 522 个媒体文件。",
+        "disclosure": "complete",
+        "scale": [
+          "522 条任务，其中 288 条用图片、234 条用视频；评分标准合计 723 条。",
+          "作者共撰写 3,466 题，经三轮独立评审一致通过后保留 522 题（15.1%）。"
+        ],
+        "splits": [
+          "只有 test 一个划分，官方未提供训练集或验证集。"
+        ],
+        "fields": [
+          "task_id 唯一标识；domain 与 subdomain 构成 4 域、11 子域的两级分类；prompt 是问题，golden_response 是人写参考答案；rubric_criteria 为 {id, title} 列表，num_criteria 等于其长度；视频题另带 evidence_start/evidence_end 与对应秒数。"
+        ],
+        "files": [
+          "data/test.jsonl 承载全部题目；media/images 与 media/videos 存放媒体本体，其路径由 media_path 给出。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 935 字符附近 · Tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "HF 仓库 gated 为 false，无需登录或申请即可读取题目与媒体。"
+        ],
+        "url": "https://huggingface.co/datasets/ScaleAI/HSS",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS"
+        ]
+      },
+      "observed": {
+        "location": "ScaleAI/HSS 官方 API 及修订 9add42c5 的 test.jsonl 与 media/images/",
+        "finding": "官方发布未开启门控，测试 JSONL 和媒体文件分别经匿名文件端点验证。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT（数据卡对 prompt、参考答案、评分标准与分类标注的授权）。",
+        "scope": "展示两条 test 记录的题面、参考答案与评分标准；图片与视频只链接作者的数据入口。",
+        "boundaries": [
+          "media/ 下的图片与视频仍归原权利人所有，数据卡明确说 MIT 不适用于它们，本站一个媒体文件也没有转载。",
+          "数据卡声明这是 test 集并要求不要在其上训练，引用时保留该限制。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 72",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示一张图片题和一段视频题，均可打开作者提供的同题媒体；同时列出答案与具体评分标准。",
+        "url": "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg",
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/humanitys-sixth-sense/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；6a9e06bce6e80e99fcf1f818、6a9e06bce6e80e99fcf1f746",
+        "finding": "固定试题 JSONL 第 1、417 条对应本站各一条图像题和视频题，题目、参考回答、rubric 和媒体路径均逐项相符，两条官方媒体文件分别返回 image/jpeg 和 video/mp4。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/data/test.jsonl",
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/images/6a9e06bce6e80e99fcf1f818.jpg",
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/media/videos/6a9e06bce6e80e99fcf1f746.mp4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "Pass@1（单次作答通过率）",
+        "description": "Claude Opus 5 逐条判定评分标准；一次作答满足全部标准才算通过。论文主表通常每题尝试三次，先求每题有效尝试的通过比例，再对 522 题等权平均。95% 置信区间按题重采样，同一题的尝试保留在一起。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · Scoring、Updates",
+        "finding": "固定数据卡 Scoring 指定 Opus 5 和全标准同时满足；论文审稿流水为 3,466→1,164→559→522，522/3,466≈15.06%，其中图片 288、视频 234。数据查看器首题一个评分标准，明确无人能在原地触及灯柱。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

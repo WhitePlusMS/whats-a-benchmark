@@ -1,0 +1,196 @@
+{
+  "benchmarkId": "arena",
+  "reviewedAt": "",
+  "contentSha256": "ea849bd6fedaa2c6db967b79b8f1f373e3f39afcfb974eb1c152029a3f23e55f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用户在对话页同时问两个匿名模型，投出哪边回答更好；平台用这些成对投票估算排名，投票后才揭晓模型名字。",
+        "task": "同一用户提示下匿名展示两个模型回答，由用户选择偏好或平局；不同历史数据快照是平台数据发布，不构成固定题库。",
+        "sourceUrls": [
+          "https://arena.ai/blog/arena#introduction",
+          "https://www.lmsys.org/blog/2023-05-03-arena/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 首发日期与平台定义",
+        "finding": "Chatbot Arena 于2023年5月首发；它是持续更新的平台，卡片未给出单一平台版本，且将首发与当前状态并列。"
+      },
+      "evidence": [
+        "https://www.lmsys.org/blog/2023-05-03-arena/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户提交的自然语言提示及候选模型回复。",
+        "output": "用户选择左侧、右侧、平局或两者都不好；历史 55K CSV 的平局字段不单列“两者都不好”。",
+        "environment": "在线平台按其当期匹配、隐私和投票流程运行；历史数据集快照不等于平台全部实时对话。",
+        "sourceUrls": [
+          "https://arena.ai/blog/arena#introduction",
+          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 Arena 投票流程；固定 55K README 与历史 train.csv 的实际赢家字段",
+        "finding": "对同提示的两模型回答投票，网页允许 A、B、平局或两者都差。固定历史 CSV 只含 winner_model_a、winner_model_b、winner_tie 三个选票字段；网页选项和历史导出的字段分开。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/arena#introduction",
+        "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "平台持续产生投票与对话数据；公开数据集是特定历史快照，数量和许可按发布版本区分。",
+        "disclosure": "partial",
+        "scale": [
+          "历史公开对话集约 33K 条，来自早期快照。",
+          "arena-human-preference-55k 发布版约 57.5K 条对话；二者为不同快照。"
+        ],
+        "splits": [
+          "55k 发布集标注为单一 train split；这不是 Arena 平台的统一评测划分。"
+        ],
+        "fields": [
+          "历史对话记录包含模型、提示、回复与偏好标签等字段；精确 schema 随数据集版本变化。"
+        ],
+        "files": [
+          "公开发布的 33K 与 55K 快照分别托管于 Hugging Face；不等同于平台实时完整数据库。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "历史 33K 数据卡；固定 55K README 和 train.csv 原始 CSV 计数",
+        "finding": "早期快照约 33K。固定版本的后续 55K 实际解码 57,477 行，约 57.5K，页面列唯一 train split；两个历史快照独立。",
+        "scaleNumbers": [
+          "33",
+          "55",
+          "57.5"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "榜单和 Battle Mode 可在线浏览与参与；官方只定期分享平台部分数据，而不发布完整对话日志",
+          "33K HF 数据卡要求用户登录并同意其数据使用条件；页面标许可证字段 cc（非明确版本/具体 CC 子许可），并含不尝试确定数据中个体身份的要求。",
+          "arena-human-preference-55k HF 页面标注 Apache-2.0。"
+        ],
+        "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+        "sourceUrls": [
+          "https://arena.ai/faq#supporting--contributing",
+          "https://arena.ai/blog/policy#sharing-data",
+          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations#L70-L85",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k#L74-L90"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · lmsys/chatbot_arena_conversations#L70-L85",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations#L70-L85"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "不同快照的许可标注不一致：55k 数据集页面标注 Apache-2.0，历史对话快照未确认相同许可；平台整体没有单一数据许可。",
+        "scope": "只在公开 55K 快照内展示短用户提示、选定字段及一组简短回答；不扩展到其他数据集或平台实时记录。",
+        "boundaries": [
+          "公开前移除个人信息并评估模型输出、用户提示及第三方内容权利。",
+          "请保留数据集版本与来源；不得把平台实时数据描述为已公开数据。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留四条同版历史对战：三条展示请求和投票资料，字母约束题另外展示两段真实回答。投票结果仅反映当次选择。",
+        "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
+          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 arena-55k-row-65089, arena-55k-row-96401, arena-55k-row-497862, arena-55k-row-887722。未据此推断授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "对战评级及置信区间",
+        "description": "当前由 Bradley–Terry 模型根据成对投票估计相对偏好，榜单还提供置信区间。2023 年最早公开榜单用 Elo，不与当前评级直接对比。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arena.ai/faq#battle-mode",
+          "https://arena.ai/blog/arena#elo-rating-system",
+          "https://arena.ai/blog/policy#evaluating-publicly-released-models",
+          "https://arena.ai/blog/policy#sampling-policy",
+          "https://arena.ai/blog/ranking-method"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 首发、方法迁移与当前FAQ",
+        "finding": "首发榜单用Elo，2023年12月官方说明转为Bradley–Terry并以平局折半计胜负；当前 FAQ 仍称Bradley–Terry。较高分代表更受偏好，卡片方向正确。"
+      },
+      "evidence": [
+        "https://arena.ai/faq#battle-mode"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "benchmarkId": "omni-extract-bench",
+  "reviewedAt": "",
+  "contentSha256": "2d299ff80ea310770c0b8b9a7f7dc281b9bb2e403d5cb61f7e40d3f113bd9407",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "按照指定的字段和格式，从 PDF 中提取信息并生成 JSON 文件，逐项与标准答案比对。",
+        "task": "给系统一份 PDF 和该文档自带的内联 JSON Schema，要求输出符合 Schema 的 JSON；每个标量值按地址比对，数组行用 Hungarian 匹配对齐后再算分。",
+        "sourceUrls": [
+          "https://www.datalab.to/blog/omni-extract-bench",
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Datalab 发布页与官方数据卡 Task / Dataset Layout",
+        "finding": "依照字段规范从 PDF 提取 JSON，按确定性评估流程逐项对照参考值。"
+      },
+      "evidence": [
+        "https://www.datalab.to/blog/omni-extract-bench",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "pdfs/<doc_id>.pdf 与该行 manifest 内联的 JSON Schema（bytes，解码后是完整 Schema 文本，含每个字段的取值范围与归一化规则）；每份文档的 Schema 都不同。",
+        "output": "符合该 Schema 的 JSON。以本页样例为例，要交出 19 个必填字段，其中五组是剖面表行数组，每行 7 个必填子字段。",
+        "environment": "官方 harness：uv pip install 'omni-extract-bench[benchmark]' 后 oeb init <system> 写 YAML，oeb run 调各厂商适配器，oeb grade 离线复评；评分器自身不联网、不调模型。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/README.md",
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1015 字符附近 · prediction",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "620 份文档来自四家厂商的既有基准，逐 suite 许可不同；每行自带内联 Schema 与 gold 路径。",
+        "disclosure": "complete",
+        "scale": [
+          "620 份文档：extractbench 329、internal 202、longarray 42、micro1 47。"
+        ],
+        "splits": [
+          "suite 字段标出来源，成绩可按 suite 与整体分别读；博客另有 coverage 列，记各厂商实际处理了多少份文档。"
+        ],
+        "fields": [
+          "manifest.parquet 共 12 列：doc_id、doc_path、gt_path、schema、suite、pages、scanned、gold_chars、table_rows、num_values、num_null、max_depth。"
+        ],
+        "files": [
+          "manifest.parquet（1,351,857 字节）、pdfs/<doc_id>.pdf、gold/<doc_id>.json、licenses/<suite>-LICENSE.txt、assets/ 图表。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md",
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · Data / Manifest schema",
+        "finding": "固定修订数据卡写明 620 份文档，manifest 的 schema 列内联每份文档的 JSON Schema。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 数据集非 gated，PDF、内联 Schema 与 gold 均可直接下载，无需申请或登录。",
+          "评分器与 harness 是独立 Python 包（Apache-2.0），下载数据需 [benchmark] 额外依赖。"
+        ],
+        "url": "https://huggingface.co/datasets/datalab-to/omni_extract_bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench",
+          "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · datalab-to/omni_extract_bench",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "数据集整体标注 CC BY 4.0，但逐 suite 许可不同；本页样例属 suite=micro1，其上游许可为 MIT（© 2026 Micro1）。评分器与 harness 另行 Apache-2.0。",
+        "scope": "仅转载 manifest.parquet 首行的文档记录字段、该行内联 Schema 的标题与说明及 19 个必填字段名、gold JSON 的部分标量字段与两条剖面表首行。",
+        "boundaries": [
+          "不转载 PDF 原件，也不转载完整 gold 文件（159,856 字节，含 186/152/137/141/81 条剖面行）。",
+          "gold 封面的联系人姓名、邮箱与电话未收录；其余字段为公开人口普查包的印刷信息。",
+          "取用 suite=extractbench 文档按其 Apache-2.0、suite=longarray 按 CC BY 4.0 并引用 Extend AI 的 LongArray-Extract，不能沿用本页 micro1 的 MIT 授权。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md",
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/licenses/micro1-LICENSE.txt"
+        ]
+      },
+      "observed": {
+        "location": "数据卡各 suite 许可表及 Micro1 许可证",
+        "finding": "汇总卡标 CC BY 4.0，子集按来源使用独立许可，Micro1 为 MIT、© 2026 Micro1；评分器代码为 Apache 2.0。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/licenses/micro1-LICENSE.txt"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "公开案例从同一文档匹配 PDF、内联 Schema 与标注；同时展示参考答案。",
+        "url": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · omni-extract-bench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "确定性字段匹配（accuracy / precision / recall）",
+        "description": "四阶段：归一化文档、把预测与 gold 摊平成地址、归一化标量、配对地址（无歧义精确配对，数组元素按内容做 Hungarian 匹配）。每个地址落进 matched、misread、unfound、fabricated、invented_item、invented_field 之一，accuracy = matched / total。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/docs/METRIC_SPEC.md",
+          "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · METRIC_SPEC 第 58–73、90–101、178–184 行",
+        "finding": "评分规范确认数组内容以 Hungarian assignment 对齐；accuracy=matched/total、precision=matched/asserted、recall=matched/gold，均以高为优。卡片概述基本相符。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/docs/METRIC_SPEC.md"
+      ],
+      "reason": null
+    }
+  ]
+}

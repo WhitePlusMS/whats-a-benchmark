@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "sweep-bench",
+  "reviewedAt": "",
+  "contentSha256": "617398e1b7ca04220dd8d0bf5a6fc8c9bb7e88e4b78bedce3aa1279302e6b06e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "传送带上的物件不停移动，机器人要抓住物件并投入目标位置，同一场景会换不同带速反复测试。",
+        "task": "执行传送带上运动物体的操控任务，按任务的仿真状态验收成功。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.30637v1",
+          "https://damin3927.github.io/SWEEP-Bench/#collapse-more"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · arXiv v1 首页，行101–106",
+        "finding": "论文首页确认名称、五位作者及 v1（2026-11-23）；评测身份有原始证据。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.30637v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "两版 DynamicVLA 都接收当前外部画面、腕部画面和机械臂末端位姿；加历史帧版还收到两路相机在 0.1 秒和 0.2 秒前的画面。两种策略基于同一示范与训练方案分别微调，不是测试时开关。",
+        "output": "输出机械臂末端的目标位姿与夹爪动作；末端位姿通过逆运动学换算为关节目标。根据同题的验收状态判定各回合成败。",
+        "environment": "ManiSkill 仿真及论文单独的真机实验。本站样例只展示仿真配对回放，0.20 m/s 是实际带速条件而非提供给原策略的数字输入。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.30637v1",
+          "https://arxiv.org/html/2611.30637v1#S4.SS1",
+          "https://arxiv.org/html/2611.30637v1#A2.SS1",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/index.html#L148-L154",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/sweep_bench/tasks/conveyor_fruit_drop/env.py#L213-L259"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4.1 Visual history and control、补充动态策略设置；项目回放标注",
+        "finding": "当帧和历史策略用相同演示及训练配方分别微调。二者收两路当前图像及末端位姿，历史版再收两路 0.1 和 0.2 秒前图像。DynamicVLA 的末端目标经 IK 跟踪，夹爪随动作输出；回放中的 0.20 m/s 是仿真设置，显式速度输入是论文单独实验。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.30637v1",
+        "https://arxiv.org/html/2611.30637v1#S4.SS1",
+        "https://arxiv.org/html/2611.30637v1#A2.SS1",
+        "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/sweep_bench/tasks/conveyor_fruit_drop/env.py#L213-L259"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者公开任务、验证代码和部分评测回放；训练示范与测试回放不是同一数据。",
+        "disclosure": "partial",
+        "scale": [
+          "主仿真协议：80 个任务 × 13 个固定带速 × 每个任务速度组合 20 回合（每种策略 20,800 回合）。",
+          "带速 0.10–0.40 m/s、每档相差 0.025 m/s；另有加速场景和独立真机实验。"
+        ],
+        "splits": [
+          "固定带速正式仿真评测；本站取同场展示的 FruitDrop / DynamicVLA / 0.20 m/s。",
+          "公开 HF 包为 16,000 条恒速训练专家示范，不是完整测试回合数据。"
+        ],
+        "fields": [
+          "公开项目页任务及回放条目包含 task、model、input、speed、outcome 和 file。"
+        ],
+        "files": [
+          "web/static/data.js",
+          "两个作者公开的 0.20 m/s 仿真 MP4"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.30637v1",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/static/data.js",
+          "https://huggingface.co/datasets/Damin3927/SWEEP-Bench/tree/15c180a50effe97f6a538da3e64197f936c64bab"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.1、§3.3、图 3 与补充图 S12–S13；项目同场回放",
+        "finding": "主比较有 80 项、13 档 0.10–0.40 m/s、间隔 0.025 m/s，每任务每档 20 回合，每策略 20,800 回合。另有加速条件和真机实验。公开的 16,000 条恒速专家演示用于训练；FruitDrop 视频为同场仿真对比。",
+        "scaleNumbers": [
+          "80",
+          "13",
+          "20",
+          "20800",
+          "0.10",
+          "0.40",
+          "0.025"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.30637v1",
+        "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/static/data.js",
+        "https://huggingface.co/datasets/Damin3927/SWEEP-Bench/tree/15c180a50effe97f6a538da3e64197f936c64bab"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "可读训练演示和作者案例；未取得此回放对应的观测张量、逐步动作、随机种子或试次 ID。"
+        ],
+        "url": "https://damin3927.github.io/SWEEP-Bench/#collapse-more",
+        "sourceUrls": [
+          "https://damin3927.github.io/SWEEP-Bench/#collapse-more",
+          "https://huggingface.co/datasets/Damin3927/SWEEP-Bench/tree/15c180a50effe97f6a538da3e64197f936c64bab",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/static/data.js"
+        ]
+      },
+      "observed": {
+        "location": "SWEEP-Bench 项目页｜公开演示和案例；公开 HF 训练快照",
+        "finding": "可访问训练演示和作者的配对案例。所查公开页面未提供该回放配对的观测张量、逐步动作、种子或试次 ID。"
+      },
+      "evidence": [
+        "https://damin3927.github.io/SWEEP-Bench/#collapse-more",
+        "https://huggingface.co/datasets/Damin3927/SWEEP-Bench/tree/15c180a50effe97f6a538da3e64197f936c64bab"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "仅本页两段作者项目页视频及其无裁切封面按 CC BY-NC 4.0 非商业编辑展示。代码、训练数据及仿真素材不适用单一许可。",
+        "scope": "署名 Hiroaki Honda 等，原视频未修改。两个 WebP 封面各自仅从原片第 0 帧提取；保留上游场景与对象致谢链接；原任务短句和两条结果字段引自固定项目页记录。",
+        "boundaries": [
+          "不得将视频用于商业用途；不得认为允许转载完整测试、训练包、模型或发布方标识。",
+          "页面机械臂标注「本站图标」，为本站通用示意，非作者标识。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/static/LICENSES.txt",
+          "https://damin3927.github.io/SWEEP-Bench/#collapse-more"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 144",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/static/LICENSES.txt"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示同场配对回放的初始状态、原任务、五步持续验收及两个作者标注的运行结果。",
+        "url": "https://damin3927.github.io/SWEEP-Bench/#collapse-more",
+        "sourceUrls": [
+          "https://damin3927.github.io/SWEEP-Bench/#collapse-more",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/web/static/data.js",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/sweep_bench/tasks/conveyor_fruit_drop/env.py#L213-L259"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · sweep-bench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "各带速的任务成功率",
+        "description": "每回合以任务状态检查判成败；按带速汇总即可发现均值掩盖的速度差异。FruitDrop 需连续 5 个控制步满足落碗、释放、相对稳定及碗仍在带上的条件。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.30637v1",
+          "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/sweep_bench/tasks/conveyor_fruit_drop/env.py#L213-L259"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.3 / §4.2；固定 env.py 第 213–259 行 evaluate",
+        "finding": "每步檢查水果落入碗内、相对稳定、已释放且碗仍在传送带上；全部条件连续五步满足才成功。论文按恒定带速分别汇总任务成功率。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.30637v1",
+        "https://github.com/Damin3927/SWEEP-Bench/blob/ca53dc4e087172dcae4022c3f060c77ac930be48/sweep_bench/tasks/conveyor_fruit_drop/env.py#L213-L259"
+      ],
+      "reason": null
+    }
+  ]
+}

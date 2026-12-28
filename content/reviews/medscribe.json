@@ -1,0 +1,164 @@
+{
+  "benchmarkId": "medscribe",
+  "reviewedAt": "",
+  "contentSha256": "32d8ad4d2f943addd30c8e1f7e40b02d83d5bded5c35b48b20851e0efe2d5496",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "将医患对话按模板整理成四段病历，对照专家清单检查内容是否准确完整，不能替代医生书写病历。",
+        "task": "依统一模板，将对话内容整理成 Subjective、Objective、Assessment、Plan 四部分记录。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "官方页 Background、Methodology 与 SOAP rubric 说明",
+        "finding": "模型将医患对话整理成 Subjective、Objective、Assessment、Plan 四部分，专家评分表按各部分核对记录质量。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "基于脱敏记录生成的模拟医患对话文本及统一模板。",
+        "output": "SOAP 临床记录。",
+        "environment": "官方温度 1、最大 30k 输出 tokens；LLM judge 对照专家 rubric。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "Vals Methodology 中合成对话构建、统一 SOAP 模板和模型运行设置",
+        "finding": "评测将脱敏记录生成的模拟对话与专家模板交模型，输出 SOAP 临床记录。官方温度 1、最多生成 30k tokens，裁判依据专家准则检查。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方披露 100 份文档质量 rubric；80 段对话的真实性研究与完整计分集不是同一统计。",
+        "disclosure": "partial",
+        "scale": [
+          "100 份专家 rubric。"
+        ],
+        "splits": [
+          "官方展示对话样例；未核实完整评分集逐项公开。"
+        ],
+        "fields": [],
+        "files": [
+          "模拟对话、模板及专家 rubric。"
+        ],
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "官方 Background、Methodology 与真实性研究段",
+        "finding": "发布说明称制作 100 份专家评分准则，模拟对话交付模板和专家 rubric 为评估材料；真实性研究独立比较 40 条真实、40 条模拟对话。",
+        "scaleNumbers": [
+          "100"
+        ]
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "可查看官网样例；完整计分材料非公开。"
+        ],
+        "url": "https://www.vals.ai/benchmarks/medscribe",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "Vals Med Scribe 的 Proprietary 标记、官方样例与 Methodology",
+        "finding": "官网公开示例对话和方法，完整分级题目和准则作为正式材料，并未提供全量下载。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "Vals 将 MedScribe 标为 Proprietary。公开对话示例未单列再发布许可，页面也未标明该例是真实还是模拟转录。",
+        "scope": "本站仅保留公开示例中医生的完整首轮发言，并用中文转述患者描述。",
+        "boundaries": [
+          "不复制完整对话、SOAP输出、患者身份信息或rubric。",
+          "不推断示例是真实或模拟病例。"
+        ],
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "Vals 官方页 Proprietary（第 145 行）、Methodology 的数据生成方法（第 317–319 行）、Sample Doctor-Patient Transcript（第 323–331 行）、页尾版权（第 575 行）；本站 samples.json 的单条 Doctor 发言",
+        "finding": "官方把评测标为 Proprietary，页尾注明保留所有权利。方法节说明作者使用去标识 SOAP 记录生成模拟转录，并另用真实和模拟转录做真实性比较。公开对话示例无逐例类型标签；本站原始 HTML 只保留与作者页对应的医生首轮完整发言，患者内容仅为中文转述。官方页未列这段文本的单独再发布许可。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": "未找到适用于该公开对话短引的作者再发布许可，也未找到可识别该例为真实或模拟转录的逐条说明。基准层面的生成方法和公开展示均不能补足这两项。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "1 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+        "url": "https://www.vals.ai/benchmarks/medscribe",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "官方 Methodology 后的转录示例；本地单条 raw",
+        "finding": "逐字对照保存的发布页面，站内保留的这段对话与作者示例原文相符，来源为发布方公开示例。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy（rubric）",
+        "description": "依专家 rubric 检查 SOAP 文档质量，并分 SOAP 栏目报告。官方在 3 个样本、180 项检查的评委研究中报告 80.5% 与人类多数意见一致；此一致率不是模型文档准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/medscribe"
+        ]
+      },
+      "observed": {
+        "location": "官方排行榜 Accuracy，Methodology 的 SOAP rubric 和裁判一致性实验",
+        "finding": "按专家准则检验 SOAP 各栏文档质量；裁判验证用三个样本的 180 个检查项，与人类多数判断一致 80.5%，作为裁判验证量独立列示。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/medscribe"
+      ],
+      "reason": null
+    }
+  ]
+}

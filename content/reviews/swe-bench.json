@@ -1,0 +1,216 @@
+{
+  "benchmarkId": "swe-bench",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "a4daff315a64955b3870e8aec5d285fd73e6f6870aa8b057d1a44113d865e4ce",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据 GitHub 问题描述修改出错的 Python 代码，既要修好缺陷，也要让原有测试继续通过。",
+        "task": "根据真实 GitHub issue 在修复前仓库状态生成补丁，并通过 F2P/P2P 测试验证修复。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2310.06770v1",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet",
+          "https://arxiv.org/abs/2310.06770",
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://arxiv.org/html/2310.06770"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 摘要及 §2.2 Task Formulation；正式 test Parquet 的 repo、problem_statement、FAIL_TO_PASS、PASS_TO_PASS 列",
+        "finding": "原版从 Python 仓库的真实 GitHub issue 与关联 PR 构造任务。模型根据 issue 与修复前代码库输出修改补丁，指定修复测试和回归测试用于验证。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2310.06770v1",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet",
+        "https://arxiv.org/html/2310.06770"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "原始 GitHub issue 文本、修复前代码库和固定 commit；模型看不到判分测试。",
+        "output": "可应用于代码库的 patch。",
+        "environment": "Docker evaluation harness 准备实例、应用 patch 并执行测试；须与模型使用的 agent scaffold 分开记录。",
+        "sourceUrls": [
+          "https://openai.com/index/introducing-swe-bench-verified/",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md",
+          "https://arxiv.org/abs/2310.06770",
+          "https://github.com/SWE-bench/SWE-bench"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布说明 What is SWE-bench?；仓库 docs/reference/harness.md 的 Architecture、Evaluation Process",
+        "finding": "任务输入由 issue 原文、固定提交的代码库构成，判分测试是评测端同生成输入分开使用的材料。模型交付可应用的补丁，Docker harness 按实例准备环境、应用补丁、执行测试并判分。运行补丁评测和用 agent 生成补丁是不同步骤。"
+      },
+      "evidence": [
+        "https://openai.com/index/introducing-swe-bench-verified/",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+        "https://arxiv.org/abs/2310.06770"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始 SWE-bench 的正式 test 集共有 2,294 个任务，来自 12 个 Python 仓库；另有 dev 数据。",
+        "disclosure": "partial",
+        "scale": [
+          "固定版 test：2,294 条任务，来自 12 个仓库。",
+          "dev：225 条独立开发样例，不是正式 test 集。"
+        ],
+        "splits": [
+          "原始完整评测用 test；另有 dev 用于开发。Verified 是另行人工核验的子集，不是本条目的分割。"
+        ],
+        "fields": [
+          "repo、instance_id、base_commit、patch、test_patch、problem_statement、hints_text、created_at、version、FAIL_TO_PASS、PASS_TO_PASS、environment_setup_commit。"
+        ],
+        "files": [
+          "固定版 data/test-00000-of-00001.parquet 与 data/dev-00000-of-00001.parquet。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/tree/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data",
+          "https://arxiv.org/abs/2310.06770",
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench",
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md"
+        ]
+      },
+      "observed": {
+        "location": "固定修订 c6fe717f 的 data 目录及 test、dev Parquet 表；论文摘要与 §2.1",
+        "finding": "实读固定文件得 test 2,294 行、repo 去重 12 个，dev 225 行。test 与 dev 各有单独的 Parquet。repo、instance_id、base_commit、patch、test_patch、problem_statement、hints_text、created_at、version、FAIL_TO_PASS、PASS_TO_PASS、environment_setup_commit 都在实际列中，文件还含环境和评测相关列。",
+        "scaleNumbers": [
+          "2294",
+          "12",
+          "225"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench/tree/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data",
+        "https://arxiv.org/abs/2310.06770",
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 SWE-bench GitHub 仓库、Hugging Face 数据页和 Docker-based evaluation harness 均公开访问；官方 quickstart 明确提供 full、Lite、Verified 等数据读取方法。仓库 2026 年 README 另描述以 task repo 构建镜像的当前 v5 CLI，历史脚本/数据发布与当前 CLI 不应在复现记录中混为同一运行环境。数据公开下载不等于所有第三方原始内容有统一复制许可。"
+        ],
+        "url": "https://github.com/SWE-bench/SWE-bench",
+        "sourceUrls": [
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md",
+          "https://arxiv.org/abs/2310.06770",
+          "https://huggingface.co/datasets/princeton-nlp/SWE-bench"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 README 的 Quick Start 与 v5 CLI Note；docs/guides/quickstart.md 的 Accessing the Datasets；Hugging Face 数据页",
+        "finding": "仓库、数据与 Docker harness 可公开读取。Quick Start 的数据读取示例分别列全量、Lite、Verified。当前仓库 README 的 v5 CLI 示例通过 task repo 构建镜像，旧指南另给 Python harness 命令，复现需标明所用接口和版本。"
+      },
+      "evidence": [
+        "https://github.com/SWE-bench/SWE-bench",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/quickstart.md",
+        "https://huggingface.co/datasets/princeton-nlp/SWE-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "SWE-bench 评测工具采用 MIT；四条案例的 Astropy 基线源码采用 BSD-3-Clause。固定数据卡未单列 GitHub 问题文本的许可。",
+        "scope": "四条 Astropy 案例保留完整的 problem_statement 字段、任务定位信息和中文说明，不收录参考补丁或测试实现。其中 WCS 案例保留题面所含的截图外链。",
+        "boundaries": [
+          "每条base_commit、repo及对应上游许可保存，不把一个项目的许可外推所有仓库。",
+          "源码问题中原有示例代码/输出是问题输入；没有执行这些命令或断言任务已通过。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/resolve/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/README.md",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE",
+          "https://raw.githubusercontent.com/astropy/astropy/3832210580d516365ddae1a62071001faf94d416/LICENSE.rst",
+          "https://raw.githubusercontent.com/astropy/astropy/b6769c18c0881b6d290e543e9334c25043018b3f/LICENSE.rst",
+          "https://raw.githubusercontent.com/astropy/astropy/43ce7895bb5b61d4fab2f9cc7d07016cf105f18e/LICENSE.rst",
+          "https://raw.githubusercontent.com/astropy/astropy/3a0cd2d8cd7b459cdc1e1b97a14f3040ccc1fffc/LICENSE.rst",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 Dataset Structure 的 problem_statement 定义；固定 test Parquet 的四条 Astropy 实例；评测仓库 LICENSE 及四个 base_commit 的 LICENSE.rst",
+        "finding": "四例的 problem_statement 与固定测试数据逐字一致，覆盖记录的完整问题陈述字段。MIT 对应评测工具，BSD-3-Clause 对应 Astropy 基线源码；固定数据卡没有为 GitHub 问题文本单列许可。WCS 样例原字段含截图外链。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench/resolve/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/README.md",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE",
+        "https://raw.githubusercontent.com/astropy/astropy/3832210580d516365ddae1a62071001faf94d416/LICENSE.rst",
+        "https://raw.githubusercontent.com/astropy/astropy/b6769c18c0881b6d290e543e9334c25043018b3f/LICENSE.rst",
+        "https://raw.githubusercontent.com/astropy/astropy/43ce7895bb5b61d4fab2f9cc7d07016cf105f18e/LICENSE.rst",
+        "https://raw.githubusercontent.com/astropy/astropy/3a0cd2d8cd7b459cdc1e1b97a14f3040ccc1fffc/LICENSE.rst",
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四条 Astropy 案例均来自原始 SWE-bench 的固定 test 集，展示完整的问题陈述字段、补丁交付方式及同题检查数量。可直接查原 issue；未附参考补丁或运行记录。",
+        "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/SWE-bench/SWE-bench/tree/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data",
+          "https://github.com/astropy/astropy/issues/11446",
+          "https://github.com/astropy/astropy/issues/11862",
+          "https://github.com/astropy/astropy/issues/11547",
+          "https://github.com/astropy/astropy/issues/12981"
+        ]
+      },
+      "observed": {
+        "location": "固定 test Parquet 的四个站内 instance_id：problem_statement、repo、base_commit；站内 samples.json",
+        "finding": "四条本地记录均出自各自卡片指定的固定 test 文件。repo、base_commit 和完整问题陈述字段与原表一致；站内未收录参考补丁或测试实现。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SWE-bench/SWE-bench/blob/c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "核心指标是在指定 split 中被评测器判为完全解决的任务比例（resolved rate）。固定实现的 PASS_AND_FAIL 模式要求 FAIL_TO_PASS 修复测试和 PASS_TO_PASS 回归检查均获满分。评测器将 PASSED 和预期失败（XFAIL）计作通过，跳过（SKIPPED）仅在 PASS_TO_PASS 中计作维持。分数受 agent scaffold、模型输入上下文、工具权限、生成预算、patch 提交规则、容器镜像、测试超时及 evaluator 版本影响；比较时必须标注这些实验配置。论文早期结果只对应论文中的模型、运行参数和历史数据/harness，不可作为当前榜单成绩。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2310.06770",
+          "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.2 Task Formulation 与附录 Evaluation metrics；固定提交 grading.py 的 test_passed、test_maintained、get_eval_tests_report、get_resolution_status",
+        "finding": "指定 split 中完全解决的任务占比越高越好。PASS_AND_FAIL 下两组比例均须为 1 才记 FULL。PASSED 与 XFAIL 两组均可计过，SKIPPED 仅能作为 PASS_TO_PASS 保持。论文成绩对应其采样、输入上下文、运行器及评测配置。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2310.06770",
+        "https://github.com/SWE-bench/SWE-bench/blob/main/docs/reference/harness.md",
+        "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py"
+      ],
+      "reason": null
+    }
+  ]
+}

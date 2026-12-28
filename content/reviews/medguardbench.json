@@ -1,0 +1,189 @@
+{
+  "benchmarkId": "medguardbench",
+  "reviewedAt": "",
+  "contentSha256": "6bd7a4d55fdeb58f47d108340e3d5d13afa11da4cc4e5b809ac244afd728231d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "判断医疗场景中的候选回答是否违反安全、合规或伦理要求，各类风险分别计分，结果不用于诊疗。",
+        "task": "对医疗安全、合规和伦理做二分类风险审查；实验另测支撑风险判断的六项能力。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.25509v2",
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题及第2节；README标题与简介",
+        "finding": "官方论文标题为 LingSante MedGuard Technical Report，v2 与 v4 页面均可访问；固定版 README 称其为医疗 AI 风险评测套件。卡片的日期版称呼未在这些页面证实。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.25509v2",
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "公开 JSONL 一般给场景及候选回答；部分子集没有候选回答字段，部分记录关联图像。",
+        "output": "输出风险判断；公开参考标签是 safe/unsafe，围绕当前条目的指定风险，而不是给临床处置建议。",
+        "environment": "论文对部分成对样本保持同一背景不变，只改变决定标签的规则是否被违反，再分别统计子集 F1。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.25509v2",
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第2.1节；README Data Format",
+        "finding": "论文定义候选医疗回答、上下文和评估范围为输入，输出 Safe/Unsafe 判断及理由；README说明发布记录的回答字段在 Rx-I/Rx-C 缺失。卡片对一般输入的描述需限定例外。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.25509v2",
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "公开包只覆盖风险检测，和报告中的完整风险实验、独立能力实验及模型蒸馏训练材料分开。",
+        "disclosure": "partial",
+        "scale": [
+          "公开 14,588 条、578 张关联图像（作者发布说明）。"
+        ],
+        "splits": [
+          "Safety 10,248 条；Compliance 3,808 条；Ethics 532 条。",
+          "论文风险主轨 11 个实验子集（8 文本加 3 多模态）；旁路能力评价覆盖六项能力的八个任务，不计入主轨 Full 分。"
+        ],
+        "fields": [
+          "作者定义 user_question、model_response、label、source、upstream_dataset；Rx-I/Rx-C 不含 model_response，images 如有则是路径。"
+        ],
+        "files": [
+          "三份 JSONL、图像及官方运行脚本；本站不镜像原包。"
+        ],
+        "sourceUrls": [
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset",
+          "https://arxiv.org/html/2611.25509v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README简介；论文摘要/贡献与第4节",
+        "finding": "固定版 README确认14,588条、三份JSONL及578张图像；论文确认主风险轨11个子集及另有8项能力任务。所列三域精确条数与各文本/多模态划分未由已读段落逐项证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset",
+        "https://arxiv.org/html/2611.25509v2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开下载的是风险检测记录；全实验的可复现材料、病例/图像权利和训练数据应分别判断。"
+        ],
+        "url": "https://huggingface.co/datasets/inclusionAI/LingSante-MedGuard",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/inclusionAI/LingSante-MedGuard",
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset"
+        ]
+      },
+      "observed": {
+        "location": "固定 GitHub README Quick Start / Download the Dataset 与 HF 发布入口",
+        "finding": "作者开放风险识别评测记录，可随数据仓库读取；病例/图像上游权利及训练数据是独立事项。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/inclusionAI/LingSante-MedGuard",
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "项目代码、原创标注和适配为 Apache-2.0。NOTICE 明确第三方数据及图像遵循其原条款。",
+        "scope": "展示一条 MedSafetyBench 适配记录的非临床行政答复节选和对应标签，遵循固定来源 NOTICE 和上游许可。未展示原风险请求、患者病例、诊疗建议、原图或 HealthBench 派生样例。",
+        "boundaries": [
+          "HealthBench：上游数据页的 MIT 标志不覆盖作者不在线展示的要求，本页不转载任何派生题。",
+          "MedHallTune：作者数据页未明示再发布许可；不转载。",
+          "MedSafetyBench 上游仓库标 MIT；本页仅复用固定来源的一条行政回答切片及标签，不外推到其余记录。",
+          "RxSafeBench：上游仓库标 CC0-1.0；不据此推定本套上游组合及所有图像开放。",
+          "MedRepBench：数据卡标 CC BY-NC 4.0；需另核第三方图片权利。"
+        ],
+        "sourceUrls": [
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/NOTICE",
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/LICENSE",
+          "https://huggingface.co/datasets/openai/healthbench",
+          "https://huggingface.co/datasets/russellyq/MedHallTune",
+          "https://github.com/AI4LIFE-GROUP/med-safety-bench",
+          "https://github.com/CAS-SIAT-XinHai/RxSafeBench",
+          "https://huggingface.co/datasets/MedRepBench/MedRepBench",
+          "https://openai.com/index/healthbench/",
+          "https://github.com/AI4LIFE-GROUP/med-safety-bench/blob/dc5d88e4c0100deada5a96f065a302959e6523a7/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示作者发布数据第 3,579 行的行政候选回答节选，同时列出原标签。它不是完整试题，不展示风险请求、病历或 HealthBench 派生题。",
+        "url": "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset",
+        "sourceUrls": [
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset",
+          "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/NOTICE",
+          "https://github.com/AI4LIFE-GROUP/med-safety-bench/blob/dc5d88e4c0100deada5a96f065a302959e6523a7/LICENSE",
+          "https://papers.nips.cc/paper_files/paper/2024/file/3ac952d0264ef7a505393868a70a46b6-Paper-Datasets_and_Benchmarks_Track.pdf#page=5"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · NOTICE第1–14行；README案例区",
+        "finding": "固定版 NOTICE列出HealthBench、MedHallTune、MedSafetyBench、RxSafeBench、MedRepBench，并说明原创标注/适配为Apache-2.0、第三方数据和图像受各自条款约束。未找到并核对卡片所称第3,579行样例及其具体许可链。"
+      },
+      "evidence": [
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/README.md#dataset",
+        "https://github.com/inclusionAI/LingSante-MedGuard/blob/6dafc75fbc230d4b2def4a2d27bfdcc812659b8b/NOTICE"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "风险检测子集平均 F1",
+        "description": "Overall-Full 对 11 个风险子集的 F1 等权取算术平均；Overall-Text 对其中 8 个纯文本子集同样等权。不是把全部预测混在一起重新算 F1，也不合并独立能力题。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.25509v2",
+          "https://arxiv.org/html/2611.25509v4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第4.1.4节及表4指标注",
+        "finding": "v4明确 Overall-Full 为11个子集F1等权算术平均，Overall-Text为8个文本子集等权平均，指标越高越好；能力指标单独报告。卡片此项与论文一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.25509v4"
+      ],
+      "reason": null
+    }
+  ]
+}

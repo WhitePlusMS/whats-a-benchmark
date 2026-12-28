@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "browsecomp",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "e87144ea683da218f22714dfcebb9705e618106054b0c6112384e63117d6bf83",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个答案唯一却极难查到的短问题，让它自己反复搜索、把散落在各网页的线索串起来，最后核对短答案。",
+        "task": "浏览网络寻找分散证据，给出与参考答案匹配的简洁答案。",
+        "sourceUrls": [
+          "https://openai.com/index/browsecomp/",
+          "https://arxiv.org/abs/2504.12516",
+          "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 About the BrowseComp benchmark；原论文摘要与 §2.1",
+        "finding": "题目刻意从短小、唯一且易核验的答案反向构造，要求代理反复浏览，从多个网站拼合证据，最后提交短答并比对参考答案。"
+      },
+      "evidence": [
+        "https://openai.com/index/browsecomp/",
+        "https://arxiv.org/abs/2504.12516",
+        "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一道需要查找具体事实的自然语言问题。",
+        "output": "按官方提示给出解释、简短答案和置信度。评测器另读参考答案用于判分。",
+        "environment": "评测脚本调用外部传入的模型。能否浏览网页、使用哪些搜索工具，取决于模型和运行配置。",
+        "sourceUrls": [
+          "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+          "https://openai.com/index/browsecomp/"
+        ]
+      },
+      "observed": {
+        "location": "官方脚本 QUERY_TEMPLATE、BrowseCompEval.__call__ 与发布页 Performance",
+        "finding": "脚本从记录读取问题和参考答案，用问题构造提示，让外部传入的 sampler 作答，再用参考答案判分。提示要求解释、明确答案和置信度。发布页同时报告了有浏览和无浏览能力的模型。"
+      },
+      "evidence": [
+        "https://openai.com/index/browsecomp/",
+        "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方发布题数为 1,266；完整记录通过加密数据交付，评测代码可公开浏览。",
+        "disclosure": "partial",
+        "scale": [
+          "1,266 道浏览研究问题。",
+          "AA Search Index：从原版 1,266 题中抽取困难 200 题（n200），不代表完整原版。"
+        ],
+        "splits": [
+          "官方 CSV 是 1,266 条记录的评测池；未定义独立训练集、验证集。"
+        ],
+        "fields": [
+          "官方 CSV 四列：problem、answer、problem_topic、canary。"
+        ],
+        "files": [
+          "simple-evals 仓库提供 browsecomp 评测实现。",
+          "题目文件以加密记录随官方加载流程提供，不作为普通明文数据表发布。"
+        ],
+        "sourceUrls": [
+          "https://openai.com/index/browsecomp/",
+          "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+          "https://github.com/openai/simple-evals#evals",
+          "https://artificialanalysis.ai/methodology/search-api#browsecomp"
+        ]
+      },
+      "observed": {
+        "location": "发布页首段；官方评测脚本所指向的 CSV 表头及记录计数；AA Search API 方法页 Index Components 与 BrowseComp",
+        "finding": "不读取明文题库，解析原版发布 CSV 得 1,266 条记录，列名是 problem、answer、problem_topic、canary。官方把这些题作为评测池提供。AA 方法页把 n200 定义为从完整 1,266 题中选出的困难 200 项。",
+        "scaleNumbers": [
+          "1266",
+          "1266",
+          "200",
+          "200"
+        ]
+      },
+      "evidence": [
+        "https://openai.com/index/browsecomp/",
+        "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+        "https://github.com/openai/simple-evals#evals",
+        "https://artificialanalysis.ai/methodology/search-api#browsecomp"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方介绍页与评测代码公开；题目数据以加密形式提供，需按官方实现加载。"
+        ],
+        "url": "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv",
+        "sourceUrls": [
+          "https://openai.com/index/browsecomp/",
+          "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+          "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
+        ]
+      },
+      "observed": {
+        "location": "官方 Blob CSV 的公开响应、simple-evals 中 BrowseCompEval 的数据来源、发布页防泄漏说明",
+        "finding": "介绍页、评测代码及加密 CSV 均可通过公开入口访问。文件表头可以直接核对，问题与答案则按官方评测加载方式处理。"
+      },
+      "evidence": [
+        "https://openai.com/index/browsecomp/",
+        "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+        "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "作者请求不在线公开计分池题目；评测代码的许可证不等于题库转载授权。",
+        "scope": "只保留作者单列的创题演示：中文题意、必要原文短引与参考答案。",
+        "boundaries": [
+          "不展示或复制BrowseComp数据集题目。",
+          "不把创题示例标成正式数据集记录。"
+        ],
+        "sourceUrls": [
+          "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=2",
+          "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3"
+        ]
+      },
+      "observed": {
+        "location": "论文第 2 页 Table 1 题库披露请求；第 3 页 §2.1 创题示意；本地单条样例",
+        "finding": "作者请求避免公开计分题的明文或图像。本站样例引用的是 §2.1 说明创题方法的文字，附中文说明和参考答案；样例明确标注其来源为创题说明。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=2",
+        "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "仅展示作者论文第 3 页的创题方法演示，不把它当作正式计分题。",
+        "url": "https://openai.com/index/browsecomp/",
+        "sourceUrls": [
+          "https://openai.com/index/browsecomp/",
+          "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3",
+          "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=2"
+        ]
+      },
+      "observed": {
+        "location": "论文第 3 页 §2.1 Challenging to answer 段；本地 official-case-browsecomp",
+        "finding": "本地短引与论文创题方法段落匹配，介绍如何把一篇论文的已知答案反构成难搜索的问题。样例元数据标为创题演示。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf#page=3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "用模型判分器比较简短答复和参考答案；正确题数除以评测题数。论文另外研究多次采样和聚合，不等同单次准确率。Deep Research 曾针对 BrowseComp 训练，发布页成绩不应视为完全同条件对照。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://openai.com/index/browsecomp/",
+          "https://arxiv.org/abs/2504.12516"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 Performance、test-time compute/aggregation 及 Deep Research 训练说明；论文章节 Evaluation",
+        "finding": "模型裁判按参考答案判断短答正确性，汇总得到正确题数占比。多样本聚合另行报告。发布方明确说明 Deep Research 曾在此类任务上接受针对性训练，并指出该项适用的比较限制。"
+      },
+      "evidence": [
+        "https://openai.com/index/browsecomp/",
+        "https://arxiv.org/abs/2504.12516"
+      ],
+      "reason": null
+    }
+  ]
+}

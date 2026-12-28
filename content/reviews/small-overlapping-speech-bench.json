@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "small-overlapping-speech-bench",
+  "reviewedAt": "",
+  "contentSha256": "780258d77ac0919ca0a4f12d69f2244f0274f5b79ceeb3c0a63e27479de5cbcf",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把三段不同语言的朗读混成一条单声道音频同时播放，看 AI 能听回多少实词，以及能否报出同时有几个人在说话。",
+        "task": "转写由三名说话人以不同语言同时朗读形成的混音语音，并评估重叠语音识别表现。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+          "https://arxiv.org/abs/2012.03411"
+        ]
+      },
+      "observed": {
+        "location": "官方数据 README 的信号构造与 Metrics",
+        "finding": "三种语言的说话人朗读混为单声道音频，评估恢复的内容词和可辨识说话者数量。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "单声道、16 kHz 的 MP3 重叠语音片段。",
+        "output": "识别文本；支持分轨的系统可提交逐说话人文本，支持报人数的系统可另报告人数。参考时间区间不直接用作内容词主分。",
+        "environment": "三路 MLS 有声书朗读混音，不是自然多人对话；按官方脚本和语言/说话人指标评分。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+          "https://arxiv.org/abs/2012.03411"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README第142–180行",
+        "finding": "三路不同语言朗读混为16 kHz单声道MP3；带逐人文本、语言和时间标注。卡片把逐说话人提交和人数报告描述为可选输出，官方页未规定为统一提交格式。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "数据卡公开 test 音频、元数据、参考转写和评测文件。",
+        "disclosure": "complete",
+        "scale": [
+          "100 段；每段 3 名说话人、3 种语言，参考标注时长约 14.19–27.68 秒，播放器显示的是 MP3 容器时长。",
+          "100 条标注中，89 条的三路时间区间同时有交集；并非每段从头到尾都三人同时朗读。"
+        ],
+        "splits": [
+          "test。"
+        ],
+        "fields": [
+          "clip_id、duration、num_speakers、languages、speaker id/language/src_speaker_id/time interval/transcript、audio_file。"
+        ],
+        "files": [
+          "data/clip_000.mp3–clip_099.mp3、metadata.jsonl、ground_truth.jsonl、评测脚本、metrics.json。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/ff83755c3dc4967732956337e4c5036070a5f68e/ground_truth.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README第135–160、206–214行",
+        "finding": "官方确认100段、各三位说话人、单一test划分及六种语言；卡片称89段三路区间有交集、时长范围14.19–27.68秒，未由已访问页面逐条数据核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 HF 数据卡、记录 viewer、文件列表、音频文件和评测材料公开可访问；卡片列出 100 行和约 67.1 MB 总文件大小。官网 README 可查看加载方式与机器可读 ground-truth schema。"
+        ],
+        "url": "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1071 字符附近 · huggingface.co/datasets",
+        "finding": "无需登录即可读取该说明页，文中含 huggingface.co/datasets。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "数据卡声明 CC BY 4.0，并说明继承 Multilingual LibriSpeech 的同一许可。",
+        "scope": "许可适用于该发布数据及其标注；再发布时注明 LAION/上传者、MLS 来源和 CC BY 4.0。",
+        "boundaries": [
+          "标明对音频所作的剪辑或转码，不暗示 LAION 或 Meta 为本站背书。",
+          "clip_000 与 clip_001 是带参考答案的公开 test 样例，不能称为隐藏评测题。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+          "https://huggingface.co/datasets/facebook/multilingual_librispeech"
+        ]
+      },
+      "observed": {
+        "location": "固定数据 README 的 License 与上游 Multilingual LibriSpeech 数据卡",
+        "finding": "混音集标 CC BY 4.0，README 指明沿用上游 MLS 的同一许可；本站展示带归属的公开音频案例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+        "https://huggingface.co/datasets/facebook/multilingual_librispeech"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "三段官方重叠朗读混音可切换播放。参考结果列出语言、区间和逐人转写，原始记录保留完整官方字段。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/ff83755c3dc4967732956337e4c5036070a5f68e/ground_truth.jsonl",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+          "https://huggingface.co/datasets/facebook/multilingual_librispeech"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 clip_002（171 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/resolve/ff83755c3dc4967732956337e4c5036070a5f68e/ground_truth.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "内容词召回率 / 说话人数误差",
+        "description": "主分是 300 条说话人参考句的内容词召回率均值，按作者定义统计长度至少 3 的词，不依赖全局词序。单人达到 30% 计为捕获；捕获人数与模型实际报出的人数分开统计。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md",
+          "https://arxiv.org/abs/2012.03411",
+          "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/RESULTS.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Evaluation 的 per-speaker content recall、capture 与 speaker count",
+        "finding": "以 300 条说话人参考句为单位，计算长度至少为 3 的内容词的无序召回并取均值；单人 recall 达 30% 算捕获，模型显式人数另记。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/laion/small-overlapping-speech-bench/blob/main/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

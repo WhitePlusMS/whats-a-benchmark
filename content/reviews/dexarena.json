@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "dexarena",
+  "reviewedAt": "",
+  "contentSha256": "8ac209e69d7977df2825abfd935e2b04616ac8e980877cc8e71081c8a380e5ea",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "机器人要分步骤备餐或组装家具，评分看完成了哪些步骤、整件事是否做成，以及换个场景还能否完成。",
+        "task": "在不同环境中执行并组合抓取、开合和双臂协调等阶段，完成指定的长流程操作。",
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/",
+          "https://arxiv.org/abs/2611.02629"
+        ]
+      },
+      "observed": {
+        "location": "官方 DexArena 项目页的 Skill Composition、Visual Generalization 及任务列表",
+        "finding": "将抓取、开合、协调等阶段组织成长任务，包括备餐和桌面家具组装；分别考查阶段执行、跨新场景迁移和完整任务成功。"
+      },
+      "evidence": [
+        "https://sipair-elastic.github.io/DexArena-website/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "指定的阶段或长流程灵巧操作任务，以及对应仿真场景、相机观测和机器人状态。",
+        "output": "控制机械手执行阶段技能或组合完整动作序列；按物理成功条件分别评估阶段、跨场景和完整任务。",
+        "environment": "基于 SAPIEN 的物理仿真，含单臂与双臂、多种末端执行器。",
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/",
+          "https://arxiv.org/abs/2611.02629"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要第69–70行；附录A.5第440–465行；GETTING_STARTED任务说明",
+        "finding": "仿真灵巧操作、阶段与长流程任务及物理成功条件有依据；卡片把观测统一概括为相机与状态，但具体策略输入因基线而异，不能视为统一接口。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2611.02629"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "10 个长流程任务和 30 个阶段任务。",
+        "disclosure": "partial",
+        "scale": [
+          "10 个长流程任务和 30 个阶段任务。",
+          "官方发布集：每个阶段 100 条可重放成功的遥操作演示，共 3,000 条、约 9.1 小时。"
+        ],
+        "splits": [
+          "官方区分发布集 data 与额外审核记录 data_append；这里不推断它们是训练/验证划分。"
+        ],
+        "fields": [
+          "发布集包含按机械手和任务组织的遥操作轨迹及多视角视频；追加集为其余经审核轨迹，仅含状态。"
+        ],
+        "files": [
+          "官方数据集说明包含各阶段遥操作轨迹、状态及多视角视频；具体文件访问受控。"
+        ],
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/",
+          "https://arxiv.org/abs/2611.02629",
+          "https://huggingface.co/datasets/SIPAIR/DexArena",
+          "https://arxiv.org/html/2611.02629"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第69行、附录A.5第462–465行；数据集卡第68–70行",
+        "finding": "10个长流程、30个阶段及每阶段100条可回放演示、共3000条得到支持。data_append是其余审核轨迹，不是训练/验证划分；卡片称约9.1小时亦见官网。",
+        "scaleNumbers": [
+          "10",
+          "30",
+          "100",
+          "3000",
+          "9.1"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SIPAIR/DexArena"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "项目网站和代码公开；Hugging Face 数据仓库需登录并同意访问条件才能读取文件。"
+        ],
+        "url": "https://huggingface.co/datasets/SIPAIR/DexArena",
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/",
+          "https://huggingface.co/datasets/SIPAIR/DexArena",
+          "https://huggingface.co/datasets/SIPAIR/DexArena/blob/f949677d5a51436813fab4f77c57772f44bf1226/data/sharpa/CabinetPouringOpenCabinet-Sharpa-v1/meta/info.json"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1484 字符附近 · Download",
+        "finding": "无需登录即可读取该说明页，文中含 Download。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://sipair-elastic.github.io/DexArena-website/"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "DexArena 项目网站标注 CC BY 4.0。",
+        "scope": "本站所展示的项目网站阶段演示视频按网站所列许可署名；其他数据、模型与第三方资源另行核对。",
+        "boundaries": [
+          "视频为人工遥操作阶段示范，不代表完整任务或模型成绩。"
+        ],
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 878",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://sipair-elastic.github.io/DexArena-website/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内提供官网遥操作阶段演示和论文任务条件；受控轨迹文件未取得，不将演示视作模型评测成绩。",
+        "url": "https://sipair-elastic.github.io/DexArena-website/",
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/",
+          "https://arxiv.org/html/2611.02629"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 项目页第92–93、126–162行；论文任务及许可信息",
+        "finding": "OpenLaptop和开包取苹果均为官方任务示例；项目页标CC BY 4.0。但卡片没有逐项证明所用缩短视频片段及其具体素材适用该许可，不能确认案例复用许可。"
+      },
+      "evidence": [
+        "https://sipair-elastic.github.io/DexArena-website/"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "评测指标",
+        "description": "分别报告阶段执行、跨场景泛化和完整任务成功率；需注明场景和策略配置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://sipair-elastic.github.io/DexArena-website/",
+          "https://arxiv.org/abs/2611.02629"
+        ]
+      },
+      "observed": {
+        "location": "官方项目页 Evaluation、Visual Generalization 与长任务演示",
+        "finding": "发布方分别度量单阶段、跨场景迁移和长任务成功，阶段及完整任务按各自物理成功条件判断；比较需注明场景和策略。"
+      },
+      "evidence": [
+        "https://sipair-elastic.github.io/DexArena-website/"
+      ],
+      "reason": null
+    }
+  ]
+}

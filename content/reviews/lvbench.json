@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "lvbench",
+  "reviewedAt": "",
+  "contentSha256": "703f31e6dc0fbb6367ac6d54e93df64af854933a0ea7448c17496bfeaeb0dde6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段长达一两小时的视频和一道题，要它找到某个时刻的画面细节，或联系起相隔很远的片段，答对才得分。",
+        "task": "根据超长视频回答理解问题。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.08035"
+        ]
+      },
+      "observed": {
+        "location": "LVBench 原论文 §2、Figure 4",
+        "finding": "使用最长约一两小时的视频和选择问答，考查短时细节定位、跨片段联系和整体理解，按答案正确性评价。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.08035"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "长视频及对应问题和候选答案；题目可要求定位某一时间片段、理解跨时段事件或综合视频内容。",
+        "output": "选择与视频内容相符的答案选项；官方按问答正确率统计。",
+        "environment": "原视频由 YouTube 等第三方托管；复现实验时需要对齐视频获取、帧采样及上下文配置。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.08035",
+          "https://github.com/zai-org/LVBench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者 README 的介绍、下载及评测段；作者数据 JSONL",
+        "finding": "作者定义为长视频理解与信息提取，题目为选择题，标注含视频 ID、问题、选项、答案和时间参考；卡片契约大体吻合。"
+      },
+      "evidence": [
+        "https://github.com/zai-org/LVBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "作者发布的固定问答索引含 103 段长视频、1,549 道题；原视频由各自的第三方来源托管。",
+        "disclosure": "partial",
+        "scale": [
+          "103 段视频、1,549 道题，覆盖六种长视频理解能力。固定索引最长约 140 分钟。"
+        ],
+        "splits": [
+          "作者原始 JSONL 按视频组织；第三方镜像的扁平问答分组名为 test。"
+        ],
+        "fields": [
+          "key",
+          "type",
+          "video_info",
+          "qa[].uid",
+          "qa[].question",
+          "qa[].answer",
+          "qa[].question_type",
+          "qa[].time_reference"
+        ],
+        "files": [
+          "作者 video_info.meta.jsonl：一行一个视频，qa 数组内包含按 uid 定位的问题。",
+          "原视频单独由第三方托管。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.08035",
+          "https://github.com/zai-org/LVBench",
+          "https://huggingface.co/datasets/DongfuJiang/LVBench/blob/1fd9b4adfccf317555c5718812ca1c6b94464aa7/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/zai-org/LVBench/blob/0caedb92002cc268bad486449e551c76f0485670/video_info.meta.jsonl#L1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文数据统计；作者 Hugging Face 数据集页 split 概览",
+        "finding": "论文搜索结果报告 103 段视频、1,549 组问答；作者数据页当前展示 train 7 rows，无法据此核实卡片所述固定版本完整规模与 test 划分。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.08035"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者 JSONL 提供正式问答标注；第三方镜像查看器可对照站内旧样例字段。视频沿用各自权利人的公开入口。"
+        ],
+        "url": "https://huggingface.co/datasets/DongfuJiang/LVBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/DongfuJiang/LVBench/blob/1fd9b4adfccf317555c5718812ca1c6b94464aa7/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/zai-org/LVBench",
+          "https://huggingface.co/datasets/zai-org/LVBench/blob/0caedb92002cc268bad486449e551c76f0485670/video_info.meta.jsonl#L1"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · zai-org/LVBench",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zai-org/LVBench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "原作者 LVBench 仓库声明数据集为 CC BY-NC-SA 4.0、仅限学术研究；第三方镜像数据卡标注 MIT，两者许可标记不一致。",
+        "scope": "本站展示题目标注节选；视频归第三方权利人，未在站内转载。",
+        "boundaries": [
+          "使用题目应核对作者版本及许可差异，遵守原作者非商业、相同方式共享要求；不得将镜像标记扩展至原视频。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/DongfuJiang/LVBench/blob/1fd9b4adfccf317555c5718812ca1c6b94464aa7/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/DongfuJiang/LVBench",
+          "https://github.com/zai-org/LVBench"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1450",
+        "finding": "从资料中检出许可标记 CC-BY-NC-SA-4.0 license。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/zai-org/LVBench"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可查看同一小时长视频的两条不同任务：开头字幕定位与中段实体计数。两题都有 Netflix 原视频定位，未搬运原片。",
+        "url": "https://huggingface.co/datasets/DongfuJiang/LVBench/blob/1fd9b4adfccf317555c5718812ca1c6b94464aa7/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/DongfuJiang/LVBench/blob/1fd9b4adfccf317555c5718812ca1c6b94464aa7/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · lvbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Question-answer accuracy",
+        "description": "论文以问答准确率衡量模型对长视频问题的回答表现。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.08035",
+          "https://github.com/zai-org/LVBench"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 论文以问答准确率衡量模型对长视频问题的回答表现。",
+        "finding": "第 4.4 节按视频类别给出准确率及 Overall 数值。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.08035"
+      ],
+      "reason": null
+    }
+  ]
+}

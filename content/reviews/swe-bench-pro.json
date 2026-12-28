@@ -1,0 +1,220 @@
+{
+  "benchmarkId": "swe-bench-pro",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "c3dfade7167baffe3f046668c198249207ffefd15b6ee7160ff86908418efd99",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 固定的代码库版本和一份 PR 改写成的需求说明，实现跨多个文件的改动；补丁须过新增测试与回归测试。",
+        "task": "在固定代码库版本中解决较长程软件工程问题，并提交通过任务测试的补丁。",
+        "sourceUrls": [
+          "https://scale.com/blog/swe-bench-pro",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/README.md",
+          "https://arxiv.org/abs/2509.16941",
+          "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+          "https://github.com/scaleapi/SWE-bench_Pro-os",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
+          "https://arxiv.org/html/2509.16941",
+          "https://raw.githubusercontent.com/scaleapi/SWE-bench_Pro-os/main/v2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.2 Task Specification；V2 README 的 Layout",
+        "finding": "任务来自真实 PR，经整理后提供问题、需求与接口说明以及固定的修复前代码库。agent 交付代码差异，任务检查要求新增测试验证目标行为、回归测试保持已有行为。项目面向较长程、可涉及多文件的修改。"
+      },
+      "evidence": [
+        "https://scale.com/blog/swe-bench-pro",
+        "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+        "https://arxiv.org/html/2509.16941"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "固定 base commit 的代码库，以及由 PR 描述、需求和接口说明组成的 instruction.md。",
+        "output": "代码差异 patch。",
+        "environment": "V2 使用 Harbor verifier 检查 F2P/P2P；锁定协议限制网络并设 50 分钟任务预算。其他运行须注明 scaffold、工具、预算及重评分方式。",
+        "sourceUrls": [
+          "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+          "https://arxiv.org/abs/2509.16941",
+          "https://github.com/scaleapi/SWE-bench_Pro-os",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro"
+        ]
+      },
+      "observed": {
+        "location": "V2 README 的 Layout、Quick start 与 Locked evaluation protocol",
+        "finding": "Harbor 的 instruction.md 是 agent 可见的 PR 描述、需求和接口提示，工作区基于对应 base commit。锁定协议要求 agent 阶段限制网络、每题预算 50 分钟并捕获 diff，随后在干净镜像重放 diff，由 verifier 做修复和回归检查。"
+      },
+      "evidence": [
+        "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "SWE-bench Pro 有公开 V1/V2 数据与独立 HARD-51 子集；V2 是当前默认版本。",
+        "disclosure": "partial",
+        "scale": [
+          "初始研究共 1,865 项：731 项公开、858 项留出、276 项商业。",
+          "公开 V2 共 642 项；HARD-51 是其中 51 项，不另加到总数。"
+        ],
+        "splits": [
+          "2026-02-23 的公开数据快照保留为 v1/test（731 项）。",
+          "2026-09-22 的 V2 为 default/test（642 项），剔除了 V1 中 89 项。hard/test 是 V2 子集。"
+        ],
+        "fields": [
+          "V2：repo、instance_id、base_commit、patch、test_patch、problem_statement、requirements、interface、repo_language、fail_to_pass、pass_to_pass、镜像字段、hard、version。"
+        ],
+        "files": [
+          "instruction.md、task.toml、Dockerfile、参考方案和 verifier 文件。"
+        ],
+        "sourceUrls": [
+          "https://scale.com/blog/swe-bench-pro",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/README.md",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet",
+          "https://arxiv.org/abs/2509.16941",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
+          "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Scale 官方发布文 A Benchmark to Meet Today’s Coding Needs；固定 HF README 的三个 config 及 default/test Parquet；V2 README 的 Layout 和 HARD-51",
+        "finding": "初始发布统计 1,865 项，分别为公开 731、留出 858、商业 276。固定 V2 default/test 的 Parquet 实读为 642 行，其中 hard 为真的有 51 行，HARD-51 为内含子集。固定数据卡单列 v1/test、default/test、hard/test，表结构含固定提交、说明、要求、接口、镜像、补丁和两组测试字段。",
+        "scaleNumbers": [
+          "1865",
+          "731",
+          "858",
+          "276",
+          "2",
+          "642",
+          "51",
+          "51"
+        ]
+      },
+      "evidence": [
+        "https://scale.com/blog/swe-bench-pro",
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/README.md",
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet",
+        "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "V1 的 731 题与 V2 的 642 题、任务目录、容器镜像及评测代码均由 Scale AI 公开提供；HARD-51 可作为 V2 hard config 取得。论文所述 held-out 12 仓库与商业 18 仓库并未公开题目，不能将其成绩或总数误报为可下载公开 split。V2 公开镜像为 Linux/amd64；官方说明可匿名拉取。"
+        ],
+        "url": "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
+          "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+          "https://arxiv.org/abs/2509.16941"
+        ]
+      },
+      "observed": {
+        "location": "官方 HF 的 configs 和 License；V2 README 的 Layout、Quick start；初始论文摘要",
+        "finding": "公开 HF 的 v1、default 和 hard 分别提供 731、642 和 51 行。官方 V2 仓库提供 Harbor 任务目录、评核工具和匿名可拉取的 Linux/amd64 镜像说明。论文另列 12 个留出仓库和 18 个商业仓库，两个部分没有公开列在可下载 config 中。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
+        "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+        "https://arxiv.org/abs/2509.16941"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "Scale 的评测工具采用 MIT；NodeBB、Ansible、Flipt 和 Navidrome 的案例基线源码均采用 GPL v3。固定数据卡说明，任务内容仍受各上游仓库相应许可约束。",
+        "scope": "四条案例保留完整的题面、需求和接口字段，以及任务定位信息、同题检查数量和中文说明。参考补丁、测试实现、镜像和运行结果未收录。",
+        "boundaries": [
+          "各案例的源码许可对应各自的基线提交。题面及其他第三方内容没有统一的再发布许可说明。",
+          "未运行样例或复现官方成绩。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/README.md",
+          "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/LICENSE",
+          "https://github.com/NodeBB/NodeBB/blob/ae3fa85f40db0dca83d19dda1afb96064dffcc83/LICENSE",
+          "https://github.com/ansible/ansible/blob/dcc5dac1846be3bf6e948a2950b93477b9193076/COPYING",
+          "https://github.com/flipt-io/flipt/blob/11775ea830dd27bccd3e28152309df91d754a11b/LICENSE",
+          "https://github.com/navidrome/navidrome/blob/c72add516a0f260e83a289c2355b2e74071311e0/LICENSE",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定 V2 数据卡 README 第 245–249 行 License；Scale 工具仓库 LICENSE；四条样例各自 base_commit 的 LICENSE 或 COPYING；V2 default/test Parquet",
+        "finding": "数据卡将工具的 MIT 与任务内容的上游许可区分。四个基线源码许可文件均为 GPL v3；四条本地记录完整匹配固定 Parquet 的 problem_statement、requirements、interface 三列，未带补丁或测试实现。题面及第三方内容保留各自的权利边界。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/README.md",
+        "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/LICENSE",
+        "https://github.com/NodeBB/NodeBB/blob/ae3fa85f40db0dca83d19dda1afb96064dffcc83/LICENSE",
+        "https://github.com/ansible/ansible/blob/dcc5dac1846be3bf6e948a2950b93477b9193076/COPYING",
+        "https://github.com/flipt-io/flipt/blob/11775ea830dd27bccd3e28152309df91d754a11b/LICENSE",
+        "https://github.com/navidrome/navidrome/blob/c72add516a0f260e83a289c2355b2e74071311e0/LICENSE",
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四条案例来自公开 V2 的 default/test，涵盖四个仓库和三种语言：JavaScript（NodeBB）、Python（Ansible）和 Go（Flipt、Navidrome）。每例展示完整的题面、需求和接口字段及同题检查数量，不附参考补丁或测试实现。",
+        "url": "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 V2 default/test Parquet：按站内四条 instance_id 核对 repo、repo_language、base_commit、题面三列及 fail_to_pass / pass_to_pass",
+        "finding": "样例分别来自 NodeBB、Ansible、Flipt、Navidrome，共四个仓库、三种语言。题面、需求和接口三列逐字段相等，目标／回归检查数分别为 2／0、26／81、1／0、1／0。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/blob/2d52cb3df914a3fcf80c7f66738b3a88ae37fc50/data/default/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "主要结果是 resolved rate：成功解决的任务数除以所报 split 的任务数；论文和官方 leaderboard 还可能区分 public 与 commercial set。V2 官方要求将模型 diff 在 pristine image 中重新评分，并报告重评分结果；协议版 agent 运行结果与未锁定 harness 的结果不应只按同一 benchmark 名称直接横比。引用分数需注明 V1/V2、split/config、任务数、模型与 scaffold、工具权限/网络策略、时间预算及 grader。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+          "https://scale.com/leaderboard/swe_bench_pro_public",
+          "https://arxiv.org/abs/2509.16941",
+          "https://github.com/scaleapi/SWE-bench_Pro-os",
+          "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro"
+        ]
+      },
+      "observed": {
+        "location": "V2 README 的 Locked evaluation protocol、Sanity checks；Scale Public leaderboard 的 Evaluation Metrics、Dataset Design；原论文摘要",
+        "finding": "以所报 split 里的解决任务比例衡量表现，修复和回归测试共同判定。V2 锁定协议在干净镜像重放所有捕获的 diff，以重评分为权威成绩并公开两种结果。初始论文和 Scale 榜单分列公开及商业范围，引用成绩需标明运行协议。"
+      },
+      "evidence": [
+        "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md",
+        "https://scale.com/leaderboard/swe_bench_pro_public",
+        "https://arxiv.org/abs/2509.16941",
+        "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro"
+      ],
+      "reason": null
+    }
+  ]
+}

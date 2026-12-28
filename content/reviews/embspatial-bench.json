@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "embspatial-bench",
+  "reviewedAt": "",
+  "contentSha256": "2b7b3974a9efcc5ed1f1dd42ee2078637f71b1dead8934ac6168c92cd98b51b2",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张室内第一视角照片和一句空间关系提问，让它从四个选项里选正确的，看它能否分清上下、左右和远近。",
+        "task": "基于 Matterport3D、AI2-THOR 与 ScanNet 采集的具身室内视角图像，以四选一问答形式评估模型识别 above、under、left、right、close、far 共 6 种三维空间关系的能力。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.05756",
+          "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.2 与数据构建图；固定 README → Introduction、Evaluation",
+        "finding": "用 Matterport3D、AI2-THOR、ScanNet 的室内具身图像建四选一题，检验 above、under、left、right、close、far 六种关系。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.05756",
+        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "单张具身第一视角室内 RGB 图像（源自 MP3D、AI2-THOR 或 ScanNet）、英文空间提问及 4 个候选答案（`answer_options`）。",
+        "output": "选出唯一正确选项（对应 `answer` 索引 0–3）。",
+        "environment": "离线单图多项选择评测；论文采用 Generation（直接生成选项判定）与 Likelihood（对数概率排序）双策略评测，并已被 OpenCompass / VLMEvalKit 集成。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+          "https://arxiv.org/abs/2406.05756"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1251 字符附近 · Question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "embspatial_bench.json 收录 3,640 道人工校验的空间选择题，覆盖 2,181 张图像与 294 个物体类别。",
+        "disclosure": "complete",
+        "scale": [
+          "全集 3,640 道四选一问答（2,181 张图像、294 类物体、277 个场景边界统计），均匀覆盖 Matterport3D（1,201 题 / 928 图）、AI2-THOR（1,239 题 / 683 图）与 ScanNet（1,200 题 / 570 图），聚焦 6 类第一视角空间关系。"
+        ],
+        "splits": [
+          "Phineas476/EmbSpatial-Bench 公开评测集 embspatial_bench.json（3,640 题）以及基于 MP3D 训练集单独构建的指令微调集 embspatial_sft.json（约 25k 样本）。"
+        ],
+        "fields": [
+          "data_source、scene_id、question_id、question、relation、image（base64 编码）、answer_options、answer（0-indexed）、objects（含 name 与 bbox）。"
+        ],
+        "files": [
+          "Phineas476/EmbSpatial-Bench 托管 embspatial_bench.json 与 embspatial_sft.json；mengfeidu/EmbSpatial-Bench 托管文档与示例图。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+          "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+          "https://arxiv.org/abs/2406.05756"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 3640 问题、2181 图、294 类物体、277 场景",
+        "finding": "表 1 Overall 明列；题数和图数按三个源分别累加为 3640 与 2181，场景采用 overall 行的统计口径。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.05756"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "embspatial_bench.json 与 embspatial_sft.json 已在 Hugging Face 公开提供直接下载（单文件约 253 MB，内含 base64 编码图像）。"
+        ],
+        "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench",
+          "https://github.com/mengfeidu/EmbSpatial-Bench"
+        ]
+      },
+      "observed": {
+        "location": "HF Files：embspatial_bench.json 与 embspatial_sft.json；作者仓使用说明",
+        "finding": "匿名发布 API 无访问闸门，列出两份 JSON；作者加载格式与原调研中的内联 base64 图像记录一致。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench",
+        "https://github.com/mengfeidu/EmbSpatial-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CC-BY-4.0 · Phineas476/EmbSpatial-Bench Hugging Face 数据卡声明标注采用 CC-BY-4.0；内嵌场景图像源自 Matterport3D、AI2-THOR 与 ScanNet。",
+        "scope": "剥离内嵌 base64 图像字段，仅展示固定修订 embspatial_bench.json 中 3 条涵盖 MP3D 与 ScanNet、不同 `relation` 标签的纯文本选择题、选项与物体边界框元数据。",
+        "boundaries": [
+          "不本地转存或再分发从 Matterport3D 与 ScanNet 导出的 base64 图像，完整含图数据从官方 Hugging Face 仓库下载。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+          "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供从固定修订 embspatial_bench.json 提取且已剥离 `image` base64 载荷的 3 条纯文本 MCQ（覆盖 above、under、close 关系标签及物体 bbox 元数据）。",
+        "url": "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · embspatial-bench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "多项选择准确率（Generation / Likelihood Accuracy）",
+        "description": "分别在 Generation（直接解析模型生成的文本选项）与 Likelihood（比较 4 个候选项生成概率得分）两种协议下计算全集与 6 类空间关系的准确率；原论文人类基线准确率为 90.33%。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+          "https://arxiv.org/abs/2406.05756"
+        ]
+      },
+      "observed": {
+        "location": "固定 README → Evaluation；论文 Table 2",
+        "finding": "Generation 路径解析模型生成的选项，Likelihood 路径按候选的生成似然取答案，作者对总体及六类关系报准确率；论文表中人类基线为 90.33%。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+        "https://arxiv.org/abs/2406.05756"
+      ],
+      "reason": null
+    }
+  ]
+}

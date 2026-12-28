@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "extractbench",
+  "reviewedAt": "",
+  "contentSha256": "8483237cd79109df4b6fdfd0b41093cc6e4b9264ff57b82e57710298628937ac",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一份企业 PDF 和一份字段定义，要它填满所有记录，并指出每个值来自哪一页，再按字段值和定位判分。",
+        "task": "读同一份 PDF 和字段定义，生成符合 JSON Schema 的结构化值；有核验标注时，还可以定位来源页和区域。",
+        "sourceUrls": [
+          "https://www.extractbench.ai/",
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+          "https://arxiv.org/abs/2607.29677v1"
+        ]
+      },
+      "observed": {
+        "location": "固定 HF 数据卡 → Task、Dataset Structure；原论文摘要及 Grounding Evaluation",
+        "finding": "输入为企业 PDF 和对应 JSON Schema，输出为按 schema 组织的提取值和记录。存在核验标注时另追踪支持值的页或区域。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+        "https://arxiv.org/abs/2607.29677v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "原始 PDF 和对应 JSON Schema。不同文档的字段及列表结构不同。",
+        "output": "符合该题 JSON Schema 的结果 JSON，按需附上字段的依据页和证据框；不只是生成摘要。",
+        "environment": "评测使用作者的确定性 scorer，对齐预测与参考值，不让另一个模型评判。",
+        "sourceUrls": [
+          "https://www.extractbench.ai/",
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+          "https://arxiv.org/abs/2607.29677v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 卡片taskContract.input、output；官方论文摘要及项目文档Ground truth",
+        "finding": "官方任务是按文档及用户定义schema输出正确结构化值和来源证据；卡片称PDF与JSON Schema基本吻合，但“每值可附依据页和证据框”未由此版本材料完整确认。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2607.29677v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "基础版含 370 组文档与提取结构。short、medium、long 按文档页数划分，三组都是公开评测题，不是训练、验证和测试划分。",
+        "disclosure": "complete",
+        "scale": [
+          "370 份文档、4,869 页；325 份原始文档、45 份作者标为 synthetic 的长列表。",
+          "v1.1 增加 103 份原文档的框真值；共 339 / 370 份有定位标注。"
+        ],
+        "splits": [
+          "short：252 条，最多 10 页",
+          "medium：98 条，11–50 页",
+          "long：20 条，超过 50 页"
+        ],
+        "fields": [
+          "pdf（原始文件路径）",
+          "data_schema（输出规范）",
+          "expected_output（参考值）",
+          "field_rules（评分证据和位置）",
+          "repeated_structure（特定数组的匹配配置）"
+        ],
+        "files": [
+          "short.jsonl",
+          "medium.jsonl",
+          "long.jsonl"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3508 字符附近 · number of",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "基础版的文档、JSON Schema 和真值公开；本站不镜像含人名的文件。"
+        ],
+        "url": "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定作者 README，Data Format 与发布目录",
+        "finding": "基础发布含原始文档、目标 JSON Schema、参考输出；匿名发布接口无闸门并列文件。站内字段只说明不镜像含人名的文档。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "LlamaIndex 发布的数据集标注采用 Apache-2.0；不把该许可扩展到第三方文档版式或商标。",
+        "scope": "本站仅展示固定官方测试题里一条企业记录的原字段、参考值和评分证据。",
+        "boundaries": [
+          "不复制完整 PDF、本行以外的数据或个人姓名；不将页面内容解释为新造题或完整去标识版。",
+          "LlamaIndex 标识取自官方品牌资料，仅用于标明来源，不暗示背书。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+          "https://www.apache.org/licenses/LICENSE-2.0",
+          "https://www.llamaindex.ai/brand"
+        ]
+      },
+      "observed": {
+        "location": "固定数据发行 README 的许可章节和 short.jsonl 中第 229 条",
+        "finding": "发行方的 Apache-2.0 覆盖作者发布的标注；第三方底稿权利单列。本地展示选择记录的结构，未附原始文档图像。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认直接展示页 1 中的一行企业款项、按结构交付的要求和该行的官方核验证据；不是完整题包。 参考原始数据需下载固定 short.jsonl 后查看第 229 行。",
+        "url": "https://huggingface.co/datasets/llamaindex/ExtractBench/resolve/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/short.jsonl?download=true",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/resolve/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/short.jsonl?download=true",
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 8813 字符附近 · dataset viewer",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "统一字段值 F1 与证据定位 F1",
+        "description": "字段值用不依赖记录顺序的统一 Value F1，衡量正确值与记录完整性。证据定位单独计分，词级要求值正确且框与有效标注的 IoU ≥ 0.5；页级核对来源页。仅有核验标注的字段进入定位评分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+          "https://arxiv.org/abs/2607.29677v1"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 → Evaluation；原论文 Grounding Evaluation 与 Table 4",
+        "finding": "统一 Value F1 对正确字段与记录完整性进行顺序无关比较。定位另以页级、词级 F1 评分；词级需值正确、页正确且与标注框 IoU 至少 0.5，仅有可核验证据的数据进入定位评分。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/llamaindex/ExtractBench/blob/f9b910906cd7e73cc9eb5379a8d5d935c67b92c4/README.md",
+        "https://arxiv.org/abs/2607.29677v1"
+      ],
+      "reason": null
+    }
+  ]
+}

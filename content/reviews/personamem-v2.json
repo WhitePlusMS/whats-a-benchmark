@@ -1,0 +1,199 @@
+{
+  "benchmarkId": "personamem-v2",
+  "reviewedAt": "",
+  "contentSha256": "48a7bd0b17a150ed3c2d91a025f1e5a7db0eb04619d0c1469736eae80cf47f69",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从很长的模拟聊天记录中找出没有明说的个人偏好，再看 AI 的回答能否贴合这个人的需求。",
+        "task": "从多会话对话历史推断用户未必明说的偏好，并据此回答个性化问题。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2512.06688",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要与隐式偏好提取及个性化问答任务说明",
+        "finding": "依据长多会话模拟历史推断未被明确陈述的用户偏好，并在给定情景回答个性化问题。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2512.06688",
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "模拟的多会话用户与助手对话历史，以及追加在历史末尾的当前问题；选择题模式另提供四个候选回答。",
+        "output": "选择题选出符合用户偏好的一个候选；开放式模式生成符合用户偏好的回答。",
+        "environment": "论文比较完整长上下文与逐段更新的压缩记忆；评测时需区分 32k / 128k 上下文、选择题与开放式设置。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2512.06688"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §2.4、§3.1",
+        "finding": "论文定义多会话历史末尾追加当前问题，含选择题和开放式；选择题四项且仅一项个性化。卡片描述与论文一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2512.06688"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文报告约 1,000 个合成用户角色、300 多种场景、20,000 多项偏好和最长约 128k token 的对话历史；固定版文字评测 CSV 有 5,000 条问答。",
+        "disclosure": "partial",
+        "scale": [
+          "1,000个persona；300余场景；20,000余偏好",
+          "5,000个benchmark QA对；最多128k token上下文"
+        ],
+        "splits": [
+          "论文报告 benchmark 5,000、训练 18,000、验证 2,000 个问答对；训练与 benchmark 的 persona 不重叠。",
+          "固定发布版将文本和多模态分别列为 benchmark、train、val；不要把论文所报的训练与验证样本数外推到每个发布文件。"
+        ],
+        "fields": [
+          "persona_id",
+          "user_query",
+          "correct_answer",
+          "incorrect_answers",
+          "topic_query",
+          "preference",
+          "topic_preference",
+          "conversation_scenario",
+          "pref_type",
+          "related_conversation_snippet",
+          "who",
+          "updated",
+          "prev_pref",
+          "total_tokens_in_chat_history_32k",
+          "distance_from_related_snippet_to_query_32k",
+          "chat_history_32k_link"
+        ],
+        "files": [
+          "benchmark/text/benchmark.csv · 固定版文字评测（实读 5,000 条）"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2512.06688",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
+          "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv"
+        ]
+      },
+      "observed": {
+        "location": "论文 §1/§2.4；固定 README 与 benchmark/text/benchmark.csv 的独立计数及 Rows schema",
+        "finding": "论文给约 1,000 个角色、三百余场景、两万余偏好、五千问答及最长 128k 上下文，并分列 18,000 训练/2,000 验证。固定文字 CSV 实读 5,000 条；发布文件另分文本与图文，字段含角色、问题、候选答及历史路径。",
+        "scaleNumbers": [
+          "1000",
+          "300",
+          "20000",
+          "5000",
+          "128"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2512.06688",
+        "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md",
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/benchmark/text/benchmark.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开下载。运行长上下文评测时，须按记录路径读取对应 32k 或 128k 对话，并把当前 user_query 追加到末尾。图文历史另有配置。"
+        ],
+        "url": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Dataset Structure / Benchmark usage 与公开首条 Rows API",
+        "finding": "可读取公开文本和图文配置。运行时按照记录引用加载对应的 32k 或 128k 历史，再在最后追加当前 user_query；固定 README 说明了选择相应历史。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Bowen Jiang 等，PersonaMem-v2 作者数据集 CC BY 4.0；展示文字记录、部分历史消息和参考回答。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+        ],
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2",
+          "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2/blob/ed956dea41521fc4499acbc63f966e0fd3c053ba/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示两条作者文字测试记录：一条从间接线索判断偏好，一条处理用户撤回历史偏好。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 521。未据此推断授权。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=bowen-upenn%2FPersonaMem-v2&config=benchmark&split=benchmark_text&offset=0&length=1"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "隐式个性化 accuracy（MCQ与open-ended分别评估）",
+        "description": "选择题判断四个候选中唯一的个性化答案；论文开放式评测由三个独立 GPT-5-Chat 裁判评估回答是否符合标注偏好。两种设置应分别报告。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2512.06688"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §4.1、图4",
+        "finding": "论文分别评估 MCQ 与开放式；开放式由三个独立 GPT-5-Chat 裁判评分并汇总为 accuracy，因此高分较好。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2512.06688"
+      ],
+      "reason": null
+    }
+  ]
+}

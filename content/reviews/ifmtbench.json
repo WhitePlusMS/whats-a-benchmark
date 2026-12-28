@@ -1,0 +1,189 @@
+{
+  "benchmarkId": "ifmtbench",
+  "reviewedAt": "",
+  "contentSha256": "a5abff64c5b1e1862f7fdec22409c674f1b50360c832f46a899f7cdd56d47e0b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "按术语表和排版要求翻译原文，程序检查格式和标签，评审模型判断译文是否符合语境与风格。",
+        "task": "读原文与同一条记录的翻译指令，只提交满足该题约束的目标语言译文。",
+        "sourceUrls": [
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Data Format、Scoring",
+        "finding": "同一记录提供原文与翻译约束，提交目标语言译文。术语、布局、结构等可编程验收，背景或风格由评审模型评分。"
+      },
+      "evidence": [
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "原始文字和明确翻译约束。题目可能给定术语表、风格、结构或消歧背景。",
+        "output": "目标语言的译文，按题目保留指定术语、格式或其他约束。",
+        "environment": "作者提供规则检查器与 LLM 评审代码，测试项分为单约束和多约束两组。",
+        "sourceUrls": [
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md",
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/scoring.py#L55-L76"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版 IFMTBench README 第186–210行",
+        "finding": "任务是按约束完成翻译，输出原始译文并以 md5 对应题目；卡片概述基本吻合。"
+      },
+      "evidence": [
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "两组公开 JSONL 测试样例；记录保留原始输入、参考译文和约束类别。",
+        "disclosure": "complete",
+        "scale": [
+          "单约束 4,506 条，多约束 2,838 条，共 7,344 条测试记录。"
+        ],
+        "splits": [
+          "单约束测试",
+          "多约束测试"
+        ],
+        "fields": [
+          "input（完整任务指令与原文）",
+          "output（参考译文）",
+          "class（约束类别）",
+          "md5（源内容指纹，可在不同指令语言的记录中重复，不是唯一行号）",
+          "origin_language 和 target_language（源与目标语言）",
+          "可选的 term_dict、selected_style 等额外约束字段。"
+        ],
+        "files": [
+          "data/test_single_constraint.jsonl",
+          "data/test_multi_constraint.jsonl"
+        ],
+        "sourceUrls": [
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md",
+          "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
+          "https://huggingface.co/datasets/tencent/IFMTBench",
+          "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
+        ]
+      },
+      "observed": {
+        "location": "固定 IFMTBench README｜Test Data 文件树及 Data Format",
+        "finding": "正式测试分为单约束 4,506 条和多约束 2,838 条，合计 7,344。公开 JSONL 以 md5 标识，并保留原文、参考输出和约束类别。",
+        "scaleNumbers": [
+          "4506",
+          "2838",
+          "7344"
+        ]
+      },
+      "evidence": [
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md",
+        "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
+        "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "固定公开仓库提供两组测试数据，评分脚本中部分约束需自行配置评审模型。"
+        ],
+        "url": "https://huggingface.co/datasets/tencent/IFMTBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/IFMTBench",
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Test Data、Run evaluation",
+        "finding": "作者公开两组测试及评估入口，涉及语义约束时需配置评审模型。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/IFMTBench",
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Tencent IFMTBench 数据集 CC BY 4.0；该许可不覆盖模型或标识。",
+        "scope": "展示原始单约束与多约束各一条，原题和参考译文沿用固定数据记录，说明由本站整理。",
+        "boundaries": [
+          "保留 Tencent 署名、原记录定位和 CC BY 4.0 许可。",
+          "腾讯标识来自腾讯官方媒体资源，仅用于编辑性标明发布方，不代表合作或背书。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/LICENSE.txt",
+          "https://www.tencent.com/newsroom/media-resources/logos/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 160",
+        "finding": "从资料中检出许可标记 CC-BY-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/LICENSE.txt"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留原中译英术语题，补一条中译韩的术语 + 风格题。两例均展示完整原题和参考译文。",
+        "url": "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_single_constraint.jsonl#L2",
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/scoring.py#L55-L76",
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/llm_judge.py#L24-L55",
+          "https://huggingface.co/datasets/tencent/IFMTBench/blob/0d63f2612a0e974e6d496a2e5ed798904022b185/data/test_multi_constraint.jsonl#L229"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · ifmtbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "约束遵循得分",
+        "description": "术语、排版、结构和代码资源为 0/1 门槛；风格和背景由评审模型打 0–5 分后归一化。多约束先合并门槛再乘连续分均值。术语规则不能通过时，用评审模型做二值判定。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md",
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/scoring.py#L55-L76",
+          "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/llm_judge.py#L24-L55"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Scoring；固定 scoring.py 第 55–76 行",
+        "finding": "术语、布局、结构和代码约束是二值门槛，术语规则失败会由裁判作二值判定。风格／背景以 0–5 归一化；多约束用门槛乘以连续项均值。"
+      },
+      "evidence": [
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/README.md",
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/scoring.py#L55-L76",
+        "https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/eval/llm_judge.py#L24-L55"
+      ],
+      "reason": null
+    }
+  ]
+}

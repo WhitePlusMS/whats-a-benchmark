@@ -1,0 +1,200 @@
+{
+  "benchmarkId": "gsm8k",
+  "reviewedAt": "2026-11-29",
+  "contentSha256": "fe68ed2559cd40faf0f2eb3958ccd348453b0216da123106b47f8c470ea72f07",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "读懂英文小学数学应用题，用几步加减乘除写出解题过程，按最后算出的数字判分。",
+        "task": "根据英文情景文字题进行多步算术推理，并给出推导过程和最终数值。",
+        "sourceUrls": [
+          "https://github.com/openai/grade-school-math#dataset-details",
+          "https://arxiv.org/abs/2110.14168",
+          "https://openai.com/index/solving-math-word-problems/"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README → Dataset Details、Solution Extracting；论文 §2 Dataset、§4.1",
+        "finding": "原始 GSM8K 是人工撰写的英文小学数学应用题，典型题用 2–8 步基本算术求解；参考解用自然语言给出步骤，仓库按最后的答案值判对错。"
+      },
+      "evidence": [
+        "https://github.com/openai/grade-school-math#dataset-details",
+        "https://arxiv.org/abs/2110.14168"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英文情景文字题。",
+        "output": "自然语言解题步骤和最终数值；原始参考答案使用 #### 标记最终答案，官方抽取示例按该标记解析。",
+        "environment": "基准本身是数学问答；计算器、few-shot 示例、采样次数和答案归一化取决于运行配置。论文中的 verifier 和 best-of-N 是特定研究设置。",
+        "sourceUrls": [
+          "https://github.com/openai/grade-school-math#solution-extracting",
+          "https://arxiv.org/abs/2110.14168"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README → Dataset Details、Solution Extracting、Calculation Annotations；论文 §4.1–4.2",
+        "finding": "记录包含英文 question 和带步骤的 answer，最终数值在 #### 标记后。仓库另给计算器用法；论文将少样本提示、候选抽样及验证器重排作为具体实验设置。"
+      },
+      "evidence": [
+        "https://github.com/openai/grade-school-math#solution-extracting",
+        "https://arxiv.org/abs/2110.14168"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者早期概述约为 8.5K 题。固定版本的 main 配置合计 8792 题；socratic 是另一种解答格式，两种配置分别统计。",
+        "disclosure": "complete",
+        "scale": [
+          "main/train：7473 条（main/train-00000-of-00001.parquet）",
+          "main/test：1319 条（main/test-00000-of-00001.parquet）",
+          "socratic/train：7473 条（socratic/train-00000-of-00001.parquet）",
+          "socratic/test：1319 条（socratic/test-00000-of-00001.parquet）",
+          "旧README约8.5K的概述与当前文件精确计数分别标明；当前文件的划分名以元数据/文件中的test为准。"
+        ],
+        "splits": [
+          "main 配置包括 train 和 test；socratic 是加入自动生成子问题的变体，不应与论文使用的 main 混称。"
+        ],
+        "fields": [
+          "question、answer；answer 包含自然语言步骤、可选计算标记及 #### 后的最终答案。"
+        ],
+        "files": [
+          "grade_school_math/data/train.jsonl、grade_school_math/data/test.jsonl；HF 另提供 main 和 socratic 配置。"
+        ],
+        "sourceUrls": [
+          "https://github.com/openai/grade-school-math#dataset-details",
+          "https://huggingface.co/datasets/openai/gsm8k",
+          "https://huggingface.co/api/datasets/openai/gsm8k",
+          "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/README.md"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset Details、Socratic Dataset；HF 740312a 的 README YAML 中 dataset_info/configs、Data Splits；同 revision 文件树及四个 Parquet 行数核验",
+        "finding": "作者仓库概述约 8.5K。固定 HF 版本的 main 和 socratic 各有 train 7473、test 1319，main 合计 8792。四个分片各是单文件，实际路径均为对应配置下的 train-00000-of-00001.parquet 或 test-00000-of-00001.parquet。两配置均有 question 和 answer，socratic 在答案内加入子问题并未用于原论文实验；原仓库也提供 train.jsonl 和 test.jsonl。",
+        "scaleNumbers": [
+          "7473",
+          "00000",
+          "00001",
+          "1319",
+          "00000",
+          "00001",
+          "7473",
+          "00000",
+          "00001",
+          "1319",
+          "00000",
+          "00001",
+          "8.5"
+        ]
+      },
+      "evidence": [
+        "https://github.com/openai/grade-school-math#dataset-details",
+        "https://huggingface.co/datasets/openai/gsm8k",
+        "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者 GitHub 仓库公开原始 JSONL 与评测/计算器相关代码；OpenAI 名下的 Hugging Face 数据卡也公开提供 main 与 socratic 配置。原始 test 是公开数据，没有独立的私有留出集说明。"
+        ],
+        "url": "https://github.com/openai/grade-school-math",
+        "sourceUrls": [
+          "https://github.com/openai/grade-school-math",
+          "https://huggingface.co/datasets/openai/gsm8k"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 grade_school_math/data 下的 train.jsonl、test.jsonl 及 grade_school_math 下的代码；HF 数据页 main/socratic 配置选择",
+        "finding": "作者仓库公开训练与测试 JSONL，另有答案抽取和计算器代码；HF 也提供 main 和 socratic 两份配置。这里的 test 文件可以直接取得。"
+      },
+      "evidence": [
+        "https://github.com/openai/grade-school-math",
+        "https://huggingface.co/datasets/openai/gsm8k"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "OpenAI 官方 Hugging Face 数据卡标注 MIT；作者仓库也附 MIT 许可文件。",
+        "scope": "按数据卡许可复用时保留许可与来源声明；该记录不把许可扩展到第三方引用材料。",
+        "boundaries": [
+          "转载题目时注明数据集、split、记录来源并保留适用许可；不要把公开 test 描述为隐藏评测集。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/gsm8k",
+          "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据卡 Licensing Information；3101c7d 固定版根目录 LICENSE",
+        "finding": "HF 明确标注 GSM8K 数据集采用 MIT；同提交的仓库根 LICENSE 为 MIT，要求在副本或实质部分中保留版权及许可声明。站内案例的 split 与记录来源可按固定文件标注。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/gsm8k",
+        "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "7 条可切换的公开 test 原题，对应固定文件第 1、2、3、4、8、11、19 行。题面、参考解答和最终数值保留原字段。",
+        "url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+        "sourceUrls": [
+          "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+          "https://huggingface.co/datasets/openai/gsm8k",
+          "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "3101c7d 固定版 test.jsonl 第 1、2、3、4、8、11、19 行；本卡 samples.json 各样例 locator.line 和 raw",
+        "finding": "逐行解析固定文件并与现有七条样例比较，七条的 question 和完整 answer（含 #### 后的结果）均一致，记录均来自公开 test。"
+      },
+      "evidence": [
+        "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "原仓库 dataset.py 提取第一个符合 #### 后一个空格及数字模式的匹配，去掉逗号后按字符串比较最终答案；不是数值归一化，也不评价推理步骤。其他评测框架可能采用不同抽取器，比较时需固定 prompt、采样、计算器与抽取规则。论文的 verifier 候选排序是另一研究设置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/openai/grade-school-math#solution-extracting",
+          "https://arxiv.org/abs/2110.14168",
+          "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/dataset.py"
+        ]
+      },
+      "observed": {
+        "location": "3101c7d 固定版 dataset.py 的 ANS_RE、extract_answer、is_correct；论文 §4.1–4.2",
+        "finding": "抽取器取首个与 #### 后空格及数字模式匹配的结果，移除逗号并做字符串相等判断，解题步骤不计入该判定。论文另报告多样本和验证器排序；比较时应固定各自的抽取与生成设置。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2110.14168",
+        "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/dataset.py"
+      ],
+      "reason": null
+    }
+  ]
+}

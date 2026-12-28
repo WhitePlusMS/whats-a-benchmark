@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "longform-writing",
+  "reviewedAt": "",
+  "contentSha256": "11fcbeac8632863c465e7fdaffa30aa800f3ee6bfed7fd256a1a87f4905f5395",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一句极简的故事提示，让它先列计划、写角色档案，再一章章写完整个中篇，最后交给另一个模型按细则打分。",
+        "task": "先头脑风暴、审视计划并建立角色档案，再逐章生成完整中篇故事。",
+        "sourceUrls": [
+          "https://github.com/EQ-bench/longform-writing-bench",
+          "https://github.com/EQ-bench/longform-writing-bench/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README → Workflow、Evaluation",
+        "finding": "流程从极简故事提示开始，先 brainstorm、计划、修订与制作角色信息，再逐章产生中篇故事，由裁判检查叙事与连贯性等维度。"
+      },
+      "evidence": [
+        "https://github.com/EQ-bench/longform-writing-bench",
+        "https://github.com/EQ-bench/longform-writing-bench/blob/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "简短故事提示，以及前序计划、角色档案和已写章节。",
+        "output": "故事计划、角色档案和连续八章正文。",
+        "environment": "官方流程含 5 个规划步骤和 8 个章节生成步骤，章节与整篇分别由模型评分。",
+        "sourceUrls": [
+          "https://github.com/EQ-bench/longform-writing-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 984 字符附近 · output",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/EQ-bench/longform-writing-bench"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方仓库提供提示模板、评分标准和运行代码；榜单提供长篇输出入口。",
+        "disclosure": "partial",
+        "scale": [
+          "默认 8 章，每章约 1,000 词。"
+        ],
+        "splits": [
+          "同一故事从五步规划继续到八章；不是把章节随机划分成训练与测试，评分只汇总已完成且有可解析评分的任务。"
+        ],
+        "fields": [
+          "运行任务保存 chapter_judge_scores、final_judge_scores 和 chapter_staccato_index；聚合结果记录 overall_score_0_20、eqbench_longform_score_0_100、num_tasks_scored、num_tasks_total。"
+        ],
+        "files": [
+          "data/prompt1.txt–prompt5.txt 为五个规划步骤，prompt_chapter_first/intermediate/last.txt 控制首、中、末章。",
+          "criteria_weights.json 与 longform_negative_criteria_*.txt 控制权重和负指标；results/longform_bench_runs.json 保存运行、章节与评委结果。"
+        ],
+        "sourceUrls": [
+          "https://github.com/EQ-bench/longform-writing-bench",
+          "https://github.com/EQ-bench/longform-writing-bench/blob/main/core/scoring.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3029 字符附近 · samples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/EQ-bench/longform-writing-bench"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按官方环境和提示顺序运行；复现时记录章节数与最终评分权重。"
+        ],
+        "url": "https://github.com/EQ-bench/longform-writing-bench",
+        "sourceUrls": [
+          "https://github.com/EQ-bench/longform-writing-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4569 字符附近 · download",
+        "finding": "无需登录即可读取该说明页，文中含 download。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/EQ-bench/longform-writing-bench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · 官方固定README的License章节明确声明；未发现将作者提示文件排除在外的条款。",
+        "scope": "所选五条作者原创极简提示，保留类别、标题、原始短种子与换行；不覆盖生成故事或外部模型报告。",
+        "boundaries": [
+          "仓库根LICENSE单文件请求404，许可依据是实际README声明，二者不混淆。",
+          "官方报告中的生成章节没有镜像。"
+        ],
+        "sourceUrls": [
+          "https://github.com/EQ-bench/longform-writing-bench/blob/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 固定版 README“License”；原始提示 JSON 请求不可访问",
+        "finding": "固定版 README 标注 MIT，但原始提示 JSON 和报告页未成功打开；无法独立核对所列案例内容是否对应原始 key，也不能据此确认案例许可覆盖范围。"
+      },
+      "evidence": [
+        "https://github.com/EQ-bench/longform-writing-bench/blob/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "5条固定版本的完整短写作提示及原始换行可切换；README明确MIT许可，不包含模型生成故事或评分报告。",
+        "url": "https://eqbench.com/results/creative-writing-longform/openrouter__pony-alpha_longform_report.html",
+        "sourceUrls": [
+          "https://eqbench.com/results/creative-writing-longform/openrouter__pony-alpha_longform_report.html",
+          "https://raw.githubusercontent.com/EQ-bench/longform-writing-bench/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/data/longform_creative_writing_prompts_minimalist.json",
+          "https://github.com/EQ-bench/longform-writing-bench/blob/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 longform-writing-pony-alpha-gods-sneakers（96 字符）、longform-writing-key-2（166 字符）、longform-writing-key-4（130 字符）、longform-writing-key-5（140 字符）、longform-writing-key-9（234 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/EQ-bench/longform-writing-bench/34f60a028c3f973c19cde98dc5a9e8f9875a87e3/data/longform_creative_writing_prompts_minimalist.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "章节与整篇综合评分",
+        "description": "当前 v1.11 由 Sonnet 4.6 按 14 项 rubric 评章节与整篇，平均后给 0–100 分；Forced Poetry/Metaphor 加大权重并作 1.7 次幂处理，过量短单句段落触发章节降分。Length 与 Slop 不计入总分，Repetition/Degradation 另作风格和过程诊断。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://eqbench.com/creative_writing_longform.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 榜单“Main Metrics”“Scoring Rubric Criteria”“Score Weighting”“Long Context Degradation Penalty”",
+        "finding": "榜单确认14项 rubric、章节与全文评分平均为0–100，较高为优；长度和 Slop 不计分，强制诗化/隐喻加权且短句段落过多触发降分。"
+      },
+      "evidence": [
+        "https://eqbench.com/creative_writing_longform.html"
+      ],
+      "reason": null
+    }
+  ]
+}

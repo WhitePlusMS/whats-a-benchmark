@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "swe-atlas-qna",
+  "reviewedAt": "",
+  "contentSha256": "7e5ab91637d50f2f54b2f39d31da256e5bacc2ec657196beddd8564a28a3bcd7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "工程师提出代码运行问题，例如一条命令如何启动进程，AI 可以运行程序查证，再逐项回答。",
+        "task": "通过运行时分析、多文件推理及代码库检视，回答工程师式代码理解问题。",
+        "sourceUrls": [
+          "https://scale.com/blog/swe-atlas",
+          "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
+        ]
+      },
+      "observed": {
+        "location": "Scale 官方 QnA Benchmark 的 Task setting 及工具说明",
+        "finding": "问题来自工程师理解固定代码库的需求，允许读取跨文件实现和在任务环境中运行程序，按要求逐项回答运行行为与代码关系。"
+      },
+      "evidence": [
+        "https://scale.com/blog/swe-atlas"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "代码仓库、固定基础提交和关于系统架构、根因、onboarding、安全或 API 集成的问题。",
+        "output": "代码库分析答案，按专家定义的 rubric 评审；官方发布页的主指标为 Task Resolve Rate。",
+        "environment": "可在可复现沙盒内检查代码、运行命令并执行系统；官方推荐 SWE-Agent scaffold。",
+        "sourceUrls": [
+          "https://scale.com/blog/swe-atlas",
+          "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Scale 数据卡第125–143、162–178行；Scale榜单第87–99行",
+        "finding": "原版是固定提交仓库上的代码库问答，提交开放式答案；卡片描述基本吻合。沙盒与标准工具获官方支持。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "原版与 AA 评分版是同 124 题、同仓库与固定 commit；AA 在 1,306 项 rubric 中改写 127 项，并保留 original_title 和 change 以便逐项对照。",
+        "disclosure": "partial",
+        "scale": [
+          "官方数据页显示 124 条 test 任务",
+          "覆盖 11 个代码仓库"
+        ],
+        "splits": [
+          "Scale 原版和 AA 固定版均为同组 124 条 test；不当作新增两套题库。"
+        ],
+        "fields": [
+          "task_id",
+          "repository_url",
+          "repository_base_commit",
+          "language",
+          "category",
+          "docker_image",
+          "prompt",
+          "AA rubric 附加 original_title、change（null / stability / precision / scale-correction）。"
+        ],
+        "files": [
+          "两版各发布 test Parquet；AA 另提供 rubric 配置、LICENSE 和 NOTICE。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA",
+          "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FSWE-Atlas-QnA&config=default&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md",
+          "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA/blob/fcdc7f8a9814e4c678c9a66d938d57afd67bc335/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Scale数据卡第70–77、192–198行；AA卡第143、246–252行",
+        "finding": "原版官方页确认 test 共124题、11仓库；AA页面也列124行。AA版本与原版逐题相同有说明，但指定固定提交的逐条数据未能直接核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "原版与 AA 评分版均公开；本站当前样例读取固定 AA 数据 revision 1f28d51。完整镜像和仓库依各自许可获取。"
+        ],
+        "url": "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FSWE-Atlas-QnA&config=default&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · swe-atlas-qna / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "AA 固定版本明确声明 Apache-2.0（与上游相同），附 LICENSE 与 NOTICE。",
+        "scope": "同一 Grafana 题展示 Scale 和 AA 的原始评审措辞节选及中文任务内容；不复制完整评审表、镜像或仓库。",
+        "boundaries": [
+          "仓库源代码、镜像和所引用第三方材料仍有各自许可；本站不分发镜像。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/NOTICE",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 606",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "同一套 Grafana 实例展示原题和参考答案中的稀疏矩阵结果，并对比同一条 rubric 的 Scale 与 AA 措辞。",
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA/blob/fcdc7f8a9814e4c678c9a66d938d57afd67bc335/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 548 字符附近 · preview",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Task Resolve Rate",
+        "description": "只有所有 rubric 条件都满足才判任务通过，不给部分分；AA 每项 5 票后再应用负向条件极性，修改受跟踪仓库文件的回答失败。每题 3 次再平均，不是 pass@3。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md",
+          "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Scale榜单第132–138行；AA方法页第55–56、260–267行",
+        "finding": "Task Resolve Rate要求通过全部rubric；高分更好。AA说明三次尝试、报告pass@1；卡片所称每项五票见方法页，但“负向极性应用细节”未在所核页面定位。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+      ],
+      "reason": null
+    }
+  ]
+}

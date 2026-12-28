@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "enterpriseops-gym-aa",
+  "reviewedAt": "",
+  "contentSha256": "3eebd0c8e3819735a4f18388f7693c2386d64c325432837ad1cbcef9acbe7eb9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "只提供与任务有关的工具，AI 要在模拟企业系统中办事，每题尝试三次，数据库检查全过才算成功。",
+        "task": "通过 MCP 工具修改业务系统，使任务要求全部成立；不以自然语言宣称完成作为成功。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方评测页第14、21行；方法页评测表",
+        "finding": "AA 确认这是基于 ServiceNow EnterpriseOps-Gym 的独立实现，运行于 Stirrup、oracle 模式，每题重复 3 次；官方页未称“AA oracle”为版本号。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "业务请求、初始数据库状态和 oracle 模式指定的相关工具。",
+        "output": "数据库中真实产生的日历、工单、权限或其他业务状态变化。",
+        "environment": "AA Stirrup；8 个业务域；每次独立重置数据库，最多 100 turns；每题运行 3 次。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa",
+          "https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评测页第18–21、163–182行；方法页评测表",
+        "finding": "页面示例展示业务请求、相关 MCP 工具及最终数据库状态核验；“每次独立重置数据库”有方法表支持，完整输入字段契约未由官方页面逐字段确认。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "AA 声明采用 1,117 项 oracle 任务；本次读取的固定上游数据卡八域 oracle 合计 649 行，不能当作 AA 全量成员清单。",
+        "disclosure": "partial",
+        "scale": [
+          "AA：1,117 任务、512 工具、164 数据表。",
+          "固定公开 oracle 数据卡：649 行；calendar Parquet 实读 61 行。"
+        ],
+        "splits": [
+          "上游 oracle 配置按 calendar、csm、drive、email、hr、hybrid、itsm、teams 分 split；不是训练/测试划分。"
+        ],
+        "fields": [
+          "task_id、domain、user_prompt、selected_tools、verifiers；运行配置另含数据库和 MCP 上下文。"
+        ],
+        "files": [
+          "oracle/calendar-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "AA 发布文章；上游固定卡 oracle 配置与计数；固定 calendar Parquet 旧逐组计数",
+        "finding": "AA 报告 1,117 项任务、512 个工具与 164 个数据表；固定公开 oracle 卡的八个领域行数相加是 649，calendar 的固定文件为 61 行。按业务领域分 split，任务 schema 含 task_id、domain、user_prompt、selected_tools 和 verifiers。",
+        "scaleNumbers": [
+          "1117",
+          "512",
+          "164",
+          "649",
+          "61"
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa",
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "上游固定公开快照可下载；AA 1,117 项与该快照的完整逐题对应尚未确认。"
+        ],
+        "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+        ]
+      },
+      "observed": {
+        "location": "固定上游数据卡 oracle 下载入口与 AA 方法",
+        "finding": "可访问 ServiceNow 固定公开 oracle 分片，AA 公布更大的任务范围；固定公开文件不足以提供 AA 运行的全量逐题对应。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "上游固定数据卡声明 Apache-2.0。",
+        "scope": "本站节选公开合成任务的请求、工具名及判定条件，中文整理。",
+        "boundaries": [
+          "不转载运行 token、用户上下文、数据库全量与缓存。",
+          "公开上游示例未独立证明是 AA 1,117 正式任务成员。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示已核对的公开具体任务，原始材料与本站说明分开。",
+        "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/README.md",
+          "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "task_20251117_165528_648_bca89e7d_3e81ece9 → calendar-00000-of-00001.parquet 根[0]（同一记录逐列核对 5 个非空字段） / 原文件从零编号行 0",
+        "finding": "逐样例比对确认 1/1 条的原文字段或连续正文。当前登记来源中已取得正文的入口：README.md、calendar-00000-of-00001.parquet。 主审逐字段原值唯一匹配全部 1 条本地样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/blob/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "严格任务成功率（pass@1）",
+        "description": "只有最终数据库的全部 SQL verifiers 通过，该次任务才成功；每题 3 次平均，不是三次任一成功。逐 verifier 通过率为另一辅助指标，不能替代任务成功率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa",
+          "https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评测页第19–21、57行；方法页第174–175行",
+        "finding": "AA 称严格任务成功率：最终状态的所有 SQL verifier 均通过才成功，pass@1 汇总重复结果；高分代表成功率高。卡片对“三次平均”的表述与官方 pass@1 口径相符。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#enterprise-ops-gym-aa"
+      ],
+      "reason": null
+    }
+  ]
+}

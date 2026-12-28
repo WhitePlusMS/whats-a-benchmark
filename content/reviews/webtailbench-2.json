@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "webtailbench-2",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "7b6acb1bce38fdd05d2c33325082327d3ae674c55cd2589f8bba9de1f09ab271",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在真实网站上逐步完成订机票或比价等委托，评审对照预先写好的要求逐项核对结果。",
+        "task": "按自然语言给出的目标和约束查找信息或完成操作。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench",
+          "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 Dataset Summary / Dataset Structure；固定 TSV 的 aerlingus_93、aliexpress_comparison_shopping_11 和 composite_16",
+        "finding": "主集包含取自真实网站的多步网页任务。固定 v2 表有直飞机票预订、跨两家站点比较价格与规格、查找并汇报百老汇剧院数据等自然语言委托，预置评分规则逐项列出验收条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/microsoft/WebTailBench",
+        "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英文任务、网站界面与当前网页状态。",
+        "output": "在网页完成要求，或提交包含各项所需事实的答复。",
+        "environment": "真实网站可能更新；v2 刷新题面和预置评分规则，不含独立拒答划分。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench",
+          "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 Updates、Dataset Structure、Time Sensitivity；固定 TSV 的 aerlingus_93 和 composite_16",
+        "finding": "v2 更新英文任务及预置评分规则，在真实网页上按当前可用信息与界面执行。机票题要求按日期办理预订，若无班次，要展示证据并答复；百老汇题要求汇报机构、数量与对应关系。网站政策和库存会变化，拒答题是独立的 refusals 划分。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/microsoft/WebTailBench",
+        "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Microsoft 公开 v2 题面及同题预置评分规则。",
+        "disclosure": "partial",
+        "scale": [
+          "test_v2 为 609 条任务。"
+        ],
+        "splits": [
+          "单独的拒答划分并不属于这里展示的 v2 能力题。"
+        ],
+        "fields": [
+          "原始表含 benchmark、id、task_summary、precomputed_rubric。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench",
+          "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv",
+          "https://microsoft.github.io/fara/docs/webtailbench_v1_v2_diff.html"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 YAML configs、Updates 与 Dataset Structure；固定 TSV 表头及逐行计数",
+        "finding": "test_v2 对应固定 v2 TSV，解析得到 609 条记录及 609 个不重复的类别和 ID 对。四列为 benchmark、id、task_summary、precomputed_rubric。数据卡将 refusals 另列为独立文件。",
+        "scaleNumbers": [
+          "2",
+          "609"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/microsoft/WebTailBench",
+        "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "选择 test_v2 查看常规能力评测题；历史版本不可替代新版规则。"
+        ],
+        "url": "https://huggingface.co/datasets/microsoft/WebTailBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 YAML configs 和 Updates；无登录读取 README 与 test_v2 文件",
+        "finding": "公开数据卡将 test_v2 设为默认，指向刷新后的题面和规则文件；历史 test 仍指向 v1 文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/microsoft/WebTailBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据卡标记 MIT。",
+        "scope": "站内展示一条 v2 原始测试记录及中文说明。",
+        "boundaries": [
+          "不搬运外部网页截图；旧运行资料只作为独立历史证据。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench",
+          "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv",
+          "https://microsoft.github.io/fara/docs/webtailbench_v1_v2_diff.html"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 YAML license 及末尾 License；固定 TSV 的 composite_16；本地 samples.json",
+        "finding": "数据卡标记 MIT；本地展示的一条原始题面与同题 rubric 已与固定 v2 文件逐字段比对，另附中文整理，样例没有外站截图。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/microsoft/WebTailBench",
+        "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可直接查看作者 v2 的百老汇查询题及同题验收项目。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+        ]
+      },
+      "observed": {
+        "location": "固定 TSV 的 compositional_tasks_v2 / composite_16；本地 samples.json 的 composite-16",
+        "finding": "逐字段核对本地原始记录与固定 TSV 一致，题面要求查三家百老汇剧院机构及数量，同题 rubric 有五项，分别核对机构名称、三家数量及对应关系。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/microsoft/WebTailBench/blob/50cc93ed008a4d54271ca3e5779e83d4a39ae647/WebTailBench-v2-rubrics.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "过程通过率、结果通过率",
+        "description": "过程通过率统计轨迹评分达到或超过阈值的任务比例。微软 Fara 的复现配置把阈值设为 0.8，恰好得 0.8 也通过。结果通过率另按任务最终状态判定。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/microsoft/WebTailBench",
+          "https://allenai.org/papers/molmoweb2#page=10",
+          "https://github.com/microsoft/fara/blob/a675d6d61c41c47ae87bacefeab22caad18e3e84/docs/eval_reproducibility.md"
+        ]
+      },
+      "observed": {
+        "location": "Fara 固定提交 docs/eval_reproducibility.md 的 WebTailBench 示例与 --success 注释",
+        "finding": "过程通过按 rubric_score 大于或等于阈值二值化，示例传入 0.8，刚好 0.8 通过。结果采用独立的二值 outcome_success。汇总的通过率越高越好。"
+      },
+      "evidence": [
+        "https://github.com/microsoft/fara/blob/a675d6d61c41c47ae87bacefeab22caad18e3e84/docs/eval_reproducibility.md"
+      ],
+      "reason": null
+    }
+  ]
+}

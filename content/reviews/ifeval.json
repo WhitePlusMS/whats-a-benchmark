@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "ifeval",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "b46edbeaf6abe1c5e851dd524d883ebcdece6a30aa7e52d95a2e6865f6c2385d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "回答问题时还得满足字数、关键词出现次数等限制，程序只检查这些要求是否达成。",
+        "task": "回答包含词频、长度或格式等可验证约束的自然语言提示，并由确定性规则检查遵循情况。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.07911#S2"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §2 Benchmark Design 与 Table 1",
+        "finding": "IFEval 用带可验证约束的自然语言提示评测指令遵循，例如限定长度、关键词次数和输出格式；每条约束可由程序规则检查。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.07911#S2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "模型收到带约束的自然语言提示；评分器另读取约束 ID 和参数。",
+        "output": "模型交付回答文本；评分器输出每条约束是否满足，再汇总提示级和指令级的 strict、loose 分数。",
+        "environment": "官方 Python 评测代码离线检查响应；任务不要求模型执行程序或依赖在线裁判。",
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+          "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py",
+          "https://arxiv.org/html/2311.07911#S2.SS2",
+          "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/evaluation_main.py",
+          "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/instructions.py"
+        ]
+      },
+      "observed": {
+        "location": "固定版 evaluation_main.py 的 InputExample、read_prompt_list、strict/loose 及 main；论文 §2.2；官方 README 的本地命令示例",
+        "finding": "模型接收提示并生成回答文本。评测程序在本地读取指令 ID 和参数，将 prompt、response 文件对应到题目，再给出每条约束及整条提示的 strict/loose 结果。"
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+        "https://arxiv.org/html/2311.07911#S2.SS2",
+        "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/evaluation_main.py",
+        "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/instructions.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始评测集含 541 个 prompts、25 类可验证指令；没有官方 train/dev/test 切分。",
+        "disclosure": "complete",
+        "scale": [
+          "541 个 prompts；25 类可验证指令。"
+        ],
+        "splits": [
+          "官方称其为评测 prompts，未定义 train/dev/test split。"
+        ],
+        "fields": [
+          "输入记录：key、prompt、instruction_id_list、kwargs；回答文件另含 prompt、response。"
+        ],
+        "files": [
+          "仓库 data/ 下的输入数据与示例回答；评分输出 eval_results_strict.jsonl 和 eval_results_loose.jsonl。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.07911#S2",
+          "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+          "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py",
+          "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2 与 Table 1；固定 input_data.jsonl；官方目录和 evaluation_main.py 的 read_prompt_to_response_dict/main",
+        "finding": "固定输入文件实读 541 行、25 个不同 instruction_id，与论文规模一致，是单一评测输入文件。字段为 key、prompt、instruction_id_list、kwargs；示例回答文件用 prompt、response，程序输出 eval_results_strict.jsonl 和 eval_results_loose.jsonl。",
+        "scaleNumbers": [
+          "541",
+          "25"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.07911#S2",
+        "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+        "https://github.com/google-research/google-research/blob/master/instruction_following_eval/evaluation_main.py",
+        "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Google Research 仓库公开数据与代码并提供本地评测；README 声明该仓库不是 Google 官方支持的产品。"
+        ],
+        "url": "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/tree/master/instruction_following_eval"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 instruction_following_eval 子目录，README 开头声明与 Usage",
+        "finding": "Google Research 公开数据和代码，README 给出读取本地 input_data 与示例回答的运行方法，并声明项目并非 Google 官方支持的产品。"
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/tree/master/instruction_following_eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Google Research 总仓采用 Apache-2.0；IFEval 子目录未单独列出数据许可。",
+        "scope": "仓库许可仅适用于其覆盖的文件，不推定 prompt 中引用或涉及的外部文本拥有相同权利。",
+        "boundaries": [
+          "复用仓库内容时保留 Apache-2.0 署名和许可条件；涉及外部文本的 prompts 需逐项核查来源。"
+        ],
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+          "https://github.com/google-research/google-research/blob/master/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "Google Research 根 LICENSE 第 1、4 节；IFEval 子目录内容与 README",
+        "finding": "总仓标 Apache-2.0，IFEval 子目录未单列数据许可。复用适用文件须遵守所列许可、版权和署名条件；其中涉及的外部文本需要按具体来源核查。"
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+        "https://github.com/google-research/google-research/blob/master/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "六条真实提示可在本站切换查看完整英文 raw.prompt；格式实验采用明确标记的本站教学片段，不含模型回答或唯一参考答案，也不执行官方 harness。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.07911#S2.SS1",
+          "https://arxiv.org/html/2311.07911",
+          "https://github.com/google-research/google-research/blob/master/instruction_following_eval/data/input_data.jsonl",
+          "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定版 input_data.jsonl 中 key 为 1001、1005、1000、1012、1021、1069 的记录；本卡 samples.json",
+        "finding": "现有六条的英文 prompt、指令 ID、参数与固定数据逐字段一致。页面演示使用本地标明的教学示例，样例 raw 仅为题目和约束字段，不含官方参考回答。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "严格 / 宽松遵循率",
+        "description": "strict 在非空原响应上逐条检查；prompt-level 是全部约束满足的提示比例，instruction-level 是满足的指令条数占全部指令条数的比例。固定版本 loose 生成 8 个候选：原文、删除所有 ASCII 星号、删首行、删末行、删首末行，以及三个删行版本各再删除星号。每条规则独立寻找任意非空候选满足，再合取各条规则；不是必须找到一个同时满足全部规则的候选。strict 与 loose 各有提示级和指令级，共四项，应明确报告口径。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.07911#S2.SS2",
+          "https://arxiv.org/html/2311.07911#S3",
+          "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/evaluation_main.py"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.2 和 §3；固定版 evaluation_main.py 第 96–177、191–233 行",
+        "finding": "strict 只对非空原回复逐项检查。loose 从原文、删首行、删末行、删首尾行四种文本各取保留和删除 ASCII 星号的形式，对每条约束独立接受任一通过的非空候选。提示级要求该条所有约束通过，指令级以全部约束为分母；两种模式各有两个分数。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.07911#S2.SS2",
+        "https://arxiv.org/html/2311.07911#S3",
+        "https://github.com/google-research/google-research/blob/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/evaluation_main.py"
+      ],
+      "reason": null
+    }
+  ]
+}

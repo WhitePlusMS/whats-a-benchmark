@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "worldarena",
+  "reviewedAt": "",
+  "contentSha256": "4510200ed3b228cd2b196f702774c216316dc3b012400495f2d0c814b07ec123",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从一张起始画面和动作或文字指令预测后续画面，再用生成结果训练或评估机器人，检查任务完成情况。",
+        "task": "评估动作或文本条件下的未来状态预测能力，同时检验世界模型作为合成数据引擎、策略评估器、动作规划器及在线强化学习环境时的实际效用。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.08971",
+          "https://arxiv.org/abs/2605.17912",
+          "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 1.0 论文摘要与提交记录；2.0 论文摘要与提交记录",
+        "finding": "1.0 对应 arXiv:2602.08971；2.0 对应 arXiv:2605.17912。两篇论文确认基准名称及扩展方向，但卡片所列月份版本标注未由论文版本号直接证实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.08971",
+        "https://arxiv.org/abs/2605.17912"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "初始第一帧观测图像（first_frame）、自然语言任务指令（instruction）及连续机器人动作序列（HDF5 关节角/末端位姿；2.0 另有视触觉夹爪传感器视频）。",
+        "output": "24 fps 条件预测视频序列（文本条件 121 帧，动作条件与真实轨迹等长），以及在下游数据合成、策略评估、规划或在线 RL 闭环中的策略成功率。",
+        "environment": "WorldArena 1.0 基于 RoboTwin 2.0 Clean-50（50 项双臂操作仿真任务）；WorldArena 2.0 进一步扩展到多种真机双臂平台（如 cobot-magic-max、recap 视触觉传感器、AgileX split-ALOHA）及 LIBERO。",
+        "sourceUrls": [
+          "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md",
+          "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md",
+          "https://arxiv.org/abs/2605.17912"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1204 字符附近 · instructions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "1.0 基于 RoboTwin 2.0 Clean-50 构建（50 任务×50 回合，40 训练/10 测试）；2.0 公开数据仓库包含 10 类真实桌面与视触觉操作任务。",
+        "disclosure": "complete",
+        "scale": [
+          "WorldArena 1.0 涵盖 50 项仿真任务（每任务 40 条训练 + 10 条测试），测试集共 1,000 段评测任务；WorldArena 2.0 数据仓库含 5,820 个文件，覆盖 10 类真实与视触觉任务。"
+        ],
+        "splits": [
+          "WorldArena_Robotwin2.0 公开 val_dataset（Arena 交互对比）与 test_dataset（排行榜统一测试）；WorldArena 2.0 按任务目录与 episode_* 组织。"
+        ],
+        "fields": [
+          "WorldArena2.0 每条回合包含 cam_high.mp4、cam_left_wrist.mp4、cam_right_wrist.mp4、episode.hdf5 与 meta.json；视触觉任务（如 insert）另附 tactile_gripper_left_rectify.mp4。"
+        ],
+        "files": [
+          "WorldArena_Robotwin2.0 提供 test_dataset.tar.gz、val_dataset.tar.gz 与真值包；WorldArena2.0 提供 clean_table_instruction_follow、insert、pour_water 等 10 个任务目录。"
+        ],
+        "sourceUrls": [
+          "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md",
+          "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md",
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2924 字符附近 · tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "评测代码、测试数据集、真值包与 Hugging Face 在线排行榜及 Arena 对战均已公开开放。"
+        ],
+        "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+          "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0",
+          "https://huggingface.co/spaces/WorldArena/WorldArena"
+        ]
+      },
+      "observed": {
+        "location": "WorldArena 2.0 与 RoboTwin 2.0 HF 数据卡的 Dataset Overview，及 HF WorldArena Space",
+        "finding": "两版公开数据页可查测试和对比集、真值对应说明与作者工具入口。官方 HF Space 提供排行榜和 Arena 对战入口。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+        "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0",
+        "https://huggingface.co/spaces/WorldArena/WorldArena"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "WorldArena_Robotwin2.0 与 WorldArena2.0 公开数据集卡均明确标注 Apache-2.0。",
+        "scope": "展示 WorldArena2.0 真实机器人采样的指令遵循清理桌面与视触觉插接两例回合的 meta.json 与局部相机/触觉视频。",
+        "boundaries": [
+          "单个真实采样回合仅用于展示多视角与视触觉输入格式，不等同于模型在 16 项感知指标或排行榜上的 EWMScore 总分。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/README.md",
+          "https://huggingface.co/datasets/WorldArena/WorldArena_Robotwin2.0/blob/2ddc8d9bb0104572d042fac1debea557cb569d2c/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供 WorldArena 2.0 真实机器人指令遵循桌面清理与视触觉插接任务第 0 回合的元数据及实拍视频。",
+        "url": "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json",
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/cam_high.mp4",
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/meta.json",
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/cam_high.mp4",
+          "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/insert/260707/episode_0/tactile_gripper_left_rectify.mp4"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 worldarena2-clean-table-ep0（35 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/WorldArena/WorldArena2.0/blob/af1ac34d3881f84096345542c631fbb1b9540d50/clean_table_instruction_follow/episode_0/meta.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "EWMScore（综合指标）与 16 项视频感知/功能效用分项分",
+        "description": "整合 6 个子维度共 16 项视频感知指标（0–100 标度）、3 类具身下游功能表现（数据引擎、策略评估、动作规划/在线 RL）与人类主观盲评胜率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.08971",
+          "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/README.md",
+          "https://github.com/tsinghua-fib-lab/WorldArena/blob/2da2ae253b8637ba9de3afc7bea4e087f778ee4d/assets/README_submission.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 1.0论文摘要；Evaluation Guideline，Compute full score",
+        "finding": "论文确认16项视频指标及EWMScore综合指标；提交指南确认最终分为各评测指标算术平均后乘100。官方资料未在已访问内容明确核实所有指标统一越高越好，卡片方向概括证据不足。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.08971"
+      ],
+      "reason": "按 1.0、2.0 分开讲评分。标明 2.0 扩展在线强化学习，避免读成原版视频分已经合并所有下游指标。"
+    }
+  ]
+}

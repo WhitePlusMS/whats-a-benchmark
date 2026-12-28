@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "scicode",
+  "reviewedAt": "",
+  "contentSha256": "15d335b37f34880eb83b9517d86514fcf8f673b99793ebbc46fc79dc4cbe541f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把真实科研难题拆成若干代码子问题，让 AI 按顺序写函数、拼成完整解，再由科学家写好的数值测试跑一遍判对错。",
+        "task": "模型按顺序实现已由作者拆分的子问题，再将这些函数整合成主问题解答；执行结果由专家测试判定。",
+        "sourceUrls": [
+          "https://github.com/scicode-bench/SciCode",
+          "https://arxiv.org/abs/2407.13168",
+          "https://huggingface.co/datasets/SciCode1/SciCode"
+        ]
+      },
+      "observed": {
+        "location": "官方仓任务格式和评测，原论文 §3",
+        "finding": "专家将研究编程问题拆成有依赖的子问题，被测模型依序实现函数并整合为完整解，以专家定义测试核验。"
+      },
+      "evidence": [
+        "https://github.com/scicode-bench/SciCode",
+        "https://arxiv.org/abs/2407.13168"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "作者拆好的科学子任务、函数签名与输入输出；前序步骤和科学背景取决于评测设置。",
+        "output": "实现要求的函数或程序。",
+        "environment": "作者工具支持 Inspect AI；独立的数值测试目标文件与运行依赖需按工具文档准备。带背景与不带背景应分开比较。",
+        "sourceUrls": [
+          "https://github.com/scicode-bench/SciCode",
+          "https://arxiv.org/abs/2407.13168",
+          "https://huggingface.co/datasets/SciCode1/SciCode"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1169 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/scicode-bench/SciCode"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "作者用独立 dev/test JSONL 发布；站内案例均为 dev，不引用显示层的 validation 名称作为论文分组。",
+        "disclosure": "partial",
+        "scale": [
+          "论文：80 个主问题、338 个子问题，覆盖 16 个子领域。",
+          "固定 HF 文件仍有 80 个主问题，但实际合计 341 条 sub_steps 记录；不要用该文件计数替换论文学术报告。"
+        ],
+        "splits": [
+          "论文划分：dev 15 个主问题 / 50 个子问题；test 65 个主问题 / 288 个子问题。",
+          "固定 HF 文件实数：dev 15 行 / 50 条 sub_steps，test 65 行 / 291 条 sub_steps。尚未确认差异原因。"
+        ],
+        "fields": [
+          "主问题包括 problem_id、problem_name、problem_description_main、problem_io、sub_steps；子步骤包括 step_number、step_description_prompt 等。"
+        ],
+        "files": [
+          "problems_dev.jsonl、problems_test.jsonl；作者工具另需数值测试目标文件。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2407.13168v1",
+          "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+          "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_test.jsonl",
+          "https://github.com/scicode-bench/SciCode/blob/e3158ea011d4235245a547460d3688d7ccbf9900/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · dataProfile、limitations",
+        "finding": "论文报告80个主问题、338个子问题；dev为15/50，test为65/288。数据集页显示validation 15行；固定文件所述291条test子步骤未能从原始文件页面复核。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2407.13168v1"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 的 dev/test JSONL 可公开下载；按官方配置执行判题，还需单独加载作者提供的数值测试目标文件。"
+        ],
+        "url": "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+          "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_test.jsonl",
+          "https://github.com/scicode-bench/SciCode/blob/e3158ea011d4235245a547460d3688d7ccbf9900/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 problems_dev.jsonl、problems_test.jsonl；作者 README 的 Evaluation Setup",
+        "finding": "正式 test 与开发集 JSONL 都可直接读取。执行官方评测时另需对应的数值测试目标 HDF5。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+        "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_test.jsonl",
+        "https://github.com/scicode-bench/SciCode/blob/e3158ea011d4235245a547460d3688d7ccbf9900/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "官方代码 LICENSE 和作者数据卡分别标注 Apache-2.0。",
+        "scope": "按各自 Apache-2.0 条件复用相应代码与已发布数据，并保留署名及许可信息。",
+        "boundaries": [
+          "数据集许可不自动覆盖另行下载的外部文件。",
+          "站内四个案例仅取 dev。10.1 仅保留该子步题面字段；其余三个保留源行公开参考实现和测试定义，未执行，也不是模型输出。"
+        ],
+        "sourceUrls": [
+          "https://github.com/scicode-bench/SciCode/blob/main/LICENSE",
+          "https://huggingface.co/datasets/SciCode1/SciCode",
+          "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 LICENSE、HF 数据卡元数据与固定 problems_dev.jsonl 的四条样例",
+        "finding": "代码仓库和公开数据卡分别采用 Apache-2.0。站内 10.1 只保留子步题面，其余三个 dev 记录中的参考实现及测试定义来自同文件公开行。外部目标文件另行发布。"
+      },
+      "evidence": [
+        "https://github.com/scicode-bench/SciCode/blob/main/LICENSE",
+        "https://huggingface.co/datasets/SciCode1/SciCode",
+        "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四个真实 dev 案例，保留官方题面、固定文件和原始记录；三道主问题还保留公开的专家测试定义。",
+        "url": "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+          "https://github.com/scicode-bench/SciCode/blob/e3158ea011d4235245a547460d3688d7ccbf9900/README.md",
+          "https://arxiv.org/html/2407.13168v1"
+        ]
+      },
+      "observed": {
+        "location": "4510f6a6 固定 problems_dev.jsonl 最前四行；官方 README 的公开 dev/test 分组",
+        "finding": "四条分别对应 Ewald 子步、Conjugate Gradient、Gauss–Seidel 和 Incomplete Cholesky。后三条原行附公开测试定义，案例均来自 dev。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SciCode1/SciCode/blob/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl",
+        "https://github.com/scicode-bench/SciCode/blob/e3158ea011d4235245a547460d3688d7ccbf9900/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "主问题解决率 / 子问题解决率",
+        "description": "官方报告主问题解决率与子问题解决率：分别统计被判定解决的主问题或子问题比例，方向为越高越好。结果必须标明评测粒度、是否提供科学背景、执行器和测试判定设置；两种粒度不可互换。官方仓库的示例排行榜是特定模型和时间点的结果，不是固定通用运行协议。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/scicode-bench/SciCode",
+          "https://arxiv.org/abs/2407.13168",
+          "https://huggingface.co/datasets/SciCode1/SciCode"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4482 字符附近 · metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/SciCode1/SciCode"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

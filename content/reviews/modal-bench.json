@@ -1,7 +1,7 @@
 {
   "benchmarkId": "modal-bench",
-  "reviewedAt": "2026-12-23",
-  "contentSha256": "eb8df8c19c82750be8769f4bef31d60acc35e09e2efc2e832d8dc675063d98d1",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "ee10b5cf5bc2365eba5f48b259e157faf5edcd51c8c0127c6d844b75921a03bb",
   "results": [
     {
       "field": "officialDefinition",
@@ -161,7 +161,7 @@
       "status": "passed",
       "claim": {
         "name": "加权任务奖励（0–1，越高越好）",
-        "description": "每项任务由 tests/manifest.json 给出加权检查项。required gate 必须先通过，随后对功能正确性、单并发/突发延迟、故障恢复与成本按 log_decay 或 linear_decay 计算 [0, 1] 奖励；以 modal-001 为例，权重依次为微调正确性 29.41%、单请求延迟 11.76%、突发延迟 23.53%、解码速度 5.88%、故障恢复 11.76%、成本 17.65%。",
+        "description": "每项任务按 tests/manifest.json 规定的方式计分。以 modal-001 为例，先通过必过检查，再将六项得分加权汇总。微调正确性按测试通过比例计分（29.41%）。单请求延迟（11.76%）、突发延迟（23.53%）、解码速度（5.88%）和故障恢复（11.76%）采用对数衰减，运行成本（17.65%）按耗时线性衰减。",
         "direction": "higher",
         "sourceUrls": [
           "https://raw.githubusercontent.com/modal-projects/modal-bench/638105942f323ef322bfc60727d788cafea4521a/README.md",
@@ -169,8 +169,8 @@
         ]
       },
       "observed": {
-        "location": "README · Grading 与 modal-001 tests/manifest.json",
-        "finding": "required gate 必过，加权计算 [0,1] 奖励；modal-001 含 finetune 29.41% 等六项权重。"
+        "location": "固定提交 6381059 的 modal-001 tests/manifest.json · verifiers",
+        "finding": "必过检查权重为 0。微调正确性按测试通过比例计分，权重 29.41%。单请求、突发、解码和恢复采用 log_decay，成本采用 linear_decay_seconds。六项权重合计 1。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/modal-projects/modal-bench/638105942f323ef322bfc60727d788cafea4521a/README.md",

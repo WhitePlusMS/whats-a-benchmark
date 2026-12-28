@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "libero-plus",
+  "reviewedAt": "",
+  "contentSha256": "c75a74b0d26b6cbabf6a1fec4f4cb06a53c26cf11f75808f14ea33b66088f13e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在同一项仿真操作中改变视角、光照、物体位置等七类条件，检查机器人能否继续按指令完成任务。",
+        "task": "通过多种可控环境扰动评估视觉语言动作模型在机器人操作中的鲁棒性。",
+        "sourceUrls": [
+          "https://github.com/sylvestf/LIBERO-plus"
+        ]
+      },
+      "observed": {
+        "location": "作者 README 的 Overview、Perturbation Dimensions",
+        "finding": "在原有 LIBERO 仿真操作上改变物体布局、相机、机器人初态、任务指令、光照、背景或观测噪声，以完成指定动作的结果评估扰动鲁棒性。"
+      },
+      "evidence": [
+        "https://github.com/sylvestf/LIBERO-plus"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "机器人接收语言指令及场景观测；评测分别改变物体布局、相机视角、机器人初始状态、指令、光照、背景纹理和传感器噪声。",
+        "output": "策略输出机器人动作，尝试在扰动后的仿真场景完成语言指定的操作目标。",
+        "environment": "基于 LIBERO 的仿真操作环境，包含相机、机器人初始状态与语言等扰动。",
+        "sourceUrls": [
+          "https://github.com/sylvestf/LIBERO-plus"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 Benchmark、Perturbation Dimensions 与 LIBERO 替换说明",
+        "finding": "任务用语言目标和机器人观测驱动策略；在 LIBERO 仿真中配置布局、视角、初态、措辞、光照、纹理和噪声扰动后，检验动作能否完成目标。"
+      },
+      "evidence": [
+        "https://github.com/sylvestf/LIBERO-plus"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方仓库描述 10,030 个任务，覆盖七个扰动维度。",
+        "disclosure": "partial",
+        "scale": [
+          "官方仓库描述 10,030 个任务，覆盖七个扰动维度。"
+        ],
+        "splits": [
+          "公开链接的 LeRobot 数据为训练轨迹；鲁棒性评测按扰动类别和难度划分，不能把训练轨迹当作模型测试成绩。"
+        ],
+        "fields": [
+          "训练轨迹包含 observation.state、action、timestamp、frame_index、episode_index 和 task_index。"
+        ],
+        "files": [
+          "data/chunk-000/*.parquet：状态与动作；videos/：相机视频；meta/：任务、轨迹和数据集信息。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot",
+          "https://github.com/sylvestf/LIBERO-plus",
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/data/chunk-000/episode_000000.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方仓库README第199、249–253行；Hugging Face数据集概览",
+        "finding": "官方仓库称10,030项任务、评测每任务1次。所列LeRobot训练集页面显示14.3k episodes、28,694 rows；不能据此把训练集当成评测划分或测试成绩。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot"
+        ]
+      },
+      "observed": {
+        "location": "官方 Sylvest/libero_plus_lerobot 文件列表及公开权限元数据",
+        "finding": "数据仓库公开且无门控，可取得逐轨迹 Parquet 和外部及腕部相机视频，访问及使用按官方仓库所列条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "LIBERO-Plus 链接的训练数据卡标注 MIT；LIBERO 上游数据与场景素材的独立许可需一并核对。",
+        "scope": "展示训练数据的第 0 条轨迹及视频，并提供第三方冒烟测试记录和原片链接。",
+        "boundaries": [
+          "数据卡许可声明不自动覆盖所有上游场景资产。",
+          "第三方评测视频的再发布需遵循上游许可；本站仅提供原片链接。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot",
+          "https://github.com/sylvestf/LIBERO-plus",
+          "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "论文 §6 和官方 README 证实 10,030 项、七类扰动及难度分层，README 另给出每项一次和分扰动总榜。卡片把评测任务数、官方链接的 LeRobot 训练轨迹与第三方冒烟样例分开，未用 Hugging Face 的 episode 或行数代指评测规模。数据卡标 MIT；卡片已经限定上游场景资产需另核，第三方录像只链接原片。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot",
+        "https://github.com/sylvestf/LIBERO-plus",
+        "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "已下载训练轨迹与相机视频，也核对第三方冒烟测试记录及对应视频；两者分开展示。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/data/chunk-000/episode_000000.parquet",
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/meta/tasks.jsonl",
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/meta/episodes.jsonl",
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/meta/info.json",
+          "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/videos/chunk-000/observation.images.front/episode_000000.mp4",
+          "https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/plus-pro/plus-smoke/episodes.jsonl",
+          "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts/resolve/4b03350d65593f39b2f12fe83c866f1ac1902b7d/videos/plus/smoke/plus_libero_10_Background-Textures_task-0001_trial-00_attempt-00_success_8828e5b81b.mp4"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 libero-plus-pi05-moka-smoke（105 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/plus-pro/plus-smoke/episodes.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "不同扰动条件下的成功率",
+        "description": "分别报告扰动类别及总成功率；不要与原始 LIBERO 或 LIBERO-PRO 结果直接混比。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/sylvestf/LIBERO-plus"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方仓库README第249–267行",
+        "finding": "仓库说明将每任务试验数设为1，并按扰动类别及总计列成功率；成功率越高越好符合指标含义。卡片未说明聚合细节。"
+      },
+      "evidence": [
+        "https://github.com/sylvestf/LIBERO-plus"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

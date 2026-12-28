@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "doclaynet",
+  "reviewedAt": "",
+  "contentSha256": "d5c128d41aa39a67e1b7285984d3a6de6dbbddadb6502ced190c93bf783f4445",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张文档页面图，要它标出页眉、正文、表格、图片等版面区域各在哪里，再按框的重叠程度计算平均精度。",
+        "task": "对一张页面图像预测各版面元素的类别及边界框。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2206.01062",
+          "https://github.com/DS4SD/DocLayNet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文首页；数据卡标题",
+        "finding": "DocLayNet 身份及 IBM Research 作者团队、2022论文可核；论文是 v1，卡片指定的 v1.2 是后续数据分发版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2206.01062"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "单页文档图像。",
+        "output": "每个检测区域的类别、边界框和置信分数。",
+        "environment": "沿用发布方固定的文档级训练、验证和测试划分，避免同一文档的相似页面跨集合。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2206.01062",
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§3；数据卡字段",
+        "finding": "论文支持逐页图像、11类矩形框标注；v1.2有 image、bboxes、category_id。置信分数属于模型预测接口，非数据集标签字段。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2206.01062",
+        "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始数据集有 80,863 张不同页面，含六类文档来源。v1.2 分发版保留测试标签并另带单页 PDF。",
+        "disclosure": "complete",
+        "scale": [
+          "80,863 张不同页面；6 类文档、11 种版面标签。"
+        ],
+        "splits": [
+          "v1.2 固定分发版：训练 69,375 页、验证 6,489 页、测试 4,999 页。"
+        ],
+        "fields": [
+          "image、bboxes、category_id、segmentation、area、metadata、pdf、pdf_cells、modalities。"
+        ],
+        "files": [
+          "data/test-*：官方 v1.2 测试分片。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2206.01062",
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+        ]
+      },
+      "observed": {
+        "location": "DocLayNet 原论文及 v1.2 固定数据卡 YAML schema 和 split 统计",
+        "finding": "原始数据有 80,863 个不同页面、6 类文档和 11 种标签。固定分发元数据列出三套 69,375／6,489／4,999 页，schema 同时附页面图、框、类别、区域信息、PDF 和 PDF 单元格。",
+        "scaleNumbers": [
+          "80863",
+          "6",
+          "11"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2206.01062",
+        "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "阅读单条记录不需运行作者代码；全量下载与单条展示分开。"
+        ],
+        "url": "https://github.com/DS4SD/DocLayNet",
+        "sourceUrls": [
+          "https://github.com/DS4SD/DocLayNet",
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2",
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+        ]
+      },
+      "observed": {
+        "location": "DS4SD DocLayNet README Downloads 和 Dataset Formats",
+        "finding": "作者仓库提供公开下载，官方分发的页面记录可直接读取页面和标签，单条查看与作者训练或评测程序相互独立。"
+      },
+      "evidence": [
+        "https://github.com/DS4SD/DocLayNet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CDLA-Permissive-1.0（作者数据集）；站内附许可全文。",
+        "scope": "仅展示官方分发的一张 FAA 文档页面及同题人工标签节选。",
+        "boundaries": [
+          "不搬运原整册 PDF，不将数据许可延伸到发布方 Logo 或其他第三方材料。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+          "https://github.com/DS4SD/DocLayNet/blob/main/LICENSE",
+          "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/index.cfm"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4851 字符附近 · Licensing",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示官方 test 同一条记录的页面图和版面检测标注。",
+        "url": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003",
+          "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/tree/0daf93102e2efce76c3e11a274a5e0d0969391d3"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据卡许可区；样例 viewer",
+        "finding": "固定数据卡列出 v1.2 与 CDLA-Permissive-1.0；但指定 viewer 行不可访问，无法核实 row 3003 是否 FAA 文档、image_id 3429 及展示内容许可链。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/viewer/default/test?row=3003"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "COCO mAP（按交并比评价版面框）",
+        "description": "原论文报告 COCO 风格 mAP@0.50:0.95：按类别匹配预测框与基准框，在 0.50 到 0.95 间每隔 0.05 取一个交并比阈值，再按类别和阈值汇总平均精度；不是 OCR 转写分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2206.01062"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§5",
+        "finding": "论文用 COCO API 计算10个 IoU 阈值（0.50–0.95，步长0.05）的 mAP；方向应为越高越好。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2206.01062"
+      ],
+      "reason": null
+    }
+  ]
+}

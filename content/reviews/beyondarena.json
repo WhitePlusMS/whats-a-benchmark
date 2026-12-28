@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "beyondarena",
+  "reviewedAt": "",
+  "contentSha256": "3159f11bad1fb4dd82234f6257481470ff862338fff6e10300604a5caf159b1f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张带目标列的表格，让它预测新行的数值或类别；题目分随机、按时间、按分组三种拆分，看换场景还准不准。",
+        "task": "用带标签的训练数据学习目标列，对指定测试行进行预测。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.30410v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要及版本信息",
+        "finding": "论文 v2 标题为《Beyond IID: How General Are Tabular Foundation Models, Really?》，介绍 BeyondArena；卡片名称和版本吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.30410v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "表格特征列、训练目标列和预设的外层划分。",
+        "output": "对测试行输出分类概率或回归值。",
+        "environment": "沿用 TabArena 评测框架，按任务使用随机、按时间或按组的验证方案。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.30410v2",
+          "https://github.com/autogluon/tabarena/tree/main/examples/beyondarena"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第1、2、5节；官方示例 README",
+        "finding": "论文界定为表格分类和回归预测；随机、时间、分组方案用于对应应用情境。卡片概述吻合，但其具体预测接口格式未由论文确认。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.30410v2",
+        "https://github.com/autogluon/tabarena/tree/main/examples/beyondarena"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "联合多个学科来源，覆盖数值、文本和高基数类别等输入。",
+        "disclosure": "complete",
+        "scale": [
+          "论文 v2 报告 142 个整理后的数据集。"
+        ],
+        "splits": [
+          "按任务预设随机、时间或分组划分，不把数据浏览器名为 train 的整表当作正式训练折。"
+        ],
+        "fields": [
+          "数据集容器与任务、划分分别由 Parquet 和元数据提供。"
+        ],
+        "files": [
+          "案例容器为 airfoil_self_noise，包含 1,503 行记录。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.30410v2",
+          "https://huggingface.co/datasets/TabArena/BeyondArena",
+          "https://huggingface.co/datasets/TabArena/BeyondArena/tree/2ecfe882ccfb814fc27c4de10a64ceefd5d7655c/airfoil_self_noise/019d7366-4673-7d9a-9821-35604af616f6"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第4、5节",
+        "finding": "论文报告从1128个候选中整理142个数据集，并说明按样本量及 IID、时间、分组设置外层划分；卡片所列翼型案例行数和具体 fold 未独立核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.30410v2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "根据单个数据集容器与配套划分复现。"
+        ],
+        "url": "https://huggingface.co/datasets/TabArena/BeyondArena",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TabArena/BeyondArena",
+          "https://github.com/autogluon/tabarena/tree/main/examples/beyondarena"
+        ]
+      },
+      "observed": {
+        "location": "TabArena 官方 BeyondArena 数据集使用说明与项目页的 Split metadata",
+        "finding": "公开数据以单数据集容器配套任务划分发布，复现需要采用该任务对应的折、时间或分组信息。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/TabArena/BeyondArena",
+        "https://github.com/autogluon/tabarena/tree/main/examples/beyondarena"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "所展示的 Airfoil Self-Noise 数据由 Brooks、Pope 和 Marcolini 提供，CC BY 4.0。",
+        "scope": "许可只对应此数据集案例。",
+        "boundaries": [
+          "其他任务的数据集保留各自许可。"
+        ],
+        "sourceUrls": [
+          "https://doi.org/10.24432/C5VW2C",
+          "https://huggingface.co/datasets/TabArena/BeyondArena/tree/2ecfe882ccfb814fc27c4de10a64ceefd5d7655c/airfoil_self_noise/019d7366-4673-7d9a-9821-35604af616f6"
+        ]
+      },
+      "observed": {
+        "location": "UCI Airfoil Self-Noise 原数据卡许可与 BeyondArena 案例目录",
+        "finding": "UCI Airfoil Self-Noise 的数据作者为 Brooks、Pope 和 Marcolini，数据标 CC BY 4.0；其他 BeyondArena 源数据需查各自许可。"
+      },
+      "evidence": [
+        "https://doi.org/10.24432/C5VW2C",
+        "https://huggingface.co/datasets/TabArena/BeyondArena/tree/2ecfe882ccfb814fc27c4de10a64ceefd5d7655c/airfoil_self_noise/019d7366-4673-7d9a-9821-35604af616f6"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示官方划分里的一条翼型噪声回归测试记录及目标值。",
+        "url": "https://huggingface.co/datasets/TabArena/BeyondArena/tree/2ecfe882ccfb814fc27c4de10a64ceefd5d7655c/airfoil_self_noise/019d7366-4673-7d9a-9821-35604af616f6",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TabArena/BeyondArena/tree/2ecfe882ccfb814fc27c4de10a64ceefd5d7655c/airfoil_self_noise/019d7366-4673-7d9a-9821-35604af616f6"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · beyondarena / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "排行榜 Elo；任务指标各异",
+        "description": "官方汇总用跨任务的表现比较计算 Elo。示例是回归任务，用同折全部测试目标的均方根误差（RMSE）计分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.30410v2",
+          "https://huggingface.co/spaces/TabArena/leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第5节 Metrics",
+        "finding": "分类用 ROC AUC 或 log-loss，回归用 RMSE；汇总 Elo 越高越好，RMSE 越低越好。卡片区分 Elo 与单任务 RMSE 的方向正确。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.30410v2"
+      ],
+      "reason": null
+    }
+  ]
+}

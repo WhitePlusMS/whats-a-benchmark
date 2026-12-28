@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "erqa",
+  "reviewedAt": "2026-12-06",
+  "contentSha256": "484280d7605b13d68f5553610fb4d2f96840a58c6b4f25cc60fc2f6529807846",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张或多张真实场景照片和一道四选一题，考它判断物体位置、指向和空间关系，只按选项字母对不对判分。",
+        "task": "输入单张或多张真实场景图像以及对应问题与 A/B/C/D 选项，直接输出唯一正确选项字母。",
+        "sourceUrls": [
+          "https://github.com/embodiedreasoning/ERQA",
+          "https://arxiv.org/abs/2503.20020",
+          "https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第2.1节；仓库 README 固定提交页",
+        "finding": "论文确认 ERQA 是 Gemini Robotics 报告介绍的 Embodied Reasoning Question Answering；固定提交存在，但报告未把该提交称为独立发布版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.20020"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "经 TFRecord 解析得到的单张或多张 JPEG/PNG 图像（按 `visual_indices` 交错排布）与带选项的英文问题文本。",
+        "output": "仅输出单个正确选项字母（A、B、C 或 D），不附带多余文本。",
+        "environment": "静态多模态具身推理评测；官方 `eval_harness.py` 支持单图与多图题型及各 `question_type` 分项统计。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第2.1节；README 数据结构段；eval_harness.py 结果比较段",
+        "finding": "论文称其为多选 VQA，仓库定义交错图文输入与单字母答案；评测脚本按去句点、去首尾空白并转小写后的输出与答案严格比较。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方 `data/erqa.tfrecord` 以 TF Example 形式封装真实机器人与日常物理场景多项选择题。",
+        "disclosure": "complete",
+        "scale": [
+          "官方发布包含约 400 道具身推理多项选择题，覆盖轨迹推理、动作推理、指向、多视角等能力维度。"
+        ],
+        "splits": [
+          "单一评测集（`data/erqa.tfrecord`），无独立公开训练划分。"
+        ],
+        "fields": [
+          "question、image/encoded、answer、question_type、visual_indices。"
+        ],
+        "files": [
+          "embodiedreasoning/ERQA 仓库提供 `data/erqa.tfrecord`、`loading_example.py` 与 `eval_harness.py`。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 README → Data/Evaluation；固定 loading_example.py 的 TF Example 字段定义",
+        "finding": "官方在同一 TFRecord 发布约 400 道具身推理多选题，涵盖动作轨迹、指向和多视角；加载器列出 question、image/encoded、answer、question_type 与 visual_indices，仓库另有评测和最小读取示例。",
+        "scaleNumbers": [
+          "400"
+        ]
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md",
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开仓库直接包含 `data/erqa.tfrecord` 数据文件、解析示例脚本及评测脚本。"
+        ],
+        "url": "https://github.com/embodiedreasoning/ERQA",
+        "sourceUrls": [
+          "https://github.com/embodiedreasoning/ERQA",
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 第 7 行及 TFRecord 参数；仓库数据路径",
+        "finding": "无需登录可读取 data/erqa.tfrecord，仓库同时给出加载示例和评测脚本，已读取文件开头的实际记录。"
+      },
+      "evidence": [
+        "https://github.com/embodiedreasoning/ERQA",
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "CC-BY-4.0 · embodiedreasoning/ERQA 仓库根目录 LICENSE 声明采用 Creative Commons Attribution 4.0 International。",
+        "scope": "从固定 commit SHA 的官方 `data/erqa.tfrecord` 解码展示两条原题文本、选项、答案标签及原始图像。",
+        "boundaries": [
+          "仅收录官方原版 ERQA（`embodiedreasoning/ERQA`），不含外部社区衍生的 ERQA-Plus 变体。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 5bba488 的仓库根目录 LICENSE 标题、§2 与 §3",
+        "finding": "仓库许可文本为 Attribution 4.0 International。本站两条材料来自该提交的原版数据，列出来源和许可文本，未援引衍生版本的许可。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已从官方固定 commit 的 `data/erqa.tfrecord` 直接解码出轨迹推理与空间指向两条图文选择题。",
+        "url": "https://github.com/embodiedreasoning/ERQA",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 TFRecord 第 0、4 条记录及 loading_example.py 的字段定义",
+        "finding": "按记录长度逐条读取并解码 Example。两条题型分别是 Trajectory Reasoning 与 Pointing，答案 A、D，原题、视觉索引和两张 JPEG 字节均与本地记录相同。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/data/erqa.tfrecord",
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/loading_example.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "精确匹配准确率（Exact-Match Accuracy）",
+        "description": "评分脚本先删除回答中所有英文句点（.），去掉首尾空白，再转为小写。处理后的内容须与参考选项字母完全一致。除总体准确率外，还分别统计单图题、多图题和各类问题的准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 5bba488 的 eval_harness.py 第 548、560–571、589–590 行",
+        "finding": "评分依次执行 replace、strip、lower 后比较字符串。A. 和 .A 都匹配 A，带有解释文字则不匹配。按总数、图像数量与题型累计正确数。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/embodiedreasoning/ERQA/5bba488252c5b345a43335bfb9239b6bf12bd91c/eval_harness.py"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "drop",
+  "reviewedAt": "",
+  "contentSha256": "2f6ebffc4d8806b457400974969a1918446cc3e2d465701e25c3c48d9e9baf23",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "先读一段英文材料，在文中找到多处相关事实，再做加减、计数或排序才能得出答案，答案可以是数字、日期或原文片段。",
+        "task": "读给定英文段落，回答同一条记录的问题。",
+        "sourceUrls": [
+          "https://registry.opendata.aws/allenai-drop/",
+          "https://arxiv.org/abs/1903.00161"
+        ]
+      },
+      "observed": {
+        "location": "原论文摘要与数据格式",
+        "finding": "模型读取英文段落并回答同一记录的问题。题目可能需定位多条事实并加法、计数或排序，参考格式涵盖数字、日期和文本片段。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1903.00161"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "作者提供的英文段落和一个对应问题。",
+        "output": "给出题目要求的数值、日期或文本片段。",
+        "environment": "原题按段落问答，参考答案可为数值、日期或一个及多个原文片段；不是后续多选改写。",
+        "sourceUrls": [
+          "https://registry.opendata.aws/allenai-drop/",
+          "https://arxiv.org/abs/1903.00161"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要及引言，L4、L10、L16",
+        "finding": "原任务是段落加问题，答案为段落或问题片段、数字、日期；卡片描述基本相符。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1903.00161"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开训练集与开发集供研究，官方测试与站内开发集案例分开。",
+        "disclosure": "partial",
+        "scale": [
+          "作者 ZIP 实读：训练 77,409 道，开发 9,536 道；官方另有隐藏测试划分。"
+        ],
+        "splits": [
+          "训练、开发、隐藏测试；官方 ZIP 包含训练、开发。"
+        ],
+        "fields": [
+          "按段落 ID 索引；passage、qa_pairs；问答含 query_id、question、answer 的 number/date/spans 和可选 validated_answers。"
+        ],
+        "files": [
+          "官方开发数据见固定下载入口。"
+        ],
+        "sourceUrls": [
+          "https://registry.opendata.aws/allenai-drop/",
+          "https://arxiv.org/abs/1903.00161",
+          "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+        ]
+      },
+      "observed": {
+        "location": "作者公开数据 ZIP 的统计；论文表 2；AWS 数据登记的划分说明",
+        "finding": "作者公开 ZIP 含训练和开发；按问答条统计分别为 77,409 和 9,536，另有隐藏测试划分。发布数据按段落存 passage、qa_pairs 与数字、日期或文本片段式答案。",
+        "scaleNumbers": [
+          "77409",
+          "9536"
+        ]
+      },
+      "evidence": [
+        "https://registry.opendata.aws/allenai-drop/",
+        "https://arxiv.org/abs/1903.00161",
+        "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可读取公开开发集；不把开发集当作官方隐藏测试集。"
+        ],
+        "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+        "sourceUrls": [
+          "https://registry.opendata.aws/allenai-drop/",
+          "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+        ]
+      },
+      "observed": {
+        "location": "作者公开 DROP ZIP 的 dev 文件；AWS 公开数据登记的隐藏测试说明",
+        "finding": "公开作者 ZIP 包含开发集和训练集。官方隐藏测试划分单列，站内开发记录不属于隐藏测试。"
+      },
+      "evidence": [
+        "https://registry.opendata.aws/allenai-drop/",
+        "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据为 CC BY-SA 4.0；原篇章署名与同许可条件见样例。",
+        "scope": "一条官方 dev 实际段落及同题问答字段，保留原文并注明节选。",
+        "boundaries": [
+          "保留数据作者与原 Wikipedia 文章来源；不重新发布全量文件。"
+        ],
+        "sourceUrls": [
+          "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+          "https://creativecommons.org/licenses/by-sa/4.0/",
+          "https://en.wikipedia.org/wiki/Demographics_of_Bahrain"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "AWS 登记的 CC BY 标签与作者 ZIP 实际不同。以卡片指向的作者 ZIP 为准，包内 drop_dataset/license.txt 明确写 CC BY-SA 4.0，归档 SHA-256 与卡片一致（39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6），无需另有公开修订号。ZIP 实数是训练 77,409、开发 9,536；其中确有 history_424 的 bffa9823-b220-48d1-a31a-ba54418196c1 和 nfl_1184 的 ac6ba235-3024-4f63-a6ab-730a14def4cb。前一条的作者数据 wiki_url 确实写 Earl’s Court，卡片已揭示这个来源问题。数据包的许可声明与原段落的各自署名应分别核对。"
+      },
+      "evidence": [
+        "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "案例展示同题的官方原始段落、问题和参考答案。",
+        "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+        "sourceUrls": [
+          "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+          "https://registry.opendata.aws/allenai-drop/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · AWS 登记页 L12-L18；许可页 L44-L63",
+        "finding": "官方登记页标注 CC BY，而卡片称 CC BY-SA 4.0；两者冲突。未能从已访问的原始官方数据页核实所列案例 ID 与具体段落授权。"
+      },
+      "evidence": [
+        "https://registry.opendata.aws/allenai-drop/"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Exact Match 与 F1",
+        "description": "兼顾答案规范化后的完全匹配和 F1；多片段答案先对齐，数值答案须与所对照的参考相符。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/1903.00161",
+          "https://registry.opendata.aws/allenai-drop/",
+          "https://github.com/allenai/allennlp-reading-comprehension/blob/master/allennlp_rc/eval/drop_eval.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评分器 L998-L1015、L1109-L1124；论文表 4，L205",
+        "finding": "官方评分代码计算 EM 与 DROP F1，并对标准答案及验证答案取最高分；论文报告 EM、F1，均为越高越好。"
+      },
+      "evidence": [
+        "https://github.com/allenai/allennlp-reading-comprehension/blob/master/allennlp_rc/eval/drop_eval.py"
+      ],
+      "reason": null
+    }
+  ]
+}

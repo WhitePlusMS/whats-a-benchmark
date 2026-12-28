@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "dense200",
+  "reviewedAt": "",
+  "contentSha256": "4ed65475aaaacb5ffa639767634bb23c7decd3ec5abfaf62de02f2318e2bd5e5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给定一张目标密集的图像，模型按任务用框或点找出指定类别的目标，也可以根据参考框找同类目标。三种任务分别评分。",
+        "task": "根据图像和目标类别定位密集场景中的目标。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2510.12798"
+        ]
+      },
+      "observed": {
+        "location": "Rex-Omni 论文 Dense200 与专项实验",
+        "finding": "图像与目标类别输入模型，分别评估检测框、点选及参考框提示后的同类目标定位。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2510.12798"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "图像及目标类别；视觉提示任务可提供参考框。",
+        "output": "目标的位置框或点，按对应任务协议评分。",
+        "environment": "原论文分别讨论边界框、点选和视觉提示，不能混用不同任务的成绩。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2510.12798"
+        ]
+      },
+      "observed": {
+        "location": "Rex-Omni 论文 Evaluation 的 detection、pointing、visual prompting",
+        "finding": "任务提供图像与目标类别，视觉提示附参考框；输出框或点坐标，三种评估分别统计。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2510.12798"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方标注仓库提供检测等多种 JSONL 和图片压缩包。",
+        "disclosure": "partial",
+        "scale": [
+          "论文：200 张图片，109 个类别，平均每张图 91.2 个标注框。",
+          "固定检测标注：200 张图片，108 个不同类别，共 18,245 个框，平均每张图 91.225 个框。"
+        ],
+        "splits": [
+          "同一评测集分别有 box_eval、point_eval、visual_prompt_eval 任务文件；固定快照三份各 200 条，不相加当成 600 张图。"
+        ],
+        "fields": [
+          "box_eval 包含 image_path、categories、gt、dataset_name 和 task_name。"
+        ],
+        "files": [
+          "_annotations/box_eval/Dense200.jsonl：目标类别与真值框。",
+          "_annotations/point_eval/Dense200.jsonl、_annotations/visual_prompt_eval/Dense200.jsonl：同一集的点选和参考框任务。",
+          "dense200.tar.gz：对应图像。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2510.12798",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/box_eval/Dense200.jsonl",
+          "https://github.com/IDEA-Research/Rex-Omni/blob/6508981c1e0c3fbb2dbe7b962a4bb745005f3e2e/evaluation/README.md",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/dense200.tar.gz",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/point_eval/Dense200.jsonl",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/visual_prompt_eval/Dense200.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "Rex-Omni 论文 §5.3 Dense Object Detection；daff862 的三个 Dense200.jsonl 文件的全部记录和 image_path、categories 及 gt 字段；固定评估指南 Box、Point、Visual Prompt 小节",
+        "finding": "论文报告 200 图、109 类、平均每图 91.2 框。固定检测 JSONL 实读 200 行，categories 并集和 gt 键并集一致，均为 108 类；18,245 框除以 200 得 91.225 框/图。论文与固定标注分列，已公开材料未解释这一类别差异。检测、点选和视觉提示三份固定文件各 200 行，路径集合完全一致。P_sheep.jpeg 的检测记录有 249 个框。",
+        "scaleNumbers": [
+          "200",
+          "109",
+          "91.2",
+          "200",
+          "108",
+          "18245",
+          "91.225"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2510.12798",
+        "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/box_eval/Dense200.jsonl",
+        "https://github.com/IDEA-Research/Rex-Omni/blob/6508981c1e0c3fbb2dbe7b962a4bb745005f3e2e/evaluation/README.md",
+        "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/point_eval/Dense200.jsonl",
+        "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/visual_prompt_eval/Dense200.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方标注文件和图像压缩包可访问；原始图片及标注许可需要逐项核对。"
+        ],
+        "url": "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/box_eval/Dense200.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · Mountchicken/Rex-Omni-EvalData",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "原始 Dense200 的独立再发布许可尚未找到。",
+        "scope": "案例节选可定位原题的基本字段和标注数量；仅链接作者展示，不复制照片或框坐标。",
+        "boundaries": [
+          "代码许可不自动覆盖图像、原始数据及标注。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData",
+          "https://huggingface.co/datasets/Skywalker0410/Grounding-EvalData/blob/main/THIRD_PARTY_NOTICES.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 586",
+        "finding": "从资料中检出许可标记 CC-BY-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Skywalker0410/Grounding-EvalData/blob/main/THIRD_PARTY_NOTICES.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已核对一条真实羊群检测题和同题图，论文 Figure 7 第二行能对照真值与模型输出；完整图像和坐标不在本站复制。",
+        "url": "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/box_eval/Dense200.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/box_eval/Dense200.jsonl",
+          "https://huggingface.co/datasets/Skywalker0410/Grounding-EvalData/blob/main/THIRD_PARTY_NOTICES.md",
+          "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/dense200.tar.gz",
+          "https://arxiv.org/html/2510.12798#S5.F7"
+        ]
+      },
+      "observed": {
+        "location": "box-eval-sheep → Dense200.jsonl 根[20]（同一记录逐列核对 4 个非空字段） / 原文件从零编号行 20",
+        "finding": "逐样例比对确认 1/1 条的原文字段或连续正文。当前登记来源中已取得正文的入口：Dense200.jsonl、THIRD_PARTY_NOTICES.md、2510.12798。 主审逐字段原值唯一匹配全部 1 条本地样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Mountchicken/Rex-Omni-EvalData/resolve/daff862ba483f56ccaba9af5a12e118a9372ede8/_annotations/box_eval/Dense200.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "F1（按任务和 IoU 设置）",
+        "description": "检测按指定 IoU 匹配框，按类别统计精确率和召回率，论文表 4 分列 F1@IoU=0.5 和 0.95。点选按落入目标掩模判定；视觉提示另报告检测 F1 和计数 MAE。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2510.12798",
+          "https://mistral.ai/news/mistral-large-4/",
+          "https://github.com/IDEA-Research/Rex-Omni/blob/6508981c1e0c3fbb2dbe7b962a4bb745005f3e2e/evaluation/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Rex-Omni 论文 §5.1、§5.3 Table 4、Figure 6 / Pointing 和 §5.5 Table 6",
+        "finding": "Dense200 框评估按 IoU 计算 F1，表 4 单列 0.5 与 0.95。点选用目标掩码命中；视觉提示实验对检测给 F1、对计数给 MAE，主字段 F1 随匹配质量提高。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2510.12798"
+      ],
+      "reason": null
+    }
+  ]
+}

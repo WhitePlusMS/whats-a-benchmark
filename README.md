@@ -89,6 +89,10 @@ Corrections, suggestions for new benchmarks, and clearer sources are welcome thr
 3. Record publicly sourced scores by disclosure in `evaluations/<disclosure-id>.json`, with the source locator, evaluation conditions, and result rows. Store model identities in `content/models/` and category, tag, and brand dictionaries in `content/dictionaries/`. See the [GSM8K record](content/benchmarks/gsm8k/benchmark.json), [examples](content/benchmarks/gsm8k/samples.json), and [scores](content/benchmarks/gsm8k/evaluations/meta-llama31.json).
 4. Run `npm run content -- review <id>` to prepare a review record. Verify the facts, permissions, and publication scope. After review, run `npm run content -- publish <id>` to update the status and `npm run validate` to check the content.
 
+Use `npm run content -- review-status` for a read-only inventory, or append one benchmark ID. `current` means the saved review matches local content. `pending` lists invalid reviews or changes to claims, dates, and other content such as samples. `legacy` identifies exempt cards without a review and `missing` identifies other cards without one. This check does not fetch sources or approve changes.
+
+For partially reviewed cards, inspect `changes.outstanding` and keep supported claims intact. Record conflicts and evidence gaps separately. Leave the review date blank until all seven fields pass. Then synchronize the review and card dates, remove the ID from `content/verification-baseline.json`, and update the test that pins the remaining exemption list.
+
 Run `npm run content -- help` for the command list. Use `draft <id>` to return a card to draft or `archive <id> [reason]` to archive it. Before removing a card, use `check-delete <id>` to check references and impact, then use `delete <id>` to remove its directory. Each subcommand starts with `npm run content --`.
 
 ### Review files offline

@@ -1,0 +1,197 @@
+{
+  "benchmarkId": "proactivevideoqa",
+  "reviewedAt": "",
+  "contentSha256": "0bf610610abad566d61147e406236d115920c38f470ca00ac98f147ad970b6b5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "问题在视频开头就给出，AI 要边看边判断相关信息何时出现，在该开口时主动作答，评分同时算内容与时间点。",
+        "task": "让模型随着画面或音轨逐步更新答案，不提前猜测。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+        ]
+      },
+      "observed": {
+        "location": "论文 v2 §2 任务定义与 §3 PAUC；固定 WEB/anno.json",
+        "finding": "评测在看视频前给定问题，模型随内容进展决定何时主动答；原标注为多个回应区间，PAUC 兼顾回答正确性及时间。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2",
+        "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "视频流，以及在视频开始时给出的问题。",
+        "output": "在各参考窗口内主动回复与当前证据相符的内容。",
+        "environment": "原版包含网页视频问答、第一视角视频问答、电视剧视频问答和视频异常检测四类任务。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+        ]
+      },
+      "observed": {
+        "location": "论文 v2 §3、数据卡的四任务；固定判分代码 L82–L150",
+        "finding": "在视频开头给问题，要求随视频到达在相应参考窗口主动提供文本答复；WEB、EGO、TV 与 VAD 是原版四轨。旧档的触发时点异议已不对应当前主张。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2",
+        "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+        "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "作者论文：1,377 个视频、1,427 个问题、3,510 个参考回复轮次。",
+        "disclosure": "partial",
+        "scale": [
+          "作者论文：1,377 个视频、1,427 个问题、3,510 个参考回复轮次。"
+        ],
+        "splits": [
+          "WEB 500 例、EGO 326 例；原版还含电视剧视频问答（TV）和视频异常检测（VAD）。"
+        ],
+        "fields": [
+          "原标注保存问题时间、证据窗口、回复窗口和参考文本。"
+        ],
+        "files": [
+          "固定 WEB 和 EGO 标注均可公开读取；WEB 的第 1 条记录含 4 个回复窗口。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数量、分项",
+        "finding": "论文列出1,377视频、1,427问题；回复轮次合计3,510。分项表中 WEB/EGO/TV/VAD 为500/326/450/101视频、1328/1575/500/107轮。未证实卡片所称固定标注与样例记录细节。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "固定 WEB 和 EGO 标注均可公开读取；WEB 的第 1 条记录含 4 个回复窗口。"
+        ],
+        "url": "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+        ]
+      },
+      "observed": {
+        "location": "官方数据发布 Files：WEB/anno.json、EGO/anno.json",
+        "finding": "两个配置的标注和视频归档列为公开文件，匿名发布接口无闸门；固定 WEB 首条历史已比对四个回应窗口。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "官方标注可查看，未确认底层视频可转存。",
+        "scope": "站内整理这条真实任务和时间标注；视频只链接作者托管数据包。",
+        "boundaries": [
+          "论文附录图 6 是单独的历史演示，未与这条记录或 Google 输出配对。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 70",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示 WEB 正式项的同题视频入口、原问题和参考窗口。",
+        "url": "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/videos.zip"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "arXiv v1 标题确为 ProactiveBench，v2 改为 ProactiveVideoQA。v2 明确在视频开头提供问题，卡片输入字段却写成可在指定时点出现的提示，与本卡概述冲突。固定评分脚本对无可评分回复的窗口使用 0.5/2，百分制即 25.0。固定 WEB 标注首条的视频 ID 和四个窗口与案例相符。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2",
+        "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+        "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "PAUC（ω=0.5）",
+        "description": "逐回复窗口积分内容与时机，再按轮次平均；作者实现的无可评分回复基准为 25.0，不是随机正确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2507.09313v2",
+          "https://arxiv.org/abs/2507.09313",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA",
+          "https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA/blob/7f59bce2a6cdf40b8a895767aac7a52a92136c5f/WEB/anno.json",
+          "https://github.com/yellow-binary-tree/ProactiveVideoQA/blob/b3936da5e965314bde9c71ba456c00a011cbd1ed/pauc/judge_llm_scores_openai.py#L82-L150"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · PAUC定义",
+        "finding": "PAUC综合回答内容和时间；论文建议默认ω=0.5，正确且较早的回答通常得分更高。因此 higher 方向正确。论文未支持卡片所称空回复固定基准25.0。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2507.09313v2"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    }
+  ]
+}

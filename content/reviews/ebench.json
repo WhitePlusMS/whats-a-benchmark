@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "ebench",
+  "reviewedAt": "2026-12-02",
+  "contentSha256": "eb07d837cb639b7629bd337c7d3edebd05e176892523f1a26c6a125a91259ddf",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "控制仿真机器人在室内移动、抓取和放置物体，按场景、技能、精度和移动方式分别计分。",
+        "task": "根据任务指令和相机观测完成物体操作，既评整项是否完成，也看不同技能和泛化条件下的表现。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.18239v3",
+          "https://github.com/Sage-PhysicalAI/EBench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · arXiv v3 页面，标题、作者、版本记录",
+        "finding": "论文标题、上海人工智能实验室作者单位及 v3 修订日期可核；卡片版本表述与论文记录一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.18239v3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言任务指令、仿真相机观测和机器人状态。",
+        "output": "向仿真器提交机器人动作，完成任务目标。",
+        "environment": "NVIDIA Isaac Sim 与 GenManip；同时覆盖桌面和移动操作，并提供专项与通用评测轨道。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.18239v3",
+          "https://github.com/Sage-PhysicalAI/EBench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 v3 §3、§4",
+        "finding": "论文说明服务端返回观测、客户端输出动作；列明自然语言指令、图像与本体状态。卡片任务契约基本吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.18239v3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "26 种任务扩展为 794 个评测实例，含训练分布、未见扰动验证和留出测试。",
+        "disclosure": "partial",
+        "scale": [
+          "19 种移动操作与 7 种桌面操作任务；全部划分共 794 个评测实例。"
+        ],
+        "splits": [
+          "val_train 与 val_unseen 可用于本地调试；线上排行使用留出的 Test-Mini。公开 LeRobot 文件是训练轨迹，不是线上逐回合结果。"
+        ],
+        "fields": [
+          "固定任务配置包含场景、机器人、测试次数和每回合步数上限；示例为移动操作 Test-Mini 的 bowl_to_plate。"
+        ],
+        "files": [
+          "官方 GenManip 仓库公开划分清单和任务 YAML；训练轨迹另由 EBench-Dataset 提供。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Sage-PhysicalAI/EBench",
+          "https://arxiv.org/abs/2606.18239v3",
+          "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/test_mini.json",
+          "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+          "https://huggingface.co/datasets/InternRobotics/EBench-Dataset"
+        ]
+      },
+      "observed": {
+        "location": "论文任务划分与作者 README Tasks/Test isolation；固定 Test-Mini 列表及 bowl_to_plate.yml",
+        "finding": "论文与 README 分列 19 个移动操作及 7 个桌面操作任务，三划分合计 794 个评测实例。官方开放验证划分用于调试，线上用留出的 Test-Mini；固定 YAML 包含示例任务的场景、机器人和回合参数。",
+        "scaleNumbers": [
+          "19",
+          "7",
+          "794"
+        ]
+      },
+      "evidence": [
+        "https://github.com/Sage-PhysicalAI/EBench",
+        "https://arxiv.org/abs/2606.18239v3",
+        "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/test_mini.json",
+        "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+        "https://huggingface.co/datasets/InternRobotics/EBench-Dataset"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方项目提供公开配置、基线和训练集；榜单测试使用发布方在线评测。"
+        ],
+        "url": "https://github.com/Sage-PhysicalAI/EBench",
+        "sourceUrls": [
+          "https://github.com/Sage-PhysicalAI/EBench",
+          "https://internrobotics.shlab.org.cn/eval",
+          "https://huggingface.co/datasets/InternRobotics/EBench-Dataset"
+        ]
+      },
+      "observed": {
+        "location": "作者 README 的 What is EBench、Test isolation 与 online evaluation 更新",
+        "finding": "发布方提供配置、训练数据和基线，val_train/val_unseen 用于开放调试；榜单基于在线留出的 Test-Mini。"
+      },
+      "evidence": [
+        "https://github.com/Sage-PhysicalAI/EBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "GenManip 代码与本案例配置：MIT，© 2026 Sage Phycial AI（许可文件原文署名）。",
+        "scope": "站内展示取碗放盘的官方任务配置节选；同类官方视频仅链接到原站。",
+        "boundaries": [
+          "配置许可不等于所有仿真场景、物体素材或演示视频均可转载。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/LICENSE",
+          "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+          "https://sage-physicalai.github.io/EBench-doc/evaluation/task-showcase/"
+        ]
+      },
+      "observed": {
+        "location": "固定 GenManip LICENSE、bowl_to_plate.yml 及官网 Task Showcase",
+        "finding": "同提交根 LICENSE 为署名 Sage Phycial AI 的 MIT，站内对照内容是该库中的 bowl_to_plate 配置节选；项目展示视频保留原入口，素材和视频另按来源处理。"
+      },
+      "evidence": [
+        "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/LICENSE",
+        "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+        "https://sage-physicalai.github.io/EBench-doc/evaluation/task-showcase/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示移动操作 Test-Mini 的官方任务配置和验收目标。官网同类视频不是 Motubrain 计分回合的录像。",
+        "url": "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+        "sourceUrls": [
+          "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/test_mini.json",
+          "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+          "https://sage-physicalai.github.io/EBench-doc/evaluation/task-showcase/"
+        ]
+      },
+      "observed": {
+        "location": "固定移动操作 test_mini.json、bowl_to_plate.yml；官网 Task Showcase",
+        "finding": "官方 Test-Mini 列表包含 bowl_to_plate，站内六个非空配置行均与固定 YAML 一致。官网同类视频作为演示链接，未标为该模型的正式计分回合。"
+      },
+      "evidence": [
+        "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/test_mini.json",
+        "https://github.com/Sage-PhysicalAI/GenManip/blob/0d66ac5274f426cc55e084b7c385c38b8cc8ff00/configs/tasks/ebench/mobile_manip/test_mini/bowl_to_plate.yml",
+        "https://sage-physicalai.github.io/EBench-doc/evaluation/task-showcase/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率（SR）与任务分数",
+        "description": "整项完成才算成功；报告也给完成阶段计部分分的 0–100 任务分数。官方进一步按操作能力和对象、背景、指令及混合扰动拆分表现。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.18239v3",
+          "https://github.com/Sage-PhysicalAI/EBench",
+          "https://www.motubrain.com/motubrain2.pdf#page=40",
+          "https://www.motubrain.com/motubrain2.pdf#page=77"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 v3 §3.4、附录A Metrics",
+        "finding": "论文规定SR为二元主指标，最终阶段达成才成功；任务分按阶段计部分进度。两项均以表现更高为佳。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.18239v3"
+      ],
+      "reason": null
+    }
+  ]
+}

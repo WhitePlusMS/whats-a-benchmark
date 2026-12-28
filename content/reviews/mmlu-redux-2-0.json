@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "mmlu-redux-2-0",
+  "reviewedAt": "",
+  "contentSha256": "a5ee105fa0b3c1772fae89147616d001486b25f531a2e6294ce5377eae852ccc",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "人工复核 MMLU 的题干、选项和答案，标出有问题的题目，再看 AI 在确认无误的题上能答对多少。",
+        "task": "从四个选项中作答；运行评测前显式选择有效题或订正口径。",
+        "sourceUrls": [
+          "https://aclanthology.org/2025.naacl-long.262/",
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+        ]
+      },
+      "observed": {
+        "location": "MMLU-Redux 论文摘要；2.0 数据卡的错误标注和订正答案说明",
+        "finding": "人工复核原 MMLU 四选一题的题干、选项与答案，分别保留原答案、错误类型与可用的订正答案。评测要说明使用无误题还是订正口径。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2025.naacl-long.262/",
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "一条 MMLU 原题、四个候选选项。标签和审校说明是数据参考，不应输入作答模型。",
+        "output": "选择一个选项。",
+        "environment": "按学科读取 test；题集同时保留无误、可订正及仍有歧义的记录。原版 3,000 条、30 科；2.0 扩展至 5,700 条、57 科。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract.input、taskContract.output",
+        "finding": "原题与四选项、answer索引0–3及错误标注字段均有据；但“输出选一个选项”是卡片概括，官方卡片定义数据字段而未规定统一模型输出格式。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "沿用原始 MMLU 的题干和选项并添加作者人工复核字段。错误标签并不保证有一个新的、有效的选项。",
+        "disclosure": "complete",
+        "scale": [
+          "57 科，各 100 行，合计 5,700 行。"
+        ],
+        "splits": [
+          "test，按学科配置；可另外按 error_type 过滤，不等同于新建 split。"
+        ],
+        "fields": [
+          "question",
+          "choices",
+          "answer",
+          "error_type",
+          "source",
+          "correct_answer",
+          "potential_reason"
+        ],
+        "files": [
+          "各学科 Arrow 文件；来源和重标记情况在原始字段中。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face 数据卡的 Dataset structure、review labels 与配置统计",
+        "finding": "数据按 57 个学科提供各 100 道 test 题，合计 5,700，保留原始题干选项及重标记字段。error_type 是复核标记，不另构建试题 split。",
+        "scaleNumbers": [
+          "57",
+          "100",
+          "5700"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者提供 2.0 的逐科文件。"
+        ],
+        "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+        ]
+      },
+      "observed": {
+        "location": "作者 HF Dataset Viewer 的学科子集；固定修订 372ea425 的 abstract_algebra Arrow",
+        "finding": "2.0 版按学科发布；abstract_algebra 的固定 Arrow 对象匿名 HEAD 返回 200。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据卡及论文附录：CC BY 4.0。",
+        "scope": "保留原始标注字段；中文转述注明对应英文原始记录，不转载外部参考文章。",
+        "boundaries": [
+          "许可不外推至数据行引出的第三方网页。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+          "https://aclanthology.org/2025.naacl-long.262/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · cases、reusePolicy",
+        "finding": "数据卡标 CC-BY-4.0，且说明题目和选项沿用原 MMLU。案例链接指向含第三方来源的记录；数据集许可不能单独证明这些来源内容可按该许可再用，卡片边界说明合理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "一条作者标为无误的题，以及一条标签被订正的样例。订正例不属于只用 ok 行的运行协议。",
+        "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · cases、reusePolicy",
+        "finding": "数据卡标 CC-BY-4.0，且说明题目和选项沿用原 MMLU。案例链接指向含第三方来源的记录；数据集许可不能单独证明这些来源内容可按该许可再用，卡片边界说明合理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率（取决于标签筛选）",
+        "description": "答对的选项计正确；保留原标签、仅用无误题或纳入订正题会产生不同结果。Google DeepMind gbench 的 2.0 实现仅用 error_type=ok，并采用 5-shot。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+          "https://github.com/google-deepmind/gbench/blob/main/docs/RESOURCES.md"
+        ]
+      },
+      "observed": {
+        "location": "MMLU-Redux-2.0 数据卡的 error_type；DeepMind gBench 实现说明",
+        "finding": "准确率按所选标注口径计数。gBench 的明确实现以 5-shot 提示，仅使用标注为 error_type=ok 的行。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0",
+        "https://github.com/google-deepmind/gbench/blob/main/docs/RESOURCES.md"
+      ],
+      "reason": null
+    }
+  ]
+}

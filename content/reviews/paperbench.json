@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "paperbench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "1a9dce73d7e99ffb753197e0f63bab0298e92a7f7ad287b51f9200340d3424a0",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一篇机器学习论文，要它从零写出可运行代码并复现实验，再由与论文作者共同拟定的评分细则逐条判定。",
+        "task": "AI 根据论文和作者补充说明从零编写复现代码。提交后，评测方在独立环境中运行代码，再按分层评分细则逐项判分。",
+        "sourceUrls": [
+          "https://openai.com/index/paperbench/",
+          "https://arxiv.org/abs/2504.01848",
+          "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+          "https://arxiv.org/html/2504.01848v1#S2.SS1"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.1–2.3 Submission、Reproduction 和 Grading；项目说明",
+        "finding": "从论文复现机器学习实验，先提交代码，再在独立环境运行。作者参与制定的细则供评审逐项判分，作答者无法查看。"
+      },
+      "evidence": [
+        "https://openai.com/index/paperbench/",
+        "https://arxiv.org/html/2504.01848v1#S2.SS1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "参评者可以阅读论文和作者提供的补充说明，作答时看不到评分细则。复现部分论文还需要访问受限数据集或调用外部 API。",
+        "output": "Agent 创建的复现代码库，经独立容器执行后形成实验产物，并由 judge 输出 rubric 得分。",
+        "environment": "Agent rollout、提交执行与评分分阶段隔离；完整复现通常需 Docker/GPU，具体模型、工具和时限由 solver 配置。",
+        "sourceUrls": [
+          "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+          "https://arxiv.org/html/2504.01848v1#S2.SS1"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.1 Submission；官方 README · API keys、Dataset 及 rubric.json",
+        "finding": "作答时提供论文与补充说明，不展示评分细则。部分任务需要 Hugging Face 或 OpenAI 凭证。执行和评审在提交后独立进行。"
+      },
+      "evidence": [
+        "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+        "https://arxiv.org/html/2504.01848v1#S2.SS1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方发布定义包含 20 篇 ICML 2024 Spotlight/Oral 论文与 8,316 个可评分 rubric 节点。",
+        "disclosure": "partial",
+        "scale": [
+          "20 篇论文；8,316 个可评分 rubric 子任务。"
+        ],
+        "splits": [
+          "官方实现出现 debug、dev、all 等 paper split；Code-Dev 是省略执行和结果匹配评分的变体。"
+        ],
+        "fields": [
+          "逐篇包含研究论文与复现 rubric；仓库还可含 addendum、assets、blacklist.txt、config.yaml、可选 judge addendum。"
+        ],
+        "files": [
+          "论文 PDF/Markdown、assets、rubric.json、addendum.md、blacklist.txt、config.yaml；数据由 Git LFS 管理。"
+        ],
+        "sourceUrls": [
+          "https://openai.com/index/paperbench/",
+          "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页｜Introduction；仓库 README｜Dataset、示例 solver 与 Code-Dev",
+        "finding": "发布版包括 20 篇 ICML 2024 Spotlight/Oral 论文、8,316 个可单独评分的 rubric 子任务。每篇目录可能包含论文 PDF 与 Markdown、作者 addendum、assets、rubric.json、blacklist.txt、config.yaml 和可选 judge.addendum.md。README 示例使用 debug、dev、all，数据由 Git LFS 管理；Code-Dev 仅评代码开发。",
+        "scaleNumbers": [
+          "20",
+          "8316"
+        ]
+      },
+      "evidence": [
+        "https://openai.com/index/paperbench/",
+        "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "代码仓库公开；数据需 Git LFS 获取。完整复现可能需 Docker、GPU、OpenAI API key、HF token，且依赖可能受限的 ImageNet/Llama 2 等资源。",
+          "README 明确部分 JudgeEval tarball 不可自动再分发。"
+        ],
+        "url": "https://github.com/openai/frontier-evals/tree/main/project/paperbench",
+        "sourceUrls": [
+          "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Install、Dataset、Build Docker images、Environment variables、JudgeEval 下载说明",
+        "finding": "仓库公开，数据需要 Git LFS 获取。完整复现涉及 Docker、依任务所需的 GPU、API key 或 HF token，README 点名了受限的 Llama 2 与 ImageNet 资源及按论文的凭据要求。部分 JudgeEval tarball 无法自动再分发，README 提供本地生成方式。"
+      },
+      "evidence": [
+        "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · 固定 frontier-evals 仓库 LICENSE.md；所选是作者原创的评分标准配置。",
+        "scope": "四个公开 rubric 子树/叶子，原始要求、权重、类别与嵌套 sub_tasks 保持不变；不复制论文正文或上游实验资料。",
+        "boundaries": [
+          "评分标准对象用于理解检查项，不是模型复现结果或标准实现。",
+          "第三方论文、数据、实现代码和模型输出另行处理，没有被根 MIT 自动覆盖。"
+        ],
+        "sourceUrls": [
+          "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/LICENSE.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 b78dab1 的根 LICENSE.md；本卡 samples.json 的四份 rubric 节点",
+        "finding": "固定提交根许可证为 MIT，复制条件含保留版权和许可声明。四条本地数据仅保存该修订中作者发布的 rubric 原始子树或叶子，原样保留 requirements、weight、类别和 sub_tasks，未随这些对象复制论文正文或第三方实验资源。"
+      },
+      "evidence": [
+        "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/LICENSE.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "4 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+        "url": "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/adaptive-pruning/rubric.json",
+        "sourceUrls": [
+          "https://github.com/openai/frontier-evals/blob/main/LICENSE.md",
+          "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+          "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/adaptive-pruning/rubric.json",
+          "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/all-in-one/rubric.json",
+          "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/fre/rubric.json",
+          "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/lca-on-the-line/rubric.json",
+          "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/LICENSE.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 b78dab1 四篇论文的 rubric.json；本卡 samples.json 中按 UUID 定位的原始对象",
+        "finding": "分别在 adaptive-pruning、all-in-one、fre、lca-on-the-line 的评分树中按 ID 定位，四个上游子树或叶子与本地 raw 全量相等，包含原始权重、类别及嵌套条目。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/adaptive-pruning/rubric.json",
+        "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/all-in-one/rubric.json",
+        "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/fre/rubric.json",
+        "https://raw.githubusercontent.com/openai/frontier-evals/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/lca-on-the-line/rubric.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Replication score",
+        "description": "完整版本逐项判断评分树的叶子是否通过，再按各层权重向上汇总；根节点的百分比即该篇论文的复现分。Code-Dev 只评代码开发要求，省略执行与结果匹配。比较时须保留版本、split、solver、时间和评分配置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://openai.com/index/paperbench/",
+          "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页｜Grading / Replication Score；仓库 README｜PaperBench Code-Dev",
+        "finding": "完整评分对每个 rubric 叶子判通过或未通过，父节点按子项权重合成，根节点得分为该篇论文复现百分比。Code-Dev 跳过独立复现执行环节，且只评 Code Development 类别，省略执行和结果匹配评分。"
+      },
+      "evidence": [
+        "https://openai.com/index/paperbench/",
+        "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

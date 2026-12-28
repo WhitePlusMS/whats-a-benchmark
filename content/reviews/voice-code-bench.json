@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "voice-code-bench",
+  "reviewedAt": "",
+  "contentSha256": "bb241ef857836619620e95d517dc0858dd4ee2f3a2afca564c75cf2beaf7af92",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段工作场景录音，里面夹着邮箱、文件路径和产品编号，让它转成文字，再看这些信息能否一字不差写出来。",
+        "task": "输入语音，输出保留结构化实体的转写。",
+        "sourceUrls": [
+          "https://besimple.ai/blogs/voice-code-bench/"
+        ]
+      },
+      "observed": {
+        "location": "Voice Code Bench 发布文 → Dataset 与 CTEM/TSR 说明",
+        "finding": "测试把含电子邮件、文件路径、产品编号等结构化实体的工作录音转成文字，并检查这些实体能否精确复现。"
+      },
+      "evidence": [
+        "https://besimple.ai/blogs/voice-code-bench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英语工作场景的人声录音，包含电话号码、网址、文件路径或命令等结构化实体。",
+        "output": "语音识别系统生成转写；评测程序检查能否从转写中恢复目标实体，并计算 CTEM、TSR 与 WER。",
+        "environment": "主设置只向系统提供音频，不提供目标实体列表、领域标签、自定义词表或额外纠错。",
+        "sourceUrls": [
+          "https://besimple.ai/blogs/voice-code-bench/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者官网，“Scoring method”",
+        "finding": "官方报告确认仅输入音频，输出转写并评估结构化实体恢复；但“无领域标签等辅助信息”与报告一致，完整任务契约可支持。"
+      },
+      "evidence": [
+        "https://besimple.ai/blogs/voice-code-bench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "评测语音识别是否准确恢复代码、号码等结构化实体。",
+        "disclosure": "partial",
+        "scale": [
+          "300 条英语人声录音、1482 个目标实体、8 个领域。",
+          "固定版本含 85 个匿名说话人 ID；音频合计约 5.587 小时。"
+        ],
+        "splits": [
+          "作者将 300 条全部归入 test，不提供训练划分。"
+        ],
+        "fields": [
+          "file_name",
+          "audio_id",
+          "language",
+          "domain",
+          "scenario",
+          "difficulty",
+          "transcripts",
+          "entities"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
+          "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者官网，指标表及“Recording distribution”",
+        "finding": "初审线索，原链接或范围待复核。官方报告确认300段、1482实体、8领域、85说话人及5.587小时，且为test-only；固定提交的具体内容未能直接读取。",
+        "scaleNumbers": []
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖规模、划分及计数单位的同版核查记录。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开 test 标注可取自 metadata.jsonl，原始录音位于同版本的 data/audio/。"
+        ],
+        "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+        ]
+      },
+      "observed": {
+        "location": "官方 Release 文件清单及修订 8edfa398 的 data/metadata.jsonl 和 data/audio/001.wav",
+        "finding": "同一公开修订发布测试转写标注和 data/audio/ 录音；标注及首个 WAV 的匿名 HEAD 均返回 200。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "非音频材料为 MIT；音频采用单独条款，不得用于声音克隆并须保留许可。",
+        "scope": "原始数据及权利以官方文件与各来源授权为准。",
+        "boundaries": [
+          "开放下载和允许转载为不同事项。"
+        ],
+        "sourceUrls": [
+          "https://besimple.ai/blogs/voice-code-bench/",
+          "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · Hugging Face 固定提交 LICENSE、metadata.jsonl",
+        "finding": "官网说明非音频材料MIT、音频有禁止声音克隆的附加限制；指定提交的样例元数据及该案例适用许可无法读取，个案授权不足以确认。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可按样例链接听作者公开的同题录音，并查看原始元数据与参考转写。",
+        "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/voice-code-bench/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；contact_routing_001",
+        "finding": "固定 metadata.jsonl 首行保留的元数据、转写和实体字段与本地相同；file_name 指向 001.wav，作者同题录音入口返回 audio/wave。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/metadata.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "CTEM、TSR 与 WER",
+        "description": "CTEM 是正确恢复的目标实体占比；TSR 是全部目标实体都正确的录音占比。辅助 WER 接受实体的朗读式或规范式写法，其余词按词级编辑距离计算。CTEM、TSR 越高越好，WER 越低越好。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://besimple.ai/blogs/voice-code-bench/",
+          "https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/8edfa398aa5575816d940793e4e2b8c6430184da/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者官网，“Metric definitions”与“Scoring method”",
+        "finding": "CTEM为实体恢复比例、TSR为整段实体全对比例，WER允许口述式或书写式参考；前两者越高越好、WER越低越好。"
+      },
+      "evidence": [
+        "https://besimple.ai/blogs/voice-code-bench/"
+      ],
+      "reason": null
+    }
+  ]
+}

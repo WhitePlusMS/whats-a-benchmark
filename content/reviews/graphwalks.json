@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "graphwalks",
+  "reviewedAt": "",
+  "contentSha256": "1d184d72e169c4e13ee26e2b09dfaa181fde23da4d39b1ced414ea419563ef71",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在一长串单向连接中，找出直接指向目标的所有节点，或从起点出发最少走指定步数才能到达的节点。",
+        "task": "按有向边列表查询直接父节点，或找从起点最少走指定步数才能到达的节点。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+          "https://openai.com/index/gpt-4-1/"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 固定数据卡 Task Description 的 Parents 与 Breadth-First Search；官方发布实验页",
+        "finding": "输入是一组人造有向边。Parents 要列直接指向目标的节点；BFS 要列到给定起点最短距离恰为指定步数的节点。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+        "https://openai.com/index/gpt-4-1/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "四个作答示范，随后是正式图的有向边及操作要求。",
+        "output": "在最后一行用 Final Answer: [节点列表] 提交；父节点不含目标自身，BFS 不纳入更早已访问的节点或起点。",
+        "environment": "数据按上下文长度分文件；模型输出上限、可用上下文和采用的题集修订都会影响可比性。NeMo Gym 是第三方运行封装，不是原发布方。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+          "https://openai.com/index/gpt-4-1/",
+          "https://github.com/NVIDIA-NeMo/Gym/blob/dd09637342d6e87f4067d47481a242f09ffcba60/benchmarks/graphwalks/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 109 字符附近 · given",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "OpenAI 发布两份 Parquet；短上下文和超长上下文分开评估。",
+        "disclosure": "complete",
+        "scale": [
+          "短档 750 条：parents 400 条、BFS 350 条。",
+          "256K 到 1M 档 400 条；公开数据合计 1,150 条。"
+        ],
+        "splits": [
+          "Hugging Face 文件视图合并为 train；这是发布分组，不表示这些任务是官方训练集。"
+        ],
+        "fields": [
+          "prompt、answer_nodes、prompt_chars、problem_type、date_added。"
+        ],
+        "files": [
+          "graphwalks_128k_and_shorter.parquet；graphwalks_256k_to_1mil.parquet。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_256k_to_1mil.parquet",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据集主页、README「Dataset Statistics」",
+        "finding": "官方页确认总计 1,150 行；当前查看器显示合并 train。两档分别 750/400 及各类型数量无法从已访问原始页面正文核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可下载两份 Parquet。比较旧报告与复跑结果时，先确认所用修订和上下文子集。"
+        ],
+        "url": "https://huggingface.co/datasets/openai/graphwalks",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI GraphWalks 数据卡 Files and versions；长窗与 128K 及更短的两个 Parquet",
+        "finding": "公开仓库按上下文范围列出两份 Parquet，128K 及更短的对象匿名访问返回 200。使用时保留该子集和发布修订。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "OpenAI GraphWalks 数据集卡标注 MIT。",
+        "scope": "显示两条来自同一固定短档数据文件的题目及节点答案，归属 OpenAI。",
+        "boundaries": [
+          "数据许可只适用于该公开数据，不外推到第三方封装、标识或媒体。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可切换查看真实父节点题和 BFS 第 2 层题。默认展示正式图与操作；原始数据区保留相应完整提示和答案字段。",
+        "url": "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 187 字符附近 · Example",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "节点集合 Precision / Recall / F1",
+        "description": "最后一行解析失败记 0；解析成功则按预测与参考的去重节点集合计算 Precision、Recall 和 F1。两集合均为空时记满分。官方报告按任务类型和上下文档拆分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+          "https://openai.com/index/gpt-4-1/"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 官方固定 README Scoring L40–81；GPT-4.1 发布报告 GraphWalks",
+        "finding": "只从末行解析列表。解析失败三项均零；两者成功解析且集合均空则均为一；其余用去重交集求精确、召回与 F1。官方分问题类型及上下文范围报告。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+        "https://openai.com/index/gpt-4-1/"
+      ],
+      "reason": null
+    }
+  ]
+}

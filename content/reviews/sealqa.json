@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "sealqa",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "8a0449a4db8c0146db5f0250e2c6289c7e1f625fabbb2a59bc402ebd6cbd004c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 联网回答一条事实问题，但搜到的网页常互相矛盾、有噪声或没用，看它能否筛出可靠证据给出短答案。",
+        "task": "理解问题指向的实体和时间，筛选可靠证据并给出短答案。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.01062v4",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文引言与固定数据卡的 SealQA 概述",
+        "finding": "在事实问答中模拟网页搜索结果无关、过时或相互矛盾的情况。任务要找到对应事实并给出可判定的回答。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.01062v4",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "事实问题；允许搜索的设置可自行检索网页，LongSeal 使用提供的多文档上下文。",
+        "output": "简短事实答案。",
+        "environment": "作者分别报告有搜索和无搜索结果；LongSeal 考查干扰文档中的信息定位。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.01062v4",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 v4 §2 Benchmark、检索设置与 LongSeal 数据卡",
+        "finding": "以事实问题给简短答案，原实验对照可搜索和无搜索；LongSeal 向模型供应多篇含干扰项的文档，由模型定位线索再作答。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.01062v4",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开快照有三个 test 配置，不能把三份文件的行数相加当作不同题目的数量。",
+        "disclosure": "complete",
+        "scale": [
+          "Seal-0 111 道；Seal-Hard 254 道；LongSeal 254 道。",
+          "此快照 Seal-0 的题目与答案对包含在 Seal-Hard 中；LongSeal 与 Seal-Hard 的题目和答案对一致，但另附不同长度的检索文档。"
+        ],
+        "splits": [
+          "seal_0/test、seal_hard/test、longseal/test。"
+        ],
+        "fields": [
+          "都有题目、参考答案、证据链接、适用年份、时效性、题型及搜索结果特征。",
+          "LongSeal 另有 golds、12_docs、20_docs、30_docs。"
+        ],
+        "files": [
+          "seal-0.parquet、seal-hard.parquet、longseal.parquet。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-hard.parquet",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/longseal.parquet"
+        ]
+      },
+      "observed": {
+        "location": "同一固定修订的 seal-0、seal-hard 和 longseal Parquet 元数据及逐行问答对集合比较",
+        "finding": "三份 test 实读分别为 111、254、254 条，Seal-0 的问答对包含于 Seal-Hard，后者与 LongSeal 的问答对相同。LongSeal 另外提供分量级的检索文档和文档元数据。",
+        "scaleNumbers": [
+          "0",
+          "111",
+          "254",
+          "254",
+          "0"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-hard.parquet",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/longseal.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "无需登录即可访问固定版本的数据和许可。"
+        ],
+        "url": "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "0e75db52 固定 HF README、LICENSE 和实际 Parquet 文件",
+        "finding": "固定版本公开同一修订的三种数据文件及 Apache-2.0 许可，已有复核直接读取各个 Parquet。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache License 2.0（作者发布的数据文件）",
+        "scope": "本站节选一条作者题目、答案和部分元数据。",
+        "boundaries": [
+          "外部证据网页不属于该数据集的许可范围，本站只链接原站。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/LICENSE",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 LICENSE 的 Apache-2.0 条款及 README 元数据；本地原始行字段",
+        "finding": "Apache-2.0 声明对应作者发布数据。本站只选公开题目的题目、答案及部分元数据，外部证据网页通过链接定位。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/LICENSE",
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "固定快照第一条 Seal-0 测试记录可直接查看。",
+        "url": "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+        ]
+      },
+      "observed": {
+        "location": "seal-0-test-row-1 → seal-0.parquet 根[0]（同一记录逐列核对 8 个非空字段） / 原文件从零编号行 0",
+        "finding": "逐样例比对确认 1/1 条的原文字段或连续正文。当前登记来源中已取得正文的入口：seal-0.parquet、README.md。 主审逐字段原值唯一匹配全部 1 条本地样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/seal-0.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "对照作者参考答案判定模型作答，分别报告各子集和搜索配置的正确率。数据卡给出作者评分模板入口。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.01062v4",
+          "https://huggingface.co/datasets/vtllms/sealqa/blob/0e75db526ad93dd039714897b7631afc03510e30/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3 Experiments 的三个数据配置及搜索设置结果表",
+        "finding": "分别对 Seal-0、Seal-Hard、LongSeal 的答复与参考答案进行判定，各搜索配置分列正确率。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.01062v4"
+      ],
+      "reason": null
+    }
+  ]
+}

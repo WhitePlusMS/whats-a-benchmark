@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "warc-bench",
+  "reviewedAt": "",
+  "contentSha256": "ccf1c66d9b1d9f7fb0f35f2243796cc6820288cb04860cacf8574448020970fa",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在可回放的网页存档中操作，例如把滑块拖到 75%，任务结束后由脚本检查界面状态。",
+        "task": "任务给一句界面目标（如把侧栏滑块拖到 75%），智能体在回放的存档页面里操作，结束时由该任务的断言脚本核对页面状态。",
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文页面标题、版本；固定提交 README 标题及提交号",
+        "finding": "论文与固定提交 README 均对应 WARC-Bench；卡片标注未编号版本及提交 180f07ce，与官方页面一致。"
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "一条短程界面目标，外加该任务绑定的 .wacz 存档与起始 URL；goal 文本通常只描述要达成的界面状态。",
+        "output": "浏览器内的实际操作（点击、输入、滚动、拖拽等），任务结束时页面状态须满足该任务的断言脚本。",
+        "environment": "WARC 回放服务器加 Playwright Chromium，经 BrowserGym 环境注册；每个任务对应一个存档文件。",
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第168–183、284–289行；测试配置页面不可访问",
+        "finding": "官方 README 支持短程网页 UI 子任务、WARC 存档环境和程序化完成判定；具体首条任务的目标、起始 URL 与断言无法直接打开核验。"
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文和 README 报告共 438 项；固定版测试配置有 201 条记录（200 个不同任务 ID），其中白名单保留 192 个 ID。",
+        "disclosure": "complete",
+        "scale": [
+          "README 记 438 个任务，覆盖日期选择、容器滚动、下拉菜单、多步表单与动态内容等子任务类型。"
+        ],
+        "splits": [
+          "实验分别报告开发与测试成功率；固定版测试白名单保留 192 个 ID，不等于配置文件原始行数。"
+        ],
+        "fields": [
+          "每条任务含 task_id、env（存档路径 data_path、起始 URL）、goal 与 eval（eval_type 与 evaluate_scripts 断言脚本）。"
+        ],
+        "files": [
+          "benchmark*.json 任务配置，以及 environments/web_archives/<站点>/ 下的 .wacz 存档，例如 svelte_toolbar.wacz。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test_whitelist.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第168–169、309–316行；测试配置与白名单页面不可访问",
+        "finding": "官方 README 确认总计438项，测试由白名单任务运行；201行、200个不同ID及192个保留ID的具体计数因配置页面不可访问，未独立证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "仓库公开、无需登录即可读任务配置与断言脚本；本地跑测需自建 WARC 回放服务器并安装 Playwright Chromium。"
+        ],
+        "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Install 与 WARC replay；benchmark_test.json｜eval",
+        "finding": "任务配置及评测入口公开可读。本地复现要自建 WARC 回放服务，并安装由 Playwright 驱动的 Chromium。"
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT（README 的 License 节与 pyproject 的 license = {text = \"MIT\"}；作者字段记为 Orby Team）。",
+        "scope": "仅转载一条公开任务的配置字段（task_id、goal、起始 URL、存档路径与断言脚本）及 README 中与该机制相关的说明。",
+        "boundaries": [
+          "仓库在该 commit 下没有根 LICENSE 文件，MIT 只由 README 与 pyproject 声明；本站据此标注，不代作者补写版权行。",
+          "vendor 进仓库的三个 BrowserGym 文件按 Apache-2.0（Copyright 2024 ServiceNow）单独授权，不在 MIT 范围内。",
+          ".wacz 存档内的页面内容版权属于各原始站点，MIT 不覆盖其再发布。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/pyproject.toml",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/LICENSE-BrowserGym"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 416",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/LICENSE-BrowserGym"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示 benchmark_test.json 首条任务（online.0）的完整配置与断言脚本，完整 WARC 存档及浏览器环境需按官方仓库说明获取。",
+        "url": "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md",
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test_whitelist.json"
+        ]
+      },
+      "observed": {
+        "location": "online.0 → benchmark_test.json 根[0]（同一记录逐列核对 4 个非空字段） / 原文件从零编号行 0",
+        "finding": "逐样例比对确认 1/1 条的原文字段或连续正文。当前登记来源中已取得正文的入口：benchmark_test.json、README.md。 主审逐字段原值唯一匹配全部 1 条本地样例。"
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/src/orby/subtask_benchmark/environments/benchmark_test.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "轨迹级成功率（程序化 reward）",
+        "description": "README 的模型表按轨迹级成功率给分，取 3 次运行平均；CUA 表示经模型自带的计算机操作脚手架运行。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 README 第187–189行",
+        "finding": "README 明确为轨迹级成功率、3次运行平均，成功率越高越好；与卡片协议及方向一致。"
+      },
+      "evidence": [
+        "https://github.com/sanjari-orb/warc-bench/blob/180f07ce8d1f226f96ccd6e0a6df75d7ccd9b08e/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

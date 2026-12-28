@@ -1,0 +1,172 @@
+{
+  "benchmarkId": "cv-bench",
+  "reviewedAt": "",
+  "contentSha256": "396377059d793133e9bc57f338c293418e87dd14c0c1c54e69bb2421278d8932",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张室内或街景照片和一道选择题，问两个物体的左右关系、画面里有几个，或哪个离镜头更近，选对才算答对。",
+        "task": "结合单张标注图像（含目标颜色高亮框）与自然语言多项选择题，在二维空间关系、二维物体计数、三维相对深度排序与三维相对距离四类任务中选出唯一正确答案。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.16860",
+          "https://cambrian-mllm.github.io/",
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Cambrian-1 论文 §3.2 Computer Vision Benchmark；固定数据卡 → Tasks 和示例",
+        "finding": "用一张图组成多项选择题，分别考二维位置、计数、相对深度和三维目标相对距离。示例给与问句颜色对应的视觉框，按唯一答案判对。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.16860",
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "单张室内或街景图像（3D 题目在图上以红/蓝/绿边界框高亮目标物体）及格式化英文选择题文本。",
+        "output": "对应选项字母，如 `(A)`、`(B)`。",
+        "environment": "静态单图视觉问答评测；Hugging Face 数据集按 `default`、`2D`、`3D` 三种配置加载。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 51 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "含 2,638 道人工复核选择题，其中 2D 部分 1,438 题、3D 部分 1,200 题。",
+        "disclosure": "complete",
+        "scale": [
+          "总计 2,638 题：2D 来自 COCO 与 ADE20K（Count 788 题、Relation 650 题），3D 来自 Omni3D（Hypersim、SUNRGBD、nuScenes 各 400 题，含 Depth 600 题与 Distance 600 题）。"
+        ],
+        "splits": [
+          "全量为单一 `test` 划分，分别保存在 `test_2d.parquet`（1,438 行）与 `test_3d.parquet`（1,200 行）。"
+        ],
+        "fields": [
+          "idx、type、task、image、question、choices、answer、prompt、filename、source、source_dataset、source_filename、target_class、target_size、bbox。"
+        ],
+        "files": [
+          "Hugging Face 提供 `test_2d.parquet`、`test_3d.parquet`、`test_2d.jsonl`、`test_3d.jsonl` 与图像重构脚本 `build_img.py`。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_2d.jsonl",
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · Dataset Description",
+        "finding": "固定数据卡明确 2638，源自 ADE20K、COCO、Omni3D；二维关系、三维深度距离契合具身空间理解。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 公开提供全部 Parquet、JSONL 及原图数据，无需额外权限审批。"
+        ],
+        "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench",
+          "https://github.com/cambrian-mllm/cambrian"
+        ]
+      },
+      "observed": {
+        "location": "HF 官方 Files、test_2d 与 test_3d 数据文件；官方 Cambrian 项目",
+        "finding": "实查匿名 API，无访问闸门，分别列 2D、3D 的 JSONL 和 Parquet；作者页面说明图片随评测数据提供。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench",
+        "https://github.com/cambrian-mllm/cambrian"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CV-Bench 数据卡与 Cambrian-1 仓库均声明 Apache-2.0；3D 样例所用 Omni3D_Hypersim 原图来自 Apple Hypersim（CC BY-SA 3.0）。",
+        "scope": "展示固定版本 `test_3d.parquet` 中两道源自 Hypersim（CC BY-SA 3.0）的 3D 相对深度排序选择题原题与对应图像。",
+        "boundaries": [
+          "不打包完整数据集，也不转载 COCO/ADE20K/SUNRGBD 等其他上游子集的第三方图片。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+          "https://raw.githubusercontent.com/cambrian-mllm/cambrian/539ffc3254bba004e5d012b65c0ad6cb308897c5/LICENSE",
+          "https://github.com/apple/ml-hypersim"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供两条源自 `Omni3D_Hypersim` 的 3D 深度排序选择题，直接从固定版本 `test_3d.parquet` 解出原图与结构化字段。",
+        "url": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet",
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · cv-bench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "加权组合准确率（CV-Bench Accuracy）",
+        "description": "先分别计算 ADE20K、COCO 与 Omni3D 三个来源子集的准确率，再将 2D（ADE20K 与 COCO 的均值）与 3D（Omni3D 准确率）等权平均得到总分，而不是直接对全部 2,638 题算简单平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4107 字符附近 · Accuracy",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

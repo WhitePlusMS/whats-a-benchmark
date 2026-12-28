@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "hotpotqa",
+  "reviewedAt": "",
+  "contentSha256": "fc79d413b48d1286e862ddf6f2fa9d997e430f4a32aa5ed07029649161db5f9c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个要跨两三个段落才答得上的问题，还要它指出支撑答案的句子；只给候选段落和从全库检索是两种难度。",
+        "task": "完成跨段落作答，同时返回用于支持答案的句子位置。",
+        "sourceUrls": [
+          "https://hotpotqa.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 项目主页第3–13行；ACL论文摘要；固定提交目录第80–97行",
+        "finding": "HotpotQA、Yang 等、EMNLP 2018 与约 113k 题有原始来源支持；固定提交可见，但精确 README 页面本次无法打开。"
+      },
+      "evidence": [
+        "https://hotpotqa.github.io/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言问题。distractor 条件给定候选段落；fullwiki 条件要求从 Wikipedia 语料检索。",
+        "output": "答案和证据句位置（文章标题、从 0 开始的句子索引）。",
+        "environment": "distractor 与 fullwiki 是原版两种检索条件，不混报分数。",
+        "sourceUrls": [
+          "https://hotpotqa.github.io/",
+          "https://aclanthology.org/D18-1259/"
+        ]
+      },
+      "observed": {
+        "location": "作者项目页 Data/Leaderboard；EMNLP 论文任务定义及数据格式",
+        "finding": "distractor 给候选维基段落；fullwiki 从维基语料检索。输出包括答案与支持句，支持句使用标题和零基句序号；两种设定单列。"
+      },
+      "evidence": [
+        "https://hotpotqa.github.io/",
+        "https://aclanthology.org/D18-1259/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "题目含 Wikipedia 候选段落与句级支持标注；官方榜单另用隐藏答案的测试集。",
+        "disclosure": "partial",
+        "scale": [
+          "原版论文报告约 113,000 题；此卡样例来自公开 distractor validation。"
+        ],
+        "splits": [
+          "原版 train / dev / test。数据卡的 validation 对应 dev；distractor 与 fullwiki 分开。"
+        ],
+        "fields": [
+          "id",
+          "question",
+          "answer",
+          "context",
+          "supporting_facts",
+          "type",
+          "level"
+        ],
+        "files": [
+          "distractor/validation-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://hotpotqa.github.io/",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "原作者项目页论文摘要；固定 HF README distractor 配置及 Parquet 旧页脚实读",
+        "finding": "原论文约 113,000 题。官方公开版区分 distractor 和 fullwiki，固定 distractor validation 文件页脚含 7,405 行；字段包括题干、答案、候选上下文及句级支撑等。",
+        "scaleNumbers": [
+          "113000"
+        ]
+      },
+      "evidence": [
+        "https://hotpotqa.github.io/",
+        "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+        "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开 train / dev 含参考；测试按官方规则提交预测。"
+        ],
+        "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+        "sourceUrls": [
+          "https://hotpotqa.github.io/",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HotpotQA 项目页 Download 及 Evaluation；固定 Hugging Face 数据卡",
+        "finding": "项目页提供带参考的公开 train/dev 下载，测试按官方评价规则提交预测；公开配置保留支持证据字段。"
+      },
+      "evidence": [
+        "https://hotpotqa.github.io/",
+        "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "题集及站内节选使用 CC BY-SA 4.0。",
+        "scope": "呈现原题、同题参考及两篇 Wikipedia 文章的各一条证据句，署名原作者团队和 Wikipedia 贡献者。",
+        "boundaries": [
+          "删去其他句子及干扰段落；此节选不能代替完整 distractor 输入复跑。"
+        ],
+        "sourceUrls": [
+          "https://hotpotqa.github.io/",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md",
+          "https://creativecommons.org/licenses/by-sa/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 814",
+        "finding": "从资料中检出许可标记 CC BY-SA 4.0 License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://hotpotqa.github.io/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示作者数据中的原题与同题段落节选；完整条目见固定 Parquet。",
+        "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 733 字符附近 · examples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "答案、证据与联合的 EM / F1",
+        "description": "对规范化答案及支持句分别计分，并报告同时要求答案和证据的联合指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://hotpotqa.github.io/",
+          "https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 项目主页第48–52行；官方评分脚本第436–493、510–565行",
+        "finding": "作者榜单分别报告答案、支持事实和联合 EM/F1；脚本实现答案规范化及证据集合评分。卡片所写 higher 方向与这些指标一致。"
+      },
+      "evidence": [
+        "https://hotpotqa.github.io/",
+        "https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py"
+      ],
+      "reason": null
+    }
+  ]
+}

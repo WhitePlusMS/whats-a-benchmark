@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "vstar-classification",
+  "reviewedAt": "2026-12-04",
+  "contentSha256": "5f71e00076e85bff91b1069c5bf0d3e0cc4a2da2f1328af1e610fbbff0d7b2ce",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张原始尺寸的照片和几条几乎一样的描述，只有一条在细节上说对，看它能否挑中。",
+        "task": "用图文相似度区分只在目标属性或相对位置上不同的候选描述。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mistralai/vstar-classification",
+          "https://arxiv.org/html/2611.40240v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §4.2、arXiv v1 页首",
+        "finding": "论文确有 V*-classification，称复用 V*Bench 的 191 张图；但“Clipstral 技术报告 v1”是来源版本，不是评测自身独立版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.40240v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一张原始高分辨率图像和 2 或 4 条候选描述。",
+        "output": "按图文向量的相似度排序，选出得分最高的一条描述。",
+        "environment": "主协议输入原分辨率整图；辅助对照直接提供目标裁剪区域，另有纯灰图控制组。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.40240v1",
+          "https://huggingface.co/datasets/mistralai/vstar-classification"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §4.2、附录 A.6",
+        "finding": "整图配 1 条正例及 1–3 条难负例，按余弦相似度选最高者；另测目标 oracle crop 与灰图控制。卡片所述任务和辅助设置吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.40240v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "源自 V*Bench 的 191 张图；重新编写候选图注，评分不沿用原版选择问答。",
+        "disclosure": "partial",
+        "scale": [
+          "115 条属性、76 条相对位置；84 条有 2 个候选，107 条有 4 个候选。"
+        ],
+        "splits": [
+          "test：191 条；同一批数据比较整图与已知目标裁剪。"
+        ],
+        "fields": [
+          "sample_idx",
+          "image_name",
+          "question_type",
+          "correct_caption",
+          "wrong_caption_1",
+          "wrong_caption_2",
+          "wrong_caption_3",
+          "oracle_crop_xyxy"
+        ],
+        "files": [
+          "Mistral CSV 提供图注和坐标；原图由 V*Bench 单独提供。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv",
+          "https://huggingface.co/datasets/mistralai/vstar-classification"
+        ]
+      },
+      "observed": {
+        "location": "固定 vstar_classification.csv → question_type 与候选列逐行计数；HF 数据卡 → Data format、Evaluation",
+        "finding": "CSV 共 191 行，按 question_type 有 115 条属性题和 76 条相对位置题。每行正图注加上非空干扰图注计数，84 行为两个候选、107 行为四个。图像名和 oracle_crop_xyxy 连接原始 V*Bench 图片与裁剪。",
+        "scaleNumbers": [
+          "115",
+          "76",
+          "84",
+          "2",
+          "107",
+          "4"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv",
+        "https://huggingface.co/datasets/mistralai/vstar-classification"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "CSV 可公开获取。原始图像不在 Mistral 数据集中，查阅同题图像请打开原作者链接。"
+        ],
+        "url": "https://huggingface.co/datasets/mistralai/vstar-classification",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mistralai/vstar-classification",
+          "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face → Dataset card、Data format、License；固定 vstar_classification.csv",
+        "finding": "Mistral 发布可读取的 CSV，使用 image_name 关联 V*Bench 图像和裁剪坐标。数据卡明确 CSV 仓库未包含原图，原图由原作者入口提供。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification",
+        "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Mistral 图注数据标注 Apache-2.0；上游 SA-1B 图像使用条件独立，不在本站转载。",
+        "scope": "本站展示两条原始图注记录，原图仅通过官方数据仓库链接查阅。",
+        "boundaries": [
+          "Apache-2.0 不覆盖上游图像。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mistralai/vstar-classification",
+          "https://ai.meta.com/datasets/segment-anything/"
+        ]
+      },
+      "observed": {
+        "location": "Mistral 数据卡 → License 和 Data format；本站 test-112、test-178",
+        "finding": "Mistral 明确 Apache-2.0 适用于图注，原图未包含在数据仓库，仍适用 V*Bench 与 SA-1B 的条款。两条站内记录只转载与固定 CSV 一致的图注字段，原图由官方链接定位。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示两条测试记录的原始候选描述；每题均附同题原图链接，默认不显示标签。",
+        "url": "https://huggingface.co/datasets/mistralai/vstar-classification",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mistralai/vstar-classification",
+          "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv"
+        ]
+      },
+      "observed": {
+        "location": "固定 CSV 的 sample_idx 112、178；数据卡 → Data format；本地 samples.json",
+        "finding": "两条本地记录逐字段匹配固定测试文件，分别定位 sa_9611.jpg 和 sa_71151.jpg。两个样例用官方站外链接连接原图，标签可另查。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mistralai/vstar-classification",
+        "https://huggingface.co/datasets/mistralai/vstar-classification/resolve/679e717b178cc4317d9ae50585c0ce9c9ae74b14/vstar_classification.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Top-1 准确率",
+        "description": "图像与各候选文本编码后按余弦相似度排序；排名第一的候选与作者正例一致则计对。分别报告整图和已知目标裁剪。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mistralai/vstar-classification",
+          "https://arxiv.org/html/2611.40240v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §4.2、评估指标段",
+        "finding": "论文称分类报告 top-1 accuracy，候选由图文余弦相似度排序；准确率越高越好。卡片所述方向吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.40240v1"
+      ],
+      "reason": null
+    }
+  ]
+}

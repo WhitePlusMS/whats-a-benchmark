@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "deep-swe-v1-1",
+  "reviewedAt": "",
+  "contentSha256": "9d495b250a0893fb26810fd67c46f1d4d1d41bc8b086200781d7df5b78e9cbd5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个活跃开源仓库和任务说明，让它自己改代码并提交；补丁在干净容器里跑隐藏测试，只看实际行为。",
+        "task": "Agent 在固定开源仓库基线与隔离环境中完成任务指令，提交 patch 后由独立 verifier 环境应用并执行隐藏测试。",
+        "sourceUrls": [
+          "https://github.com/datacurve-ai/deep-swe",
+          "https://deepswe.datacurve.ai/changelog"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · changelog：Jun 15, 2026；固定提交 README",
+        "finding": "官方 changelog 确认 DeepSWE v1.1 于 2026-06-15 发布、共113项；与卡片一致。"
+      },
+      "evidence": [
+        "https://deepswe.datacurve.ai/changelog"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "task.toml 元数据、instruction.md 指令及指定仓库基线。",
+        "output": "完成后的 patch；verifier 输出 binary reward、pass fractions、测试报告与日志。",
+        "environment": "Harbor 格式的 Docker 任务；v1.1 使用隔离 verifier 环境，Pier 需高于 0.3.0。",
+        "sourceUrls": [
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md",
+          "https://deepswe.datacurve.ai/changelog"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 README：Task format、Since v1.1、verifier outputs；单任务 task.toml",
+        "finding": "task.toml、instruction.md、环境、测试与参考解结构及隔离 verifier、补丁和报告输出有官方依据；卡片任务概述基本相符。"
+      },
+      "evidence": [
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "固定 v1.1 发布目录包含 113 个任务，来源表列 91 个不同上游仓库。",
+        "disclosure": "partial",
+        "scale": [
+          "113 个任务",
+          "官网列出 91 个仓库",
+          "覆盖 TypeScript、Go、Python、JavaScript、Rust 五种语言"
+        ],
+        "splits": [
+          "使用作者的 v1.1 评测任务集；未定义训练、验证、测试三分法。"
+        ],
+        "fields": [
+          "task.toml：仓库、base commit、语言、镜像与资源限制",
+          "instruction.md：agent 可见的任务指令"
+        ],
+        "files": [
+          "environment/：Dockerfile 与环境复现定义",
+          "tests/：verifier 入口、held-out 测试与 grader 配置",
+          "solution/：离线抽查用参考方案",
+          "verifier/reward.json、ctrf.json、test-stdout.txt、run.log：评测输出"
+        ],
+        "sourceUrls": [
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md",
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/PROVENANCE.md",
+          "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+          "https://deepswe.datacurve.ai/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 README lines 170–180；官网首页 lines 151–159；任务目录页",
+        "finding": "113项、五种语言获固定 README 支持；官网称91仓库。未见训练/验证/测试划分，卡片表述可接受；任务目录完整计数未从已打开页独立确认。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md",
+        "https://deepswe.datacurve.ai/"
+      ],
+      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 GitHub 仓库公开，任务获取方式见仓库说明。",
+          "运行需 Pier、容器环境及模型 API 凭据。"
+        ],
+        "url": "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+        "sourceUrls": [
+          "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Tasks、Quick Start、Pier 与 Verifier",
+        "finding": "固定任务目录公开。agent 在 Pier 启动的隔离容器运行，任务环境有 Dockerfile，按模型配置提供 API 凭据。"
+      },
+      "evidence": [
+        "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0 · DataCurve；固定 PROVENANCE 明确 task specifications、harness、verifiers、curation 为作者原创贡献。",
+        "scope": "四道公开任务的原始指令（三份全文与一份明确节选）；不包含上游实现、测试、参考补丁或完整轨迹。",
+        "boundaries": [
+          "站内仅展示任务与要求，不执行原题内的分支、提交等指令。",
+          "Apache-2.0 仅适用于发布方原创贡献，上游代码按各自许可；发布方另明确要求不用于训练语料。"
+        ],
+        "sourceUrls": [
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/LICENSE",
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/PROVENANCE.md",
+          "https://deepswe.datacurve.ai/changelog"
+        ]
+      },
+      "observed": {
+        "location": "0b9fabb 根 LICENSE；PROVENANCE.md 的 Scope of the DeepSWE license（网页第 167 行）；四条样例同提交 tasks/*/instruction.md",
+        "finding": "PROVENANCE 将作者编写的任务规格明确纳入 Apache-2.0。本站四条分别对应仓内作者指令文本，未附上游实现、参考补丁、测试或完整运行轨迹。"
+      },
+      "evidence": [
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/LICENSE",
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/PROVENANCE.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四条样例的原始数据保留 v1.1 完整任务指令。复现任务还需对应仓库、隔离环境和验证器。任务指令只说明要完成什么，未包含模型执行过程。",
+        "url": "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+        "sourceUrls": [
+          "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+          "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/ts-pattern-match-each/instruction.md",
+          "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/abs-module-cache-flags/instruction.md",
+          "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/fastapi-deprecation-response-headers/instruction.md",
+          "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/katex-multicolumn-array-spans/instruction.md",
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/LICENSE",
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/PROVENANCE.md"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/deep-swe-v1-1/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；deep-swe-ts-pattern-match-each、deep-swe-abs-module-cache-flags、deep-swe-fastapi-deprecation-response-headers、deep-swe-katex-multicolumn-array-spans",
+        "finding": "四条 v1.1 样例的完整任务指令逐份匹配官方 instruction.md。README 的 Task format 将任务指令与独立环境、隐含测试和 verifier 分开。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/ts-pattern-match-each/instruction.md",
+        "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/abs-module-cache-flags/instruction.md",
+        "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/fastapi-deprecation-response-headers/instruction.md",
+        "https://raw.githubusercontent.com/datacurve-ai/deep-swe/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/katex-multicolumn-array-spans/instruction.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "官方任务得分（%）",
+        "description": "官方 v1.1 榜单将百分比列标记为 Pass@1，并展示置信区间。公开配置数据按所有计分尝试计算通过率，例如 113 道题各跑四次的配置以 452 次尝试为分母。verifier 另输出任务级 binary reward 和 pass fractions；对比时应核对所用 agent、预算与重试规则。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://deepswe.datacurve.ai/",
+          "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 README lines 181–190、209；官网 leaderboard",
+        "finding": "官方说明有任务级 binary reward 与 pass fractions，榜单展示百分比及置信区间；但已打开页面未明确标注 Pass@1 或卡片所述多次尝试分母，评分口径证据不完整。"
+      },
+      "evidence": [
+        "https://deepswe.datacurve.ai/",
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

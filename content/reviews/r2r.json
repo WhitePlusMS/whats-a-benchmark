@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "r2r",
+  "reviewedAt": "",
+  "contentSha256": "cef6269118e3804a25b531d2d69fa408b094d4d48632dba83d646d76b488cb26",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段人写的英文路线指令和沿途画面，让它逐个视点走过去并自己决定何时停下，停在终点 3 米内算成功。",
+        "task": "智能体根据人类编写的路线指令和沿途视觉观察，在室内导航图中移动并在目标附近停止。",
+        "sourceUrls": [
+          "https://bringmeaspoon.org/"
+        ]
+      },
+      "observed": {
+        "location": "官方项目页 Introduction 与 Task",
+        "finding": "路线来自人类自然语言描述，智能体在真实拍摄影像构成的建筑视点图中移动并自行停止；原始导航判定使用终点距离门槛。"
+      },
+      "evidence": [
+        "https://bringmeaspoon.org/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言路线指令、起始位置和朝向，以及当前位置的视觉观察。",
+        "output": "在可导航视点之间移动并决定何时停止，产生从起点到终点的导航轨迹。",
+        "environment": "Matterport3D 建筑扫描组成的离散视点仿真环境；val_seen 与 val_unseen 分别检查已见和未见建筑中的泛化。",
+        "sourceUrls": [
+          "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md",
+          "https://arxiv.org/abs/1711.07280"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · officialDefinition、taskContract",
+        "finding": "官方 README 支持起点、朝向、三条自然语言指令和视点路径字段；评测输出为含指令 ID 与轨迹的结果。卡片的任务概述基本吻合。"
+      },
+      "evidence": [
+        "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原论文描述 7,189 条路径和 21,567 条自然语言指令，覆盖 90 个建筑场景。",
+        "disclosure": "partial",
+        "scale": [
+          "原论文描述 7,189 条路径和 21,567 条自然语言指令，覆盖 90 个建筑场景。"
+        ],
+        "splits": [
+          "train：训练路径；val_seen：训练中出现过的建筑中的验证路径。",
+          "val_unseen：训练时未见建筑中的验证路径；test：未见建筑中的测试路径。",
+          "本站下载文件包含 val_seen 340 条路径和 val_unseen 783 条路径；前者 339 条各有三条指令、1 条有四条，后者每条均有三条指令。"
+        ],
+        "fields": [
+          "scan 为场景标识；path 为视点标识序列；heading 为初始朝向；distance 为路径距离；instructions 为路径对应的自然语言描述。"
+        ],
+        "files": [
+          "官方脚本分别提供 train、val_seen、val_unseen 和 test JSON 文件。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/1711.07280",
+          "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md",
+          "https://www.dropbox.com/s/p6hlckr70a07wka/R2R_val_unseen.json?dl=1",
+          "https://www.dropbox.com/s/8ye4gqce7v8yzdm/R2R_val_seen.json?dl=1"
+        ]
+      },
+      "observed": {
+        "location": "原 R2R 论文 §4.2–4.3；官方 R2R README；固定链接的 val_seen/val_unseen 两份 JSON",
+        "finding": "原论文给 90 个建筑、7189 条路径、21567 条自然语言指令。官方 Train/Val Seen/Val Unseen/Test 分离；下载的 seen 340 条里 339 条有三条指令且 1 条有四条，unseen 的 783 条均有三条。两份文件均含 scan、path、heading、distance、instructions。",
+        "scaleNumbers": [
+          "7189",
+          "21567",
+          "90"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1711.07280",
+        "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md",
+        "https://www.dropbox.com/s/p6hlckr70a07wka/R2R_val_unseen.json?dl=1",
+        "https://www.dropbox.com/s/8ye4gqce7v8yzdm/R2R_val_seen.json?dl=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://bringmeaspoon.org/",
+        "sourceUrls": [
+          "https://bringmeaspoon.org/"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 772 字符附近 · available at",
+        "finding": "无需登录即可读取该说明页，文中含 available at。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://bringmeaspoon.org/"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "Matterport3D 场景资产有独立使用条款；R2R 标注与图像的再发布许可尚未逐项核实。",
+        "scope": "按各资源实际许可证和权利范围核对。",
+        "boundaries": [],
+        "sourceUrls": [
+          "https://bringmeaspoon.org/",
+          "https://arxiv.org/abs/1711.07280"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2620 字符附近 · license",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1711.07280"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示从官方脚本所指文件取得的 seen 和 unseen 验证路径；中文为本站对指令的整理，未取得对应场景画面。",
+        "sourceUrls": [
+          "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/data/download.sh",
+          "https://www.dropbox.com/s/8ye4gqce7v8yzdm/R2R_val_seen.json?dl=1",
+          "https://www.dropbox.com/s/p6hlckr70a07wka/R2R_val_unseen.json?dl=1"
+        ]
+      },
+      "observed": {
+        "location": "官方 val_seen 与 val_unseen JSON 第一条记录；本地路径 5593、4332",
+        "finding": "现有样例分别对应 seen 路径 5593 和 unseen 路径 4332，场景、路径视点、距离及初始朝向逐字段相同；现有样例未内嵌配对场景画面。"
+      },
+      "evidence": [
+        "https://www.dropbox.com/s/8ye4gqce7v8yzdm/R2R_val_seen.json?dl=1",
+        "https://www.dropbox.com/s/p6hlckr70a07wka/R2R_val_unseen.json?dl=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "导航成功率及路径效率",
+        "description": "导航误差为停止点到目标的最短路径距离；原论文以误差小于 3 米计算成功率。比较时也可报告路径长度加权成功率，并注明 seen / unseen 划分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/1711.07280",
+          "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §4.4 与官方 R2R README 的指标及划分段",
+        "finding": "原协议以停止点到目标的最短导航图距离定义误差，误差严格小于 3 米计成功；报告应注明 seen 或 unseen，路径长度加权成功率属于补充口径。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1711.07280",
+        "https://github.com/peteanderson80/Matterport3DSimulator/blob/master/tasks/R2R/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

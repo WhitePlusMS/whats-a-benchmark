@@ -1,0 +1,174 @@
+{
+  "benchmarkId": "cruxeval",
+  "reviewedAt": "2026-12-03",
+  "contentSha256": "36d9e7b1731caacb305b91dd7b90ab1aa2fde15f905b3505a5e0744e7dbf46fa",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个短小的 Python 函数和已知的输入或输出，让它算出另一端，答案要用 Python 执行验证。",
+        "task": "给定函数和一端的值，推断另一端。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/cruxeval",
+          "https://arxiv.org/abs/2401.03065v1"
+        ]
+      },
+      "observed": {
+        "location": "CRUXEval 官方 README｜Task definition",
+        "finding": "分别提供短 Python 函数和一端的已知值：预测输入或输出，提交结果用原函数执行验证。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/cruxeval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "原版 Python 函数和已知输入（O）或已知输出（I）。",
+        "output": "O 预测输出；I 给出任一能产生目标输出的合法输入。",
+        "environment": "原评测器用 Python 执行检查函数与候选值。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/cruxeval",
+          "https://arxiv.org/abs/2401.03065v1"
+        ]
+      },
+      "observed": {
+        "location": "CRUXEval 官方 README｜Input Prediction / Output Prediction",
+        "finding": "已知输出时提交任一生成该值的合法输入；已知输入时给出实际返回值。验证器运行原函数判断。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/cruxeval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "短 Python 函数与执行验证的输入输出对；同一记录可用于两个方向的推断。",
+        "disclosure": "complete",
+        "scale": [
+          "800 条 test 原记录。同一批函数与输入输出对组成 I、O 两种任务。"
+        ],
+        "splits": [
+          "固定官方 test 共 800 条；I、O 使用同一批记录，题面给出的字段不同。"
+        ],
+        "fields": [
+          "id、code、input、output。"
+        ],
+        "files": [
+          "固定官方 test.jsonl。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+          "https://github.com/facebookresearch/cruxeval"
+        ]
+      },
+      "observed": {
+        "location": "固定 test.jsonl；CRUXEval README 的 I/O 任务说明",
+        "finding": "固定测试文件实读 800 条，字段为 id、code、input、output。作者用同一批程序与输入输出记录构造输入推断 I 和输出推断 O。",
+        "scaleNumbers": [
+          "800"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+        "https://github.com/facebookresearch/cruxeval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方公开数据。可从案例定位对应原始行。"
+        ],
+        "url": "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 b96af04 test.jsonl 和本地样例来源",
+        "finding": "作者发布的固定测试文件非门控，可匿名访问；本地样例的记录来源可定位到该固定测试文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT；原始 Python 函数、参数与输出由 CRUXEval 作者发布。",
+        "scope": "展示 test.jsonl 的前两条原始记录（sample_0 和 sample_1），附本站中文说明、出处和 MIT 许可。",
+        "boundaries": [
+          "不分发完整数据集，不把衍生协议当成原版。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/README.md",
+          "https://github.com/facebookresearch/cruxeval/blob/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 b96af045 的 license、test.jsonl 前两行及作者库 LICENSE",
+        "finding": "数据卡声明 MIT。sample_0、sample_1 的全部原始字段逐条匹配，两个案例均关联与作者仓库相同的 2023 Meta 许可文本。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/README.md",
+        "https://github.com/facebookresearch/cruxeval/blob/main/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可直接查看原始题目输入和参考答案。",
+        "url": "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/cruxeval/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；sample_0、sample_1",
+        "finding": "固定 test.jsonl 的头两行与站内保留的函数题字段、输入和参考输出逐项相符。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/cruxeval-org/cruxeval/blob/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "原始任务正确率",
+        "description": "I 与 O 分别报告 pass@1。I 的候选输入执行后要得到给定输出；O 的候选输出需与程序实际输出一致。Decision Index 0.3 使用固定选择项和子集准确率，不能直接等同原始自由回答成绩。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2401.03065v1",
+          "https://github.com/facebookresearch/cruxeval",
+          "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md"
+        ]
+      },
+      "observed": {
+        "location": "CRUXEval README 的两个任务和评测；Decision Index suite.md",
+        "finding": "原任务分别报输入、输出 pass@1。输入候选执行后须产生指定输出，输出候选须等于实际执行结果。Decision Index 采用固定选项和子集，属于不同统计口径。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/cruxeval",
+        "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md"
+      ],
+      "reason": null
+    }
+  ]
+}

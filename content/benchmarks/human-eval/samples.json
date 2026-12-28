@@ -15,7 +15,10 @@
       "license": "MIT · OpenAI",
       "licensePath": "licenses/human-eval.txt",
       "split": "官方评测题集（test）",
-      "excerpt": false
+      "excerpt": false,
+      "references": [
+        "https://huggingface.co/datasets/evalplus/humanevalplus/blob/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/test.jsonl"
+      ]
     },
     {
       "id": "HumanEval/1",
@@ -102,9 +105,12 @@
     "zh-CN": {
       "HumanEval/0": {
         "title": "找出距离足够近的两个数",
-        "explanation": "补全函数，判断列表中是否存在距离小于阈值的两个数。函数签名和例子约束返回值；完成后由测试检查实际行为。",
+        "explanation": "补全函数，判断列表中是否存在距离小于阈值的两个数。函数签名和例子约束返回值；完成后由测试检查实际行为。 EvalPlus 保持原题和任务 ID，通过更多输入检验实现。增强测试中 [1, 2, 3, 4, 5] 与阈值 1.0 的期望是 False；[1, 2, 3, 4, 5, 4] 与阈值 6.6 的期望是 True。",
         "prompt": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n",
-        "answer": "    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False\n"
+        "answer": "    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False\n",
+        "referenceLabels": [
+          "HumanEval+ 固定数据的第 1 条记录"
+        ]
       },
       "HumanEval/1": {
         "title": "分开嵌套括号组",

@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "ruler",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "d858dd1863342b2190336175837b0ab51727de9b7a9fe14e12218055702b09cf",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "逐步加长合成文本，让 AI 查找隐藏信息、追踪多步关系或汇总事实，观察多长时还能答对。",
+        "task": "以不同长度和复杂度的长上下文任务，检验模型实际可用的上下文处理能力。",
+        "sourceUrls": [
+          "https://github.com/NVIDIA/RULER",
+          "https://arxiv.org/abs/2404.06654",
+          "https://github.com/NVIDIA/RULER/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "作者 README 的 RULER 概览；论文 §3 与表 2",
+        "finding": "RULER 通过可调长度和复杂度的检索、变量追踪、聚合和问答，测试模型在更长上下文中准确完成任务的能力。"
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/RULER",
+        "https://arxiv.org/abs/2404.06654"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "按模型 tokenizer 和目标序列长度生成的长文本及任务查询。",
+        "output": "文本答案，由任务专用 evaluator 与目标答案比较。",
+        "environment": "运行需加载被测模型；记录 pipeline 分支、任务配置、长度、tokenizer 和生成参数。",
+        "sourceUrls": [
+          "https://github.com/NVIDIA/RULER",
+          "https://arxiv.org/abs/2404.06654"
+        ]
+      },
+      "observed": {
+        "location": "作者 README 的 New RULER Pipelines 与旧版运行说明；论文 §3–4",
+        "finding": "基准按模型 tokenizer 和指定长度生成输入及查询，模型输出文本，由各任务评测器比对参考目标；pipeline、上下文长度和任务配置影响实际运行条件。"
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/RULER",
+        "https://arxiv.org/abs/2404.06654"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "RULER v1 以长度参数化生成多种长上下文任务；旧 pipeline 还引用外部文本和 QA 数据。",
+        "disclosure": "partial",
+        "scale": [
+          "原始论文覆盖 4 类、13 项任务；此数不是固定数据行数。",
+          "论文基线长度为 4K–128K tokens。"
+        ],
+        "splits": [
+          "未报告固定 train/validation/test；按任务配置、tokenizer 和长度生成输入。"
+        ],
+        "fields": [],
+        "files": [
+          "旧 pipeline 含生成脚本、配置及外部背景文本/QA 输入。"
+        ],
+        "sourceUrls": [
+          "https://github.com/NVIDIA/RULER",
+          "https://arxiv.org/abs/2404.06654"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3–4、表 2–3；作者 README 旧版 Data Preparation",
+        "finding": "原始评测使用四类共 13 项任务，各长度运行任务生成的实例，论文基线从 4K、8K、16K、32K、64K 到 128K tokens。任务和 tokenizer 决定生成输入；旧 pipeline 另取 Paul Graham 文本及 SQuAD、HotpotQA 等外部材料。",
+        "scaleNumbers": [
+          "4",
+          "13",
+          "4",
+          "128"
+        ]
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/RULER",
+        "https://arxiv.org/abs/2404.06654"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "评测代码、脚本和配置在公开 NVIDIA GitHub；v1/v2 现行 NeMo-Skills pipeline 通过各自公开分支运行，并按模型 tokenizer 生成数据。部分基准输入来自外部来源，访问与使用权仍受那些来源自身条款约束。"
+        ],
+        "url": "https://github.com/NVIDIA/RULER",
+        "sourceUrls": [
+          "https://github.com/NVIDIA/RULER",
+          "https://arxiv.org/abs/2404.06654"
+        ]
+      },
+      "observed": {
+        "location": "NVIDIA README 的 NeMo-Skills pipelines 与旧 Data Preparation",
+        "finding": "仓库公开配置和脚本，README 分别链接 RULER v1 和 v2 的公开 NeMo-Skills 分支，并说明旧运行按模型 tokenizer 准备数据和下载外部输入。"
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/RULER"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "arXiv论文页面标注CC BY 4.0；RULER生成数据行及仓库代码分别处理。",
+        "scope": "仅论文Table 2的短示例/示意按CC BY 4.0处理；不扩展到合成评测池、代码或论文引用的第三方来源。",
+        "boundaries": [
+          "标记为论文示意，不称固定测试记录。",
+          "不还原被省略的长上下文或完整生成数据。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2404.06654v3",
+          "https://github.com/NVIDIA/RULER",
+          "https://raw.githubusercontent.com/NVIDIA/RULER/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "论文 v3 顶部 License 与表 2；作者仓库 LICENSE 首页",
+        "finding": "论文 v3 页首标注 CC BY 4.0，本站使用的是表 2 署名合成短示意和原有省略。作者仓库的 Apache-2.0 许可单独记录，外部输入各自适用来源条件。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2404.06654v3",
+        "https://github.com/NVIDIA/RULER",
+        "https://raw.githubusercontent.com/NVIDIA/RULER/main/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5种作者论文公开合成示意可切换；原表中的省略号和占位符保留，未提供完整生成上下文或固定评测行。",
+        "url": "https://arxiv.org/html/2404.06654v3",
+        "sourceUrls": [
+          "https://arxiv.org/html/2404.06654v3",
+          "https://github.com/NVIDIA/RULER",
+          "https://raw.githubusercontent.com/NVIDIA/RULER/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "论文 v3 表 2 五行 S3.T2.2.1.2、.3、.4、.6、.9；本地样例 raw",
+        "finding": "五条分别对应单 needle、多键、多值、变量追踪和 SQuAD 问答。逐条回对保存的论文原始 HTML 行，五条均相符，原表省略号与占位符保留，属于任务示意。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2404.06654v3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分任务正确率 / 有效长度",
+        "description": "基础任务按各自 evaluator 计算准确率，论文的主要汇总为 13 个任务准确率的平均分，并按序列长度分别比较。长度、NIAH 位置/复杂度、任务集合和实现分支都会影响结果；单一汇总值不应脱离这些运行条件解释。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2404.06654",
+          "https://github.com/NVIDIA/RULER"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4 Task Configurations、表 3 表注；作者 README 结果表",
+        "finding": "任务按各自评测规则得到准确率，表 3 每个长度列是 13 项任务准确率的平均。较高表示更好，比较时需对齐长度与任务配置。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2404.06654",
+        "https://github.com/NVIDIA/RULER"
+      ],
+      "reason": null
+    }
+  ]
+}

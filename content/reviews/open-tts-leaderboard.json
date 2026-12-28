@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "open-tts-leaderboard",
+  "reviewedAt": "",
+  "contentSha256": "ad1164ca2311b886e284778822fa657e5c9c17946668c80064004d92a435f435",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 把同一段文本读出来，再用语音识别转写回去和原文比对算错误率；并测生成速度，克隆模式另比音色相似度。",
+        "task": "给定文本生成语音；克隆模式另外使用参考音频，固定音色与克隆结果分开。",
+        "sourceUrls": [
+          "https://huggingface.co/blog/open-tts-leaderboard",
+          "https://github.com/huggingface/open-tts-leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "HF 官方 Open TTS Leaderboard 发布文｜Evaluation metrics、Speaker similarity",
+        "finding": "模型从目标文本生成语音，经 ASR 转写比较识别错误率，硬件计时另测速度。语音克隆还会给参考音频并计算音色相似度，固定声线与克隆分开。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/open-tts-leaderboard"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "目标文本、语言；克隆模式另给参考录音与适用提示。",
+        "output": "目标文本对应的生成语音。",
+        "environment": "官方分别运行固定音色和克隆配置，使用自动语音识别系统和硬件计时，不是人类投票赛。",
+        "sourceUrls": [
+          "https://huggingface.co/blog/open-tts-leaderboard",
+          "https://github.com/huggingface/open-tts-leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "HF 官方发布文｜TTS、Voice Cloning、Metrics",
+        "finding": "固定音色模式根据目标文本和语种生成相应音频。克隆另外使用参考提示音；输出通过 ASR 和设备计时测量，不用人类成对投票做主评。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/open-tts-leaderboard"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "使用多语种评估语料（含 MiniMax 语料），提供听辨与模式筛选。",
+        "disclosure": "partial",
+        "scale": [
+          "MiniMax 语料覆盖 24 种语言，每种 100 句。"
+        ],
+        "splits": [
+          "本例是 MiniMax 中文 zh 评估切分，固定音色（非克隆）输出。"
+        ],
+        "fields": [
+          "语料原字段 id、text、prompt_audio、prompt_text；真实生成清单含 audio_filepath、text、pred_text、duration、time。"
+        ],
+        "files": [
+          "榜单版本登记固定到结果修订；公开样例文件和清单分别位于作者试听数据桶。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/blog/open-tts-leaderboard",
+          "https://huggingface.co/datasets/hf-audio/minimax_eval/blob/ec62680f994782fb314e781372c64d77aa592aa0/README.md",
+          "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/blob/8ea792520eb8f43e458b05df277c11630073ab94/leaderboard_data.py",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/MODEL_Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/MODEL_hexgrad-Kokoro-82M_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fminimax_eval&config=tts&split=zh&offset=6&length=1"
+        ]
+      },
+      "observed": {
+        "location": "固定 MiniMax 语料 README 的语言统计与 zh split；固定音色模型的生成清单",
+        "finding": "作者公开 24 种语言，每种 100 句，包含一份 100 句的 zh 测试切分。本卡展示的是对应切分固定音色模式的生成结果。",
+        "scaleNumbers": [
+          "24",
+          "100"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/hf-audio/minimax_eval/blob/ec62680f994782fb314e781372c64d77aa592aa0/README.md",
+        "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/MODEL_Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+        "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/MODEL_hexgrad-Kokoro-82M_DATASET_hf-audio-minimax_eval_tts_zh.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方榜单可浏览并试听；此例可访问实际生成清单和两段同题 WAV。"
+        ],
+        "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.1",
+        "sourceUrls": [
+          "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.1",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/MODEL_Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/MODEL_hexgrad-Kokoro-82M_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/hf-audio-minimax_eval_tts_zh/output_chinese_female_007.wav",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/hf-audio-minimax_eval_tts_zh/output_chinese_female_007.wav"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · open-tts-leaderboard / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "MiniMax 测试目标文字和官方重组语料为 CC BY-SA 4.0，生成录音的复用未据此推定。",
+        "scope": "只展示一条标明出处的目标句与公开转写和时长字段，不转载参考音频或生成 WAV。",
+        "boundaries": [
+          "不把模型或代码许可当作语音素材授权；听生成音频使用官方文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/hf-audio/minimax_eval/blob/ec62680f994782fb314e781372c64d77aa592aa0/README.md",
+          "https://huggingface.co/datasets/MiniMaxAI/TTS-Multilingual-Test-Set",
+          "https://creativecommons.org/licenses/by-sa/4.0/",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/MODEL_Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/MODEL_hexgrad-Kokoro-82M_DATASET_hf-audio-minimax_eval_tts_zh.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 2122",
+        "finding": "从资料中检出许可标记 cc-by-sa-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/hf-audio/minimax_eval/blob/ec62680f994782fb314e781372c64d77aa592aa0/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可查看一条真实普通话文本和两种模型对同一条的自动转写；生成音频可从官方文件对照试听。",
+        "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.1",
+        "sourceUrls": [
+          "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.1",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/MODEL_Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/MODEL_hexgrad-Kokoro-82M_DATASET_hf-audio-minimax_eval_tts_zh.jsonl",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/hf-audio-minimax_eval_tts_zh/output_chinese_female_007.wav",
+          "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/hexgrad-Kokoro-82M/hf-audio-minimax_eval_tts_zh/output_chinese_female_007.wav"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · output_chinese_female_007.wav 行",
+        "finding": "官方发布说明明确区分多语 TTS、克隆及流式速度；版本常量将 28-11-2026 映射到 1.8.1，MiniMax 固定版数据卡写 24 语种各 100 句。官方试听桶生成清单 output_chinese_female_007.wav 的 duration 为 2.96 秒，原句和自动转写均为“漫画和现实的世界是不可能相通的。”"
+      },
+      "evidence": [
+        "https://huggingface.co/buckets/hf-audio/tts_leaderboard_h200/tree/Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice/MODEL_Qwen-Qwen3-TTS-12Hz-1.7B-CustomVoice_DATASET_hf-audio-minimax_eval_tts_zh.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "可懂度、速度、流式首音延迟、自然度与音色相似度",
+        "description": "可懂度按语种看 WER 或 CER，越低越好。离线和流式均报告实时倍速 RTFx，越高越快。流式页列出首音频时间 TTFA 的 p50 和 p95，有数据时按 p95 排序，越低越好。英语 UTMOS 和韩语 KOMOS 估计自然度，越高越好。克隆模式另报音色相似度 SIM，越高越好。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://huggingface.co/blog/open-tts-leaderboard",
+          "https://github.com/huggingface/open-tts-leaderboard",
+          "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方仓库 README，Metrics 与评分步骤",
+        "finding": "官方脚本说明 WER/CER 比较转写与目标文本，RTFx 为音频时长除以生成时间，越高代表越快；SIM 仅克隆模式。卡片未列官方现有 UTMOS/KOMOS 指标。"
+      },
+      "evidence": [
+        "https://github.com/huggingface/open-tts-leaderboard"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

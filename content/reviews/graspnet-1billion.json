@@ -1,0 +1,168 @@
+{
+  "benchmarkId": "graspnet-1billion",
+  "reviewedAt": "",
+  "contentSha256": "52af0742a34cbf69267646c41df36517f0936ccc58b8017196c7c36a2273d15e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给定杂乱桌面的 RGB-D 数据，模型给出候选的六自由度抓取位姿及置信度。评测器逐个判定抓取质量，再按置信度排名计算抓取平均精度（AP）。",
+        "task": "利用实物场景中的 RGB-D 数据评估机器人对物体的六自由度抓取。",
+        "sourceUrls": [
+          "https://graspnet.net/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文首页；API 源码第54–57行",
+        "finding": "初审线索，原链接或范围待复核。名称、作者和 CVPR 2020 可核实；官方未给独立数据集版本号，“官方资料所述版本”无法精确定版。"
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "场景 RGB-D 图像等观测；具体形式取决于评测协议。",
+        "output": "候选六自由度抓取位姿和置信度。",
+        "environment": "真实拍摄的杂乱场景，评测包含不同对象与场景泛化条件。",
+        "sourceUrls": [
+          "https://graspnet.net/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第4节；固定版基线 README",
+        "finding": "初审线索，原链接或范围待复核。RGB-D 可用于构建点云；论文网络以场景点云为输入，输出多候选抓取。卡片把具体评测输入说得较宽，未涵盖相机内参等实现要求。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方公布 190 个场景、97,280 张图像和 88 个物体，超过 11 亿抓取位姿。",
+        "disclosure": "partial",
+        "scale": [
+          "官方公布 190 个场景、97,280 张图像和 88 个物体，超过 11 亿抓取位姿。"
+        ],
+        "splits": [
+          "train：场景 0000–0099",
+          "test_seen：场景 0100–0129",
+          "test_similar：场景 0130–0159",
+          "test_novel：场景 0160–0189"
+        ],
+        "fields": [],
+        "files": [],
+        "sourceUrls": [
+          "https://graspnet.net/datasets.html",
+          "https://graspnetapi.readthedocs.io/en/latest/_modules/graspnetAPI/graspnet.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第3节；API 场景 ID 逻辑",
+        "finding": "190场景、97,280帧、88物体及超10亿抓取标注有论文依据；官方 API 划分与卡片场景区间一致。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://graspnetapi.readthedocs.io/en/latest/_modules/graspnetAPI/graspnet.html"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://graspnet.net/datasets.html",
+        "sourceUrls": [
+          "https://graspnet.net/datasets.html"
+        ]
+      },
+      "observed": {
+        "location": "GraspNet 官方 Datasets 的 Download 表",
+        "finding": "数据表明确提供训练图像、抓取标签、碰撞标签及相机配置的分包入口，并分列可选镜像。"
+      },
+      "evidence": [
+        "https://graspnet.net/datasets.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方称 Creative Commons Attribution 4.0 Non Commercial License，并标注 BY-NC-SA；按非商业及相同方式共享条件展示所列场景图。",
+        "scope": "本站展示的场景图依官方允许的非商业再分发条件提供；其他素材和镜像的权利应分别核对。",
+        "boundaries": [
+          "官方许可名称未写出 ShareAlike，但括号缩写为 BY-NC-SA；本站采用更严格的非商业、相同方式共享条件，并保留原文链接。",
+          "商业使用请依官方页面联系权利方；动画仍只链接原发布位置。"
+        ],
+        "sourceUrls": [
+          "https://graspnet.net/",
+          "https://graspnet.net/datasets.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "摘要说与标注比对算准确率，但 CVPR 2020 论文 §3.4 和官网评测说明明确，测试抓取由评测器按抓取质量即时判定，按置信度排序计算 Precision@k 及 AP。原论文的摩擦系数范围止于 1.0，官网与公开 API 止于 1.2；现卡没有写范围，不能据此判现卡选错版本。190 场景、97,280 张图像、88 个物体和超过 11 亿抓取位姿有原论文及官网依据。许可名称与缩写的不一致已经注明，三个基线动画也已明确仅链接。"
+      },
+      "evidence": [
+        "https://graspnet.net/",
+        "https://graspnet.net/datasets.html"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "已读取对象抓取标签、真实训练场景的配对 RGB-D 帧，并核对基线模型在三个 test_seen 场景的抓取候选动画。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/DravenALG/GraspNet-1Billion/blob/c7a03dfc391bcb12ce7d6031850b83295635e39c/grasp_label.tar",
+          "https://github.com/graspnet/graspness_unofficial/blob/main/dataset/generate_graspness.py",
+          "https://graspnet.net/images/obj_list.pdf",
+          "https://github.com/graspnet/graspnet-baseline/blob/280c215129f759ed8649cb4e89fc5dfee55f4f80/README.md",
+          "https://graspnetapi.readthedocs.io/en/latest/_modules/graspnetAPI/graspnet.html",
+          "https://raw.githubusercontent.com/chenxi-wang/materials/e52348c0d8f6b248404a63060f8ccf8bd6c9f407/graspnet-baseline/doc/gifs/scene_0114.gif",
+          "https://raw.githubusercontent.com/chenxi-wang/materials/e52348c0d8f6b248404a63060f8ccf8bd6c9f407/graspnet-baseline/doc/gifs/scene_0116.gif",
+          "https://raw.githubusercontent.com/chenxi-wang/materials/e52348c0d8f6b248404a63060f8ccf8bd6c9f407/graspnet-baseline/doc/gifs/scene_0117.gif"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方数据页第152–154行；固定版基线 README 第273–275行",
+        "finding": "官方页允许非商业使用及按其条件再分发，但许可全名写 CC BY-NC、括号却写 BY-NC-SA；不能据此确认案例动画、第三方镜像和坐标节选各自授权。"
+      },
+      "evidence": [
+        "https://github.com/graspnet/graspnet-baseline/blob/280c215129f759ed8649cb4e89fc5dfee55f4f80/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "抓取平均精度",
+        "description": "按官方抓取评测流程计算；测试场景划分为 seen、similar、novel，结果须分别说明。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://graspnet.net/"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · 介绍正文与 Abundant Data",
+        "finding": "官网正文确认两个 RGB-D 相机，190 场景、97,280 图、88 物体和超过 11 亿位姿；Object Grasping 评测页明列 100 场景训练和三个各 30 场景的测试组，按置信度排名后以 top-k 精度汇总 AP。"
+      },
+      "evidence": [
+        "https://graspnet.net/"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    }
+  ]
+}

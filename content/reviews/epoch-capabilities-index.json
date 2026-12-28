@@ -1,0 +1,160 @@
+{
+  "benchmarkId": "epoch-capabilities-index",
+  "reviewedAt": "",
+  "contentSha256": "92d0f92cd3f837eeb294f806c1363b54ab91c75b11b75f021818cc936529be34",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用统计方法把不同时期的公开评测成绩换算到同一尺度，便于比较参加过不同考试的模型。",
+        "task": "不新增独立试题，而是收集各模型在多项公开基准上的得分，经 IRT 潜在能力拟合得到统一 ECI 分数。",
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown"
+        ]
+      },
+      "observed": {
+        "location": "Epoch AI 官方 Astra ECI breakdown 的 ECI 定义与拟合方法",
+        "finding": "Epoch 收集多人多基准公开成绩，借助项目反应模型拟合可共享的潜在能力尺度，公布综合和分领域估计。"
+      },
+      "evidence": [
+        "https://epoch.ai/data-insights/astra-eci-breakdown"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "模型在若干组成评测（如数学、编程、科学、推理等基准）上的公开得分矩阵。",
+        "output": "经过项目反应理论（IRT）联合估计得到的综合能力分数（ECI）及置信区间。",
+        "environment": "随纳入评测集数量（如从 9 项增至 16 项）更新，同一模型在不同时间快照下的 ECI 会发生重估。",
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown",
+          "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract.input、taskContract.output",
+        "finding": "初审线索，原链接或范围待复核。官方方法用模型在基准上的成绩联合估计能力、难度、斜率；ECI 报后验均值及90%可信区间。卡片概述基本吻合。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "聚合指数，无独立原始测试题；官网公开指数趋势分析与部分模型拆解记录。",
+        "disclosure": "partial",
+        "scale": [
+          "随 Epoch AI 跟踪的公开基准池持续扩展。"
+        ],
+        "splits": [
+          "按评测覆盖子集与发布时间快照划分；与 Anthropic 内部 AECI 为不同口径。"
+        ],
+        "fields": [
+          "模型名称、覆盖基准数、ECI 点估计值与不确定性区间。"
+        ],
+        "files": [
+          "Epoch AI 官网发布指数分析与数据洞察；OpenAI 系统卡 §2.1.3.2.2 与 METR 均有引用。"
+        ],
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile / officialDefinition · 指数归属 Epoch AI",
+        "finding": "e engineering | Epoch AI OpenAI’s GPT-6 Astra tops the Epoch Capabilities Index (ECI) , our composite measure of model capabilities, with a score of 166, ahead of Anthro",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://epoch.ai/data-insights/astra-eci-breakdown"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "可通过 Epoch AI 官方数据洞察页面查看指数拆解与公开方法；预发布模型评测由 Epoch AI 执行。"
+        ],
+        "url": "https://epoch.ai/data-insights/astra-eci-breakdown",
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · epoch-capabilities-index / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "所引 Epoch AI 指数拆解及其自有发布内容采用 CC BY，复用须注明来源和作者。底层各组成基准遵循各自原协议。",
+        "scope": "仅整理公开 ECI 的聚合口径、与内部 AECI 的区别及第三方系统卡采用证据。",
+        "boundaries": [
+          "不可与 Anthropic 内部 AECI（`anthropic-eci`）直接混比数值。"
+        ],
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "卡片引用的 2026 年 9 月 Astra 拆解明确使用 90% 置信区间，11 月 4 日以后才换成贝叶斯可信区间，因此旧快照表述成立。卡片已链接拆解案例，且聚合指数没有独立原题。实际错误是该报告与配套数据处标注的可复用状态，作者明确授予署名条件下的 CC BY，卡片却标为 restricted。该授权只用于所引 Epoch 自有发布内容，各底层基准仍各有条款。"
+      },
+      "evidence": [
+        "https://epoch.ai/data-insights/astra-eci-breakdown"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的代码、数据及第三方素材的复用范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "属于跨基准聚合指数（无独立原题），官方案例拆解见 Epoch AI《astra-eci-breakdown》。",
+        "url": "https://epoch.ai/data-insights/astra-eci-breakdown",
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown"
+        ]
+      },
+      "observed": {
+        "location": "Epoch《Astra ECI Breakdown》｜Learn more about this graph、Data",
+        "finding": "官方拆解按 General、Math、SWE 展示组成 benchmark 的模型成绩和子集，指数是跨基准聚合。此卡无本地题目，链接指向该拆解。"
+      },
+      "evidence": [
+        "https://epoch.ai/data-insights/astra-eci-breakdown"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "ECI（IRT 潜在能力指数）",
+        "description": "利用项目反应理论跨多任务尺度对齐模型能力，支持跨代基准饱和后的连续追踪。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://epoch.ai/data-insights/astra-eci-breakdown"
+        ]
+      },
+      "observed": {
+        "location": "Epoch 官方 Astra ECI 拆解的 Logistic 拟合与分项、方法问答",
+        "finding": "使用项目反应模型将不同任务结果放在共享能力刻度，采用跨基准结果拟合并公布点估计和区间，便于旧基准饱和后继续跟踪。"
+      },
+      "evidence": [
+        "https://epoch.ai/data-insights/astra-eci-breakdown"
+      ],
+      "reason": null
+    }
+  ]
+}

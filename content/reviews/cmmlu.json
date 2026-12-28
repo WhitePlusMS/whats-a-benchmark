@@ -1,0 +1,199 @@
+{
+  "benchmarkId": "cmmlu",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "b14d2f2e30491ded99f4bfffaad0ef8ceddf45b527c5e532e244fd619b3af24c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一道中文四选一题，既考数学、物理等学科知识，也考中国驾驶规则等生活常识。",
+        "task": "读取中文题干和四个选项，选择一个答案。",
+        "sourceUrls": [
+          "https://github.com/haonan-li/CMMLU",
+          "https://arxiv.org/abs/2306.09212",
+          "https://arxiv.org/abs/2306.09212v1",
+          "https://arxiv.org/html/2306.09212",
+          "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2 对比、§3 Task Overview 与固定 v1.0.1 包 dev/agronomy.csv",
+        "finding": "题目包含数学等学科和中国驾驶规则等具体生活主题。官方样例为中文题干配 A 至 D 四个选项，Answer 给出单一答案字母。题目的地域背景不限制谁能答对。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2306.09212",
+        "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "中文问题与 A–D 四个备选项。",
+        "output": "一个A–D选项答案；固定公开包的参考答案保存在Answer字段中，学科由CSV文件名区分。",
+        "environment": "静态问答数据集；官方基线使用 few-shot 示例与准确率统计，不包含模拟器。",
+        "sourceUrls": [
+          "https://github.com/haonan-li/CMMLU",
+          "https://arxiv.org/html/2306.09212",
+          "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4 Evaluation；固定公开包 dev/agronomy.csv 表头和目录",
+        "finding": "每题为静态中文题干和 A–D 四个候选，参考答案字母存于 Answer，学科由 CSV 文件名识别。官方基线用同科开发示例提示并以选项正确率报告结果。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2306.09212",
+        "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方 v1.0.1 公开包包含 67 个学科，dev 有 335 条、test 有 11,582 条；两者分开存放。",
+        "disclosure": "complete",
+        "scale": [
+          "固定v1.0.1公开包：dev为67个CSV、335条；test为67个CSV、11582条。",
+          "论文 v2 报告 11,528 题；该数字与实际读取的 v1.0.1 包口径分开，不当作该包的 test 行数。"
+        ],
+        "splits": [
+          "固定v1.0.1公开包按dev和test组织；该包没有val目录。每个学科的dev为5条。"
+        ],
+        "fields": [
+          "CSV真实表头：空表头索引列、Question、A、B、C、D、Answer；保留原字段大小写。",
+          "学科由CSV文件名识别；该固定公开包不含subject_mapping.json。"
+        ],
+        "files": [
+          "cmmlu_v1_0_1.zip，1,078,656 字节，SHA-256 22ecf70b28bef447ee7d8aa5fe144f56996762f901a8537b03b7693773c672a6。",
+          "dev/agronomy.csv · SHA-256 17d0d80683455a4a12259b8c653c951af4ad4cd32ac23615908e9a9e509bb48c；作者 GitHub 固定文件与压缩包内同一文件逐字节一致。"
+        ],
+        "sourceUrls": [
+          "https://github.com/haonan-li/CMMLU",
+          "https://huggingface.co/datasets/haonan-li/cmmlu",
+          "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip",
+          "https://raw.githubusercontent.com/haonan-li/CMMLU/5b17e8b71d07ffac0d5d6f11c325a1e356b6be4b/data/dev/agronomy.csv",
+          "https://arxiv.org/html/2306.09212v2"
+        ]
+      },
+      "observed": {
+        "location": "固定 cmmlu_v1_0_1.zip、dev/ 与 test/ 内的 CSV；固定 GitHub 农学 CSV；论文 v2 §3 Statistics",
+        "finding": "固定 v1.0.1 包为 1,078,656 字节，SHA-256 22ecf70b28bef447ee7d8aa5fe144f56996762f901a8537b03b7693773c672a6。逐 CSV 去表头后，dev 67 文件共 335 条且每科 5 条，test 67 文件共 11,582 条。包中仅有 dev 与 test，未见 val 或 subject_mapping.json。农学 dev 表头为空名索引、Question、A、B、C、D、Answer；与固定 GitHub 文件逐字节一致，SHA-256 17d0d80683455a4a12259b8c653c951af4ad4cd32ac23615908e9a9e509bb48c。论文 v2 独立报告 11,528 题。",
+        "scaleNumbers": [
+          "1.0",
+          "1",
+          "67",
+          "335",
+          "67",
+          "11582",
+          "2",
+          "11528",
+          "1.0",
+          "1"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip",
+        "https://raw.githubusercontent.com/haonan-li/CMMLU/5b17e8b71d07ffac0d5d6f11c325a1e356b6be4b/data/dev/agronomy.csv",
+        "https://arxiv.org/html/2306.09212v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 GitHub 与 Hugging Face 数据集公开可访问；如 HF viewer 无法渲染，可从仓库文件获取。"
+        ],
+        "url": "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip",
+        "sourceUrls": [
+          "https://github.com/haonan-li/CMMLU",
+          "https://huggingface.co/datasets/haonan-li/cmmlu",
+          "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip"
+        ]
+      },
+      "observed": {
+        "location": "作者 GitHub data 目录及 Hugging Face 固定压缩包",
+        "finding": "作者 GitHub 提供公开 CSV，Hugging Face 固定入口返回实际公开压缩包，可解包读取 dev 与 test。"
+      },
+      "evidence": [
+        "https://github.com/haonan-li/CMMLU",
+        "https://huggingface.co/datasets/haonan-li/cmmlu/resolve/efcc940752ea4a1ea94d2727f11f83858d64fc8e/cmmlu_v1_0_1.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY-NC-SA 4.0（作者明确适用于 CMMLU 数据）",
+        "scope": "本站仅非商业展示四条 dev 原始记录，并保留作者、固定原文件和许可信息。",
+        "boundaries": [
+          "转载或改编应按署名、非商业及相同方式共享要求执行；此许可不覆盖链接外的第三方材料。"
+        ],
+        "sourceUrls": [
+          "https://github.com/haonan-li/CMMLU/blob/d6e7b716d8ac694f38969a6c0407437d1fded799/README_EN.md#license",
+          "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt"
+        ]
+      },
+      "observed": {
+        "location": "作者固定 README_EN.md L202–205；CC 法律文本 §2(a)(1)、§3；本地样例来源字段",
+        "finding": "作者对 CMMLU 数据明确声明 CC BY-NC-SA 4.0。条款授权非商业复制和分享，分享须保留署名与许可信息，改编后分享须按相同或兼容许可进行。四条本地 dev 记录附固定原文件与许可入口。"
+      },
+      "evidence": [
+        "https://github.com/haonan-li/CMMLU/blob/d6e7b716d8ac694f38969a6c0407437d1fded799/README_EN.md#license",
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "这四条是官方农学 dev 示例，不是测试集题目；题干、选项、参考答案和无名索引列按原始 CSV 核对。",
+        "url": "https://raw.githubusercontent.com/haonan-li/CMMLU/5b17e8b71d07ffac0d5d6f11c325a1e356b6be4b/data/dev/agronomy.csv",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/haonan-li/CMMLU/5b17e8b71d07ffac0d5d6f11c325a1e356b6be4b/data/dev/agronomy.csv",
+          "https://github.com/haonan-li/CMMLU/blob/d6e7b716d8ac694f38969a6c0407437d1fded799/README_EN.md#license",
+          "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt"
+        ]
+      },
+      "observed": {
+        "location": "固定 data/dev/agronomy.csv 零基数据行 0–3；本地 samples.json 四条 raw",
+        "finding": "四条记录的无名索引、题干、四个选项及答案逐字段与作者固定农学 dev CSV 一致。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/haonan-li/CMMLU/5b17e8b71d07ffac0d5d6f11c325a1e356b6be4b/data/dev/agronomy.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "准确率",
+        "description": "以选项准确率为主要指标，官方结果报告 zero-shot 与 five-shot，并按 STEM、人文、社会科学、其他及中国特定主题等维度分组。作者论文对总体分数使用跨主题 宏平均（等权平均各学科准确率），而非将各题直接合并做简单微平均；复现应保持原评分策略并注明推理策略。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2306.09212",
+          "https://github.com/haonan-li/CMMLU"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4 Evaluation、表 1 与表 11 表注",
+        "finding": "论文按选项准确率报告 five-shot 和 zero-shot，提供 STEM、人文、社会科学、其他及中国特定主题分组；两表明确 Overall 对全部学科做等权宏平均。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2306.09212"
+      ],
+      "reason": null
+    }
+  ]
+}

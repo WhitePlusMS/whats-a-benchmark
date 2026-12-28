@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "robotrack-bench",
+  "reviewedAt": "",
+  "contentSha256": "94e3758efe2a9735722630958c53bce727ee5b978fccea0a2f1e83371f2b68bf",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段操作视频和几个标好的点，让它逐帧预测这些点之后在哪、有没有被挡住，再按距离误差和遮挡判断计分。",
+        "task": "给定一段视频和已标定的查询点，预测后续逐帧坐标与可见性。",
+        "sourceUrls": [
+          "https://allenai.org/blog/robotrack",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Allen AI 发布文 → RoboTrack Benchmark；固定数据卡 → Task、Evaluation",
+        "finding": "以操作视频和指定的查询点为输入。模型预测后续逐帧位置及可见性，作者用位置误差与遮挡状态评估点跟踪。"
+      },
+      "evidence": [
+        "https://allenai.org/blog/robotrack",
+        "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "操作视频片段及各点首次可见帧的位置。",
+        "output": "查询点在后续帧的二维位置与是否可见。",
+        "environment": "运行离线点跟踪和逐段评分，不向机器人发控制指令。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md",
+          "https://raw.githubusercontent.com/allenai/robotrack/fc5cd87f60fad57c7cbc48c3d09e9aa7b45061a3/robotrack/metrics.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Dataset card：Evaluation、Format、How it was made；固定 metrics.py 第9–19行",
+        "finding": "视频与首个可见帧查询点为输入；输出后续帧二维位置和可见性。卡片任务契约相符。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/allenai/robotrack/fc5cd87f60fad57c7cbc48c3d09e9aa7b45061a3/robotrack/metrics.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "正式评测含 307 段视频与 2,522 条点轨迹；不是 RoboTrack-15M 训练集。",
+        "disclosure": "complete",
+        "scale": [
+          "公开 metadata.jsonl 有 265 段；另 42 段 Ego-Exo4D 视频需从上游另取。"
+        ],
+        "splits": [
+          "RoboTrack-Bench 是评测集；RoboTrack-15M 是另行发布的合成训练数据。"
+        ],
+        "fields": [
+          "视频来源、设备形态、帧数、点数，以及 NPZ 中的二维轨迹、可见性和查询帧。"
+        ],
+        "files": [
+          "point_tracks.npz、metadata.jsonl；Ego-Exo4D 片段另有索引，需按上游规则取得视频。"
+        ],
+        "sourceUrls": [
+          "https://allenai.org/blog/robotrack",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "计数 · 固定数据文件 · rows",
+        "finding": "按文件独立统计 rows = 265",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/metadata.jsonl"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "可公开读取标注；随数据集可取的视频与需从上游获取的 Ego-Exo4D 不同。"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/RoboTrack-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · allenai/RoboTrack-Bench",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/RoboTrack-Bench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Ai2 的点标注为 ODC-BY 1.0；所选 MolmoAct2 片段画面为 Apache-2.0，分别署名。",
+        "scope": "展示同一 MolmoAct2 片段的两个点标注节选、点 0 的一张原始 RGB 查询帧，以及后续两张带真值叠加的预览截图。",
+        "boundaries": [
+          "不转载完整或其他上游视频、整套标注或模型预测。数据库许可不授予媒体权利。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md",
+          "https://opendatacommons.org/licenses/by/1-0/",
+          "https://www.apache.org/licenses/LICENSE-2.0",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · Dataset card：Attribution、License；Apache License 2.0 原文",
+        "finding": "案例轨迹标注适用ODC-BY；MolmoAct2视频适用Apache-2.0。官方说明视频遵循各来源许可，故案例声明相符；逐图署名形式未由页面验证。"
+      },
+      "evidence": [
+        "https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认显示原始 RGB 查询帧、实际点坐标及后续真值；可切换同一片段的另一查询点。只存轻量截帧和标注，不转载整段视频。",
+        "url": "https://huggingface.co/datasets/allenai/RoboTrack-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/README.md",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/so100_00ri_so100_battery/point_tracks.npz",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/so100_00ri_so100_battery/point_tracks_preview.mp4",
+          "https://huggingface.co/datasets/allenai/RoboTrack-Bench/resolve/bb275295d5f616260df87dda32f0362108736340/so100_00ri_so100_battery/video.mp4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Dataset card：Attribution、License；Apache License 2.0 原文",
+        "finding": "案例轨迹标注适用ODC-BY；MolmoAct2视频适用Apache-2.0。官方说明视频遵循各来源许可，故案例声明相符；逐图署名形式未由页面验证。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/RoboTrack-Bench"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "平均 Jaccard（AJ）",
+        "description": "只评分各点查询帧之后；以归一化到 256×256 后的 1、2、4、8、16 像素距离阈值综合定位与可见性。另报位置准确率和遮挡准确率；逐段计算后等权平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/allenai/robotrack/fc5cd87f60fad57c7cbc48c3d09e9aa7b45061a3/robotrack/metrics.py",
+          "https://raw.githubusercontent.com/allenai/robotrack/fc5cd87f60fad57c7cbc48c3d09e9aa7b45061a3/robotrack/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Dataset card：Evaluation；metrics.py 第3、7–34行；evaluate.py 第56行",
+        "finding": "卡片阈值、256×256归一化、查询帧后计分及逐段等权平均均吻合；代码定义AJ为五阈值Jaccard平均，分数越高越优。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/allenai/robotrack/fc5cd87f60fad57c7cbc48c3d09e9aa7b45061a3/robotrack/metrics.py",
+        "https://raw.githubusercontent.com/allenai/robotrack/fc5cd87f60fad57c7cbc48c3d09e9aa7b45061a3/robotrack/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

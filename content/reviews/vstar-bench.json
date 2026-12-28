@@ -1,0 +1,186 @@
+{
+  "benchmarkId": "vstar-bench",
+  "reviewedAt": "",
+  "contentSha256": "899ea3a477781c9e1030efef7b8091a60c49e6013173fc8c4da86f492832bcc3",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一张比屏幕大得多的高清照片，要求它先找到题目里的小物件，再判断材质、颜色或和另一物体的相对位置。",
+        "task": "查找目标细节并回答关于属性或空间关系的问题。",
+        "sourceUrls": [
+          "https://github.com/penghao-wu/vstar",
+          "https://vstar-seal.github.io/#Vstarbench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 132 字符附近 · Benchmark",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/penghao-wu/vstar"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "高分辨率图像及选择题：询问目标物体的属性，或两个物体的相对空间关系。",
+        "output": "选择题答案；需找到题目相关的视觉细节才能判断。",
+        "environment": "作者公开的测试集包含 115 条属性识别和 76 条空间关系题；模型和图像处理设置需在比较时注明。",
+        "sourceUrls": [
+          "https://github.com/penghao-wu/vstar",
+          "https://arxiv.org/html/2312.14135v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第4节，行197-200；仓库README Benchmark",
+        "finding": "论文定义为高分辨率图像上的属性识别与空间关系推理；比较时用选择题，选项数随题型为二或四。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2312.14135v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "191 张 SA-1B 高分辨率图像，论文给出的平均分辨率约 2246 × 1582。",
+        "disclosure": "partial",
+        "scale": [
+          "191 张 SA-1B 高分辨率图像，论文给出的平均分辨率约 2246 × 1582。"
+        ],
+        "splits": [
+          "test 共 191 题；direct_attributes 115 题、relative_position 76 题。两类是同一测试集的子任务。"
+        ],
+        "fields": [
+          "image",
+          "text",
+          "category",
+          "question_id",
+          "label"
+        ],
+        "files": [
+          "test_questions.jsonl 记录题文、选项、标签及图像文件名；图像按子任务目录组织。"
+        ],
+        "sourceUrls": [
+          "https://github.com/penghao-wu/vstar",
+          "https://openaccess.thecvf.com/content/CVPR2024/papers/Wu_V_Guided_Visual_Search_as_a_Core_Mechanism_in_Multimodal_CVPR_2024_paper.pdf",
+          "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "正式 CVPR 论文的 V*Bench 构建段；作者 GitHub → Evaluation；固定 test_questions.jsonl 行和类别统计",
+        "finding": "论文称基准采用 191 张 SA-1B 原图，平均像素尺寸约 2246×1582。固定测试索引为 191 行，direct_attributes 115、relative_position 76，包含 image、text、category、question_id 与 label。",
+        "scaleNumbers": [
+          "191",
+          "1",
+          "2246",
+          "1582"
+        ]
+      },
+      "evidence": [
+        "https://github.com/penghao-wu/vstar",
+        "https://openaccess.thecvf.com/content/CVPR2024/papers/Wu_V_Guided_Visual_Search_as_a_Core_Mechanism_in_Multimodal_CVPR_2024_paper.pdf",
+        "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者仓库提供 191 条 test 记录和图像；图像使用许可须独立核对。"
+        ],
+        "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定官方 test_questions.jsonl 的 191 行与同版数据仓库图像路径",
+        "finding": "固定索引可匿名读取并按 image 字段定位各题原图，访问权和 SA-1B 各图许可分别处理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "论文 v2 采用 CC BY 4.0；V*Bench 原图来自 SA-1B，Meta 官方页面明确仅供研究用途并标注 Limited 许可。论文许可不替代原图使用条件。",
+        "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
+        "boundaries": [
+          "不同来源的模型报告如果只写 V*，需核对其是否采用同一 V*Bench 数据和设置。",
+          "SA-1B 完整数据协议及所选原图的再发布权限尚未核实；公开下载不等于可转载图片。"
+        ],
+        "sourceUrls": [
+          "https://openaccess.thecvf.com/content/CVPR2024/papers/Wu_V_Guided_Visual_Search_as_a_Core_Mechanism_in_Multimodal_CVPR_2024_paper.pdf",
+          "https://ai.meta.com/datasets/segment-anything/",
+          "https://arxiv.org/abs/2312.14135v2"
+        ]
+      },
+      "observed": {
+        "location": "CVPR 论文数据构建段；Meta SA-1B → Intended Use、License；arXiv v2 的论文许可链接",
+        "finding": "论文 v2 标 CC BY 4.0；数据取自 SA-1B，Meta 标记研究用途和 Limited 许可。引用论文和对 SA-1B 图像的使用需要各自授权，本站保留图像出处链接。"
+      },
+      "evidence": [
+        "https://openaccess.thecvf.com/content/CVPR2024/papers/Wu_V_Guided_Visual_Search_as_a_Core_Mechanism_in_Multimodal_CVPR_2024_paper.pdf",
+        "https://ai.meta.com/datasets/segment-anything/",
+        "https://arxiv.org/abs/2312.14135v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留原问和测试选项顺序。每题可单独打开固定版原图（不带答案）；论文图例也可对照，但会标亮答案。",
+        "url": "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl",
+          "https://arxiv.org/html/2312.14135v2",
+          "https://arxiv.org/html/2312.14135v2#A2.F8"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 test-18-stool（34 字符）、test-176-broom（59 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/craigwu/vstar_bench/resolve/d9ae62c903da0c98336e85c5ee89cd863b04b4da/test_questions.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "准确率",
+        "description": "按所选选项是否正确计 0 或 1，分别报告两类准确率；总体对所有题等权平均，不是先取两个类别平均数。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/penghao-wu/vstar",
+          "https://github.com/penghao-wu/vstar/blob/4ede6647959cfb59eeabd09286adf6a5f9478da0/vstar_bench_eval.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 vstar_bench_eval.py L254–277",
+        "finding": "逐题把预测选项与参考选项比对，分别累积两个类型的正确标记；全量标记另存一份取均值，故总体按题等权。"
+      },
+      "evidence": [
+        "https://github.com/penghao-wu/vstar/blob/4ede6647959cfb59eeabd09286adf6a5f9478da0/vstar_bench_eval.py"
+      ],
+      "reason": null
+    }
+  ]
+}

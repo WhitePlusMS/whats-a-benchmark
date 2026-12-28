@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "longbench-cite",
+  "reviewedAt": "",
+  "contentSha256": "3459a563ec26a4cdcb385d05b2a8cdc8e5dd5c81e994472d9c273d69154827c8",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "读完长文后回答问题，给每句结论标出对应原文，分别检查答案是否正确、引文能否支持结论。",
+        "task": "读给定长文，回答问题，并为相应陈述标明支持它的原文句段。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2409.02897v1",
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
+        ]
+      },
+      "observed": {
+        "location": "LongCite 论文 v1 摘要、官方说明 LongBench-Cite 设置",
+        "finding": "用给定长文生成回答，并为相关陈述给出支持段落引用；答案正确性和引用质量分别判分。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2409.02897v1",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "待回答问题及给定长文，评测时对原文句子编号以定位证据。",
+        "output": "带细粒度证据引用的答案或摘要。",
+        "environment": "给定上下文问答而非开放式网页搜索；发布的评测文件与 LongCite-45k 训练数据分开。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2409.02897v1",
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务输入输出",
+        "finding": "论文确认任务是长上下文问答并生成细粒度引用；卡片所述句子编号、具体字段与“答案或摘要”合同未能从已访问原始数据页核实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2409.02897v1"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方文件提供长上下文、问题和参考答案等字段，包含多个来源的数据子集。",
+        "disclosure": "complete",
+        "scale": [
+          "固定文件中的 1,000 条评测记录分属六个子集；英文 585 条，中文 415 条。",
+          "GovReport、HotpotQA、DuReader 和 MultiFieldQA 中文各 200 条；MultiFieldQA 英文 150 条，LongBench-Chat 50 条。"
+        ],
+        "splits": [
+          "LongBench-Cite 的独立评测文件，不是 LongCite-45k 训练数据。"
+        ],
+        "fields": [
+          "idx、dataset、language、query、context、answer、few_shot_scores。"
+        ],
+        "files": [
+          "LongBench-Cite/LongBench-Cite.json。"
+        ],
+        "sourceUrls": [
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
+        ]
+      },
+      "observed": {
+        "location": "计数 · 固定数据文件 · rows",
+        "finding": "按文件独立统计 rows = 1000",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可直接打开固定版评测数据；原报告可在 GAO 查阅。"
+        ],
+        "url": "https://raw.githubusercontent.com/THUDM/LongCite/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/THUDM/LongCite/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+          "https://www.gao.gov/products/gao-18-319"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · longbench-cite / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "本例所节选的报告正文与参考摘要为 GAO 自撰美国政府材料；论文另标 CC BY 4.0。",
+        "scope": "仅展示此记录的原题、GAO 正文与参考摘要极小节选。",
+        "boundaries": [
+          "不据此推定其他子集或第三方材料具有同样版权状态；不转载完整题库。"
+        ],
+        "sourceUrls": [
+          "https://www.gao.gov/products/gao-18-319",
+          "https://www.gao.gov/copyright",
+          "https://arxiv.org/abs/2409.02897v1",
+          "https://www.gao.gov/assets/gao-18-319.pdf"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · gov-report-813 案例及复用说明",
+        "finding": "GAO页面确认报告 GAO-18-319 及其远程办公空间规划内容；GAO称其产品通常不受美国版权保护，但报告内第三方材料可能另需许可。样例记录及选取文本仍无法核验。"
+      },
+      "evidence": [
+        "https://www.gao.gov/products/gao-18-319",
+        "https://www.gao.gov/copyright"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可对照同一条正式评测记录查看英文原题、报告摘录和参考答案节选。",
+        "url": "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "sourceUrls": [
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+          "https://www.gao.gov/products/gao-18-319"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · gov-report-813 案例及复用说明",
+        "finding": "GAO页面确认报告 GAO-18-319 及其远程办公空间规划内容；GAO称其产品通常不受美国版权保护，但报告内第三方材料可能另需许可。样例记录及选取文本仍无法核验。"
+      },
+      "evidence": [
+        "https://www.gao.gov/products/gao-18-319"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "回答正确性与引用 F1",
+        "description": "正确性由 GPT‑4o 对照参考答案判定；引用分别衡量证据能否支持陈述、需要证据的陈述是否被覆盖，并报告引用 F1。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2409.02897v1",
+          "https://aclanthology.org/2025.findings-acl.264/",
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_cite.py",
+          "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_correct.py"
+        ]
+      },
+      "observed": {
+        "location": "原论文引用评价公式及正确性定义；固定 eval_cite.py 与 eval_correct.py",
+        "finding": "正确性将输出与参考答案交 GPT-4o 判断。引用精确率衡量所引材料能否支持陈述，召回衡量需要支撑的陈述是否被证据覆盖，再计算调和 F1。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2409.02897v1",
+        "https://aclanthology.org/2025.findings-acl.264/",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_cite.py",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/eval_correct.py"
+      ],
+      "reason": null
+    }
+  ]
+}

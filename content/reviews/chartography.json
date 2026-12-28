@@ -1,0 +1,199 @@
+{
+  "benchmarkId": "chartography",
+  "reviewedAt": "",
+  "contentSha256": "6ef3752244b5dbf58073c372e865b183151cbeb9841c16947c5841653d62b982",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 阅读工程、金融或医疗图表，提取数值或比较趋势，再按专家给出的答案或允许误差判分。",
+        "task": "读取图表图像并回答问题；问题可能要求提取、估算、比较或组合图表信息。",
+        "sourceUrls": [
+          "https://github.com/surge-ai/chartography",
+          "https://arxiv.org/abs/2608.10677",
+          "https://surgehq.ai/blog/chartography",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+        ]
+      },
+      "observed": {
+        "location": "作者 GitHub README → Overview、Task Format；v1.1 数据卡 → Domains 与 Evaluation",
+        "finding": "图表来自工程、金融、医疗等用途，以图像为输入，要求抽取、对照或比较图中信息。对照专家答案评估，数值题按单题给定容差。"
+      },
+      "evidence": [
+        "https://github.com/surge-ai/chartography",
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "一张图表图像和对应文本问题。",
+        "output": "按指定单位与精度作答。v1.1 工程题要求将答案单独写入 answer.md，不附解题过程。",
+        "environment": "首版用 Inspect AI 编排图表问答。v1.1 公开任务采用 Harbor 格式，任务目录包含说明、带图表的容器环境和评分代码。",
+        "sourceUrls": [
+          "https://github.com/surge-ai/chartography",
+          "https://huggingface.co/datasets/surgeai/chartography",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · GitHub README；HF 数据卡任务格式与评分章节",
+        "finding": "图表图像配专业问题、专家答案与可接受数值范围得到官方资料支持。Harbor 任务会写 answer.md；卡片所称“指定单位与精度”未能从已访问原任务文件独立核实。"
+      },
+      "evidence": [
+        "https://github.com/surge-ai/chartography"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者公布单一 test 划分，共 100 项，覆盖 12 个专业领域。",
+        "disclosure": "partial",
+        "scale": [
+          "正式数据集包含 100 个任务、12 个领域。"
+        ],
+        "splits": [
+          "正式评测共 100 题，v1.1 只公开 2 道示例题。"
+        ],
+        "fields": [
+          "任务记录包含 task_id、prompt、golden_answer、chart_path、domain_combined、source_type 和 source_url。"
+        ],
+        "files": [
+          "v1.1 的两道公开题各含 instruction.md、task.toml、environment/ 和 tests/。",
+          "GitHub 的 task_packs/sample_charts/ 有两个 dry-run 虚构样例；src/chartography/ 为评测实现。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/chartography",
+          "https://github.com/surge-ai/chartography",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 Chartography-v1.1 README → Dataset Size、Domains；作者 GitHub → Benchmark Overview",
+        "finding": "正式基准含 100 个图表任务，覆盖 12 个应用领域。公开样例集是其中的小部分，任务目录保留图表、问题和评分信息。",
+        "scaleNumbers": [
+          "100",
+          "12"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/chartography",
+        "https://github.com/surge-ai/chartography"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "v1.1 公开了 100 题中的 2 题。可逐题查看任务说明和评分配置，完整题集的申请方式见数据卡。"
+        ],
+        "url": "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/chartography",
+          "https://github.com/surge-ai/chartography",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 Chartography-v1.1 数据卡 → Availability、示例目录；作者仓库",
+        "finding": "正式 v1.1 只公开 100 题中的两道任务作为含图、问题及评分的样例；获取全部问题按官方数据卡指引申请。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/chartography",
+        "https://github.com/surge-ai/chartography",
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 数据集标注 CC BY 4.0，并注明 not-for-training；GitHub 未声明代码许可证。外部图表素材的上游权利另需逐项核验。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "不得将 not-for-training 数据用于训练。",
+          "不得将数据许可标记推定为覆盖每张第三方图表图像。",
+          "所引博客内容另受 Surge 网站条款约束；数据卡可访问性及其许可标签不能代替博客题文或上游原图的授权核实。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/chartography",
+          "https://github.com/surge-ai/chartography",
+          "https://surgehq.ai/terms-of-service",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "下游防护宽度题已对应到 v1.1 任务目录，风向统计题保留论文图例。",
+        "url": "https://surgehq.ai/blog/chartography",
+        "sourceUrls": [
+          "https://surgehq.ai/blog/chartography",
+          "https://huggingface.co/datasets/surgeai/chartography",
+          "https://arxiv.org/html/2608.10677v1#S5.F3",
+          "https://arxiv.org/html/2608.10677v1#S5.F5",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/tree/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/tests/judge.toml"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 chartography-official-engineering-example-1。未据此推断授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/tasks/stem_civil_environmental_engineering_379cb4d1/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "准确率",
+        "description": "v1.1 由评审模型对照专家答案，数值题按题目给定的容差判分。首版 Inspect AI 的准确率是判对题目的比例，评审读取题目、参考答案和回复，不看原图。首版榜单建议每题运行 10 次，另报 Pass@1、Pass@10 和 10 次全通过率。论文的 mean Pass@1 基于每题 20 次试验。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/surge-ai/chartography",
+          "https://arxiv.org/abs/2608.10677",
+          "https://surgehq.ai/benchmarks/chartography",
+          "https://huggingface.co/datasets/surgeai/Chartography-v1.1/blob/af22460580c2e04317a5c0050893d80d4078b936/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · GitHub README 运行参数；HF 数据卡 Evaluation；论文摘要",
+        "finding": "官方资料支持专家答案、数值容差和每题多次尝试；论文报告20次试验及 mean Pass@1。卡片称“准确率”并概括多个运行口径，可能混淆指标；只凭通过比例无法确认该复合指标标签准确。"
+      },
+      "evidence": [
+        "https://github.com/surge-ai/chartography",
+        "https://arxiv.org/abs/2608.10677"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    }
+  ]
+}

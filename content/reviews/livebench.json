@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "livebench",
+  "reviewedAt": "",
+  "contentSha256": "f6ad791b2d2fd6c97696c649b3ac8739fefef2df9a3e60b2f2b283b1bb3745d6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题目取材于近期竞赛和论文，涵盖数学、编程、推理等领域，按标准答案、规则或代码运行结果自动评分。",
+        "task": "LiveBench 1.0 按指定 release 完成推理、编程、数学、数据分析等客观评分任务；不同 release 的任务范围会变化。",
+        "sourceUrls": [
+          "https://github.com/livebench/livebench",
+          "https://livebench.ai/"
+        ]
+      },
+      "observed": {
+        "location": "官方仓 README，Benchmark 与 release 划分",
+        "finding": "按版本发布涵盖推理、数学、编程、数据分析等任务，答案或测试可客观评分，定期更新题目减少旧题泄漏。"
+      },
+      "evidence": [
+        "https://github.com/livebench/livebench",
+        "https://livebench.ai/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "1.0 的输入依类别而定，例如逻辑线索、数学问题、代码题或待处理表格；须按发布日期选择评测快照。",
+        "output": "按题目要求给出可由相应评分程序验证的答案或代码；答案格式随任务变化。",
+        "environment": "1.0 的 run_livebench.py 按类别与 livebench-release-option 生成回答并调用评分器；编程题依赖 code_runner，agentic coding 另构建任务 Docker 镜像。",
+        "sourceUrls": [
+          "https://github.com/livebench/livebench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 662 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/livebench/livebench"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "1.0 首发为 6 类、18 项任务、960 题；2026-06-25 的 1.0 榜单曾显示 7 类、23 项任务。官网另发布 2.0，不能将两版题目与分数混同。",
+        "disclosure": "partial",
+        "scale": [
+          "首发：6 个能力类别、18 项任务、960 道题。",
+          "2026-06-25 的 LiveBench 1.0 版本显示 7 个类别、23 项任务；不代表 2.0 的任务集合。"
+        ],
+        "splits": [
+          "首发 datasheet 将 960 题全部定位为评测 test set；公开类别数据再按 livebench-release-option 及 release/removal 日期筛选。",
+          "仓库 README 提醒部分较新 release 并未全部公开；不能把一个可下载旧快照当作当期完整题集。"
+        ],
+        "fields": [
+          "question_id、category、task、turns、ground_truth；官方 reasoning 发布还包含 livebench_release_date、livebench_removal_date 和 level。",
+          "turns 是模型输入，ground_truth 是自动评分答案；发布日期与移除日期用于固定 release，类别额外字段应按对应数据卡查看。"
+        ],
+        "files": [
+          "HF 的类别数据集（如 livebench/reasoning）提供 test 记录；livebench/model_answer 保存作者发布的模型原始回答。",
+          "仓库 run_livebench.py 执行推理和评分，show_livebench_result.py 汇总结果；编程评分还依赖 code_runner。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livebench/reasoning",
+          "https://github.com/livebench/livebench",
+          "https://github.com/LiveBench/LiveBench/blob/main/docs/DATASHEET.md",
+          "https://livebench.ai/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §2；reasoning 数据集页 split 概览",
+        "finding": "论文确认首版 18 项任务、6 类；数据集页面显示 reasoning 的 test split 为 200 行。卡片所称首发总计 960 题及后续 2026-06-25 的 7 类、23 项任务未由本次原始页面核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livebench/reasoning"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开类别数据可下载；部分较新 release 并未全部公开。比较成绩须固定 release、任务集合和评分程序。"
+        ],
+        "url": "https://huggingface.co/livebench",
+        "sourceUrls": [
+          "https://github.com/livebench/livebench"
+        ]
+      },
+      "observed": {
+        "location": "官方 GitHub 的 Release / Running LiveBench 与 private task set 说明",
+        "finding": "部分传统类别提供数据加载；官方区分后续私有任务和需要提交请求的模型运行。引用时对应数据和评分发布版。"
+      },
+      "evidence": [
+        "https://github.com/livebench/livebench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方 datasheet 声明首发 benchmark suite 按 Apache License 2.0 发布。",
+        "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
+        "boundaries": [
+          "保留许可证与来源信息；后续快照仍应核对对应数据卡。"
+        ],
+        "sourceUrls": [
+          "https://github.com/LiveBench/LiveBench/blob/main/docs/DATASHEET.md",
+          "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 5473 字符附近 · license",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "3 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livebench/reasoning/resolve/6fc6498a5dfba553f69f4413feabade1f1a2d384/data/test-00000-of-00001.parquet",
+          "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md",
+          "https://github.com/LiveBench/LiveBench/blob/main/docs/DATASHEET.md"
+        ]
+      },
+      "observed": {
+        "location": "固定数据发布与旧核验保存的三行完整记录；本地 question_id",
+        "finding": "三个本地 raw 的 question_id、turns、ground_truth、任务及发布区间逐字段匹配官方行；这些是公开部分选例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livebench/reasoning/resolve/6fc6498a5dfba553f69f4413feabade1f1a2d384/data/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "类别均分 / LiveBench score",
+        "description": "原论文先对每项任务的题目得分取均值，再对类别内任务取均值，最后对 6 类取均值。当前榜单比较须固定 release，避免混用后续任务设置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://livebench.ai/livebench.pdf",
+          "https://github.com/livebench/livebench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3 实验设置",
+        "finding": "论文说明题目得分按任务取均值、任务按类别取均值、六类再取均值；分数越高代表表现越好。与卡片所述首版类别均分及 higher 方向一致。"
+      },
+      "evidence": [
+        "https://livebench.ai/livebench.pdf"
+      ],
+      "reason": null
+    }
+  ]
+}

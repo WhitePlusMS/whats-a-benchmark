@@ -1,0 +1,159 @@
+{
+  "benchmarkId": "anthropic-eci",
+  "reviewedAt": "2026-10-28",
+  "contentSha256": "55fa66c71a15bdf4c1239052ba51863433af64feaff0d2c0feb9dc23c935fa38",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把多项评测的成绩换算到同一尺度，估计模型的综合水平，其中大多数内部评测未公开题目。",
+        "task": "将模型在多个评测上的表现映射到共同能力尺度，跟踪能力变化。",
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "Claude Mythos Preview 官方系统卡 §2.3.6 Anthropic ECI",
+        "finding": "Anthropic 从 Epoch ECI 方法派生自己的指数，以多个基准上的表现拟合共享能力尺度，校准中包含大量内部评测。"
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "内部与外部 benchmark 的模型成绩及模型配置。",
+        "output": "模型能力指数及不确定性估计。",
+        "environment": "使用项目反应理论拟合，并以重采样检查不确定性；部分输入是 Anthropic 内部结果。",
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "官方系统卡 §2.3.6 模型和评测输入及不确定性段",
+        "finding": "输入为 Anthropic 内外部的模型评测成绩及配置，使用 IRT 拟合能力估计，并经重采样量化不确定性。"
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "系统卡描述约 300 个模型和数百项评测的标定规模；多数评测为内部数据。",
+        "disclosure": "partial",
+        "scale": [
+          "报告描述约 300 个模型和数百项评测，具体数据随版本更新。"
+        ],
+        "splits": [],
+        "fields": [
+          "模型配置、评测成绩、能力及不确定性估计。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "官方系统卡 §2.3.6 Calibration corpus",
+        "finding": "系统卡报告校准含约 300 个模型和数百项基准。模型数据多来自公开的 Epoch 来源，基准输入多为内部结果；报告列能力估计与不确定性。",
+        "scaleNumbers": [
+          "300"
+        ]
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "系统卡公布方法与图表；完整内部成绩矩阵未找到。"
+        ],
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "官方系统卡 §2.3.6 方法与能力曲线",
+        "finding": "系统卡公开校准方式和能力图表，原始内部成绩矩阵不在披露内容内。"
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "未找到 Anthropic 内部评测成绩矩阵的公开许可。",
+        "scope": "本站仅整理公开系统卡的方法，不复制未公开成绩矩阵。",
+        "boundaries": [
+          "ECI 公共资料开放不意味着 AECI 内部输入也已公开。"
+        ],
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "Claude Mythos Preview 系统卡 §2.3.6，第 41–43 页及 Figure 2.3.6.A 图注；当前卡片目录",
+        "finding": "系统卡公开 AECI 将模型与基准成绩连成稀疏矩阵的拟合方法，明确该分支使用内部成绩和非公开基准，与 Epoch 的公开 ECI 榜单不能直接比较。该节没有发布完整内部成绩矩阵，也未列其公开复用许可；当前卡片目录只存方法说明的 benchmark.json。"
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "unverified",
+        "reason": "未找到包含单条输入成绩和完整 IRT 参数、可独立复算的公开案例。",
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "官方系统卡 §2.3.6 的图表及数据披露范围",
+        "finding": "报告公开聚合图与估计方法，未附可按单模型和单基准重算的输入成绩和完整 IRT 参数。"
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "AECI 指数",
+        "description": "使用 IRT 综合多个评测成绩，数值用于同一实现内部比较；它不是单题正确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+        ]
+      },
+      "observed": {
+        "location": "官方系统卡 §2.3.6 Anthropic ECI 估计方法",
+        "finding": "用项目反应理论合并多个基准观测，得到较高表示较强能力的统一尺度估计，用于该实现的模型间对比。"
+      },
+      "evidence": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "reason": null
+    }
+  ]
+}

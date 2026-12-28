@@ -1,0 +1,174 @@
+{
+  "benchmarkId": "mrcr",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "9b206719ca68bf15155169abd31e21096d261e94079446a99587db75f3e98e52",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "一段长对话中反复出现同一写作请求，AI 要按指定次序找回当时的回答，原样复述。",
+        "task": "合成多轮对话中，同一写作请求会重复出现。模型按指定次序找回对应的助手回答，先输出随机前缀，再复现要求的内容。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 数据卡任务说明与 Example conversation for 2-needle case",
+        "finding": "在合成多轮对话里，同一写作请求有多次不同回应。最后一轮指定找回某一次助手回答，要求先输出专属随机前缀，再复现对应回答。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "合成多轮 messages 对话、指定 needle 次序和随机前缀要求。",
+        "output": "先输出随机前缀，再复现目标回答；前缀不匹配时官方示例计分为零。",
+        "environment": "公开数据含 2、4、8-needle 与不同长度区间；外部复测须固定模型、上下文限制、提示和评分配置。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 数据卡的 Example conversation、Implementation details 和 How to run",
+        "finding": "输入为消息列表和最后一轮要求，指定应找回哪一次回答及前缀；输出为前缀后紧跟回答。公开数据按 2、4、8 个相关重复请求分组并设长度区间；示例评分对缺少前缀的输出给 0。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "OpenAI 公布的 MRCR 数据集包含合成多轮对话记录。",
+        "disclosure": "complete",
+        "scale": [
+          "2,400 条记录，约 1.39 GB；含 438 种实体和 10 种写作形式。"
+        ],
+        "splits": [
+          "Hugging Face 文件标为 train，按 2、4、8 needle 提供 Parquet；train 是分发标签，不是将这些行用于训练的建议。"
+        ],
+        "fields": [
+          "prompt、answer、random_string_to_prepend、n_needles、desired_msg_index、total_messages、n_chars、date_added。"
+        ],
+        "files": [
+          "Parquet 数据文件；长度区间从 4,096–8,192 至 524,288–1,048,576 tokens。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 数据卡 Implementation details；固定树的六份 Parquet；默认 train Rows 响应的 schema 与总行数",
+        "finding": "官方 Rows 总数为 2,400；固定修订六份 Parquet 文件合计 1,386,456,746 字节，约 1.39 GB。数据卡说明 438 种实体和 10 种写作形式，长度区间由 4,096–8,192 至 524,288–1,048,576 tokens。发布划分名 train，按 2、4、8 needle 分目录；schema 为 prompt、answer、random_string_to_prepend、n_needles、desired_msg_index、total_messages、n_chars、date_added。",
+        "scaleNumbers": [
+          "2400",
+          "1.39",
+          "438",
+          "10"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "OpenAI 的 Hugging Face 数据集公开可浏览/下载，不是受控访问集。数据卡提供 Parquet 文件路径和运行示例；公开可下载不等于所有引用或媒体可忽略许可证条件。"
+        ],
+        "url": "https://huggingface.co/datasets/openai/mrcr",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 数据卡 How to run、文件列表及官方访问元数据",
+        "finding": "数据集公开且无门控；作者示例提供 Parquet 下载路径和调用方式，固定文件可读取。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "OpenAI Hugging Face 数据卡将该数据集标注为 MIT。",
+        "scope": "所选三条真实公开数据行的完整 prompt 对话字符串、answer 及元数据；保留原格式，不在 raw 中插入编辑省略号。",
+        "boundaries": [
+          "本站三个已展示样例的原始字段与指定固定文件核对一致；不将这项核验外推为全量数据一致。",
+          "这些对话是来源发布的合成任务，不是本站伪造案例或模型运行结果。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr",
+          "https://huggingface.co/datasets/openai/mrcr/blob/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 数据卡 license 元数据与任务说明；固定 2needle_0.parquet 零基行 0–2；本站样例许可字段",
+        "finding": "作者数据卡及同版官方元数据注明 MIT，任务为作者生成的合成对话。三条站内 raw 的完整 prompt、answer 及其余字段均与同一固定文件逐字段相符。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr",
+        "https://huggingface.co/datasets/openai/mrcr/blob/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "三条第 0 至 2 行的真实任务；阅读区显示最后的检索要求，原始数据区保留完整对话。",
+        "url": "https://huggingface.co/datasets/openai/mrcr/blob/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr/blob/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet",
+          "https://huggingface.co/datasets/openai/mrcr",
+          "https://datasets-server.huggingface.co/rows?dataset=openai%2Fmrcr&config=default&split=train&offset=0&length=3"
+        ]
+      },
+      "observed": {
+        "location": "固定 2needle/2needle_0.parquet 零基行 0–2；默认 train 的前三条 Rows 响应",
+        "finding": "三条样例与固定 Parquet 和官方 Rows 响应均逐字段相符，原始区保存完整对话，阅读区显示最后一轮检索请求。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr/blob/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet",
+        "https://datasets-server.huggingface.co/rows?dataset=openai%2Fmrcr&config=default&split=train&offset=0&length=3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "回答匹配分数",
+        "description": "前缀不正确计 0；前缀正确时移除前缀，用 Python SequenceMatcher 比较输出和参考答案。不同上下文长度和 needle 数分别比较。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/mrcr"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡 How to run 的 grade 函数 L76–81 与 Implementation details",
+        "finding": "预测未以随机字符串开头则记 0；符合时从预测和参考答案去掉此前缀，再用 difflib.SequenceMatcher.ratio() 比较。结果可按不同 needle 数和长度比较。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/mrcr"
+      ],
+      "reason": null
+    }
+  ]
+}

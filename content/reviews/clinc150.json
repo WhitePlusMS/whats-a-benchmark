@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "clinc150",
+  "reviewedAt": "2026-12-02",
+  "contentSha256": "5026483ed075d4c5be974852b6caf328fcea5b4cee974699ed2eac101e397e7d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一句英文客服问句，从受支持的意图里选一个标签，或判断它超出服务范围；域内准确率与域外识别率分开算。",
+        "task": "给英文问句分配一个受支持的意图标签，或识别为域外请求。",
+        "sourceUrls": [
+          "https://github.com/clinc/oos-eval",
+          "https://arxiv.org/abs/1909.02027v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要与仓库README问答2",
+        "finding": "论文首版为2019年；作者仓库称原论文未命名数据集，CLINC150为后来称呼。身份吻合，名称来源表述应注明。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1909.02027v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一条英文问句及受支持的意图集合。",
+        "output": "一个意图标签，或域外标签 oos。",
+        "environment": "离线单意图文本分类，不连接任何客服业务。",
+        "sourceUrls": [
+          "https://github.com/clinc/oos-eval",
+          "https://arxiv.org/abs/1909.02027v1"
+        ]
+      },
+      "observed": {
+        "location": "CLINC oos-eval README Full 数据与离线意图识别说明",
+        "finding": "用自然语言询问进行单标签意图分类，支持已定义意图及 oos 类；任务运行以固定文本数据为输入。"
+      },
+      "evidence": [
+        "https://github.com/clinc/oos-eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "150 个受支持意图分布在 10 个主题域，另外保留域外问句，检验模型是否会硬套一个域内标签。",
+        "disclosure": "complete",
+        "scale": [
+          "Full 版域内 22,500 条、域外 1,200 条。"
+        ],
+        "splits": [
+          "Full 版：域内 train 15,000、val 3,000、test 4,500；域外 train 100、val 100、test 1,000。"
+        ],
+        "fields": [
+          "data_full.json 的原生记录为 [问句, 标签]。"
+        ],
+        "files": [
+          "data/data_full.json；另外还有不平衡、小样本与增加域外训练样本的版本。"
+        ],
+        "sourceUrls": [
+          "https://github.com/clinc/oos-eval",
+          "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 data_full.json 全部六个列表；官方仓库的 Dataset 与各版本说明",
+        "finding": "固定 Full 域内 train/val/test 为 [15000, 3000, 4500]，域外三组为 [100, 100, 1000]，合计分别 22500 和 1200。原生记录是问句与标签，README 说明 150 个域内意图分 10 个主题域，并列其他版本。",
+        "scaleNumbers": [
+          "22500",
+          "1200"
+        ]
+      },
+      "evidence": [
+        "https://github.com/clinc/oos-eval",
+        "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者公开发布；可按案例定位作者原始测试数据。"
+        ],
+        "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+        "sourceUrls": [
+          "https://github.com/clinc/oos-eval",
+          "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json"
+        ]
+      },
+      "observed": {
+        "location": "作者 oos-eval README How do I access the dataset files 与固定 data_full.json",
+        "finding": "完整版本由作者公开发布，固定文件有 test 与 oos_test，能直接定位原始测试案例。"
+      },
+      "evidence": [
+        "https://github.com/clinc/oos-eval",
+        "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY 3.0，按作者仓库 LICENSE 署名。",
+        "scope": "按作者许可和署名要求，仅展示以下测试片段及对应标注。",
+        "boundaries": [
+          "不复制完整题库，不把原版样例当成衍生版本的同一条实际跑分记录。"
+        ],
+        "sourceUrls": [
+          "https://github.com/clinc/oos-eval/blob/828f8093932c8fe6ca7936c3d2e52903b1c523de/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 LICENSE；站内仅展示测试摘录",
+        "finding": "固定发布许可证为 Creative Commons Attribution 3.0；用途为带署名的测试文本与标签摘录，站内没有镜像全库。"
+      },
+      "evidence": [
+        "https://github.com/clinc/oos-eval/blob/828f8093932c8fe6ca7936c3d2e52903b1c523de/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示作者提供的测试输入和参考答案。",
+        "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+        "sourceUrls": [
+          "https://github.com/clinc/oos-eval",
+          "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+          "https://github.com/clinc/oos-eval/blob/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json#L72414-L72415"
+        ]
+      },
+      "observed": {
+        "location": "作者提交 828f8093932c8fe6ca7936c3d2e52903b1c523de 的 data/data_full.json：L72414–L72415（oos_test[1]）、L76412–L76413（test[0]）；站内 samples.json 的 oos-test-1、test-0。",
+        "finding": "下载固定原始 JSON 后，逐条比对指定行、分组数组索引、站内 raw 与中文页面的输入及答案。两条完全一致：询问 0 至 100 间质数数量的问句标为 oos，询问 fly 的意大利语说法的问句标为 translate。两条均为测试集摘录。"
+      },
+      "evidence": [
+        "https://github.com/clinc/oos-eval/blob/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json#L72414-L72415",
+        "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "域内意图准确率与域外召回率",
+        "description": "原论文分别报告域内分类正确率和真正域外请求的识别比例。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/1909.02027v1",
+          "https://github.com/clinc/oos-eval"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第3.3节",
+        "finding": "原论文报告域内准确率和域外召回率，二者均按正确/召回比例解释，越高越好；卡片概述吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1909.02027v1"
+      ],
+      "reason": null
+    }
+  ]
+}

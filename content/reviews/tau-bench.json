@@ -1,0 +1,207 @@
+{
+  "benchmarkId": "tau-bench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "d5836f113d1b77fe09c4277fbdd1381d906c1ce867655fb8df1f44f0762c4097",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 与模拟客户沟通并调用工具办事，系统检查数据库记录是否符合要求，多次重试以衡量稳定性。",
+        "task": "通过多轮客户服务对话和 API 工具调用，遵守领域政策并达到目标状态。",
+        "sourceUrls": [
+          "https://sierra.ai/resources/research/tau-bench",
+          "https://arxiv.org/html/2406.12045v1",
+          "https://arxiv.org/abs/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench"
+        ]
+      },
+      "observed": {
+        "location": "原论文摘要、§3 Task Episode 与 Evaluation Metric",
+        "finding": "原版 τ-bench 用模拟客户、领域 API、mock 数据库及政策构成多轮任务。代理从对话取得办事信息并执行工具操作，系统比对最终数据库及必要回复信息；同题多次运行用于衡量稳定性。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.12045v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "模拟用户任务指令、领域政策、数据库和 API 工具；目标动作不直接暴露给被测代理。",
+        "output": "代理与模拟用户的对话、工具操作及其导致的数据库状态变化。",
+        "environment": "mock 环境按目标数据库状态和必要回复信息计算二元奖励；该自动奖励不覆盖所有政策违规。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench#run",
+          "https://arxiv.org/abs/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3 Task Episode、奖励定义；§6 Failure Analysis 的政策违规段；仓库 #run",
+        "finding": "任务指令提供给模拟客户，目标动作和要求的回复信息用于评估。代理依据政策交谈和操作工具，产生最终数据库状态。数据库变更及必要回复均符合才获二元成功；论文还实测一些违反规则的行为未被自动指标捕获。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.12045v1",
+        "https://github.com/sierra-research/tau-bench#run"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "τ-bench 原版由 retail 与 airline 两个客户服务领域构成。",
+        "disclosure": "complete",
+        "scale": [
+          "论文首版与核验提交：零售测试 115 项、航空测试 50 项。",
+          "固定快照另有零售开发 20 项和训练 500 项；不计入论文的 165 项测试规模。"
+        ],
+        "splits": [
+          "本站展示零售开发集的前三条任务和航空测试集的第一条任务。只有航空案例来自测试集。"
+        ],
+        "fields": [
+          "instruction、目标 actions、可选 outputs。"
+        ],
+        "files": [
+          "官方仓库按领域保存 task 源文件、政策、数据库和 API 实现。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_train.py",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_test.py",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/airline/tasks_test.py"
+        ]
+      },
+      "observed": {
+        "location": "59a200c6 · retail 和 airline 任务数组、论文表 1",
+        "finding": "静态解析零售测试 115 项和航空测试 50 项，合计 165。零售开发 20 项和训练 500 项单列。本站选取三条开发任务和一条航空测试任务。",
+        "scaleNumbers": [
+          "115",
+          "50",
+          "20",
+          "500",
+          "165"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.12045v1",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_train.py",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_test.py",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/airline/tasks_test.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "原版代码、任务和 mock 环境可在 Sierra 官方 GitHub 仓库公开浏览并运行；运行需配置所用模型供应商的 API 凭证。官方同时提供部分历史轨迹。当前仓库自述其 airline/retail 任务未更新，若报告为当前基准结果，必须明确具体任务快照、代码版本和运行配置，不能只写 τ-bench。"
+        ],
+        "url": "https://github.com/sierra-research/tau-bench",
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau-bench",
+          "https://arxiv.org/html/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+          "https://github.com/sierra-research/tau-bench#readme"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 顶部警告、Setup、Run 和 Historical trajectories",
+        "finding": "官方仓库公开原版任务及 mock 环境。按所用模型供应商配置凭证，运行可选择代理和用户模型、策略及任务 ID。仓库还公开历史轨迹，顶部提示其中 retail 与 airline 任务均为旧版。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau-bench",
+        "https://github.com/sierra-research/tau-bench#readme"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Sierra 将仓库描述为 Code and Data for Tau-Bench，并提供 MIT LICENSE；论文文本另标 CC BY 4.0。",
+        "scope": "按 MIT 条件使用受仓库许可覆盖的代码和数据；retail mock-data README 对其中部分数据库数据另有复用说明。",
+        "boundaries": [
+          "论文 CC BY 4.0 仅按其适用范围记录；不推定许可外部模型、服务或所有衍生数据。",
+          "四条案例均取自原版 τ-bench，未使用 τ² 或 τ³ 的任务。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau-bench",
+          "https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/data/readme.md",
+          "https://arxiv.org/html/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+          "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/LICENSE",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/airline/tasks_test.py"
+        ]
+      },
+      "observed": {
+        "location": "59a200c6 · LICENSE、两域任务源码及 retail/data/readme.md",
+        "finding": "固定仓库 MIT 声明署名 2024 Sierra。四条均来自该提交的任务代码，附相同声明。零售模拟数据库另有说明，未将其作为航空任务的许可。论文许可与代码分列。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.12045v1",
+        "https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/data/readme.md",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/LICENSE",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/airline/tasks_test.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可切换查看三条零售开发任务和一条航空测试任务。航空案例要求根据旅客的时间、行李和付款偏好预订机票。",
+        "url": "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+          "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/LICENSE",
+          "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/airline/tasks_test.py"
+        ]
+      },
+      "observed": {
+        "location": "59a200c6 · retail TASKS_DEV[0:3]、airline TASKS[0]",
+        "finding": "解析固定快照的任务构造参数。首条用户和指令与节选相同，其余三条所存字段与对应原始记录一致。航空旅客为 mia_li_3668。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/retail/tasks_dev.py",
+        "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/airline/tasks_test.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "pass^k / 任务成功率",
+        "description": "原论文定义 pass^k（pass hat k）：在同一任务的 k 次独立运行都成功的概率，再跨任务平均；它衡量稳定性，不等同于至少一次成功的 pass@k。成功的单次 episode 以目标数据库状态和必要回复信息计算二元 reward，默认 pass^1 为主指标。报告需写明领域、k、任务快照、agent/user 模型及策略。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2406.12045v1",
+          "https://arxiv.org/abs/2406.12045v1",
+          "https://github.com/sierra-research/tau-bench"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3 Evaluation Metric、Task Episode",
+        "finding": "pass^k 衡量从同题独立运行中抽 k 次全部成功的概率，之后跨题平均；pass^1 是论文默认主指标，与平均二元回合奖励等价。回合成功同时核对最终数据库状态和所需回复信息。按领域、k、任务版本以及代理和模拟客户配置解释分数。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.12045v1",
+        "https://github.com/sierra-research/tau-bench"
+      ],
+      "reason": null
+    }
+  ]
+}

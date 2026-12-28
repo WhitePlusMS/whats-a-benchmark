@@ -1,0 +1,204 @@
+{
+  "benchmarkId": "datacenterbench-tier-1",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "b679b5cfd338cbee370d83640b96aa12412655f422dcd966d9bd98125321d0eb",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给机器人一句维护指令，让它看着三路相机画面操作台架上的开关、旋钮或数字键盘，再检查它有没有做对。",
+        "task": "从厂商手册取出单步维护动作，改造成桌面台架任务（旋钮、开关、钥匙、保护盖、滑块、数字键盘、拔插充电器、接网线、压线入卡扣），固定布置，每模型每题 3 次 trial。",
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+          "https://robocurve.org/datacenterbench/",
+          "https://robocurve.org/datacenterbench/methods",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的导言与 The tasks；方法页 Tasks；固定 keypad.md 的 The real-world step；结果页的任务对应表",
+        "finding": "v1.0.0 将厂商维护流程的一步改为双臂桌面台架动作，覆盖旋钮、开关、钥匙、保护盖、滑块、键盘、拔插充电器、网络接头和压线。每题固定布置、每次复位，每模型做三次。旋钮题与其引用的 Vertiv 手册 §6.1 已交叉核对。"
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "https://robocurve.org/datacenterbench/",
+        "https://robocurve.org/datacenterbench/methods",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "模型只拿到一句英文提示词，以及每步之后三路相机（顶部与两腕）的 224×224 画面；看不到 rubric、板面说明或器材清单。",
+        "output": "用双臂完成指定的物理动作。多数任务检查操作前后的照片，数字键盘任务检查显示器记录的输入。",
+        "environment": "I2RT YAM 双臂 + Inspect Robots 0.58.0/0.59.0 + inspect-robots-yam 0.36.0；末端位置控制、25% 最大速度、电机 65 °C 上限、每次 ≤40 次模型调用与 900 控制步、无时限。",
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+          "https://robocurve.org/datacenterbench/methods",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 The tasks、Comparable runs 和 Scoring；方法页 Robot and harness / Grading；keypad.md 的 Rubric",
+        "finding": "代理拿英文指令及每步三机位 224×224 画面，裁判单独拿 rubric。模型以末端位置控制 I2RT YAM 双臂来完成指定动作；Inspect Robots 0.58.0/0.59.0 与 YAM 插件 0.36.0，25% 最高速度，65 °C 停机，每次最多 40 次模型调用与 900 控制步，无墙钟时限。多数任务以三机位起止照片评分，键盘用显示日志。"
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "https://robocurve.org/datacenterbench/methods",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "10 道任务全部公开：提示词、rubric、逐次结果与视频都在官方发布范围内，官方导出明确说没有 holdout。",
+        "disclosure": "complete",
+        "scale": [
+          "10 道任务，每道计 27 次 trial（9 个模型 × 3 次），合计 270 次计分记录。"
+        ],
+        "splits": [
+          "没有训练/测试划分；官方称这十题就是全部，另在筹备后续 Tier 的私有题集。"
+        ],
+        "fields": [
+          "每题含 task_id、一句 instruction、所用 rig、评分档位（5 题为 0/1，5 题为 0/0.5/1），各模型另带逐次分数、用时与成本字段。"
+        ],
+        "files": [
+          "仓库内是 README、docs/tasks/ 下 10 个任务页、docs/equipment.md 与含裁判实现的 Python 包；站点另给汇总导出 export-results.json 与逐 trial 记录。"
+        ],
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+          "https://robocurve.org/datacenterbench/data/export-results.json",
+          "https://robocurve.org/datacenterbench/methods"
+        ]
+      },
+      "observed": {
+        "location": "结果导出 tasks、models[].per_task[].scores_by_run、methodology.dataset；固定 README 的 The tasks / Scoring；方法页 Tasks",
+        "finding": "从导出逐项计数，共 10 题和 9 个模型，每个模型每题有 3 个计分值，各题合计 27 次，共 270 次。各有 5 题采用 0/1 和 0/0.5/1 两类档位。导出有任务、台架、逐次分数及用时和成本字段，公开逐次索引有 270 条，均有日志及视频入口；本期无 holdout，后续私有题集另行准备。",
+        "scaleNumbers": [
+          "10",
+          "27",
+          "9",
+          "3",
+          "270"
+        ]
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "https://robocurve.org/datacenterbench/data/export-results.json",
+        "https://robocurve.org/datacenterbench/methods"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "仓库、任务页与结果导出无需登录即可读取；实机复跑要自备 YAM 双臂，用裁判判分还需 OPENAI_API_KEY 与 ANTHROPIC_API_KEY。"
+        ],
+        "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+          "https://robocurve.org/datacenterbench/methods"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 Quick start、The tasks、Scoring 与 Comparable runs；方法页 Robot and harness",
+        "finding": "无登录取得固定仓库、任务文档及官方结果导出。公开协议的实机复跑使用 I2RT YAM 双臂，调用公布的模型裁判须设置 OPENAI_API_KEY 和 ANTHROPIC_API_KEY。"
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "https://robocurve.org/datacenterbench/methods"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "Robocurve 仓库的软件及随附文档采用 MIT，© 2026 Robocurve。任务页中的厂商手册引文和外链素材适用各自的许可。",
+        "scope": "展示 README 的 10 题提示词表、旋钮任务页、充电器插接任务页节选，以及官方结果导出的选定字段，保留出处和版权说明。",
+        "boundaries": [
+          "旋钮任务原文保留器材购买链接和标明出处的厂商手册短引。厂商手册及外链素材的再发布授权未确认。",
+          "任务页中的布置照片保留原文链接。本站未托管这些照片或逐次试验视频，也未复跑实机或裁判。"
+        ],
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/LICENSE",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/knob.md",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/plug.md",
+          "https://robocurve.org/datacenterbench/data/export-results.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 LICENSE 版权与许可条款；README 任务表；knob.md § Equipment、§ The real-world step；plug.md § Setup、§ Rubric；官方结果导出",
+        "finding": "固定仓库 MIT 条款覆盖软件及随附文档，版权所有者为 Robocurve。本站旋钮原文保留两条器材购买链接、照片链接及注明来源的 Vertiv 手册短引；充电器原文节选截在厂商手册段落之前。站内的 MIT 说明未扩展到第三方手册、外链素材或结果导出，现有原始样例和成绩均保留。"
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/LICENSE",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/knob.md",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/plug.md",
+        "https://robocurve.org/datacenterbench/data/export-results.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可切换旋钮和充电器插接两条台架案例。旋钮题展示原始指令、板面布置、三档评分和官方逐次分数；插接题展示将白色手机充电器插入白色插线板的指令和三档评分。",
+        "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/knob.md",
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/knob.md",
+          "https://robocurve.org/datacenterbench/data/export-results.json",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/plug.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 knob.md 与 plug.md 各自的 Instruction、Setup、Rubric；官方导出 tasks[DC-knob]、GPT-6 Astra ultrafast 的 per_task.DC-knob；本卡两个样例",
+        "finding": "旋钮页原文除尾部换行外与固定文件相等，Astra 三次分数为 1、0.5、1。插接样例是固定 plug.md 的原文前缀，要求将白色手机充电器插进台架白色插线板：无可见插脚金属得 1 分，留在插孔但有缝隙或倾斜得 0.5 分，未插入得 0 分。卡片区分两条样例及其展示范围。"
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/knob.md",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/plug.md",
+        "https://robocurve.org/datacenterbench/data/export-results.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "avg@3（十题平均）",
+        "description": "多数任务由两名模型裁判对照三路相机的起始和结束照片打分。两者意见不一致、无法判断或判分失败时转人工复核。数字键盘任务按显示器日志计分，裁判交叉核对。每题取 3 次试验的平均分，总分取十题平均，另按任务重采样估计 95% 置信区间。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+          "https://robocurve.org/datacenterbench/data/export-results.json",
+          "https://robocurve.org/datacenterbench/methods",
+          "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Scoring；方法页 Grading / Scoring and aggregation；keypad.md Rubric；导出 methodology.scoring / uncertainty",
+        "finding": "多数试次由两名模型裁判根据三机位起始和归位后的照片评分，意见不一致、无法判断或失败时转人工。键盘按显示日志计分，裁判交叉核对。每题取三次计分值均值，十题再取均值得 avg@3；95% 置信区间以任务有放回重采样估计，分数越高越好。"
+      },
+      "evidence": [
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/README.md",
+        "https://robocurve.org/datacenterbench/data/export-results.json",
+        "https://robocurve.org/datacenterbench/methods",
+        "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md"
+      ],
+      "reason": null
+    }
+  ]
+}

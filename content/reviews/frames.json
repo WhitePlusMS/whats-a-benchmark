@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "frames",
+  "reviewedAt": "",
+  "contentSha256": "9057f0530a2680d5b9b07b3d194cb122e2f282f2c2651cecc3a86aa514422e99",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "每道题都要在 2 到 15 篇维基百科文章里找线索，把分散的事实拼起来才能答对，只看最终答案对不对。",
+        "task": "将事实可靠性、检索和推理放在端到端 RAG 问答任务中检验。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Google 固定 README 的 FRAMES 研究目标及 test 说明",
+        "finding": "数据集对端到端问答同时测事实性、检索和推理；问题需综合多个 Wikipedia 页面，最终按答案完整性与正确性评价。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言问题；参考答案、参考网页和推理标签作为评测数据提供，不默认随问题输入。",
+        "output": "针对问题给出自由文本答案。",
+        "environment": "检索配置属于实验条件：无检索、BM25、oracle 文档与多步检索不能视为同一协议。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+          "https://aclanthology.org/2025.naacl-long.243/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第147–158行；NAACL 论文摘要",
+        "finding": "官方卡说明问题需要整合 2–15 篇维基文章，并提供 gold answers 与相关文章；论文描述检索、推理和生成最终回答。题目输入与参考字段不默认同时交给被测系统，卡片此处表述合理。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2025.naacl-long.243/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开测试集包含问题、参考答案、证据网页和推理类型；证据文章正文不随 TSV 发布。",
+        "disclosure": "partial",
+        "scale": [
+          "824 道问题；每题涉及 2–15 篇文章。"
+        ],
+        "splits": [
+          "test.tsv：原版测试集。"
+        ],
+        "fields": [
+          "空列名（行索引）",
+          "Prompt",
+          "Answer",
+          "wikipedia_link_1…wikipedia_link_11+",
+          "reasoning_types",
+          "wiki_links"
+        ],
+        "files": [
+          "test.tsv"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Dataset Description、数据字段说明与固定 TSV 旧独立行数",
+        "finding": "固定 test.tsv 去表头有 824 条，题目通常需 2 至 15 篇文章；索引、Prompt、Answer、Wikipedia 链接、推理类型与 wiki_links 为发布字段，文章正文需到原网站。",
+        "scaleNumbers": [
+          "824",
+          "2",
+          "15"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开 test.tsv 可直接读取；固定版本 58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef。"
+        ],
+        "url": "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 test.tsv 的旧实际下载与去表头统计",
+        "finding": "固定修订 58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef 的公开 test.tsv 已由旧核验实际读取，得到 824 个数据行。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/test.tsv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Google 数据卡声明 Apache-2.0。",
+        "scope": "本站展示测试集原始记录及其证据链接，不转载 Wikipedia 正文。",
+        "boundaries": [
+          "数据卡许可不等于所有链接网页或媒体采用相同许可。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+        ]
+      },
+      "observed": {
+        "location": "58d9fb6 README.md 元数据第 123 行及 Dataset Overview；同提交 test.tsv 第 0、52、70 条记录",
+        "finding": "固定数据卡把数据集标为 Apache-2.0，说明题目、答案和 Wikipedia 链接均随数据集发布。本站三条原始记录字段为题答、推理标签和链接，没有外部正文或媒体。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示已核对的公开具体任务，原始材料与本站说明分开。",
+        "url": "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版 README 第72–75、121–125行；指定版 test.tsv 页面不可访问",
+        "finding": "固定版 README 元数据声明 Apache-2.0；但指定版 TSV 不可访问，无法核对所列三行是否对应原始记录。卡片也不能证明链接维基页面内容适用同一许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "最终答案准确率",
+        "description": "原论文用模型裁判判断自由文本回答是否与参考答案等价，并统计答对比例，不要求逐字匹配。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/frames-benchmark/blob/58d9fb6330f3ab1316d1eca12e5e8ef23dcc22ef/README.md",
+          "https://aclanthology.org/2025.naacl-long.243/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · NAACL 论文摘要；README 第167–174行",
+        "finding": "论文摘要确认报告 accuracy，且无检索与多步检索条件分数不同；已打开原始论文页面未核实“模型裁判等价判定”的细节，因此评分协议描述证据不足。准确率应为越高越好。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2025.naacl-long.243/"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

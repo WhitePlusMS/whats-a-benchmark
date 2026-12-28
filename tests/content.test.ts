@@ -119,12 +119,12 @@ test("正式卡片拒绝空标签、重复标签和仅在空格或句末标点�
   }
 });
 
-test("新卡豁免名单固定为 a806542 的 597 个存量 ID", async () => {
+test("原 597 张历史卡中已有 128 张完成核验，剩余豁免名单禁止扩大或替换", async () => {
   const ids = await readJson("content/verification-baseline.json");
   assert.ok(Array.isArray(ids));
-  assert.equal(new Set(ids).size, 597);
+  assert.equal(new Set(ids).size, 469);
   assert.equal(createHash("sha256").update(JSON.stringify(ids)).digest("hex"),
-    "9b3870d37e9247a112f4fb8752ec37b60124babe820f91d29de8d37514d55b90");
+    "0045fda265474e0dc104b2632f03055bd9d1d00be80bbf4b322e19d3ff0d1143");
 });
 
 test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直接写入", async t => {

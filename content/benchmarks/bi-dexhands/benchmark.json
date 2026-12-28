@@ -70,6 +70,31 @@
       "id": "s9",
       "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/meta_env_cfg/ShadowHandMetaMT20.yaml",
       "role": "code"
+    },
+    {
+      "id": "s10",
+      "url": "https://arxiv.org/html/2206.08686v2",
+      "role": "paper"
+    },
+    {
+      "id": "s11",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_lift_underarm.py",
+      "role": "code"
+    },
+    {
+      "id": "s12",
+      "url": "https://api.github.com/repos/PKU-MARL/DexterousHands/git/trees/dc41afd134cebfe4d80a5b861f0b8c15d734320a?recursive=1",
+      "role": "data"
+    },
+    {
+      "id": "s13",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_block_stack.py",
+      "role": "code"
+    },
+    {
+      "id": "s14",
+      "url": "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/dataset/shadow_hand_two_catch_underarm/mappo/test_rew_9seeds.csv",
+      "role": "data"
     }
   ],
   "evidence": {
@@ -80,11 +105,17 @@
     ],
     "instructions": [
       "s6",
-      "s8"
+      "s8",
+      "s4",
+      "s10",
+      "s11"
     ],
     "dataset": [
       "s4",
-      "s9"
+      "s9",
+      "s10",
+      "s12",
+      "s14"
     ],
     "scoring": [
       "s6",
@@ -113,7 +144,12 @@
       "sourceRef": "s2",
       "refs": [
         "s2",
-        "s7"
+        "s7",
+        "s4",
+        "s6",
+        "s10",
+        "s11",
+        "s13"
       ]
     }
   },
@@ -144,13 +180,18 @@
         "s6": "环境观测动作与奖励文档 environments.md（固定提交 dc41afd1）",
         "s7": "ShadowHandBlockStack.yaml 配置（固定提交 dc41afd1）",
         "s8": "ShadowHandOver.yaml 配置（固定提交 dc41afd1）",
-        "s9": "ShadowHandMetaMT20.yaml 多任务配置（固定提交 dc41afd1）"
+        "s9": "ShadowHandMetaMT20.yaml 多任务配置（固定提交 dc41afd1）",
+        "s10": "Bi-DexHands 论文 v2（附录动作空间与基准实验）",
+        "s11": "Lift Underarm 动作空间实现（固定提交 dc41afd1）",
+        "s12": "DexterousHands 配置与回报文件清单（固定提交 dc41afd1）",
+        "s13": "BlockStack 状态与动作空间实现（固定提交 dc41afd1）",
+        "s14": "TwoCatchUnderarm 的 MAPPO 回报文件（9 个种子）"
       },
       "summary": "两只仿真五指机械手学习传递物品、拧瓶盖和开门，比较不同训练方法下的得分变化。",
       "task": "结合人类运动发育心理学划分 20 项双灵巧手操作任务（传递、抛接、开合门、拧瓶盖、堆叠积木、倾倒液体、剪刀与开关操作等），覆盖单智能体 RL、异构多智能体 MARL（MAPPO/HAPPO）、多任务 RL（MT1/MT4/MT20）、元 RL（ML1/ML4/ML20）与离线 RL。",
       "instructions": {
-        "input": "包含左右 ShadowHand 各 24 自由度关节位置/速度/力、5 个指尖的 13 维位姿速度与 6 维力矩、手掌基座位姿及目标物体位姿速度的 398+ 维状态向量；仓库亦支持深度相机渲染与点云观测。",
-        "output": "双侧 ShadowHand 各 20 维主动驱动关节控制量；除固定基座的 ShadowHandOver（40 维）外，其余平移旋转任务还包含每只手 3 维基座平移与 3 维旋转（共 52 维连续动作）。",
+        "input": "状态观测随任务而异，包括双手关节、指尖状态和物体位姿等。例如 HandOver 为 398 维，HandCatchUnderarm 为 422 维；仓库也支持深度相机和点云观测。",
+        "output": "HandOver 的单智能体动作是 40 维双手关节控制。固定仓库的 Lift Underarm 为单智能体 52 维，或双智能体每手 26 维，含基座控制。论文附录 A.2.6 的正文写 40 维，但表 19 列出的索引为 0–51。",
         "environment": "NVIDIA Isaac Gym（Preview Release 3/4，PhysX 引擎），支持单张 RTX 3090 上 2,048 环境并发、30,000–40,000+ FPS 仿真吞吐；包含 YCB 与 SAPIEN 超过 2,000 个物体资产。"
       },
       "dataset": {
@@ -228,7 +269,7 @@
         "title": "Bi-DexHands 双 ShadowHand 并行仿真与策略评测流程",
         "steps": [
           "在 NVIDIA Isaac Gym 环境中通过 python train.py --task=ShadowHandBlockStack --algo=happo（或 bi.make('ShadowHandOver', 'ppo')）启动 2,048 路 GPU 并行仿真。",
-          "双侧 ShadowHand 在 60 Hz 控制频率（episodeLength 250 步）下接收 398+ 维左右手关节、指尖力矩与物体位姿观测（可选深度/点云），输出 40–52 维连续关节与基座控制指令。",
+          "以固定仓库的 ShadowHandBlockStack 为例，配置为 60 Hz、每回合 250 步。单智能体全状态观测为 428 维，连续动作为 52 维。",
           "按任务奖励函数统计平均回合回报，官方基准使用 100M 环境步数。连续成功次数可作为环境内诊断，种子数以对应曲线文件为准。"
         ],
         "note": "步骤依据 PKU-MARL/DexterousHands 固定提交的 README.md、docs/environments.md 与 ShadowHandBlockStack.yaml 整理。",

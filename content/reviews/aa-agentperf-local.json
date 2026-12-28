@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "aa-agentperf-local",
+  "reviewedAt": "2026-11-13",
+  "contentSha256": "9bf53e0aa88674e880a977ee27bbe8af4145003b02f20f3b5952a2bf76e4ba59",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在笔记本或工作站重放同一组对话，按原长度生成回答，计时排除工具耗时，只比较模型处理时间。",
+        "task": "向 OpenAI-compatible 模型服务重放累积对话，每轮生成指定长度，测量完整推理流程。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-agentperf-local",
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "首发文章与固定 README Default run / Server",
+        "finding": "向 OpenAI 兼容服务重放同一组累积历史并按录制目标长度生成，默认跳过真实工具执行，以固定负载测端侧推理耗时。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-agentperf-local",
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "录制的代理对话轨迹、模型服务端点及固定运行配置；每轮包含截至当时的完整对话。",
+        "output": "延迟、吞吐等性能报告及对应模型/量化/框架/硬件元数据，不是任务成功率。",
+        "environment": "默认 agentperf-default-v1、batch size 1、exact 输出策略；0.3.4 要求完整65536-token上下文，最大轮约58000 tokens。默认跳过工具耗时以隔离推理；fixed_delay与live是另选条件。",
+        "sourceUrls": [
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/pyproject.toml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README.md第167–172、247–248、288–301行",
+        "finding": "重放录制代理对话至OpenAI兼容服务，报告吞吐与延迟、不测输出质量；默认跳过工具耗时。"
+      },
+      "evidence": [
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "首发默认8任务168轮；工具固定版本的README仍列同一默认重放，另有6轮合成aa-mini-v1仅检查安装。",
+        "disclosure": "complete",
+        "scale": [
+          "默认 agentperf-default-v1：8个录制任务、168轮。",
+          "aa-mini-v1：6轮合成快测，不与完整轨迹结果比较。"
+        ],
+        "splits": [
+          "性能重放工作负载，不属于训练/验证/测试问答集。"
+        ],
+        "fields": [
+          "轨迹与轮次",
+          "每轮输出token数",
+          "上下文长度",
+          "输出策略",
+          "工具模式",
+          "模型/量化/框架/设备配置"
+        ],
+        "files": [
+          "README.md",
+          "pyproject.toml"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-agentperf-local",
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/pyproject.toml"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Default run、Workloads、Methods；官方首发文章",
+        "finding": "固定默认 agentperf-default-v1 含 8 条已有任务和 168 模型轮，exact 逐轮固定其输出 token 数。aa-mini-v1 是 6 轮合成安装快测，官方说明不可与默认负载直接比较。配置记录上下文、工具模式及模型/框架/硬件。",
+        "scaleNumbers": [
+          "1",
+          "8",
+          "168",
+          "1",
+          "6"
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-agentperf-local",
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开仓库提供代码、轨迹和配置入口；本站只读固定README与版本声明，未安装框架、下载模型或执行重放。"
+        ],
+        "url": "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+        "sourceUrls": [
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+          "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Installation、Workloads 与官方配置页",
+        "finding": "公开代码及默认/快速重放负载的入口，官方另提供实测配置索引。核验依据为固定文档与版本记录。"
+      },
+      "evidence": [
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+        "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "固定 pyproject.toml 与仓库 LICENSE 声明 Apache-2.0。",
+        "scope": "公开工具代码的许可已核对；本站仅整理方法，不镜像整套轨迹或模型权重。",
+        "boundaries": [
+          "模型权重、框架、具体第三方素材仍需各自许可；工具许可不能自动授权全部外部资产。"
+        ],
+        "sourceUrls": [
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/pyproject.toml",
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 pyproject.toml 的 license、license-files；LICENSE 页首",
+        "finding": "固定工具包声明 Apache-2.0 并指向同提交 LICENSE。授权对象是该公开工具；所引用的模型权重及第三方资产分别适用其条款。"
+      },
+      "evidence": [
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/pyproject.toml",
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "真实工作负载、运行条件与配置请查看固定README及官方配置页；这是推理性能轨迹，不是可手工作答的测试题。",
+        "url": "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+        "sourceUrls": [
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+          "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Workloads 与官方 laptops-workstations/configs 页面",
+        "finding": "固定 README 记录可复跑的性能重放负载、运行过程及快速检查，官方配置页给出逐模型和推理框架条件；样例是轨迹重放。"
+      },
+      "evidence": [
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+        "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "端到端完成时间、吞吐与延迟",
+        "description": "比较完成同一录制工作负载所需时间，时间越低越好；吞吐另以token/s报告。默认不含真实工具执行耗时，因此不能解释为实时完成业务任务的总时长或能力得分。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+          "https://artificialanalysis.ai/articles/aa-agentperf-local"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Workloads、Timing、工具模式及结果报告",
+        "finding": "默认 exact 重放按所录 token 数，比较相同负载完成耗时及 token/s，默认工具处理不计真实执行耗时。此结果是推理重放的时间与吞吐。"
+      },
+      "evidence": [
+        "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md",
+        "https://artificialanalysis.ai/articles/aa-agentperf-local"
+      ],
+      "reason": null
+    }
+  ]
+}

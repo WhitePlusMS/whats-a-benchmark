@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "viewspatial-bench",
+  "reviewedAt": "2026-12-06",
+  "contentSha256": "9dd0e6c4a76af22277ea7d5efdf926cf943127f4a37c9ada620dcdf69b7b1725",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 室内照片或人物照，要求它先站到相机或画中人的位置，再判断物体在哪、朝哪边，从选项里挑一个。",
+        "task": "要求模型结合 ScanNet 三维室内场景图像与 MS-COCO 真实人物图像，跨越自我中心（相机视角）与他者中心（人物朝向与场景想象站位）完成相对方位、物体朝向与场景模拟定位。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2505.21500",
+          "https://zju-real.github.io/ViewSpatial-Page/",
+          "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题、提交与版本信息",
+        "finding": "arXiv 2505.21500 确为 ViewSpatial-Bench 论文；当前版本 v2，2025-09-30 修订。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2505.21500"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "单帧或多帧场景 RGB 图像（源自 ScanNet 验证集或 MS-COCO val2017）、`question_type` 类别与四选一空间方位英文问题。",
+        "output": "仅输出对应的单个选项字母（A、B、C 或 D）。",
+        "environment": "离线单图/多图视觉问答评测；官方 evaluate.py 固定附加选项提示后缀并按 5 类子任务汇总，同时已被 EASI 空间智能聚合评测集成。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py",
+          "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+        ]
+      },
+      "observed": {
+        "location": "2e85a5e4 · evaluate.py 的 prompt_format、extract_option、stats 及 README 的 EASI 段",
+        "finding": "输入为 ScanNet、MS-COCO 验证图像上的单帧或多帧方位题，站内固定记录含 val2017 图像路径。脚本附加仅答选项的提示，提取选项并按 question_type 聚合，发布页列出五类和 EASI 集成。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py",
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "ViewSpatial-Bench.json 收录 5,712 道空间定位选择题，覆盖相机视角 2 类任务与人物视角 3 类任务。",
+        "disclosure": "complete",
+        "scale": [
+          "总计 5,712 道四选一题：Camera perspective - Relative Direction（1,773）、Camera perspective - Object View Orientation（996）、Person perspective - Object View Orientation（996）、Person perspective - Relative Direction（842）与 Person perspective - Scene Simulation Relative Direction（1,105）。"
+        ],
+        "splits": [
+          "单一公开测试文件 ViewSpatial-Bench.json（`test` split），图像索引指向 scannetv2_val（ScanNet 室内验证场景）与 val2017（MS-COCO 人物场景）。"
+        ],
+        "fields": [
+          "question_type、image_path、question、answer、choices。"
+        ],
+        "files": [
+          "lidingm/ViewSpatial-Bench 提供 ViewSpatial-Bench.json、scannetv2_val.zip 与 val2017.zip；ZJU-REAL/ViewSpatial-Bench 提供 evaluate.py 与数据处理脚本。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+          "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md",
+          "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 ViewSpatial-Bench.json 的 question_type 全量分组；固定 README → Dataset Format",
+        "finding": "固定问答 JSON 逐条计为 5712 条，按相机相对方向 1773、相机物体视向 996、人物物体视向 996、人物相对方向 842、人物多帧模拟 1105。每条保留题目、选择、答案和对应图像路径。",
+        "scaleNumbers": [
+          "5712",
+          "1773",
+          "996",
+          "996",
+          "842",
+          "1105"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+        "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md",
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "问答标注 ViewSpatial-Bench.json、配套打包图像归档与评测脚本均已在 Hugging Face 和 GitHub 公开，无需申请审批即可下载；使用 ScanNet 原始三维资产须另行遵守 ScanNet 条款。"
+        ],
+        "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench",
+          "https://github.com/ZJU-REAL/ViewSpatial-Bench"
+        ]
+      },
+      "observed": {
+        "location": "官方 HF Description 与 Files，项目代码入口",
+        "finding": "匿名 API 无审批，公开 ViewSpatial-Bench.json、scannetv2_val.zip 和 val2017.zip；官方声明 ScanNet 图像来源，原始资产需依来源条款。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0 · ZJU-REAL/ViewSpatial-Bench 仓库 LICENSE 与 Hugging Face 数据卡均声明采用 Apache-2.0 许可；底层的 ScanNet 与 MS-COCO 图像仍各自受原数据集条款约束。",
+        "scope": "从固定修订 ViewSpatial-Bench.json 摘录 3 条覆盖相机视角、人物视角与多帧场景模拟的 Apache-2.0 纯文本问答结构与图像路径索引。",
+        "boundaries": [
+          "不转存或再分发 ScanNet（scannetv2_val）及 MS-COCO 图像文件，仅保留官方 JSON 中的路径索引与题面选项。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/LICENSE",
+          "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定作者 LICENSE 和固定 HF README → License、Data sources；本站三条样例",
+        "finding": "两处声明均为 Apache-2.0。数据说明单列 ScanNet 与 MS-COCO 源素材；本站只发布与固定 JSON 匹配的三条文本题和图像路径索引，未附这些上游图片。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/LICENSE",
+        "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "提供固定修订 ViewSpatial-Bench.json 中的相机相对方向、人物视角相对方向与多帧场景模拟 3 条纯文本多选题记录，ScanNet 与 MS-COCO 图像留待官方数据包加载。",
+        "url": "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 ViewSpatial-Bench.json；本地三个样例 raw",
+        "finding": "三条本地记录的题目、选项、答案、题型和 image_path 与固定文件完全匹配，对应相机相对方向、人物相对方向和人物场景模拟。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/ViewSpatial-Bench.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分任务准确率与总体准确率（Accuracy）",
+        "description": "evaluate.py 从模型末尾行提取 A–D 选项字母并与真值比对，分别统计相机视角（2 类）、人物视角（3 类）及全部 5,712 题的总体百分比准确率；随机基线总体约为 26.33%。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py",
+          "https://huggingface.co/datasets/lidingm/ViewSpatial-Bench/resolve/95d9ea3a94da7190bd19d2539ff661f93dba21dd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluate.py 第114-116、317、328-335行",
+        "finding": "官方评测脚本提取 A-D 字母并按题型及总体统计准确率；准确率越高越好。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/ZJU-REAL/ViewSpatial-Bench/2e85a5e41a29e7919b1d326d8aba316661579983/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

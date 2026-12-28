@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "browsecomp-zh",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "c7f792b657445b496414f69d3c1337d86493415f59a15c1c1ac01974f3c644c9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题目由标注员从已知答案反向设计，AI 要在中文网页间跨平台搜索、多步求证，给出可核对的简短答案，按准确率计分。",
+        "task": "给定中文研究问题，模型通过网页搜索汇集线索并提交答案；官方以答案匹配评估结果。",
+        "sourceUrls": [
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md",
+          "https://arxiv.org/abs/2504.19314",
+          "https://raw.githubusercontent.com/PALIN2018/BrowseComp-ZH/main/README-ZH.md"
+        ]
+      },
+      "observed": {
+        "location": "官方中文 README 项目亮点；论文摘要、Dataset Construction 与 Evaluation",
+        "finding": "中文母语标注员从短小客观的参考答案出发逆向设计问题，要求跨站点、多步检索和推理。评价比对简短回答与参考答案。"
+      },
+      "evidence": [
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md",
+        "https://raw.githubusercontent.com/PALIN2018/BrowseComp-ZH/main/README-ZH.md",
+        "https://arxiv.org/abs/2504.19314"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "中文自然语言问题。",
+        "output": "给出简短且可核实的答案。canary 用于作者数据文件的解密流程，不是模型需要提交的内容。",
+        "environment": "使用网页搜索与阅读工具完成多跳信息检索；官方提供评测和解密工具。",
+        "sourceUrls": [
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E8%AF%84%E6%B5%8B%E8%BF%90%E8%A1%8C",
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+        ]
+      },
+      "observed": {
+        "location": "官方中文 README 评测运行与结果目录说明；作者数据脚本的列名清单",
+        "finding": "被测系统处理中文多跳搜索问题并提交简短、可核验答案。官方评测分模型预测、答案提取和统计；canary 属于数据访问元数据，答题输出只需回答问题。"
+      },
+      "evidence": [
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E8%AF%84%E6%B5%8B%E8%BF%90%E8%A1%8C",
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方仓库发布 289 道题，覆盖 11 个领域；题目表格经过加密，未声明常见训练/验证/测试划分。",
+        "disclosure": "partial",
+        "scale": [
+          "289 道中文题，涵盖 11 个领域。"
+        ],
+        "splits": [
+          "官方未声明标准 train/dev/test 划分。"
+        ],
+        "fields": [
+          "解密表格包含 Topic、Question、Answer 和 canary 字段。"
+        ],
+        "files": [
+          "官方仓库提供加密文件 data/browsecomp-zh-encrypted.xlsx。",
+          "本地案例仅依据作者论文 Figure 1 中公开的题目样例；未解密该表格。",
+          "data/browsecomp-zh-decrypt.py 提供官方解密流程。"
+        ],
+        "sourceUrls": [
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE",
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+        ]
+      },
+      "observed": {
+        "location": "官方中文 README 数据访问；论文 v2 摘要；官方数据脚本的列名清单；本地样例来源",
+        "finding": "README 给出 289 道中文多跳题，论文摘要说明涉及 11 个领域。源表名 browsecomp-zh-encrypted.xlsx，字段为 Topic、Question、Answer 与 canary。官方材料没有声明常见训练、开发与测试三分法，本地样例均标明源于论文 Figure 1。",
+        "scaleNumbers": [
+          "289",
+          "11"
+        ]
+      },
+      "evidence": [
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE",
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "代码仓库和加密题目文件公开可获取；读取明文需要按仓库流程解密。"
+        ],
+        "url": "https://github.com/PALIN2018/BrowseComp-ZH",
+        "sourceUrls": [
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE",
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+        ]
+      },
+      "observed": {
+        "location": "官方中文 README 数据访问、加密文件路径与官方脚本入口",
+        "finding": "公开仓库列出加密工作簿与作者提供的数据读取工具，公开可取得的是加密文件，明文受作者数据访问安排约束。"
+      },
+      "evidence": [
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE",
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/data/browsecomp-zh-decrypt.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "README 对题目数据限于学术用途；仓库代码许可不自动覆盖题目文本。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "不将加密文件解密后转存或公开发布题面、答案。",
+          "公开说明仅引用规模、结构和官方链接。"
+        ],
+        "sourceUrls": [
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#%EF%B8%8F-%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE",
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE"
+        ]
+      },
+      "observed": {
+        "location": "官方中文 README 许可协议和数据访问；本地两个 Figure 1 记录的来源",
+        "finding": "项目 README 声明 MIT，同时明确题目数据仅限学术研究。本站两条样例来自公开论文图，未见以加密工作簿解出的整库题面或答案另行打包。"
+      },
+      "evidence": [
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#%EF%B8%8F-%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE",
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "2 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+        "url": "https://arxiv.org/pdf/2504.19314v2#page=2",
+        "sourceUrls": [
+          "https://arxiv.org/pdf/2504.19314v2#page=2",
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#%EF%B8%8F-%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE",
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md#-%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE"
+        ]
+      },
+      "observed": {
+        "location": "论文 v2 第 2 页 Figure 1；本地 art 与 film-tv 两条记录",
+        "finding": "逐行比对本地两条中文样例与 Figure 1 的艺术及影视题一致，保留话题、问题、答案及原论文链接，取样范围就是图中的两题。"
+      },
+      "evidence": [
+        "https://arxiv.org/pdf/2504.19314v2#page=2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "准确率",
+        "description": "官方论文/README 报告准确率（accuracy）和校准误差（calibration error）；README 表中模型分数以 accuracy 百分数和 calibration error (%) 展示。它们反映不同性质，不能合为单一分数。统计脚本名为 run_acc_calibration_error.py。（行 235–286）。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md",
+          "https://arxiv.org/abs/2504.19314"
+        ]
+      },
+      "observed": {
+        "location": "官方中文 README 的评测运行、模型表现概览；论文 v2 第 4 节的结果表及评估指标",
+        "finding": "准确率与 calibration error (%) 分列。准确率反映答对比例，校准误差反映置信度与实际正确率的差异。官方统计脚本为 run_acc_calibration_error.py。"
+      },
+      "evidence": [
+        "https://github.com/PALIN2018/BrowseComp-ZH/blob/main/README-ZH.md",
+        "https://arxiv.org/abs/2504.19314"
+      ],
+      "reason": null
+    }
+  ]
+}

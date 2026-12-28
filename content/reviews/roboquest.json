@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "roboquest",
+  "reviewedAt": "",
+  "contentSha256": "327fa095f6526dc19e5f5631b679fcf1468f4de48ea52bf97d01ac4f9cc4ceac",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "厨房里目标藏在哪、盒子怎么开，一开始都看不见；AI 要自己去找、打开、掂量，拿到信息后完成任务并按下提交。",
+        "task": "主动搜索、检查或试验以获取隐藏信息，再执行移动操作并决定何时提交结果。",
+        "sourceUrls": [
+          "https://declare-lab.github.io/RoboQuest/",
+          "https://arxiv.org/abs/2610.10388"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · officialDefinition；sources",
+        "finding": "RoboQuest及作者团队吻合；论文已至v2（2026-11-30修订），卡片未标具体版本，无法确认其余版本细节。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.10388"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "移动操作任务指令与相机观测；目标位置、容器打开方式等关键信息可能在初始时隐藏。",
+        "output": "通过移动、搜索、检查和物体操作收集所需信息并完成任务，最后使用 SUBMIT 结束该次尝试。",
+        "environment": "在 RoboCasa365 的 MuJoCo 厨房仿真中，使用移动底盘与 Franka Panda 机械臂；初始观测不暴露完成任务所需的全部信息。",
+        "sourceUrls": [
+          "https://declare-lab.github.io/RoboQuest/",
+          "https://arxiv.org/abs/2610.10388",
+          "https://declare-lab.github.io/RoboQuest/methods.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract",
+        "finding": "移动操作任务、三相机与本体观测、工具动作及首次SUBMIT判定吻合；“检查”是任务行为概括，接口列arm/base/wait/stop。"
+      },
+      "evidence": [
+        "https://declare-lab.github.io/RoboQuest/methods.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "10 个移动操作任务，覆盖搜索、检查与交互测试。",
+        "disclosure": "partial",
+        "scale": [
+          "10 个移动操作任务，覆盖搜索、检查与交互测试。",
+          "官方 Tool-Call 版本目前包含 Puzzle Box 500 条示范、32,669 个决策。"
+        ],
+        "splits": [
+          "原始示范来自开发场景，不与评测实例重合；Tool-Call 训练数据未预设训练/验证划分，作者建议按 instance_id 划分。",
+          "官方 eval50 清单列出各任务的评测实例；作者另提供逐实例模型结果表。"
+        ],
+        "fields": [
+          "Tool-Call 每个决策包含观测消息、目标工具调用、tier、子任务及 instance_id。"
+        ],
+        "files": [
+          "Tool-Call 提供 trajectories.jsonl、rows.jsonl、episodes.jsonl 和三视角 PNG。"
+        ],
+        "sourceUrls": [
+          "https://declare-lab.github.io/RoboQuest/",
+          "https://arxiv.org/abs/2610.10388",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call/blob/ab10f3f858f713c926b340c314485ffaefbb79b7/puzzle_box/rows.jsonl",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/results/eval50/episodes.csv",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/suite/v1/eval50/puzzle_box.txt"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · dataProfile",
+        "finding": "十任务、每任务50个评测实例吻合；Tool-Call页面显示Puzzle Box 500条、单一train split，卡片对划分的描述基本相符。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方公开开发示范及 Tool-Call 数据；后者可按任务下载，评测实例与开发示范分开。"
+        ],
+        "url": "https://declare-lab.github.io/RoboQuest/",
+        "sourceUrls": [
+          "https://declare-lab.github.io/RoboQuest/",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call"
+        ]
+      },
+      "observed": {
+        "location": "官方项目开发示范入口；Tool-Call 数据卡的 File layout 与评测范围",
+        "finding": "官方开发示范按任务发布，Tool-Call 另提供逐任务的 trajectories.jsonl 和 rows.jsonl 训练资料；开发示范与评测的任务实例分别记录。"
+      },
+      "evidence": [
+        "https://declare-lab.github.io/RoboQuest/",
+        "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方原始演示和 Tool-Call 数据集均标注 MIT License。",
+        "scope": "本站展示 Puzzle Box 开发示范视频和 Tool-Call 决策及对应相机图像，按 MIT 许可署名。",
+        "boundaries": [
+          "演示视频来自开发场景，不得作为评测集成绩。",
+          "Tool-Call 的动作是从每一步示范状态进行逐步核验，作者未将整段调用从初始状态开环重放作为成功证明。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/declare-lab/RoboQuest",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/LICENSE",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "按“开发示范 → 单步训练 → 单次模型结果 → 另一类任务概览”分别展示，保留原始记录与媒体出处。四条资料不属于同一回合，不能拼成完整模型轨迹。",
+        "url": "https://declare-lab.github.io/RoboQuest/",
+        "sourceUrls": [
+          "https://declare-lab.github.io/RoboQuest/",
+          "https://arxiv.org/html/2610.10388",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest/blob/30952cee53890ec39a90fdef62e4e0dee3d2cf8b/lerobot/puzzle_box/videos/chunk-000/image/episode_000000.mp4",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/LICENSE",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest/blob/30952cee53890ec39a90fdef62e4e0dee3d2cf8b/lerobot/puzzle_box/meta/episodes.jsonl",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call/blob/ab10f3f858f713c926b340c314485ffaefbb79b7/puzzle_box/rows.jsonl",
+          "https://huggingface.co/datasets/declare-lab/RoboQuest-Tool-Call",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/results/eval50/episodes.csv",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/suite/v1/eval50/puzzle_box.txt",
+          "https://github.com/declare-lab/RoboQuest/blob/c2a1d3df1526850a0a4c51de1a7ad40173dc4d47/suite/v1/puzzle_box/registry/instances/059f7f6ecc3ee5e7.json"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 roboquest-puzzle-box-demo-000000。未据此推断授权。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2610.10388"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按成功率排名，须有效提交并满足成功条件。另报部分进度，未成功也可能有进度分。前沿模型的每回合成本单独列出，越低越省。比较时需对齐交互预算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://declare-lab.github.io/RoboQuest/",
+          "https://arxiv.org/abs/2610.10388",
+          "https://declare-lab.github.io/RoboQuest/methods.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric",
+        "finding": "成功率、任务进度越高越好，成本越低越好；卡片将多指标合写为higher，且遗漏进度与成本方向差异。"
+      },
+      "evidence": [
+        "https://declare-lab.github.io/RoboQuest/"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

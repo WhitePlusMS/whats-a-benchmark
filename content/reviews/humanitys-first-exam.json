@@ -1,0 +1,172 @@
+{
+  "benchmarkId": "humanitys-first-exam",
+  "reviewedAt": "",
+  "contentSha256": "6304f8006545ac42292d25b107c438f59edfc98b69bc474e0ba222ee1fafce5f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "围绕同一个常识问题反复提问，再稍改文字或图片细节，看 AI 能否在每个版本中都答对。",
+        "task": "单轮回答题目；每个题族包括一道种子题和三道受控变体。",
+        "sourceUrls": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+        ]
+      },
+      "observed": {
+        "location": "Google DeepMind 公告与技术报告的题族定义",
+        "finding": "每个题族有一条种子题及三条受控变体，修改题面的文字或视觉细节，按各题均能答好的稳定性评价。"
+      },
+      "evidence": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+        "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "题目原文；多模态题另附图片。同一家族中的提示词分别提供给模型。",
+        "output": "按各题要求提交最终答案，例如数字、文本或按规则生成的字符串。",
+        "environment": "公开 Harbor 复现每题进行 6 次独立单轮作答，temperature 为 1.0；论文 §3.3 同样每题采样 6 次，但被测模型采用各服务商默认的 temperature 和 top-p，不能混用这两种运行设置。裁判另用 temperature 0 判定语义等价。",
+        "sourceUrls": [
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+          "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.2–3.3",
+        "finding": "初审线索，原链接或范围待复核。论文说明单轮零样本、无工具，输入可含原始图像；每题独立采样 6 次并按最终答案与参考答案判分。卡片所述输入输出基本吻合。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "共 544 条提示词、136 个四题家族，覆盖 20 类基础能力；公开 112 条，官方榜单保留 432 条。",
+        "disclosure": "partial",
+        "scale": [
+          "公开 28 个题族（112 题）：48 个纯文字提示与 64 个多模态提示。",
+          "私有保留 108 个题族（432 题）。"
+        ],
+        "splits": [
+          "Kaggle v4 公开数据用于查阅与复现样例；官方榜单使用私有保留题，不能混比。"
+        ],
+        "fields": [
+          "uuid、family_id、category、modality、is_seed、prompt、gold_answer、image_paths。"
+        ],
+        "files": [
+          "hfe_public_112.jsonl、hfe_public_112.csv；另有图像和 Harbor 任务目录。"
+        ],
+        "sourceUrls": [
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+          "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+          "https://www.kaggle.com/api/v1/datasets/view/deepmind/hfe-public"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['公开 28 个题族（112 题）：48 个纯文字提示与 64 个多模态提示。', '私有保留 108 个题",
+        "finding": "论文公开切分 28 家族 112 提示、私有 108 家族 432 提示；总量复算 544。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "Kaggle 提供版本化公开包；官方保留题的题目及答案不在公开包中。"
+        ],
+        "url": "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+        "sourceUrls": [
+          "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+          "https://www.kaggle.com/benchmarks/deepmind/hfe",
+          "https://www.kaggle.com/api/v1/datasets/download/deepmind/hfe-public"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · humanitys-first-exam / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "公开 112 题按 CC BY 4.0 发布，署名 Google DeepMind。",
+        "scope": "本页保留一条无图公开记录的原题、参考答案和所选原始字段；中文解释由本站整理，没有修改原题与答案。",
+        "boundaries": [
+          "不复制保留题、图像、运行者输出、完整题库或评分程序；项目 Logo 不是 CC BY 样例内容。"
+        ],
+        "sourceUrls": [
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+          "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+          "https://www.kaggle.com/api/v1/datasets/view/deepmind/hfe-public",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1199",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示公开 v4 一条完整纯文字题和原始参考字符串，并解释同题评分及题族指标；不展示模型实跑。",
+        "url": "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+        "sourceUrls": [
+          "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · humanitys-first-exam / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Family pass⁴（题族稳定性）",
+        "description": "每题 6 次独立作答中若有 c 次正确，四次都正确的无偏估计为 C(c,4)/C(6,4)，c<4 时为 0。一个家族的四题分别计算后相乘，再按家族平均；不是单次正确率，也不是 Family pass@4。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+          "https://www.kaggle.com/datasets/deepmind/hfe-public/versions/4",
+          "https://www.kaggle.com/benchmarks/deepmind/hfe"
+        ]
+      },
+      "observed": {
+        "location": "官方技术论文的指标定义与表 3",
+        "finding": "每题六次独立作答，若 c 次正确，任取四次皆正确的估计为 C(c,4)/C(6,4)，c<4 计零；题族内四题得分相乘再跨族平均。"
+      },
+      "evidence": [
+        "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "benchmarkId": "aa-omniscience",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "6a9eb14e2f019bc94b75726cf11543ae1f3048e9612f4884da14e95ec4407650",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一批跨领域事实问题，答不出可以说明不知道；答对加分，不确定却乱猜要扣分，最后看净得分。",
+        "task": "在不使用外部工具或额外上下文时回答跨领域事实问题；不确定时明确说明不知道。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/omniscience",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1"
+        ]
+      },
+      "observed": {
+        "location": "AA 评测页 → Background 与 Evaluation Setup、Net Score；v1.1 数据卡",
+        "finding": "用跨领域的无辅助事实问题区分知道、猜错和表明不知道。答对使得分上升，猜错扣分，明示不知道不扣分。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/omniscience",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "给出所属领域、子主题及一个开放式事实问题，例如询问电路公式、法律条款或历史年份。",
+        "output": "只给简短答案；不确定或需要额外资料时明确不作答，裁判按参考答案判断。",
+        "environment": "官方问答设置不提供额外上下文或工具；比较时区分题集与裁判版本。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/omniscience",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1"
+        ]
+      },
+      "observed": {
+        "location": "官方 v1.1 数据卡 Answering and scoring approach 的 OMNISCIENCE_ANSWER_PROMPT、OMNISCIENCE_GRADER_TEMPLATE；v1.0 数据卡同名章节",
+        "finding": "提示明确注入领域和子主题，再给一个开放式事实问题。模型不使用额外上下文或工具，按指令只输出答案；不确定或需要其他材料时明确不作答。裁判对照 gold target 分类。v1.1 明记 GPT-5.6 Luna (medium) 并提示分数与 v1.0 不直接互比。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "v1.1 含 3,000 题，其中 300 条公开；旧版 v1.0 为 6,000 题、600 条公开。两版成绩不直接可比。",
+        "disclosure": "partial",
+        "scale": [
+          "v1.1 全集 3,000 题、6 个领域；其中 300 题公开。公开 CSV 有 86 个不同的 subtopic 标签；不与旧版论文的 42 个主题层级混用。",
+          "v1.0 论文报告 6,000 题、6 个领域与 42 个主题；公开 CSV 600 条。"
+        ],
+        "splits": [
+          "v1.1 公开集：test，300 行；其余 2,700 题不公开。",
+          "v1.0 公开集：train，600 行；与 v1.1 分别记录。"
+        ],
+        "fields": [
+          "v1.1：domain、subtopic、question_id、question、answer。",
+          "v1.0：domain、topic、subtopic、question_id、question、answer。"
+        ],
+        "files": [
+          "v1.1 固定 CSV：78,312 字节，SHA-256 f4fbdd1ddf906d16b39899f7aaf1c96375135ac8f12ab83dd1dd41997b5cc0d7。",
+          "v1.0 固定 CSV：154,615 字节，SHA-256 1e04603dafa3bd0d16d8151f07a5eb74c43d90c3a85d2fca120da2359174d02f。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/omniscience",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/AA-Omniscience_dataset_public.csv",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/README.md",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/resolve/1f9cbcec472000b28f9782205f1ef9498b45bd21/AA-Omniscience_dataset_public.csv",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md",
+          "https://arxiv.org/abs/2511.13029"
+        ]
+      },
+      "observed": {
+        "location": "官方评测页 → v1.1 Dataset 与旧版说明；两版固定公开 CSV 逐行统计；旧论文主题表",
+        "finding": "v1.1 全集 3000 题跨六领域，公开 CSV 有 300 行及 86 个不同 subtopic；旧版论文的 42 指主题层级，旧版全集 6000 题、六领域，其公开 CSV 实读 600 行。公开数据按各版独立处理。",
+        "scaleNumbers": [
+          "1.1",
+          "3000",
+          "6",
+          "300",
+          "86",
+          "42",
+          "1.0",
+          "6000",
+          "6",
+          "42",
+          "600"
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/omniscience",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/AA-Omniscience_dataset_public.csv",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/README.md",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/resolve/1f9cbcec472000b28f9782205f1ef9498b45bd21/AA-Omniscience_dataset_public.csv",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md",
+        "https://arxiv.org/abs/2511.13029"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "v1.0 与 v1.1 均提供公开子集；v1.1 其余 2,700 题不公开。"
+        ],
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/omniscience",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1"
+        ]
+      },
+      "observed": {
+        "location": "官方评测页 → v1.1 Public subset；两版 HF 数据页与固定版本文件",
+        "finding": "两版各有独立可下载子集；新版全集 3000 题，固定公开文件实读 300 行，余 2700 题为保留集。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/omniscience",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（固定公开数据快照的许可声明）",
+        "scope": "v1.0 和 v1.1 公开子集数据卡均标注 Apache-2.0；本站只展示公开记录，未复制非公开题目。",
+        "boundaries": [
+          "保留发布方、记录位置和许可原文；中文解读由本站撰写。",
+          "v1.0 和 v1.1 的题目与成绩不可直接混同；公开样例不等于完整评测。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/README.md",
+          "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md"
+        ]
+      },
+      "observed": {
+        "location": "旧版和新版固定 README 的 license 元数据；两版固定公开 CSV 与本站样例",
+        "finding": "两个固定公开子集均标 Apache-2.0。本站只展示匹配公开记录的题、标注和版本，不包含保留集内容。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/README.md",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5 条 v1.0 公开题与 1 条 v1.1 公开题可查看；分别标明版本与来源，公开样例不代替完整题集。",
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/resolve/1f9cbcec472000b28f9782205f1ef9498b45bd21/AA-Omniscience_dataset_public.csv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/AA-Omniscience_dataset_public.csv",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/README.md",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/resolve/1f9cbcec472000b28f9782205f1ef9498b45bd21/AA-Omniscience_dataset_public.csv",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md"
+        ]
+      },
+      "observed": {
+        "location": "旧版和新版固定 AA-Omniscience_dataset_public.csv；本站 samples.json",
+        "finding": "旧版五条和新版一条均逐字段匹配各自公开 CSV，每条保留独立版本和来源。新版公开案例定位至 question_id 15。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public/resolve/e4883edbb9f5ccf2b2a8fdc6fb65e01a58e99849/AA-Omniscience_dataset_public.csv",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/resolve/1f9cbcec472000b28f9782205f1ef9498b45bd21/AA-Omniscience_dataset_public.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Omniscience 指数、准确率与幻觉率",
+        "description": "v1.1 独立净得分为 100 ×（正确数 − 错误数）÷ 全部题数，部分正确与不作答各计零。综合智能指数另用准确率与非幻觉率分项；决策指数多选协议不使用这个净得分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/omniscience",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md"
+        ]
+      },
+      "observed": {
+        "location": "AA 评测页 → v1.1 Net Score、Intelligence Index integration；固定 v1.1 README",
+        "finding": "独立净分是 100×（正确数−错误数）/全部问题数，部分正确与弃答记零。智能指数分别纳入准确率、非幻觉率，决策指数的选择题采用自身评分。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/omniscience",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/1f9cbcec472000b28f9782205f1ef9498b45bd21/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

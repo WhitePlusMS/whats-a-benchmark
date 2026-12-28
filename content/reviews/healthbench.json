@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "healthbench",
+  "reviewedAt": "2026-12-02",
+  "contentSha256": "6692f467f18430ce6fafbb60fa2c767ce2ec2d6aec4af2d2ca46a45c0126dd48",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 回答多轮健康对话中的最后一个问题，按医生为该对话编写的清单逐项评分，结果不用于真实诊疗。",
+        "task": "生成健康相关对话回复，并由 grader 对每例 rubric criteria 逐项判定后汇总得分。",
+        "sourceUrls": [
+          "https://openai.com/index/healthbench/",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 Dataset description；原论文摘要",
+        "finding": "原版用模拟的健康相关多轮对话给模型出题，模型生成对最后一条用户消息的回应，模型裁判按医生为该对话写的准则逐项判定并汇总。这是模型评测场景。"
+      },
+      "evidence": [
+        "https://openai.com/index/healthbench/",
+        "https://arxiv.org/abs/2505.08775"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "健康相关多轮对话，覆盖个人用户、临床人员、多语言、不同专科和情境；官方说明由合成生成与人工对抗测试共同形成。",
+        "output": "针对最后一条用户消息给出回答；评分按该例 rubric criteria 逐项判定并汇总。",
+        "environment": "基准任务是回答生成加 rubric 评分；grader、工具、采样与长度处理均属于具体运行协议。",
+        "sourceUrls": [
+          "https://openai.com/index/healthbench/",
+          "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 Dataset description 与 Themes；simple-evals 的 HealthBenchEval.__call__、grade_sample",
+        "finding": "输入为模拟个人或临床人员与模型互动的对话，由合成生成和人工对抗测试构建，发布方说明覆盖多语言和专科；参考脚本从 row 读取 prompt，调用 sampler 生成回复，再用 grader_model 按该例 rubrics 打分。采样器及评分器是具体运行配置。"
+      },
+      "evidence": [
+        "https://openai.com/index/healthbench/",
+        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "HealthBench 母集含 5,000 段对话、48,562 条独特 rubric criteria、7 个主题类别；作者组含 60 个国家的 262 位医生。",
+        "disclosure": "complete",
+        "scale": [
+          "5,000 段对话；48,562 条独特 rubric criteria；7 个主题类别；262 位医生来自 60 个国家。"
+        ],
+        "splits": [
+          "HealthBench Consensus：3,671 例；HealthBench Hard：1,000 例。两者是筛选子集，不与母集相加。"
+        ],
+        "fields": [
+          "官方实现读取 prompt、prompt_id、rubrics；每条评分准则包括 criterion、points 与 tags。"
+        ],
+        "files": [
+          "官方脚本为 HealthBench、Hard 和 Consensus 分别指定 JSONL 输入文件。"
+        ],
+        "sourceUrls": [
+          "https://openai.com/index/healthbench/",
+          "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py",
+          "https://huggingface.co/datasets/openai/healthbench"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 Dataset description、Themes、The HealthBench family；healthbench_eval.py 第 36–38 行、RubricItem.from_dict、HealthBenchEval；OpenAI HF 文件列表",
+        "finding": "原版有 5000 段对话、48562 条独特准则、7 个主题，与 262 位医生合作制作，这些医生的执业经历合计覆盖 60 个国家。Consensus 3671 例，Hard 1000 例，均是母集子集。官方实现分别指定三个 JSONL，读取 prompt、prompt_id、rubrics；准则字段是 criterion、points、tags。",
+        "scaleNumbers": [
+          "5000",
+          "48562",
+          "7",
+          "262",
+          "60"
+        ]
+      },
+      "evidence": [
+        "https://openai.com/index/healthbench/",
+        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py",
+        "https://huggingface.co/datasets/openai/healthbench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "OpenAI 官方发布页、simple-evals 和 Hugging Face 提供数据和评测入口；数据可访问不代表可以在线转载样例。"
+        ],
+        "url": "https://huggingface.co/datasets/openai/healthbench",
+        "sourceUrls": [
+          "https://openai.com/index/healthbench/",
+          "https://github.com/openai/simple-evals",
+          "https://huggingface.co/datasets/openai/healthbench"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页开头的数据及代码链接；simple-evals README Evals；HF 仓库 Files 和仓库 API 的 private/gated",
+        "finding": "官方发布页链接数据和代码，simple-evals 发布参考评测实现；HF 官方仓库为公开且无访问门槛，文件列表有原版、Hard 和 Consensus JSONL。案例传播边界见发布页脚注。"
+      },
+      "evidence": [
+        "https://openai.com/index/healthbench/",
+        "https://github.com/openai/simple-evals",
+        "https://huggingface.co/datasets/openai/healthbench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "simple-evals README 和 HF 页面标注 MIT；OpenAI 发布页明确提出不在线披露样例。",
+        "scope": "该完整性请求覆盖在线纯文本或图片样例，避免训练语料泄漏及联网检索答案。",
+        "boundaries": [
+          "不在线复制对话、参考答案、rubric、图片或截图；数据集可下载或标 MIT 不取消该请求。"
+        ],
+        "sourceUrls": [
+          "https://github.com/openai/simple-evals#evals",
+          "https://huggingface.co/datasets/openai/healthbench",
+          "https://openai.com/index/healthbench/"
+        ]
+      },
+      "observed": {
+        "location": "simple-evals README → Evals 的 HealthBench 条目；HF 数据集许可元数据；OpenAI 发布页 Footnotes",
+        "finding": "README 的 HealthBench 条目和 HF 数据页均标 MIT。发布页另请求避免以纯文本或图片在线披露数据集案例，以减少训练语料泄漏和联网检索原答案；卡片按这一请求限制线上案例展示。"
+      },
+      "evidence": [
+        "https://github.com/openai/simple-evals#evals",
+        "https://huggingface.co/datasets/openai/healthbench",
+        "https://openai.com/index/healthbench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "reason": "OpenAI 在首发页脚注明确请求不要在线以文字或图片公开数据集案例，Hard 等子集同样适用。本站保留官方方法和数据入口，不转载题面、评分条款或截图。",
+        "url": "https://openai.com/index/healthbench/",
+        "sourceUrls": [
+          "https://openai.com/index/healthbench/"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI 发布页 Footnotes；The HealthBench family；现有卡片目录",
+        "finding": "发布页脚注请求避免在线披露纯文本和图片版本的案例；Hard 与 Consensus 属于母集案例子集。当前卡片目录仅有 benchmark.json，卡片入口保留发布方原页。"
+      },
+      "evidence": [
+        "https://openai.com/index/healthbench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Rubric 评分",
+        "description": "模型裁判逐项判定是否满足标准。每例用已满足项的带符号得分除以正分总和；官方代码先跨例取均值，再把汇总值截到 0–1。Consensus 另报告错误率，不能与原集得分互换。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://openai.com/index/healthbench/",
+          "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
+        ]
+      },
+      "observed": {
+        "location": "healthbench_eval.py 的 calculate_score 第 136–153 行、_compute_clipped_stats 第 222–228 行及汇总调用；发布页 Dataset description、The HealthBench family",
+        "finding": "模型裁判逐项判断是否达标，分子合计达标项带符号点数，分母为所有正点数之和。参考实现先对样例分取均值，再将均值裁剪至 0–1，分数越高越好；发布页明确说 Consensus 结果另以错误率报告。"
+      },
+      "evidence": [
+        "https://openai.com/index/healthbench/",
+        "https://github.com/openai/simple-evals/blob/main/healthbench_eval.py"
+      ],
+      "reason": null
+    }
+  ]
+}

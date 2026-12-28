@@ -1,0 +1,188 @@
+{
+  "benchmarkId": "matharena-arxivmath",
+  "reviewedAt": "",
+  "contentSha256": "f24f593b297fba0db67ef57dac667b3b8a8a99303b257f69b696dbbede0eaed7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把近期 arXiv 论文的核心结果改写成自包含题目，不给原文；AI 只交最终答案，按数值或符号是否等价判分。",
+        "task": "根据题面给出数值、符号表达式或其他可验证的数学答案；不要求提交完整证明。",
+        "sourceUrls": [
+          "https://matharena.ai/arxivmath/",
+          "https://matharena.ai/competitions",
+          "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivmath.md"
+        ]
+      },
+      "observed": {
+        "location": "ArXivMath 项目页的 Open、Dynamic、Research-level 说明及官方 README",
+        "finding": "每月从近期公开数学论文抽取数学任务，模型解题后由该月公开的参考答案及规则核验。项目按月发布对应的题目和输出。"
+      },
+      "evidence": [
+        "https://matharena.ai/arxivmath/",
+        "https://matharena.ai/competitions",
+        "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_arxivmath.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "数学题面，通常采用LaTeX；不给答题模型原论文或摘要。",
+        "output": "可核验的最终答案。",
+        "environment": "按对应月的官方配置提取最终答案并与标准答案比较。首发主榜不提供论文检索；附加检索实验不属于主榜。",
+        "sourceUrls": [
+          "https://matharena.ai/arxivmath/",
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1311 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://matharena.ai/arxivmath/"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "按论文月份划分题集。本站收录六月五条原题与十一月首题中文节选。",
+        "disclosure": "complete",
+        "scale": [
+          "首发 40 题：2025 年 12 月论文 17 题、2026 年 1 月论文 23 题。",
+          "2026 年 6 月题集 48 题，官方数据仓库 2026-08-25 首次上传，站内固定到 2026-09-07 数据修订。",
+          "官方另列 8 月 57 题、9 月 53 题和 10 月 47 题；不与六月样例混用。",
+          "2026 年十一月评估批共 49 题。"
+        ],
+        "splits": [
+          "六月 48 条记录在 Hugging Face 文件中标作 train；官方用来做六月榜单评测，不是本站另划的训练集。",
+          "十一月文件的 train 标签对应正式评估题。"
+        ],
+        "fields": [
+          "problem_idx、answer、problem、source、title、authors。"
+        ],
+        "files": [
+          "六月题面、答案与论文归属在固定 Parquet 中；官方模型输出另外发布。",
+          "arxivmath-1126/data/train-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://matharena.ai/arxivmath/",
+          "https://matharena.ai/competitions",
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626/raw/dca0d771ab20c1b8e8c50d0921bf693f7bfe663d/README.md",
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626_outputs",
+          "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 首发 40，2025-12 有 17，2026-01 有 23",
+        "finding": "项目页 manual filtering 说明得到两个分组数，再加总为 40。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://matharena.ai/arxivmath/"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可直接访问Hugging Face数据集；复现需固定月份和答案解析流程。",
+          "十一月评估题见 arxivmath-1126 固定快照。"
+        ],
+        "url": "https://huggingface.co/datasets/MathArena/arxivmath-0626",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626",
+          "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/data/train-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "六月 HF 公共数据配置与十一月固定 Parquet 入口",
+        "finding": "六月公开数据可直接浏览，十一月批次也按固定 Parquet 发布。两者是不同月份评测记录。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/arxivmath-0626",
+        "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/data/train-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "arxivmath-0626数据卡声明CC BY-SA 4.0；工具代码和底层资源许可分别适用。",
+        "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
+        "boundaries": [
+          "数据卡许可适用于所列月份数据；引用时应遵守署名和相同方式共享等条件。",
+          "不得把数据卡许可自动扩展至工具代码或其他第三方资源。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626",
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626/raw/dca0d771ab20c1b8e8c50d0921bf693f7bfe663d/README.md",
+          "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "六月和十一月固定 README 的 CC BY-SA 4.0 元数据",
+        "finding": "两个月份发布文件各自标 CC BY-SA 4.0。站内选用固定来源字段，许可声明只对应数据发布，其他项目资源各自适用。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/arxivmath-0626",
+        "https://huggingface.co/datasets/MathArena/arxivmath-0626/raw/dca0d771ab20c1b8e8c50d0921bf693f7bfe663d/README.md",
+        "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "前五条均来自同一个六月固定数据文件，保留英文原题、标准答案与论文归属。另附十一月第 1 题中文转述。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626/resolve/dca0d771ab20c1b8e8c50d0921bf693f7bfe663d/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/arxivmath-0626/raw/dca0d771ab20c1b8e8c50d0921bf693f7bfe663d/README.md",
+          "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/data/train-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 251 字符附近 · examples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/arxivmath-0626/raw/dca0d771ab20c1b8e8c50d0921bf693f7bfe663d/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "最终答案准确率",
+        "description": "正确最终答案所占比例。首发按规则与符号比较核验，解析失败或判错的回答进入后备裁判，裁判改判正确的结果再人工核实；比较应固定题集与运行配置。十一月每题独立尝试两次，取平均分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://matharena.ai/arxivmath/",
+          "https://huggingface.co/datasets/MathArena/arxivmath-1126/blob/ffe9515f6fa0387abf86b315278fbcf97159ccb4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1808 字符附近 · accuracy",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://matharena.ai/arxivmath/"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -31,7 +31,7 @@
     },
     {
       "id": "s2",
-      "url": "https://arxiv.org/abs/2506.04308",
+      "url": "https://arxiv.org/html/2506.04308v4#A3",
       "role": "paper"
     },
     {
@@ -68,6 +68,11 @@
       "id": "s9",
       "url": "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE",
       "role": "access"
+    },
+    {
+      "id": "s10",
+      "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/unseen/0000.parquet",
+      "role": "data"
     }
   ],
   "evidence": {
@@ -83,7 +88,10 @@
     ],
     "dataset": [
       "s3",
-      "s2"
+      "s2",
+      "s4",
+      "s5",
+      "s10"
     ],
     "scoring": [
       "s8"
@@ -133,17 +141,18 @@
           "ref": "embodied-reasoning"
         }
       ],
-      "version": "NeurIPS 2025（RoboRefer 配套基准 · 277 题）",
+      "version": "NeurIPS 2025（RoboRefer 配套基准，200 道独立题）",
       "sourceLabels": {
         "s1": "RoboRefer 与 RefSpatial-Bench 项目主页",
-        "s2": "RoboRefer 论文（arXiv:2506.04308，NeurIPS 2025）",
+        "s2": "RoboRefer 论文附录 C（原版题量与 Unseen）",
         "s3": "BAAI/RefSpatial-Bench 官方数据集",
         "s4": "RefSpatial-Bench Location Parquet（d7fa7ed0）",
         "s5": "RefSpatial-Bench Placement Parquet（d7fa7ed0）",
         "s6": "Zhoues/RoboRefer 官方仓库",
         "s7": "官方基准推理脚本（d97a995a）",
         "s8": "官方掩码命中准确率汇总脚本（d97a995a）",
-        "s9": "Zhoues/RoboRefer Apache-2.0 许可（d97a995a）"
+        "s9": "Zhoues/RoboRefer Apache-2.0 许可（d97a995a）",
+        "s10": "RefSpatial-Bench Unseen Parquet（d7fa7ed0）"
       },
       "summary": "给 AI 一张室内照片和一句绕了好几层的方位描述，让它指出目标物体或可放东西空位的坐标点，落进标注区域才算对。",
       "task": "给定单张室内场景图像与包含 1 至多步空间关系描述的英文指代提示，模型需预测落入目标物体或目标空位真值掩码区域内的二维坐标点。",
@@ -153,12 +162,12 @@
         "environment": "静态空间指代点定位评测；按推理步数 `step` 与三大子任务分别统计命中掩码准确率。"
       },
       "dataset": {
-        "summary": "RefSpatial-Bench 共 277 道人工标注测试题，划分为 Location、Placement 与 Unseen 三个 split。",
+        "summary": "原版有 200 道人工标注题。其中 77 道另列为 Unseen，用来检验训练时没见过的空间关系组合。",
         "scale": [
-          "总计 277 条样本：Location 100 条、Placement 100 条、Unseen 77 条。"
+          "Location 和 Placement 各 100 道。Unseen 重列其中 77 道（Location 21 道、Placement 56 道）。三组文件合计 277 条记录，去重后为 200 道。"
         ],
         "splits": [
-          "Location 评测物体定位，Placement 评测物体放置空位定位，Unseen 评测训练期未见过的组合空间关系。"
+          "Location 找目标物体，Placement 找可放东西的空位。Unseen 从两组抽题单独计分。"
         ],
         "fields": [
           "id、image、mask、object、prompt、suffix、step（空间推理跳数，如 1 步或 3 步）。"
@@ -174,7 +183,7 @@
         "license": "BAAI/RefSpatial-Bench 数据卡与 Zhoues/RoboRefer 仓库均声明为 Apache-2.0 许可。",
         "scope": "展示 Location 与 Placement 两条固定版本样本的原始指令文本、推理步数元数据、输入 PNG 图像与官方真值掩码图。",
         "boundaries": [
-          "后续扩展版 RefSpatial-Expand-Bench 为独立发布数据集，与本卡收录的 277 题原版基准区分。"
+          "RefSpatial-Expand-Bench 是另行发布的扩展版。本卡收录原版的 200 道独立题。"
         ]
       },
       "examples": "提供 Location（单步物体指代）与 Placement（3 步空间组合空位定位）两条真实样本的输入图像与真值掩码。",

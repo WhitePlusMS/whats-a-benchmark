@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "big-bench-audio",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "1fcb54879b26ed6c0ba9f6bd4a171d1eadb86b924d126f4abbf57a7d334d09bc",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "听一段语音朗读的推理题，例如沿指定路线能否回到起点，再根据标准答案判断回答是否正确。",
+        "task": "模型理解音频形式的问题并生成答案，按官方数据和评估配置判断答案表现。",
+        "sourceUrls": [
+          "https://huggingface.co/blog/big-bench-audio-release",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方发布§开头；官方方法§版本历史",
+        "finding": "名称、发布方及2024-12-20题集发布日期有官方依据；卡片区分题集与计分修订合理，v1.0至v1.2时间及变化吻合。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/big-bench-audio-release"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "合成语音朗读的英语推理问题，涵盖形式谬误、路线导航、物体计数和真假推理。",
+        "output": "音频到音频设置要求生成语音答案；官方裁判结合原始问题与参考答案判断回答正误，不同配置需分别注明。",
+        "environment": "官方基准逐条提供合成语音；原生语音模式用音频直接作答，首发研究还比较了语音与文本的不同组合。",
+        "sourceUrls": [
+          "https://huggingface.co/blog/big-bench-audio-release",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方发布§Evaluation Methodology；官方方法§Speech Reasoning",
+        "finding": "官方支持音频输入、语音输出的原生设置，也列语音转文字、文字转语音和纯文本配置。卡片描述符合，但需注明不同配置，避免把音频到音频说成唯一协议。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/big-bench-audio-release",
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Artificial Analysis 发布1,000段英语音频，覆盖四类 BIG-Bench Hard 推理任务；数据卡列出记录字段并标注该 HF 数据集为 MIT。题目文本取自上游 BBH，相关来源权利需另行区分。",
+        "disclosure": "complete",
+        "scale": [
+          "共 1,000 段英语题音频，四类各 250 题。"
+        ],
+        "splits": [
+          "公开数据集的 Hugging Face split 名为 train；不能据此推断其在其他评测中的使用划分。"
+        ],
+        "fields": [
+          "id",
+          "category",
+          "official_answer",
+          "audio",
+          "file_name（源索引内的 MP3 相对路径；查看器解析为 audio）"
+        ],
+        "files": [
+          "metadata.jsonl（1,000 条题目索引）",
+          "data/question_0.mp3 至 data/question_999.mp3"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/blog/big-bench-audio-release",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/raw/main/README.md",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl#L1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据卡§Dataset Summary、Dataset Structure",
+        "finding": "1,000题、四类各250题、英语及train单一split获官方支持。卡片字段将file_name称为“源索引内”字段，而数据卡实例字段与查看器audio列的关系未由所引固定索引证据完整核实。",
+        "scaleNumbers": [
+          "1000",
+          "250"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+        "sourceUrls": [
+          "https://huggingface.co/blog/big-bench-audio-release",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face 数据卡和 API 的可见性字段；固定 metadata.jsonl",
+        "finding": "作者数据仓库为公开、非门控。固定 metadata.jsonl 可匿名读取，逐行解析有 1,000 条并列出音频文件名与官方答案。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Artificial Analysis 官方数据卡标注 MIT。",
+        "scope": "本页展示两条官方索引记录；第 0 题保留原有站内音频，第 500 题链接官方 MP3，不另存副本。",
+        "boundaries": [
+          "作者的数据卡许可不推定覆盖另从上游取得的材料。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/blog/big-bench-audio-release",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face 数据卡 → License 与来源；固定索引与本站两条样例的引用配置",
+        "finding": "官方数据卡标 MIT，把底层文字来源和音频制作方式另行交代。本站样例第 0 题附站内音频，第 500 题用官方 MP3 链接；该许可说明并未扩展到另从上游获得的内容。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/big-bench-audio-release",
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "第 0 题可直接在站内试听；第 500 题可打开对应的官方原音频。两题均可查阅原始索引和答案。",
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 metadata.jsonl 零基行 0、500；本站 samples.json → assets、references",
+        "finding": "两条样例的 id、category、official_answer 和 file_name 都和固定索引逐项一致。第 0 题有站内播放器资源，第 500 题引用同题官方 MP3。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio/blob/af7bb9c25b015792583ca4da3ee27ec62cb79fe6/metadata.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Answer accuracy",
+        "description": "按判为正确的答案占比计分。原生语音设置下，裁判结合原题和参考答案判定正误；2026-03 起分母包含未答题。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/blog/big-bench-audio-release",
+          "https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio",
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 发布文§Evaluation Methodology；方法页§Speech Reasoning、Version History",
+        "finding": "正确答案由裁判结合候选答案、官方答案和原题判定；方向为越高越好。2026年3月起未答题计入1,000分母，卡片注明该变更；版本日期应理解为随方法页更新的现行描述。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/big-bench-audio-release",
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+      ],
+      "reason": null
+    }
+  ]
+}

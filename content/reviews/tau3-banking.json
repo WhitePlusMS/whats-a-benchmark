@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "tau3-banking",
+  "reviewedAt": "",
+  "contentSha256": "94179c3e9353a195e47bde7615250ce93e69aaf5581b3795f6e5b47b4b0fdd92",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在虚构银行客服里，AI 要从近 700 篇互相关联的政策文档找到依据，再调用工具改账户，按数据库最终状态判分。",
+        "task": "查出相关政策，处理争议、账户冻结、临时授信或产品变更等请求。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.04370",
+          "https://artificialanalysis.ai/evaluations/tau3-banking"
+        ]
+      },
+      "observed": {
+        "location": "Sierra 官方 τ³ README 与 Banking Knowledge 方法段",
+        "finding": "模拟银行客服，查阅约 700 篇政策并调用业务工具，核验数据库目标状态。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/tau3-banking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户模拟器按 user_scenario 产生请求；agent 获得银行政策检索和可用业务工具，模拟数据库初始化由 initial_state 定义。目标断言/参考动作留给评分器。",
+        "output": "对话与工具操作后形成的目标数据库状态。",
+        "environment": "支持不同检索或终端搜索配置；AA 独立实现与上游实验须分别注明。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.04370",
+          "https://artificialanalysis.ai/evaluations/tau3-banking"
+        ]
+      },
+      "observed": {
+        "location": "Sierra Banking Knowledge 的 User Simulator、Retrieval 与 Task Evaluation",
+        "finding": "用户由 user_scenario 模拟，代理得到政策检索和银行工具；初始数据库给定，断言和参考动作由评分器使用。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/tau3-banking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "AA 页面报告全套 97 任务；约 700 篇政策文档、195k tokens，覆盖 21 产品类别。",
+        "disclosure": "partial",
+        "scale": [
+          "97 任务、约 700 篇政策、约 195k tokens、21 产品类别。"
+        ],
+        "splits": [],
+        "fields": [
+          "上游 Task 模型包含 id、description、user_scenario、ticket、initial_state、evaluation_criteria、issues、required_documents、user_tools。",
+          "initial_state 可含 initialization_data、initialization_actions、message_history；evaluation_criteria 有 actions、env_assertions、communicate_info、nl_assertions、reward_basis。"
+        ],
+        "files": [
+          "banking_knowledge 领域提供任务、政策语料、模拟数据库和工具环境；docs/evaluation.md 解释 reward_basis 的实际评分门槛。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau2-bench/blob/main/src/tau2/data_model/tasks.py",
+          "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md",
+          "https://artificialanalysis.ai/evaluations/tau3-banking"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · AA 评全 97 任务",
+        "finding": "AA 项目方法明确 full suite (97 tasks)。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/tau3-banking"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "固定 task split、retrieval 配置、用户模拟器和版本；官方 1.0.1 修订了银行任务评分错误。"
+        ],
+        "url": "https://github.com/sierra-research/tau2-bench",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.04370",
+          "https://artificialanalysis.ai/evaluations/tau3-banking"
+        ]
+      },
+      "observed": {
+        "location": "Sierra Banking Knowledge 发布说明及 v1.0.1 变更",
+        "finding": "公开材料支持锁定任务划分、检索模式和模拟器，银行项目 v1.0.1 修复评分，报告结果应指定版本。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/tau3-banking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方仓库根MIT，Sierra Research 2025；本轮选取仓库内作者任务配置及其完整用户情境。",
+        "scope": "只复用作者task JSON中的id/user_scenario/user_tools/required_documents原字段；不含知识库正文、账户数据库、第三方文档或模型输出。",
+        "boundaries": [
+          "字段值和层级不变，persona=null原样保留。",
+          "任务配置许可不扩张到环境素材与第三方知识；本站未执行任务。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_001.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "3个完整作者用户情境可切换；原任务配置、工具名和所需文档ID保留，银行知识正文与模型执行结果未附。",
+        "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/data/tau2/domains/banking_knowledge/tasks/task_001.json",
+        "sourceUrls": [
+          "https://hub.harborframework.com/datasets/sierra-research/tau3-bench",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/data/tau2/domains/banking_knowledge/tasks/task_001.json",
+          "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_001.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_006.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_008.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/tau3-banking/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；official-case-tau3-banking-knowledge-task-001、tau3-banking-task_006、tau3-banking-task_008",
+        "finding": "三个用户情境对应官方源记录，本站保留的原始字段逐项核对相符。本站没有附银行知识正文或模型执行结果。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_001.json",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_006.json",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/banking_knowledge/tasks/task_008.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "pass@1（AA）/ pass^k（论文）",
+        "description": "成功按后端数据库目标状态判定；AA 报告重复运行平均的单次成功率 pass@1。上游论文还评估重复试验可靠性 pass^k，不能与至少一次成功的 pass@k 混淆。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.04370",
+          "https://artificialanalysis.ai/evaluations/tau3-banking"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 独立重复运行，平均 pass@1",
+        "finding": "AA 原文报告 pass@1 averaged across repeats；它是特定评测协议。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/tau3-banking"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

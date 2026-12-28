@@ -1,0 +1,173 @@
+{
+  "benchmarkId": "robotwin-1",
+  "reviewedAt": "",
+  "contentSha256": "181c42df5b906f0633866ffe2f8b86d102c3873fc50a1fe70618994d7dfd777a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 用两条机械臂完成递积木、叠方块、抓瓶子等动作；相机参数按真实相机对齐，同一策略重复跑多次统计成功率。",
+        "task": "利用双臂机器人仿真任务及生成式数字孪生评测操作策略。",
+        "sourceUrls": [
+          "https://github.com/Tengbo-Yu/robotwin"
+        ]
+      },
+      "observed": {
+        "location": "官方原版 README 的 RoboTwin 1.0、Task Config、模拟与感知说明",
+        "finding": "原版通过数字孪生环境及配置好的双臂场景考查物体操作；作者提供真机相机对应配置以及重复运行的仿真评测入口。"
+      },
+      "evidence": [
+        "https://github.com/Tengbo-Yu/robotwin"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务与相机观测，依机器人、相机和策略配置确定。",
+        "output": "协调双臂执行任务指定的物体操作。",
+        "environment": "双臂机器人仿真；仓库列举与不同真实相机对齐的设置。",
+        "sourceUrls": [
+          "https://github.com/Tengbo-Yu/robotwin"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2179 字符附近 · instructions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/Tengbo-Yu/robotwin"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方 1.0 仓库任务表列 17 项任务。",
+        "disclosure": "partial",
+        "scale": [
+          "官方 1.0 仓库任务表列 17 项任务。"
+        ],
+        "splits": [
+          "第三方图像预测数据集包含 train 和 test，test 有 18,261 条图像对；不是已确认的官方 1.0 策略测试集。"
+        ],
+        "fields": [],
+        "files": [],
+        "sourceUrls": [
+          "https://github.com/Tengbo-Yu/robotwin",
+          "https://huggingface.co/datasets/bryandts/robotwin-action-prediction-dataset/blob/a580885fbb7b68abacde569b90b567d3e6a0edf6/README.md"
+        ]
+      },
+      "observed": {
+        "location": "RoboTwin 1.0 原版仓库任务表；固定第三方 README dataset_info 和 splits",
+        "finding": "原版仓库的任务表逐项计 17 个任务。第三方图像预测集固定数据卡 test 分片为 18261 条，另列 train；图像预测数据与 1.0 官方策略榜评测分开。",
+        "scaleNumbers": [
+          "1.0",
+          "17"
+        ]
+      },
+      "evidence": [
+        "https://github.com/Tengbo-Yu/robotwin",
+        "https://huggingface.co/datasets/bryandts/robotwin-action-prediction-dataset/blob/a580885fbb7b68abacde569b90b567d3e6a0edf6/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://github.com/Tengbo-Yu/robotwin",
+        "sourceUrls": [
+          "https://github.com/Tengbo-Yu/robotwin"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2124 字符附近 · Download",
+        "finding": "无需登录即可读取该说明页，文中含 Download。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/Tengbo-Yu/robotwin"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "D-Robotics 数据集卡标 Apache-2.0；两个第三方图像数据集卡标 MIT。上游模型与场景资产范围仍需分别核对。",
+        "scope": "本站展示各数据集的少量相机画面及字段，并提供 DRRM 单条轨迹全部数值字段。",
+        "boundaries": [
+          "DRRM 是第三方预处理训练数据，不是官方测试集。",
+          "另一个采样案例的上游代码版本未锁定。",
+          "图像预测 test 划分由第三方定义，未确认按轨迹隔离或对应官方策略测试。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/D-Robotics/DRRM",
+          "https://huggingface.co/datasets/YimouWu/RoboTwin_instruct-pix2pix/blob/9cd520acee16ed28721c10c01b65cc37e028ab68/README.md",
+          "https://huggingface.co/datasets/bryandts/robotwin-action-prediction-dataset/blob/a580885fbb7b68abacde569b90b567d3e6a0edf6/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/YimouWu/RoboTwin_instruct-pix2pix/blob/9cd520acee16ed28721c10c01b65cc37e028ab68/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示明确标注 RoboTwin 1.0 的第三方训练轨迹，以及上游版本未锁定的第三方图像预测测试样例。",
+        "sourceUrls": [
+          "https://github.com/D-Robotics-AI-Lab/DRRM/blob/8e71cd63419e87740449e1fca39d19a980f5d54b/README.md",
+          "https://huggingface.co/datasets/D-Robotics/DRRM",
+          "https://huggingface.co/datasets/D-Robotics/DRRM/blob/e483263d52cf8e730cb0edf871f911f2204ecdea/drrm_robotwin1.0_D435_200_rgb/block_hammer_beat/data/chunk-000/episode_000000.parquet",
+          "https://huggingface.co/datasets/D-Robotics/DRRM/blob/e483263d52cf8e730cb0edf871f911f2204ecdea/drrm_robotwin1.0_D435_200_rgb/block_hammer_beat/meta/info.json",
+          "https://huggingface.co/datasets/D-Robotics/DRRM/blob/e483263d52cf8e730cb0edf871f911f2204ecdea/drrm_robotwin1.0_D435_200_rgb/block_hammer_beat/meta/episodes.jsonl",
+          "https://huggingface.co/datasets/bryandts/robotwin-action-prediction-dataset/blob/a580885fbb7b68abacde569b90b567d3e6a0edf6/README.md",
+          "https://huggingface.co/datasets/bryandts/robotwin-action-prediction-dataset/blob/a580885fbb7b68abacde569b90b567d3e6a0edf6/data/test-00000-of-00006.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · DRRM数据集卡，许可、子集与划分信息",
+        "finding": "DRRM官方数据卡标Apache-2.0，所见子集为train；可支持第三方训练轨迹来源与数据集许可，不能据此确认样本图像及上游仿真资产许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/D-Robotics/DRRM"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务成功率",
+        "description": "仓库说明每策略测试 100 次，并对三个训练随机种子的成功率计算均值和标准差。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/Tengbo-Yu/robotwin"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 6858 字符附近 · success rate",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/Tengbo-Yu/robotwin"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "programbench",
+  "reviewedAt": "",
+  "contentSha256": "6da232fca6d2d4cd9f85974dfc82606ff2ad32dddbbd27ccca6e058206833185",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "只能运行程序和阅读文档，不能联网或反编译，AI 要从零写出功能一致的程序，通过全部隐藏测试。",
+        "task": "在只能执行原程序、无法读取源码的条件下，为命令行工具及大型软件实现行为相同的代码库。",
+        "sourceUrls": [
+          "https://programbench.com/",
+          "https://arxiv.org/abs/2605.03546"
+        ]
+      },
+      "observed": {
+        "location": "ProgramBench 官网｜Task and Rules、FAQ",
+        "finding": "给可运行程序及文档，不给原代码，也不允许联网或反编译。代理从零生成行为相符实现，再由隐藏行为测试验证。"
+      },
+      "evidence": [
+        "https://programbench.com/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "参考可执行程序与文档，包括README和help输出。",
+        "output": "完整候选代码库；每个 instance_id 目录提交 submission.tar.gz，评分后在同目录生成 <instance_id>.eval.json。",
+        "environment": "Linux x86_64 的 task_cleanroom_v6 镜像中离线开发，不可反编译；programbench eval 在独立评分镜像中运行候选实现，并按需获取分支测试档案。",
+        "sourceUrls": [
+          "https://programbench.com/",
+          "https://github.com/facebookresearch/ProgramBench/blob/v1.2.5/docs/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官网介绍；v1.2.5 使用文档第170–228行",
+        "finding": "可执行程序与文档作为输入、重建代码库为提交，离线且禁止反编译与卡片一致；v1.2.5文档确认 submission.tar.gz 和 eval.json。"
+      },
+      "evidence": [
+        "https://programbench.com/",
+        "https://github.com/facebookresearch/ProgramBench/blob/v1.2.5/docs/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "200 个程序重建任务。官网列超过 248,000 个行为测试。原程序和文档属于给智能体的材料，另外发布的自动生成测试由评分端使用。",
+        "disclosure": "complete",
+        "scale": [
+          "评测共有 200 项程序重建任务。",
+          "官网披露的行为测试总量超过 248,000。"
+        ],
+        "splits": [
+          "cleanroom 推理材料与独立评分测试分开；官网未定义统一 train/dev/test 划分。"
+        ],
+        "fields": [
+          "评分结果包含 test_results；每项记录 name、branch、status 和 extra（耗时及失败信息）。",
+          "顶层还有 error_code、error_details、log、solution_branch、test_branches、test_branch_errors、executable_hash 和 warnings；这些是运行结果字段，不是给模型的答案。"
+        ],
+        "files": [
+          "ProgramBench-Tests 按 instance_id 存放分支测试档案；DockerHub 提供 cleanroom 推理镜像与任务评分镜像。",
+          "提交为 <instance_id>/submission.tar.gz；结果为 <instance_id>.eval.json。仓库 data/tests.json 标明忽略的非确定性或有缺陷测试。"
+        ],
+        "sourceUrls": [
+          "https://programbench.com/",
+          "https://arxiv.org/abs/2605.03546",
+          "https://github.com/facebookresearch/ProgramBench/blob/v1.2.5/docs/README.md",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官网第77–84行；测试集卡第130–174行；使用文档第274–276行",
+        "finding": "官方确认200项、超过248,000项行为测试，测试集卡列任务语言及难度；官方材料说明部分测试会忽略。未见统一 train/dev/test 划分。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://programbench.com/",
+        "https://github.com/facebookresearch/ProgramBench/blob/v1.2.5/docs/README.md",
+        "https://huggingface.co/datasets/programbench/ProgramBench-Tests"
+      ],
+      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从官方GitHub仓库获取代码，使用Docker与Linux x86_64环境。",
+          "评测测试材料按需从Hugging Face下载。"
+        ],
+        "url": "https://github.com/facebookresearch/ProgramBench",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/ProgramBench",
+          "https://github.com/facebookresearch/ProgramBench/blob/v1.2.5/docs/README.md",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests"
+        ]
+      },
+      "observed": {
+        "location": "ProgramBench 作者仓库｜Environment、Download tests",
+        "finding": "代码公开，运行采用 Docker 与 Linux x86_64，评分测试资源按需由官方 Hugging Face 发布入口取得。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/ProgramBench",
+        "https://github.com/facebookresearch/ProgramBench/blob/v1.2.5/docs/README.md",
+        "https://huggingface.co/datasets/programbench/ProgramBench-Tests"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "ProgramBench-Tests 固定数据卡的 license 元数据标注 MIT；所选测试文件是该数据集中的 AI-generated behavioral test suite。该 entr 实例的 attribution 另注明上游 eradman/entr commit 8e2e8b4 使用 BSD-2-Clause；两者分别记录，不以工具代码许可替代数据卡声明。",
+        "scope": "所选 entr 固定分支的四个真实测试函数原文，仅展示行为断言，不提交测试档案、二进制、完整模型轨迹或实现。",
+        "boundaries": [
+          "保留 ProgramBench-Tests 数据集及所选 entr 上游仓库的来源署名和许可信息。",
+          "本地只展示所选四个测试函数节选；不镜像测试归档、二进制或测试套件。",
+          "该记录测试评测器对候选程序的行为，不是面向智能体的自然语言任务题面。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/raw/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/README.md",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/resolve/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/eradman__entr.8e2e8b4/tests/aa2ac39b58a8.tar.gz",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/resolve/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/eradman__entr.8e2e8b4/ATTRIBUTION.md",
+          "https://raw.githubusercontent.com/facebookresearch/ProgramBench/27f02157c785f8da3647aa6dbbe6b9137f99f10e/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/programbench/ProgramBench-Tests/raw/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "以下是同一个真实任务 entr 的四个评分端检查，不是四道题，也不是智能体能看到的题面。任务是按参考可执行程序和文档复现文件变化触发命令的 CLI 行为。原作者实例及测试档案均可查看。",
+        "url": "https://programbench.com/task/eradman__entr.8e2e8b4/",
+        "sourceUrls": [
+          "https://programbench.com/task/eradman__entr.8e2e8b4/",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/blob/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/eradman__entr.8e2e8b4/tests/aa2ac39b58a8.tar.gz",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/raw/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/README.md",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/resolve/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/eradman__entr.8e2e8b4/tests/aa2ac39b58a8.tar.gz",
+          "https://huggingface.co/datasets/programbench/ProgramBench-Tests/resolve/de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5/eradman__entr.8e2e8b4/ATTRIBUTION.md",
+          "https://raw.githubusercontent.com/facebookresearch/ProgramBench/27f02157c785f8da3647aa6dbbe6b9137f99f10e/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · programbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "完全解决率与平均测试通过率",
+        "description": "完整通过全部行为测试的任务占比为主要指标；官方另分列约 95% 阈值的近似解决率及平均测试通过率，不把部分通过算完全解决。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://programbench.com/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官网第121–138行；使用文档第232–287行",
+        "finding": "完全通过全部测试的实例比例为主指标，≥95%为辅助指标，榜单按完全解决优先排序；方向为越高越好。平均通过率仅辅助诊断。"
+      },
+      "evidence": [
+        "https://programbench.com/"
+      ],
+      "reason": null
+    }
+  ]
+}

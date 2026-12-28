@@ -1,0 +1,174 @@
+{
+  "benchmarkId": "rtaste",
+  "reviewedAt": "",
+  "contentSha256": "c059d7c6dc327f9a1348386816841089c63e97f7a3fb6ce382883032685ffaff",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "读一篇新论文，提出几个小规模实验，预测结果并排序，独立人员实际运行实验，再用结果核对预测。",
+        "task": "给定一篇近期 NLP 论文的正文、逐页图片与代码读权限，模型以单人研究者或研究团队的身份提出 5 个最小可行实验（MVE），为每个注册一个「统计量过阈值」的事件并预测其发生概率、排出优先次序；随后由独立的执行者实现并在新机器上重跑，由审计模型判定结果。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+          "https://arxiv.org/abs/2610.40488"
+        ]
+      },
+      "observed": {
+        "location": "论文 Abstract、Research agent setup；固定数据卡的 MVE 概述",
+        "finding": "代理根据种子论文提出五个可实证实验，注册阈值、给出事件概率和优先序。独立执行者运行实验，审计模型评价结果。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+        "https://arxiv.org/abs/2610.40488"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "种子论文正文、逐页图片、代码读权限与 arXiv 检索能力；agent 需提交 5 个 MVE，每个写明假设、最近的先行工作，以及一个事先设定阈值的注册事件。本例原文为 “The nuisance-residualized retention mask identifies the fine-tuning task on more than three quarters of held-out adapters.”，relation = \"greater\"、threshold = 0.75。",
+        "output": "每个 MVE 的注册事件、发生概率与 5 个 MVE 的排序；之后由两名执行者之一在单卡上实现，重跑得到的统计量与该 MVE 的审计结论、研究价值评分一并落库。",
+        "environment": "研究流程由 rTaste harness 编排（propose / execute / audit / review 四个子命令），实现与重跑在 GPU 机器上进行；本行记录 rerun_on = \"a100-large\"、rerun_seconds = 221。重跑需要 OpenAI、Anthropic、xAI、Meta 的 API 凭据与可启动 GPU Jobs 的 HF 账号。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+          "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 948 字符附近 · Given",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "8 个 config 记录 415 个 MVE 的注册、预测、排序、审计与调用明细。",
+        "disclosure": "complete",
+        "scale": [
+          "415 个 MVE，来自 7 篇种子论文与 6 个模型的 84 个条件；其中 194 个被判 sound、valuable、new，73 个同时做到「超越原文且非显然」。"
+        ],
+        "splits": [
+          "数据卡只声明一个 train split；8 个 config 是同一批记录的不同视角，不是训练集与测试集的划分。"
+        ],
+        "fields": [
+          "mves 一行一个 MVE，含 title、hypothesis、event_description、relation、threshold、value、event、delivered、sound、research_value、new、good、bno_2of3 等；mves_full 另存注册与每次判定的全文。"
+        ],
+        "files": [
+          "HF 仓根目录 8 个 parquet：mves、mves_full、seeds、conditions、rankings、follow_up_lists、calls、auditor_check。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+          "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3271 字符附近 · number of",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "非 gated，可直接按 revision v1.0 下载全部 parquet，无需登录或申请。",
+          "要自己走一遍 propose / execute / audit / review，需要四家模型的 API key 与能启动 GPU Jobs 的 Hugging Face 账号。"
+        ],
+        "url": "https://huggingface.co/datasets/ArtKanke/rTaste",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtKanke/rTaste",
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方数据卡 Configs、Full workflow 与发布页",
+        "finding": "该版本公开 Parquet；自行运行完整提出、执行、审计与评审流程需模型凭据及可运行 GPU Jobs 的账户。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtKanke/rTaste",
+        "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY 4.0（数据卡 license: cc-by-4.0）；代码仓库为 MIT，Copyright (c) 2026 Art Kanke。",
+        "scope": "本站按 CC BY 4.0 节选 mves 第 1 行的真实字段与取值，并给出作者、版本与固定 revision 链接。",
+        "boundaries": [
+          "种子论文及其代码归原作者，数据集只含短引用；本站不转载种子论文正文、代码或 mves_full 的注册全文。",
+          "案例是公开字段的投影，不是论文成绩复现；引用其数字时须注明来自 v1.0 与对应 config。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+          "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 License、同版 mves.parquet 第一条、代码仓库固定 LICENSE",
+        "finding": "作者发布的数据为 CC BY 4.0，代码仓另为 MIT。此前从固定 Parquet 独立投影的第一条同现卡样例 ID 一致，77 个所留字段全部相符；当前仅这一条且无附件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md",
+        "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示 mves 第 1 行的注册事件、实跑统计量、预测与审计标签，可对照注册阈值直接判断事件是否发生。",
+        "url": "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/mves.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/mves.parquet",
+          "https://datasets-server.huggingface.co/rows?dataset=ArtKanke%2FrTaste&config=mves&split=train&offset=0&length=1",
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 mves-2609-29233-astra-single-mve1。未据此推断授权。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=ArtKanke%2FrTaste&config=mves&split=train&offset=0&length=1"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "每条件 5 个 MVE 中判为 sound、valuable、new 的个数",
+        "description": "主表按条件统计 5 个 MVE 里同时满足 sound、valuable、new 的个数并取均值，另列「超越原文且非显然」的条数、informative evidence 比例、注册事件实际发生率与每 100 美元的产出。sound 需三名审计中至少两人判 faithful、两人判 valid，valuable 需审计研究价值中位数不低于 2，new 需两名新颖性审计都认为没有近似先行工作。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/ArtKanke/rTaste/blob/641f2c6d23ce50da59f57e1bb36220cc98d38146/README.md",
+          "https://huggingface.co/datasets/ArtKanke/rTaste/blob/95a452de101ec1c3a9e05684abb4a96ab55b5d97/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；指标定义",
+        "finding": "初审线索，原链接或范围待复核。论文确认审计结果及排序研究问题，但未能核实卡片列出的 sound/valuable/new 判定阈值、主指标聚合方式和 higher 方向。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+    }
+  ]
+}

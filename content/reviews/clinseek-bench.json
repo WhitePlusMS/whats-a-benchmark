@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "clinseek-bench",
+  "reviewedAt": "",
+  "contentSha256": "70a8abf56f2ff4269d59733b6b86140e316e0f656e1fe1bf8be16d6d080998b7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用预先选好的证据，或让 AI 自行检索预测截止时间前的病历，回答同一问题。部分题还可检索关联胸片。仅用于研究。",
+        "task": "在限定病历时间范围内查找足够的证据，再回答给定问题。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.20176",
+          "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+        ]
+      },
+      "observed": {
+        "location": "原始论文摘要与官方项目的 Oracle evidence / ClinSeekAgent 对比",
+        "finding": "设置包括提供选定证据和让代理从截止点前病历自行查找，资料在部分病例中包括胸片。任务要求基于找到的材料答同一评测问题。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.20176",
+        "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "精选证据设置提供任务问题和筛选后的证据；主动检索设置提供任务问题、患者标识、预测时间和检索工具，MM 分支可查关联胸片。",
+        "output": "按题目指定的格式提交最终答案，评分时再将作答归一化。",
+        "environment": "任务可比较人工精选证据与借助作者工具检索原始病历的两种设置。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.20176",
+          "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+          "https://arxiv.org/html/2605.20176v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务契约",
+        "finding": "官方定义为同题配对 Curated Input 与主动检索；后者输入任务、患者标识和预测时间，输出答案。卡片所述“标签集合”未获普遍支持，样例也含文本答案。"
+      },
+      "evidence": [
+        "https://ucsc-vlaa.github.io/ClinSeekAgent/"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Text：1,800 题、13 类；MM：989 题、6 类。",
+        "disclosure": "partial",
+        "scale": [
+          "Text：1,800 题、13 类；MM：989 题、6 类。"
+        ],
+        "splits": [
+          "Text 与 MM；同题可分别用精选证据、主动检索两种协议。"
+        ],
+        "fields": [
+          "问题、参考标签、查询时间范围和证据定位。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.20176",
+          "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+          "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据规模与协议",
+        "finding": "官方数据卡确认 Text 1,800题/13类、MM 989题/6类；每题有两种配对设置。给出的是样本量与协议，不是训练/验证划分。",
+        "scaleNumbers": [
+          "1800",
+          "13",
+          "989",
+          "6"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "题目元数据可查；完整执行需要依规取得 MIMIC 系列病历与影像，数据卡不分发底层资料。"
+        ],
+        "url": "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.20176",
+          "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+          "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+        ]
+      },
+      "observed": {
+        "location": "官方 Hugging Face 数据卡 Required source datasets 与运行入口",
+        "finding": "公开启始数据含任务元数据；完整执行需按官方说明获取 MIMIC 系列临床记录和影像。底层资料通过上游入口供获准用户访问。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "作者代码或元数据的许可不覆盖受控病历与原始图像。",
+        "scope": "本站保留可公开的同题任务、出参和核验事实，不提供患者资料。",
+        "boundaries": [
+          "题目元数据可查；完整执行需要依规取得 MIMIC 系列病历与影像，数据卡不分发底层资料。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.20176",
+          "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+          "https://huggingface.co/datasets/UCSC-VLAA/ClinSeek-Bench",
+          "https://arxiv.org/html/2605.20176v1#A6.F11",
+          "https://arxiv.org/html/2605.20176v1#A6.F12"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 70",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2605.20176v1#A6.F11",
+        "https://arxiv.org/html/2605.20176v1#A6.F12"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示作者论文同一条住院时长测试轨迹的去标识节选；病例与原图不转载。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2605.20176v1#A6.F11",
+          "https://arxiv.org/html/2605.20176v1#A6.F12"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · §3.1、附录 F.2 Figures 11–12",
+        "finding": "原论文 §3.1 成对保留题目和标签，比较精选输入与主动取证，包含 1,800 个纯文本例和 989 个多模态例。附录 F.2 图 12 的最终提交是 yes，图中明确标为与 gold 一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2605.20176v1#A6.F11",
+        "https://arxiv.org/html/2605.20176v1#A6.F12"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "逐题 F1 的平均值",
+        "description": "先将每题的作答归一化，再与参考答案计算 F1，最后跨题取平均；单标签题各提交一个答案时等价于按是否匹配计准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.20176",
+          "https://ucsc-vlaa.github.io/ClinSeekAgent/",
+          "https://arxiv.org/html/2605.20176v1"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 §3 与附录 D 的指标定义",
+        "finding": "对每条归一化后的答案和参考集合计算样本 F1，再跨题平均。单标签且各提交一个答案时，F1 等价于是否匹配。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2605.20176v1"
+      ],
+      "reason": null
+    }
+  ]
+}

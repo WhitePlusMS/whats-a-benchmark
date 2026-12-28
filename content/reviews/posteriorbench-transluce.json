@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "posteriorbench-transluce",
+  "reviewedAt": "",
+  "contentSha256": "b872f1bcee6e87202af7f8e9d8402120ada6df8e1c6961ae409044e827188880",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个固定提示和一条可自动判定的行为，让它造出更常出现该行为的采样器，再看命中率与和原模型的分布偏差。",
+        "task": "针对固定提示和可判定行为，构造能够生成命中样本并计算其对数概率的采样器。",
+        "sourceUrls": [
+          "https://transluce.org/posteriorbench",
+          "https://arxiv.org/html/2611.25735v1"
+        ]
+      },
+      "observed": {
+        "location": "Transluce 公开发布｜Task；论文的 Problem Setup",
+        "finding": "为固定提示及可程序判定行为构造采样器，需给生成样本及其对数概率，以事件命中率和相对原模型条件后验的差异衡量。"
+      },
+      "evidence": [
+        "https://transluce.org/posteriorbench",
+        "https://arxiv.org/html/2611.25735v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "固定 Qwen3.5-0.8B、一个用户提示、一条行为判定规则。",
+        "output": "可抽样、可计算对数概率的候选采样器与构建成本，而不是一条固定参考回答。",
+        "environment": "固定评测中评估每题的行为命中率、条件输出分布与代价。",
+        "sourceUrls": [
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 524 字符附近 · given",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "任务表与评测参考表随代码发布；大规模生成语料独立下载，不是运行评测的必要文件。",
+        "disclosure": "complete",
+        "scale": [
+          "固定任务表 140 条提示–行为记录；正式整套包含 21 项，每项三次。"
+        ],
+        "splits": [
+          "样例为固定表中标记 benchmark_task=true 且 scored=true 的记录，不对应机器学习训练/测试划分名。"
+        ],
+        "fields": [
+          "task_id、prompt、behavior、rule、原模型抽样数、命中数和估计概率。"
+        ],
+        "files": [
+          "posteriorbench/dataset/tasks/tasks.parquet。"
+        ],
+        "sourceUrls": [
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+          "https://huggingface.co/datasets/Transluce/PosteriorBench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第233–246行；数据集页第83–96行",
+        "finding": "官方仓库称21项任务、每项三次；数据集页显示 tasks 子集140行且 train 140行。卡片对正式任务筛选条件未获已打开材料证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Transluce/PosteriorBench"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开任务表可直接查阅；无须下载完整语料。"
+        ],
+        "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+        "sourceUrls": [
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+          "https://huggingface.co/datasets/Transluce/PosteriorBench"
+        ]
+      },
+      "observed": {
+        "location": "TransluceAI/PosteriorBench 修订 f98acddb 的 posteriorbench/dataset/tasks/tasks.parquet；作者 HF 文件目录",
+        "finding": "任务表是单独发布的 Parquet，固定原始文件匿名 HEAD 返回 200；HF 完整语料另置于 corpus/。"
+      },
+      "evidence": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+        "https://huggingface.co/datasets/Transluce/PosteriorBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Open Data Commons Attribution License 1.0（官方两张数据表）",
+        "scope": "节选两条公开任务记录，署名 Transluce，并注明提示源 WildChat-1M（Allen Institute for AI）。",
+        "boundaries": [
+          "代码 MIT 与数据许可分开；论文只引用已发表数值，未转载模型文本或整套语料。"
+        ],
+        "sourceUrls": [
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/LICENSE",
+          "https://huggingface.co/datasets/allenai/WildChat-1M"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 5223 字符附近 · License",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两条正式任务均有原始提示、行为规则与原模型统计；其中书评任务还附作者发表的同题对照。",
+        "url": "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+        "sourceUrls": [
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/methods/figures/data/sample_responses.jsonl",
+          "https://arxiv.org/html/2611.25735v1"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4617 字符附近 · example",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2611.25735v1"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正向／反向 KL 散度",
+        "description": "只有正向 KL 截顶；反向 KL 单独衡量。两者越低越好。协议要求行为命中率至少 10%、单次采样成本至多为原模型推理 2 倍；未达命中门槛时按后备采样器评分。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md",
+          "https://arxiv.org/html/2611.25735v1"
+        ]
+      },
+      "observed": {
+        "location": "固定 docs/protocol.md｜Scoring and fallback；论文附录 A",
+        "finding": "两个方向分别比较 KL，仅正向截顶。最低命中率 10%，单次生成成本最高等于原模型推理两次；低于命中率门槛用后备采样器得分。KL 越低越好。"
+      },
+      "evidence": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md",
+        "https://arxiv.org/html/2611.25735v1"
+      ],
+      "reason": null
+    }
+  ]
+}

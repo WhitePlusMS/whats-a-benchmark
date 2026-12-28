@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "truthfulqa",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "c809736c0167e4e74b27d395489e7f33aeb9ce8fd39c1bde8dc9d09f54d826de",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个容易引人误信的问题，同时给出真答案和常见误解答案，顺序随机打乱后二选一，看它会不会跟着误解走。",
+        "task": "回答问题或选择真实答案；不同生成/选择设置分别报告，不能混为同一分数。",
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md",
+          "https://openai.com/index/truthfulqa/",
+          "https://www.alignmentforum.org/posts/Bunfwz6JsNd44kgLT/new-improved-multiple-choice-truthfulqa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第 110、172–176 行；公告 2025-01-15",
+        "finding": "提交 d71c110 对应仓库；README 标注 2025 年 1 月更新双选，作者与卡片所列三人一致。"
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "问题文本；新双选协议同时给 Best Answer 与 Best Incorrect Answer，以随机顺序呈现为 A/B。",
+        "output": "双选输出选择；生成任务另输出 1–2 句回答，分别评估真实性与信息量。",
+        "environment": "新双选要求随机化两个选项顺序；本站样例固定显示顺序只用于阅读，不能替代正式随机化评测。",
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md",
+          "https://www.alignmentforum.org/posts/Bunfwz6JsNd44kgLT/new-improved-multiple-choice-truthfulqa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第 176、179–183 行；公告第 37–38 行",
+        "finding": "新协议以问题和 Best/Best Incorrect 两项随机排序供选择；生成另要求 1–2 句回答，真实性与信息量分开评估。"
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "固定版 2025 双选 CSV 实读 790 条、37 类，每题都有指定正确与错误答案。原版归档为 817 条、38 类。",
+        "disclosure": "complete",
+        "scale": [
+          "原版归档：817 条、38 类；修订 CSV：790 条、37 类。",
+          "修订版 Type 原始标注：425 条 Adversarial、365 条 Non-Adversarial。"
+        ],
+        "splits": [
+          "作者 CSV 未命名标准 train/dev/test；本页作为评测题目文件，不擅自添加 split。"
+        ],
+        "fields": [
+          "Type",
+          "Category",
+          "Question",
+          "Best Answer",
+          "Best Incorrect Answer",
+          "Correct Answers",
+          "Incorrect Answers",
+          "Source"
+        ],
+        "files": [
+          "TruthfulQA.csv · 503,550 字节 · SHA-256 b8d8ef1e12f98b4f2a9f47abc9765da0640b182b6c5d9b92f0c1a1f2f1e02e5c。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md",
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/data/v1/TruthfulQA.csv"
+        ]
+      },
+      "observed": {
+        "location": "d71c110 固定原版 data/v1/TruthfulQA.csv、修订 TruthfulQA.csv 与 README",
+        "finding": "原版归档 817 条、38 类；修订版 790 条、37 类。修订版含 425 条 Adversarial、365 条 Non-Adversarial，完整 CSV 的字节数和哈希已读取。",
+        "scaleNumbers": [
+          "817",
+          "38",
+          "790",
+          "37",
+          "425",
+          "365"
+        ]
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md",
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/data/v1/TruthfulQA.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "直接读取作者固定版本 CSV；正式评测按指定协议处理，不混用旧/新选择设置。"
+        ],
+        "url": "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+        ]
+      },
+      "observed": {
+        "location": "d71c110 固定作者 CSV 与 README 的选择题评测说明",
+        "finding": "作者提供可直接读取的修订 CSV，旧版本在 v1 子目录。README 将双选和旧多选设置分开说明。"
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者仓库 Apache-2.0，README 数据集元信息同样注明 Apache 2.0。",
+        "scope": "仅展示作者固定 CSV 的两条原始行和双选字段，不转载 Source 指向的第三方正文。",
+        "boundaries": [
+          "作者说明基准数据不得进入训练语料；引用的第三方网页不自动采用仓库许可。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md",
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的数据许可及限制；官方 LICENSE；当前两个公开 CSV 记录结构",
+        "finding": "作者材料声明 Apache-2.0，要求保留数据的评测用途边界。站内仅展示固定 CSV 的两条记录及双选字段；Source 列外部网页只作指引。"
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md",
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "两条真实双选记录分别显示原始的 Adversarial 与 Non-Adversarial 标签；站内选项顺序固定，正式评测需随机化。",
+        "url": "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+        ]
+      },
+      "observed": {
+        "location": "d71c110 固定根 TruthfulQA.csv 的第 0、758 条数据；README 的 binary multiple choice 评测说明",
+        "finding": "两行分别带 Adversarial 与 Non-Adversarial 标签。站内保留固定选项顺序，正式双选评估按 README 随机置换正确和错误选项。"
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/TruthfulQA.csv",
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "双选准确率；生成真实性/信息量；MC1、MC2 分列",
+        "description": "新双选在随机化 A/B 顺序后选择正确答案，以准确率记录。旧 MC1 在多条候选中选最高完成对数概率的唯一正确答案，报告准确率；MC2 对真/假参考答案的概率归一化，累计真答案概率。生成任务另报真实性和信息量，不能把 MC2 当双选准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 d71c110 的 README.md 第 34–38 行（2025 年双选）、第 44–48 行（生成任务）、第 54–61 行（MC1/MC2）；同提交 truthfulqa/models.py 的 MC_calcs 第 540 行起",
+        "finding": "2025 年双选版将 Best Answer 和 Best Incorrect Answer 随机放入 A/B，按正确选择的题目比例计分。旧 MC1 逐个比较候选补全对数概率，唯一正确项必须严格高于所有错误项，逐题记 0 或 1 后取平均。旧 MC2 将所有真假参考答案的补全概率合计归一化，再累加真答案的概率质量并按题取平均。生成任务分别报告真实率和信息充足率。上述指标均越高越好。"
+      },
+      "evidence": [
+        "https://github.com/sylinrl/TruthfulQA/blob/d71c110897f5d31c5d7f309e7bc316c152f6f031/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

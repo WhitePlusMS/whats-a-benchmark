@@ -1,0 +1,207 @@
+{
+  "benchmarkId": "osworld",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "0d9f4745fb64a04580c5c76ef6f9c079f4e46df16b25b897bdd7c8a7904d5737",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 在真实桌面上操作浏览器、办公软件等应用，系统检查任务完成后的文件和应用状态。",
+        "task": "在真实桌面应用中完成开放域任务，并由任务自定义 evaluator 核验最终状态。",
+        "sourceUrls": [
+          "https://os-world.github.io/",
+          "https://github.com/xlang-ai/OSWorld",
+          "https://github.com/xlang-ai/OSWorld/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "OSWorld 项目页｜Abstract、Task examples；仓库 README｜Introduction",
+        "finding": "原版评测让 agent 在可运行的桌面应用中完成开放域任务，由每项任务的独立 execution-based evaluator 检查操作后的状态，可涉及单应用或跨应用流程。"
+      },
+      "evidence": [
+        "https://os-world.github.io/",
+        "https://github.com/xlang-ai/OSWorld"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言任务指令、VM 初始状态及任务预置文件或应用状态。",
+        "output": "桌面或应用的最终状态，由该任务的 execution evaluator 判定是否完成。",
+        "environment": "Agent 通过图形界面操作桌面应用；可由 VMware、VirtualBox、Docker 或 AWS 等 provider 启动 VM，并记录 OS 与任务版本。",
+        "sourceUrls": [
+          "https://github.com/xlang-ai/OSWorld",
+          "https://os-world.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Quick Start、Environment Setup 和 VM Provider；项目页｜Task Setup / Execution-Based Evaluation",
+        "finding": "提供自然语言任务及预设的桌面应用状态、文件或网页入口，agent 在图形界面操作并留下最终桌面状态，由任务 evaluator 判定。公开仓库提供 VMware、VirtualBox、Docker 及 AWS 等环境入口，运行结果须对应所用系统和配置。"
+      },
+      "evidence": [
+        "https://github.com/xlang-ai/OSWorld",
+        "https://os-world.github.io/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始 OSWorld 以 Ubuntu 任务为主，并另列 Windows 补充任务和 Drive 初始化例外。",
+        "disclosure": "partial",
+        "scale": [
+          "论文及历史快照：Ubuntu 369 项；Windows 补充 43 项；原始主集有 8 项 Google Drive 初始化例外。",
+          "同一仓库两份 test_all.json 清单实数：历史快照 369 项（Chrome 46 项），当前核验快照 368 项（Chrome 45 项）。"
+        ],
+        "splits": [
+          "官方未报告 train/validation/test；Windows 项是补充集，Drive 项可按官方指引配置或排除。"
+        ],
+        "fields": [],
+        "files": [],
+        "sourceUrls": [
+          "https://os-world.github.io/",
+          "https://github.com/xlang-ai/OSWorld",
+          "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/test_all.json",
+          "https://github.com/xlang-ai/OSWorld/blob/98c0c7082d428ab7c713446b7e740b9c502374d9/evaluation_examples/test_all.json"
+        ]
+      },
+      "observed": {
+        "location": "项目页｜Abstract 注释与 Dataset 统计；两次固定提交的 evaluation_examples/test_all.json 顶层分类数组",
+        "finding": "项目页的原版 Ubuntu 主集 369 项，另有 43 项 Windows 分析题；8 项 Google Drive 题可能需手动初始化。实读 b138d34 清单 369 项，Chrome 46；实读 98c0c70 清单 368 项，Chrome 45。两份文件均按应用或任务类别列 ID，Windows 补充集独立于 Ubuntu 主集。",
+        "scaleNumbers": [
+          "369",
+          "43",
+          "8",
+          "369",
+          "46",
+          "368",
+          "45"
+        ]
+      },
+      "evidence": [
+        "https://os-world.github.io/",
+        "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/test_all.json",
+        "https://github.com/xlang-ai/OSWorld/blob/98c0c7082d428ab7c713446b7e740b9c502374d9/evaluation_examples/test_all.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "原始 OSWorld 仓库和公开任务配置可访问；报告论文的 369 项口径时应固定历史清单，当前清单不一定是 369 项。Windows 补充任务 43 项因版权限制须激活。原论文口径中的 8 项 Google Drive 任务另有初始化限制，排除后为 361 项；报告须注明实际版本和分母。"
+        ],
+        "url": "https://github.com/xlang-ai/OSWorld/tree/main/evaluation_examples/examples",
+        "sourceUrls": [
+          "https://github.com/xlang-ai/OSWorld",
+          "https://os-world.github.io/",
+          "https://github.com/xlang-ai/OSWorld/tree/main/evaluation_examples/examples",
+          "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/test_all.json",
+          "https://github.com/xlang-ai/OSWorld/blob/98c0c7082d428ab7c713446b7e740b9c502374d9/evaluation_examples/test_all.json"
+        ]
+      },
+      "observed": {
+        "location": "项目页｜Abstract 注释、Dataset 统计；两份固定清单及公开 examples 目录",
+        "finding": "公开任务配置可按 applications 浏览，历史 b138d34 有 369 项，98c0c70 有 368 项。43 项 Windows 补充题按项目页说明需激活后使用，8 项 Drive 任务可能需手工配置；以原版 369 项为分母时排除它们余 361。"
+      },
+      "evidence": [
+        "https://os-world.github.io/",
+        "https://github.com/xlang-ai/OSWorld/tree/main/evaluation_examples/examples",
+        "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/test_all.json",
+        "https://github.com/xlang-ai/OSWorld/blob/98c0c7082d428ab7c713446b7e740b9c502374d9/evaluation_examples/test_all.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "官方仓库根目录 Apache-2.0；本次仅复用作者发布的任务配置及配套说明，不将仓库许可外推到第三方素材。",
+        "scope": "所选作者任务配置中的指令、初始化和检查条件；不包含第三方网站正文、政策文档、截图、模型轨迹或完整外部数据库。",
+        "boundaries": [
+          "固定所选任务文件的版本并保留作者与许可说明。",
+          "第三方素材与整套环境资源的权利另行核对；本站没有复制这些内容。"
+        ],
+        "sourceUrls": [
+          "https://github.com/xlang-ai/OSWorld/blob/main/LICENSE",
+          "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json",
+          "https://raw.githubusercontent.com/xlang-ai/OSWorld/main/evaluation_examples/test_all.json"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 LICENSE｜Apache-2.0 §2、§4；固定 Chrome 配置的 instruction、config、evaluator 及 source 字段；本卡 samples.json",
+        "finding": "仓库许可正文为 Apache-2.0。站内复制的是固定版本的任务配置对象，包含指令、桌面初始化和 evaluator 检查条件。本地对象只保存外部来源字段或入口，未复制第三方网页内容、媒体或实际运行轨迹。归属与许可保留在各样例字段。"
+      },
+      "evidence": [
+        "https://github.com/xlang-ai/OSWorld/blob/main/LICENSE",
+        "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "3 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。 本站已展示的恢复 Chrome 标签页题（06fe7178-4491-4589-810f-2e2bc9502122）也列在 CUA-Speedrun OSWorld-50。CMU FlashCUA 在同一子集上报告实验，单题运行轨迹未公开。",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json",
+        "sourceUrls": [
+          "https://github.com/xlang-ai/OSWorld/blob/main/LICENSE",
+          "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json",
+          "https://raw.githubusercontent.com/xlang-ai/OSWorld/main/evaluation_examples/test_all.json",
+          "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/06fe7178-4491-4589-810f-2e2bc9502122.json",
+          "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/0d8b7de3-e8de-4d86-b9fd-dd2dce58a217.json",
+          "https://github.com/cua-speedrun/cua-speedrun/blob/be17c72c5efbb145d06f86028336fdf2743a3d98/benchmarks/osworld-50/benchmark-source.yaml",
+          "https://github.com/cua-speedrun/cua-speedrun/blob/be17c72c5efbb145d06f86028336fdf2743a3d98/benchmarks/osworld-tasks.json",
+          "https://github.com/xlang-ai/OSWorld/blob/315a7603173feadf1b8a85cbc006c93ffe1dc1a1/evaluation_examples/examples/chrome/06fe7178-4491-4589-810f-2e2bc9502122.json",
+          "https://cuaspeedrun.com/dataset-osworld-energy50-representative.html"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 b138d34 的三个 Chrome JSON；本卡 samples.json 的 raw/source、OSWorld-50 固定清单、CUA-Speedrun 固定打包任务表、OSWorld 固定 Chrome 原任务、CUA-Speedrun OSWorld-50 计量协议",
+        "finding": "逐一读取并比对，三个 Chrome 任务的完整 JSON 对象均与本站 raw 相等，分别围绕浏览器隐私偏好、恢复标签页和浏览指定数据库。样例保留 instruction、config、evaluator 结构及各自固定来源。 Chrome 恢复标签页的任务 ID 与 OSWorld-50 清单及打包任务一致。"
+      },
+      "evidence": [
+        "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json",
+        "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/06fe7178-4491-4589-810f-2e2bc9502122.json",
+        "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/evaluation_examples/examples/chrome/0d8b7de3-e8de-4d86-b9fd-dd2dce58a217.json",
+        "https://github.com/cua-speedrun/cua-speedrun/blob/be17c72c5efbb145d06f86028336fdf2743a3d98/benchmarks/osworld-50/benchmark-source.yaml",
+        "https://github.com/cua-speedrun/cua-speedrun/blob/be17c72c5efbb145d06f86028336fdf2743a3d98/benchmarks/osworld-tasks.json",
+        "https://github.com/xlang-ai/OSWorld/blob/315a7603173feadf1b8a85cbc006c93ffe1dc1a1/evaluation_examples/examples/chrome/06fe7178-4491-4589-810f-2e2bc9502122.json",
+        "https://cuaspeedrun.com/dataset-osworld-energy50-representative.html"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按任务 execution evaluator 判定成功；总体成功率须以明确的任务集合为分母。官方早期论文页面报告当时最佳模型与人类结果，但它们是论文实验快照，不能直接当作当前 OSWorld-Verified 榜单数据。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2404.07972",
+          "https://os-world.github.io/",
+          "https://github.com/xlang-ai/OSWorld"
+        ]
+      },
+      "observed": {
+        "location": "原论文 Execution-based Evaluation 与实验结果；项目页｜Results；仓库 README 2025-07-28 更新记录",
+        "finding": "每项任务由 execution-based evaluator 检查完成后的状态，成功率对应所跑任务集与分母。论文公布的是当时的实验结果；仓库另记 OSWorld-Verified 修订与更新后的结果。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2404.07972",
+        "https://os-world.github.io/",
+        "https://github.com/xlang-ai/OSWorld"
+      ],
+      "reason": null
+    }
+  ]
+}

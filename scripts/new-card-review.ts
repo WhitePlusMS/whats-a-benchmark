@@ -57,6 +57,14 @@ const reviewSchema = z.strictObject({
   results: z.array(resultSchema).length(fields.length),
 });
 
+// 待补证记录可以没有核验日或外部证据。发布仍只接受上面的完整格式。
+const workingReviewSchema = reviewSchema.extend({
+  reviewedAt: z.union([z.literal(""), z.iso.date()]),
+  results: z.array(resultSchema.extend({
+    evidence: z.array(resultSchema.shape.evidence.element),
+  })).length(fields.length),
+});
+
 // 状态切换与排序不改变事实。其余字段（包括版本、样例和解读）变动后须重新审读。
 function fingerprint(entry: ContentEntry) {
   const { status, archiveNote, order, ...content } = entry;
@@ -79,12 +87,35 @@ export function reviewTemplate(entry: ContentEntry) {
   };
 }
 
+// 只用于定位变化。核验结论、证据和整卡指纹仍由 checkReview 校验。
+export function reviewChanges(entry: ContentEntry, input: unknown) {
+  const review = workingReviewSchema.parse(input);
+  if (review.benchmarkId !== entry.id) throw new Error("核验记录的卡片 ID 不一致");
+  const claims = new Map(review.results.map(({ field, claim }) => [field, claim]));
+  if (claims.size !== fields.length) throw new Error("核验字段重复或缺失");
+  const changed = fields.filter((field) => !isDeepStrictEqual(entry[field], claims.get(field)));
+  // 用旧主张和核验日还原已知部分。剩余差异包括版本、样例正文和编辑日期等。
+  const previous = { ...entry, ...Object.fromEntries(claims), verifiedAt: review.reviewedAt || entry.verifiedAt };
+  const outstanding = review.results.filter((item) => item.status !== "passed")
+    .map(({ field, status, reason }) => ({ field, status, reason }));
+  return {
+    changed,
+    dateChanged: !!review.reviewedAt && entry.verifiedAt !== review.reviewedAt,
+    otherChanges: fingerprint(previous) !== review.contentSha256,
+    ...(outstanding.length ? { outstanding } : {}),
+  };
+}
+
+export function reviewEntry(directory: string, card: Record<string, unknown>) {
+  const candidate: Record<string, unknown> = { ...card, status: "published" };
+  delete candidate.archiveNote;
+  return projectBenchmark(candidate, readBenchmarkSamples(directory));
+}
+
 export async function prepareReview(root: string, id: string) {
   return withContentWorkspaceLock(root, async () => {
     const { directory, card } = await readDirectoryCard(root, id);
-    const candidate: Record<string, unknown> = { ...card, status: "published" };
-    delete candidate.archiveNote;
-    const entry = projectBenchmark(candidate, readBenchmarkSamples(directory));
+    const entry = reviewEntry(directory, card);
     const reviews = join(directory, "..", "..", "reviews");
     if (!(await requireContentPath(reviews, "directory", true))) await mkdir(reviews);
     const path = join(reviews, id + ".json");
@@ -103,18 +134,38 @@ export function checkReview(entry: ContentEntry, input: unknown) {
   const review = reviewSchema.parse(input);
   if (review.benchmarkId !== entry.id || review.reviewedAt !== entry.verifiedAt)
     throw new Error("核验记录的卡片 ID 或核验日期不一致");
+  checkFields(entry, review.results, false);
+  if (review.contentSha256 !== fingerprint(entry)) throw new Error("卡片内容已变更，请重新核验");
+}
+
+// 历史卡保留未决项时，已采纳的证据仍须满足正式发布的逐项要求。
+export function checkPendingReview(entry: ContentEntry, input: unknown) {
+  const review = workingReviewSchema.parse(input);
+  if (review.benchmarkId !== entry.id || review.reviewedAt !== "" || review.contentSha256 !== fingerprint(entry))
+    throw new Error("历史待核记录与卡片不一致，或误填了完成日期");
+  if (review.results.every((result) => result.status === "passed"))
+    throw new Error("请结束历史豁免并按完整记录核验");
+  checkFields(entry, review.results, true);
+}
+
+function checkFields(entry: ContentEntry, results: z.infer<typeof reviewSchema>["results"], allowPending: boolean) {
   const seen = new Set<string>();
-  for (const { field, status, evidence, observed, claim, reason } of review.results) {
+  for (const { field, status, evidence, observed, claim, reason } of results) {
     if (seen.has(field)) throw new Error(field + " 核验重复，存在缺项");
     seen.add(field);
-    if (status !== "passed" || reason !== null)
+    if (!evidence.every((url) => entry[field].sourceUrls.includes(url)))
+      throw new Error(field + " 核验依据未登记在该字段的来源中");
+    if (allowPending && status !== "passed") {
+      if (!reason) throw new Error(field + " 缺少待核原因");
+      if (!isDeepStrictEqual(claim, entry[field])) throw new Error(field + " 与待核主张不一致");
+      continue;
+    }
+    if (status !== "passed" || reason !== null || evidence.length === 0)
       throw new Error(field + " 核验未通过，请先解决或移除未证实的主张");
     if (genericLocations.has(observed.location.trim()))
       throw new Error(field + " 核验位置过于笼统，请写明具体来源位置");
     if (genericFindings.has(observed.finding.trim()))
       throw new Error(field + " 核验结论过于笼统，请写明具体事实");
-    if (!evidence.every((url) => entry[field].sourceUrls.includes(url)))
-      throw new Error(field + " 核验依据未登记在该字段的来源中");
     if (field === "dataProfile") {
       // 由核验人独立录入，模板不从主张复制实测值。保留小数和数字出现顺序。
       const numbers = entry.dataProfile.scale.flatMap((line) =>
@@ -127,5 +178,4 @@ export function checkReview(entry: ContentEntry, input: unknown) {
     }
     if (!isDeepStrictEqual(claim, entry[field])) throw new Error(field + " 与已核验主张不一致");
   }
-  if (review.contentSha256 !== fingerprint(entry)) throw new Error("卡片内容已变更，请重新核验");
 }

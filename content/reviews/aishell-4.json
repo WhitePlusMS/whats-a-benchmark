@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "aishell-4",
+  "reviewedAt": "",
+  "contentSha256": "b56e7bdaf24e94ad1b6f5388f642692cb6a4ee099aed339bf522d67c3af44832",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "真实的普通话会议里，有人停顿、插话，也有背景噪声。这套录音可用来研究怎样听清、分开并转写多人发言。",
+        "task": "用多人会议录音做语音增强、语音分离、语音识别或说话人分段。站内样例展示语音活动检测（VAD），也就是判断何时有人说话。",
+        "sourceUrls": [
+          "https://www.aishelltech.com/aishell_4",
+          "https://arxiv.org/abs/2104.03603v1",
+          "https://www.openslr.org/111/"
+        ]
+      },
+      "observed": {
+        "location": "AISHELL-4 论文 v1 摘要与 OpenSLR 语料介绍；站内同源 VAD 样例结构",
+        "finding": "真实多人与背景噪声会议可用于增强、分离、识别及说话人分段。站内 VAD 样例只对应检测片段中是否存在讲话。"
+      },
+      "evidence": [
+        "https://www.aishelltech.com/aishell_4",
+        "https://arxiv.org/abs/2104.03603v1",
+        "https://www.openslr.org/111/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "会议音频。原始语料记录 8 通道；站内试听选取其中 1 个通道。",
+        "output": "按任务输出增强或分离后的音频、转写文本，或标出每个人的发言区间。VAD 示例只标有没有人在说话。",
+        "environment": "原始会议按 8 通道录制并附标注。站内 VAD 示例用 14 秒单通道片段对应原始标注。",
+        "sourceUrls": [
+          "https://www.openslr.org/111/",
+          "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务输入、输出及样例输入形式",
+        "finding": "八通道会议录音与语音活动标注有原始来源支持；Qwen文档称Tiny每160毫秒输出因果VAD判断。单通道14秒样例及其与评测处理一致性未证实。"
+      },
+      "evidence": [
+        "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "211 场真实录制会议，约 120 小时；提供音频、时间标注和转录。",
+        "disclosure": "complete",
+        "scale": [
+          "211 场会议，约 120 小时：191 场训练会议（107.50 小时），20 场测试会议（12.72 小时）。"
+        ],
+        "splits": [
+          "官方有大型、中型、小型会议室训练档案和单独的 test 档案；此案例取自 test。",
+          "发布方规格注明训练与测试没有共同录音场地，但有一位说话人出现在两边，不能称为完全说话人隔离。"
+        ],
+        "fields": [
+          "此案例使用 FLAC 和 RTTM 的起点、时长字段。"
+        ],
+        "files": [
+          "原测试档案为 test.tar.gz；此条固定为 S_R004S03C01 的 FLAC 和 RTTM。"
+        ],
+        "sourceUrls": [
+          "https://www.openslr.org/111/",
+          "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf",
+          "https://aishell-4.oss-cn-hangzhou.aliyuncs.com/AISHELL-4%20Data-Specification.pdf#page=1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 总体规模、训练/测试划分、样例文件",
+        "finding": "211场、约120小时及191场训练/20场评估获论文与规格支持；原始资料称evaluation，OpenSLR提供test档案。单条S_R004S03C01确属该固定test目录未能直接打开核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://www.openslr.org/111/"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "原始会议档案可公开下载；站内仅提供一小段同源音频。"
+        ],
+        "url": "https://www.openslr.org/111/",
+        "sourceUrls": [
+          "https://www.openslr.org/111/",
+          "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf"
+        ]
+      },
+      "observed": {
+        "location": "OpenSLR SLR111 的训练与测试公开档案；站内测试片段来源",
+        "finding": "原始会议档案包括独立测试压缩包并公开下载。站内使用从指定测试会议提取的一小段试听。"
+      },
+      "evidence": [
+        "https://www.openslr.org/111/",
+        "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "OpenSLR SLR111 标为 CC BY-SA 4.0；AISHELL 公司介绍页标为 CC BY-NC-SA 4.0。两个入口的许可标注不同，本站仅作非商业学习展示，不据此确认商业复用权。",
+        "scope": "只展示同一测试会议前 14 秒的第 1 通道以及片段内的两条 RTTM 标注；声明裁切、单通道提取与 MP3 转码，保留署名与相同方式共享的要求。",
+        "boundaries": [
+          "不发布整场录音或转录。"
+        ],
+        "sourceUrls": [
+          "https://www.openslr.org/111/",
+          "https://creativecommons.org/licenses/by-sa/4.0/",
+          "https://www.aishelltech.com/aishell_4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 指定测试片段、许可及改编说明",
+        "finding": "OpenSLR及语料规格标注CC BY-SA 4.0，允许依条款分享及改编并要求署名、相同方式共享；但指定HF RTTM和音频文件页无法访问，无法核实其文件内容、快照及许可是否覆盖该具体案例。"
+      },
+      "evidence": [
+        "https://www.openslr.org/111/",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内可试听同条录音，并核对参考标注。",
+        "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · aishell-4 / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "流式 VAD 示例的 F1、召回率等",
+        "description": "Qwen-Audio-3.1-Jev-Tiny 每收到 160 毫秒音频就根据已有音频判断是否有人说话。160 毫秒是音频步长，实测推理延迟需另测。这项流式 VAD 评测中，F1、召回率、准确率和 ROC AUC 越高越好，EER 越低越好。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming",
+          "https://arxiv.org/abs/2104.03603v1"
+        ]
+      },
+      "observed": {
+        "location": "Qwen Audio Benchmark Results 的 streaming VAD 表与步长注释",
+        "finding": "Tiny 每次获得 160 毫秒输入后进行因果判断，160 毫秒是步长。准确率、F1、召回率及 ROC AUC 越高越好，EER 越低越好。"
+      },
+      "evidence": [
+        "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming"
+      ],
+      "reason": null
+    }
+  ]
+}

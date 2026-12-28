@@ -1,0 +1,173 @@
+{
+  "benchmarkId": "autoresearchexam",
+  "reviewedAt": "",
+  "contentSha256": "04d4b1a823aca06f0c610a69f89a7b99c3b405f33776a3f529ca39f11c000832",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给智能体机器学习研究题，让它在 24 小时里反复实验改代码，每次提交只看到验证分，最后用没见过的测试集算成绩。",
+        "task": "在给定问题和实验约束下提出方案，迭代代码并提交候选。",
+        "sourceUrls": [
+          "https://benchmarks.bespokelabs.ai/autoresearchexam/",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam"
+        ]
+      },
+      "observed": {
+        "location": "Bespoke Labs 官方 AutoResearchExam 的 Overview 与实验设计段",
+        "finding": "给 agent 开放式机器学习研究任务，在 24 小时窗口迭代候选代码。反馈使用公开验证口径，最终以独立隐藏留出测试评价。"
+      },
+      "evidence": [
+        "https://benchmarks.bespokelabs.ai/autoresearchexam/",
+        "https://huggingface.co/datasets/bespokelabs/AutoResearchExam"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务说明、起始文件及用于调试或开发的公开输入。",
+        "output": "提交满足每题接口要求的代码，由验证器在留出数据上评分。",
+        "environment": "首发实验窗口为 24 小时。可见验证反馈与密封测试成绩分开。",
+        "sourceUrls": [
+          "https://benchmarks.bespokelabs.ai/autoresearchexam/",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/instruction.md",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/tests/finalize.py"
+        ]
+      },
+      "observed": {
+        "location": "官方 Overview 的验证与隐藏测试规则；固定案例 instruction.md 的 Inputs、Submission format",
+        "finding": "任务有说明、可开发输入和明确提交接口。agent 获得验证集反馈而不直接访问隐藏评分测试，首发实验设置 24 小时。"
+      },
+      "evidence": [
+        "https://benchmarks.bespokelabs.ai/autoresearchexam/",
+        "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/instruction.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "各研究任务分别分发指令、环境和验证器。",
+        "disclosure": "partial",
+        "scale": [
+          "29 项作者任务。"
+        ],
+        "splits": [
+          "本例分公开 examples 和密封评分点云。"
+        ],
+        "fields": [
+          "样例清单记录 id、file、n 和 k。"
+        ],
+        "files": [
+          "作者发布指令、公开点云和最终评分脚本。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/instruction.md",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/environment/app/data/examples/manifest.json",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/tests/finalize.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者仓库 README；固定版本 manifest.json 不可访问",
+        "finding": "作者仓库确认29项、公开验证与私有测试分开；本例公开清单字段、点云样例及密封点云的具体划分未证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bespokelabs/AutoResearchExam"
+      ],
+      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者任务文件直接公开；固定版本的样例输入可分别读取。"
+        ],
+        "url": "https://huggingface.co/datasets/bespokelabs/AutoResearchExam",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam"
+        ]
+      },
+      "observed": {
+        "location": "官方 HF Files 及各任务的 environment 目录",
+        "finding": "匿名发布无闸门，文件清单覆盖实际任务配置、输入及相应环境资料；资源按各固定任务目录读取。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bespokelabs/AutoResearchExam"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（作者发布的任务数据与材料）。",
+        "scope": "本站仅展示同题作者指令、公开调试点云及其清单的一小部分。",
+        "boundaries": [
+          "不把公开调试数据当作最终评分集；不转载第三方品牌资产或密封评估内容。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/LICENSE",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示公开原任务的具体输入、交付要求和同题验证条件。",
+        "url": "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/instruction.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/instruction.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1173 字符附近 · Example",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "AUARC",
+        "description": "跟踪按可见验证分选定的最佳提交在密封测试上的表现；以实验窗口归一化其随时间的曲线面积，衡量进展速度及最终质量。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://benchmarks.bespokelabs.ai/autoresearchexam/",
+          "https://huggingface.co/datasets/bespokelabs/AutoResearchExam/blob/2cfd41b022b5effec2ab9e9df9045afb6a1cc312/tasks/carps-star-discrepancy-subset-select/tests/finalize.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方页第43–48、101–108行",
+        "finding": "AUARC按时间加权隐藏测试奖励并除以运行时长，越早提升贡献越大；官方说明各题原始指标方向可能不同，再映射为奖励，故卡片的“higher”适用于归一化AUARC。"
+      },
+      "evidence": [
+        "https://benchmarks.bespokelabs.ai/autoresearchexam/"
+      ],
+      "reason": null
+    }
+  ]
+}

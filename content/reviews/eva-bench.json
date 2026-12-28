@@ -1,0 +1,192 @@
+{
+  "benchmarkId": "eva-bench",
+  "reviewedAt": "",
+  "contentSha256": "7f88f27458e3d4fe551ace504d389a61870c07e056c727649bc011d36bad763d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "接听模拟来电并办理机票、技术支持或人事事务，既看事情是否办成，也在噪声中测试对话表现。",
+        "task": "语音智能体通过模拟多轮电话对话、按需调用场景数据库工具完成用户目标；发布方测量任务准确性、回答忠实度和语音交互体验。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.13841",
+          "https://github.com/ServiceNow/eva",
+          "https://github.com/ServiceNow/eva/blob/main/docs/data.md"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要；官方 EVA README 的 Evaluation、Scenarios",
+        "finding": "语音代理通过模拟电话理解任务、调用场景工具并回应；发布方从任务准确性及通话体验两个方面评分，也在语音扰动条件下评测。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.13841",
+        "https://github.com/ServiceNow/eva"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "模拟来电者按企业场景的目标、决策树和人物设定发起通话。受测智能体接收实时语音并可调用该场景的业务工具。",
+        "output": "智能体语音回复与任务处理结果；评价包含EVA-A（准确性）和EVA-X（体验）复合指标。",
+        "environment": "论文端到端语音智能体评测框架；需依照其对话模拟、验证和评分实现运行。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.13841",
+          "https://github.com/ServiceNow/eva"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.1–3.2；官方仓库 README",
+        "finding": "论文描述按目标、决策树和 persona 驱动的实时语音多轮模拟，智能体可调用工具；EVA-A 衡量准确性，EVA-X 衡量体验。卡片把输入说成已生成语音对话，易与场景输入及运行产物混淆。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.13841"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "ServiceNow 官方仓库公开了航空客服、IT 服务管理和医疗人事三个领域的结构化场景，共 213 条，与论文报告的场景总数一致。这些是用于模拟的对话目标、场景状态与验收条件，不是语音录音或评测运行轨迹。",
+        "disclosure": "complete",
+        "scale": [
+          "论文报告 213 个场景，覆盖 3 个企业领域；官方仓库三个公开场景文件共 213 条。"
+        ],
+        "splits": [
+          "航空客服：50 条；IT 服务管理（ITSM）：80 条；医疗人事（Medical HR）：83 条。"
+        ],
+        "fields": [
+          "id",
+          "user_goal",
+          "user_config",
+          "scenario_context",
+          "ground_truth",
+          "expected_flow（航空文件）"
+        ],
+        "files": [
+          "airline_dataset.json",
+          "itsm_dataset.json",
+          "medical_hr_dataset.json"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.13841",
+          "https://github.com/ServiceNow/eva",
+          "https://github.com/ServiceNow/eva/blob/main/docs/data.md",
+          "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/data/airline_dataset.json",
+          "https://github.com/ServiceNow/eva/tree/main/data"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.1、§4.1；官方仓库 data 目录",
+        "finding": "论文确认 213 个场景、3 个领域；扰动实验抽取 90 条、每领域 30 条。已访问官方 data 目录仅能确认三个数据文件存在，未能核实卡片所列 50/80/83 数量及其具体提交版。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.13841",
+        "https://github.com/ServiceNow/eva/tree/main/data"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开场景文件可直接读取；复现实验还需按官方框架配置模型、语音服务和扰动条件。"
+        ],
+        "url": "https://github.com/ServiceNow/eva/tree/main/data",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.13841",
+          "https://github.com/ServiceNow/eva",
+          "https://github.com/ServiceNow/eva/tree/main/data",
+          "https://github.com/ServiceNow/eva/blob/main/docs/data.md",
+          "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/data/airline_dataset.json"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 5852 字符附近 · access to",
+        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/ServiceNow/eva"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT License in the sampled ServiceNow/eva repository, copyright ServiceNow (2026). The sampled airline task JSON is distributed in this repository.",
+        "scope": "Only the selected airline_dataset task fields; no voice recordings or third-party assets are included.",
+        "boundaries": [
+          "The actual task scenario database, trace and fields not needed for the example are omitted; no separate audio license is inferred."
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.13841",
+          "https://github.com/ServiceNow/eva",
+          "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "ServiceNow/eva 固定 LICENSE 与同发行 airline 任务 JSON",
+        "finding": "ServiceNow 2026 MIT 根许可与同发行任务数据均可定位。当前一条只投影作者发布的任务标识、目标及预期流程，没有音频或第三方站点素材。"
+      },
+      "evidence": [
+        "https://github.com/ServiceNow/eva",
+        "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+        "url": "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/data/airline_dataset.json",
+        "sourceUrls": [
+          "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/data/airline_dataset.json"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/eva-bench/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；eva-airline-1-1-2",
+        "finding": "当前本站样例的所选字段与作者源文件首行一致；本地未附外部完整环境。"
+      },
+      "evidence": [
+        "https://github.com/ServiceNow/eva/blob/2918ca6ef5cd1726143e0c6da785058a4420303a/data/airline_dataset.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "EVA-A（准确性）与 EVA-X（体验）复合分数",
+        "description": "EVA-A 检查任务完成、信息忠实度与关键实体语音保真，EVA-X 检查简洁度、对话推进与轮次时序。一次通话须在对应组的三项指标上分别达到各自门槛，才算该组通过。pass@1 是试验通过比例，pass@k 是 k 次中至少通过一次的场景比例，pass^k 对每个场景的试验通过率取 k 次方后求平均，三者均越高越好。诊断指标（例如 STT WER、耗时、完成轮数）另行报告。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.13841",
+          "https://arxiv.org/html/2605.13841",
+          "https://github.com/ServiceNow/eva",
+          "https://github.com/ServiceNow/eva/blob/main/docs/metrics/README.md",
+          "https://github.com/ServiceNow/eva/blob/main/docs/metrics/task_completion.md",
+          "https://github.com/ServiceNow/eva/blob/main/docs/metrics/stt_wer.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.2；官方 metrics README",
+        "finding": "论文定义 EVA-A/X 的逐项阈值及 pass@1、pass@k、pass^k；三者都是通过率类统计，数值越高表示通过表现越好。卡片把“归一化后按阈值计算”概括为复合指标，遗漏逐项门槛与多次试验口径。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.13841",
+        "https://arxiv.org/html/2605.13841"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

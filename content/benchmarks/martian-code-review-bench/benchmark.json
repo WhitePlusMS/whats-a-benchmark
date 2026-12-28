@@ -1,0 +1,131 @@
+{
+  "id": "martian-code-review-bench",
+  "status": "published",
+  "name": "Martian Code Review Bench",
+  "publisher": "Martian",
+  "kind": "original",
+  "categoryId": "coding",
+  "brandIds": [],
+  "order": 600,
+  "year": 2026,
+  "verifiedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://withmartian.com/post/code-review-bench-v0",
+      "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/code-review-bench/code-review-bench/tree/343ecc5b815904aea4a1063a898f2325b76f97d0",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/withmartian/code-review-benchmark/blob/2fe7cc4fb993801774b1d39ab7066be6105692b7/README.md",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s3",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实 PR 审查的线上与离线双轨",
+      "tags": [
+        "编程与软件工程",
+        "真实 PR 审查的线上与离线双轨"
+      ],
+      "version": "v0；固定数据与仓库分别标注",
+      "sourceLabels": {
+        "s1": "Martian 2026-02-26 首发",
+        "s2": "固定作者数据",
+        "s3": "固定仓 README"
+      },
+      "summary": "让工具审查真实代码改动，检查它能否找出参考问题，也看建议是否反映在开发者的后续修改里。",
+      "task": "真实公开 PR 的代码差异及相关上下文。带代码位置和说明的审查意见。",
+      "instructions": {
+        "input": "真实公开 PR 的代码差异及相关上下文。",
+        "output": "带代码位置和说明的审查意见。",
+        "environment": "固定离线参考集与持续更新的线上轨分开评估。"
+      },
+      "dataset": {
+        "summary": "固定数据含 50 个离线 PR、136 条参考意见；固定仓库说明为 50 个 PR、173 条意见。另有 1,135 条线上审查样本。",
+        "scale": [],
+        "splits": [],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "评测数据 CC BY 4.0，评测代码 MIT；原 PR 的代码沿用各仓库许可。",
+        "scope": "本站提供中文任务概述和原始出处。",
+        "boundaries": [
+          "涉及的外部材料依各自来源的使用条件处理。"
+        ]
+      },
+      "examples": "固定数据 offline_golden_issues.parquet 第 0 行，对应 Cal.com PR #8087。参考意见提醒，为改成异步加载的模块处理导入失败。",
+      "scoring": {
+        "name": "Precision / Recall / Fβ",
+        "description": "离线匹配参考意见，按查准率和查全率计分；线上对照开发者后续修改，Fβ 权重随设置明确。"
+      },
+      "limits": [
+        {
+          "text": "线上开发者行为是实用性的参照；固定数据与后续参考集的意见数有差异。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

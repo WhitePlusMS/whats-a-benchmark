@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "claw-eval",
+  "reviewedAt": "",
+  "contentSha256": "0562d4fbed7a987a68375322d2faf0cf006f2fb8ad677a97c98e18b9ccc341e5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 用户目标和工具，比如查库存、补货下单，让它在模拟服务里做完，三次都通过才算成功，并检查是否越权。",
+        "task": "读用户目标和可用工具，查询环境或执行操作，由评测核对实际状态与交付。",
+        "sourceUrls": [
+          "https://github.com/claw-eval/claw-eval",
+          "https://arxiv.org/abs/2604.06132v1"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · Evaluation Logic (Updated March 2026)",
+        "finding": "官方 Evaluation Logic 明确主指标为 Pass^3，设 N=3，三次全过才记一次成功。"
+      },
+      "evidence": [
+        "https://github.com/claw-eval/claw-eval"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "用户指令、工具接口与预设工作区或服务状态；有文本、多模态和多轮任务。",
+        "output": "完成所需操作并给出结果；视任务提交文件、事实答复或产生可查验的状态变化。",
+        "environment": "用作者可初始化的模拟服务和评分器；本站案例是库存沙箱，不连接真实订单。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2048 字符附近 · response",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "作者公开数据卡的 300 条人工核验任务。",
+        "disclosure": "complete",
+        "scale": [
+          "general 161、multimodal 101、multi_turn 38。"
+        ],
+        "splits": [
+          "三个分区按任务形态区分，不是训练、验证和测试的三分法。"
+        ],
+        "fields": [
+          "task_id",
+          "query",
+          "fixture",
+          "language",
+          "category"
+        ],
+        "files": [
+          "案例源文件：task.yaml、fixtures/inventory/products.json、grader.py。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/fixtures/inventory/products.json",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 43 字符附近 · Tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+          "https://github.com/claw-eval/claw-eval"
+        ]
+      },
+      "observed": {
+        "location": "官方 Claw-Eval 数据卡的字段和 Viewer；仓库 README 的 Dataset",
+        "finding": "公开发布实际任务记录，数据卡标明 fixture 归档与任务字段，GitHub 提供运行代码和数据入口。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+        "https://github.com/claw-eval/claw-eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者项目及官方数据卡标注 MIT；本站只截取一条项目自带的模拟库存任务。",
+        "scope": "不扩展到其他任务引用的第三方资料。",
+        "boundaries": [
+          "不保存轨迹凭据或整套环境。"
+        ],
+        "sourceUrls": [
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/LICENSE",
+          "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+        ]
+      },
+      "observed": {
+        "location": "固定根 LICENSE；官方数据卡；模拟库存 products.json",
+        "finding": "固定项目及作者数据发行标 MIT。本站唯一库存样例对应同一固定提交的模拟库存文件，9 个字段逐值一致；未附其他任务上游素材。"
+      },
+      "evidence": [
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/LICENSE",
+        "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示一条中文模拟补货任务和作者提供的初始库存记录。",
+        "url": "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+        "sourceUrls": [
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/fixtures/inventory/products.json",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · claw-eval / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "Pass³（官方榜单主指标）",
+        "description": "同一任务需三次独立试验全部通过才记为通过。逐题规则检查状态与工具轨迹，部分要求由评分模型判断。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/claw-eval/claw-eval",
+          "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py",
+          "https://claw-eval.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 531 字符附近 · Metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/claw-eval/claw-eval"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

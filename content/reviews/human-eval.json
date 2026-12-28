@@ -1,0 +1,196 @@
+{
+  "benchmarkId": "human-eval",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "39cf64cfdf7a0a0b38f12c508583f5856e49d685ff95853888d3dc1686acb004",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段函数签名和说明，让它补全整个 Python 函数；单元测试没过就算错，再按多次采样估计通过率。",
+        "task": "根据函数签名与自然语言功能说明生成Python函数实现，并在整套问题上检验生成代码的功能正确性。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2107.03374v1",
+          "https://arxiv.org/html/2107.03374#S2.SS2",
+          "https://arxiv.org/html/2107.03374#S2.SS1"
+        ]
+      },
+      "observed": {
+        "location": "Codex 原始论文 v1 摘要；§2.2 Evaluation Set，§2.1 Evaluation",
+        "finding": "HumanEval 以手写 Python 问题评功能正确性。题目提供函数签名与 docstring，模型补全实现，评测用题目的单元测试判断样本是否正确，再通过多次采样估计 pass@k。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2107.03374v1",
+        "https://arxiv.org/html/2107.03374#S2.SS2",
+        "https://arxiv.org/html/2107.03374#S2.SS1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "函数签名、docstring/上下文和待补全位置；原始问题记录含 task_id、prompt、canonical_solution、test、entry_point。",
+        "output": "补全代码；harness 执行单元测试并记录 passed、timeout 或 failed，再计算 pass@k。",
+        "environment": "模型生成代码是不可信程序，必须另行配置可靠安全沙箱后执行。官方 reliability_guard 明确不是安全沙箱；固定版本 execution.py 的执行调用未被注释，不能依赖“默认关闭执行入口”来保证安全。",
+        "sourceUrls": [
+          "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/human_eval/execution.py#L40-L50",
+          "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/human_eval/execution.py#L163-L174",
+          "https://arxiv.org/html/2107.03374#S2.SS2",
+          "https://arxiv.org/html/2107.03374#S2.SS3"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.2–2.3；固定 HumanEval.jsonl.gz；b9453e8 固定版 execution.py 第 40–55、163–174 行",
+        "finding": "题库实读字段为 task_id、prompt、canonical_solution、test、entry_point；候选代码与测试拼接后执行，结果为 passed、timed out 或 failed。固定版第 50 行 exec 已启用，reliability_guard 注释明确说明自身不构成安全沙箱，评测需要外部隔离。"
+      },
+      "evidence": [
+        "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/human_eval/execution.py#L40-L50",
+        "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/human_eval/execution.py#L163-L174",
+        "https://arxiv.org/html/2107.03374#S2.SS2",
+        "https://arxiv.org/html/2107.03374#S2.SS3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始题集有 164 道手写 Python 函数题，论文报告每题平均 7.7 个单元测试。",
+        "disclosure": "complete",
+        "scale": [
+          "164 道问题；平均每题 7.7 个单元测试。"
+        ],
+        "splits": [
+          "官方没有 train/validation/test 多切分；整个集合是评测题集。"
+        ],
+        "fields": [
+          "task_id、prompt、canonical_solution、test、entry_point。评测提交记录至少含 task_id、completion。"
+        ],
+        "files": [
+          "HumanEval.jsonl.gz；官方评测 harness；用于调试的 example problem/sample 文件。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2107.03374#S2.SS2",
+          "https://github.com/openai/human-eval",
+          "https://arxiv.org/html/2107.03374#S2.SS1",
+          "https://github.com/openai/human-eval#usage",
+          "https://arxiv.org/html/2608.24938",
+          "https://arxiv.org/abs/2305.01210",
+          "https://huggingface.co/datasets/evalplus/humanevalplus/blob/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/test.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.2 Evaluation Set；官方仓库 data/HumanEval.jsonl.gz、demo 目录及 README Usage、ExFold 表 7 与附录 A、EvalPlus 原论文、固定 HumanEval+ JSONL",
+        "finding": "原始压缩 JSONL 实读 164 条评测题；论文报告手写题每题平均 7.7 个单元测试。发布的是单一评测题集，原始记录有 task_id、prompt、canonical_solution、test、entry_point；评测提交以 task_id 与 completion 为核心字段，仓库还提供调试样本。 增强集保留 164 题，HumanEval/0 有 1,006 组测试输入和参考输出。",
+        "scaleNumbers": [
+          "164",
+          "7.7"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2107.03374#S2.SS2",
+        "https://github.com/openai/human-eval",
+        "https://github.com/openai/human-eval#usage",
+        "https://arxiv.org/html/2608.24938",
+        "https://arxiv.org/abs/2305.01210",
+        "https://huggingface.co/datasets/evalplus/humanevalplus/blob/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/test.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "OpenAI 官方 GitHub 公开题目与 harness；运行生成代码前需配置隔离执行环境。"
+        ],
+        "url": "https://github.com/openai/human-eval",
+        "sourceUrls": [
+          "https://github.com/openai/human-eval"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 data/HumanEval.jsonl.gz、human_eval 目录与 README 执行警告",
+        "finding": "题库和 harness 均公开可读；README 要求在可靠的安全沙箱中执行不可信的模型输出。"
+      },
+      "evidence": [
+        "https://github.com/openai/human-eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "OpenAI human-eval 仓库根目录附 MIT 许可，未单独区分题库数据与 harness。",
+        "scope": "按仓库许可文本核对文件覆盖范围；不把论文页面、第三方题解或其代码自动视为 MIT 内容。",
+        "boundaries": [
+          "复用仓库文件时保留适用版权和许可声明并记录 commit；正式大规模镜像前按具体文件核查许可。"
+        ],
+        "sourceUrls": [
+          "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "b9453e8 固定版仓库根 LICENSE 的许可与版权保留段",
+        "finding": "根文件为 MIT 许可，允许复制和分发，并要求在副本或实质部分保留版权及许可声明；正文未为题集与 harness 列出单独条目。记录提交号用于标明所复用的版本。"
+      },
+      "evidence": [
+        "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内六题均取自同一固定版官方评测题集。案例展示原始函数签名与说明，可对照官方参考实现，并在原始数据中检查该题的单元测试。 固定增强集 HumanEval/0 仍是原来的阈值判断题。新增一道检查把列表设为 [1, 2, 3, 4, 5]、阈值设为 1.0，参考结果是 False，因为恰等于阈值不满足严格小于。 HumanEval/0 的增强发行在同一道题上记录 1,006 组测试输入及参考结果。",
+        "sourceUrls": [
+          "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+          "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+          "https://arxiv.org/abs/2305.01210",
+          "https://huggingface.co/datasets/evalplus/humanevalplus/blob/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/test.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "b9453e8 固定版 data/HumanEval.jsonl.gz 内 HumanEval/0 至 HumanEval/5；本卡 samples.json 的 raw、EvalPlus 原论文、固定 HumanEval+ JSONL",
+        "finding": "解压官方题库并按 task_id 对照现有六条样例，六条的 prompt、canonical_solution、test 和 entry_point 均逐字段完全一致。 增强集保留 164 题，HumanEval/0 有 1,006 组测试输入和参考输出。"
+      },
+      "evidence": [
+        "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "https://arxiv.org/abs/2305.01210",
+        "https://huggingface.co/datasets/evalplus/humanevalplus/blob/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/test.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "pass@k",
+        "description": "pass@k：每题采样 n≥k 个程序，若 c 个通过测试，则以无偏估计量 1 − C(n−c,k)/C(n,k) 估计从 k 个样本中至少有一个正确程序的比例，再对题目取平均。它不是简单地把经验 pass@1 代入 1−(1−p)^k。\n论文使用 n=200 并报告 k≤100 的若干值；官方仓库默认展示 pass@1/10/100，并要求每题的生成样本数达到相应 k。\n运行超时、采样方案及温度都会影响结果；必须随数值报告评测条件。运行生成代码的安全隔离也属于协议的一部分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2107.03374#S2.SS1",
+          "https://github.com/openai/human-eval#usage",
+          "https://arxiv.org/html/2107.03374#S2.SS3"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.1 Evaluation 公式 (1)、§2.3 Evaluation Setup；官方 README Usage 的示例输出与样本数限制",
+        "finding": "每题 n 次生成中有 c 次通过，按 1−C(n−c,k)/C(n,k) 估计 k 个候选至少一个通过的概率，再跨题取均值，越高越好。论文每题采样 200 个并报告 k≤100；官方示例列 1、10、100，某题不足 k 个样本时不计算该 k。采样与温度、超时和执行隔离是具体运行条件。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2107.03374#S2.SS1",
+        "https://github.com/openai/human-eval#usage",
+        "https://arxiv.org/html/2107.03374#S2.SS3"
+      ],
+      "reason": null
+    }
+  ]
+}

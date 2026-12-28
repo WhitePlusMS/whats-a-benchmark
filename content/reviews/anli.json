@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "anli",
+  "reviewedAt": "",
+  "contentSha256": "84a676f460ffa250a969c3e1538b28e7fe88929aeac7ed72b564ac7ed2f8c136",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据英文前提判断一句话是否成立、与前提矛盾或无法确定，出题人会针对模型的错误改写题目。",
+        "task": "判断前提与假设的三种语义关系。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/anli",
+          "https://arxiv.org/abs/1910.14599v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · name、version、year",
+        "finding": "ANLI身份及三轮对抗式NLI属实；论文v1提交于2019-10-31，仓库称数据集Version 1.0。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/anli",
+        "https://arxiv.org/abs/1910.14599v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英文前提及待判断的英文假设。",
+        "output": "返回 entailment、neutral 或 contradiction 中一个标签。",
+        "environment": "离线文本分类。三个采集轮次采用不同对抗模型和上下文来源，结果应注明轮次。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/anli",
+          "https://arxiv.org/abs/1910.14599v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · officialDefinition、taskContract",
+        "finding": "前提、假设和三分类标签有官方依据；在线卡片列出entailment、neutral、contradiction。离线运行环境未由这些来源确立。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/anli"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "三个采集轮次各有训练、开发和测试划分。测试合计 3,200 条。",
+        "disclosure": "complete",
+        "scale": [
+          "三个轮次合计公开测试 3,200 条。"
+        ],
+        "splits": [
+          "test_r1 1,000 条、test_r2 1,000 条、test_r3 1,200 条。",
+          "样例为 test_r1，未混入训练。"
+        ],
+        "fields": [
+          "uid、premise、hypothesis、label、reason。"
+        ],
+        "files": [
+          "plain_text/test_r1-00000-of-00001.parquet：第一轮测试。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/facebook/anli",
+          "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "Facebook ANLI 数据卡 → Data Splits；固定 test_r1 Parquet",
+        "finding": "三轮各分 train、dev、test；三个测试分片为 1000、1000、1200 条，共 3200。固定首轮测试文件实际列 uid、premise、hypothesis、label、reason。",
+        "scaleNumbers": [
+          "3200"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/facebook/anli",
+        "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从固定的作者数据文件定位原始记录；不同分组的结果分开比较。"
+        ],
+        "url": "https://huggingface.co/datasets/facebook/anli",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/facebook/anli",
+          "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡各轮切分；固定 test_r1 Parquet",
+        "finding": "可访问指定版本的首轮测试文件并用 uid 匹配测试记录；各轮的训练、开发、测试分组有独立入口和计数。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/facebook/anli",
+        "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "ANLI 标注 CC BY-NC 4.0；本文选例中上游英文维基百科文字单独按 CC BY-SA 3.0 署名。",
+        "scope": "仅展示一条短选例及标签；维基文字单独依 CC BY-SA 署名。",
+        "boundaries": [
+          "只展示精选原始节选，不替代完整作者数据集。"
+        ],
+        "sourceUrls": [
+          "https://github.com/facebookresearch/anli/blob/main/LICENSE",
+          "https://en.wikipedia.org/w/index.php?title=Ernest_Jones_(retailer)&oldid=876131639",
+          "https://creativecommons.org/licenses/by-sa/3.0/"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1 字符附近 · Attribution",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/anli/blob/main/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "阅读区直接展示真实输入；参考结果列出官方标签，可展开原始数据核对。",
+        "url": "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/facebook/anli/blob/8e4813d81f46d313dac7892e1c28076917cfcdf9/plain_text/test_r1-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · anli / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "分类准确率",
+        "description": "原版比较模型预测与人工标签，按轮报告准确率。Decision Index 0.3 使用 3,200 条测试记录及原标签，但分项报告 Macro-F1，不等同于原准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/anli",
+          "https://arxiv.org/abs/1910.14599v1",
+          "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+          "https://huggingface.co/inclusionAI/SingVL_S1_4B?hardware=radeon-740m-32gb"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric",
+        "finding": "作者仓库按A1/A2/A3分别报告测试成绩，支持逐轮报告；卡片提及Decision Index的Macro-F1，但已访问的冻结套件页只确认ANLI纳入及3200条，未证实该分项指标。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/anli",
+        "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

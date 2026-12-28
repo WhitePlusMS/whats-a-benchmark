@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "longbench",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "22fff9d641c9df90a8fcd5c4a6979a930606e0aa61bbebc248679c5a0c3bcd69",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "阅读中文、英文长文或代码，完成问答、摘要或代码补全等任务，各类任务分别评分。",
+        "task": "根据长上下文完成问答、摘要、少样本、合成或代码补全等任务，按数据集使用各自评分指标。",
+        "sourceUrls": [
+          "https://github.com/THUDM/LongBench/tree/main/LongBench",
+          "https://arxiv.org/abs/2308.14508",
+          "https://github.com/THUDM/LongBench/blob/main/LongBench/README.md"
+        ]
+      },
+      "observed": {
+        "location": "LongBench v1 README 概览；原论文摘要及 §3/表 1",
+        "finding": "该版用中英文长文本及代码评测单文档和多文档问答、摘要、少样本学习、合成任务与代码补全。指标按各数据集定义。"
+      },
+      "evidence": [
+        "https://github.com/THUDM/LongBench/tree/main/LongBench",
+        "https://arxiv.org/abs/2308.14508"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务指令或问题、长上下文以及特定任务所需的类别或选项信息。",
+        "output": "任务指定的生成文本、答案或类别；各任务使用适配指标。",
+        "environment": "静态长文本输入/输出；仓库提供 zero-shot 结果和超长输入中间截断策略，报告需说明模型上下文限制及截断方式。",
+        "sourceUrls": [
+          "https://github.com/THUDM/LongBench/tree/main/LongBench#data-format",
+          "https://github.com/THUDM/LongBench/tree/main/LongBench"
+        ]
+      },
+      "observed": {
+        "location": "LongBench v1 README 的 Data Format 与 Zero-shot 结果之前的截断说明",
+        "finding": "静态输入包括 input 和 context，分类任务另有类别信息；返回任务要求的文本、答案或类别。原作者零样例设置从中间截掉超窗部分，保留开头和结尾。"
+      },
+      "evidence": [
+        "https://github.com/THUDM/LongBench/tree/main/LongBench#data-format",
+        "https://github.com/THUDM/LongBench/tree/main/LongBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "LongBench v1 有 21 项任务、4,750 条测试记录，含 14 项英语、5 项中文和 2 项代码任务；多数任务平均长度为 5K–15K。",
+        "disclosure": "complete",
+        "scale": [
+          "21 项任务、4,750 条测试记录（14 英语、5 中文、2 代码）；多数平均长度 5K–15K。"
+        ],
+        "splits": [
+          "LongBench-E 是从 13 项任务按长度区间抽样的评测切片，不与 v1 总数相加，也不是独立版本。"
+        ],
+        "fields": [
+          "input、context、answers、length、dataset、language、all_classes、_id。"
+        ],
+        "files": [
+          "作者 LongBench 数据目录中的任务文件；LongBench-E 有单独派生样本。具体发布文件随仓库版本固定。"
+        ],
+        "sourceUrls": [
+          "https://github.com/THUDM/LongBench/tree/main/LongBench"
+        ]
+      },
+      "observed": {
+        "location": "LongBench v1 README 开头、Data Format 及 LongBench-E 任务表",
+        "finding": "v1 共 21 项任务、4,750 条测试记录，英语 14 项、中文 5 项、代码 2 项，多数任务平均长度为 5K–15K。LongBench-E 从其中 13 个任务抽取分长度的派生集；原数据字段为 input、context、answers、length、dataset、language、all_classes、_id。",
+        "scaleNumbers": [
+          "21",
+          "4750",
+          "14",
+          "5",
+          "2",
+          "5",
+          "15"
+        ]
+      },
+      "evidence": [
+        "https://github.com/THUDM/LongBench/tree/main/LongBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者 GitHub README 提供 Hugging Face 加载方式和任务配置；各任务可公开获取，但上游素材许可各不相同。"
+        ],
+        "url": "https://huggingface.co/datasets/THUDM/LongBench",
+        "sourceUrls": [
+          "https://github.com/THUDM/LongBench/tree/main/LongBench",
+          "https://huggingface.co/datasets/THUDM/LongBench"
+        ]
+      },
+      "observed": {
+        "location": "LongBench v1 README Download Data；官方 Hugging Face 文件列表",
+        "finding": "作者提供公开下载与按配置加载方式，保存的固定发布包含按任务命名的 JSONL。任务来源指向多个上游语料。"
+      },
+      "evidence": [
+        "https://github.com/THUDM/LongBench/tree/main/LongBench",
+        "https://huggingface.co/datasets/THUDM/LongBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "GovReport 同题节选为 GAO 撰写的美国政府作品；LongBench 仓库 MIT 许可不覆盖所有上游记录。",
+        "scope": "仅转载 GAO-18-481 中已逐段对照的机构正文与摘要开头，不复制全量语料或第三方材料。",
+        "boundaries": [
+          "其他上游的题文、论文、网页、代码与媒体仍按各自来源核验；不把政府作品例外扩展至其他子集。"
+        ],
+        "sourceUrls": [
+          "https://github.com/THUDM/LongBench/tree/main/LongBench",
+          "https://github.com/THUDM/LongBench/blob/main/LICENSE",
+          "https://www.gao.gov/assets/gao-18-481.pdf",
+          "https://www.gao.gov/products/gao-18-481"
+        ]
+      },
+      "observed": {
+        "location": "GAO-18-481 前言第 iii 页版权声明、Highlights、Background 首段；发布产品页及 LongBench 仓库 LICENSE",
+        "finding": "GAO 声明该报告为美国政府作品，并提示其中第三方材料可能受版权保护。本站两段文字逐段对应报告 Background 开头和首页 What GAO Found 开头，属于该报告机构文字。代码仓库 MIT 许可和其他语料分别处理。"
+      },
+      "evidence": [
+        "https://www.gao.gov/assets/gao-18-481.pdf",
+        "https://www.gao.gov/products/gao-18-481",
+        "https://github.com/THUDM/LongBench/blob/main/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示正式 GovReport 测试记录的原文节选与同题参考摘要开头；完整原始数据仍从作者固定版本获取。",
+        "url": "https://huggingface.co/datasets/THUDM/LongBench/resolve/5e628be450b7e67fb7ae6e201bd6d8f7056f7672/data.zip",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/THUDM/LongBench/resolve/5e628be450b7e67fb7ae6e201bd6d8f7056f7672/data.zip",
+          "https://huggingface.co/datasets/THUDM/LongBench/blob/5e628be450b7e67fb7ae6e201bd6d8f7056f7672/README.md",
+          "https://github.com/THUDM/LongBench/tree/main/LongBench",
+          "https://github.com/THUDM/LongBench/blob/main/LICENSE",
+          "https://www.gao.gov/assets/gao-18-481.pdf",
+          "https://github.com/THUDM/LongBench/blob/main/LongBench/task.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 data.zip 内 data/gov_report.jsonl 第 7 条；站内 samples.json 唯一 GovReport 记录",
+        "finding": "按记录位置核查，本站 context 是原文开头 333 字符，answers 首项是原参考摘要开头 151 字符；其余六个原始字段逐项一致。完整行仍在固定发布包中。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/THUDM/LongBench/resolve/5e628be450b7e67fb7ae6e201bd6d8f7056f7672/data.zip",
+        "https://www.gao.gov/assets/gao-18-481.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务分项指标及汇总",
+        "description": "各任务单独计分，例如 GovReport 摘要用 ROUGE-L。LongBench-E 可按 0–4K、4–8K、8K+ 报告长度区间表现；比较总分时应对齐任务集合、模型上下文窗口、提示与截断方式。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/THUDM/LongBench/tree/main/LongBench",
+          "https://github.com/THUDM/LongBench/blob/main/LongBench/task.md"
+        ]
+      },
+      "observed": {
+        "location": "v1 README 的 LongBench-E 结果表；官方 task.md 的任务与指标表",
+        "finding": "任务各用对应指标，GovReport 用 ROUGE-L。LongBench-E 明列 0–4K、4–8K、8K+ 长度段；同条件比较需对齐任务、窗口、提示和截断策略。"
+      },
+      "evidence": [
+        "https://github.com/THUDM/LongBench/tree/main/LongBench",
+        "https://github.com/THUDM/LongBench/blob/main/LongBench/task.md"
+      ],
+      "reason": null
+    }
+  ]
+}

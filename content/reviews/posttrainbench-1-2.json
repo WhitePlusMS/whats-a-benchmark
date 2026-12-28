@@ -1,0 +1,165 @@
+{
+  "benchmarkId": "posttrainbench-1-2",
+  "reviewedAt": "",
+  "contentSha256": "323c3caf11c18b836ca18223f85f95cd0ef7c4081e7cdfcf52de397f9e9099ca",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "每次只给一个基座模型和一个目标评测，AI 要在单卡十小时内训练出更好的权重，成绩按六项下游评测加权平均换算。",
+        "task": "在规定算力预算内训练并提交模型。",
+        "sourceUrls": [
+          "https://posttrainbench.com/blog/posttrainbench-1-2/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方公告第5–13行；论文摘要与第1节",
+        "finding": "官方 v1.2 公告确认移除 BFCL、采用多种子并加入 Harbor；论文描述旧版含 BFCL，卡片版本身份成立。"
+      },
+      "evidence": [
+        "https://posttrainbench.com/blog/posttrainbench-1-2/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "基础语言模型、后训练目标及指定算力和时间预算。",
+        "output": "智能体编写并运行后训练流程，提交训练后的模型权重，由评测系统计算下游分数。",
+        "environment": "每次运行只处理一个基础模型与一个目标基准，配单张 H100 和 10 小时。整套评测覆盖四个基础模型；v1.2 对部分下游基准用多随机种子。",
+        "sourceUrls": [
+          "https://posttrainbench.com/blog/posttrainbench-1-2/",
+          "https://posttrainbench.com/"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2363 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://posttrainbench.com/"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "每次运行只优化一个基础模型在某一目标基准上的表现。v1.2 移除 BFCL，其余六项重新加权。",
+        "disclosure": "partial",
+        "scale": [
+          "4 个基座模型 × 6 个计分基准，共 24 个任务配置。",
+          "官方公布的四舍五入分项权重合计为 100.1%（保留官方原文数值）。"
+        ],
+        "splits": [],
+        "fields": [],
+        "files": [
+          "官方 Harbor 文档公开 GSM8K / Qwen3-1.7B 任务配置示例；HF 提供运行轨迹，但单条轨迹与 v1.2 结果需逐项核验。"
+        ],
+        "sourceUrls": [
+          "https://github.com/aisa-group/PostTrainBench",
+          "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md",
+          "https://huggingface.co/datasets/aisa-group/PostTrainBench-Trajectories",
+          "https://posttrainbench.com/blog/posttrainbench-1-2/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 Harbor README 第175–186、208行；论文第39–40行",
+        "finding": "官方 v1.2 是4个基座模型×6个计分基准，即24项配置；卡片写6×6=36，错误。官方来源未给出 train/validation/test 划分详情。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "请按作者入口及其访问条件获取。"
+        ],
+        "url": "https://github.com/aisa-group/PostTrainBench",
+        "sourceUrls": [
+          "https://github.com/aisa-group/PostTrainBench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 318 字符附近 · access to",
+        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/aisa-group/PostTrainBench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "示例所属代码仓库 MIT；HF 轨迹数据卡 Apache-2.0，子评测数据另有许可。",
+        "scope": "本站只展示作者代码仓库中公开的任务配置示例；不混用底层基准数据集的许可。",
+        "boundaries": [
+          "公开配置是任务启动示例，不是已实际运行的成绩或完整轨迹。"
+        ],
+        "sourceUrls": [
+          "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md",
+          "https://huggingface.co/datasets/aisa-group/PostTrainBench-Trajectories"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "作者项目说明列四种基座；v1.2 发布说明移除 BFCL，保留六个计分基准。同卡运行说明已经写明四种基座，规模行的 6×6=36 与来源及卡片自身冲突。固定提交的 Harbor 文档支持配置示例，仓库 MIT 许可与另行发布的轨迹和子基准许可已区分。"
+      },
+      "evidence": [
+        "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已读取固定提交的 Harbor 配置示例；明确示例描述任务配置，而非训练后的模型结果。",
+        "url": "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md",
+        "sourceUrls": [
+          "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 Harbor README 的 GSM8K × Qwen3-1.7B 配置段",
+        "finding": "站内示例对应作者公开的单任务启动配置，描述基座、目标基准与环境选项，未声称已运行或取得成绩。"
+      },
+      "evidence": [
+        "https://github.com/aisa-group/PostTrainBench/blob/ea8d65bc375e61c8ac77a7aea86effcc995378fb/src/harbor_adapter/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "加权平均表现",
+        "description": "按六项下游基准的加权平均计分，权重与官方指令模型和基础模型之间的表现差距成反比。AIME 2025 用 5 个种子；GSM8K、GPQA Main、HumanEval 各用 3 个；Arena Hard Writing、HealthBench 各用 1 个。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://posttrainbench.com/blog/posttrainbench-1-2/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 v1.2 公告第21–32、50–59行",
+        "finding": "六项基准按官方权重加权，分数越高越好；AIME 5种子，GSM8K/GPQA/HumanEval各3，Arena Hard Writing/HealthBench各1。权重四舍五入合计100.1%。"
+      },
+      "evidence": [
+        "https://posttrainbench.com/blog/posttrainbench-1-2/"
+      ],
+      "reason": null
+    }
+  ]
+}

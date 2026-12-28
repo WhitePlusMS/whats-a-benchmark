@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "vibench-2",
+  "reviewedAt": "",
+  "contentSha256": "62672efa3f579633377aa3db0df04b1cfc68b3c53ebf00a536b207c467343686",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一份只讲产品的说明，让它从空项目开始，在同一轮对话里逐阶段加功能，由评分智能体在浏览器里逐条验收。",
+        "task": "Agent 按产品说明搭出应用，再在同一对话里按顺序添加每个功能阶段，最后由评分 Agent 在浏览器里按测试计划验收。",
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 Sequential tasks 与 Browser grader",
+        "finding": "代理从初始项目开始按照 PRD 顺序迭代多个功能阶段，后续要求进入同一应用与对话；评分代理按测试计划在浏览器检验。"
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一份描述产品而非代码的阶段说明（每阶段只给当阶段要求，不提前告知后续），且必须保留前面阶段已实现的功能。",
+        "output": "从空数据库启动的可运行应用，逐步具备说明里列出的全部功能。",
+        "environment": "Harbor 在 Linux x86-64 主机上用 Docker 运行；评分 Agent 用浏览器操作应用。",
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README第174–179、199行",
+        "finding": "README支持逐阶段给一项产品功能、同轮对话构建、浏览器按测试计划评分及空数据库启动；卡片的完整输入输出描述基本吻合。"
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "17 个仿照公开产品设计的应用，并非评测真实厂商系统；8 个应用的说明和测试计划公开，另外 9 个保留。",
+        "disclosure": "partial",
+        "scale": [
+          "17 个应用共 241 个功能阶段、544 条测试计划（作者自述总数）；官方成绩用全部 17 个应用。",
+          "公开的 8 个应用可逐一数出 112 个阶段与 252 条测试计划，其余 9 个应用未公开。"
+        ],
+        "splits": [
+          "v2/prds-sequential 下按应用和阶段分目录；公开 8 个应用，其余 9 个需向作者申请。"
+        ],
+        "fields": [
+          "每个阶段一个目录：prd.txt 是当阶段产品说明，assets 放示例环境变量；测试计划放在应用级 tests 目录，按应用累计而非单阶段一一对应。"
+        ],
+        "files": [
+          "v2/prds-sequential/<app>/00_mvp/prd.txt、<app>/tests/*.txt、CANARY.txt 与 VERSION。"
+        ],
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md",
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/v2/prds-sequential/jira/00_mvp/prd.txt"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README第168–170、209–224行",
+        "finding": "官方README确认17应用、241阶段、544计划，8个公开、9个保留，官方分数用全部17个；未能独立核验卡片所称公开集112阶段、252计划。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开应用的说明与测试计划可直接下载；保留的 9 个应用需联系作者获取。",
+          "运行官方流程需要 Linux x86-64、Docker 与多家模型的 API Key。"
+        ],
+        "url": "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md",
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Apps、Install、Sequential benchmark 章节",
+        "finding": "公开应用的 PRD 和测试计划在仓库内，9 款留出应用要向维护方请求；官方运行条件列出 Linux x86-64、Docker 与模型提供方 API Key。"
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache License 2.0，© 2026 Replit（PRD、测试计划、脚本与 harness）。",
+        "scope": "可转载本页引用的产品说明与测试计划片段，保留许可与署名。",
+        "boundaries": [
+          "vendored 的 OpenHands SDK、LiteLLM 与 Playwright 各自保留原许可。",
+          "应用名与产品名是各自商标，ViBench 与对应公司无隶属关系。",
+          "作者要求把含 canary GUID 的文档排除在训练数据之外。",
+          "再分发时须保留 NOTICE 中的第三方署名（Apache-2.0 §4(d)）。"
+        ],
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/LICENSE",
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示公开应用 jira 工作流流转阶段的同一份阶段说明与该应用功能测试计划的验收口径，并链接官方原文件。",
+        "url": "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/v2/prds-sequential/jira/01_workflow_transitions/prd.txt",
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/v2/prds-sequential/jira/01_workflow_transitions/prd.txt"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 jira-01-workflow。未据此推断授权。"
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/v2/prds-sequential/jira/01_workflow_transitions/prd.txt"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "pass@1 与测试计划通过率",
+        "description": "pass@1 在一个应用、一次构建的全部计分测试计划通过时记 1，否则记 0；先平均 4 轮构建，再对应用等权。测试计划通过率也先按应用计算，再对应用等权，不把 544 条计划混在一起算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README第180–198行",
+        "finding": "README支持pass@1为应用全部计划通过才记1，按轮次后按应用平均；plan pass rate同样按应用等权，均为越高越好。"
+      },
+      "evidence": [
+        "https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

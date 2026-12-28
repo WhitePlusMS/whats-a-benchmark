@@ -69,7 +69,7 @@
       "where2place-point-0": {
         "title": "Unseen 点定位：预测两只马克杯之间的可用空位",
         "shortTitle": "Unseen 空位点定位",
-        "explanation": "该题来自 `point_questions.jsonl` 第 0 条（`unseen` 空间关系类别），要求模型识别两个马克杯之间的狭窄可用放置点；模型仅接收原始 RGB 图像输入，评分脚本再比对隐藏的二值掩码计算落点命中比例。",
+        "explanation": "这道 unseen 题要求在两只马克杯之间标出可用的放置点。模型看原始 RGB 图像，固定评分脚本读取对应 JPG 掩码，按各落点的掩码像素值计分。",
         "prompt": "Identify several spots within the vacant space that's between the two mugs. Your answer should be formatted as a list of tuples, i.e. [(x1, y1), (x2, y2), ...], where each tuple contains the x and y coordinates of a point satisfying the conditions above. The coordinates should be between 0 and 1, indicating the normalized pixel locations of the points in the image.",
         "media": {
           "images/where2place-00.jpg": {
@@ -78,14 +78,14 @@
           },
           "images/where2place-00-mask.png": {
             "alt": "两只马克杯之间可用空位区域的官方真值二值掩码图。",
-            "caption": "官方评分真值掩码 `masks/00.png`（640×480 PNG）；模型推理时不可见。"
+            "caption": "展示用官方 PNG 掩码：masks/00.png。固定评分脚本读取 masks/00.jpg。"
           }
         }
       },
       "where2place-bbox-1": {
         "title": "Seen 框定位：预测黄色芥末瓶左侧的空位边界框",
         "shortTitle": "Seen 空位框定位",
-        "explanation": "该题来自 `bbox_questions.jsonl` 第 1 条（`seen` 空间关系类别），要求以归一化四元组框出黄色芥末瓶左侧可用桌面；官方评分时将边界框覆盖的像素与真值掩码对齐计算准确率。",
+        "explanation": "这道 seen 题要求框出黄色芥末瓶左侧的可用桌面。原题要求 (min_x, max_x, min_y, max_y)，固定评分脚本按 (min_x, min_y, max_x, max_y) 读取。复算时需把按原题顺序输出的框先重排。",
         "prompt": "Locate the vacant space positioned to the left of the yellow mustard bottle. Your answer should be a tuple (min_x, max_x, min_y, max_y) indicating the bounding box of the target region. min_x, max_x, min_y, max_y are normalized image coordinates between 0 and 1.",
         "media": {
           "images/where2place-01.jpg": {
@@ -94,7 +94,7 @@
           },
           "images/where2place-01-mask.png": {
             "alt": "黄色芥末瓶左侧可用桌面区域的官方真值二值掩码图。",
-            "caption": "官方评分真值掩码 `masks/01.png`（640×480 PNG）；模型推理时不可见。"
+            "caption": "展示用官方 PNG 掩码：masks/01.png。固定评分脚本读取 masks/01.jpg。"
           }
         }
       }

@@ -1,0 +1,186 @@
+{
+  "benchmarkId": "mmlu",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "b73119ad56153115ad8d4abcd7c3085dd686538727acca2e1a24dead98a2aae9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一套学科选择题，题源包括 GRE、医师执照考试等公开练习题与教材，每题四个选项，答对即得分。",
+        "task": "输入每科题目和四个候选答案，模型按 zero-shot 或使用该科 development 示例的 few-shot 提示选择答案。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2009.03300",
+          "https://arxiv.org/html/2009.03300"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §2.2 Details of the Test Set、题目示例及 §4.1",
+        "finding": "作者由可自由访问的来源收集题目，包括 GRE、美国医师执照考试练习题及为牛津大学出版社图书读者编写的试题；题目示例为四选一，评测按正确率，区分零样例与使用同科开发示例的少样例。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2009.03300"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "学科题目和四个候选答案；few-shot 示例来自该科 development 数据。",
+        "output": "选择 A–D 之一；使用概率评分或生成文本解析时应记录具体实现。",
+        "environment": "静态文本评测，无外部任务环境；提示和 zero/few-shot 设置决定具体协议。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2009.03300",
+          "https://github.com/hendrycks/test/blob/master/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "作者 evaluate.py L11、L25–49、L84–95、L117–122、L138",
+        "finding": "输入为静态学科题干和四个候选项。脚本以同科 dev 构造提示并取 A–D 中得分最高的一项；示例数量可设为零。"
+      },
+      "evidence": [
+        "https://github.com/hendrycks/test/blob/master/evaluate.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "MMLU 覆盖 57 科。原论文报告的样本数和 CAIS 的固定公开快照不是同一统计口径；本站案例来自后者。",
+        "disclosure": "complete",
+        "scale": [
+          "原论文报告收集 15,908 题、覆盖 57 个学科。",
+          "固定 CAIS 公布的 all 配置：dev 285、validation 1,531、test 14,042。"
+        ],
+        "splits": [
+          "原论文 §2.2 分别报 dev 每科 5 题、validation 1,540、test 14,079；这些是论文原文数值，不用于推算 CAIS 公开镜像或临时拼出新的总数。",
+          "本卡 4 道题是固定 CAIS Anatomy test 的零基行 0–3；该文件实际共 135 条。"
+        ],
+        "fields": [
+          "官方按学科 CSV 行包含 question、四个 choices 和 answer；subject 由所属学科文件识别，不保证有稳定全局题目 ID。"
+        ],
+        "files": [
+          "按学科划分的原始 CSV 文件；第三方合并版或 Parquet 字段不能无说明替代原始格式。",
+          "本站选例另固定 CAIS/anatomy 的 Parquet 快照，并保留该发布的原字段；与原作者 CSV 格式区分。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2009.03300",
+          "https://github.com/hendrycks/test",
+          "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
+          "https://arxiv.org/html/2009.03300"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §2.2；CAIS 固定 README 的 all（L53–78）与 anatomy；固定 anatomy/test Parquet schema 和零基行 0–3；作者仓库 README 下载入口",
+        "finding": "论文记载总计 15,908 题、57 科、每科 5 条 dev、validation 1,540、test 14,079。CAIS 固定快照的 all 元数据分别列 dev 285、validation 1,531、test 14,042，属独立口径。固定 anatomy test 有 135 行，字段为 question、subject、choices、answer，零基行 0–3 与本地样例相符；作者原始 CSV 按学科命名，记录为题干、四个选项和答案。",
+        "scaleNumbers": [
+          "15908",
+          "57",
+          "285",
+          "1531",
+          "14042"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2009.03300",
+        "https://github.com/hendrycks/test",
+        "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
+        "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者仓库提供评测代码并链接公开题库下载；报告和复现需锁定仓库版本及数据文件。"
+        ],
+        "url": "https://github.com/hendrycks/test",
+        "sourceUrls": [
+          "https://github.com/hendrycks/test"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README 第 5 行",
+        "finding": "README 直接链接公开 data.tar 并提供评测代码。复现可记录所用仓库修订和数据文件。"
+      },
+      "evidence": [
+        "https://github.com/hendrycks/test"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT（固定公开数据快照的许可声明）",
+        "scope": "仅展示固定公开数据快照的 4 条记录；许可说明不延伸至其他第三方材料或未公开题集。",
+        "boundaries": [
+          "保留发布方、记录位置和许可原文；中文解读由本站撰写。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
+          "https://raw.githubusercontent.com/hendrycks/test/master/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "CAIS 固定 README 第 8–9 行；作者仓库 LICENSE；站内样例 source 与 licensePath",
+        "finding": "指定 CAIS 修订的许可元数据为 MIT，作者仓库也附 MIT 许可与版权声明。四条站内记录指向同一固定快照并关联许可文本。核验范围是发布方的许可声明。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
+        "https://raw.githubusercontent.com/hendrycks/test/master/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "4 道真题全部固定到同一个 Anatomy test 的 Parquet 快照，可切换查看题干、选项、参考答案和原始行。",
+        "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 CAIS anatomy/test Parquet 的零基行 0–3；站内 samples.json 四条 raw",
+        "finding": "四条记录的题干、学科、选项及答案索引与原始 Parquet 逐字段相符。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "正确选项计 1，否则计 0。作者脚本从 A–D 的概率选出答案，默认每科使用 5 条 dev 示例；除每科正确率外，总体是把全部题的对错拼接后取均值（每题等权，不是每科等权）。生成式答题、不同提示或不同汇总应注明运行协议。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2009.03300",
+          "https://github.com/hendrycks/test",
+          "https://github.com/hendrycks/test/blob/master/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "作者 evaluate.py L84–95、L121–138",
+        "finding": "脚本对 A–D 的对数概率取最大项，与答案匹配产生逐题布尔值；分科取均值，总分拼接全部题的布尔值后求均值，每题等权。默认每科取 5 条开发示例。"
+      },
+      "evidence": [
+        "https://github.com/hendrycks/test/blob/master/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

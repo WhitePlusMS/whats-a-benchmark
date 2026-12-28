@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "libero-dynamic",
+  "reviewedAt": "",
+  "contentSha256": "85e12395f695593e767f8ae36219d0b08484b16b59f44eb1709e846f8f267401",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让目标物体沿直线、曲线和锯齿轨迹持续移动，AI 推理期间场景继续推进，看它能否在已经过时的画面上仍把动作做对。",
+        "task": "目标物由工作台下的隐藏载体经摩擦驱动，沿直线、曲线与锯齿三类轨迹、三档速度移动；场景在测得的推理延迟期间继续推进，策略要在可能已经过期的观测上执行动作。",
+        "sourceUrls": [
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md",
+          "https://arxiv.org/abs/2610.24579"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 仓库 README 标题；arXiv 摘要页；项目页",
+        "finding": "仓库固定提交标题与任务名相符；arXiv 页面列出同名论文及编号。年份应注意：论文页面显示2026提交，项目页标注ICLR 2027。"
+      },
+      "evidence": [
+        "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md",
+        "https://arxiv.org/abs/2610.24579"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "双视角相机观测与机器人状态，观测可能已在延迟期间过期；外加任务语言与初始状态，目标速度取 0.03、0.06 或 0.09 m/s。",
+        "output": "动作块，在 20 Hz 动作时钟下执行；每条 episode 记录成功与否，并保存 manifest、逐 step trace 与双视角模型输入视频。",
+        "environment": "MuJoCo 仿真加 LIBERO 环境，需要 CUDA、EGL 与各上游策略自己的 Python 环境；评测入口与延迟校准脚本在仓库内，仓库不下载也不转发 checkpoint。",
+        "sourceUrls": [
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md",
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/docs/formal_dynamic_eval.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 正式评测协议第171-179、218-224行",
+        "finding": "正式协议支持 LIBERO 观测、策略动作块、推理延迟推进模拟时间、20 Hz 执行及逐项清单/汇总；卡片所列双视角输入细节未在已查正文确认。"
+      },
+      "evidence": [
+        "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/docs/formal_dynamic_eval.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "协议、脚本与聚合结果公开；正式评测用的 1,800 episode 人口没有发布。",
+        "disclosure": "partial",
+        "scale": [
+          "正式配置为 40 tasks × 3 motion families × 5 reviewed trajectories × 3 speeds = 1,800 episodes，速度档取 0.03、0.06、0.09 m/s。",
+          "另发布 9,000 条质量过滤的动态演示轨迹，以及 1,800 条严格非基准训练 episode（284,502 帧、20 Hz）。"
+        ],
+        "splits": [
+          "评测人口与训练数据分开：HF 上的 strict-nonbenchmark 训练集与那 1,800 个评测 episode 没有重叠。"
+        ],
+        "fields": [
+          "逐 episode 产出 per-item manifest、可选视频与 summary.json；manifest 保留 success 与 success_count、队列 underflow、延迟、RTC 请求/支持/使用状态，以及 action 连续性聚合。"
+        ],
+        "files": [
+          "libero/ 放环境与任务定义，examples/ 放各策略入口，scripts/ 放评测与延迟校准，results/ 放聚合结果表，docs/ 放与正式协议相关的说明。"
+        ],
+        "sourceUrls": [
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md",
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/docs/formal_dynamic_eval.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第179、182、186-189、222-228行",
+        "finding": "README 明确 40任务×3运动×5轨迹×3速度=1800评测回合，另称发布9000条动态演示；卡片所述训练集帧数和评测人口未发布细节未充分核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "代码、协议与 results/ 聚合结果公开可读；1,800 episode 的评测人口未发布，训练集与 9 个 checkpoint 在 Hugging Face。"
+        ],
+        "url": "https://github.com/renshaojie233/LIBERO-Dynamic",
+        "sourceUrls": [
+          "https://github.com/renshaojie233/LIBERO-Dynamic",
+          "https://huggingface.co/datasets/rsj2003/libero-dynamic-strict-nonbenchmark-1800"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 的 Downloads、Released Results 与评测数据范围说明；训练数据卡",
+        "finding": "仓库公开代码、协议和 results/ 聚合结果，9 个模型检查点与明确无重叠的非基准训练集指向 HF。固定 1800 个用于榜单评测的回合与公开训练集分别说明。"
+      },
+      "evidence": [
+        "https://github.com/renshaojie233/LIBERO-Dynamic",
+        "https://huggingface.co/datasets/rsj2003/libero-dynamic-strict-nonbenchmark-1800"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · © 2023 Lifelong Robot Learning（许可继承自 LIBERO）；模型集成与外部资产随各自上游许可。",
+        "scope": "本站用中文整理公开运行、保留简短任务标签；视频仅外链，未转载。",
+        "boundaries": [
+          "不转载上游策略 checkpoint 与模型权重，它们随 openpi、LeRobot、FastWAM、VLASH 各自的上游许可。",
+          "HF 训练数据卡本轮未见 license 字段，数据部分不按 MIT 处理。"
+        ],
+        "sourceUrls": [
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示同一公开执行的任务、配置和成功标记；完整逐步记录未公开。",
+        "url": "https://renshaojie233.github.io/LIBERO-Dynamic/#trained-title",
+        "sourceUrls": [
+          "https://renshaojie233.github.io/LIBERO-Dynamic/#trained-title"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 项目页第139-148行；固定提交 LICENSE 页面不可访问",
+        "finding": "项目页确有 L10-03 摩卡壶案例，标为动态微调后成功执行；仓库 LICENSE 页面本次无法访问，MIT 及其对任务/视频资产的适用范围未证实。"
+      },
+      "evidence": [
+        "https://renshaojie233.github.io/LIBERO-Dynamic/#trained-title"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "动态操作成功率（success rate）",
+        "description": "每个配置在固定的 1,800 episode 人口上汇总成功率；不同速度与执行策略（同步 hold、异步 queue、RTC）分开报告，表中 best measured K 是按已测点描述性选取，不是验证集选出。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第191-206行",
+        "finding": "README 报告固定1800人口上的成功率，按速度列分并称更高成功率代表更好；best measured K 为描述性选择。"
+      },
+      "evidence": [
+        "https://github.com/renshaojie233/LIBERO-Dynamic/blob/fd45961603cc50debaa959be52116626bc0fda1f/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

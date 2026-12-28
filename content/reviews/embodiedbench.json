@@ -1,0 +1,157 @@
+{
+  "benchmarkId": "embodiedbench",
+  "reviewedAt": "",
+  "contentSha256": "320d8b293f6d24ace638f7e94a78116628634b6ba6a5c47eb9a61dcec145600e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据指令和画面，在家庭、导航、机械臂和 Habitat 四个仿真环境中规划步骤或执行动作。",
+        "task": "在多个具身环境和任务中评估多模态模型作为具身智能体的能力。",
+        "sourceUrls": [
+          "https://github.com/EmbodiedBench/EmbodiedBench"
+        ]
+      },
+      "observed": {
+        "location": "论文 Abstract 与 benchmark 四环境介绍",
+        "finding": "多模态模型在 EB-ALFRED、EB-Habitat、EB-Navigation 和 EB-Manipulation 四种仿真设置中基于视觉和语言计划或执行动作。"
+      },
+      "evidence": [
+        "https://github.com/EmbodiedBench/EmbodiedBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务指令、环境画面及动作执行反馈；导航任务不直接提供位置数据。",
+        "output": "按具体环境输出高层技能序列、导航动作或机械臂操作动作，以完成任务目标。",
+        "environment": "EB-ALFRED 与 EB-Habitat 评估家务任务的高层规划；EB-Navigation 评估移动和转向；EB-Manipulation 评估抓放、堆叠、形状分类和擦桌。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2502.09560"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §4.1、附录 C.3",
+        "finding": "四环境、视觉观察与反馈及高低层动作总体吻合；导航动作输出为动作索引，未核实卡片所称“不直接提供位置数据”的完整协议。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2502.09560"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方介绍 1,128 个测试任务及四个评测环境。",
+        "disclosure": "partial",
+        "scale": [
+          "EB-ALFRED 与 EB-Habitat 各 300 个测试实例；EB-Navigation 300 个，EB-Manipulation 228 个。",
+          "各环境按基础、常识、复杂指令、视觉外观、空间关系或长步骤能力划分；导航不含空间关系子集，操作不含长步骤子集。"
+        ],
+        "splits": [
+          "EB-ALFRED 测试任务选自 ALFRED valid seen；案例图未标明具体子集或实例编号。"
+        ],
+        "fields": [],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/html/2502.09560"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要、§4.2、附录 C.1–C.4",
+        "finding": "总数1128及300/300/300/228、导航与操作的子集例外均获论文支持；ALFRED 来源含 valid seen，卡片称案例未标子集与论文数据划分相容。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2502.09560"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方轨迹集包含模型执行记录；不同环境和版本需分别核对。"
+        ],
+        "url": "https://huggingface.co/datasets/EmbodiedBench/EB-Nav_trajectory_dataset",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/EmbodiedBench/EB-Nav_trajectory_dataset"
+        ]
+      },
+      "observed": {
+        "location": "官方 EB-Nav_trajectory_dataset 数据卡 Download 和目录说明",
+        "finding": "发布方给出完整轨迹库的下载说明和图像压缩包，对应 EB-Nav 的模型执行记录；不把该数据外推到其他环境。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/EmbodiedBench/EB-Nav_trajectory_dataset"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "不同环境、数据和资产的授权应分别核对。",
+        "scope": "按各资源实际许可证和权利范围核对。",
+        "boundaries": [],
+        "sourceUrls": [
+          "https://github.com/EmbodiedBench/EmbodiedBench",
+          "https://arxiv.org/abs/2502.09560"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 官方数据集 README；论文附录 K；GitHub README",
+        "finding": "导航轨迹集说明包含模型、子集、实例、指令和轨迹，并建议分训练评估集；论文含失败案例。所列图像与固定提交中 JSON 的具体对应及转载许可未证实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2502.09560"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示官方 EB-Nav 轨迹动作与结果，以及官方论文的三个失败案例；已核看对应图像，原图可从资源入口查看。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/EmbodiedBench/EB-Nav_trajectory_dataset/blob/c8e0ed66aa62432267ba19f59d87fe9724c18f45/eb-nav_dataset_multi_step.json",
+          "https://huggingface.co/datasets/EmbodiedBench/EB-Nav_trajectory_dataset/blob/c8e0ed66aa62432267ba19f59d87fe9724c18f45/images.zip"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · embodiedbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务完成情况",
+        "description": "不同环境的任务与评分条件不同；比较时应分别报告具体环境和协议。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/EmbodiedBench/EmbodiedBench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3542 字符附近 · accuracy",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/EmbodiedBench/EmbodiedBench"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

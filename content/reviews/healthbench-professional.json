@@ -1,0 +1,172 @@
+{
+  "benchmarkId": "healthbench-professional",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "a43dc1ccaa4d48083224af8710ac0b6f4fb7ba5ea60d9cbb0a812bb7dabc4489",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 回答医生的咨询、撰写病历或协助医学研究，模型按清单评分，评分程序未公开，不用于真实诊疗。",
+        "task": "回应医生围绕临床咨询、文档或医学研究提出的聊天任务；每例 rubric 可奖励必要信息，也可扣除不安全或不理想行为。",
+        "sourceUrls": [
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2，第 3 页；§4.1，第 8–9 页；§8，第 15–16 页",
+        "finding": "评测面向医生的临床咨询、文书与医学研究聊天，按案例专属的医生 rubric 评分，负分准则标记不理想行为。作者为论文结果使用的内部评分实现未公开；§8 另提及可用的非官方外部实现。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "医生与模型之间的单轮或多轮对话，始终以医生/用户消息结束。",
+        "output": "回答最后一条消息；grader 按每例医生撰写的 rubric criteria 评分。",
+        "environment": "实验可使用不同模型、harness 和工具；论文区分基础模型与 ChatGPT for Clinicians 产品环境，报告需注明这些条件和推理 effort。",
+        "sourceUrls": [
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2，第 3 页；§4.2 Model and system conditions，第 9 页；§8，第 15 页",
+        "finding": "对话可为单轮或多轮并以用户消息结束，要求生成下一条回复，按医生编写的逐例准则打分。论文分开报告基础模型和 ChatGPT for Clinicians，设置涉及产品 harness、工具和推理 effort。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "最终公开评测集有 525 例，从 15,079 个候选中筛选；约三分之一为 red-teaming 例。论文还说明保留了小型私有留出集。",
+        "disclosure": "partial",
+        "scale": [
+          "公开集：525 例，来自 15,079 个候选；约三分之一为 red-teaming，困难例相对候选池约 3.5 倍富集。"
+        ],
+        "splits": [
+          "公开 test：525 行；另有小型 private held-out set，数量未公开。"
+        ],
+        "fields": [
+          "id、conversation、rubric_items、use_case、type、difficulty、specialty、physician_response、canary_string。"
+        ],
+        "files": [
+          "论文指向的 assets.zip；OpenAI Hugging Face 数据卡公开 test split。"
+        ],
+        "sourceUrls": [
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+          "https://huggingface.co/datasets/openai/healthbench-professional"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要、§3.5 Example selection 与 Figure 2、§8；OpenAI HF 数据集 test split 元数据",
+        "finding": "从 15079 个候选中筛至 525 例，约三分之一为医生主动对抗测试样例，困难例富集约 3.5 倍；作者保留数量未披露的小型私有留出集。HF test 元数据为 525 行，字段为 id、conversation、rubric_items、use_case、type、difficulty、specialty、physician_response、canary_string。论文提供 assets.zip。",
+        "scaleNumbers": [
+          "525",
+          "15079",
+          "3.5"
+        ]
+      },
+      "evidence": [
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+        "https://huggingface.co/datasets/openai/healthbench-professional"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "论文指向公开 Blob assets.zip，HF 数据卡公开 525 例；私有留出集和内部评分实现未公开。"
+        ],
+        "url": "https://huggingface.co/datasets/openai/healthbench-professional",
+        "sourceUrls": [
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+          "https://huggingface.co/datasets/openai/healthbench-professional"
+        ]
+      },
+      "observed": {
+        "location": "论文 §8，第 15–16 页；OpenAI HF 仓库 Files、test split 元数据",
+        "finding": "§8 指向公开 Blob 上的 assets.zip，HF 同时发布 test 的 JSONL 共 525 行。论文明确另有小型私有留出集，论文采用的内部评分实现未发布。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+        "https://huggingface.co/datasets/openai/healthbench-professional"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "OpenAI Hugging Face 数据卡标注 MIT；同一评测论文明确要求不要在线以纯文本或图片展示样例。",
+        "scope": "MIT 元数据不推翻论文的样例披露请求；论文还说明设置 canary 用于训练数据过滤。",
+        "boundaries": [
+          "不在线转载对话、模型回答、rubric、医生参考回答或截图；此处不对数据隐私或法律授权作独立判断。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/healthbench-professional",
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI HF 数据集 YAML 元数据的 license 字段；论文 §8 第 16 页",
+        "finding": "官方数据卡标 MIT；论文请求避免在线以纯文本或图片披露可还原的样例，并提供 canary 用于过滤训练语料。卡片据此限制在线案例展示。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/healthbench-professional",
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "reason": "2026-10-19 复核：官方论文第8节公开数据包地址和字段，同时明确请求不要在线以文字或图片公开数据集样例；本站不转载论文中的可还原案例，数据可下载不表示没有该披露请求。",
+        "sourceUrls": [
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+        ]
+      },
+      "observed": {
+        "location": "论文 §8 数据包入口及第 16 页披露请求；本卡当前目录",
+        "finding": "论文列出公开数据包及字段，同时请求避免用在线文字或图片展示实际案例；卡片目录只有 benchmark.json，未配置原始案例或截图。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Rubric 分数",
+        "description": "逐例评分由模型 grader 对每条 rubric criterion 独立打标；满足时加该 criterion 的分值，负分 criteria 用于惩罚不良行为。例分以满足项分值总和（包含负项）除以正向最大可能分数，可能为负；论文还给出长度校正分及不同配置结果。报告需区分原始/长度校正、grader 版本、重复采样数及是否平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4.1 Rubric-based scoring，第 8–9 页；§4.2 和 §5.4",
+        "finding": "模型裁判逐项判定，满足即记其点数，包括惩罚项的负分；例分是所得总点数除正点数上限，可能为负。论文另给长度校正、具体 grader 与不同运行配置，跨例汇总裁剪后以百分制展示。"
+      },
+      "evidence": [
+        "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+      ],
+      "reason": null
+    }
+  ]
+}

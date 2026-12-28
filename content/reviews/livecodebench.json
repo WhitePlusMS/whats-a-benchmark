@@ -1,0 +1,204 @@
+{
+  "benchmarkId": "livecodebench",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "6d5bf98d6deb3cc4a9fe0c433f4034a5bc1b6cd4c085cc789d6bec5c7e932bde",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "按发布时间抽取新竞赛题，AI 要编写程序、修正自己的错误或预测代码输出，减少考到训练旧题的机会。",
+        "task": "依据选定 scenario 生成代码、预测运行输出或根据测试反馈修复代码；结果需同时标明 scenario 和 release。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2403.07974v1",
+          "https://github.com/LiveCodeBench/LiveCodeBench#introduction",
+          "https://arxiv.org/html/2403.07974"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要及 Figure 1 的四个场景；GitHub README Introduction",
+        "finding": "LiveCodeBench 按竞赛题公开时间维护评测数据，包含代码生成、自我修复、代码执行与测试输出预测。代码生成与修复交付程序，预测场景交付运行结果，评测归属具体 scenario 与 release。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2403.07974v1",
+        "https://github.com/LiveCodeBench/LiveCodeBench#introduction",
+        "https://arxiv.org/html/2403.07974"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "代码生成读取题面和公开样例；自我修复再读取上次提交及测试反馈；代码执行给出代码和输入，测试输出预测只给题面和指定输入，不给代码。",
+        "output": "前两种输出可执行程序或修订后的程序；后两种分别预测给定代码的运行结果或题面对该输入规定的输出。",
+        "environment": "代码生成 runner 支持 vLLM/open model 和闭源 API；运行生成代码时应使用隔离容器和明确超时，并固定 checker、release 与模型参数。",
+        "sourceUrls": [
+          "https://github.com/LiveCodeBench/LiveCodeBench#data",
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+          "https://github.com/LiveCodeBench/LiveCodeBench#inference-and-evaluation",
+          "https://arxiv.org/html/2403.07974",
+          "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/scenario_router.py#L50-L59",
+          "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/benchmarks/code_generation.py#L120-L143"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2 与 Figure 1 的四场景输入输出示意；官方 README Inference and Evaluation；固定 scenario_router.py 的场景分派",
+        "finding": "代码生成用题面与公开样例；修复另读失败程序及执行反馈。代码执行给代码和输入；测试输出预测给题面与指定输入，输出应为对应结果。官方运行说明包括开放模型与 API 路径，正式记录需说明 checker、版本、模型参数及超时。"
+      },
+      "evidence": [
+        "https://github.com/LiveCodeBench/LiveCodeBench#inference-and-evaluation",
+        "https://arxiv.org/html/2403.07974",
+        "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/scenario_router.py#L50-L59",
+        "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/benchmarks/code_generation.py#L120-L143"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方列出 release_v1 至 release_v6；截至 2025-04 的 v6 有 1,055 题，原始 v1 有 400 题。",
+        "disclosure": "complete",
+        "scale": [
+          "release_v6：1,055 题；release_v1：400 题。"
+        ],
+        "splits": [
+          "代码生成数据按竞赛题的公开日期滚动更新，不是随机训练／验证切分；Lite 分片在数据加载器中统一映射到 test。",
+          "当前 Lite 构建器中，release_v6 和 release_latest 均加载累计六个分片；v6 只加载第六片。Lite 会删减单题测试，不等同 Full。"
+        ],
+        "fields": [
+          "代码生成记录含题面、竞赛题号、题目日期、难度、公开输入输出和用于评测的非公开输入输出；站内仅保留五个原始索引字段。"
+        ],
+        "files": [
+          "代码生成 Lite 与 Full 使用不同数据集；代码执行与测试输出预测有独立数据集，自我修复使用代码生成题及先前结果。"
+        ],
+        "sourceUrls": [
+          "https://github.com/LiveCodeBench/LiveCodeBench#dataset-versions",
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+          "https://huggingface.co/livecodebench",
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite/raw/main/code_generation_lite.py"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Dataset Versions 的 release_v1、release_v6；Lite 构建器的 _URLS、ALLOWED_FILES、_split_generators 与字段定义；官方数据卡的 Lite 说明",
+        "finding": "release_v6 累计 1,055 题，release_v1 为 400 题。Lite 构建器把六个文件映射到 test，release_v6 与 release_latest 读取六片，v6 单独读取第六片。Lite 数据含题面、日期、竞赛 ID、难度及公开和非公开输入输出，官方说明其单题测试数经过抽样缩减。",
+        "scaleNumbers": [
+          "6",
+          "1055",
+          "1",
+          "400"
+        ]
+      },
+      "evidence": [
+        "https://github.com/LiveCodeBench/LiveCodeBench#dataset-versions",
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite/raw/main/code_generation_lite.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 GitHub 与 Hugging Face 组织公开代码和数据入口，并提供固定 release 参数；各 scenario 分开发布。"
+        ],
+        "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+        "sourceUrls": [
+          "https://github.com/LiveCodeBench/LiveCodeBench",
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite"
+        ]
+      },
+      "observed": {
+        "location": "GitHub README Data、Inference and Evaluation、Dataset Versions；HF Lite 数据卡的 Usage",
+        "finding": "官方 GitHub 公开 runner 和版本选项，HF 数据卡公开 Lite 代码生成数据的读取入口。README 分列其他评测场景，并说明自我修复读取已有的生成结果。"
+      },
+      "evidence": [
+        "https://github.com/LiveCodeBench/LiveCodeBench",
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "工具仓库代码为 MIT；HF 数据卡的 license metadata 仅写通用 cc，未明确版本。",
+        "scope": "仅展示题名、平台、题号、比赛编号、难度等必要定位字段及本站任务解读；不复制竞赛完整题面、公开样例、参考程序或隐藏测试。",
+        "boundaries": [
+          "不复制竞赛题面、完整样例或隐藏测试；引用具体数据前应核实数据卡版本和各源站再发布条款。"
+        ],
+        "sourceUrls": [
+          "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+          "https://arxiv.org/html/2403.07974#A1.SS1"
+        ]
+      },
+      "observed": {
+        "location": "官方 runner 仓库 LICENSE；HF Lite 数据卡 YAML 顶部 license 元数据；论文附录 A.1 的来源平台",
+        "finding": "工具仓库为 MIT，Lite 数据卡仅标 cc，未注明具体版本。题目来自第三方平台。站内四个结构样例采用题名、平台、题号、赛号和难度等定位字段，题意采用本站概述。"
+      },
+      "evidence": [
+        "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/LICENSE",
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+        "https://arxiv.org/html/2403.07974#A1.SS1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内四条为 Lite 代码生成测试记录。默认展示 Short Sort 的真实任务要求与五个原始索引字段，每题都有 Codeforces 同题入口，可核对原题和公开输入输出。站内不转载完整竞赛题面或隐藏测试。",
+        "url": "https://codeforces.com/problemset/problem/1873/A",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite/tree/0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+          "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
+          "https://codeforces.com/problemset/problem/1873/A",
+          "https://codeforces.com/problemset/problem/1873/B",
+          "https://codeforces.com/problemset/problem/1873/D",
+          "https://codeforces.com/problemset/problem/1883/B"
+        ]
+      },
+      "observed": {
+        "location": "固定 0fe84c39 的 test.jsonl 开头 1 MiB 内四条 question_id 记录；四个 Codeforces 原题页的标题、题面与示例",
+        "finding": "分段读取固定 JSONL，四条的题名、平台、题号、赛号、难度与站内样例全部匹配。Short Sort 对应 1873A，其余对应 1873B、1873D、1883B。站内样例保存定位字段和自写解读，原题示例由各 Codeforces 入口提供。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite/tree/0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+        "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test.jsonl",
+        "https://codeforces.com/problemset/problem/1873/A",
+        "https://codeforces.com/problemset/problem/1873/B",
+        "https://codeforces.com/problemset/problem/1873/D",
+        "https://codeforces.com/problemset/problem/1883/B"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "pass@k / 对应任务正确率",
+        "description": "code generation 主指标为 pass@1 和 pass@5，使用官方修改版 APPS checker；生成时仓库 README 默认采用多样本设置，实际报告仍要写清 release、scenario、n、temperature 与生成/评测超时。\n官方说明评测时限可能造成轻微分数浮动；可按日期窗口过滤题目以应对特定知识截止日期/污染分析。\n其他场景各有专属度量；不要把 code execution 或 test output prediction 的计分直接称作 code-generation pass@1。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/LiveCodeBench/LiveCodeBench#evaluation",
+          "https://github.com/LiveCodeBench/LiveCodeBench#data"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Evaluation、Data 及 Inference and Evaluation",
+        "finding": "代码生成分别报告 pass@1、pass@5，使用修改的 APPS checker。README 运行例默认多样本并明确 n 与 temperature，提示超时会带来轻微浮动，也支持按日期窗口过滤。其他场景分别计分。"
+      },
+      "evidence": [
+        "https://github.com/LiveCodeBench/LiveCodeBench#evaluation",
+        "https://github.com/LiveCodeBench/LiveCodeBench#data"
+      ],
+      "reason": null
+    }
+  ]
+}

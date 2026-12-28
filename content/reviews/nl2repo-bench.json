@@ -1,0 +1,188 @@
+{
+  "benchmarkId": "nl2repo-bench",
+  "reviewedAt": "",
+  "contentSha256": "2128e7d3c80cea25536208909a68cbf346b2f6c660ae85be848dacd48addb040",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从需求文档和空目录开始，自己设计项目、安装依赖并编写多个模块，最后运行原项目的测试。",
+        "task": "Agent 不获得脚手架、原始源码或测试；完成仓库后在独立 Docker 环境运行目标项目的原始 pytest suite。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2512.12730v1",
+          "https://arxiv.org/html/2512.12730v2",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/blob/781a1da1ee41fb8edb0bed22f586d69111610edf/readme.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文抬头；固定修订仓库",
+        "finding": "论文题名及编号与卡片一致；v2 标注 2026-01-08。固定仓库修订存在，但“论文评测（104项任务）”不是独立版本号。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2512.12730v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一份自然语言规格文档，包含 Project Description、Supports、API Usage Guide、Implementation Notes；工作区为空。",
+        "output": "完整 Python 项目仓库；按目标项目原始 pytest suite 的通过比例评分。",
+        "environment": "每项任务有隔离 Docker 执行环境，按上游依赖构建；官方 README 给出本地 OpenHands headless batch 流程。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2512.12730v2",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/blob/781a1da1ee41fb8edb0bed22f586d69111610edf/readme.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第3节概述",
+        "finding": "论文支持空工作区加自然语言需求文档，生成完整可安装 Python 库，并以原上游 pytest suite 执行验证。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2512.12730v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文报告 104 项 Python 项目生成任务；固定代码修订实查 104 份 test_files/<任务>/start.md。数量相符，不据此推断每份文件与论文运行环境一一核验。",
+        "disclosure": "partial",
+        "scale": [
+          "104 个任务",
+          "九类任务：Web Development、Testing、Utility Libraries、Machine Learning、Data Analysis & Processing、Database Interaction、Networking Tools、Batch File Processing、System Tools",
+          "规格文档平均约 18,800 tokens"
+        ],
+        "splits": [
+          "论文未报告传统 train/validation/test split",
+          "Easy 26、Medium 46、Hard 32 为难度层级，不是 train/validation/test 切分"
+        ],
+        "fields": [
+          "Project Description：项目目标和功能范围",
+          "Supports：依赖与预期目录结构等补充材料",
+          "API Usage Guide：核心 API 名称、签名、行为要求",
+          "Implementation Notes：关键 API 的具体例子或参考"
+        ],
+        "files": [
+          "test_files/<任务>/start.md：公开任务规格；固定修订计 104 份。",
+          "docker_self、openhands、tests 等目录提供运行与评测材料；本页未复跑镜像和全量测试。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2512.12730v2",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/blob/781a1da1ee41fb8edb0bed22f586d69111610edf/readme.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第3节概述",
+        "finding": "论文称104项任务，规格平均近19k tokens；卡片所列难度数及无传统数据集切分，在本次打开的原文位置未逐项核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2512.12730v2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者 GitHub 仓库公开；本地运行需 Docker 和 OpenHands runtime。"
+        ],
+        "url": "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+        "sourceUrls": [
+          "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/blob/781a1da1ee41fb8edb0bed22f586d69111610edf/readme.md",
+          "https://arxiv.org/html/2512.12730v2"
+        ]
+      },
+      "observed": {
+        "location": "固定 test_files 目录；论文 §实验设置",
+        "finding": "公开任务规格可直接查看；论文的复现实验以 Docker 化 OpenHands 环境运行。"
+      },
+      "evidence": [
+        "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+        "https://arxiv.org/html/2512.12730v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "官方仓库根目录未显示 LICENSE，且作者仓库存在未获答复的许可问题；论文说明公开发布不等同于授予复用权。",
+        "scope": "仅保留四道已公开任务各一句原文及中文事实说明，不转载完整规格书、上游源码、测试或模型输出。",
+        "boundaries": [
+          "任务对应的上游开源项目有各自独立许可，不能由 benchmark repo 状态替代。",
+          "不得把公开可访问误解为允许镜像或再分发。"
+        ],
+        "sourceUrls": [
+          "https://github.com/multimodal-art-projection/NL2RepoBench",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/issues/18"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 固定修订仓库；Issue #18",
+        "finding": "固定作者仓库公开了 test_files 目录；许可问题仍为开放提问，未见作者许可答复。本次未逐个打开四份原始任务文件，案例对应关系及复用权均未充分证实。"
+      },
+      "evidence": [
+        "https://github.com/multimodal-art-projection/NL2RepoBench/issues/18"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四个可切换案例，各显示同题原始提示首句、交付和预期行为，并链接到固定作者任务文件；没有发布完整规格书。",
+        "url": "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+        "sourceUrls": [
+          "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+          "https://github.com/multimodal-art-projection/NL2RepoBench/issues/18",
+          "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/fastapi-users/start.md",
+          "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/aiofiles/start.md",
+          "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/arxiv-mcp-server/start.md",
+          "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/pytz/start.md"
+        ]
+      },
+      "observed": {
+        "location": "public-case-nl2repo-bench → start.md 归一化正文字符 1 起（连续 2193 字符）；public-case-nl2repo-aiofiles → start.md 归一化正文字符 1 起（连续 2194 字符）；public-case-nl2repo-arxiv-mcp-server → start.md 归一化正文字符 1 起（连续 2192 字符）；public-case-nl2repo-pytz → start.md 归一化正文字符 1 起（连续 2192 字符）",
+        "finding": "逐样例比对确认 4/4 条的原文字段或连续正文。当前登记来源中已取得正文的入口：test_files、18、start.md。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/fastapi-users/start.md",
+        "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/aiofiles/start.md",
+        "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/arxiv-mcp-server/start.md",
+        "https://raw.githubusercontent.com/multimodal-art-projection/NL2RepoBench/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files/pytz/start.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "平均 pytest 测试通过率",
+        "description": "在独立测试镜像用目标仓库的原始 pytest 测试验证生成仓库。任务得分是该题测试通过的比例。论文另报告 Pass@1 数量，指单次生成便完整通过测试的仓库个数，不等同于平均测试通过率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2512.12730v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文实验结果与表8",
+        "finding": "论文报告平均测试通过率，越高越好；另将完整通过任务数单列为 Pass@1。卡片称平均通过比例，方向与原文一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2512.12730v2"
+      ],
+      "reason": null
+    }
+  ]
+}

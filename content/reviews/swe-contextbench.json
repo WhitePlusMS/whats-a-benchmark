@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "swe-contextbench",
+  "reviewedAt": "",
+  "contentSha256": "a9a05486ef6ece2bfe7efb79b70e40bc0360a4e7741d96310cc91ba96dc7f895",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "修复新问题时，AI 可以查阅相关旧补丁，测试既看能否修好，也比较耗时和消耗的 token 数。",
+        "task": "智能体解决存在依赖或引用关系的 GitHub issues/PR 任务，并在不同上下文提供与检索设置下比较完成质量和效率。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.08316",
+          "https://arxiv.org/abs/2602.08316",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2 Benchmark Construction 与 §3 上下文条件实验",
+        "finding": "评测使用有历史关系的 GitHub issue/PR，比较直接提供相关历史补丁、按需检索等设定；除修复结果还统计耗时和 token。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.08316"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "GitHub 软件工程任务及同仓库/跨任务的历史关联案例上下文。",
+        "output": "对目标任务的代码修复或解决结果；论文分析解决准确性与执行效率。",
+        "environment": "基于软件仓库任务序列及上下文检索配置运行；实际检索器、摘要器与执行预算需单独记录。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.08316",
+          "https://arxiv.org/abs/2602.08316",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3353 字符附近 · input",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.08316"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文 v3 报告 1,100 个基础任务和 376 个相关任务；固定公开文件与论文口径不同，各自注明。",
+        "disclosure": "partial",
+        "scale": [
+          "论文 v3：1,100 个基础任务、376 个相关任务。",
+          "固定公开文件实读：Experience 1,007 条，Related 362 行（357 个不同实例 ID），Relationship 362 行，Related Lite 99 行。"
+        ],
+        "splits": [
+          "Experience 是供检索的基础经验池；Related 是待解决的目标题。Related Lite 为缩小的相关任务文件，不把聚合 viewer 的 train 标签当成评测划分。"
+        ],
+        "fields": [
+          "repo",
+          "instance_id",
+          "base_commit",
+          "problem_statement",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit"
+        ],
+        "files": [
+          "SWEContextBench_Experience.parquet",
+          "SWEContextBench_Related.parquet",
+          "SWEContextBench_Relationship.parquet",
+          "SWEContextBench_Related_Lite.parquet"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.08316v3",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/README.md",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Relationship.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related_Lite.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Experience.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §2.2.5、§2.3；数据集页 Split",
+        "finding": "论文为 1,100 经验题+376 相关题；Lite 为 300+99。作者页只显示合并 train 2.13k 行，卡片固定文件计数未能核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.08316v3"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可直接读取固定 Parquet 的关系、题目和测试名称；执行须使用对应容器和评测配置。"
+        ],
+        "url": "https://huggingface.co/datasets/jiayuanz3/SWEContextBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/README.md",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Relationship.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related_Lite.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 数据说明及此前读取的 Relationship/Related Lite Parquet",
+        "finding": "两类公开 Parquet 是独立发布文件，可读取任务、关系和测试字段；维护方另链接实验代码，执行依赖相应环境与评测设置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/README.md",
+        "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Relationship.parquet",
+        "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related_Lite.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "SWEContextBench 数据卡标注 MIT；上游 SWE-bench / Astropy 代码、issue文本和第三方材料的许可仍需分别核对，不能由数据卡声明推定全部上游权利。",
+        "scope": "展示作者关系表的一组原始 ID 和同题测试名；两条 Django issue 的正文仅转述事实，未转载补丁、第三方文件或整套题。",
+        "boundaries": [
+          "代码仓库许可不能自动视为题集、图片、音频或上游数据许可。",
+          "具体发布、商用和再分发权限须按各数据源条款另行核对。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/README.md",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Relationship.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related_Lite.parquet",
+          "https://code.djangoproject.com/ticket/30153",
+          "https://code.djangoproject.com/ticket/30179"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "用固定关系表和 Related Lite 原任务交叉核对，直接展示一组真实的目标题与经验题。",
+        "url": "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related_Lite.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Related_Lite.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Relationship.parquet",
+          "https://huggingface.co/datasets/jiayuanz3/SWEContextBench/blob/12c65bd15e2559bc808065565e941ee7bbbd008f/data/SWEContextBench_Experience.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · swe-contextbench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务解决准确性与效率",
+        "description": "对目标题用任务测试判定是否解决；还分别报告耗时、工具调用和 token。要区分仅给当前题、给相关摘要和实际检索等条件。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.08316v3"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §2.2.6、Table 3、§3.3 Table 4",
+        "finding": "修复与回归测试、定位和解决率越高越好；工具调用、token、耗时、成本越低越好，方向为混合。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.08316v3"
+      ],
+      "reason": null
+    }
+  ]
+}

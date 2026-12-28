@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "where2place",
+  "reviewedAt": "",
+  "contentSha256": "c37e7f456deec0e9da53119cfb114be8ba67547b3644a63eaddc9a8aa3943f5a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一张房间或桌面的照片，再用一句话说明要找哪里，例如“两只杯子之间”。AI 用点或方框标出能放东西的空位。",
+        "task": "给定单张真实场景图像与描述空位关系的自然语言指令（支持 seen 与 unseen 两类空间关系），输出落在目标空域内的归一化二维点集或边界框坐标。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.10721",
+          "https://robo-point.github.io",
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第9–18行；项目页第1–8行；数据集卡第58–68行",
+        "finding": "论文与项目页确认名称属于 RoboPoint 论文中的 Where2Place；未找到“初版”或所称固定版本定义，且数据集页显示 Apache-2.0。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.10721"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "真实室内杂乱桌面或房间 RGB 图像（640×480）及空间空位定位问题文本。",
+        "output": "点和框用 [0,1] 范围内的归一化小数。点题输出 [(x1, y1), (x2, y2), ...]。框题原文顺序为 (min_x, max_x, min_y, max_y)，固定评分脚本按 (min_x, min_y, max_x, max_y) 读取。按原题顺序生成的框需要先重排。",
+        "environment": "静态单图视觉空间可供性评测；通过 `RoboPoint` 仓库 `model_vqa.py` 与 `summarize_vqa.py` 离线解析坐标并读取 JPG 掩码像素值计分。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+          "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据集卡第198–211行；评测脚本第7–32行",
+        "finding": "初审线索，原链接或范围待复核。官方卡称100张真实图像、配空域描述与掩码，点题输出点、框题输出边界框。评测代码按坐标元组解析，但未证实卡中归一化框字段顺序。"
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "100 张作者实拍杂乱环境图像，每张均配有二值空位掩码与点定位、框定位两份测试题。",
+        "disclosure": "complete",
+        "scale": [
+          "共 100 张真实环境图像，对应 100 条点定位问题与 100 条边界框定位问题，按空间关系是否见于训练分布划分为 `seen` 与 `unseen`。"
+        ],
+        "splits": [
+          "单一测试集（100 张图，含 `seen` 与 `unseen` 两个类别标签），分别以 `point_questions.jsonl` 和 `bbox_questions.jsonl` 提供两种输出格式评测。"
+        ],
+        "fields": [
+          "question_id、image、text、category，以及对应 `masks/` 目录下的真值二值掩码图。"
+        ],
+        "files": [
+          "固定版本含 `images/00.jpg`–`99.jpg`、`masks/00.jpg`–`99.jpg`、31 张 PNG 掩码及点题、框题两个 JSONL 文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 point_questions.jsonl 与 bbox_questions.jsonl 的 image、category 逐行统计；固定 HF README → Data Format",
+        "finding": "点文件和框文件各 100 行，以同一批 100 张真实场景图建立配对任务；文件的 category 区分 seen 与 unseen，框文件实数 70 与 30。",
+        "scaleNumbers": [
+          "100",
+          "100",
+          "100"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+        "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+        "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 公开提供全部图像、真值掩码与问题 JSONL，评测代码位于 wentaoyuan/RoboPoint 仓库。"
+        ],
+        "url": "https://huggingface.co/datasets/wentao-yuan/where2place",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/wentao-yuan/where2place",
+          "https://github.com/wentaoyuan/RoboPoint"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据卡 → Files 和数据目录；RoboPoint 作者仓库评测说明",
+        "finding": "公开 HF 库提供定位问题 JSONL、图片和掩码，作者 RoboPoint 仓库提供评分代码与加载路径。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/wentao-yuan/where2place",
+        "https://github.com/wentaoyuan/RoboPoint"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0 · wentao-yuan/where2place 数据卡与 wentaoyuan/RoboPoint 仓库均声明采用 Apache-2.0。",
+        "scope": "展示固定版本 `point_questions.jsonl`（第 0 条 unseen）与 `bbox_questions.jsonl`（第 1 条 seen）的原题、原始图像及真值二值掩码。",
+        "boundaries": [
+          "不打包或镜像全部 100 张测试图像与掩码集。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/54e4be4680a4f6c3b9348e5af3497cc6dedc08d/README.md",
+          "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示点定位（unseen）和框定位（seen）两道原题、原始输入图像和 PNG 掩码。固定评分脚本读取对应的 JPG 掩码。",
+        "url": "https://huggingface.co/datasets/wentao-yuan/where2place",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+          "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "固定点题和框题各 100 行，各含 70 seen 和 30 unseen，样例编号及类别与本地记录一致。bbox 原题确实要求 (min_x, max_x, min_y, max_y)，但固定脚本用 x0,y0,x1,y1 解包并切片，直接传入原题顺序会评分错误。固定 masks 目录有 100 个 JPG 和 31 个 PNG，脚本只读 JPG，卡片列出的 100 个 PNG 不成立。论文 §4 对全量和 30 条未见关系题分别报告，与查看器 231 行无关。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/point_questions.jsonl",
+        "https://huggingface.co/datasets/wentao-yuan/where2place/resolve/97bf68d8415fb41bc54266f0125aeed2e531b8f8/bbox_questions.jsonl"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的样例原始出处及本站展示范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "掩码内平均命中率（Mask Point Accuracy）",
+        "description": "固定 summarize_vqa.py 把小数坐标按 640×480 转为像素，点题的整数坐标直接视为像素。框按 (min_x, min_y, max_x, max_y) 读取，以左闭右开切片展开，脚本本身不做题面顺序的重排。逐题读取对应 JPG 掩码，对预测位置的像素值除以 255 后求均值。越界点和空点集计零，解析异常的题跳过，最后对已计分题取平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 summarize_vqa.py → text2pts 与文件主循环",
+        "finding": "小数坐标按 640×480 转像素，整数点直接使用。框按左闭右开区域展开，逐题取 JPG 掩码对应像素值并除以 255；越界或空点集计零，解析异常跳过，最终只汇总已计分题。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/wentaoyuan/RoboPoint/206cb1e086fc3960a8673725a8540766655cd9c5/robopoint/eval/summarize_vqa.py"
+      ],
+      "reason": null
+    }
+  ]
+}

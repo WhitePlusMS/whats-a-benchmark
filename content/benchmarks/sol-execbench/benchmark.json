@@ -1,0 +1,142 @@
+{
+  "id": "sol-execbench",
+  "status": "published",
+  "name": "SOL-ExecBench",
+  "publisher": "NVIDIA",
+  "kind": "original",
+  "categoryId": "infra-perf",
+  "brandIds": [
+    "nvidia"
+  ],
+  "order": 600,
+  "year": 2026,
+  "verifiedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2603.19173v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/nvidia/SOL-ExecBench/blob/63699402f003496acc3af4eb534a5304a8ac1ea9/data/L2.parquet",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://arxiv.org/html/2603.19173v1#S4.SS3",
+      "role": "paper"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/nvidia/SOL-ExecBench/blob/63699402f003496acc3af4eb534a5304a8ac1ea9/LICENSE",
+      "role": "access"
+    }
+  ],
+  "track": "specialized",
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s3",
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s4",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "GPU 算子性能相对于硬件理论极限",
+      "tags": [
+        "推理性能与基础设施",
+        "GPU 算子性能相对于硬件理论极限"
+      ],
+      "version": "论文公开版",
+      "sourceLabels": {
+        "s1": "NVIDIA 论文 v1",
+        "s2": "L2 Parquet 固定版本",
+        "s3": "论文第4.3节公式2/4",
+        "s4": "数据许可证"
+      },
+      "summary": "给模型真实神经网络中的计算片段，考生成的 GPU 算子在算对之后能跑得多接近硬件理论速度。",
+      "task": "算子规范、参考实现和不同张量规模的负载配置。生成或优化可执行 GPU 算子，供数值核对和计时。",
+      "instructions": {
+        "input": "算子规范、参考实现和不同张量规模的负载配置。",
+        "output": "生成或优化可执行 GPU 算子，供数值核对和计时。",
+        "environment": "论文以单张 NVIDIA B200 实测，固定计时配置。"
+      },
+      "dataset": {
+        "summary": "公开 235 项，L1 94 项、L2 82 项、量化 33 项、FlashInfer-Bench 26 项，来源涉及 124 个模型。",
+        "scale": [],
+        "splits": [],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [
+        "使用数据前须接受 NVIDIA 的数据许可。该许可允许按约定公开评测结果，数据包本身的传播仍受限制。"
+      ],
+      "reuse": {
+        "license": "官方代码仓采用 Apache-2.0。固定数据包另适用 NVIDIA Evaluation Dataset License Agreement，允许约定范围内的内部评测及公布评测结果，限制数据再发布和训练用途。",
+        "scope": "本站提供中文任务概述和原始出处。",
+        "boundaries": [
+          "涉及的外部材料依各自来源的使用条件处理。"
+        ]
+      },
+      "examples": "固定 L2.parquet 零基第 50 行是 HyenaBlock 的前向算子，要在 16 组负载下完成多个计算步骤并保持输出正确。",
+      "scoring": {
+        "name": "SOL 得分",
+        "description": "正确性不过记 0；计分基线为 0.5，理论时延对应 1。任务得分做算术平均。"
+      },
+      "limits": [
+        {
+          "text": "理论基准与硬件绑定，更换设备后不能直接沿用原始分数。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

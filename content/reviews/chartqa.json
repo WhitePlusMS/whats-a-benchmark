@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "chartqa",
+  "reviewedAt": "",
+  "contentSha256": "db72b753ad935687c15d834c94a893152c51d88b5696ced8f9c97ab22a63429d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张数据图表和一个自然语言问题，让它找出相关读数、做比较或几步计算，再给出和人工答案一致的简短回答。",
+        "task": "阅读图表并回答自然语言问题。",
+        "sourceUrls": [
+          "https://aclanthology.org/2022.findings-acl.177/"
+        ]
+      },
+      "observed": {
+        "location": "ACL Anthology 论文摘要与 §3 ChartQA Dataset、§4 Method",
+        "finding": "给定图表与自然语言问题，要求根据视觉读数或逻辑、算术推理输出简短答案；论文独立描述人工问答并以参考答案评估。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2022.findings-acl.177/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "图表截图、自然语言问题。论文另比较使用真实表格与自动提取表格的设置。",
+        "output": "与题目相符的数字或短文本。",
+        "environment": "离线图表问答；表格提取质量可能影响最终答案。",
+        "sourceUrls": [
+          "https://aclanthology.org/2022.findings-acl.177/"
+        ]
+      },
+      "observed": {
+        "location": "ACL 论文摘要与模型实验的 ChartQA / table 设置",
+        "finding": "输入图表与问题、生成数值或简短文本；原论文分别研究原表或抽取的表与图像，指出真实应用中的表格提取影响作答。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2022.findings-acl.177/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原版含约 9,600 个人工问题与 23,100 个从图表摘要生成的问题。",
+        "disclosure": "complete",
+        "scale": [
+          "固定发布包测试题共 2,500 条。"
+        ],
+        "splits": [
+          "test_human 1,250 条；test_augmented 1,250 条，分别报告。"
+        ],
+        "fields": [
+          "imgname",
+          "query",
+          "label"
+        ],
+        "files": [
+          "ChartQA Dataset/test/ 下含问题 JSON、配套 PNG 和图表 CSV。"
+        ],
+        "sourceUrls": [
+          "https://aclanthology.org/2022.findings-acl.177/",
+          "https://github.com/vis-nlp/ChartQA",
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json",
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_augmented.json"
+        ]
+      },
+      "observed": {
+        "location": "044eabf 固定 test_human、test_augmented JSON；论文摘要和官方仓库 Test 目录",
+        "finding": "固定测试两份 JSON 分别 1250 和 1250 行，共 2500；每行 imgname、query、label。仓库分置 PNG 和表格 CSV。论文原版约 9600 人工题和 23100 自动生成题属全量口径。",
+        "scaleNumbers": [
+          "2500"
+        ]
+      },
+      "evidence": [
+        "https://aclanthology.org/2022.findings-acl.177/",
+        "https://github.com/vis-nlp/ChartQA",
+        "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json",
+        "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_augmented.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://github.com/vis-nlp/ChartQA",
+        "sourceUrls": [
+          "https://github.com/vis-nlp/ChartQA",
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README → Dataset、Download；公开测试文件目录",
+        "finding": "作者 GitHub 指向公开题目、图表和标注文件，固定发布包按目录提供测试材料。"
+      },
+      "evidence": [
+        "https://github.com/vis-nlp/ChartQA",
+        "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者仓库 GPL-3.0；本题图表按 Our World in Data 图上的 Creative Commons BY 署名。",
+        "scope": "展示作者发布的一条原始问答与完整同题图，不复制整套数据。",
+        "boundaries": [
+          "此图的展示不代表能转载其他第三方图表。"
+        ],
+        "sourceUrls": [
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/LICENSE",
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/png/75128429008407.png",
+          "https://ourworldindata.org/urbanization"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 论文伦理说明；固定修订许可证及 OWID 复用说明",
+        "finding": "固定测试文件可读；论文称图表来自Statista、Pew、OECD、OWID并分别受来源条款约束。仓库GPL-3.0不能证明每张图均可按GPL再用；所称第344题和对应城市化图许可未核实。"
+      },
+      "evidence": [
+        "https://ourworldindata.org/urbanization"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内可读一条人工测试题与作者发布的同题原图。",
+        "url": "https://github.com/vis-nlp/ChartQA",
+        "sourceUrls": [
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json",
+          "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/png/75128429008407.png"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/chartqa/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；test-human-343",
+        "finding": "固定第 344 条人工测试记录与本地题面、标签、imgname 相符。imgname 指向固定 75128429008407.png，官方 PNG 与本站图像字节完全相同。 登记的 1 个本地媒体及辅助文件路径均存在。"
+      },
+      "evidence": [
+        "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json",
+        "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/png/75128429008407.png"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Relaxed Accuracy",
+        "description": "数值答案允许 5% 相对误差，非数值答案须精确匹配；人工题与生成题分别报告。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://aclanthology.org/2022.findings-acl.177/"
+        ]
+      },
+      "observed": {
+        "location": "ACL 原论文 §5.1 Evaluation Metric（PDF 第 7 页）和表 2",
+        "finding": "数值答案可在参考值的 5% 相对误差内计正确，非数字要求精确匹配；人工编写和自动生成题在表中分别计分。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2022.findings-acl.177/"
+      ],
+      "reason": null
+    }
+  ]
+}

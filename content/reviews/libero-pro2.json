@@ -1,0 +1,215 @@
+{
+  "benchmarkId": "libero-pro2",
+  "reviewedAt": "2026-11-05",
+  "contentSha256": "e3b648e8b079ed7e0bd9733439786fbffaf4052acab42e2778d3ec44a076676d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "除了调整物体摆放、光照和初始姿势，还会在操作途中突然干预，检查机器人能否完成原定目标。",
+        "task": "在仿真操作任务中面对物体、环境、观测、执行、机器人或语言变化，完成指定目标。",
+        "sourceUrls": [
+          "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0",
+          "https://arxiv.org/abs/2610.24587"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 Overview、Static/Runtime Perturbations",
+        "finding": "项目在仿真操作任务加入静态条件变化及执行阶段干预，考察原任务目标能否在物体、环境、观察、机器人和语言等因素变化时达成。"
+      },
+      "evidence": [
+        "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务语言、机器人视觉与状态观测；具体扰动和策略输入依评测配置确定。",
+        "output": "生成机器人动作，在任务执行前或执行中受到扰动的条件下完成目标。",
+        "environment": "基于 LIBERO 的仿真操作环境；区分静态分布变化和运行时干预。",
+        "sourceUrls": [
+          "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0",
+          "https://arxiv.org/abs/2610.24587",
+          "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0/blob/main/docs/model-adapter-contract.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.2–2.3（Evaluation Transformations / Static Shifts and Runtime Interventions）；官方仓库 README 的 Evaluation；其链接的 Model Adapter Contract 的 Overview、Adapter responsibilities 与 AgentContext（网页第 171–217 行）",
+        "finding": "正式评测的适配器从 language_instruction 取得任务指令，对标准相机观测和机器人状态做模型所需的预处理，并把策略输出转换为服务端 action_schema 定义的控制动作。服务端固定 MuJoCo 仿真任务、初始状态、扰动计划和成功谓词；静态变化在执行前设置，运行时干预按条件在执行中触发，两者均保持任务目标与成功判据。"
+      },
+      "evidence": [
+        "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0",
+        "https://arxiv.org/abs/2610.24587",
+        "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0/blob/main/docs/model-adapter-contract.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "项目介绍、论文与公开目录分别统计有效扰动组合、经验证的扰动实例及含无扰动基线的发布条目。",
+        "disclosure": "partial",
+        "scale": [
+          "42 类扰动：22 类静态和 20 类运行时；跨 32 个训练任务与 8 个留出评测任务。",
+          "项目 README 列出 1,646 个有效任务与扰动组合。",
+          "论文报告 1,648 个经验证的扰动实例，其中训练 1,313 个、评测 335 个，共收集 39,390 条训练轨迹。",
+          "公开评测目录列出 1,688 个实例，含 40 个无扰动基线。发布划分为训练 1,349 个、留出 339 个；去掉基线后分别为 1,317 个和 331 个。",
+          "训练数据卡列出 40,470 条存储演示，覆盖 1,349 个任务与变化组合。"
+        ],
+        "splits": [
+          "训练数据集只含训练演示；8 个留出任务用于评测，评测资源单独发布。",
+          "固定版本划分清单的 test 包含 libero_spatial 任务 0 与 8；所有同一基础任务的扰动变体属于同一划分。"
+        ],
+        "fields": [
+          "训练 HDF5 包含语言指令、两路 RGB、机器人状态与 7 维动作。"
+        ],
+        "files": [
+          "训练资源含 HDF5、元数据、预览视频；评测资源含任务定义、初始状态与评测工具。"
+        ],
+        "sourceUrls": [
+          "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/task_manifest.json",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/benchmark_split_v1.json",
+          "https://arxiv.org/html/2610.24587v1"
+        ]
+      },
+      "observed": {
+        "location": "项目 README 的 Overview；论文 v1 摘要、§2.3 和 §3.2；训练数据卡 Dataset；评测数据卡 Task Catalogue and Perturbation Domains；固定 d1933228 的 task_manifest.json 与 benchmark_split_v1.json",
+        "finding": "项目 README 报 1,646 个有效组合；论文 v1 报 1,648 个经验证的扰动实例，训练 1,313、评测 335，并记 39,390 条训练轨迹。固定发布清单按 suite 和 base_task_id 联接实读 1,688 条，其中 40 个 BASE，训练 1,349（去 BASE 后 1,317）、测试 339（去 BASE 后 331）。虽然去 BASE 的总数也为 1,648，分项与论文不同。训练发布卡列 40,470 条演示、1,349 个组合及 HDF5 两路 RGB、状态与 7 维动作。42 类扰动含 22 类静态和 20 类运行时，32 个基础任务归训练、8 个留出；libero_spatial 0、8 均在固定 test。",
+        "scaleNumbers": [
+          "42",
+          "22",
+          "20",
+          "32",
+          "8",
+          "1646",
+          "1648",
+          "1313",
+          "335",
+          "39390",
+          "1688",
+          "40",
+          "1349",
+          "339",
+          "1317",
+          "331",
+          "40470",
+          "1349"
+        ]
+      },
+      "evidence": [
+        "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/task_manifest.json",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/benchmark_split_v1.json",
+        "https://arxiv.org/html/2610.24587v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "训练和评测资源分开发布；以各数据卡的下载与使用条件为准。"
+        ],
+        "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval"
+        ]
+      },
+      "observed": {
+        "location": "作者的 LIBERO-Pro2.0-Train、LIBERO-Pro2.0-Eval 数据卡及公开文件清单",
+        "finding": "训练卡列训练演示与资产文件，评测卡另列 evaluation.zip、assets.zip、任务配置和初始状态；两个入口独立发布。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "官方训练数据卡标注 CC BY-NC 4.0。",
+        "scope": "展示官方训练数据的单条原始视频，注明来源及非商业限制。",
+        "boundaries": [
+          "评测资源及其他第三方素材的使用条件需分别核对。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval"
+        ]
+      },
+      "observed": {
+        "location": "训练数据卡的 License 与 Data and Evaluation Resources；评测数据卡的 Source and asset notices",
+        "finding": "训练数据卡明确使用 CC BY-NC 4.0 并包含训练预览视频。本站视频字节与作者固定文件一致，标有作者来源和非商业限制。评测配置只展示必要清单字段，评测代码和资产沿用各自的原许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示一条官方训练演示及一条留出评测配置；评测配置不是模型运行记录。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train/blob/6c4c5524676815a88880a7025badd17fb724f7f4/data/libero_10/task_0/BASE/metadata.json",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train/blob/6c4c5524676815a88880a7025badd17fb724f7f4/data/libero_10/task_0/BASE/review_videos/success_000.mp4",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train/viewer/review_videos/train",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/task_manifest.json",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/benchmark_split_v1.json",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/evaluation.zip"
+        ]
+      },
+      "observed": {
+        "location": "固定 6c4c5524 的训练案例 metadata.json 和 success_000.mp4；固定 d1933228 的评测任务和划分清单；evaluation.zip 中 S01 BDDL",
+        "finding": "训练元数据证实 BASE 有 30 条成功轨迹并列出 success_000.mp4，站内视频 SHA-256 与固定原片一致。留出样例的 suite、基础任务、S01、BDDL 路径、校验值和步数与任务清单相符；固定划分列于 test。压缩包内 BDDL 哈希与清单一致，目标仍为黑碗放上盘，配置含 (0.0, -0.075) 平面偏移。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train/blob/6c4c5524676815a88880a7025badd17fb724f7f4/data/libero_10/task_0/BASE/metadata.json",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train/blob/6c4c5524676815a88880a7025badd17fb724f7f4/data/libero_10/task_0/BASE/review_videos/success_000.mp4",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/task_manifest.json",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/manifests/benchmark_split_v1.json",
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/blob/d1933228f8be59f5d8fa1d8e2e251b463dfb64bc/evaluation.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按任务及扰动条件统计成功率；静态变化、运行时干预及无扰动基线应分别报告。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0"
+        ]
+      },
+      "observed": {
+        "location": "项目 README Leaderboard、Static Distribution Shifts、Runtime Distribution Shifts",
+        "finding": "官方榜单分别给出静态与运行时扰动的成功率，按扰动下平均成功率排名。Base 是无扰动成功率，Δ 是平均减 Base 的百分点差。"
+      },
+      "evidence": [
+        "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0"
+      ],
+      "reason": null
+    }
+  ]
+}

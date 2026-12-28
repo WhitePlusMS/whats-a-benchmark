@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "ladder",
+  "reviewedAt": "",
+  "contentSha256": "270c8cd3a92c3a3354cc9888ff744816ff7cac23712807d37a924adc0f951912",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "一条指令包含多个目标，AI 要控制仿真机器人依次完成操作，每个目标都由程序单独检查。",
+        "task": "在指定场景中按语言目标操作多个物体，完成一至十个子目标。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.18053",
+          "https://github.com/insait-institute/ladder"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文身份成立，固定版本未证实",
+        "finding": "论文题名、作者和 arXiv:2610.18053 v1 可核实；卡片未指定代码或数据集固定版本号，给出的数据提交哈希不能证明其为官方评测版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.18053",
+        "https://github.com/insait-institute/ladder"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务指令及仿真环境中的视觉、机器人状态；具体信息依方法和套件而定。",
+        "output": "机器人操作轨迹，使任务的全部子目标和约束在结束时成立。",
+        "environment": "三套仿真环境分别为 SimplerEnv-Long、RobotArena-∞-Long 和 RoboLab-Long；论文另在真实 WidowX 和 Franka 上测试部分任务与方法。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.18053",
+          "https://github.com/insait-institute/ladder"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务定义部分支持，接口细节不足",
+        "finding": "论文与仓库支持三套仿真环境、1–10子目标及程序化子目标检查；卡片所述视觉和机器人状态输入、轨迹输出未在已访问原始页面逐项确认。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.18053",
+        "https://github.com/insait-institute/ladder"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文包含 145 个仿真任务，每个系统评测 2,024 次仿真运行。",
+        "disclosure": "partial",
+        "scale": [
+          "145 个任务、每个任务 1–10 个子目标；每个系统 2,024 次仿真运行。",
+          "评测轨迹数据卡列出 1,450 个任务运行、20,240 个 episode 及每项任务一个脚本策略成功案例。"
+        ],
+        "splits": [
+          "评测轨迹按方法、环境套件、任务及 episode 组织；该站内样例来自 GPT-Policy / SimplerEnv-Long。",
+          "实机数据按方法和机器人组织；本站实机样例为 PSP-Agent / real_widowx / episode 100。"
+        ],
+        "fields": [
+          "每条 episode 元数据包括 episode_index、num_steps、success、env_name、instruction 和 batch_env_index。"
+        ],
+        "files": [
+          "每条运行包括 episode_meta.yaml 与 main.mp4；任务级 results.yaml 汇总结果。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.18053",
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes",
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes/blob/fa6cb3f0a89c0e55ec971cf1fe4fcca898640a36/gpt_policy/simplerenv_long/all3_plate/episodes/episode_10_2026_09_23_10_28_22_env9_put_the_carrot,_the_spoon_and_the_eggplant_on_the_plate_success/episode_meta.yaml",
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes/blob/fa6cb3f0a89c0e55ec971cf1fe4fcca898640a36/gpt_policy/simplerenv_long/all3_plate/results.yaml"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['145 个任务、每个任务 1–10 个子目标；每个系统 2,024 次仿真运行。', '评测轨迹数据卡列出",
+        "finding": "实际按公开表复算 54+47+44=145；54×24+47×8+44×8=2,024；十方法对应 1,450 runs 和 20,240 episodes。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "评测录像与日志可从官方数据集获取；各仿真环境及第三方资产的使用条件分别核对。"
+        ],
+        "url": "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes"
+        ]
+      },
+      "observed": {
+        "location": "官方 LADDER-Evaluation-Episodes 数据卡的 File Layout",
+        "finding": "公开按策略、套件与任务组织的回合视频和 episode 元数据，索引为 index.parquet；场景或底层资产适用独立条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方评测轨迹数据集 CC BY 4.0；RoboLab-Long 画面中的资产另按 CC BY-NC-SA 4.0。",
+        "scope": "本站展示 SimplerEnv-Long 仿真录像及 WidowX 实机录像，保留作者、数据集与固定版本来源。",
+        "boundaries": [
+          "仿真与实机录像分别标注；RoboLab-Long 等其他套件的资产可能有独立使用条件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 数据集许可支持；案例级许可部分不足",
+        "finding": "数据集页明确标注CC BY 4.0，仓库确认评测episode依该许可发布；但指定案例文件及RoboLab画面资产的独立许可未由已访问证据核实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "已下载核对两次仿真运行及一次实机运行的元数据与对应视频。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes/blob/fa6cb3f0a89c0e55ec971cf1fe4fcca898640a36/gpt_policy/simplerenv_long/all3_plate/episodes/episode_10_2026_09_23_10_28_22_env9_put_the_carrot,_the_spoon_and_the_eggplant_on_the_plate_success/episode_meta.yaml",
+          "https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes/blob/fa6cb3f0a89c0e55ec971cf1fe4fcca898640a36/gpt_policy/simplerenv_long/all3_plate/episodes/episode_10_2026_09_23_10_28_22_env9_put_the_carrot,_the_spoon_and_the_eggplant_on_the_plate_success/main.mp4"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · ladder / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务成功率与子目标进度",
+        "description": "任务成功率要求 episode 结束时全部子目标与约束成立；子目标进度反映部分完成情况，需说明套件、任务及评测设置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.18053"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 任务成功率要求 episode 结束时全部子目标与约束成立；子目标进度反映部分完成情况，需说明套件、任务及评测",
+        "finding": "官方分别记录任务成功和子目标进度，后者独立体现部分完成。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.18053"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "benchmarkId": "shopping-mmlu",
+  "reviewedAt": "",
+  "contentSha256": "a9216534b4429aee0ec14f5c3be8b4553f6a75c658c6c448a06f2a37c3cf4b06",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 真实的亚马逊商品、评论与浏览会话，题型含选择、检索、排序、实体识别和生成，按各任务自己的指标打分。",
+        "task": "按各子任务要求选出选项、生成文字或检索商品内容；本站案例是商品属性值同义选择。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2410.20745v2",
+          "https://amazon-kddcup24.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "Shopping MMLU 论文 §3 Dataset 与任务分类图",
+        "finding": "用真实产品、评论及购物行为数据支持选择、检索、排序、实体识别与生成等任务，按子任务指标评价。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2410.20745v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言题目，依子任务附商品类型、属性、选项或其他输入。",
+        "output": "按题目返回选项、文本或检索结果。",
+        "environment": "静态购物任务；不同子任务采用各自的验收指标，不是通用 MMLU 换名。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2410.20745v2",
+          "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者 README 第 190–199 行",
+        "finding": "归档说明五种任务类型；多选 CSV 含 question、choices、answer（0–3）。卡片概述大体吻合。"
+      },
+      "evidence": [
+        "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文定义 57 类任务、4 个能力方向。作者固定归档提供五种题型的输入文件与汇总数据；文件数不能直接当子任务数。",
+        "disclosure": "complete",
+        "scale": [
+          "公开归档的 multiple_choice 目录有 34 个 CSV；本站实读属性值同义选择 290 条。",
+          "腾讯 WeMM-Ecom 另报告用 20,570 条实例复测，不将该数字当作本站实读数。"
+        ],
+        "splits": [
+          "样例分别来自归档 multiple_choice 与 generation 目录的首条数据行。未证实它们对应 KDD Cup 某一特定阶段，不用比赛 dev 或决赛标签冒充。"
+        ],
+        "fields": [
+          "样例 CSV 原字段 question、choices、answer；answer 是从 0 开始的选项下标。"
+        ],
+        "files": [
+          "data.zip / multiple_choice/attribute_synonym_dataset.csv"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2410.20745v2",
+          "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip",
+          "https://arxiv.org/html/2611.30662v1#S4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第 3.2 节；附录表 3",
+        "finding": "论文确认全体 57 项、20,799 题；同义值选择为 290 题。归档 34 个 CSV、具体样例行及 generation 样例未由本次打开的原始资料证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2410.20745v2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可从作者固定 Git 提交读取归档。"
+        ],
+        "url": "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip",
+        "sourceUrls": [
+          "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip",
+          "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 README Data / Where to download",
+        "finding": "固定 Git 提交随仓库提供公开 data.zip。"
+      },
+      "evidence": [
+        "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache License 2.0（论文附录 A.1 明示数据集）",
+        "scope": "按 Apache-2.0 展示归档中一道多选题与一道查询改写生成题的原文及参考答案。",
+        "boundaries": [
+          "不转载比赛额外资源、产品图或商标；原 CSV 的选项字符串在阅读区拆成列表。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2410.20745v2",
+          "https://www.apache.org/licenses/LICENSE-2.0"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 70",
+        "finding": "从资料中检出许可标记 CC BY-NC-SA 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2410.20745v2"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可切换查看归档中的属性同义多选题和搜索改写生成题，展示不同题型与原始参考答案。",
+        "url": "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip",
+        "sourceUrls": [
+          "https://github.com/KL4805/ShoppingMMLU/blob/7b118da15635e0d61c45fe1713420a344ac5b738/data.zip"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · shopping-mmlu / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "按任务评分 · 此子任务用正确率",
+        "description": "属性值同义选择按参考选项计算准确率；其他任务可用检索命中率、文本相似度等指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2410.20745v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第 3.2.2 节 Evaluation Metrics；附录表 3",
+        "finding": "论文规定多选准确率，并列明检索 hit rate@3、排序 NDCG、NER micro-F1 及生成指标；卡片所述同义选择用准确率、越高越好相符。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2410.20745v2"
+      ],
+      "reason": null
+    }
+  ]
+}

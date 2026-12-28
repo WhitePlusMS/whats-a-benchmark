@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "refspatial-bench",
+  "reviewedAt": "",
+  "contentSha256": "595de31e9fe43fe331c332e301732f7b28a0d969fcdd8e6493cf759a8c469390",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张室内照片和一句绕了好几层的方位描述，让它指出目标物体或可放东西空位的坐标点，落进标注区域才算对。",
+        "task": "给定单张室内场景图像与包含 1 至多步空间关系描述的英文指代提示，模型需预测落入目标物体或目标空位真值掩码区域内的二维坐标点。",
+        "sourceUrls": [
+          "https://zhoues.github.io/RoboRefer/",
+          "https://arxiv.org/html/2506.04308v4#A3",
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench"
+        ]
+      },
+      "observed": {
+        "location": "RoboRefer 论文附录 A.3；RefSpatial-Bench 数据卡 → Location、Placement",
+        "finding": "每题给单张室内图和包含一至多步空间关系的指代，目标可以是物体也可以是空位。预测用二维点，点落入目标掩码区域才通过。"
+      },
+      "evidence": [
+        "https://zhoues.github.io/RoboRefer/",
+        "https://arxiv.org/html/2506.04308v4#A3",
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "室内场景图像（尺寸随样本变化）和英文指代文本 prompt。按模型选择坐标格式提示，数据中的 suffix 是 RoboRefer 的格式提示。",
+        "output": "归一化二维点坐标列表 `[(x1, y1), ...]` 或对应模型格式的 XML / JSON 坐标点。",
+        "environment": "静态空间指代点定位评测；按推理步数 `step` 与三大子任务分别统计命中掩码准确率。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+          "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
+          "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据集样本字段；推理和坐标解析",
+        "finding": "官方样本含图像、prompt、suffix、step，示例坐标为[0,1]归一化点；脚本按模型定制提示和解析。卡片所称统一640×480输入及XML/JSON并非所有样本的统一契约。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+        "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
+        "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "原版有 200 道人工标注题。其中 77 道另列为 Unseen，用来检验训练时没见过的空间关系组合。",
+        "disclosure": "complete",
+        "scale": [
+          "Location 和 Placement 各 100 道。Unseen 重列其中 77 道（Location 21 道、Placement 56 道）。三组文件合计 277 条记录，去重后为 200 道。"
+        ],
+        "splits": [
+          "Location 找目标物体，Placement 找可放东西的空位。Unseen 从两组抽题单独计分。"
+        ],
+        "fields": [
+          "id、image、mask、object、prompt、suffix、step（空间推理跳数，如 1 步或 3 步）。"
+        ],
+        "files": [
+          "Hugging Face 提供 Parquet 自动转换分支与按子任务组织的 PNG 图像及掩码文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+          "https://arxiv.org/html/2506.04308v4#A3",
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet",
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/unseen/0000.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据集卡片任务划分及样本行",
+        "finding": "官方页列 Location 100、Placement 100、Unseen 77，与277总数相符。卡片称Unseen为训练期未见组合，官方卡片支持该定义。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "测试集样本与真值掩码在 Hugging Face 公开获取，评测与汇总脚本托管于 Zhoues/RoboRefer 仓库。"
+        ],
+        "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+          "https://github.com/Zhoues/RoboRefer"
+        ]
+      },
+      "observed": {
+        "location": "BAAI 数据卡 → Dataset Structure；Zhoues/RoboRefer README → Evaluation",
+        "finding": "公开测试数据提供样本和掩码，作者代码库另托管评测与汇总脚本。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+        "https://github.com/Zhoues/RoboRefer"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "BAAI/RefSpatial-Bench 数据卡与 Zhoues/RoboRefer 仓库均声明为 Apache-2.0 许可。",
+        "scope": "展示 Location 与 Placement 两条固定版本样本的原始指令文本、推理步数元数据、输入 PNG 图像与官方真值掩码图。",
+        "boundaries": [
+          "RefSpatial-Expand-Bench 是另行发布的扩展版。本卡收录原版的 200 道独立题。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+          "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的代码、数据及第三方素材的复用范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供 Location（单步物体指代）与 Placement（3 步空间组合空位定位）两条真实样本的输入图像与真值掩码。",
+        "url": "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+          "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · refspatial-bench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "掩码点命中准确率（Accuracy）",
+        "description": "从模型输出解析预测坐标点（支持 [0,1] 归一化坐标、绝对坐标、Molmo XML 或 Gemini [0,1000] JSON 格式），计算落入真值掩码非零像素的点比例，越界点和空点集记零；解析抛出异常的题被跳过，其余题按均值汇总。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · compute_accuracy与汇总输出",
+        "finding": "脚本逐预测点检查是否落入非零掩码，并对点命中率取均值，打印Accuracy；越界点计零。异常解析样本会跳过，因此卡片概述基本吻合。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
+      ],
+      "reason": null
+    }
+  ]
+}

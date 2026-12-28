@@ -1,0 +1,218 @@
+{
+  "benchmarkId": "aider-polyglot",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "9f64401668f0747026c0430991932a8804c404d71ffbb8d531fed0b961e1c818",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一道 Exercism 练习的源码和一句修改要求，让它直接改文件，跑通这道题全部单元测试才算成功。",
+        "task": "在给定练习源码和自然语言要求后，模型通过 Aider 编辑流程提交代码修改，并接受该练习测试。",
+        "sourceUrls": [
+          "https://aider.chat/2024/12/21/polyglot.html",
+          "https://github.com/Aider-AI/aider/tree/main/benchmark"
+        ]
+      },
+      "observed": {
+        "location": "Aider 发布文 The polyglot benchmark 与 Benchmark problems；benchmark/README 的 Background",
+        "finding": "基准使用 Exercism 的练习源码和自然语言要求，让模型通过 Aider 直接修改练习源码。是否完成按练习配套的单元测试判定。"
+      },
+      "evidence": [
+        "https://aider.chat/2024/12/21/polyglot.html",
+        "https://github.com/Aider-AI/aider/tree/main/benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "初次编辑给出练习说明及待改源码；第一次测试未通过时可收到测试错误。测试用于判分，测试文件不作为可编辑解答。",
+        "output": "练习文件的代码改动；任务是否成功按关联测试判定，榜单另记录编辑格式是否有效。",
+        "environment": "官方建议使用 Docker 隔离执行生成代码；需同时记录 Aider/harness 版本、模型、edit format 和试验次数。",
+        "sourceUrls": [
+          "https://github.com/Aider-AI/aider/tree/main/benchmark",
+          "https://github.com/Aider-AI/aider/blob/main/benchmark/benchmark.py"
+        ]
+      },
+      "observed": {
+        "location": "Aider benchmark/README 的使用说明；benchmark.py 的 main、run_test_real 和 summarize_results",
+        "finding": "评测将选定的练习源码与说明发给模型，单元测试由 harness 运行，首次失败的错误用于后续尝试。有效编辑格式另行统计。代码检查 Docker 环境，记录模型、编辑格式、提交与尝试次数。"
+      },
+      "evidence": [
+        "https://github.com/Aider-AI/aider/tree/main/benchmark",
+        "https://github.com/Aider-AI/aider/blob/main/benchmark/benchmark.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方初版题库共 225 题，覆盖 C++、Go、Java、JavaScript、Python、Rust 六种语言。",
+        "disclosure": "complete",
+        "scale": [
+          "225 题：C++ 26、Go 39、Java 47、JavaScript 49、Python 34、Rust 30。",
+          "Aider 最初从六语言 Exercism 的 697 道练习中筛选出 225 题；这是初版选题过程。"
+        ],
+        "splits": [
+          "官方未声明 train/dev/test split；题库按语言目录组织。"
+        ],
+        "fields": [
+          "练习文件包含源码、自然语言任务说明及关联测试；官方没有定义统一 JSONL 行 schema。"
+        ],
+        "files": [
+          "polyglot-benchmark 仓库按 cpp/、go/、java/、javascript/、python/、rust/ 目录存储练习。"
+        ],
+        "sourceUrls": [
+          "https://aider.chat/2024/12/21/polyglot.html",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "2024-12-21 发布文的选题表及 Language / Problems 表；7e0611e 固定 README 的 Exercism Sources",
+        "finding": "初版从六门语言的 697 道练习筛出 225 题。语言表为 C++ 26、Go 39、Java 47、JavaScript 49、Python 34、Rust 30。公开题库按语言和练习目录存放指令、源码及测试，未定义统一数据行或独立的训练、开发、测试分割。",
+        "scaleNumbers": [
+          "225",
+          "26",
+          "39",
+          "47",
+          "49",
+          "34",
+          "30",
+          "697",
+          "225"
+        ]
+      },
+      "evidence": [
+        "https://aider.chat/2024/12/21/polyglot.html",
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "题库公开于 Aider-AI/polyglot-benchmark；执行与统计 harness 位于 Aider 主仓库 benchmark/。"
+        ],
+        "url": "https://github.com/Aider-AI/polyglot-benchmark",
+        "sourceUrls": [
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md",
+          "https://github.com/Aider-AI/aider/tree/main/benchmark"
+        ]
+      },
+      "observed": {
+        "location": "Aider-AI/polyglot-benchmark 固定 README 的 Exercises；主仓库 benchmark/ 根目录与 README",
+        "finding": "公开题库仓库提供六语言的 Exercism 练习，运行和统计代码在 Aider 主仓库 benchmark/，可直接查看。"
+      },
+      "evidence": [
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md",
+        "https://github.com/Aider-AI/aider/tree/main/benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "所选 Exercism C++、Go、JavaScript、Rust、Python track 官方 LICENSE 为 MIT；Aider README 明确练习来自这些 track，并按其开放许可使用。",
+        "scope": "保留固定 Aider 提交中的练习说明、选定验收输入与预期结果的事实以及 Exercism 署名和相应 MIT 声明。不镜像外链图片、完整测试文件或参考实现。",
+        "boundaries": [
+          "题目正文固定到 Aider 提交；各 track 的许可文件是本轮另行读取的版本，二者分别留档。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md",
+          "https://github.com/exercism/cpp/blob/main/LICENSE",
+          "https://github.com/exercism/go/blob/main/LICENSE",
+          "https://github.com/exercism/javascript/blob/main/LICENSE",
+          "https://github.com/exercism/rust/blob/main/LICENSE",
+          "https://github.com/exercism/python/blob/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 Exercism Sources 与 Credits；C++、Go、JavaScript、Rust、Python 的各 track LICENSE 首段",
+        "finding": "题库 README 将练习内容署名给 Exercism；五个实际选用 track 的 LICENSE 均为 MIT，要求随符合条件的复制品保留版权与许可声明。站内样例有对应的练习来源及许可说明，未随样例分发参考实现或完整的测试脚本。"
+      },
+      "evidence": [
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md",
+        "https://github.com/exercism/cpp/blob/main/LICENSE",
+        "https://github.com/exercism/go/blob/main/LICENSE",
+        "https://github.com/exercism/javascript/blob/main/LICENSE",
+        "https://github.com/exercism/rust/blob/main/LICENSE",
+        "https://github.com/exercism/python/blob/main/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "五门语言各展示一道真实练习及同题测试的输入与期望输出，用于说明跨语言代码修改的验收规则。",
+        "url": "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/python/exercises/practice/wordy/.docs/instructions.md",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/python/exercises/practice/wordy/.docs/instructions.md",
+          "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/cpp/exercises/practice/all-your-base/.docs/instructions.md",
+          "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/javascript/exercises/practice/queen-attack/.docs/instructions.md",
+          "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/go/exercises/practice/ledger/.docs/instructions.md",
+          "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/rust/exercises/practice/two-bucket/.docs/instructions.md",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/README.md",
+          "https://github.com/exercism/cpp/blob/main/LICENSE",
+          "https://github.com/exercism/go/blob/main/LICENSE",
+          "https://github.com/exercism/javascript/blob/main/LICENSE",
+          "https://github.com/exercism/rust/blob/main/LICENSE",
+          "https://github.com/exercism/python/blob/main/LICENSE",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/python/exercises/practice/wordy/wordy_test.py",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/cpp/exercises/practice/all-your-base/all_your_base_test.cpp",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/javascript/exercises/practice/queen-attack/queen-attack.spec.js",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/go/exercises/practice/ledger/ledger_test.go",
+          "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/rust/exercises/practice/two-bucket/tests/two-bucket.rs"
+        ]
+      },
+      "observed": {
+        "location": "7e0611e 固定的五个 .docs/instructions.md 及其对应测试文件",
+        "finding": "站内源码指令与固定文件文本一致。五个同题断言分别验证 Python 算式得到 −8、C++ 二转十输出 4 和 2、JavaScript 同行皇后互攻、Go 格式化美元负值和日期、Rust 双桶四步得到目标。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/python/exercises/practice/wordy/.docs/instructions.md",
+        "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/cpp/exercises/practice/all-your-base/.docs/instructions.md",
+        "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/javascript/exercises/practice/queen-attack/.docs/instructions.md",
+        "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/go/exercises/practice/ledger/.docs/instructions.md",
+        "https://raw.githubusercontent.com/Aider-AI/polyglot-benchmark/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/rust/exercises/practice/two-bucket/.docs/instructions.md",
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/python/exercises/practice/wordy/wordy_test.py",
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/cpp/exercises/practice/all-your-base/all_your_base_test.cpp",
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/javascript/exercises/practice/queen-attack/queen-attack.spec.js",
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/go/exercises/practice/ledger/ledger_test.go",
+        "https://github.com/Aider-AI/polyglot-benchmark/blob/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f/rust/exercises/practice/two-bucket/tests/two-bucket.rs"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "pass_rate_2",
+        "description": "主榜按 pass_rate_2 排序：每题最多两次编辑机会，通过该题全部测试即算成功；首次未通过时，评测器把测试错误反馈给模型再尝试。这不是从两个互不相关样本计算的 pass@2。榜单另列编辑格式有效率及成本。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://aider.chat/docs/leaderboards/",
+          "https://github.com/Aider-AI/aider/blob/main/benchmark/benchmark.py"
+        ]
+      },
+      "observed": {
+        "location": "Polyglot 主榜 Pass rate 2、Percent cases well formed 及 Cost 列；benchmark.py 的 --tries、run_test_real、summarize_results",
+        "finding": "主榜按两次编辑内通过测试的题目比例排名。默认允许尝试两次，首轮失败会把测试错误交回同一任务，第二轮可修订。统计累计通过率并列可解析的编辑格式比例与成本。"
+      },
+      "evidence": [
+        "https://aider.chat/docs/leaderboards/",
+        "https://github.com/Aider-AI/aider/blob/main/benchmark/benchmark.py"
+      ],
+      "reason": null
+    }
+  ]
+}

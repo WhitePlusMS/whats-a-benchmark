@@ -1,0 +1,165 @@
+{
+  "benchmarkId": "aa-llm-api-performance",
+  "reviewedAt": "2026-11-13",
+  "contentSha256": "70eaecb52ca3f3714662db6a108e9a49762e0183e2732d637f05d447f2389291",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在并发压力下把同一批请求发给各家模型接口，测多久出现第一个字、每秒输出多少内容、多少请求失败，不看答案对错。",
+        "task": "对相同请求与代理任务计时，比较具体 API 端点的服务表现，而非题目答案能力。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Overview、Load、Prompt Generation、Key Definitions",
+        "finding": "v3.0.0 在并发负载下向各 API 端点发送同一轮请求和代理任务，比较首个 token、首个回答 token、输出速度和端点错误率。方法页将这些定义为服务测量指标。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "约 1K、10K、100K 输入 token 的单请求负载，以及编程、知识工作和自动化中的多轮 agentic 任务。",
+        "output": "逐请求/会话的 token 计数、时间、错误和缓存报告，汇总端点与模型性能。",
+        "environment": "Google Cloud Run us-central1；所有负载处于并发负载下，每轮对各端点发送相同任务。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Workload Types、Load、Prompt Generation、Key Definitions、Technical Details → Server Location / Token Measurement",
+        "finding": "单请求输入约 1K、10K、100K token，多轮任务取自编程、知识工作和自动化评测。同一轮对各端点使用相同任务，在 Google Cloud Run us-central1 施加并发负载。请求记录端到端时间和输出 token，API 未报 token 时从响应文本计数；端点错误按请求或会话归类，缓存命中由多轮会话的供应商 API 提供，随后汇总端点与模型。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "每 6 小时运行一次，弃用模型端点每 18 小时；使用不断抽样的请求与任务，不是一个永久固定题包。",
+        "disclosure": "partial",
+        "scale": [
+          "单请求输入约 1K / 10K / 100K token；多轮工具任务另为一个负载。",
+          "每负载先求各轮样本中位数，再平均过去 5 天各轮中位数；各可测负载等权。"
+        ],
+        "splits": [
+          "超出端点上下文或不支持工具调用时，仅汇总实际测得的负载，比较需核对覆盖范围。"
+        ],
+        "fields": [],
+        "files": [],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Workload Types、Testing Frequency、Prompt Generation、Measurement Representation",
+        "finding": "单请求表中的目标长度分别约 1,000、10,000 和 100,000 token，另有多轮代理负载。每 6 小时运行，已弃用模型端点每 18 小时测量，每轮重新抽取任务。按负载先求各轮样本中位数，再对最近 5 天各轮中位数求平均，各实测负载等权，缺测负载不进入均值。",
+        "scaleNumbers": [
+          "1",
+          "10",
+          "100",
+          "5"
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方公开测试方法与结果；不据此推断完整请求或原始运行记录已开放。"
+        ],
+        "url": "https://artificialanalysis.ai/methodology/performance-benchmarking",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Measurement Representation、Key Definitions、Version History；页面的公开方法正文",
+        "finding": "可直接查阅 v3.0.0 测量方法及对外报告的汇总口径。正文交代负载如何抽样和每项指标如何汇总，本次未从该页取得全量请求或原始运行记录。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "未确认完整负载、轨迹与原始测量记录的统一再发布许可。",
+        "scope": "本站中文整理方法并链接官方入口，不运行负载或复制媒体/轨迹。",
+        "boundaries": [
+          "公开方法或图表不等于原始数据再发布授权。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Prompt Generation、Technical Details、Integrity Terms；本卡 benchmark.json 的 reusePolicy",
+        "finding": "方法页公开抽样和测量说明，在所查段落内未见覆盖完整负载、会话轨迹与原始测量记录的统一再发布授权。本卡提供中文方法整理与官方入口。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "通过官方方法查看测试负载和测量示意；本站不将示意图或榜单包装成真实测试行。",
+        "url": "https://artificialanalysis.ai/methodology/performance-benchmarking",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Workload Types 表、Prompt Generation 与 Key Definitions；本卡 sampleAccess 及样例目录",
+        "finding": "官方入口展示三档请求长度和多轮代理任务的负载定义，以及端点测量口径。本卡链接该方法页，未附本站样例文件。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "TTFAT / TTFT / Output Speed / Error Rate",
+        "description": "首答 token 延迟包含推理等待；TTFT 可停在首个推理 token。v3 输出速度用全部输出 token（含推理）除以完整请求时间，包含 TTFT；多轮累计请求时间但排除工具执行耗时。单请求端点失败计速度 0；多轮会话失败或未在计划时段内完成时，仅计已答请求，完全未答才计 0；错误率按请求池汇总，多轮会话任一请求失败算该会话失败，非端点原因排除。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/performance-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方方法｜Key Definitions 的 Time to First Answer Token、Time to First Token、Output Speed、Endpoint Error Rate；Technical Details → Failure Handling",
+        "finding": "首答 token 延迟包含推理等待，TTFT 可止于首个推理 token。输出速度以含推理的输出 token 除以完整请求时长，含 TTFT；多轮累计端点请求时间，工具执行时间剔除。端点侧单请求失败计速率 0；多轮会话失败或未按期完成时仅计已答请求，无应答时才计 0。错误率跨负载合并请求池，多轮按一个会话计，任一请求因端点失败即算会话失败，非端点原因排除。速度越高越好，延迟和错误率越低越好。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/performance-benchmarking"
+      ],
+      "reason": null
+    }
+  ]
+}

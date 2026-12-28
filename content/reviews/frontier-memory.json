@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "frontier-memory",
+  "reviewedAt": "",
+  "contentSha256": "c48db26a06fcf04ff9877fb33fd1cd0e2ce71f7e1dc5ac3e6bc18d5500d7c3b2",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "一个智能体整理过去的任务记录，另一个读取这些记忆，再看编程和办公任务的通过率是否提高。",
+        "task": "记忆系统先读取固定轨迹语料、写出记忆目录；再由任务智能体用该目录尝试 15 道下游任务，按 verifier 判定通过，并与无记忆对照比较。",
+        "sourceUrls": [
+          "https://www.frontiermemory.com/blog/v1/",
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+        ]
+      },
+      "observed": {
+        "location": "首发文章 Benchmark design 与固定 README 两阶段流程图",
+        "finding": "先让记忆系统从语料建立可读记忆目录，再让任务代理带着该目录完成 15 个下游任务，以任务验证器判定并与无记忆对照。"
+      },
+      "evidence": [
+        "https://www.frontiermemory.com/blog/v1/",
+        "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "固定语料（版本化的轨迹集）与 15 个目标任务；记忆生成阶段只允许访问记忆模型的 API。",
+        "output": "一个记忆目录，随后是任务智能体在各任务上的交付物，是否通过由任务自带的 verifier 判定。",
+        "environment": "Harbor 任务，可用 Docker 或 Modal；记忆生成限 6 小时，期间禁止网页浏览。",
+        "sourceUrls": [
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版 README §A run has two stages",
+        "finding": "两阶段、记忆目录、15题和 verifier 通过率获证；但固定 README 说轨迹以自然语言反馈结尾，并非每条都有 PASS/FAIL 标记。"
+      },
+      "evidence": [
+        "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "15 道下游任务改编自 DeepSWE、SkillsBench、AutomationBench、APEX-Agents、EnterpriseOps-Gym 和 BigCodeBench。",
+        "disclosure": "partial",
+        "scale": [
+          "15 道下游任务；榜单日志记 v1.1 有 750 条轨迹；固定版工具 README 记 800 条，默认用 v1.2 语料。"
+        ],
+        "splits": [
+          "1.0 首发协议、榜单 v1.1 和工具默认 v1.2 不混用；v1.1 榜单更新后用新语料重跑各组。"
+        ],
+        "fields": [
+          "官方单题页分别列出任务、为何需要记忆、额外验收规则及按模型组合和推理强度展示的结果。"
+        ],
+        "files": [
+          "语料默认标签 v1.2；下游任务包为 Harbor Hub 中的 letta-ai/frontier-memory（v1.2 标签）。"
+        ],
+        "sourceUrls": [
+          "https://www.frontiermemory.com/blog/v1/",
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md",
+          "https://www.frontiermemory.com/changelog/"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 包含 15 道下游任务",
+        "finding": "发布者 v1 博文写 FrontierMemory 1.0 has 15 tasks，固定工具 README 也写 all 15 tasks。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://www.frontiermemory.com/blog/v1/"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "HF 语料需接受条款并登录后才能读；官方条款限评估用途，并限制在 gated 存储库之外再发布。Harbor 任务包是独立入口。"
+        ],
+        "url": "https://huggingface.co/datasets/letta-ai/frontier-memory-corpus",
+        "sourceUrls": [
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md",
+          "https://huggingface.co/datasets/letta-ai/frontier-memory-corpus"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Data / Corpus / Taskset；Hugging Face 受控语料条款",
+        "finding": "语料是 gated，登录并同意评估用途等条款后方可取用，条款限制在其他非 gated 仓库再分发；Harbor 任务包通过独立版本入口发布。"
+      },
+      "evidence": [
+        "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md",
+        "https://huggingface.co/datasets/letta-ai/frontier-memory-corpus"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "代码为 Apache-2.0（© 2026 Letta）；语料在 HF 标 cc-by-4.0，但为 gated，需接受条款。",
+        "scope": "只转述公开单题页上的任务与验收，并保留一小段验收原文；不展示轨迹内容或内部记忆。",
+        "boundaries": [
+          "HF 条款限制语料用途为评估，不用于训练或微调，也不能在公开存储库转载。",
+          "Apache-2.0 只覆盖相应代码；改编任务的原始许可见仓库 THIRD_PARTY_NOTICES.md。"
+        ],
+        "sourceUrls": [
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md",
+          "https://www.frontiermemory.com/blog/v1/",
+          "https://www.frontiermemory.com/tasks/awilix-release-tier-explicit/",
+          "https://huggingface.co/datasets/letta-ai/frontier-memory-corpus"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · Awilix任务页；仓库 THIRD_PARTY_NOTICES；HF数据卡",
+        "finding": "Awilix页确列改编任务与验收附加项；第三方声明列DeepSWE及Awilix代码许可。语料为CC BY 4.0且需接受门控条款；卡片的逐题转述范围未能据此完整判定。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/letta-ai/frontier-memory-corpus"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可在站内阅读 Awilix 同题的变更目标和验收条件；完整历史轨迹不公开，展示不是可运行任务包。",
+        "url": "https://www.frontiermemory.com/tasks/awilix-release-tier-explicit/",
+        "sourceUrls": [
+          "https://www.frontiermemory.com/tasks/awilix-release-tier-explicit/",
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "卡片已区分 1.0 首发、v1.1 榜单和固定工具默认 v1.2。官方 10 月 29 日日志明确写 v1.1 语料为 750 条，并使用 v1.0 任务包重跑，每组做三次独立运行；固定 README 的默认组合为 v1.2 语料与 v1.2 任务包，800 条轨迹。12 月 3 日及之后的 v1.2 榜单属于后续发布。固定 README 说轨迹末尾有用户对结果的反馈；卡片正文未声称每条轨迹含 PASS/FAIL 标签，卡片的通过判定明确指下游任务 verifier。Awilix 公开页与本地样例均指向同题说明，受控语料未查阅。"
+      },
+      "evidence": [
+        "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "严格任务通过率",
+        "description": "各任务用自身 verifier 判定成功或失败，并与无记忆条件对照。v1.1 榜单的汇总分取三次独立运行的均值，并报告标准差。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://www.frontiermemory.com/blog/v1/",
+          "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md",
+          "https://www.frontiermemory.com/changelog/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README §A run has two stages；变更日志行94–95",
+        "finding": "官方称按各题 verifier 的严格通过率，方向为通过率越高越好；1.0与v1.1结果均按三次独立运行报告均值和标准差。"
+      },
+      "evidence": [
+        "https://github.com/letta-ai/frontiermemory/blob/ddc878a7ae528660ba6098650e76f83a525ac453/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

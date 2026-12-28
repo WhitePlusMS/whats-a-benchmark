@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "livekit-eot-bench",
+  "reviewedAt": "",
+  "contentSha256": "9039411f201fb5b5234ff834266058c63737f8152cb9c5692241cf061b57fc17",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一段用户说话录音，让它判断是真说完还是句中停顿；判早了抢话、判晚了冷场，两种代价一起算。",
+        "task": "处理同一条用户音频上的停顿；句中继续等待，真正结束后尽快判定。",
+        "sourceUrls": [
+          "https://livekit.com/blog/solving-end-of-turn-detection",
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1386 字符附近 · Benchmark",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户语音及适用政策所用的对话上下文。",
+        "output": "何时结束用户轮次的预测或事件。",
+        "environment": "统一数据下比较不同实时结束判定策略的取舍；单跑一条音频不能得出总体表现。",
+        "sourceUrls": [
+          "https://livekit.com/blog/solving-end-of-turn-detection",
+          "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+        ]
+      },
+      "observed": {
+        "location": "LiveKit 技术报告方法与固定仓库数据说明",
+        "finding": "数据包括用户语音及对话上下文，停顿标为轮次结束或保持；同一套数据比较实时末端判定方案，而非按单段音频作一般结论。"
+      },
+      "evidence": [
+        "https://livekit.com/blog/solving-end-of-turn-detection",
+        "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开 v1.1 是抽样子集：14 种语言，7,342 条；不是完整基准。",
+        "disclosure": "partial",
+        "scale": [
+          "公开 validation 7,342 条。其中 v1.1 新增 800 条口音英语和 1,088 条短语音；后者有 544 条止于句中停顿，无结束标注。"
+        ],
+        "splits": [
+          "all/validation 与语言子配置共用结构；本站这条出自 ar/validation、general。"
+        ],
+        "fields": [
+          "id、audio、language、duration、silence_spans、words、messages、cohort。"
+        ],
+        "files": [
+          "data/ar/validation-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/livekit/eot-bench-data"
+        ]
+      },
+      "observed": {
+        "location": "固定 README → Version 1.1、Languages、Schema；固定 ar/validation Parquet；本地样例",
+        "finding": "固定公开抽样版共有 7342 条验证记录，版本 v1.1 加入 800 条带口音英语和 1088 条短回答。短回答有 544 条停在句中，因而无回合结束标记。样例属于 ar/validation 的 general，用统一字段结构。",
+        "scaleNumbers": [
+          "7342",
+          "1.1",
+          "800",
+          "1088",
+          "544"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/livekit/eot-bench-data"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "此入口的 v1.1 默认数据是公开样本，不推定与第三方报告所用完整集合相同。"
+        ],
+        "url": "https://huggingface.co/datasets/livekit/eot-bench-data",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livekit/eot-bench-data",
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+        ]
+      },
+      "observed": {
+        "location": "LiveKit HF 数据卡 Version 1.1 / Languages；validation 文件",
+        "finding": "数据卡将公开版标作采样子集，v1.1 的 validation Parquet 可以匿名访问。公开下载路径不等同报告中的完整基础评测数据。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livekit/eot-bench-data"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "音频与标注由 LiveKit 按 CC BY 4.0 发布；评测代码 Apache-2.0。",
+        "scope": "仅收录同一记录的完整短音频和原始停顿标注。",
+        "boundaries": [
+          "音频从原单声道 WAV 转码 MP3，未裁切或变速；时间标注以原音频为准。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可直接试听固定公开版中的阿拉伯语语音，判断哪些停顿不该触发结束。",
+        "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Hugging Face 官方数据集入口；固定分片页访问失败",
+        "finding": "官方数据集入口标示 CC BY 4.0；固定阿拉伯语 parquet 未能访问，故无法确认 ar__462 的实际音频、标签、完整性及转码说明。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "误截断率与回合结束延迟",
+        "description": "在不同策略设置下观察误截断率与检测延迟的关系。固定某项预算时，另一项越低越好；没有可与不同预算直接互换的单一准确率。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://livekit.com/blog/solving-end-of-turn-detection",
+          "https://livekit.com/benchmarks/eot-bench",
+          "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+        ]
+      },
+      "observed": {
+        "location": "LiveKit 技术文章 → An open benchmark、Benchmark results；固定 benchmark 仓库方法",
+        "finding": "作者的对比表有固定 300/600 毫秒预算时的误截断率，以及固定 5%/10% 误截断率时的等待时间。给定一项约束后比较另一项，越低越好。"
+      },
+      "evidence": [
+        "https://livekit.com/blog/solving-end-of-turn-detection",
+        "https://livekit.com/benchmarks/eot-bench",
+        "https://github.com/livekit/eot-bench/tree/1769c562b5a962b97b110d26ec0ee3cf864cc249"
+      ],
+      "reason": null
+    }
+  ]
+}

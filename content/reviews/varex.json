@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "varex",
+  "reviewedAt": "2026-12-02",
+  "contentSha256": "e8d6f4c375f2f71c6db12978b2deb50047c376796565ac6d3967aeb278bf0a3b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "同一张政府表单分别给纯文本、保留版式的文本、图片或图文一起，再给一份字段结构，让 AI 按结构把值填出来。",
+        "task": "按 schema 从合成填值表单中提取结构化字段。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 Abstract、Figure 1 和数据集构造",
+        "finding": "同一政府表单有纯文本、布局感知文本、图片及图文混合等表示，并附逐表 JSON Schema；模型从合成填值的输入抽取对应字段。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.15118v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "同页可输入纯文本、版式文本、图像或版式文本加图像，另给 JSON Schema。",
+        "output": "返回符合结构的 JSON 字段值，而不是复述 schema。",
+        "environment": "对政府表单模板填入合成值，按官方数据和评分代码评估。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 原论文摘要、§3、附录示例；官方仓库 README",
+        "finding": "四种输入表示加逐文档 JSON Schema，目标为提取结构化值；卡片概述基本吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.15118v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "1,777 张单页表单，1,771 份不同 schema。",
+        "disclosure": "complete",
+        "scale": [
+          "1,777 张单页表单，1,771 份不同 schema。"
+        ],
+        "splits": [
+          "Flat 299，Nested 1,146，Table 332；三者是结构分组。"
+        ],
+        "fields": [
+          "源行包括图像、schema、ground_truth、文本和版式文本。"
+        ],
+        "files": [
+          "作者提供 PDF、Parquet 与文档 ID 清单。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 §3.2、Table 1；固定 manifest.json 的 document_count、doc_ids；HF Dataset Viewer",
+        "finding": "论文报告 1777 单页表单、1771 个不同 schema。三种结构的实数为 Flat 299、Nested 1146、Table 332；固定清单为 1777 份，发布行含图、模式、真值和普通/保留布局文本。",
+        "scaleNumbers": [
+          "1777",
+          "1771"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.15118v1",
+        "https://huggingface.co/datasets/ibm-research/VAREX",
+        "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者提供 PDF、Parquet 与文档 ID 清单。"
+        ],
+        "url": "https://huggingface.co/datasets/ibm-research/VAREX",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "IBM Research HF dataset → Files and versions；固定 manifest.json",
+        "finding": "公开发布含对应 PDF、Parquet 结构化文件和文档号清单。固定清单能按 doc_id 追溯原始表单。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ibm-research/VAREX",
+        "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者数据发布标注 CDLA-Permissive-2.0。",
+        "scope": "展示 benchmark 行 22，表单 171 的原图转码和原始结构。",
+        "boundaries": [
+          "不把许可推及其他来源模板或 IBM 后续另标的 DocLang 数据。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "IBM Research VAREX 固定 README 的 License；固定 manifest.json 的 doc_ids；同修订 benchmark Viewer API 第 22 行；固定 pdfs/171.pdf 与本站 WebP",
+        "finding": "固定发布声明 CDLA-Permissive-2.0，manifest 包含表单 171。Viewer 第 22 行的 doc_id 为 171，Flat 类型，schema 与 ground_truth 解码后均与本站结构完全一致。本站 WebP 与同提交原始 PDF 的单页画面一致，为该表单的转码。本次授权依据仅限该 IBM 固定发布。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ibm-research/VAREX",
+        "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示 benchmark 行 22，表单 171 的原图转码和原始结构。",
+        "url": "https://huggingface.co/datasets/ibm-research/VAREX/viewer/default/benchmark?row=22",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "HF benchmark Viewer 零基 row 22；固定 manifest 与本站样例",
+        "finding": "作者查看器第 22 行为 Flat 表单 171，图像和结构化真值对应本地原图转码案例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ibm-research/VAREX",
+        "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "归一化字段精确匹配",
+        "description": "规范化后按字段精确比较，数组支持与顺序无关的匹配，官方另列不计分字段。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.15118v1",
+          "https://huggingface.co/datasets/ibm-research/VAREX",
+          "https://huggingface.co/datasets/ibm-research/VAREX/blob/2dfc3386a4567c7d56bf1abf4d12ff42afed27b6/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 Metrics、Nested Field/Array Comparison",
+        "finding": "评分将规范化字段做精确比较；数组通过 Hungarian 配对最大化字段匹配、无需保持元素顺序。论文另外列明排除的字段，并独立报告编辑相似度 ANLS。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.15118v1"
+      ],
+      "reason": null
+    }
+  ]
+}

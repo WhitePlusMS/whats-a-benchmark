@@ -89,6 +89,8 @@
 3. 有公开来源的成绩按披露来源存入 `evaluations/<披露ID>.json`，记录来源定位、评测条件和成绩行。模型身份存入 `content/models/`，分类、标签和品牌词表位于 `content/dictionaries/`。可参照 [GSM8K 主档](content/benchmarks/gsm8k/benchmark.json)、[案例](content/benchmarks/gsm8k/samples.json)和[成绩](content/benchmarks/gsm8k/evaluations/meta-llama31.json)。
 4. 运行 `npm run content -- review <id>` 生成待核验记录，核对事实、授权和公开范围。复核通过后以 `npm run content -- publish <id>` 更新状态，然后运行 `npm run validate` 校验内容。
 
+对已有记录先运行 `npm run content -- review-status <id>`，省略 ID 可查全库。查看 `pending[].changes.outstanding` 逐项补证，`changed` 和 `otherChanges` 提示新增改动。已通过且仍适用的证据保留。来源冲突记为 `conflicted`，覆盖不全记为 `insufficient`，两者都要填写原因，整卡核验日暂留空。只有七项全部通过才填写核验日、与主档同步并从 `content/verification-baseline.json` 移出，更新豁免名单的数量和摘要测试。核验命令只比对本地记录，不能证明外部来源未变。
+
 运行 `npm run content -- help` 查看命令。用 `draft <id>` 切回草稿，或用 `archive <id> [本站归档原因]` 归档。删除前先用 `check-delete <id>` 查看引用和影响，确认后才用 `delete <id>` 移除该卡目录。这些子命令都以 `npm run content --` 开头。
 
 ### 离线文件验收

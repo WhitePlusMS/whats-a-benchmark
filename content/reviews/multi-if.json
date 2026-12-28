@@ -1,0 +1,195 @@
+{
+  "benchmarkId": "multi-if",
+  "reviewedAt": "",
+  "contentSha256": "da67544216e9822b0ccc4e506f5128d4ef55affe77f40bbb75d50610047c1d23",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在多种语言的连续对话中，每轮都会增加新要求，AI 回答时还得遵守之前各轮的限制。",
+        "task": "模型逐轮回复多语言对话中的指令，并满足每轮约束及跨轮累积的要求。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.15553",
+          "https://github.com/facebookresearch/Multi-IF",
+          "https://huggingface.co/datasets/facebook/Multi-IF"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要；作者 GitHub｜Benchmark Description",
+        "finding": "模型在多语言三轮对话中逐轮回复，新的指令出现时仍须遵守此前累积的约束。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.15553",
+        "https://github.com/facebookresearch/Multi-IF"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "多轮自然语言指令对话；论文从英语提示扩展到其他语言版本。",
+        "output": "逐轮文本回复，按指令约束遵循情况评分。",
+        "environment": "论文定义的提示集合和评估代码；模型提示模板、语言与生成配置需随结果披露。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.15553",
+          "https://github.com/facebookresearch/Multi-IF",
+          "https://huggingface.co/datasets/facebook/Multi-IF"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 输入；输出",
+        "finding": "论文确认每条为三轮多语言指令对话；代码仓库提供 API 与本地推理入口。输出为模型逐轮回复，吻合。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/Multi-IF"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方固定 CSV 含 4,501 条三轮对话，覆盖八种语言。",
+        "disclosure": "complete",
+        "scale": [
+          "英语 909、法语 548、印地语 542、葡萄牙语 524、西班牙语 516、俄语 515、意大利语 493、中文 454。"
+        ],
+        "splits": [
+          "HF Viewer 以 train 标签托管官方评测提示；这个标签并非论文训练划分。"
+        ],
+        "fields": [
+          "key",
+          "language",
+          "turn_index",
+          "turn_1_prompt",
+          "turn_1_instruction_id_list",
+          "turn_1_kwargs",
+          "turn_2_prompt",
+          "turn_2_instruction_id_list",
+          "turn_2_kwargs",
+          "turn_3_prompt",
+          "turn_3_instruction_id_list",
+          "turn_3_kwargs",
+          "responses"
+        ],
+        "files": [
+          "multiIF_20241018.csv"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.15553",
+          "https://github.com/facebookresearch/Multi-IF",
+          "https://huggingface.co/datasets/facebook/Multi-IF",
+          "https://arxiv.org/html/2410.15553v1",
+          "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
+          "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据统计；split",
+        "finding": "论文确认 4,501 条、八种语言；HF 页面显示 train 4.5k 行。卡片所列逐语言计数与“固定 CSV”未在已核原文处逐项确认。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/facebook/Multi-IF",
+        "https://arxiv.org/html/2410.15553v1"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 CSV 提供三轮提示和判定参数，不提供标准模型回答。"
+        ],
+        "url": "https://huggingface.co/datasets/facebook/Multi-IF",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.15553",
+          "https://github.com/facebookresearch/Multi-IF",
+          "https://huggingface.co/datasets/facebook/Multi-IF",
+          "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "GitHub 数据格式；HF 数据卡和实际行接口",
+        "finding": "公开数据提供每个对话的三轮提示以及程序验证所需的约束参数；未提供统一的标准模型回复。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/Multi-IF",
+        "https://huggingface.co/datasets/facebook/Multi-IF",
+        "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY-NC 2.0（官方数据卡）；署名 Meta / Facebook Research Multi-IF。",
+        "scope": "本非商业评测说明页展示两条同版本对话；原始输入保持不变，中文轮次标题、说明及判定摘要为编辑补充。",
+        "boundaries": [
+          "适用署名和非商业条件；数据许可与评估代码许可分开。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.15553",
+          "https://github.com/facebookresearch/Multi-IF",
+          "https://huggingface.co/datasets/facebook/Multi-IF",
+          "https://creativecommons.org/licenses/by-nc/2.0/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 样例；复用许可",
+        "finding": "示例记录可在官方 HF Viewer 看到；数据卡标 CC BY-NC 2.0，代码仓库另为 Apache-2.0。案例上游素材权利及指定 CSV 行号未由已核页面单独证实。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/Multi-IF",
+        "https://huggingface.co/datasets/facebook/Multi-IF"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两条同一固定数据版的三轮记录分别展示英语、中文：每轮精确提示以及累积约束。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
+          "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · multi-if / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "指令级/对话级 strict 与 loose accuracy",
+        "description": "对每语言、每轮分别计算指令级与对话级准确率，各用严格和宽松规则，共四项取均值。对话级要求从第一轮到当前轮的全部指令都符合；宽松规则容许规定的格式归一化。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.15553",
+          "https://github.com/facebookresearch/Multi-IF"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §4 Metrics（L220–229）和附录 A",
+        "finding": "指令级和对话级各分严格与宽松，四项取均值作为每轮每语分。对话级以截至当前轮的各项指令是否全部合规计；宽松允许论文规定的格式变体。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.15553"
+      ],
+      "reason": null
+    }
+  ]
+}

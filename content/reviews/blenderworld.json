@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "blenderworld",
+  "reviewedAt": "",
+  "contentSha256": "4105f7af20f06e630e27ecde9c97301cee8b71151582501d6cfd88ebd06e35de",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据要求和素材制作可编辑的三维工程，评审既检查文件结构，也比较从八个角度渲染出的画面。",
+        "task": "每题给一份任务简述与参考媒体（或规格附件），要求交付一个可编辑的 final.blend 及请求的导出物，交付后再按渲染与场景检查逐条判 rubric。",
+        "sourceUrls": [
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+          "https://blenderworld.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Task format 和 Evaluation；项目展示",
+        "finding": "根据任务文档和参考媒体提交可编辑的 final.blend 及指定导出物；裁判检查场景结构与多角度渲染。"
+      },
+      "evidence": [
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+        "https://blenderworld.github.io/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "instruction.md 给出任务正文与输入文件位置；本例 Inputs 段列出 reference_images 为 /workspace/inputs/references/image_01.jpg，原请求另存 query.txt。",
+        "output": "可编辑工程 /workspace/exports/final.blend，请求的图片、视频与纹理依赖放在 /workspace/exports/ 下并用相对路径引用。",
+        "environment": "每题 task.toml 声明 8 CPU、16 GiB 内存、100 GiB 存储与 1 GPU，生成与校验各 28,800 秒；运行时钉定 Blender 4.2.10、Node.js 22.17.0、Codex CLI 0.147.0 或 Claude Code 2.1.220，校验在独立容器中进行。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2440 字符附近 · Input",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "223 题、2,651 条二元 rubric，覆盖 9 大类 22 子类，从产品、建筑室内到环境、角色、动画与科学可视化。",
+        "disclosure": "complete",
+        "scale": [
+          "223 题，ID 从 bw_0001 到 bw_0223；按输入模态分为纯文字 78 题、图加文 130 题、视频加文 15 题。",
+          "其中 59 题另附规格附件，对尺寸、材质或相机参数提出要求。",
+          "评分需求合计 2,651 条二元 rubric，本题 bw_0001 为 12 条。"
+        ],
+        "splits": [
+          "没有训练与测试划分：223 题就是完整评测集，按题单独运行、单独计分。"
+        ],
+        "fields": [
+          "task.toml 的 metadata 记 task_id、modality、rubric_count、code_version、submission_format 与分类字段。",
+          "rubric.json 每条含 id、category、importance、importance_weight、score_type 及 criterion、pass_condition、fail_condition 三段可判文本。",
+          "参考图以 base64 记录，每条含 path、media_type、bytes、sha256、width、height 与完整 data_uri。"
+        ],
+        "files": [
+          "每题目录为 bw_XXXX 下 instruction.md、task.toml、environment/inputs/ 与 tests/，评测数据集在 tests/dataset/tasks/<task_id>/。",
+          "Hugging Face 数据仓共 8,901 个文件，任务文件在数据仓内，不在 GitHub 仓库根目录。"
+        ],
+        "sourceUrls": [
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · GitHub README 第180–189行；arXiv页面第15–17行",
+        "finding": "README 与论文均记 223 题、2,651 条二元标准；README列出文字78、图文130、视频文15。未见训练/测试划分说明。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 直取，非 gated；GitHub 仓库另给 bw download 与 bw verify 的下载校验流程。",
+          "复现评分需 Blender 4.2.10、Node.js 22.17.0、ffmpeg 与三个评审端点变量，以及支持 GPU 的 Linux 环境。"
+        ],
+        "url": "https://huggingface.co/datasets/Qwen/BlenderWorld",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Qwen/BlenderWorld",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2821 字符附近 · available for",
+        "finding": "无需登录即可读取该说明页，文中含 available for。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT（GitHub 仓库 LICENSE，© 2026 BlenderWorld contributors；Hugging Face 数据卡 license 标为 mit）。",
+        "scope": "展示 bw_0001 和 bw_0064 的任务与评审字段节选；两题的图片和项目产物只链接作者入口。",
+        "boundaries": [
+          "数据卡与 README 都说明 MIT 覆盖适配器与评测器代码；第三方参考图与视频的来源与条款未逐项核到，本站因此不转载任何参考图或视频。",
+          "本题的 12 条 rubric 只展示 R01 一条，其余 11 条与全库 2,651 条不入站；rubric 与题目也不用于训练。",
+          "项目展厅给出的模型产物可用于对照；其中的第三方参考素材与模型产物不随评分代码的 MIT 许可自动授权。"
+        ],
+        "sourceUrls": [
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/LICENSE",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两道实际建模题均可打开同题参考，雪山题还能在作者展厅对照同题模型产物。模型产物不是标准答案。",
+        "url": "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/environment/inputs/references/image_01.jpg",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/instruction.md",
+          "https://blenderworld.github.io/#case=bw_0064&model=GPT-6-Astra"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3479 字符附近 · preview",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Final score（rubric 分与维度分各占一半）",
+        "description": "Rubric score 为 100 乘以按重要性权重加权的通过比例，Dimension score 为八项 1 至 10 分质量评分均值的十倍，最终分为两者各半。Harbor 侧把结果写进 /logs/verifier/reward.json 的 reward、rubric_score 与 dimension_score，均为 0 到 1，整体分为平均 reward 乘 100。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · GitHub README 第229–239行；arXiv页面第16–17行",
+        "finding": "公开协议为加权二元 rubric 与八项视觉质量评分各占一半；README公式支持高分代表更多通过与更高质量。"
+      },
+      "evidence": [
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

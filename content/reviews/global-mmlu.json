@@ -1,0 +1,198 @@
+{
+  "benchmarkId": "global-mmlu",
+  "reviewedAt": "",
+  "contentSha256": "1d48d3ccc0c6aeb9597a7e96efe3381b46c3e62b1b805d80929349621e037ac2",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用 42 种语言的四选一学科题测试 AI，部分题目还标出是否需要了解当地文化才能作答。",
+        "task": "回答多语言专业知识选择题。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+          "https://arxiv.org/abs/2412.03304v1",
+          "https://cohere.com/research/open-science"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方卡片第 2479–2494 行；论文 v1 摘要页",
+        "finding": "官方卡片列发布方 Cohere Labs、42 种语言及版本 1.0；论文 v1 于 2024-12-04 提交，身份与版本相符。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2412.03304v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "指定语言的学科问题与四个候选答案；部分记录还附文化敏感性、地区等标注。",
+        "output": "针对每道题选择一个答案选项；按语言、学科或文化敏感性分组分析时须说明使用的子集。",
+        "environment": "提供 dev 和 test。测试报告须注明语言、数据版本和评分范围；并非全部题目都经过人工校订或带文化标注。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+          "https://arxiv.org/abs/2412.03304v1"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 588 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "42 种语言；固定版英语与简体中文 test 各 14,042 条，英语 dev 285 条。不同语言的译题并非独立新题。",
+        "disclosure": "complete",
+        "scale": [
+          "官方卡列出 589,764 条 test 与 11,970 条 dev，均为跨语言汇总。",
+          "实读的英语与简体中文 test 各有 792 条 CS（文化敏感）、2,058 条 CA（文化中性）和 11,192 条未标注记录。"
+        ],
+        "splits": [
+          "test：正式测试集，站内展示一条有文化标注的英语记录。",
+          "dev：开发集，站内展示一条英语记录，不作为测试集样例。"
+        ],
+        "fields": [
+          "sample_id",
+          "subject",
+          "subject_category",
+          "question",
+          "option_a",
+          "option_b",
+          "option_c",
+          "option_d",
+          "answer",
+          "required_knowledge",
+          "time_sensitive",
+          "reference",
+          "culture",
+          "region",
+          "country",
+          "cultural_sensitivity_label",
+          "is_annotated"
+        ],
+        "files": [
+          "en/test-00000-of-00001.parquet",
+          "en/dev-00000-of-00001.parquet",
+          "zh/test-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/zh/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 YAML language configurations；英、简中 test 两个固定 Parquet 的 culture 标签实点",
+        "finding": "数据卡 42 个语言配置的 test 合计 589,764、dev 11,970。英和简中 test 各 14,042 行，每份均含 792 条 CS、2,058 条 CA、11,192 条无标签。英语 dev 285 条。",
+        "scaleNumbers": [
+          "589764",
+          "11970",
+          "792",
+          "2058",
+          "11192"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按配置选语言，并区分 test 与 dev；样例链接固定到核验用的数据修订。"
+        ],
+        "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 Hugging Face Configs 与固定 en、zh 数据目录",
+        "finding": "按语言选择配置，分别读取 test 与 dev。固定修订曾按文件读取英语和简体中文 test 及英语 dev。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Cohere Labs 官方数据卡声明 Apache-2.0。",
+        "scope": "站内节选两条公开英语记录的原题、选项、答键和文化标注字段，附数据来源与 Apache-2.0。",
+        "boundaries": [
+          "不把数据卡许可外推到第三方参考资料或发布方商标。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 175 字符附近 · License",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "公开数据 revision 中实读的一条英语 test 和一条英语 dev，均含原题、选项与参考答案。",
+        "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "world_religions/test/170 → test-00000-of-00001.parquet 根[14041]（同一记录逐列核对 16 个非空字段）；abstract_algebra/dev/0 → dev-00000-of-00001.parquet 根[0]（同一记录逐列核对 16 个非空字段） / 原文件从零编号行 14041, 0",
+        "finding": "逐样例比对确认 2/2 条的原文字段或连续正文。当前登记来源中已取得正文的入口：test-00000-of-00001.parquet、dev-00000-of-00001.parquet。 主审逐字段原值唯一匹配全部 2 条本地样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU/resolve/0e619dbeb34206cd48705a1a0ea7fb21cae09993/en/dev-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "准确率",
+        "description": "按原始答键计算选择准确率；可分语言、学科或按已标注的 CS、CA 分开汇报，未标注记录不并入这两组。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU/blob/0e619dbeb34206cd48705a1a0ea7fb21cae09993/README.md",
+          "https://arxiv.org/abs/2412.03304v1"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 按原始答键计算选择准确率；可分语言、学科或按已标注的 CS、CA 分开汇报，未标注记录不并入这两组。",
+        "finding": "论文按 CA/CS、语言组和学科报告准确率，Cohere 固定 test Parquet 的选择题结构保存 answer；未标记行与 CA/CS 均分离。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2412.03304v1"
+      ],
+      "reason": null
+    }
+  ]
+}

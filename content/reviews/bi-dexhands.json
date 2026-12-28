@@ -1,0 +1,205 @@
+{
+  "benchmarkId": "bi-dexhands",
+  "reviewedAt": "",
+  "contentSha256": "9541950d8ae3a2c8ff87e3775ee3b74b67905df300887841dbed7ae2ca99a7ef",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "两只仿真五指机械手学习传递物品、拧瓶盖和开门，比较不同训练方法下的得分变化。",
+        "task": "结合人类运动发育心理学划分 20 项双灵巧手操作任务（传递、抛接、开合门、拧瓶盖、堆叠积木、倾倒液体、剪刀与开关操作等），覆盖单智能体 RL、异构多智能体 MARL（MAPPO/HAPPO）、多任务 RL（MT1/MT4/MT20）、元 RL（ML1/ML4/ML20）与离线 RL。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2206.08686",
+          "https://pku-marl.github.io/DexterousHands/",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文题名与摘要；官方环境文档提交标识",
+        "finding": "论文与项目吻合：Bi-DexHands，NeurIPS 2022 Datasets and Benchmarks Track；卡片指定仓库提交可定位。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2206.08686"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "状态观测随任务而异，包括双手关节、指尖状态和物体位姿等。例如 HandOver 为 398 维，HandCatchUnderarm 为 422 维；仓库也支持深度相机和点云观测。",
+        "output": "HandOver 的单智能体动作是 40 维双手关节控制。固定仓库的 Lift Underarm 为单智能体 52 维，或双智能体每手 26 维，含基座控制。论文附录 A.2.6 的正文写 40 维，但表 19 列出的索引为 0–51。",
+        "environment": "NVIDIA Isaac Gym（Preview Release 3/4，PhysX 引擎），支持单张 RTX 3090 上 2,048 环境并发、30,000–40,000+ FPS 仿真吞吐；包含 YCB 与 SAPIEN 超过 2,000 个物体资产。",
+        "sourceUrls": [
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandOver.yaml",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+          "https://arxiv.org/html/2206.08686v2",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_lift_underarm.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 environments.md L34–50、L70–90、L240–267；论文 v2 附录 A.2.6 及表 19；固定 shadow_hand_lift_underarm.py L165–170；固定 README 先决条件与基准介绍",
+        "finding": "HandOver 使用 398 维观测和 40 维动作，HandCatchUnderarm 使用 422 维观测和 52 维动作。论文 Lift Underarm 正文称 40 维，同小节表 19 列出索引 0–51，固定代码为单智能体 52 维或双智能体每手 26 维。Isaac Gym Preview 3/4 的支持及 2,048 并行配置见 README；论文与仓库的吞吐分别按各自记录。"
+      },
+      "evidence": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+        "https://arxiv.org/html/2206.08686v2",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_lift_underarm.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "提供 20 项双臂 ShadowHand YAML 环境配置与 9 项任务的 PPO、MAPPO、HAPPO 基准回报 CSV。",
+        "disclosure": "complete",
+        "scale": [
+          "共包含 20 个核心双 ShadowHand 任务环境及 MT1/MT4/MT20、ML1/ML4/ML20 多任务与元学习配置。论文单任务曲线使用 2,048 个并行环境和 100M 总环境步数。"
+        ],
+        "splits": [
+          "单任务公开曲线通常汇总 10 个随机种子，TwoCatchUnderarm 的 MAPPO 曲线标为 9 个。多任务与元强化学习配置包括 MT1/MT4/MT20 与 ML1/ML4/ML20。"
+        ],
+        "fields": [
+          "ShadowHand YAML 配置包含 env（episodeLength、controlFrequencyInv、distRewardScale、successTolerance、observationType）与 task（randomization_params）及 sim.physx 参数。"
+        ],
+        "files": [
+          "bidexhands/cfg/ 下含 20 个 ShadowHand*.yaml，meta_env_cfg/ 下含 4 个 ShadowHandMeta 配置，另有通用配置 shadow_hand_meta.yaml。dataset/ 目录存档 9 项任务的回报 CSV，多数名为 test_rew_10seeds.csv，TwoCatchUnderarm 的 MAPPO 文件名为 test_rew_9seeds.csv。"
+        ],
+        "sourceUrls": [
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/meta_env_cfg/ShadowHandMetaMT20.yaml",
+          "https://arxiv.org/html/2206.08686v2",
+          "https://api.github.com/repos/PKU-MARL/DexterousHands/git/trees/dc41afd134cebfe4d80a5b861f0b8c15d734320a?recursive=1",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/dataset/shadow_hand_two_catch_underarm/mappo/test_rew_9seeds.csv"
+        ]
+      },
+      "observed": {
+        "location": "论文 v2 图 3、附录 D.2；固定提交的 bidexhands/cfg、meta_env_cfg 和 dataset 树；固定 README 的 Environment Performance；TwoCatchUnderarm MAPPO CSV",
+        "finding": "图 3 说明以 20 项任务、2,048 并行环境、100M 步绘制单任务曲线；附录 D.2 列 MT1/MT4/MT20 和 ML1/ML4/ML20。树清单有 20 份顶层 ShadowHand YAML、4 份独立具名元配置和一个通用文件；公开回报归档为 9 个任务、27 份 CSV，其中 26 份标 10 seeds、TwoCatchUnderarm 的 MAPPO 1 份标 9 seeds。Lift Underarm 的动作维数矛盾属于任务规格，与这些规模口径无关，另在 taskContract 分列。",
+        "scaleNumbers": [
+          "20",
+          "1",
+          "4",
+          "20",
+          "1",
+          "4",
+          "20",
+          "2048",
+          "100"
+        ]
+      },
+      "evidence": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/meta_env_cfg/ShadowHandMetaMT20.yaml",
+        "https://arxiv.org/html/2206.08686v2",
+        "https://api.github.com/repos/PKU-MARL/DexterousHands/git/trees/dc41afd134cebfe4d80a5b861f0b8c15d734320a?recursive=1",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/dataset/shadow_hand_two_catch_underarm/mappo/test_rew_9seeds.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "任务源码、YAML 配置、文档与基准训练 CSV 均已在 GitHub 公开；运行在线仿真评测需本地配置 NVIDIA Isaac Gym Preview Release 3/4 与支持 CUDA 的 Linux GPU 环境。"
+        ],
+        "url": "https://github.com/PKU-MARL/DexterousHands",
+        "sourceUrls": [
+          "https://github.com/PKU-MARL/DexterousHands",
+          "https://pku-marl.github.io/DexterousHands/"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库依赖说明、Pre-requisites 和数据目录",
+        "finding": "官方仓库公开任务代码、配置和原始基准训练 CSV；本地仿真需 Isaac Gym Preview Release 3/4，文档给出 Ubuntu 和 NVIDIA GPU 驱动条件。"
+      },
+      "evidence": [
+        "https://github.com/PKU-MARL/DexterousHands"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "PKU-MARL/DexterousHands 仓库与官网资产采用 Apache-2.0 许可证。",
+        "scope": "允许在遵循 Apache-2.0 许可条款的前提下展示官方训练曲线图（block_stack.png）、项目封面图及任务环境配置参数。",
+        "boundaries": [
+          "复用仓库文档、图片与配置须保留原 Apache-2.0 版权与许可声明。",
+          "底层仿真引擎 Isaac Gym 需遵循 NVIDIA 独立授权，且官方已在仓库标注后续由 Isaac Sim / Isaac Lab 生态接替。"
+        ],
+        "sourceUrls": [
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/LICENSE",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "提供官方 Apache-2.0 许可的 ShadowHandBlockStack 基准曲线图与项目封面图，以及 20 项双臂任务配置与观测/动作空间规格摘录；动态演示动图通过官方项目资源链接查看。",
+        "url": "https://pku-marl.github.io/DexterousHands/",
+        "sourceUrls": [
+          "https://pku-marl.github.io/DexterousHands/",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandBlockStack.yaml",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+          "https://arxiv.org/html/2206.08686v2",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_lift_underarm.py",
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_block_stack.py"
+        ]
+      },
+      "observed": {
+        "location": "固定环境文档 HandOver、HandCatchUnderarm；论文 v2 附录 A.2.6 表 19；固定 BlockStack YAML L4–41、实现 L146–175；README 的 Environment Performance",
+        "finding": "案例文案按具体任务列规格。BlockStack 的固定配置为每回合 250 步、60 Hz，代码中全状态观测是 428 维，单智能体动作是 52 维。环境文档还列 HandOver 与 HandCatchUnderarm 的不同规格，Lift Underarm 的正文、表及实现如实分列。样例 raw、图像资料及回报数值未变。"
+      },
+      "evidence": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/README.md",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/cfg/ShadowHandBlockStack.yaml",
+        "https://arxiv.org/html/2206.08686v2",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_lift_underarm.py",
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/bidexhands/tasks/shadow_hand_block_stack.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "平均回合奖励（Average Episode Reward）",
+        "description": "各任务按其密集奖励定义计算回合奖励，公开基准 CSV 汇总测试回报。部分环境还记录连续成功次数，供任务内诊断。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md",
+          "https://pku-marl.github.io/DexterousHands/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方环境文档，HandOver奖励公式；项目README已知问题/未来计划",
+        "finding": "环境文档给出任务特定密集奖励公式，但不能据此确认卡片统一报告“平均回合奖励与成功率”、连续成功次数及其汇总协议。"
+      },
+      "evidence": [
+        "https://github.com/PKU-MARL/DexterousHands/blob/dc41afd134cebfe4d80a5b861f0b8c15d734320a/docs/environments.md"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

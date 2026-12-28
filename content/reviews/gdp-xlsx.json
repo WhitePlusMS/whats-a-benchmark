@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "gdp-xlsx",
+  "reviewedAt": "",
+  "contentSha256": "8118e08f040172e6896db907d96b192c80ba993457535395b34d5a86500ad723",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一句同事式的简短请求和一个工作簿，要它在表里找到数据、按行业惯例算出结果，并只按指定格式交出表格。",
+        "task": "每题给一段简短工作请求与一个工作簿或 CSV，要求在文件里定位相关信息，按专业惯例推算并按规定格式作答。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md",
+          "https://surgehq.ai/benchmarks/gdp-xlsx"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方基准页第9行；Hugging Face 样例仓第74行",
+        "finding": "官方确认 GDP.xlsx 属 Surge AI；Hugging Face 固定快照为 7cdb540。卡片身份和版本吻合。"
+      },
+      "evidence": [
+        "https://surgehq.ai/benchmarks/gdp-xlsx"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "工作请求原文（instruction.md）加 environment/ 下的工作簿附件；本例是一个物业租赁工作簿。",
+        "output": "按请求指定的 Markdown 表格。本例要求两张表、指定表头、金额取整到 1 美元，且除表格外不写别的内容。",
+        "environment": "Harbor Linux 容器，2 CPU 与 4 GB 内存，agent 与 verifier 各 3600 秒超时，网络为 allowlist 模式且允许主机列表为空。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/instruction.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/task.toml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 同题 instruction.md 第117–126行；环境配置未证实",
+        "finding": "官方样例请求包含工作簿分析、租金预测及租赁筛选，要求两张指定 Markdown 表格、金额取整至1美元；环境配额与联网设置未从已访问原文核实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "全量 70 题、13 个专业领域；公开仓只放 3 个样例任务。",
+        "disclosure": "partial",
+        "scale": [
+          "全量 70 题、13 个领域；公开卡称共 58 个 Excel 与 12 个 CSV、393 个工作表、逾 210 万个填充单元格与 CSV 字段。"
+        ],
+        "splits": [
+          "公开仓 3 题为样例：finance_investing_58a8dbb2、healthcare_4a2e62e7、engineering_017cf4f7，不代表 70 题的领域分布。"
+        ],
+        "fields": [
+          "每题有 instruction.md、task.toml、environment/ 输入工作簿，tests/ 下有 judge.toml 二值准则、prompt_template.md 与 test.sh。"
+        ],
+        "files": [
+          "本例 judge.toml 列 c001 至 c024 共 24 条二值准则，由 rewardkit 调 LLM judge 逐条判定；工作簿是 .xlsx 二进制，本站只外链不转载。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/tests/judge.toml"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['全量 70 题、13 个领域；公开卡称共 58 个 Excel 与 12 个 CSV、393 个工作表、逾",
+        "finding": "发布方明确 70 题、13 领域、58 Excel 和 12 CSV、393 工作表、逾 210 万填充字段。",
+        "scaleNumbers": [
+          "70",
+          "13",
+          "58",
+          "12",
+          "393",
+          "210"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "3 个样例任务在 Hugging Face 公开可读；完整 70 题与详细评分协议需向 benchmarks@surgehq.ai 申请。"
+        ],
+        "url": "https://huggingface.co/datasets/surgeai/GDP.xlsx/tree/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/tree/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 Public release 与 Contact",
+        "finding": "三个演示任务公开，其余完整 70 题和评分协议向作者申请。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0，© Surge AI（固定数据卡声明）。",
+        "scope": "转载 finance_investing_58a8dbb2 的委托原文全文与 3 条评分准则（c001、c009、c020），工作簿附件只给官方外链。",
+        "boundaries": [
+          "不转载工作簿、评分模板与裁判输出，也不复制每题 canary 文件里的字符串。",
+          "遵守作者要求，不把题目、评分或衍生材料用于训练、微调、强化学习、蒸馏或训练期选模。",
+          "不把本条的表格推理题与 GDP.pdf、DAYJOB: Tax、DAYJOB: Law 或第三方 SpreadsheetBench 的题目混用。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/instruction.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/tests/judge.toml"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示同题委托原文、交付格式要求与 3 条原评分准则；工作簿以官方链接引用。",
+        "url": "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/instruction.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/instruction.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/tests/judge.toml",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/environment/initial_workspace/ba82d0f6-ba56-4685-a2e4-d41391babcd8_20a161e1-bd9d-463b-b00e-46c56424d4d2_6f5d21ad-c003-4eb5-866f-f7cdc814d505.xlsx"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 样例委托第74、117–126行；数据卡许可及用途第68–70、138–142行",
+        "finding": "固定快照可访问样例委托；Hugging Face 页面标注 Apache-2.0。官方卡同时要求排除训练等用途；具体转载边界未由这些许可信息单独证实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/instruction.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "按题准则判分（LLM judge）",
+        "description": "每题由 rewardkit 调 LLM judge 逐条判定二值准则（本例 24 条），官方榜单按 100 分制展示；公开卡只说明按 task-specific rubrics 评估准确、完整与得体，未披露整题通过阈值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://surgehq.ai/benchmarks/gdp-xlsx",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/README.md",
+          "https://huggingface.co/datasets/surgeai/GDP.xlsx/blob/7cdb5406bb7bd12cf73cbaaabb0edcf449a473e9/tasks/finance_investing_58a8dbb2/tests/judge.toml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据卡第133–137行；基准榜单第20–32行",
+        "finding": "官方说明按任务专属rubric评估准确、完整、得体；榜单以百分比展示。公开资料未核实逐项二值判定、24项或整题阈值，故卡片细节证据不足。"
+      },
+      "evidence": [
+        "https://surgehq.ai/benchmarks/gdp-xlsx"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "benchmarkId": "judgebench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "ba3c322fe6891f02f624b46f4515f6bd5dda8ab5406d402b16804d9acb37ac29",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给裁判模型同一道题的两份回答，其中一份客观更正确，让它挑出更好的那份，再对照标准答案算准确率。",
+        "task": "读取一道题与两份候选答案，判断哪一份更正确。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.12784v1",
+          "https://arxiv.org/html/2410.12784v1#S4",
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文首页；数据卡标题与版本提交",
+        "finding": "论文确认名称为 JudgeBench，v1 于2024-10-16提交；固定数据卡对应同名数据集。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.12784v1",
+        "https://arxiv.org/html/2410.12784v1#S4",
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "给裁判同一个题目与两份候选答案。每对回答来自同一个答题模型，按官方协议以正序和反序比较。",
+        "output": "给出回答 A 或 B 更好的判定；作者实现会处理平局及无效结果，再与原始优先标签核对。",
+        "environment": "公开的 gpt / claude 是候选回答生成模型分组，不是训练与测试划分。裁判模型和答题模型是不同角色。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+          "https://arxiv.org/html/2410.12784v1#S4",
+          "https://github.com/ScalerLab/JudgeBench/tree/e2c52c284e735e139b3daa61c206ee208f36c461"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第3节；数据卡第134–146行",
+        "finding": "卡片描述吻合：输入题目和两份回答，输出哪份更正确的偏好判定；数据字段含题目、A/B回答及正确性标签。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+        "https://arxiv.org/html/2410.12784v1#S4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开版共 620 对回答：gpt 350 对、claude 270 对；同一原题可能出现在两组，620 不是去重后的题数。",
+        "disclosure": "complete",
+        "scale": [
+          "gpt：350 对；claude：270 对，两份固定 JSONL 均已实读。"
+        ],
+        "splits": [
+          "gpt：GPT-4o 生成候选回答。",
+          "claude：Claude 3.5 Sonnet 生成候选回答。"
+        ],
+        "fields": [
+          "pair_id",
+          "original_id",
+          "source",
+          "question",
+          "response_model",
+          "response_A",
+          "response_B",
+          "label"
+        ],
+        "files": [
+          "data/gpt-00000-of-00001.jsonl",
+          "data/claude-00000-of-00001.jsonl"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 JudgeBench 数据卡及同修订 gpt／claude JSONL 全文解析",
+        "finding": "gpt 文件 350 个配对，由 GPT-4o 生成；claude 文件 270 个配对，由 Claude 3.5 Sonnet 生成。文件列 pair_id、original_id、source、question、response_model、response_A、response_B、label，共 620 对，并未声称去重题数。",
+        "scaleNumbers": [
+          "350",
+          "270"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可直接下载作者固定版本的 JSONL；按分组与 pair_id 复核。"
+        ],
+        "url": "https://huggingface.co/datasets/ScalerLab/JudgeBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench",
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定修订两份原始 JSONL 的匿名读取和逐行解析",
+        "finding": "两种生成模型的配对数据可直接获取，记录内均有分组与 pair_id。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench",
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "JudgeBench 固定数据卡标注 MIT；本例的上游 MMLU-Pro 数据及原 MMLU 另附 MIT 来源。",
+        "scope": "保留一条 GPT 分组的候选回答节选和一条 Claude 分组的完整配对记录，不转载整套数据集。",
+        "boundaries": [
+          "GPT 样例的两份候选回答只保留结尾；Claude 样例保留题面、两份候选回答和原始标签。两者都不是本站运行结果。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+          "https://arxiv.org/html/2406.01574v6#A1.SS5",
+          "https://github.com/hendrycks/test/blob/master/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 JudgeBench 数据卡 YAML；gpt JSONL 第 45 行、claude JSONL 第 75 行；MMLU-Pro v6 附录 A.5；原 MMLU LICENSE",
+        "finding": "JudgeBench 固定数据卡标注 MIT。GPT 配对逐字段对照，只有两份候选回答分别截取末尾；Claude 配对完整原字段相符。两题对应 MMLU-Pro 的 4967 和 8834，固定上游记录分别标 ori_mmlu-prehistory 与 theoremQA-Math。MMLU-Pro 论文 A.5 声明该发布数据为 MIT，分别记载原 MMLU 和 TheoremQA 的许可；原 MMLU 仓库附 MIT。站内附选例归属及两条原始位置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/blob/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+        "https://arxiv.org/html/2406.01574v6#A1.SS5",
+        "https://github.com/hendrycks/test/blob/master/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "提供两条作者原始配对：GPT 分组是一道人类演化题，保留两份回答的结尾；Claude 分组是一道小数位数题，保留完整配对。",
+        "url": "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+          "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl",
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定 gpt 与 claude 原始 JSONL，按本地 pair_id 查找",
+        "finding": "0f999ea7-10a1-5b85-a175-b86d50338266 的人类演化题所展示的候选回答结尾来自上游对应回答；a761a9d8-0d7d-5e2a-8f9d-0961e6a22ad9 的小数题按题面、两回答、标签与来源比对相符。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+        "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "成对判断准确率",
+        "description": "按论文协议，将正反两次判定统一映射到同一对回答。两次都选对，或一次选对而另一次为平局，计对；判定互相矛盾或两次都平局不计对。固定实现还将无有效判定视作既不加分也不扣分，因此一次选对加一次无效也会计对。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2410.12784v1#S4",
+          "https://github.com/ScalerLab/JudgeBench/tree/e2c52c284e735e139b3daa61c206ee208f36c461",
+          "https://github.com/ScalerLab/JudgeBench/blob/e2c52c284e735e139b3daa61c206ee208f36c461/utils/metrics.py#L30-L65"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第4节；固定metrics.py第380–436行",
+        "finding": "论文支持正反顺序各判一次、矛盾或双平局判错；固定代码支持平局与无效值按净票归并及高分更好。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2410.12784v1#S4",
+        "https://github.com/ScalerLab/JudgeBench/blob/e2c52c284e735e139b3daa61c206ee208f36c461/utils/metrics.py#L30-L65"
+      ],
+      "reason": null
+    }
+  ]
+}

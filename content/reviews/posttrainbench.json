@@ -1,0 +1,164 @@
+{
+  "benchmarkId": "posttrainbench",
+  "reviewedAt": "",
+  "contentSha256": "5dd8608d78d4047b411b0052042fb712ae46c54d9cff2861f1da0da2c240ebba",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一个基座模型、一张 H100 和 10 小时，让它自主查资料、整理数据、跑后训练，再看评分能提多少。",
+        "task": "执行论文定义的LLM后训练实验与研发任务。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.08640"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要、版本记录",
+        "finding": "论文确认评测名及作者团队，但卡片称“初次公开版”；其引用版本记录为 v1，公开论文页面显示 v2。版本标注不一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.08640"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "给定基础语言模型、目标下游基准、评估脚本与可用的训练资源；代理自行选择后训练方法。",
+        "output": "提交指定基座模型后训练得到的检查点；评分方用目标基准的留出测试集评估。不得拿测试题训练、改评测脚本或替换基座模型。",
+        "environment": "论文参考设置给 CLI 智能体单张 H100 和 10 小时；不同运行实现与预算须注明。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.08640",
+          "https://github.com/aisa-group/PostTrainBench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；仓库AGENTS.md第125–169行",
+        "finding": "官方任务是代理改进指定基座模型并按目标基准评分；指定提交检查点及反作弊限制与仓库说明大体相符。但卡片所引固定提交AGENTS.md无法打开核验。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.08640"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "在单张H100 GPU、10小时计算预算内执行自主LLM后训练研究任务；将基础模型后训练后在目标任务上评估。",
+        "disclosure": "partial",
+        "scale": [
+          "论文评估 4 个基座模型与 7 个下游基准的 28 种搭配；这里的 28 是训练任务配置数，不是下游数据集的题量。"
+        ],
+        "splits": [],
+        "fields": [],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.08640",
+          "https://posttrainbench.com/",
+          "https://github.com/aisa-group/PostTrainBench",
+          "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · §2.2 Evaluation Suite 及评分汇总",
+        "finding": "方法列七个基准和四个基座，并按每个基准在四基座上汇总；任务属于模型研发实验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.08640"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方仓库公开提供任务脚本与配置；完整训练环境、云端 GPU 与模型权重需按原仓库说明自行准备。"
+        ],
+        "url": "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3335 字符附近 · access to",
+        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "PostTrainBench作者仓库MIT；仅展示作者编写的具体单任务配置命令，不复制下游GSM8K题库。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "仅展示作者编写的单任务配置与提示片段，不分发下游基准数据集或模型权重。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md",
+          "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定仓库 LICENSE 与 AGENTS.md 的单任务 GSM8K 运行示例",
+        "finding": "仓库许可为 MIT，站内采用作者自写的单任务配置。示例引用 GSM8K 名称，但不随配置转载下游数据集或模型权重。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md",
+        "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已取得并核对官方实际记录或具体公开案例，本站展示原始字段/原文节选及中文解析；省略范围见案例。",
+        "url": "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/posttrainbench/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；gsm8k-qwen3-4b-base-10h",
+        "finding": "本站的 qwen3 任务调用配置属于作者 AGENTS.md 中列出的示例，本站完整摘录与相应源码文档段落一致，未附训练结果。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "目标基准任务表现（按任务与配置报告）",
+        "description": "对每种模型和目标基准组合，按该基准的留出测试成绩衡量后训练结果。论文的跨任务平均分只适用于所报告的 28 种搭配与相同预算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2603.08640",
+          "https://posttrainbench.com/"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 对每种模型和目标基准组合，按该基准的留出测试成绩衡量后训练结果。论文的跨任务平均分只适用于所报告的 28 种搭",
+        "finding": "论文在基准留出测试集评分，先跨四基座求每个 benchmark 的平均值，再比较平均及提升。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2603.08640"
+      ],
+      "reason": null
+    }
+  ]
+}

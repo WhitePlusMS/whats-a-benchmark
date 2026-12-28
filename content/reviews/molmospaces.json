@@ -1,0 +1,195 @@
+{
+  "benchmarkId": "molmospaces",
+  "reviewedAt": "2026-12-27",
+  "contentSha256": "ffd7f48e26ad6665bc0096ef0c8eda65220501a1a0af4623bdc0c84073ee35ef",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把机器人放进随机生成的室内房子，给它相机画面和一句指令，让它完成抓取、开柜门与跨房间搬运，看它成功率多高。",
+        "task": "依托 MolmoSpaces-Bench（MS-Bench v1 与扩展的 MB-Bench v2），评测静态操作、门柜关节操作、室内导航及长程移动操作策略在未见场景中的零样本泛化能力。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.11337",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要、§4.1 Tasks、§4.3 Extensions 与图 8；固定提交 evaluation README 的 Available Benchmarks",
+        "finding": "论文在未见场景零样本评估八类基础任务，覆盖抓取放置、门柜关节操作与导航；长程多房间任务见基准扩展，可组合基础动作。固定评测文档分列 MolmoSpaces 基准与 MolmoBot 扩展，公开 v2 清单主要是抓取和放置变体。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.11337",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "多视角 RGB 相机图像（如腕部相机 wrist_camera 与第三人称 exo_camera_1，或随机化 ZED 相机）、机器人关节状态 qpos 与自然语言任务指令（task_description 及指代表达）。",
+        "output": "按移动组（move group）字典输出控制动作，例如 arm（7 维）与 gripper（1 维）或移动底座与双臂控制指令。",
+        "environment": "资产兼容 MuJoCo、Isaac-Sim 与 ManiSkill；基准评测（eval_main.py）与数据生成现阶段官方支持 MuJoCo 经典渲染器及 Filament 高保真渲染器，支持 Franka DROID/FR3、RB-Y1、Unitree G1 等本体。",
+        "sourceUrls": [
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 evaluation README 的 Policy Class、Policy Config、Sample Episode Spec；仓库 README 的 Simulator 兼容性、Filament 安装、Benchmarks and Evaluations",
+        "finding": "策略从相机图像与 robot_state.qpos 取观测，回合定义另带自然语言任务和指代表达。动作按移动组名映射到向量，示例是 arm 7 维与 gripper 1 维。资产文档覆盖 MuJoCo、Isaac-Sim 与 ManiSkill；正式评测和数据生成入口以 MuJoCo 为准，支持经典及可选 Filament 渲染，固定代码也登记 Franka DROID/FR3、RB-Y1 与 G1 本体。"
+      },
+      "evidence": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "生态系统涵盖逾 23 万室内环境与 13 万物体（含 4.8 万可操作物体及 4,200 万稳定抓取），并发布 MS-Bench v1（8 项核心任务家族）与 MB-Bench v2 JSON 基准套件。",
+        "disclosure": "complete",
+        "scale": [
+          "资产规模包含 120 个手工精建 iTHOR 场景、12,000 个 ProcTHOR 场景（MSProc）、约 11 万个 ProcTHOR-Objaverse 场景与约 11 万个 Holodeck 多房间场景，以及 13 万物体资产。"
+        ],
+        "splits": [
+          "场景与基准按数据来源与 split 组织（如 ithor、procthor-10k-train/val/test、procthor-objaverse-train/val、holodeck-objaverse-train/val）；榜单稳定版本固定为 v0.2.9。"
+        ],
+        "fields": [
+          "单回合 JSON 规范包含 source、house_index、scene_dataset、data_split、robot（init_qpos）、cameras（相机位姿与 fov）、scene_modifications（object_poses）与 task/language 目标描述。"
+        ],
+        "files": [
+          "Hugging Face allenai/molmospaces 与 R2 桶按 mujoco__/isaac__ 分发资产包；基准集包含 molmospaces-bench-v1（Close-v1、Open-v1、Pick-v1.1、PnP-v1 等）与 molmospaces-bench-v2（Pick-v2-classic/filament/rand-cam、PnP-v2、PnP-next-to-v2、PnP-color-v2）。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.11337",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/mb-bench.md",
+          "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要及 §3.1 MolmoSpaces-Scenes；固定仓库 README 的 Installation 和 Assets、MS/MB-Bench 套件路径；固定 Hugging Face 数据卡配置与 Updates；固定评测 README 的 Sample Episode Spec",
+        "finding": "论文统计 iTHOR 手工场景 120、ProcTHOR 场景 12,000（10k/1k/1k）、ProcTHOR-Objaverse 约 110,000、Holodeck 约 110,000、物体约 130,000；总体逾 230,000 场景、48,000 可操作物体及 42,000,000 稳定抓取。固定仓库资产表把 MSProc 写作约 120k，与论文的明确分项及数据卡 10k 数据家族冲突。仓库指定 v0.2.9 为榜单稳定版，固定文档列出 v1 和 v2 JSON 套件；回合包含场景和划分、初始关节角、相机、物体位姿及语言，数据卡列 MuJoCo/Isaac 分包。",
+        "scaleNumbers": [
+          "120",
+          "12000",
+          "11",
+          "11",
+          "13"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.11337",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/mb-bench.md",
+        "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "代码仓库可通过 PyPI（molmo-spaces==0.2.9）或源码安装，场景、物体、抓取与基准 JSON 集通过 Hugging Face 或官方公开 R2 端点自动下载。"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/molmospaces",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/molmospaces",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定仓库 README 的 Installation、Benchmarks and Evaluations、License；Hugging Face 数据集入口与公开配置",
+        "finding": "README 提供 PyPI 的 molmo-spaces==0.2.9 及 v0.2.9 源码安装方式。资产管理器自动获取依赖，场景、物体、抓取和基准可以从免登录的 Hugging Face 数据集下载，官方还列 MuJoCo 与 Isaac 的公开 R2 端点。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/molmospaces",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "allenai/molmospaces 代码与文档采用 Apache-2.0；非 Objaverse 数据子集采用 CC-BY-4.0；Objaverse 子集采用 ODC-BY-1.0（含部分 CC-BY-NC 物体，可通过 MLSPACES_LICENSE_POLICY=commercial_safe 过滤）。",
+        "scope": "展示 Apache-2.0 仓库文档中的多仿真器渲染图、Franka DROID 与 RB-Y1 机器人示意图，以及公开评测文档中的 JSON 回合规范示例。",
+        "boundaries": [
+          "仅展示 Apache-2.0 仓库内公开图像与回合 JSON 结构规范，不搬运带非商业条款的 Objaverse 网格资产；真机或第三方策略榜单成绩以官方排行榜入口为准。"
+        ],
+        "sourceUrls": [
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/LICENSE",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+          "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 LICENSE；仓库 README 的 License、Third-party assets 正文及多仿真器图；固定 Hugging Face 数据卡 License；本地三图与固定提交 SHA-256",
+        "finding": "仓库 LICENSE 标 Apache 2.0；非 Objaverse 数据子集为 CC BY 4.0，Objaverse 数据库为 ODC-BY 1.0，个别物体另有 CC BY-NC 或 BY-NC-SA。commercial_safe 会在数据生成时过滤这些对象。本地展示的三张仓库文档图与固定提交逐文件哈希一致，回合样例为文档结构摘录。"
+      },
+      "evidence": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/LICENSE",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/README.md",
+        "https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "提供官方评测文档所载 MS-Pick 回合 JSON 规范、PickAndPlaceTask 支撑判定规则以及多仿真器与 Franka DROID / RB-Y1 机器人视觉示意。",
+        "url": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+        "sourceUrls": [
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_and_place_task.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 evaluation README 的 Sample Episode Spec；pick_task.py 和 pick_and_place_task.py 的 get_info；本地 samples.json及三图文件",
+        "finding": "本地 house_2115 样例与固定文档对上 Franka DROID、腕部及第三视角相机、白碗指令和 0.01 m 阈值。放置代码通过受器支撑与相对位姿延续判断支撑状态，成功还检查释放等条件。多仿真器、Franka DROID 和 RB-Y1 三张文档图与固定版本逐文件哈希相同。"
+      },
+      "evidence": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/README.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_and_place_task.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率（终态 Success / Oracle Success）",
+        "description": "成功率可以按回合结束时是否成功统计，也可以统计过程中曾达到成功条件的回合比例（Oracle Success）。例如 PickTask 要求物体仅与机器人接触，且抬升高度大于或等于阈值 succ_pos_threshold（默认 0.01 米）。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+          "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py"
+        ]
+      },
+      "observed": {
+        "location": "MS-Bench 文档 Usage 的 --success-condition both；固定提交 pick_task.py 的 get_info 及同提交评测脚本与 PickTaskConfig",
+        "finding": "终态成功按回合最后一个成功标志统计，Oracle Success 按回合中任一步达到成功条件统计。PickTask 要求物体仅与机器人接触且抬升高度大于或等于 succ_pos_threshold，默认是 0.01 m，恰好达阈值可通过。成功率越高越好。"
+      },
+      "evidence": [
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/evaluation/ms-bench.md",
+        "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/tasks/pick_task.py"
+      ],
+      "reason": null
+    }
+  ]
+}

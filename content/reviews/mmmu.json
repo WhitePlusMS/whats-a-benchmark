@@ -1,0 +1,199 @@
+{
+  "benchmarkId": "mmmu",
+  "reviewedAt": "",
+  "contentSha256": "22cc0566770a103eda560d04fea9ecbd2c6ce6c8983ce69bde3e443b160b2a55",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题目取自大学考试、测验和教材，配着图表、化学结构式等图片，AI 要结合图片和专业课知识作答，答对才计分。",
+        "task": "结合图像、题目和学科知识回答多学科问题，依具体题型提交选项或开放式答案。",
+        "sourceUrls": [
+          "https://github.com/MMMU-Benchmark/MMMU#introduction",
+          "https://github.com/MMMU-Benchmark/MMMU",
+          "https://arxiv.org/abs/2311.16502"
+        ]
+      },
+      "observed": {
+        "location": "原论文摘要与 Dataset；作者 README → Introduction",
+        "finding": "作者从大学考试、测验和教材收集题目，跨学科考查图文理解和专业知识。图像类型包含图表、表格和化学结构，题目按类型提交选择或开放式回答。"
+      },
+      "evidence": [
+        "https://github.com/MMMU-Benchmark/MMMU#introduction",
+        "https://github.com/MMMU-Benchmark/MMMU",
+        "https://arxiv.org/abs/2311.16502"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英文专业问题、候选选项及零个或多个图像字段；图片可能包含解题所需信息。",
+        "output": "按题型提交选项或简短开放式答案，由官方按题型解析并判定。",
+        "environment": "静态多学科视觉问答；比较结果时记录 split、视觉处理、提示和工具设置。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU#introduction",
+          "https://arxiv.org/abs/2311.16502"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face → Dataset Structure、Accounting/dev 实际列；作者 README → Introduction、Evaluation；仓库 mmmu/utils/eval_utils.py",
+        "finding": "记录包含英语题干、选项字段及最多七个图像字段，图像可能为空或用于解题。选择题走选项解析和匹配，开放题抽取并规范化文本或数值后判定。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MMMU/MMMU",
+        "https://github.com/MMMU-Benchmark/MMMU",
+        "https://arxiv.org/abs/2311.16502"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始数据覆盖 30 个学科、183 个子领域及多种视觉材料。",
+        "disclosure": "partial",
+        "scale": [
+          "约 11.5K 道题；30 个学科、183 个子领域。"
+        ],
+        "splits": [
+          "development（150）、validation（900）、test（10,500）；当前 Viewer 列出三个 split。"
+        ],
+        "fields": [
+          "id、question、options、explanation、image_1–image_7、img_type、answer、topic_difficulty、question_type、subfield。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://github.com/MMMU-Benchmark/MMMU#evaluation",
+          "https://huggingface.co/datasets/MMMU/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU#news"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Introduction、Evaluation；Hugging Face → Dataset Viewer 配置与 Dataset Structure；固定 Accounting/dev Parquet 表头",
+        "finding": "作者报告约 11.5K 题，覆盖 30 学科和 183 子领域。README 列 development 150、validation 900、test 10500，Viewer 分别发布 dev、validation、test。固定样例文件实见 id、question、options、explanation、image_1 至 image_7、img_type、answer、topic_difficulty、question_type、subfield。",
+        "scaleNumbers": [
+          "11.5",
+          "30",
+          "183"
+        ]
+      },
+      "evidence": [
+        "https://github.com/MMMU-Benchmark/MMMU#evaluation",
+        "https://huggingface.co/datasets/MMMU/MMMU"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者 GitHub 和 Hugging Face 数据集公开。数据卡当前列出 30 个子集和 3 个 split；仓库记录显示 2026-02-12 已发布 test set 答案，使本地评分成为可能。这个发布状态与论文初版“答案保留、通过 EvalAI 提交”的时期不同，应以当前数据 revision 为准。"
+        ],
+        "url": "https://github.com/MMMU-Benchmark/MMMU#news",
+        "sourceUrls": [
+          "https://github.com/MMMU-Benchmark/MMMU#news",
+          "https://huggingface.co/datasets/MMMU/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU#evaluation"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → News、Evaluation；Hugging Face 数据卡 → News 与 split 入口",
+        "finding": "仓库和 HF 公开，数据卡列 30 科和三个划分。作者于 2026-02-12 公布 test 答案，并说明可在本地评测；论文初版的测试阶段通过 EvalAI 提交。"
+      },
+      "evidence": [
+        "https://github.com/MMMU-Benchmark/MMMU#news",
+        "https://huggingface.co/datasets/MMMU/MMMU",
+        "https://github.com/MMMU-Benchmark/MMMU#evaluation"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "MMMU 数据卡标注 Apache-2.0。所选前两张会计表对应 OpenStax 教材，教材声明 CC BY-NC-SA 4.0；第三张表的上游许可尚未确认。",
+        "scope": "三道会计题分别考查表格补项、月末资本和现金流。本站提供中文解题提示和参考选项编号，题图与完整选项见原始出处。",
+        "boundaries": [
+          "数据集许可不能代替每张题图的上游授权。原题、图表与选项均在发布方页面查看。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
+          "https://openstax.org/books/principles-financial-accounting/pages/preface",
+          "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "MMMU · reusePolicy",
+        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MMMU/MMMU",
+        "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
+        "https://openstax.org/books/principles-financial-accounting/pages/preface",
+        "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet"
+      ],
+      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "三道会计题分别考查表格补项、月末资本和现金流。本站提供中文解题提示和参考选项编号，题图与完整选项见原始出处。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
+          "https://huggingface.co/datasets/MMMU/MMMU/viewer/Accounting/dev?row=0",
+          "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MMMU/MMMU/viewer/Physics/dev?row=0",
+          "https://huggingface.co/datasets/MMMU/MMMU/viewer/Math/dev?row=0"
+        ]
+      },
+      "observed": {
+        "location": "mmmu / samples.json 与对应原始出处",
+        "finding": "三道会计题分别考查表格补项、月末资本和现金流。本站提供中文解题提示和参考选项编号，题图与完整选项见原始出处。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Accounting/dev?row=0",
+        "https://huggingface.co/datasets/MMMU/MMMU/blob/876ce5cb130f7f7e290ce4d9984357737d4db5cf/Accounting/dev-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Physics/dev?row=0",
+        "https://huggingface.co/datasets/MMMU/MMMU/viewer/Math/dev?row=0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "主要指标为正确率，分题型判定选择题与开放题，再以答对题目数除以评测题目数。总体成绩受领域分布、题目子集、视觉输入、提示、答案解析和是否使用工具影响；报告应标出 split 或榜单设置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.16502",
+          "https://github.com/MMMU-Benchmark/MMMU",
+          "https://github.com/MMMU-Benchmark/MMMU#introduction",
+          "https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/b26bdefc7e5e007962fde8f93b2bb53c99c8d13d/mmmu/utils/eval_utils.py"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §4.1 Evaluation Settings；固定 eval_utils.py → parse_multi_choice_response、parse_open_response、evaluate、calculate_ins_level_acc",
+        "finding": "论文以 micro-averaged accuracy 汇总。固定评分代码对两种题型分别解析和匹配，evaluate 累计正确数再除以样本数。报告应注明所用题集、视觉与提示配置、答案解析和工具。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.16502",
+        "https://github.com/MMMU-Benchmark/MMMU",
+        "https://github.com/MMMU-Benchmark/MMMU#introduction"
+      ],
+      "reason": null
+    }
+  ]
+}

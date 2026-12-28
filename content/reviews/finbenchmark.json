@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "finbenchmark",
+  "reviewedAt": "",
+  "contentSha256": "ff72fbdf5f7dbcacfc3136ed127a9ec66b7eb3fd23a125e20a4bbd062a484ca4",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题目涉及金融知识选择、数值计算、衍生品定价和信贷承销，AI 要交出一个能被机器核对的选择、数值或代码。",
+        "task": "完成资本计算、衍生品定价、信贷、估值和投资组合等任务。",
+        "sourceUrls": [
+          "https://finbenchmark.ai/methodology"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README.md第210–236、419–422行；方法页第26行",
+        "finding": "官方仓库及方法页支持 Finance Benchmark、Harness 0.2.0；README列出v1、v2、v2.1、v3及119题合计。"
+      },
+      "evidence": [
+        "https://finbenchmark.ai/methodology"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "金融情景、任务参数和相关材料。",
+        "output": "按 type 返回选择答案、数值、可执行代码、符合 output_schema 的 JSON、Markdown 表格、SQL 或政策/rubric 回答；评分器提取 parsed_answer。",
+        "environment": "官方 harness；方法页描述温度 0、每题 3 次运行，按任务容差或参考实现验证。",
+        "sourceUrls": [
+          "https://finbenchmark.ai/methodology"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README.md第339–348行；方法页第27–29、46–51行",
+        "finding": "官方说明支持选择、数值、代码执行及v3结构化输出等评分；卡片列出的全部输出形式与schema细节未逐一核实。"
+      },
+      "evidence": [
+        "https://finbenchmark.ai/methodology"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "仓库全集列出 119 题、17 类；v2 方法页对应 73 题、8 域。不同 task set 不能混用。",
+        "disclosure": "partial",
+        "scale": [
+          "仓库全任务目录：119 题、17 类；v2：73 题、8 域。"
+        ],
+        "splits": [
+          "每类有 3 个保留任务，公开目录并非完整榜单评测集。"
+        ],
+        "fields": [
+          "Task 核心字段为 id、category、type、prompt；可选 context、answer、choices、tolerance、reference_fn、params_seed、difficulty、source。",
+          "v3 扩展 business_function、modality、output_schema、rubric、expected_json、expected_markdown_table、adversarial_tags、private_holdout；答案和 reference_fn 属于验证依据。",
+          "TaskAttempt 记录 task_id、run_index、raw_response、parsed_answer、passed、score、error、latency_ms、input_tokens、output_tokens、confidence 和 abstained。"
+        ],
+        "files": [
+          "tasks/<category>/tasks.json；quant 另有 tasks_v21.json。harness/finbench/reference_answers.py 与 scoring.py 实现参考数值和判分。",
+          "results/ 的 RunResult 保存 harness_version、task_set_version、runs_per_task、temperature、category_scores 和每次 attempts。"
+        ],
+        "sourceUrls": [
+          "https://github.com/gaschwanden/finbenchmark",
+          "https://github.com/gaschwanden/finbenchmark/blob/main/harness/finbench/schemas.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 171 字符附近 · tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/gaschwanden/finbenchmark"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开任务可读取；保留任务位于未随仓库发布的目录。"
+        ],
+        "url": "https://github.com/gaschwanden/finbenchmark",
+        "sourceUrls": [
+          "https://finbenchmark.ai/methodology"
+        ]
+      },
+      "observed": {
+        "location": "FinBenchmark Methodology / Held-out tasks",
+        "finding": "可读公开目录，每类别三道任务由作者私留。"
+      },
+      "evidence": [
+        "https://finbenchmark.ai/methodology"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · Copyright (c) 2026 Gideon Aschwanden；适用于官方仓库的作者原创任务文档。",
+        "scope": "所选 TASKS.md 中作者发布的合成数据任务及概念题；不转载 IFRS 等第三方标准正文。",
+        "boundaries": [
+          "原始目录的正确选项、数值与容差保持原值；不声称本次运行过评分器。"
+        ],
+        "sourceUrls": [
+          "https://github.com/gaschwanden/finbenchmark/blob/cd6e04b41189f54b4195cea116486d2fef6ca70a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 LICENSE 和 TASKS.md 中的五个任务定位",
+        "finding": "固定 MIT 文件署名 Gideon Aschwanden。五条现有任务为原创概念问题或合成财务题，目录未附 IFRS 等第三方标准原文。"
+      },
+      "evidence": [
+        "https://github.com/gaschwanden/finbenchmark/blob/cd6e04b41189f54b4195cea116486d2fef6ca70a/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5 条案例来自作者公开任务目录，可查看原题及参考值；公开案例不能代表榜单中的保留任务。",
+        "url": "https://raw.githubusercontent.com/gaschwanden/finbenchmark/main/TASKS.md",
+        "sourceUrls": [
+          "https://github.com/gaschwanden/finbenchmark",
+          "https://raw.githubusercontent.com/gaschwanden/finbenchmark/main/TASKS.md",
+          "https://raw.githubusercontent.com/gaschwanden/finbenchmark/cd6e04b41189f54b4195cea116486d2fef6ca70a/TASKS.md",
+          "https://github.com/gaschwanden/finbenchmark/blob/cd6e04b41189f54b4195cea116486d2fef6ca70a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/finbenchmark/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；official-case-finbenchmark-knowledge-001、finbenchmark-knowledge_003、finbenchmark-analysis_001、finbenchmark-analysis_003、finbenchmark-analysis_005",
+        "finding": "五条样例的完整本站原文分别定位在固定 TASKS.md 官方公开任务条目，可查看对应任务及参考值；范围为公开示例。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/gaschwanden/finbenchmark/cd6e04b41189f54b4195cea116486d2fef6ca70a/TASKS.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Tasks passed / Finance Index",
+        "description": "Tasks passed 是三次尝试中至少成功一次的题目占比，官网将其称为 Pass@1，不能解释为标准单次成功率。Finance Index 对未饱和类别等权平均；另报三次成功次数均值和 95% bootstrap 置信区间。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://finbenchmark.ai/methodology",
+          "https://github.com/gaschwanden/finbenchmark"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 方法页第9–19、26、44–51行",
+        "finding": "官方称每题三次、温度0；Tasks passed是三次中至少一次成功，Finance Index为类别等权且剔除饱和类，方向为越高越好。"
+      },
+      "evidence": [
+        "https://finbenchmark.ai/methodology"
+      ],
+      "reason": null
+    }
+  ]
+}

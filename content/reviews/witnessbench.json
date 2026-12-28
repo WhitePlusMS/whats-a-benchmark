@@ -1,0 +1,194 @@
+{
+  "benchmarkId": "witnessbench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "f7d14b7c059304617495c1dfaa65ee6903037790289b36924d0f09a51392329c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "只给 AI 一段文字描述的棋盘，不告诉它规则；它要自己画线试探，画出能过关的线路才能进入下一关。",
+        "task": "每个游戏都是起点到终点的线路谜题，带隐藏规则（关于路径本身，或路径把棋盘切出的区域）。agent 只拿文本观测，靠试验与文字推理维护规则假设并写行动计划。",
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md",
+          "https://arxiv.org/abs/2609.32208"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第168–197行；官网第49–54行",
+        "finding": "官方仓库固定提交为 678d557，README称发布 harness v2；官网 v2.0 榜单为 26 游戏×3 seeds。卡片所列身份、版本基本吻合。"
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "每次反思调用收到系统提示与一条用户消息：棋盘尺寸、agent 位置、关卡与预算、图例与文本棋盘，另有起点终点、格子内容、颜色/数值分组、已走路径、动作语义与当前规则表；不含像素，也不含规则。",
+        "output": "一条回复：用 <add>/<delete>/<keep/> 维护至多 15 条规则假设，并在 <plan> 里给出至多 16 个动作（0 RESET、1–4 移动、5 CONFIRM）。",
+        "environment": "witness_agent 标准 harness（v2）驱动 witness_env 游戏（arcengine）；Python 3.12+，OpenRouter 评测只需只读 key，自建评测需自备 SGLang 服务与 GPU。",
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/evaluation.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · harness.md 第170–187、210–227行",
+        "finding": "harness v2 用文本棋盘及状态观测；回复维护规则并提交最多16个动作。卡片描述吻合，另有每次最多新增2条规则的限制。"
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "README 报告 35 个公开游戏；固定版任务清单的实际 ID 数与 README 公布口径不同。排行榜用的测试游戏不在仓库内。",
+        "disclosure": "partial",
+        "scale": [
+          "README 口径：22 项训练、5 项追加训练、8 项验证，共 35 项。",
+          "固定快照：train.jsonl 有 22 个游戏 ID，train_r2.jsonl 有 26 个，其中 16 个与 train 重合，训练两文件合计 32 个不同 ID；val.jsonl 有 8 个独立验证 ID。清单 ID 数不当作可运行游戏数。"
+        ],
+        "splits": [
+          "榜单口径是 26 个未公开游戏 × 20 关 × 3 seeds，即每个配置 78 个 episode、成绩表 levels_total 为 1,560；公开验证集每局 5 关、250 次反思调用。"
+        ],
+        "fields": [
+          "任务文件每行含 prompt 与 metadata（game_id、max_levels、max_reflection_calls）；观测里是 Grid、Level、Budget、Legend、Board 文本块与 Start、End、Cell content、Color groups 等分区。"
+        ],
+        "files": [
+          "仓库分 witness_env/（公开游戏）、witness_agent/（harness 与两个 evaluator）、witness_game/（跨进程客户端）、witness_rl/ 与 configs/、data/*.jsonl 与 docs/，tests/golden/ 存有对照快照。"
+        ],
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/data/val.jsonl",
+          "https://witnessbench.ai/data/witnessbench-v2.0.csv",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/data/train.jsonl",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/data/train_r2.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Public games / Leaderboard；固定 train.jsonl、train_r2.jsonl、val.jsonl 逐行去重；榜单分母",
+        "finding": "README 列 22 个训练、5 个追加、8 个验证，共 35 个公开游戏。固定 train.jsonl 得 22 个 ID，train_r2.jsonl 得 26 个，交集 16、并集 32；val 8 个与训练不重合，验证预算五关和 250 次反思。榜单使用 26 个私有游戏、20 关及 3 随机种子，78 个 episode、1,560 关。",
+        "scaleNumbers": [
+          "22",
+          "5",
+          "8",
+          "35",
+          "22",
+          "2",
+          "26",
+          "16",
+          "32",
+          "8"
+        ]
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/data/val.jsonl",
+        "https://witnessbench.ai/data/witnessbench-v2.0.csv",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/data/train.jsonl",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/data/train_r2.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "35 个公开游戏、文档与 evaluator 可直接 clone；26 个测试游戏不公开，只能提交给维护者代跑。"
+        ],
+        "url": "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/games.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Leaderboard、Repository structure；docs/games.md 公开游戏清单",
+        "finding": "README 提供 35 个公开游戏、harness 和 evaluator，可克隆查看。榜单的 26 个测试游戏未公开，正式成绩通过维护者的运行流程取得。"
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/README.md",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/games.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT，© 2026 Fleet AI（仓库 LICENSE 原文）；arcengine（MIT）与 miles（Apache-2.0）系单独安装的第三方依赖。",
+        "scope": "仅节选仓库文档公开的 ft12 开局观测，保留来源与许可提示。",
+        "boundaries": [
+          "本条仅使用 MIT 仓库中的文档节选，不据此推定独立游戏数据包的再发布许可。",
+          "不转载 docs/games.md 的规则清单（该文件自带 canary），也不声称能复现排行榜成绩。"
+        ],
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/LICENSE",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md",
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/games.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 LICENSE 第 1–11 行；docs/harness.md ft12 开局观测；docs/games.md",
+        "finding": "MIT 覆盖随附软件和文档，页面复用的是 harness 文档中 ft12 的开局节选。独立游戏数据与 arcengine、miles 等依赖应按各自许可，站内没有复制带 canary 的规则清单。"
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/LICENSE",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md",
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/games.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示公开训练游戏 ft12 第 1 关的文本棋盘、动作交付方式和同一回合预算；不是排行榜题。",
+        "url": "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md#L113-L145",
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md#L113-L145"
+        ]
+      },
+      "observed": {
+        "location": "固定 docs/harness.md 第 113–145 行的 ft12 示例；本站 raw 字段",
+        "finding": "本地 ft12 的开局观测节选整体与原文相符，包含第一关文本棋盘、动作交付与当回合预算，属于作者提供的公开游戏示例。"
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/harness.md#L113-L145"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "OAE-L20（同时报 levels beaten）",
+        "description": "已通过的关卡按 min((参考动作数 / 实际动作数)², 1.15) 计分、未通过记 0，按关卡序号加权并在加权完成比例处封顶后取 20 关平均；榜单值再对 26 个游戏与 3 个 seed 取均值，± 是三个 seed 的样本标准差。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/evaluation.md",
+          "https://witnessbench.ai/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluation.md 第261–272行；官网第54、99行",
+        "finding": "评测文档定义 OAE：解出关卡按最优动作数/实际动作数平方计分，未解为0、按关卡序号加权；官网报告 OAE-L20，越高越好。"
+      },
+      "evidence": [
+        "https://github.com/fleet-ai/witnessbench/blob/678d557a96cb0903151e9f0a783e53c438b77a81/docs/evaluation.md"
+      ],
+      "reason": null
+    }
+  ]
+}

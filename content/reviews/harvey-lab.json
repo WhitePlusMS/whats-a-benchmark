@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "harvey-lab",
+  "reviewedAt": "",
+  "contentSha256": "00b49940f0cc70547e23700d9749a9a17739d341b2440841e2f9a4a8e9e8fb51",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据客户材料分析法律问题，按要求制作文件，满足专家列出的全部条件才通过，结果不替代律师判断。",
+        "task": "在模拟法律事项中阅读材料、执行多步分析，并提交符合专家 rubric 的成品。",
+        "sourceUrls": [
+          "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方发布第138–143行；仓库 v1.0 第133、176–181行",
+        "finding": "官方将 LAB 定义为 Harvey 法律智能体基准；v1.0 仓库可访问。首发规模来自发布文，main 是演进文档，卡片区分两者基本成立。"
+      },
+      "evidence": [
+        "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "律师工作指令、客户事项文件及交付要求。",
+        "output": "output/ 中任务要求的法律交付文件，名称与 task.json 的 deliverables 一致；每项标准只读取其指向的文件。",
+        "environment": "官方 LAB harness 运行与 LLM rubric judge；评分设置应注明单评委或标准双评委。",
+        "sourceUrls": [
+          "https://github.com/harveyai/harvey-labs",
+          "https://github.com/harveyai/harvey-labs/blob/main/docs/eval-strategies.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · v1.0 task.json 第1–16行；main 评分文档第175–181行",
+        "finding": "固定 v1.0 示例 task.json 明确给出事项审查指令及 memo、tracker 两个交付文件；评分文档说明按 criterion 指定文件读取。所述合同符合已查任务契约。"
+      },
+      "evidence": [
+        "https://github.com/harveyai/harvey-labs/blob/main/docs/eval-strategies.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "首发披露 1,200 多项任务、24 领域、75,000 多条准则；当前 main 评分文档列出 2,010 任务、27 领域、约 114,000 准则。",
+        "disclosure": "partial",
+        "scale": [
+          "首发 v1.0：超过 1,200 项任务、24 个领域、超过 75,000 条准则。",
+          "所核评分文档快照：2,010 项任务、27 个领域、约 114,000 条准则。"
+        ],
+        "splits": [],
+        "fields": [
+          "task.json 的 deliverables 将输出文件名映射到正式文件名；criteria 是逐项评分标准。",
+          "每个 criterion 包含 id、title、match_criteria、deliverables，以及可选 sources/evaluation_options；match_criteria 定义核验条件，未要求独立 golden 输出。"
+        ],
+        "files": [
+          "任务包含 task.json、客户事项材料和运行环境；agent 写 output/，文件名须与 deliverables map 匹配。",
+          "scores.json 保存 all_pass、n_criteria、n_passed 等；双评委成功后再写 scores_dual.json，并保留各评委独立产物。"
+        ],
+        "sourceUrls": [
+          "https://github.com/harveyai/harvey-labs/blob/main/docs/eval-strategies.md",
+          "https://github.com/harveyai/harvey-labs",
+          "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark",
+          "https://github.com/harveyai/harvey-labs/blob/083789955c6739f7165edef17a5cfe6128f08deb/docs/eval-strategies.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方发布第140行；main 评分文档规模章节；固定快照评分文档不可访问",
+        "finding": "首发 1,200+ 项、24 领域、75,000+ 准则获官方发布支持。所称 main 的 2,010/27/约114,000 与固定快照任务范围未能用已打开原始固定文档核实；未见 split 证据。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/harveyai/harvey-labs/blob/main/docs/eval-strategies.md",
+        "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://github.com/harveyai/harvey-labs",
+        "sourceUrls": [
+          "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark"
+        ]
+      },
+      "observed": {
+        "location": "Harvey 首发文章的公开 LAB 下载链接",
+        "finding": "Harvey 发布开源版本并在首发文章链接公开项目，供查阅已开放评测任务和使用说明。"
+      },
+      "evidence": [
+        "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · Harvey AI v1.0根许可；所选作者task.json配置，附件权利另计。",
+        "scope": "展示三项真实任务的原始配置及短指令，另用中文概述一项表格结构准则；不转载事项文件或成品。",
+        "boundaries": [
+          "原文保留正式任务要求和交付文件名。",
+          "MIT不外推所引用的事项材料；未运行任务或给法律结论。"
+        ],
+        "sourceUrls": [
+          "https://github.com/harveyai/harvey-labs/blob/1da4750171bc5a534960b3d82d15ba7fd2cf653f/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/harveyai/harvey-labs/blob/1da4750171bc5a534960b3d82d15ba7fd2cf653f/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "保留三项官方 v1.0 任务及交付文件名；并购数据室案例另附同题的表格结构准则。",
+        "url": "https://raw.githubusercontent.com/harveyai/harvey-labs/v1.0/tasks/corporate-ma/review-data-room-red-flag-review/task.json",
+        "sourceUrls": [
+          "https://github.com/harveyai/harvey-labs",
+          "https://raw.githubusercontent.com/harveyai/harvey-labs/v1.0/tasks/corporate-ma/review-data-room-red-flag-review/task.json",
+          "https://github.com/harveyai/harvey-labs/blob/v1.0/LICENSE",
+          "https://raw.githubusercontent.com/harveyai/harvey-labs/1da4750171bc5a534960b3d82d15ba7fd2cf653f/tasks/corporate-ma/review-data-room-red-flag-review/task.json",
+          "https://raw.githubusercontent.com/harveyai/harvey-labs/1da4750171bc5a534960b3d82d15ba7fd2cf653f/tasks/corporate-ma/analyze-cim-deal-teaser/scenario-01/task.json",
+          "https://raw.githubusercontent.com/harveyai/harvey-labs/1da4750171bc5a534960b3d82d15ba7fd2cf653f/tasks/litigation-dispute-resolution/review-document-production-set-for-attorney/task.json",
+          "https://github.com/harveyai/harvey-labs/blob/1da4750171bc5a534960b3d82d15ba7fd2cf653f/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "所列三个固定提交的 task.json 及并购数据室案例 rubric",
+        "finding": "三例的标题、工作类型、标签、所有所示指令和交付文件名逐项匹配保存的第一方 task.json；并购例的评分记录另列对应表格结构准则。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/harveyai/harvey-labs/1da4750171bc5a534960b3d82d15ba7fd2cf653f/tasks/corporate-ma/review-data-room-red-flag-review/task.json",
+        "https://raw.githubusercontent.com/harveyai/harvey-labs/1da4750171bc5a534960b3d82d15ba7fd2cf653f/tasks/corporate-ma/analyze-cim-deal-teaser/scenario-01/task.json",
+        "https://raw.githubusercontent.com/harveyai/harvey-labs/1da4750171bc5a534960b3d82d15ba7fd2cf653f/tasks/litigation-dispute-resolution/review-document-production-set-for-attorney/task.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "All-pass rate",
+        "description": "每项准则作二元判断；单评委下全部准则通过才算任务成功。标准双评委主指标对两位评委的任务 all-pass 值取平均，另报双方均通过的严格结果；准则通过率只是诊断指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/harveyai/harvey-labs/blob/main/docs/eval-strategies.md",
+          "https://github.com/harveyai/harvey-labs/blob/083789955c6739f7165edef17a5cfe6128f08deb/docs/eval-strategies.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · main 评分文档第171–181行及 dual/scoring 说明",
+        "finding": "main 文档支持逐项二元 rubric、全项通过才算任务通过，以及双评委 all-pass 均值方向为越高越好；但这是 main 当前协议，不能据此证明固定 v1.0 或所引旧快照完全相同。"
+      },
+      "evidence": [
+        "https://github.com/harveyai/harvey-labs/blob/main/docs/eval-strategies.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

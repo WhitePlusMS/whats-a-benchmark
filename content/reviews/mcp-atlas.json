@@ -1,0 +1,192 @@
+{
+  "benchmarkId": "mcp-atlas",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "3206d5ed823ff5da9f74feda4e655f3400d14d86ebc1e531778894db2b6d0644",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用户只说想办什么事，AI 要自己找出合适的 MCP 工具并跨服务调用，最后按回答覆盖的事实评分。",
+        "task": "模型根据未点名工具或服务器的自然语言请求完成跨工具工作流，返回最终回答和可审计调用轨迹；主要结果是 claim coverage 达到阈值的任务比例。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.00933"
+        ]
+      },
+      "observed": {
+        "location": "arXiv v3 摘要及其论文 §3 Tool Exposure、Claims-based Scoring",
+        "finding": "请求使用自然语言而不点名服务或工具。代理选择合适的真实 MCP 工具、跨服务运行并综合答案，调用轨迹可检查；主通过率依事实主张覆盖阈值计算。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.00933"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "单轮自然语言请求、受控工具子集和真实 MCP 服务器。论文的完整基准每题开放 6–37 个工具，其中 2–8 个为完成任务所需；固定公开集每题开放 7–37 个工具。",
+        "output": "最终回答与调用轨迹；评分器按参考事实主张计算 coverage，论文以 coverage ≥0.75 的任务比例报告 pass rate。",
+        "environment": "版本锁定的真实 MCP 服务、容器化 harness 和评估器；部分服务需第三方账户/API 凭证。公开卡的 3–6 次调用与论文参考轨迹平均 9.8 步口径不同。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.00933",
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+          "https://github.com/scaleapi/mcp-atlas",
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/blob/f7b28d11335d12047d843b3294a1b95c4ff42f35/MCP-Atlas.parquet"
+        ]
+      },
+      "observed": {
+        "location": "论文 v3 §3.2 Task Structure 与参考轨迹说明；固定 f7b28d1 Parquet 的 ENABLED_TOOLS 列；HF Dataset Summary；官方仓库 Quick Start 与 API keys",
+        "finding": "论文完整基准使用不点名工具的单轮请求，每题开放 6–37 个工具，其中 2–8 个是解题所需。独立解析固定文件 500 行的 ENABLED_TOOLS（字符串名称和对象中的 name），每题最少 7 个、最多 37 个。工具列表并集为 220 个名称。HF 单列公开发布的每题 3–6 次调用，论文另报参考轨迹平均 9.8 个工具调用步骤。输出是最终答复与调用轨迹，主要通过率以主张覆盖率达到 0.75 为门槛；官方容器复跑部分工具需第三方凭证。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.00933",
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "https://github.com/scaleapi/mcp-atlas",
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/blob/f7b28d11335d12047d843b3294a1b95c4ff42f35/MCP-Atlas.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "完整基准有 1,000 个任务，官方公开发布 500 个；私有 500 个保留用于暴露监测和榜单完整性。",
+        "disclosure": "partial",
+        "scale": [
+          "完整集：1,000 个任务；公开集：500 个；私有保留集：500 个。公开任务覆盖 36 个服务器和 220 个工具。"
+        ],
+        "splits": [
+          "Hugging Face Viewer 用 train 标记 500 条公开发布数据，不表示论文设定的训练集。五条站内样例在同一固定 Parquet 的索引 0、1、2、4、5（从 0 起算）；另 500 条是独立的私有保留集。"
+        ],
+        "fields": [
+          "TASK（24 字符 ID）、ENABLED_TOOLS、PROMPT、GTFA_CLAIMS、TRAJECTORY；工具列表、主张和轨迹在 Parquet 中为序列化字符串。"
+        ],
+        "files": [
+          "官方 Hugging Face 发布为含 500 行公开子集的 Parquet；运行结果 CSV 是输出记录，不是原始任务 schema。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.00933",
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+          "https://github.com/scaleapi/mcp-atlas/blob/main/README.md",
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/blob/f7b28d11335d12047d843b3294a1b95c4ff42f35/MCP-Atlas.parquet"
+        ]
+      },
+      "observed": {
+        "location": "论文 v3 摘要与 §3 Task Design；Hugging Face 数据卡及 Viewer split；固定 Parquet 的行与 schema；官方仓库 README 输出说明",
+        "finding": "论文完整 1,000 题，公开和私有各 500；公开数据卡列全 36 个服务和 220 个工具。固定 Parquet 实读 500 行，5 列均为字符串，TASK 长度 24，Viewer 标签为 train。站内三字段分别匹配第 0、1、2、4、5 行。",
+        "scaleNumbers": [
+          "1000",
+          "500",
+          "500",
+          "36",
+          "220"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.00933",
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "https://github.com/scaleapi/mcp-atlas/blob/main/README.md",
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/blob/f7b28d11335d12047d843b3294a1b95c4ff42f35/MCP-Atlas.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "作者 HF 页面提供 500 个公开任务；另有 500 个私有任务不开放。完整复跑还可能需要第三方服务凭证和专用数据。"
+        ],
+        "url": "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+          "https://github.com/scaleapi/mcp-atlas"
+        ]
+      },
+      "observed": {
+        "location": "官方数据卡 Public Dataset；官方仓库 README 的环境准备、API keys 和数据导入",
+        "finding": "公开可读取 500 条，另 500 条由作者保留。复跑真实第三方服务的工具可能需模型或服务凭证，以及恢复专用演示数据。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "https://github.com/scaleapi/mcp-atlas"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者论文与 HF 数据卡将公开任务数据按 CC BY 4.0 发布；harness 代码在论文中标注 Apache-2.0，GitHub 仓库根目录 LICENSE 文件标注 MIT。",
+        "scope": "许可覆盖公开任务发布内容；第三方 MCP server 和 API 返回结果仍受各自许可与服务条款约束。",
+        "boundaries": [
+          "转载公开任务时按 CC BY 4.0 署名、链接许可并标记修改；不据此再发布未公开的原始服务数据或第三方工具输出。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.00933",
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+          "https://github.com/scaleapi/mcp-atlas/blob/main/data_exports/README.md",
+          "https://github.com/scaleapi/mcp-atlas/blob/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "论文 v3 的 Release, Reproducibility and Licensing；HF 数据卡 License；GitHub 根 LICENSE 和 data_exports README",
+        "finding": "公开任务数据按 CC BY 4.0，须署名并记录改动。论文声明 harness 与 claims evaluator 为 Apache 2.0，而当前仓库根 LICENSE 原文为 MIT。第三方实现及数据来源另受各自的许可和条款；本站摘录的是公开任务指定字段。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.00933",
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "https://github.com/scaleapi/mcp-atlas/blob/main/LICENSE",
+        "https://github.com/scaleapi/mcp-atlas/blob/main/data_exports/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+        "url": "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/viewer/default/train?p=0",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+          "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/blob/f7b28d11335d12047d843b3294a1b95c4ff42f35/MCP-Atlas.parquet",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "固定 Parquet 索引 0、1、2、4、5；本地 samples.json",
+        "finding": "用固定 Parquet 逐行复核，5 条本地样例的 TASK、PROMPT、ENABLED_TOOLS 原值全部匹配，均指向同一固定发布文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas",
+        "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/blob/f7b28d11335d12047d843b3294a1b95c4ff42f35/MCP-Atlas.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "主指标为 claim coverage（每项 claim 记 1、0.5 或 0，求任务平均）及 coverage ≥ 0.75 的 pass rate；也可报告 ≥0.50、≥0.90 阈值、平均 coverage、时长、工具调用数和按失败类别的诊断。需固定 judge，因为三种 judge 对同一模型可有 2.1–4.6 个百分点差异。分 public/private 的分数差是暴露审计信号，不是污染的直接证明。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.00933"
+        ]
+      },
+      "observed": {
+        "location": "论文 v3 Claims-based Scoring、§4.4 Robustness、public/private 对照及附录阈值表",
+        "finding": "每项主张评为 1、0.5 或 0，取平均覆盖率；主通过率统计达到 0.75 的任务，另报告 0.50、0.90 阈值、平均覆盖率和诊断指标。三种裁判对同一模型的分数差 2.1–4.6 个百分点，公私差异作为暴露审计信号。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.00933"
+      ],
+      "reason": null
+    }
+  ]
+}

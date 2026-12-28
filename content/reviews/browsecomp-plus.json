@@ -1,0 +1,168 @@
+{
+  "benchmarkId": "browsecomp-plus",
+  "reviewedAt": "",
+  "contentSha256": "05f8f5766bfd30e9750db536baef423806b96808376ee06a7bb22acb154bd037",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题面取自 BrowseComp，网页换成固定文档库，AI 只能在这堆材料里检索、拼证据，便于比较搜索方式好坏。",
+        "task": "在固定语料中反复检索和核实证据，回答有唯一简短答案的长程搜索问题。",
+        "sourceUrls": [
+          "https://texttron.github.io/BrowseComp-Plus/",
+          "https://arxiv.org/abs/2508.06600v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 评测卡 id/name/version/year/publisher",
+        "finding": "评测名及作者团队吻合；论文 v1 于2025-08-08提交。“原始公开协议”不是来源标注的正式版本号。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2508.06600v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "原 BrowseComp 的问题子集，以及固定文档库和可替换的检索器。",
+        "output": "问题的最终答案；评测还可单独检查检索和引用。",
+        "environment": "固定网页文本集合，区别于原版的实时互联网搜索。",
+        "sourceUrls": [
+          "https://texttron.github.io/BrowseComp-Plus/",
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1291 字符附近 · given",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://texttron.github.io/BrowseComp-Plus/"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "包括精选的支撑文档和容易误导检索的负例。",
+        "disclosure": "partial",
+        "scale": [
+          "830 道来自 BrowseComp 的问题，约 10 万篇文档。"
+        ],
+        "splits": [
+          "该衍生评测采用公开数据卡中标记的测试部分。"
+        ],
+        "fields": [
+          "文档库包含文档 ID、正文与来源 URL。"
+        ],
+        "files": [
+          "题目、答案及相关性标注以混淆形式公开。"
+        ],
+        "sourceUrls": [
+          "https://texttron.github.io/BrowseComp-Plus/",
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · dataProfile.scale/splits/summary",
+        "finding": "830条问题为test，语料100,195篇；卡片规模近似准确。公开来源未支持“精选支撑文档”作为全部文档特征，实际还含hard negatives。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "评测方允许按官方流程使用其混淆发布的题库，不要在公开网页转贴明文。"
+        ],
+        "url": "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · Tevatron/browsecomp-plus",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "数据卡标注 MIT，并要求不得在网上发布明文评测数据。",
+        "scope": "本站只整理报告中已披露的评测方法与结果。",
+        "boundaries": [
+          "语料文档还可能适用各自原始来源的许可。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "BrowseComp-Plus 官方数据卡标 MIT，注明字段混淆用于防泄漏，且保留勿在网上以明文发布评测内容的 canary。上游 BrowseComp 官方发布页直接提出相同的公开传播请求。Luna 质疑的请求有原文依据，但应和 MIT 许可文字、网页语料权利分开。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "reason": "正式题目以混淆形式发布，作者要求不在网页公开明文；本站不展示正式题目或答案。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+        ]
+      },
+      "observed": {
+        "location": "官方 Hugging Face 数据卡预览、题目发布说明与公开传播提示；本卡样例目录",
+        "finding": "正式试题按发布方设计以混淆形式提供，数据卡提示避免将可还原题目明文发到网页；本卡不展示题库题面或答案。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "答案准确率",
+        "description": "以最终答案正确率比较配置；检索效果、引用和搜索次数与准确率分开考察。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://texttron.github.io/BrowseComp-Plus/",
+          "https://arxiv.org/abs/2508.06600v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric",
+        "finding": "答案准确率越高越好，且另报检索Recall、搜索次数、校准误差；卡片把引用作为单独检查的说法未获此处证据。"
+      },
+      "evidence": [
+        "https://texttron.github.io/BrowseComp-Plus/"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

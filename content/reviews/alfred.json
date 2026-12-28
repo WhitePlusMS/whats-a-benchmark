@@ -1,0 +1,164 @@
+{
+  "benchmarkId": "alfred",
+  "reviewedAt": "",
+  "contentSha256": "86110f4604e43703c7d166491e46ac31e55e4776e2499909b490bc16fce84dae",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一句目标和分步指令，加上第一人称画面，让它在仿真房间里走过去、拿放物品，目标条件全部满足才算成功。",
+        "task": "在交互式室内仿真环境中，根据语言指令执行需要导航与物体操作的家务任务。",
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 项目主页；论文第 3 节；仓库依赖",
+        "finding": "ALFRED 全名、作者及 CVPR 2020 可核实；仓库依赖列 AI2-THOR 2.1.0，数据目录示例为 2.1.0。"
+      },
+      "evidence": [
+        "https://github.com/askforalfred/alfred"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "目标与步骤语言指令、第一人称视觉观测。",
+        "output": "通过导航和物体交互动作完成任务目标。",
+        "environment": "AI2-THOR 室内交互环境；比较时区分 seen 和 unseen 场景。",
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred"
+        ]
+      },
+      "observed": {
+        "location": "官方 GitHub README，项目介绍、Reproducing the Action Trajectory 和 Dataset Splits",
+        "finding": "模型获得目标和分步自然语言指令及第一人称 RGB 观测，通过 AI2-THOR 的导航和物体交互动作执行任务，评测区分见过和未见过的场景。"
+      },
+      "evidence": [
+        "https://github.com/askforalfred/alfred"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方数据说明包含 8,000 多条专家演示，每条轨迹至少对应三种语言标注。",
+        "disclosure": "partial",
+        "scale": [
+          "官方数据说明包含 8,000 多条专家演示，每条轨迹至少对应三种语言标注。"
+        ],
+        "splits": [
+          "train",
+          "valid_seen / valid_unseen",
+          "test_seen / test_unseen"
+        ],
+        "fields": [
+          "任务目标、语言标注、专家动作和场景设置"
+        ],
+        "files": [
+          "Lite 包含 traj_data.json；完整包另含原始图像、PDDL 和视频。"
+        ],
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据 README 行173-186；论文第3节；仓库 Leaderboard",
+        "finding": "官方说明为 8k+ 演示、每条至少3条语言标注；论文给出25,743条指令、8,055集及120场景。官方仓库可见 train 与 seen/unseen 评测规则。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://github.com/askforalfred/alfred/blob/master/data/README.md",
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 data/README.md 的 Download",
+        "finding": "列出 Lite、预计算视觉特征和 Full 三种下载选项，给出 S3 归档和官方下载脚本。"
+      },
+      "evidence": [
+        "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "代码仓库为 MIT；演示数据、场景资产及媒体的独立转载许可尚未核实。",
+        "scope": "按各资源实际许可证和权利范围核对。",
+        "boundaries": [],
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred",
+          "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 官方数据 README 下载与文件结构；项目仓库许可证范围",
+        "finding": "官方数据说明支持 Lite 轨迹 JSON 与完整包视频；但未找到演示数据、视频及场景资产的明确独立转载许可，卡片许可状态应保留未核实。"
+      },
+      "evidence": [
+        "https://github.com/askforalfred/alfred",
+        "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "已从官方 Lite 轨迹包核对训练集和未见场景验证集记录，并找到后者对应的官方专家演示视频链接。",
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred/blob/master/data/README.md",
+          "https://ai2-vision-alfred.s3-us-west-2.amazonaws.com/json_2.1.0.7z",
+          "https://ai2-vision-alfred-data-explorer.s3-us-west-2.amazonaws.com/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004321_405868/video.mp4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方数据 README 下载与文件结构；项目仓库许可证范围",
+        "finding": "官方数据说明支持 Lite 轨迹 JSON 与完整包视频；但未找到演示数据、视频及场景资产的明确独立转载许可，卡片许可状态应保留未核实。"
+      },
+      "evidence": [
+        "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务成功率与目标条件完成率",
+        "description": "完整目标条件全部满足为任务成功；另可报告部分目标条件完成率与路径长度加权指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/askforalfred/alfred"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第5.1节及表3",
+        "finding": "初审线索，原链接或范围待复核。Task Success 为全部目标条件满足的二元结果；Goal-Condition Success 为完成条件比例；另有路径加权版本。论文表格以百分比呈现，越高越好。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+    }
+  ]
+}

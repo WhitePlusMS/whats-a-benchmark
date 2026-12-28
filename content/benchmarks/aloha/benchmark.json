@@ -18,7 +18,7 @@
   "year": 2023,
   "releaseDate": "2023-04-23",
   "verifiedAt": "2026-12-27",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -132,12 +132,16 @@
     "definition": [
       "s1",
       "s2",
-      "s9"
+      "s9",
+      "s3",
+      "s4"
     ],
     "instructions": [
       "s9",
       "s6",
-      "s17"
+      "s17",
+      "s3",
+      "s4"
     ],
     "dataset": [
       "s12",
@@ -218,12 +222,12 @@
         "s19": "aloha_mobile_cabinet 轨迹 Parquet（固定提交）",
         "s20": "Mobile ALOHA 官方吊柜任务演示视频"
       },
-      "summary": "根据相机画面和关节状态控制双臂，在仿真中交接方块和插孔，真机任务还要配合移动底盘。",
-      "task": "覆盖桌面静态双臂任务（如插孔与方块交接）与移动底座全身双臂任务（如开关吊柜、烹饪与取物），评估策略的灵巧控制与长程泛化能力。",
+      "summary": "用双臂机器人做需要两手配合的事，例如在仿真里交接方块、在固定式真机上装电池。Mobile ALOHA 还要让底盘和双臂配合，例如走到吊柜前开门放锅。",
+      "task": "固定式 ALOHA 评测仿真和真机的双臂操作。Mobile ALOHA 加上移动底盘，评测开关吊柜、烹饪和取物等移动操作。",
       "instructions": {
         "input": "gym-aloha 支持 RGB 像素观测，或同时返回像素与双臂关节位置的 pixels_agent_pos 模式。LeRobot 仿真插孔示教保存顶部 RGB 和 14 维关节/夹爪状态，真机吊柜示教另有左右腕部相机及 14 维 observation.effort。",
         "output": "gym-aloha 接受 14 维连续动作，每臂 6 个关节目标和 1 个夹爪目标。两份 LeRobot 示教的 action 字段均为 14 维。Mobile ALOHA 论文的真机策略将双臂目标与底盘线速度、角速度拼接为 16 维动作。",
-        "environment": "仿真环境采用 MuJoCo + DM_Control 封装的 gym-aloha（TransferCube、Insertion 等）；真机平台采用双 ViperX/WidowX 机械臂与 Mobile ALOHA AgileX Tracer 移动底盘。"
+        "environment": "仿真采用 MuJoCo 与 DM_Control 封装的 gym-aloha。原版真机 ALOHA 为固定式双臂平台，Mobile ALOHA 在双臂平台上增加 AgileX Tracer 移动底盘。"
       },
       "dataset": {
         "summary": "包含 50 回合（25,000 帧）的 MuJoCo 双臂仿真示教集与 85 回合（127,500 帧）的 Mobile ALOHA 真机移动操作集。",
@@ -241,19 +245,19 @@
         ]
       },
       "requirements": [
-        "仿真环境 gym-aloha、ACT/Mobile ALOHA 代码及 LeRobot 格式公开示教数据均可免费下载使用；真机复现需配套双臂或移动底盘硬件。"
+        "仿真环境、ACT 和 Mobile ALOHA 代码及 LeRobot 示教数据公开。固定式真机任务需要双臂平台，Mobile ALOHA 任务还需要移动底盘。"
       ],
       "reuse": {
         "license": "ACT、Mobile ALOHA 代码与 aloha_sim_insertion_human 标注 MIT；gym-aloha 与 aloha_mobile_cabinet 数据集标注 Apache-2.0。",
-        "scope": "展示 aloha_sim_insertion_human 与 aloha_mobile_cabinet 第 0 回合的 14 维关节轨迹抽样帧，以及 Mobile ALOHA 官方项目页吊柜操作演示录像。",
+        "scope": "展示仿真插孔与真机存放锅具的第 0 回合轨迹片段，移动操作视频链接到作者网站。",
         "boundaries": [
           "演示轨迹属于训练示教数据，不代表特定策略在留出测试或真机评测中的成功率。"
         ]
       },
-      "examples": "提供 gym-aloha 双臂插孔仿真与 Mobile ALOHA 真机存放锅具任务第 0 回合的 14 自由度关节轨迹帧及官方移动操作视频。",
+      "examples": "展示仿真插孔与真机存放锅具的第 0 回合轨迹片段，移动操作视频链接到作者网站。",
       "scoring": {
         "name": "任务成功率与阶段奖励（1–4 分）",
-        "description": "仿真任务按接触、抓起、转移/对准、完成四个里程碑计 1–4 分，达成最高分 4 记为成功；真机任务通常按子阶段完成率与整项成功率统计。"
+        "description": "gym-aloha 的插接与方块交接各有四级阶段奖励，达到最高分 4 记为成功。Mobile ALOHA 论文按有条件的阶段成功率评估真机任务，有多个阶段时用各阶段成功率的乘积计算整项成功率。"
       },
       "limits": [
         {

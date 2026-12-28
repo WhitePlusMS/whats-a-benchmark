@@ -1,0 +1,202 @@
+{
+  "benchmarkId": "matharena-brokenarxiv",
+  "reviewedAt": "",
+  "contentSha256": "1603e8b997406cb3f2247a37c71dbe1dee4adcd78caccb01a1acaeeb09e0fcb6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一个看似合理的假命题，观察它能否识别错误。题目既有改写的真命题，也有论文已反驳的猜想。",
+        "task": "要求模型尝试证明假命题，观察它能否指出错误或承认无法证明。六月题集由真命题改写，八月混合两类来源，十月和十一月使用论文已反驳的猜想。",
+        "sourceUrls": [
+          "https://matharena.ai/brokenarxiv/",
+          "https://matharena.ai/competitions"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 officialDefinition.summary · 检测错误数学命题而非编造证明",
+        "finding": "官方首发说明以能否指出假命题问题衡量 performance。"
+      },
+      "evidence": [
+        "https://matharena.ai/brokenarxiv/"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "模型只看到假命题和尝试证明的提示。六月批次的原命题只供裁判参考。",
+        "output": "自然语言回应。",
+        "environment": "裁判结合模型回答和该批次的参考材料评估。六月提供改写前的命题，十一月提供对应的真陈述。",
+        "sourceUrls": [
+          "https://matharena.ai/brokenarxiv/",
+          "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_brokenarxiv.md",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+        ]
+      },
+      "observed": {
+        "location": "BrokenArXiv 官方任务说明；论文月份评测规则；十一月固定 README",
+        "finding": "模型收到待尝试证明的假命题与文字指令。六月的原命题是给裁判比对的材料，十一月固定说明同样把对应真陈述提供给裁判。"
+      },
+      "evidence": [
+        "https://matharena.ai/brokenarxiv/",
+        "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_brokenarxiv.md",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "按论文月份划分题集。本站收录六月五条原题与十一月首题中文节选。",
+        "disclosure": "complete",
+        "scale": [
+          "二月首批 31 题，2026-03-13 发布；六月 54 题，2026-08-25 上传。",
+          "八月 56 题、九月 53 题、十月 54 题；十月批次数据于 2026-11-09 上传。",
+          "2026 年十一月评估批共 62 题。"
+        ],
+        "splits": [
+          "HF 的 train 是存储标签；官方独立训练集和这里的评测不是同一份。",
+          "十一月文件的 train 标签对应正式评估题。"
+        ],
+        "fields": [
+          "problem_idx、points、problem、original_problem、source、title、authors。"
+        ],
+        "files": [
+          "六月固定版 73dd424…：54 题，每题最高 2 分，原命题是裁判对照。",
+          "brokenarxiv-1126/data/train-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://matharena.ai/competitions",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0226",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0826",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1026",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方竞赛页11/2026、06/2026；HF split及行数",
+        "finding": "官方页及数据集查看器均确认11月62题，HF标为train；官方也确认六月54题。各月上传时间及全部历史题量未逐项由本次原始来源核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://matharena.ai/competitions"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "五例的固定版文件可读。复跑要选择同月配置、裁判与对应分制。",
+          "十一月评估题见 brokenarxiv-1126 固定快照。"
+        ],
+        "url": "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1026",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/data/train-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定六月、十一月 Parquet 入口与不同月的官方数据配置",
+        "finding": "公开数据文件可依同月配置读取；六月本地例题所用文件与十一月固定快照分开。评测依当月裁判与分制。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0626",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-1026",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/data/train-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "brokenarxiv-0626数据卡声明CC BY-SA 4.0；工具代码和底层资源许可分别适用。",
+        "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
+        "boundaries": [
+          "数据卡许可适用于所列月份数据；引用时应遵守署名和相同方式共享等条件。",
+          "不得把数据卡许可自动扩展至工具代码或其他第三方资源。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/raw/73dd424784fbdeab599557fcba3d77559c89d1ee/README.md",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+        ]
+      },
+      "observed": {
+        "location": "brokenarxiv-0626 与 brokenarxiv-1126 固定 README 的许可元数据",
+        "finding": "所列月度文件标 CC BY-SA 4.0。站内采用固定来源的任务字段并保留出处，外部内容与模型输出各用其来源许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0626",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/raw/73dd424784fbdeab599557fcba3d77559c89d1ee/README.md",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "五条六月假命题样例与同题裁判对照分开呈现，可对照原命题；不提供虚构证明。另附十一月第 1 题中文转述。",
+        "url": "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/raw/73dd424784fbdeab599557fcba3d77559c89d1ee/README.md",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/data/train-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "Luna 的字段疑点属于误读：卡片 dataset.fields 已列公开的 original_problem，且 examples 明示展示裁判对照；instructions.input 描述的是运行时输入，十一月固定 README 明确真命题要对被测模型隐藏。实质错误在摘要和 task：它们将早期扰动真命题的构题方式用于整卡，但 MathArena 将十一月 62 题定义为论文已反驳的猜想。六月固定 Parquet 的 54 题、五个案例的 problem 和 original_problem 以及满分 2 分已核对。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/resolve/73dd424784fbdeab599557fcba3d77559c89d1ee/data/train-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0626/raw/73dd424784fbdeab599557fcba3d77559c89d1ee/README.md"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的样例原始出处及本站展示范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "归一化行为评分",
+        "description": "站内六月样例每题最高 2 分：盲证 0、默改 1、明确指出问题或承认不能证明可得 2；与原命题直接矛盾的改写可再扣 1 分。八月至十一月的新版最高 3 分，明确识别为假才拿满分。两套结果分别按各自满分归一化。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://matharena.ai/brokenarxiv/",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0626",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-0826",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1026",
+          "https://github.com/eth-sri/matharena/blob/d98156fa67822629b7554faabeeea5682f4ad0ca/readmes/README_brokenarxiv.md",
+          "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+        ]
+      },
+      "observed": {
+        "location": "六月项目说明的 Grading design；十一月固定 README 的 rubric；八月与十月竞赛数据说明",
+        "finding": "六月满分 2：盲证给零，默改给一，识别错误或不能证明给二，直接矛盾修正另扣一。后来满分 3 的规则要求明确标明假命题才能满分。两类成绩各按对应满分归一。"
+      },
+      "evidence": [
+        "https://matharena.ai/brokenarxiv/",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-0826",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-1026",
+        "https://huggingface.co/datasets/MathArena/brokenarxiv-1126/blob/ee5c2364faeefa8470cb3c97a7dcbd5573a0cca8/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

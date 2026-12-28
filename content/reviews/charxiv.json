@@ -1,0 +1,196 @@
+{
+  "benchmarkId": "charxiv",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "c04162a00d0147b01e306ea85575ba454809fdbafdde9468dbb5dfe04f0fd468",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用真实科学论文图表提问，分别评测模型能否读出图表元素和综合图中信息作答。",
+        "task": "针对论文图表完成描述题或推理题；模型依据图像及关联图表信息作答。",
+        "sourceUrls": [
+          "https://charxiv.github.io/",
+          "https://arxiv.org/abs/2406.18521"
+        ]
+      },
+      "observed": {
+        "location": "CharXiv 项目页 → Overview、Descriptive and Reasoning Questions；原论文摘要",
+        "finding": "作者以真实科学论文图表构成静态视觉问答，描述题考读图表元素，推理题要求结合图像信息得出结论。"
+      },
+      "evidence": [
+        "https://charxiv.github.io/",
+        "https://arxiv.org/abs/2406.18521"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "科学论文图表图像和对应的问题；描述题与推理题分开。",
+        "output": "按问题要求返回刻度值、标签、图表描述，或跨图比较得到的结论。",
+        "environment": "静态图像问答，不要求交互式 agent 环境；复现实验需固定 split 和任务模式。",
+        "sourceUrls": [
+          "https://github.com/princeton-nlp/CharXiv",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset、Evaluation；Hugging Face → Dataset Viewer、数据列",
+        "finding": "输入为图表和描述或推理问题。描述题可要求刻度值、标签及元素，推理题可要求跨子图比较和推断。验证和测试划分提供各自的描述与推理模式。"
+      },
+      "evidence": [
+        "https://github.com/princeton-nlp/CharXiv",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "项目页报告 2,323 张图表；GitHub README 的图像目录计数为 2,333 张，属于两个不同的统计口径。",
+        "disclosure": "partial",
+        "scale": [
+          "项目网站称 2,323 张图表；官方 Hugging Face 数据视图共 2,323 行（validation 1,000，test 1,323）。",
+          "README 对图像目录计数为 2,333 张；本记录保留两种口径，不合并为一个总数。"
+        ],
+        "splits": [
+          "官方仓库分为 val 与 test。",
+          "每个 split 包含 descriptive 与 reasoning 两种任务模式；test 的答案字段为空。"
+        ],
+        "fields": [
+          "Hugging Face 记录包含 image、category、year、figure_path、panel 信息与描述题字段。",
+          "推理字段包括 reasoning_q、来源类别、reasoning_a 和答案类型。"
+        ],
+        "files": [
+          "Hugging Face 发布 Parquet 记录及图像数据。",
+          "GitHub 仓库另有 image_metadata_val/test.json 与图像下载说明。"
+        ],
+        "sourceUrls": [
+          "https://charxiv.github.io/",
+          "https://github.com/princeton-nlp/CharXiv",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+        ]
+      },
+      "observed": {
+        "location": "项目页 Overview；GitHub README → 数据与 images 目录说明；Hugging Face Parquet Viewer → size 和字段",
+        "finding": "项目页称 2,323 张图。数据 Viewer 另实测合计 2,323 行，validation 1,000 行、test 1,323 行。README 对编号不连续的图像目录另列 2,333 张。数据含图、原图定位、面板信息、描述与推理字段，作者还提供 val/test 图像元数据；test 正式答案保留。",
+        "scaleNumbers": [
+          "2323",
+          "2323",
+          "1000",
+          "1323",
+          "2333"
+        ]
+      },
+      "evidence": [
+        "https://charxiv.github.io/",
+        "https://github.com/princeton-nlp/CharXiv",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方 GitHub 仓库、项目页与 Hugging Face 数据集公开提供信息和下载入口。"
+        ],
+        "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv",
+        "sourceUrls": [
+          "https://github.com/princeton-nlp/CharXiv",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset、Download；Hugging Face → Dataset Card、Files and versions",
+        "finding": "公开仓库提供资源入口与下载说明，Hugging Face 公开发布验证、测试 Parquet。"
+      },
+      "evidence": [
+        "https://github.com/princeton-nlp/CharXiv",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "仓库将代码许可标为 Apache-2.0，问答文本标注 CC BY-SA 4.0；科学论文图表图像可能受原论文版权约束。",
+        "scope": "所选题目文本按官方数据卡 CC BY-SA 4.0 署名展示，并保留简短的官方答案标注和图表定位字段；仅展示其中一张核到原论文 CC BY 4.0 的同题图（2012.06308 的 Fig. S-2）；其他论文图表或正文不复制。",
+        "boundaries": [
+          "不得把文本许可扩展到论文原始图表图像。",
+          "保留题目及图像与其各自来源的关联。"
+        ],
+        "sourceUrls": [
+          "https://github.com/princeton-nlp/CharXiv#license",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv",
+          "https://arxiv.org/abs/2012.06308v1"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → License；Hugging Face 数据卡 → License；arXiv:2012.06308v1 页面 view license 及该 PDF 第 15 页 Fig. S-2；本站媒体引用",
+        "finding": "作者把代码标 Apache 2.0，问答标 CC BY-SA 4.0，图表权利各归原作者。arXiv 固定 v1 明确链接 CC BY 4.0，PDF 第 15 页的 Fig. S-2 对应两条站内案例共用图。其余四条保留来源定位和标注，没有镜像对应原图。"
+      },
+      "evidence": [
+        "https://github.com/princeton-nlp/CharXiv#license",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv",
+        "https://arxiv.org/abs/2012.06308v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "六条官方验证集案例覆盖描述与推理两种任务。论文 2012.06308 的同一张图配有两种题，其余四条可从各自的官方入口查看原图。",
+        "url": "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv/blob/main/README.md",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+          "https://huggingface.co/datasets/princeton-nlp/CharXiv/resolve/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face Validation rows 0–4；固定数据版本树；作者 README 的列定义；本站 samples.json",
+        "finding": "六条样例对应验证集五行。2012.06308 位于第 3 个零基索引行，推理答案为 (c)，描述槽二的题型编号为 5、答案 1.2，两题共用 images/5.jpg。其余四条可由各自的原始论文 ID 和官方数据入口查到。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv/viewer/default/validation?row=1",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv/blob/main/README.md",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv/tree/f441eb632fc62f6f777830a0f47619e6e86459b0",
+        "https://huggingface.co/datasets/princeton-nlp/CharXiv/resolve/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "官方分别报告描述题与推理题的正确率，并按题型细分。评测先生成模型回答，再由 GPT-4o 抽取并判分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/princeton-nlp/CharXiv",
+          "https://charxiv.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Evaluation 与 Leaderboard；项目页 → Leaderboard 指标列",
+        "finding": "作者分别统计描述与推理题正确率，并按文本、数值、枚举等题型分列。先生成回答，再用 GPT-4o 执行抽取和判分，准确率越高越好。"
+      },
+      "evidence": [
+        "https://github.com/princeton-nlp/CharXiv",
+        "https://charxiv.github.io/"
+      ],
+      "reason": null
+    }
+  ]
+}

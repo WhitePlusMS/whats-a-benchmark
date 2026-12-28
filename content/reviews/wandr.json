@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "wandr",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "991ec6dbfc491981c4de072a2c78e36f6c1b645c5142066244aa68382616ef73",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "分层检索大量相关记录，例如找出多家公司及每家的负责人，每条记录都要附上可核查的来源。",
+        "task": "发现符合条件的大量实体，并通过协同网页搜索补充关系与证据。按 qualification key hierarchy 给出的层级和数量要求，提交带来源和摘录的可验证记录。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2608.14747",
+          "https://github.com/perplexityai/wandr"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；官方 README 第8–18行",
+        "finding": "论文确认 WANDR 为 Perplexity 的 500 项宽深研究基准；论文标为 arXiv v1（2026-08-14）。卡片“公开任务随提交版本更新”有仓库结构依据，但不是论文版本号。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.14747"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "结构化研究指令，含目标、层级/资格条件和期望记录数；任务可附 schema、artifacts 与公开证据材料。",
+        "output": "按任务 schema 提交实体、关系和证据文件。",
+        "environment": "官方 Harbor verifier 会重抓来源页、规范化和去重实体并核验依据；运行可选 Docker 或 E2B 与多类 provider。",
+        "sourceUrls": [
+          "https://github.com/perplexityai/wandr",
+          "https://arxiv.org/abs/2608.14747"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；官方任务 instruction 第0、18–36行",
+        "finding": "论文描述分层资格键、批量实体发现及逐条证据核验；官方任务实例要求逐行 JSON 对象，含 item、url、excerpts、answer。卡片概括基本吻合，具体输出由任务定义。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.14747"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "WANDR 将 source task 与转换生成的 Harbor task 分层维护。",
+        "disclosure": "partial",
+        "scale": [
+          "论文报告 500 个数据收集任务。",
+          "固定 Harbor 清单有 501 个不同条目，其中有 1 个用于检查流程的 smoke 任务，不计入论文的 500 道计分研究任务。"
+        ],
+        "splits": [
+          "未报告 train/validation/test；smoke、validation、full scored 是运行覆盖层级。"
+        ],
+        "fields": [],
+        "files": [
+          "reference/wandr_tasks/ 中的任务配置、schema、prompts、artifacts；Harbor 包含 instruction.md、task.toml、environment 与 tests。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2608.14747",
+          "https://github.com/perplexityai/wandr",
+          "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/dataset.toml",
+          "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/README.md"
+        ]
+      },
+      "observed": {
+        "location": "arXiv 摘要；固定提交 datasets/wandr/dataset.toml 的 [[tasks]]；固定 README 的运行配置与 Reference tasks",
+        "finding": "论文摘要报告 500 道研究任务。解析固定 TOML 数得 501 个不同条目，其中只有一个 wandr/smoke，除去后为 500。README 将 smoke、validation 与 full scored 用作不同运行覆盖层级，source 任务和派生的 Harbor 任务各有独立目录。",
+        "scaleNumbers": [
+          "500",
+          "501",
+          "1",
+          "500"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.14747",
+        "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/dataset.toml",
+        "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "仓库提供技术报告和 Harbor-format 任务目录；可用本地 Docker 或 E2B 运行，需相关服务凭据。"
+        ],
+        "url": "https://github.com/perplexityai/wandr",
+        "sourceUrls": [
+          "https://github.com/perplexityai/wandr",
+          "https://arxiv.org/abs/2608.14747"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Requirements、Run a smoke task、E2B",
+        "finding": "公开仓库包含技术报告入口及 Harbor 适配后的任务目录。README 说明本地用 Docker，另可接 E2B，需按配置提供模型及服务密钥。"
+      },
+      "evidence": [
+        "https://github.com/perplexityai/wandr"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0 · Perplexity WANDR官方仓库根许可。",
+        "scope": "三个固定作者instruction文件完整文本；不复制任务所要求检索的第三方内容、配置密钥或结果。",
+        "boundaries": [
+          "任务规则只作为被研究数据，未当作本轮执行指令。",
+          "输出模板与跨子任务占位符保留，不编造数据或执行完毕声明。"
+        ],
+        "sourceUrls": [
+          "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 Perplexity WANDR 根 LICENSE；本卡三份 instruction 内容逐一全文比对",
+        "finding": "根许可为 Apache-2.0。三条样例均为同固定提交的作者 instruction 原文，保留模板和占位符，未附查询所得第三方材料、配置密钥或执行结果。许可范围按这三个仓库文档理解。"
+      },
+      "evidence": [
+        "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "3份固定官方instruction全文可切换，覆盖财务平台证据、50家公司市场负责人和ABM商业来源；原占位符保留，未执行研究或生成结果。",
+        "url": "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/accounting-ai-claims/instruction.md",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/accounting-ai-claims/instruction.md",
+          "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/vp-marketing-saas/instruction.md",
+          "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/abm-provider-commercial-provenance/instruction.md",
+          "https://github.com/perplexityai/wandr/blob/ccb0baeb96f1c77a48e47f92122c57479ee99700/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定三份 instruction.md；本卡样例 raw",
+        "finding": "会计 AI、SaaS 市场人员和 ABM 商业来源三个样例分别与固定任务文件全文相符（归一化空白后），保留模板和要求，未运行任务。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/accounting-ai-claims/instruction.md",
+        "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/vp-marketing-saas/instruction.md",
+        "https://raw.githubusercontent.com/perplexityai/wandr/ccb0baeb96f1c77a48e47f92122c57479ee99700/datasets/wandr/abm-provider-commercial-provenance/instruction.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Soft / hard F1",
+        "description": "task-specific judge 对逐条记录验证并汇总 soft/hard precision、recall 与 F1，用以区分事实质量、覆盖率和层级完整度。论文对六个生产 research systems 的实验报告最高 high-effort 系统 soft F1 为 0.363、hard F1 为 0.133；这是特定系统/运行强度的报告结果。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2608.14747",
+          "https://github.com/perplexityai/wandr"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；第5节 Grading；第7.1节 Summary",
+        "finding": "论文说明逐条判定后汇总 soft/hard precision、recall、F1；主结果使用完整记录 verdict。论文摘要报告高强度最佳系统 soft F1 0.363、hard F1 0.133，因此卡片的 higher 方向与数值有支持。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.14747"
+      ],
+      "reason": null
+    }
+  ]
+}

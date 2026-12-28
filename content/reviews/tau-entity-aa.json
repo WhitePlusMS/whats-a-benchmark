@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "tau-entity-aa",
+  "reviewedAt": "",
+  "contentSha256": "a80b50898e2b608d0329261e6c4721427c84aa69689735c1a4e5897d9c6ca87b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "打电话问清缺失的姓名或日期并填回记录，同一题在正常、噪声和语音干扰下都填对才通过。",
+        "task": "通过回拨向模拟用户收集一个缺失的值，并写回对应字段。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+          "https://arxiv.org/html/2609.13602v1#S1.F1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Artificial Analysis 方法页，§ Agentic Performance / τ-Voice 2.0 / τ-Entity",
+        "finding": "官方确认τ-Entity属于τ-Voice 2.0、基于Sierra τ-bench v2.0.0；AA实施名称可对应，给出的具体提交版本未由方法页确认。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "英语模拟回拨、缺字段的虚构记录和提交字段的工具。模拟场景有诊所、汽车服务和酒店。",
+        "output": "在通话中获得值，在后台写入规范格式的精确字段。",
+        "environment": "每题分别在常规、重信道噪声、重语音扰动下运行一次；GPT-5.5（低推理）与 ElevenLabs eleven_v3 模拟通话人，每通最多 240 秒。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/benchmarks/entity.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Artificial Analysis 方法页，§ τ-Entity",
+        "finding": "官方确认外呼诊所、汽车服务或酒店，收集记录缺失值；卡片所述规范写回字段与工具细节未能从已访问原始任务文件核实。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "AA 使用英语切片；Sierra 上游六语言发布规模不能当成 AA 题数。",
+        "disclosure": "partial",
+        "scale": [
+          "200 道英语题：10 类实体 × 2 个难度 × 每格 10 题；每题 3 种音频条件。"
+        ],
+        "splits": [
+          "上游 intake_200；本文只说明 AA 英语实施。"
+        ],
+        "fields": [
+          "任务 ID、模拟会话条件、目标字段和值、参考动作、数据库计分基准。"
+        ],
+        "files": [
+          "固定 entity.json 协议、intake_200.json 题目清单、intake 领域 tasks.json。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/benchmarks/entity.json",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/task_subsets/intake_200.json",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/tasks.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Artificial Analysis 方法页，§ τ-Entity；上游 intake_200 文件",
+        "finding": "官方确认200道英语题，十类值、两档难度、每格十题；三种音频条件各运行一次。intake_200拆分文件无法访问核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "Sierra 的任务与协议公开；未取得这道题三种条件下的 AA 原始通话和结果。"
+        ],
+        "url": "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/benchmarks/entity.json",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/benchmarks/entity.json",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/tasks.json"
+        ]
+      },
+      "observed": {
+        "location": "AA Speech-to-Speech 方法｜τ-Entity；固定 entity.json 任务清单",
+        "finding": "Sierra 公开 entity-release-v1 清单及任务协议，AA 方法另定义测试通话条件。所查来源未取得这条任务在 AA 三种条件下的完整原始通话及判定结果。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+        "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/benchmarks/entity.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · Sierra Research，仅适用于所选任务字段；论文公开图不在本站转载。",
+        "scope": "展示单条测试记录的 ID、目的、目标日期及预期评分字段；本站另据公开方法绘评分示意。",
+        "boundaries": [
+          "省去人物设定、记录号及其他身份字段；没有复制论文示例中的姓名、电话号码、地址或音频。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/LICENSE",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/tasks.json",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/ENTITY_PROVENANCE.md",
+          "https://arxiv.org/html/2609.13602v1#S1.F1"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认显示真实车行回拨日期案例，说明写入字段、期望值和三种条件如何合并计分。",
+        "url": "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/tasks.json",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+          "https://arxiv.org/html/2609.13602v1#S1.F1",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/tasks.json",
+          "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/task_subsets/intake_200.json"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 tau-entity-en-drop-off-date（99 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/intake/tasks.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "crossed Pass³",
+        "description": "同一题在常规、重信道噪声、重语音扰动三种条件中均精确写对，才计为一道通过；不是三次中任意一次通过。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice",
+          "https://arxiv.org/html/2609.13602v1#S1.F1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Artificial Analysis 方法页，§ τ-Entity",
+        "finding": "官方确认三种条件均匹配才计通过（crossed Pass³）；分数越高代表通过题目越多。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking#agentic-performance-tau-voice"
+      ],
+      "reason": null
+    }
+  ]
+}

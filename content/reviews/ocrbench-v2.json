@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "ocrbench-v2",
+  "reviewedAt": "",
+  "contentSha256": "6c54806ea7557c3e13580b1c366b07d747ceed60b4ba8b6f04b11f7d9f051184",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 街景、收据、公式等含文字的图片，让它读出文字、标出位置或按图中文字作答，中英文分别计分。",
+        "task": "理解图像文字、定位、解析并回答问题。",
+        "sourceUrls": [
+          "https://github.com/Yuliang-Liu/MultimodalOCR",
+          "https://arxiv.org/abs/2501.00321"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → OCRBench v2；论文摘要与任务 taxonomy",
+        "finding": "以含文字的图片考察识读、定位、解析及基于视觉文字的问答推理；数据含中文和英文，结果按语言区分。"
+      },
+      "evidence": [
+        "https://github.com/Yuliang-Liu/MultimodalOCR",
+        "https://arxiv.org/abs/2501.00321"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "包含文字的图像和相应问题；场景包括街景、收据、公式及图表等。",
+        "output": "根据题目返回识别文字、文字位置或利用图中文字推理得到的答案。",
+        "environment": "按官方定义的任务类型及语言分别评分和汇总；公开数据与私有评测集应分别注明。",
+        "sourceUrls": [
+          "https://github.com/Yuliang-Liu/MultimodalOCR"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2893 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/Yuliang-Liu/MultimodalOCR"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "10,000 个人工验证问答对，覆盖 31 类场景。",
+        "disclosure": "partial",
+        "scale": [
+          "10,000 个人工验证问答对，覆盖 31 类场景。"
+        ],
+        "splits": [
+          "作者固定评测输出含 7,400 条 en 任务、2,600 条 cn 任务；这是公开文件中按任务标签计数，不当作训练和验证划分。"
+        ],
+        "fields": [
+          "dataset_name",
+          "type",
+          "id",
+          "image_path",
+          "question",
+          "answers",
+          "bbox"
+        ],
+        "files": [
+          "OCRBench_v2.json：任务标注。",
+          "EN_part/ 与 CN_part/：按任务组织的图像目录。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Yuliang-Liu/MultimodalOCR",
+          "https://huggingface.co/datasets/morpheushoc/OCRBenchv2",
+          "https://huggingface.co/datasets/ling99/OCRBench_v2",
+          "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/pred_folder/internvl2_5_26b.json"
+        ]
+      },
+      "observed": {
+        "location": "6ddb0a57 · OCRBench_v2/README.md 数据目录与 internvl2_5_26b.json 全部 10,000 行",
+        "finding": "官方说明列出 31 类场景、10,000 个问答对及两个图像目录与标注文件。独立按 type 后缀和 image_path 目录交叉统计，英文 7,400、中文 2,600，逐条一致。bbox 仅在 500 条记录出现，不是每题必填。",
+        "scaleNumbers": [
+          "10000",
+          "31"
+        ]
+      },
+      "evidence": [
+        "https://github.com/Yuliang-Liu/MultimodalOCR",
+        "https://huggingface.co/datasets/morpheushoc/OCRBenchv2",
+        "https://huggingface.co/datasets/ling99/OCRBench_v2",
+        "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/pred_folder/internvl2_5_26b.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/ling99/OCRBench_v2",
+        "sourceUrls": [
+          "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/README.md",
+          "https://huggingface.co/datasets/ling99/OCRBench_v2"
+        ]
+      },
+      "observed": {
+        "location": "ling99/OCRBench_v2 作者数据卡测试配置、文件树；官方 README 的 OCRBench v2 入口",
+        "finding": "公开页的 test 记录可见，数据仓库无门控且其中 test Parquet 原始对象匿名访问返回 200。"
+      },
+      "evidence": [
+        "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/README.md",
+        "https://huggingface.co/datasets/ling99/OCRBench_v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "作者固定版本 README 声明仅限研究用途、不得商用；作者链接的官方 ling99 数据卡同时标为 MIT，二者表述不一致，不能据单一声明推定图片或完整数据可再发布。",
+        "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
+        "boundaries": [
+          "官方数据入口为作者仓库链接的 ling99/OCRBench_v2；morpheushoc/OCRBenchv2 为第三方镜像。",
+          "官方仓库的研究用途限制与官方数据卡的 MIT 声明尚未厘清，TextVQA 等上游图像权利仍须分别核实。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/morpheushoc/OCRBenchv2",
+          "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/README.md",
+          "https://huggingface.co/datasets/ling99/OCRBench_v2/raw/c7e7cdf23bdb6774661e9b0caf0d9935a42feb8b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ling99/OCRBench_v2/raw/c7e7cdf23bdb6774661e9b0caf0d9935a42feb8b/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "论文 Figure 10 可查看两道题的同题图像；该图也公开了参考答案。站内展示答案，原图请查阅论文。",
+        "url": "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "sourceUrls": [
+          "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · ocrbench-v2 / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务指标与分语种综合得分",
+        "description": "逐任务用对应指标评分，例如定位用 IoU、表格结构可用 TEDS。固定脚本先求各能力组题均值，再对组取等权平均，分别报告 en 和 cn。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/Yuliang-Liu/MultimodalOCR",
+          "https://papers.nips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf",
+          "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/eval_scripts/get_score.py"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 逐任务用对应指标评分，例如定位用 IoU、表格结构可用 TEDS。固定脚本先求各能力组题均值，再对组取等权平均",
+        "finding": "固定 get_score.py 的 calculate_average 先按各类样本求均值，分别对中英文的有效类别等权平均。论文评测部分说明不同任务用 IoU、TEDS 等相应度量。"
+      },
+      "evidence": [
+        "https://github.com/Yuliang-Liu/MultimodalOCR/blob/6ddb0a570419ce7ccb6913cf1c5ed84930320e7e/OCRBench_v2/eval_scripts/get_score.py"
+      ],
+      "reason": null
+    }
+  ]
+}

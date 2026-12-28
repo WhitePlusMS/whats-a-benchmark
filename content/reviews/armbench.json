@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "armbench",
+  "reviewedAt": "",
+  "contentSha256": "10ba308438d38e7c76b8b9a68063a838fa600b8b143b38cf79f783233a21625f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "根据仓库拣货照片和参考图库圈出物体、识别商品，或检查图片和视频中的缺陷。",
+        "task": "五个任务：物体分割、物体识别（开集检索与分类，要求给出不确定性）、缺陷检测（图像与视频分成两个下载），以及后续加入的 Stow 成功预测与刀片插入可供性。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md",
+          "https://arxiv.org/abs/2303.16382"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；HF 识别子集固定提交",
+        "finding": "论文确认 ARMBench 为 2023 年基准；HF 当前页称识别子集官方再发布，但固定提交 README 无法直接打开，所给提交与版本对应关系未独立证实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2303.16382"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "每个拣选目录给容器内照片 PickRGB.jpg、取后照片 ToteWallRGB.jpg 与 OnArmLowRGB.jpg、容器内全部产品的 container.json，以及带多边形和标签的 annotation.json；参考图在 Reference_Images/<product_id>/ 下。",
+        "output": "识别任务输出被拣商品的 product id，分割任务输出多边形，缺陷检测任务输出缺陷判定；官方要求识别类方法同时给出不确定性。",
+        "environment": "官方不发布运行环境与评分实现；识别子集是一个 tar.gz（101.551 GiB）加 3 MB tiny 样本，内含 train-test-split.pickle。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md",
+          "https://arxiv.org/abs/2303.16382"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；HF 任务页",
+        "finding": "论文支持分割、识别、缺陷检测三类任务；卡片列出的具体文件、字段与输出格式主要依赖不可访问的固定版 README，无法独立核实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2303.16382"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "五个任务、六个下载；官方称 235,000 次拣选与 200,000+ 件唯一商品。",
+        "disclosure": "partial",
+        "scale": [
+          "官方称 235,000 次拣选活动与 200,000+ 件唯一商品；识别子集归档为 109,039,658,872 字节（101.551 GiB）。"
+        ],
+        "splits": [
+          "识别子集用 train-test-split.pickle 划分；tiny 样本里该文件只有 testset（5 个拣选 id）与 testset-objects（14 个 product id）两个键。"
+        ],
+        "fields": [
+          "annotation.json 以图像文件名为键给多边形顶点，另带 GT_ID；container.json 以 product id 为键记 name、weight 与 dimensions.lengthX/Y/Z。"
+        ],
+        "files": [
+          "每次拣选 5 个文件（三张 RGB 加 container.json、annotation.json）；参考图目录里每个商品最多 6 张，实际张数不等。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1532 字符附近 · Tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 上不 gated，可直接下载归档；本轮只下载了 3,126,329 字节的识别 tiny 样本。"
+        ],
+        "url": "https://huggingface.co/datasets/amazon/armbench-object-identification/tree/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md",
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/tree/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05"
+        ]
+      },
+      "observed": {
+        "location": "固定 Amazon HF README 的 tiny archive 段；仓库公开权限元数据及固定归档直接读取",
+        "finding": "识别数据仓库为公开、无门控；固定 tiny 归档实际返回 3126329 字节，文件是独立的小样本包。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY 4.0，© Amazon Robotics（仓库内 License-CC-BY.txt）。",
+        "scope": "转载识别子集 tiny 样本中一次拣选的容器内图像原文件，以及该拣选的 annotation.json、container.json 原文，并保留署名。",
+        "boundaries": [
+          "不转载 101.551 GiB 完整归档、其他子集、参考图库或 train-test-split.pickle。",
+          "署名须写明 ARMBench、Amazon Robotics 与 CC BY 4.0，不得暗示亚马逊为本站背书。",
+          "本站没有训练或复现任何基线，也不提供评分实现。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/License-CC-BY.txt",
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示一次拣选的容器内照片、同一声明的 GT_ID 与多边形标注字段。",
+        "url": "https://huggingface.co/datasets/amazon/armbench-object-identification/tree/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md",
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/resolve/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/archive/armbench-object-id-tiny.tar.gz",
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/tree/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · ARMBench 官网 Credits；HF 案例路径",
+        "finding": "官方首页声明数据集采用 CC BY 4.0；卡片指定案例的文件、拣选 ID、split 归属及原图原标注对应关系未能独立验证。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/amazon/armbench-object-identification/tree/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "各子任务自定指标（官方未发布评分实现）",
+        "description": "分割、识别与缺陷检测各用不同的评价方式；官方数据卡明确本子集不发布评分脚本、指标定义或 baseline checkpoint，所以本站不给统一口径，也不给出任何数值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 13108 字符附近 · scoring",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/amazon/armbench-object-identification/blob/9e0b6e85a77cebe8b51ccdbf664aa009ff5d5b05/README.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

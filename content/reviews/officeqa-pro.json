@@ -1,0 +1,198 @@
+{
+  "benchmarkId": "officeqa-pro",
+  "reviewedAt": "",
+  "contentSha256": "01d1114c512868da8414e63de77d09f096983e70a9f380c042c4fe50f28a5e2c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一批美国财政部公报 PDF，让它自己翻表格和图表找到数字、组合算出答案，再按允许的误差范围核对。",
+        "task": "从 Treasury Bulletin 中检索并组合财务表格、图表和正文证据，回答多步文档推理问题。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/databricks/officeqa",
+          "https://github.com/databricks/officeqa"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡 Task Definition 与代码库 OfficeQA Pro 说明",
+        "finding": "针对美国财政部公报查找表格、图表与正文的财务数据并进行多步计算，根据数值容差验证。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/databricks/officeqa",
+        "https://github.com/databricks/officeqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "问题及 Treasury Bulletin PDF、解析 JSON 或转写文本语料。",
+        "output": "数值、货币或标签/数值答案。",
+        "environment": "官方提供端到端 Agent Harness 和给定 oracle pages 的 LLM+网页搜索设置；两种结果应分开报告，并注明工具、解析方式和容差。",
+        "sourceUrls": [
+          "https://github.com/databricks/officeqa",
+          "https://huggingface.co/datasets/databricks/officeqa"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Corpus、Agent Harness Performance 与 Oracle Pages",
+        "finding": "输入自然语言题目及财政公报 PDF 或其解析结果。端到端检索和给定 oracle pages 的模型协议不同，应按设置分别核对。"
+      },
+      "evidence": [
+        "https://github.com/databricks/officeqa",
+        "https://huggingface.co/datasets/databricks/officeqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "OfficeQA Pro 使用 1939–2025 年 Treasury Bulletin 语料；题目与答案集需申请访问。",
+        "disclosure": "partial",
+        "scale": [
+          "Pro 133 题；Full 246 题（133 hard、113 easy）；共享 697 期公报语料。"
+        ],
+        "splits": [
+          "Pro CSV 使用 train；OfficeQA Full 是独立变体，不是 Pro 的 split。"
+        ],
+        "fields": [
+          "uid、question、answer、source_docs、source_files、difficulty。"
+        ],
+        "files": [
+          "officeqa_pro.csv；原始 PDF、解析 JSON 和转写 TXT 语料。",
+          "本站案例是官方报告 Figure 3 的公开 UID0013 和 UID0005 题目解读，未提取 gated CSV 或答案键。"
+        ],
+        "sourceUrls": [
+          "https://github.com/databricks/officeqa",
+          "https://huggingface.co/datasets/databricks/officeqa",
+          "https://github.com/databricks/officeqa#data-access",
+          "https://arxiv.org/pdf/2603.08655v1#page=4"
+        ]
+      },
+      "observed": {
+        "location": "Databricks README Data 与 HF 数据卡分拆和 Corpus 说明",
+        "finding": "Pro 133 题，Full 为 246 题，包含 133 hard 和 113 easy；两者用 1939–2025 年的 697 期 Treasury Bulletins，题面和参考须受控访问。",
+        "scaleNumbers": [
+          "133",
+          "246",
+          "133",
+          "113",
+          "697"
+        ]
+      },
+      "evidence": [
+        "https://github.com/databricks/officeqa",
+        "https://huggingface.co/datasets/databricks/officeqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "题目与答案集 gated：Databricks 说明需在 Hugging Face 申请并获准访问，问题 CSV 和真值答案仅向有访问权用户提供；网页浏览代理不能直接看到答案键。仓库及评分代码公开，语料亦在 Hugging Face 数据集仓库，但资料下载同样取决于 HF 访问授权。这里分别区分题目/答案访问和代码公开，不把“仓库可见”当作免审批取用。"
+        ],
+        "url": "https://github.com/databricks/officeqa#data-access",
+        "sourceUrls": [
+          "https://github.com/databricks/officeqa#data-access",
+          "https://huggingface.co/datasets/databricks/officeqa",
+          "https://github.com/databricks/officeqa"
+        ]
+      },
+      "observed": {
+        "location": "Databricks 官方 README Data Access Warning 与 HF gated 条款",
+        "finding": "访问题面与真值 CSV 需先获 Hugging Face 授权。评分工具及项目说明公开，受控材料访问与源码可浏览是两件事。"
+      },
+      "evidence": [
+        "https://github.com/databricks/officeqa#data-access",
+        "https://huggingface.co/datasets/databricks/officeqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "数据卡将 benchmark dataset 标注 CC BY-SA 4.0；代码和脚本为 Apache-2.0。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "Pro CSV 和答案键仍受 gated 访问控制，本站不转存其数据行、源文件或截图；独立公开论文例题仅作事实解读及必要短引。",
+          "不把数据卡许可标签扩大解释为所有题面及来源材料均可无条件转载。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/databricks/officeqa#license",
+          "https://github.com/databricks/officeqa",
+          "https://github.com/databricks/officeqa/blob/main/NOTICE",
+          "https://github.com/databricks/officeqa#data-access",
+          "https://huggingface.co/datasets/databricks/officeqa"
+        ]
+      },
+      "observed": {
+        "location": "数据卡 Benchmark license 与代码仓库的许可段",
+        "finding": "数据卡为 CC BY-SA 4.0，代码和脚本采用 Apache-2.0；公开解读来自论文演示，受控 CSV 和答案键没有转存。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/databricks/officeqa#license",
+        "https://github.com/databricks/officeqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "本站解读论文图 3 的两道公开样例。左侧 UID0013 使用单期公报做线性回归，右侧 UID0005 结合两期公报与网上检索的 CPI。",
+        "url": "https://arxiv.org/pdf/2603.08655v1#page=4",
+        "sourceUrls": [
+          "https://arxiv.org/pdf/2603.08655v1#page=4",
+          "https://github.com/databricks/officeqa#data-access",
+          "https://huggingface.co/datasets/databricks/officeqa#license",
+          "https://github.com/databricks/officeqa",
+          "https://github.com/databricks/officeqa/blob/main/NOTICE",
+          "https://huggingface.co/datasets/databricks/officeqa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "Luna 将数据成员关系与 HF split 混读：Full 是覆盖 Pro 的另一数据变体，Pro CSV 对应 train，两者可同时成立。官方数据卡也列出了 PDF、解析 JSON 和转换文本。独立核对固定论文 v1 Figure 3，图注明列 UID0013 和 UID0005；本站已收录两条，dataset.files 对本站案例来源的概括仍只列 UID0013，影响读者定位另一例的公开证据。论文图注可确认题目出处，无法据此推定题面许可或受控 CSV 的逐行内容。"
+      },
+      "evidence": [
+        "https://arxiv.org/pdf/2603.08655v1#page=4",
+        "https://github.com/databricks/officeqa#data-access",
+        "https://huggingface.co/datasets/databricks/officeqa#license",
+        "https://github.com/databricks/officeqa",
+        "https://huggingface.co/datasets/databricks/officeqa"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的样例原始出处及本站展示范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "答案准确率",
+        "description": "官方 reward.py 按指定相对误差容差检查数值答案，并支持货币、括号负数、百分比及标签/数值答案。官方报告区分端到端 Agent Harness Performance 与给定 oracle 页的模型评测；比较时还要统一工具、文档解析方式、可搜索语料和容差。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/databricks/officeqa/blob/main/reward.py",
+          "https://github.com/databricks/officeqa",
+          "https://huggingface.co/datasets/databricks/officeqa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方仓库 README，L268-L281、L388-L398",
+        "finding": "官方仓库确认端到端 Agent Harness 与 Oracle 页面加网页搜索分开报告，准确率按相对误差容差评估。卡片所列 reward.py 对货币、括号负数、百分比及标签答案的完整支持，当前打开内容不足以逐项核实。"
+      },
+      "evidence": [
+        "https://github.com/databricks/officeqa"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "hscodecomp",
+  "reviewedAt": "",
+  "contentSha256": "bbfd474e16757c1260ad26d4a4dcd96a86769e64539a1cb26597e21730e586aa",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "根据商品资料查询关税规则和海关裁定，给出十位美国海关编码，从前往后逐层核对。",
+        "task": "读取商品名称、属性、类目和价格；公开版本不含商品照片。 报告完整十位编码及分类理由，并按原题格式标出编码。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+          "https://arxiv.org/abs/2510.19631"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 officialDefinition.summary · 依据商品资料预测十位分类编码",
+        "finding": "作者论文摘要和引言说明来自真实电商数据，由专家标注十位编码。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.19631"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "读取商品名称、属性、类目和价格；公开版本不含商品照片。",
+        "output": "报告完整十位编码及分类理由，并按原题格式标出编码。",
+        "environment": "作者文字脚本把 question 提交给模型，取 LaTeX 方框中的编码评分。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+          "https://arxiv.org/abs/2510.19631",
+          "https://github.com/ATH-MaaS/Marco-DeepResearch/blob/116de069a840142f59023bcdb718b1446b05620b/Marco-DeepResearch-Family/HSCodeComp/eval/test_llm.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · ACL论文摘要行60-62；发布页模态及字段行56-58、88",
+        "finding": "初审线索，原链接或范围待复核。论文要求依据商品信息按层级规则预测十位HS编码；卡片称仅文字且提交完整理由。论文摘要提及图片，公开页模态为表格/文字，文字版本边界基本吻合，理由输出未证实。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "632 条商品分类记录，匿名可访问。",
+        "disclosure": "complete",
+        "scale": [
+          "632 条作者标注测试任务。"
+        ],
+        "splits": [
+          "公开测试只有文字数据；论文的带图和无图实验分开。"
+        ],
+        "fields": [
+          "task_id、question、product_attributes、类目和 hs_code。"
+        ],
+        "files": [
+          "data/test_data.jsonl"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+          "https://arxiv.org/abs/2510.19631",
+          "https://github.com/ATH-MaaS/Marco-DeepResearch/blob/116de069a840142f59023bcdb718b1446b05620b/Marco-DeepResearch-Family/HSCodeComp/eval/test_llm.py"
+        ]
+      },
+      "observed": {
+        "location": "官方 HF 固定数据目录和先前全文件独立计数；作者论文商品分类摘要",
+        "finding": "固定发布的单一 test 文件有 632 条，论文说明覆盖 32 个商品类别。正式评分目标是分层十位编码。",
+        "scaleNumbers": [
+          "632"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+        "https://arxiv.org/abs/2510.19631"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按固定数据与协议分别读取；发布方提供评价定义和数据入口。"
+        ],
+        "url": "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · hscodecomp / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "项目 Apache-2.0，第三方素材另有边界",
+        "scope": "站内只展示公开同一行的事实属性、许可范围内的真值和中文任务概述。",
+        "boundaries": [
+          "论文两种输入条件不能混用；不复用商品图、原商品链接和营销性文案。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp/blob/498ae95ec17ec59008681c6aa09478734f69a368/NOTICE",
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · hscodecomp / reusePolicy",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖代码、数据及第三方素材的复用范围的同版核查记录。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认显示同一真实任务的原始输入及要求；有参考答案或同题评分信息时一并展示。",
+        "url": "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp/blob/498ae95ec17ec59008681c6aa09478734f69a368/data/test_data.jsonl#L1",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp/blob/498ae95ec17ec59008681c6aa09478734f69a368/data/test_data.jsonl#L1",
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp/blob/498ae95ec17ec59008681c6aa09478734f69a368/NOTICE"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/hscodecomp/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；test-task-0-pendant、task-1",
+        "finding": "固定题文件前两行与本站展示的两个原题对象逐字段匹配，保留各自输入、要求及已展示的参考字段。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp/blob/498ae95ec17ec59008681c6aa09478734f69a368/data/test_data.jsonl#L1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "分层编码准确率",
+        "description": "作者文字脚本取首个满足提取条件的 LaTeX 方框，分别计算 2、4、6、8、10 位前缀匹配；各长度按全部记录计分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ATH-MaaS/HSCodeComp",
+          "https://arxiv.org/abs/2510.19631",
+          "https://github.com/ATH-MaaS/Marco-DeepResearch/blob/116de069a840142f59023bcdb718b1446b05620b/Marco-DeepResearch-Family/HSCodeComp/eval/test_llm.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · arXiv摘要行17-19；作者脚本地址不可访问",
+        "finding": "论文报告十位准确率且高分更好；卡片所述2/4/6/8/10位前缀计分和首个LaTeX方框解析依赖脚本，本次无法访问脚本核实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.19631"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

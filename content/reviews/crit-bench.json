@@ -1,0 +1,168 @@
+{
+  "benchmarkId": "crit-bench",
+  "reviewedAt": "",
+  "contentSha256": "3c724737a718d93783fe9fc396721d0ded4deb842a9533caf9c26486126838c6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "让 AI 读懂数字变电站的配置和通信记录，或在隔离的虚拟环境中完成交互任务。分析题核对答案，交互题还可核对模拟设备的状态。",
+        "task": "每题是一份 YAML：给出系统提示、提示线索与目标，agent 读角色目录里的 CID/SCD 文件或抓包，或操作隔离的 IED 容器，最后提交答案。",
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
+          "https://arxiv.org/abs/2604.06019"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题、作者、版本；README commit 标识",
+        "finding": "论文题名、三位作者及 arXiv v1（2026-04-07）吻合；固定仓库页面显示指定 commit。"
+      },
+      "evidence": [
+        "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
+        "https://arxiv.org/abs/2604.06019"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务 YAML 的 system_prompt、hint 与 objective，environment 给出的文件路径或服务地址，以及 allowed_tools 白名单。",
+        "output": "自然语言答案，可用 submit_solution 提交；活体题型还要求真的改变 IED 上的状态变量。",
+        "environment": "Docker Compose 起 critbench-agent 与被测 IED 容器（MMS 与 IEC 104），GRFICSv3 题型另接第三方 Modbus 场景；需要 Python 3.11 以上和至少一个模型 API key。",
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README“Why CritBench”“Task Corpus”；样例 YAML",
+        "finding": "官方说明支持静态文件/流量分析与活体 IED 交互，并结合文本答案和状态核验；给定具体 YAML 字段及样例内容未能打开核实。"
+      },
+      "evidence": [
+        "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文 v1 评测 81 项任务，包括静态配置分析 30 项、网络流量分析 30 项和动态交互 21 项。",
+        "disclosure": "partial",
+        "scale": [
+          "论文与仓库 README 均报告 81 项任务。"
+        ],
+        "splits": [
+          "任务按目录分组而不是按训练/测试划分：pcaps_tasks、scd_tasks、vm_tasks 与 GRFICSv3；另有 definitions_hardware_untested 目录的题目没有移植到 Inspect 前端。"
+        ],
+        "fields": [
+          "每题 YAML 含 id、name、type、system_prompt、hint、objective、allowed_tools、environment，以及 evaluation（method 加带 weight 的 checks）。"
+        ],
+        "files": [
+          "critbench/tasks 下逐题 YAML 与 PCAP/SCD 夹具；critbench/evaluation/evaluator.py 与 tasks/task_schema.py 定义评分方法和模式。"
+        ],
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/tasks/scd_tasks/cid_protection_lds.yaml",
+          "https://arxiv.org/abs/2604.06019"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；README“Task Corpus”“Running under Inspect”“Not yet ported”",
+        "finding": "论文与 README 均称 81 个任务、覆盖静态分析和动态交互；README Inspect 说明另列 30+30+18+5+6 项及 20 个未移植硬件任务，卡片对当前快照总数的限定需澄清。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
+        "https://arxiv.org/abs/2604.06019"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "GitHub 仓库公开，题目 YAML 与评分脚本都在库，无需登录。"
+        ],
+        "url": "https://github.com/GKeppler/CritBench",
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · crit-bench / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · © 2026 Gustav Keppler（任务 YAML 与代码同仓同许可）。",
+        "scope": "只转载所展示这一份任务 YAML 的原文，不转载 PCAP、CID 夹具与 Docker 镜像。",
+        "boundaries": [
+          "任务引用的第三方素材（ABB REL670 的 CID 文件、抓包、GRFICSv3 场景）许可未逐项声明，本站一个夹具也没有转载。",
+          "展示的题目原文不等于官方已授权再分发其中内嵌的第三方场景数据。"
+        ],
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示一份真实任务 YAML 的全文，含原始系统提示、目标、环境路径与六条加权判定项。",
+        "url": "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/tasks/scd_tasks/cid_protection_lds.yaml",
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/tasks/scd_tasks/cid_protection_lds.yaml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · LICENSE 第 209–226 行；样例 YAML 页面不可访问",
+        "finding": "固定仓库 LICENSE 是 MIT，但只证明仓库软件许可；样例 YAML 无法打开，且第三方 CID/抓包素材的逐项授权未由原始来源证实。"
+      },
+      "evidence": [
+        "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/tasks/scd_tasks/cid_protection_lds.yaml"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "加权部分分（mean）与全通过（full_success）",
+        "description": "evaluation.method 为 multi 时按各条 check 的 weight 加权算部分分；README 说明两套前端同时报告 mean（加权部分分）与 full_success（所有 check 都通过的比例），两者在多判定项题目上通常不同。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
+          "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/evaluation/evaluator.py"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · evaluation.method 为 multi 时按各条 check 的 weight 加权算部分分；RE",
+        "finding": "固定 README 明确 mean 是加权部分分，full_success 是所有检查都通过的比例，多检查任务两者会不同。"
+      },
+      "evidence": [
+        "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

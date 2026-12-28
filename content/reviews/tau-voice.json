@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "tau-voice",
+  "reviewedAt": "",
+  "contentSha256": "3d86461a2ee53dcb4fc2d51726949664542e2dee71b528797ea8cccc579dcc61",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一路电话通话和客服工具，让它同时听和说、按政策处理订单或套餐，最后由系统状态判定是否办成。",
+        "task": "语音智能体通过多轮对话和环境工具完成可验证任务，同时接受全双工交互及音频条件检验。",
+        "sourceUrls": [
+          "https://sierra.ai/-/cdn/document?src=https%3A%2F%2Fcdn.sanity.io%2Ffiles%2Fca4jck6w%2Fproduction%2F534fa64bf36e1d8334bd39efad568ab6d4ec43bc.pdf",
+          "https://github.com/sierra-research/tau2-bench",
+          "https://arxiv.org/abs/2603.13686"
+        ]
+      },
+      "observed": {
+        "location": "τ-Voice 论文摘要；Sierra 仓库 Voice Benchmarks",
+        "finding": "语音代理与模拟用户实时全双工通话并调用任务工具，任务结果可核验，另外评估声学环境和实时交互质量。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench",
+        "https://arxiv.org/abs/2603.13686"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户语音、对话上下文、领域策略和环境工具。",
+        "output": "语音回复与工具操作轨迹；通过任务状态验证完成情况，并分析交互表现。",
+        "environment": "τ-Voice论文和 Sierra tau2-bench 的语音交互扩展；外部语音接口和仿真条件需与官方默认协议核对。",
+        "sourceUrls": [
+          "https://sierra.ai/-/cdn/document?src=https%3A%2F%2Fcdn.sanity.io%2Ffiles%2Fca4jck6w%2Fproduction%2F534fa64bf36e1d8334bd39efad568ab6d4ec43bc.pdf",
+          "https://github.com/sierra-research/tau2-bench",
+          "https://arxiv.org/abs/2603.13686"
+        ]
+      },
+      "observed": {
+        "location": "论文语音任务协议；Sierra tau2-bench Voice 设置",
+        "finding": "智能体听用户语音并使用领域策略和工具产生语音回复与环境操作，任务评估检查环境终态及互动表现。原协议与外部接口需分列。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench",
+        "https://arxiv.org/abs/2603.13686"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文将其描述为结合复杂有据任务、全双工交互和真实音频的基准；训练/评估资源的具体开放边界需逐项核实。",
+        "disclosure": "partial",
+        "scale": [
+          "AA τ-Voice 1.0 使用基础任务集共 278 场景：Airline 50、Retail 114、Telecom 114。"
+        ],
+        "splits": [],
+        "fields": [
+          "tasks.json：id、description、user_scenario、evaluation_criteria",
+          "tasks_voice.json：对应任务24的configs.control及各类语音/通道设置"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://sierra.ai/-/cdn/document?src=https%3A%2F%2Fcdn.sanity.io%2Ffiles%2Fca4jck6w%2Fproduction%2F534fa64bf36e1d8334bd39efad568ab6d4ec43bc.pdf",
+          "https://github.com/sierra-research/tau2-bench",
+          "https://arxiv.org/abs/2603.13686",
+          "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline/tasks.json",
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§4.1；AA方法页“Metric”",
+        "finding": "278项由 Airline 50、Retail 114、Telecom 114 构成；论文确认总量，但AA称每项取可用的最新三次试验均值，非固定保证每题三次。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "已实际取得固定commit的领域任务与配对control语音配置。",
+          "任务JSON和语音条件可以核对；本页没有预先生成的音频波形或完整评测轨迹。"
+        ],
+        "url": "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline/tasks.json",
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline/tasks.json",
+          "https://github.com/sierra-research/tau2-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 6333 字符附近 · Getting Started",
+        "finding": "无需登录即可读取该说明页，文中含 Getting Started。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT License in the sampled tau2-bench repository, copyright Sierra Research (2025). The sampled task and voice-configuration JSON are files in this repository.",
+        "scope": "Only the selected task/config JSON fields from the pinned repository; does not cover any separate generated or third-party audio.",
+        "boundaries": [
+          "No generated audio is included; other separately licensed repository assets retain their own terms."
+        ],
+        "sourceUrls": [
+          "https://sierra.ai/-/cdn/document?src=https%3A%2F%2Fcdn.sanity.io%2Ffiles%2Fca4jck6w%2Fproduction%2F534fa64bf36e1d8334bd39efad568ab6d4ec43bc.pdf",
+          "https://github.com/sierra-research/tau2-bench",
+          "https://arxiv.org/abs/2603.13686",
+          "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "已取得此评测的真实记录、原始字段或官方具体案例，并附简短解析；完整环境及省略范围见案例。",
+        "url": "https://github.com/sierra-research/tau2-bench/tree/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline",
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline/tasks.json",
+          "https://github.com/sierra-research/tau2-bench/tree/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 tasks.json；固定提交 LICENSE 第208–214行",
+        "finding": "固定提交的 airline/tasks.json 可见任务记录与评估字段；同提交 LICENSE 为 MIT、版权 Sierra Research 2025。tasks_voice.json 本次网页工具无法访问，故 control 配置配对及其具体许可范围未独立证实。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench/blob/96a3ef92329baf908ffe9dfe188cea34e8701d2a/data/tau2/domains/airline/tasks.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务完成率（pass@1）与语音交互质量分项",
+        "description": "论文报告 278 项任务的 pass@1，并分别分析全双工语音交互质量。引用结果时需注明任务版本和具体质量分项。AA τ-Voice 1.0 在有结果时，对最近至多三次试次的 pass@1 取均值。任务完成检查以最终数据库状态为依据，部分任务还有自然语言检查。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://sierra.ai/-/cdn/document?src=https%3A%2F%2Fcdn.sanity.io%2Ffiles%2Fca4jck6w%2Fproduction%2F534fa64bf36e1d8334bd39efad568ab6d4ec43bc.pdf",
+          "https://github.com/sierra-research/tau2-bench",
+          "https://arxiv.org/abs/2603.13686",
+          "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "论文 §4.5；AA Speech-to-Speech 方法｜τ-Voice 1.0 / Metric",
+        "finding": "原论文以 278 项任务的单次尝试 pass@1 计完成，并另报全双工交互指标。AA 1.0 对最近至多三次试次的 pass@1 求平均。环境验收检查最终数据库状态，并在部分场景加入自然语言检查。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench",
+        "https://arxiv.org/abs/2603.13686",
+        "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking"
+      ],
+      "reason": null
+    }
+  ]
+}

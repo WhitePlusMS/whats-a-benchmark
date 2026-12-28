@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "liquid-ai-pipette",
+  "reviewedAt": "2026-11-13",
+  "contentSha256": "6efef774895153b9993552e91e32d180105134386f8b2850da5ef3aa29425332",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在真机上用相同长度的输入和输出测试量化模型，记录总耗时、生成速度和最高内存占用。",
+        "task": "处理固定1024-token输入并生成256-token响应，测量端到端时间，同时查看输出速度与内存。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference",
+          "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones"
+        ]
+      },
+      "observed": {
+        "location": "Artificial Analysis 手机推理首发文的 E2E Benchmarking，手机比较页",
+        "finding": "AA 在真机对量化模型用统一的 1,024 输入及 256 输出 token 测端到端耗时，并分列解码速度和峰值内存等指标。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference",
+        "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "指定模型量化构建、llama.cpp运行配置及真实手机；AA展示的标准时延负载为1024输入/256输出tokens。",
+        "output": "端到端时间（秒）、输出速度（tokens/s）和内存（GB）等设备性能指标。",
+        "environment": "AA当前范围为4-bit或更小构建，首发iPhone17 Pro；当前页面还列Galaxy S26 Ultra，均12GB。Pipette使用受控实验环境，每次测量前检查设备冷却与空闲；结果必须连同具体设备、功耗/散热和运行配置解释。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference",
+          "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+          "https://pipette.liquid.ai/docs",
+          "https://pipette.liquid.ai/docs/methodology/device-conditions"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract、limitations",
+        "finding": "AA页面明确E2E为1024输入、256输出，报告秒；官方Pipette E2E页举例512/256并以毫秒报告。卡片已提示两者协议不可直接合并。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "固定长度推理负载与手机测量，不是独立知识题库；AA能力测试和手机性能是不同测量环节。",
+        "disclosure": "partial",
+        "scale": [
+          "AA E2E：1024输入tokens，256输出tokens。",
+          "AA纳入模型条件：量化后含8K上下文KV cache需在8GB内；这不是E2E请求长度。"
+        ],
+        "splits": [
+          "性能负载不使用问答数据的train/dev/test划分。"
+        ],
+        "fields": [
+          "模型",
+          "量化构建",
+          "运行框架",
+          "手机与内存",
+          "输入/输出token长度",
+          "E2E时间",
+          "输出速度",
+          "峰值内存"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference",
+          "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+          "https://pipette.liquid.ai/docs"
+        ]
+      },
+      "observed": {
+        "location": "Artificial Analysis 手机推理首发文 Mobile Device Benchmark Set 的资格段、Inference Benchmarking 段与设备榜字段",
+        "finding": "文章明确端到端指标名 E2E，统一请求为 1,024 输入和 256 输出 tokens。候选模型的资格另要求量化后连同 8K 上下文 KV 缓存适配 8 GB 内存，和 E2E 测量请求是两个设置。榜面分列端到端耗时、输出速度及峰值内存。",
+        "scaleNumbers": [
+          "2",
+          "1024",
+          "256",
+          "8",
+          "8",
+          "2"
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference",
+        "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "AA手机结果页可按设备比较；Pipette文档提供协议、结果和复现实验入口。本次只读取文档，未操作手机或运行测试。"
+        ],
+        "url": "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+          "https://pipette.liquid.ai/docs"
+        ]
+      },
+      "observed": {
+        "location": "Artificial Analysis 手机推理结果页与 Pipette 官方文档",
+        "finding": "AA 按设备、量化与框架展示性能结果；Pipette 文档公开协议和复跑入口，本次依据官方文档。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+        "https://pipette.liquid.ai/docs"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "Pipette Data License 为专用数据许可：允许附条件分享，要求署名与许可链接，并含 Competing Service Restriction；不是无条件开放许可。",
+        "scope": "本站仅整理协议与入口，不镜像完整数据、模型文件或媒体。",
+        "boundaries": [
+          "数据许可明确限制用于竞争服务；本站不镜像Pipette结果数据，仅整理方法并链接官方。",
+          "代码、模型权重、声音/图片等素材须各自核验许可，不由数据许可一并授予。"
+        ],
+        "sourceUrls": [
+          "https://pipette.liquid.ai/data-license"
+        ]
+      },
+      "observed": {
+        "location": "Pipette Data License 的 Attribution 与 Competing Service Restriction",
+        "finding": "专用许可允许在满足署名与许可链接等条件时分享，并限制用于竞争服务；该范围不延伸到模型权重和第三方素材。"
+      },
+      "evidence": [
+        "https://pipette.liquid.ai/data-license"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "官方AA手机页提供真实设备结果，Pipette提供测量协议；本卡不把配置截图或杜撰对话当作测试样例，也未产生本站实测成绩。",
+        "url": "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+          "https://pipette.liquid.ai/docs"
+        ]
+      },
+      "observed": {
+        "location": "官方 Mobile Phones 结果栏与 Pipette 协议文档",
+        "finding": "AA 页面展示官方真机记录，可按设备与模型比较；Pipette 说明其测量请求的协议。站内没有独立运行生成的记录。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+        "https://pipette.liquid.ai/docs"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "端到端生成时间（秒）",
+        "description": "AA标准负载处理1024-token输入并生成256-token输出所需墙钟时间，越低越好。该值反映固定负载的硬件/模型配置，不包含模型在实际任务中更啰嗦或需更多轮的差异；输出速度与峰值内存应分别看。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones",
+          "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric、limitations",
+        "finding": "E2E是提交到完整响应的墙钟时间；AA以秒显示且越低越好。输出速度和峰值内存是另列指标，卡片未把能力均分当作E2E。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones"
+      ],
+      "reason": null
+    }
+  ]
+}

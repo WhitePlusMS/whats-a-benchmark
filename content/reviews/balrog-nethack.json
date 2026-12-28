@@ -1,0 +1,159 @@
+{
+  "benchmarkId": "balrog-nethack",
+  "reviewedAt": "",
+  "contentSha256": "2e3233a448c1fb9946e7e63b18d1b2a1ac2739a0af3a547cd1661f107f781367",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "在 NetHack 里根据每回合的地图、背包和状态决定按键，按人类通关概率折算探索进度。",
+        "task": "智能体以文本/符号观测为输入、按键动作为输出，在数千步回合内尽量深入地牢并提升官方 Progression 指标。",
+        "sourceUrls": [
+          "https://balrogai.com/index.html",
+          "https://github.com/balrog-ai/experiments"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 8 字符附近 · Benchmark",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://balrogai.com/index.html"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "NetHack Learning Environment 每步输出的地形、角色状态、背包与游戏消息观测。",
+        "output": "单步离散动作指令，按官方日志先执行动作、再记录下一步观测的原生交互循环。",
+        "environment": "原生协议与保留跨回合记忆或改动无效动作回退的论文衍生协议（如 PRO-LONG）不可混比分数。",
+        "sourceUrls": [
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · §3.1–3.2、附录 F.1",
+        "finding": "初审线索，原链接或范围待复核。论文描述智能体按步接收文本观察与历史并输出下一动作；NetHack 语言包装器将状态转文本、文本动作转离散动作。卡片所述地图、背包、状态大体吻合。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方榜单仓库公开多模型在 `NetHackChallenge-v0` 上的逐局 JSON 结果与 CSV 动作轨迹日志。",
+        "disclosure": "complete",
+        "scale": [
+          "多组随机种子下的完整长程地牢回合轨迹与汇总指标。"
+        ],
+        "splits": [
+          "按提交模型与环境划分（`NetHackChallenge-v0_run_00.json` 等）。"
+        ],
+        "fields": [
+          "`progression`、`episode_return`、`num_steps`、`depth`、`score`、`highest_achievement`。"
+        ],
+        "files": [
+          "`balrog-ai/experiments` 仓库保存各提交模型的运行结果与轨迹日志。"
+        ],
+        "sourceUrls": [
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 附录 F.3；卡片固定提交仓库路径",
+        "finding": "初审线索，原链接或范围待复核。论文称 NetHack 结果使用 5 个种子；卡片列出的固定提交逐局 JSON/CSV、字段及完整轨迹规模，论文未证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖规模、划分及计数单位的同版核查记录。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "GitHub 官方榜单仓库公开提交轨迹与汇总 JSON/CSV。"
+        ],
+        "url": "https://github.com/balrog-ai/experiments",
+        "sourceUrls": [
+          "https://github.com/balrog-ai/experiments"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2184 字符附近 · access to",
+        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/balrog-ai/experiments"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "`balrog-ai/experiments` 仓库未单列统一 LICENSE 文件，轨迹再发布许可尚未确认。",
+        "scope": "保留官方榜单入口与固定提交轨迹链接，不直接转载整局动作日志原文。",
+        "boundaries": [
+          "Duke PRO-LONG 与 Stanford AutoMem 等改造协议与原生榜单协议分数不可直接对比。"
+        ],
+        "sourceUrls": [
+          "https://github.com/balrog-ai/experiments"
+        ]
+      },
+      "observed": {
+        "location": "balrog-ai/experiments 官方 GitHub 根目录和归档文件入口",
+        "finding": "已登记仓库展示轨迹文件及配置入口，未见仓库根 LICENSE；卡片只链接外部轨迹，没有嵌入原始运行日志。"
+      },
+      "evidence": [
+        "https://github.com/balrog-ai/experiments"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "official",
+        "reason": "官方榜单仓库公开完整逐局 JSON 与 CSV 轨迹（如 `NetHackChallenge-v0_run_00.json`，progression=0.2061、num_steps=971），轨迹许可待确认故直接指向源仓库。",
+        "url": "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+        "sourceUrls": [
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · balrog-nethack / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务推进率（Progression）",
+        "description": "分别将单局游戏中到达的最大地牢深度和最高经验等级按人类数据换算为估计通关概率，再取两者中的较高值，作为标准化任务进度。该指标与游戏原生分数分开。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://balrogai.com/index.html",
+          "https://arxiv.org/html/2411.13543v2#A6.SS2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 附录 F.2",
+        "finding": "Progression 以人类对局数据估计到达地牢层级或经验等级后的通关概率，取两者较高值；起点 0%、升天 100%，数值越高表示进度越大。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2411.13543v2#A6.SS2"
+      ],
+      "reason": null
+    }
+  ]
+}

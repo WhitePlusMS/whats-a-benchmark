@@ -15,8 +15,8 @@
   "order": 24270,
   "year": 2026,
   "releaseDate": "2026-10-28",
-  "verifiedAt": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "verifiedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -54,17 +54,29 @@
       "id": "s6",
       "url": "https://robocurve.org/datacenterbench/methods",
       "role": "definition"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/keypad.md",
+      "role": "readme"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/robocurve/datacenterbench/blob/59bdd147040bb47227a20d8336ead3d4fdca27dd/docs/tasks/plug.md",
+      "role": "data"
     }
   ],
   "evidence": {
     "definition": [
       "s1",
       "s5",
-      "s6"
+      "s6",
+      "s7"
     ],
     "instructions": [
       "s1",
-      "s6"
+      "s6",
+      "s7"
     ],
     "dataset": [
       "s1",
@@ -74,7 +86,8 @@
     "scoring": [
       "s1",
       "s4",
-      "s6"
+      "s6",
+      "s7"
     ]
   },
   "disclosure": "complete",
@@ -88,11 +101,13 @@
       ]
     },
     "reuse": {
-      "status": "permitted",
+      "status": "restricted",
       "refs": [
         "s3",
         "s2",
-        "s1"
+        "s1",
+        "s8",
+        "s4"
       ]
     },
     "examples": {
@@ -100,7 +115,8 @@
       "sourceRef": "s2",
       "refs": [
         "s2",
-        "s4"
+        "s4",
+        "s8"
       ]
     }
   },
@@ -133,13 +149,15 @@
         "s3": "MIT 许可原文（固定版）",
         "s4": "官方结果导出（逐次分数、成本与区间）",
         "s5": "结果页与逐题说明",
-        "s6": "方法说明：裁判、计分与重跑规则"
+        "s6": "方法说明：裁判、计分与重跑规则",
+        "s7": "数字键盘任务 · 显示日志计分与裁判复核",
+        "s8": "充电器插接任务：提示词、布置与评分（固定版）"
       },
-      "summary": "把维护手册里的开关、旋钮、插拔充电器等单步动作搭成台架，模型只能看三路相机画面自己动手，裁判比对前后照片打分。",
+      "summary": "给机器人一句维护指令，让它看着三路相机画面操作台架上的开关、旋钮或数字键盘，再检查它有没有做对。",
       "task": "从厂商手册取出单步维护动作，改造成桌面台架任务（旋钮、开关、钥匙、保护盖、滑块、数字键盘、拔插充电器、接网线、压线入卡扣），固定布置，每模型每题 3 次 trial。",
       "instructions": {
         "input": "模型只拿到一句英文提示词，以及每步之后三路相机（顶部与两腕）的 224×224 画面；看不到 rubric、板面说明或器材清单。",
-        "output": "用双臂完成一个物理动作，不提交文本交付物；分数取决于起始照片与机械臂归位后结束照片的差异。",
+        "output": "用双臂完成指定的物理动作。多数任务检查操作前后的照片，数字键盘任务检查显示器记录的输入。",
         "environment": "I2RT YAM 双臂 + Inspect Robots 0.58.0/0.59.0 + inspect-robots-yam 0.36.0；末端位置控制、25% 最大速度、电机 65 °C 上限、每次 ≤40 次模型调用与 900 控制步、无时限。"
       },
       "dataset": {
@@ -161,17 +179,17 @@
         "仓库、任务页与结果导出无需登录即可读取；实机复跑要自备 YAM 双臂，用裁判判分还需 OPENAI_API_KEY 与 ANTHROPIC_API_KEY。"
       ],
       "reuse": {
-        "license": "MIT，© 2026 Robocurve（仓库 LICENSE 原文）。",
-        "scope": "只转载 README 的 10 题提示词表、docs/tasks/knob.md 全文与官方导出的所选字段，并保留出处、版权与手册引文归属。",
+        "license": "Robocurve 仓库的软件及随附文档采用 MIT，© 2026 Robocurve。任务页中的厂商手册引文和外链素材适用各自的许可。",
+        "scope": "展示 README 的 10 题提示词表、旋钮任务页、充电器插接任务页节选，以及官方结果导出的选定字段，保留出处和版权说明。",
         "boundaries": [
-          "任务页引用的厂商手册段落不属于 MIT 授权范围，只按短引处理，不整段转载。",
-          "不转载三路相机 setup 照片、器材购买链接与逐 trial 视频；本站没有实机，也没有复跑裁判。"
+          "旋钮任务原文保留器材购买链接和标明出处的厂商手册短引。厂商手册及外链素材的再发布授权未确认。",
+          "任务页中的布置照片保留原文链接。本站未托管这些照片或逐次试验视频，也未复跑实机或裁判。"
         ]
       },
-      "examples": "默认展示 DC-knob 的逐字提示词、板面布置、三档 rubric，以及官方导出里该题的逐次实跑分数。",
+      "examples": "可切换旋钮和充电器插接两条台架案例。旋钮题展示原始指令、板面布置、三档评分和官方逐次分数；插接题展示将白色手机充电器插入白色插线板的指令和三档评分。",
       "scoring": {
         "name": "avg@3（十题平均）",
-        "description": "每次 trial 由两名模型裁判从三路相机的起始与结束照片给出档位分，两人一致才算；分歧、UNSURE 或失败由人评。题目分为 3 次均值，总分为十题均值，另附按任务重采样的 95% 区间。"
+        "description": "多数任务由两名模型裁判对照三路相机的起始和结束照片打分。两者意见不一致、无法判断或判分失败时转人工复核。数字键盘任务按显示器日志计分，裁判交叉核对。每题取 3 次试验的平均分，总分取十题平均，另按任务重采样估计 95% 置信区间。"
       },
       "limits": [
         {

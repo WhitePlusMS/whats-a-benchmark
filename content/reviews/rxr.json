@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "rxr",
+  "reviewedAt": "",
+  "contentSha256": "3cd56bba7bf7ec87da23a660bba082b775d3a2b64d0c1b5b37604bfe12df312d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 英语、印地语或泰卢固语的路线说明，让它在真实住宅场景里走到指定位置停下，按终点距离和路线相似度判分。",
+        "task": "智能体根据人类录制并转写的多语言路线指令及沿途全景视觉观察，在 Matterport3D 室内导航图中移动并在目标附近停止。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2010.07954",
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定官方 README 的 Dataset Details、language 和评估指标段",
+        "finding": "根据英语、印地语或泰卢固语路线指令，在 Matterport3D 建筑视点图里移动并停止；报告终点距离、成功率和轨迹相似性。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "多语言导航指令（en-IN、en-US、hi-IN、te-IN）、起始全景视点、初始朝向 heading（弧度），以及当前视点视觉观察。",
+        "output": "在 Matterport3D 离散视点导航图中选择下一视点并决定何时停止，生成完整导航路径。",
+        "environment": "基于 Matterport3D 真实室内扫描的离散全景视点仿真环境；扩展数据另附引导者与跟随者相机位姿轨迹。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+          "https://arxiv.org/abs/2010.07954"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract",
+        "finding": "README 支持多语指令、起始朝向、全景视点路径及 follower 路径记录；“智能体在线选择下一视点并停止”的接口契约未由所查处明确证实。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "包含引导标注、跟随标注、位姿轨迹与文本特征四类组件，覆盖英语、印地语与泰卢固语长程导航路线。",
+        "disclosure": "partial",
+        "scale": [
+          "官方完整数据集包约 161 GB（含 18.6 GB 位姿轨迹与 142.5 GB 多语言 BERT 特征）；rxr_val_seen_guide.jsonl.gz 实测包含 8,813 条引导标注。"
+        ],
+        "splits": [
+          "官方引导标注划分为 train、val_seen、val_unseen、test_standard 与 test_challenge；val_seen 实测含 en-IN 1,960 条、en-US 979 条、hi-IN 2,898 条与 te-IN 2,976 条。"
+        ],
+        "fields": [
+          "引导记录包含 split、instruction_id、annotator_id、language、path_id、scan、path、heading、instruction、timed_instruction 与 edit_distance。"
+        ],
+        "files": [
+          "官方存储桶提供 rxr_*_guide.jsonl.gz、rxr_*_follower.jsonl.gz 及 pose_traces / text_features 压缩包；Matterport3D 场景须按原条款单独获取。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+          "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 数据组件、存储量和下载表；rxr_val_seen_guide.jsonl.gz",
+        "finding": "固定说明列位姿轨迹 18.6 GB、语义特征 142.5 GB，合计约 161 GB，并列 train、val_seen、val_unseen、test_standard、test_challenge。实读 val_seen 8,813 行，四种 locale 分别 1,960、979、2,898、2,976。",
+        "scaleNumbers": [
+          "161",
+          "18.6",
+          "142.5",
+          "8813"
+        ]
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md",
+        "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "RxR 多语言标注与轨迹 JSONL 可公开下载；底层 Matterport3D 三维扫描环境须依据 Matterport3D Terms of Use 单独申请。"
+        ],
+        "url": "https://github.com/google-research-datasets/RxR",
+        "sourceUrls": [
+          "https://github.com/google-research-datasets/RxR",
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "卡片列出的分数主指标为 SR、SPL、nDTW 和 sDTW，均越高越好；它没有说 NE 或原始 DTW 越大越好，NE 的判定还明确采用小于 3 米。指标原文确认 nDTW 是对归一化 DTW 成本取负指数，区别于原始 DTW。固定 README 同时列出公开 test_standard 和 test_challenge 下载入口。实读官方 val_seen 压缩包得到 8,813 条及卡片所列四个语言计数，公开 challenge 文件的 split 也是 test_challenge。README 另有 marky-mT5 的发布记录，卡片版本串用于并列原评测与扩展，未把 2022 扩展写成论文发布内容。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "RxR 标注数据采用 CC-BY-4.0（google-research-datasets/RxR LICENSE）；底层 Matterport3D 场景遵循独立非商业条款。",
+        "scope": "展示 CC-BY-4.0 协议下的多语言引导指令文本、视点路径 ID 与初始朝向字段，不复制或再分发 Matterport3D 扫描图像或网格。",
+        "boundaries": [
+          "使用 Matterport3D 视觉渲染或全景画面时须单独遵守 Matterport3D Terms of Use。",
+          "复用 RxR 文本标注须保留 CC-BY-4.0 署名与许可文本。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/LICENSE",
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · cases、reusePolicy",
+        "finding": "README 声明 RxR 标注 CC-BY、Matterport3D 另受条款约束，LICENSE 要求署名；样本压缩包无法由网页工具访问，三条案例内容与许可适用性未逐条验证。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/LICENSE",
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供官方 CC-BY-4.0 rxr_val_seen_guide.jsonl.gz 中的英语、印地语与泰卢固语真实引导路径样本；Matterport3D 场景画面保留在官方渠道。",
+        "url": "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+        "sourceUrls": [
+          "https://storage.googleapis.com/rxr-data/rxr_val_seen_guide.jsonl.gz",
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · cases、reusePolicy",
+        "finding": "README 声明 RxR 标注 CC-BY、Matterport3D 另受条款约束，LICENSE 要求署名；样本压缩包无法由网页工具访问，三条案例内容与许可适用性未逐条验证。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "导航成功率（SR）、路径加权成功率（SPL）与轨迹对齐度（nDTW / sDTW）",
+        "description": "除最终测地误差（NE < 3 米计为 SR）与路径效率（SPL）外，RxR 针对非最短路径和长程指令特点引入动态时间规整指标 DTW、nDTW 与 sDTW 衡量实际轨迹与参考路径的时空一致性。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2010.07954",
+          "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric",
+        "finding": "NE、SR（NE<3米）、SPL、DTW、nDTW、sDTW 定义获官方 README 支持；卡片将整体方向标为 higher，但 NE 与 DTW 成本应越低越好。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-research-datasets/RxR/d22df5940a0486a42b703cd445937210ce21e9f5/README.md"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    }
+  ]
+}

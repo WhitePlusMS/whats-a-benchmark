@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "simplebench",
+  "reviewedAt": "",
+  "contentSha256": "e03864c6bad213c99bc69bd0158db4334b61d26317a3fec8358695c117e47473",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段日常情境的文字和六个选项，考时空关系、社交常识和容易被字面带偏的陷阱题，要求选出唯一合理的答案。",
+        "task": "回答包含空间、时间、社会理解与语言陷阱的文字多选题。",
+        "sourceUrls": [
+          "https://simple-bench.com/"
+        ]
+      },
+      "observed": {
+        "location": "官方 Introduction 及页面题型说明",
+        "finding": "题目采用无需专业领域知识的六选一格式，主要涵盖时空推理、社会理解和具有误导性的语言表达。"
+      },
+      "evidence": [
+        "https://simple-bench.com/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "文字情境和六个选项，选出其中一个；模型不接收参考答案。",
+        "output": "选项字母 A–F；公开 runner 抽取所选字母并与该题评分键比较。",
+        "environment": "固定版公开 runner 默认单次回答（温度 0.7、top-p 0.95）；设置多次回复时走多数投票，不等同榜单 AVG@5。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+          "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 run_benchmark.py L24–56、L64–86；公开 JSON 题面及评分键",
+        "finding": "默认每题单次、temperature 0.7、top_p 0.95，提示使用 A–F；仅在配置多次时启用多数票 scorer。公开 JSON 的题面和正确项分别供输入与评估。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+        "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "完整榜单评测 213 题。作者另发布 10 道公开样题与运行脚本，不能用公开子集代替完整榜。",
+        "disclosure": "partial",
+        "scale": [
+          "全量榜单 213 题；可下载的官方公开子集 10 题，本站展示其中 7 题。"
+        ],
+        "splits": [
+          "公开子集不能替代完整私有评测范围。"
+        ],
+        "fields": [
+          "公开文件顶层为 eval_data；每条记录只有 question_id、prompt 和 answer，选项已写入 prompt。"
+        ],
+        "files": [
+          "simple_bench_public.json 保存 10 个公开问题；run_benchmark.py 负责请求模型、抽取选项和多数投票。"
+        ],
+        "sourceUrls": [
+          "https://simple-bench.com/",
+          "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+          "https://epoch.ai/benchmarks/simplebench",
+          "https://signaltonoise.beehiiv.com/p/openai-fights-simple-with-simple-contradictory-leaks-dev-day"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定 JSON eval_data 记录；官网介绍第8行；原始报告访问受限",
+        "finding": "固定公开 JSON 可见题号1至10，官网称总题数超200；卡片称全榜213题及私有范围，官网未给出确切213题划分，原始报告不可读。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://simple-bench.com/",
+        "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开 10 题文件无需申请；运行模型须自行配置对应 API。未取得完整 213 题。"
+        ],
+        "url": "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+          "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py",
+          "https://simple-bench.com/"
+        ]
+      },
+      "observed": {
+        "location": "固定 simple_bench_public.json；官方 Public Dataset 段；run_benchmark.py 的模型调用入口",
+        "finding": "固定公开文件含 10 题，可直接查阅。完整评测问题不随文件公开；模型运行需配置相应提供方的访问凭据。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+        "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py",
+        "https://simple-bench.com/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · Copyright (c) 2024 simple-bench；固定版本仓库没有对公开 eval_data 题目另列排除条款。",
+        "scope": "官方 simple_bench_public.json 中所选完整公开记录，保留原 prompt（含选项）和 answer；不把公开子集当作完整私有评测集。",
+        "boundaries": [],
+        "sourceUrls": [
+          "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "七条官方公开题均展示 A–F 选项和参考答案；原始数据保留逐题完整 prompt 与评分键。",
+        "url": "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json",
+          "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 simple_bench_public.json 的七条已匹配题目及原始 answer 字段",
+        "finding": "站内七条题面与固定文件中的公开任务对应，原始记录包含 A–F 选项与答案键。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/simple-bench/SimpleBench/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/simple_bench_public.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "准确率与AVG@5",
+        "description": "单次回答用选项答案匹配评分，官网榜单展示AVG@5；仓库的多次回复多数投票属于另一聚合方式，不能把二者视为同一指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://simple-bench.com/",
+          "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py",
+          "https://epoch.ai/benchmarks/simplebench"
+        ]
+      },
+      "observed": {
+        "location": "官网 leaderboard 的 Score (AVG@5)；固定 run_benchmark.py 的选项抽取、答案比较与多数结果分支",
+        "finding": "公开程序按抽取的单个 A–F 选项与答案键比较，多次采样可用多数结果。官网主榜报告 AVG@5，统计方式与代码中的多数投票分别记录。"
+      },
+      "evidence": [
+        "https://simple-bench.com/",
+        "https://github.com/simple-bench/SimpleBench/blob/fbc2e429085bdedad7d1a236d2bc9bc18c95f16e/run_benchmark.py"
+      ],
+      "reason": null
+    }
+  ]
+}

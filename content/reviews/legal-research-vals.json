@@ -1,0 +1,169 @@
+{
+  "benchmarkId": "legal-research-vals",
+  "reviewedAt": "",
+  "contentSha256": "dc15e6560679d08d777b50d9ecf41cbe0851a9f154f16822e7fb324dc0ef467a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "针对美国法律问题，AI 要查找法规和判例并写出分析，所有评分点和引用都通过核查才得分。",
+        "task": "寻找法规、判例等权威资料，应用于具体情景并综合结论。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/legal_research"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Vals官方页，行146-160",
+        "finding": "评测身份属实；当前官方页标为Legal Research Bench v2（2026-12-22更新）。卡片写“2026-10官方方法”对应较早版本，未标明是v1存档。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/legal_research"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "专家编写的美国法律研究问题，涉及事实背景、联邦或州法律及司法判例。",
+        "output": "研究结论及支撑其结论的法律依据与引用，按题目要求综合适用规则和事实。",
+        "environment": "代理可使用案例法搜索、网页搜索、页面读取和检索工具；官方流程每题上限 3 小时，答案和来源按评判规则核验。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/legal_research"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Vals官方页，Methodology；官方README，行167-175",
+        "finding": "核心任务吻合：美国法律研究问题，使用检索工具并提交有依据答案。官方当前方法列五个工具且每题限时3小时；卡片输出描述基本一致。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/legal_research"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "413 个专家题，覆盖 8 类实务；公开样本与许可验证集之外，榜单使用私有测试集。",
+        "disclosure": "partial",
+        "scale": [
+          "413 个题、8 类法律实务。"
+        ],
+        "splits": [
+          "5 个公开样本；200 个许可验证题；208 个私有测试题。"
+        ],
+        "fields": [
+          "公开 data/public.json 顶层为 dataset_name、dataset_version、tests；每条公开记录为 id、question，未在该文件提供 gold 答案或完整 rubric。"
+        ],
+        "files": [
+          "data/public.json 保存公开问题；legal_agent/get_agent.py 构造 agent，logs/ 保存逐题工具使用、tokens、错误与 results.json 汇总。私有验证/测试的答案和 rubric 未随公开问题文件发布。"
+        ],
+        "sourceUrls": [
+          "https://github.com/vals-ai/legal-research-bench/blob/main/data/public.json",
+          "https://github.com/vals-ai/legal-research-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Vals官方页，Dataset；public.json，行0-3",
+        "finding": "官方当前页确认413题：公开5、许可验证200、私测208，八个实务领域。公开JSON标dataset_version 1.0.0且只列题目；未验证卡片所称历史固定提交与私有集的具体对应关系。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/vals-ai/legal-research-bench/blob/main/data/public.json"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "完整验证集需许可；平台访问需审批；测试集私有。"
+        ],
+        "url": "https://github.com/vals-ai/legal-research-bench",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/legal_research"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "现卡将官方方法笼统标为 2026-10，链接所指官方榜单明确是 Version 2，页首更新 2026-12-22。现页仍列 413 总题、5 公开、200 私有验证和 208 测试，并在评分方法写明 GPT 5.4。现卡的 All-Pass 主规则基本符合；缺评委型号属于复现信息不足。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/legal_research"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "官方public sample公开可读且不计分；仓库MIT措辞与平台Proprietary分别保留，数据未单列许可。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "公开样题不作为私有计分集行，suite规模与所选单条问题分开。",
+          "中文解析解释任务事实与考查边界，不编造法律/税务结论。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vals-ai/legal-research-bench/6b66bab86e73e138981ac2df6d00bb7f2b6f20bf/data/public.json"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1448 字符附近 · license",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vals-ai/legal-research-bench/6b66bab86e73e138981ac2df6d00bb7f2b6f20bf/data/public.json"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5条官方不计分public sample可切换，原完整question与父级版本层级保留；旧P-001复原至同一ID，checks/rubric没有转载。",
+        "url": "https://raw.githubusercontent.com/vals-ai/legal-research-bench/main/data/public.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/vals-ai/legal-research-bench/main/data/public.json",
+          "https://github.com/vals-ai/legal-research-bench/blob/main/README.md",
+          "https://raw.githubusercontent.com/vals-ai/legal-research-bench/main/LICENSE",
+          "https://www.vals.ai/benchmarks/legal_research",
+          "https://raw.githubusercontent.com/vals-ai/legal-research-bench/6b66bab86e73e138981ac2df6d00bb7f2b6f20bf/data/public.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 public.json 顶层 dataset_name / dataset_version 与 tests 的 P-001 至 P-005",
+        "finding": "逐 ID 对照五条本地 raw。完整 question 与同一顶层版本保留，五条都在正式发布的公开样本表；站内未保留 checks 或 rubric。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/vals-ai/legal-research-bench/6b66bab86e73e138981ac2df6d00bb7f2b6f20bf/data/public.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "All-Pass",
+        "description": "All-Pass 要求全部必需 rubric 条目通过且引用来源核验通过，才将该题计为正确；另报加权部分得分。官方当前流程使用 LLM 评委，具体版本随评测配置核对。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/legal_research"
+        ]
+      },
+      "observed": {
+        "location": "官方 Version 2 页 Methodology、Weighted vs All-Pass 与来源核验",
+        "finding": "All-Pass 要求题目适用的必需准则全过并通过引用核验，另行报告加权部分分；当前配置指明 GPT 5.4 裁判。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/legal_research"
+      ],
+      "reason": null
+    }
+  ]
+}

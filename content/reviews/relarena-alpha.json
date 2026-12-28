@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "relarena-alpha",
+  "reviewedAt": "",
+  "contentSha256": "8fef1949ecf84e058b22f9b7737df1912db0f895281c685846594db6707fff1a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一套带时间戳、靠 ID 关联的多张数据表，让它预测某时间点之后实体会发生什么，再用统一规则打分排名。",
+        "task": "用历史关系表预测未来窗口里的实体结果，如车手未来 30 天是否有未完赛记录。",
+        "sourceUrls": [
+          "https://star-project.stanford.edu/relarena-alpha/",
+          "https://arxiv.org/html/2608.16319v3",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题、摘要与第2.1节",
+        "finding": "论文 v3 标注 2026-10-30，作者含 Prior Labs 与 Stanford；RelArena-α 是 RelBench v1 上的统一评测框架。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2608.16319v3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "实体 ID、预测锚点、带时间戳和外键的多张关系表，以及对应训练标签。",
+        "output": "为每个实体与锚点输出分类概率或回归预测。",
+        "environment": "在 RelBench v1 数据上运行；调参与最终测试采用各自的数据库截断时点。",
+        "sourceUrls": [
+          "https://star-project.stanford.edu/relarena-alpha/",
+          "https://github.com/PriorLabs/relarena/blob/acb8cae5d73f756468a7ef2fbefb536719c839f4/docs/temporal-validation.md",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 6210 字符附近 · prediction",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://star-project.stanford.edu/relarena-alpha/"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "RelArena-α 定义比较协议，底层关系表与任务划分由 RelBench v1 提供。",
+        "disclosure": "partial",
+        "scale": [
+          "论文比较覆盖 7 个数据库的 21 个任务。"
+        ],
+        "splits": [
+          "F1 数据库验证时点为 2005-01-01、测试时点为 2010-01-01；不是逐行都使用同一个锚点。"
+        ],
+        "fields": [
+          "driver-dnf 的 Parquet 字段为 date、driverId、did_not_finish。测试输入交给模型前隐藏目标列，不等于发布的文件不含标签。"
+        ],
+        "files": [
+          "固定版本的 driver-dnf 验证表 566 行、测试表 702 行；另有训练表、任务定义和底层关系表。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2608.16319v3",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/manifest.yaml",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1098 字符附近 · tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2608.16319v3"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从 RelBench v1 获取任务和关系表；RelArena 自身不分发这些底层数据。"
+        ],
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1",
+        "sourceUrls": [
+          "https://arxiv.org/html/2608.16319v3",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf"
+        ]
+      },
+      "observed": {
+        "location": "论文 Evaluation datasets 与 RelBench v1 任务文件树",
+        "finding": "RelArena 评测以 RelBench v1 的任务及关系表为输入，底层数据由 RelBench 的 Hugging Face 发布，指定 driver-dnf 有对应文件路径。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2608.16319v3",
+        "https://huggingface.co/datasets/stanford-star/relbench-v1",
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "RelBench 贡献的格式、任务定义、划分和统计为 CDLA-Permissive-2.0；底层数据库沿用原始来源条款。",
+        "scope": "站内解释公开任务和评测方法，不转载 F1 原始关系数据或逐行记录。",
+        "boundaries": [
+          "作者统计表的 F1 许可备注写的是 Ergast 数据库图片，不据此推定整个历史快照的转载条件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/LICENSE.md",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/STATS/databases.parquet",
+          "https://arxiv.org/html/2608.16319v3"
+        ]
+      },
+      "observed": {
+        "location": "RelBench 固定 LICENSE.md 数据贡献段；RelArena-α 论文发布声明",
+        "finding": "RelBench 自有格式、任务定义、划分及统计采用 CDLA-Permissive-2.0，底层数据按各来源条款。论文明确项目运行时从上游取得数据库；站内未复制 F1 记录。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/LICENSE.md",
+        "https://arxiv.org/html/2608.16319v3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "license-pending",
+        "reason": "可查作者公开的 F1 测试记录。本站不转载逐行标签或关系历史，只列任务、评分口径与作者的协议示意。",
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml",
+          "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/LICENSE.md"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · relarena-alpha / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "按任务评分、跨任务用 Elo 比较",
+        "description": "分类任务使用 AUROC，回归任务使用目标原单位的平均绝对误差（MAE）。按各任务分数进行两两比较，再汇总为 Elo，单任务 MAE 不归一化。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://star-project.stanford.edu/relarena-alpha/",
+          "https://arxiv.org/html/2608.16319v3",
+          "https://arxiv.org/html/2608.16319v3#A4.T4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文附录 D，第450-451行；项目页 Elo 说明",
+        "finding": "分类用 AUROC（越高越好），回归用原单位 MAE（越低越好）；逐任务结果用于两两比较并计算 Elo。卡片“方向混合”准确。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2608.16319v3",
+        "https://arxiv.org/html/2608.16319v3#A4.T4"
+      ],
+      "reason": null
+    }
+  ]
+}

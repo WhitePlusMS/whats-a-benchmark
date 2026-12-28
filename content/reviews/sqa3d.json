@@ -1,0 +1,174 @@
+{
+  "benchmarkId": "sqa3d",
+  "reviewedAt": "",
+  "contentSha256": "93fd26d52019828d73db8ccd4b7f95adec44e98d8f2383b8207109152ab73c23",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个三维房间和一句描述它站在哪儿、面朝哪边的话，让它先判断自己的位置，再回答身边物体、怎么走等问题。",
+        "task": "给定 ScanNet 三维室内场景与一段描述智能体当前位置及朝向的自然语言情境（`situation`），要求智能体先推断自身在三维空间中的位姿视角，再据此回答关于周围环境的空间关系、导航、常识与多跳推理问题。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2210.07474",
+          "https://sqa3d.github.io/",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3 任务定义；项目页 Overview",
+        "finding": "模型得到 ScanNet 室内三维场景和自然语言描述的自身位置与朝向，再以推断出的视角回答空间问题。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2210.07474",
+        "https://sqa3d.github.io/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "ScanNet 三维室内场景上下文（3D 点云、第一视角视频或 BEV 俯视图）、第一人称情境描述（`situation`）以及情境相关英文问题（`question`）。",
+        "output": "问答轨道输出对应问题答案文本；情境定位轨道输出智能体三维坐标 `position`（x/y/z 米）与旋转四元数 `rotation`（x/y/z/w）。",
+        "environment": "支持 3D 点云（ScanQA 基线）、视频（ClipBERT）、俯视图（MCAN）及纯文本场景描述（LLM 零样本）多模态评测；问答与情境定位均已纳入官方排行榜。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/localization.md",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/benchmarking_leaderboard.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；仓库 assets/dataset.md 第10–35、44–75行",
+        "finding": "原始任务以三维场景上下文、文字情境和问题为依据输出答案；仓库文档列出问答及位置、旋转标注。多种模态输入与定位排行榜未完整证实。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "Zenodo sqa_task.zip（v1_balanced）包含 33,403 道情境问答与 6,825 个唯一情境，基于 650 个 ScanNet 室内场景构建。",
+        "disclosure": "complete",
+        "scale": [
+          "v1 Balanced 全集实测共 33,403 道问答（6,825 个唯一情境、约 20.4k 条含改写情境描述），覆盖 650 个 ScanNet 室内场景与 706 个标准答案类别（answer_dict.json）。"
+        ],
+        "splits": [
+          "train（26,623 题）、val（3,261 题）与 test（3,519 题），每个划分均配对提供 `v1_balanced_questions_*_scannetv2.json` 与 `v1_balanced_sqa_annotations_*_scannetv2.json`。"
+        ],
+        "fields": [
+          "question 文件含 scene_id、situation、alternative_situation、question、question_id；annotation 文件含 question_id、scene_id、answer_type、answers、position（x/y/z）、rotation（_x/_y/_z/_w）。"
+        ],
+        "files": [
+          "Zenodo 7792397 提供 sqa_task.zip（含 balanced 问答及 answer_dict.json）、localization_task.zip、ScanQA_format.zip 与 answer_counter.json。"
+        ],
+        "sourceUrls": [
+          "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 396 字符附近 · questions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "sqa_task.zip 等全部情境文本、位姿与问答标注已在 Zenodo 公开直链下载；对应 650 个场景的 ScanNet v2 原始三维点云、视频与扫描网格须按 ScanNet 官方条款申请授权后获取。"
+        ],
+        "url": "https://zenodo.org/records/7792397",
+        "sourceUrls": [
+          "https://zenodo.org/records/7792397",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md"
+        ]
+      },
+      "observed": {
+        "location": "Zenodo 7792397 → Files、Rights；固定 SQA3D README → Data Preparation",
+        "finding": "Zenodo 公开列出情境、问答和位姿标注包 sqa_task.zip。作者 README 将底层 ScanNet 场景的获取单列，并要求按 ScanNet 路径取得授权。"
+      },
+      "evidence": [
+        "https://zenodo.org/records/7792397",
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/dataset.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CC-BY-4.0（数据）+ Apache-2.0（代码）· SilongYong/SQA3D README 与 Zenodo 7792397 声明 sqa_task 标注采用 CC-BY-4.0，仓库代码采用 Apache-2.0；ScanNet 底层场景另受其原条款约束。",
+        "scope": "从 Zenodo sqa_task.zip 提取 val 与 test 划分各 1 条 CC-BY-4.0 情境描述、三维位姿（position/rotation）与问答 JSON 记录进行展示。",
+        "boundaries": [
+          "不转存或再分发任何 ScanNet 原始三维点云（.ply）、视频或渲染图像文件。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/README.md",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LICENSE",
+          "https://zenodo.org/records/7792397"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供从 Zenodo sqa_task.zip 解包提取的 val 与 test 两条合并后的 CC-BY-4.0 情境问答记录（含 situation、position、rotation 与答案标注），三维场景扫描留待 ScanNet 官方路径加载。",
+        "url": "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1",
+        "sourceUrls": [
+          "https://zenodo.org/records/7792397/files/sqa_task.zip?download=1"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · sqa3d / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "问答 Top-1 准确率（EM / GPT-Match）与情境定位阈值准确率",
+        "description": "QA 轨道报告 test 集 Top-1 分类/精确匹配准确率（`Acc (top-1)`，原论文最佳 3D 基线 47.20%、人类 90.06%），零样本 LLM 评测脚本另支持字符串规范化匹配与 `--use_gpt_metric`；定位轨道报告水平面距离 `Acc@0.5m`、`Acc@1.0m` 与 z 轴朝向角 `Acc@15°`、`Acc@30°`。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/benchmarking_leaderboard.md",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/LLM/eval_sqa3d_llm.py",
+          "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/utils/localization_metric.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 939 字符附近 · Metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SilongYong/SQA3D/a98da8fda65f81f614bdfed48c27aae34975c566/assets/benchmarking_leaderboard.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

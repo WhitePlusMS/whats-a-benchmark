@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "mathvision",
+  "reviewedAt": "",
+  "contentSha256": "a0d6238fa9a598c2af0a75a928024b1d419f1853ff9b0ebafd73eaa51e532048",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题目来自真实数学竞赛，每题都要看图；给 AI 图和题面，让它算出数值或选出选项，再和标准答案比对。",
+        "task": "结合题目图像和文本求解数学问题。",
+        "sourceUrls": [
+          "https://github.com/YerongLi/MathVision",
+          "https://arxiv.org/abs/2402.14804"
+        ]
+      },
+      "observed": {
+        "location": "论文 §1、§4.1 与附录 B，官方 README Overview",
+        "finding": "题目选自真实数学竞赛，均置于视觉情境。包含开放式题和选择题，模型根据图文解题，答案与验证后的唯一标准答案比较。"
+      },
+      "evidence": [
+        "https://github.com/YerongLi/MathVision",
+        "https://arxiv.org/abs/2402.14804"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "数学竞赛题目文字及关联图像；部分题目提供选项。",
+        "output": "根据题目要求给出数值、表达式或选择答案，结合图中信息推理。",
+        "environment": "官方 test 包含 3,040 题，testmini 为 304 题子集；比较时须区分划分和评测方法。",
+        "sourceUrls": [
+          "https://github.com/YerongLi/MathVision"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Introduction、Accuracy scores、Evaluation，仓库 models、data 与论文所链提示",
+        "finding": "模型输入竞赛图文题，部分题带选项。开放题回答数值或表达式，选择题返回选项。全量 test 有 3,040 题，testmini 有 304 题，比较结果需匹配划分和提示配置。"
+      },
+      "evidence": [
+        "https://github.com/YerongLi/MathVision"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "test 3,040 题，16 个数学领域，5 个难度等级。",
+        "disclosure": "complete",
+        "scale": [
+          "test 3,040 题，16 个数学领域，5 个难度等级。"
+        ],
+        "splits": [
+          "test：3,040 题，覆盖 16 个学科、5 个难度。",
+          "testmini：test 的 304 题子集，16 个学科各 19 题，作者用它开展人工对照；不能与 test 分数混比。"
+        ],
+        "fields": [
+          "id",
+          "question",
+          "options",
+          "image",
+          "answer",
+          "solution",
+          "level",
+          "subject"
+        ],
+        "files": [
+          "data/test.jsonl 与 data/testmini.jsonl 保存题目字段；images/ 存放配套图像。"
+        ],
+        "sourceUrls": [
+          "https://github.com/YerongLi/MathVision",
+          "https://huggingface.co/datasets/MathLLMs/MathVision",
+          "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+          "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "官方数据说明；固定 data/test.jsonl、data/testmini.jsonl",
+        "finding": "固定 test 实数 3,040 条，subject 共 16 类，发布方列五级难度。固定 testmini 304 条，逐 subject 分组均为 19 条；是选择子集。",
+        "scaleNumbers": [
+          "3040",
+          "16",
+          "5"
+        ]
+      },
+      "evidence": [
+        "https://github.com/YerongLi/MathVision",
+        "https://huggingface.co/datasets/MathLLMs/MathVision",
+        "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+        "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按数据行的 image 字段获取同题图像，按 test 或 testmini 单独评估。"
+        ],
+        "url": "https://huggingface.co/datasets/MathLLMs/MathVision",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathLLMs/MathVision"
+        ]
+      },
+      "observed": {
+        "location": "MathVision Hugging Face 数据卡 → Dataset Structure、Viewer",
+        "finding": "公开数据按 test 与 testmini 分开提供，行内 image 字段关联同题图像；运行时据所用 split 单独汇总。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathLLMs/MathVision"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "数据卡标注 MIT；竞赛题原始素材可能涉及第三方权利。",
+        "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
+        "boundaries": [
+          "题目依赖图像，单独展示文字和答案无法完整复现；图像的第三方权利须另行核实。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathLLMs/MathVision"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 数据集页许可栏及记录；论文第2页第98行",
+        "finding": "数据集页标注MIT，查看器展示题目字段及图片路径；但该许可是否覆盖竞赛原题图像未证实，不能据此确认案例图片可按MIT复用。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MathLLMs/MathVision"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两道真实题均提供作者仓库的同题图像直链；题图与竞赛上游权利独立，不在本站复制。",
+        "url": "https://huggingface.co/datasets/MathLLMs/MathVision/blob/11fe880400c565c9ce3674c458227973f85452d8/data/test-00000-of-00001-3532b8d3f1b4047a.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MathLLMs/MathVision",
+          "https://huggingface.co/datasets/MathLLMs/MathVision/blob/11fe880400c565c9ce3674c458227973f85452d8/data/test-00000-of-00001-3532b8d3f1b4047a.parquet",
+          "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/test.jsonl",
+          "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 testmini-46（37 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/mathllm/MATH-V/96ba562222af7a3206b6c3cdd0cd63df1e963971/data/testmini.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "准确率",
+        "description": "原版先提取最终答案，再将选项标签、选项值或可等价的数学答案与参考标注比较，报告整体及分学科、分难度准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/YerongLi/MathVision",
+          "https://github.com/mathllm/MATH-V/blob/96ba562222af7a3206b6c3cdd0cd63df1e963971/evaluation/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交 evaluate.py 第367–385、424–432、435–487行",
+        "finding": "固定评分脚本提取模型答案，与参考标签或选择项文本判等，并报告总体及分类准确率；准确率越高越好。卡片描述与脚本大体一致。"
+      },
+      "evidence": [
+        "https://github.com/mathllm/MATH-V/blob/96ba562222af7a3206b6c3cdd0cd63df1e963971/evaluation/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

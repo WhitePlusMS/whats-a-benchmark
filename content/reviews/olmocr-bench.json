@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "olmocr-bench",
+  "reviewedAt": "",
+  "contentSha256": "5bd9b1f920680336d671bd9cab3fe9870094db7193d84c94149b94158ff8307a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把 PDF 页面转成 Markdown，检查漏字、页眉页脚混入、阅读顺序以及公式和表格是否正确。",
+        "task": "将 PDF 页面转为可读文本或 Markdown，保留页面中的公式、表格和阅读顺序。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
+          "https://github.com/allenai/olmocr"
+        ]
+      },
+      "observed": {
+        "location": "Ai2 olmOCR-bench README 的 Pipeline 与 test types",
+        "finding": "输入 PDF 页面并产出可读文本或 Markdown，内容检查涵盖漏字、页眉页脚、阅读顺序、公式与表格。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "含文字、公式和表格的 PDF 页面。",
+        "output": "保留原有内容与结构的 OCR 输出。",
+        "environment": "按页面运行已登记的单元检查，公式和表格分别按各自的规则判定。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
+          "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方数据卡第153、182–187行",
+        "finding": "官方定义为将 PDF 文档转成 Markdown，并测文本存在/缺失、阅读顺序、表格邻接和公式符号位置；卡片概述基本吻合，但“输出保留原有内容与结构”不能视为全页完整性保证。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "Ai2 发布按页面关联的 PDF 输入和 JSONL 验收记录。",
+        "disclosure": "complete",
+        "scale": [
+          "固定版本含 1,403 份 PDF 和 7,019 条 JSONL 记录，其中 7,010 条为内容检查，9 条为显式基础检查。"
+        ],
+        "splits": [
+          "公开评测用例按文档难点分组，例如 arxiv_math、table_tests；不是训练／验证划分。"
+        ],
+        "fields": [
+          "pdf",
+          "page",
+          "id",
+          "type",
+          "max_diffs",
+          "math"
+        ],
+        "files": [
+          "bench_data/arxiv_math.jsonl",
+          "bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+          "bench_data/table_tests.jsonl：表格单元格、相邻位置和可选标题关系。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
+          "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方数据卡第123–145、153、160–181行",
+        "finding": "总量确为1,403份PDF和7,010项检查；公开分类是七类文档源/测试类型，官方配置称其为 split，但无训练/验证划分证据。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/olmOCR-bench",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Ai2 Hugging Face PDF/JSONL 下载与代码仓库",
+        "finding": "官方公开按页面关联的 PDF 输入和 JSONL 评测检查，可下载数据或查看作者的评分程序。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/olmOCR-bench",
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "页面 CC BY 4.0；标注 ODC BY 1.0",
+        "scope": "保留 CC BY 4.0 的公式裁切；两条单元检查按 ODC BY 1.0 标注来源。新增表格 PDF 只外链。",
+        "boundaries": [
+          "不将这一页的许可推及其他 PDF。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2502.15977v1",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
+          "https://opendatacommons.org/licenses/by/1-0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1199",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两条真实验收记录可分别对照完整输入 PDF，展示公式保留和表格布局检查。",
+        "url": "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/tables/b5c5b8661b5a272e7a175cdb20d49e67ba0d_pg4.pdf"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · 固定 JSONL 公式检查",
+        "finding": "固定脚本若某 PDF 没有 baseline 则添加 page=1 基础测试，然后以各测试得分之和除实际测试数。多份生成时每个测试先按生成平均。数据卡包含相对阅读顺序软匹配，固定 arxiv_math 和 table_tests 文件均实际读到对应检查类型。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "单元检查通过率",
+        "description": "按原始验收记录逐条判通过。公式在文本匹配后可用渲染匹配回退；表格按 Markdown 或 HTML 的单元格与邻接关系判定，不要求输出与参考文件逐字一致。评分脚本默认会为缺少基础检查的 PDF 补查。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
+          "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据卡第182–187行；指定 tests.py 页面已打开但代码正文未成功呈现",
+        "finding": "数据卡逐项描述检查类别，支持卡片所述关系型验收；但所给代码页面未能从打开内容核实统一“通过率”聚合及高分方向，不能确认该指标完整定义。"
+      },
+      "evidence": [
+        "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "benchmarkId": "loca-bench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "d5c611e3c1bd1bbfc00f519ccb89202f7d7a6d2e300a0bded1692a793a537101",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "保持任务不变，逐渐增加模拟邮件、日历和表格中的信息量，观察 AI 还能否顺利完成工作。",
+        "task": "用工具探索环境、整合读取到的信息，生成指定文件或更新环境状态。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.07962",
+          "https://arxiv.org/html/2602.07962v1"
+        ]
+      },
+      "observed": {
+        "location": "LOCA-bench 论文 v1 摘要和环境扩张定义",
+        "finding": "保持任务语义及目标固定，通过模拟工具环境增加长上下文信息量，代理查询、整合后交付文件或改写环境状态。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.07962v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "固定任务指令及模拟服务或工作区，例如 Canvas、邮件和考试安排表。",
+        "output": "按题目要求交付文件或修改模拟环境，结果由任务校验器检查。",
+        "environment": "模拟服务用不同随机种子生成环境状态；8K 至 256K 指参考工具输出的环境描述长度，不是固定输入长度。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.07962",
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/canvas_arrange_exam_s2l/canvas_arrange_exam_s2l.py",
+          "https://arxiv.org/html/2602.07962v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§2、§3；考试环境源码TASK_INSTRUCTION",
+        "finding": "论文描述工具代理探索环境并按任务交付；固定考试指令要求读取Canvas/邮件并填写exam_schedule.xlsx，和卡片所述相符。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/canvas_arrange_exam_s2l/canvas_arrange_exam_s2l.py",
+        "https://arxiv.org/html/2602.07962v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文使用 15 项种子任务、7 档环境描述长度和每档 5 个随机种子，共 525 个生成实例。",
+        "disclosure": "partial",
+        "scale": [
+          "15 项种子任务；每档 75 个实例，共 525 个实例。",
+          "7 档环境描述长度：8K、16K、32K、64K、96K、128K、256K；每档 5 个随机种子。"
+        ],
+        "splits": [
+          "论文实验为 7 个环境长度组，每组 75 个实例；不是训练、验证和测试切分。"
+        ],
+        "fields": [
+          "name",
+          "env_class",
+          "env_params"
+        ],
+        "files": [
+          "final_256k_set_config.json"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.07962",
+          "https://github.com/hkust-nlp/LOCA-bench",
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json",
+          "https://arxiv.org/html/2602.07962v1"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 §3 LOCA-bench Construction / Task Configurations，固定 256K 配置旧独立计数",
+        "finding": "15 种种子任务，在 8K、16K、32K、64K、96K、128K、256K 七档分别取五个随机配置，每档 75、合计 525。固定 256K 配置有 75 项并用 name、env_class、env_params 定义。",
+        "scaleNumbers": [
+          "15",
+          "75",
+          "525",
+          "7",
+          "8",
+          "16",
+          "32",
+          "64",
+          "96",
+          "128",
+          "256",
+          "5"
+        ]
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json",
+        "https://arxiv.org/html/2602.07962v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者公开任务配置、生成器和评测脚手架；模拟工作区由环境配置生成。"
+        ],
+        "url": "https://github.com/hkust-nlp/LOCA-bench",
+        "sourceUrls": [
+          "https://github.com/hkust-nlp/LOCA-bench"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 Preset Configurations、环境及评估说明",
+        "finding": "仓库开放预设任务配置、环境生成实现和评测运行脚手架，长度和种子等参数由任务配置决定。"
+      },
+      "evidence": [
+        "https://github.com/hkust-nlp/LOCA-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT License\n\nCopyright (c) 2025 LOCA-bench Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "scope": "仅展示已核对的记录节选和原始字段。",
+        "boundaries": [
+          "不得将仓库代码许可自动推及所有第三方输入及评测材料。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/LICENSE",
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 LICENSE 全文；final_256k_set_config.json configurations 的零基行 0、40；同提交 Canvas 环境源码 TASK_INSTRUCTION",
+        "finding": "固定提交的 MIT 全文与卡片记录一致，版权人为 2025 LOCA-bench Contributors。站内两条配置仅投影 name、env_class、env_params，三个字段及各参数和固定配置的 seed 42 记录逐项一致；第三条是同提交环境源码的任务指令节选。此处覆盖仓库自身的配置与任务指令，外部输入及生成材料权利按各自来源核查。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/LICENSE",
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "查看两类实际任务的固定配置或源码指令：整理考试安排、计算销售增长率。配置节选不是一次模型运行结果。",
+        "url": "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json",
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/canvas_arrange_exam_s2l/canvas_arrange_exam_s2l.py",
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/excel_market_research_s2l/excel_market_research_s2l.py"
+        ]
+      },
+      "observed": {
+        "location": "固定源码的 CanvasArrangeExamS2LEnv 与 ExcelMarketResearchS2LEnv 的 TASK_INSTRUCTION；final_256k_set_config.json",
+        "finding": "两类本地案例可定位到固定源代码的任务指令和配置，分别整理考试安排和按市场数据计算销售增长，展示配置和指令节选。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/task-configs/final_256k_set_config.json",
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/canvas_arrange_exam_s2l/canvas_arrange_exam_s2l.py",
+        "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/excel_market_research_s2l/excel_market_research_s2l.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "任务通过对应环境校验即记成功，按配置组统计成功率；榜单比较模型与所用上下文管理方式的组合。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.07962",
+          "https://arxiv.org/html/2602.07962v1",
+          "https://loca-bench.github.io/",
+          "https://raw.githubusercontent.com/hkust-nlp/LOCA-bench/8b6fac49d9edd92922593e703b74ea255357c3ec/gem/envs/excel_market_research_s2l/excel_market_research_s2l.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§3.1 Evaluation Metrics",
+        "finding": "论文按最终状态与真值比较，成功记1、失败记0，报告平均准确率；卡片的成功率及越高越好方向吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.07962v1"
+      ],
+      "reason": null
+    }
+  ]
+}

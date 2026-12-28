@@ -1,0 +1,201 @@
+{
+  "benchmarkId": "full-duplex-bench",
+  "reviewedAt": "",
+  "contentSha256": "8a3000efea6da9f8f9dba127c38e8cb44ab0207b85f2d4265a2e0dab2040b75b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "放一段用户说话的录音，看 AI 会不会在句中停顿处抢话、该附和时附和、用户说完及时接上，被打断后能否回到正题。",
+        "task": "在可重叠的双向语音互动中评估暂停、反馈、轮次转换及用户打断等行为。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.04721",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · arXiv 摘要与第 III 节",
+        "finding": "论文标题、作者与 2025-03-06 日期吻合；原论文描述四项互动行为。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.04721"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "v1 播放预录用户语音，包括半句停顿、自然结束、供模型附和的发言和合成打断。",
+        "output": "输出与输入时间同步的模型语音；判分读取接话行为、回应起点和打断后回答。",
+        "environment": "v1 和 v1.5 为固定录音驱动的静态评测，用时间对齐的转写判断说话事件；v2 的实时多轮协议不是本版。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.04721",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 68 字符附近 · Submit",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.04721"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者仓库区分离线静态 v1/v1.5 数据评测与实时 v2、含真实口语不流畅语音的 v3；后续版在任务和协议上有扩展。数据入口与论文 v1 首发日期不是同一版本锚点。",
+        "disclosure": "partial",
+        "scale": [
+          "v1 现行清单：CANDOR 停顿 216 段、平滑接话 119 段；ICC 附和 55 段；合成打断 200 段、合成停顿 137 段。首版论文的 CANDOR 抽样数不同。"
+        ],
+        "splits": [
+          "官方仓库列出 v1/v1.5 离线数据目录，另记录 v1.5 数据发布。",
+          "官方仓库称 v3 代码及数据于 2026-05-20 公开；v3 不是原论文 v1 数据。",
+          "v1 当前发布的 CANDOR 停顿处理 216 段、平滑接话 119 段；此处是现行可申请子集数量，不是首版论文最初抽样数。"
+        ],
+        "fields": [
+          "input.wav：用户语音输入",
+          "output.wav：评测时生成、与输入同步的模型输出",
+          "output.json：模型输出的时间戳转写"
+        ],
+        "files": [
+          "各 v1 子集分目录保存 input.wav 与任务对应的 JSON 标注；合成打断另有 interrupt.wav。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.04721",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README → News、版本目录；v1_v1.5/dataset/README.md → 数据表、文件结构、Data Access；原论文首版数据表",
+        "finding": "现行 v1 清单包含 216 段停顿、119 段平滑接话、55 段 ICC 附和及 200 段合成打断和 137 段合成停顿。每项留 input.wav 和任务标注，合成打断另有 interrupt.wav，运行生成同步输出语音和时间戳转写。后续发布保留 v1/v1.5 的独立目录。",
+        "scaleNumbers": [
+          "1",
+          "216",
+          "119",
+          "55",
+          "200",
+          "137"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.04721",
+        "https://github.com/DanielLin94144/Full-Duplex-Bench",
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset",
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "非 CANDOR 子集由作者网盘提供；引用结果需注明版本、子集和评分协议。",
+          "v1 的 CANDOR 停顿和接话子集现须向 BetterUp 申请，其他子集及版本仍按作者目录取用。"
+        ],
+        "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.04721",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/tree/main/v1_v1.5/dataset",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+          "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
+        ]
+      },
+      "observed": {
+        "location": "作者 v1_v1.5 数据 README → Data Access、下载链接；BetterUp CANDOR 数据页的访问条款",
+        "finding": "非 CANDOR 子集由原作者通过列出的目录下载。CANDOR 的停顿和接话转由 BetterUp 提供，需提出访问申请，运行记录仍应写明版本和子集。"
+      },
+      "evidence": [
+        "https://github.com/DanielLin94144/Full-Duplex-Bench",
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+        "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "作者仓库 CC BY-NC 4.0 不适用于 CANDOR 子集；CANDOR 按 BetterUp 条款授权，未经其书面许可不得再分发。",
+        "scope": "仅展示任务、评分口径和公开来源链接，不转载 CANDOR 原音频、转写及标注。",
+        "boundaries": [
+          "不使用仓库历史文件来替代 BetterUp 的授权入口；不据仓库代码或论文许可推定 CANDOR 音频可转载。",
+          "CANDOR 边界不覆盖其他合法分发的独立子集；使用其他子集须查各自许可。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.04721",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/LICENSE",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+          "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库固定 LICENSE；v1_v1.5 数据 README → Data Access、Licenses；BetterUp 条款",
+        "finding": "原仓库 CC BY-NC 4.0 与各外部子集分别适用。CANDOR 采用 BetterUp 独立书面许可，不能凭仓库里的旧文件分发音频、标注或转写；ICC 和合成子集按各自条款。本站只留任务说明和来源链接。"
+      },
+      "evidence": [
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/3e799c45a045256f47d5f1c9cda90157e2d2ec9e/LICENSE",
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+        "https://huggingface.co/datasets/betterup/candor-full-duplex-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "gated",
+        "reason": "CANDOR 停顿和接话录音须通过 BetterUp 申请，本站不转载。也可从下方来源打开 Kyutai 公布的 v1 合成停顿试听目录，这是独立复测，不是 AA 榜单的计分记录。",
+        "url": "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
+        "sourceUrls": [
+          "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access",
+          "https://huggingface.co/datasets/betterup/candor-full-duplex-bench",
+          "https://arxiv.org/abs/2503.04721",
+          "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling",
+          "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 作者数据 README 第 304–315 行",
+        "finding": "CANDOR 仅由 BetterUp 门控提供且受其语料许可约束；ICC遵循原始条款，合成子集按 MIT。卡片未列具体案例。"
+      },
+      "evidence": [
+        "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/dataset/README.md#data-access"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "轮次协调与重叠处理指标",
+        "description": "v1 按四类行为分开报分：停顿看抢话率，附和看出现频率与时序分布，接话看接管率及回应延迟，打断看能否重新接管、多久回应及回应是否贴题。后续版本另用各自指标。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.04721",
+          "https://github.com/DanielLin94144/Full-Duplex-Bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第 III-B 节及表 III",
+        "finding": "四类任务指标方向混合：TOR 依任务取低或高，JSD/延迟低较好，回应质量分高较好；频率不单调代表质量。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.04721"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "aa-decision-index-v2-1",
+  "reviewedAt": "",
+  "contentSha256": "c5afcf3710def05381b0c1256fdd0a7b147bde6321141e36011281d7de32aaa9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把文档、对话或知识题连同问题交给 AI，让它挑一个答案并给每个选项概率；换种问法再问，看选择和信心是否稳定。",
+        "task": "完成文档决策和抽取、工作文档判断、工具调用选择、知识与推理选择，并测试等义变换下的决定和概率是否稳定。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方方法页第29–45、374–380行",
+        "finding": "官方页确认 Decision Index v2.1，由六项评测组成；卡片身份、发布方及版本相符。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "state 文本和选择题、评分题或是非题；每项有自己的文档、问题和选项规则。",
+        "output": "决策 API 或 LLM 结构化 JSON 为所有选项/评分级别提供概率，或提供 yes 概率；不是仅输出选项字母。",
+        "environment": "每个任务的全部问题在一次调用回答；LLM 使用固定系统提示和 structured outputs，概率归一化，格式不合规时再请求一次。Paperclip 每文档分决策和抽取两次请求。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方方法页第46–54行",
+        "finding": "state 加选择、评分或是非题；输出包含各选项概率或 yes 概率。卡片所述结构化概率契约相符。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "六个组成项没有统一可下载题库；Paperclip、Omniscience-Decision 与 AA-Symmetry 标记私有，公开上游数据还需按 AA 过滤及改题规则区分。",
+        "disclosure": "partial",
+        "scale": [
+          "AA-Paperclip｜30%：1,500 私有文档，简历、票据/发票、AI/ML 论文各 500。每文档 5 决策＋10 抽取答案，两次任务请求，共 3,000 请求；并非 3,000 独立文档。",
+          "EvalSafe-O*NET-AA｜15%：150 合成职场文档 ×50 问题 =7,500；仅保留两个参考模型最可能答案一致的 6,582 题，排除不一致、平局或缺答的 918 题。参考共识不是人工 ground truth。",
+          "When2Call｜10%：原 test 3,652 中移除 229 个存在补充信息歧义的任务，使用 3,423 题；每题四类回复是直接回答、调工具、询问更多信息、无法回答。",
+          "AA-Omniscience-Decision v1.1｜15%：500 私有题，四个答案加拒答选项。保留 v1.0 的题目和正确答案，改变拒答措辞。",
+          "HLE-MultiChoice v1.1｜15%：从 v1.0 的 513 纯文本选择题中移除四个已占满 A–Z 的题，保留 509 题并新增拒答选项；不是完整 HLE。",
+          "AA-Symmetry v1.1｜15%：120 基础题生成 460 个等义表述，三组各 40：在 state 中重排选项、改写选项、否定问题。v1.0 为 440 表述，不能沿用旧数量。"
+        ],
+        "splits": [
+          "私有集合与上游 test 子集混合；指数本身无独立 train/test split。",
+          "WildGuardTest 只属于指数 v1.0：从 1,725 test 行选 835 行，要求三位标注员在三种标签上全同意，并排除持续触发拒答的问题；v2 起不再直接加权。"
+        ],
+        "fields": [
+          "state、题目、选项/评分级别/yes-no、各选项概率；不同分项分别保留其参考答案或等义映射。"
+        ],
+        "files": [
+          "官方方法页列出 When2Call 的 229 个排除 ID，以及 HLE-MultiChoice 的 4 个移除 ID；本轮未下载或复现全套过滤后数据。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/",
+          "https://artificialanalysis.ai/evaluations/aa-paperclip",
+          "https://artificialanalysis.ai/evaluations/evalsafe-onet-aa",
+          "https://artificialanalysis.ai/evaluations/when2call",
+          "https://artificialanalysis.ai/evaluations/aa-omniscience-decision",
+          "https://artificialanalysis.ai/evaluations/hle-multichoice",
+          "https://artificialanalysis.ai/evaluations/aa-symmetry",
+          "https://artificialanalysis.ai/evaluations/wildguardtest"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Paperclip 官方页第14–20行；方法页第338–360行",
+        "finding": "Paperclip 1,500 文档、3,000 请求，及 O*NET 6,582 题等有官方支持；未发现统一指数 train/test 划分。卡片的其余分项逐项规模未全核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "方法、分项榜单与过滤规则公开；私有题库不能从网页可访问推断可下载。",
+          "本轮亲自读取方法及七个分项入口，未读取完整数据文件，也未复现评测。",
+          "EvalSafe 上游数据与 WildGuardMix（wildguardtest 配置）入口见下方来源；不能把上游原始集当作 AA 已过滤版本。"
+        ],
+        "url": "https://artificialanalysis.ai/methodology/decision-index/",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/",
+          "https://huggingface.co/datasets/typesafeAI/evalsafe-onet",
+          "https://huggingface.co/datasets/allenai/wildguardmix"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · Paperclip 官方页第142–150行；方法页第367–370行",
+        "finding": "官方公开展示 Paperclip 案例并标明答案键私有；方法页称部分上游数据许可，但未核实卡片列出的各数据许可及衍生修改再发布范围。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "各组成项许可不同：方法页标 EvalSafe 原数据 Apache-2.0、When2Call CC BY 4.0、WildGuardMix ODC-BY；这些声明不自动覆盖 AA 的全部修改、私有题库与其他材料。",
+        "scope": "本站中文概述方法、规模和版本边界，不转载未获授权的原题或回答。",
+        "boundaries": [
+          "AA-Paperclip、AA-Omniscience-Decision 与 AA-Symmetry 为私有集合。",
+          "本轮没有为 HLE 派生题或 AA-Symmetry 全量改写集核准再发布许可。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/"
+        ]
+      },
+      "observed": {
+        "location": "AA 方法页的 EvalSafe-O*NET-AA、When2Call、WildGuardTest、Paperclip、AA-Omniscience-Decision 和 AA-Symmetry 小节",
+        "finding": "方法页分别把 EvalSafe 上游标 Apache-2.0、When2Call 标 CC BY 4.0、WildGuardMix 标 ODC-BY；Paperclip 的文档与键、Omniscience-Decision 的题和 Symmetry 所依私有题另有访问边界。该页未授予本站再分发全部修改数据的权利。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "查看 AA-Paperclip 的官方公开案例：这是指数中一个分项的文档决策/抽取示例，不代表六项都公开。指数没有自有题库，本站不转载私有原题或编造替代题。",
+        "url": "https://artificialanalysis.ai/evaluations/aa-paperclip#example-tasks",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/",
+          "https://artificialanalysis.ai/evaluations/aa-paperclip#example-tasks"
+        ]
+      },
+      "observed": {
+        "location": "AA 方法页 → AA-Paperclip 分项；AA-Paperclip 评测页 → Example Tasks",
+        "finding": "Paperclip 页面明确个案之外的文档和答案键私有，公开展示其中一个文档任务及问题。该页是六个指数分项之一的例子，本站只给入口。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/",
+        "https://artificialanalysis.ai/evaluations/aa-paperclip#example-tasks"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "加权 Decision Score / Symmetry Score",
+        "description": "Decision Score：单题为 50×[1+c−(p−c)²]，c 为所选答案是否正确（1/0），p 为其概率；五项按题平均，Paperclip 例外按文档平均。五项 Decision Score 联合选择正确性与所选答案置信度：确定且正确为 100，确定且错误为 0，Omniscience/HLE 保留拒答概率并使分数趋向 50。Paperclip 每文档仅在全部 15 答案正确时算对，置信度取 15 个所选概率的乘积。Symmetry Score 以等义表述是否保持同一选择和高于随机基线的概率幅度计算；选项改变或真正缺失回答时得零，否则概率波动越小分越高。在 Symmetry 中，模型拒答或服务商拦截均算作已回答。同一题的所有表述都拒答得 1 分，只有部分表述拒答得 0 分。最后按六项权重汇总。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/decision-index/",
+          "https://artificialanalysis.ai/methodology/decision-index#symmetry"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 方法页第37–45、57–70、72–75行；分项页第19–20行",
+        "finding": "五项用 Decision Score，Symmetry 用 Symmetry Score，权重与卡片一致；官方明确分数越高越好。卡片对拒答、Paperclip 合并计分等说明有方法页支持。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/decision-index/",
+        "https://artificialanalysis.ai/methodology/decision-index#symmetry"
+      ],
+      "reason": null
+    }
+  ]
+}

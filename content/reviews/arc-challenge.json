@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "arc-challenge",
+  "reviewedAt": "",
+  "contentSha256": "35d2d9d9121b8e3fd764b087710c1bd74b0661e2876b917fb578d5ce879ac573",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 出中小学科学选择题，再从题库里挑出连检索和词频两种老办法都答错的题；只按选中选项对不对判分。",
+        "task": "阅读自然科学题干和备选项，选择原始答案标签；与ARC-AGI网格归纳任务没有同一题集关系。",
+        "sourceUrls": [
+          "https://allenai.org/data/arc",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+          "https://arxiv.org/abs/1803.05457v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；固定版 README 版本标识与数据集摘要",
+        "finding": "ARC 是 AI2 科学问答评测，论文称题集分 Challenge/Easy；卡片标明固定数据版本 210d026，与所查数据卡版本一致。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英文科学题干及choices.text/choices.label；选项标签应逐题读取，不能假定全为A–D。",
+        "output": "一个选项标签，与answerKey比对。",
+        "environment": "公开离线多项选择任务；few-shot、检索、工具或选项概率评分设置由实施者额外声明，不能混为统一配置。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版 README 字段说明及示例",
+        "finding": "题目字段含 question、choices.text、choices.label、answerKey；选择标签并与答案键比对符合数据结构。题库标签实际多样性未由可访问原始文件核实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "AI2 ARC 分为 Easy 和 Challenge；本卡仅介绍 Challenge。",
+        "disclosure": "complete",
+        "scale": [
+          "Challenge：train1119、validation299、test1172，共2590题。",
+          "原始ARC全体7787题包含Easy，不可当成本页测试规模。"
+        ],
+        "splits": [
+          "本配置包含 train、validation 和 test，站内样例来自 test。"
+        ],
+        "fields": [
+          "id、question、choices.text、choices.label、answerKey。"
+        ],
+        "files": [
+          "固定版 ARC-Challenge 分别提供 train、validation 与 test Parquet 文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
+          "https://arxiv.org/abs/1803.05457v1"
+        ]
+      },
+      "observed": {
+        "location": "AI2 ARC 原论文 v1 Table 1；固定 README 的 Dataset Splits、Features；固定三份 ARC-Challenge Parquet",
+        "finding": "固定 Challenge 三个划分分别是 train 1119、validation 299、test 1172，合计 2590。论文 ARC 全体 7787 含 Easy。Challenge 行包含 id、question、choices 两个子字段及 answerKey，样例引用固定 test。",
+        "scaleNumbers": [
+          "1119",
+          "299",
+          "1172",
+          "2590",
+          "7787"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
+        "https://arxiv.org/abs/1803.05457v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "无需登录；数据卡下可读取三个独立划分。"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "同一固定提交的 README 与 ARC-Challenge train、validation、test 三份 Parquet",
+        "finding": "三个固定文件均成功匿名读取，分别对应作者指定的训练、验证和测试划分。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "allenai固定数据卡声明CC BY-SA 4.0。",
+        "scope": "节选一条真实test记录，保留AI2/ARC来源及答案；中文题干整理作为改编同样采用CC BY-SA 4.0。",
+        "boundaries": [
+          "署名并标明中文改编；转载该改编需按相同许可共享。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+          "https://creativecommons.org/licenses/by-sa/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 87",
+        "finding": "从资料中检出许可标记 cc-by-sa-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示两条固定版 test 记录：一条使用字母标签（A–D），另一条使用数字标签（1–4），体现题库中混用标签的真实形态。",
+        "url": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "固定 ARC-Challenge test Parquet → Mercury_7175875、NYSEDREGENTS_2015_8_9；本地样例",
+        "finding": "固定测试文件两条案例的 ID、题文、选项结构、答案键都逐项匹配。一个使用字母选项标签，一个使用数字标签。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "多项选择准确率",
+        "description": "将预测选项与answerKey比较并在test上汇总；使用生成答案、选项对数概率或长度归一化时需另行标明，不能把不同推理设置的结果直接等同。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+          "https://arxiv.org/abs/1803.05457v1"
+        ]
+      },
+      "observed": {
+        "location": "AI2 ARC 论文 v1 evaluation 及固定数据卡 Dataset Structure",
+        "finding": "固定结构有候选标签和 answerKey；论文以测试正确率比较选项答案，匹配参考键计为正确，准确率越高越好。模型选择策略和分数汇总是独立环节，应记下所用生成或选项似然设置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+        "https://arxiv.org/abs/1803.05457v1"
+      ],
+      "reason": null
+    }
+  ]
+}

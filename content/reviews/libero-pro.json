@@ -1,0 +1,167 @@
+{
+  "benchmarkId": "libero-pro",
+  "reviewedAt": "",
+  "contentSha256": "da71aadeda3d9af17136316ecd1345fbfbeae9aaf85e0ab766da34f4beff51ff",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "改变物体、位置或指令等条件，观察机器人能否完成操作。评测支持单项扰动，也支持部分扰动组合。",
+        "task": "在 LIBERO 操作任务上引入多维扰动，评估视觉语言动作模型的泛化能力。",
+        "sourceUrls": [
+          "https://github.com/Zxy-MLlab/LIBERO-PRO"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Overview 和列举的扰动套件",
+        "finding": "在原版 LIBERO 各任务族上加入位置、物体、语言等扰动，既列单轴设置也列组合设置，用于对比操作策略在新条件下的成功情况。"
+      },
+      "evidence": [
+        "https://github.com/Zxy-MLlab/LIBERO-PRO"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务指令与机器人环境观测；扰动依实验配置选择。",
+        "output": "机器人动作，使操作目标在扰动条件下完成。",
+        "environment": "沿用 LIBERO 仿真环境，并改变物体、位置、语义、任务或环境。",
+        "sourceUrls": [
+          "https://github.com/Zxy-MLlab/LIBERO-PRO"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1290 字符附近 · input",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/Zxy-MLlab/LIBERO-PRO"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方定义五类核心扰动；数据卡另列七类扩展案例和 280 个 BDDL 文件。",
+        "disclosure": "partial",
+        "scale": [
+          "官方定义五类核心扰动；数据卡另列七类扩展案例和 280 个 BDDL 文件。"
+        ],
+        "splits": [
+          "LIBERO-Spatial、Object、Goal 与 LIBERO-10 扰动设置"
+        ],
+        "fields": [],
+        "files": [
+          "BDDL 任务定义与 init 初始状态文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro"
+        ]
+      },
+      "observed": {
+        "location": "官方 HF README 的 Perturbation Dimensions、Seven-Case Robustness Extension 和 File Structure",
+        "finding": "五类基础扰动与七类扩展分别说明；扩展每类包含四个原任务族各十项，复算为 280 个 BDDL 配置，初始化另用 init 文件。",
+        "scaleNumbers": [
+          "280"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro"
+        ]
+      },
+      "observed": {
+        "location": "官方 LIBERO-Pro 发布文件列表、Dataset Overview 与公开权限元数据",
+        "finding": "数据仓库公开且无门控，发布实际 BDDL 任务、初始化状态以及索引和校验文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方任务配置数据卡标注 CC BY 4.0；SenseNova 评测日志数据卡标注 MIT。",
+        "scope": "展示官方任务配置节选，以及 SenseNova 发布的单条评测视频和日志字段。",
+        "boundaries": [
+          "第三方日志涉及评测集，不应用于训练相应基准案例；上游场景素材许可需分别核对。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 官方数据卡许可；SenseNova 仓库许可与内容说明",
+        "finding": "官方数据卡标注 CC BY 4.0，日志仓库标注 MIT；日志页确认含评测记录和视频，但已访问页面未核实指定 ZIP 内该条轨迹，也未证明上游场景素材可按所述范围再用。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro",
+        "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示官方任务配置，以及 SenseNova 发布的单条评测轨迹、结果字段和视频。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/blob/e9f3a53/bddl_files/libero_spatial_lan/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+          "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/blob/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/03_runtime_object_move/bddl/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log/blob/be4c0460385e1dc3cf2436fe788ba7ef970b2999/LIBERO-PRO.zip"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方数据卡许可；SenseNova 仓库许可与内容说明",
+        "finding": "官方数据卡标注 CC BY 4.0，日志仓库标注 MIT；日志页确认含评测记录和视频，但已访问页面未核实指定 ZIP 内该条轨迹，也未证明上游场景素材可按所述范围再用。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按任务组与扰动条件分别报告成功率；应标明评测代码和数据版本。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/Zxy-MLlab/LIBERO-PRO"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · Five Core Generalization Dimensions、Evaluation",
+        "finding": "README 列 Object、Position、Semantic、Task、Environment 及原版、任务扰动、位置扰动比较；数据卡另列 40 项任务和七类扩展，40×7=280 个 BDDL 文件。固定样例 BDDL 保持黑碗在盘上的目标，改写命令对应语义扰动。成功率越高越好。"
+      },
+      "evidence": [
+        "https://github.com/Zxy-MLlab/LIBERO-PRO"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

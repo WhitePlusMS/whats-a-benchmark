@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "toolathlon-verified",
+  "reviewedAt": "",
+  "contentSha256": "bce9dfd91ea871d3713803e0c6fd17d70d3d8efd7b1539437c8c129d9738a7fb",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据用户的一句话委托，在多个真实应用之间调用工具办事，最后由任务自带的脚本核对结果。",
+        "task": "Agent 根据自然语言指令，在带有预置状态的真实或容器化应用环境中逐轮调用工具并完成任务；独立 evaluator 检查结果状态。",
+        "sourceUrls": [
+          "https://github.com/hkust-nlp/Toolathlon/blob/main/README.md",
+          "https://arxiv.org/abs/2510.25726"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 README「Introduction」「News」；HF 数据卡标题与组织",
+        "finding": "Toolathlon-Verified 及 2026-06-30 最终版获官方 README 确认；HKUST NLP 归属由数据卡确认。"
+      },
+      "evidence": [
+        "https://github.com/hkust-nlp/Toolathlon/blob/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "自然语言任务指令、预置环境状态或 initial_workspace 文件，以及任务配置指定的 MCP servers/tools。",
+        "output": "多轮 agent 工具操作和应用环境状态变化；逐任务 evaluator 产出 0–1 reward。",
+        "environment": "多应用远端和容器环境，按任务使用工具；官方本地运行需 Linux、Docker/Podman、应用账户/凭据或公开评测服务。",
+        "sourceUrls": [
+          "https://github.com/hkust-nlp/Toolathlon/blob/main/README.md",
+          "https://arxiv.org/abs/2510.25726"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3929 字符附近 · given",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/hkust-nlp/Toolathlon/blob/main/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "Toolathlon-Verified 的官方任务目录与轨迹数据卡均对应 108 个任务。32 个 MCP 服务与 604 个工具是原论文统计，不作为最终版工具数。",
+        "disclosure": "partial",
+        "scale": [
+          "Verified 最终版：108 项任务；固定提交和当前官方 finalpool 的任务目录均为 108 项。",
+          "原论文列出 32 个 MCP servers 和 604 个工具",
+          "原论文统计 72/108 个任务使用状态初始化"
+        ],
+        "splits": [
+          "官方论文与 README 未声明传统 train/validation/test 划分"
+        ],
+        "fields": [
+          "逐任务自然语言指令",
+          "可选状态初始化脚本或 initial_workspace 预设文件",
+          "逐任务 evaluation script 与配置的必要工具服务"
+        ],
+        "files": [
+          "官方 GitHub tasks/finalpool/<taskname> 任务目录",
+          "评测服务和本地运行脚本、应用配置与 evaluator",
+          "Hugging Face 上独立发布的 gated 模型轨迹包"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.25726",
+          "https://github.com/hkust-nlp/Toolathlon/tree/main/tasks/finalpool",
+          "https://huggingface.co/datasets/hkust-nlp/Toolathlon-Verified_Trajectories"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要、§2.3、§3.2；HF 数据卡",
+        "finding": "108任务获论文及轨迹卡支持，72/108初始化状态为论文统计；传统训练/验证/测试划分未在已核原始来源证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/hkust-nlp/Toolathlon-Verified_Trajectories"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方 GitHub 代码与任务目录公开。",
+          "本地评测需要容器化环境、应用服务和模型 API/账号凭据。",
+          "模型评测轨迹需登录 Hugging Face 并接受 benchmark-only 使用条件。"
+        ],
+        "url": "https://github.com/hkust-nlp/Toolathlon",
+        "sourceUrls": [
+          "https://github.com/hkust-nlp/Toolathlon/blob/main/README.md",
+          "https://huggingface.co/datasets/hkust-nlp/Toolathlon-Verified_Trajectories"
+        ]
+      },
+      "observed": {
+        "location": "Toolathlon README｜Preparation、Docker/Podman；HF 轨迹数据访问条款",
+        "finding": "公开代码与任务目录可读，运行需要任务容器及所用应用和模型的账号凭据。HF 轨迹下载要求登录并接受 benchmark-only 访问条件。"
+      },
+      "evidence": [
+        "https://github.com/hkust-nlp/Toolathlon/blob/main/README.md",
+        "https://huggingface.co/datasets/hkust-nlp/Toolathlon-Verified_Trajectories"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "固定 Toolathlon 任务仓库根 LICENSE 未找到，所选任务题文的复用许可未确认；独立 Toolathlon-Verified 轨迹数据适用明确的受限访问政策。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "仅展示所选任务指令，不镜像完整运行环境、MCP 服务数据或受限模型轨迹。",
+          "任务题文与模型运行轨迹的许可范围不同，轨迹政策不替代题文授权。",
+          "Verified 轨迹限评测、复现、审计、错误分析及污染研究等指定用途；禁止公开镜像或再分发原始轨迹，禁止用于训练、蒸馏或检索。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/find-alita-paper/docs/task.md",
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/academic-pdf-report/docs/task.md",
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/add-bibtex/docs/task.md",
+          "https://huggingface.co/datasets/hkust-nlp/Toolathlon-Verified_Trajectories"
+        ]
+      },
+      "observed": {
+        "location": "固定任务仓库与任务原文；HF Toolathlon-Verified Trajectories 的访问条款",
+        "finding": "公开任务原文与受控轨迹分开。所查固定任务仓库未找到根 LICENSE 授予题文再发布权；HF 轨迹另有 benchmark-only 条件。本卡只保留已公开必要片段及解析。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/find-alita-paper/docs/task.md",
+        "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/academic-pdf-report/docs/task.md",
+        "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/add-bibtex/docs/task.md",
+        "https://huggingface.co/datasets/hkust-nlp/Toolathlon-Verified_Trajectories"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可切换查看三条官方任务指令：查找 Alita 论文、整理作者与机构信息、为五篇论文补 BibTeX。没有站内参考答案或模型运行轨迹。",
+        "url": "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/find-alita-paper/docs/task.md",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/main/README.md",
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/find-alita-paper/docs/task.md",
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/academic-pdf-report/docs/task.md",
+          "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/add-bibtex/docs/task.md"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/toolathlon-verified/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；official-case-toolathlon-find-alita-paper-001、official-case-toolathlon-academic-pdf-report-001、official-case-toolathlon-add-bibtex-001",
+        "finding": "三条本站原始指令均与对应作者 task.md 全文一致，分别是 Alita 论文检索、作者机构整理和 BibTeX 补齐。本地样例没有参考答案或运行轨迹。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/find-alita-paper/docs/task.md",
+        "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/academic-pdf-report/docs/task.md",
+        "https://raw.githubusercontent.com/hkust-nlp/Toolathlon/9be8d8fe07a497b18ee61e3f2ae694e9797f39eb/tasks/finalpool/add-bibtex/docs/task.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Pass@1 success rate",
+        "description": "论文对模型评测三次并报告平均 Pass@1 success rate 及标准差，另报告 Pass@3、Pass³ 和平均 turns；每任务 reward 在 0–1 范围内，由执行后的环境状态 evaluator 计算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.25726"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 论文对模型评测三次并报告平均 Pass@1 success rate 及标准差，另报告 Pass@3、Pass",
+        "finding": "§4.1 明确三次，报告平均 pass@1 和标准差、至少一次 pass@3、三次全成 pass^3、平均 turns。§2/3 明确依实际环境状态的确定性验证。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.25726"
+      ],
+      "reason": null
+    }
+  ]
+}

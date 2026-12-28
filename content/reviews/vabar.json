@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "vabar",
+  "reviewedAt": "2026-11-27",
+  "contentSha256": "aac440e2d07b68024128e4d061ae91cb9fe63d70793146e8543247d592750025",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "控制机械臂完成工厂、医疗和数据中心的操作任务，逐项核对是否达到了规定目标。",
+        "task": "六个任务类各分两个难度，共 12 个 cell、每 cell 30 条冻结实例；agent 需操作 Franka 或 YAM 双臂完成该实例 task 文档里声明的 goal。",
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md",
+          "https://arxiv.org/abs/2611.06881"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第168–173行；arXiv 摘要与版本记录",
+        "finding": "论文题名与作者团队吻合；arXiv v1 于2026-11-04提交。固定仓库 README 称六类任务、两级难度、每级30实例。"
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md",
+        "https://arxiv.org/abs/2611.06881"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "cell 的 30 条冻结实例（task 与 episode 编号）加对应的 task 文档：objects、fixtures、goal clause、相机与物理配置、最大步数。",
+        "output": "驱动双臂完成 goal 的操作；参考解是仓库里每个任务自带的 scripted routine 与 Graph-as-Policy 参考图。",
+        "environment": "经 RoboSimStudio 跑在 Newton 物理引擎上，需 Linux、NVIDIA GPU、Python 3.12 与 uv；感知图另需 SAM 3 等模型。",
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md",
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/tool_hanging/easy/tasks/toolhanging-easy-hangwrench-001.task"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第173、184、243–249行；样例 task 第16–27、39–64行",
+        "finding": "仓库说明任务实例、目标逐条判定及参考图；样例为YAM双臂挂扳手，含目标条件与参考routine/graphs。卡片对输入文档字段的概括可由样例支持。"
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/tool_hanging/easy/tasks/toolhanging-easy-hangwrench-001.task"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "12 个 cell（6 任务类 × 2 难度），每 cell 30 条冻结实例，共 360 条。",
+        "disclosure": "complete",
+        "scale": [
+          "清单 version 为 1.0，instances_per_cell 为 30；六类任务分别是工具分拣、工具悬挂、齿轮啮合、注射器装箱、USB-C 插接与线缆布线。"
+        ],
+        "splits": [
+          "cell 名形如 tool_hanging/L1；每个 cell 的 selection 字段说明取自哪份 manifest、前多少条，例如前 30 条取自 100 条冻结实例。"
+        ],
+        "fields": [
+          "每条实例记 id、task、episode、document 路径与 initial 位姿；cell 另记 task_class、level、suite、graph、flags 与 selection。"
+        ],
+        "files": [
+          "task 文档是 RoboSimStudio 文档格式（.task，Lisp 风格），同族共享 <suite>.suite；graphs/<label>/ 放参考 GaP 图。"
+        ],
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/vabar_v1.json",
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定清单第 1–4、346–370 行；README 第 222–228 行",
+        "finding": "固定版为 1.0，每个 cell 30 条，六任务类乘两档难度共 12 个 cell、360 条。tool_hanging/L1 从冻结的 100 条取前 30，清单区分实例位姿、文档与 cell 图等配置。",
+        "scaleNumbers": [
+          "1.0",
+          "30"
+        ]
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/vabar_v1.json",
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "仓库与冻结清单公开可读；完整复跑需 Linux、NVIDIA GPU 与约 12 GB 依赖，感知图另需配置 HF_TOKEN。"
+        ],
+        "url": "https://github.com/BerkeleyAutomation/VABAR/tree/cc9e2d37a9088eba93c8a75e0da857563737b930",
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md",
+          "https://github.com/BerkeleyAutomation/VABAR/tree/cc9e2d37a9088eba93c8a75e0da857563737b930"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Quick start，VLM with GaP",
+        "finding": "仓库及冻结清单可公开查阅。快速开始列 Linux、NVIDIA GPU 和约 12 GB 依赖，使用感知图的 VLM 需设 HF_TOKEN。"
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0，© 2026 The VABAR Authors（仓库 LICENSE）。",
+        "scope": "转载一条 task 文档全文与 tool_hanging/L1 cell 的清单字段，并保留署名与许可。",
+        "boundaries": [
+          "不转载机器人模型、网格与场景资产；这些各自带许可，见仓库 NOTICE 与 ASSET_PROVENANCE.md。",
+          "不转载 media/ 下的图片视频，也不转载论文图表。",
+          "本站没有安装依赖或跑 bench，结果栏里的数字不是本站测量。"
+        ],
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/LICENSE",
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/ASSET_PROVENANCE.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 cc9e2d37 LICENSE 的 Apache-2.0 正文及版权附录；ASSET_PROVENANCE 的 Robot models、Tool hanging；同提交的样例 task 源文件与 tool_hanging/L1 清单",
+        "finding": "LICENSE 写明 Apache-2.0 和 2026 The VABAR Authors。本站 task 文档与固定仓库原文一致，另摘录同一 tool_hanging/L1 的清单字段。挂钩、扳手等网格的单独许可仍待确认，所呈现的任务与清单只引用它们的标识，没有附网格、模型、场景、媒体、论文图表或运行轨迹。"
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/LICENSE",
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/ASSET_PROVENANCE.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示一条冻结实例的 task 文档全文，含 :language、:objects、:goal 与 :instance-layout。",
+        "url": "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/tool_hanging/easy/tasks/toolhanging-easy-hangwrench-001.task",
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/tool_hanging/easy/tasks/toolhanging-easy-hangwrench-001.task",
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/vabar_v1.json",
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 toolhanging-easy-hangwrench-001.task 全文与固定 manifest 的对应实例",
+        "finding": "将本地任务文本与完整上游任务文件做空白归一化后全文相等，保留 :language、:objects、:goal、:instance-layout；同一实例位于 tool_hanging/L1。"
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/tool_hanging/easy/tasks/toolhanging-easy-hangwrench-001.task",
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/benchmark/vabar_v1.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "clause 判定的成功率（按 trial 计）",
+        "description": "goal 逐条 clause 判定：对象彼此独立的任务（如逐个分拣或悬挂）以单个对象为 trial，取完成比例，工具须离手一秒才算完成；顺序型任务（如齿轮啮合）以整条实例为单位，子目标只作诊断。cycle time 取成功 trial 的中位数。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md",
+          "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/docs/benchmark.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 第236–240行；协议文档第182行",
+        "finding": "README说明独立对象按对象计trial、顺序任务按整例计；挂钩需松手一秒。cycle time取成功trial中位数。成功率越高越好可由比例定义支持。"
+      },
+      "evidence": [
+        "https://github.com/BerkeleyAutomation/VABAR/blob/cc9e2d37a9088eba93c8a75e0da857563737b930/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

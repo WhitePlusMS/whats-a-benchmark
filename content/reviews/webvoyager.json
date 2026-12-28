@@ -1,0 +1,170 @@
+{
+  "benchmarkId": "webvoyager",
+  "reviewedAt": "",
+  "contentSha256": "37db785dc87e22f3137d281788634895ccf04b84fea1173f02ee5e025c6d7888",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从指定网址出发，AI 观察截图并点击或输入，例如查找符合人数和评分要求的食谱，由人或模型验收。",
+        "task": "根据网页截图和交互状态导航并完成任务。",
+        "sourceUrls": [
+          "https://github.com/MinorJerry/WebVoyager",
+          "https://arxiv.org/abs/2401.13919"
+        ]
+      },
+      "observed": {
+        "location": "WebVoyager 作者仓库 README｜Introduction、Data、Evaluation",
+        "finding": "代理从给定网站开始，根据网页截图观察页面并执行点击、输入等操作。本基准包括食谱类真实网页目标，作者另给模型自动评估和人工评估说明。"
+      },
+      "evidence": [
+        "https://github.com/MinorJerry/WebVoyager"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户网页任务指令和起始网址，代理根据页面截图及交互反馈继续操作。",
+        "output": "通过点击、输入、滚动等操作完成任务，并按题意返回找到的信息或结果。",
+        "environment": "作者实现使用 Selenium 操作实时网站；网站变化、动态内容和运行时间会影响复现。",
+        "sourceUrls": [
+          "https://github.com/MinorJerry/WebVoyager"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3、图1；仓库 README 数据说明",
+        "finding": "论文描述用户任务、截图及网页元素文本作为观察，代理执行点击/输入/滚动并返回答案；卡片概括基本相符，但任务合同字段未获独立完整核验。"
+      },
+      "evidence": [
+        "https://github.com/MinorJerry/WebVoyager"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者公开真实网站任务 JSONL；网站和网页状态会随时间变化。",
+        "disclosure": "partial",
+        "scale": [
+          "官方任务文件含 643 条任务，覆盖 15 个网站。"
+        ],
+        "splits": [],
+        "fields": [
+          "web_name",
+          "id",
+          "ques",
+          "web"
+        ],
+        "files": [
+          "data/WebVoyager_data.jsonl"
+        ],
+        "sourceUrls": [
+          "https://github.com/MinorJerry/WebVoyager",
+          "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 WebVoyager_data.jsonl 逐行读取；官方 README｜Data",
+        "finding": "解析固定 JSONL 得 643 道任务，按网页字段去重为 15 个网站。该文件是任务列表，并未设传统训练／验证划分。",
+        "scaleNumbers": [
+          "643",
+          "15"
+        ]
+      },
+      "evidence": [
+        "https://github.com/MinorJerry/WebVoyager",
+        "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 WebVoyager_data.jsonl 全文",
+        "finding": "固定公开 JSONL 可从原始仓库匿名下载，逐行可读。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者仓库 Apache 2.0；外部网站内容遵守各网站条款。",
+        "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
+        "boundaries": [
+          "在线网站内容随时间变化，历史任务结果可能无法直接重现。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl",
+          "https://github.com/MinorJerry/WebVoyager/blob/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/MinorJerry/WebVoyager/blob/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示官方 JSONL 中的 Google 搜索及 Allrecipes 两条真实任务；不复制第三方网页内容。",
+        "url": "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/webvoyager/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；Google Search--1、Allrecipes--0",
+        "finding": "两个样例对象分别匹配固定任务 JSONL 的 Google 搜索和 Allrecipes 记录；本站保存任务对象，未附目标网站正文。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/MinorJerry/WebVoyager/5a7896738c10bfb8b9edccce6bb0e0411f8ae569/data/WebVoyager_data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按任务是否完成计成功率。人工评审看完整截图和操作轨迹并作二元判定；自动评审 GPT-4V 读取任务、最终回复和最后若干张截图。两种结果及网页运行日期应分开说明。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/MinorJerry/WebVoyager",
+          "https://arxiv.org/html/2401.13919v4#S5.SS1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §5.1 与表1",
+        "finding": "人工查看完整轨迹作二元成功判断；自动评审输入任务、最终回复和末 k 张截图。论文报告 Task Success Rate，越高越好；卡片把人工轨迹与自动评审要素合并表述，需区分。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2401.13919v4#S5.SS1"
+      ],
+      "reason": null
+    }
+  ]
+}

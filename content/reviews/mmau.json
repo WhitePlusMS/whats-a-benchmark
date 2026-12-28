@@ -1,0 +1,195 @@
+{
+  "benchmarkId": "mmau",
+  "reviewedAt": "",
+  "contentSha256": "671f373ef8dad1d156680e041a7f2eedf4d4015c8adc58735c125fc7559526fe",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段真实录音和一道音频题，内容可能是人说话、环境声或音乐，它得听清细节作答，按答对比例算分。",
+        "task": "听取音频，在给出的选项中选出答案。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.19168v1",
+          "https://mmaubench.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "MMAU 项目页 → Benchmark Introduction、Dataset；原论文摘要",
+        "finding": "提交一段语音、环境声或音乐及问题，由模型选出正确回答。作者用按题正确率评价，并覆盖从音频取信息与基于音频推理。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.19168v1",
+        "https://mmaubench.github.io/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一段音频、一条问题及给定选项。公开 Test Mini 多数为四选一，但也有 2、5 或 8 个选项的题。",
+        "output": "一个答案选项。",
+        "environment": "离线选择题，不需要转写整段音频。",
+        "sourceUrls": [
+          "https://mmaubench.github.io/",
+          "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+        ]
+      },
+      "observed": {
+        "location": "官方任务定义与固定 mmau-test-mini.json 的 choices / audio_id / question / answer",
+        "finding": "程序枚举固定 Test Mini 全部 1,000 行：四选 948、二选 27、五选 24、八选 1；每行用音频、问题及候选答题，与参考选项核对，无需整段转写。"
+      },
+      "evidence": [
+        "https://mmaubench.github.io/",
+        "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Test Mini 公开 1,000 道题与答案；Test 有 9,000 道题，正式计分不公开参考答案。",
+        "disclosure": "partial",
+        "scale": [
+          "Mini 1,000 题；Test 9,000 题。",
+          "固定版 Mini 1,000 题：948 题有 4 个选项，27 题有 2 个，24 题有 5 个，1 题有 8 个。"
+        ],
+        "splits": [
+          "本页展示 Test Mini 的真实题目。",
+          "Qwen-Audio-Jev 的 MMAU Full 合并 Test Mini 与正式计分 Test，不是 Mini 单项成绩。"
+        ],
+        "fields": [
+          "音频、指令、选项、答案、来源语料、能力和划分。"
+        ],
+        "files": [
+          "公开 Mini 的题目、音频与答案。"
+        ],
+        "sourceUrls": [
+          "https://mmaubench.github.io/",
+          "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
+          "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+          "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+        ]
+      },
+      "observed": {
+        "location": "项目页 Test Mini/Test；固定 mmau-test-mini.json 的 choices 和 split；Audio-Jev 评测协议",
+        "finding": "固定 Mini 1,000 条，choices 计数为 948×4 项、27×2 项、24×5 项、1×8 项；各行均属 test-mini。正式 Test 9,000 项，参考答案不公开；Audio-Jev 的 Full 设置合并两部分。",
+        "scaleNumbers": [
+          "1000",
+          "9000",
+          "1000",
+          "948",
+          "4",
+          "27",
+          "2",
+          "24",
+          "5",
+          "1",
+          "8"
+        ]
+      },
+      "evidence": [
+        "https://mmaubench.github.io/",
+        "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
+        "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+        "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Test Mini 提供题目与参考答案；正式 Test 的公开数据页可查题目和选项，但不含参考答案，计分走官方流程。",
+          "作者于 2026-01-30 公告：正式 Test 评估已从 Eval.ai 迁至其 Hugging Face Space。"
+        ],
+        "url": "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
+        "sourceUrls": [
+          "https://mmaubench.github.io/",
+          "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
+          "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test",
+          "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/README.md",
+          "https://huggingface.co/spaces/sonalkum/MMAU-Eval"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · mmau / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MMAU Test Mini：CC BY-NC 4.0。此题底层 GuitarSet 录音：CC BY 4.0。",
+        "scope": "仅展示此题及同条完整音频，音频仅转为 MP3，未剪切。",
+        "boundaries": [
+          "不据此声称 MMAU 的其他上游录音可按同样方式转载。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a",
+          "https://zenodo.org/records/3371780",
+          "https://creativecommons.org/licenses/by-nc/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · HF Mini 数据集许可；GitHub JSON 页面未显示记录；Zenodo不可访问",
+        "finding": "Mini 数据集快照标注 CC BY-NC 4.0；但本次网页未能读取指定 JSON 的题目内容，也未能访问 GuitarSet Zenodo 原始记录，无法确认第325条音频来源及其单独许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内可试听同条录音，并核对参考标注。",
+        "url": "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json",
+        "sourceUrls": [
+          "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 mmau-mini-guitarset-em7（123 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "答题准确率",
+        "description": "报告答题准确率，区分 Mini、Test 和合并口径。作者公开评估脚本将参考和模型输出转成小写词元集合，要求答案词元全出现，且不能出现只属于错误选项的词元；这不是简单比较选项字母。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://mmaubench.github.io/",
+          "https://arxiv.org/abs/2410.19168v1",
+          "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/evaluation.py"
+        ]
+      },
+      "observed": {
+        "location": "固定仓库 evaluation.py → string_match；MMAU 项目页 → Leaderboard",
+        "finding": "评分方法把预测和参考转为小写词元集合，要求参考词元全在预测中并排除错误选项独有的词元。作者用该判断计算 Mini、Test 和合并准确率。"
+      },
+      "evidence": [
+        "https://mmaubench.github.io/",
+        "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/evaluation.py"
+      ],
+      "reason": null
+    }
+  ]
+}

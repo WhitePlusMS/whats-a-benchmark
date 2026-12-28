@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "longmemeval",
+  "reviewedAt": "",
+  "contentSha256": "75e2c20c40082f872e1e2a8bbe26189c02d0c2ae2e4eb59208f6d3468d3c2ee7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在数十至数百次聊天中找回早期信息，分辨哪些说法后来被更正，资料不足时应说明无法回答。",
+        "task": "针对长时间交互记录回答记忆相关问题。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.10813"
+        ]
+      },
+      "observed": {
+        "location": "LongMemEval 官方论文摘要与长期记忆能力列表",
+        "finding": "基准用长时间会话历史考查事实提取、跨会话推理、时间推理、知识更新与弃答，不足以回答时可给出弃答。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.10813"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "多段带日期的用户与助手历史会话，以及针对历史信息的问题；可按具体系统采用检索或直接读取上下文。",
+        "output": "根据历史回答问题；对没有足够依据的问题应弃答。评测将回答与参考答案比较。",
+        "environment": "S、M 提供不同长度的历史；Oracle 只含已标注的证据会话，不保证按时间排列。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.10813",
+          "https://github.com/xiaowu0162/LongMemEval"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§3.1；仓库 Dataset Format",
+        "finding": "论文定义带时间戳的用户—助手历史、问题和参考答案；仓库列明答案字段及弃答题。Oracle仅含证据会话且会话不按时间排序，卡片对此说明一致。"
+      },
+      "evidence": [
+        "https://github.com/xiaowu0162/LongMemEval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "使用相同 500 道问题观察不同历史长度下的记忆能力。Oracle 只保留证据会话，不是完整长历史。",
+        "disclosure": "partial",
+        "scale": [
+          "500个问题；LongMemEval-S每题约115k tokens",
+          "LongMemEval-M每题500个会话、约1.5M tokens",
+          "固定 Oracle 实读 500 条，含 30 道弃答题。"
+        ],
+        "splits": [
+          "S 和 M 为同一评测的不同历史长度配置；oracle 文件只包含证据会话，不是完整长历史。"
+        ],
+        "fields": [
+          "固定oracle文件字段：question_id、question_type、question、answer、question_date、haystack_session_ids、haystack_sessions、haystack_dates、answer_session_ids。",
+          "这是oracle发布文件的列清单，S/M完整长历史的文件、长度与运行配置另行固定。"
+        ],
+        "files": [
+          "longmemeval_oracle.json：固定修订98d7416c24c778c2fee6e6f3006e7a073259d48f，500条记录；不能将Oracle取样输入直接说成115k或1.5M tokens的完整上下文。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.10813",
+          "https://github.com/xiaowu0162/LongMemEval",
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 data 说明；固定 oracle.json 顶层及 question_id 后缀",
+        "finding": "作者三种上下文共用 500 问，S 约 115k tokens，M 每题 500 会话约 1.5M tokens。固定 Oracle JSON 实读 500 条，30 个问题 ID 以 _abs 结尾，字段和仅保留证据会话的配置吻合。",
+        "scaleNumbers": [
+          "500",
+          "115",
+          "500",
+          "1.5",
+          "500",
+          "30"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.10813",
+        "https://github.com/xiaowu0162/LongMemEval",
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "原有固定 Oracle JSON 可直接读取；作者的数据卡另列 S/M 清理版。"
+        ],
+        "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡 Files/Variants 与固定 longmemeval_oracle.json",
+        "finding": "固定旧版 Oracle JSON 是直接下载文件，作者数据卡另列 longmemeval_s_cleaned 和 longmemeval_m_cleaned，属于区分开发布的变体。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "LongMemEval作者数据集卡标注MIT；展示oracle公开记录的字段投影。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 数据集页 License与预览；仓库历史构造说明",
+        "finding": "数据集页标注MIT且展示Oracle样例；作者仓库说明无关历史含ShareGPT、UltraChat来源。公开页未单独证明卡片两条指定案例的许可覆盖范围，故不能据此确认案例再用授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示原版评测的两条 Oracle 记录：按时间回忆最先发生的事，以及在历史说法更新后回答当前状态。",
+        "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · longmemeval / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "问答正确率与弃答准确率；检索另报 Recall@k、NDCG@k",
+        "description": "官方脚本由模型裁判逐题判断回答正确性，弃答题计入问答并另报准确率；检索汇总排除这 30 题。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.10813",
+          "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py",
+          "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py",
+          "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_retrieval_metrics.py",
+          "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 3914 字符附近 · metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

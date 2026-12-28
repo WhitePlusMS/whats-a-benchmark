@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "memoryarena",
+  "reviewedAt": "",
+  "contentSha256": "8359ca62c13583ee20ec199751e2383aa6733bdf9be095fd768110be06d47e78",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "依次完成一组相关任务，把前面找到的线索、选过的商品或收到的反馈用到后续步骤，按整组完成度评分。",
+        "task": "代理从交互任务中学习信息并在后续任务调用。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.16313"
+        ]
+      },
+      "observed": {
+        "location": "MemoryArena 论文摘要及 Memory–Agent–Environment Loop",
+        "finding": "任务由相互依赖的会话子任务组成，代理需把前序经验用于后续互动；完整成功与完成各子任务的比例分别观察。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.16313"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "按顺序给出相互关联的多个子任务及环境反馈，例如逐步检索、团体购物与旅行规划、数学或物理推理。",
+        "output": "在后续子任务中利用先前交互信息，提交购物组合、旅行计划或检索及推理答案，具体取决于任务。",
+        "environment": "多会话任务与记忆机制组合运行；不同环境可使用网页交互、搜索或推理工具。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.16313"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3；固定数据卡 §Overview、§Dataset Structure",
+        "finding": "初审线索，原链接或范围待复核。多会话子任务需保留前序交互信息；固定数据卡列出 questions、answers，部分配置含背景或旅行基线。卡片概述大体吻合。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文报告766个任务；本次所读官方HF固定修订的五个公开文件共701行。两者的版本/范围映射未核实，不能把公开文件行数直接改称论文总任务数。",
+        "disclosure": "partial",
+        "scale": [
+          "预印本表 1：766 项任务，平均 6.9 个相互依赖的子任务、57 个动作步数；固定公开数据共 701 条。"
+        ],
+        "splits": [
+          "HF修订da1a37c8b19280e18627ca01cf368195a5e1d92e：bundled_shopping 150、formal_reasoning_math 40、formal_reasoning_phys 20、group_travel_planner 270、progressive_search 221，共701条公开文件记录。",
+          "上述行数与论文766任务之间的差额原因未确认；不将questions数组中的子问题数与外层记录数混计。"
+        ],
+        "fields": [
+          "共同字段为id、questions、answers。",
+          "bundled_shopping另有category；两个formal_reasoning配置另有backgrounds、paper_name；group_travel_planner另有base_person；不能将progressive_search的三列当作全部配置的完整schema。"
+        ],
+        "files": [
+          "五种任务分别位于作者数据仓库各子目录的 data.jsonl。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.16313",
+          "https://memoryarena.github.io/",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena",
+          "https://datasets-server.huggingface.co/rows?dataset=ZexueHe%2Fmemoryarena&config=progressive_search&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/tree/da1a37c8b19280e18627ca01cf368195a5e1d92e",
+          "https://arxiv.org/html/2602.16313v1#S1.T1",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/progressive_search/data.jsonl",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/bundled_shopping/data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 表 1；固定 Hugging Face 树的五个 JSONL，既有逐文件复算；Rows API schema",
+        "finding": "论文表为 766 项、平均 6.9 子任务和 57 步。固定公开五配置实读分别 150、40、20、270、221，合计 701；子问题不计为外层记录。共享 id、questions、answers，其余类别、来源论文和角色字段视配置而异。",
+        "scaleNumbers": [
+          "1",
+          "766",
+          "6.9",
+          "57",
+          "701"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ZexueHe/memoryarena",
+        "https://datasets-server.huggingface.co/rows?dataset=ZexueHe%2Fmemoryarena&config=progressive_search&split=test&offset=0&length=1",
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/tree/da1a37c8b19280e18627ca01cf368195a5e1d92e",
+        "https://arxiv.org/html/2602.16313v1#S1.T1",
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/progressive_search/data.jsonl",
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/bundled_shopping/data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者固定修订提供五个 JSONL；同一任务序列的子任务不按独立记录重复计数。"
+        ],
+        "url": "https://huggingface.co/datasets/ZexueHe/memoryarena",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ZexueHe%2Fmemoryarena&config=progressive_search&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/README.md",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/progressive_search/data.jsonl",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/bundled_shopping/data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "固定 README Data Files 与 datasets 加载示例",
+        "finding": "五类 JSONL 由作者开放，按任务配置读取；progressive_search 和 bundled_shopping 均有固定文件及可加载入口，一行是任务序列。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/README.md",
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/progressive_search/data.jsonl",
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/bundled_shopping/data.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者固定数据卡明确 CC BY 4.0；保留原始问题和参考字段，不把逐步检索的公开 answers 视为独立查证事实。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+        ],
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ZexueHe%2Fmemoryarena&config=progressive_search&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena",
+          "https://memoryarena.github.io/",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定版本 README 的 License 和数据结构节；同目录 progressive_search/data.jsonl 与 bundled_shopping/data.jsonl 首条",
+        "finding": "作者将 MemoryArena 数据集按 CC BY 4.0 发布。本站两条来自同提交的逐步检索与组合购物数据，仅显示题目、该集的参考答案及结构字段，无外站正文或媒体。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ZexueHe/memoryarena",
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可查看逐步检索和模拟组合购物的两条实际任务。原逐步检索入口保留，另有固定 JSONL。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=ZexueHe%2Fmemoryarena&config=progressive_search&split=test&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ZexueHe%2Fmemoryarena&config=progressive_search&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/progressive_search/data.jsonl",
+          "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/bundled_shopping/data.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 0（2106 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ZexueHe/memoryarena/blob/da1a37c8b19280e18627ca01cf368195a5e1d92e/progressive_search/data.jsonl"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率与进度分数",
+        "description": "论文分别报告最终任务成功率（SR）和完成子任务比例（PS）；团体旅行还报告按约束满足比例计算的软进度分数（sPS）。不同环境的成功条件不同。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.16313",
+          "https://memoryarena.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "论文 Evaluation Metrics 的 SR、PS、sPS 段（L281–293）",
+        "finding": "SR 为整题成功率，PS 为子任务通过比例。团队旅行另把约束满足比例作为子任务软分，按子任务和任务两层聚合；各环境按自己的终态评定成功。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.16313"
+      ],
+      "reason": null
+    }
+  ]
+}

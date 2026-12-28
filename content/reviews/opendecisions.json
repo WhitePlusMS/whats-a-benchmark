@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "opendecisions",
+  "reviewedAt": "",
+  "contentSha256": "e12a109703c8ec66450d86a9295ef705084c1f9dea59908721d19555180d57c5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在业务决策或模型选择题中，为各选项分配合计为 100% 的概率，既看选择对错，也看信心是否合理。",
+        "task": "每题给出 state（输入）、typed question（题型、指令与各选项含义），决策模型需为每个选项返回一个概率，概率之和须为 1。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 Task format、Calibration 与 Intelligence",
+        "finding": "题目提供 state 与带类型的 question，模型为所有可能结果提交概率分布，总和为 1。项目分别关注决策表现及置信度校准。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "一行一题的 JSON 对象：state 为输入文本或 JSON，question 含 type（choice、noul 即是/否、score 即有序档位）、instructions 与 criteria。",
+        "output": "一个 JSONL 预测文件，每行 {\"id\": …, \"probs\": {…}}，choice 给每个 label 一个概率、是/否给 yes 与 no、score 给每个档位一个概率。",
+        "environment": "score.py 只用 Python 标准库判分。分数对缺失预测按错处理；概率必须有限、非负，且总和与 1 的偏差不得超过 0.01。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 529 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "2,352 道 Jev 式决策题，构造成分对齐 JevBench v1.6 的题型、难度档、题族与语言，但不含 JevBench 的题。",
+        "disclosure": "complete",
+        "scale": [
+          "2,352 题：choice 1,178、yes/no 586、score 588；难度 easy 443、standard 407、judge 581、hard 921。",
+          "语言以英语 1,842 题为主，另有 510 题使用其余 21 种语言或混合语言输入。",
+          "题族最大者为 llm_router 694、multilingual 422、fairness 236、usecase 213、jaggedness 162。"
+        ],
+        "splits": [
+          "只有一个 test split：1.0.1 起把原 train 命名为 test，全部 2,352 题公开，没有隐藏留出集。"
+        ],
+        "fields": [
+          "state、question（type、instructions、criteria）、labels、expected 之外，还有 family、tier、language、use_case、topic、group 等元数据。",
+          "trap_answer 记录作者围绕它构造题目的诱惑性错误答案，129 条 calibration 题另有 target_probs 给出状态决定的精确概率。",
+          "provenance 内逐条记来源与许可，panel 给出三个标注模型各自的答案、每选项平均概率与一致程度。"
+        ],
+        "files": [
+          "opendecisions.jsonl（4,931,936 字节，2,352 行）、score.py（11,463 字节）与 predict_letters.py 同仓发布。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 难度 443/407/581/921，语言 1842+510",
+        "finding": "固定数据卡按难度和语种列示这些统计；两种分组分别都加总为 2352。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开 test 数据无需登录；数据卡要求不作训练使用。",
+          "运行判分需自行准备预测 JSONL；示例的题型和格式对应同一真实记录。"
+        ],
+        "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        ]
+      },
+      "observed": {
+        "location": "作者 HF 数据卡 Quick Start、Changes、开篇声明及 files",
+        "finding": "匿名发布 API 确认无闸门，数据卡明确 1.0.1 正式切分名 test，要求勿用于训练，并说明预测文件与评分方法。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "数据 CC BY-SA 4.0（© 2026 Jonathan Geuter、Andrew Cheng、David Alvarez-Melis）；score.py 与 predict_letters.py 为 MIT。",
+        "scope": "仅展示官方数据文件中的两条安全样例，按 CC BY-SA 4.0 署名；不转载整个题库。",
+        "boundaries": [
+          "ShareAlike：本站对该题原文的引用同样按 CC BY-SA 4.0 提供，转载或改编须署名、注明改动并沿用同一许可。",
+          "310 条取自真实请求的题目沿用各自源许可（Chatbot Arena 55k 为 Apache-2.0、Dolly 为 CC BY-SA 3.0、GSM8K 与 MATH-500 为 MIT），由各条 provenance 逐条写明；示例所选题目不属这一类。",
+          "数据卡要求这些题目不得用于训练，本站只做展示性节选，不提供可训练的完整题库副本。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-sa-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示固定版 opendecisions.jsonl 的四条真实记录，覆盖 choice、calibration、noul（二元判断）与 score（等级计数）三种题型。",
+        "url": "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1674 字符附近 · example",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "Capability（Intelligence 与 Calibration 的均值）",
+        "description": "Capability 为 Intelligence 与 Calibration 的均值。Intelligence 将选择题和是非题按随机机会校正，有序题比较期望档位的误差，按难度 0.1／0.2／0.3／0.4 加权，再按题型等权。Calibration 中，选择题只看 hard 档的置信度校准；是非题校准 P(yes)；有序题结合置信度误差与有序概率误差。129 条精确分布题还单列总变差距离（TVD），不把这个 TVD 直接计入 Capability。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 机会校正选择题，按 0.1、0.2、0.3、0.4 加权",
+        "finding": "固定 score.py 文档与常量列出权重、选择题机会校正公式和区分不同题型。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

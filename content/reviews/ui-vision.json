@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "ui-vision",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "b87efd7f43acd036164885395f56e1fb8acb57187f73cbb1173b8053953ec5ec",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "只看桌面软件截图，按文字描述指出应该点击的位置，整个过程离线完成，无需操作软件。",
+        "task": "评测元素定位、布局定位与动作预测。本页样例是元素定位，需要从截图找到指定控件，不需要实际操作软件。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.15661",
+          "https://uivision.github.io/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要与版本记录",
+        "finding": "论文为 UI-Vision，作者含 ServiceNow 研究人员；arXiv v2 于 2025-05-06 修订。卡片所称版本可对应论文版，但不是独立发布版本号。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.15661"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "真实桌面软件截图和指定元素的自然语言描述。",
+        "output": "元素定位输出一个点击坐标；布局定位预测区域；动作预测属于另外的论文评测任务。",
+        "environment": "离线输入，不启动应用，不把一次截图定位当成在线任务完成。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.15661",
+          "https://github.com/uivision/UI-Vision",
+          "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.2；脚本 eval_sample_positive_gt",
+        "finding": "论文定义截图与文字查询的元素框定位；模型输出目标框。卡片把输出概括为点击点，与官方脚本的点命中评分一致，但不是论文唯一输出形式。"
+      },
+      "evidence": [
+        "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文覆盖 83 个桌面应用、6 类应用场景。作者数据卡公开元素和布局定位。",
+        "disclosure": "partial",
+        "scale": [
+          "83 个桌面应用、6 类场景（论文统计）。",
+          "固定公开 Element Grounding Basic 标注文件有 1,772 条记录。"
+        ],
+        "splits": [
+          "Basic、Functional、Spatial 是元素定位的子任务，不是训练、验证或测试切分；这里展示 Basic 评测文件中的一条。"
+        ],
+        "fields": [
+          "图像尺寸、应用名、定位文字、目标像素框坐标。"
+        ],
+        "files": [
+          "annotations/element_grounding/element_grounding_basic.json；图像按 image_path 放在 images/ 下。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.15661",
+          "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+          "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.1–3.2 与图；固定 README → Dataset Structure；固定 element_grounding_basic.json",
+        "finding": "论文写 83 个应用、6 类应用类别；固定 Basic 文件实读 1772 条。Basic、Functional、Spatial 是元素定位任务分类；单条标注包括画布尺寸、提示、应用/分类及像素框，image_path 指向 images 下的文件。",
+        "scaleNumbers": [
+          "83",
+          "6",
+          "1772"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.15661",
+        "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+        "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开数据卡提供元素与布局定位所用的标注与图像；不声称同一入口提供论文全部动作轨迹。"
+        ],
+        "url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow/ui-vision",
+          "https://github.com/uivision/UI-Vision"
+        ]
+      },
+      "observed": {
+        "location": "ServiceNow 数据卡 → Dataset Structure、Dataset Usage；作者 GitHub → Overview 与资源指引",
+        "finding": "公开数据卡列出 element_grounding、layout_grounding 标注目录和对应 images 目录，并给出读取流程；所列数据构成足以定位公开的元素与布局评测，未列出完整桌面动作轨迹包。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow/ui-vision",
+        "https://github.com/uivision/UI-Vision"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者公开数据卡标注 MIT；FreeCAD 软件及其图标为 LGPL 2.1，见项目许可说明。",
+        "scope": "展示一条评测标注和同题完整截图。截图仅无损转换格式；原始尺寸、坐标及界面内容不变。",
+        "boundaries": [
+          "不取整套截图、轨迹或第三方项目素材。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+          "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Frequently_asked_questions.md"
+        ]
+      },
+      "observed": {
+        "location": "766c66a 固定数据卡 Data Structure 与 License；FreeCAD FAQ 的 Licensing, copying and reuse；固定 Basic 标注第 172 行及其 PNG 与本站 WebP 的逐像素对照",
+        "finding": "固定发布的数据卡明确列出图片和标注，并写明项目为 MIT。FreeCAD FAQ 把代码和原生图标等艺术素材列在 LGPL 2.1 下。本站只展示 FreeCAD 的这一条标注与配套完整截图；标注字段逐一匹配，原 PNG 与站内 WebP 解码均为 1680×1044，RGBA 像素完全一致。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/README.md",
+        "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Frequently_asked_questions.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "打开可直接看 UI-Vision 数据集中的 FreeCAD 同题截图与定位指令。参考结果给出像素框。",
+        "url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json",
+          "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/images/element_grounding/56958d0195d7427560ea3de6dbfea696.png",
+          "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 element_grounding_basic.json 索引 172；同提交 images/element_grounding/56958d0195d7427560ea3de6dbfea696.png；本地 samples.json",
+        "finding": "FreeCAD 案例的图像路径、原始尺寸、定位提示、平台、类别与 bbox 都和固定行匹配。同提交数据附该截图，可核对像素框。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/annotations/element_grounding/element_grounding_basic.json",
+        "https://huggingface.co/datasets/ServiceNow/ui-vision/blob/766c66aeffef16608d4916525902d9fb2598d7ce/images/element_grounding/56958d0195d7427560ea3de6dbfea696.png"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "元素定位点命中率",
+        "description": "官方脚本把目标像素框按原图尺寸归一化；预测点在目标矩形内（含边界）就记为正确。布局与动作预测另行计分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py",
+          "https://arxiv.org/abs/2503.15661"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 脚本 eval_sample_positive_gt、calc_metric_for_result_list_simple",
+        "finding": "脚本将框坐标按图像尺寸归一化，边界内点计正确，overall 为正确数/总数；因此准确率越高越好。"
+      },
+      "evidence": [
+        "https://github.com/uivision/UI-Vision/blob/main/eval/grounding/eval_uivision.py"
+      ],
+      "reason": null
+    }
+  ]
+}

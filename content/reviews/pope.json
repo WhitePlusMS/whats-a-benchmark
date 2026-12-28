@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "pope",
+  "reviewedAt": "",
+  "contentSha256": "20b200a08f64c31c6f46cca13b29c83b9f62e782fb4884674a85ce7b2026130b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "拿一张图反复问 AI 有没有某个东西，图上真有的物体和故意编的物体混着问，只让它答有或没有，按答对算分。",
+        "task": "给定图像和针对某个物体的存在性问题，回答 yes 或 no。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2305.10355v1",
+          "https://github.com/RUCAIBox/POPE"
+        ]
+      },
+      "observed": {
+        "location": "原论文 v1 → POPE pipeline；作者 README → Introduction、Evaluation",
+        "finding": "用图片和物体是否存在的 yes/no 问句评估幻觉。真对象和由不同负采样方法挑选的不存在对象构成正负题，按回复与标注对照。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2305.10355v1",
+        "https://github.com/RUCAIBox/POPE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "同题图像和一条是否含有指定物体的问题。",
+        "output": "一条二元 yes/no 答案。",
+        "environment": "按作者标注的正例及构造的负例评分。Random 随机抽取负例，Popular 侧重常见物体，Adversarial 侧重与图中物体共现的类别。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2305.10355v1",
+          "https://github.com/RUCAIBox/POPE"
+        ]
+      },
+      "observed": {
+        "location": "论文 §5.1、图 3；作者仓 Eval 数据和标签格式",
+        "finding": "给定一张图，就标注存在物体或选定的缺席物体提问，回答 yes/no；缺席物体由 Random、Popular 或 Adversarial 分别抽取。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2305.10355v1",
+        "https://github.com/RUCAIBox/POPE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "COCO val2014 实例图像和作者构造的是非题。",
+        "disclosure": "complete",
+        "scale": [
+          "这里对应原版 COCO 500 张抽样图；每种负例协议有 3,000 条问答。"
+        ],
+        "splits": [
+          "Random、Popular、Adversarial 是评测协议，不是训练、验证或测试划分。站内例题来自 Random。"
+        ],
+        "fields": [
+          "question_id",
+          "image",
+          "text",
+          "label"
+        ],
+        "files": [
+          "output/coco/coco_pope_random.json：JSONL，文件后缀为 .json。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2305.10355v1",
+          "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+          "https://github.com/RUCAIBox/POPE"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版本 Random 数据页；README",
+        "finding": "固定 Random 文件页面显示 3000 行；README 说明三种负例采样策略。卡片所称 500 张图及三种各 3000 条未由打开证据完整核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://github.com/RUCAIBox/POPE",
+        "sourceUrls": [
+          "https://github.com/RUCAIBox/POPE",
+          "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+          "https://cocodataset.org/#explore?id=461331"
+        ]
+      },
+      "observed": {
+        "location": "RUCAIBox 官方仓库 → output / coco，固定 coco_pope_random.json",
+        "finding": "官方仓库提供不同采样方式的 COCO POPE 标注。登记的固定 random JSON 直链匿名请求返回 200，Content-Length 为 368166 字节。"
+      },
+      "evidence": [
+        "https://github.com/RUCAIBox/POPE",
+        "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "题目仓库 MIT；同题照片《“Suggestions”》由 Doug Waldron 拍摄，CC BY-SA 2.0。",
+        "scope": "本站仅展示经单独核对署名与权利的这一张 COCO JPEG。",
+        "boundaries": [
+          "本站不裁切或重新编码 COCO 原始发布 JPEG，不把数据或代码许可套用到其他图。"
+        ],
+        "sourceUrls": [
+          "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/LICENSE",
+          "https://www.flickr.com/photos/dougww/3955838224/",
+          "https://creativecommons.org/licenses/by-sa/2.0/",
+          "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两条真实 Random 问答共用同一张 COCO 图，每条均附参考答案。",
+        "url": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+        "sourceUrls": [
+          "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json",
+          "https://s3.us-east-1.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000461331.jpg"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版本数据页；CC 许可说明；Flickr 原照片页不可访问",
+        "finding": "作者数据页与 CC BY-SA 2.0 许可页可访问；Flickr 原照片页未能打开，故照片身份、题目对应和具体授权未独立证实。"
+      },
+      "evidence": [
+        "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/output/coco/coco_pope_random.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "F1（yes 为正类）",
+        "description": "按二元分类计算 yes 的精确率和召回率，取调和平均；脚本同时报告准确率、精确率、召回率和 yes 的比例。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2305.10355v1",
+          "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluate.py 的正类与指标计算",
+        "finding": "作者代码以 yes 为正类计算 precision、recall、F1，并输出 F1；F1 越高越好是指标定义的合理方向，但代码本身未声明方向。"
+      },
+      "evidence": [
+        "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

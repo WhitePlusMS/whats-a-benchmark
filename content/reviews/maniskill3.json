@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "maniskill3",
+  "reviewedAt": "",
+  "contentSha256": "c9822586dcda74c9cbdddf0053a8056ca7b4d6af95456cee5db94ef1376f5272",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在大量并行仿真场景中训练和评估机器人，覆盖移动操作、人形行走和灵巧手抓取等任务，评价指标随任务而定。",
+        "task": "在指定的机器人仿真环境中执行抓取、放置及其他操作任务。",
+        "sourceUrls": [
+          "https://github.com/mani-skill/ManiSkill",
+          "https://arxiv.org/abs/2410.00425"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 的 GPU parallelized simulation 与 Tasks；ManiSkill3 论文任务设置",
+        "finding": "ManiSkill3 用并行 GPU 仿真训练并评价多类机器人，操作任务包含抓取与放置，也支持移动操作、双足/人形和灵巧操控；各环境有各自奖励与成功判据。"
+      },
+      "evidence": [
+        "https://github.com/mani-skill/ManiSkill",
+        "https://arxiv.org/abs/2410.00425"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "指定仿真任务和所选观测模式，例如状态、RGB-D 或点云；具体模式由运行配置确定。",
+        "output": "输出机器人控制动作。依任务的成功条件或回合累计奖励等指标评估。",
+        "environment": "GPU 并行物理仿真和渲染；具体机器人、观测和任务以配置为准。",
+        "sourceUrls": [
+          "https://github.com/mani-skill/ManiSkill",
+          "https://arxiv.org/abs/2410.00425",
+          "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/observation.html"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2259 字符附近 · instructions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/mani-skill/ManiSkill"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "ManiSkill3 是机器人操作仿真与任务框架；环境和版本按官方任务文档分别记录。",
+        "disclosure": "partial",
+        "scale": [
+          "ManiSkill3 是机器人操作仿真与任务框架；环境和版本按官方任务文档分别记录。"
+        ],
+        "splits": [
+          "PickCube-v1 遥操作示范包含 10 条轨迹；未标注独立验证或测试划分，示范成功不等于模型评测成绩。",
+          "SyncWorld 第三方世界模型评估集含 ManiSkill 专家轨迹；不视为官方 ManiSkill 测试划分或策略评测成绩。"
+        ],
+        "fields": [
+          "轨迹 HDF5 包含 actions、terminated、truncated、success、env_states 等；元数据记录任务、控制模式、种子和逐条结果。"
+        ],
+        "files": [
+          "teleop/trajectory.h5：原始示范；trajectory.json：环境与 episode 元数据；sample.mp4：同目录示范视频。"
+        ],
+        "sourceUrls": [
+          "https://github.com/mani-skill/ManiSkill",
+          "https://arxiv.org/abs/2410.00425",
+          "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/d674485bbffdd533914e52d272fdda34c0515608/demos/PickCube-v1/teleop/trajectory.json",
+          "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/d674485bbffdd533914e52d272fdda34c0515608/demos/PickCube-v1/teleop/trajectory.h5",
+          "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html",
+          "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile / officialDefinition · 环境支持 GPU 并行仿真",
+        "finding": "aniSkill: Manipulation Skill Framework, an open source GPU parallelized robotics simulator and benchmark · GitHub Skip to content You signed in with another tab or window. Reload",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/mani-skill/ManiSkill"
+      ],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方演示数据按任务下载；轨迹默认精简，视觉观测可通过官方回放工具生成。"
+        ],
+        "url": "https://github.com/mani-skill/ManiSkill",
+        "sourceUrls": [
+          "https://github.com/mani-skill/ManiSkill",
+          "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2380 字符附近 · Getting Started",
+        "finding": "无需登录即可读取该说明页，文中含 Getting Started。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/mani-skill/ManiSkill"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "官方任务素材采用 CC BY-NC 4.0；官方演示数据卡标 Apache-2.0；SyncWorld 评估集标 OpenMDW-1.1。",
+        "scope": "官方任务图与演示视频中的仿真资产按 CC BY-NC 4.0；结构化演示数据另按数据集卡 Apache-2.0；SyncWorld 视频保留 OpenMDW 许可并遵守 ManiSkill 素材非商业条件。",
+        "boundaries": [
+          "不得把素材非商业许可推广为整个项目所有数据或代码的统一许可。"
+        ],
+        "sourceUrls": [
+          "https://github.com/haosulab/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/README.md",
+          "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations",
+          "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation",
+          "https://github.com/OpenMDW/OpenMDW/blob/b26b32b34ad2edcc29a7707abb68dcfb25a538c1/1.1/LICENSE.OpenMDW-1.1",
+          "https://creativecommons.org/licenses/by-nc/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · cases、reusePolicy",
+        "finding": "官方演示数据卡标 Apache-2.0；官方仓库区分代码与资产许可。SyncWorld 数据卡标 OpenMDW-1.1，并明确 ManiSkill 渲染还须遵循 ManiSkill 自身条款；卡片的案例来源区分基本成立。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations",
+        "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示官方任务图、PickCube 遥操作示范及第三方世界模型评估集中的 PushCube 专家轨迹。",
+        "url": "https://maniskill.readthedocs.io/en/v3.0.0b20/tasks/table_top_gripper/",
+        "sourceUrls": [
+          "https://maniskill.readthedocs.io/en/v3.0.0b20/tasks/table_top_gripper/",
+          "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/d674485bbffdd533914e52d272fdda34c0515608/demos/PickCube-v1/teleop/trajectory.json",
+          "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/d674485bbffdd533914e52d272fdda34c0515608/demos/PickCube-v1/teleop/trajectory.h5",
+          "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/d674485bbffdd533914e52d272fdda34c0515608/demos/PickCube-v1/teleop/sample.mp4",
+          "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation",
+          "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation/blob/9ed64f8562227faa31416c0b297e59d8acf44ae7/evaluation_maniskill/PushCube-v1/episode_0/camera_poses_0/expert/base_camera_rgb/video.mp4",
+          "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation/blob/9ed64f8562227faa31416c0b297e59d8acf44ae7/evaluation_maniskill/PushCube-v1/episode_0/camera_poses_0/expert/pose.pkl"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · cases、reusePolicy",
+        "finding": "官方演示数据卡标 Apache-2.0；官方仓库区分代码与资产许可。SyncWorld 数据卡标 OpenMDW-1.1，并明确 ManiSkill 渲染还须遵循 ManiSkill 自身条款；卡片的案例来源区分基本成立。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "评测指标",
+        "description": "设有成功条件的任务可报告成功率；部分控制任务可报告回合累计奖励。报告训练或评估效率时应注明环境、版本、观测和硬件；不同任务不直接合并。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/mani-skill/ManiSkill",
+          "https://arxiv.org/abs/2410.00425"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 的任务体系及论文环境与基准设置",
+        "finding": "按环境使用各自成功条件或累计奖励。训练和评估效率须结合任务、观测设置与硬件协议，不同环境的结果分别记录。"
+      },
+      "evidence": [
+        "https://github.com/mani-skill/ManiSkill",
+        "https://arxiv.org/abs/2410.00425"
+      ],
+      "reason": null
+    }
+  ]
+}

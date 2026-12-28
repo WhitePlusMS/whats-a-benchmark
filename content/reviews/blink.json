@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "blink",
+  "reviewedAt": "2026-12-04",
+  "contentSha256": "90d8a7ee422924312c1e6b3ce618d845f6efa45b38414876b480deb06b367b80",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张或多张图片配一道选择题，问相对深度、两图对应、多视角方向等，按每类题的准确率看成绩。",
+        "task": "观察题目给出的视觉材料，从选项中选出符合图片证据的判断。",
+        "sourceUrls": [
+          "https://zeyofu.github.io/blink/",
+          "https://arxiv.org/html/2404.12390v4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题、摘要；项目页标题及 ECCV 2024",
+        "finding": "论文 v4 与官方项目页均确认 BLINK、14 个视觉任务；2024 年与论文版本口径吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2404.12390v4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "按子任务给出一至多张图像、问题和选项。",
+        "output": "选出一个答案，供评分器核对。",
+        "environment": "视觉问答；按子任务计算正确率，再对各子任务等权平均。",
+        "sourceUrls": [
+          "https://zeyofu.github.io/blink/",
+          "https://arxiv.org/html/2404.12390v4"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3、附录 0.A.3",
+        "finding": "论文定义为单图或多图的选择题，选项可为图像或文本；卡片描述基本吻合，但输出选项标签是评测抽取结果。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2404.12390v4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原论文 v4 表 1 报告 1,901 条验证、1,906 条测试题。",
+        "disclosure": "partial",
+        "scale": [
+          "14 个视觉子任务。"
+        ],
+        "splits": [
+          "当前示例来自 val，不是 test。HF 描述与论文的测试计数有差异，本卡按论文表 1。"
+        ],
+        "fields": [
+          "idx",
+          "question",
+          "image_1",
+          "image_2",
+          "choices",
+          "answer"
+        ],
+        "files": [
+          "HF 数据查看器提供图像和验证题；官方仓库保存验证及测试的预测记录。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2404.12390v4",
+          "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+          "https://github.com/zeyofu/BLINK_Benchmark"
+        ]
+      },
+      "observed": {
+        "location": "论文 v4 摘要和验证/测试计数表；HF 数据卡 → Viewer、Mini-Leaderboard；作者仓库预测目录",
+        "finding": "论文把十四类视觉任务转换为多选题，报验证 1901、测试 1906；数据卡排行榜另写测试 1907。本卡示例的 idx 来自 val，HF 记录含问题、图片、选项与答案，作者另提供预测资源。",
+        "scaleNumbers": [
+          "14"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2404.12390v4",
+        "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+        "https://github.com/zeyofu/BLINK_Benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "原题双图可到作者查看器看。本站不转载来自 Wild6D 的帧。"
+        ],
+        "url": "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+          "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0",
+          "https://github.com/OasisYang/Wild6D"
+        ]
+      },
+      "observed": {
+        "location": "BLINK Hugging Face 查看器 Multi-view_Reasoning/val 第 0 行；Wild6D 源仓库；本站样例记录",
+        "finding": "公开验证行可直接读取，第一、第二帧分别在 image_1 与 image_2。本站不嵌入这两帧，只借助作者 Viewer 进行同题查看。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+        "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0",
+        "https://github.com/OasisYang/Wild6D"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "BLINK 数据卡标 Apache-2.0；Wild6D 原图的复用不由此继承。",
+        "scope": "转述问题并展示原始选项及标签；双图仅用官方查看器链接。",
+        "boundaries": [
+          "不转载原图或 Meta 生成的裁切图。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+          "https://github.com/OasisYang/Wild6D",
+          "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0"
+        ]
+      },
+      "observed": {
+        "location": "BLINK HF 数据卡的 Apache-2.0 标记、指定验证行；Wild6D 原出处与本站 samples.json",
+        "finding": "数据卡标 Apache-2.0，原图仍归上游素材条款。本地记录选择原验证行的 left/right 选项与 B 标签并转述问题，两张原图都只跳转官方 Viewer。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BLINK-Benchmark/BLINK",
+        "https://github.com/OasisYang/Wild6D",
+        "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可读真实验证题及原选项；完成题目需打开作者托管的同题原图。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0"
+        ]
+      },
+      "observed": {
+        "location": "BLINK Multi-view_Reasoning/val → row 0，idx=val_Multi-view_Reasoning_1；本地样例",
+        "finding": "原行问相机从起始帧到末帧向哪边移动，保留 left、right 两个候选，参考标签 B；两张同题图都可从官方行查看。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BLINK-Benchmark/BLINK/viewer/Multi-view_Reasoning/val?row=0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "各子任务准确率的宏平均",
+        "description": "对每个子任务比较抽取的选项和金标，然后等权平均；不是把所有记录合在一起算总体正确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2404.12390v4",
+          "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/eval/evaluate.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 evaluate.py 第 420–445 行",
+        "finding": "评分脚本逐任务算准确率并对 14 项等权平均；准确率越高越好，卡片吻合。"
+      },
+      "evidence": [
+        "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/eval/evaluate.py"
+      ],
+      "reason": null
+    }
+  ]
+}

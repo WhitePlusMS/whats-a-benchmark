@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "textvqa",
+  "reviewedAt": "",
+  "contentSha256": "6e9e74e12905339496ef5b9ae40494a77bf761cec59c084c21a17d8895ce5777",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张带文字的照片和一个问题，让它读出招牌、标签上的字再作答，答案按与人工答案的一致程度计分。",
+        "task": "给定一张照片和自然语言问题，读取相关区域的文字，必要时结合图像和文字推理，再写出答案。",
+        "sourceUrls": [
+          "https://textvqa.org/dataset/",
+          "https://arxiv.org/abs/1904.08920v1"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3 方法、§4 数据集与 §5 实验设置",
+        "finding": "TextVQA 输入日常照片及自然语言问题，要求读取并推理图中文字，输出自由文本。数据集收集了开放式人工答案，实验按 VQA accuracy 比较模型答案和人工答案。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1904.08920v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然场景图像与英文问题；作者另供 OCR token 作为可选输入资料。",
+        "output": "一条自由文本答案，不必输出文字位置或识别整张图片。",
+        "environment": "按官方划分评估；模型输出用与 VQA 一致的人工答案共识分计分。",
+        "sourceUrls": [
+          "https://textvqa.org/dataset/",
+          "https://arxiv.org/abs/1904.08920v1",
+          "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3–5；MMF m4c_evaluators.py 的 TextVQAAccuracyEvaluator",
+        "finding": "自然场景图像加英文问题为题目，实验可选提供 OCR token。预测提交一个文本答案，评测器从 pred_answer 和十条人工答复计算软准确率，无坐标字段；原论文公开训练、验证和测试划分。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1904.08920v1",
+        "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "来自 Open Images 的照片问答，训练与验证问题配有人类参考答案；发布方将 OCR token 与问答文件分开。",
+        "disclosure": "partial",
+        "scale": [
+          "论文报告 28,408 张图、45,336 个问题。",
+          "v0.5.1 的验证文件含 5,000 条问题。"
+        ],
+        "splits": [
+          "train / val / test；站内只展示带人工参考的 val，不充当官方测试成绩。"
+        ],
+        "fields": [
+          "question_id",
+          "image_id",
+          "question",
+          "answers",
+          "flickr_300k_url"
+        ],
+        "files": [
+          "TextVQA_0.5.1_val.json：公开验证问答。"
+        ],
+        "sourceUrls": [
+          "https://textvqa.org/dataset/",
+          "https://arxiv.org/abs/1904.08920v1",
+          "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+        ]
+      },
+      "observed": {
+        "location": "作者数据下载页和原论文摘要；v0.5.1 验证 JSON 的 data 顶层数组",
+        "finding": "论文 28,408 张图、45,336 个问题。固定验证文件实数 5,000 条，含所列问题、图像 ID、人工答案和 Flickr URL；按官方 train/val/test 区分。",
+        "scaleNumbers": [
+          "28408",
+          "45336",
+          "0.5",
+          "1",
+          "5000"
+        ]
+      },
+      "evidence": [
+        "https://textvqa.org/dataset/",
+        "https://arxiv.org/abs/1904.08920v1",
+        "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://textvqa.org/dataset/",
+        "sourceUrls": [
+          "https://textvqa.org/dataset/",
+          "https://huggingface.co/datasets/facebook/textvqa",
+          "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+        ]
+      },
+      "observed": {
+        "location": "TextVQA 官方 Dataset 资源与公开 Facebook HF 数据页；固定 v0.5.1 Validation JSON",
+        "finding": "官方标注文件可匿名下载和解析，发布内容含数据版本、数据分组和原始问答行。"
+      },
+      "evidence": [
+        "https://textvqa.org/dataset/",
+        "https://huggingface.co/datasets/facebook/textvqa",
+        "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "问答标注：CC BY 4.0；同题照片《Old Light Switches》：Paul Cross，CC BY 2.0。",
+        "scope": "仅对本站展示的这一条问答与这张已核对许可的照片作明确署名。",
+        "boundaries": [
+          "不把问答标注许可套用到 Flickr 照片。这里使用作者验证文件所列的同题 640 像素缩略图，不裁切、不重绘。"
+        ],
+        "sourceUrls": [
+          "https://textvqa.org/dataset/",
+          "https://www.flickr.com/photos/paulcross/4333070249/",
+          "https://creativecommons.org/licenses/by/2.0/",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1199",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认案例展示 v0.5.1 验证集第 34612 号题的照片、原题和参考答案。",
+        "url": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sourceUrls": [
+          "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+          "https://www.flickr.com/photos/paulcross/4333070249/"
+        ]
+      },
+      "observed": {
+        "location": "TextVQA_0.5.1_val.json → question_id 34612；Flickr 原照链接；本地样例",
+        "finding": "固定验证文件中第 34612 号题的十一项本站字段均可逐项对应，照片链接和原题、人工参考答案共同定位该样例。"
+      },
+      "evidence": [
+        "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "https://www.flickr.com/photos/paulcross/4333070249/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "VQA Accuracy（人工答案共识）",
+        "description": "对预测和 10 条人工答案做归一化，逐一留出一个人工答案，用其余答案的匹配数除以 3（最高为 1），对 10 次留出均值再按题平均。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/1904.08920v1",
+          "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+        ]
+      },
+      "observed": {
+        "location": "MMF m4c_evaluators.py 的 _compute_answer_scores 与 evaluate；TextVQA v1 论文评估说明",
+        "finding": "归一化预测和人工答案。每次留出一个标注者，对余下同答数除以 3 并以 1 封顶，对 10 次留出取平均；随后按题对预测对应的分数平均。正确匹配更多时得分更高。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1904.08920v1",
+        "https://github.com/facebookresearch/mmf/blob/main/mmf/utils/m4c_evaluators.py"
+      ],
+      "reason": null
+    }
+  ]
+}

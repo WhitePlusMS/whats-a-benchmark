@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "arena-video-edit",
+  "reviewedAt": "",
+  "contentSha256": "60d73abdb1283a22062182dc45942b760e3ea9136c70a1aa4e47ac0b6ccd4579",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "用户提供原视频和修改要求，对比两个匿名模型剪改后的版本，投票选出更喜欢的效果。",
+        "task": "按要求编辑已有视频，由用户比较两个结果。",
+        "sourceUrls": [
+          "https://arena.ai/leaderboard/video/video-edit",
+          "https://arena.ai/blog/march-2026-arena-updates"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 榜单标题与日期，L83–90",
+        "finding": "官方榜单确认存在 Video Edit Arena，页面显示更新时间为2026-12-21；它是持续更新榜单，非固定基准版本。"
+      },
+      "evidence": [
+        "https://arena.ai/leaderboard/video/video-edit"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "源视频及编辑要求；具体上传方式以官方当前界面为准。",
+        "output": "两段模型编辑后的视频。",
+        "environment": "Arena.ai 用户提交需求、匿名比较输出并投票；不是使用固定题包的离线正确率测试。榜单的 Start Voting 指向共享 Video Arena；尚未确认独立编辑模式直达链接。",
+        "sourceUrls": [
+          "https://arena.ai/leaderboard/video/video-edit",
+          "https://arena.ai/blog/march-2026-arena-updates"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 帮助页 L7、L17–24；榜单 L83–90",
+        "finding": "初审线索，原链接或范围待复核。榜单称评测视频编辑模型；官方帮助页描述的是提示词或图片输入、匿名生成视频后投票，未证实编辑任务必需源视频输入及编辑指令。"
+      },
+      "evidence": [],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方公开 video_edit 历史榜单表；表中是模型评级和投票统计，不是用户提示、输入媒体或逐次对战记录。",
+        "disclosure": "partial",
+        "scale": [
+          "固定 revision 4ca698d9 的 full 文件实读 119 行榜单记录；不是测试题数。"
+        ],
+        "splits": [
+          "full 为历史已发布榜单；latest 为最近发布榜单，均非训练/验证/测试划分。"
+        ],
+        "fields": [
+          "model_name / organization",
+          "rating / rating_lower / rating_upper / variance",
+          "vote_count / rank / category / leaderboard_publish_date",
+          "license（参评模型许可，不是数据集许可）"
+        ],
+        "files": [
+          "video_edit/full-00000-of-00001.parquet"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/4ca698d9bb5780db156459679d5c7e6dff4edbd3/video_edit/full-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README L886–918；官方数据介绍 L38–40",
+        "finding": "固定提交版本数据卡记载 video_edit/full 有119条榜单记录，字段含模型与评级；full/latest 是历史/最新榜单数据，不是题目数或训练测试划分。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "榜单和官方历史汇总可公开读取；未确认覆盖当前榜单的完整原始对战与媒体数据开放。",
+          "复核历史成绩需固定数据 revision、类别与 leaderboard_publish_date；不能把历史表当作当前实时结果。"
+        ],
+        "url": "https://arena.ai/leaderboard/video/video-edit",
+        "sourceUrls": [
+          "https://arena.ai/leaderboard/video/video-edit",
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 leaderboard-dataset 数据卡的 video_edit 分项",
+        "finding": "官方公开历史排名统计，可借类别、发布日期和固定数据修订定位。汇总不包含逐对战输入和媒体。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "官方 leaderboard-dataset 数据卡标注 CC-BY-4.0；原始用户内容和生成媒体的统一转载许可未核实。",
+        "scope": "本站仅整理方法与入口，不镜像媒体或用户对话；历史汇总数据许可不外推到原始任务。",
+        "boundaries": [
+          "参评模型 license 字段只描述该模型，不授予输入或输出媒体转载权。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://arena.ai/blog/arena-leaderboard-dataset"
+        ]
+      },
+      "observed": {
+        "location": "固定 leaderboard-dataset YAML 与 video_edit schema",
+        "finding": "公开的历史汇总为 CC BY 4.0；行内模型许可与用户内容、生成媒体的授权范围不同。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "official",
+        "reason": "官方入口用于实时发起对战，并非可永久定位的公开题目档案；本站不把榜单行或新生成会话伪装成原始测试样例。Video Edit 榜单链接到共享视频入口，未确认独立编辑直达或可复用的公开编辑任务。",
+        "url": "https://arena.ai/video",
+        "sourceUrls": [
+          "https://arena.ai/leaderboard/video/video-edit",
+          "https://arena.ai/video",
+          "https://arena.ai/blog/march-2026-arena-updates"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · arena-video-edit / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "Arena Score / Rank Spread",
+        "description": "根据成对偏好计算 Bradley–Terry 相对评级；同时看分数区间与名次范围，不把排名等同正确率或任务成功率。不同专项、时期和配置的绝对分数不能直接混比。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://arena.ai/blog/ranking-method"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 排名方法页正文；榜单 L150–157",
+        "finding": "官方说明用成对偏好及 Bradley–Terry 生成 Arena Score；榜单展示评分、置信区间与排名。卡片的“Rank Spread”描述与官方定义相符；分数越高代表排名评分更高。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/ranking-method"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

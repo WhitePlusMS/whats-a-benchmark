@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "vbench",
+  "reviewedAt": "2026-12-04",
+  "contentSha256": "018ee52d8080b1d14d1fb935311493aecdb21f1f94f5e6b46fe3a5132010d6f7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "按官方设计的提示词生成视频，逐项检查主体前后是否一致、运动是否平滑、多物体是否同框等，16 个维度分别打分。",
+        "task": "按提示词生成视频并对视频质量和语义一致性分维度评分。",
+        "sourceUrls": [
+          "https://vchitect.github.io/VBench-project/",
+          "https://arxiv.org/abs/2311.17982"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文首页、摘要",
+        "finding": "论文标注 VBench，arXiv v1 于 2023-11-29 发布，含 16 个视频生成评测维度；卡片团队归属与版本描述基本相符。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.17982"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "作者按评测维度设计的英文提示词。",
+        "output": "与提示词相符的视频；各维度分别交给指定的自动评估器。",
+        "environment": "离线生成与评分；每个维度使用指定提示词集合及评测流程。",
+        "sourceUrls": [
+          "https://vchitect.github.io/VBench-project/",
+          "https://arxiv.org/html/2311.17982#A1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.2、附录 G.2 Multiple Objects",
+        "finding": "论文称各维度配套提示词与评估方法；多物体维度逐帧检测所需物体并统计全体同时检出的帧比例。卡片对该案例的描述吻合。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.17982#A1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "固定原版提示词 JSON 有 946 条记录、944 个不同提示词；同一文本可指向不同维度。",
+        "disclosure": "partial",
+        "scale": [
+          "16 个评测维度。"
+        ],
+        "splits": [
+          "本卡使用原版维度提示词集，不使用 VBench++ 或 VBench-2.0 的分组。"
+        ],
+        "fields": [
+          "prompt_en",
+          "dimension",
+          "auxiliary_info"
+        ],
+        "files": [
+          "VBench_full_info.json：提示词、维度及部分维度的判分参数。"
+        ],
+        "sourceUrls": [
+          "https://vchitect.github.io/VBench-project/",
+          "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+          "https://huggingface.co/datasets/Vchitect/VBench_sampled_video"
+        ]
+      },
+      "observed": {
+        "location": "Vchitect/VBench 固定提交 fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490 → vbench/VBench_full_info.json 全文件；官方项目页 Abstract",
+        "finding": "程序直接解析固定原始 JSON 的顶层数组：946 条记录，按 prompt_en 精确去重为 944 条文本，将所有 dimension 数组展开后去重得 16 个维度。两组重复文本各出现在不同维度组合中。所有记录含 prompt_en 和 dimension，其中 506 条另含 auxiliary_info。官方项目页也将这 16 个维度归于原版 VBench。",
+        "scaleNumbers": [
+          "16"
+        ]
+      },
+      "evidence": [
+        "https://vchitect.github.io/VBench-project/",
+        "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "原始提示词公开；Hugging Face 采样视频需要登录并同意访问条件。"
+        ],
+        "url": "https://github.com/Vchitect/VBench",
+        "sourceUrls": [
+          "https://github.com/Vchitect/VBench",
+          "https://huggingface.co/datasets/Vchitect/VBench_sampled_video"
+        ]
+      },
+      "observed": {
+        "location": "VBench 项目仓库原版数据入口；官方采样视频访问提示",
+        "finding": "原始提示词可公开获取，采样视频页面要求登录并同意该数据集的访问条件。"
+      },
+      "evidence": [
+        "https://github.com/Vchitect/VBench",
+        "https://huggingface.co/datasets/Vchitect/VBench_sampled_video"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "原版提示词来自标有 Apache-2.0 的作者仓库。",
+        "scope": "展示一条原始提示词及判分参数。论文中的帧图仅提供原链接，采样视频未转载。",
+        "boundaries": [
+          "代码仓库许可不用于推断采样视频、论文图或模型生成内容的复用权。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/LICENSE",
+          "https://huggingface.co/datasets/Vchitect/VBench_sampled_video",
+          "https://arxiv.org/html/2311.17982v1/fig_paper_multiple_objects.png"
+        ]
+      },
+      "observed": {
+        "location": "原版固定提交 LICENSE；采样视频数据卡；本站样例",
+        "finding": "固定仓库许可为 Apache-2.0；站内节选提示词和判分字段。采样视频数据卡有单独许可与访问条件，论文图以链接定位。"
+      },
+      "evidence": [
+        "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/LICENSE",
+        "https://huggingface.co/datasets/Vchitect/VBench_sampled_video"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内可读原始提示词和同题评分规则；未附可确定为这条记录的播放文件。",
+        "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+        "sourceUrls": [
+          "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483",
+          "https://arxiv.org/html/2311.17982#A1"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/vbench/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；original-prompt-77",
+        "finding": "固定 VBench JSON 零起点行 77 与本站提示、dimension 及辅助评分字段逐项一致。本站未附与该记录等同的播放文件。"
+      },
+      "evidence": [
+        "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/VBench_full_info.json#L473-L483"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "VBench 分维度得分及质量、语义汇总",
+        "description": "不同维度以不同方法计分。“多物体”按 GRiT 检测到所需物体同时出现的帧占比计，不是主观整体评分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2311.17982#A1",
+          "https://vchitect.github.io/VBench-project/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文附录 G.2 Multiple Objects、分项定义",
+        "finding": "论文对多个分项明确说明高分代表更好；多物体分数是满足目标物体同时出现的帧比例，方向为越高越好。卡片所述计分方向相符。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2311.17982#A1"
+      ],
+      "reason": null
+    }
+  ]
+}

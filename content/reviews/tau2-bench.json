@@ -1,0 +1,211 @@
+{
+  "benchmarkId": "tau2-bench",
+  "reviewedAt": "",
+  "contentSha256": "d27d2e179120ef6f3f55d92e70d15985abcf98b5bd5eade423def80189bf9952",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个共享的业务系统和也能动手的用户，两边都能查改数据，最后由系统状态核对双方是否配合完成任务。",
+        "task": "在 dual-control 设置中，代理和模拟用户协同操作共享环境，达到可程序化验证的目标状态。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.07982v1",
+          "https://arxiv.org/abs/2506.07982v1"
+        ]
+      },
+      "observed": {
+        "location": "原论文摘要、§3 Dual-Control Task Setting 的 Dec-POMDP 定义及 telecom 示例",
+        "finding": "新增 telecom 双控制任务，客服代理和模拟用户各有操作工具，能改变共享世界状态，通过语言协作到达由程序检验的目标。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.07982v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "领域政策、任务场景/用户指令、双方可用工具及 mock 数据库。",
+        "output": "多轮对话、双方工具轨迹及共享环境最终状态。",
+        "environment": "任务按领域组合数据库检查、状态/语言断言、沟通要求或动作匹配；复现须固定 agent、user simulator、任务版本和 trial 数。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.07982v1",
+          "https://github.com/sierra-research/tau2-bench",
+          "https://arxiv.org/abs/2506.07982v1"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3 Dec-POMDP / Task Evaluation、Experimental Setup；官方仓库运行参数",
+        "finding": "输入包括任务上下文、领域政策、工具及共享模拟数据库。双方在多轮对话中调用工具并改变环境。任务可组合数据库检查、状态和语言断言、沟通信息及动作匹配；复现需同时固定代理、客户模拟器、任务快照、实验设置及重复次数。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.07982v1",
+        "https://github.com/sierra-research/tau2-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文版包含既有 retail/airline 任务及新增 dual-control telecom 领域。",
+        "disclosure": "partial",
+        "scale": [
+          "Retail 115 项、airline 50 项；telecom 组合空间 2,285 项，平衡抽样 114 项。",
+          "固定 v0.1.0 文件实读：retail 114 条、airline 50 条、telecom 114 条。零售文件的 114 条与论文报告的 115 项不同，两者不能互换。"
+        ],
+        "splits": [
+          "论文未报告统一 train/validation/test；telecom 的 114 项是组合任务中的平衡评测样本。"
+        ],
+        "fields": [],
+        "files": [
+          "当前仓库使用 tasks.json 与 split_tasks.json；该布局不代表论文首发 snapshot 的固定 schema。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.07982v1",
+          "https://github.com/sierra-research/tau2-bench/blob/main/src/tau2/domains/README.md",
+          "https://github.com/sierra-research/tau2-bench#readme",
+          "https://github.com/sierra-research/tau2-bench/blob/main/CHANGELOG.md",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/retail/tasks.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/airline/tasks.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json"
+        ]
+      },
+      "observed": {
+        "location": "原论文 Table 1、Telecom Task Generation；官方 Git tag v0.1.0 解引用与固定三域 tasks.json；当前 domains README 的 File Structure",
+        "finding": "论文表列零售 115 题、航空 50 题，电信组合空间 2,285 题，平衡抽样 114 题。v0.1.0 解引用至 37199f36，三个固定 JSON 顶层数组实数分别 114、50、114 条。当前文档用 tasks.json 和 split_tasks.json 管理任务和划分，论文的 114 是电信评测抽样。",
+        "scaleNumbers": [
+          "115",
+          "50",
+          "2285",
+          "114",
+          "0.1",
+          "0",
+          "114",
+          "50",
+          "114",
+          "114",
+          "115"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.07982v1",
+        "https://github.com/sierra-research/tau2-bench/blob/main/src/tau2/domains/README.md",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/retail/tasks.json",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/airline/tasks.json",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "论文和 Sierra 官方仓库公开。仓库当前 README 已公告 τ³-bench，包含新 banking_knowledge 领域、语音评测以及任务修订；main 分支已不能简单等同于 2025 年论文对应的冻结 τ² 实验快照。复现实验应固定 τ² 时代的 commit/tag 和运行配置，并明确领域、split 与版本。"
+        ],
+        "url": "https://github.com/sierra-research/tau2-bench#readme",
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau2-bench#readme",
+          "https://github.com/sierra-research/tau2-bench/blob/main/CHANGELOG.md",
+          "https://arxiv.org/html/2506.07982v1",
+          "https://github.com/sierra-research/tau2-bench/blob/main/src/tau2/domains/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 的 τ³-bench v1.0 发布段；CHANGELOG 及领域目录 README；论文实验设置",
+        "finding": "论文与仓库公开。当前 README 公告 τ³ 引入 banking_knowledge、全双工语音及多项修订任务，当前主分支与 2025 年 τ² 首版实验快照范围有差异。复现应指定旧提交、任务域、划分及运行配置。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench#readme",
+        "https://github.com/sierra-research/tau2-bench/blob/main/CHANGELOG.md",
+        "https://arxiv.org/html/2506.07982v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "Sierra 仓库根目录附 MIT 许可证。v0.1.0 任务记录的独立再发布许可未确认。",
+        "scope": "本站展示 v0.1.0 固定提交中的两条电信任务节选，以及电信、零售和航空各一条原始任务记录。",
+        "boundaries": [
+          "固定所选任务文件的版本并保留作者与许可说明。",
+          "第三方素材与整套环境资源的权利另行核对；本站没有复制这些内容。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.07982v1",
+          "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE",
+          "https://github.com/sierra-research/tau2-bench/tree/main/data/tau2/domains/retail",
+          "https://github.com/sierra-research/tau2-bench/blob/main/data/tau2/domains/retail/tasks.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/retail/tasks.json",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/airline/tasks.json"
+        ]
+      },
+      "observed": {
+        "location": "Sierra 固定 v0.1.0 提交 37199f3 的根 LICENSE 第 1–13 行及 README；论文 v1 摘要脚注 1；telecom tasks.json 零基 0–2、retail 与 airline tasks.json 零基 0；本站 samples.json",
+        "finding": "固定提交与 main 的根 LICENSE 字节相同，均为 Sierra Research 的 MIT 文本，授予软件及相关文档的权限而没有单列任务数据。论文脚注确认代码和数据由该仓库发布。本站前两条电信样例为固定原行的字段子集，第三条电信及零售、航空样例各自与固定原行完整相等。所选内容是模拟任务的指令、初始状态和验收条件等，非完整外部数据库、政策文档或真实对话记录。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.07982v1",
+        "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/retail/tasks.json",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/airline/tasks.json"
+      ],
+      "reason": "根目录 MIT 文本没有逐项说明所选任务配置的适用范围，论文许可不能替代任务文件的权利说明。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可切换查看 v0.1.0 的 5 条公开任务：电信 3 条、零售和航空各 1 条。前两条电信任务节选用户指令和环境断言，其余三条保留原始记录。",
+        "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json",
+        "sourceUrls": [
+          "https://github.com/sierra-research/tau2-bench/commits/v0.1.0.atom",
+          "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json",
+          "https://github.com/sierra-research/tau2-bench/blob/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/retail/tasks.json",
+          "https://github.com/sierra-research/tau2-bench/blob/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/airline/tasks.json"
+        ]
+      },
+      "observed": {
+        "location": "v0.1.0 对应提交 37199f3；telecom/tasks.json 零起点索引 0–2、retail/tasks.json 索引 0、airline/tasks.json 索引 0；本卡 samples.json 的 raw",
+        "finding": "本卡五条对应固定版三条电信、各一条零售和航空任务。前两条电信样例所有保留字段逐项等于原记录，节选限于用户指令及环境断言等字段；第三条电信和零售、航空两条均与各自完整记录一致。案例如实区分节选与完整记录。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/tau2-bench/commits/v0.1.0.atom",
+        "https://raw.githubusercontent.com/sierra-research/tau2-bench/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/telecom/tasks.json",
+        "https://github.com/sierra-research/tau2-bench/blob/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/retail/tasks.json",
+        "https://github.com/sierra-research/tau2-bench/blob/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/domains/airline/tasks.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "论文报告 pass^k，即同一任务 k 次独立运行全都成功的比率；成功由所选任务 criteria 对最终环境/交互状态的检查决定。论文实验为每题运行四次，pass^1 为单次成功率。它不是 pass@k，亦不能在未注明领域和模式的情况下把 retail、airline、telecom 或 no-user 成绩混成单一数字。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.07982v1",
+          "https://arxiv.org/abs/2506.07982v1"
+        ]
+      },
+      "observed": {
+        "location": "原论文 Task Evaluation、Experimental Setup 和按域结果表",
+        "finding": "论文用同一任务的 k 次独立试验全成功来估计 pass^k，每题运行四次；pass^1 是单次平均成功率。任务的既定 criteria 判断成功，retail、airline、telecom 以及 no-user 按各自设置读分。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.07982v1"
+      ],
+      "reason": null
+    }
+  ]
+}

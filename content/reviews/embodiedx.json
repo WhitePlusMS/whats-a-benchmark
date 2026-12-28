@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "embodiedx",
+  "reviewedAt": "",
+  "contentSha256": "02d8cc2767119e2102e3cd50211a3302c6da3e24d6215cc7422a12835e567fbd",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在不同硬件上逐步增加并发，机器人策略和世界模型达到质量要求后，再比较响应延迟、吞吐量和能效。",
+        "task": "评估 VLA 策略及世界模型在实时约束下的部署性能。",
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官网第0–3、14–19行；仓库 README",
+        "finding": "官方页确认 EmbodiedX Season 1、v1.0.0，三赛道及 L40S/TPU v6e-1；身份版本吻合。"
+      },
+      "evidence": [
+        "https://efficient-embodied-ai.github.io/challenge/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "Track 1A/1B 使用 LIBERO 轨迹中的双路 RGB 观测运行指定 VLA；Track 2 使用 DROID 轨迹执行动作条件视频预测。",
+        "output": "Track 1 输出动作块，Track 2 输出预测帧；对输出质量设门槛，并测量延迟、吞吐及可用时的能效。",
+        "environment": "指定 NVIDIA L40S 与 Google Cloud TPU v6e-1；比较单芯片推理性能。",
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 636 字符附近 · Submit",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://efficient-embodied-ai.github.io/challenge/"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "首季包含 VLA 与世界模型部署性能赛道。",
+        "disclosure": "partial",
+        "scale": [
+          "首季有两个动作策略赛道（1A、1B）和一个世界模型视频预测赛道（2）。",
+          "公开 mini_v1 包含 8 段，每段 16 步；决赛复核另用私有保留集。"
+        ],
+        "splits": [
+          "公开 mini_v1 清单含 8 段、每段 16 步；决赛官方复核另用私有保留轨迹，不能将 mini 样例称作决赛测试集。",
+          "清单标明上游 LIBERO 和 DROID 轨迹；其上游数据卡标注 train，不等同于 EmbodiedX 私有复核划分。"
+        ],
+        "fields": [
+          "公开 NPZ 包含双路 RGB 帧、proprio_state、gt_actions、cond_actions 和参考输出等数组。"
+        ],
+        "files": [
+          "data/embodiedx_traces_v1_mini/manifest.json 与 8 个 episode_*.npz 文件。"
+        ],
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero",
+          "https://huggingface.co/datasets/lerobot/droid_100"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · manifest.json 第1360–1366行；官网第38–39行",
+        "finding": "固定清单确认 mini_v1 为8段、共128步，每段16步；官网称决赛有私有容器复核。卡片称公开样例不等同决赛集，与证据相符。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://efficient-embodied-ai.github.io/challenge/",
+        "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "官方仓库公开 mini 轨迹与运行代码；决赛复核使用未公开的保留轨迹。"
+        ],
+        "url": "https://efficient-embodied-ai.github.io/challenge/",
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json"
+        ]
+      },
+      "observed": {
+        "location": "首季官网 private organizer re-runs 与固定 mini manifest",
+        "finding": "官方公开 mini 轨迹及运行代码，决赛由组织方在独立容器复跑并使用私有保留轨迹。"
+      },
+      "evidence": [
+        "https://efficient-embodied-ai.github.io/challenge/",
+        "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "代码仓库采用 Apache-2.0；mini 清单对 LIBERO 标注 Apache-2.0 / MIT，而上游数据卡标注 Apache-2.0；DROID 清单标注 MIT / CC-BY-4.0，上游转换集数据卡标注 MIT。",
+        "scope": "本站展示 mini 文件中的少量图像及清单字段，保留项目、上游来源和差异；其他数据和模型权利须分别确认。",
+        "boundaries": [
+          "LIBERO 为仿真演示，DROID 为真实机器人数据；上游原始素材及不同转换版本可能有独立许可。"
+        ],
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero",
+          "https://huggingface.co/datasets/lerobot/droid_100"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1863",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/HuggingFaceVLA/libero"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内保留赛道配置以及公开 mini 轨迹的两张输入帧。LIBERO 是仿真、DROID 是实机；都不是模型执行结果或私有决赛数据。",
+        "url": "https://efficient-embodied-ai.github.io/challenge/",
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/episode_00_libero_spatial.npz",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/episode_04_droid_pot.npz"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 embodiedx-mini-libero（87 字符）、embodiedx-mini-droid（64 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://github.com/efficient-embodied-ai/embodied-efficiency-bench/blob/b1437f98850671f077d3862885e34474473c7ffe/data/embodiedx_traces_v1_mini/manifest.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "实时推理延迟、吞吐和实测能效",
+        "description": "Track 1A、1B 和 2 的 p99 延迟上限分别为 250、400 和 1,000 毫秒。单流看 p99；并行吞吐只比较满足对应延迟要求的点。每焦耳动作数或预测数须有硬件实测功耗，首季 TPU v6e-1 不报该项。它们不是机械臂任务成功率。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://efficient-embodied-ai.github.io/challenge/",
+          "https://github.com/efficient-embodied-ai/embodied-efficiency-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官网第17–19、22–28行",
+        "finding": "官网确认三赛道 p99 门槛250/400/1000毫秒、吞吐需满足SLA、能效按实测动作或预测每焦耳；卡片方向“mixed”准确。"
+      },
+      "evidence": [
+        "https://efficient-embodied-ai.github.io/challenge/"
+      ],
+      "reason": null
+    }
+  ]
+}

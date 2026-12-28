@@ -1,0 +1,190 @@
+{
+  "benchmarkId": "arc-agi-2",
+  "reviewedAt": "2026-11-29",
+  "contentSha256": "9d7bbd0546642d2cbfc64281877efa7fe738c0dbddd2aadfbb222f9e513d565d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 几组彩色网格的输入输出例子，让它猜出里面的变换规则，再把规则套到新网格上，画出一模一样的答案格子。",
+        "task": "根据示例网格推断变换规则，为测试输入生成尺寸与单元格均正确的输出网格。",
+        "sourceUrls": [
+          "https://arcprize.org/arc-agi/2#capability-test"
+        ]
+      },
+      "observed": {
+        "location": "ARC Prize｜Capability Test 下的 Symbolic Interpretation、Compositional Reasoning 和 Contextual Rule Application",
+        "finding": "官方以彩色网格示范规则，要求从已给输入和输出归纳变换，把变换应用到未见过的输入并产出对应网格，示例涵盖符号含义、规则组合和上下文中的规则选择。"
+      },
+      "evidence": [
+        "https://arcprize.org/arc-agi/2#capability-test"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "每个任务提供若干 input/output 网格示例和一个或多个 test input；单元格取值为 0–9。",
+        "output": "为每个 test input 提交对应的预测网格；公开评测按官方成功准则判断。",
+        "environment": "静态 JSON 网格任务，可使用官方 viewer 或自建求解环境；没有强制模拟器。公开评测允许的作答次数以固定的官方评测规则为准。",
+        "sourceUrls": [
+          "https://github.com/arcprize/ARC-AGI-2#task-file-format",
+          "https://github.com/arcprize/ARC-AGI-2#task-success-criterion",
+          "https://github.com/arcprize/ARC-AGI-2#usage-of-the-testing-interface"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Task file format、Task success criterion、Usage of the testing interface",
+        "finding": "静态 JSON 用 train 保存示范网格对，test 给一个或多个新输入，作答者为每个输入构造对应输出的宽高及 0–9 整数格值。网页 viewer 可加载 JSON 并手工编辑预测，界面不强制成功准则中的两次限制。"
+      },
+      "evidence": [
+        "https://github.com/arcprize/ARC-AGI-2#task-file-format",
+        "https://github.com/arcprize/ARC-AGI-2#task-success-criterion",
+        "https://github.com/arcprize/ARC-AGI-2#usage-of-the-testing-interface"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开仓库提供训练集与公开评测集；另有不随仓库发布的半私有和完全私有评测集。",
+        "disclosure": "partial",
+        "scale": [
+          "公开训练集：1,000 个任务；公开评测集：120 个任务。",
+          "半私有评测集与完全私有评测集各 120 个任务，不在公开仓库中。"
+        ],
+        "splits": [
+          "官方集合包括 training、evaluation、semi-private evaluation 和 fully-private evaluation；后两者不可公开下载。"
+        ],
+        "fields": [
+          "每条任务记录包含 train 与 test 数组；数组元素由 input 和 output 网格构成。"
+        ],
+        "files": [
+          "公开 JSON 文件位于 data/training/ 与 data/evaluation/。",
+          "私有评测任务不包含在公开仓库文件中。"
+        ],
+        "sourceUrls": [
+          "https://github.com/arcprize/ARC-AGI-2#dataset-composition",
+          "https://arcprize.org/arc-agi/2#dataset-structure",
+          "https://github.com/arcprize/ARC-AGI-2#task-file-format"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Dataset composition、Task file format；ARC Prize｜Dataset Structure 四行表格",
+        "finding": "公开训练集 1,000 题、公开评测集 120 题，半私有和完全私有评测集各 120 题，后两组不随仓库公开。公开 JSON 分别在 data/training 和 data/evaluation，每个文件的 train、test 数组均保存 input/output 网格对。",
+        "scaleNumbers": [
+          "1000",
+          "120",
+          "120"
+        ]
+      },
+      "evidence": [
+        "https://github.com/arcprize/ARC-AGI-2#dataset-composition",
+        "https://arcprize.org/arc-agi/2#dataset-structure",
+        "https://github.com/arcprize/ARC-AGI-2#task-file-format"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开训练集和 evaluation 文件可从官方仓库获取；半私有和完全私有测试数据由官方控制，不向公众提供。"
+        ],
+        "url": "https://github.com/arcprize/ARC-AGI-2",
+        "sourceUrls": [
+          "https://github.com/arcprize/ARC-AGI-2#dataset-composition"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Dataset composition 第 11–17 行及公开 data 目录",
+        "finding": "仓库向公众提供训练和公开评测题，明确排除半私有与完全私有两个集合。半私有集用于远程托管模型评测，完全私有集用于竞赛。"
+      },
+      "evidence": [
+        "https://github.com/arcprize/ARC-AGI-2#dataset-composition"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "公开数据仓库标注 Apache-2.0；该许可适用于公开仓库中许可覆盖的文件。",
+        "scope": "本站展示四条公开训练题的原始整数矩阵，保留适用许可和署名。",
+        "boundaries": [
+          "本站四条均为公开 training 中的练习；不转载半私有或完全私有评测。公开 evaluation 用于最终评估，不应在开发中用于调参。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/LICENSE",
+          "https://github.com/arcprize/ARC-AGI-2#dataset-composition"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 LICENSE｜Apache License 2.0 §2、§4；仓库 README｜Dataset composition；本卡 samples.json 的 split、source、licensePath",
+        "finding": "固定提交的 Apache-2.0 对许可覆盖材料授予复制和分发权，§4 要求随附许可证并按适用条件保留声明。本卡的四条矩阵均来自公开训练目录，指向本地许可文本。公开评测集用于测试此前未见题目的模型。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/LICENSE",
+        "https://github.com/arcprize/ARC-AGI-2#dataset-composition"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四条固定版公开 training 原始网格，可切换示范、作答和查看同题参考。每条内部的 test 网格是训练任务中的新输入，不是官方 evaluation 榜单任务。",
+        "url": "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/6e19193c.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/6e19193c.json",
+          "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/00576224.json",
+          "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/007bbfb7.json",
+          "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/009d5c81.json",
+          "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定提交 data/training 下四份原始 JSON 的 train/test；本卡 samples.json 的 raw 和 gridTask",
+        "finding": "逐一解析上游 JSON，6e19193c、00576224、007bbfb7、009d5c81 的全部 train/test 矩阵与本地 raw 完全相等。四个文件均位于公开训练目录，各自的 test 提供同题新输入和参考输出。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/6e19193c.json",
+        "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/00576224.json",
+        "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/007bbfb7.json",
+        "https://raw.githubusercontent.com/arcprize/ARC-AGI-2/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/009d5c81.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务解决率",
+        "description": "任务内所有测试输入均须得到完全正确的网格，尺寸和所有单元格必须正确。官方成功准则写明每个测试输入允许 2 次尝试；README 文件格式段落的冲突见下方。排行榜分别报告解决率与效率/成本；本站作答不计正式成绩。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/arcprize/ARC-AGI-2#task-success-criterion",
+          "https://arcprize.org/arc-agi/2#efficiency-measurement",
+          "https://arcprize.org/guide/1#test"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README｜Task success criterion 第 25 行及 Task file format 第 46 行；ARC Prize｜Efficiency Measurement；Guide｜Test",
+        "finding": "成功准则要求首次见题时对题内所有测试输入给出完全匹配的网格，包括维度及各格，并写每个测试输入允许两次尝试。README 格式段同时写每个输入三次，卡片如实指出这一差异。ARC Prize 将解题表现与效率分开报告，后者以成本为起点。"
+      },
+      "evidence": [
+        "https://github.com/arcprize/ARC-AGI-2#task-success-criterion",
+        "https://arcprize.org/arc-agi/2#efficiency-measurement",
+        "https://arcprize.org/guide/1#test"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "benchmarkId": "robocasa",
+  "reviewedAt": "",
+  "contentSha256": "e3cb8c00b808654ce2424df0825081f8dcb0b402e772fda5a9adecc0352c33f9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在仿真厨房里，AI 按指令控制机械臂开关柜门、拿放物品、转动旋钮，评测按每个任务的成功率计分。",
+        "task": "在多样厨房中根据指令完成开关门、取放、导航等基础操作，或连续执行多个步骤完成厨房活动。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.02523"
+        ]
+      },
+      "observed": {
+        "location": "论文数据和任务分类、实验成功率表",
+        "finding": "RoboCasa 以多种厨房仿真环境评估开门、取放、导航等单步技能和多步家庭活动，按任务成功率报告。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.02523"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "厨房任务的语言指令及机器人相机观测；具体输入随策略与实验设置而变化。",
+        "output": "生成控制动作，完成物体取放、设施操作或移动等目标。",
+        "environment": "原版厨房仿真环境包含不同布局、风格和物品；论文另报告实机迁移实验。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.02523"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文附录策略架构；MG_100 数据卡结构",
+        "finding": "初审线索，原链接或范围待复核。政策输入含三路相机图像和本体状态；卡片概述语言指令与动作输出，但论文基准实验描述未证实语言指令是策略输入，整体仅部分吻合。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "原版论文设计 100 项系统评测任务；这不等于后续 RoboCasa365 的 365 项。",
+        "disclosure": "partial",
+        "scale": [
+          "原版 100 项任务包括 25 项基础操作和 75 项组合任务；后续 RoboCasa365 的任务规模另计。",
+          "论文的 Human-50 覆盖 25 项基础任务、每项 50 条人类遥操作演示；另生成合成演示。"
+        ],
+        "splits": [
+          "原论文基础任务实验中训练图像使用 AI 生成纹理；评估使用人工整理纹理、未见物体实例和五个固定场景，其中两个场景风格未出现在训练中。",
+          "本站视频来自第三方转换集标记的 train 划分，为合成演示；不视为上述评测运行。"
+        ],
+        "fields": [
+          "转换轨迹包含动作、机器人状态、时间戳、帧号、episode 编号与任务索引；视频索引另记录相机及时间范围。"
+        ],
+        "files": [
+          "第三方转换集提供 Parquet 轨迹及 episode 索引和相机视频分片。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.02523",
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100",
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100/blob/510a2940a66e0debc9818803cdb62b140a6c4bb6/meta/episodes/chunk-000/file-000.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第IV、V节；转换数据卡结构",
+        "finding": "原版100任务说法正确；但转换 MG_100 是2400条合成轨迹、24个基础任务且全为train，不是原版100任务评测或Human-50。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://github.com/robocasa/robocasa",
+        "sourceUrls": [
+          "https://github.com/robocasa/robocasa"
+        ]
+      },
+      "observed": {
+        "location": "官方 RoboCasa README 的 Datasets、Installation",
+        "finding": "公开代码仓说明任务、数据下载及使用前的仿真依赖；可按官方数据文档选择对应发布。"
+      },
+      "evidence": [
+        "https://github.com/robocasa/robocasa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "DAVIAN-Robotics 转换数据卡标注 Apache-2.0；RoboCasa 原版和第三方场景资产的转载范围须分别核实。",
+        "scope": "展示转换集第 0 与第 200 条轨迹的左侧相机片段，许可声明来自转换数据卡。",
+        "boundaries": [
+          "转换数据卡的许可声明不代表已核实所有上游场景和物品素材的权利范围。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100",
+          "https://github.com/robocasa/robocasa"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "RSS 2024 原论文的任务库确为 25 项基础加 75 项组合，Human-50 是基础任务实验用的遥操作数据。附录明确写到以语言目标为条件的策略，卡片也限定输入随策略和设置而变。DAVIAN 的 MG_100 是第三方转换的合成训练轨迹，卡片已明确为 train 且与论文实验分开。Apache-2.0 归于转换数据卡，原版及其他场景资产的权利范围在卡内另行限定。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示两条合成训练演示及索引，另提供作者公开的 RoboCasa 模型仿真运行示例链接。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100/blob/510a2940a66e0debc9818803cdb62b140a6c4bb6/data/chunk-000/file-000.parquet",
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100/blob/510a2940a66e0debc9818803cdb62b140a6c4bb6/meta/tasks.parquet",
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100/blob/510a2940a66e0debc9818803cdb62b140a6c4bb6/meta/episodes/chunk-000/file-000.parquet",
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100/blob/510a2940a66e0debc9818803cdb62b140a6c4bb6/meta/info.json",
+          "https://huggingface.co/datasets/DAVIAN-Robotics/robocasa-MG_100/blob/510a2940a66e0debc9818803cdb62b140a6c4bb6/videos/observation.images.robot0_agentview_left_image/chunk-000/file-000.mp4",
+          "https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/",
+          "https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/assets/cosmos_policy_robocasa_open_drawer.mp4"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · robocasa / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务成功率",
+        "description": "比较时应核对原版任务、演示数据与实验设置；后续版本协议不能直接套用。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.02523"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · V-A Imitation Learning for Atomic Tasks",
+        "finding": "原论文原子任务模仿学习将人工数据 28.8% 与完整合成数据 47.6% 分列；厨房仿真操纵超出通用智能体字典举例"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.02523"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "vidore-v3",
+  "reviewedAt": "",
+  "contentSha256": "723435c19fa5e2545fa0171ddb32a398f7f701e136163441e4dfa22957ce89fa",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一个专业问题，让它把上千页同领域文档按相关性排出先后，再按前十名的排序质量算分。",
+        "task": "给定查询，对文档页语料排序；可使用原始页面图像。",
+        "sourceUrls": [
+          "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+          "https://arxiv.org/abs/2601.08620"
+        ]
+      },
+      "observed": {
+        "location": "发布文 → ViDoRe V3 Retrieval；论文 Benchmark 与结果表",
+        "finding": "以专业场景查询给多页视觉丰富文档排序，可向模型提供页面像素。检索成绩用前十条排序质量衡量。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+        "https://arxiv.org/abs/2601.08620"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "原始查询与供检索的候选文档页。",
+        "output": "按相关性由高到低排列的页面 ID。",
+        "environment": "面向页面级相关性排序；公开与私有领域分开报告，不以生成问答或 OCR 成绩代替。",
+        "sourceUrls": [
+          "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+          "https://arxiv.org/html/2601.08620"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务合同",
+        "finding": "官方定义支持查询与页面语料、页面图像及页面级相关性标注；排序页面是检索评估目标。卡片简述未覆盖完整RAG基准的生成与视觉定位任务。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2601.08620"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文覆盖十个专业领域，包括两个私有领域。",
+        "disclosure": "partial",
+        "scale": [
+          "论文规模约 2.6 万页、3,099 个经人工核验的问题，含未公开领域。"
+        ],
+        "splits": [
+          "公开 HR 测试集分别提供查询、相关性标注和检索语料；该固定修订有 1,908 条查询及 10,386 条查询—页面相关性记录。"
+        ],
+        "fields": [
+          "query_id",
+          "corpus_id",
+          "score",
+          "bounding_boxes"
+        ],
+        "files": [
+          "queries、qrels 与 corpus 测试数据。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2601.08620",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "论文 Abstract、各领域统计；固定 HF 查询与 qrels 分片；qrels Parquet 行数及字段",
+        "finding": "论文覆盖十个领域，其中两个私有，合计约 2.6 万页和 3099 道人工审核问题。HR 公开测试文件包含 1908 条查询、10386 条相关性标注；qrels 行含 query_id、corpus_id、score 和 bounding_boxes。",
+        "scaleNumbers": [
+          "2.6",
+          "3099"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2601.08620",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开 HR 数据无需登录，私有领域不在公开集合。"
+        ],
+        "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+          "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3"
+        ]
+      },
+      "observed": {
+        "location": "官方发布文 → Public domains；固定 HF HR 数据树及下载",
+        "finding": "HR 公共数据的查询、标注、语料文件可匿名读取。论文和发布文把两个私有领域另列，未附于公开 HR 数据。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+        "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者标注和选中的欧盟报告页均为 CC BY 4.0。",
+        "scope": "仅展示查询、一个相关标签和该语料页原图。",
+        "boundaries": [
+          "欧盟页面 © European Union, 2025；本站不裁切、不复制整册。其他源文档许可不能类推。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr",
+          "https://op.europa.eu/en/publication-detail/-/publication/4826f429-0545-11f0-b1a3-01aa75ed71a1/language-en",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1199",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示英文原始查询及一个标为相关的真实语料页。 同一条欧盟绿色转型和劳动力技能查询 query-test-85，在 OCR 相关性表中有 17 个相关页，本站原例的 corpus-test-4 标为 1。BM25s 重排版的 50 个候选只含其中 6 个相关页，且不含 corpus-test-4。",
+        "url": "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/corpus/test?row=4",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/corpus/test?row=4",
+          "https://huggingface.co/datasets/mteb/Vidore3HrOCRRetrieval/tree/dfd4b43eb04bc516860fe5d3cbff67769944833e",
+          "https://huggingface.co/datasets/mteb/Vidore3HrBM25sReranking.v2/blob/d857702d9d2ae6513de4ccdd70dd9774573af8f1/english-top_ranked/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "ViDoRe V3 · sampleAccess",
+        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+      },
+      "evidence": [],
+      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "NDCG@10",
+        "description": "根据相关性标签评价前十位的排序；相关页应排靠前。单页的相关标签不是模型得分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+          "https://arxiv.org/html/2601.08620"
+        ]
+      },
+      "observed": {
+        "location": "论文检索实验 Table 1；发布文 → 相关性标签和 NDCG@10",
+        "finding": "官方对有相关性标注的页面按排在前十的质量计算 NDCG@10，相关页更靠前得分越高。文档页标签提供相关程度，实验得分由排序计算。"
+      },
+      "evidence": [
+        "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+        "https://arxiv.org/html/2601.08620"
+      ],
+      "reason": null
+    }
+  ]
+}

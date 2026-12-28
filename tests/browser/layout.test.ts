@@ -1154,10 +1154,15 @@ test("纯图组与混合媒体共用图注间距，只有纯图组切换多列",
   assert.deepEqual(images, { bottom: "0px", caption: "5px", columns: 4 });
   await page.setViewportSize({ width: 390, height: 844 });
   assert.deepEqual(await spacing(), { ...images, columns: 2 });
-  for (const id of ["meta-world", "vima-bench"]) {
+  for (const id of ["meta-world", "rlbench"]) {
     await page.goto(origin + "/benchmarks/" + id + "/");
     assert.deepEqual(await spacing(), { ...images, columns: 1 }, id);
   }
+  await page.goto(origin + "/benchmarks/vima-bench/");
+  assert.deepEqual(await spacing(), { bottom: "20px", caption: "8px", columns: 1 });
+  assert.equal(await page.locator(".lesson-main video").count(), 0);
+  await page.getByRole("button", { name: "记录与许可", exact: true }).click();
+  await page.locator('.lesson-references a[href*="vimalabs.github.io/"]').first().waitFor();
 });
 
 test("调整锚点留白不改变章节高亮的 46px 提前量", async (t) => {

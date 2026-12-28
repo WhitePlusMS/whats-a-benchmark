@@ -1,0 +1,198 @@
+{
+  "benchmarkId": "mmmu-pro",
+  "reviewedAt": "",
+  "contentSha256": "a6b31a093a40a8150645d7462cb1552f00f800cb95445fa8fb85c667dc48c587",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "先删掉只看文字就能答的题、再加上干扰选项，另一种设置把题目印进图片，AI 只能边看图边读题作答。",
+        "task": "根据大学课程和专业领域问题选择答案，并按 Standard 或 Vision-only 设置使用对应图像信息。",
+        "sourceUrls": [
+          "https://github.com/MMMU-Benchmark/MMMU#introduction",
+          "https://github.com/MMMU-Benchmark/MMMU#news",
+          "https://arxiv.org/abs/2409.02813"
+        ]
+      },
+      "observed": {
+        "location": "MMMU-Pro 论文 §2 Benchmark Construction；MMMU 作者 README → News 2024-09-05 与 Introduction",
+        "finding": "作者从 MMMU 过滤文本模型能答出的题，提高干扰选项数量；在另一个输入设置中把图、题干和选项一起放进截图或照片，考查依赖视觉的多学科作答。"
+      },
+      "evidence": [
+        "https://github.com/MMMU-Benchmark/MMMU#introduction",
+        "https://github.com/MMMU-Benchmark/MMMU#news",
+        "https://arxiv.org/abs/2409.02813"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "Standard 输入英文题干、选项及配图；Vision-only 将图和文字放在同一张输入图内。",
+        "output": "选择题答案。",
+        "environment": "静态多模态问答；运行记录应标明 Standard/Vision 设置、图像呈现、提示和工具配置。",
+        "sourceUrls": [
+          "https://github.com/MMMU-Benchmark/MMMU/tree/main/mmmu-pro",
+          "https://github.com/MMMU-Benchmark/MMMU#introduction",
+          "https://github.com/MMMU-Benchmark/MMMU#news",
+          "https://arxiv.org/abs/2409.02813"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 mmmu-pro README 的运行设置；论文 §2.2、§3.1",
+        "finding": "Standard 接收英文文字题干、候选项及配图；Vision-only 将这些输入合并为图片。输出为选中的答案，复现需注明配置、图像呈现和提示方式。"
+      },
+      "evidence": [
+        "https://github.com/MMMU-Benchmark/MMMU/tree/main/mmmu-pro",
+        "https://arxiv.org/abs/2409.02813"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "MMMU-Pro提供Standard与Vision两类主要输入形式；固定公开修订实际包含standard (10 options)、standard (4 options)和vision三个配置。",
+        "disclosure": "partial",
+        "scale": [
+          "1730道筛选题；三个公开配置的test各1730行，分别是十选项、四选项对照和Vision输入包装，不按配置行数相加为独立题数。"
+        ],
+        "splits": [
+          "固定修订0d7426df4ccb3d8704a992fe6850abee7c262127：standard (10 options)、standard (4 options)、vision各有test划分，每个1730行。"
+        ],
+        "fields": [
+          "Standard配置：id、question、options、explanation、image_1至image_7、img_type、answer、topic_difficulty、subject。",
+          "Vision配置：id、image、options、answer、subject；不套用Standard的question/image_1等列。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+          "https://arxiv.org/html/2409.02813#S2",
+          "https://arxiv.org/html/2409.02813#S3",
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro/resolve/0d7426df4ccb3d8704a992fe6850abee7c262127/README.md",
+          "https://huggingface.co/api/datasets/MMMU/MMMU_Pro"
+        ]
+      },
+      "observed": {
+        "location": "固定 HF 修订 0d7426df4ccb3d8704a992fe6850abee7c262127 的 README YAML → dataset_info、configs；论文 §2–3；固定 Standard 第一分片元数据",
+        "finding": "论文筛选留下 1730 道题。固定 README 列出 standard (10 options)、standard (4 options)、vision 三配置，每一配置 test 各 1730 行，属不同呈现或对照。Standard 列示 question、explanation、image_1 至 image_7 等；Vision 使用 id、image、options、answer、subject。",
+        "scaleNumbers": [
+          "1730",
+          "1730"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+        "https://arxiv.org/html/2409.02813#S2",
+        "https://arxiv.org/html/2409.02813#S3",
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/resolve/0d7426df4ccb3d8704a992fe6850abee7c262127/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "三个配置在同一官方公开HF修订中提供；页面默认显示的十选项配置不代表另两个配置未公开。数据与上游图像的使用边界仍按对应许可说明处理。"
+        ],
+        "url": "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+          "https://arxiv.org/html/2409.02813#S3",
+          "https://arxiv.org/html/2409.02813#S2",
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro/resolve/0d7426df4ccb3d8704a992fe6850abee7c262127/README.md",
+          "https://huggingface.co/api/datasets/MMMU/MMMU_Pro"
+        ]
+      },
+      "observed": {
+        "location": "固定修订 README → configs、data_files；Hugging Face → Files/Viewer 与数据集 API；论文 §3.1",
+        "finding": "公开固定修订为三配置分别提供 test 文件，网页展示的默认配置为十选项，另有四选项和 Vision 文件。评测输入及原始图像的使用范围由数据说明和上游许可共同约束。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+        "https://arxiv.org/html/2409.02813#S3",
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/resolve/0d7426df4ccb3d8704a992fe6850abee7c262127/README.md",
+        "https://huggingface.co/api/datasets/MMMU/MMMU_Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "MMMU-Pro 固定数据卡标注 Apache-2.0；所选四张题图的上游转载授权未确认。",
+        "scope": "四道十选一题涉及历史、工程、社会学和物理。本站提供中文解题提示和参考选项编号，题图与完整选项见原始出处。",
+        "boundaries": [
+          "数据集许可不能代替每张题图的上游授权。原题、图表与选项均在发布方页面查看。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro/raw/0d7426df4ccb3d8704a992fe6850abee7c262127/README.md",
+          "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro/blob/0d7426df4ccb3d8704a992fe6850abee7c262127/standard%20(10%20options)/test-00000-of-00002.parquet"
+        ]
+      },
+      "observed": {
+        "location": "MMMU-Pro · reusePolicy",
+        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+      },
+      "evidence": [
+        "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/blob/0d7426df4ccb3d8704a992fe6850abee7c262127/standard%20(10%20options)/test-00000-of-00002.parquet",
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/raw/0d7426df4ccb3d8704a992fe6850abee7c262127/README.md"
+      ],
+      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "四道十选一题涉及历史、工程、社会学和物理。本站提供中文解题提示和参考选项编号，题图与完整选项见原始出处。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+          "https://github.com/MMMU-Benchmark/MMMU#disclaimers",
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro/blob/0d7426df4ccb3d8704a992fe6850abee7c262127/standard%20(10%20options)/test-00000-of-00002.parquet",
+          "https://huggingface.co/datasets/MMMU/MMMU_Pro/viewer/vision/test?row=0"
+        ]
+      },
+      "observed": {
+        "location": "mmmu-pro / samples.json 与对应原始出处",
+        "finding": "四道十选一题涉及历史、工程、社会学和物理。本站提供中文解题提示和参考选项编号，题图与完整选项见原始出处。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/blob/0d7426df4ccb3d8704a992fe6850abee7c262127/standard%20(10%20options)/test-00000-of-00002.parquet",
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/viewer/vision/test?row=0"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "主要以答案准确率计分。论文的 MMMU-Pro 总分为 Standard 10-option 与 Vision-only 得分的算术平均；Standard 4-option 和原版 MMMU validation 只作比较参照。作者还比较 Direct 与 CoT，并在总体结果中报告两者较高值，因此跨报告比较须核对聚合方法、提示、图像呈现、选项数和工具设置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2409.02813#S3",
+          "https://github.com/MMMU-Benchmark/MMMU#introduction",
+          "https://github.com/MMMU-Benchmark/MMMU#news",
+          "https://arxiv.org/abs/2409.02813"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.1 Experimental Setups 和 §3.2 Main Results、总结果表",
+        "finding": "总分取十选项 Standard 与 Vision-only 的正确率算术平均，四选项 Standard 和原版 MMMU validation 用作对照。原文比较 Direct 与 CoT，在总体表用两者较高值，因此比较其他报告时需核对其提示、图像输入、选项数和聚合方法。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2409.02813#S3",
+        "https://arxiv.org/abs/2409.02813"
+      ],
+      "reason": null
+    }
+  ]
+}

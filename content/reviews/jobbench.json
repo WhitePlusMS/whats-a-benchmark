@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "jobbench",
+  "reviewedAt": "",
+  "contentSha256": "24f9de6b0654d30a78ec82cfbb9baf27bd61c5c085653f8c5f28dcf5bb0bcbe7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "从格式不同的工作资料中找出并核对矛盾信息，整理成表格或报告，评审逐项检查事实。",
+        "task": "读取职业任务说明和材料，核对多来源数据并提交可检查的工作成果。",
+        "sourceUrls": [
+          "https://job-bench.github.io/",
+          "https://arxiv.org/abs/2605.26329"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要与§2.2；数据卡；Meta模型卡JobBench条目",
+        "finding": "论文v1称主集65、easy 65；固定修订数据卡称65/63。Meta称65项，但未注明数据修订；卡片把版本并列标注，未证明Meta使用所列修订。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.26329"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务prompt、配套工作目录和参考文件；部分main任务还要求搜索取得外部材料。",
+        "output": "按任务要求提交表格、报告、备忘录等工作产物，再按加权rubric评阅。",
+        "environment": "官方评测仓库支持CLI代理与Harbor两条运行路径，main和easy应明确选择；具体代理、工具和judge配置随报告注明。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md",
+          "https://github.com/Job-Bench/job-bench-eval/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§2.2、§3.1；数据卡任务结构；评测仓库README",
+        "finding": "论文与官方数据卡支持任务指令、异构参考文件及rubric，产出工作成果；卡片描述基本吻合。评测路径、模型和judge配置随运行变化，卡片也提示需报告。"
+      },
+      "evidence": [
+        "https://github.com/Job-Bench/job-bench-eval/blob/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "公开HF固定修订提供65项main与63项easy任务，覆盖约35种职业；Meta卡报告65项但没有注明文件revision。",
+        "disclosure": "complete",
+        "scale": [
+          "固定数据卡：main 65项、easy 63项，约35种职业。",
+          "论文首次版本描述65 main + 65 easy；本页当前文件规模以固定数据卡/实际main Parquet为准。"
+        ],
+        "splits": [
+          "main：tasks.parquet，已实际读取65行；easy：easy.parquet，数据卡声明63行，本轮未逐行读取easy。",
+          "两split并行选择，任务槽位的内容可能不同，不应假定同ID就是逐题简化关系。"
+        ],
+        "fields": [
+          "task_id / occupation / task_num",
+          "prompt",
+          "reference_files / reference_file_urls / reference_file_hf_uris",
+          "rubric_json（原始JSON字符串） / task_card（Markdown字符串）"
+        ],
+        "files": [
+          "tasks.parquet：固定修订下65行、9列，已按任务ID提取两条完整记录。",
+          "dataset/<occupation>/taskN/：任务说明、rubric、task card及配套工作文件；附件未在本站镜像。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md",
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/tasks.parquet",
+          "https://arxiv.org/abs/2605.26329",
+          "https://research.meta.ai/static/muse-wonder-model-card"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据卡split与目录段；论文§2.2",
+        "finding": "固定修订数据卡明确main 65、easy 63、约35职业，且两个split不是逐题简化对应。论文v1则称65/65；卡片同时标出差异，固定修订规模主张有据。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.26329"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "HF数据仓库公开，无需接受gated条款即可读取所选固定文件。",
+          "复跑需按任务下载配套输入、准备CLI代理与judge；本站没有运行任务。"
+        ],
+        "url": "https://huggingface.co/datasets/JobBench/job-bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md",
+          "https://github.com/Job-Bench/job-bench-eval/blob/main/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "论文首版报告 65／65，固定 Parquet 实读 main 65、easy 63，两条本站案例均可在固定 main 的任务 ID 中找到。Meta 只披露其 65 项评测及 mean reward，卡片已经明说未注明修订；样例固定的是公开文件。数据卡 MIT 与评测代码许可、第三方配套文件权利已分别处理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md",
+        "https://github.com/Job-Bench/job-bench-eval/blob/main/README.md"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "HF数据卡明确声明MIT；评测代码仓库另用Apache-2.0，不混为数据许可。",
+        "scope": "本站仅展示两条公开任务的原始文本、任务卡、rubric字符串、身份字段及附件路径/URL。",
+        "boundaries": [
+          "保留JobBench团队归属、固定revision、来源与数据卡原文。",
+          "根目录独立LICENSE本次未找到；不将数据卡仓库级声明外推为所有外部文件的单独许可，未复制配套工作簿、扫描图或数据库。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两条公开main记录保留完整原始字段、任务指令与rubric，并配中文解析；配套附件仅保留来源路径/URL，未在本站镜像。Meta模型卡直链同一项目，但未指明其运行使用的文件修订。",
+        "url": "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/dataset/data_entry_keyers/task1/task_folder/TASK_INSTRUCTIONS.txt",
+        "sourceUrls": [
+          "https://research.meta.ai/static/muse-wonder-model-card",
+          "https://job-bench.github.io/",
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md",
+          "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/tasks.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "论文首版报告 65／65，固定 Parquet 实读 main 65、easy 63，两条本站案例均可在固定 main 的任务 ID 中找到。Meta 只披露其 65 项评测及 mean reward，卡片已经明说未注明修订；样例固定的是公开文件。数据卡 MIT 与评测代码许可、第三方配套文件权利已分别处理。"
+      },
+      "evidence": [
+        "https://research.meta.ai/static/muse-wonder-model-card",
+        "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/README.md",
+        "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/tasks.parquet"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "跨任务平均加权得分",
+        "description": "官方代码先按任务rubric块的通过/失败及权重归一化，再对任务等权求均值；不把不同任务的原始点数直接混加。Meta报告mean reward，比较时还须核对数据revision、split、覆盖任务、代理工具和judge。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/Job-Bench/job-bench-eval/blob/main/README.md",
+          "https://research.meta.ai/static/muse-wonder-model-card"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文§3.1 Evaluation and judge；评测仓库Scoring；Meta模型卡JobBench条目",
+        "finding": "论文按任务归一化加权分，再对任务等权平均；通过方向为高。当前评测README另称每个rubric块全通过才得权重，Meta仅称mean reward，且其revision与配置不明。"
+      },
+      "evidence": [
+        "https://github.com/Job-Bench/job-bench-eval/blob/main/README.md",
+        "https://research.meta.ai/static/muse-wonder-model-card"
+      ],
+      "reason": null
+    }
+  ]
+}

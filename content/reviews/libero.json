@@ -1,0 +1,197 @@
+{
+  "benchmarkId": "libero",
+  "reviewedAt": "2026-10-28",
+  "contentSha256": "99a6a11ee50f7f961ada27ae4f6f19ff4a0495f92133ca6d0a2aa6fad7cdaf97",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给智能体语言指令和相机画面，让它在仿真里把黑碗放到盘子上、把两个杯子放到两个盘子上，完成任务记 1 分。",
+        "task": "在多个模拟操作任务上研究机器人策略的知识迁移和持续学习。",
+        "sourceUrls": [
+          "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+        ]
+      },
+      "observed": {
+        "location": "LIBERO 官方 README 第 26–30 行及 Task 示例第 96–133 行；由 README 链出的原论文任务定义",
+        "finding": "原版研究仿真操作任务之间的知识迁移和持续学习。示例读取语言指令与 BDDL 任务文件，为相机指定图像尺寸，向仿真环境提交动作；完成任务给稀疏奖励 +1。黑碗和双杯分别是卡内指向的具体任务例子。"
+      },
+      "evidence": [
+        "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务语言描述、相机图像与机器人状态；演示数据用于学习。",
+        "output": "机器人操作动作，按场景和目标条件完成任务。",
+        "environment": "MuJoCo 与 robosuite 仿真，包含 Spatial、Object、Goal 和 LIBERO-100 任务组。",
+        "sourceUrls": [
+          "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 概述、Datasets 与 Task；经 README 进入的原始论文任务定义和仓库 env_wrapper.py",
+        "finding": "策略接收任务语言、图像和机器人状态，输出操作动作。官方提供供模仿学习的遥操作示范；环境由 robosuite 封装并使用 MuJoCo，原版四组是 Spatial、Object、Goal 和 LIBERO-100。"
+      },
+      "evidence": [
+        "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方 README 描述 130 项任务；LIBERO-100 中 90 项预训练、10 项用于下游持续学习。",
+        "disclosure": "partial",
+        "scale": [
+          "官方 README 描述 130 项任务；LIBERO-100 中 90 项预训练、10 项用于下游持续学习。"
+        ],
+        "splits": [
+          "LIBERO-Spatial、LIBERO-Object、LIBERO-Goal",
+          "LIBERO-90 预训练与 LIBERO-10 下游任务"
+        ],
+        "fields": [
+          "工作区及腕部相机观测、机器人状态、任务语言"
+        ],
+        "files": [
+          "官方按任务提供 HDF5 演示文件。"
+        ],
+        "sourceUrls": [
+          "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 README 第 26–30、64–87、106–126 行及其 HF 下载目录；仓库 env_wrapper.py、datasets.py",
+        "finding": "README 给出四组共 130 个任务，其中 LIBERO-100 分成 90 个预训练任务与 10 个下游持续学习任务；其余三组为 Spatial、Object、Goal。任务有语言说明，环境提供工作区与腕部相机和机器人状态，官方按任务提供 HDF5 遥操作示范。",
+        "scaleNumbers": [
+          "130",
+          "100",
+          "90",
+          "10"
+        ]
+      },
+      "evidence": [
+        "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "以官方数据页面的下载、运行和使用条件为准。"
+        ],
+        "url": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/main/libero_spatial",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/main/libero_spatial"
+        ]
+      },
+      "observed": {
+        "location": "官方 Hugging Face LIBERO-datasets/libero_spatial 的文件列表与目录 API",
+        "finding": "公开目录列出逐任务 HDF5 演示文件，包括黑碗从盘和烤盅之间移到盘上的示范。获取其他任务组时应以对应目录为准。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/main/libero_spatial"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "LIBERO 官方数据为 CC BY 4.0、代码为 MIT；转换数据卡标注 Apache 2.0，不能覆盖上游数据许可。",
+        "scope": "仅限本站现有 train 轨迹 0 的衍生媒体：首尾帧与按 10 Hz 从场景相机观测帧重新编码的视频；不包含黑碗任务的第三方评测录像。",
+        "boundaries": [
+          "训练示范不等同验证集，也不能代表模型评测成绩。",
+          "LIBERO 数据采用 CC BY 4.0；许可正文见参考资料中的 CC BY 4.0 入口。",
+          "上游署名：LIBERO Team（Lifelong Robot Learning）；转换来源：HuggingFaceVLA/libero。本站从场景相机观测帧按 10 Hz 重新编码为视频，并展示首尾帧。",
+          "第三方黑碗录像数据卡标注 license: other，未给予独立明确的再发布授权，本站仅外链；其日志仓库 MIT 许可不自动覆盖录像。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/README.md",
+          "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/README.md#license",
+          "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts/blob/4b03350d65593f39b2f12fe83c866f1ac1902b7d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "原版及 8f1084e 固定 README → License；CC BY 4.0 条款；两个固定 HF 数据卡的 YAML 与 Licensing；卡片本地 assets 文件树",
+        "finding": "上游 README 分列数据 CC BY 4.0 与代码 MIT；转换卡另标 Apache 2.0，两个来源的许可分别记录。现存本地媒体为 train 轨迹 0 的首尾帧和 10 Hz、214 帧视频，样例标有 LIBERO Team 与 HuggingFaceVLA 及重编码说明。第三方录像卡标 other，并要求复用前核对各上游许可；其配套 GitHub 的 MIT 文本面向该仓库，卡片对录像仅提供原始链接。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/README.md",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/README.md#license",
+        "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts/blob/4b03350d65593f39b2f12fe83c866f1ac1902b7d/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示训练示范轨迹及第三方公开的单次 LIBERO-Spatial 仿真评测记录；评测录像提供原始链接。 同一个打开中间抽屉的仿真目标，作者公开的一组 Xiaomi-Robotics-0（seed 7）记录中，直接表述 127 步成功，间接问句运行到 300 步未通过。措辞也参与子种子生成，因此这两条记录只说明实际运行差异。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/main/libero_spatial",
+          "https://huggingface.co/datasets/zcyqyq/libero",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/README.md",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/data/chunk-000/file-000.parquet",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/episodes/chunk-000/file-000.parquet",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/tasks.parquet",
+          "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/info.json",
+          "https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/openpi-libero/official-full/episodes.jsonl",
+          "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts/blob/4b03350d65593f39b2f12fe83c866f1ac1902b7d/videos/official/full/libero_spatial_task-00_trial-00_attempt-00_success-fb443e5254.mp4",
+          "https://arxiv.org/abs/2603.28301v1",
+          "https://github.com/cau-hai-lab/LIBERO-Para/blob/6338dd06aae4468553d736cbbf5354989de08fc4/metrics/libero_para_metadata.csv#L2",
+          "https://github.com/cau-hai-lab/LIBERO-Para/blob/6338dd06aae4468553d736cbbf5354989de08fc4/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+          "https://github.com/cau-hai-lab/LIBERO-Para/blob/6338dd06aae4468553d736cbbf5354989de08fc4/logs_para/example_xiaomi-robotics-0/seed7/eval0.json#L5-L21"
+        ]
+      },
+      "observed": {
+        "location": "8695891 固定 meta/info.json 与 episode Parquet 的 episode_index=0；3a02da0 固定 episodes.jsonl 第 1 行；4b03350 录像文件路径及元数据、LIBERO-Para 论文、改写集固定 metadata、固定抽屉任务的物理目标、同题直接表述运行日志",
+        "finding": "训练记录位于 train split，为双杯任务的 214 帧、10 Hz 示范。第三方原始日志的 LIBERO-Spatial task 0、trial 0、attempt 0、seed 7 对应卡内黑碗记录，79 次动作后标为 success；原日志的视频文件名与外链一致，固定录像入口返回有效文件元数据。 固定抽屉目标的两条运行记录分别为 127 步成功和 300 步失败，无法孤立归因为指令变化。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/episodes/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/meta/info.json",
+        "https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/openpi-libero/official-full/episodes.jsonl",
+        "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts/blob/4b03350d65593f39b2f12fe83c866f1ac1902b7d/videos/official/full/libero_spatial_task-00_trial-00_attempt-00_success-fb443e5254.mp4",
+        "https://arxiv.org/abs/2603.28301v1",
+        "https://github.com/cau-hai-lab/LIBERO-Para/blob/6338dd06aae4468553d736cbbf5354989de08fc4/metrics/libero_para_metadata.csv#L2",
+        "https://github.com/cau-hai-lab/LIBERO-Para/blob/6338dd06aae4468553d736cbbf5354989de08fc4/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "https://github.com/cau-hai-lab/LIBERO-Para/blob/6338dd06aae4468553d736cbbf5354989de08fc4/logs_para/example_xiaomi-robotics-0/seed7/eval0.json#L5-L21"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按任务和评测配置统计成功；对比必须区分任务组、初始状态、随机种子与演示数据。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 README → Task、Evaluation；其链接所指的固定版 libero/lifelong/metric.py 第 104–157 行",
+        "finding": "官方示例按 task suite 选任务、设置随机种子及固定初态，并以完成任务获得 +1。代码按任务计成功次数除以 cfg.eval.n_eval。比较结果时须记录各自任务组、初态、种子、训练示范和运行配置。"
+      },
+      "evidence": [
+        "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

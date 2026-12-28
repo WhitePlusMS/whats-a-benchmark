@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "robovqa",
+  "reviewedAt": "",
+  "contentSha256": "f131a4381b42ea8aa5758c90a7d4f7346575a7b2c5722bab58cdc537c4bf0ae3",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据连续操作录像回答下一步该做什么、刚才是否成功等问题。论文请人判断回答是否正确，公开验证集示例另演示 BLEU。",
+        "task": "输入机器人或人类操作视角的连续视频帧序列与自然语言问题，完成未来动作预测、过去行为描述、指令达成判定、可供性判断与多轮思维链推理。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.00899",
+          "https://robovqa.github.io/",
+          "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 §II–IV 与项目页的 Video QA、Long-horizon Planning；固定作者 README",
+        "finding": "连续视频记录人或机器人操作，用于过去行为、下一步、任务是否完成及操作可供性问答。论文问答结果有人工评定，固定公开数据教程另演示 BLEU。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.00899",
+        "https://robovqa.github.io/",
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "操作场景连续视频帧（如 10 Hz 采样 JPEG 序列或 MP4 片段）与结构化前缀问题文本（`User:` / `<PRED:...>` 标记）。",
+        "output": "对应任务的自然语言回答、二元判定或下一阶段规划动作文本。",
+        "environment": "离线机器人视频视觉问答评测；官方仓库提供 `Task` 切分器与 `val` 集 BLEU 评测示例。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 II、IV节；官方评测笔记本 Task 标签",
+        "finding": "确有视频条件 VQA、规划及成功/可供性等任务；但卡片所述连续实时提问、10 Hz/MP4输入格式及统一动作文本输出不能由所查官方材料完整证实。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "采集机器人、人单臂操作及人手持抓取工具的视频。人工标注操作片段后自动生成问答。",
+        "disclosure": "complete",
+        "scale": [
+          "涵盖跨三种操作形态的 10 种细粒度推理任务类型（如 `future_prediction`、`past_description`、`success:discrete`、`planning` 等）。"
+        ],
+        "splits": [
+          "上游公开 `train` 与 `val`（9 个 TFRecord 分片）；外部镜像 `allenai/Molmo2-ER-RoboVQA` 另将视频片段与 JSON 问答重整供多模态大模型训练与评测。"
+        ],
+        "fields": [
+          "上游 TFRecord 含 `images`（JPEG 帧序列）与 `texts`（带任务标签文本）；镜像 JSON 含 `video`、`conversations` 与 `metadata.task_metadata`（`uid`、`split`、`task`、`instruction`、`question`、`answer`）。"
+        ],
+        "files": [
+          "官方指向 `gs://anon_robovqa/tfrecord/{train,val}/`；`allenai/Molmo2-ER-RoboVQA` 公开 `clips/clips_part_*.tar.gz` 与 6 份 JSON 文件。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 II节；镜像数据卡正文",
+        "finding": "初审线索，原链接或范围待复核。论文报告 829,502 对、3种形态，val/test各约1,000条且各来自50个episode；卡片未充分说明这些规模与所称9个TFRecord分片、镜像子集的对应关系。",
+        "scaleNumbers": []
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的规模、划分及计数单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "直接访问上游 GCS 路径需通过 TensorFlow/gsutil 凭据；Hugging Face 公开镜像 `allenai/Molmo2-ER-RoboVQA` 提供免鉴权直接下载的 MP4 片段与 JSON 标注。"
+        ],
+        "url": "https://github.com/google-deepmind/robovqa",
+        "sourceUrls": [
+          "https://github.com/google-deepmind/robovqa",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+        ]
+      },
+      "observed": {
+        "location": "访问实测 · Hugging Face · allenai/Molmo2-ER-RoboVQA",
+        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "代码采用 Apache-2.0，数据集标注 CC BY 4.0。项目页视频的转载范围未确认。",
+        "scope": "操作视频在项目原站播放。本站展示中文任务介绍和一条台球操作的问答元数据。",
+        "boundaries": [
+          "不打包或再分发完整视频分片归档；第三方镜像中的模型生成思维链文本仅作参考，不替代上游人工标注真值。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
+        ]
+      },
+      "observed": {
+        "location": "RoboVQA · reusePolicy",
+        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md"
+      ],
+      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "操作视频在项目原站播放。本站展示中文任务介绍和一条台球操作的问答元数据。",
+        "url": "https://robovqa.github.io/",
+        "sourceUrls": [
+          "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+        ]
+      },
+      "observed": {
+        "location": "RoboVQA · sampleAccess",
+        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+      },
+      "evidence": [],
+      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "论文 VQA 人评错误率",
+        "description": "原论文由人工判定测试集 VQA 答案是否正确并报告错误率，另以人工干预率评估长程规划，两者越低越好。公开 notebook 在 val 样本上示范句子级 BLEU，BLEU 越高越好。外部重整版本的计分方式须按各自报告解释。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+          "https://arxiv.org/abs/2311.00899"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §IV-A、§IV-B；固定 data_loading_and_eval.ipynb 的 val BLEU 示例",
+        "finding": "论文由评审判定问答对错并报错误率，长程计划报人工干预率，越低越好。固定笔记本演示公开 val 问答的句子 BLEU，指标方向为越高越好，使用场景与论文人评不同。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+        "https://arxiv.org/abs/2311.00899"
+      ],
+      "reason": null
+    }
+  ]
+}

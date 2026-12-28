@@ -1,0 +1,188 @@
+{
+  "benchmarkId": "fev-bench",
+  "reviewedAt": "",
+  "contentSha256": "8bc954ce794038e3d80a20504ff39f5b6ef8f033d461befed72c24fe2806d75e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从经济、能源、零售等场景取历史序列，连同未来已知的天气、节假日等信息，让 AI 预测后续数值并比对真实结果。",
+        "task": "针对不同历史目标、已知或未知协变量预测未来值，并比较概率与点预测。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2509.26468v5",
+          "https://www.amazon.science/publications/fev-bench-a-realistic-benchmark-for-time-series-forecasting"
+        ]
+      },
+      "observed": {
+        "location": "论文 v5 引言及 benchmark setup 的协变量条件与预测输出",
+        "finding": "从多领域时间序列取历史观测，按任务允许的历史或未来协变量生成点和分位预测，再同留出真实观测比较。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2509.26468v5",
+        "https://www.amazon.science/publications/fev-bench-a-realistic-benchmark-for-time-series-forecasting"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "目标的历史时间序列，以及任务允许提供的协变量。只在预测前已知的协变量才可覆盖未来窗口。",
+        "output": "指定长度的点预测及分位数预测。论文使用 0.1 到 0.9 的九个分位点。",
+        "environment": "用 fev 按同一序列生成多个时间切分。窗口、季节长度与协变量按任务配置读取。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2509.26468v5",
+          "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+          "https://github.com/autogluon/fev/blob/v0.7.0/src/fev/task.py#L320-L348"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 3.1；v0.7.0 首个 GFC12 任务配置",
+        "finding": "论文支持点预测及概率预测；任务配置含已知协变量、预测步长和 0.1–0.9 分位点。卡片概述吻合，但需按任务读取具体字段。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2509.26468v5",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "固定版任务清单与时间序列分别公开。",
+        "disclosure": "partial",
+        "scale": [
+          "100 项预测任务，基于 96 套不同数据，覆盖 7 个领域；46 项含协变量。",
+          "美国消费年频文件有 31 条序列，每条 64 年；每条评估 10 个五年窗。"
+        ],
+        "splits": [
+          "文件 train 是发布分组。评测按任务生成历史与未来，不把后续目标值交给模型。"
+        ],
+        "fields": [
+          "年频美国消费文件包含 id、按年 timestamp 和 target；配置另注明指标、窗口与预测长度。"
+        ],
+        "files": [
+          "默认样例来自固定版本的美国消费年频数据；另保留官方 GFC12 负荷预测配置节选。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2509.26468v5",
+          "https://huggingface.co/datasets/autogluon/fev_datasets",
+          "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+          "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+          "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 3.1；数据卡 us_consumption_1Y；v0.7.0 配置",
+        "finding": "论文确认 100 项任务、96 套数据、滚动窗口；官方数据卡列美国消费年频 31 条、每条 64 点。卡片所称该任务恰为 10 个五年窗未由当前已查配置片段独立确认。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2509.26468v5",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可查看固定 Parquet、v0.7.0 任务清单和评测器；完整数据使用条件按各上游来源分别判断。"
+        ],
+        "url": "https://huggingface.co/datasets/autogluon/fev_datasets",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/autogluon/fev_datasets",
+          "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+          "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+        ]
+      },
+      "observed": {
+        "location": "官方数据卡加载方法、固定 Parquet 路径及 v0.7.0 tasks.yaml",
+        "finding": "官方给出公开数据读取方式，并有按版本固定的 Parquet 和任务清单；基础序列来自各上游，条件分别判断。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/autogluon/fev_datasets",
+        "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "任务代码 Apache-2.0；汇总数据没有统一再分发许可。站内数值节选的上游为美国经济分析局公开统计。",
+        "scope": "消费窗口按固定版观察值节录并标注 BEA 来源；GFC12 只展示许可明确的任务配置，不转载整个竞赛数据。",
+        "boundaries": [
+          "公开代码许可不覆盖全部第三方原始序列。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/autogluon/fev_datasets",
+          "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE",
+          "https://github.com/autogluon/fev/blob/v0.7.0/NOTICE",
+          "https://apps.bea.gov/iTable/?reqid=19&step=3&isuri=1&nipa_table_list=2017&categories=underlying",
+          "https://www.bea.gov/help/faq/147"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "美国消费案例给出真实历史节选与五年留出值；GFC12 说明预测和温度输入要求并链接该数据配置。",
+        "url": "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+          "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+          "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "arXiv v1 的提交日确为 2025-09-30，v5 是方法引用。卡片主指标命名为 MASE 与 SQL，二者都是越低越好的误差；正文另列跨任务胜率与技能分，论文 §4.1 说明后二者越高越好。单向元数据适用于该卡所列主指标。v0.7.0 的 us_consumption_1Y 确为 10 窗、每窗预测 5 年；固定 Parquet 实读 31 条、每条 64 个点，样例日期及数值吻合。GFC12 样例仅列 Apache-2.0 任务配置，消费样例注明 BEA 来源，卡片已注明第三方数据无统一再分发许可。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "MASE（点值）与 SQL（分位数）",
+        "description": "MASE 是按历史季节误差缩放的点预测误差；SQL 是同样缩放的分位数损失。WAPE 和 WQL 为补充指标。论文另外用胜率与相对技能分给出跨任务比较及自助法置信区间。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/html/2509.26468v5",
+          "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+          "https://huggingface.co/spaces/autogluon/fev-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 3.2 与 4.1；配置将 SQL 设为主要任务指标",
+        "finding": "论文定义 MASE 与 SQL，并明确误差越低越好；聚合胜率和技能分则越高越好。卡片把 MASE、SQL 方向概括为 lower，未区分聚合指标方向，表述不完整。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2509.26468v5",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    }
+  ]
+}

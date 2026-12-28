@@ -1,0 +1,216 @@
+{
+  "benchmarkId": "livecodebench-pro",
+  "reviewedAt": "",
+  "contentSha256": "193babfdcbf9376a9afde816d8fdb75b4e0b6b7bde98a15246994c01f13386e7",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "面对高难度编程竞赛题，AI 用 C++ 写出解法，按每题一次生成的程序能否通过判题统计成绩。",
+        "task": "求解竞赛题并提交可运行程序，由评测器运行测试。论文主评测按每题一次生成计算 pass@1，另报告 Codeforces 子集的等效 Elo。工具辅助与多次尝试单独分析。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.11928"
+        ]
+      },
+      "observed": {
+        "location": "论文正文 §2 Benchmark Construction、Table 1；附录 C.2 Elo Rating Calculation、Additional Experiments",
+        "finding": "模型为高难竞赛题生成 C++ 程序，由题目对应判题器验收。论文主体以每题一次生成的 pass@1 报告，并对 Codeforces 子集估算等效 Elo。工具和多次尝试属于另列实验。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.11928"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "竞赛题目、公开样例和程序约束；论文主体模型测试不使用外部工具，附录另行研究工具效果。",
+        "output": "可提交的 C++ 程序，交互题按题面协议与判题器交互。判题器给出 Accepted、Wrong Answer、Time Limit Exceeded 等状态；主评测按每题一次生成的程序是否通过判题计算 pass@1。",
+        "environment": "作者开源工具支持用 LightCPVerifier 在本地判题，仓库提供 Docker 环境和模型接口说明；论文另设工具辅助实验，不能与主体无工具结果混用。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.11928",
+          "https://github.com/GavinZhengOI/LiveCodeBench-Pro"
+        ]
+      },
+      "observed": {
+        "location": "论文的 Judge Annotation Guidelines、Interactive Problems 和工具实验附录；作者评测仓库 README 的 Prerequisites 与 Evaluation",
+        "finding": "模型根据竞赛题面、公开样例及约束提交程序，交互题须遵循交互协议。判题原始 verdict 可包括 Accepted、Wrong Answer 和 Time Limit Exceeded，再按是否 Accepted 统计主结果。作者仓库提供 LightCPVerifier 的本地 Docker 判题环境和模型接口。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.11928",
+        "https://github.com/GavinZhengOI/LiveCodeBench-Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文截至 2025-04-25 统计 584 题，覆盖指定 Codeforces、ICPC/IOI 等竞赛；当前题集持续更新且需受控访问。",
+        "disclosure": "partial",
+        "scale": [
+          "论文快照：584 题（截至 2025-04-25）；难度为 Easy（rating ≤ 2000）、Medium（2000 < rating ≤ 3000）、Hard（rating > 3000）。"
+        ],
+        "splits": [
+          "论文未定义训练、验证和测试三分法；固定数据卡列出 6 个按季度或半年组织的分组，时间窗有重叠。复现应固定 revision 和所用时间窗。"
+        ],
+        "fields": [
+          "公开 HF 数据卡列出 problem_id、link、problem_statement 等字段及六个 split；题目 Parquet 文件仍受控访问。"
+        ],
+        "files": [
+          "HF 公开数据卡列出 Parquet 格式与字段 schema；实际题库文件需要通过 gated 访问。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.11928",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
+          "https://arxiv.org/html/2506.11928#S7.SS1",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro/resolve/adebffce047dddb7768a86bace6aea4f7425e3bc/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文 Data Collection and Evaluation、Difficulty Tiers；adebffce 固定 HF README 的 dataset_info 和 configs；HF 数据页访问提示",
+        "finding": "论文记载截至 2025 年 4 月 25 日收录 584 题，难度阈值为 Easy ≤ 2000、Medium 大于 2000 且不超过 3000、Hard 大于 3000。固定数据卡声明六个季度或半年 split，季度与半年窗口有重叠；列出 problem_id、problem_statement、link 等字段，数据页要求登录并接受条件后访问受控数据文件。",
+        "scaleNumbers": [
+          "584",
+          "2025",
+          "04",
+          "25",
+          "2000",
+          "2000",
+          "3000",
+          "3000"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.11928",
+        "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
+        "https://arxiv.org/html/2506.11928#S7.SS1",
+        "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro/resolve/adebffce047dddb7768a86bace6aea4f7425e3bc/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "论文和工具仓库公开；HF 数据卡可公开查看，实际 Parquet 文件访问需登录并接受数据集条件。"
+        ],
+        "url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.11928",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
+          "https://arxiv.org/pdf/2506.11928v1"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face 数据集页面顶部受控数据访问提示；论文公开页面",
+        "finding": "论文公开，Hugging Face 页面可查看访问说明和元数据。下载实际题目数据需登录并接受数据集访问条件。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.11928",
+        "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "HF metadata 标注 Apache-2.0，但题库还包含第三方竞赛题面和测试；工具仓库当前未显示独立 LICENSE。",
+        "scope": "仅展示论文指明的三题、中文转述和各题 Codeforces 公开样例的完整输入输出数值。数据卡许可标记不作为竞赛题面或样例的再发布授权。",
+        "boundaries": [
+          "不复制完整竞赛题面、样例解释、提交代码或隐藏测试；公开样例数值的转载授权未单独确认。",
+          "三题均为论文展示的真实竞赛题；未读取受控 HF 题目文件，也未将公开示例当作隐藏测试。"
+        ],
+        "sourceUrls": [
+          "https://github.com/GavinZhengOI/LiveCodeBench-Pro",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
+          "https://arxiv.org/html/2506.11928#S7.SS1",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro/resolve/adebffce047dddb7768a86bace6aea4f7425e3bc/README.md",
+          "https://arxiv.org/html/2506.11928v1#S15",
+          "https://arxiv.org/html/2506.11928v1#S16",
+          "https://codeforces.com/problemset/problem/2050/D",
+          "https://codeforces.com/problemset/problem/2043/B",
+          "https://codeforces.com/contest/2046/problem/B",
+          "https://codeforces.com/terms"
+        ]
+      },
+      "observed": {
+        "location": "固定 adebffce README 的 license 元数据；作者工具仓库根文件清单；论文 v1 §15–16；Codeforces 2050D、2043B、2046B 的 Example 输入输出与 Terms and Conditions 的 Restrictions、Your Content。",
+        "finding": "固定 HF README 标 Apache-2.0，作者工具仓库根清单未见单列 LICENSE。三条站内记录以中文转述题意，并完整保存各题公开 Example 输入与输出的数字串或数字序列，三题均经 HTML 原文逐值对照，只有空白差异。站内未复制完整题面、示例解释、论文插图、提交程序或隐藏测试。"
+      },
+      "evidence": [
+        "https://github.com/GavinZhengOI/LiveCodeBench-Pro",
+        "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro/resolve/adebffce047dddb7768a86bace6aea4f7425e3bc/README.md",
+        "https://arxiv.org/html/2506.11928v1#S15",
+        "https://arxiv.org/html/2506.11928v1#S16",
+        "https://codeforces.com/problemset/problem/2050/D",
+        "https://codeforces.com/problemset/problem/2043/B",
+        "https://codeforces.com/contest/2046/problem/B",
+        "https://codeforces.com/terms"
+      ],
+      "reason": "已将原先“不复制完整样例”改为实际保留三组公开输入输出数值。尚无明确覆盖这三组数值再发布范围的出处说明。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可查看论文 A11 和 A12 展示的三道真实竞赛题及同题 Codeforces 公开输入/输出。不是受控数据集导出的行，也不是模型作答结果。",
+        "url": "https://arxiv.org/html/2506.11928v1#S15",
+        "sourceUrls": [
+          "https://arxiv.org/pdf/2506.11928v1",
+          "https://arxiv.org/html/2506.11928v1",
+          "https://codeforces.com/problemset/problem/2050/D",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro/resolve/adebffce047dddb7768a86bace6aea4f7425e3bc/README.md",
+          "https://github.com/GavinZhengOI/LiveCodeBench-Pro",
+          "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
+          "https://arxiv.org/html/2506.11928#S7.SS1",
+          "https://codeforces.com/problemset/problem/2043/B",
+          "https://codeforces.com/contest/2046/problem/B"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 附录 A11 的字符串与数论示例、A12 的案例研究，PDF 对应原题超链接；三个 Codeforces 原题的 Example 输入输出",
+        "finding": "站内三条分别对应 CF2050D、CF2043B、CF2046B。论文链接分别指向原题，站内输入输出数值与三张原题 Example 一致，所展示的是公开样例。"
+      },
+      "evidence": [
+        "https://arxiv.org/pdf/2506.11928v1",
+        "https://arxiv.org/html/2506.11928v1",
+        "https://codeforces.com/problemset/problem/2050/D",
+        "https://codeforces.com/problemset/problem/2043/B",
+        "https://codeforces.com/contest/2046/problem/B"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "pass@1 / Codeforces 等效 Elo",
+        "description": "论文主要指标为 pass@1：每题的一次生成提交是否通过判题。附录另比较多次尝试的 pass@k。Codeforces 子集也报告等效 Elo：用该子集的题目难度与通过结果估计模型竞技水平，不是通过率，也不是全体赛事的直接人类排名。比较时需对齐题集版本、工具和尝试次数。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2506.11928#S13",
+          "https://arxiv.org/html/2506.11928",
+          "https://arxiv.org/html/2506.11928#S7.SS2"
+        ]
+      },
+      "observed": {
+        "location": "论文 Table 1、附录 C.2 Elo Rating Calculation 与附录的 pass@k 实验",
+        "finding": "主体 pass@1 按每题一次生成能否获 Accepted 统计。附录比较多次生成的 pass@k；Codeforces 等效 Elo 由该子集题目 rating 与接受或拒绝结果估算。比较时应对齐题集、工具和尝试次数。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2506.11928#S13",
+        "https://arxiv.org/html/2506.11928",
+        "https://arxiv.org/html/2506.11928#S7.SS2"
+      ],
+      "reason": null
+    }
+  ]
+}

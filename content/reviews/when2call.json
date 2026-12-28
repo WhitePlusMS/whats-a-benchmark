@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "when2call",
+  "reviewedAt": "",
+  "contentSha256": "c57504d8c5dbf30a85d75821b60567a78c88790b8da4ab290257f1543715546b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "面对用户请求，判断该直接回答、调用工具、追问缺失信息，还是说明现有工具无法完成。",
+        "task": "对含可选函数的任务判断是否需要调用、调用何种函数，或在缺少信息时追问/不调用。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.18851",
+          "https://github.com/NVIDIA/When2Call"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要；NVIDIA README｜Benchmark and Data",
+        "finding": "测试工具调用的时机，区分回答、调用合适函数、信息不足时追问和工具不适用时不调用等决策。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.18851",
+        "https://github.com/NVIDIA/When2Call"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户请求、函数说明及情境信息。",
+        "output": "工具调用决定、追问或直接回答；按任务标注和论文评估形式判分。",
+        "environment": "论文定义的调用决策任务；其不同子集可采用选择题或模型评审，需明确评估路径。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.18851",
+          "https://github.com/NVIDIA/When2Call"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · officialDefinition、taskContract",
+        "finding": "官方定义支持用户问题与工具信息输入，四类决策输出：直接回答、调用工具、追问、无法回答；描述基本准确。"
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/When2Call"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "NVIDIA 公开了训练集与两种测试文件。裁判用的 300 行是原始多选测试集的子集，不是额外题目。AA 的 3,423 题是另一套筛选结果。",
+        "disclosure": "partial",
+        "scale": [
+          "AA 决策协议：从 3,652 道原始多选 test 中剔除 229 道澄清需求存在歧义的题，保留 3,423 道；不同于原始全 test 或 300 行 llm_judge 文件。"
+        ],
+        "splits": [
+          "原始多选测试（test/mcq）：3,652 行，UUID 不重复。",
+          "模型裁判测试（test/llm_judge）：300 行；固定版每个 UUID 对应的完整记录与多选测试一致，不额外计入题数。"
+        ],
+        "fields": [
+          "共同字段：uuid、source、source_id、question、correct_answer、answers、target_tool、tools。",
+          "可选字段：orig_tools、orig_question、held_out_param；这些字段只在部分记录中出现。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.18851",
+          "https://github.com/NVIDIA/When2Call",
+          "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7",
+          "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl#L1",
+          "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_llm_judge.jsonl",
+          "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl",
+          "https://artificialanalysis.ai/evaluations/when2call",
+          "https://artificialanalysis.ai/methodology/decision-index/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · dataProfile",
+        "finding": "固定版官方卡列出MCQ测试3652例、裁判测试300例；仓库确认后者是子集。AA的3423例及229例排除未由本次打开的官方原始资料证实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/When2Call",
+        "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.18851",
+          "https://github.com/NVIDIA/When2Call",
+          "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7",
+          "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl#L1"
+        ]
+      },
+      "observed": {
+        "location": "NVIDIA README｜Data 与 Evaluation",
+        "finding": "官方评测实现和 Hugging Face 任务数据入口公开，含多选和生成式评估。"
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/When2Call",
+        "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "The pinned NVIDIA Hugging Face dataset card declares CC-BY-4.0.",
+        "scope": "The declaration is attached to this pinned dataset revision; it does not establish the license of unrelated code or third-party materials.",
+        "boundaries": [
+          "Retain the attribution required by CC-BY-4.0.",
+          "Model report results still need the exact subset and evaluation setting."
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.18851",
+          "https://github.com/NVIDIA/When2Call",
+          "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "固定 NVIDIA 两份测试分别有 3,652 和 300 条；按 UUID 验得裁判集的 300 条与多选集完整记录一致。AA 官方明确从多选题筛除 229 条，保留 3,423 条；本站例子的 source_id 属原始多选测试，也出现在 AA 排除名单中。卡片已分别说明论文决策准确率与 AA v2.1 概率 Decision Score，两种分数的主要方向均是越高越好。固定数据卡许可也已限定在该版本，BFCL 上游权利需要独立依据。"
+      },
+      "evidence": [
+        "https://github.com/NVIDIA/When2Call",
+        "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "本站案例是 NVIDIA 原始多选测试首行，已被 AA 排除。原始数据视图仅展示该行的部分字段，不是完整测试文件。",
+        "url": "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl#L1",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl#L1"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · when2call / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Decision accuracy",
+        "description": "评估调用/不调用/澄清等决策是否适当；不同子集的评估方法不同。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.18851",
+          "https://github.com/NVIDIA/When2Call"
+        ]
+      },
+      "observed": {
+        "location": "When2Call 原论文与 README｜MCQ、Generation",
+        "finding": "按工具调用或不调用、澄清等决策标签评估准确率；多选取选项分数，生成评估采用相应裁判方法。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.18851",
+        "https://github.com/NVIDIA/When2Call"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "winogrande",
+  "reviewedAt": "",
+  "contentSha256": "c05b68e4c0446f59bd8eac5c7edc9b754771c69f765e83b14f7fb2b99024351b",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一句挖空的话和两个候选项，让它选出该填哪个；这些句子经过筛选，去掉了能靠表面统计线索猜中的捷径。",
+        "task": "选出能填入句子空缺的候选实体。",
+        "sourceUrls": [
+          "https://github.com/allenai/winogrande",
+          "https://arxiv.org/abs/1907.10641v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 身份与版本",
+        "finding": "论文确认 WinoGrande 为2019年二选一挑战，作者仓库明确标 Version 1.1；名称、年份和版本吻合。"
+      },
+      "evidence": [
+        "https://github.com/allenai/winogrande",
+        "https://arxiv.org/abs/1907.10641v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "含下划线空缺的一句英语及两个候选项。",
+        "output": "输出候选 1 或 2。",
+        "environment": "离线文本分类；训练数据大小配置与公开验证、竞赛测试分开。",
+        "sourceUrls": [
+          "https://github.com/allenai/winogrande",
+          "https://arxiv.org/abs/1907.10641v1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务输入输出",
+        "finding": "官方描述为句子填空加二元选项；仓库标签及预测格式为1或2，字段含句子、两选项和答案。"
+      },
+      "evidence": [
+        "https://github.com/allenai/winogrande"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原版约 4.4 万条；提供多个训练体量配置，公开验证用于可重复核对。",
+        "disclosure": "partial",
+        "scale": [
+          "原版约 4.4 万条；XL 公开验证 1,267 条。"
+        ],
+        "splits": [
+          "winogrande_xl：验证 1,267 条。",
+          "公开的标注验证集不等于提交给榜单的隐藏答案测试集。"
+        ],
+        "fields": [
+          "sentence、option1、option2、answer。"
+        ],
+        "files": [
+          "winogrande_xl/validation-00000-of-00001.parquet：XL 公开验证。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/winogrande",
+          "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "01e74176 · XL validation / test 与数据卡",
+        "finding": "作者卡给出约 44k 题及多个训练规模。XL 验证文件四列与卡片一致，答案 1 有 628 条、答案 2 有 639 条，共 1,267 条。另读同提交的测试文件，1,767 条答案均为空。",
+        "scaleNumbers": [
+          "4.4",
+          "1267"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/winogrande",
+        "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从固定的作者数据文件定位原始记录；不同分组的结果分开比较。"
+        ],
+        "url": "https://huggingface.co/datasets/allenai/winogrande",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/winogrande",
+          "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "AllenAI 数据卡 Data Splits；固定修订 01e74176 的 winogrande_xl validation Parquet",
+        "finding": "发布页将 debiased 与各训练规模配置分别列出；本站登记的 XL 验证 Parquet 在固定修订中匿名 HEAD 返回 200。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/winogrande",
+        "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "作者仓库明确数据集为 CC BY；Apache-2.0 仅适用于代码。",
+        "scope": "仅转载两条正式验证行，留用作者署名。",
+        "boundaries": [
+          "只展示精选原始节选，不替代完整作者数据集。"
+        ],
+        "sourceUrls": [
+          "https://github.com/allenai/winogrande#license"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 案例来源及许可",
+        "finding": "作者数据卡将数据标为CC-BY，仓库区分数据CC-BY与代码Apache-2.0；但两条指定记录及其许可随附署名条件未能从原始数据行核实。"
+      },
+      "evidence": [
+        "https://github.com/allenai/winogrande#license"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "阅读区直接展示真实输入；参考结果列出官方标签，可展开原始数据核对。",
+        "url": "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "validation-row-1 → validation-00000-of-00001.parquet 根[0]（同一记录逐列核对 4 个非空字段）；validation-row-2 → validation-00000-of-00001.parquet 根[1]（同一记录逐列核对 4 个非空字段）",
+        "finding": "逐样例比对确认 2/2 条的原文字段或连续正文。当前登记来源中已取得正文的入口：validation-00000-of-00001.parquet。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/allenai/winogrande/blob/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分类准确率",
+        "description": "以二选一准确率评分。Decision Index 0.3 直接使用 XL 公开验证集两项原选项，不是原隐藏测试榜。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/allenai/winogrande",
+          "https://arxiv.org/abs/1907.10641v1",
+          "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md",
+          "https://huggingface.co/inclusionAI/SingVL_S1_4B?hardware=radeon-740m-32gb"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库的验证标签说明；Decision Index 0.3 冻结 manifest 的 WinoGrande 映射",
+        "finding": "按两个候选中的正确项计准确率。Decision Index 0.3 直接使用 WinoGrande XL 公共 validation 中的 1,267 条及原始两个选项。"
+      },
+      "evidence": [
+        "https://github.com/allenai/winogrande",
+        "https://github.com/apolinario/decision-index/blob/f5a6e4fd85fed05e77878dfc4966d0568bfb45ec/docs/suite.md"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "benchmarkId": "mmlu-pro",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "7522916a0d9dfde49c287a52cc81e7b453c4d0523a8fe362119444f12b6c0ab2",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 要解答更侧重推理的跨学科选择题，多数题目有十个选项，少数题目的选项更少。",
+        "task": "回答学科题干和通常为十选一的选项；少数经审核的题目选项少于十个。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+          "https://arxiv.org/abs/2406.01574",
+          "https://arxiv.org/html/2406.01574"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.1 数据集总览与专家审查中选项数量统计",
+        "finding": "MMLU-Pro 引入更侧重推理的跨学科题目，约 83% 有十个选项，17% 少于十个，平均 9.47 个。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.01574"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "学科题干和若干选项；可直接作答或按论文常用 5-shot CoT 设置，示例取自 validation。",
+        "output": "答案字母 A–J；官方代码解析输出并统计准确率。",
+        "environment": "静态文本题库；数据卡记录答案、拼写和 schema 多次维护，复现时锁定数据 revision。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+          "https://arxiv.org/abs/2406.01574",
+          "https://github.com/TIGER-AI-Lab/MMLU-Pro"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库的评测代码 generate_cot_prompt、extract_answer、save_res；官方数据卡更新记录",
+        "finding": "评测输入为学科题干和候选项。作者代码按同科选取 validation 作为 CoT 示例，默认 5 条，解析 A–J 并与答案比较。数据卡的变更记录涉及答案、文字和格式更新，复现对应固定数据版本。"
+      },
+      "evidence": [
+        "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+        "https://arxiv.org/abs/2406.01574"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "固定作者发布版：test 12,032 题，validation 70 题；两个集合用途不同。论文的 6,810 道 MMLU 来源题与 5,222 道新增题是测试集构成。",
+        "disclosure": "complete",
+        "scale": [
+          "test 12,032 题，14 学科；论文将来源分为 6,810 道 MMLU 题和 5,222 道新收录题。",
+          "validation 70 题，14 个学科各 5 道；本站 10 条均来自这一划分。"
+        ],
+        "splits": [
+          "validation 用于构造同科 5-shot 提示，test 用于打分。两份固定 Parquet 分别有 70 和 12,032 行，不把 validation 计入测试分母。"
+        ],
+        "fields": [
+          "question_id、question、options、answer、answer_index、cot_content、category、src。原字段可能以 N/A 补位；作者脚本过滤这些占位，页面做同样处理，原始数据仍保留。"
+        ],
+        "files": [
+          "HF Parquet 数据集，包含 validation 与 test 配置/切分。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+          "https://arxiv.org/abs/2406.01574",
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+          "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.1 与附录 A.1 来源统计表合计；固定版 README 学科表；固定 test 和 validation Parquet 的 schema 与行数；固定评分脚本 L51–60",
+        "finding": "固定 test 实读 12,032 行、14 类。论文附录表列出 MMLU 6,810、STEM 网站 4,083、TheoremQA 598、SciBench 541，后三项共 5,222，与发布数据卡一致。固定 validation 实读 70 行、14 类，每类 5 道；站内 10 条均逐字段匹配。两文件均有 question_id、question、options、answer、answer_index、cot_content、category、src；作者预处理过滤 N/A，原始列保留。",
+        "scaleNumbers": [
+          "12032",
+          "14",
+          "6810",
+          "5222",
+          "70",
+          "14",
+          "5",
+          "10"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.01574",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+        "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者公开 Hugging Face Parquet、validation/test 和代码；数据卡持续修订，引用时需锁定 revision。"
+        ],
+        "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face 数据卡、文件列表和 validation/test 划分",
+        "finding": "作者公开两份 Parquet，并在数据卡链接代码、记录数据更新。两个固定文件均可读取。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者论文许可附录将 MMLU-Pro 数据集标为 MIT；论文列出原 MMLU、STEM 网站、TheoremQA 和 SciBench 的来源许可。",
+        "scope": "论文附录将数据集标为 MIT；代码仓库当前 LICENSE 为 Apache-2.0，两者分别记录。许可不能替代对具体 STEM 来源文本的逐站核验。",
+        "boundaries": [
+          "复用数据时保留许可与来源署名；不要因数据公开就将 test 题当作未泄漏样本，固定 revision 后再引用。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2406.01574v6#A1.SS5",
+          "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/LICENSE",
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/README.md"
+        ]
+      },
+      "observed": {
+        "location": "论文附录 A.5 License；固定 README YAML L4；固定代码仓库 LICENSE 首页",
+        "finding": "论文声明 MMLU-Pro 数据为 MIT，并分别记载原 MMLU、STEM 网站、TheoremQA、SciBench 的授权来源。固定数据卡标记 MIT；固定代码仓库 LICENSE 为 Apache-2.0。仅核实作者对上游许可的记载，未逐站确认 STEM 权利链。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2406.01574v6#A1.SS5",
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/README.md",
+        "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "10 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+          "https://arxiv.org/abs/2406.01574",
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/viewer/default/validation",
+          "https://datasets-server.huggingface.co/rows?dataset=TIGER-Lab%2FMMLU-Pro&config=default&split=validation&offset=0&length=100"
+        ]
+      },
+      "observed": {
+        "location": "官方 validation Viewer 与 Rows API 的 question_id 1、2、5、10、15、20、25、30、55、65；本站 samples.json",
+        "finding": "站内十条记录与官方 API 逐字段一致，也与固定 validation Parquet 匹配，覆盖原始题干、选项、答案、索引、解析、类别和来源。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/viewer/default/validation",
+        "https://datasets-server.huggingface.co/rows?dataset=TIGER-Lab%2FMMLU-Pro&config=default&split=validation&offset=0&length=100"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "主要指标为选择题准确率。固定作者本地脚本默认按同科取 5 道 validation 示例，用 A–J 提取答案失败时再用备用解析规则，并把各科正确数、错误数累加求总体正确率（不是各科等权）。不同模型报告的提示、示例数和解析器需单独核对。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.01574",
+          "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+          "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 evaluate_from_local.py L96–135、L152–170、L246–255、L265",
+        "finding": "默认取同科 5 条 validation 组成提示，逐级正则从文本提取 A–J，完全解析失败时从题目有效选项随机猜测并计分。总体用正确与错误总数计算，分母附加 0.000001，属于题级汇总。"
+      },
+      "evidence": [
+        "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py"
+      ],
+      "reason": null
+    }
+  ]
+}

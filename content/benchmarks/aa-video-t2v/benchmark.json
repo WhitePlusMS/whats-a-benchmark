@@ -60,12 +60,12 @@
     },
     {
       "id": "s7",
-      "url": "https://artificialanalysis.ai/methodology/video#text-to-video-changes",
+      "url": "https://artificialanalysis.ai/methodology/video#text-to-video-elo-score",
       "role": "definition"
     },
     {
       "id": "s8",
-      "url": "https://artificialanalysis.ai/methodology/video#text-to-video-vote-collection",
+      "url": "https://artificialanalysis.ai/methodology/video#text-to-video-voting",
       "role": "definition"
     },
     {
@@ -82,6 +82,11 @@
       "id": "s11",
       "url": "https://video.twimg.com/amplify_video/2132717827778035712/vid/avc1/1920x1080/VWdJQxOZbafrWA4P.mp4",
       "role": "data"
+    },
+    {
+      "id": "s12",
+      "url": "https://artificialanalysis.ai/methodology/video#text-to-video-video-generation",
+      "role": "definition"
     }
   ],
   "evidence": {
@@ -89,7 +94,8 @@
       "s2"
     ],
     "instructions": [
-      "s2"
+      "s2",
+      "s12"
     ],
     "dataset": [
       "s2"
@@ -157,18 +163,19 @@
         "s4": "官方 Video Arena 多模式对比入口",
         "s5": "2024-10-21 原始文生视频 Arena 首发公告",
         "s6": "官方文生视频方法专节",
-        "s7": "v2.0 至 v2.1 的题集与统计变更",
+        "s7": "官方文生视频 v2.1 计票与 Elo 规则",
         "s8": "文生视频票据筛选与评审要求",
         "s9": "Artificial Analysis 网站使用条款",
         "s10": "Artificial Analysis · 有声提示与多模型对照",
-        "s11": "官方对照剪辑 · MP4"
+        "s11": "官方对照剪辑 · MP4",
+        "s12": "官方 v2.1 文生视频生成设置"
       },
-      "summary": "按同一段文字生成视频，评审至少观看每段八秒再投票，有声组还要听声音，和无声组分开排名。",
+      "summary": "给两个模型同一段文字，比较谁生成的视频更贴合要求。有声组也听声音，和无声组分开排名。",
       "task": "把文本要求转成动态场景；有声分项同时关注声音与画面的同步。",
       "instructions": {
         "input": "文本提示。",
         "output": "有声分项交付带同步音频的视频；Silent 分项只交付无声视频。",
-        "environment": "默认 1080p、24 FPS、10 秒、16:9；不支持时取最接近设置，距离相同取较高者。seed 42（若支持）；提示增强仅在作者推荐时开启，guidance/steps 取官方默认。有声分项启用音频输出。"
+        "environment": "每个模型用官方为它选定的参考接口生成视频。"
       },
       "dataset": {
         "summary": "提示按用途和能力标注。Silent 使用有声版提示集的子集，两榜独立计分。",
@@ -201,7 +208,7 @@
       "examples": "查看官方公开提示的中文概述及有声对照片段。",
       "scoring": {
         "name": "Quality Elo（有声 / Silent 分池）",
-        "description": "通过经过验证的私人评审盲选，以 Bradley–Terry 拟合并报告 Elo，两个分榜均以 Kling 3.0 1080p (Pro) 为 1000 的基准；正式评委须至少播放各片 8 秒才能投票，公开 Arena 投票不计分。每个评测池分别排名，不直接比较有声与无声或生成与编辑的绝对分数。置信区间把票视为独立，重复评审或提示导致相关性时可能偏窄。"
+        "description": "付费评审盲选偏好的视频，公开 Arena 的票不计分。有声和无声各自用 Bradley–Terry 模型拟合 Elo，均以 Kling 3.0 1080p (Pro) 的 1000 分为基准。分数越高表示在该组中越受偏好。95% 置信区间将各票视为独立。"
       },
       "limits": [
         {
@@ -211,9 +218,9 @@
           ]
         },
         {
-          "text": "播放不把低分辨率视频放大，高于1080p则缩小；不支持10秒的模型以其最长时长呈现。有声输出只用固定增益趋向 −18 LUFS，不对混音做动态压缩或重新制作。",
+          "text": "评审按生成分辨率观看，低分辨率视频不放大。有声组只加固定增益，将响度调向 −18 LUFS。",
           "refs": [
-            "s2"
+            "s12"
           ]
         },
         {
@@ -251,7 +258,7 @@
       ],
       "interpretation": {
         "judge": {
-          "text": "盲评须至少播放每段 8 秒；有声分项同时评声音。每个正式评审会话约五分之一对局为质量检查；不通过的会话及检查票不计入排名。",
+          "text": "付费评审看同一提示生成的两段视频。模型名隐藏、顺序随机，未通过质量检查的会话票剔除。",
           "refs": [
             "s8"
           ]
@@ -264,17 +271,18 @@
           ]
         },
         "disclosure": {
-          "text": "官方 Generation Time 只覆盖无声文生与图生视频，包含排队、生成和下载；本卡有声分项不报告该延迟。",
+          "text": "榜单的 Elo 衡量人类偏好。官方另行计时的生成速度评测覆盖无声文生视频接口。",
           "refs": [
             "s2"
           ]
         },
         "versionChanges": {
-          "text": "2026-09-30 公布 v2.0。v2.1 沿用对应提示集、分类和刷新流程，但调整参评范围与统计方法；只计来自对应 v2 测试集且两模型均在新名单内的票。模型更换托管服务后不继承旧输出的票。",
+          "text": "2026-09-30 公布 v2.0。v2.1 每题生成一段 16:9 视频，优先用 1080p，否则选模型支持的低于 1080p 的最高档。目标时长为 10 秒，不支持时取模型支持的最长时长。其余生成参数沿用官方默认。有声与无声各自只统计该版本上线后的有效票。",
           "refs": [
             "s2",
             "s1",
-            "s7"
+            "s7",
+            "s12"
           ]
         }
       },

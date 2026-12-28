@@ -1,0 +1,188 @@
+{
+  "benchmarkId": "benchcad",
+  "reviewedAt": "",
+  "contentSha256": "9684958897d255a9696b273bf4398d80a156754a238296725f03bc8773c874d6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 零件的四视图或一段 CadQuery 代码，要它写出或改写建模程序，执行后比对几何是否与标准件一致。",
+        "task": "基准包含 Vision2Code、CodeEdit、Vision-QA 和 Code-QA 四种任务模式。",
+        "sourceUrls": [
+          "https://github.com/BenchCAD/BenchCAD-main#tasks",
+          "https://github.com/BenchCAD/BenchCAD-main#dataset"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 12 字符附近 · benchmark",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/BenchCAD/BenchCAD-main#tasks"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "Vision2Code 从参考 STEP 渲染四张 256×256 图并拼成 524×524 图片；其他任务按模式提供多视图、CadQuery 源码或工程问题。",
+        "output": "生成或修改后的 CadQuery 程序，或 QA 文本答案；代码任务可通过执行与几何检查评分。",
+        "environment": "官方实现使用 Python 3.11 与 uv；数据分为 code_gen、edit-bench、QA 配置，静态视觉/代码任务无交互式仿真器。",
+        "sourceUrls": [
+          "https://github.com/BenchCAD/BenchCAD-main#installation",
+          "https://github.com/BenchCAD/BenchCAD-main#dataset",
+          "https://github.com/BenchCAD/BenchCAD-main/issues/54"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract",
+        "finding": "项目页支持多视图重建及执行后比较几何；README 搜索结果支持四视图拼图。具体 524×524 输入可佐证，但本次打开页面未显示其行文；QA 与编辑各输出字段细节未完整核实。"
+      },
+      "evidence": [
+        "https://github.com/BenchCAD/BenchCAD-main#installation",
+        "https://github.com/BenchCAD/BenchCAD-main#dataset"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "BenchCAD 汇集执行验证的 CadQuery 程序、编辑任务与 QA 数据；不同任务配置使用各自规模。",
+        "disclosure": "complete",
+        "scale": [
+          "code_gen：17,900 个程序。",
+          "edit-bench：748 个编辑样例；QA：2,400 个数值问题。",
+          "数据覆盖 106 个零件族和 47 项工程标准。"
+        ],
+        "splits": [
+          "Hugging Face 分为 code_gen、edit-bench、QA 三个配置。",
+          "QA 配置的划分名为 QA，含 2,400 个问答；仓库另附供快速跑通流程的小样例，不能用仓库文件名推断正式划分。"
+        ],
+        "fields": [
+          "记录字段包括 record_id、stem、family、CadQuery code 与视图信息。",
+          "QA 对象包含 question、answer、type、source 和 level。"
+        ],
+        "files": [
+          "主数据由 BenchCAD Hugging Face 配置提供。",
+          "公开仓库另有 QA/test_data/records.jsonl 小型 QA 文件。"
+        ],
+        "sourceUrls": [
+          "https://github.com/BenchCAD/BenchCAD-main#dataset",
+          "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+          "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
+          "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · dataProfile",
+        "finding": "官方页确认 17,900 个零件、106 个零件族和 47 项标准代码；Hugging Face 页面确认 QA 2.4k 行。748 编辑样例及 code_gen 规模、正式划分细节未从已打开原文完整核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BenchCAD/BenchCAD"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "数据集可从官方 Hugging Face 页面及 GitHub 仓库公开获取。"
+        ],
+        "url": "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+          "https://github.com/BenchCAD/BenchCAD-main#installation"
+        ]
+      },
+      "observed": {
+        "location": "BenchCAD Hugging Face → Dataset Viewer、文件；作者 GitHub README → Dataset、Quickstart",
+        "finding": "公开数据仓库提供代码生成、编辑和 QA 数据配置，GitHub 同时发布任务代码、文件结构和快速运行样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+        "https://github.com/BenchCAD/BenchCAD-main#installation"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Hugging Face 数据集标注 CC BY 4.0；评测代码仓库另标 MIT，二者适用范围不同。",
+        "scope": "正式 Vision-QA 展示作者数据集的合成渲染图与标注（CC BY 4.0）；仓库小样例配对代码按 MIT 许可。未复制第三方工程图片、STEP 模型或完整数据集。",
+        "boundaries": [
+          "外部工程图像的逐项权利仍需核对；不得将代码许可证视为图像数据许可证。"
+        ],
+        "sourceUrls": [
+          "https://github.com/BenchCAD/BenchCAD-main/blob/main/LICENSE",
+          "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+          "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/README.md",
+          "https://github.com/BenchCAD/BenchCAD-main/blob/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/LICENSE",
+          "https://benchcad.com/benchcad-1"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/BenchCAD/BenchCAD-main/blob/main/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "首例来自正式 Vision-QA 数据，提供同题图和比例答案。另保留仓库四条用于快速验证流程的零件记录、48 个原问答和配对代码文本。 2.1 公开开发例 T1 case1 给出一份真实安装支架图纸，用于重建并与参考 STEP 几何比较。参考文件自比的 IoU 为 1.0。该开发例在 Core 100 题正式计分之外。",
+        "url": "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
+        "sourceUrls": [
+          "https://github.com/BenchCAD/BenchCAD-main/blob/main/QA/test_data/records.jsonl",
+          "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+          "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/77fd16a80a4e5fc39964ee23b6cc3225beefac8f/QA/test_data/records.jsonl",
+          "https://huggingface.co/datasets/BenchCAD/BenchCAD/viewer/QA/QA?row=9",
+          "https://github.com/BenchCAD-org/benchcad-2-main/blob/b3e96f65c015d5d83e5163eaf0bfa15197a6db2b/examples/task1/cases/case1/case.json",
+          "https://github.com/BenchCAD-org/benchcad-2-main/blob/b3e96f65c015d5d83e5163eaf0bfa15197a6db2b/examples/task1/cases/case1/input/drawing.pdf",
+          "https://github.com/BenchCAD-org/benchcad-2-main/blob/b3e96f65c015d5d83e5163eaf0bfa15197a6db2b/examples/task1/cases/case1/expected.json"
+        ]
+      },
+      "observed": {
+        "location": "BenchCAD · sampleAccess",
+        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+      },
+      "evidence": [],
+      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "几何 IoU / 对称比例准确率",
+        "description": "Vision2Code 按执行后的 STEP 几何与参考 STEP 的体素 IoU 评分，并报告执行率；失败计入 IoU-score 为零。CodeEdit 衡量编辑后的结果填补了原始几何与目标的多少 IoU 差距。QA 的整数、计数和布尔须精确匹配；正数尺寸和比例按较小值÷较大值连续给分，不是按容差判对。不同任务的分数不能直接混算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/BenchCAD/BenchCAD-main#tasks",
+          "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md",
+          "https://github.com/BenchCAD/BenchCAD-main/tree/main/QA",
+          "https://benchcad.com/benchcad-1"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric",
+        "finding": "官方页确认几何用体素 IoU、QA 用比例准确率，且 IoU-score 乘执行率；卡片所述编辑差距公式、失败归零及具体 QA 子类型规则未完整核实。"
+      },
+      "evidence": [
+        "https://benchcad.com/benchcad-1"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

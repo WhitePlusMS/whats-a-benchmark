@@ -59,7 +59,7 @@
     },
     {
       "id": "s7",
-      "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md",
+      "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming",
       "role": "vendor-report"
     },
     {
@@ -121,7 +121,7 @@
   },
   "text": {
     "zh-CN": {
-      "subtitle": "多人会议中判断何时有人说话",
+      "subtitle": "多通道普通话会议语料",
       "tags": [
         "普通话",
         "会议语音",
@@ -135,16 +135,16 @@
         "s4": "同场会议音频",
         "s5": "同场 RTTM 标注",
         "s6": "首版预印本（2021-04-08，UTC）",
-        "s7": "Qwen-Audio-Jev 流式 VAD 评测",
+        "s7": "Qwen-Audio-3.1-Jev-Tiny 流式 VAD 成绩表",
         "s8": "Creative Commons 许可",
         "s9": "发布方语料规格：划分、时长与说话人重叠"
       },
-      "summary": "听带噪声、停顿和多人抢话的普通话会议录音，标出有人说话的时间段，再与人工标注比对。",
-      "task": "听取会议录音，预测何时有人说话。",
+      "summary": "真实的普通话会议里，有人停顿、插话，也有背景噪声。这套录音可用来研究怎样听清、分开并转写多人发言。",
+      "task": "用多人会议录音做语音增强、语音分离、语音识别或说话人分段。站内样例展示语音活动检测（VAD），也就是判断何时有人说话。",
       "instructions": {
         "input": "会议音频。原始语料记录 8 通道；站内试听选取其中 1 个通道。",
-        "output": "每个评估时间窗是否有人说话，或等价的语音起止区间。",
-        "environment": "原始会议按 8 通道录制并附 RTTM；此处仅用 14 秒单通道片段与原标注说明任务，不复跑模型。"
+        "output": "按任务输出增强或分离后的音频、转写文本，或标出每个人的发言区间。VAD 示例只标有没有人在说话。",
+        "environment": "原始会议按 8 通道录制并附标注。站内 VAD 示例用 14 秒单通道片段对应原始标注。"
       },
       "dataset": {
         "summary": "211 场真实录制会议，约 120 小时；提供音频、时间标注和转录。",
@@ -174,12 +174,12 @@
       },
       "examples": "站内可试听同条录音，并核对参考标注。",
       "scoring": {
-        "name": "VAD 的 F1、召回率等",
-        "description": "Qwen-Audio-Jev-Tiny 的流式 VAD 每 160 毫秒的音频步长输出一次因果判断。F1、召回率、准确率和 ROC AUC 越高越好，EER 越低越好。160 毫秒是音频步长，不能用来推断实测推理延迟。这组指标只用于此 VAD 评测。"
+        "name": "流式 VAD 示例的 F1、召回率等",
+        "description": "Qwen-Audio-3.1-Jev-Tiny 每收到 160 毫秒音频就根据已有音频判断是否有人说话。160 毫秒是音频步长，实测推理延迟需另测。这项流式 VAD 评测中，F1、召回率、准确率和 ROC AUC 越高越好，EER 越低越好。"
       },
       "limits": [
         {
-          "text": "单通道短片段用来理解任务，不是完整多通道输入，也不能证明 Qwen-Audio-Jev 对这场会议采用了同一处理方式。",
+          "text": "单通道短片段用于说明 VAD。完整多通道输入和 Qwen-Audio-3.1-Jev-Tiny 评测的实际音频处理流程需分别核对。",
           "refs": [
             "s5",
             "s7"

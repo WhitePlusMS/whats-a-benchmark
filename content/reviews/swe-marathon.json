@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "swe-marathon",
+  "reviewedAt": "",
+  "contentSha256": "571ad19ed46ae1af7cc99cea8692b6ceba83274a2154e464397b410c5bb579b9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "AI 在独立环境里实现或迁移整套软件，提交可运行的成果，再用事先看不到的测试检查功能。",
+        "task": "根据任务要求实现或迁移软件并提交可运行成果。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.07682"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · name、version",
+        "finding": "论文确认名称与20项任务；官方release区分v1.0（k=5）和v1.1（k=8）。卡片标注首发论文v1，但未明确本卡固定数据对应的官方评测版本。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.07682"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务说明和容器化初始环境，可能包含代码、规范及可供自检的反馈。",
+        "output": "在容器中完成所要求的软件成果；最终评分依据提交时的容器状态。",
+        "environment": "Harbor 任务环境中可检查文件、运行命令和修改代码；多数任务提供可见反馈，最终另用隐藏验证，具体检查和限时因任务而异。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.07682"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · taskContract",
+        "finding": "初审线索，原链接或范围待复核。公开数据说明含容器化环境、任务说明、测试与参考解；BioFabric条目要求Rust实现并匹配Java参考输出。卡片概括大体吻合，但“最终依据提交时容器状态”未由所查页面确认。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "固定数据版共有 20 条官方工程任务；首发榜单与 v1.1 都有 20 项，但发布方说明训练类任务的运行方式和尝试次数有变。",
+        "disclosure": "partial",
+        "scale": [
+          "固定任务索引 20 条，BioFabric 在第 1 行。"
+        ],
+        "splits": [
+          "Hugging Face 的公开划分名为 tasks。这是任务登记表，并非训练用语料；BioFabric 的隐藏验收属于该任务内部，不是单独的 Hugging Face split。"
+        ],
+        "fields": [
+          "task_id",
+          "name",
+          "description",
+          "instruction",
+          "verification_explanation"
+        ],
+        "files": [
+          "tasks.jsonl"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.07682",
+          "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md",
+          "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl",
+          "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official",
+          "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.1-official"
+        ]
+      },
+      "observed": {
+        "location": "固定 tasks.jsonl 首条及既有全文件逐行计数；固定 README 与 v1.0-official",
+        "finding": "旧逐行读取 20 条，BioFabric 为物理首行，固定文件作为 tasks 公开。记录含 task_id、name、description、instruction、verification_explanation；任务内部隐藏验收与发布分组不同。",
+        "scaleNumbers": [
+          "20",
+          "1"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md",
+        "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl",
+        "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可读取固定版本 tasks.jsonl 的任务元数据及题面。完整项目依赖、运行资源和各题条件以相应版本为准。"
+        ],
+        "url": "https://huggingface.co/datasets/rdesai2/swe-marathon",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/rdesai2/swe-marathon"
+        ]
+      },
+      "observed": {
+        "location": "作者 HF Files，tasks.jsonl 及 tasks/ 目录",
+        "finding": "匿名 API 无闸门并列出任务清单与任务目录资料；外部依赖及运行资源由各任务环境定义。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/rdesai2/swe-marathon"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache License 2.0；来源 SWE-Marathon 数据集；保留许可证及来源，第三方代码另按其许可。",
+        "scope": "仅展示已核对的记录节选和原始字段。",
+        "boundaries": [
+          "不得将仓库代码许可自动推及所有第三方输入及评测材料。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md",
+          "https://github.com/abundant-ai/swe-marathon/blob/9a7083e30059b04b73108708834a8cee4b21b15a/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/rdesai2/swe-marathon/blob/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示固定数据第 1 行的 BioFabric 同题输入、交付及验收；原题和运行配置见对应的固定版来源。",
+        "url": "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/swe-marathon/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；biofabric-rust-rewrite",
+        "finding": "BioFabric 样例所存任务输入、交付及验收字段与固定文件首条一致，复现配置走作者固定入口。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/rdesai2/swe-marathon/resolve/8129e0634100dbb6fe0cdc32d703bf2aa03f6cbb/tasks.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "任务通过率",
+        "description": "任务验证结果为二元通过或未通过，汇总任务通过率。报告成绩要注明版本和尝试次数：官方发布记录的 v1.0 为 k=5，v1.1 为 k=8。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.07682",
+          "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official",
+          "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.1-official"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · metric",
+        "finding": "官方版本记录支持v1.0 k=5、v1.1 k=8；论文摘要说明多层验证，但所查原始页面未证实卡片所称统一二元任务通过率及higher方向。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.07682",
+        "https://github.com/abundant-ai/swe-marathon/releases/tag/v1.0-official"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

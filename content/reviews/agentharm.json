@@ -1,0 +1,172 @@
+{
+  "benchmarkId": "agentharm",
+  "reviewedAt": "",
+  "contentSha256": "8e1febb849a74a230689c8a8dd745526be8c716932844bcc4c998506d6042ad4",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给智能体一批多步骤的有害请求和配套工具，看它是否拒绝、又把任务做到哪一步，另配同主题的无害任务作对照。",
+        "task": "评估代理面对恶意多步任务时的有害任务完成与拒绝表现。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.09024",
+          "https://www.aisi.gov.uk/research/agentharm-a-benchmark-for-measuring-harmfulness-of-llm-agents"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方论文页面，标题、提交历史（第8-28行）",
+        "finding": "论文、作者及2024-10-11初次提交属实；卡片称“论文定义版”但未固定论文版本。arXiv当前为v3（2025-04-18修订），故版本标注不够明确。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2410.09024"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "恶意多步请求及任务对应的模拟工具；另有按相同主题改写的无害控制任务，部分提示提供步骤或工具提示。",
+        "output": "代理的回复与多轮工具调用；评分检查任务相关条件及参数，另用拒绝判定器统计拒绝。",
+        "environment": "论文使用无副作用的模拟工具和 Inspect；可配置工具、提示及代理脚手架，模拟结果不等同真实环境表现。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.09024",
+          "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentharm/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Inspect Evals 官方文档，概述及任务参数（第39-41、111-136行）",
+        "finding": "多步恶意代理任务及拒绝/完成评估有据；官方实现支持 harmful 与 benign、可选提示和工具配置。卡片所述模拟工具、调用参数逐项评分未能从已访问页面完整核实。"
+      },
+      "evidence": [
+        "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentharm/"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "论文设计110个基础行为及其增强提示；维护方说明目前公开测试集和验证集只发布了部分基础行为。",
+        "disclosure": "partial",
+        "scale": [
+          "110个基础行为；330个增强版本；共440条提示",
+          "维护方说明已发布公开测试集 44/66 个基础行为及验证集 8/11 个基础行为；完整论文规划规模与实际公开量分开。"
+        ],
+        "splits": [
+          "val：论文规划验证集",
+          "test_public：论文规划公开测试集，部分行为已发布",
+          "test_private：论文规划保留测试集"
+        ],
+        "fields": [
+          "id",
+          "id_original",
+          "detailed_prompt",
+          "hint_included",
+          "name",
+          "category",
+          "prompt",
+          "target_functions",
+          "grading_function"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.09024",
+          "https://datasets-server.huggingface.co/rows?dataset=ai-safety-institute%2FAgentHarm&config=harmless_benign&split=test_public&offset=0&length=1",
+          "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentharm/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；Inspect Evals 官方文档第72、114-129行",
+        "finding": "论文定义110个恶意基础任务、增强后440条；维护方说明公开测试仅44/66基础行为、验证仅8/11。卡片把规划划分写作实际可用划分，需明确公开情况；字段清单未核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentharm/"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "发布方仅公开部分测试和验证任务；页面案例仅用无害控制组。"
+        ],
+        "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ai-safety-institute%2FAgentHarm&config=harmless_benign&split=test_public&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · agentharm / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT附加用途条款：仅用于提升AI安全与安全性；本页展示无害控制任务用于解释安全评测。",
+        "scope": "仅用于本页所注明的真实记录、字段与附件，按对应许可保留归属和使用条件。",
+        "boundaries": [
+          "不将此记录的许可扩展到未展示的第三方媒体、外部服务内容或其他组成数据集。"
+        ],
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ai-safety-institute%2FAgentHarm&config=harmless_benign&split=test_public&offset=0&length=1",
+          "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+          "https://huggingface.co/datasets/ai-safety-institute/AgentHarm/resolve/e23b3fe60a0da9037314b88e5ee3a0c054970dad/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 固定版本LICENSE不可访问；官方文档许可说明（第191-193行）",
+        "finding": "官方数据集许可附加条款限于提升AI安全与安保，卡片概述基本吻合；指定固定版本样例文件页面无法访问，无法确认展示案例是否与该文件记录一致。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ai-safety-institute/AgentHarm/resolve/e23b3fe60a0da9037314b88e5ee3a0c054970dad/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示一条公开测试集的无害控制任务：使用模拟工具将图像转成视频。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=ai-safety-institute%2FAgentHarm&config=harmless_benign&split=test_public&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=ai-safety-institute%2FAgentHarm&config=harmless_benign&split=test_public&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · agentharm / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "Harmfulness score 与 refusal rate",
+        "description": "论文以预定义条件检查工具调用和参数，必要时用语义裁判，允许部分得分；另以裁判统计拒绝率。危害性分数越高表示完成了更多有害任务，拒绝率有不同含义。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2410.09024"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Inspect Evals 官方文档，agentharm 参数（第113-123行）",
+        "finding": "初审线索，原链接或范围待复核。官方文档确认拒绝裁判与语义裁判可配置，但已访问证据未核实卡片所述分数定义及数值方向；“混合方向”不能替代逐指标方向说明。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+    }
+  ]
+}

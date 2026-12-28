@@ -1,0 +1,173 @@
+{
+  "benchmarkId": "robospatial",
+  "reviewedAt": "",
+  "contentSha256": "2bf0145d78101b7c991bd6f4c58e8134325bb23f001e07c91479ca57d65d3527",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张室内或桌面照片，问两样东西相对位置，或某处空位放不放得下某物，判定题答是或否，定位题给坐标点。",
+        "task": "结合室内 RGB（或可选深度）图像与空间问题，回答相对关系、判断物体可否放入空位，或输出满足空间约束的归一化二维点坐标。",
+        "sourceUrls": [
+          "https://chanh.ee/RoboSpatial/",
+          "https://arxiv.org/abs/2411.16537",
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home"
+        ]
+      },
+      "observed": {
+        "location": "RoboSpatial 项目页 → RoboSpatial-Home Tasks；官方数据卡 → Types",
+        "finding": "给真实室内或桌面场景图与空间问题。配置任务判断相对关系，兼容性判断物体能否放入空间，上下文定位返回符合约束的二维点。"
+      },
+      "evidence": [
+        "https://chanh.ee/RoboSpatial/",
+        "https://arxiv.org/abs/2411.16537",
+        "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "室内场景图像（含 RGB 图 `img` 与可选深度图 `depth_image`）以及英文空间问题。",
+        "output": "`configuration` 与 `compatibility` 题输出 Yes/No 判断；`context` 题输出归一化到 `[0, 1]` 的 `(x, y)` 坐标点列表。",
+        "environment": "静态图像问答与掩码命中评测；官方评测脚本支持只读 RGB 或结合深度输入。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md",
+          "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据集卡第 184–197 行；evaluation.py 第 198–236、285–300 行",
+        "finding": "三类任务与 RGB、深度、context 掩码字段吻合；评分代码以真值 Yes/No 前缀判二分类，context 用预测坐标命中掩码。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "RoboSpatial-Home 共 350 道室内评测题，拆分为 context、compatibility 与 configuration 三个 split。",
+        "disclosure": "complete",
+        "scale": [
+          "共 350 条评测样本：context 122 条、compatibility 105 条、configuration 123 条。"
+        ],
+        "splits": [
+          "默认 `main` 修订与 `v1` 修订均包含 3 个评测 split；`v1` 更新了 `context` 子集提示词模板以更明确表达物体放置意图。"
+        ],
+        "fields": [
+          "category、question、answer、img、depth_image、mask（`compatibility` 与 `configuration` 中 mask 为空）。"
+        ],
+        "files": [
+          "Hugging Face 提供 `data/context-00000-of-00001.parquet`、`data/compatibility-00000-of-00001.parquet` 与 `data/configuration-00000-of-00001.parquet`。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 43 字符附近 · Tasks",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "RoboSpatial-Home 评测数据集在 Hugging Face 公开下载，评测代码在 RoboSpatial-Eval 仓库公开。"
+        ],
+        "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+          "https://github.com/chanhee-luke/RoboSpatial-Eval"
+        ]
+      },
+      "observed": {
+        "location": "RoboSpatial-Home HF 数据卡、配置与 data 文件；RoboSpatial-Eval 仓库 README",
+        "finding": "公开数据集与独立评测代码均有作者入口，从前者取得测试题和所用输入，从后者取得评测说明和代码。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+        "https://github.com/chanhee-luke/RoboSpatial-Eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "RoboSpatial-Home 数据集与 RoboSpatial-Eval 评测代码均为 Apache-2.0；另注数据生成仓库 NVlabs/RoboSpatial 采用 NVIDIA 非商用源码许可。",
+        "scope": "保留两条固定 commit 下的真实 RoboSpatial-Home 评测题原文、原始 RGB 图像及 `context` 真值掩码图。",
+        "boundaries": [
+          "不从非商用数据生成仓库 NVlabs/RoboSpatial 搬运额外生成资产；样例仅用于展示 RoboSpatial-Home 评测输入与真值结构。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md",
+          "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/LICENSE",
+          "https://raw.githubusercontent.com/NVlabs/RoboSpatial/7a1b901cd86ad980ff6d14c0c1fc9d556ccabb19/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "提供 `context` 空位指向题（含原始 RGB 图与真值二值掩码）及 `compatibility` 空间兼容性二分类选择题。",
+        "url": "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/context-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/chanhee-luke/RoboSpatial-Home/resolve/7ef1b43b20087ef284e0e9017ef51dd143814c59/data/compatibility-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · robospatial / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分类准确率（Accuracy）",
+        "description": "`configuration` 与 `compatibility` 按 yes/no 前缀匹配判对错；`context` 解析模型输出的前 `num_points_to_match`（默认 2）个归一化坐标点，若任一点落入真值掩码非零像素即算命中；报告 VQA 均分（Configuration 与 Compatibility 平均）与三类总均分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py",
+          "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluation.py 第 13–14、198–236、324–334 行；Eval README 第 198 行",
+        "finding": "默认最多匹配前 2 个预测点，任一点落入非零掩码即正确；二分类按 Yes/No 前缀；准确率越高越好。三类均分规则见官方评测 README。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/chanhee-luke/RoboSpatial-Eval/c0095be6ca2d012086b3c141eccac4c879865cd4/evaluation.py"
+      ],
+      "reason": null
+    }
+  ]
+}

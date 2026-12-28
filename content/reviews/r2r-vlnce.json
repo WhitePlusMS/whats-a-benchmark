@@ -1,0 +1,184 @@
+{
+  "benchmarkId": "r2r-vlnce",
+  "reviewedAt": "",
+  "contentSha256": "0b5a7e0e33fd13ecfb3ccee7d68112c204f06ec5dded651750689a79c3be0c96",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 只看第一人称画面，按指令用前进 0.25 米、转 15 度的动作走到目标附近，按成功率与路径效率打分。",
+        "task": "根据自然语言路线和第一人称画面，通过移动与转向抵达目标并停止。",
+        "sourceUrls": [
+          "https://jacobkrantz.github.io/vlnce/",
+          "https://jacobkrantz.github.io/vlnce/data"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 项目主页第3行；数据页第5–12、85–93行",
+        "finding": "官方项目确认 VLN-CE 全名；数据页列出 R2R_VLNCE_v1-3，发布日期为 2022-02-03。"
+      },
+      "evidence": [
+        "https://jacobkrantz.github.io/vlnce/",
+        "https://jacobkrantz.github.io/vlnce/data"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "人类路线指令和第一人称视觉观测。",
+        "output": "连续环境中的前进、转向及停止动作。",
+        "environment": "Habitat 仿真中的 Matterport3D 场景；不同于原版依导航图节点移动的设置。",
+        "sourceUrls": [
+          "https://jacobkrantz.github.io/vlnce/",
+          "https://jacobkrantz.github.io/vlnce/data"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方主页第3–4行；论文第5–6页",
+        "finding": "partial：路线指令、第一人称视觉和前进0.25米/转向15度/停止得到官方支持；论文说明观测为RGB-D，卡片只写视觉，且未证实停止输出表述。"
+      },
+      "evidence": [
+        "https://jacobkrantz.github.io/vlnce/"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "官方 R2R_VLNCE v1-3 数据从原版 R2R 移植到 Habitat，并公布训练、验证与测试划分。",
+        "disclosure": "partial",
+        "scale": [
+          "v1-3：train 10,819、val_seen 778、val_unseen 1,839、test 3,408 条 episode。"
+        ],
+        "splits": [
+          "train、val_seen、val_unseen、test；场景与划分以官方文件为准。",
+          "已核对官方 v1-3 val_unseen 的 episode 7 与第三方 rand100 运行的指令、场景及起点坐标一致，但初始旋转不同；不可合并为同一配置。"
+        ],
+        "fields": [
+          "train 和验证划分包含 episode_id、场景、指令、起始位姿、目标及参考路径；官方测试集不公开目标位置或参考路径。"
+        ],
+        "files": [
+          "官方提供 JSON.GZ 数据；场景资产需按 Matterport3D 条款另行获取。"
+        ],
+        "sourceUrls": [
+          "https://jacobkrantz.github.io/vlnce/data",
+          "https://github.com/jacobkrantz/VLN-CE",
+          "https://drive.google.com/file/d/1T9SjqZWyR2PCLSXYkFckfDeIs6Un0Rjm/view?usp=sharing"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 数据页第5–17、85–93行",
+        "finding": "v1-3官方列出 train 10819、val_seen 778、val_unseen 1839、test 3408；测试集无GT路径或目标位置。卡片所述单条 episode 朝向对照未由该页证实。",
+        "scaleNumbers": [
+          "1",
+          "3",
+          "10819",
+          "778",
+          "1839",
+          "3408"
+        ]
+      },
+      "evidence": [
+        "https://jacobkrantz.github.io/vlnce/data"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "导航标注可从官方数据页获取；Matterport3D 场景的访问和使用遵循独立条款。"
+        ],
+        "url": "https://jacobkrantz.github.io/vlnce/data",
+        "sourceUrls": [
+          "https://jacobkrantz.github.io/vlnce/data",
+          "https://github.com/jacobkrantz/VLN-CE",
+          "https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data"
+        ]
+      },
+      "observed": {
+        "location": "作者 VLN-CE Data 页面与仓库 README 的 Matterport3D 说明",
+        "finding": "导航标注通过不同版本的 ZIP 公布；Matterport3D 网格的取得需依其单独条款，不能用任务包代替场景资产。"
+      },
+      "evidence": [
+        "https://jacobkrantz.github.io/vlnce/data",
+        "https://github.com/jacobkrantz/VLN-CE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "SenseNova 日志数据卡标注 MIT；Matterport3D 场景和衍生画面的使用需遵循其独立条款。",
+        "scope": "展示少量第三方运行字段和本站整理的路线说明；提供原始归档入口。",
+        "boundaries": [
+          "未确认场景画面的站内转载范围，视频不复制到本站。",
+          "日志涉及评测案例，不应用于训练相应测试样例。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log",
+          "https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · Hugging Face数据页第56–60、128–131、138–150行；Matterport条款未核实",
+        "finding": "partial：日志仓库页面标 MIT 并列出 VLN-CE-R2R.zip；但打开页面未证实 episode 7、rand100对照或素材权利范围，且场景另受Matterport条款约束。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示一条第三方导航运行及其与官方 val_unseen 参考记录的对照；录像已查看，原始归档可从相关资源获取。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log/blob/be4c0460385e1dc3cf2436fe788ba7ef970b2999/VLN-CE-R2R.zip",
+          "https://drive.google.com/file/d/1T9SjqZWyR2PCLSXYkFckfDeIs6Un0Rjm/view?usp=sharing"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Hugging Face数据页第56–60、128–131、138–150行；Matterport条款未核实",
+        "finding": "partial：日志仓库页面标 MIT 并列出 VLN-CE-R2R.zip；但打开页面未证实 episode 7、rand100对照或素材权利范围，且场景另受Matterport条款约束。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "成功率与路径效率",
+        "description": "按目标距离和路径效率报告成功率、SPL 等；比较时注明数据划分、动作空间和运行预算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://jacobkrantz.github.io/vlnce/",
+          "https://github.com/jacobkrantz/VLN-CE"
+        ]
+      },
+      "observed": {
+        "location": "VLN-CE 作者项目与官方 README 的 leaderboard 和基线指标表",
+        "finding": "基线及榜单分切分报告 NE、SR、SPL 等，NE 依路径终点，SPL 衡量成功行程效率；作者注明模拟器和评估条件可影响同模型结果。"
+      },
+      "evidence": [
+        "https://jacobkrantz.github.io/vlnce/",
+        "https://github.com/jacobkrantz/VLN-CE"
+      ],
+      "reason": null
+    }
+  ]
+}

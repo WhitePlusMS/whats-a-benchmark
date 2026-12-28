@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "finance-agent",
+  "reviewedAt": "",
+  "contentSha256": "99cf348408ae8daf7950d3abcf213a1f4036f906b2121ee656b391ae2b6ac3ab",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一道上市公司财报难题，让它自己检索申报文件、套用财务口径算出中间数字；关键检查项答错，整题记零。",
+        "task": "针对金融研究问题使用工具检索公开公司资料、分析相关数字并给出有依据的答案。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/fabv2",
+          "https://arxiv.org/abs/2508.00828"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Vals基准页§标题/归档说明；arXiv摘要",
+        "finding": "官方页标明 Finance Agent Version 2，且已由 v2.1 取代；论文摘要描述的是早期537题，卡片区分版本是合理的。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/fabv2",
+        "https://arxiv.org/abs/2508.00828"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "具体金融分析问题，可能指定公司、报告期、交易日期及计算假设；智能体通过工具自行检索公司披露、网页和历史价格。",
+        "output": "按题目要求给出有依据的财务分析与计算结果；评审依据该题的检查项判定，公开 CSV 包含部分题目的评分细则。",
+        "environment": "Vals v2 的共享工具环境提供 SEC EDGAR、网页搜索与解析、已获取材料检索、计算器和历史价格；每题限时两小时，超时记零。",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/fabv2",
+          "https://raw.githubusercontent.com/vals-ai/finance-agent-v2/502aab6fdaa3fb9294905c7453f89882baa8d39b/data/public.csv"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Vals基准页§Background；public.csv表头",
+        "finding": "官方页确认任务围绕公开公司文件的金融分析；公开CSV含问题与rubric。两小时限时及卡片列出的完整工具契约未在已打开内容中核实。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/fabv2",
+        "https://raw.githubusercontent.com/vals-ai/finance-agent-v2/502aab6fdaa3fb9294905c7453f89882baa8d39b/data/public.csv"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "Vals v2 页面列出 927 个任务；早期版本的 537 项是不同版本，不能与 v2 相加。",
+        "disclosure": "partial",
+        "scale": [
+          "v2 共 927 项：27 个 public、450 个 validation、450 个 private test。",
+          "初版 537 项仅作为旧版本规模单独记录。"
+        ],
+        "splits": [
+          "v2 分为 public、validation 与 private test；validation 需按数据访问条件申请。",
+          "任务规模和 split 仅按 v2 页面口径表述。"
+        ],
+        "fields": [
+          "公开 CSV 列为 Question、Question Type、Expert time (mins) 和 Rubric；Rubric 为逐项检查标准及相关权重等设置。",
+          "完整私有测试集的记录内容和字段未公开。"
+        ],
+        "files": [
+          "官方仓库公开 data/public.csv 与 data/public.txt。",
+          "完整 validation/private test 数据没有作为公开仓库文件发布。"
+        ],
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/fabv2",
+          "https://github.com/vals-ai/finance-agent-v2/tree/main/data"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Vals基准页§Background",
+        "finding": "官方页确认927题并分public、private validation、held-out test；27/450/450的逐项数量未在已打开页面中显示。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/fabv2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "27 条公开任务及其评分项可从官方仓库获取；450 条私人验证样本需要另行获取授权，450 条测试样本不公开。"
+        ],
+        "url": "https://www.vals.ai/benchmarks/fabv2",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/fabv2",
+          "https://github.com/vals-ai/finance-agent-v2/tree/main/data"
+        ]
+      },
+      "observed": {
+        "location": "Vals FAB v2 Methodology 拆分及官方仓库 data",
+        "finding": "27 道公开题及评分项可取得，450 道验证题需要许可、450 道测试题保留。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/fabv2",
+        "https://github.com/vals-ai/finance-agent-v2/tree/main/data"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "Vals公开仓库根MIT与正式平台Proprietary分开；public.csv问题数据未单列条款。",
+        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "boundaries": [
+          "27条公开CSV题与网页CNC例无法一一映射，不补造split/计分行。",
+          "专家分钟字段是源元数据，不是本站执行耗时；本轮未运行模型或求财务答案。"
+        ],
+        "sourceUrls": [
+          "https://github.com/vals-ai/finance-agent-v2/blob/502aab6fdaa3fb9294905c7453f89882baa8d39b/LICENSE",
+          "https://raw.githubusercontent.com/vals-ai/finance-agent-v2/502aab6fdaa3fb9294905c7453f89882baa8d39b/data/public.csv"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/vals-ai/finance-agent-v2/blob/502aab6fdaa3fb9294905c7453f89882baa8d39b/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "7条可切换：1条CNC官网演示与6条public.csv公开问题分开标注。题干、实际分类和专家预计分钟保留；无模型回答、rubric或推测财务数值。",
+        "url": "https://www.vals.ai/benchmarks/fabv2",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/fabv2",
+          "https://raw.githubusercontent.com/vals-ai/finance-agent-v2/502aab6fdaa3fb9294905c7453f89882baa8d39b/data/public.csv",
+          "https://github.com/vals-ai/finance-agent-v2/blob/502aab6fdaa3fb9294905c7453f89882baa8d39b/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/finance-agent/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；official-case-finance-agent、finance-agent-v2-public-row-00、finance-agent-v2-public-row-06、finance-agent-v2-public-row-12、finance-agent-v2-public-row-19、finance-agent-v2-public-row-21、finance-agent-v2-public-row-25",
+        "finding": "一条 CNC 示例完整展示文本匹配官方公开演示区，另六条 public.csv 各自与官方原行字段匹配。本站保存题面、分类和预估时间，未附模型答案或 rubric。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/fabv2",
+        "https://raw.githubusercontent.com/vals-ai/finance-agent-v2/502aab6fdaa3fb9294905c7453f89882baa8d39b/data/public.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Partial Credit accuracy / All-Pass",
+        "description": "主指标 Partial Credit 按检查项严重程度加权，但任一关键检查项（dealbreaker）失败，该题记 0；次指标 All-Pass 要求所有检查项通过。官方每个模型运行三次并报告均值及标准误；比较时需保持相同版本与运行条件。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/fabv2",
+          "https://github.com/vals-ai/finance-agent-v2"
+        ]
+      },
+      "observed": {
+        "location": "Vals FAB v2 Partial Credit / All-Pass 及运行说明",
+        "finding": "严重度加权计算部分分，任一关键项失败则该题为零；All-Pass 要求每项通过，三次运行报均值和标准误。"
+      },
+      "evidence": [
+        "https://www.vals.ai/benchmarks/fabv2",
+        "https://github.com/vals-ai/finance-agent-v2"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "benchmarkId": "mieb-lite",
+  "reviewedAt": "",
+  "contentSha256": "6ad3b8a7b562a65e33d1df9f0389af4cc8fa4f4017e9aff83d108788126e9a2c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "给 AI 一批图像和配文算成向量，再用向量做图像分类、聚类和图文匹配，任务类型与完整版一致，规模更小。",
+        "task": "在多个图像表示、跨模态检索及相关视觉任务上比较嵌入模型。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.10471",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+          "https://leaderboard.mteb.org/benchmark/MIEB%28lite%29"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；MTEB榜单 benchmark 概览",
+        "finding": "论文确认 MIEB 于2025年发表于ICCV；MTEB榜单列MIEB(lite)为51项任务。卡片称其为多语言子集，但榜单称覆盖41种语言，和论文摘要的完整MIEB 38种语言范围不同，具体版本定义仍需固定代码核实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.10471"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "图像、文本或任务规定的跨模态查询/候选集合。",
+        "output": "模型输出嵌入向量，由各任务的分类器、聚类或检索流程使用。",
+        "environment": "按 MTEB 的 MIEB(lite) 定义运行。RESISC45 使用冻结的图像嵌入和线性分类器，不是直接生成场景名称。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.10471",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+          "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；指定MTEB RESISC45任务代码访问失败",
+        "finding": "论文范围是图像及图文嵌入评测；卡片所述统一输入输出和RESISC45冻结嵌入加线性分类器，因固定版任务代码无法访问，未能逐项确认。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.10471"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "MTEB 官方套件与运行器公开；MIEB-lite 各子任务的数据字段、拆分、访问方式和许可分别由上游数据集维护，并非统一格式。",
+        "disclosure": "partial",
+        "scale": [
+          "MIEB-lite包括51个任务；完整MIEB包括130个任务"
+        ],
+        "splits": [
+          "各成员独立划分；RESISC45 图像分类按任务定义在 test 分组计分。"
+        ],
+        "fields": [
+          "RESISC45 原生字段示例，并非套件统一格式：",
+          "image",
+          "label",
+          "image_id"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.10471",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+          "https://docs.mteb.org/api/benchmark/",
+          "https://leaderboard.mteb.org/",
+          "https://github.com/embeddings-benchmark/mteb",
+          "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
+          "https://docs.mteb.org/overview/available_benchmarks/",
+          "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/benchmarks/benchmarks/benchmarks.py#L2712-L2772",
+          "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
+        ]
+      },
+      "observed": {
+        "location": "MIEB 正式论文 §2；官方 MTEB 任务定义与 RESISC45 固定测试文件",
+        "finding": "完整 MIEB 130 项，lite 51 项。RESISC45 为单一成员，以 test 分组计分类，image、label、image_id 是该成员的字段。",
+        "scaleNumbers": [
+          "51",
+          "130"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.10471",
+        "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+        "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/benchmarks/benchmarks/benchmarks.py#L2712-L2772",
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开查看器可切换到 test 分组。原图再分发许可未明确。"
+        ],
+        "url": "https://huggingface.co/datasets/mteb/resisc45",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · mieb-lite / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "MTEB RESISC45 数据卡的 license 原值为 unknown；本地仅保留研究取证用源图，不把图像作为站内样例媒体呈现。",
+        "scope": "本候选只在样例 raw 中给出真实记录字段与图像引用；底层图像许可未查明，不能据 MTEB 软件或套件定义推断图像可复用。",
+        "boundaries": [
+          "RESISC45 数据卡 license=unknown；在取得明确许可前，不随站点展示或再分发本地源图。",
+          "样例图像仅用于本地研究证据核查，候选 sampleSet 展示图像行标注和真实数据字段，不伪装为有权再发布的图像题。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.10471",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+          "https://huggingface.co/datasets/mteb/resisc45",
+          "https://huggingface.co/datasets/mteb/resisc45/raw/main/README.md",
+          "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "论文明确完整套件 130 项、Lite 51 项，卡片未声称固定语言数。固定 RESISC45 实现声明 test 与 accuracy；数据集固定文件树有独立 test Parquet，查看器明确指定 test 后的首行标签与图像 ID 匹配。当前数据卡标注许可未知，卡片已限缩使用。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.10471",
+        "https://huggingface.co/datasets/mteb/resisc45/raw/main/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "保留一条正式 RESISC45 测试记录及原始分类标签，可到作者维护的数据查看器看对应图；不在站内嵌入原图。",
+        "url": "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mteb/resisc45/blob/a5b7c0d47eb6544fb2ef0d380b9c105f3c6dc259/data/test-00000-of-00001.parquet",
+          "https://docs.mteb.org/overview/available_benchmarks/"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · mieb-lite / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "各图像嵌入子任务指标",
+        "description": "各成员独立计分：RESISC45 线性分类看准确率，聚类看归一化互信息，视觉语义相似度看 Spearman 相关。单任务分数不是 MIEB-lite 的整体表现。",
+        "direction": "mixed",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2504.10471",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.pdf",
+          "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/eng/resisc45_classification.py#L6-L31"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；固定版MTEB任务代码不可访问",
+        "finding": "论文确认任务覆盖多类图像嵌入能力；卡片列举的准确率、NMI、Spearman及混合方向未在已访问的原始任务定义中逐项核实，整体指标是否如此也未证实。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2504.10471"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

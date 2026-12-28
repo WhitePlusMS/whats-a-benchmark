@@ -1,0 +1,188 @@
+{
+  "benchmarkId": "hyper-tau-bench",
+  "reviewedAt": "",
+  "contentSha256": "32772207df42d7ba2b36b9121413ad94e6ee9e8e032a277cff4dcbed1ceda4da",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 模拟企业的政策文档、客户记录和接口，让它在沙箱里搭出能用的客服智能体，再用没见过的客服任务检验。",
+        "task": "开发agent根据业务政策、客户资料与API，在沙箱中实现完整客服agent，再以独立客服任务检验其行为。",
+        "sourceUrls": [
+          "https://sierra.ai/blog/hyper-t-bench-evaluating-agents-that-build-agents",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+          "https://arxiv.org/abs/2609.04611"
+        ]
+      },
+      "observed": {
+        "location": "Sierra 发布文｜Evaluating agents that build agents；固定 README｜Overview",
+        "finding": "外层开发代理从模拟企业政策、记录和 API 搭建客服助理；最终把交付物交给独立的内层客服任务，按实际服务结果检验。"
+      },
+      "evidence": [
+        "https://sierra.ai/blog/hyper-t-bench-evaluating-agents-that-build-agents",
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务指定的模拟业务材料、流程和客户端 API；部分情景还提供起始工作区或模拟客户访谈。下方案例公开的是外层构建输入，不是答案。",
+        "output": "可执行客服agent。",
+        "environment": "固定Docker构建环境与uv；Developer、客户模拟器、用户模拟器/裁判、产出的agent分别使用配置的模型席位。",
+        "sourceUrls": [
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+          "https://arxiv.org/abs/2609.04611",
+          "https://sierra.ai/blog/hyper-t-bench-evaluating-agents-that-build-agents"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README第167–170行；论文摘要",
+        "finding": "总体描述吻合：开发代理从业务记录、客户需求、API与代码环境构建客服代理，交付可执行代理后在保留的模拟用户任务上评分。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+        "https://arxiv.org/abs/2609.04611"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "固定发布清单有 53 个构建任务。榜单要求提交同一开发模型与脚手架配置在全部 53 个任务上的密封运行，不用本地自报分数。",
+        "disclosure": "partial",
+        "scale": [
+          "实读清单：航空 6、零售 6、电信 6、银行知识 35，共 53 个构建任务。"
+        ],
+        "splits": [
+          "外层构建：任务规格、配置和公开证据包；内层评测：对编成的客服智能体执行独立交互。两层不能互当题库或答案。"
+        ],
+        "fields": [
+          "发布 task JSON：id、source_domain、task_type、task_description、sop_variant_manifest_path、composition_pipeline、test_task_ids、interaction_mode、client_api_mode。",
+          "运行配置：sandbox_config（max_time_seconds、command_timeout、docker_image、docker_memory、docker_cpus）、performance_profile、user_llm、user_reasoning_effort；部分任务含 starting_workspace_path。"
+        ],
+        "files": [
+          "data/tau2/hyper/tasks/ 的 53 个 JSON 与 MANIFEST.md；data/tau2/hyper/ 还提供编译后的证据包、SOP 和预置工作区。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · MANIFEST第193–203行；README第169–170行",
+        "finding": "53项及领域数量获清单证实。外层构建任务与内层保留客服评测区分有据；卡片列出的清单字段和配置细节未逐项核完。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "需要uv、Docker及所选模型的API访问。",
+          "复现统一榜单需遵循发布任务配置及sealed runner协议。"
+        ],
+        "url": "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md",
+        "sourceUrls": [
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md",
+          "https://sierra-research.github.io/hyper-tau-bench/"
+        ]
+      },
+      "observed": {
+        "location": "固定 README｜Quick Start 与 sealed runner；官方任务 MANIFEST",
+        "finding": "公开任务配置及运行说明，需 uv、Docker、所选模型 API；同榜复现要求使用对应清单与 sealed runner 协议。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md",
+        "https://sierra-research.github.io/hyper-tau-bench/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · Sierra Research；根许可涵盖所选作者任务配置及配套说明，未发现这些文件的排除条款。",
+        "scope": "只保留五条外层配置的必要字段及原始任务描述；不镜像企业材料、第三方媒体、内层任务文本或评分轨迹。",
+        "boundaries": [
+          "任务源码版本与证据包分别追溯；所链接第三方素材不因根 MIT 自动取得再发布许可。"
+        ],
+        "sourceUrls": [
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/LICENSE",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1",
+        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示五个来自固定发布目录的外层构建任务配置与各自关联的内层客服评估用例数量，不含内层题面或模型分数。",
+        "url": "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md",
+        "sourceUrls": [
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/LICENSE",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/002_airline_plus_construction_core_evidence_seeded_performance_hard.json",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/001_airline_plus_construction_core_evidence_all_defects_live_experiment_performance_medium.json",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/007_retail_plus_construction_core_evidence_seeded_all_defects_performance_easy.json",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/013_telecom_construction_core_evidence_seeded_all_defects_performance_medium.json",
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/019_banking_knowledge_construction_evidence_corpus_hard_live_experiment.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定提交任务清单；根LICENSE第229–246行",
+        "finding": "任务002位于固定官方仓库；仓库根许可为MIT且列明Sierra Research版权。可支持作者任务描述引用许可；许可不自动覆盖任务所含第三方证据材料。"
+      },
+      "evidence": [
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/data/tau2/hyper/tasks/MANIFEST.md",
+        "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "内层客服任务通过率",
+        "description": "单个外层任务的奖励是交付智能体在指定内层客服用例上的通过比例。官方总分对 53 个任务取平均；分领域另报。构建耗时、成本和服务额度使用另列，不是该通过率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/sierra-research/hyper-tau-bench/blob/6e9f34c685d40fa7a9f5935d8970af6fd9d5f118/README.md",
+          "https://sierra-research.github.io/hyper-tau-bench/",
+          "https://arxiv.org/abs/2609.04611"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 单个外层任务的奖励是交付智能体在指定内层客服用例上的通过比例。官方总分对 53 个任务取平均；分领域另报。构建",
+        "finding": "发布协议 What success means 将每个交付助理的成绩定义为内层用例通过比例；汇总表注明全 53 外层任务均权，域内列分别平均。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2609.04611"
+      ],
+      "reason": null
+    }
+  ]
+}

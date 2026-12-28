@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "matbench-discovery",
+  "reviewedAt": "",
+  "contentSha256": "bd74ce0bc83a386d271aab0eda449bcf81ca657b8feb73bf99b614593ba03a0e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一批候选晶体结构，让它判断哪些材料能稳定存在，再对照第一性原理计算的参考结果看判得准不准。",
+        "task": "模型从候选晶体的初始结构预测弛豫后的能量，以材料能否进入 DFT 参考凸包判断稳定性。",
+        "sourceUrls": [
+          "https://doi.org/10.1038/s42256-025-01055-1",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+        ]
+      },
+      "observed": {
+        "location": "正式论文 Task Definition、固定 README 与 hull-construction-note.md",
+        "finding": "用候选晶体初始结构预测弛豫能量，通过参考凸包判稳定；DFT 数据与官方凸包构建说明确定参考。"
+      },
+      "evidence": [
+        "https://doi.org/10.1038/s42256-025-01055-1",
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md",
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "晶胞基矢、原子种类和原子位置组成的未弛豫候选晶体结构。",
+        "output": "为测试晶体预测弛豫后的每原子形成能；由评分程序换算出凸包距离并分类。",
+        "environment": "WBM 晶体稳定性主任务使用 DFT 参考凸包。扩展评测的几何、热导率等任务使用独立输入和评分口径。",
+        "sourceUrls": [
+          "https://doi.org/10.1038/s42256-025-01055-1",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1158 字符附近 · prediction",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/readme.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "WBM 公布独立的初始结构和 DFT 参考属性，使用 material_id 对应。",
+        "disclosure": "partial",
+        "scale": [
+          "主任务全测试集共 256,963 个候选结构；相关报告的去重原型子集为 215,488 个。"
+        ],
+        "splits": [
+          "WBM 是测试分布；去重原型子集去除与训练集原型重合的条目及测试集内部重复。案例在公开清单标为 unique_prototype=True。"
+        ],
+        "fields": [
+          "初始结构表包含 material_id、formula_from_cse、initial_structure；汇总表另提供形成能、凸包距离和原型子集标记。"
+        ],
+        "files": [
+          "初始结构：wbm-init-structs.jsonl.gz；参考值：2026-11-19-wbm-summary.csv.gz。"
+        ],
+        "sourceUrls": [
+          "https://doi.org/10.1038/s42256-025-01055-1",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml",
+          "https://figshare.com/files/53161835",
+          "https://figshare.com/files/71653870",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/readme.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 WBM 数据文档 Prototype Analysis 与 Downloading WBM data；固定下载清单的 WBM summary",
+        "finding": "WBM 全测试集 256,963 个候选，唯一原型子集 215,488 个，去除训练集重合及测试集内部的重复原型。公开初始结构和汇总表以 material_id 对应。",
+        "scaleNumbers": [
+          "256963",
+          "215488"
+        ]
+      },
+      "evidence": [
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "使用官方清单选择公开 WBM 文件；其他分项如有单独协议，按相应任务入口确认。"
+        ],
+        "url": "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+        "sourceUrls": [
+          "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 4904 字符附近 · private",
+        "finding": "无需登录即可读取该说明页，文中含 private。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Matbench Discovery Figshare Data Files 声明 CC BY 4.0。",
+        "scope": "站内只展示 WBM 的单条初始晶体结构和同 ID 的参考值。",
+        "boundaries": [
+          "模型权重、预测文件和各分项外部数据遵循各自许可。"
+        ],
+        "sourceUrls": [
+          "https://figshare.com/articles/dataset/Matbench_Discovery_-_Data_Files/22715158",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 1199",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示碳酸钙候选晶体的一条真实输入和同一 material_id 的 DFT 参考值。",
+        "sourceUrls": [
+          "https://figshare.com/files/53161835",
+          "https://figshare.com/files/71653870",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版数据清单第542–549行；Figshare文章页访问失败",
+        "finding": "案例文件与 material_id 对应关系、`wbm-1-7642` 的记录内容及 Figshare 数据集 CC BY 4.0 未能从已打开原始页面直接核实；固定清单只能确认该结构文件 URL。"
+      },
+      "evidence": [
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/data-files.yml"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "晶体稳定性 F1（形成能误差另报）",
+        "description": "候选晶体稳定分类由 DFT 参考凸包定义，报告 F1；形成能和凸包距离相关误差用 eV/atom 或 meV/atom 表示。综合榜单的 CPS 另结合其他分项，不等于本测试的 F1。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://doi.org/10.1038/s42256-025-01055-1",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md",
+          "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/matbench_discovery/models/hyff/hyff-mat-pro-v1.5.yml"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 313 字符附近 · metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/janosh/matbench-discovery/blob/9eefe6869c6506d942a597a935830d82d4049bb2/site/src/routes/benchmarks/discovery/hull-construction-note.md"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

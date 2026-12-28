@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "aa-multilingual-index",
+  "reviewedAt": "",
+  "contentSha256": "66cc95adf9787c231907c883aa718cf393963c06cc4723b319e7050986b3260f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用同一套学科选择题的多语言版本，让 AI 逐题四选一，看它在各个语言上的答对率。",
+        "task": "在各支持语言中回答跨学科知识选择题，展示语言分项与平均表现。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "Artificial Analysis 方法页，Additional Evaluations 与 Global-MMLU-Lite 小节",
+        "finding": "该指数由同一多语评测 Global-MMLU-Lite 提供，覆盖学科知识与推理，按支持语种评测四选一问题的正确率。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "Global-MMLU-Lite 多语言题干及四个选项。",
+        "output": "所选答案及供 AA 提取的回答。",
+        "environment": "AA 独立执行选择题协议，采用正则答案提取和 pass@1。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "Artificial Analysis 方法页，Additional Evaluations 总表与 Global-MMLU-Lite 小节",
+        "finding": "AA 以 Global-MMLU-Lite 的四选一题为输入，模型返回选择，AA 使用正则抽取答案并按 pass@1 记分。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "上游 Global-MMLU-Lite 数据公开；其当前 v3.0 的语言集合不等同 AA 榜单所支持的语言快照。",
+        "disclosure": "partial",
+        "scale": [
+          "上游每语言 test 400 项：文化敏感和文化中立各 200；AA 方法报告每支持语言约 400。"
+        ],
+        "splits": [
+          "上游v3.0的test覆盖23种语言，每语言400项；dev覆盖22种语言。AA指数当期支持语言和执行快照独立核对。"
+        ],
+        "fields": [
+          "sample_id、subject、subject_category、question、option_a–d、answer；required_knowledge、time_sensitive、reference、culture、region、country、cultural_sensitivity_label、is_annotated。"
+        ],
+        "files": [
+          "Global-MMLU-Lite按en、zh等语言目录发布test/dev数据；AA指数没有另公开一个统一题库文件，执行与语言支持范围见AA方法。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "Global-MMLU-Lite 数据卡 → Statistics、Data Splits；AA 方法 → Global-MMLU-Lite",
+        "finding": "固定上游 test 的每语言 400 题由 200 道文化敏感与 200 道文化中立题组成。v3.0 test 列 23 种语言、dev 22 种，AA 只报告实际支持语言每种约 400 项。",
+        "scaleNumbers": [
+          "400",
+          "200",
+          "400"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "读取指定上游版本与 AA 支持语言列表；不将上游全部语言数直接写为 AA 当前覆盖。"
+        ],
+        "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite"
+        ]
+      },
+      "observed": {
+        "location": "CohereLabs 数据卡 → Releases、Dataset Viewer 与文件树；AA 支持语言说明",
+        "finding": "上游版本、按语言的配置及分组均可读，AA 方法另列其具体评测语言，因此上游的语言覆盖可作为来源资料而非指数的现行范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（选定公开任务的数据许可）",
+        "scope": "仅选取 Global-MMLU-Lite Apache-2.0 数据快照的多语言原始题目记录；不将许可外推到 AA 榜单结果及其他题集。",
+        "boundaries": [
+          "保留发布方、数据快照和来源；各第三方材料按原作者许可另行核对。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/resolve/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/resolve/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "通过 5 条真实 Global-MMLU-Lite 记录展示组成题集的多语言输入；这些是成员题集案例，复合指数没有由本站另造的独立题库。",
+        "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/resolve/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/resolve/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/resolve/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/README.md",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/en/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/fr/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/hi/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/ja/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "global-mmlu-lite-zh-business-ethics-57 → test-00000-of-00001.parquet 根[9]（同一记录逐列核对 16 个非空字段）；global-mmlu-lite-en-astronomy-test-58 → test-00000-of-00001.parquet 根[0]（同一记录逐列核对 9 个非空字段）；global-mmlu-lite-fr-astronomy-test-58 → test-00000-of-00001.parquet 根[0]（同一记录逐列核对 9 个非空字段）；global-mmlu-lite-hi-astronomy-test-58 → test-00000-of-00001.parquet 根[0]（同一记录逐列核对 9 个非空字段）；global-mmlu-lite-ja-astronomy-test-58 → test-00000-of-00001.parquet 根[0]（同一记录逐列核对 9 个非空字段） / 原文件从零编号行 9, 0, 0, 0, 0",
+        "finding": "逐样例比对确认 5/5 条的原文字段或连续正文。当前登记来源中已取得正文的入口：test-00000-of-00001.parquet、README.md。 主审逐字段原值唯一匹配全部 5 条本地样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/resolve/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/zh/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/en/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/fr/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/hi/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite/blob/36c2fd756f19ccf13a9a96c8e53ccecc02192b8b/ja/test-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "跨支持语言平均分 / 语言分项",
+        "description": "基础为各语言选择题 pass@1；官网另提供按语言归一化视图，归一化颜色不能替代原始绝对成绩。未把价格或速度混入能力分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/models/multilingual",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "AA 多语言榜 → Normalized、Absolute；AA 方法 → Global-MMLU-Lite",
+        "finding": "语言分项使用选择题 pass@1，榜单提供跨语言平均。归一化视图按颜色比较，绝对结果可单独查看；速度和费用是另列的信息。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/models/multilingual",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": null
+    }
+  ]
+}

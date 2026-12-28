@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "prbench-finance",
+  "reviewedAt": "",
+  "contentSha256": "5997487ece991ed1a04027caaa8682254db7cf4410924cef43f53df10d65aa54",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "金融专家根据真实客户业务出题，AI 提交完整分析，另一个模型按专家列出的要点逐项评分。",
+        "task": "完成金融专业工作情景中的单轮或多轮问题。",
+        "sourceUrls": [
+          "https://labs.scale.com/papers/prbench"
+        ]
+      },
+      "observed": {
+        "location": "Scale PRBench Finance 数据卡 Benchmark overview",
+        "finding": "金融专家依据真实业务拟题，模型输出综合分析，按专家构造的逐条 rubric 判定满足程度。"
+      },
+      "evidence": [
+        "https://labs.scale.com/papers/prbench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "prompt_0–prompt_9、已有 response/model 历史和该轮 reference_texts；代码将参考文本前置到对应 user prompt。rubric 与 scratchpad 用于参考/评分，不作为末轮答题输入。",
+        "output": "针对给定单轮问题或多轮对话的最后一条助手回答；官方默认 sampled 模式只生成末轮，而非重新生成全部历史轮次。",
+        "environment": "evals.py 读取指定 HF split，拼接公开对话历史、生成末轮回答，再按 criterion 调 LLM judge；缓存回答/评分，最终保存 results 与逐题 outputs。",
+        "sourceUrls": [
+          "https://github.com/scaleapi/PRBench",
+          "https://arxiv.org/abs/2511.11562"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 402 字符附近 · response",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/scaleapi/PRBench"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "公开金融分项有 600 任务，Hard 子集含 300 任务。",
+        "disclosure": "complete",
+        "scale": [
+          "600 个金融任务；其中 Hard 300 个。"
+        ],
+        "splits": [
+          "HF finance 为 600 条，finance_hard 为其中 300 条；两者并非互斥训练/测试划分。"
+        ],
+        "fields": [
+          "task、turns、field、topic、expert；逐轮 prompt_i、response_i、model_i 与 reference_texts_i（最多 10 个 user turn）。",
+          "scratchpad 与 rubric 是参考/评分材料；rubric 经执行器解析为 title、带正负号的 weight 与 criteria_category。另有 economic_pathway、decision_type 和 canary。"
+        ],
+        "files": [
+          "HF data/ 的 finance、legal、finance_hard、legal_hard 发布记录；evals.py 生成/评估，util.py 与 criteria.py 抽取标准和计算分数。",
+          "cache/ 保存模型末轮回答和裁判缓存；results/ 输出 mean_normalized、mean_clipped 和各任务 grades/points/weights 等诊断。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/PRBench",
+          "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+          "https://github.com/scaleapi/PRBench/blob/main/util.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · HF 数据卡第74-80行；论文方法说明",
+        "finding": "当前数据卡列 finance 600 条、finance_hard 300 条；论文称 hard 子集按难度选取，不是互斥训练/测试集。",
+        "scaleNumbers": [
+          "600",
+          "300"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/PRBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [],
+        "url": "https://huggingface.co/datasets/ScaleAI/PRBench",
+        "sourceUrls": [
+          "https://labs.scale.com/papers/prbench"
+        ]
+      },
+      "observed": {
+        "location": "Scale 官方 PRBench 模型评测页 Dataset links",
+        "finding": "发布方提供任务数据链接及公开方法，金融与高难子集可各自定位。"
+      },
+      "evidence": [
+        "https://labs.scale.com/papers/prbench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "官方数据卡标示 CC BY 4.0，官方评分代码仓库标示 MIT。",
+        "scope": "本站仅展示固定来源快照中经核验的精选任务字段，保留出处与适用许可；不将其许可外推至外部网页、模型输出或未采用媒体。",
+        "boundaries": [
+          "保留署名与许可；引用的第三方参考文本仍需核对其来源权利。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/PRBench",
+          "https://github.com/scaleapi/PRBench",
+          "https://huggingface.co/datasets/ScaleAI/PRBench/raw/01947c6ef913df518e6e52626a7b29f132b12d4f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "PRBench 发布数据卡许可与官方评分代码仓库",
+        "finding": "数据卡 CC BY 4.0，评测代码仓库 MIT；第三方参考资料许可独立。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/PRBench",
+        "https://github.com/scaleapi/PRBench",
+        "https://huggingface.co/datasets/ScaleAI/PRBench/raw/01947c6ef913df518e6e52626a7b29f132b12d4f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "6 条真实案例可在本站切换查看，原字段及数据入口保留。保留单轮或多轮记录的首轮问题及标签，未重放全部历史；模型回答不作为参考答案。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ScaleAI/PRBench/resolve/01947c6ef913df518e6e52626a7b29f132b12d4f/data/finance-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/ScaleAI/PRBench/raw/01947c6ef913df518e6e52626a7b29f132b12d4f/README.md",
+          "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FPRBench&config=default&split=finance&offset=0&length=100"
+        ]
+      },
+      "observed": {
+        "location": "643796de687003869b5de46a → finance-00000-of-00001.parquet 根[1]（同一记录逐列核对 10 个非空字段）；cc44401239817f46b56b4835 → finance-00000-of-00001.parquet 根[3]（同一记录逐列核对 10 个非空字段）；prbench-finance-ed36da8e8736016b46097546 → finance-00000-of-00001.parquet 根[2]（同一记录逐列核对 6 个非空字段）；prbench-finance-4d8572153bf1cf6c0484b643 → finance-00000-of-00001.parquet 根[4]（同一记录逐列核对 6 个非空字段）；prbench-finance-fcaeeb66362e80e270cc9711 → finance-00000-of-00001.parquet 根[8]（同一记录逐列核对 6 个非空字段）；prbench-finance-01c29e32c8c6c176e7e60afb → finance-00000-of-00001.parquet 根[9]（同一记录逐列核对 6 个非空字段）",
+        "finding": "逐样例比对确认 6/6 条的原文字段或连续正文。当前登记来源中已取得正文的入口：finance-00000-of-00001.parquet、README.md、rows。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/PRBench/resolve/01947c6ef913df518e6e52626a7b29f132b12d4f/data/finance-00000-of-00001.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "金融 rubric score",
+        "description": "金融分项用 true/false 准则满足值乘带符号权重，逐题除以正权重总和，再取题均值并将总体下限截为 0（mean_clipped）。需区分 finance 600 条与 finance_hard 300 条；不是金融答题准确率或跨域综合指数。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+          "https://github.com/scaleapi/PRBench/blob/main/util.py",
+          "https://github.com/scaleapi/PRBench/blob/main/criteria.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evals.py 第615-632、691-701行；项目 README 第196-198行",
+        "finding": "官方代码对 rubric 权重计分并报告 mean_clipped，取题均值且下限截为0；越高越好。卡片的正权重归一化细节未由已打开代码摘录直接证实。"
+      },
+      "evidence": [
+        "https://github.com/scaleapi/PRBench/blob/main/evals.py"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

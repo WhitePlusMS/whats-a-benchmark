@@ -1,0 +1,158 @@
+{
+  "benchmarkId": "detailcaps-4870",
+  "reviewedAt": "",
+  "contentSha256": "485a20ea991880d4e8410a604b1c32ceaa1b43ba6059c3c4fe39137f4c696664",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张复杂场景图片，让它写一段详尽的长描述；评分时从中抽出对象、属性和关系，再与多份参考描述逐项比对。",
+        "task": "输入复杂场景图像并生成详细描述，由 CAPTURE 解析核心对象、属性与关系要素后与多份参考描述对齐计分。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2405.19092",
+          "https://github.com/foundation-multimodal-models/CAPTURE"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题、版本与日期（HTML）",
+        "finding": "论文为《Benchmarking and Improving Detail Image Caption》，arXiv:2405.19092，2024-07-07 修订至 v4；DetailCaps-4870 是其中基准名，非论文版本号。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2405.19092"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "精选自 COCO、SAM、LAION、CC、SBU、Coyo 与 Flickr 的 4,870 张图像。",
+        "output": "长篇图像描述，通过 CAPTURE（结合停用词过滤与软匹配）评估信息覆盖与精确度。",
+        "environment": "Hugging Face 数据集提供原始 Parquet 及中英人工精校版（`refined_EN` / `refined_CN`）。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · CAPTURE 评测接口与论文第3.2节",
+        "finding": "初审线索，原链接或范围待复核。图像描述评测输入为候选描述及多条参考描述，CAPTURE 输出分数；卡片称“输入图像并生成描述”描述的是生成任务，不是评分器接口。"
+      },
+      "evidence": [],
+      "reason": "初审曾提出异议。尚不能据此判错。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "4,870 张多源图像配 GPT-4V / Gemini-1.5-Pro / GPT-4o 参考描述及中英人工精校版本。",
+        "disclosure": "complete",
+        "scale": [
+          "原始文件 4,870 行，英文与中文精校文件各 4,851 行。"
+        ],
+        "splits": [
+          "提供 `DetailCaps-4870.parquet`、`DetailCaps-4870_refined_EN.parquet`、`DetailCaps-4870_refined_CN.parquet`。"
+        ],
+        "fields": [
+          "内嵌图像二进制、多模型参考描述、基线模型输出与 GPT-4 评审分数。"
+        ],
+        "files": [
+          "固定目录中，原始 Parquet 约 0.97 GB，英文和中文精校 Parquet 各约 1.97 GB。文件内嵌图像。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870/tree/b9f3aa0e154f7b3f5d7ccf83358258f01cbad39d"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Hugging Face 概览、精校说明及文件统计",
+        "finding": "初审线索，原链接或范围待复核。官方页确认 4,870 行、原始标注含三类模型参考描述，提供中英精校文件；页面只显示 test 单一 split。卡片所称约1.96GB与当前页4.91GB不符。",
+        "scaleNumbers": []
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的规模、划分及计数单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "从固定 Hugging Face 数据目录下载所需的 Parquet 文件并在本地解析。"
+        ],
+        "url": "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870"
+        ]
+      },
+      "observed": {
+        "location": "作者 Hugging Face 数据集的 Parquet 文件树与对应下载对象",
+        "finding": "目录公开且没有门控；实际 Parquet 对象的匿名 HEAD 返回 200，文件可由作者目录定位。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "数据卡标注 CC BY-NC-SA 4.0（代码 Apache-2.0）；底层图像汇集自多个公开数据源，图像许可须按原源核对。",
+        "scope": "保留官方论文、CAPTURE 评测代码与固定 Parquet 数据入口。",
+        "boundaries": [
+          "底层多源图像许可复杂，不将标注许可直接套用于所有内嵌图像。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 论文数据统计、Hugging Face 许可及图像来源表",
+        "finding": "官方列出 COCO、SAM、LAION、CC、SBU、Coyo、Flickr；数据集页标 CC BY-NC-SA 4.0，但未逐项证明内嵌图像授权，卡片的逐源核对边界合理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "official",
+        "reason": "可下载原始或精校 Parquet 在本地查看具体样本。文件内嵌多源图像，原始文件约 0.97 GB，精校文件各约 1.97 GB。",
+        "url": "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870/tree/b9f3aa0e154f7b3f5d7ccf83358258f01cbad39d",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/foundation-multimodal-models/DetailCaps-4870/tree/b9f3aa0e154f7b3f5d7ccf83358258f01cbad39d"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · detailcaps-4870 / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的样例原始出处及本站展示范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "CAPTURE（F1 / Precision / Recall）",
+        "description": "抽取核心对象、属性与关系三元组并通过停用词过滤与软匹配计算与参考长描述的对齐得分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2405.19092"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3.2–4 CAPTURE 定义与附录权重",
+        "finding": "CAPTURE 抽取对象、属性和关系，滤除停用概念后对参考描述做精确或语义软匹配，汇总精确率、召回率和 F1；对象、属性、关系默认权重为 5、5、2。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2405.19092"
+      ],
+      "reason": null
+    }
+  ]
+}

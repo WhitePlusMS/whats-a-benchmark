@@ -1,0 +1,173 @@
+{
+  "benchmarkId": "arena-document",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "f820a347757d2337a0595ed33205896c6ca6530a3993ca2c608529933f8ca0c0",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用户上传自己的 PDF，让不同模型分别做摘要、提取信息或回答问题，再由投票决定谁在文档榜上排名更高。",
+        "task": "阅读PDF并按需求总结、提取信息或回答问题；不是单张图片理解榜的别名。",
+        "sourceUrls": [
+          "https://arena.ai/blog/march-2026-arena-updates",
+          "https://arena.ai/company/leaderboard-changelog",
+          "https://arena.ai/leaderboard/chat/document"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方更新回顾第39–49行；变更记录2026-03-03",
+        "finding": "官方确认 Document Arena 是独立 PDF 文档榜，2026-03-03上线；它是持续更新榜单，非固定版本号。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/march-2026-arena-updates",
+        "https://arena.ai/company/leaderboard-changelog"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户上传PDF与分析问题。",
+        "output": "两个匿名模型的文档回答，供用户比较偏好。",
+        "environment": "Arena 对战模式支持上传 PDF；单个文件可上传的上限随模型而异。",
+        "sourceUrls": [
+          "https://arena.ai/blog/march-2026-arena-updates",
+          "https://arena.ai/how-it-works",
+          "https://help.arena.ai/articles/5595418316-arena-how-to-file-upload"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方更新回顾第40–49行；How It Works第6–15行",
+        "finding": "官方描述支持上传 PDF、总结/提取/提问；匿名模型对同一任务作答并由用户比较投票。文件上限差异未在本次查证来源中证实。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/march-2026-arena-updates",
+        "https://arena.ai/how-it-works"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "真实上传文档驱动的动态评测；公共HF有document/document_style_control模型汇总，不代表原PDF、问题和回答全公开。",
+        "disclosure": "partial",
+        "scale": [],
+        "splits": [
+          "汇总latest/full是当前与历史榜快照，不是原始题目test。"
+        ],
+        "fields": [
+          "汇总rating、区间、vote_count、rank、日期。"
+        ],
+        "files": [],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://arena.ai/blog/march-2026-arena-updates"
+        ]
+      },
+      "observed": {
+        "location": "固定 leaderboard-dataset README 的 document/document_style_control 配置、特征与 latest/full",
+        "finding": "固定版以配置分别分发 Document 与 Document Style Control 的榜单行，含 rating、置信区间、票数、排名及发布日。latest/full 对应当前与历史榜单汇总。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开数据为模型评分、票数、排名等榜单汇总，不包含原始 PDF、提问和两份回答。"
+        ],
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://arena.ai/blog/march-2026-arena-updates"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡 document/document_style_control 的公开配置与 schema",
+        "finding": "公开的是按模型发布的评级、区间、票数、名次等；两个配置的 schema 均无原始用户 PDF、提问及对战回答字段。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "官方榜单汇总为 CC BY 4.0；该许可不覆盖未随汇总发布的用户 PDF、提问或模型回答。",
+        "scope": "本站仅中文整理方法与公开入口，不复制用户会话、上传文件或模型作品。",
+        "boundaries": [
+          "公开榜单与汇总数据不等于原始任务已公开；模型许可列也不是评测数据许可。"
+        ],
+        "sourceUrls": [
+          "https://arena.ai/leaderboard/chat/document",
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定榜单 README YAML license 与 document / document_style_control schema",
+        "finding": "固定榜单汇总标 CC BY 4.0，两个配置只分发模型评分和榜单字段，表中模型许可属参评模型。原用户文件和回答并未随表发布。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "官方发布页提供 Document Arena 操作演示，可了解上传 PDF、比较回答和投票的过程；演示不等于公开的计分案例。",
+        "url": "https://arena.ai/blog/march-2026-arena-updates",
+        "sourceUrls": [
+          "https://arena.ai/blog/march-2026-arena-updates"
+        ]
+      },
+      "observed": {
+        "location": "官方三月更新的 Document Arena 操作演示段",
+        "finding": "第一方发布页演示上传 PDF、比较回答并投票，提供的是操作示意。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/march-2026-arena-updates"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Arena Score（文档回答偏好）",
+        "description": "用 Bradley–Terry 模型把匿名成对投票汇总为相对评分。公开汇总分为普通版和风格校正版；Arena Score 不是 OCR 或固定答案的正确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://arena.ai/leaderboard/chat/document",
+          "https://arena.ai/how-it-works",
+          "https://arena.ai/company/leaderboard-changelog"
+        ]
+      },
+      "observed": {
+        "location": "Document Arena 榜单 FAQ L194–200、官方 Leaderboard Changelog L668；固定 4ca698d README L157–168、L490–553、L1075–1086",
+        "finding": "Document 榜单根据用户对同一文档任务的两份匿名回答投票，官方更新日志直接将 Document 列入 Bradley–Terry 拟合。固定汇总数据独立提供 document 和 document_style_control，两者均发布 Arena Score 和区间。同榜较高分代表较强的相对用户偏好，指标依据是投票。"
+      },
+      "evidence": [
+        "https://arena.ai/leaderboard/chat/document",
+        "https://arena.ai/company/leaderboard-changelog",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

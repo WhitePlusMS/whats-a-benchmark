@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "video-mme-v2",
+  "reviewedAt": "",
+  "contentSha256": "4df7b0325370242d6e4be9f66028a269cdb0f4a015abd11c2851141d4c800cfb",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "每段视频配四道关联选择题，除单题准确率外，还评估同组答案的一致性和推理连贯性。",
+        "task": "观看视频回答一组相关选择题。",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME-v2",
+          "https://arxiv.org/html/2604.05015"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题与版本行；仓库 Overview",
+        "finding": "官方仓库和论文均指向 Video-MME-v2；论文标为 arXiv:2604.05015v1（2026-04-06）。卡片名称、版本基本吻合。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME-v2",
+        "https://arxiv.org/html/2604.05015"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "官方逐题脚本每次输入视频采样帧和一道选择题，同视频四题在评分时成组。字幕可拼接或按时间插入。论文按模型和设置选用字幕、语音转写或原始音频，部分模型直接输入视频。",
+        "output": "逐题选择 A–H；推理设置另要求输出推理以及可提取的最终选项。",
+        "environment": "区分只用视频帧、拼接字幕、按时间穿插字幕、直接音频和是否启用推理。不同设置的成绩不宜混比。",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME-v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 仓库 Evaluation Pipeline，行 241–270、428",
+        "finding": "支持视频帧、可选字幕及推理提示；标准输出 A–H 单字母，推理模式要求 Final Answer。仓库也记录原始音频用于部分模型，但四题组作为单一输入的细节未完全证实。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME-v2"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "一段视频对应一个四题组；数据包括问答表、原视频归档和词级带时间戳字幕。",
+        "disclosure": "partial",
+        "scale": [
+          "800 段视频、800 个四题组、3,200 条人工标注问答。",
+          "800 个字幕文件；视频分装在 40 个压缩包。"
+        ],
+        "splits": [
+          "官方发布评测用 test 分组；没有从公开视频文件推断训练或验证划分。"
+        ],
+        "fields": [
+          "video_id",
+          "url",
+          "group_type",
+          "group_structure",
+          "question_id",
+          "question",
+          "options",
+          "answer",
+          "level",
+          "second_head",
+          "third_head"
+        ],
+        "files": [
+          "test.parquet：题组、问题、候选项与答案。",
+          "每段视频对应一个词级时间字幕 JSONL。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
+          "https://github.com/MME-Benchmarks/Video-MME-v2"
+        ]
+      },
+      "observed": {
+        "location": "固定 HF 文件树及 Parquet 元数据；作者仓库 Dataset Structure",
+        "finding": "官方列 800 视频、800 四题组、3,200 问答、800 个逐词字幕 JSONL 和 40 个视频归档。既有固定 Parquet 实读 3,200 行且核对列名，公开文件属 test。",
+        "scaleNumbers": [
+          "800",
+          "800",
+          "3200",
+          "800",
+          "40"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
+        "https://github.com/MME-Benchmarks/Video-MME-v2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方数据可下载供学术研究；再分发或改编须按作者条件取得许可。"
+        ],
+        "url": "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64",
+          "https://github.com/MME-Benchmarks/Video-MME-v2"
+        ]
+      },
+      "observed": {
+        "location": "作者固定数据仓介绍与 Files 的 test.parquet、subtitle.zip、videos",
+        "finding": "数据可匿名获取并包含视频、字幕及题目；作者针对学术用途交代原视频和再分发边界。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "prohibited",
+        "license": "HF 数据卡标 MIT，但官方仓库禁止未经事先许可复制、分发、发布数据集的任何部分；视频版权属于原权利人。",
+        "scope": "原始数据及权利以官方文件与各来源授权为准。",
+        "boundaries": [
+          "开放下载和允许转载为不同事项。"
+        ],
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME-v2",
+          "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 卡片确错",
+        "finding": "作者仓库 Evaluation Pipeline 的常规与推理提示各次只放一道选择题，论文 v1 §3.3 在评测时再按同视频四题的正确性联合计分。当前输入描述把一组四题写成模型的单次输入。固定 Parquet 核对为 3,200 行，字段与卡片一致。4 月 7 日是作者的项目发布公告日，论文 v1 页眉写 4 月 6 日；卡片采用前者。固定 HF 数据卡的 MIT 标记与作者仓库的限制均已在现卡列出，未据此判断整体再发布权。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME-v2"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "reason": "官方项目页可浏览三个难度层级的公开案例；论文图 10 有篮球比赛的时序推理四题组。保留作者入口，不转载题文、答案、图或视频。",
+        "url": "https://arxiv.org/html/2604.05015",
+        "sourceUrls": [
+          "https://arxiv.org/html/2604.05015",
+          "https://github.com/MME-Benchmarks/Video-MME-v2",
+          "https://video-mme-v2.netlify.app/#examples",
+          "https://arxiv.org/html/2604.05015#A0.F10"
+        ]
+      },
+      "observed": {
+        "location": "论文附录 Figure 10；GitHub README → Dataset Examples；项目页 Examples",
+        "finding": "作者分三种难度展示样例；论文图 10 是篮球比赛的时序推理四题组。本站保留这些可读的作者入口，未附题文、答案、图或视频。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2604.05015",
+        "https://github.com/MME-Benchmarks/Video-MME-v2",
+        "https://video-mme-v2.netlify.app/#examples",
+        "https://arxiv.org/html/2604.05015#A0.F10"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "单题准确率及关联性指标",
+        "description": "每组四题；Relevance 按答对题数使用非线性映射，Logic 按依赖链奖励连续正确答案，也可报告逐题准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/MME-Benchmarks/Video-MME-v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 仓库 Scoring，行 415–421；论文 Benchmark Design",
+        "finding": "官方定义 Relevance 为组内答对数的指数映射，Logic 为依赖链连续正确计分；同时报告逐题准确率。分数越高的解释与论文排名方向一致。"
+      },
+      "evidence": [
+        "https://github.com/MME-Benchmarks/Video-MME-v2"
+      ],
+      "reason": null
+    }
+  ]
+}

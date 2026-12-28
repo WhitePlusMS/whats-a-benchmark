@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "mbpp",
+  "reviewedAt": "2026-10-19",
+  "contentSha256": "72405e371bfb15135a75094382f37e28465b4902a20c3fb67e3963f1737dc25f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据一句入门编程题的描述写出 Python 函数，该题所有单元测试都通过才算答对。",
+        "task": "根据自然语言任务说明编写 Python 函数或程序，并通过指定单元测试。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2108.07732v1",
+          "https://github.com/google-research/google-research/tree/master/mbpp",
+          "https://huggingface.co/datasets/google-research-datasets/mbpp"
+        ]
+      },
+      "observed": {
+        "location": "Austin 等的原论文 v1 摘要、§2.1；作者仓库 MBPP README 开头",
+        "finding": "题目面向入门 Python 编程，提供自然语言任务及自动测试；模型提交实现，以候选是否通过该题指定的所有测试检查功能正确性。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2108.07732v1",
+        "https://github.com/google-research/google-research/tree/master/mbpp"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言任务说明；部分评测提示还会给出测试用例和必要导入。",
+        "output": "可执行的 Python 函数/程序，通过题目指定的单元测试。",
+        "environment": "代码生成后由自动测试验证；运行器、隔离沙箱、超时和依赖需随成绩报告。",
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/tree/master/mbpp",
+          "https://arxiv.org/abs/2108.07732",
+          "https://huggingface.co/datasets/google-research-datasets/mbpp"
+        ]
+      },
+      "observed": {
+        "location": "论文 §2.1、§3；作者仓库 README Evaluation Details 与三样例 prompt 格式；HF 两配置 schema",
+        "finding": "生成输入为任务说明，论文提示示例还给测试断言；数据另存 setup code 或 test_imports。输出是 Python 实现，评测器执行指定断言。运行器、隔离、超时、导入和其他依赖属于须记录的执行配置。"
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/tree/master/mbpp",
+        "https://arxiv.org/abs/2108.07732",
+        "https://huggingface.co/datasets/google-research-datasets/mbpp"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "MBPP full 配置有 974 题，sanitized 配置有 427 题；作者用 task_id 指定 few-shot、test、validation 和 train 用途。",
+        "disclosure": "complete",
+        "scale": [
+          "full：974 题；sanitized：427 题。"
+        ],
+        "splits": [
+          "原版 full：10 道 few-shot 提示示例、500 道测试、90 道验证、374 道训练。",
+          "人工复核版 sanitized 沿用原版题号的划分：7 道提示示例、257 道测试、43 道验证、120 道训练。",
+          "作者 README 的题号规则：1–10 提示示例，11–510 测试，511–600 验证，601–974 训练。"
+        ],
+        "fields": [
+          "full：task_id、text、code、test_list、test_setup_code、challenge_test_list；sanitized：source_file、task_id、prompt、code、test_imports、test_list。"
+        ],
+        "files": [
+          "Google Research 仓库 mbpp.jsonl、sanitized-mbpp.json；HF 提供 full 与 sanitized 配置。"
+        ],
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+          "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+          "https://huggingface.co/datasets/google-research-datasets/mbpp"
+        ]
+      },
+      "observed": {
+        "location": "固定 3ef5211 的 mbpp.jsonl、sanitized-mbpp.json 与 README Evaluation Details；HF full/sanitized schema",
+        "finding": "固定原始文件实计 full 974 条、人工复核的 sanitized 427 条。按 README 的题号范围，两者依次有提示/测试/验证/训练 10/500/90/374 和 7/257/43/120 条。full 保留 text、code、test_list、test_setup_code、challenge_test_list 及题号；sanitized 保存 source_file、task_id、prompt、code、test_imports、test_list。",
+        "scaleNumbers": [
+          "974",
+          "427"
+        ]
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+        "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+        "https://huggingface.co/datasets/google-research-datasets/mbpp"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Google Research 仓库公开 mbpp.jsonl 和 sanitized-mbpp.json；Google Research Datasets 的 Hugging Face 页面公开 full 与 sanitized 配置。"
+        ],
+        "url": "https://github.com/google-research/google-research/tree/master/mbpp",
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/tree/master/mbpp",
+          "https://huggingface.co/datasets/google-research-datasets/mbpp"
+        ]
+      },
+      "observed": {
+        "location": "官方 GitHub mbpp 目录的两个数据文件；Google Research Datasets HF Viewer 的 full 与 sanitized",
+        "finding": "仓库提供 mbpp.jsonl 和 sanitized-mbpp.json，HF 的两个对应配置可公开读取。"
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/tree/master/mbpp",
+        "https://huggingface.co/datasets/google-research-datasets/mbpp"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Google Research Datasets 官方数据卡标注 MBPP 数据为 CC BY 4.0；代码仓库 Apache-2.0 不替代数据许可。",
+        "scope": "数据和代码分别遵循其发布许可；代码许可证不取代数据许可，也不意味着每段参考代码均为 Apache-2.0。",
+        "boundaries": [
+          "转载数据时署名 Austin 等作者、提供 CC BY 4.0 链接并标记修改；本轮未逐题核验潜在第三方来源。"
+        ],
+        "sourceUrls": [
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://huggingface.co/datasets/google-research-datasets/mbpp",
+          "https://github.com/google-research/google-research/blob/master/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "Google Research Datasets 的 MBPP 许可元数据；Google Research 根 LICENSE；CC BY 4.0 署名条款",
+        "finding": "HF 发布的 MBPP 数据标 CC BY 4.0；仓库根文件为 Apache-2.0，两者对应各自来源。复用数据应保留 Austin 等作者、来源和 CC BY 4.0 链接，并说明改动。"
+      },
+      "evidence": [
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://huggingface.co/datasets/google-research-datasets/mbpp",
+        "https://github.com/google-research/google-research/blob/master/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认显示人工复核版的正式测试题 12，并可查看官方参考实现与三条原始断言。其余六题属于提示示例池，不计测试分；其中 2、3、4 是论文采用的三道 few-shot 示例。",
+        "sourceUrls": [
+          "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+          "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json",
+          "https://huggingface.co/datasets/google-research-datasets/mbpp"
+        ]
+      },
+      "observed": {
+        "location": "3ef5211 固定 sanitized-mbpp.json 中 task_id 12、2、3、4、6、7、8；同版 README Evaluation Details；卡内样例顺序",
+        "finding": "当前七条的题面、参考实现、导入字段和原始断言均与固定文件逐项一致。默认的 12 属测试区间且有三条断言；其余六个编号在提示示例池，论文选用 2、3、4 作为三样例提示。"
+      },
+      "evidence": [
+        "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/README.md",
+        "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/mbpp/sanitized-mbpp.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "题目解出率",
+        "description": "对每道题运行候选程序；一份候选程序须通过该题全部指定测试才算通过。原论文报告固定生成预算下至少有一份通过的题目占比，也分析单份样本的通过比例。比较成绩时请注明生成预算、提示示例、使用的题集、测试配置及执行条件。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2108.07732#S4"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §4、§4.1 的 few-shot 实验与单样本结果",
+        "finding": "功能正确以一个候选通过该题所有指定测试判定。论文主报在 80 次生成预算下至少一个候选通过的题目比例，亦报告单样本通过比例；比较须对齐预算、提示、题集和执行测试条件。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2108.07732#S4"
+      ],
+      "reason": null
+    }
+  ]
+}

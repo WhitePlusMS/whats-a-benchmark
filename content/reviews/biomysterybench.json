@@ -1,0 +1,161 @@
+{
+  "benchmarkId": "biomysterybench",
+  "reviewedAt": "",
+  "contentSha256": "a65c1c04d3f70701ada53d50c6a382278d2fafb7763ba503e953f20fb9ca73f8",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "把真实生物测序数据交给 AI，配分析工具和数据库权限，让它自己找线索答题，只判结论对错，不看分析路线。",
+        "task": "在匿名生物数据中寻找信号，回答关于序列、表达、结构等的分析问题。",
+        "sourceUrls": [
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 officialDefinition.summary · 评估智能体分析真实生物信息学数据、选择研究方法并解决可验证研究问题的能力；以客观依据检验结论，允许通过不同分析",
+        "finding": "发布方用真实生物信息学数据上的客观、有金标准的问题衡量数据分析；同题允许不同研究路径。"
+      },
+      "evidence": [
+        "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "question字段、data/<id>.zip中的匿名生物文件与allowed_domains允许的网络资源；answer_rubric含预期答案，只给评分器。",
+        "output": "满足答案 rubric 的最终结论。",
+        "environment": "容器内生物信息工具，可安装工具并访问允许的数据库；禁止借 accession ID 反查原始研究身份。",
+        "sourceUrls": [
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方研究介绍第77、79–81行；完整集README第130–145行",
+        "finding": "初审线索，原链接或范围待复核。官方材料确认提供匿名生物数据与问题，容器可用生信工具及数据库，按最终答案评分。卡片对具体字段和网络白名单的描述未由已打开官方证据逐项确认。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "首发 99 题（76 人可解、23 人类困难）；官方 v11 审计后删除 9 题、修改 24 题，当前完整集 90 题。",
+        "disclosure": "partial",
+        "scale": [
+          "首发 99 题；v11 完整集 90 题。"
+        ],
+        "splits": [
+          "human_solvable是至少一位人类解出的标签，不是train/test划分；76/23属于首发99题，v11删改后不自动沿用该分组题量。"
+        ],
+        "fields": [
+          "id、question、answer_rubric、allowed_domains、human_solvable。"
+        ],
+        "files": [
+          "problems.csv与problems.parquet保存问题/评分元数据；data/<id>.zip为对应匿名生物数据，需获受控访问后解压到求解工作区。"
+        ],
+        "sourceUrls": [
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['首发 99 题；v11 完整集 90 题。']",
+        "finding": "首发文章是 99 题，官方 v11 数据卡说明删除 9 项、编辑 24 项后为 90 题。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+        "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "需登录并接受仅评测用途条件；不得用于训练、微调、强化训练或蒸馏。"
+        ],
+        "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+        "sourceUrls": [
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · biomysterybench / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Anthropic LICENSE明确题面、answer rubrics和task formulation为CC BY 4.0；上游生物资料权利另行说明。",
+        "scope": "公开preview v11五行原始任务字段与rubric；保留原有发布文章的基因敲除例，不冒充preview成员。",
+        "boundaries": [
+          "v11以hb024/hb035替代hb022/hb053，不将旧版条目混入当前预览。",
+          "未获取完整90题受控集、数据附件或用其训练模型；human_solvable保留作者标注，非本站独立验证。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/LICENSE",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · biomysterybench / reusePolicy",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖代码、数据及第三方素材的复用范围的同版核查记录。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "6条可切换：5条公开preview v11完整任务行，加1条发布文章的RNA-seq基因敲除演示。原rubric与human_solvable标注保留，未将文章演示映射成预览行；结构/测序附件没有镜像。",
+        "url": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+        "sourceUrls": [
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/problems.csv",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/LICENSE",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/resolve/51c9024021b8989a0cb06ae623b02f90d14c2da3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · biomysterybench / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "最终答案正确率",
+        "description": "按可验证结论评分，不按分析路线评分；首发分别报告人类可解与困难题，并平均每题 5 次试验。v11 更改答案与题集，比较时须注明数据版本。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方研究介绍第79–80行；v11变更记录第151–152行",
+        "finding": "初审线索，原链接或范围待复核。官方称按最终答案而非分析路径评分，v11 rubric为未作弊且答案正确才得1分，否则0分；卡片称更高正确率更好，方向一致。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+    }
+  ]
+}

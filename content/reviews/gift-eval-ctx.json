@@ -1,0 +1,177 @@
+{
+  "benchmarkId": "gift-eval-ctx",
+  "reviewedAt": "",
+  "contentSha256": "258805027ec32994991c0185bec854f2025add250ad783f736d04fa12cfb02e5",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在历史序列之外再给一段对未来的描述，比如整体走高或某段突增，让 AI 把提示落成具体数值，再与实际曲线比对。",
+        "task": "以历史序列和宏观、微观效果信息预测未来轨迹。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2610.17794"
+        ]
+      },
+      "observed": {
+        "location": "论文 §3.2 Structured Contextual Effects 与 §4.1",
+        "finding": "除历史外增加未来已知的宏观趋势和微观局部变化描述，要求转成数值预测并与真实未来比较。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2610.17794"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "历史序列以及视实验而定的宏观和微观效果标签；标签是从已发生的未来观测反向构造的，不是事前新闻或事件原文。",
+        "output": "与指定预测长度一致的未来数值序列。",
+        "environment": "宏观效果描述全窗趋势或季节性，微观效果标注局部区段。比较只给历史和同时给结构化效果等条件，不能当成无未来信息的预测。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2610.17794",
+          "https://www.salesforce.com/blog/gift-eval-ctx/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要及 §3.1、§3.3",
+        "finding": "论文支持输入历史与由真实未来生成的 Macro/Micro 效果、输出数值预测；卡片称标签不是事前事件原文，符合论文对任务隔离未来信息转数值的定义。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2610.17794"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "单一公开 test 分组包含 10,000 条评测实例；参评模型的预测和误差另行发布。",
+        "disclosure": "partial",
+        "scale": [
+          "10,000 个实例，来自 20 个数据源，78 个数据集—频率—预测长度配置。",
+          "短、中、长实例分别为 6,559、2,135、1,306；共有 23,476 个 Micro 效果。"
+        ],
+        "splits": [
+          "实例来自原 GIFT-Eval 的 held-out test 区域。"
+        ],
+        "fields": [
+          "dataset、term、item_id、window_id、history、future、n_history、n_horizon、frequency、tsfm_average_forecast、macro、micro"
+        ],
+        "files": [
+          "固定 Parquet 含完整 history、真实 future 与分别存储的 macro / micro；成绩文件用 dataset、term、item_id、window_id 对齐。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2610.17794",
+          "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+          "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §3.2、§4.1、附录 A；数据卡数据说明",
+        "finding": "论文和数据卡均确认 10,000 条、20 个源、78 组；论文确认来自 GIFT-Eval held-out test 区域。固定 Parquet 所列短中长计数与效果总数未由该文件直接核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2610.17794"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者仓库提供 test 数据与代码；不同来源序列需核对各自许可。"
+        ],
+        "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+          "https://github.com/SalesforceAIResearch/gift-eval-ctx",
+          "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 Downloading Data 的 test 加载示例；固定 structured_effects.parquet",
+        "finding": "作者同时公开脚本和 test 数据，test 可由 Hugging Face 加载且提供固定 Parquet；原时间序列依各数据来源规则。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+        "https://github.com/SalesforceAIResearch/gift-eval-ctx",
+        "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "CTX 数据卡标注 Apache-2.0；Saugeen 河流量源自 Monash CC BY 4.0 数据，ETT 原始数据声明 CC BY-ND 4.0。",
+        "scope": "Saugeen 案例按原序列核对后只节录历史并展示对应留出观测；ETT 只展示官方效果标签和索引，不转载序列数值。",
+        "boundaries": [
+          "整理套件许可不覆盖全部第三方时序。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Salesforce/GiftEvalCTX",
+          "https://zenodo.org/records/4656058",
+          "https://github.com/zhouhaoyi/ETDataset/blob/1d16c8f4f943005d613b5bc962e9eeb06058cf07/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · Zenodo 记录；ETDataset LICENSE；CTX 固定 Parquet",
+        "finding": "Saugeen 上游记录确认数据集及作者；ETDataset 固定许可证文件明确 CC BY-ND 4.0。未从可访问官方页面核实 Saugeen 的 CC BY 4.0 权利字段及样例行索引，因此许可与案例截取合规性证据不足。"
+      },
+      "evidence": [
+        "https://zenodo.org/records/4656058",
+        "https://github.com/zhouhaoyi/ETDataset/blob/1d16c8f4f943005d613b5bc962e9eeb06058cf07/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认案例展示 Saugeen 河流量的历史与真实未来、宏观趋势及局部变化；另保留 ETT 的真实结构化效果案例。",
+        "url": "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Salesforce/GiftEvalCTX/blob/0febcb7d0513c9583bd96347b015aab86ba7975b/data/structured_effects.parquet",
+          "https://huggingface.co/datasets/Salesforce/GiftEvalParquet/blob/faad405a631f3082bd3d4e4d47fa8ff976357205/saugeen_D_short/train.parquet",
+          "https://zenodo.org/records/4656058"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · Zenodo 记录；ETDataset LICENSE；CTX 固定 Parquet",
+        "finding": "Saugeen 上游记录确认数据集及作者；ETDataset 固定许可证文件明确 CC BY-ND 4.0。未从可访问官方页面核实 Saugeen 的 CC BY 4.0 权利字段及样例行索引，因此许可与案例截取合规性证据不足。"
+      },
+      "evidence": [
+        "https://zenodo.org/records/4656058"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "相对 MASE",
+        "description": "每个窗口先算经历史季节误差缩放的 MAE；同一组内取均值，再除以该组季节朴素法的均值。对 78 个组做几何平均，季节朴素基线为 1，越低越好。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/html/2610.17794",
+          "https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §4.1、附录 D.3",
+        "finding": "relative MASE按78组先求组均值并相对季节朴素基线归一，再取几何平均；基线为1，越低越好，与卡片一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2610.17794"
+      ],
+      "reason": null
+    }
+  ]
+}

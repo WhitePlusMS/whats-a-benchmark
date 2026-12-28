@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "arc-agi-3",
+  "reviewedAt": "",
+  "contentSha256": "0687400c88b6da9c3c28b143c3aae124c65b8ec2a8e2e4c5ca04586924e03e04",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 只看到陌生游戏的画面和可用动作，要自己摸索目标并通关。同一关里，通关用的动作越少，效率分越高，最高为 115%。",
+        "task": "观察当前游戏画面和可用动作，提交下一步动作，根据新画面与状态继续探索，直至完成或达到预算。",
+        "sourceUrls": [
+          "https://arcprize.org/arc-agi/3",
+          "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf"
+        ]
+      },
+      "observed": {
+        "location": "ARC Prize 任务说明及技术报告第 4.1 节公式 1 至 3",
+        "finding": "报告第 4.1 节规定用人类基准动作数除以实际动作数并平方。通关动作越少得分越高，单关上限 115%。"
+      },
+      "evidence": [
+        "https://arcprize.org/arc-agi/3",
+        "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "当前游戏画面、状态与可用动作，不直接告诉智能体目标。",
+        "output": "每次提交一个动作并接收新画面和状态；按顺序完成关卡。",
+        "environment": "可以在官网试玩公开环境。编程接入用 Toolkit：支持本地运行可取得的环境；在线 Agents 快速入门需 ARC_API_KEY。",
+        "sourceUrls": [
+          "https://docs.arcprize.org/game-schema",
+          "https://github.com/arcprize/ARC-AGI-3-Agents",
+          "https://github.com/arcprize/ARC-AGI"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2817 字符附近 · submit",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/arcprize/ARC-AGI-3-Agents"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "技术报告列出公开演示集、半私有集和完全私有集；游戏通过 API 提供，不是统一下载的静态题表。",
+        "disclosure": "partial",
+        "scale": [
+          "Public Demo：25 个环境。",
+          "Semi-Private：55 个环境；Fully Private：55 个环境。"
+        ],
+        "splits": [
+          "环境按 Public Demo、Semi-Private、Fully Private 三类提供，后两类不向普通用户公开。"
+        ],
+        "fields": [
+          "Game Schema 定义 FrameData 和动作结构；具体字段会随 Toolkit 版本调整。",
+          "状态包括当前游戏帧与游戏进度；不同游戏的状态细节并不统一。"
+        ],
+        "files": [
+          "公开环境可从官网的任务页进入，开发者可用 Toolkit 访问；这里不提供私有环境文件。"
+        ],
+        "sourceUrls": [
+          "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf",
+          "https://docs.arcprize.org/game-schema",
+          "https://arcprize.org/tasks/ls20"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 技术报告第9–10页，第293–323行",
+        "finding": "技术报告列出 Public Demo 25、Semi-Private 55、Fully Private 55，共135个环境，划分和数量吻合；卡片未说明这组数量对应报告口径。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "ls20 属于公开演示集，可从官网页进入；半私有环境用于受控模型评测，完全私有环境用于竞赛。在线 Agents 接入按官方文档申请 API key。"
+        ],
+        "url": "https://arcprize.org/tasks/ls20",
+        "sourceUrls": [
+          "https://arcprize.org/tasks/ls20",
+          "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf",
+          "https://github.com/arcprize/ARC-AGI-3-Agents"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · arc-agi-3 / dataAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "Agents/Toolkit 代码仓库注明 MIT；游戏数据、图像和媒体的统一开放数据许可尚未确认。",
+        "scope": "本站展示公开任务 ls20 的目标与官方公布的同环境分数，提供游戏和回放原链接；不转载游戏画面、动作轨迹或模型日志。",
+        "boundaries": [
+          "不得把 MIT 代码许可解释为游戏数据或媒体的再发布许可；每个游戏素材的权利未逐项核实。"
+        ],
+        "sourceUrls": [
+          "https://github.com/arcprize/ARC-AGI-3-Agents",
+          "https://arcprize.org/blog/arc-agi-3-preview-30-day-learnings",
+          "https://arcprize.org/results/openai-gpt-6-2-astra"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · ls20 页面第85–108行；Agents 仓库第121–125、295–297行",
+        "finding": "ls20 官方页标为 Public Demo；Agents 仓库声明 MIT，但该许可只覆盖仓库代码。官方页面未给 ls20 游戏内容/媒体的再发布许可，故卡片的素材授权边界无法据此确认。"
+      },
+      "evidence": [
+        "https://github.com/arcprize/ARC-AGI-3-Agents"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "查看 ls20 的真实任务和两种运行配置的同环境评分。官网提供独立试玩与回放入口；本站不托管游戏。",
+        "url": "https://arcprize.org/tasks/ls20",
+        "sourceUrls": [
+          "https://arcprize.org/tasks/ls20",
+          "https://arcprize.org/blog/arc-agi-3-preview-30-day-learnings",
+          "https://arcprize.org/results/openai-gpt-6-2-astra",
+          "https://arcprize.org/replay/466fb8cc-d698-43ce-9578-bd6158a11d13",
+          "https://arcprize.org/replay/b844a479-0f91-43f5-898d-981aec50b680"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · ls20 页面第85–108行；Agents 仓库第121–125、295–297行",
+        "finding": "ls20 官方页标为 Public Demo；Agents 仓库声明 MIT，但该许可只覆盖仓库代码。官方页面未给 ls20 游戏内容/媒体的再发布许可，故卡片的素材授权边界无法据此确认。"
+      },
+      "evidence": [
+        "https://arcprize.org/tasks/ls20"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "RHAE（Relative Human Action Efficiency）",
+        "description": "每关比较智能体的动作数和完成该关的人类上中位数动作数，效率比取平方，单关封顶 115%，未完成计零。关卡按序号加权，环境总分不超过已通关关卡的权重占比；榜单总分取环境平均（0–100%）。早期口径使用第二名人类和 100% 单关上限。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://docs.arcprize.org/methodology",
+          "https://arcprize.org/blog/arc-agi-3-human-dataset#arc-agi-3-scoring-updates"
+        ]
+      },
+      "observed": {
+        "location": "ARC Prize 官方 Methodology → Level Human Baseline、Game Score Aggregation；Human Dataset 发布文的评分更新",
+        "finding": "现行人类基准取完成人类的上中位动作数。逐关效率比平方、最高 115%，未完成计零；按关序加权且被通关权重占比封顶，跨环境平均形成榜单分。旧版用第二名人类与 100% 单关上限。"
+      },
+      "evidence": [
+        "https://docs.arcprize.org/methodology",
+        "https://arcprize.org/blog/arc-agi-3-human-dataset#arc-agi-3-scoring-updates"
+      ],
+      "reason": null
+    }
+  ]
+}

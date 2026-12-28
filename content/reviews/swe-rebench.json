@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "swe-rebench",
+  "reviewedAt": "",
+  "contentSha256": "a61be6d8b75bfa64b4e42bff9706cf68b6576a7d044118f4b75f241f56f6de80",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "持续收集 GitHub 上的新问题，AI 在统一环境里提交补丁，按仓库测试结果统计多次尝试的表现。",
+        "task": "阅读真实GitHub issue，分析对应代码库并提交能够通过任务测试的修改补丁。",
+        "sourceUrls": [
+          "https://swe-rebench.com/about"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 About；Nebius 原版发布页",
+        "finding": "官方将滚动评测与固定数据集区分；Nebius V2 是独立训练集。卡片称 2025 年发布原版，官方发布页标注 2025-06-10。"
+      },
+      "evidence": [
+        "https://swe-rebench.com/about"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "instance_id 对应的 problem_statement、repo/base_commit 与任务容器；参考 patch、test_patch 及测试答案不作为求解提示。",
+        "output": "源码修改与补丁。",
+        "environment": "滚动榜单在统一 ReAct 脚手架运行。站内原版 test 样例的固定仓库和容器设置不用于推断当前榜单入选。",
+        "sourceUrls": [
+          "https://swe-rebench.com/about"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 About，第25–27、705–708行",
+        "finding": "官方说明任务从 GitHub issue 理解问题并实现代码补丁，固定脚手架提供终端交互。卡片所列具体字段及隐藏参考材料的边界未由已打开页面完整证实。"
+      },
+      "evidence": [
+        "https://swe-rebench.com/about"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "原版公开评测数据、V2 训练数据和网站滚动榜单是三种口径。站内四个例子来自原版 test，不是 V2 或某一轮榜单的验证记录。",
+        "disclosure": "complete",
+        "scale": [
+          "原版固定发布：test 21,336 条，另有 filtered 6,542 条。",
+          "V2 固定数据卡：train 32,079 条，跨 20 种编程语言和 3,617 个仓库。"
+        ],
+        "splits": [
+          "原版 test/filtered；V2 train；当前榜单按官网每轮筛选。三者不能混用。"
+        ],
+        "fields": [
+          "定位与输入：instance_id、repo、base_commit、created_at、language、interface、problem_statement、pr_description。",
+          "参考与验证：patch、test_patch、FAIL_TO_PASS、PASS_TO_PASS；环境与来源：image_name、install_config、license、meta。参考 patch 和测试预期属于评分材料。"
+        ],
+        "files": [
+          "原版 test 为两份 Parquet；V2 是单独 train 文件。任务镜像、参考补丁和测试属于验证材料。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nebius/SWE-rebench/resolve/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/README.md",
+          "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+          "https://huggingface.co/datasets/nebius/SWE-rebench-V2",
+          "https://nebius.com/blog/posts/meet-swe-rebench-v2"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版数据卡；V2数据卡与论文摘要",
+        "finding": "固定原版卡片记录 test 21,336、filtered 6,542；V2 官方卡显示 train 约32.1k，论文给出32,079条、20种语言、3,617仓库。卡片区分三种口径有依据。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench-V2"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "数据卡和任务记录公开；榜单按独立的采样日期与脚手架运行。"
+        ],
+        "url": "https://huggingface.co/datasets/nebius/SWE-rebench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nebius/SWE-rebench/resolve/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/README.md",
+          "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+          "https://huggingface.co/datasets/nebius/SWE-rebench-V2"
+        ]
+      },
+      "observed": {
+        "location": "原版固定 README How to Use 和 Dataset Structure；固定 test 文件",
+        "finding": "第一方 README 提供公开数据加载入口，原版 test 可按固定 Parquet 查阅；V2 另行发布，网站榜单运行按日期和脚手架独立统计。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench/resolve/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/README.md",
+        "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+        "https://huggingface.co/datasets/nebius/SWE-rebench-V2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "CC BY 4.0 · 官方SWE-rebench数据卡；上游许可按每条license_name与实际LICENSE分别保留。",
+        "scope": "四条真实原版 test 的问题和原始定位字段；不复制补丁、测试答案或媒体。",
+        "boundaries": [
+          "每条base_commit、repo及对应上游许可保存，不把一个项目的许可外推所有仓库。",
+          "源码问题中原有示例代码/输出是问题输入；没有执行这些命令或断言任务已通过。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nebius/SWE-rebench/resolve/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/README.md",
+          "https://raw.githubusercontent.com/0b01001001/spectree/a091fab020ac26548250c907bae0855273a98778/LICENSE",
+          "https://raw.githubusercontent.com/12rambau/sepal_ui/4554f35da3fab21c32c35c4bd557ecfdec9c60c5/LICENSE.txt",
+          "https://raw.githubusercontent.com/12rambau/sepal_ui/179bd8d089275c54e94a7614be7ed03d298ef532/LICENSE.txt",
+          "https://raw.githubusercontent.com/12rambau/sepal_ui/8b76805db051d6d15024bd9ec2d78502cd92132e/LICENSE.txt"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nebius/SWE-rebench/resolve/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "原版 SWE-rebench 的四条 test 记录，字段与固定 Parquet 对照。不是 V2 的 train，也不代表当前滚动榜单。",
+        "url": "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nebius/SWE-rebench/resolve/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/README.md",
+          "https://huggingface.co/datasets/nebius/SWE-rebench/blob/89cdfbab4ab1bd8f5a658bb212d1b63624f4f881/data/test-00000-of-00002.parquet",
+          "https://raw.githubusercontent.com/0b01001001/spectree/a091fab020ac26548250c907bae0855273a98778/LICENSE",
+          "https://raw.githubusercontent.com/12rambau/sepal_ui/4554f35da3fab21c32c35c4bd557ecfdec9c60c5/LICENSE.txt",
+          "https://raw.githubusercontent.com/12rambau/sepal_ui/179bd8d089275c54e94a7614be7ed03d298ef532/LICENSE.txt",
+          "https://raw.githubusercontent.com/12rambau/sepal_ui/8b76805db051d6d15024bd9ec2d78502cd92132e/LICENSE.txt"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 固定版数据卡字段；Spectree 指定提交 LICENSE",
+        "finding": "固定版数据卡显示逐条 license_name 字段；已核对 Spectree 对应提交的 LICENSE 为 Apache-2.0。三条 sepal_ui 记录及四条样例的许可、行号和来源对应关系未全部核实。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/0b01001001/spectree/a091fab020ac26548250c907bae0855273a98778/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "解决率与pass@5",
+        "description": "按规定测试是否通过来判解决。官网对同一评测重复五次，报告解决率、均值标准误和 pass@5；它们不是 V2 训练集统计。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://swe-rebench.com/about"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方 About，第703行",
+        "finding": "官网称每模型跑五次并报告 SEM、pass@5；但已打开资料没有明确确认卡片所称解决率判定细节及“higher”方向。"
+      },
+      "evidence": [
+        "https://swe-rebench.com/about"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

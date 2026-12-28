@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "crossmodal-3600",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "d4584802314d1d195c291ef57e2e20da443892a3a28195b49b52c22f90f36f94",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一张世界各地的照片和指定语言，让它用该语言描述画面，再与母语者的参考描述比对打分，避免直接翻译英文。",
+        "task": "输入一张照片，按指定语言描述画面；原论文用同图同语的人工参考比较不同模型。",
+        "sourceUrls": [
+          "https://google.github.io/crossmodal-3600/",
+          "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+          "https://aclanthology.org/2022.emnlp-main.45/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方项目页，Publication；ACL Anthology，年份与论文元数据",
+        "finding": "正式名称为 Crossmodal-3600（XM3600），Google Research 作者的 EMNLP 2022 论文；官方页面未列独立数据集版本号。"
+      },
+      "evidence": [
+        "https://google.github.io/crossmodal-3600/",
+        "https://aclanthology.org/2022.emnlp-main.45/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "照片和要使用的目标语言。",
+        "output": "用目标语言生成自然语言图像描述。",
+        "environment": "原始协议为单图图像描述；独立采用方也把这些真图文对用于双向检索，成绩不可混用。",
+        "sourceUrls": [
+          "https://google.github.io/crossmodal-3600/",
+          "https://aclanthology.org/2022.emnlp-main.45/",
+          "https://arxiv.org/abs/2611.40240"
+        ]
+      },
+      "observed": {
+        "location": "官方项目页摘要和 Captions；原 EMNLP 论文；采用方论文 XM3600 实验",
+        "finding": "原版给图像生成目标语图注并与人工多语参考比较；后续采用方用该图文对做双向检索，后者属于另一协议。"
+      },
+      "evidence": [
+        "https://google.github.io/crossmodal-3600/",
+        "https://aclanthology.org/2022.emnlp-main.45/",
+        "https://arxiv.org/abs/2611.40240"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "3,600 张不同地理来源的评测照片，每张均有 36 种语言的人工描述。",
+        "disclosure": "complete",
+        "scale": [
+          "3,600 张图、36 种语言、261,375 条参考描述。"
+        ],
+        "splits": [
+          "固定署名表标注原图所属 Open Images 子集：train 1,745、validation 456、test 1,399。Crossmodal-3600 将这 3,600 张图用于多语图像描述评测，来源子集标签与该基准的用途分开。"
+        ],
+        "fields": [
+          "image/key、image/locale。",
+          "每个语言键下有 caption、caption/tokenized、caption/tokenized/lowercase。"
+        ],
+        "files": [
+          "captions.zip 内 captions.jsonl；图像署名清单单独提供。"
+        ],
+        "sourceUrls": [
+          "https://google.github.io/crossmodal-3600/",
+          "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+          "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+          "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+        ]
+      },
+      "observed": {
+        "location": "Google 项目页与研究公告 → Dataset；captions.zip/captions.jsonl；固定 image_attributions.csv 的 Subset 列",
+        "finding": "原始包为 3600 张图、36 语言、261375 参考描述。署名清单中的来源子集实计 train 1745、validation 456、test 1399；该标签描述 Open Images 来源，全部图用于本基准。原始 JSONL 有 image/key、image/locale 及各语言 caption 和分词字段。",
+        "scaleNumbers": [
+          "3600",
+          "36",
+          "261375"
+        ]
+      },
+      "evidence": [
+        "https://google.github.io/crossmodal-3600/",
+        "https://research.google/blog/crossmodal-3600-multilingual-reference-captions-for-geographically-diverse-images/",
+        "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+        "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "项目页提供描述、图片来源及署名清单；复用每张照片需分别查看原许可。"
+        ],
+        "url": "https://google.github.io/crossmodal-3600/",
+        "sourceUrls": [
+          "https://google.github.io/crossmodal-3600/",
+          "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+          "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+        ]
+      },
+      "observed": {
+        "location": "项目页 Download、Image Sources 与 attribution",
+        "finding": "官方提供标注和图片来源清单，并给出逐图来源与许可入口；项目页可匿名使用。"
+      },
+      "evidence": [
+        "https://google.github.io/crossmodal-3600/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "参考描述：Google LLC，CC BY 4.0；本例照片：Brian Solis，CC BY 2.0。",
+        "scope": "只显示同一测试记录的一张照片和两种语言的人工参考；不镜像整套数据。",
+        "boundaries": [
+          "照片取自论文附录中的同图，文件未另裁切、未加标题或生成内容。",
+          "不同照片的署名和许可不一定相同，参考描述许可不扩展到全部照片。"
+        ],
+        "sourceUrls": [
+          "https://google.github.io/crossmodal-3600/",
+          "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845",
+          "https://www.flickr.com/photos/briansolis/5129089526",
+          "https://creativecommons.org/licenses/by/2.0/",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "项目页 Downloads 第 44–46 行；固定 image_attributions.csv 第 845 行；作者 captions.zip 的 captions.jsonl 第 62 行",
+        "finding": "固定归属行确认同一图键的摄影作品为 Brian Solis 的 Porsche Museum, Stuttgart，授权 CC BY 2.0。站内中英文参考来自同一图键，项目页明确标注由 Google LLC 按 CC BY 4.0 许可。"
+      },
+      "evidence": [
+        "https://google.github.io/crossmodal-3600/",
+        "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认直接看原始测试照片；可对照同图的英语与中文人工参考，也可查原始字段。",
+        "url": "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+        "sourceUrls": [
+          "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+          "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+        ]
+      },
+      "observed": {
+        "location": "captions.jsonl 按键查找，image_attributions.csv 第 845 行与论文图片",
+        "finding": "06c5f87181c30e00 的键、语言、英文和中文参考字段完全相同。署名文件标为 test。核对对应论文 JPEG 与本地文件，SHA256 均为 a167edfe40205c06c50b50751e018b73d93fac8589efac07bc6b43883d13e8de。"
+      },
+      "evidence": [
+        "https://google.github.io/crossmodal-3600/web-data/captions.zip",
+        "https://github.com/google/crossmodal-3600/blob/ad44c380c86cb1240666361caabaf5684507d0ef/web-data/image_attributions.csv#L845"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "图像描述 CIDEr；检索采用方可另报 Recall@1",
+        "description": "论文用 CIDEr 比较生成描述与同语言的人工参考，并与人工偏好对照；Mistral 的检索结果是图搜文和文搜图的 Recall@1，不是描述得分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://aclanthology.org/2022.emnlp-main.45/",
+          "https://arxiv.org/abs/2611.40240"
+        ]
+      },
+      "observed": {
+        "location": "ACL 正式论文的 Evaluation；Mistral Clipstral 论文 Image retrieval 与表 2",
+        "finding": "原论文采用同语言人工描述比较 CIDEr，并与人工判断校验；后续 Clipstral 用这批图文做双向检索，R@1 衡量第一候选正确率。两种得分对应不同任务。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2022.emnlp-main.45/",
+        "https://arxiv.org/abs/2611.40240"
+      ],
+      "reason": null
+    }
+  ]
+}

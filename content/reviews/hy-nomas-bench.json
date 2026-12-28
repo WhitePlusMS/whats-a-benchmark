@@ -1,0 +1,186 @@
+{
+  "benchmarkId": "hy-nomas-bench",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "cbc5351cf6777842392520c8ad726cf7bac034eb5b6b43f988fbfaf1881f5fab",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据连续的文字和镜头指令续写同一场景的视频，评审比较指令执行、物理合理性和空间一致性。",
+        "task": "按顺序重放同一场景的控制请求，生成连续的多轮视频。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+          "https://arxiv.org/html/2610.36729v1#S7"
+        ]
+      },
+      "observed": {
+        "location": "腾讯数据卡任务分组；原论文交互能力与评测协议",
+        "finding": "按连续控制请求续写同一场景，比较轨迹或响应是否符合用户指令、物理和空间约束。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+        "https://arxiv.org/html/2610.36729v1#S7"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "按评测组接收初始场景、后续文本请求、相机按键或参考轨迹。",
+        "output": "同一场景随多轮输入延续的视频片段；不同轮次不能彼此独立生成后直接比较。",
+        "environment": "使用模型自身支持的交互接口；按论文记录提示词表示、运行设置及未纳入的组。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+          "https://arxiv.org/html/2610.36729v1#S7"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡 Benchmark Setup 和论文 Evaluation",
+        "finding": "按分组读首帧、后续文本或镜头控制轨迹，输出各轮视频；论文按模型支持的接口执行并说明跳过的组。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+        "https://arxiv.org/html/2610.36729v1#S7"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "四组均为公开 test；发布包提供输入和参考相机几何，不是训练集或评分结果。",
+        "disclosure": "complete",
+        "scale": [
+          "多轮文本 60；相机导航 100；文本与相机交替 60；空间记忆 60；共 280。"
+        ],
+        "splits": [
+          "四个独立的 test 配置，各自对应同名 JSON。"
+        ],
+        "fields": [
+          "test_id、total_duration、segments；按组另有 user_prompts 或 camera_trajectory_spec。"
+        ],
+        "files": [
+          "每组含任务 JSON 和 benchmark_config.json；相机相关三组另有 NPZ 参考轨迹。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md"
+        ]
+      },
+      "observed": {
+        "location": "腾讯数据卡四个 test split 与任务配置",
+        "finding": "四组公开评测依次为多轮文本 60、相机 100、混合控制 60、空间记忆 60，合计 280。公开包提供评测输入和相应的相机几何。",
+        "scaleNumbers": [
+          "60",
+          "100",
+          "60",
+          "60",
+          "280"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开任务与声明的轨迹可由腾讯数据集下载；本站未搬运参考轨迹、视频或运行模型。"
+        ],
+        "url": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md"
+        ]
+      },
+      "observed": {
+        "location": "腾讯数据集公开 test Viewer、Files 与 README",
+        "finding": "官方提供任务数据和分组声明的参考相机轨迹，站内以链接记录原始材料。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（腾讯发布的评测数据集）。",
+        "scope": "本站展示四个公开 test 记录的字段节选，保留原始键、结构及字段值。",
+        "boundaries": [
+          "不转载演示视频或模型输出。同题 NPZ 通过作者固定链接下载，文件是参考相机轨迹，不是生成视频或评审记录。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "腾讯数据卡 YAML license 及固定 LICENSE",
+        "finding": "评测发布用 Apache-2.0；站内保留选定任务摘录，附原始数据入口。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示 B3-0007 三段连续控制的原始指令和时轴。B2、B3、B4 各可下载同题参考轨迹；官方演示视频是另一个案例。",
+        "url": "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+          "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/bench3_multiturn_interleaved_control/bench3_multiturn_interleaved_control.json",
+          "https://hy-nomas.hy.tencent.com/",
+          "https://arxiv.org/html/2610.36729v1/Hy-Nomas-Bench_overview_clear.png",
+          "https://hy-nomas.hy.tencent.com/official_website_videos/cam500-0011_overlay.mp4"
+        ]
+      },
+      "observed": {
+        "location": "固定数据卡｜Benchmark subsets、camera_trajectory_spec；固定 Bench-3 JSON 中 Hy-Nomas-B3-0007；本卡样例 references 及官方演示入口",
+        "finding": "固定 JSON 中 B3-0007 的三段 user_prompts、总时长 00:28.583 和本站展示的时轴字段逐项吻合。B2-0001、B3-0007、B4-0001 原始记录分别指向以同题 ID 命名的 NPZ，三个固定文件均响应 200。官方 cam500-0011_overlay.mp4 是独立的演示链接，固定 B3-0007 记录给出的是同题相机轨迹，并未将该视频列为同题输出。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench",
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/README.md",
+        "https://huggingface.co/datasets/tencent/Hy-Nomas-Bench/blob/d9de365b6cbec9869026709de64c42833062b961/bench3_multiturn_interleaved_control/bench3_multiturn_interleaved_control.json",
+        "https://hy-nomas.hy.tencent.com/",
+        "https://hy-nomas.hy.tencent.com/official_website_videos/cam500-0011_overlay.mp4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "人工成对比较的净胜率",
+        "description": "按各组分别评审指令跟随、物理合理性、相机控制或记忆一致性。论文从 Hy-Nomas 视角报告与各对手的胜、平、负比例，净胜率等于胜率减负率（百分点）；不把四组混成一个总分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2610.36729v1#S7"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 §7.2 Human evaluation（约行599–601）及图10说明",
+        "finding": "论文确认三名标注员组进行成对人工评测，报告胜平负；净胜率为胜率减负率，百分点。卡片所述方向正确；各组具体指标仍按适用任务区分。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2610.36729v1#S7"
+      ],
+      "reason": null
+    }
+  ]
+}

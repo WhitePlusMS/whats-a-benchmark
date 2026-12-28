@@ -1,0 +1,196 @@
+{
+  "benchmarkId": "mmmlu",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "30bf38273b3808388251605d2efc69bfc6a18c2022388bccf236f617601f257c",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "专业译员把 MMLU 题目译成 14 种语言，比较 AI 使用不同语言回答同类学科问题的正确率。",
+        "task": "以某一 locale 的 MMLU 选择题考查跨语言学科知识；它保留原学科框架，不等同各语言地区文化知识的本地化测试。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/MMMLU",
+          "https://deploymentsafety.openai.com/gpt-oss/multilingual-performance",
+          "https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 正文 L85–87、YAML 的 locale 配置；OpenAI Multilingual Performance §2.6.3",
+        "finding": "OpenAI 以专业人工把 MMLU test 译为 14 种语言，保留原来的 57 学科分类，以各语言的选答表现比较学科知识。所用题是原 test 的译文，地域文化知识未另设出题范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/README.md",
+        "https://deploymentsafety.openai.com/gpt-oss/multilingual-performance"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一个 locale 下的 MMLU 问题及四个选项。",
+        "output": "答案选项；固定版本 Simple Evals 模板要求末尾写 Answer: 字母。模型回复经规范化和选项解析后与参考标签比较；本站点选练习不模拟文本解析器。",
+        "environment": "静态文本问答；跨语言比较应保持一致的提示和解析规则，不将翻译题库解释为本地文化知识测试。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/MMMLU",
+          "https://openai.com/index/gpt-oss-model-card/",
+          "https://github.com/openai/simple-evals",
+          "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mmlu_eval.py",
+          "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/common.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 common.py L15–24、L153–154、L355–393；mmlu_eval.py L96–125；数据卡测试配置",
+        "finding": "静态输入是一个 locale 的题干和 A–D 四个选项。固定模板要求最后一行为 Answer: 加选项字母，程序规范化响应和所提取字母后与 Answer 比较。站内操作是直接点选。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/MMMLU",
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/common.py",
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mmlu_eval.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "后续固定版本数据卡描述 14 个 locale，分别对应 MMLU test 的专业人工翻译；底本包含 57 个学科。本站仅展示中文 abstract_algebra 的四条连续记录。",
+        "disclosure": "partial",
+        "scale": [
+          "14 个语言地区配置。已直接核验简体中文 CSV：14,042 条记录，覆盖 57 个学科。"
+        ],
+        "splits": [
+          "AR_XY、BN_BD、DE_DE、ES_LA、FR_FR、HI_IN、ID_ID、IT_IT、JA_JP、KO_KR、PT_BR、SW_KE、YO_NG、ZH_CN；每个配置均为 test。",
+          "default 配置聚合 test/*.csv，不是单一语言；本站四条取自 mmlu_ZH-CN.csv 的零基行 0–3。"
+        ],
+        "fields": [
+          "官方 CSV 字段：空表头索引列、Question、A、B、C、D、Answer、Subject；空表头索引仅作行定位，不视为稳定 ID。"
+        ],
+        "files": [
+          "按 locale 发布的 CSV 文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/MMMLU",
+          "https://huggingface.co/datasets/openai/MMMLU/tree/main/test",
+          "https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/README.md",
+          "https://huggingface.co/datasets/openai/MMMLU/blob/64d5b3a05a263d14426f109345c38abaa7c7948d/test/mmlu_ZH-CN.csv"
+        ]
+      },
+      "observed": {
+        "location": "固定 README YAML L5–64 与正文 L85–87；固定 mmlu_ZH-CN.csv 表头、全文件和零基行 0–3",
+        "finding": "README 定义 14 个 locale，各自为 test；default 对应 test/*.csv。实际读取固定简体中文文件得到 14,042 条，Subject 去重为 57；表头依次为空、Question、A、B、C、D、Answer、Subject。本站四条是零基行 0–3，均属 abstract_algebra。",
+        "scaleNumbers": [
+          "14",
+          "14042",
+          "57"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/README.md",
+        "https://huggingface.co/datasets/openai/MMMLU/blob/64d5b3a05a263d14426f109345c38abaa7c7948d/test/mmlu_ZH-CN.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可从 OpenAI Hugging Face 页面下载各 locale 的 CSV。"
+        ],
+        "url": "https://huggingface.co/datasets/openai/MMMLU",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/MMMLU"
+        ]
+      },
+      "observed": {
+        "location": "OpenAI/MMMLU 数据页的文件导航与数据卡下载配置",
+        "finding": "发布页可公开进入 test 文件目录并下载按 locale 分发的 CSV。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/MMMLU"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "后续固定修订 325a01dc 的 OpenAI/MMMLU 数据卡标注 MIT；样例所在早期数据修订 64d5b3a0 不含 README，不能把后来的许可元数据说成该早期修订文件。底本 MMLU 作者仓库附 MIT 许可。",
+        "scope": "转载时保留 OpenAI 和原 MMLU 作者引用及附带许可说明。",
+        "boundaries": [
+          "Simple Evals 的代码许可不用于推定 MMMLU 数据许可。",
+          "保留原 MMLU 作者署名与 MIT 全文（本站附带 licenses/mmlu.txt）及 OpenAI/MMMLU 来源；未逐项审计所有原始考试材料的第三方权利链。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/MMMLU",
+          "https://github.com/openai/simple-evals",
+          "https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/README.md",
+          "https://github.com/hendrycks/test/blob/master/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 README L80 license 与文末引用；原 MMLU LICENSE；早期固定树根清单；本站许可附件",
+        "finding": "325a01dc 固定数据卡标注 MIT 并引用 MMLU；64d5b3a0 固定树根仅列 test 和 .gitattributes，README 路径返回 404。原 MMLU 仓库附 MIT 文本，本站将其作为底本许可并注明 OpenAI 数据来源。代码仓库许可与数据卡分别记录。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/README.md",
+        "https://huggingface.co/datasets/openai/MMMLU",
+        "https://github.com/openai/simple-evals",
+        "https://github.com/hendrycks/test/blob/master/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示简体中文测试集同一固定文件的前四道真实代数题，逐题可见原始题干、选项和参考答案。这四题不代表语言或学科分布。",
+        "url": "https://huggingface.co/datasets/openai/MMMLU/viewer/default/test",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/openai/MMMLU",
+          "https://huggingface.co/datasets/openai/MMMLU/blob/64d5b3a05a263d14426f109345c38abaa7c7948d/test/mmlu_ZH-CN.csv",
+          "https://arxiv.org/abs/2009.03300",
+          "https://huggingface.co/datasets/openai/MMMLU/resolve/64d5b3a05a263d14426f109345c38abaa7c7948d/test/mmlu_ZH-CN.csv"
+        ]
+      },
+      "observed": {
+        "location": "固定 mmlu_ZH-CN.csv 零基行 0–3；本地 samples.json 四条 raw",
+        "finding": "四道简体中文抽象代数题与固定 CSV 前四行逐字段一致，包含原始索引、题干、选项及参考答案。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/openai/MMMLU/blob/64d5b3a05a263d14426f109345c38abaa7c7948d/test/mmlu_ZH-CN.csv",
+        "https://huggingface.co/datasets/openai/MMMLU/resolve/64d5b3a05a263d14426f109345c38abaa7c7948d/test/mmlu_ZH-CN.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "每题解析出的选项与参考 Answer 相同得 1，否则得 0；固定版本 Simple Evals 规范化响应并按多语言答案表达提取字母，题级分数取平均。此代码不是所有历史报告唯一协议；跨语言汇总须说明 locale、样本、宏/微平均及提示、采样和解析设置。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://openai.com/index/gpt-oss-model-card/",
+          "https://github.com/openai/simple-evals",
+          "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mmlu_eval.py",
+          "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/common.py"
+        ]
+      },
+      "observed": {
+        "location": "固定 mmlu_eval.py L96–129；common.py L28–134、L164–166、L184–211、L355 起",
+        "finding": "程序规范化响应，用多语言答案正则提取并规范化字母。与参考 Answer 严格相同计 1，否则计 0，聚合器对题级分数求均值。该结果适用于这个固定实现。"
+      },
+      "evidence": [
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mmlu_eval.py",
+        "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/common.py"
+      ],
+      "reason": null
+    }
+  ]
+}

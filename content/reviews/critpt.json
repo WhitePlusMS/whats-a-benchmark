@@ -1,0 +1,193 @@
+{
+  "benchmarkId": "critpt",
+  "reviewedAt": "",
+  "contentSha256": "f55205999164a58c7af8739699bd7d1ace37f01d85c79c1810130bdf259374eb",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "物理研究者根据自己的工作出题，AI 提交数值、公式或代码函数，由程序自动核对。",
+        "task": "给出研究级物理题和输出约定，要求提交可自动核验的数值、符号表达式或 Python 函数。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2509.26574v1",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "CritPt 论文 v1 的摘要、挑战构造与任务描述；固定 README 的 Data",
+        "finding": "物理研究者从真实研究背景设计原创挑战，模型给出指定格式的数值、符号对象或函数，随后按题目约定进行核验。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2509.26574v1",
+        "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "自包含的研究级物理背景、约束和问题；分步评测还提供相应背景及之前的回答或专家答案。",
+        "output": "先给出解题过程，再按指定 Python 模板组织最终答案；答案可为数值、符号表达式、函数或组合。",
+        "environment": "完整挑战和分步 checkpoint 分开评估；论文采用两阶段生成及自动评分，公开挑战评分服务器的访问条件以官方说明为准。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2509.26574v1",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1279 字符附近 · instructions",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "题目有公开入口，正式答案与评分服务访问条件不同。",
+        "disclosure": "partial",
+        "scale": [
+          "论文介绍 71 个挑战、190 个检查点；正式完整挑战测试为 70 道，另 1 道为单独演示。"
+        ],
+        "splits": [
+          "HF 的 train 是存储标签，作者将这 70 道用于测试；不表示准许作训练。"
+        ],
+        "fields": [
+          "problem_id、problem_type、problem_description、code_template 和 notebook 路径；页面不展示答案或测试字段。"
+        ],
+        "files": [
+          "固定 revision 的 data/train-00000-of-00001.parquet；共 70 行。",
+          "数据集还列出公开挑战 notebook 路径；此处不收录答案、测试或 grader 内容。"
+        ],
+        "sourceUrls": [
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md",
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "原版论文表 1 及 §2；e0892bc9 固定 HF README 的 schema 与 Parquet 元数据",
+        "finding": "论文总计 71 项挑战、190 个检查点；其中 1 项为单独演示，70 项是正式测试。固定 Parquet 的 train 标签为存放分组，题面、模板及 notebook 位置可读。",
+        "scaleNumbers": [
+          "71",
+          "190",
+          "70",
+          "1"
+        ]
+      },
+      "evidence": [
+        "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md",
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "可公开读原版挑战题面；控制访问的评分服务不随题面开放。当前 HF 默认页面已切到 v2，请以本页固定版链接为准。"
+        ],
+        "url": "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "12-26 二读 · 二读 · 模型误读",
+        "finding": "arXiv v1 §2.4 与图 3、作者固定提交 README 证实一题演示与 70 道正式题分开，主结果是 70 题各做 5 次的平均正确率，论文也说明先求解再格式化。原版 AA 实施及其 pass@1 定义允许按独立重复取均值，现卡正文已写明每题 5 次。固定 HF README 标记 Apache-2.0，并明确写有训练和公开解答限制；现卡已说明。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（固定 Hugging Face 数据集 revision e0892bc952bd95cdd28f4c73c5f04d963243ed1a 的 dataset card 元数据）。数据卡同时注明不得用于模型训练，并要求不要在线发布解答。",
+        "scope": "仅展示固定 revision e0892bc952bd95cdd28f4c73c5f04d963243ed1a 中 HF default/train 的 row_idx=0–4 五条公开题面及所选公开字段（题目ID、类型、索引、代码模板与元数据）；对应 Challenge_1_main、Challenge_10_main、Challenge_11_main、Challenge_12_main、Challenge_13_main。train 是仓库配置名称，这些记录属于官方70题 testset，不代表训练用途许可；不含解答、answer_code、answer_only_code、expected-answer 数据、评分测试或 grader secrets。",
+        "boundaries": [
+          "不得将 CritPt benchmark data 用于模型训练。",
+          "不在线发布题目解答。",
+          "不得由本公开题面推断隐藏答案、测试或 grader 内容。",
+          "仅保留题面及公开题目定位字段；其他材料仍需单独核验。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
+          "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 13",
+        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示五道原版测试题。每条给出实际目标、同题提交格式和固定原文；不刊载答案或评分测试。",
+        "url": "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/data/train-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/data/public_test_challenges/Challenge_1.ipynb",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/data/public_test_challenges/Challenge_10.ipynb",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/data/public_test_challenges/Challenge_11.ipynb",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/data/public_test_challenges/Challenge_12.ipynb",
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/data/public_test_challenges/Challenge_13.ipynb"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 583 字符附近 · examples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CritPt-Benchmark/CritPt/resolve/e0892bc952bd95cdd28f4c73c5f04d963243ed1a/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "挑战通过率 / pass@1",
+        "description": "原版主结果在 70 道正式题上每题运行 5 次，按最终答案正确率平均。论文另有 checkpoint 评估（分别接模型前序回答或专家前序答案）；运行口径不能与原版主结果或后续 v2 的 AA Hard 子集混用。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md",
+          "https://arxiv.org/abs/2509.26574v1",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "e0892bc9 固定版对应作者 README 的 Leaderboard 脚注及原论文 checkpoint 分析",
+        "finding": "原版主表在 70 项测试挑战上各做 5 次，平均最终答案准确率。逐 checkpoint 另外考虑专家前序答案与模型前序答案两个条件。"
+      },
+      "evidence": [
+        "https://github.com/CritPt-Benchmark/CritPt/blob/17c2545c302762d2f2d644d923ea4c301605cb08/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

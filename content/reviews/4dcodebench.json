@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "4dcodebench",
+  "reviewedAt": "",
+  "contentSha256": "25aa5c9075ccf3a9e8fdfc8da1bf5a262f419657b53c34b8bd3f7330cceb5e70",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段参考视频，让它写出能重现画面中物体结构、相机与运动的可执行程序，再比对渲染结果与参考视频。",
+        "task": "从单段视频反推三维场景结构、相机和运动，并交付可重新生成的结果。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.03715v1",
+          "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文 v1，行 8–21；项目页，行 10–13",
+        "finding": "论文题名、作者与 v1（2026-10-02）可核实；官方页确认 200 项、100 真实及 100 模拟视频。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.03715v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "参考视频与固定任务说明。",
+        "output": "可执行重建程序、同步渲染、相机与世界几何数据。",
+        "environment": "作者区分真实视频与具有参考三维世界的合成场景。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.03715v1",
+          "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation"
+        ]
+      },
+      "observed": {
+        "location": "固定 docs/spec.md L171–194、Evaluation；论文 v1 摘要",
+        "finding": "代理取得参考视频和固定任务说明，交付可执行脚本、render.mp4、相机以及世界坐标逐帧几何与运动。协议明确视频、meshes 和 dynamics 的相同帧索引是同步时间线。真实视频与拥有参考世界的合成场景采用不同对照。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.03715v1",
+        "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者共使用 200 段参考视频，其中 100 段真实视频、100 段模拟视频。只有合成场景具有对应的参考三维世界。",
+        "disclosure": "partial",
+        "scale": [
+          "100 个真实视频场景。",
+          "100 个合成场景；站内案例 B_08 属于此组。"
+        ],
+        "splits": [
+          "Real：真实视频，有视频推估参考和人工标注。",
+          "Synthetic：模拟视频，另有合成世界作为几何与运动的评分参考。"
+        ],
+        "fields": [
+          "场景编号、参考视频、参考世界和实跑渲染。"
+        ],
+        "files": [
+          "作者的合成集提供单题参考视频（videos/<case>.mp4）和参考世界（worlds/<case>.h5）；模型渲染由独立的 Results 数据仓库提供。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases",
+          "https://arxiv.org/abs/2610.03715v1",
+          "https://4dcodebench.com/"
+        ]
+      },
+      "observed": {
+        "location": "4DCodeBench Figure 1；固定 Synthetic 数据卡｜Cases",
+        "finding": "两组各 100 段参考视频。真实组以视频估计及人工标注作参考，模拟组另有参考三维世界。公开合成表包含 B_08。",
+        "scaleNumbers": [
+          "100",
+          "100",
+          "08"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases",
+        "https://arxiv.org/abs/2610.03715v1",
+        "https://4dcodebench.com/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "本站仅整理公开任务事实；原始视频与模型输出由作者托管，未转载。"
+        ],
+        "url": "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+        ]
+      },
+      "observed": {
+        "location": "固定 Dataset-Synthetic README｜Cases",
+        "finding": "公开数据卡列合成场景和作者托管的原始视频、参考材料或模型输出入口。本卡仅整理公开任务事实。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "固定数据卡未明确标注原始视频及模型渲染的再发布许可。",
+        "scope": "本站仅整理公开任务事实；原始视频与模型输出由作者托管，未转载。",
+        "boundaries": [
+          "本站不分发原始附件、未公开题库或整批运行数据。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+        ]
+      },
+      "observed": {
+        "location": "固定 Synthetic 数据卡 README｜Cases；本卡样例的出站资源",
+        "finding": "原始视频与模型渲染由作者托管，本卡仅存公开任务事实和入口，所查固定数据卡未见针对视频和输出的独立再发布授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示同一任务的具体要求和验收依据，并链接官方原始记录。",
+        "url": "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 2646 字符附近 · preview",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic/blob/6b634b2ef9e63ffa6b78639c16b6859717423a59/README.md#cases"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Overall（五类指标平均）",
+        "description": "论文总分对画面感知、二维运动、2.5D 几何、三维几何和三维运动五类成绩取平均。合成场景的三维几何与运动使用参考世界；真实场景使用视频得到的参考估计和标注。视频格式不匹配时停止计分；世界文件未通过检查时几何指标记错，部分纯视频指标仍可计算。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2610.03715v1",
+          "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation",
+          "https://4dcodebench.com/"
+        ]
+      },
+      "observed": {
+        "location": "固定 docs/spec.md L78–108 与作者论文 §4 Figure 4",
+        "finding": "五类指标先各归一至 0–1 并注明越高越好，Overall 为五类均值。真实场景用参考视频估计与标注，合成额外有参考世界。视频验证失败中止，世界验证失败保留仅依赖视频的指标。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2610.03715v1",
+        "https://github.com/4DCodeBench/4DCodeBench/blob/6c466be34107d7f388f30f97bf059b68ba1a21b0/docs/spec.md#evaluation"
+      ],
+      "reason": null
+    }
+  ]
+}

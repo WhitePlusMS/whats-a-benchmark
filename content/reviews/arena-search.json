@@ -1,0 +1,172 @@
+{
+  "benchmarkId": "arena-search",
+  "reviewedAt": "",
+  "contentSha256": "6f392cacb725b97269bad59cc2556d74212422b930014ef762ce58905c1a822a",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让两个匿名联网模型回答同一个真实问题，用户按检索是否准、来源是否可靠、回答好不好用来投票，再折算成相对偏好分。",
+        "task": "联网获取相关资料并回答用户问题，由用户给出相对偏好。",
+        "sourceUrls": [
+          "https://arena.ai/blog/search-arena"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方首发文第35、45–55行；现行榜单第83–93行",
+        "finding": "官方称其为基于人类偏好的实时搜索模型评测；2025首发研究与现行榜单不是同一固定版本。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/search-arena"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "真实、多语言、可多轮的搜索问题。",
+        "output": "两个匿名模型各自联网作答，可附来源。平台记录用户偏好（A、B、平局或两者都差），没有统一参考答案。",
+        "environment": "在Arena搜索模式匿名对比；历史研究使用引用格式标准化/随机化分析潜在身份泄漏与格式影响。",
+        "sourceUrls": [
+          "https://arena.ai/blog/search-arena",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方首发文第58、65–66、81–86行；24k数据卡第124、130–134行",
+        "finding": "官方确认同一任务下匿名回答成对比较、用户投偏好；但“真实、多语言、可多轮”描述的是样本概况，不能确认为每轮任务的硬性输入契约。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/search-arena"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "历史 24k 数据卡报告 24,069 个会话和 12,652 个偏好票，收集于 2025-03-18 至 05-08；两者都不是现行榜单规模。",
+        "disclosure": "partial",
+        "scale": [
+          "另一个 7k 快照实读 7,000 条带票对战，取自 2025-03-18 至 04-13。两个快照日期有重叠，不相加计算独立题数。"
+        ],
+        "splits": [
+          "两个HF发布均default/test；是日志发布标签，不是训练用途承诺。"
+        ],
+        "fields": [
+          "messages_a/b、人类偏好（部分缺失）、时间戳、系统和搜索轨迹元数据、语言/意图标注。"
+        ],
+        "files": [
+          "7k：data/search-arena-v1-preference-7k.parquet · 66,812,584 字节 · SHA-256 93876af7803e8daee4ba02338a4d012c77249f18af2230862bd84f4d9fa047be。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 dataProfile / officialDefinition · 24k 快照有 24069 组多轮对话",
+        "finding": "between March 18, 2025 and May 8, 2025. It includes **24,069** multi-turn conversations with search-LLMs across diverse intents, languages, and topics—alongside **12,652** human",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "历史匿名数据公开；现行全部会话不等于已发布历史快照。"
+        ],
+        "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 Search Arena 24k README Overview；固定 leaderboard-dataset README",
+        "finding": "24k 公开的是规定采集期间的匿名对战提问、模型及偏好票；现行榜单另以汇总快照提供，不能把历史窗口当成持续更新的会话库。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "所选用户提示 CC BY 4.0；仅附原记录的匿名投票标记。模型回答不适用此许可。",
+        "scope": "仅节选两条无个人资料的原始用户提问和匿名票标记，不转载两侧回答、用户标识或引用网页正文。",
+        "boundaries": [
+          "即使官方已做 PII 脱敏，对外展示仍须逐条核验并排除个人资料与受限模型回答。",
+          "许可仅指本站所选节选；模型输出另依各提供商条款，公开汇总榜另标 CC BY 4.0。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 2245",
+        "finding": "从资料中检出许可标记 CC-BY-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示两条历史对战的原始提问和实际匿名投票；因答案条款另计，两侧模型回答不在站内重发，故不是完整回放。",
+        "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · arena-search / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Arena Score（成对人类偏好）",
+        "description": "按对战票以Bradley–Terry体系估计相对偏好，并报告区间；style-control与非控制快照须区分。偏好不是引用正确率或事实全对率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+          "https://arena.ai/blog/search-arena"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 首发文第81、86行；现行榜单第178–182行",
+        "finding": "首发文确认以成对偏好拟合 Bradley–Terry 并转为 Elo；现行榜单说明分数反映偏好而非客观准确率。更高分代表偏好更高。"
+      },
+      "evidence": [
+        "https://arena.ai/blog/search-arena"
+      ],
+      "reason": null
+    }
+  ]
+}

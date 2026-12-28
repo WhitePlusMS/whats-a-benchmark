@@ -1,0 +1,129 @@
+{
+  "id": "mmspec",
+  "status": "published",
+  "name": "MMSpec",
+  "publisher": "Hui Shen 等",
+  "kind": "original",
+  "categoryId": "infra-perf",
+  "brandIds": [],
+  "order": 600,
+  "year": 2026,
+  "verifiedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2603.14989",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/killthefullmoon/MMSpec/blob/290486861eabd746075ca776adb66175636c1fc0/dataset/MMSpec/test/mmspec.jsonl#L1",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/killthefullmoon/MMSpec/blob/290486861eabd746075ca776adb66175636c1fc0/dataset/README.md#license",
+      "role": "access"
+    }
+  ],
+  "track": "specialized",
+  "evidence": {
+    "definition": [
+      "s1"
+    ],
+    "instructions": [
+      "s1"
+    ],
+    "dataset": [
+      "s1",
+      "s2"
+    ],
+    "scoring": [
+      "s1"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "视觉语言模型的推测解码加速",
+      "tags": [
+        "推理性能与基础设施",
+        "视觉语言模型的推测解码加速"
+      ],
+      "version": "600 条 test 固定版",
+      "sourceLabels": {
+        "s1": "Shen 等发布论文",
+        "s2": "固定提交 `2904868` 的 test/mmspec.jsonl",
+        "s3": "数据说明"
+      },
+      "summary": "把真实图文请求交给视觉语言模型，测采用推测解码后实际能省多少生成时间、一次能接收多少词元。",
+      "task": "图像和文本请求，以及指定模型与解码配置。运行生成，记录每次用时及每轮被采纳的词元数量。",
+      "instructions": {
+        "input": "图像和文本请求，以及指定模型与解码配置。",
+        "output": "运行生成，记录每次用时及每轮被采纳的词元数量。",
+        "environment": "在统一硬件和配置下比较推测解码与基线解码。"
+      },
+      "dataset": {
+        "summary": "正式测试集 600 条图文输入，覆盖 6 个任务类别；论文统一评估 10 种解码算法。",
+        "scale": [],
+        "splits": [],
+        "fields": [],
+        "files": []
+      },
+      "requirements": [],
+      "reuse": {
+        "license": "题图和文本遵从各上游数据集的对应许可。",
+        "scope": "本站提供中文任务概述和原始出处。",
+        "boundaries": [
+          "涉及的外部材料依各自来源的使用条件处理。"
+        ]
+      },
+      "examples": "固定数据集首行 mmspec_001 源自 GQA，输入一张有电视和家具的图，要求模型说出托着电视的家具是什么形状；这条记录提供的是模型生成用的图文输入。",
+      "scoring": {
+        "name": "平均接受词元数（MAT）与生成加速比",
+        "description": "MAT 是每轮推测平均被接收的词元数；实际生成耗时相对基线衡量加速。"
+      },
+      "limits": [
+        {
+          "text": "测的是在特定设备和配置下的解码表现，换硬件、采样或批大小都可能改变结果。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

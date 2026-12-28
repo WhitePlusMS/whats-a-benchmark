@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "mmlongbench-doc",
+  "reviewedAt": "",
+  "contentSha256": "33d12809f5856b1b3caa022d18c0a6985b5f155fc8da494e1dea2121c3a6dbb9",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一份几十页的 PDF，答案散在不同页的文字、表格或图表里；有些问题文档里根本没答案，答不出也要承认。",
+        "task": "读取 PDF 多页证据，回答涉及文本或视觉信息的问题。",
+        "sourceUrls": [
+          "https://github.com/mayubo2333/MMLongBench-Doc",
+          "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文标题及摘要；仓库 README 新闻条目",
+        "finding": "NeurIPS 2024 定稿确认为 MMLongBench-Doc；作者仓库称 2025-09 更新问答。卡片把修订版与原版并列，版本边界未充分说明。"
+      },
+      "evidence": [
+        "https://github.com/mayubo2333/MMLongBench-Doc"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "完整 PDF 文档与问题；证据可能来自文字、表格、图表、图像或跨页内容，部分问题在文档中不可回答。",
+        "output": "针对问题给出答案；若文档不足以回答，应识别不可回答。数据集另标注证据页与来源类型，不能默认这些标注是模型输入或必需输出。",
+        "environment": "官方流程先生成回答，再抽取整数、浮点数、字符串或列表等答案并计算得分；具体模型的文档输入方式需区分。",
+        "sourceUrls": [
+          "https://github.com/mayubo2333/MMLongBench-Doc",
+          "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/eval/prompt_for_answer_extraction.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；作者仓库 README 数据字段",
+        "finding": "原始设定是长 PDF 文档问答，含跨页、多模态证据及不可回答题；题目记录包含答案、证据页/来源和答案格式。卡片任务描述相符。"
+      },
+      "evidence": [
+        "https://github.com/mayubo2333/MMLongBench-Doc"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "文档问答的题目与原 PDF 分开提供；不同修订的统计不能混用。",
+        "disclosure": "partial",
+        "scale": [
+          "NeurIPS 定稿摘要报告 135 份 PDF、1,082 道题。",
+          "当前仓库已实读 1,082 条题目记录、135 个不同 doc_id；这是文件统计，不与论文的 PDF 数混用。"
+        ],
+        "splits": [
+          "仓库 samples.json 是官方评测题；数据加载器的 train 文件名不表示原评测题用于训练。"
+        ],
+        "fields": [
+          "doc_id",
+          "doc_type",
+          "question",
+          "answer",
+          "evidence_pages",
+          "evidence_sources",
+          "answer_format"
+        ],
+        "files": [
+          "data/samples.json",
+          "data/documents/"
+        ],
+        "sourceUrls": [
+          "https://github.com/mayubo2333/MMLongBench-Doc",
+          "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json",
+          "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
+          "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html",
+          "https://github.com/mayubo2333/MMLongBench-Doc/blob/a5cf96739db16fc9b339f93477396ead74ba44ff/data/samples.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；仓库 README 数据概述与更新记录",
+        "finding": "定稿为 1,082 题、135 PDF；仓库当前 README 另报 1,091 题，且明确 2025 更新。卡片称修订文件实读 1,082 条，缺少当前仓库版本统计佐证，需标清快照。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/mayubo2333/MMLongBench-Doc"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "按 doc_id 匹配作者数据集中的 PDF；证据页和来源类型是参考标注，不是模型提示。"
+        ],
+        "url": "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json",
+        "sourceUrls": [
+          "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 55912 字符附近 · access to",
+        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "CC BY-NC 4.0；作者声明仅用于研究。",
+        "scope": "本条引用官方资料及其许可范围；来源数据和第三方素材的权利分别核实。",
+        "boundaries": [
+          "题目数据按作者研究用途及非商业条款引用；第三方 PDF 和其中图表不随题库许可一同授权。"
+        ],
+        "sourceUrls": [
+          "https://github.com/mayubo2333/MMLongBench-Doc/blob/main/data/samples.json",
+          "https://github.com/mayubo2333/MMLongBench-Doc"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 固定提交 samples.json；作者仓库 README 许可",
+        "finding": "固定提交题目文件含同类手册问答及证据标注；作者仓库称数据和代码为 CC BY-NC 4.0 研究用途。卡片对原 PDF/图表权利另行保留，合理；未逐一核验两条指定案例。"
+      },
+      "evidence": [
+        "https://github.com/mayubo2333/MMLongBench-Doc"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "两条真实题均带原始记录与同一份手册的证据页链接，不转载第三方 PDF。",
+        "url": "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json",
+          "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/2ff6aa9237fc777b6627dc57a486e9225ac5fb86/documents/honor_watch_gs_pro.pdf"
+        ]
+      },
+      "observed": {
+        "location": "正文片段 · 登记来源正文 · 样例 ID",
+        "finding": "在正文匹配至少 50 字符的原始片段，涉及 honor-workout-buttons, honor-aerobic-color。未据此推断授权。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/samples.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "F1",
+        "description": "官方流程先抽取答案，再报告兼顾可回答与不可回答问题的 generalized accuracy 和 generalized F1；不同版本题目和输入方式应分别标明。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/mayubo2333/MMLongBench-Doc"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；仓库 README 评测说明",
+        "finding": "论文摘要报告 F1，方向为越高越好；但本次打开的官方摘要未证实 generalized accuracy/F1 及答案抽取细节，因此卡片对此部分证据不足。"
+      },
+      "evidence": [
+        "https://github.com/mayubo2333/MMLongBench-Doc"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

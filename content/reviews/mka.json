@@ -1,0 +1,182 @@
+{
+  "benchmarkId": "mka",
+  "reviewedAt": "",
+  "contentSha256": "7ffa770202febe71e3b13e230b6788eb9545c6d444756415c3ba38b2b1ac4217",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "结合建筑图纸、工程图等多份材料，AI 要制作幻灯片、表格或标注图，评审按专家列出的要求逐项打分。",
+        "task": "模型读取多文件工作区中的视觉材料，执行跨文件推理与工具操作，交付专业成果；AA 对成果按专家编写的加权标准评分。",
+        "sourceUrls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/",
+          "https://artificialanalysis.ai/evaluations/mka/"
+        ]
+      },
+      "observed": {
+        "location": "官方 MKA 定义及 AA Example Tasks",
+        "finding": "从图纸、图片及相关业务资料形成幻灯片、工作簿或标注图，专家规则逐项检查交付质量。"
+      },
+      "evidence": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/",
+        "https://artificialanalysis.ai/evaluations/mka/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务提示与多文件工作区，包括建筑平面图、剖面图、工程图、地理栅格或其他必须结合视觉理解的材料。",
+        "output": "按任务要求提交独立成果，如 PPTX、XLSX、DOCX、JSON 或技术报告，而不只是聊天答案。",
+        "environment": "AA 使用 Stirrup、Linux 沙箱、代码执行、互联网、搜索及页面抓取；支持图像输入的模型可查看图片，每题最多 250 轮。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/mka/",
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 任务契约",
+        "finding": "AA说明任务提供多文件工作区，要求提交报告、表格、幻灯片等成果；页面示例确为建筑图纸协调审查PPT。卡片列出的环境细节与格式总体相符。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/mka/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "正式评测为 200 个私有任务，覆盖 10 个行业和 83 个职业；另行公开 10 个展示任务，不能用展示集成绩代替正式榜单。",
+        "disclosure": "partial",
+        "scale": [
+          "正式评测：200 题；10 个行业，83 个职业。",
+          "固定公开展示集有 10 题；按发布元数据覆盖 9 个行业方向，其中 Engineering 有 2 例。README 标题写 10 个不同方向，但正文表格与逐题元数据均显示 Engineering 重复。公开展示集与私有评测集分开。"
+        ],
+        "splits": [
+          "Hugging Face Showcase Examples，不标为训练或测试 split；不是 AA 私有 200 题。"
+        ],
+        "fields": [
+          "metadata.json：TaskID、Prompt、Input_files、Vertical、Domain、Role、Task Goal 等。",
+          "rubrics.json：description、justification、criterion_weight、grading_target、dependencies 等。"
+        ],
+        "files": [
+          "每个 tasks/task_<id>/ 含 metadata.json、rubrics.json 与 input/。"
+        ],
+        "sourceUrls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/",
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/README.md",
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/tasks/task_a46a6c3cebd54b82b9ad5e66d1e14e48/metadata.json",
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/tasks/task_a46a6c3cebd54b82b9ad5e66d1e14e48/rubrics.json"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 规模、公开集划分",
+        "finding": "Google确认正式集200题、10行业、83职业，另有10个公开任务；数据集卡表格列出10项但Engineering出现两次，因此“10个不同方向”不成立。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "公开展示任务可匿名访问；正式 200 题由 AA 保密运行，不提供下载。",
+          "模型提交成果可在 AA 页面 Example Tasks 查看，不能据此认定是参考答案。"
+        ],
+        "url": "https://huggingface.co/datasets/google/multimodal-knowledge-agent/tree/46bce7ab8768f661750bd1016ec8cbdc517740b5",
+        "sourceUrls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/",
+          "https://artificialanalysis.ai/evaluations/mka/",
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Google 发布范围、示例数据卡与 AA Example Tasks",
+        "finding": "正式榜单由 AA 运行 200 道私有任务，公开十个演示任务。页面另展示模型提交的工作成果。"
+      },
+      "evidence": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/",
+        "https://artificialanalysis.ai/evaluations/mka/",
+        "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Google 公开展示集 README 明确声明 Apache-2.0。",
+        "scope": "本站仅转载固定展示版本的建筑任务元数据、评分条目节选及两张输入 PDF 的整页缩略图。",
+        "boundaries": [
+          "私有 200 题不在公开展示许可范围内。",
+          "AA 上的模型提交成果仅提供官方入口，本次不转载，不将模型结果当标准答案。",
+          "图纸只栅格化缩小并无损编码，没有合成、重绘或添加未经来源支持的标注；原 PDF 留在官方来源。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/README.md",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/",
+          "https://artificialanalysis.ai/evaluations/mka/"
+        ]
+      },
+      "observed": {
+        "location": "Google 公开展示集固定 README YAML",
+        "finding": "公开展示集标 Apache-2.0；未覆盖私有正式集或其他模型交付物。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "建筑协调审查公开展示任务：两张真实输入图、PPT 交付要求及原始评分条目节选；官方页面另有实际模型交付物可查看。",
+        "url": "https://artificialanalysis.ai/evaluations/mka/",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/tasks/task_a46a6c3cebd54b82b9ad5e66d1e14e48/metadata.json",
+          "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/tasks/task_a46a6c3cebd54b82b9ad5e66d1e14e48/rubrics.json",
+          "https://artificialanalysis.ai/evaluations/mka/"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 task_a46a6c3cebd54b82b9ad5e66d1e14e48（852 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/google/multimodal-knowledge-agent/blob/46bce7ab8768f661750bd1016ec8cbdc517740b5/tasks/task_a46a6c3cebd54b82b9ad5e66d1e14e48/metadata.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Climb WSR（加权标准满足率）",
+        "description": "每个任务的 WSR 为满足的标准权重之和除以全部标准权重之和。AA 分别在 Climb（较难要求）和 Regression（基础要求）组内计算每题 WSR，再跨任务平均；主榜为 Climb WSR。每条标准权重为 1–5；没有提交文件且没有最终回复的运行得 0 分。它不是整题全对率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/evaluations/mka/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 指标与评分",
+        "finding": "AA确认单项按权重满足率计算、标准权重1–5，Climb WSR为主分且越高越好；AA页也说明无文件且无最终回复得0。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/evaluations/mka/"
+      ],
+      "reason": null
+    }
+  ]
+}

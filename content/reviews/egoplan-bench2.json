@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "egoplan-bench2",
+  "reviewedAt": "",
+  "contentSha256": "6820f6f46eee9f63f12bcecb040cadef268b89f476ebd9f8ff7f33ab12297036",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一段第一视角视频、当前画面和一句任务目标，让它判断进展，再从四个候选动作里选出下一步该做的。",
+        "task": "输入第一视角连续历史任务视频片段、当前末帧观察与自然语言任务目标，要求模型从四项候选动作中选出最契合当前进度与环境约束的下一步合理操作。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2412.04447",
+          "https://qiulu66.github.io/egoplanbench2/",
+          "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · arXiv 页面第8–25行",
+        "finding": "论文真实存在，题名、作者及 arXiv:2412.04447 对应；arXiv 页面列出 v1（2024-12-05）和 v2（2025-04-11）。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2412.04447"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "截至当前观察帧的第一视角 Ego4D 任务历史视频片段、自然语言任务目标（`task_goal`）以及 A/B/C/D 四个候选下一步动作。",
+        "output": "仅输出唯一最合理的下一步动作选项字母（A、B、C 或 D）。",
+        "environment": "离线第一视角视频多选动作规划评测；官方提供图像型模型（InternVL-2）与视频型模型（LongVA）评测脚本及多模态 CoT 提示词管线。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+          "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+        ]
+      },
+      "observed": {
+        "location": "固定仓 README Evaluation、图像/视频模型路径；固定 JSON 的 task_goal 及候选字段",
+        "finding": "任务给历史第一视角片段或视觉观测、语言目标与四个候选，预测下一步动作索引。作者提供图像／视频两种模型运行方式和多模态推理提示。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+        "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "EgoPlan-Bench2.json 收录 1,321 道经人工复核的四选一第一视角规划题，涵盖 4 大生活与工作领域共 24 个细分场景。",
+        "disclosure": "complete",
+        "scale": [
+          "共 1,321 道四选一评测题，按领域分布为 Daily life（439）、Work（404）、Hobbies（295）与 Recreation（183），涵盖 24 个细粒度日常与工坊场景。"
+        ],
+        "splits": [
+          "单一公开评测集 EgoPlan-Bench2.json（1,321 题），对应视频索引全部源自 Ego4D。"
+        ],
+        "fields": [
+          "sample_id、domain、scenario、task_goal、choice_a、choice_b、choice_c、choice_d、golden_choice_idx、answer、task_start_frame、current_observation_frame、task_progress_metadata。"
+        ],
+        "files": [
+          "Hugging Face qiulu66/EgoPlan-Bench2 公开 EgoPlan-Bench2.json 标注文件；GitHub 仓库提供 InternVL-2/LongVA 评测与 CoT 提示脚本。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+          "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 EgoPlan-Bench2.json 逐条统计 domain、scenario；固定 README → Data Format、Benchmark",
+        "finding": "固定问答 JSON 实读 1321 条，Daily life 439、Work 404、Hobbies 295、Recreation 183，scenario 去重为 24 类。文件保留四项候选、标准选项与历史动作/观察时间元数据。",
+        "scaleNumbers": [
+          "1321",
+          "439",
+          "404",
+          "295",
+          "183",
+          "24"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+        "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "EgoPlan-Bench2.json 规划标注文件可在 Hugging Face 公开下载；但配套第一视角原始视频依赖受门禁控制的 Ego4D 数据集，须通过 Ego4D 官方协议申请权限后下载。"
+        ],
+        "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+          "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF 公开 EgoPlan-Bench2.json；固定作者 README → Video Data and Access",
+        "finding": "固定标注可匿名下载；配套第一视角视频由 Ego4D 提供，作者文档指向 Ego4D 的权益申请和下载流程。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+        "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "license": "qiulu66/EgoPlan-Bench2 仓库与 Hugging Face 数据卡均未声明独立开源许可证；配套第一视角视频资产受 Ego4D 访问协议约束。",
+        "scope": "按官方文件核实规划任务字段与步骤结构，仅以中文任务说明与帧区间参数摘录形式展示样例，不转载 Ego4D 视频或完整原始题库。",
+        "boundaries": [
+          "严禁本地保存或再分发 Ego4D 视频帧，完整评测与原始选项文本须从官方 Hugging Face 与 Ego4D 授权入口获取。"
+        ],
+        "sourceUrls": [
+          "https://github.com/qiulu66/EgoPlan-Bench2",
+          "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2",
+          "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · egoplan-bench2 / reusePolicy",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖代码、数据及第三方素材的复用范围的同版核查记录。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示从固定版本 EgoPlan-Bench2.json 提取的 Hobbies/baking 与 Work/blacksmith 两道规划任务参数与有序历史动作元数据，并附中文任务解读。",
+        "url": "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 EgoPlan-Bench2.json → sample_id 对应 Hobbies/baking、Work/blacksmith；本站 samples.json",
+        "finding": "本地两条样例七个记录字段分别与固定行对齐，包括领域、场景、目标和历史动作/帧定位参数；官方原始视频另随 Ego4D 获取。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/qiulu66/EgoPlan-Bench2/resolve/21d21960195a6029ae5d1f51c9474e7e02f339ca/EgoPlan-Bench2.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "多项选择准确率（Accuracy）",
+        "description": "模型根据统一提问模板从 A/B/C/D 四个候选动作中输出单个选项字母，与 `golden_choice_idx` 比对计算总体准确率以及 4 大领域（Daily life、Work、Hobbies、Recreation）与 24 个细分场景准确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+          "https://arxiv.org/abs/2412.04447"
+        ]
+      },
+      "observed": {
+        "location": "固定 README → dataset annotation 示例、Evaluation；论文结果表",
+        "finding": "每条以四个候选动作之一作答并对照 golden_choice_idx；作者报告整体及四个领域的准确率，数据按 24 个场景细分，按正确比例比较。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/qiulu66/EgoPlan-Bench2/5c75ffff73688fc454473cc7a19ad6d09415c5e3/README.md",
+        "https://arxiv.org/abs/2412.04447"
+      ],
+      "reason": null
+    }
+  ]
+}

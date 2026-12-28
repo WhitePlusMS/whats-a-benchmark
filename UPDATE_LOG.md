@@ -1,5 +1,259 @@
 # 更新说明
 
+## 2026-12-28 全站 839 张卡片发布候选
+
+- 本地 codex/release-ready-839 从审核分支 bcfff511 建立，纳入原工作区的审核修订、脚本、说明与测试，以及 fcdb56a9 的收录内容。远端 main 核对为 392f449a。未改 main 或两个来源分支。收录明细见 AIHOT_1227_INTAKE.md。aa-capability-indexes、proactivevideoqa、terminal-bench-science-0-1 保留两侧的审读内容，统一日期和首发规模说明。
+- 下列卡片路径以 content/benchmarks/<id>/benchmark.json 为准。arc-agi-3 改为同关动作越少效率分越高，单关最高 115%。terminal-bench-4-1 修正 CPU 集标识。embodiedlab 分列论文 v1 与 v2，aa-video-editing 明确 145 和 102 段的版本。oolong 增补 Pairs 的 F1 来源。
+- agents-last-exam、automationbench、benchcad、deeprsi、human-eval、libero、officeqa-pro-v2、osworld、real5-omnidocbench、roboflow-vision-evals、senior-swe-bench 的案例来源及 jev-decision-index 的数据依据补入字段引用。mdpbench 同步替换主档、samples.json 和审核记录中失效的版本，改用 b17f0614。读取 2,720 条标注并复验同页两图、26 个版面块与几何坐标。
+- 3dsrbench、mmmu、mmmu-pro、aloha、vima-bench、robovqa 同步调整主档与 samples.json。移出下列转载范围未确认的本地文件，改用原始出处和视频链接。两套 MMMU 的七道题保留中文讲解及答案编号，原始图表和完整选项转至原站。原工作树保留源文件。
+  - content/benchmarks/3dsrbench/assets/images/3dsrbench-hssd-viewpoints.webp
+  - content/benchmarks/mmmu/assets/images/mmmu-dev-accounting-1.png
+  - content/benchmarks/mmmu/assets/images/mmmu-dev-accounting-2.png
+  - content/benchmarks/mmmu/assets/images/mmmu-dev-accounting-3.png
+  - content/benchmarks/mmmu-pro/assets/images/mmmu-pro-test-history-1.png
+  - content/benchmarks/mmmu-pro/assets/images/mmmu-pro-validation-architecture-and-engineering-17.png
+  - content/benchmarks/mmmu-pro/assets/images/mmmu-pro-validation-sociology-29.png
+  - content/benchmarks/mmmu-pro/assets/images/mmmu-pro-validation-physics-7.png
+  - content/benchmarks/aloha/assets/videos/aloha-mobile-cabinets.mp4
+  - content/benchmarks/vima-bench/assets/videos/vima-bench-visual-manipulation.mp4
+  - content/benchmarks/vima-bench/assets/videos/vima-bench-rotate.mp4
+  - content/benchmarks/robovqa/assets/videos/robovqa-demo-c2e3b99b.mp4
+- 新增卡片修正如下。
+  - include 纠正摘要里「既懂不懂」的病句。
+  - hoivg-bench 修复「交互动作用例」的叠词，让副标题和正文里的视频任务一致。
+  - vqa-rad 明确「是」是闭合问题的参考答案，原文读起来像句子被截断。
+  - oolong 分清两个比较类别，消除「类比」连读的歧义。
+  - smt-comp 把案例中的对象数、位置数和互斥条件拆开写清楚。
+  - matharena-apex-2025 把案例整理成完整的题意概述，去掉单独成句的定位片段和含糊的「原题其余条件」。
+  - putnam-2026 明确是同一个集合里的两个元素，避免被读成两个集合。
+  - dual-arm-sim 明确「两次」属于原报告试次，补清误判原因与更正次序。
+  - programbench-pro 补出因连写而不清晰的两个操作。
+  - halueval 修复副标题语序。
+  - validation-bench-greptile 修复「审查流关闭」连读造成的歧义。
+  - gdpval-real 修复「有能力证据」的生硬表达，明确指数用真机测试估算任务所需技能的覆盖。
+  - rapidata-image-to-3d 补清副标题的比较对象。
+  - mmspec 避免把同一输入误解成只用于计时。
+  - vision2web 官方 Level 1 只报告视觉分，原描述容易被读成所有三档均有功能分。
+  - orbia 官方榜单以综合分降序排名，原结构把主要榜单指标标成了混合方向。
+  - mmsu 作者公开评分器先提取选项字母，并将部分格式无法解析的记录排除在分母外。直接比对模型输出文字不能复现其结果。
+  - vision2web 固定 HF 数据卡的 YAML 与公开 API 标 Apache-2.0，卡内正文及官方仓库均写 CC BY-NC-SA 4.0、仅限学术研究。保留受限状态和双方声明，公开数据入口指向已核实的固定数据。
+  - wikitext-103 同一固定数据卡中，头部列 CC BY-SA 3.0 与 GFDL，正文列 CC BY-SA 4.0。保留授权未知，公开入口由论文切到固定 test 数据。
+  - hot3d 当前公示的样例图和 Clips 有公开浏览入口，完整 HOT3D 数据下载需通过 Meta 官方访问流程，提交邮箱并核对各材料条款。
+  - orbia 官方数据集设置为自动门控，数据按钮应直达登录并接受条款的固定发布页。项目页样例保持原入口。
+  - physics-iq-verified 官方实拍参考是自动门控数据。同题公开 Atom 1 输出是另一发布方的生成结果，明确区分两个入口。
+  - switchlingua 发布 API 与实际音频页都表明自动门控，数据按钮由论文改为作者固定音频发布，公开论文示例保持原入口。
+  - sol-execbench 固定数据包采用 NVIDIA 专用评测许可，Apache-2.0 仅说明官方代码仓许可。已有公开数据入口改为固定文件，并标明数据仅限许可中约定的内部评测、允许公开评测结果。
+  - medxpertqa 作者 HF 发行可匿名访问，元数据标 MIT。正式论文附录 A 另明确要求仅用于评测，并请勿在线分享样例或用于训练。保留公开访问，明确限制传播，不把元数据当作转载授权。
+- content/reviews/<id>.json 重新绑定变更后的字段、证据与指纹，旧记录未补齐的字段保留待核。content/verification-baseline.json 仍为 469 张，不扩大历史例外。发布校验不代表所有事实均已独立证实或取得所有素材的许可。
+- tests/stock-pilot-facts.test.ts 新增评分、子集标识和外链回归。tests/browser/layout.test.ts 用 RLBench 与 Meta-World 验证混合媒体，另测 VIMA 单图间距和记录与许可中的演示入口。未改前端组件与部署配置。
+- 内容校验 839 张、1,232 条案例、22 份报告。442 项 Node 测试、38 项布局测试、11 项 Python 测试通过。构建验证 913 页和 404。Chrome 检查 839 张详情的标题、脚本和页面宽度，MDPBench 最后更换链接后另行复测。手机抽查 16 张。临时检查与发布包保存在本工作树 .scratch/，未推送、合并、上线。
+
+## 2026-12-28 AIHOT 12 月 27 日收录
+
+- 基于 main 的 392f449a，在独立工作树处理附件的 135 项新增、32 项更新和文末的 Six Easy Tasks。[逐项清单](AIHOT_1227_INTAKE.md) 列出编号、对应卡片路径、修改内容和出处，便于追溯。原 702 张增至 839 张。
+- 在 content/benchmarks/<id>/benchmark.json 新建 137 张，补充或调整 34 张旧卡。31 项更新沿用原 ID。第 162 项新增 aa-intelligence-index-v5-1-1，旧版 aa-intelligence-index-v5-1 保留带版本名称，通用名称指向新版。联动 terminal-bench-4-1、terminal-bench-science-0-1 和 frontierphysics 的执行与验收说明，其中科学终端评测本身也在更新清单。BenchCAD、ViDoRe、Agents’ Last Exam、DeepRSI 的新旧口径在原卡分开说明。RSIBench (AgentExams) 单独收录，避免与 RSI Bench 混为一项。
+- 在 arc-easy/samples.json 保留测试题 Mercury_417466 原始字段、中文题解和选项，在 content/assets/licenses/arc-easy-sample.txt 记录出处、署名、翻译及同许可共享。SciQ 只概括问题并指向原始文件。其他补充或更正的 samples.json 位于 atlas-finance-aa、factory-enterprise-intelligence-index、human-eval、osworld、real5-omnidocbench、remote-labor-index、roboflow-vision-evals、seed-tts-eval 和 senior-swe-bench。未镜像未确认再发布许可的音视频或整套题库。
+- pipecat-stt-benchmark/evaluations/pipecat-202611.json 改用固定版本榜单，并将运行条件按行区分。24 行对应 11 月归档，另 3 行指向 PR 73、75、76。27 个服务的 189 个数值和参评对象均与修改前一致，未虚构测量日期。
+- content/reviews/<id>.json 新增 137 份，刷新 11 份。复用附件逐项资料、分组复核及未改变的既有结论，按字段关联证据并更新指纹。23 张基线旧卡保持原核验机制。未改验证器、基线、前端组件或部署配置。核验覆盖公开描述和材料边界，不代表独立复跑成绩或统一取得素材许可。
+- tests/catalog-properties.test.ts 和 tests/search.test.ts 覆盖通用名、新旧版本和分享链接定位。tests/evaluation-scores.test.ts 检查三条单独披露的服务不会继承归档条件。
+- 本地验收通过内容校验和 433 项测试。构建检查 839 张卡片、1,232 个案例、22 份报告及 913 个静态页面。Chrome 检查 171 个受影响页面的名称、脚本异常及横向溢出，并在 390 像素宽度抽查 6 张。未合并、未部署。
+
+## 2026-12-28 两个工作树的 611 张卡片深审
+
+- 历史分支 474 张加独立收录分支 fcdb56a9 新增 137 张，按字段分成六组。旧证据复验后沿用 1,445 项，另核 2,832 项，通过 478 项。授权单列，未以来源可访问代替转载许可。未解决项包括 2,351 项证据不足、ARC-AGI-3 一处概述冲突及两处上游许可分歧。未改卡片正文、案例资源、前端、模型分数或新增分支。
+- content/reviews/ 下 113 份 JSON 补入历史通过 140 项及 ARC-AGI-3 未决原因。具体文件以以下 ID 加 .json 定位。
+4dcodebench、aa-analyst-agent、aa-lcr、aa-multilingual-index、agentehr-bench、aime-2026、apex-agents、arc-agi-3、arena-creative-writing、autoresearchexam、bankertoolbench、behavior-1k、bright、chartqa、claw-eval、clotho-aqa、compmat-bench、crossmodal-3600、culturalriddles、cv-bench、dense200、docci、dpg-bench、egoplan-bench2、embspatial-bench、enterpriseops-gym-aa、eva-bench、ewmbench、extractbench、finance-agent-v2-1、finbenchmark、fleurs、floras-50、frontierscience、frontierscience-research、gdp-pdf、genebench-pro、geneval、global-mmlu、global-mmlu-lite、graphwalks、handbook-md、hotpotqa、legalbench、libero-plus、livebench、liveclawbench、livekit-eot-bench、longmemeval、maniskill2、matbench-discovery、mathvision、memoryarena、meta-world、metr-time-horizon、mindcube、mls-bench、mmau、mmlu-prox、mmsi-bench、multi-if、mysterymechanism、nl2repo-bench、objectnav、ocrbench-v2、officeqa-pro-v2、online-mind2web、opendecisions、openeqa、pinchbench、pmpp-hard、pope、prbench-finance、prbench-legal、proactivevideoqa、pusht、r2r-vlnce、razavi-bench、rlbench、robocasa、rtaste、rxr、scanqa、scicode、scienceagentbench-verified、sealqa、simplebench、simpler、singlecellbench、spatialbench-verified、speed-bench、spreadsheetbench-v2-verified、sqa3d、sugarcrepe、swe-clar、swe-marathon、swe-marathon-v1-2、tau-voice、taxcalcbench、terminal-bench-4、terminal-bench-science-0-1、textvqa、tonebench、truematch、video-mme-v2、viewspatial-bench、vima-bench、voice-arena-dictation-bench、vstar-bench、warc-bench、webarena-verified、winogrande、wmt24pp
+- content/verification-baseline.json 移出 aime-2026、crossmodal-3600、docci、sealqa、viewspatial-bench。tests/content.test.ts 同步豁免名单数量 469、已核历史卡数 128 及精确指纹，未放宽校验。
+- 本地 docs/schema-phase-0/full-review/deep-611/ 生成 index.html、report.md、cards.csv、fields.csv、raw-match.json、changes.json 及同名 ZIP，保留历史快照。临时脚本、源文件、各组记录和测试日志在 .scratch/deep611/。
+- 两工作树分别通过 702 与 839 张内容校验。历史分支构建核对 776 页及 404，最后补证后重验内容及 440 项测试。对照前后主档指纹、样例和资产哈希无变化。看板 390 和 1440 像素宽交互、压缩包回读通过。未合并、推送、上线。
+
+## 2026-12-28 续查 702 张历史卡片中的十张
+
+- content/benchmarks/tau-bench/benchmark.json 更正数据划分、展示、复用边界和研究说明，明确三条零售开发任务和一条航空测试任务。对应 samples.json 的四条记录关联新增的 content/assets/licenses/tau-bench-mit.txt，取自 59a200c6 固定版本。静态解析四个任务数组并核对展示字段，未执行上游代码。
+- content/benchmarks/cruxeval/benchmark.json 更正展示范围为两条，samples.json 给第二条补上已有许可文件。逐字段核对固定 JSONL 前两行和许可文本。content/benchmarks/clinc150/benchmark.json 补登记原始数据文件为案例依据。未替换案例原文、成绩或前端。
+- content/reviews/ 下 tau-bench、cruxeval、clinc150、big-finance-benchmark、code-migration、tubelab、dataanalyticsbench、truthfulqa、vbench、aa-personalitybench 的 JSON 补 10 项事实与 2 项授权依据。AA 模型映射取自历史官方页面快照，当前页只复核回答及裁判信息。content/verification-baseline.json 移出以上十张，tests/content.test.ts 同步历史名单数量与指纹，剩余 474 张。无校验规则放宽。
+- docs/schema-phase-0/full-review/audit-702-followup/ 本地生成 index.html、report.md、cards.csv、fields.csv、changes.json 与同名 ZIP。保留上轮报告，当前 228 张七项全通过，1,873 项待补证。临时资料和核验脚本在 .scratch/next702。
+- 702 张、1,226 个案例校验通过，440 项测试通过。构建核对 776 页及 404，最后补 AA 历史模型名依据及移出豁免后复跑校验与测试。看板 390 和 1440 像素宽交互通过。未合并、未推送、未部署。
+
+## 2026-12-28 全站 702 张卡片分项复核
+
+在本地分支 codex/facts-91-cross-review 的既有工作区上处理。事实按定义、任务、规模、获取、案例、评分分别核实。复用范围独立审核。沿用原来通过的 2,847 项，六组覆盖其余 2,067 项，结合固定文件解析、原始资料与历史观察补查。只采纳有具体依据的结论。新增通过 182 项，1,885 项仍待补证。没有将缺证据认定为卡片错误。
+
+- `content/reviews/<id>.json` 共 139 份。逐文件变更字段列在 [核验说明](docs/schema-phase-0/full-review/audit-702/report.md) 末尾，逐项原因和依据见 [字段明细](docs/schema-phase-0/full-review/audit-702/fields.csv)。新增定义 15、任务 16、规模 29、获取 24、案例 47、评分 8、复用 43。仅更新核验状态、来源定位、实际观察、证据链接和必要的完成日期，保持卡片原主张与内容指纹不变。保留旧记录中未完成项的证据，补查观察放在报告中。原卡授权标签不变。
+- `content/verification-baseline.json` 只移出 aa-agentperf 和 aa-briefcase。`tests/content.test.ts` 同步更新历史完成数 113、剩余 484 及名单摘要，不变更判定门槛。全站七项通过 218 张，单算事实 233 张，复用说明已核 318 张。
+- 本地报告 `docs/schema-phase-0/full-review/audit-702/` 的 index.html 提供筛选与展开，cards.csv 对照 702 张，fields.csv 对照 4,914 项，changes.json 索引本轮增量，report.md 说明证据边界、τ-bench 和 CRUXEval 本地数量不一致及后续方向。同级 audit-702.zip 打包五个文件与 139 份增量记录。报告在既有忽略目录中，不参与网站发布。`.scratch/all702/` 保存临时脚本、比对结果和验证日志。
+- 重跑全站核验、数据校验、440 项测试与构建。702 张卡、1,226 条样例、22 份报告通过校验，构建检查 702 条重建记录、776 页及 404。对照处理前后指纹、样例计数和 234 次媒体引用的文件摘要，无内容变化。离线报告通过 390 与 1440 像素宽度的筛选、翻页和展开验收，导出无重复且 144 份归档文件完整。
+- 没有修改卡片正文、案例、模型分数、授权标签、前端或发布逻辑。没有实施全站像素回归、逐项重新联网或模型实跑，没有合并、推送或上线。
+
+## 2026-12-27 486 张待核历史卡片分项盘点与后续方案
+
+本轮只分析现有记录并输出离线资料。将定义、任务、规模、获取、案例、评分六项与 reusePolicy 分开统计，避免把缺授权当成事实错误。本轮没有签发核验结论，没有改动卡片、审核记录、历史名单、校验器或前端，未合并、推送或上线。
+
+- `docs/schema-phase-0/full-review/split-486/plan.md` 记录口径、原因、素材优先级、分批计划和验收。10 张仅余授权，417 张两线都有缺口，59 张只有非授权项待核。1,640 个非授权字段、427 个复用字段均为证据不足。
+- 同目录 `cards.csv` 按 ID 列出 486 张卡的事实组、授权标签、案例数量和优先标记。`tasks.csv` 提供 2,067 条唯一的卡片与字段组合、原始原因、旧观察、证据和主档链接。首批建议选 29 张仅剩一项非授权缺口的卡，以及 24 张授权已核、剩两项事实的卡，共 77 条事实任务。
+- 同目录 `index.html` 支持本地筛选和展开当前主张，标出旧观察混用授权词汇的记录，避免自动迁移结论。同级 `split-486.zip` 包含以上四份文件，便于离线查看。资料位于既有本地报告目录，未加入发布内容。
+- 本地核对使用 `.scratch/split486/` 中的临时采集、统计、页面模板和验收脚本，不参与项目构建。重算 review-status 与 finish-21 快照完全一致。486 条记录均通过 checkPendingReview 一致性检查；逐项验证导出集合、字段数量、缺口原因和归档完整性。Chrome 在 390 和 1440 宽度验证筛选、翻页、展开与溢出。未重新访问外部原文或判断授权有效性，未执行生产构建。
+
+## 2026-12-27 补查 21 张各差一项的历史卡片
+
+以 resolve-18/latest 历史记录为起点，复用原先通过的 126 项。六组补查和本地复核仅针对剩余 21 项，核实来源正文、站内原始字段与组合案例取值。11 张完成，10 张复用范围仍待确认。原有 597 张现有 111 张整卡完成，2,112 项通过、2,067 项证据不足，登记的分歧为零。全站 216 张整卡通过、486 张待核、零缺档。
+
+每行都更新了 `content/reviews/<id>.json` 的单项主张、证据定位、结论及相应指纹。完成记录的 reviewedAt 按现有规则绑定主档 verifiedAt，待核记录留空，实际补查日为本节日期。其余文件在 `content/benchmarks/<id>/`。未改模型、成绩、样例原始字段、素材或前端。
+
+| ID | 另改文件 | 原因和影响 | 核验 |
+| --- | --- | --- | --- |
+| 3dsrbench | benchmark.json、samples.json | 区分问答标注和 HSSD 配图，收窄图注。配图适用条款待核。 | 待补证 |
+| aa-tts-controlled-voice | benchmark.json | 盲选随机的是音频展示顺序，删除随机抽题的推断。 | 通过 |
+| aime-2025 | benchmark.json | 限定厂商工具及采样设置，未推断各自试卷覆盖范围。 | 通过 |
+| arena-document | 无 | 核实文档榜单拟合、普通版和风格校正版，保留原文。 | 通过 |
+| arena-text-to-image | benchmark.json | 区分相对评分与可能的名次范围，补榜单来源。 | 通过 |
+| artificial-analysis-coding-agent-index-v2-1 | 无 | 核实跨卡展示 Terminal-Bench 4.1 的首题，保留原文。 | 通过 |
+| browsecomp | benchmark.json | 区分外部模型的浏览能力和评测器的输入、输出。 | 通过 |
+| cmmlu | benchmark.json | 移除“只有本地人”这一绝对判断，补题型和学科依据。 | 通过 |
+| draco | 无 | 核实真实用户请求的加工过程及四维评分，保留原文。 | 通过 |
+| fmr-bench | benchmark.json | 仅写发布稿和模型卡披露的真实任务与报告范围，删除交付代码的推断。 | 通过 |
+| libero-pro2 | benchmark.json | 增补官方适配器接口，区分评测输入和训练记录。 | 通过 |
+| livecodebench-pro | benchmark.json | 说明三题保留完整示例输入输出数值，补条款来源。未确认数值复用范围。 | 待补证 |
+| medscribe | benchmark.json | 说明本地保留的医生发言与中文转述，区分数据生成方法和单例类型。 | 待补证 |
+| mmmu | benchmark.json | 补教材出处。前两表可对照 OpenStax，第三表上游及前两表使用条件未核清。 | 待补证 |
+| mmmu-pro | benchmark.json | 明确固定分片数据与四张题图的授权区别，不将教材线索当授权证明。 | 待补证 |
+| mrcr-v2 | benchmark.json、samples.json | 把目录许可与外部 CSV 分列，修正四条样例许可文案。 | 待补证 |
+| odysseys | benchmark.json、samples.json | 补固定仓库许可，注明题面及验收条件适用性待确认，复用状态改为未知。 | 待补证 |
+| simpleqa | benchmark.json | 复用两份 CSV 复算记录，补上已登记的 Verified 数据来源，规模数字不变。 | 通过 |
+| swe-bench-multilingual | benchmark.json | 区分项目代码许可和四条 Druid 完整问题、一条 Three.js 首句，复用状态改为未知。 | 待补证 |
+| swe-bench-multimodal | benchmark.json | 区分案例短引和动图外链，固定数据及原问题片段授权待核，复用状态改为未知。 | 待补证 |
+| tau2-bench | benchmark.json、samples.json | 核对三类任务的五条记录，区分仓库、论文和数据声明，复用状态改为未知。 | 待补证 |
+
+- `content/verification-baseline.json` 只移除上述 11 张。同步收紧 `tests/content.test.ts` 的数量和 SHA-256，保留原校验规则。
+- 3DSRBench、MMMU、MMMU-Pro、MRCR v2 在保留原始素材的情况下，试设 unknown 均被既有原始案例校验拒绝。保留原主档 permitted 与素材，补明未确认的边界，四张仍在待核名单中。前端仍可能显示“可按许可使用”，本轮不能据此放行。其余四张改为 unknown 的卡片在比较页和详情页按未知显示，依赖许可的提交入口随之受限。另两张维持 restricted。
+- 新增 `docs/schema-phase-0/full-review/finish-21/` 内的 index.html、review.json、screens/<id>-{1440,390}.png 及 latest/{index.html,queue.json,stats.json,status-all.json}。同级 finish-21.zip 包含上述文件和 21 份核验记录。保留旧报告供比对。
+- npm run validate 通过 702 张卡、1,226 条样例与 22 份报告。npm test 440 项通过。npm run build 含类型检查、702 条重建记录、776 个静态页面与 404 校验。初次检查时构建替换资源，两个页面未通过。构建结束后完整重跑 42 次页面检查，标题、简介、目标正文、横向溢出及页面脚本异常均通过。对照页在两种宽度验证筛选、搜索、展开和本地链接，验证压缩包完整性。未做全站像素回归，未运行模型，未合并、推送或上线。
+
+## 2026-12-27 复核 18 张历史卡的 21 项分歧
+
+基于本地 codex/facts-91-cross-review 的已有未提交改动，先保存 18 张卡、原始案例和审读记录快照，再由主线程和 6 个 GPT-6.2 Sol Medium 分组比对论文、固定发布文件、源码和本地样例。原 21 项分别纠正文案、归属、引用或并列不同统计来源。确认的是新表述的依据，部分外部资料之间的差异及独立授权范围仍未解决。
+
+表中内容文件都位于 content/benchmarks/<id>/。每行另有 content/reviews/<id>.json，按受影响的字段更新主张、来源定位、观察结果、核验状态及整卡指纹。已通过记录绑定原主档核验日期，本次复核日期见本节。未改动样例的 ID 与 raw、成绩和模型记录。
+
+| ID | 变更文件 | 原因、处理和影响 | 整卡状态 |
+| --- | --- | --- | --- |
+| aa-3d | benchmark.json、samples.json | 举重场景改用首发页同题的两条作品直链，模型名与首发记录一致。 | 通过 |
+| gaia | benchmark.json、samples.json | 创题示例来自论文附录 D 表 1，去掉 MIT 验证集样本误标。示例再发布许可仍未知。 | 通过 |
+| gpqa-diamond | benchmark.json | 补上专家校验的例外。第二位专家答错并能说明失误或理解作者解释时，题目仍可能入选。 | 通过 |
+| math-500 | samples.json | 第三题的中文难度由 Level 1 改为 Level 3，题目与答案原样保留。 | 通过 |
+| mcp-atlas | benchmark.json | 论文完整基准为每题 6–37 个工具，固定公开集实测为 7–37 个。 | 通过 |
+| swe-bench | benchmark.json、samples.json | 四条 Astropy 案例均保留完整问题陈述字段。分别说明工具、源码和问题文字的权利范围。 | 通过 |
+| swe-bench-verified | benchmark.json、samples.json | 四条固定测试记录的问题陈述字段均完整保留。第三方问题文本的许可仍未确认。 | 通过 |
+| terminal-bench-2 | benchmark.json | 2.0 的 89 个任务目录位于仓库根下，2.1 才位于 tasks/。去掉缺少依据的训练集说法。 | 通过 |
+| datacenterbench-tier-1 | benchmark.json、samples.json | 补充旋钮任务里的购买链接与手册短引。插接任务是将手机充电器插入插线板，按最终贴合程度判分。 | 通过 |
+| paperbench | benchmark.json | 作答者从论文和补充材料出发，作答时看不到评分细则。执行与评分发生在提交之后。 | 通过 |
+| swe-bench-pro | benchmark.json、samples.json | 按样例清单更正为四个仓库、三种语言，分别列出四个基线提交及实际收录的完整字段。 | 通过 |
+| tau2-bench | benchmark.json、samples.json | 电信 3 条、零售与航空各 1 条，共 5 条。区分字段节选与完整记录。 | 待核 reusePolicy |
+| erqa | benchmark.json | 脚本删除所有英文句点，因而 .A 与 A. 都能匹配 A。仅改说明。 | 通过 |
+| bi-dexhands | benchmark.json、samples.json | 论文正文写 40 维，表 19 的索引为 0–51。固定实现的单智能体为 52 维，双智能体各 26 维。 | 待核 reusePolicy、metric |
+| dense200 | benchmark.json | 论文写 109 类。固定检测标注实数为 108 类、200 张图和 18,245 个框，分别引用。 | 待核 dataAccess、reusePolicy、sampleAccess、metric |
+| libero-pro2 | benchmark.json | README 为 1,646，论文为 1,648。另列公开目录、基线和训练演示的实际计数。 | 待核 taskContract |
+| linuxarena | benchmark.json | 同一版 v2 的网页摘要列 1,671 / 184，PDF 与官网列 1,667 / 185。按来源分别标示主、副任务。 | 待核 sampleAccess、metric |
+| roboeval | benchmark.json | 首页与固定版 README 均列 30 种变体，任务文档写 28，其表格加总为 32 且有重名。并列出处。 | 待核 officialDefinition、taskContract、dataAccess、reusePolicy、sampleAccess |
+
+- 新增通过 21 项原有分歧和 11 项补证，另外更新两项已通过的主张及 RoboEval 的许可缺口说明。RoboEval 挑战规则与仓库许可文字的适用范围仍需确认。首页演示视频没有独立转载证据，保留原卡与样例，未批准该复用项。未放宽发布校验。
+- content/verification-baseline.json 删除 12 个七项均通过的 ID。tests/content.test.ts 同步将剩余数量和固定 SHA-256 收紧为 497 项。原 597 张已有 100 张完成，2,101 项通过，2,078 项仍缺证。全站 205 张通过，497 张待核，全部已有记录。
+- 新增 tests/legacy-review-corrections.test.ts，交叉检查 MATH-500 同题难度、τ²-bench 的三个领域与案例数量、SWE-bench Pro 仓库和语言数、PaperBench 的输入条件、LinuxArena 同一版本摘要与 PDF 的分列来源。
+- 本地 .scratch/resolve18/ 保存修改前快照、分组核实、复算、记录整合及浏览器验收脚本与日志。docs/schema-phase-0/full-review/resolve-18/ 保存交互式逐项对照、results.json、screens.json、screens/ 下 36 张截图和 latest/ 下的 597 张更新清单、全站状态及缺口。原 reuse-597 报告保留为历史快照。resolve-18.zip 包含本轮报告和 18 份核验记录，61 个文件通过 CRC 检查。
+- 验收通过。npm run validate 覆盖 702 张卡、1,226 条样例和 22 份报告。npm test 通过 440 项。npm run build 通过类型检查、702 张内容还原、776 个静态页面及 404 校验。18 张卡分别在 1440 和 390 像素宽度核对标题、摘要、指定修正文字、页面宽度及脚本错误，36 次通过。首轮误将 SWE-bench Verified 的主档摘要用作页面预期，已按既有专用简介优先级纠正验收脚本，未改前端。对照页搜索、状态切换、展开和跳转已在两种宽度验证。未做全站像素差分或模型复跑。
+- MATH-500 的 OpenAI 及镜像固定文件 SHA-256 相同，前三条全部保留字段匹配。ERQA 固定 TFRecord 第 0、4 条的题型、问题、选项标签、视觉索引和 JPEG 字节与本站一致。未提交、推送、合并或上线。
+
+## 2026-12-27 复用历史证据，建立 597 张卡的逐项记录
+
+本轮以本地 bcfff511 及此前工作区为起点。旧报告按五组或更小的事实审读，不能直接覆盖当前七组主张。对照了 12 月 11 日四批记录（30、50、70、428 张，共 1,796 项），以及本批 597 份初审、189 份二读和后续交叉检查。78 张卡的主张在初审后有过变化。先按 ID、原始版本、主张、来源位置和可读证据匹配，使用旧材料与固定文件补查缺口。分组补查由 6 个 GPT-6.2 Sol Medium 执行，部分接近完成的记录跨组复查。未对所有字段进行两次独立联网核查。
+
+| 修改文件 | 原因及影响 |
+| --- | --- |
+| content/reviews/ 下 597 个原豁免 ID 对应的 JSON | 每张保留完整七组主张、已定位的证据、观察结果、状态与原因。对应 ID 清单见下方 stats.json 的 full 与 pending。共 4,179 项，549 项直接复用旧记录，1,520 项专项复核确认，2,089 项证据不足，21 项存在分歧。后两类都没有签为通过。 |
+| content/verification-baseline.json | 88 张完成全部项目并移出豁免，509 张保留待核记录。其余 105 份原正式记录本轮未变。全库共 193 张整卡匹配，509 张待核，无缺记录。 |
+| scripts/new-card-review.ts、scripts/review-status.ts | 只读命令逐字段返回 outstanding。待核记录核验日留空，未决项允许缺少证据链接并必须写原因。已通过项仍校验登记来源、内容、规模数字。发布沿用原严格条件，不接受待核记录。 |
+| tests/content.test.ts、tests/review-status.test.ts | 将原豁免名单的数量和 SHA-256 固定为删除 88 项后的严格子集。新增待核记录及整批核验测试，覆盖缺证、错引、未决记录被正式校验拒绝和七项原始内容一致性。 |
+| README.md、README_ZH.md、本地 docs/CONTENT_MAINTENANCE.md | 说明复用、补证、争议、退出豁免和只读命令的边界。 |
+| 本地 docs/schema-phase-0/full-review/reuse-597/ | index.html 支持逐卡浏览、按状态与字段筛选、查看原文及旧核查线索。summary.md 说明结论与 18 张卡的 21 项分歧。queue.json、stats.json、status-all.json 分别保存逐卡缺口、本批分组和全站状态。同级 reuse-597.zip 包含以上资料及 597 份新增记录。 |
+| 本地 .scratch/reuse597/ | 留存原卡指纹、历史资料索引、取证缓存、工作组材料、补查与校验程序、试算记录和构建日志。仅供核查，不随网站发布。 |
+
+本次补查访问了 839 个公开说明或许可入口，其中 807 份取得可分析正文。只把可用内容作为进一步判断的材料。已核验的数字来自既有明确核对结果或独立文件、原文统计。未决项中的旧观察和关键词提示仅供追查。待核卡里 27 张只缺一项，36 张还没有一个字段达到整项确认要求。没有把这些缺口计为卡片错误。
+
+首次验收时统一改核验日期使 5 项历史日期断言失败，另外 1 项规模异常诊断顺序回归。已恢复原卡日期和数字诊断顺序。初次构建期间恢复来源日期，触发 MMMLU 还原对比失败，随后在固定输入上重新验收。本次核对日期为 2026-12-27，完成记录的 reviewedAt 沿用对应卡片 verifiedAt，未完成记录保持空值。全部 597 个内容指纹与本轮开始时相等。卡片正文、样例、日期、模型成绩、前端和部署配置均无本轮净改动。没有提交、推送、合并或上线。
+
+最终验收通过。npm run validate 覆盖 702 张卡、1,226 条样例与 22 份报告。npm test 的 437 项均通过，无跳过。npm run build 通过类型检查、702 张内容还原、776 个静态页面和 404 校验。对照页在 1440 与 390 像素宽度验证检索、状态和字段组合筛选、翻页、展开原文及页面宽度。压缩包 602 项读取及 CRC 校验通过。
+
+## 2026-12-27 复判后修正四张卡并提供只读核验清单
+
+本轮以本地 bcfff511 及工作区已有改动为起点。对照具体来源，只修改以下四张。其余五项争议或编辑建议保留原文。没有调整模型成绩、分类、前端展示逻辑、部署设置和历史豁免名单。
+
+| 文件 | 原因与修改 | 影响 |
+| --- | --- | --- |
+| content/benchmarks/molmospaces/benchmark.json | 论文表 2 的 MSProc 三个子集为 10k、1k、1k，修正总数为 12,000。按 PickTask 源码补齐仅接触机器人和抬升高度等于阈值的条件 | 区分场景集合，避免误判边界成功 |
+| content/benchmarks/webtailbench-2/benchmark.json | 补录固定版本的 Fara 复现说明。明确过程评分达到 0.8 即通过，单列结果判定 | 仅限定该配置的过程通过率 |
+| content/benchmarks/datacenterbench-tier-1/benchmark.json | 补录 keypad 任务规则，同步摘要、任务输出与评分说明 | 数字键盘按显示器日志判分，模型裁判复核，保留十题和三次试验的汇总口径 |
+| content/benchmarks/modal-bench/benchmark.json 和 samples.json | 对照固定提交 6381059 的 modal-001 清单，区分微调通过比例、四项对数衰减和耗时线性衰减。同步评分图标题和注释 | 保留原始样例和六项权重 |
+| content/reviews/modal-bench.json | 重新核对评分函数和样例说明，更新 metric 主张、核验位置、结论、日期和整卡指纹 | 其他六组结论与证据保持原样。另三张仍为历史卡，未代签全卡记录 |
+
+四张的 verifiedAt 更新为核验日，已有 updatedAt 的三张同步更新。
+
+- scripts/new-card-review.ts 共用发布视角的主档与样例读取，逐项对比七组主张，单列核验日期，并还原已知字段后检查整卡指纹以提示其他差异。保留原 checkReview 发布要求。
+- scripts/review-status.ts 和 scripts/content-cli.ts 增加 npm run content -- review-status [id]，按记录匹配、历史豁免、非豁免缺记录和需复查分组。命令只读，无联网、自动核准或回写操作。
+- tests/review-status.test.ts 新增两个回归用例，覆盖多字段变化、日期、排序、样例、豁免、缺记录、损坏记录、单卡读取与发布拦截。
+- README.md 说明命令与局限。本地 docs/CONTENT_MAINTENANCE.md 修正目录示例并记录复核方法。docs/schema-phase-0/full-review/ 下的 review-status.md 汇总修订、出处、截图和 67 张卡上 108 条单链接主张，review-status.json 列出所有 ID，review4-pages/ 保存八张评分区截图。.scratch/review-next/ 存放临时核验脚本、测试日志和前后清单。上述本地资料未纳入发布包。
+- 更新记录前 104 份一致，1 份正确标记评分、日期与其他差异。更新后 105 份共 735 项匹配，597 张历史豁免，非豁免缺记录 0 张，待处理记录 0 份。这是本地记录一致性检查，未对全部主张重新联网，也未重跑模型。
+- npm run validate 校验 702 张公开卡、1,226 个样例、22 份报告。npm test 通过 435 项。npm run build 通过类型检查、702 张数据重建、776 个静态页面和 404 验证。检查四张构建详情与样例，在 1440 和 390 像素视口验收标题、摘要、评分关键语句、页面宽度和脚本错误，8 次通过。未做全站像素差分。未提交、合并、推送或上线。
+
+## 2026-12-27 对 611 张审核中 9 条需修正结论的复判
+
+- 针对上轮结论的可信度，对照 9 张卡片原文、历史提交、此前全站审读、两路核查记录和可定位的一手资料。9 份卡片自 97888968 未变。原先的两路通常检查不同主张，不能将两份审读记录视为同一事实的双重确认。
+- 本地新增 docs/schema-phase-0/full-review/recheck-9.md，逐项记录卡片说法、对照出处、计数、反例和影响。4 张优先核正数据或评分规则，3 张限定表述，1 张样例重复。LinuxArena 的 arXiv 同版摘要页和 PDF 存在差异，撤回上轮直接判错。旧报告保留历史记录，9 张的判断以补充复判为准。
+- 临时复算脚本 .scratch/audit611/recheck9.py 和 .scratch/audit611/recheck9/ 保存来源摘要、文件指纹和复算结果。重新统计 DISPLIB 三个实例和 FinSearchComp 固定文件。仅更新本地审核说明及根目录 UPDATE_LOG.md，未修改卡片、上轮报告、前端或部署，未提交、合并、发布。
+
+## 2026-12-27 修订 15 张评测卡、交叉查证 5 张并审核其余 611 张
+
+本轮以本地 bcfff511 为基线。只修改以下 15 个目录的 benchmark.json 和表中列出的 3 个 samples.json。路径前缀为 content/benchmarks/。未改动样例的 ID、原始内容、出处、卡片分类、指标方向、前端组件、测试、构建和部署配置。
+
+| 目录 | 修改原因及内容 | 对读者的影响 |
+|---|---|---|
+| refspatial-bench | 修正版本、数据简介、规模和扩展集说明。按题干和对应图像、掩码去重，Unseen 重列定位 21 题、放置 56 题 | 分清 277 条分组记录与 200 道独立题 |
+| aishell-4 | 恢复会议语料的多任务定位，补全 Qwen-Audio-3.1-Jev-Tiny 型号与输入、输出及指标条件 | 将 160 毫秒的 VAD 步长限定到对应评测 |
+| ewmbench | 修正首屏、任务与评分边界，区分无效真值与预测，HSD 对距离取倒数再归一化。samples.json 同步改解读 | 避免将局部缺失解释为整段视频零分 |
+| frontierml-synthetic-sciences | 区分私有题面和匿名单题分数、15 题与 25 题榜单。无可靠首发快照，改用核验日的官方报告，samples.json 同步对照三项任务页说明 | 避免跨题集、跨快照比较 |
+| shift-crash | 分开介绍模型可预测的物理量和对照试验报告的位移、折角误差 | 不再将对比范围解释为模型输出限制 |
+| aa-video-t2v、aa-video-i2v | 分别对照 v2.1 的生成与投票章节。1080p 不可用时向下选最高档，移除未取得同版证据的帧率、种子及 8 秒投票条件 | 两个视频评测的首屏、环境、盲评和分池说明一致 |
+| aloha | 增加固定双臂真机示例，限定移动底盘与移动任务评分条件 | 区分固定式与移动式真机 |
+| crit-bench | 只修正首屏概述，按分析题与虚拟环境交互题区分核验对象 | 保留原例和引用，避免将状态核验扩大到所有题 |
+| habitat-3 | 分开找人跟随和两件物品的协作整理，补 SPS 及碰撞率的适用条件 | 任务与各自指标可对应 |
+| omniparsebench | 标明数据 v1.0 与评分器 v1.7.0，补官方新版规模及不可比说明 | 保留固定数据快照，避免误套新版数字 |
+| pusht | 区分像素和状态观测、严格大于 0.95 的成功条件、指定模型 500 回合的运行统计 | 不再将一次跑分作为所有评测的固定要求 |
+| realsi | 补充 VIP 计算分母、每方向人评 4 段与自动评价 10 段、时延及指标方向 | 质量与时延按各自样本范围解释 |
+| robopro | 修改首屏和版本行，四个场景合计 80 项，保留计划数与仓库记录数 | 避免误读为 320 项 |
+| where2place | 对照原题与脚本修正坐标和判分说明，samples.json 标明展示 PNG 及计分 JPG | 明确坐标重排和掩码来源，保留原题和图片 |
+
+### 审核边界与发现
+
+- 五张只查证。BankerToolBench 的 v1.0 评分实现严格大于 0.8，Bi-DexHands 的 Lift Underarm 在固定实现为 52 维。RoboEval 指定清单 32 个具名变体与其他文档的 28 或 30 并存。Dense200 公开标注 108 类与论文 109 类、FutureSim 题号 891998 的不同时间字段仍需分来源引用。
+- 从 702 张中剔除前一批 91 张，611 张按通用分类与 ID 排序，递归分半取中点至单张。12 组 gpt-6.2-sol medium 分工交叉审核。任务与评分两路合计 1,222 份记录，可引用同一公开原件。每张只查若干主张，未重跑模型。只记录问题，不改这 611 张卡。
+- 按单卡主结论计，9 张需修正、6 张补条件、5 张版本提示、3 张来源差异、4 张待核实、35 张分类建议、549 张抽查项相符。复判包括区分实测覆盖与发布门槛、具身专题与通用分类、历史快照与当前榜单。新发现保留在审核报告。
+- 检查 1,071 条样例的编号、重复内容、来源、许可字段及本地许可路径。选取 479 个结构化文件，其中 421 份提取计数，覆盖 264 张卡。其余 41 份读到对象但没有可直接比较的计数，17 份因体积、连接、访问或格式原因未读完。按卡片和样例 ID 联合去重后有 269 条样例命中源文件原文片段，154 张卡有数字匹配，均只作为复审线索。FinSearchComp 原始文件 635 题中指定编号出现 1 次，本地两条样例的原始内容相同。
+- 本地工作文件在 .scratch/audit611/，包括派单清单、分组记录、来源文本、计数、汇总及验收脚本与输出。docs/schema-phase-0/full-review/ 下的 audit-611.html、audit-611.json、611-pages/ 和 audit-611.zip 是本地忽略的报告、结构化明细、截图与离线包，不参与站点发布。
+
+### 本地验收
+
+- npm run validate 验证 702 张公开卡、1,226 条样例、22 份报告。PushT 首轮因表达式写作百分比触发既有小数断言，恢复为“严格大于 0.95（95%）”后复测。npm test 433 项通过，未跳过。GSM8K 对照固定原件的 13 项专项检查通过。
+- npm run build 含类型检查，验证 702 条构建记录、776 个静态页面及 404。全站重新核对 12 项数据传递和文件存在性，未发现差异。14 张首屏文字有变化，RefSpatial-Bench 修订集中在版本与数据区。15 张各按 1440 和 390 像素宽度渲染，30 次标题、首屏文案、横向溢出和运行错误检查通过。未进行全站像素差分或线上验证。
+- 本轮更新根目录 UPDATE_LOG.md，保留之前的本地记录和已有 GLOSSARY.md。交互报告已在 1440 和 390 像素宽度验证列表、搜索、筛选、排序、截图文件及展开布局。未提交、推送、合并或上线。
+
+## 2026-12-27 91 张评测卡二分抽查与来源复核
+
+- 此次仅核查，版本范围为 392f449a 至 bcfff511 的 91 张卡。对 16 个通用分类按分类 ID、卡片 ID 排序，分段取中点，左右分支全部保留，七层核查 1、2、4、8、16、32、28 张。每卡分开审读任务与样例、评分与适用条件，合计 182 份记录。对分歧再查原材料、卡片全文和前端实际分类。多路查阅可能使用同一出处，复核不代表所有字段或模型分数均已验证。
+- 7 张需纠正。RefSpatial-Bench 的 277 条分组记录按题干、图片及掩码匹配后为 200 道独立题。AISHELL-4 需区分会议语料和具体 VAD 模型。EWMBench 需区分真值跳过和预测记零。FrontierML 的私有题也有匿名单题分。SHIFT-Crash 需区分模型输出和比较指标。AA-Video-T2V 与 AA-Video-I2V 的分辨率回退都应按官方 v2.1 向下选档。
+- 8 张建议补充条件，涉及 ALOHA、CritBench、Habitat 3.0、OmniParseBench、PushT、RealSI、RoboPRO、Where2Place。BankerToolBench、Bi-DexHands、Dense200、FutureSim、RoboEval 共 5 张存在边界、时间或来源口径待确认。AgentForgetBench、BRIGHT、LiveKit EoT、M-GATE、RoboProcessBench 共 5 张仅提分类建议。另 66 张未在抽查项发现问题。每张按主结论统计一次。
+- 本地对照 content/benchmarks、dist/details、dist/samples 和静态详情页。702 张的 12 项数据传递与文件存在性检查无差异。另有 13 张首屏介绍与通用字段不相同，其中 10 张栏目文案也有差异。本批仅 RoboQuest 命中，确认使用自定义首屏。其余 611 张未做本轮逐卡联网审读。
+- 本地忽略目录 .scratch/bisect91/ 保存二分顺序、两路逐卡取证、复算和验收脚本。docs/schema-phase-0/full-review/ 下新增本地报告 bisect-91.html、结构化明细 bisect-91.json 和全站静态对照 bisect-91-local.json。报告内含 77 条去重映射。用本机 Chrome 在 1366 和 390 像素宽度分别验证 91 张、182 条审读、77 行映射、分类筛选、搜索、重置与排序，展开后无横向溢出。未验证所有外部链接的后续可用性。
+- 本次仅在根目录 UPDATE_LOG.md 补充审核说明。未修改卡片、审核准入记录、前端、构建或部署配置，报告不随站点发布，未提交、合并或上线。
+
 ## 2026-12-27 91 张 Benchmark 联网交叉复核与首屏文案修订
 
 - 基线为 main 的 392f449a。91 张各由两位 Agent 独立打开一手来源，51 张另做第三方查证。按 gpt-6.2-sol、medium 参数分批派发 20 位 Agent，累计 233 份结论。多位审读者可以核对同一官方材料，不将其计作多份独立出处。
@@ -105,6 +359,19 @@
 
 - 验收通过整库校验、433 项自动化测试、生产构建与 38 项浏览器回归。比较 702 份详情和 581 份样例的发布文件指纹，改动集中于 91 份详情和 3 份样例。Chrome 以 390 与 1440 像素宽度对照修订前后首屏，检查页面错误、资源返回、标题与横向溢出。文案和换行允许变化，不要求图片逐像素相同。
 
+## 2026-12-27 事实修订草案整理与线上部署只读核查
+
+- 新增本地 `docs/schema-phase-0/full-review/facts-91.html` 和 `facts-91.md`，方便逐卡判断是否采用草案。列出 91 张卡的问题、改法和依据，交互页对照原卡与候选 JSON 共 233 处路径差异，保留复核记录和出处。沿用前轮证据，本次抽查部分原始来源。13 张需重读的卡已包含在内，原卡均通过已有审读校验，草案涉及 21 项主张变化，不能沿用旧记录。
+- 新增同目录 `deployment-check.md`，记录国内站、镜像、Coolify 容器与主机只读核查结果。国内站 702 份详情和 581 份案例的 SHA-256 匹配，781 份 HTML 静态文本一致。另列构建字节差异、保留的错误页和验证文件、重复文件约 336 KiB 及 Docker 镜像回收估算，未调整服务或清理文件。
+- 本地 `.scratch/full/` 中的 `notes185.txt`、`reviews185.ts`、`claims185.json`、`report185.py`、`template185.html`、`test185.mjs` 用于归纳草案、计算审读变化、生成和验证报告。`compare185.py`、`hash185.py`、`hash185-result.json`、`server185.sha`、`html185.py`、`visible185.json` 用于核对文件清单、摘要与文本。重复量以服务器实际文件字节数为准。
+- 用本机 Chrome 在 1366 和 375 像素宽度验证筛选、搜索、锚点、233 处差异及 289 个本地链接，展开全部内容无横向溢出。仅更新本地报告、临时核查材料与本日志。未修改业务代码、卡片、审读记录或线上配置，未提交、发布。
+
+## 2026-12-27 全量结构重构正式发布
+
+- 用户确认本机预览后，合并 PR #185 至 `main`，提交 `392f449a`。合并结果与预览分支 `44348c98` 的文件树一致，本次发布操作只在本地 `UPDATE_LOG.md` 补记结果，未修改业务文件。91 张事实修订草案仍独立保留。
+- 国内站发布任务 52046185371 与 GitHub Pages 任务 52046185314 均成功。两个站点均已切换到新版 Arena 详情，线上详情 JSON 和 GSM8K 案例 JSON 的 SHA-256 均与本地构建一致。
+- 发布后核查两站首页、具身、媒体、专用与性能目录、Arena 与 GSM8K 详情及 Arena 引用的 11 个静态资源，均返回 200。两站站点地图各 776 项，地址前缀正确，日期与验收版本一致。
+
 ## 2026-12-27 全量迁移验收结果与内容审核边界
 
 - 本次仅补充 `UPDATE_LOG.md` 的验收结论。结构与工具截至 `04f58d10`，主分支基线为 `ca282918`，未合并、未发布。702 个独立目录含 581 份案例文件、1,226 个案例。迁移前后语义对照无未解释差异。
@@ -137,17 +404,27 @@
 
 ## 2026-12-27 · 集中管理品牌、分类和标签字典
 
+- 6e82174 验收已通过。40 项本地定向测试及 GitHub Actions 51988779078 成功。比较字典迁移前后 2,094 份生成文件摘要和 776 个页面日期，全部一致。刷新本地 `docs/schema-phase-0/` 下的 README.md、pilot-files.html、pilot-visual/README.md、six-pilot-review.zip 及 `pilot-visual/run-2026-12-26T18-23-33-261Z-38540/` 报告，文件浏览器可定位到三个字典，压缩包 126 项通过校验。六卡共 24 组截图与主线基线差异为零。PR #185 保持草稿，未发布。
+
 - 将 `content/brands.json`、`content/categories.json` 和 `content/pilot-tags.json` 原样迁入 `content/dictionaries/`，分别命名为 `brands.json`、`categories.json` 和 `tags.json`。品牌图片仍在 `content/assets/logos/`。标签字典继续服务六张试点卡，其他卡片不迁移。
 - 更新 `scripts/content-pipeline.ts` 的读入和校验提示、`scripts/pilot-entry.ts` 的标签引用和 `tests/content.test.ts` 的测试目录。保持构建输出、前端读取路径和发布 URL 不变。
 - 更新 `scripts/sitemap-dates.ts` 和 `tests/sitemap-dates.test.ts`，按 Git 历史追溯分类字典实际修改日期，避免仅改路径就刷新所有目录页。已验证字典原样迁移、后续编辑日期和 702 张卡内容校验。
 
 ## 2026-12-26 · 案例随评测归档，Logo 集中维护
 
+- 本地验收材料同步至 671cd5f。更新 `docs/schema-phase-0/README.md`、`pilot-visual/README.md`、`pilot-files.html` 和 `six-pilot-review.zip`。本轮截图保存在 `pilot-visual/run-2026-12-26T17-12-01-903Z-43800/`。复核 93 项浏览内容、12 个媒体和 Logo 预览、24 组截图及 124 项压缩包完整性。383 项 Node 测试、11 项 Python 测试和 GitHub Actions 51981426811 通过，PR #185 继续保持草稿。
+
 - `content/benchmarks/` 下的 3dsrbench、arena、gsm8k、libero、pipecat-stt-benchmark 从 benchmark.json 移出案例，新增同目录 samples.json。17 条原始案例、采集日期、中英文讲解随卡维护。没有独立案例的 Harness 不建空文件。将 3DSRBench 图片、LIBERO 视频和首尾帧、Pipecat 音频共 5 份专属素材从 `content/assets/` 移至对应卡的 `assets/`。保留公共 `content/brands.json`、`content/assets/logos/`、许可正文与其余 696 张卡的路径。
 - `scripts/pilot-entry.ts`、`pilot-samples.ts`、`content-pipeline.ts`、`new-card-review.ts`、`verify_gsm8k.py`、`verify-public-output.ts` 改为分文件校验和发布。检查案例状态与文件一致性、双语案例 ID、附件地址冲突与目录边界，保持线上媒体 URL 不变。GSM8K 核验分别记录主档和案例文件摘要。`scripts/sitemap-dates.ts` 跟踪案例与专属素材变动。
 - 更新 `tests/fixtures/benchmark.ts`、`tests/content.test.ts`、`tests/pilot-entry.test.ts`、`tests/pilot-samples.test.ts`、`tests/sitemap-dates.test.ts`、`tests/test_verification_records.py` 和 `tests/test_verify_gsm8k.py`，核对两份输入、许可和标识归属、媒体落盘、内容校验和历史日期。构建验证 702 条记录、776 个静态页与 404。六卡桌面和手机共 24 组截图与主线基线一致。未上线或全量迁移。
 
+## 2026-12-26 · 六卡试点文件浏览
+
+- 新增本地 `docs/schema-phase-0/pilot-files.html`。便于不依赖编辑器查看 ca28291 至 a3fd049 的 58 项 PR 变化，包含已移除的原主档和本次日志差异，另带 11 份内部成绩索引及 GSM8K 详情和案例两份公开构建样本。支持按路径筛选、切换旧新文件、定位 JSON 字段和保存文件。已在浏览器逐一打开 71 项，验证新旧主档跳转、字段定位和模型索引筛选。仅更新本地浏览材料与日志，未修改分支提交、应用、数据或部署。
+
 ## 2026-12-26 · 六卡结构迁移试点
+
+- 本地交付记录。草稿 PR #185 最新提交 a3fd049 已通过 GitHub Actions 51971116326，本机复测 38 项布局检查全部通过。更新 `docs/schema-phase-0/README.md` 和 `pilot-visual/README.md` 指向最终报告 `pilot-visual/run-2026-12-26T15-43-15-580Z-43876/`。其中包含交互页、环境和像素统计以及两版截图和差异图。逐组切换验证 24 组图片可解码，未发现页面 JS 错误。新增本地 `docs/schema-phase-0/six-pilot-review.zip`，含完整报告、前后主档、试点成绩源及内部双向索引等 113 个文件，已通过 ZIP 完整性检查。未合并、未发布、未全量迁移。
 
 - 复核 281c2aa 的构建，702 个 ID 的目录顺序、收录日和检索文本一致，581 个案例包和 792 个静态资源摘要一致。781 份 HTML 的路径、去脚本样式后提取的正文及锚链接无差异。对照 ca28291 和候选构建，在媒体解码稳定后检查 24 组全页截图，98,796,060 像素中 0 个差异。382 项 Node 测试、11 项 Python 测试、38 项本地布局测试通过。
 - GitHub 首轮布局回归中，首页远处标识在水合后失去节点引用。修改 `tests/browser/layout.test.ts`，先记录未加载标识对应的卡片地址和序号，滚动与解码时重新定位同一张卡的标识，保留首批请求数和图片指纹检查。未更改页面实现。
@@ -158,6 +435,112 @@
 - 新增 `scripts/pilot-visual.mjs` 和 `pilot-visual.html`，固定浏览器渲染参数并等待媒体帧，比较六卡 × 两个视口 × 默认和展开两种状态。生成的截图、原始统计和滑动对照报告保存在本地 docs 目录。新增 `tests/pilot-*.test.ts`、`tests/content-maintenance-pilot.test.ts`、`tests/sitemap-dates.test.ts`、`tests/fixtures/benchmark.ts`。更新 tests 下 catalog-inclusion、catalog-quality-gates、content、gsm8k-experience、leaderboard-cards、libero-experience、libero-interaction、pr46-audit-regression 的测试及 test_verification_records.py、test_verify_gsm8k.py，覆盖新路径、负例、来源、案例、排名、日期和分数反查。
 
 - 从主线 ca28291 开始独立试点。范围限定 GSM8K、Arena、3DSRBench、Harness、LIBERO、Pipecat STT。先核验数据语义和公开边界，再比较桌面与手机的逐像素差异。全量迁移另行确认。
+
+## 2026-12-26 · 合并评测开发分支并建立主线重构基线
+
+- 按用户要求合并 GitHub PR #184。合并前核实 #183 的末端提交是 #184 的祖先，#183 单独检查曾失败，包含后续修复的 #184 已通过检查。采用保留提交历史的合并，两个 PR 均显示 MERGED。主线从 `ecd26be` 更新到 `ca28291`，相对旧主线新增 21 项评测及既有图解、核心事实条等展示调整，文件树与开发完成的 `aed7a2f` 一致。远端只剩 main，本地同步并切换至 main，原日志和 GLOSSARY.md 的未提交工作得到保留。清理了本次创建且没有改动的临时规划工作树与空分支，没有另开 PR。
+- 国内站 Actions 51938848026 与 Pages 51938848087 部署成功。两个首页和两站的 Harness、Pipecat 详情均返回 HTTP 200，四个详情预加载版本与合并后本地构建一致。未宣称线上全站逐页验证。
+- 新增 `docs/schema-phase-0/main-refactor-plan.md`、更新 `docs/schema-phase-0/README.md`。明确作者数据目录化、现有前端公开输出冻结、六卡演示和真实发布的区别、1 名主控与 6 个任务角色的依赖及验收、一次切换和双站回滚。新增 `docs/schema-phase-0/baseline-ca28291/` 的 README.md、manifest.json、screens.json 和首页、六卡、对比页两种宽度的 16 张首屏基线图。逐卡记录内容、排序、收录日、样例、版本、HTML 路径及 792 个静态文件的摘要供后续对比。
+- 在合并后的主线执行 `npm run validate`、`npm run build`、`npm run test:layout`，刷新本地生成目录。验证 702 张卡、1,226 条案例、22 份报告、776 个静态页与 Pages 404，38 项布局测试全部通过。复查 16 张截图尺寸、路由和页面错误及 3 份文档本地链接。上述规划与基线仅留本地，未继续改动网站源码或正式内容，未启动数据迁移。
+
+## 2026-12-26 · 六卡目录版、模型独立披露与共享榜单的交互对照
+
+- 新增 `docs/schema-phase-0/six-final/folders/README.md`、`folders/content/`。按一评测一目录整理 GSM8K、Arena、3DSRBench、LIBERO、Harness、Pipecat STT 的 6 份双语主档、7 份共享成绩表、6 份案例发布清单、6 份历史审读和 8 个附件。另有 5 份版本化模型档案、5 份共用分类、品牌、术语及界面文案。主档只引用本卡相对素材路径，榜单记录从目录取得评测 ID。按原始表归档，避免重复抄入模型文件。
+- 新增 `folders/front/` 的 51 份前端样例和 `folders/preview/` 的 12 份双语评审案例。按评测和模型双向汇总，返回行内参评对象、指标和成绩来源关联。取消本版额外的参评对象反向文件。未确认版本的对象留在评测内，固定模型只作测试条件。原发布决策全部保留待复核，公开样例为空。
+- 新增 `folders/sandbox/` 的 11 份差异文件。原 7 份摘录没有单模型独有披露，以 Llama 3.1 70B Instruct 模拟 4-shot 的 88.8%，展示模型文件内 evaluations 如何同时更新两种视图。模拟文件与原始样本分离，没有改写真实分数。
+- 保留 `docs/schema-phase-0/six-final/compare-v2.html`，更新 `compare.html` 和 `docs/schema-phase-0/six-final.zip`。离线页面可切换模拟、查看必选与按需文件、对比现有与上一版、筛选并追溯成绩、检查双语案例和完整前端 JSON。更新 `docs/schema-phase-0/` 下的 `README.md`、`final/README.md`、`six-final/README.md`、`six-final/slim/README.md`、`six-final-review.md`、`slim-maintenance-review.md`，区分新旧入口。
+- 验证 59 组共 281 个原测量值及双向成绩、额外 1 个模拟值、17 个案例的双语数量与公开隔离、8 个附件内容、引用及前端文件路径。Chrome 检查 1260 和 375 像素宽下各 168 个页面状态，实点切换模拟、查分、追溯、语言、视频元素及指标筛选。核对 7 份文档本地链接及 ZIP 完整性和新版内容一致性。所有变更限于本地评审材料和本日志，沿用 docs 忽略规则，未修改应用代码、正式数据、构建或部署。
+
+## 2026-12-26 · 每模型一份成绩档案与单评测目录方案比较
+
+- 新增 `docs/schema-phase-0/model-file-tradeoffs.md`。用六卡数据对比按模型和按报告存储的新增、改分、整榜更新及撤回成本，说明模型版本、复测、共享来源与框架成绩归属，列出评测目录迁移对历史收录日期及素材的影响。
+- 在内存中按参评身份拆分并还原七批、59 组、281 个测量值，检查文档本地链接、示例 JSON 及发布资料引用。本次只更新评审文档和日志，未修改样例、应用、数据或部署。
+
+## 2026-12-26 · 六卡精简稿的维护成本与前端读取复核
+
+- 新增 `docs/schema-phase-0/slim-maintenance-review.md`。按新卡、模型、跨评测报告、榜单快照和成绩修订拆分人工文件数，说明审核、素材和共用词表的额外成本。复核模型身份、测试条件与报告内名称的职责，提出按需生成独立查询入口的建议。
+- 在内存中从六份评测成绩重建 53 份批次内对象响应并核对 275 个数值。核对双语模型列表、281 条指标查询、七个批次的分区往返和同一框架改变推理档位时的样例键冲突。检查文档内 14 条本地链接与示意 JSON。
+- 仅新增本地评审及本日志。未修改应用、六卡样例、交互页、压缩包、正式数据或部署。docs 目录沿用现有忽略规则。
+
+## 2026-12-26 · 六张评测卡精简版 JSON 与离线对照页
+
+- 在 `docs/schema-phase-0/six-final/slim/` 新增说明文档及 153 份 JSON。source 内含六份双语主档、五份命名模型档案、七份按来源归组的成绩和共用词表。收拢重复引用、案例署名和评分方法，保留 94 个来源 URL 和 17 份案例原文。报告内的服务、方法及框架按实际身份保留，固定模型作为实验条件。
+- 新版 editorial 独立保留待复核清单与审读信息。preview 展示带正确来源的候选案例及媒体，front 生成中英目录、详情、公开案例状态、模型与对象索引以及双向查分文件。六张卡的待审案例均不进入拟公开的正文。
+- 更新 `docs/schema-phase-0/six-final/compare.html`，支持整档和字段对照、原表分组、署名核对、两种语言、预览与公开响应、查分和下载。将原页面保留为 `compare-v1.html`。更新 `six-final/README.md`、`final/README.md` 的入口，重新打包 `docs/schema-phase-0/six-final.zip`，附带之前样例便于还原对照。
+- 核对 59 组与 281 个数值、两个方向的记录、引用、媒体、说明文档链接及 ZIP。Chrome 离线检查六卡两种语言、页签、下载、跳转和窄屏宽度。只调整本地评审资料和本日志，未修改应用代码、正式数据或部署，未重跑模型。docs 仍按项目规则忽略。
+
+## 2026-12-26 · 六张完整样卡反方评审与维护成本核对
+
+- 新增 `docs/schema-phase-0/six-final-review.md`，核对六份主档、17 个原案例、中英前端样例、发布清单与七个成绩批次。指出预览和公开范围、案例署名、来源标题、评分方法、日期语义及受评对象的混用，提出按来源、审核、语言、评分和前端展示分别精简的建议与验收顺序。
+- 对 281 条测量值执行两种内存归组与还原试验，均可从 59 组记录还原当前七批数据。记录紧凑 JSON 和 gzip 字节数及其限制。验证评审内 11 条本地链接和示例 JSON。没有修改原样例、交互页、压缩包、应用代码、正式数据或部署，未执行网站构建与评测。新增文档沿用现有 docs 忽略设置。
+
+## 2026-12-26 · 六张完整双语主档、模型成绩与前端数据对照
+
+- 更新 `docs/schema-phase-0/final/README.md`，链接同级的 `six-final/README.md`、`six-final/compare.html` 与 `six-final.zip`。说明六张卡的字段迁移、实际取数顺序、来源与限制。离线对照页可切卡、切换数据语言、查看新旧 JSON、预览媒体、按模型反查、回看批次和保存文件。
+- 新增 `docs/schema-phase-0/six-final/current/` 与 `current-front/`，保存 GSM8K、Arena、3DSRBench、LIBERO、Harness、Pipecat 的原始主档和本地现有构建快照。在 `source/` 增加六份双语主档、52 份模型或服务身份档案、7 份成绩批次、机构与分类、两份公共语言样例，`editorial/` 独立保留审读和展示约束。按上游表格逐行计数，Pipecat 采用 27 个服务条目，含未给模型名的服务商。
+- 新增同目录 `front/`，提供中英目录、详情、案例、模型页、界面词条、共享媒体和许可、按模型及评测展开的成绩单。保留 17 份原记录，选录 281 个公开数值，不把历史投票、训练示范、单次日志或成员例题当作模型总分。
+- 校验 291 份 JSON、原卡与案例一致性、正反两套成绩、语言、来源及路径。使用本机 Chrome 检查六张卡双语页签、模型跳转、批次链接、下载与窄屏宽度。文件仅作本地评审，未接入正式站点或复跑模型。未更改业务代码、正式数据及部署。docs 目录沿用现有 Git 忽略规则。
+
+## 2026-12-26 · 将模型双向查分纳入底层数据整改方案
+
+- 新增 `docs/schema-phase-0/final/README.md`。针对按评测和按模型两种查询，比较按卡、模型、双写及来源维护的成本。明确普通卡主档、独立模型身份、报告与榜单快照、指标和可比条件，补齐国际化、审核、全量覆盖清单、分批迁移、国内站增量同步与 Pages 镜像约束。容量测算使用本地现有 dist 与合成行，未核验线上磁盘或执行压测。
+- 新增 `docs/schema-phase-0/final/source/benchmarks/`、`source/models/`、`source/results/` 各两份 JSON，展示两项指标定义节选、两个 DeepSeek 发布版本和两份成绩批次。新增同目录下 `views/by-benchmark/` 与 `views/by-model/` 各两份 JSON，对照 HLE 与 Terminal-Bench 4.0 的七条厂商披露成绩。未明确条件不生成排名。
+- 更新 `docs/schema-phase-0/README.md` 和 `docs/schema-phase-0/revised/README.md`，链接最新决策，保留早前方案供对照。验证 10 份 JSON 可解析、引用可定位、两个方向各 7 条记录与来源行一致，检查新稿本地链接。
+- 本次仅涉及方案与示例，未修改程序、正式内容、审核、CI、Coolify 或线上数据。文档位于现有 Git 忽略的 docs 目录，未提交或发布。
+
+## 2026-12-26 · 评测内容与双语文件组织反方评审
+
+- 新增 `docs/schema-phase-0/revised/counter-review.md`。结合 702 张卡、截至 `aed7a2f` 的 3,216 次既有卡修改及六张代表卡，评估按卡、按语言、按样例拆分的维护成本。建议保留单卡主文档，区分卡内文案、公共术语、原始材料和公开产物，列出整卡审读、超长样例、译文失效与展示授权的风险及验收条件。
+- 更新 `docs/schema-phase-0/revised/README.md`，标明新建议替代旧版的默认文件布局，保留旧版双语样例供对照，避免把演示文件当作实际维护要求。
+- 本条仅记录方案评审。未修改业务代码、评测数据、既有审核与发布规则，未执行迁移或上线。
+
+## 2026-12-26 · 补核 Bing AI 引用
+
+- 仅更新 UPDATE_LOG.md，补齐此前 Bing 页面空白时缺失的数据。通过内置浏览器登录 Bing Webmaster Tools，查看 AI Performance 的 Pages 和各页明细。无站点、部署或站长配置变更。
+- Microsoft Copilots and Partners 近三个月（9 月 26 日至 12 月 25 日，明细可见至 24 日）主站 benchmark.wplus.top 为 0 次。whiteplusms.github.io 共 15 次，剔除 IndustrialRobot-Lab 的 5 次，镜像 /whats-a-benchmark/ 下三个评测页面合计 10 次。
+- 逐页确认 arena-creative-writing 于 12 月 16 日 3 次、osworld-2-1 于 20 日 3 次、anthropic-eci 于 23 和 24 日各 2 次。近七天视图（19–25 日）共 7 次，均属于镜像。查询样本为空，无法归因具体提问。引用次数不代表访客、点击或独立用户，未与 Google AI 展示相加。
+
+## 2026-12-26 · 六张重构草案复审、前端读取与国际化设计
+
+- 修改原因：用六份实际草案找出冗余和扩展瓶颈，明确公共文案、评测讲解、原始材料和核验记录的归属，减少页面自行猜测和重复拼接。
+- 新增 `docs/schema-phase-0/revised/README.md`，逐卡评审版本、判分、案例与来源，建议普通卡减少重复标识和单次引用，按稳定 ID 关联译文。同目录新增 `delivery.md`，给出目录、详情、样例的数据约定及缺译、缓存、比较、百分比和发布检查。
+- 新增同目录 `author/facts.json`、`author/zh-CN.json`、`author/en.json`，演示 Pipecat 事实与中英文解释的分离。新增 `zh-CN/catalog.json`、`en/catalog.json`、`zh-CN/detail.json`、`en/detail.json`、`zh-CN/samples.json`、`en/samples.json`，演示六张目录卡和 Pipecat 详情、案例的双语结果。更新本文件记录影响。
+- 检查：复核 356 个含汉字的字符串值、12 个方法及 16 种材料标记。9 份 JSON 可解析，六卡双语 ID、分类、版本、重点指标和入口类型一致。核对 Pipecat 的四个指标、原始转写、音频路径与时长，检查 47 个本地文档链接和表格列数。
+- 影响：仅增加本地方案和局部示例，沿用 docs 忽略规则。未修改旧样例、业务代码、正式数据、路由或发布配置，未上线多语言站点或接入接口。
+
+## 2026-12-26 · SEO 与 AI 搜索曝光核查
+
+- 仅更新根目录 UPDATE_LOG.md，记录主站和海外镜像的首批 Google 后台数据，便于后续按网址复查。未修改页面、站长配置或部署，未提交索引。
+- Search Console 默认三个月视图截至 12 月 24 日。主站图表 12 月 22–24 日分别展示 0、30、33 次，共 63 次，0 点击，平均排名 7。镜像根属性按 /whats-a-benchmark/ 筛选，12 月 13–24 日共 279 次，0 点击，平均排名 5.6。
+- Google 生成式 AI 专项报告中，镜像项目首页 12 月 20 日、主站 /benchmarks/exploitgym/ 12 月 24 日各展示 1 次，均来自美国、0 点击。未将专项展示叠加到常规报告，不推断其他平台引用。
+- 主站 Google 索引汇总更新至 12 月 20 日，0 已索引、13 已抓取未索引、1 被 noindex 排除。明细指向 SkillsBench，当前实测 200 且未见 robots meta 或 X-Robots-Tag 禁止索引。站点地图 12 月 24 日读取成功，发现 755 页。公网逐页检查均为 200、自指 canonical、单 H1 与单 JSON-LD，静态链接从首页可达其中 754 页，未找到通向 /compare/ 的路径。
+- Bing 站长入口与帮助页面在内置浏览器均未呈现正文，本次无法核实最新 AI 引用或自然搜索数据。未沿用旧数据填补。
+
+## 2026-12-26 · 六张评测卡完整 JSON 草案与离线对照
+
+- 修改原因：用真实卡片直观检验 Phase 0 的身份、版本、任务、计量、评分、案例及权利分层，便于在编码前评审字段与冗余。
+- 在 `docs/schema-phase-0/json-examples/` 新增 `before/` 和 `after/`。两目录各含 `harness-leaderboard.json`、`pipecat-stt-benchmark.json`、`3dsrbench.json`、`libero.json`、`gsm8k.json` 和 `arena.json`。前者保留原始字节，后者分别展示宏平均、多指标、视觉问答、机器人示范与单次运行、同题不同配置和历史偏好投票。新记录均为待复核草案。
+- 同目录新增 `compare.html` 静态文档与 `README.md`，提供关键字段和完整 JSON 并排对照、字段归属及未核实项。新增 `docs/schema-phase-0/benchmark-json-examples.zip` 收纳 14 个文件。更新本说明。docs 目录沿用本地忽略规则。
+- 验证：核对 6 个原文件副本、17 条样例 ID 与 raw、94 个来源和 451 次证据引用，检查 5 个媒体文件、3 个随附许可文件及 Pipecat 音频长度与摘要。在本机 Chrome 以 1440 和 390 像素宽检查布局和展开操作，12 份内嵌 JSON 与对应文件解析值一致。
+- 影响：仅新增本地设计资料，不修改业务代码、正式内容、站点、审核记录或现行 Schema。未随包分发素材，未联网复核上游事实，未执行正式迁移。原有研究与说明文字按语义整合，不承诺逐句往返。
+
+## 2026-12-26 · Phase 0 全量盘点与知识库重构方案草案
+
+- 修改原因：先厘清一项事实的归属、版本、重复维护点与页面依赖，避免今后扩充任务类型或重采资料时误改其他内容。当前范围为正式数据架构，不设计小模型采集表。
+- 新增根目录 `GLOSSARY.md`，定义评测、版本、条目、任务、资源使用、指标、运行、报告、案例、证据及展示范围等概念的边界。
+- 新增 `docs/schema-phase-0/README.md`，说明评测与版本身份、可组合任务、数据计量、判分汇总、样例与素材、证据与公开决定、存储归属、更新冲突、扩展及分阶段迁移。记录参考资料和取舍。
+- 同目录新增 `01-audit.md`、`02-consumers.md`，梳理作者文件、共享资源、校验、静态生成、页面使用、检索对比、图表和定制交互。新增 `03-fields.md`、`04-cards.md`、`05-samples.md`、`06-links.md`，逐项登记 288 行分支字段、702 张卡、1,226 条案例与 585 条关系及报告引用。
+- 同目录新增 `07-code-map.md`、`08-checks.md`、`09-examples.md`，分别给出源码与测试检索线索、需要复核的资料与差异、真实卡映射示例及未来变更验收方法。更新本文件记录范围与结论。上述 docs 文档按仓库原规则仅保存在本地。
+- 实测：当前 `npm run validate` 通过。702 张卡的公开摘要与详情往返全部一致。条目 ID、案例联合键及关系端点与清单吻合。1,087 处文档本地引用和表格列数检查通过。内存反例覆盖缺失图目标、别名冲突、未登记样例来源、手写权重重复、成员排序换题及 GSM8K 清单撤回。
+- 影响：仅文档。未修改现有代码、源数据、审核记录、技能、原方案、生成目录或部署。未执行全量语义复核、新模型迁移、构建或页面实测。方案尚待评审。
+
+## 2026-12-26 · 评审 Benchmark Schema v2 标准化方案
+
+- 修改原因：核对底层重构能否保留既有事实和页面能力，减少采集、展示与后续更新之间的冲突。
+- 修改文件：新增本地评审文档 `docs/reviews/2026-12-26-schema-v2-review.md`，按现有规则由 Git 忽略。更新根目录 `UPDATE_LOG.md` 记录本次结论和验证范围。
+- 评审内容：核对任务输入输出、版本与关系、判分方式、成员案例归属、素材许可和审读指纹，列出真实卡片反例。建议采集候选与正式记录分离，保留一个采集主类型，按指标登记判法，导入时检查旧版本冲突和重复导入，先做全库字段去向盘点和独立原型。
+- 验证：`npm run validate` 通过，覆盖 702 张公开卡、1,226 条样例、22 份报告。使用当前 Schema 在内存中分别构造权重不闭合、未登记引用、空白名称、HTTP 来源和样例状态矛盾，Zod 拒绝全部五例，直接导出的 JSON Schema 经 Python 验证均通过。建议复用同一套业务校验。
+- 影响：仅新增评审意见和更新记录，未修改外部方案、正式技能、数据、审读记录、构建或前端。未实施 v2 迁移或测量小模型采集效果。
 
 ## 2026-12-24 · 新增十张跨模态、具身与记忆评测卡片
 

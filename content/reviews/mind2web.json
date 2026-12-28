@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "mind2web",
+  "reviewedAt": "2026-12-01",
+  "contentSha256": "8f751f07e5f52339276df27b6025859fba8d10ae08696004f80145ca4437df07",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "根据任务和网页快照，指出下一步要操作哪个元素、执行什么动作，两项都对才算成功。",
+        "task": "给定自然语言任务、页面快照和候选 DOM 元素，预测网页代理下一步的目标元素及操作；原论文主要评估离线动作预测。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2306.06070",
+          "https://github.com/OSU-NLP-Group/Mind2Web"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §3 Mind2Web 与 §4 Method；作者 README 的 Data Structure 和评测说明",
+        "finding": "原版以自然语言网页任务及记录的网页状态为输入。逐步预测时，从候选 DOM 元素中找到目标并给出对应操作，原论文的主要实验是在离线快照上做动作预测。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2306.06070",
+        "https://github.com/OSU-NLP-Group/Mind2Web"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言网页任务、对应页面快照/HTML、候选 DOM 元素和已有操作轨迹。",
+        "output": "所选 DOM 元素及 CLICK、TYPE、SELECT 等操作类型/参数；部分原操作会映射到论文定义的动作。",
+        "environment": "原始主要设置使用记录下来的 HTML 快照而非持续在线网站；action prediction 与其他 harness 的在线任务完成率需分开。直接比较论文时使用 macro average。",
+        "sourceUrls": [
+          "https://github.com/OSU-NLP-Group/Mind2Web",
+          "https://osu-nlp-group.github.io/Mind2Web/",
+          "https://arxiv.org/abs/2306.06070"
+        ]
+      },
+      "observed": {
+        "location": "作者 README｜Data Structure → Data Fields、6/29 宏平均说明；原论文 §4 的动作预测",
+        "finding": "记录含任务描述、操作之前的 raw_html 和 cleaned_html、动作历史及 DOM 候选。每步预测一个目标元素和 CLICK、TYPE 或 SELECT 操作，后两类还需值。原版实验使用记录下来的页面状态，对照论文按任务宏平均。"
+      },
+      "evidence": [
+        "https://github.com/OSU-NLP-Group/Mind2Web",
+        "https://osu-nlp-group.github.io/Mind2Web/",
+        "https://arxiv.org/abs/2306.06070"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "作者报告 2,000 多项任务，覆盖 137 个网站和 31 个领域；README 分列 train 与三个不同泛化目的的 test split。",
+        "disclosure": "partial",
+        "scale": [
+          "README：train 1,009；test_task 252；test_website 177；test_domain 912。作者总体摘要另称 2,000+ 任务，不用单一合计覆盖各口径。"
+        ],
+        "splits": [
+          "test_task：已见网站上的新任务；test_website：未见网站；test_domain：未见领域。test 文件以受控方式提供。"
+        ],
+        "fields": [
+          "顶层含 annotation_id、website、domain、subdomain、confirmed_task、action_reprs、actions；action 含 action_uid、raw_html/cleaned_html、operation、pos_candidates、neg_candidates。"
+        ],
+        "files": [
+          "训练数据托管于作者 HF；test split 以带密码 ZIP 单独提供。"
+        ],
+        "sourceUrls": [
+          "https://github.com/OSU-NLP-Group/Mind2Web"
+        ]
+      },
+      "observed": {
+        "location": "作者 README｜开头规模说明、Data Structure → Data Splits / Data Fields、Access",
+        "finding": "README 分别列训练 1,009、跨任务测试 252、跨网站测试 177、跨领域测试 912。三个测试分组分别用于已见网站的新任务、未见网站、未见领域。总述另称 2,000 多项任务、137 站和 31 领域。顶层字段包括 annotation_id、website、domain、subdomain、confirmed_task、action_reprs、actions；步骤有 action_uid、两种 HTML、operation 和正负候选。训练数据托管 HF，测试分开提供在带密码的压缩包内。",
+        "scaleNumbers": [
+          "1009",
+          "252",
+          "177",
+          "912",
+          "2000"
+        ]
+      },
+      "evidence": [
+        "https://github.com/OSU-NLP-Group/Mind2Web"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "训练数据可从作者 HF 获取；测试文件以带密码 ZIP 单独交付，作者明确要求不要在线再分发解压后的测试文件。"
+        ],
+        "url": "https://github.com/OSU-NLP-Group/Mind2Web",
+        "sourceUrls": [
+          "https://github.com/OSU-NLP-Group/Mind2Web"
+        ]
+      },
+      "observed": {
+        "location": "作者 README｜Data Access 的 Training Set 与 Test Set",
+        "finding": "训练数据从作者 Hugging Face 数据集取得。测试数据另由带密码 ZIP 提供，文档明确要求不要在线再分发解压后的数据文件。"
+      },
+      "evidence": [
+        "https://github.com/OSU-NLP-Group/Mind2Web"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Mind2Web数据集声明CC BY 4.0；MIT仅为代码许可。",
+        "scope": "仅官方数据集中的task-description文字按CC BY 4.0署名复用；live website内容、图像、轨迹和代码分别处理。",
+        "boundaries": [
+          "按数据集许可保留来源归属。",
+          "不复制第三方网站HTML、图像、HAR或MHTML。"
+        ],
+        "sourceUrls": [
+          "https://osu-nlp-group.github.io/Mind2Web/",
+          "https://raw.githubusercontent.com/OSU-NLP-Group/Mind2Web/main/README.md",
+          "https://github.com/OSU-NLP-Group/Mind2Web/blob/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定入口 README｜License、Data Access；项目页｜公开演示栏",
+        "finding": "作者将数据集声明为 CC BY 4.0，将代码另列 MIT。按卡片范围只保留演示任务目标与来源说明；本地样例对象没有第三方 HTML、图像、HAR、MHTML 或操作轨迹。测试包的解压文件有作者另行写明的分享限制。"
+      },
+      "evidence": [
+        "https://osu-nlp-group.github.io/Mind2Web/",
+        "https://raw.githubusercontent.com/OSU-NLP-Group/Mind2Web/main/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "可切换查看来自作者项目页的 4 条公开演示目标（无数据集行 ID、split 或操作轨迹）。",
+        "url": "https://osu-nlp-group.github.io/Mind2Web/",
+        "sourceUrls": [
+          "https://osu-nlp-group.github.io/Mind2Web/",
+          "https://raw.githubusercontent.com/OSU-NLP-Group/Mind2Web/main/README.md",
+          "https://github.com/OSU-NLP-Group/Mind2Web/blob/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "官方项目页｜示例 (a)、(c)、(d)、(e)；本卡 samples.json 的 raw 及 split",
+        "finding": "站内四条目标分别对应项目页纽约到多伦多机票、按电子票号查收据、芝加哥往返伦敦机票和药物相互作用四个演示。样例保留网页展示文本与出处，未附数据集行 ID、正式 split 或操作轨迹。"
+      },
+      "evidence": [
+        "https://osu-nlp-group.github.io/Mind2Web/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功 / 操作预测准确率",
+        "description": "原论文指标为 element accuracy（预测元素与所有可接受元素比较）、operation F1（对预测操作和值计算 token-level F1；Click 相当于准确率）、step success rate（元素和操作都正确）及全任务 success rate（所有步骤均成功）。论文对 step-wise 指标采用跨任务 macro average；作者仓库后来补充 micro 结果并提醒直接比较论文应使用 macro。报告需写明候选元素生成方式、split 和宏/微口径。此离线逐步预测结果不能与当前网站上的在线端到端成功率等同。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2306.06070",
+          "https://github.com/OSU-NLP-Group/Mind2Web"
+        ]
+      },
+      "observed": {
+        "location": "原论文 §5.2 Metrics；作者 README｜宏平均更新说明",
+        "finding": "Element Accuracy 将预测元素与全部可接受元素比较；Operation F1 在操作及输入值上做 token 级评分，单纯点击等同分类准确率；单步要求元素和操作都正确，整题要求每步都成功。论文对逐步指标按任务做宏平均，仓库另外补充了微平均结果。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2306.06070",
+        "https://github.com/OSU-NLP-Group/Mind2Web"
+      ],
+      "reason": null
+    }
+  ]
+}

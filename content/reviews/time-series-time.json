@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "time-series-time",
+  "reviewedAt": "",
+  "contentSha256": "74288aeb374fb2ac526f34176f933a96289ac949e17fff5d3e489652f016a425",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "题目取自水质、电价、客流等全新真实数据，让 AI 在没见过的序列上直接预测未来数值，再按趋势、季节性分组比较。",
+        "task": "用历史时间序列对不同时间尺度的未来数值进行零样本预测。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.12147v4",
+          "https://github.com/zqiao11/TIME"
+        ]
+      },
+      "observed": {
+        "location": "TIME v4 摘要、Global Setup 与任务分组",
+        "finding": "以不同领域新收集的时间序列评估零样本预测，按时间尺度和序列特性分析误差，包括趋势与季节性。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.12147v4",
+        "https://github.com/zqiao11/TIME"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "预测起点之前的目标序列、采样频率及预测长度。",
+        "output": "按指定时间步给出点预测或概率预测，与对应留出观测比较。",
+        "environment": "官方按配置指定验证尾段、测试尾段和滚动步长。美国失业保险申领数据是日历周序列；每次预测接下来 13 周。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.12147v4",
+          "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
+          "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第4.2节附表；附录B.6；固定配置 Job_Claims/W",
+        "finding": "官方协议支持历史序列到未来预测、Job Claims 周频、预测长度13；论文称两项为初请与持续申领的4周移动平均。卡片所述采样频率和长度吻合。"
+      },
+      "evidence": [
+        "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方主数据与参考 CSV 分开发布。",
+        "disclosure": "partial",
+        "scale": [
+          "50 个数据集，98 项预测任务。",
+          "美国失业保险申领：196 周、两个变量；从最后 52 周划出四个互不重叠的 13 周测试窗。"
+        ],
+        "splits": [
+          "数据文件的 train 是存储分组，并非实际测试协议。",
+          "在该周频任务中，前 131 周为初始历史，随后 13 周为验证区，末 52 周为测试区。首个测试窗可使用此前 144 周的观测作为历史。"
+        ],
+        "fields": [
+          "主数据含 item_id、start、freq、target、variate_names。参考 CSV 按日期列出对应时间序列。"
+        ],
+        "files": [
+          "站内任务采用官方美国失业保险申领 CSV；测试边界按固定评测代码与该数据集配置重建。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.12147v4",
+          "https://huggingface.co/datasets/Real-TSF/TIME",
+          "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+          "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow",
+          "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
+          "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文表2；配置第1543—1551行",
+        "finding": "论文表2列 Job Claims 为1条序列、2变量、196观测、测试52周、13步预测、4个窗口；与卡片相符。131周初始历史细节未从已访问页面直接核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.12147v4"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "主数据用于官方评测；CSV 用于检查或自定义流程。完整 CSV 本身不是一条测试题。"
+        ],
+        "url": "https://huggingface.co/datasets/Real-TSF/TIME",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Real-TSF/TIME",
+          "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
+          "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+          "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow"
+        ]
+      },
+      "observed": {
+        "location": "TIME 主数据与 TIME-ProcessedCSV 数据卡；固定 Job_Claims 的 Arrow 和 CSV",
+        "finding": "主数据入口面向官方时间序列评测，处理版 CSV 用于逐序列查看或自定义处理。指定周频文件有对应 Arrow 与 CSV。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Real-TSF/TIME",
+        "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
+        "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+        "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "主数据卡声明 CC BY-NC 4.0；参考 CSV 仓库与各原始数据源的条件需分别阅读。",
+        "scope": "站内仅节选作者列明属于公共领域的美国政府失业保险统计；标明来源，保留 TIME 的非商业数据许可和对应版本说明。",
+        "boundaries": [
+          "澳大利亚光伏数据受 PVOutput 服务条款约束，本站仅提供入口，不转载该序列数值。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Real-TSF/TIME",
+          "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV",
+          "https://arxiv.org/html/2602.12147v4",
+          "https://oui.doleta.gov/unemploy/claims.asp",
+          "https://www.pvoutput.org/help/terms_of_service.html"
+        ]
+      },
+      "observed": {
+        "location": "许可文字 · 登记来源正文 · 字符 70",
+        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.12147v4"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示美国失业保险申领的实际测试窗及同窗参考观测，区分历史输入节选和留出目标。",
+        "url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/blob/683bb21b470f5a26586e1ab2295f0a2a1529ef0f/Job_Claims/W/item0.csv",
+          "https://huggingface.co/datasets/Real-TSF/TIME/blob/83e3d0b3be28d11c7182bffcc1892d19b36c4da1/Job_Claims/W/data-00000-of-00001.arrow",
+          "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/config/datasets.yaml#L302-L306",
+          "https://github.com/zqiao11/TIME/blob/a246570202a8287d3cb83ef0aa558b5ac7697bc3/src/timebench/evaluation/data.py#L368-L397",
+          "https://oui.doleta.gov/unemploy/claims.asp"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · time-series-time / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "MASE、CRPS",
+        "description": "MASE 衡量按朴素基线缩放的点预测误差，CRPS 衡量概率预测质量，均越低越好。比较时检查榜单所列原始值、归一化值、排名和使用的配置。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.12147v4",
+          "https://huggingface.co/spaces/Real-TSF/TIME-leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文附录C.4及表格；排行榜说明",
+        "finding": "论文与榜单列 MASE、CRPS 的 raw、norm 和 rank；卡片说两项越低越好，方向与指标定义一致。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.12147v4"
+      ],
+      "reason": null
+    }
+  ]
+}

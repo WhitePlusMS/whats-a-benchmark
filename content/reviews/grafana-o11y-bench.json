@@ -1,0 +1,178 @@
+{
+  "benchmarkId": "grafana-o11y-bench",
+  "reviewedAt": "",
+  "contentSha256": "053ae7f82141acc50cb67532abda79817ab160eeff010e57fe21d8c6ec0f2734",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "只给一句值班同事式的请求，比如某服务变慢；AI 自己查指标、日志和调用链，最后答出影响范围，并跟真实数据对上。",
+        "task": "在预置的 Grafana 栈里自行取数：任务只给一句值班口吻的请求，智能体要查 Prometheus、Loki、Tempo 或 Grafana API 得出可核对的结论。",
+        "sourceUrls": [
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+          "https://o11ybench.ai/"
+        ]
+      },
+      "observed": {
+        "location": "仓库 README 的 o11y-bench、Tasks Explorer；官网的任务方式说明",
+        "finding": "任务以值班请求描述观测目标，agent 从预设 Grafana 栈按需查询指标、日志或链路，并给出可以对照真值的结论。"
+      },
+      "evidence": [
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+        "https://o11ybench.ai/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一条用户口吻的排查或取数请求，通常不提供查询语句，只说明现象、时间范围与要核实的范围。",
+        "output": "一条最终自然语言回答；逐条 rubric 比对结论是否与栈内真值一致，另外执行 checks 里的状态断言。",
+        "environment": "Harbor 任务容器加每个任务各自的 Grafana sidecar 栈（Prometheus、Loki、Tempo），默认通过 mcp-grafana 的 MCP 工具访问，也可换成 gcx CLI 接线。",
+        "sourceUrls": [
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/grading/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 README 的 Harbor sidecar；grading/README 的 Grading 与 YAML shape",
+        "finding": "任务提供 statement 和预置观测环境。最终回答按带 fact 的 rubric 评价，并另执行 checks 的确定性断言。栈由 Prometheus、Loki、Tempo 等服务提供。"
+      },
+      "evidence": [
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/grading/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "tasks-spec 目录是题目唯一真源，tasks/ 由它生成；当前版本 64 个任务。",
+        "disclosure": "complete",
+        "scale": [
+          "固定 1.1 版共有 64 项：Prometheus 查询 17、Tempo 查询 13、故障排查 11、Loki 查询 10、仪表板 7、Grafana API 6。"
+        ],
+        "splits": [
+          "1.0 与 1.1 的成绩分开排名，提交通道为 submissions/o11y-bench/1.1/<agent>__<model>/；单次运行默认对每个任务跑 3 次尝试。"
+        ],
+        "fields": [
+          "每题 YAML 含 id、category、tags、statement（用户口吻请求）、checks（栈内状态断言）与 rubric（criterion、weight、fact 真值查询）。"
+        ],
+        "files": [
+          "tasks-spec/ 下按类别存放的 YAML 规格，以及 grading/ 下的 verifier.py、checks.py、judge.py、facts.py 与两份裁判提示词。"
+        ],
+        "sourceUrls": [
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/grading/README.md",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/tasks-spec/investigation/cache-incident-blast-radius.yaml"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README.md §项目说明、§Quick Start、§提交榜单",
+        "finding": "官方 README 确认任务由 tasks-spec 生成、默认三次尝试，且 1.1 与 1.0 分开排名；未核实 64 项及所列类别数量。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "仓库与任务规格公开可读，可自行起 Docker 栈重跑；提交榜单需按 HF 提交仓的结构开 PR。"
+        ],
+        "url": "https://o11ybench.ai/tasks/",
+        "sourceUrls": [
+          "https://o11ybench.ai/tasks/",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 o11y-bench 页面；固定 README 的 Quick Start、Submit results",
+        "finding": "仓库和任务规范公开，README 给出 Docker 重跑与通过 HF leaderboard 仓库 PR 提交的结构。"
+      },
+      "evidence": [
+        "https://o11ybench.ai/tasks/",
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "代码与任务规格为 AGPL-3.0，© 2026 Grafana Labs；榜单提交数据另为 Apache-2.0。",
+        "scope": "仅转载本条列出的任务规格节选：一条任务的 statement 与三条 rubric（含 LogQL 真值查询），并保留 AGPL-3.0 许可全文与出处。",
+        "boundaries": [
+          "AGPL-3.0 只覆盖该仓库的代码与任务规格，不覆盖榜单上各模型成绩、第三方提交的 verifier 输出或 Grafana 产品本身。",
+          "本站不再分发完整任务包或 Docker 环境，也不声称对 tasks-spec 有修改权。",
+          "榜单数据集 grafanalabs/o11y-bench-leaderboard 为 Apache-2.0，与仓库的 AGPL-3.0 是两个不同许可，不能混用。"
+        ],
+        "sourceUrls": [
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/LICENSE",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+          "https://huggingface.co/datasets/grafanalabs/o11y-bench-leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · LICENSE 原文；指定任务 YAML 未能打开",
+        "finding": "仓库 LICENSE 原文为 AGPL-3.0；但指定 YAML 页面不可访问，无法确认该案例内容、版权标注或节选许可范围。"
+      },
+      "evidence": [
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/LICENSE"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示一条公开任务规格：原始排查请求、三条加权评分条款与各自的可执行 LogQL 真值查询。",
+        "url": "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/tasks-spec/investigation/cache-incident-blast-radius.yaml",
+        "sourceUrls": [
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/tasks-spec/investigation/cache-incident-blast-radius.yaml",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 6787 字符附近 · Example",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "Pass^3",
+        "description": "默认每题尝试三次。固定版实现把有效尝试都通过记为一致通过（Pass^3），至少一次通过记为已解（Pass@3）；基础设施错误排除在有效尝试之外。榜单也列出成本与 token。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://o11ybench.ai/",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/README.md",
+          "https://github.com/grafana/o11y-bench/blob/b66d8cfbbe309d2e03e9a301baea056d9718b71b/reporting/summary.py"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 120 字符附近 · metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://o11ybench.ai/"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

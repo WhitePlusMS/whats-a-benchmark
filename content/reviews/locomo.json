@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "locomo",
+  "reviewedAt": "",
+  "contentSha256": "566910c8934ca7e737eb15c7f461e9c829de6ff2dcda6b46f751ef48b2817593",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "阅读跨越多次会话的聊天记录，回答人物和时间问题、总结重要事件，或续写带图片的对话。",
+        "task": "基于跨会话对话回答问题、总结事件或生成多模态对话。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2402.17753",
+          "https://aclanthology.org/2024.acl-long.747/"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；仓库 README「Data」",
+        "finding": "支持：ACL 2024 论文对应 LoCoMo；作者仓库标明 locomo10.json 是当前十段基准，且为早期五十段发布的子集。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2024.acl-long.747/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "跨多次会话的双人对话及时间信息；问答设置还会提供针对对话内容的问题。",
+        "output": "按任务回答关于对话事实和时间的问题、总结说话人的重要事件，或生成后续多模态对话。",
+        "environment": "官方问答脚本可使用截断的对话作为上下文；检索增强实验也可分别使用对话、观测或会话摘要作为检索库。具体配置须随成绩报告。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2402.17753",
+          "https://github.com/snap-research/locomo"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；仓库 README「Data」「Code」",
+        "finding": "部分支持：论文和仓库确认问答、事件总结、多模态对话生成；仓库明确问答可用截断对话作上下文。卡片所列各配置输入细节并未逐项证实。"
+      },
+      "evidence": [
+        "https://github.com/snap-research/locomo"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "ACL 正式论文评测与当前公开包均为 10 段长对话。对话由模型生成并经人工核看，不是真实用户的历史记录。",
+        "disclosure": "partial",
+        "scale": [
+          "10 段对话、1,986 条问答（固定公开包实读）。",
+          "正式论文表 5：每段平均 27.2 个会话、约 16,618 tokens。"
+        ],
+        "splits": [
+          "locomo10.json：10 段公开评测对话；不等同于论文为多模态续写另行生成的 50 段训练对话。"
+        ],
+        "fields": [
+          "sample_id",
+          "qa（question、answer 或 adversarial_answer、证据 ID、类别）",
+          "conversation（说话人、会话日期和轮次）"
+        ],
+        "files": [
+          "官方现行公开的 locomo10.json 包含 10 段对话；作者说明它是早期 50 段公开对话中筛选出的子集。数据提供图片网址、描述和检索词，但不发布图片文件。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2402.17753",
+          "https://github.com/snap-research/locomo",
+          "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+          "https://aclanthology.org/2024.acl-long.747/"
+        ]
+      },
+      "observed": {
+        "location": "官方仓库 Data、固定 locomo10.json 旧全文件核验；ACL 正式论文表 5",
+        "finding": "固定 JSON 实读 10 段及 1,986 条问答，字段为 sample_id、qa、conversation，图像用 URL、描述和查询描述；论文表 5 平均 27.2 会话及 16,618 tokens。公开评测对话和续写研究的训练数据分别记录。",
+        "scaleNumbers": [
+          "10",
+          "1986",
+          "5",
+          "27.2",
+          "16618"
+        ]
+      },
+      "evidence": [
+        "https://github.com/snap-research/locomo",
+        "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+        "https://aclanthology.org/2024.acl-long.747/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "已实际读取此处记录；完整评测环境、媒体和数据许可分别按来源说明获取。"
+        ],
+        "url": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+        ]
+      },
+      "observed": {
+        "location": "固定仓库 data/locomo10.json；旧审读保存的 JSON 复算",
+        "finding": "固定公开 JSON 实际可读，包含 10 段对话及 1,986 条问答；复现环境和媒体权限需分别依据其各自入口。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "Snap Research LoCoMo 的作者自有材料采用 CC BY-NC 4.0；仅在满足非商业使用条件时允许复制、分享及改编。",
+        "scope": "仅在满足 CC BY-NC 4.0 的署名、非商业及通知条件时，允许复用本页所选作者自有文本记录；该许可不自动覆盖外部图片或其他第三方内容。",
+        "boundaries": [
+          "复用时须保留作者归属、CC BY-NC 4.0 许可链接与相关通知，并说明改动。",
+          "非商业条件需按实际用途判断；本页不据研究展示标签保证任何使用均符合该条件。",
+          "外链图片、第三方材料及外部服务内容须分别核验权限。"
+        ],
+        "sourceUrls": [
+          "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 固定 JSON QA 字段；LICENSE 第0行及第126–137行；README「Data」",
+        "finding": "部分支持：固定数据含卡片所述问答及证据字段；仓库许可证为 CC BY-NC 4.0，限非商业复制/改编并需署名。外链图片不在发布文件内，不能由该许可一并确认。"
+      },
+      "evidence": [
+        "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "站内展示公开问答的原始记录节选：一道按会话日期推断，另一道汇总不同会话的证据。",
+        "url": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+        ]
+      },
+      "observed": {
+        "location": "样例片段 · 原始数据文件 · 样例 ID",
+        "finding": "在原始文件逐字找到样例片段 conv-26-qa-0（134 字符）、conv-42-qa-49（107 字符）。片段匹配不证明整条样例或授权。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "问答 F1 / 证据召回 / 事件与多模态生成分项",
+        "description": "问答用词项 F1，多跳题可分别匹配子答案，不可回答题另判；检索增强实验另报证据召回。事件总结与多模态续写分别报告 FactScore 和 MM-Relevance 等指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2402.17753",
+          "https://aclanthology.org/2024.acl-long.747/",
+          "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluation.py：eval_question_answering、f1_score",
+        "finding": "冲突：固定版本计分代码对 QA 依类别算词项 F1，多跳题拆分子答案；类别5按拒答措辞计分。卡片将“不可回答题另判”概括过宽，且未找到官方依据确认总方向。"
+      },
+      "evidence": [
+        "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py"
+      ],
+      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+    }
+  ]
+}

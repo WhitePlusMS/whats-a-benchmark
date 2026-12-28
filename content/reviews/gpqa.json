@@ -1,0 +1,195 @@
+{
+  "benchmarkId": "gpqa",
+  "reviewedAt": "2026-11-30",
+  "contentSha256": "a95bf5b1d03e1359a813445bcb6c7c00516f88204ae9a77112f0a9d17213481f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 出研究生水平的生物、物理、化学四选一题，题目连能上网的高技能非专家也常答错，只按选对与否判分。",
+        "task": "模型回答由领域专家撰写和验证的英语科学四选一问题；非本领域高技能验证者即使可上网也难以回答是作者的设计目标，不代表搜索必然无效。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2311.12022",
+          "https://arxiv.org/html/2311.12022"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要、§2 数据收集、§3 验证结果与 §4 Baselines",
+        "finding": "领域专家编写并验证研究生难度的生物、物理和化学题。每题四选一；高技能非专家可以联网查资料，论文报告他们的准确率为 34%。Google-Proof 表达难度设计，基线仍区分联网与闭卷。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2311.12022",
+        "https://arxiv.org/html/2311.12022"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英语科学问题及四个候选选项，主题为生物、物理或化学。",
+        "output": "从四个选项中选择正确答案；可直接输出选项字母，也可生成解释后由解析器抽取。",
+        "environment": "评测可为 closed-book 或联网。作者基线覆盖 zero-shot、few-shot、CoT 和 retrieval 设置；报告应注明是否允许访问网络。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Idavidrein/gpqa",
+          "https://github.com/idavidrein/gpqa"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face Dataset Description；作者仓库 README → Usage、Run all baselines；baselines/run_baseline.py → parse_sampled_answer",
+        "finding": "输入为英语科学题和四个选项，按正确选项判定。生成式模式解析选项字母；作者基线有 zero-shot、few-shot、思维链和联网检索等配置。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Idavidrein/gpqa",
+        "https://github.com/idavidrein/gpqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文首版共收集 564 题，留出 18 题未发布，余下 546 题构成 Extended；其中 Main 448 题，Diamond 198 题。",
+        "disclosure": "complete",
+        "scale": [
+          "Main：448 题；Extended：546 题；Diamond：198 题。",
+          "固定包另有 60 条专家资料；不是题目，不计入准确率分母。"
+        ],
+        "splits": [
+          "Extended 包含 Main，Main 包含 Diamond，不能相加；另有未发布的 18 条留出题。",
+          "表 2 将 Main 的筛选概括为两位专家中至少一位同意答案、三位非专家中至多两位答对。正文还说明：第二位专家答错但有明确失误或事后确认理解的题也可保留。"
+        ],
+        "fields": [
+          "Question",
+          "Correct Answer",
+          "Incorrect Answer 1 / Incorrect Answer 2 / Incorrect Answer 3",
+          "Explanation",
+          "Record ID",
+          "Subdomain / High-level domain",
+          "Canary String（以上为已核对 CSV 的部分真实列名，不含题目值）"
+        ],
+        "files": [
+          "作者公开归档内有 Main、Diamond、Extended 和 Experts 四个 CSV；本站不镜像题目附件。",
+          "固定作者归档历史核验：三个题目表分别为 448、198、546 行，专家表 60 行。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Idavidrein/gpqa",
+          "https://github.com/idavidrein/gpqa",
+          "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/dataset.zip",
+          "https://huggingface.co/api/datasets/Idavidrein/gpqa",
+          "https://arxiv.org/html/2311.12022v1#S2.SS3"
+        ]
+      },
+      "observed": {
+        "location": "论文 v1 §2.3 与 Table 2；固定 dataset.zip 中的 gpqa_main、gpqa_extended、gpqa_diamond、gpqa_experts CSV；Hugging Face API → cardData.configs",
+        "finding": "论文从 564 道题留出 18 道未发布，Extended 546 道中筛得 Main 448 道，并进一步筛得 Diamond 198 道。Main 表中为至少一位专家同意且最多三分之二非专家答对，专家同意含事后明确解释错误或理解。固定归档逐表核对行数和问题字段，另有 60 行独立专家资料。",
+        "scaleNumbers": [
+          "448",
+          "546",
+          "198",
+          "60"
+        ]
+      },
+      "evidence": [
+        "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/dataset.zip",
+        "https://huggingface.co/api/datasets/Idavidrein/gpqa",
+        "https://arxiv.org/html/2311.12022v1#S2.SS3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "作者 GitHub 提供原始数据获取说明；Hugging Face 另需登录并接受访问条件。",
+          "作者要求不要在网上展示题目及截图；本站仅展示数据结构和评测口径。"
+        ],
+        "url": "https://github.com/idavidrein/gpqa#dataset-download",
+        "sourceUrls": [
+          "https://github.com/idavidrein/gpqa",
+          "https://huggingface.co/datasets/Idavidrein/gpqa",
+          "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/README.md#dataset-download"
+        ]
+      },
+      "observed": {
+        "location": "作者 README → Dataset Download 与固定提交同一节；Hugging Face 的访问提示和 Dataset Description；本地卡目录",
+        "finding": "固定作者归档可用 README 公布的口令读取。HF 文件入口要求登录和同意披露限制，明确要求不要在网上以文字或图片展示题目样例。本站卡仅保留定义与访问说明。"
+      },
+      "evidence": [
+        "https://github.com/idavidrein/gpqa",
+        "https://huggingface.co/datasets/Idavidrein/gpqa",
+        "https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/README.md#dataset-download"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "作者 Hugging Face 数据卡标注题目数据为 CC BY 4.0；GitHub MIT 许可适用于仓库代码。",
+        "scope": "数据卡明确要求访问者不要在线以纯文本或图片披露数据集样例，旨在减少题目进入训练语料。",
+        "boundaries": [
+          "本站遵循作者的明确请求，不在公开网站复制题目或答案；代码许可不能替代题目数据许可或作者的样例披露请求。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Idavidrein/gpqa",
+          "https://github.com/idavidrein/gpqa/blob/main/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据卡 → License、文件访问条款；GitHub 根 LICENSE；本地卡目录",
+        "finding": "数据卡标 CC BY 4.0，并要求避免在线公布数据样例的文字或图片，以降低训练污染。GitHub 根许可为 MIT 软件许可。本站卡目录无题目或答案样例文件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Idavidrein/gpqa",
+        "https://github.com/idavidrein/gpqa/blob/main/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "reason": "作者明确请求不要在线以文字或图片披露题目样例。本站只保留评测定义和作者访问说明，不展示题目、选项、答案或截图。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/Idavidrein/gpqa",
+          "https://huggingface.co/api/datasets/Idavidrein/gpqa"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face → Dataset Description 及访问条件；数据集 API → gated、extra_gated_prompt；本地卡目录",
+        "finding": "该入口明确要求不要在线以纯文本或图片披露样例。本站只有基准卡和访问描述，无题目、选项、答案或截图样例。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/Idavidrein/gpqa",
+        "https://huggingface.co/api/datasets/Idavidrein/gpqa"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "正确率",
+        "description": "常用成绩为准确率；但官方基线仓库指出实验设置包括多种提示模式、closed-book/retrieval 设置以及选项顺序 shuffle 等选择。报告成绩必须连带说明模型快照、提示、是否联网、采样和答案解析；名称相同不能保证协议一致。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/idavidrein/gpqa"
+        ]
+      },
+      "observed": {
+        "location": "作者仓库 README → Usage、Run all baselines；baselines/run_baseline.py → parse_sampled_answer、run",
+        "finding": "以模型选项是否匹配标准选项统计正确率，越高越好。仓库支持闭卷提示、retrieval、retrieval_content 和选项洗牌 seed；还需记录模型、答案抽取与采样条件。"
+      },
+      "evidence": [
+        "https://github.com/idavidrein/gpqa"
+      ],
+      "reason": null
+    }
+  ]
+}

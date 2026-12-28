@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "aa-lcr",
+  "reviewedAt": "",
+  "contentSha256": "ad073ca20784007e65699199b42b2074fcd6593c2f72b9d89a1c3d94a9203517",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一组长约 10 万 token 的报告和论文，让它跨材料找数字、做算术，再由裁判模型判断对错。",
+        "task": "依据同题的多份文档，检索、对照并整合证据后回答问题。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "官方数据卡 Dataset Description、文档长度统计与问题构建章节",
+        "finding": "围绕单题的多份正式报告等长文材料约十万 token，通过检索对照信息和定量推理回答，按参考答案裁判。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言问题与按题配置的一组长文档。",
+        "output": "基于提供的文档作答，答案形式随题目要求而定。",
+        "environment": "AA 按 cl100k_base 计量每题约 10 万输入 token；其榜单要求模型至少支持 128K 上下文。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "AA Intelligence Benchmarking → AA-LCR，方法页 L2496–2501；AA-LCR 数据卡字段",
+        "finding": "题目和多篇长文档共同输入，答案按照人工参考匹配；方法明确 cl100k_base 约 100K 输入，入榜要求至少 128K 上下文。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "数据卡提供题目与文档结构；文档原作者的权利与评测代码、元数据许可分别处理。",
+        "disclosure": "partial",
+        "scale": [
+          "100 题，覆盖 7 类文档。"
+        ],
+        "splits": [
+          "default / test：100 道公开测试题。"
+        ],
+        "fields": [
+          "固定CSV共9列：空表头索引列、document_category、document_set_id、question_id、question、answer、data_source_filenames、data_source_urls、input_tokens。"
+        ],
+        "files": [
+          "AA-LCR_Dataset.csv：问题、答案与文档定位元数据。",
+          "extracted_text/AA-LCR_extracted-text.zip：评测使用的文档抽取文本，与题目 CSV 分开提供。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
+        ]
+      },
+      "observed": {
+        "location": "固定版 CSV 的表头和独立行数复算；官方数据卡 Dataset Viewer 与文件路径",
+        "finding": "旧核验对同一固定 CSV 实读 100 条、去重得到 7 类。Viewer 为 default/test；CSV 有空名索引和八个题目及来源字段，文档抽取另由 extracted-text ZIP 分发。",
+        "scaleNumbers": [
+          "100",
+          "7"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方数据卡与文件入口公开；原始文档不自动适用仓库许可。"
+        ],
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
+        ]
+      },
+      "observed": {
+        "location": "官方数据卡 Dataset Structure 与固定 extracted_text ZIP",
+        "finding": "作者分开提供公开的题目 CSV 与抽取文本 ZIP。文档源 URL 指向原作者发布位置，其独立权利按上游处理。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/blob/9a77ef56b717057ade24ceab4d273712a0b4f19e/extracted_text/AA-LCR_extracted-text.zip"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Apache-2.0（选定公开任务的数据许可）",
+        "scope": "Apache-2.0 明确覆盖 Question set；本页保留问题、答案和原 CSV 元信息，Document set 正文未复制。",
+        "boundaries": [
+          "保留发布方、数据快照和来源；各第三方材料按原作者许可另行核对。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "9a77ef5 README 的 license 与 Dataset Structure；同版 AA-LCR_Dataset.csv",
+        "finding": "五条均定位到同版 AA-LCR 问答 CSV，内容为作者问题、参考回答和文档名称及链接，未附作为上下文的原文档。作者将所发布问答数据标记为 Apache-2.0。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "5 条真实案例可在本站切换查看，原字段及数据入口保留。只展示官方问题、答案和文档定位信息；未复制约十万 token 的长文档，不代表完整可运行输入。",
+        "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv",
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 CSV 零基行 0、3、8、68、99；站内五条 raw",
+        "finding": "五条的九个字段已逐项同留存的固定 CSV 对照，题目、参考答案、文档文件名、来源网址及 token 元数据完全对应。站内未复制文档正文。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR/resolve/9a77ef56b717057ade24ceab4d273712a0b4f19e/AA-LCR_Dataset.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "pass@1",
+        "description": "用裁判判断一次作答与参考答案是否语义等价，按 pass@1 汇总正确率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+          "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        ]
+      },
+      "observed": {
+        "location": "12-11 旧档 · 12-11 核查 metric.description · 用裁判判断一次作答与参考答案是否语义等价，按 pass@1 汇总正确率。",
+        "finding": "AA 的 v1.1 方法使用一次生成，并根据参考答案判断正确与否。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

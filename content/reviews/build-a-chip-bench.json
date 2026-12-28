@@ -1,0 +1,164 @@
+{
+  "benchmarkId": "build-a-chip-bench",
+  "reviewedAt": "",
+  "contentSha256": "1d7a64dd465fbd9ce40729a47969249e1538be0e337c7e31dfc5589cb7af88df",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 芯片功能指标，让它写电路代码、验证、综合、布局布线到 GDS，过隐藏测试后按性能、面积、功耗打分。",
+        "task": "每个任务给一份负载规格与固定接口，agent 在沙箱里用开源工具与开源 PDK 走完 RTL、验证、综合、布局布线到 GDS，再把结果交给隐藏评分器。",
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "作者研究页 From workload specification to GDS 与 Evaluation suite",
+        "finding": "从任务负载规格及接口出发，agent 用开源工具进行 RTL、验证、综合、布局布线并交 GDS；先做功能验收再报告性能、面积、功耗。"
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "负载规格、固定接口（interface/ABI.md）、钉住 checkpoint 与工具链的 lock file、一份标准性能负载、VIP SDK，以及 Verilator、OpenROAD 与 Nangate45 平台。",
+        "output": "可综合 RTL、checkpoint packer、自写 oracle 与 testbench、变异体、OpenROAD 流程配置与最终 GDS 加 DEF、netlist、SPEF，以及机器可读的 PPA 报告。",
+        "environment": "agent 在沙箱容器内工作；隐藏容器放测试向量与 VIP，可查询但不可查看；评分器在第三个容器里，同时存放用于校准任务约束的参考设计。官方结果以 OpenCode 作为 agent 运行。",
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 研究页第 138–141、206–257 行",
+        "finding": "示例题支持负载规格、固定接口、锁定工具链、VIP SDK、Verilator/OpenROAD/Nangate45 输入，以及 RTL、GDS 等交付；卡片将示例契约概括为通用契约，未获证实。"
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "官方只公开摘要任务卡、评分公式与结果表；任务全集、隐藏验证 IP 与评分器不公开。",
+        "disclosure": "partial",
+        "scale": [
+          "全量任务数未在作者技术页披露。表 1 比较 5 个模型：Claude Fable 5.1 总分最高（16.6%），其功能通过率为 65%，GDS 通过率为 75%。GPT-6 Astra 的功能和 GDS 两列分别都为 85%，均是各自一列的最高值。表中未单独报告两道门的联合通过率。"
+        ],
+        "splits": [
+          "未披露训练、验证或测试划分；每个任务各带一份参考设计，任务约束按该参考设计校准，因此门槛已知可达。"
+        ],
+        "fields": [
+          "摘要任务卡分六段：What you own、Objective、Inputs、Deliverables、Constraints 与 Grading。"
+        ],
+        "files": [
+          "没有公开仓库或数据包，任务卡、隐藏验证 IP 与 grader 都留在 ChipAgents 一侧。"
+        ],
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 研究页第 206–208、332–346 行",
+        "finding": "官方页给出模型结果表及单题示例，但所查内容未见任务总数或训练/验证/测试划分；85% 两列数据可核对，联合通过率未报告。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "unknown",
+        "requirements": [
+          "方法与摘要任务卡可公开浏览；任务全集、隐藏 VIP 与评分器未公开，本轮未在页面找到下载或仓库入口。"
+        ],
+        "url": "https://chipagents.ai/research/build-a-chip-bench",
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 5328 字符附近 · access to",
+        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "unknown",
+        "license": "页面未声明数据或代码许可；页脚版权归 © Alpha Design AI 2026，保留所有权利。",
+        "scope": "只整理官方摘要任务卡的事实、同题参考设计数值和一条简短原文，不转载完整公开摘要或任务附件。",
+        "boundaries": [
+          "不转载完整任务卡、隐藏验证 IP、grader 或任何 PDK 与工具产物。",
+          "参考设计数值是发布方自报的单次结果，本站没有复算，也不把它当作模型成绩。"
+        ],
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "作者研究页 §§2.2–2.3 的 Highly summarized 说明与页脚版权",
+        "finding": "站内案例来自作者明确标为高度摘要的公开任务卡，参考设计数字为作者发布值。网页页脚保留所有权利，方法页未给任务全集、验证 IP 或工艺素材的再发布许可。"
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示同题公开摘要中的输入、交付与验收口径，以及参考设计实测数值。不是完整原始题包。",
+        "url": "https://chipagents.ai/research/build-a-chip-bench",
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 研究页第 206–215、276–302、602 行",
+        "finding": "Qwen3-0.6B INT4 被标为官方示例且高度摘要；官方页注明版权并保留所有权利，未发现数据或代码再发布许可声明，许可范围无法确认。"
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "复合分 Score（功能 × GDS × PPA）",
+        "description": "每题先过两道门：隐藏 VIP 的功能验证与 GDS pass，后者要求布线干净、无 hold 违例、DRC 通过。过门的设计再按 PPA 相对约束计 0% 到 100%，未过门记 0，总分是所有任务的平均，因此少数任务的高 PPA 补不回失败的题。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://chipagents.ai/research/build-a-chip-bench"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 研究页第 332–346 行",
+        "finding": "支持功能与 GDS 双门槛、失败记零、通过后按约束评分并对任务取平均；分数越高越好是公式语义可推得，但页面未明说方向。"
+      },
+      "evidence": [
+        "https://chipagents.ai/research/build-a-chip-bench"
+      ],
+      "reason": null
+    }
+  ]
+}

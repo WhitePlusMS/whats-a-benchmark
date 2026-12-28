@@ -1,0 +1,163 @@
+{
+  "benchmarkId": "geneval",
+  "reviewedAt": "",
+  "contentSha256": "d99fb927e0a6c7c9d743f06c2e1dac49402b2579be936aa5dad937ffe3554b17",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "给 AI 一句要求画两个时钟、或让狗站在泰迪熊右边的短提示，再用目标检测模型核对物体、颜色和位置是否全部满足。",
+        "task": "根据受控模板生成的文本提示生成图像，再由目标检测与分类模型自动校验对象类别、数量、颜色与空间方位。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2310.11513",
+          "https://github.com/djghosh13/geneval"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要与官方 README 任务组成及评测流程",
+        "finding": "提示按模板构造，检测与分类检查生成图中的对象、共现、数量、颜色和相对位置，并按任务报告结果。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2310.11513",
+        "https://github.com/djghosh13/geneval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "包含 1–2 个 COCO 类别及其数量、颜色或相对位置约束的简短英文提示。",
+        "output": "对应提示的生成图像，由 Mask2Former / CLIP 颜色分类器与几何规则逐项检查是否全部满足条件。",
+        "environment": "固定 553 条 `evaluation_metadata.jsonl`，每条通常生成多张候选图后按全条件通过率统计。",
+        "sourceUrls": [
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 仓库 README 的 Image generation 与 Evaluation",
+        "finding": "初审线索，原链接或范围待复核。原始 README 支持提示生成图像并逐图输出 correct/reason；但生成器示例每条提示生成4张，卡片未说明该候选数，且未证实“Mask2Former / CLIP颜色分类器”这一组合细节。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "共 553 条提示，涵盖单对象、双对象、计数、颜色、空间位置与属性绑定 6 类任务。",
+        "disclosure": "complete",
+        "scale": [
+          "553 条结构化提示与对应检测规则。"
+        ],
+        "splits": [
+          "全部 553 条位于 `prompts/evaluation_metadata.jsonl`。"
+        ],
+        "fields": [
+          "每行包含 `tag`、`include`（及可选 `exclude`）约束与 `prompt`。"
+        ],
+        "files": [
+          "MIT 开源仓库直接提供完整提示集与自动评测脚本。"
+        ],
+        "sourceUrls": [
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · evaluation_metadata.jsonl 文件信息；README 提示集说明",
+        "finding": "固定版本元数据文件显示553行；README称原论文提示集在 prompts/。卡片列出的六类及案例的具体提示内容未逐项核实。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+      ],
+      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "GitHub 公开仓库（MIT）提供全部 553 条提示元数据与检测评测代码。"
+        ],
+        "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+        "sourceUrls": [
+          "https://github.com/djghosh13/geneval"
+        ]
+      },
+      "observed": {
+        "location": "官方 README Installation、Evaluation Metadata 与两阶段评估运行说明",
+        "finding": "MIT 发布仓库公开生成用的 553 条提示元数据及用检测器评估的代码，运行流程先生成图片再计分。"
+      },
+      "evidence": [
+        "https://github.com/djghosh13/geneval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT（官方代码仓库与 `evaluation_metadata.jsonl`）。",
+        "scope": "可公开引用与展示全部提示文本及结构化约束字段。",
+        "boundaries": [
+          "自动判分依赖固定 Mask2Former 检测器与颜色分类器权重，更换检测器会影响绝对分数。"
+        ],
+        "sourceUrls": [
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "固定 LICENSE 与样例对应的 evaluation_metadata.jsonl",
+        "finding": "固定许可署名 Dhruba Ghosh（2023）。三条样例为同仓发布的生成提示及结构化对象条件，不含模型生成图。"
+      },
+      "evidence": [
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示仓库固定 `evaluation_metadata.jsonl` 中计数、空间位置与颜色属性绑定三类真实提示与约束结构。",
+        "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+        "sourceUrls": [
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/geneval/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；geneval-line-180-counting、geneval-position、geneval-color-attr",
+        "finding": "逐条匹配固定 evaluation_metadata.jsonl 的三个原始对象。站内对应计数、空间位置和颜色绑定三个标签及各自提示约束。"
+      },
+      "evidence": [
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "全条件通过率（Overall / Per-task Accuracy）",
+        "description": "检测图像中出现的目标类别、数量、颜色与相对位置是否同时满足 `include` 且不触发 `exclude`。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2310.11513"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · README 主结果表与评测说明；论文摘要",
+        "finding": "README证实按任务及总体汇总评分；论文称评估对象共现、位置、数量、颜色。卡片的全条件通过率口径和“越高越好”缺少已打开原文中的明确定义。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2310.11513"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

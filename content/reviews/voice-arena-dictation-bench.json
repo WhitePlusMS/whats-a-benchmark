@@ -1,0 +1,171 @@
+{
+  "benchmarkId": "voice-arena-dictation-bench",
+  "reviewedAt": "",
+  "contentSha256": "1d767842562396b7ae4ebf3160531c528559cf89be68ca1f851321db8d01896e",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把有重复、口头语和中途改口的美式英语口述整理成稿，统计评审认为无需再编辑的比例。",
+        "task": "听一段口述，转成说话者最终想写下来的文本，不回答录音中的问题。",
+        "sourceUrls": [
+          "https://voicearena.com/dictation-bench",
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定公开数据 README At a glance 与 Intent transcript",
+        "finding": "以会有口头语、重复和自我纠正的美式英语口述为输入，目标是生成其最终意图的可用稿件。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "英语口述音频，可能含语气词、重启和临时改口。",
+        "output": "可直接使用的英文文本，保留最终意图并规范数字、网址和标点等书写形式。",
+        "environment": "官方方法是在桌面端比较听写工具的最终草稿，不是给模型文字提示后问答。",
+        "sourceUrls": [
+          "https://voicearena.com/__l5e/assets-v1/e3b73104-9f2c-436d-bd32-6bc81deff56e/VoiceArena_Dictation_Benchmark_Methodology.pdf",
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "官方 Methodology 的输入、桌面比较；固定数据卡 spoken_text / intended_text",
+        "finding": "输入口述英语，含停顿、自我纠正等；桌面听写输出要符合最终表达意图，按 intended_text 核对数字、网页地址和书写规范。"
+      },
+      "evidence": [
+        "https://voicearena.com/__l5e/assets-v1/e3b73104-9f2c-436d-bd32-6bc81deff56e/VoiceArena_Dictation_Benchmark_Methodology.pdf",
+        "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "作者公开 test 有 151 段美式英语录音，每段有逐字转录和意图文本。",
+        "disclosure": "partial",
+        "scale": [
+          "151 段；约 0.73 小时，覆盖七种口述用途。"
+        ],
+        "splits": [
+          "公开 default/test：151 段；榜单整套及此次案例的计分成员身份未核实。"
+        ],
+        "fields": [
+          "本例选取 id、domain、audio_length_s、spoken_text、intended_text 以及同题录音。"
+        ],
+        "files": [
+          "固定版本 data/test-00000-of-00001.parquet，第 3 行（从 0 计为 2）。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/data/test-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 364 字符附近 · examples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "固定公开 test 免登录读取，不能据此假定当前榜单完整数据可取得。"
+        ],
+        "url": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md",
+          "https://voicearena.com/dictation-bench"
+        ]
+      },
+      "observed": {
+        "location": "固定公开 test 数据入口与数据卡的 public test 范围",
+        "finding": "固定公开 test 可免登录查看；该公开分片和当前榜单完整范围不同。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Voice Arena 作者公开数据集：CC BY-NC 4.0。",
+        "scope": "站内仅非商业展示一条公开测试记录和同一段音频。音频从下载的 FLAC 转码为 MP3；不剪辑，不保存人口属性字段。",
+        "boundaries": [
+          "数据许可不等于榜单、其他语料或品牌的转载许可。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md",
+          "https://creativecommons.org/licenses/by-nc/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "固定公开数据集的 license 元数据",
+        "finding": "公开录音及文本数据集标 CC BY-NC 4.0，许可范围为公开发布数据。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "可直接听公开测试录音，逐字稿在原始数据，参考结果列出意图文本。",
+        "url": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/data/test-00000-of-00001.parquet",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md",
+          "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/data/test-00000-of-00001.parquet"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 364 字符附近 · examples",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/blob/ab671bb28d33defac2955fda2a588e75599a368b/README.md"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "零编辑率（ZER）",
+        "description": "主指标 ZER 越高越好。五位模型评委中至少三位认为草稿无需修改，该条才记为零编辑。次指标 AMEND 用字符插入、删除和替换总数除以规范化修订稿的总字符数，越低越好。主榜 AMEND 使用 Claude Opus 5.5，单评委结果不能替代五票 ZER。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://voicearena.com/__l5e/assets-v1/e3b73104-9f2c-436d-bd32-6bc81deff56e/VoiceArena_Dictation_Benchmark_Methodology.pdf",
+          "https://github.com/VoiceArenaAI/AMEND/tree/69c8b9d5ba75c48bca58f1c3d50fb4683123378a"
+        ]
+      },
+      "observed": {
+        "location": "12-27 抽查 · 官方方法 §8–9，录音规模与评委共识",
+        "finding": "固定数据卡列 151 段、0.73 小时，其中 121 段逐字稿与意图稿不同。官方白皮书列榜单使用 761 条录音，ZER 门槛为 3/5，次指标 AMEND 用 Claude Opus 5.5。"
+      },
+      "evidence": [
+        "https://voicearena.com/__l5e/assets-v1/e3b73104-9f2c-436d-bd32-6bc81deff56e/VoiceArena_Dictation_Benchmark_Methodology.pdf"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+    }
+  ]
+}

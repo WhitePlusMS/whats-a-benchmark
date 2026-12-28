@@ -1,0 +1,175 @@
+{
+  "benchmarkId": "aa-robotics-sim",
+  "reviewedAt": "",
+  "contentSha256": "c123195ab0531d31d59787c1e1d06858fb568484d7b55347a98d7cf251941900",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "AI 写代码指挥仿真人形机器人行走、观察并用双手操作物品，再换到新场景检查完成程度。",
+        "task": "让语言模型在编码智能体外壳里直接控制一台仿真人形机器人：先按任务练 5 个 episode 并留下笔记与代码，再在 10 个新场景各跑 1 个 episode 计分。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 发布页第20、30行；真机版第14、21行",
+        "finding": "官方发布 AA-Robotics-Sim v0.1，称为仿真人形机器人研究预览；与真机手臂版 AA-Robotics v0.1 是不同评测。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "任务目标文字，加一套机器人客户端接口：NVIDIA SONIC 全身控制器的参考位姿、手臂运动规划、相机帧与像素到点助手。机器人只有一只头部相机，给彩色图与深度图，没有 LiDAR，也没有立体像对。",
+        "output": "模型自己写并运行的 Python 代码，用它驱动机器人行走、观察相机、用双手操作；官方没有单独的提交文件，episode 结束后由脚本按物理状态给分。",
+        "environment": "NVIDIA Isaac Sim 6.1 与 Isaac Lab 物理，Unitree G1（29 关节、三指 Dex3）；Stirrup agent harness，所有模型用同一套 harness 与 prompt；练习阶段单次运行最多 1,000 轮、6 小时，且不重置场景。",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 发布页第131–181行",
+        "finding": "确认任务目标、Python 机器人客户端、相机与控制接口及相同 harness；卡片所列 1,000 轮、6 小时和无重置对应练习阶段。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "十项任务分四组能力，每项 5 个练习 episode 加 10 个评测 episode，场景逐次更换。",
+        "disclosure": "partial",
+        "scale": [
+          "每配置 10 项任务 × 10 个评测 episode = 100 个计分 episode；练习另有 10 项 × 5 = 50 个 episode，不计入成绩。"
+        ],
+        "splits": [
+          "四组：Embodied Reasoning（Toy piano、Chess、Abacus）、Pick and Place（Box to shelf、Dishwasher、Laundry）、Assembly and Tool Use（Conveyor、Pour-over、Water plants）、Mobility（Warehouse navigation）。"
+        ],
+        "fields": [
+          "每个任务一份 scoring script，从仿真物理状态取量：物体位姿、手是否触碰或抬升过物体、各容器里的水量、机器人走了多远。"
+        ],
+        "files": [
+          "官方未发布任务文件、episode 记录或数据集；公开制品是文章正文与各任务最佳 episode 的第三人称录像（内含头部相机画中画）。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim"
+        ]
+      },
+      "observed": {
+        "location": "发布原文十项任务、Evaluation Protocol、Episodes 与任务计分段",
+        "finding": "十项任务分推理、取放、装配与工具和移动四组；每配置十项各十个新场景评估为 100 个计分回合，另每项五个练习场景合计 50。各任务通过物理状态计分，发布页公开最佳回合选播。",
+        "scaleNumbers": [
+          "10",
+          "10",
+          "100",
+          "10",
+          "5",
+          "50"
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "文章正文、十项任务的 Goal 与 Success、计分说明与协议表公开可读，无需登录或申请。",
+          "任务文件、评测 episode、评分脚本、sim 环境与模型接入条件均未发布，复现需自建 Isaac Sim 与 SONIC 环境。"
+        ],
+        "url": "https://artificialanalysis.ai/articles/aa-robotics-sim",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 发布页第367–374行；条款第2.1–2.2节",
+        "finding": "Conveyor scene 05 确为官方最佳评测回合选播。条款仅授予个人非商业访问，并限制复制、下载、展示等；卡片称仅保留标签和外链，授权边界仍不足以确认这种使用获准。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "restricted",
+        "license": "无独立数据或媒体许可。官方只给出 Artificial Analysis 网站使用条款：仅授予个人非商业访问，并禁止复制、再发布、下载、展示或托管站点内容。",
+        "scope": "仅记一个公开回合的事实、短标签和官方视频外链，不复制任务集、评分正文或媒体。",
+        "boundaries": [
+          "本站不下载、不镜像、不内嵌官方 mp4，只在资源与来源处给出 artificialanalysiscdn.com 原链。",
+          "十条 Goal 与 Success 为识别该评测任务内容所需的最小英文引用，逐字保留；中文说明与排版由本站撰写，不是官方译文。",
+          "模拟器与资产另有其许可：Isaac Sim 6.1 与 Isaac Lab 为 BSD-3-Clause，Unitree G1 属 Unitree Robotics，SimReady 素材为 CC BY 4.0，均不因本条引用而改变。"
+        ],
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim",
+          "https://artificialanalysis.ai/terms-of-use"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · 发布页第367–374行；条款第2.1–2.2节",
+        "finding": "Conveyor scene 05 确为官方最佳评测回合选播。条款仅授予个人非商业访问，并限制复制、下载、展示等；卡片称仅保留标签和外链，授权边界仍不足以确认这种使用获准。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim",
+        "https://artificialanalysis.ai/terms-of-use"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "默认展示 Conveyor 场景 05 的任务、通过条件和官方单次得分，回放仅外链。",
+        "url": "https://artificialanalysis.ai/articles/aa-robotics-sim#episodes",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim#episodes"
+        ]
+      },
+      "observed": {
+        "location": "发布原文 Assembly and Tool Use → Conveyor；Episodes 中 GPT-6.2 Astra (max) conveyor 场景 05",
+        "finding": "输送带任务要求将零件完全装入小车并张开手；发布方将该模型在评测场景 05 的回放标为 100 分的最佳回合。站内样例同样引用该场景及分数，回放保留原入口。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim#episodes"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "十任务均分（0–100）",
+        "description": "每个评测 episode 满分 100，完整成功 100 分，部分进展按任务阶段给部分分；任务分为其 10 个评测 episode 的均值，总分为 10 个任务分的均值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://artificialanalysis.ai/articles/aa-robotics-sim"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 发布页第26–29、172–174行",
+        "finding": "每回合0–100，按任务阶段给部分分；先对每任务10回合取均值，再对10项任务取均值，故高分更好。评分脚本未公开，细节不能独立复算。"
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/articles/aa-robotics-sim"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "openeqa",
+  "reviewedAt": "",
+  "contentSha256": "11053264c2ee8a6a6733ee70c9b479bf387840eabdb4f69cf3de9131800e8584",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让 AI 看房屋漫游录像或自己探索房间，回答物体、位置与用途类问题，答案由大模型裁判按语义接近程度打分。",
+        "task": "要求智能体根据真实室内环境的情景记忆观测历史（EM-EQA）或主动探索获得的视觉信息（A-EQA），以自然语言回答涵盖物体识别、定位、属性、状态、空间理解、功能推理与世界知识的开放式问题。",
+        "sourceUrls": [
+          "https://open-eqa.github.io/",
+          "https://open-eqa.github.io/assets/pdfs/paper.pdf",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/README.md"
+        ]
+      },
+      "observed": {
+        "location": "OpenEQA 项目页 → Episodic Memory EQA、Active EQA 与 Evaluation；论文 §2–3",
+        "finding": "评测在真实室内环境提供历史观察或允许智能体主动探索，以自然语言答物体、空间关系及用途等开放题。作者用模型对照参考答案做语义评分。"
+      },
+      "evidence": [
+        "https://open-eqa.github.io/",
+        "https://open-eqa.github.io/assets/pdfs/paper.pdf"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "真实室内场景的情景记忆帧序列（EM-EQA）或主动探索三维环境观测（A-EQA），配合一条自然语言英文问题。",
+        "output": "自由形式的英文开放词汇答案文本。",
+        "environment": "支持情景记忆问答（EM-EQA，覆盖 ScanNet 与 HM3D）与主动探索问答（A-EQA，基于 Habitat 与 HM3D）双轨评测。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/README.md",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 48 字符附近 · question",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+      ],
+      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "data/open-eqa-v0.json 收录 1,636 条人工编写的开放词汇具身问答，源自 180 余个 ScanNet 与 HM3D 真实室内环境。",
+        "disclosure": "complete",
+        "scale": [
+          "总计 1,636 条问答（scannet-v0 1,079 条、hm3d-v0 557 条），覆盖 object localization（263）、object state recognition（252）、attribute recognition（240）、object recognition（231）、spatial understanding（220）、functional reasoning（217）与 world knowledge（213）共 7 类。"
+        ],
+        "splits": [
+          "单一公开评测文件 open-eqa-v0.json，按场景来源分为 scannet-v0 与 hm3d-v0；EM-EQA 使用全部场景，A-EQA 复用 HM3D 场景。"
+        ],
+        "fields": [
+          "question_id、question、answer、category、episode_history（部分条目附带 extra_answers）。"
+        ],
+        "files": [
+          "facebookresearch/open-eqa 提供 data/open-eqa-v0.json 与帧提取脚本；ellisbrown/OpenEQA 提供 Parquet 索引及帧归档引用。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md",
+          "https://huggingface.co/datasets/ellisbrown/OpenEQA/resolve/440149a0e6f45aa60a0a48dec34c67099132bc1d/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定 open-eqa-v0.json 的 episode_history 和 category；同版 README",
+        "finding": "逐行聚合 1,636 条：ScanNet 1,079、HM3D 557；七个类别顺序对应 263、252、240、231、220、217、213。JSON 字段和发布方 EM-EQA/A-EQA 场景说明相符。",
+        "scaleNumbers": [
+          "1636",
+          "0",
+          "1079",
+          "3",
+          "0",
+          "557",
+          "263",
+          "252",
+          "240",
+          "231",
+          "220",
+          "217",
+          "213",
+          "7"
+        ]
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md",
+        "https://huggingface.co/datasets/ellisbrown/OpenEQA/resolve/440149a0e6f45aa60a0a48dec34c67099132bc1d/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "开放词汇问答 JSON（open-eqa-v0.json）在 GitHub 公开；ScanNet 与 HM3D 原始场景及帧数据需按各自原数据集使用条款申请或依官方脚本下载提取。"
+        ],
+        "url": "https://github.com/facebookresearch/open-eqa",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/open-eqa",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1648 字符附近 · download",
+        "finding": "无需登录即可读取该说明页，文中含 download。未据此推断全部数据可下载。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/open-eqa"
+      ],
+      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "MIT · facebookresearch/open-eqa 仓库根目录 LICENSE 声明代码与 open-eqa-v0.json 问答标注采用 MIT 许可；底层视觉帧分别受 HM3D 与 ScanNet 各自非商业研究条款约束。",
+        "scope": "展示 MIT 许可的 open-eqa-v0.json 中两条不同来源与类别的问答元数据摘录，并保留任务步骤原型说明。",
+        "boundaries": [
+          "不转存或再分发 ScanNet 与 HM3D 情景历史图像帧及三维网格文件。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/LICENSE",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+        ]
+      },
+      "observed": {
+        "location": "固定根 LICENSE、data/README.md 与两条 open-eqa-v0.json 记录",
+        "finding": "两条问答元数据与固定文件逐字段对应。作者发布的问答标注由 MIT 文件覆盖，现卡没有 HM3D 或 ScanNet 视觉帧。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/LICENSE",
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "提供固定 commit SHA 下 open-eqa-v0.json 中的 HM3D 空间理解与 ScanNet 功能推理两条结构化 QA 摘录，视觉帧留待原数据集受控路径加载。",
+        "url": "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json"
+        ]
+      },
+      "observed": {
+        "location": "content/benchmarks/openeqa/benchmark.json → access.examples / text.zh-CN.examples；samples.json → samples[].raw / source / assets；openeqa-hm3d-spatial-c841bb52、openeqa-scannet-functional-48128095",
+        "finding": "HM3D 空间理解和 ScanNet 功能推理样例分别与固定 open-eqa-v0.json 对应行匹配，本站只保存 QA 数据字段，未附视觉帧。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/data/open-eqa-v0.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "insufficient",
+      "claim": {
+        "name": "LLM-Match 百分制语义匹配分",
+        "description": "官方 evaluate-predictions.py 调用 GPT-4（prompts/mmbench.txt 与 mmbench-extra.txt）按 1–5 整数评分对比预测与参考答案，随后按 100 * (clip(score, 1, 5) - 1) / 4 线性映射为 0–100 分并取全题均值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/evaluate-predictions.py",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/openeqa/evaluation/llm_match.py",
+          "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/prompts/mmbench.txt"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 689 字符附近 · metric",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/facebookresearch/open-eqa/cfa3fce4595c1622bb2f8a38ae2ca9aae9eb685b/evaluate-predictions.py"
+      ],
+      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "benchmarkId": "comprecap",
+  "reviewedAt": "",
+  "contentSha256": "213d11e66f49c2df85ed7d5224805e52fad0539efed8f0cb5b1cc66ec7831431",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "详细描述一张含多件物品的照片，对照人工标注检查物体、特征和关系（含位置和动作）有没有遗漏或说错。",
+        "task": "输入自然图像并生成详细描述。评测先将描述中的对象与人工标注对象匹配，再由 LLM 裁判评价已匹配对象的属性与定向关系。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FanLu31/CompreCap"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 1 字符附近 · Dataset",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FanLu31/CompreCap"
+      ],
+      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "560 张包含丰富实体与空间布局的场景照片。",
+        "output": "长文本图像描述，按对象覆盖、属性和定向关系（包括空间与动作关系）分别计分。",
+        "environment": "需固定裁判模型（如 Apple CoRe 使用 Qwen2.5-7B-Instruct）与提示词模板，避免不同裁判口径混淆。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FanLu31/CompreCap/blob/ae8e5f1def8774c16ee93704b89baee11023c4bf/anno.json",
+          "https://arxiv.org/html/2412.08614v3#S3.SS3",
+          "https://huggingface.co/datasets/FanLu31/CompreCap"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文第3.3节；官方仓库评测说明",
+        "finding": "初审线索，原链接或范围待复核。论文定义输入图像、输出详细描述，并按对象覆盖、属性、关系评分；卡片称属性/关系是覆盖与准确比例，未准确表达论文的0–5评分机制。"
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "共 560 张图像及对应 `anno.json`，每张图标注多个对象类别、简短属性描述与掩码/关系信息。",
+        "disclosure": "complete",
+        "scale": [
+          "560 张图像与逐对象细粒度标注。"
+        ],
+        "splits": [
+          "全部 560 条位于固定版本 `anno.json` 与 `images/` 目录。"
+        ],
+        "fields": [
+          "`image`、`info[]`（含 `category`、`short_description`、`mask_out` 等）。"
+        ],
+        "files": [
+          "Hugging Face 提供标注 JSON 与图像目录，标注采用 CC BY 4.0。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FanLu31/CompreCap/blob/ae8e5f1def8774c16ee93704b89baee11023c4bf/anno.json"
+        ]
+      },
+      "observed": {
+        "location": "固定 anno.json 的顶层列表及 image、info 字段",
+        "finding": "固定数据文件为 560 个图像记录，每条 image 定位图像，info 记录逐对象细粒度描述与关系。现行查看器显示的其他行数不作为此提交的统计。",
+        "scaleNumbers": [
+          "560"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FanLu31/CompreCap/blob/ae8e5f1def8774c16ee93704b89baee11023c4bf/anno.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 公开仓库提供 `anno.json` 和 `images/`。标注采用 CC BY 4.0。"
+        ],
+        "url": "https://huggingface.co/datasets/FanLu31/CompreCap",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FanLu31/CompreCap"
+        ]
+      },
+      "observed": {
+        "location": "作者 Hugging Face 数据卡 → 文件和许可说明、公开文件列表",
+        "finding": "数据仓库可读取 anno.json，并把照片放在 images 路径；作者将标注列为 CC BY 4.0，照片依原来源权益。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FanLu31/CompreCap"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "标注采用 CC BY 4.0。数据卡要求图像使用遵守 Flickr 条款，具体照片许可需逐张核实。",
+        "scope": "可公开引用 `anno.json` 中的对象类别与短描述标注字段。",
+        "boundaries": [
+          "不同 LLM 裁判模型会对属性/关系宽容度产生差异，跨报告须固定裁判版本。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FanLu31/CompreCap"
+        ]
+      },
+      "observed": {
+        "location": "作者数据卡 License 与图像来源说明；本站样例仅摘标注",
+        "finding": "标注可按 CC BY 4.0 使用；底层 Flickr 照片适用自身条款，需逐图确认。本站只摘对象类别和短描述，没有将标注许可套给照片。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FanLu31/CompreCap"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示固定版 `anno.json` 中 `000000000802.jpg` 的多对象细粒度标注摘要。",
+        "url": "https://huggingface.co/datasets/FanLu31/CompreCap/blob/ae8e5f1def8774c16ee93704b89baee11023c4bf/anno.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FanLu31/CompreCap/blob/ae8e5f1def8774c16ee93704b89baee11023c4bf/anno.json",
+          "https://huggingface.co/datasets/FanLu31/CompreCap/blob/ae8e5f1def8774c16ee93704b89baee11023c4bf/images/000000000802.jpg"
+        ]
+      },
+      "observed": {
+        "location": "旧档索引 · comprecap / sampleAccess",
+        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+      },
+      "evidence": [],
+      "reason": "初审后该组内容已变，需核对变动后的样例原始出处及本站展示范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "对象覆盖 / 属性 / 关系三项评分",
+        "description": "对象覆盖由描述中的名词与标注类别进行语义匹配得到。属性和关系由 LLM 裁判按 0–5 分评价后分别取均值。作者论文 v3 的统一分把三项缩放到 0–100 后按 25%、35%、40% 加权。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2611.31397#S11.T28",
+          "https://arxiv.org/html/2412.08614v3#S3.SS3"
+        ]
+      },
+      "observed": {
+        "location": "原作者 v3 论文 §3.3 Structured Evaluation 与 Unified Metric",
+        "finding": "双向语义匹配用于对象覆盖。属性与关系用模型裁判从 0 至 5 评分并各自平均；统一分把三项转为 0–100 后以 25%、35%、40% 加权。分项提高时综合分提高。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2412.08614v3#S3.SS3"
+      ],
+      "reason": null
+    }
+  ]
+}

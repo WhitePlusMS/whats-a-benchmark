@@ -1,0 +1,174 @@
+{
+  "benchmarkId": "simple-embodied",
+  "reviewedAt": "",
+  "contentSha256": "384d3bab6711bd25ef42a4c7ce10c51d87e7b4483acf565ea1e1618796b12660",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "insufficient",
+      "claim": {
+        "summary": "让 AI 驱动人形机器人走到目标前，弯腰、伸手把物品拿起来；同一任务分三档逐步打乱光照与材质，按是否完成判分。",
+        "task": "在模拟环境中评估人形机器人结合全身移动与物体操作的任务。",
+        "sourceUrls": [
+          "https://psi-lab.ai/SIMPLE/index.html"
+        ]
+      },
+      "observed": {
+        "location": "补查正文 · 登记来源 · 正文第 627 字符附近 · evaluat",
+        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+      },
+      "evidence": [
+        "https://psi-lab.ai/SIMPLE/index.html"
+      ],
+      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+    },
+    {
+      "field": "taskContract",
+      "status": "insufficient",
+      "claim": {
+        "input": "任务和机器人环境观测，依具体控制配置确定。",
+        "output": "协调移动与全身动作完成室内物体操作。",
+        "environment": "MuJoCo 物理仿真结合 Isaac Sim 渲染；不同随机化等级分别评测。",
+        "sourceUrls": [
+          "https://psi-lab.ai/SIMPLE/index.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；GitHub评测教程第202–223行",
+        "finding": "初审线索，原链接或范围待复核。全身人形移动操作和 MuJoCo/Isaac Sim描述有依据；官方评测文档示例为 Franka 桌面抓取，输入接口随任务和策略配置变化。卡片概述合理但未定义可复核的统一输入输出契约。"
+      },
+      "evidence": [],
+      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+    },
+    {
+      "field": "dataProfile",
+      "status": "insufficient",
+      "claim": {
+        "summary": "项目介绍 60 项任务、50 个室内场景及 1,000 多个物体。",
+        "disclosure": "partial",
+        "scale": [
+          "项目介绍 60 项任务、50 个室内场景及 1,000 多个物体。"
+        ],
+        "splits": [
+          "simple-eval 的桌面抓取包按 dr-level 分目录；所检查目录的内部 splits 为 train，不能据此称为验证集。"
+        ],
+        "fields": [
+          "任务指令、episode 元数据、环境配置、机器人观测和相机文件。"
+        ],
+        "files": [
+          "桌面抓取 simple-eval 包按随机化目录包含 Parquet、JSONL 和相机 MP4。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.08278",
+          "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/blob/c8258285d134d0da644fdbf1a304988398fc3819/simple-eval/G1WholebodyTabletopGraspMP-v0.zip",
+          "https://github.com/physical-superintelligence-lab/SIMPLE/blob/main/docs/source/tutorials/eval.md"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 论文摘要；Domain Randomization第85–105行；数据集页面",
+        "finding": "论文支持60任务、50场景和1000余物体。官方文档称评测集每个episode含初始帧及环境配置；生成示例为每级10集。卡片列出的包内 train 标记不能据此称验证集。",
+        "scaleNumbers": []
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.08278"
+      ],
+      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "官方代码说明从 PSI 数据集下载 SIMPLE 任务数据包；数据及资产许可需分别核对。"
+        ],
+        "url": "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/blob/e78fb93cc28912a3031a10b8656d32d7f0a2b867/simple/G1WholebodyTabletopGraspMP-v0.zip",
+        "sourceUrls": [
+          "https://github.com/physical-superintelligence-lab/SIMPLE",
+          "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/blob/e78fb93cc28912a3031a10b8656d32d7f0a2b867/simple/G1WholebodyTabletopGraspMP-v0.zip",
+          "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/blob/c8258285d134d0da644fdbf1a304988398fc3819/simple-eval/G1WholebodyTabletopGraspMP-v0.zip",
+          "https://github.com/physical-superintelligence-lab/SIMPLE/blob/main/docs/source/tutorials/eval.md"
+        ]
+      },
+      "observed": {
+        "location": "SIMPLE 官方 README 与评测文档 Download eval data",
+        "finding": "官方评测文档明确提供 USC-PSI-Lab/SIMPLE-eval 按任务下载的入口；权重、任务包和场景资产各依对应数据来源。"
+      },
+      "evidence": [
+        "https://github.com/physical-superintelligence-lab/SIMPLE",
+        "https://github.com/physical-superintelligence-lab/SIMPLE/blob/main/docs/source/tutorials/eval.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "insufficient",
+      "claim": {
+        "status": "permitted",
+        "license": "SenseNova 评测日志数据卡标注 MIT；PSI 原始数据包的再发布许可尚未确认。",
+        "scope": "展示 SenseNova 发布的单条仿真评测视频及记录节选。",
+        "boundaries": [
+          "视频由原片转码；第三方日志涉及评测集，不应用于训练相应基准案例。",
+          "PSI 原始数据和其他上游场景素材的许可范围须分别核对。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log/blob/be4c0460385e1dc3cf2436fe788ba7ef970b2999/SIMPLE.zip",
+          "https://psi-lab.ai/SIMPLE/index.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 案例核验 · SenseNova数据卡第56–60行；PSI数据集页第54–68、114行",
+        "finding": "SenseNova数据卡标注MIT；PSI数据集页未提供数据卡，原始包再发布许可无法确认。卡片对上游许可保留意见恰当，但未核实其所列具体episode及视频内容与来源包对应。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+      ],
+      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+    },
+    {
+      "field": "sampleAccess",
+      "status": "insufficient",
+      "claim": {
+        "status": "local",
+        "reason": "展示 SIMPLE 训练演示、评测包初始记录及 SenseNova 发布的单次评测视频。",
+        "sourceUrls": [
+          "https://github.com/physical-superintelligence-lab/SIMPLE",
+          "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/blob/e78fb93cc28912a3031a10b8656d32d7f0a2b867/simple/G1WholebodyTabletopGraspMP-v0.zip",
+          "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/blob/c8258285d134d0da644fdbf1a304988398fc3819/simple-eval/G1WholebodyTabletopGraspMP-v0.zip",
+          "https://github.com/physical-superintelligence-lab/SIMPLE/blob/main/docs/source/tutorials/eval.md",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log",
+          "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log/blob/be4c0460385e1dc3cf2436fe788ba7ef970b2999/SIMPLE.zip"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · SenseNova数据卡第56–60行；PSI数据集页第54–68、114行",
+        "finding": "SenseNova数据卡标注MIT；PSI数据集页未提供数据卡，原始包再发布许可无法确认。卡片对上游许可保留意见恰当，但未核实其所列具体episode及视频内容与来源包对应。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Log"
+      ],
+      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "任务成功率",
+        "description": "按任务、随机化等级及 rollout 设置报告成功率，不能把仿真结果当成实机测试结果。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://psi-lab.ai/SIMPLE/index.html"
+        ]
+      },
+      "observed": {
+        "location": "12-26 初审 · 官方项目页第127–144行",
+        "finding": "官方项目页报告三个随机化等级、每格10次 rollout 的成功次数；成功数越高代表成功率越高。卡片称按任务、等级和 rollout 报告成功率，方向正确，但“成功”判定细则未在所查页面明确。"
+      },
+      "evidence": [
+        "https://psi-lab.ai/SIMPLE/index.html"
+      ],
+      "reason": null
+    }
+  ]
+}

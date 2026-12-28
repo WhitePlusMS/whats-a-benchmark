@@ -146,11 +146,11 @@
         "s8": "Where2Place 官方评测脚本 summarize_vqa.py（206cb1e0）",
         "s9": "RoboPoint Apache-2.0 许可（206cb1e0）"
       },
-      "summary": "给 AI 一张真实房间或桌面的照片和一句方位指令，让它指出能放东西的位置，指出的点落在可用区域就算对。",
+      "summary": "给 AI 一张房间或桌面的照片，再用一句话说明要找哪里，例如“两只杯子之间”。AI 用点或方框标出能放东西的空位。",
       "task": "给定单张真实场景图像与描述空位关系的自然语言指令（支持 seen 与 unseen 两类空间关系），输出落在目标空域内的归一化二维点集或边界框坐标。",
       "instructions": {
         "input": "真实室内杂乱桌面或房间 RGB 图像（640×480）及空间空位定位问题文本。",
-        "output": "点和框均用 [0,1] 范围内的小数，包括 0.0 和 1.0。点题输出 [(x1, y1), (x2, y2), ...]。框题按题面给出 (min_x, max_x, min_y, max_y)，送入固定评分脚本前重排为 (min_x, min_y, max_x, max_y)。",
+        "output": "点和框用 [0,1] 范围内的归一化小数。点题输出 [(x1, y1), (x2, y2), ...]。框题原文顺序为 (min_x, max_x, min_y, max_y)，固定评分脚本按 (min_x, min_y, max_x, max_y) 读取。按原题顺序生成的框需要先重排。",
         "environment": "静态单图视觉空间可供性评测；通过 `RoboPoint` 仓库 `model_vqa.py` 与 `summarize_vqa.py` 离线解析坐标并读取 JPG 掩码像素值计分。"
       },
       "dataset": {
@@ -178,10 +178,10 @@
           "不打包或镜像全部 100 张测试图像与掩码集。"
         ]
       },
-      "examples": "提供 point（unseen）与 bbox（seen）两条原题的输入 RGB 图像、JSONL 原字段及评分用真值二值掩码。",
+      "examples": "展示点定位（unseen）和框定位（seen）两道原题、原始输入图像和 PNG 掩码。固定评分脚本读取对应的 JPG 掩码。",
       "scoring": {
         "name": "掩码内平均命中率（Mask Point Accuracy）",
-        "description": "固定 summarize_vqa.py 按 640×480 将坐标转为像素，框按左闭右开切片展开。对每题读取 JPG 掩码，取预测位置像素值除以 255 后的均值。越界点和空点集计零，读取预测或解析坐标时遇到异常的题跳过。最后对已计分题取平均。"
+        "description": "固定 summarize_vqa.py 把小数坐标按 640×480 转为像素，点题的整数坐标直接视为像素。框按 (min_x, min_y, max_x, max_y) 读取，以左闭右开切片展开，脚本本身不做题面顺序的重排。逐题读取对应 JPG 掩码，对预测位置的像素值除以 255 后求均值。越界点和空点集计零，解析异常的题跳过，最后对已计分题取平均。"
       },
       "limits": [
         {
