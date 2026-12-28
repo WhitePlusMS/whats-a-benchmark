@@ -1,0 +1,37 @@
+{
+  "kind": "task",
+  "title": "病历表里哪些数值或单位不合理？",
+  "locator": "ehr_data_quality_task_impossible_value / instruction.md",
+  "input": "在一小时内检查给定的电子病历表，找出数值或单位明显不合情理的记录。",
+  "output": "交付 flagged_rows.csv，用 table 和 _row_id 两列定位疑似错误行。公开说明未列出命中行。",
+  "explanation": "同一次录入错误可能影响多行。找出其中一行就能发现这处错误，但把整张表都交上去会混进大量正常行。",
+  "scoring": "错误簇召回率必须为 100%，同时提交行中至少 10% 确有错误。两项都过才算本任务通过。",
+  "steps": [
+    {
+      "label": "范围",
+      "value": "病历数值和单位"
+    },
+    {
+      "label": "定位",
+      "value": "表名＋行号"
+    },
+    {
+      "label": "覆盖",
+      "value": "每簇至少命中一行"
+    },
+    {
+      "label": "精度",
+      "value": "正确行占比至少 10%"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/microsoft/HealthAgentBench/blob/2c8d764d8f410b5167bb3279af718ea10582a425/tasks/ehr_data_quality_task_impossible_value/instruction.md",
+      "at": "Categories 与 Submission format 限定错误类型和提交列"
+    },
+    {
+      "url": "https://github.com/microsoft/HealthAgentBench/blob/2c8d764d8f410b5167bb3279af718ea10582a425/tasks/ehr_data_quality_task_impossible_value/instruction.md",
+      "at": "Evaluation 两条阈值及跨行错误的计数方法"
+    }
+  ]
+}

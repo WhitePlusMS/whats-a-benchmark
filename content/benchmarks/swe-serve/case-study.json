@@ -1,0 +1,33 @@
+{
+  "kind": "task",
+  "title": "打包后还能分清空列表吗？",
+  "locator": "SWE-Serve · ss-sgl24932",
+  "input": "SGLang 需要把多组整数或字节缓冲区打包为单个字节串，再按原样拆回。整数还可能来自 NumPy 数组。",
+  "output": "目标是实现整数和缓冲区两对打包、解包接口。空集合编码为空字节串，内部空组仍要保留。",
+  "explanation": "直接拼接会丢掉分组边界。解包时除了恢复数值和顺序，还得知道每一组在哪里结束，否则空组就会消失。",
+  "scoring": "行为测试检查新增功能能否从失败转为通过，并检查原本通过的行为是否保持。只验证非空数据的往返不足以覆盖题面。",
+  "steps": [
+    {
+      "label": "输入",
+      "value": "有序分组，允许空组"
+    },
+    {
+      "label": "传输",
+      "value": "一个字节串"
+    },
+    {
+      "label": "还原",
+      "value": "值、顺序、组数不变"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/NVIDIA/swe-serve/blob/84d8fd92739a4a76ceddba56e5a70605921c4ad2/tasks/ss-sgl24932/instruction.md",
+      "at": "instruction.md 的四个接口和空输入约定"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.26777v1",
+      "at": "论文 verifier 描述及 F2P、P2P 测试定义"
+    }
+  ]
+}

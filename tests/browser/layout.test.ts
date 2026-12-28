@@ -418,6 +418,9 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
       return {
         title: doc.querySelector(".detail-nav a")?.textContent?.trim(),
         sections: Array.from(doc.querySelectorAll<HTMLAnchorElement>(".detail-nav a"),a=>"#"+a.getAttribute("href")?.split("#")[1]),
+        emptyCase: !!doc.querySelector("#samples .empty-state"),
+        study: doc.querySelector("#samples .case-study")?.getAttribute("data-kind"),
+        steps: doc.querySelectorAll("#samples .case-study li").length,
         heading: doc.querySelector("#samples h2")?.textContent?.trim(),
         url: link?.getAttribute("href"),
         action: link?.textContent?.trim(),
@@ -435,6 +438,9 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
     assert.ok(actual.url, item.id);
     assert.ok(actual.heading, item.id);
     assert.equal(actual.emptyGroup, false, item.id);
+    assert.equal(actual.emptyCase, false, item.id);
+    assert.equal(actual.study, item.caseStudy?.kind, item.id);
+    assert.equal(actual.steps, item.caseStudy?.steps.length ?? 0, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
       assert.equal(
         actual.url,

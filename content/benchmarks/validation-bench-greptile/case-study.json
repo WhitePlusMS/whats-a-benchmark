@@ -1,0 +1,33 @@
+{
+  "kind": "task",
+  "title": "不再报错，工具参数却消失了",
+  "locator": "assistant-ui PR #5296 · vb-1506 · DataStream.ts 第294–302行",
+  "input": "审查一项避免向已关闭流追加数据的改动。调用 t1 开始后先出现进度文本，随后才收到参数 q=1。",
+  "output": "官方标注的一个 P1 缺陷是有效参数被丢弃，接收方拿到空对象。应在 review.json 中指出改动位置与后果。",
+  "explanation": "进度文字让参数流提前结束，此时还没收到参数。新保护逻辑直接忽略稍后抵达的参数，虽然没有异常，实际调用内容却错了。",
+  "scoring": "评审器先按文件和行号筛选候选，再比较评论和标注的缺陷语义。只说原先会抛异常没有指出新引入的数据丢失。",
+  "steps": [
+    {
+      "label": "开始",
+      "value": "t1 等待参数"
+    },
+    {
+      "label": "插入文本",
+      "value": "参数流提前关闭"
+    },
+    {
+      "label": "迟到的参数",
+      "value": "q=1 被丢弃"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/greptileai/validation-bench/blob/96e5d54709397244b9b21899fdb4e7fa8e823dd3/tasks/validation-bench-assistant-ui-assistant-ui-5296-c9fd6ab/instruction.md",
+      "at": "PR 说明中的交错事件及 review.json 交付约定"
+    },
+    {
+      "url": "https://github.com/greptileai/validation-bench/blob/96e5d54709397244b9b21899fdb4e7fa8e823dd3/tasks/validation-bench-assistant-ui-assistant-ui-5296-c9fd6ab/tests/ground_truth.json",
+      "at": "issues 中 vb-1506 的位置、严重度和缺陷说明"
+    }
+  ]
+}

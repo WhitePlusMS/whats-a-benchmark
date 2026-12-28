@@ -17,6 +17,7 @@ export function splitBenchmark(item: Benchmark) {
     summary: {
       id, name, status, track, category, topic, tags, publisher, brandIds, aliases,
       subtitle, kind, year, releaseDate, researchStatus, includedOn, sampleCount,
+      caseStudyKind: item.caseStudy?.kind,
       officialDefinition: { summary }, sampleAccess: { status: accessStatus },
       embodied: embodied && { category: embodied.category, topic: embodied.topic,
         taskExample: embodied.taskExample ? true : undefined },
@@ -44,7 +45,7 @@ const detailEnvelope = z.looseObject({
 export function restoreBenchmark(row: CatalogSummary, value: unknown): Benchmark {
   const detail = detailEnvelope.parse(value);
   if (row.id !== detail.id) throw new Error("详情与目录条目不匹配");
-  const { composition: _composition, embodied: _embodied, ...summary } = row;
+  const { caseStudyKind: _caseStudyKind, composition: _composition, embodied: _embodied, ...summary } = row;
   return publishedBenchmarkSchema.parse({
     ...detail, ...summary,
     officialDefinition: { ...detail.officialDefinition, ...row.officialDefinition },

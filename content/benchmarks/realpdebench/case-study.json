@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "从一帧实测流场追踪圆柱尾流",
+  "locator": "cylinder/hf_dataset/test_index_real.json 第 0 条",
+  "input": "实测索引指向 6843.h5，时间索引 1910。该序列每帧用 128×256 网格记录水平与竖直速度。",
+  "output": "目标是根据已知流场预测后续两方向的速度分布，用同一条实测轨迹对照。",
+  "explanation": "先按文件名找对实验，再按时间索引定位。每帧相隔 0.0025 秒，错开几帧就可能把涡旋的位置对错。模拟数据的网格只有 64×128，不能直接拿它替代实测答案。",
+  "scoring": "可按官网列出的均方根误差比较预测和实测速度，越小越好。完整基准另看物理指标，索引本身没有分数。",
+  "steps": [
+    {
+      "label": "轨迹",
+      "value": "6843.h5"
+    },
+    {
+      "label": "时间索引",
+      "value": "1910"
+    },
+    {
+      "label": "帧间隔",
+      "value": "2.5 毫秒"
+    },
+    {
+      "label": "实测网格",
+      "value": "128×256，u 和 v"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDEBench/blob/171ca0ef05e3ea13047f0c6d1fe31ec8fb561a38/cylinder/hf_dataset/test_index_real.json",
+      "at": "实测测试索引首个 sim_id 和 time_id"
+    },
+    {
+      "url": "https://realpdebench.github.io/datasets/cylinder/",
+      "at": "Key stats 和 Schema 给出分辨率、通道与索引关系"
+    },
+    {
+      "url": "https://realpdebench.github.io/",
+      "at": "Evaluation Metrics 列出 RMSE 等指标"
+    }
+  ]
+}

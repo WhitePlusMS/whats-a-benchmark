@@ -28,6 +28,7 @@ import { compositionSample, sampleSectionTitle } from "../lib/sampleAccess";
 
 import CitedText from "../components/CitedText.vue";
 
+import CaseStudyPanel from "../components/CaseStudyPanel.vue";
 import SampleViewer from "../components/SampleViewer.vue";
 import SampleDiagram from "../components/benchmarks/diagrams/SampleDiagram.vue";
 import type { SampleDiagram as SampleDiagramData } from "../content/schema";
@@ -298,6 +299,7 @@ useHead(() => {
           </KeepAlive>
         </template>
       </SampleViewer>
+      <CaseStudyPanel v-else-if="item.caseStudy" :study="item.caseStudy" />
       <div v-else class="empty-state">
         <p>本站暂未收录站内案例。</p>
         <RouterLink

@@ -1,0 +1,37 @@
+{
+  "kind": "demo",
+  "title": "四路请求轮流结束，怎样保持四并发？",
+  "locator": "AA-SLT 官方图 example with 4 concurrent requests，中央 3 分钟窗口",
+  "input": "图中四行代表四路请求。每次流式请求输入和输出各 1000 个词元，紫色段处理输入，蓝色段生成输出。",
+  "output": "图示中最下方一行先结束首轮输出，马上开始下一次输入，其他三路仍在运行。四路持续工作，图中没有发布具体设备的吞吐数值。",
+  "explanation": "沿着最下方一行看，蓝段之后紧接紫段。再看灰色窗口的左右边界，部分请求跨过边界。统计时只看窗口内生成的输出，不能按完整横条数推算。",
+  "scoring": "把正式 180 秒内四路收到的输出词元相加，再除以 180，得到系统每秒输出量。预热与冷却不计入，单请求延迟另取中位数。",
+  "steps": [
+    {
+      "label": "负载",
+      "value": "并发 4 路"
+    },
+    {
+      "label": "补位",
+      "value": "一路结束立刻再发"
+    },
+    {
+      "label": "计时",
+      "value": "只取中央 180 秒"
+    },
+    {
+      "label": "吞吐",
+      "value": "窗口内总输出 ÷ 180"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://artificialanalysis.ai/img/slt-illustration.png",
+      "at": "官方原图的四条时间线、颜色图例及窗口边界"
+    },
+    {
+      "url": "https://artificialanalysis.ai/methodology/system-load-test",
+      "at": "Overview、Key Technical Specifications 和 Key Metrics Measured 定义补位、请求长度和吞吐"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "task",
+  "title": "给 16QAM 符号对插入一个中点",
+  "locator": "v1.1.0 非代理代码生成，cvdp_copilot_16qam_mapper_0001",
+  "input": "用 SystemVerilog 实现组合逻辑。每个输入符号有 4 位，高两位控制实部 I，低两位控制虚部 Q。",
+  "output": "目标模块 qam16_mapper_interpolated 要输出两路有符号结果，每对依次排成首符号、中点、次符号。",
+  "explanation": "两位编码 00、01、10、11 依次对应 −3、−1、1、3。相邻一对分别在 I 和 Q 上求算术平均，每两个原值多出一个中点，故每路共 N＋N/2 个值。",
+  "scoring": "随题仿真测试分别断言实际 I、Q 序列与预期向量一致。只算对中点却放错位置也会失败。",
+  "steps": [
+    {
+      "label": "输入",
+      "value": "4 位一个符号"
+    },
+    {
+      "label": "拆分",
+      "value": "高 2 位 I，低 2 位 Q"
+    },
+    {
+      "label": "插值",
+      "value": "两路各自求均值"
+    },
+    {
+      "label": "排列",
+      "value": "每 2 个变 3 个"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset/blob/5b807d945f6a99aa645f7e43a64a2115e281b4bf/cvdp_v1.1.0_nonagentic_code_generation_no_commercial.jsonl",
+      "at": "首行 input.prompt 的 Behavioral Definitions 和 Output Arrangement"
+    },
+    {
+      "url": "https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset/blob/5b807d945f6a99aa645f7e43a64a2115e281b4bf/cvdp_v1.1.0_nonagentic_code_generation_no_commercial.jsonl",
+      "at": "同行 harness.files 中 test_qam16_mapper_interpolated.py 的 expected_I、expected_Q 及断言"
+    }
+  ]
+}

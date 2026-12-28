@@ -1,0 +1,49 @@
+{
+  "kind": "task",
+  "title": "同一天预测两位 F1 车手未来 30 天是否未完赛",
+  "locator": "RelArena-α / rel-f1 / driver-dnf，test.parquet 第 1、4 行，2010-03-02",
+  "input": "在同一个预测日，为 driverId 0 和 4 分别估计未来 30 天内是否至少有一条未完赛记录。终测可用的数据库历史冻结于 2010-01-01。",
+  "output": "测试标签为车手 0 取 0、车手 4 取 1。这里的 0 和 4 是数据表内部编号。",
+  "explanation": "从 3 月 2 日之后数到 4 月 1 日且包含这一天。按任务 SQL，窗口内只要出现一次 statusId 不等于 1，取最大值后标签就是 1。不能把编号本身当成风险。",
+  "scoring": "预测应给正类分数，这一对中车手 4 的分数高于车手 0 才算排对。论文表 4 的 AUROC 汇总全部正负例对，两个标签本身算不出整项成绩。",
+  "steps": [
+    {
+      "label": "预测日",
+      "value": "2010-03-02"
+    },
+    {
+      "label": "窗口末日",
+      "value": "2010-04-01"
+    },
+    {
+      "label": "车手",
+      "value": "0 标签 0"
+    },
+    {
+      "label": "车手",
+      "value": "4 标签 1"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/test.parquet",
+      "at": "行索引 0、3 的 date、driverId 与 did_not_finish"
+    },
+    {
+      "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml",
+      "at": "SQL 的时间开闭区间、statusId 判定与 MAX 聚合"
+    },
+    {
+      "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/manifest.yaml",
+      "at": "test_timestamp 指定终测历史截止时间。"
+    },
+    {
+      "url": "https://github.com/PriorLabs/relarena/blob/acb8cae5d73f756468a7ef2fbefb536719c839f4/docs/temporal-validation.md",
+      "at": "Final evaluation 行给出终测冻结规则。"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.16319v3#A4.T4",
+      "at": "表 4 确认 driver-dnf 测试指标为 AUROC。"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "三个文件系统只开了两份备份，能通过吗？",
+  "locator": "CloudOpsBench AWS / enable-efs-automatic-backups，vera2",
+  "input": "模拟项目有三个 EFS 文件系统，默认区域两个，us-west-2 区域一个，初始都关闭自动备份。任务要求全部开启。",
+  "output": "三项状态都须为 ENABLED 或 ENABLING。若只处理默认区域的两个，整题仍不通过。",
+  "explanation": "任务按项目划范围，区域只决定资源放在哪里。第三个文件系统也属于 vera2，必须纳入检查。正在启用的状态也被认可。",
+  "scoring": "检查器遍历预置清单，逐项核对备份状态。漏一项、状态不合格或读取失败都会留下未通过项，清单全合格才成功。",
+  "steps": [
+    {
+      "label": "默认区域",
+      "value": "2 个文件系统"
+    },
+    {
+      "label": "另一地区",
+      "value": "us-west-2 有 1 个"
+    },
+    {
+      "label": "允许状态",
+      "value": "已启用或正在启用"
+    },
+    {
+      "label": "通过条件",
+      "value": "3 个全合格"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/CloudOpsBench/CloudOpsBench/blob/d26f60e2899dacdac19cf5a0397f176ebce7ad50/tasks/aws/enable-efs-automatic-backups/instruction.md",
+      "at": "instruction.md 中的 vera2 自动备份目标"
+    },
+    {
+      "url": "https://github.com/CloudOpsBench/CloudOpsBench/blob/d26f60e2899dacdac19cf5a0397f176ebce7ad50/tasks/aws/enable-efs-automatic-backups/environment/lifecycle/setup.sh",
+      "at": "环境定义列出两地三项及初始关闭状态"
+    },
+    {
+      "url": "https://github.com/CloudOpsBench/CloudOpsBench/blob/d26f60e2899dacdac19cf5a0397f176ebce7ad50/tasks/aws/enable-efs-automatic-backups/tests/check.py",
+      "at": "tests/check.py 的允许状态与全量检查"
+    }
+  ]
+}
