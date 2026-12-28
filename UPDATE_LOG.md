@@ -1,5 +1,66 @@
 # 更新说明
 
+## 2026-12-28 全站发布方图标本地化
+
+- 纠正上一轮外链统计。65 张卡片引用 50 个外链品牌，原统计 51 包含已经本地化的 RUC AI Box。content/dictionaries/brands.json 将这 50 项改为 file，保留 sourceUrl、assetUrl 供追溯。442 个品牌共用 441 份资源。未修改评测内容、审核记录、模型成绩或卡片品牌关联。
+- content/assets/logos/ 新增下表所列文件。密歇根大学 ICO 和 Typesafe AI 的 AVIF 转为 PNG，其余按实际格式入库。IBM Research 和 Extend 的原链接分别显示登山照与宇航员头像，改为各自 Hugging Face 组织主页的品牌图并更新来源地址。来源核验不代表获得再分发许可。新增发布资源 192,904 字节。
+- src/content/schema.ts 强制本地路径，移除远端白名单和双模式。scripts/content-pipeline.ts 与 scripts/optimize-logos.ts 对全部品牌校验、收集和生成带内容哈希的文件。src/components/PublisherMarks.vue 仅从站内取图，保留加载失败时的文字回退。src/components/BenchmarkCard.vue、src/lib/nearby.ts 移除外链计时和第二个观察器，保留 800px 提前加载。
+- tests/content.test.ts 检查全部品牌文件。tests/healthcare-publisher-marks.test.ts 在源数据中校验医疗标识归属和出处，拒绝缺失路径、外链路径、越界路径和旧模式，并验证目录与详情使用带站点前缀的本地文件。
+- 通过内容校验、类型检查、443 项自动化测试、11 项 Python 测试、38 项布局测试，构建 913 个静态页面及 404。阻断外网后 Chrome 检查 839 个桌面详情与受影响的 65 个移动详情，核对图标地址、解码、显示宽度、横向溢出和文字回退。校验发布 ZIP 完整性及卡片和图标文件。仅在本地分支操作。
+
+| 新增文件（相对 content/assets/） | 引用卡片 ID |
+| --- | --- |
+| logos/4dcodebench.png | 4dcodebench |
+| logos/agentif.png | agentif |
+| logos/aisle.svg | aisle-ai-scientists-last-exam |
+| logos/blink-benchmark.png | blink |
+| logos/bluejay-labs.jpg | bluejay-callm |
+| logos/boson-ai-editorial.webp | wildasr, higgs-multilingual-eval |
+| logos/bupt-reasoning-lab.webp | finance-reasoning |
+| logos/chipagents.png | build-a-chip-bench |
+| logos/claw-eval.png | claw-eval |
+| logos/conceptual-reasoning-index.png | conceptual-reasoning-index |
+| logos/david-ai-editorial.webp | dai-asr-i18n |
+| logos/deltascience.png | deltascience |
+| logos/ebench.svg | ebench |
+| logos/espnet.png | floras-50 |
+| logos/eth-zurich.svg | agentdojo, euroc-mav, davis-2017 |
+| logos/extend-ai.webp | realdocbench |
+| logos/factory-ai.svg | factory-legacy-bench, factory-enterprise-intelligence-index |
+| logos/fantasticml.png | fantasticml |
+| logos/followbench.png | followbench |
+| logos/frontiercs-2.svg | frontiercs-2 |
+| logos/ibm-research.webp | doclaynet-v2-ibm, creative-layouts-ibm, varex, doclaynet, publaynet |
+| logos/inclusion-ai.png | zoombench, medguardbench |
+| logos/inclusionmed-collaboration.svg | inclusionmed-index |
+| logos/iscas.png | docops, rgb-rag-benchmark |
+| logos/longbench-pro.png | longbench-pro |
+| logos/luminary-shift.webp | shift-crash |
+| logos/matbench-discovery.svg | matbench-discovery |
+| logos/mcif.png | mcif |
+| logos/metr.svg | metr-time-horizon |
+| logos/microsoft.png | agieval, healthagentbench, optiguide, perfrace-bench, notsofar-1 |
+| logos/mistral-ai.webp | vstar-classification |
+| logos/mlcommons.webp | mlperf-training-v6-1-qwen35-grpo |
+| logos/mls-bench.svg | mls-bench |
+| logos/paddlepaddle-editorial.png | real5-omnidocbench, cmlocrbench |
+| logos/prometheus-eval.jpg | into-the-unknown |
+| logos/sjtu-agentehr.png | agentehr-bench |
+| logos/stanford-medagent-team.svg | medagentbench |
+| logos/stanford-star.webp | relarena-alpha |
+| logos/strable.svg | strable |
+| logos/subquadratic.svg | decision-lcr |
+| logos/tongyi-mai.jpg | mobileworld |
+| logos/traversal-orca.svg | orca-bench |
+| logos/typesafe-ai.png | typesafe-workflow-evals |
+| logos/university-of-michigan.png | robomme |
+| logos/upstage.png | ko-gdpval |
+| logos/vchitect.jpg | vbench |
+| logos/vibench.svg | vibench-2 |
+| logos/vibeprevisbench.png | vibeprevisbench |
+| logos/workbuddy-bench.png | workbuddy-bench-office |
+| logos/workspace-bench.png | workspace-bench-lite |
+
 ## 2026-12-28 补齐 84 张评测卡片的发布方图标
 
 - 原因：84 张卡片的 brandIds 为空，目录和详情只能显示发布方文字。下表逐项列出修改的卡片目录、审核文件同名 ID 和对应资源。

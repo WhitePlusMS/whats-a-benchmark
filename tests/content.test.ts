@@ -82,7 +82,7 @@ async function fixture(t: TestContext) {
     .filter(({ id }) => brandIds.has(id));
   await writeJson(join(dictionaries, "brands.json"), brands);
   const sharedFiles = [
-    ...brands.flatMap(brand => "file" in brand ? [brand.file] : []),
+    ...brands.map(brand => brand.file),
     "licenses/gsm8k.txt",
     "licenses/crossmodal-3600-06c5f87181c30e00.txt",
   ];

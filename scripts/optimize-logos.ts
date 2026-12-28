@@ -40,7 +40,6 @@ export async function prepareLogos(
 ) {
   const sizes = new Map<string, number>();
   for (const brand of brands) {
-    if (!("file" in brand)) continue;
     const size = brand.wide ? 256 : 128;
     sizes.set(brand.file, Math.max(size, sizes.get(brand.file) ?? 0));
   }
@@ -64,8 +63,9 @@ export async function prepareLogos(
     logos,
     before,
     after,
-    brands: brands.map((brand) =>
-      "file" in brand ? { ...brand, file: logos.get(brand.file)!.file } : brand,
-    ),
+    brands: brands.map((brand) => ({
+      ...brand,
+      file: logos.get(brand.file)!.file,
+    })),
   };
 }

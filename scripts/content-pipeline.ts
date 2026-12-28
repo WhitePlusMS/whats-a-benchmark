@@ -217,7 +217,6 @@ export async function loadContent(
         id,
       );
   for (const brand of brands) {
-    if (!("file" in brand)) continue;
     const bytes = await readFile(await sourceAssetPath(root, brand.file));
     if (!bytes.length)
       throw new Error(`content/dictionaries/brands.json → ${brand.id}.file: 空文件`);
@@ -285,7 +284,7 @@ export function assetSources(workspace: ContentWorkspace) {
   };
   const ids = new Set(workspace.entries.flatMap(entry => entry.brandIds));
   for (const brand of workspace.brands)
-    if (ids.has(brand.id) && "file" in brand) add(brand.file);
+    if (ids.has(brand.id)) add(brand.file);
   for (const entry of workspace.entries) {
     const shared = workspace.sharedAssets?.get(entry.id);
     const addMedia = (path?: string) => {

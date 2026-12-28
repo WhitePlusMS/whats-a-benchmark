@@ -8,6 +8,7 @@ import ts from "typescript";
 import { brands } from "../src/content/brands";
 import { byId } from "../src/content/catalog";
 import { healthcareCategoryId } from "../src/content/healthcareRoute";
+import sources from "../content/dictionaries/brands.json";
 import { brandSchema } from "../src/content/schema";
 
 const marks = [
@@ -25,29 +26,23 @@ const marks = [
   },
 ] as const;
 
-test("医疗官方标识严格绑定发布方和源 URL，不接受任意域、替换或双模式", () => {
+test("医疗标识保留官方出处，渲染只允许本地文件", () => {
   for (const { entryId, brandId, url } of marks) {
     const entry = byId.get(entryId);
     assert.equal(entry?.topic, healthcareCategoryId);
     assert.deepEqual(entry?.brandIds, [brandId]);
-    const brand = brands[brandId]!;
+    const brand = sources.find(item => item.id === brandId)!;
     assert.equal(brand.assetUrl, url);
+    assert.ok(brand.file.startsWith("logos/" + brandId + "."));
     assert.equal(brandSchema.safeParse(brand).success, true);
     for (const bad of [
-      { ...brand, id: "other-publisher" },
-      { ...brand, assetUrl: url + "?other=1" },
-      { ...brand, assetUrl: "https://another.example/mark.png" },
-      { ...brand, file: "logos/openai.png" },
+      { ...brand, file: undefined },
+      { ...brand, file: url },
+      { ...brand, file: "logos/../other.png" },
+      { ...brand, publisherHosted: true },
     ])
       assert.equal(brandSchema.safeParse(bad).success, false);
   }
-  assert.equal(
-    brandSchema.safeParse({
-      ...brands[marks[0].brandId],
-      assetUrl: marks[1].url,
-    }).success,
-    false,
-  );
 });
 
 test("真实发布方组件在卡片和详情渲染原标识，不用文字占位", async () => {
@@ -90,7 +85,7 @@ test("真实发布方组件在卡片和详情渲染原标识，不用文字占�
     )
   ).default;
   for (const large of [false, true]) {
-    for (const { entryId, url, alt } of marks) {
+    for (const { entryId, brandId, alt } of marks) {
       const html = await renderToString(
         createSSRApp(Mark, {
           benchmarkId: entryId,
@@ -98,9 +93,9 @@ test("真实发布方组件在卡片和详情渲染原标识，不用文字占�
           large,
         }),
       );
-      assert.ok(html.includes('src="' + url + '"'));
+      assert.ok(html.includes('src="/base/' + brands[brandId]!.file + '"'));
       assert.ok(html.includes('alt="' + alt + '"'));
-      assert.match(html, /<img[^>]*referrerpolicy="no-referrer"[^>]*src=/);
+      assert.doesNotMatch(html, /referrerpolicy|https?:/);
       assert.doesNotMatch(html, /fallback-name|publisher-name|is-fallback/);
     }
   }

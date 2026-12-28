@@ -49,90 +49,7 @@ export const categorySchema = z.strictObject({
   ]),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 });
-// Publisher-hosted images are a narrow, reviewed exception. These URLs were
-// verified as the publishers' actual marks; displaying them does not license
-// redistribution. Never use untrusted content or an arbitrary remote SVG here.
-const publisherHostedLogos = new Map([
-  ["microsoft", "https://avatars.githubusercontent.com/u/6154722?s=200&v=4"],
-  ["bluejay-labs", "https://getbluejay.ai/_assets/framerusercontent.com/images/TCDCaRFJFIz9opibdRtiU7cq9k.jpg"],
-  ["strable", "https://soda-inria.github.io/strable/website/images/favicon.svg"],
-  ["mlcommons", "https://mlcommons.org/wp-content/uploads/2024/10/cropped-favicon-192x192.png"],
-  ["longbench-pro", "https://huggingface.co/datasets/caskcsg/LongBench-Pro/resolve/4996884deae51f5e5d23c88da9d857fc54e5fa15/images/logo.png"],
-  ["university-of-michigan", "https://umich.edu/favicon.ico"],
-  ["workbuddy-bench", "https://workbuddybench.com/static/img/wb-icon.png?v=6"],
-  ["aisle", "https://aisle.science/assets/brand/aisle-orbital-static.svg?v=4eda9101933c"],
-  ["agentif", "https://raw.githubusercontent.com/THU-KEG/AgentIF/1a117691c518b88376dddf80e227ea8a4b3ec0b3/images/logo.png"],
-  ["iscas", "https://is.cas.cn/images/logo.png"],
-  ["followbench", "https://raw.githubusercontent.com/YJiangcm/FollowBench/6278f4c1377b4eafab737267b8b21acd52ea0e52/figures/logo.png"],
-  ["bupt-reasoning-lab", "https://cdn-avatars.huggingface.co/v1/production/uploads/65c4716f7273e436da55f4fe/JiS0hajXmzfs_tTD22n2x.jpeg"],
-  ["typesafe-ai", "https://framerusercontent.com/images/aNFzSFxM4fjICmnibw7npfZjcQ.png"],
-  ["eth-zurich", "https://ethz.ch/etc/designs/ethz/img/header/ethz_logo_black.svg"],
-  ["fantasticml", "https://fantastic-ml.com/static/img/icon-180.png"],
-  ["blink-benchmark", "https://arxiv.org/html/2404.12390v4/figures/blink.png"],
-  ["vchitect", "https://avatars.githubusercontent.com/u/145264752?v=4&s=128"],
-  ["prometheus-eval", "https://avatars.githubusercontent.com/u/167460660?v=4&s=128"],
-  ["luminary-shift", "https://cdn-avatars.huggingface.co/v1/production/uploads/67f2bda07c26a18a9719d168/Fjopmq4jV1XzlDnggAdJL.png"],
-  ["paddlepaddle-editorial", "https://paddlepaddle-org-cn.cdn.bcebos.com/paddle-site-front/static/media/paddlelogo.0b483fa7.png"],
-  ["boson-ai-editorial", "https://cdn-avatars.huggingface.co/v1/production/uploads/64fa072a52e82dd432460767/H6frSQWSUBjT9RfAsZwmU.png"],
-  ["david-ai-editorial", "https://cdn-avatars.huggingface.co/v1/production/uploads/6656a77aaaf54eb708249381/LKnb53d34s5FCRy_S_4zm.png"],
-  ["workspace-bench", "https://raw.githubusercontent.com/OpenDataBox/Workspace-Bench/96cff9c883c2cac51ba96ddfa333b4f7acb307e3/assets/Workspace-Bench-icon.png"],
-  ["ruc-ai-box", "https://aibox.ruc.edu.cn/images/logo_20.6.4_v1.png"],
-  ["claw-eval", "https://raw.githubusercontent.com/claw-eval/claw-eval/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/claw_eval.png"],
-  ["upstage", "https://cdn.prod.website-files.com/6743d5190bb2b52f38e99e37/6761994342af9b1ae6a14b36_upstage%20symbol_social%20profiel(256px).png"],
-  ["deltascience", "https://raw.githubusercontent.com/deepmodeling/DeltaScience/e651f19f41dacb53607b80c31772c00bda07a54a/assets/deltascience-logo.png"],
-  ["mistral-ai", "https://mistral.ai/_astro/cover-logo-icon-gradient_29DYj.webp?dpl=6b11808e52a81071aa6b35aa"],
-  ["subquadratic", "https://subq.ai/favicon.svg"],
-  ["espnet", "https://raw.githubusercontent.com/espnet/espnet/424e8b5c8891de913e01db590dd0a1f404fe16c0/doc/image/espnet_logo1.png"],
-  ["mcif", "https://huggingface.co/datasets/FBK-MT/MCIF/resolve/0ad3f56af5658e7e8f232a372600b86a4b3442ba/mcif_logo.png"],
-  ["ibm-research", "https://cdn-avatars.huggingface.co/v1/production/uploads/6340651b388c3fa40f9a5bc0/vM3rB17pUNT11MUhYqfFY.png"],
-  ["extend-ai", "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/eT9NLDRHJV2HDpHnD5cVs.png"],
-  [
-    "stanford-star",
-    "https://cdn-avatars.huggingface.co/v1/production/uploads/65d7e5cfa3c18e93161ac80d/d427qXSjGQNlE23sa9Z3I.png",
-  ],
-  [
-    "ebench",
-    "https://sage-physicalai.github.io/EBench-doc/_astro/brand-mark.Bo4bZ3Kx.svg",
-  ],
-  [
-    "matbench-discovery",
-    "https://raw.githubusercontent.com/janosh/matbench-discovery/9eefe6869c6506d942a597a935830d82d4049bb2/site/static/favicon.svg",
-  ],
-  [
-    "frontiercs-2",
-    "https://huggingface.co/datasets/FrontierCS2/FrontierCS-2-runs/resolve/6bdee2fc94c4e7721ae78543620edc5c2c7a980c/assets/frontiercs-logo-dark.svg",
-  ],
-  ["mls-bench", "https://mls-bench.com/icon.svg?icon.16s_~a3rtgjal.svg"],
-  ["tongyi-mai", "https://avatars.githubusercontent.com/u/246097416?s=200&v=4"],
-  [
-    "conceptual-reasoning-index",
-    "https://conceptualreasoning.ai/assets/favicon.png?v=2",
-  ],
-  ["metr", "https://metr.org/assets/images/logo/logo.svg"],
-  ["4dcodebench", "https://4dcodebench.com/logos/bunny/apple-touch-icon.png"],
-  ["vibench", "https://vibench.ai/vibench-favicon.svg"],
-  ["factory-ai", "https://factory.com/favicon.svg"],
-  ["chipagents", "https://chipagents.ai/images/chipagents-logo.png"],
-  ["vibeprevisbench", "https://vibeprevisbench.github.io/assets/img/logo.png"],
-  ["inclusion-ai", "https://www.inclusion-ai.org/img/favicon.png"],
-  [
-    "inclusionmed-collaboration",
-    "https://raw.githubusercontent.com/panuvi/inclusionmed/bfa63c526093a38dc1476e4740157fa9145dae57/assets/brand/inclusionmed-favicon.svg",
-  ],
-  [
-    "stanford-medagent-team",
-    "https://stanfordmlgroup.github.io/img/stanfordmlgrouplogo.svg",
-  ],
-  [
-    "traversal-orca",
-    "https://cdn.prod.website-files.com/69b7cf82f441917cfe884de9/69e7968ef0fa998cb27f137f_traversal-primary-logo-black.svg",
-  ],
-  [
-    "sjtu-agentehr",
-    "https://global.sjtu.edu.cn/en/assets/images/logo_white_130.png",
-  ],
-]);
-const brandFields = {
+export const brandSchema = z.strictObject({
   id: idSchema,
   name: text,
   sourceUrl: https,
@@ -144,23 +61,8 @@ const brandFields = {
     .string()
     .regex(/^#[0-9a-fA-F]{6}$/)
     .optional(),
-};
-export const brandSchema = z
-  .union([
-    z.strictObject({
-      ...brandFields,
-      file: z.string().regex(/^logos\/[a-z0-9-]+\.(svg|png|jpg|jpeg|webp)$/),
-    }),
-    z.strictObject({
-      ...brandFields,
-      publisherHosted: z.literal(true),
-    }),
-  ])
-  .refine(
-    (brand) =>
-      "file" in brand || publisherHostedLogos.get(brand.id) === brand.assetUrl,
-    { path: ["assetUrl"], message: "须是该发布方经过核实的官方直源标识" },
-  );
+  file: z.string().regex(/^logos\/[a-z0-9-]+\.(svg|png|jpg|jpeg|webp)$/),
+});
 const grid = z
   .array(z.array(z.number().int().min(0).max(9)).min(1).max(30))
   .min(1)

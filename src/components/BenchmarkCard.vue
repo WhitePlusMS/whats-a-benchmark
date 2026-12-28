@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { benchmarkPath } from "../lib/paths";
 import { ref } from "vue";
-import { brands } from "../content/brands";
 import { vNearby } from "../lib/nearby";
 import type { CatalogSummary } from "../lib/catalogDelivery";
 import { kindLabels } from "../content/catalog";
@@ -19,14 +18,13 @@ const props = defineProps<{
   showInclusionDate?: boolean;
 }>();
 const nearby = ref(false);
-const logo = {
-  external: props.item.brandIds.some(id => "publisherHosted" in brands[id]),
-  show: () => { nearby.value = true; },
-};
+function showLogo() {
+  nearby.value = true;
+}
 const { selected, toggle } = useComparison();
 </script>
 <template>
-  <article v-nearby="logo" class="benchmark-card">
+  <article v-nearby="showLogo" class="benchmark-card">
     <div class="card-top">
       <PublisherMarks
         :benchmark-id="item.id"

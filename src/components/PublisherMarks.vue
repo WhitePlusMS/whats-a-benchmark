@@ -63,8 +63,7 @@ watch(
       <img
         v-if="!deferred && !failed.includes(mark.id)"
         :ref="(element) => checkImage(element, mark.id)"
-        :referrerpolicy="'file' in mark ? undefined : 'no-referrer'"
-        :src="'file' in mark ? `${baseUrl}${mark.file}` : mark.assetUrl"
+        :src="`${baseUrl}${mark.file}`"
         :alt="`${mark.name} 标识`"
         width="40"
         height="40"
