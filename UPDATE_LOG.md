@@ -1,5 +1,47 @@
 # 更新说明
 
+## 2026-12-28 · 30 张评测的案例与方法图解
+
+- 从 main 1f83c0b9 创建 codex/remaining-30-studies。上次 30 张卡只有整体成绩或方法，无法直观看出评测任务。本轮改动限本地。每个 ID 对应 `content/benchmarks/<ID>/case-study.json`，逐卡列于下表。保留总体口径和来源，不把本站演示当作计分题，不嵌入受限测试包、病例、原题截图或第三方演示附件。
+- Work360 从官方 52 项任务中选 TRA-003、EDU-010、ADM-22 三项可切换任务；CMLOCRBench 解释论文图 37，未确认属于计分页；GDPval-AA 讲解上游 train[91] 的零售任务。14 项属于官方演示、旧版例子或整组实验，13 项为本站原创教学示例。Kimi Business Operation 保留发布图与模型卡的 37.0/37.8 差异，未改模型成绩。xdev-bench-hard 仅演示按题统计 pass@3。
+- `content/benchmarks/work360/benchmark.json` 与 `content/benchmarks/cmlocrbench/benchmark.json` 补充公开任务和论文图例入口，更正原有样例说明，更新 `content/reviews/work360.json` 与 `content/reviews/cmlocrbench.json` 中对应主张、来源和核验结果，保留未决字段。MedCode 的旧域名在本机返回 403，`content/benchmarks/medcode/benchmark.json`、该卡 case-study.json 和 `content/reviews/medcode.json` 同步改用可读的同篇 Vals 官方文章。
+- `src/content/schema.ts` 增加 showcase、illustration 和仅公开示例可用的 otherExamples，复用同一结构验证图解和正文，合用来源和整体成绩。`src/lib/sampleAccess.ts` 区分案例来源、标题和按钮。`src/components/CaseStudyPanel.vue` 支持公开任务选择、切换步骤和题号。`src/views/DetailView.vue` 切换评测时重置选择。`src/components/ComparisonExample.vue` 明示教学和演示身份，其他卡片保留原题访问提示。
+- `tests/case-studies.test.ts` 核对入口与多案例约束。`tests/browser/layout.test.ts` 检查所有演示标识及 Work360 三项来回切换。修正历史记录不一致与对比页访问提示回归后，重新跑完整套测试。
+- 验收：839 张、1,232 条原样例、22 份报告，449 项自动测试、39 项 Chrome 布局测试，913 个静态页及 404。30 张共 32 个展示场景，1366 / 390 两档 64 张截图检查正文、步骤、来源和溢出，82 处来源对应 52 个可访问网址。网址可达不代表已获原素材转载权。对照页、逐项结果和资料包在本地 `.scratch/cases30/`。
+
+| ID | 来源类型 | 展示主题 |
+| --- | --- | --- |
+| `gdpval-aa` | 公开资料 | 同一批样机，为什么要在值班表上写三次？ |
+| `work360` | 公开资料 | 旅行策划 · 给自由行游客做一份城市指南、教育分析 · 找出最薄弱的三个知识点、行政办公 · 会上讨论过的事都能写进决议吗？ |
+| `cmlocrbench` | 公开资料 | 竖排蒙古文第 98 题，为什么抄齐 A 到 D 还会漏字？ |
+| `medcode` | 官方演示 | 从 F 到 F32.A，编码只写到 F32 能核对到哪一级？ |
+| `openai-internal-coding` | 官方演示 | 每月 200 美元的咖啡课，访客能先约 15 分钟了解吗？ |
+| `frontiercode-1-1-main` | 官方演示 | 长文本显示省略号，查文档和看原补丁有何区别？ |
+| `cursorbench-4` | 官方演示 | 954 份聊天日志里，哪些回复反复重发句首？ |
+| `focusbench` | 官方演示 | 周六怎么跑？把个人偏好和当天安排放进同一份计划 |
+| `frontiercode-1-1-extended` | 官方演示 | 关闭详细输出后，警告还会写入标准错误吗？ |
+| `kimi-code-bench-2` | 官方演示 | 从零编写 MiniTriton，用 nanoGPT 的训练曲线验证编译器 |
+| `kimi-code-bench-3-long-horizon` | 官方演示 | 模拟人几秒就摔倒，怎样让它连续走上 11.2 秒？ |
+| `kimi-deck-arena` | 官方演示 | 宁德时代三季报后，怎样用两页讲清盈利变化？ |
+| `kimi-financial-modeling` | 官方演示 | 英伟达模型里，毛利率怎样传到利润表？ |
+| `kimi-financial-research` | 官方演示 | 量子科技研报里的 23%，用的是哪一天的股价？ |
+| `frontier-autodata-bench` | 官方演示 | 用 Step 5 生成的操作记录微调 Qwen，如何看出效果？ |
+| `fmr-bench` | 官方演示 | 从空目录写出 ratekeeper，只能用标准库 |
+| `minimax-code-plus-plus` | 官方演示 | 用代码拆开再装回一只拥有三千多个零件的机械犬 |
+| `taptap-maker` | 本站教学示例 | 小球每秒右移 4 格，撞到右墙后停在哪一格？ |
+| `thu-researchmath` | 本站教学示例 | 九宫格最多涂黑几格，才能避开黑色矩形的四角？ |
+| `mai-held-out-code` | 本站教学示例 | 补全计数器代码，末尾的「+1」需要多少比特？ |
+| `mai-held-out-qa` | 本站教学示例 | 回答「冰融化后是什么」，一个「水」字算几字节？ |
+| `mai-held-out-stem` | 本站教学示例 | 记录 12 伏电压，漏算单位会怎样？ |
+| `mai-held-out-math` | 本站教学示例 | 同一份解答里，「4」和「x=12」的 BPB 如何合并？ |
+| `memorybench-meta` | 本站教学示例 | 取件改到西门，原定的下午三点还算数吗？ |
+| `vbt` | 本站教学示例 | 周日 17 点还能免费借书的分馆有哪些？ |
+| `kimi-hallu-bench` | 本站教学示例 | 展览通知写了三件事，回复把哪一件说错了？ |
+| `xdev-bench-hard` | 本站教学示例 | 三次尝试只过一次，这道题算通过吗？ |
+| `kimi-business-operation` | 本站教学示例 | 面包店只剩 6 个面包，今晚该补多少？ |
+| `kimi-design-bench` | 本站教学示例 | 把旧书市海报改成夜场版，哪些细节要保留？ |
+| `frontier-ai-rnd-benchmark` | 本站教学示例 | 训练中断后再启动，为什么多读了两批数据？ |
+
 ## 2026-12-28 · 发布 28 张案例与对战流程更新
 
 - 本次发布范围为下方 `c66b1c39` 的 28 份案例文件、站内样例跳转、对战展示及配套校验。发布记录仅修改 `UPDATE_LOG.md`，保持已验收的应用和数据不变。

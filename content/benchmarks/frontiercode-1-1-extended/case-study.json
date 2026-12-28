@@ -1,27 +1,27 @@
 {
-  "kind": "result",
-  "title": "Fable 5 提高到 max 后，扩展集得分反而下降",
-  "locator": "FrontierCode 1.1 · Extended · Claude Fable 5",
-  "input": "固定同一模型与 150 项扩展集，对比 xhigh 和 max 两档推理设置下的代码修改成绩。",
-  "output": "xhigh 的新版得分为 64.94%，max 为 63.63%。",
-  "explanation": "数据中每档各有 main 和 extended 两组。只读 extended 的 new_score，0.6494 减去 0.6363 得 0.0131，即下降 1.31 个百分点。",
-  "scoring": "按评分项加权，未过必要条件计零。这里是部分得分汇总，不能换算成通过了多少道题。",
+  "kind": "showcase",
+  "title": "关闭详细输出后，警告还会写入标准错误吗？",
+  "locator": "Cognition 首版 FrontierCode · Example Task，未确认收录于 1.1 Extended",
+  "input": "项目各处自行拼接 warning: 前缀。需求是把警告统一交给 src/logger.h 中的 LOG_WARNING()，无论是否启用 --verbose 都要显示。",
+  "output": "提交覆盖全部警告调用点的补丁。辅助函数负责写出前缀并返回标准错误流，调用处只追加消息正文。已有测试未覆盖的行为需要补测。",
+  "explanation": "分别开启和关闭 --verbose，分开查看标准输出与标准错误。警告应始终出现在标准错误中，且每条消息只带一个 warning: 前缀。",
+  "scoring": "1.1 Extended 共 150 项，未通过阻断项计零，其余按评分项加权。Claude Fable 5 的 xhigh 档得 64.94%，max 档得 63.63%，后者低 1.31 个百分点。汇总分不能换算为通过题数。",
   "steps": [
     {
-      "label": "题集",
-      "value": "150 项 Extended"
+      "label": "定位",
+      "value": "找出所有手写 warning: 的警告消息"
     },
     {
-      "label": "xhigh",
-      "value": "64.94%"
+      "label": "封装",
+      "value": "在 src/logger.h 中统一写出前缀"
     },
     {
-      "label": "max",
-      "value": "63.63%"
+      "label": "替换",
+      "value": "调用 LOG_WARNING() 后只写正文"
     },
     {
-      "label": "下降",
-      "value": "1.31 个百分点"
+      "label": "验收",
+      "value": "两种详细输出设置下都检查标准错误"
     }
   ],
   "sources": [
@@ -32,6 +32,10 @@
     {
       "url": "https://cognition.com/blog/frontier-code-1.1",
       "at": "Results 图注及 Diamond 段，核对加权、清零和 150 项范围"
+    },
+    {
+      "url": "https://cognition.com/blog/frontier-code",
+      "at": "Example Task → Task description、Test guidelines，警告接口和测试要求"
     }
   ]
 }

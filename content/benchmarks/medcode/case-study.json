@@ -1,41 +1,45 @@
 {
-  "kind": "result",
-  "title": "同一批编码任务，两款模型相差多少？",
-  "locator": "Vals MedCode，2026-12-03 版榜单，2026-12-28 查阅",
-  "input": "对 2755 份去标识样本，模型按照 ICD-10-CM 输出主要及次要诊断编码。温度为 1，最多生成 3 万个词元。",
-  "output": "Claude Opus 5 的 Accuracy 为 63.57%，Gemini 3.1 Pro Preview（02/26）为 59.06%。",
-  "explanation": "两者相差 4.51 个百分点。官方错误分析指出，漏掉参考编码比混淆主次更常见，因此只看主次顺序会漏掉重要失分原因。",
-  "scoring": "以专业编码员复核的标注为参照，比较官方 Accuracy 列。该列没有给出整份病历全部编码都正确的比例，不据此换算病例数。",
+  "kind": "showcase",
+  "title": "从 F 到 F32.A，编码只写到 F32 能核对到哪一级？",
+  "locator": "Vals AI MedCode 方法页，Pass Rates by Code Precision 中的 F32.A 示例",
+  "input": "复核编码时，参考栏写着 F32.A。如果只比较到 F32，会保留哪些信息？沿用官方示例，把同一个编码分别读到章、类别和完整子类别。",
+  "output": "F32 足以核对类别。要确认完整编码，还需核对小数点后的 A，它在这条例子中表示未特指的抑郁。",
+  "explanation": "官方分析发现，漏掉参考编码比混淆主次更常见。即使放宽到只核对类别，漏掉的项目依然无法匹配。官网用这一编码解释比较精度，未给出配套病历或某次模型作答，不能据此推断患者诊断或单题得分。",
+  "scoring": "MedCode 用专业编码员复核的主次诊断编码评估 2755 份脱敏住院记录。2026-12-03 版榜单中，Claude Opus 5 的 Accuracy 为 63.57%，Gemini 3.1 Pro Preview（02/26）为 59.06%，相差 4.51 个百分点。该指标不能直接换算为整份病历全对的例数。",
   "steps": [
     {
-      "label": "样本",
-      "value": "2755 份"
+      "label": "章",
+      "value": "F 标明所属大类，范围最宽"
     },
     {
-      "label": "Opus 5",
-      "value": "63.57%"
+      "label": "类别",
+      "value": "F32 将范围缩小到抑郁类别"
     },
     {
-      "label": "Gemini 3.1 Pro",
-      "value": "59.06%"
+      "label": "子类别",
+      "value": "F32.A 保留了“未特指”这一层信息"
     },
     {
-      "label": "差值",
-      "value": "4.51 个百分点"
+      "label": "复核",
+      "value": "核到 F32 只能确认类别，完整匹配还要核对 .A"
     }
   ],
   "sources": [
     {
       "url": "https://www.vals.ai/benchmarks/medcode",
-      "at": "MedCode leaderboard 前两行及 Background 末尾给出成绩与生成设置"
-    },
-    {
-      "url": "https://www.vals-ai.com/research/measuring-healthcare-ai-where-it-actually-works",
-      "at": "What the benchmarks measure 核实样本量及专业标注"
+      "at": "Pass Rates by Code Precision，F32.A 的 chapter、category 和 subcategory 示例"
     },
     {
       "url": "https://www.vals.ai/benchmarks/medcode",
-      "at": "Primary vs Secondary Pass Rates 说明主要失误类型"
+      "at": "MedCode Leaderboard 的 Accuracy 列及 Primary vs Secondary Pass Rates 错误分析"
+    },
+    {
+      "url": "https://www.vals.ai/research/measuring-healthcare-ai-where-it-actually-works",
+      "at": "What the benchmarks measure，MedCode 样本数量和专业标注"
+    },
+    {
+      "url": "https://huggingface.co/datasets/vals-ai/medcode/raw/main/tasks.csv",
+      "at": "第 2 行仅列 overall 总分定义，无病例输入"
     }
   ]
 }
