@@ -299,7 +299,7 @@ useHead(() => {
           </KeepAlive>
         </template>
       </SampleViewer>
-      <CaseStudyPanel v-else-if="item.caseStudy" :study="item.caseStudy" />
+      <CaseStudyPanel v-else-if="item.caseStudy" :key="item.id" :study="item.caseStudy" />
       <div v-else class="empty-state">
         <p>本站暂未收录站内案例。</p>
         <RouterLink

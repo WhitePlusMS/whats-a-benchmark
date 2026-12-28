@@ -1,33 +1,49 @@
 {
-  "kind": "result",
-  "title": "用同一套编程工具比较两代 Kimi",
-  "locator": "Kimi Code Bench 2.0，Claude Code 设置",
-  "input": "对照两份发布报告时，需要先找到相同的工具环境。K3 报告还给出了另一套工具下的分数。",
-  "output": "K3 在 Claude Code 环境得到 73.7，K3.1 Pro 在对应环境得到 77.1。",
-  "explanation": "直接拿 K3 主表里的另一套工具成绩来减会把工具变化也算进去。选用脚注的 73.7 后，两次报告的读数相差 3.4 分。",
-  "scoring": "只比较 2.0 这一行的报告分数。两份报告没有逐题清单，无法据此确认具体多通过了哪些任务。",
+  "kind": "showcase",
+  "title": "从零编写 MiniTriton，用 nanoGPT 的训练曲线验证编译器",
+  "locator": "Kimi K3 发布页的 GPU 编译器开发展示，未确认纳入 Kimi Code Bench 2.0。",
+  "input": "要让 GPU 执行训练程序，编译器需要读懂程序中的计算步骤，再把它们转换成 GPU 能执行的指令。Kimi 团队让 K3 从头搭建这套系统。",
+  "output": "K3 交付了小型编译器 MiniTriton。官方用它训练 nanoGPT，训练损失稳定下降，曲线与参考结果接近。",
+  "explanation": "单个运算跑得快，整套训练仍可能出错。把训练曲线放在一起看，可以检查多种运算连续执行后，模型能否按预期学习。",
+  "scoring": "Kimi Code Bench 2.0 整体成绩按 Claude Code 环境对照，K3 为 73.7 分，K3.1 Pro 为 77.1 分，相差 3.4 分。",
   "steps": [
     {
-      "label": "K3",
-      "value": "73.7"
+      "label": "拆分计算",
+      "value": "把分块运算写成便于编译器分析的中间表示"
     },
     {
-      "label": "K3.1 Pro",
-      "value": "77.1"
+      "label": "生成指令",
+      "value": "优化计算步骤，生成面向 NVIDIA GPU 的 PTX 代码"
     },
     {
-      "label": "分差",
-      "value": "+3.4"
+      "label": "测试运算",
+      "value": "在支持的测试中与 Triton 和 torch.compile 比较性能"
+    },
+    {
+      "label": "验证训练",
+      "value": "运行 nanoGPT，对照参考训练的损失曲线"
     }
   ],
   "sources": [
     {
+      "url": "https://www.kimi.ai/blog/kimi-k3",
+      "at": "GPU Compiler Development，MiniTriton 与 nanoGPT 训练"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/521359a5cae5e79d02e5a2102c2cea9ce3b9b79a/k3_tech_report.pdf",
+      "at": "第 28–29 页，Kimi Code Bench 2.0 定义和 Claude Code 行"
+    },
+    {
       "url": "https://github.com/MoonshotAI/Kimi-K3",
-      "at": "K3 仓库评测附注，Claude Code 对照值"
+      "at": "README 评测附注 Kimi Code Bench 2.0，Claude Code 对照值"
     },
     {
       "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
-      "at": "评测总表 Kimi Code Bench 2.0 行与 Internal Coding Bench 设置"
+      "at": "评测设置 Internal Coding Bench 第 7 条"
+    },
+    {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "at": "Coding 表 Kimi Code Bench 2.0 (Internal) 行"
     }
   ]
 }

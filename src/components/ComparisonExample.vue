@@ -3,7 +3,7 @@ import { benchmarkPath } from "../lib/paths";
 import { computed, ref } from "vue";
 import type { Benchmark } from "../types/benchmark";
 import { sampleAccessLabels } from "../content/labels";
-import { sampleAction, sampleTarget } from "../lib/sampleAccess";
+import { sampleAction, sampleTarget, studyLabels } from "../lib/sampleAccess";
 import { useSamplePreview } from "../composables/samplePreview";
 import { useSampleLoader } from "../composables/sampleLoader";
 import Icon from "./Icon.vue";
@@ -50,7 +50,10 @@ const destination = computed(() => ({
       </div>
     </header>
     <div v-if="item.caseStudy">
-      <small>{{ item.caseStudy.kind === "arena" ? "本站演示 · 非历史对局" : sampleAccessLabels[item.sampleAccess.status] }}</small>
+      <small v-if="['arena', 'illustration', 'showcase'].includes(item.caseStudy.kind)">
+        {{ studyLabels[item.caseStudy.kind] }}
+      </small>
+      <small v-else>{{ sampleAccessLabels[item.sampleAccess.status] }}</small>
       <h3>{{ item.caseStudy.title }}</h3>
       <p>{{ item.caseStudy.input }}</p>
       <p>{{ item.caseStudy.output }}</p>

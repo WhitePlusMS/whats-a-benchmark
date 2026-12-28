@@ -1,23 +1,27 @@
 {
-  "kind": "result",
-  "title": "MAI-Base-2 预测内部代码，每字节少用 0.0167 比特",
-  "locator": "微软《Frontier Pre-training at Microsoft AI》图 1 · Held-Out Code",
-  "input": "让两个基础模型按上下文预测MAI 自有代码库的后续内容。微软对照训练数据做过去重排查。",
-  "output": "在这组留出数据上，DeepSeek-V4-Pro-Base 为 0.2370，MAI-Base-2 为 0.2203 比特/字节。",
-  "explanation": "模型给实际出现的内容分配的概率越高，表示它需要的信息量就越少。把两根柱子的读数相减，就能看到平均每字节节省多少比特。",
-  "scoring": "统一按原文的字节数折算预测损失，消除分词长度的影响。内部代码这一栏越低越好，不能换算成答对题数。",
+  "kind": "illustration",
+  "title": "补全计数器代码，末尾的「+1」需要多少比特？",
+  "locator": "本站原创 BPB 手算示例 · 代码后缀与概率均为教学设定，未使用微软原题。",
+  "input": "计数器每次加一。已知代码前缀为「count=count」，只计算后缀「+1」。假设出现「+」的概率为 1/2，接着出现「1」的概率为 1/4。",
+  "output": "两个字符共需 3 比特，平均每字节 1.5 比特。",
+  "explanation": "每读到一个实际字符，就按当时的条件概率 p 计入 −log₂(p) 比特。BPB 等于总比特数除以所计文本的字节数。",
+  "scoring": "微软图 1 的 Held-Out Code 整组成绩按每字节比特数（BPB）比较，越低越好。在 MAI 自有代码库上，MAI-Base-2 为 0.2203，DeepSeek-V4-Pro-Base 为 0.2370，前者每字节少用 0.0167 比特。",
   "steps": [
     {
-      "label": "对照模型",
-      "value": "0.2370 BPB"
+      "label": "运算符",
+      "value": "「+」消耗 −log₂(1/2) = 1 比特"
     },
     {
-      "label": "微软模型",
-      "value": "0.2203 BPB"
+      "label": "增量",
+      "value": "「1」消耗 −log₂(1/4) = 2 比特"
     },
     {
-      "label": "每字节减少",
-      "value": "0.0167 比特"
+      "label": "后缀长度",
+      "value": "两个 ASCII 字符共 2 字节"
+    },
+    {
+      "label": "折算 BPB",
+      "value": "(1 + 2) ÷ 2 = 1.5"
     }
   ],
   "sources": [

@@ -2,7 +2,20 @@ import { legacySampleLinks } from "../content/legacySampleLinks";
 import type { CaseStudy } from "../content/schema";
 import type { Benchmark } from "../types/benchmark";
 
+export const studyLabels = {
+  task: "原题转述",
+  demo: "公开示例",
+  component: "组成项案例",
+  result: "公开成绩 · 非原题",
+  method: "未公开原题",
+  arena: "本站演示 · 非历史对局",
+  showcase: "官方演示 · 未确认入测",
+  illustration: "本站教学示例 · 非原题",
+} satisfies Record<CaseStudy["kind"], string>;
+
 export function sampleSectionTitle(item: Benchmark) {
+  if (item.caseStudy?.kind === "illustration") return "评测方法演示";
+  if (item.caseStudy?.kind === "showcase") return "官方演示解读";
   if (item.caseStudy?.kind === "arena") return "对战评审流程";
   if (item.caseStudy?.kind === "method") return "评测方法 · 未公开原题";
   if (item.caseStudy) return item.caseStudy.kind === "result" ? "实测结果解读" : "案例解读";
@@ -20,6 +33,8 @@ type SampleLink = {
 
 export function sampleAction(item: SampleLink) {
   const kind = item.caseStudyKind ?? item.caseStudy?.kind;
+  if (kind === "illustration") return "查看教学示例";
+  if (kind === "showcase") return "查看官方演示";
   if (kind === "arena") return "查看对战流程";
   if (kind === "method") return "查看评测方法";
   if (kind) return kind === "result" ? "查看结果解读" : "查看案例解读";

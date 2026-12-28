@@ -1,33 +1,41 @@
 {
-  "kind": "result",
-  "title": "从八种语言的平均分读出字符错误率",
-  "locator": "PaddleOCR-VL-1.8 模型卡，CMLOCRBench 成绩表",
-  "input": "输入是八种少数民族语言的整页文档，模型转录可见文字。表中汇报各语言得分的宏平均。",
-  "output": "PaddleOCR-VL-1.8 为 0.868，报告中的最强对照为 0.703。",
-  "explanation": "表头写的是 1−CER。用 1 减去 0.868，得到宏平均字符错误率 0.132。对照值对应 0.297。",
-  "scoring": "CER 计入插入、删除和替换。宏平均让每种语言占相同权重，不能读成把全部页面字符合在一起统计。",
+  "kind": "demo",
+  "title": "竖排蒙古文第 98 题，为什么抄齐 A 到 D 还会漏字？",
+  "locator": "PaddleOCR-VL-1.8 论文附录 G.4，图 37，蒙古文四选项试题",
+  "input": "左上角原图是一页竖排蒙古文试卷。请把整页可见文字转成文本，保留题干、四个选项及后面的文字。即使看到了答案，也要把各项内容抄全。",
+  "output": "逐项核对字母后面的蒙古文。左下角 GPT-6 Astra 的输出保留了 98 和 A、B、C、D，却把四个选项的正文都漏掉了。",
+  "explanation": "右上角的 PaddleOCR-VL-1.8 保留了竖排文字。对照时要看每段内容是否齐全，单凭排版相似无法判定逐字正确。附录用这组图展示常见错误，未说明图 37 属于表 7 的计分页。",
+  "scoring": "表 7 从 2088 页中选取参考转写至少含 10 个目标文字字素簇的 2061 页。按目标文字计算 1−CER，再对八种语言等权平均。PaddleOCR-VL-1.8 得 0.868，最强对照为 0.703，对应宏平均错误率 13.2% 和 29.7%。",
   "steps": [
     {
-      "label": "报告分数",
-      "value": "0.868"
+      "label": "找题号",
+      "value": "以第 98 题定位原图中的题干和选项"
     },
     {
-      "label": "还原 CER",
-      "value": "1 − 0.868"
+      "label": "逐项比对",
+      "value": "沿 A、B、C、D 各列核对后续文字"
     },
     {
-      "label": "平均错误率",
-      "value": "13.2%"
+      "label": "看左下图",
+      "value": "四个字母都在，选项正文却全部缺失"
+    },
+    {
+      "label": "判断错误",
+      "value": "缺失的正文属于删除错误，需按原图补录"
     }
   ],
   "sources": [
     {
-      "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
-      "at": "模型卡中文少数民族语言评测表"
+      "url": "https://arxiv.org/html/2612.04209v1#A7.F37",
+      "at": "附录 G 导言及 G.4 图 37，左上原图、右上与左下模型输出"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.04209v1#S4.T7",
+      "at": "第 4.3 节表 7 与 Ethnic-minority languages 段，计分页筛选和指标"
     },
     {
       "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
-      "at": "模型卡指标定义、八种语言和宏平均说明"
+      "at": "Chinese Ethnic-Minority Languages (CMLOCRBench) 成绩表及表注"
     }
   ]
 }

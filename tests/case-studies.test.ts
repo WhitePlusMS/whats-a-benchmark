@@ -21,7 +21,7 @@ test("案例解读随详情分发，目录只有类型，访问状态仍指原�
   }
 });
 
-test("原题、实测结果和仅公开方法的评测都有明确入口", () => {
+test("原题、实测结果和教学演示都有明确入口", () => {
   const chaos = byId.get("chaos-bench-ocr")!;
   assert.equal(chaos.caseStudy?.kind, "task");
   assert.match(chaos.caseStudy!.output, /abcut/);
@@ -30,8 +30,9 @@ test("原题、实测结果和仅公开方法的评测都有明确入口", () =>
   assert.equal(sampleSectionTitle(ibm), "实测结果解读");
   assert.equal(sampleAction(ibm), "查看结果解读");
   const vbt = byId.get("vbt")!;
-  assert.equal(sampleAction(vbt), "查看评测方法");
-  assert.match(sampleSectionTitle(vbt), /未公开原题/);
+  assert.equal(sampleAction(vbt), "查看教学示例");
+  assert.equal(sampleSectionTitle(vbt), "评测方法演示");
+  assert.equal(sampleAction(byId.get("openai-internal-coding")!), "查看官方演示");
   assert.equal(sampleAction(byId.get("arc-easy")!), "查看真实案例");
 });
 
@@ -49,6 +50,13 @@ test("组成项解读引用具体样例，其他解读不能冒用成员链接",
   assert.ok(study.memberSample?.sampleId);
   assert.equal(caseStudySchema.safeParse({ ...study, kind: "demo" }).success, false);
   assert.equal(caseStudySchema.safeParse({ ...study, memberSample: { benchmarkId: "gsm8k" } }).success, false);
+});
+
+test("切换同源示例需要完整内容且不能套用到单题成绩", () => {
+  const study = byId.get("work360")!.caseStudy!;
+  assert.equal(study.otherExamples?.length, 2);
+  assert.equal(caseStudySchema.safeParse({ ...study, kind: "result" }).success, false);
+  assert.equal(caseStudySchema.safeParse({ ...study, otherExamples: [{ title: "缺少来源" }] }).success, false);
 });
 
 test("拒绝没有具体定位、证据重复或缺少图解的案例", () => {

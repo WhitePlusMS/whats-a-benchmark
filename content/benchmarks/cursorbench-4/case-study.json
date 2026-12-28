@@ -1,23 +1,27 @@
 {
-  "kind": "result",
-  "title": "多文件编程任务，Opus 5.5 中档与最高档对手差多少？",
-  "locator": "Anthropic 2026-09-22 发布文，CursorBench 4.0 行及成本图说明",
-  "input": "智能体接收真实 Cursor 会话中需求不完全明确、涉及多个文件的任务。4.0 加入了长流程编辑、调查和设计还原等问题。",
-  "output": "Opus 5.5 中档得 52.5%，Fable 5.1 最高档得 51.8%，Opus 5 最高档得 46.6%。",
-  "explanation": "同一版本中，前两者相差 0.7 个百分点。这里固定了评测版本，但模型用的推理档位不同，不能据此断言同等计算量下也有这一差距。",
-  "scoring": "按 4.0 官方任务评分汇总，分数越高越好。每任务成本独立展示，不用成本为成绩加权。",
+  "kind": "showcase",
+  "title": "954 份聊天日志里，哪些回复反复重发句首？",
+  "locator": "Cursor《Composer 2》附录 C.1 图 12 · 早期 CursorBench 示例，未标为 4.0 任务",
+  "input": "聊天窗口本应逐段收到新文字，却依次收到“Now I”“Now I need to updat”“Now I need to update this.”。开发者怀疑异常集中在思考片段中，希望统计影响范围。",
+  "output": "编写检测程序，扫描 logs 目录下 954 份 JSON 响应，统计出现异常的响应数。同一份响应中有多处命中也只计一次。",
+  "explanation": "参考实现检查后一句是否完整保留前一句并继续变长。普通增量只发送新增文字，不满足这个条件。图注还提醒，有些异常只增长两行，随后转为交错重复，需另行排查。",
+  "scoring": "Anthropic 报告的 CursorBench 4.0 整体成绩中，Opus 5.5 中档为 52.5%，Fable 5.1 最高档为 51.8%，Opus 5 最高档为 46.6%。前两者相差 0.7 个百分点，推理档位不同。每任务成本单列。",
   "steps": [
     {
-      "label": "Opus 5 最高档",
-      "value": "46.6%"
+      "label": "读取",
+      "value": "逐份提取响应中的思考片段"
     },
     {
-      "label": "Fable 5.1 最高档",
-      "value": "51.8%"
+      "label": "比对",
+      "value": "下一段以完整上一段开头，且更长"
     },
     {
-      "label": "Opus 5.5 中档",
-      "value": "52.5%"
+      "label": "筛查",
+      "value": "参考实现要求至少连续三段递增"
+    },
+    {
+      "label": "复核",
+      "value": "检查两行后转为重复的变体，按响应去重"
     }
   ],
   "sources": [
@@ -28,6 +32,10 @@
     {
       "url": "https://cursor.com/cursorbench",
       "at": "Changelog 的 2026-09-10 和 11-18 两条记录给出 4.0 内容及 4.1 切换时间"
+    },
+    {
+      "url": "https://cursor.com/resources/Composer2.pdf#page=22",
+      "at": "附录 C.1 图 12 及第 22–23 页参考实现，见第 7 页版本背景"
     }
   ]
 }

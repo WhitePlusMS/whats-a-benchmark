@@ -404,6 +404,23 @@ test(
   },
 );
 
+test("Work360 切换任务后，图解、交付和题号同步变化", async (t) => {
+  const page = await visit("/benchmarks/work360/#samples");
+  t.after(() => page.close());
+  const panel = page.locator("#samples .case-study");
+  const picker = panel.getByLabel("切换公开示例");
+  for (const [index, code, term] of [
+    [1, "EDU-010", "实考记录"],
+    [2, "ADM-22", "会议纪要"],
+    [0, "TRA-003", "地图标注"],
+  ] as const) {
+    await picker.selectOption({ index });
+    await panel.locator("footer p").filter({ hasText: code }).waitFor();
+    assert.ok((await panel.innerText()).includes(term));
+    assert.equal(await panel.locator("ol li").count(), 4);
+  }
+});
+
 test("各详情按实际样例状态提供标题、官方入口和非空的数据说明", async (t) => {
   const page = await browser.newPage();
   t.after(() => page.close());
@@ -446,6 +463,8 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
       assert.match(actual.studyLabel ?? "", /非历史对局/, item.id);
       assert.equal(actual.heading, "对战评审流程", item.id);
     }
+    if (item.caseStudy?.kind === "illustration") assert.match(actual.studyLabel ?? "", /本站教学示例 · 非原题/);
+    if (item.caseStudy?.kind === "showcase") assert.match(actual.studyLabel ?? "", /官方演示 · 未确认入测/);
     const member = item.caseStudy?.memberSample;
     if (member) {
       const url = new URL(actual.memberLink ?? "", "https://example.org");

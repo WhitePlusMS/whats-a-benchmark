@@ -524,21 +524,25 @@ const entryStructure = z
   });
 
 // 案例解读独立于可下载的题集，不能借此改变原题的访问与许可状态。
-export const caseStudySchema = z.strictObject({
-  kind: z.enum(["task", "demo", "component", "result", "method", "arena"]),
-  memberSample: z.strictObject({ benchmarkId: idSchema, sampleId: text }).optional(),
+const studyExample = z.strictObject({
   title: text,
   locator: text,
   input: text,
   output: text,
   explanation: text,
-  scoring: text,
   steps: z.array(z.strictObject({ label: text, value: text })).min(3).max(4),
+});
+export const caseStudySchema = studyExample.extend({
+  kind: z.enum(["task", "demo", "component", "result", "method", "arena", "showcase", "illustration"]),
+  memberSample: z.strictObject({ benchmarkId: idSchema, sampleId: text }).optional(),
+  otherExamples: z.array(studyExample).min(1).optional(),
+  scoring: text,
   sources: z.array(z.strictObject({ url: https, at: text })).min(2).refine(
     (sources) => new Set(sources.map(({ url, at }) => JSON.stringify([url, at]))).size === sources.length,
     "来源定位不能重复",
   ),
-}).refine(study => !study.memberSample || study.kind === "component", "只有组成项案例可以引用成员样例");
+}).refine(study => !study.memberSample || study.kind === "component", "只有组成项案例可以引用成员样例")
+  .refine(study => !study.otherExamples || study.kind === "demo", "只有公开示例可以切换同源案例");
 export type CaseStudy = z.infer<typeof caseStudySchema>;
 
 export const publishedBenchmarkSchema = entryStructure.omit({ sampleSet: true }).extend({

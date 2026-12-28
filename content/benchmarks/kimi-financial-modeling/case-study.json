@@ -1,33 +1,41 @@
 {
-  "kind": "result",
-  "title": "工作簿中的公式联动如何反映到成绩里？",
-  "locator": "Internal Finance Benchmark 图，Financial Modeling 行",
-  "input": "模型要交付财务工作簿。评审同时看公式之间的依赖、财务逻辑和最终文件质量。",
-  "output": "K3 从 50.4 起步，K3.1 Pro 达到 57.6。",
-  "explanation": "两次读数相减为 7.2，与正文报告的增幅一致。评分覆盖整份文件，因此即便末行数值相同，公式联动也可能影响评价。",
-  "scoring": "这里是工作簿综合评分，无法把增幅分配给某一条具体公式。",
+  "kind": "showcase",
+  "title": "英伟达模型里，毛利率怎样传到利润表？",
+  "locator": "Kimi Work 官方展示 · NVDA 财务工作簿，2027 财年第三季度预测列。发布页未确认该文件参与 Financial Modeling 计分。",
+  "input": "复核工作簿时，有人发现利润表把收入和成本相加来算毛利。沿着预测列的公式，检查成本符号和毛利率引用是否正确。",
+  "output": "在利润表 IS 中核对 L7 至 L9。工作簿将成本记成负数，所以 L9 的毛利应等于 L7 的收入乘以假设表 Assumptions 中的 M34 毛利率。",
+  "explanation": "设收入为 R、毛利率为 m。成本写成 −R × (1 − m)，相加得到 R − R × (1 − m) = R × m。核验这条等式，可以发现重复扣减成本或引用错列的问题。",
+  "scoring": "Financial Modeling 整体得分为 K3 50.4、K3.1 Pro 57.6，提高 7.2 分。评测考察公式联动、财务逻辑与工作簿质量，未披露单条公式的分值。",
   "steps": [
     {
-      "label": "K3",
-      "value": "50.4"
+      "label": "汇总收入",
+      "value": "Segment!L10 将数据中心 L8 和边缘计算 L9 的收入相加"
     },
     {
-      "label": "K3.1 Pro",
-      "value": "57.6"
+      "label": "转入利润表",
+      "value": "IS!L7 引用 Segment!L10，两处收入应一致"
     },
     {
-      "label": "分差",
-      "value": "+7.2"
+      "label": "计算成本",
+      "value": "IS!L8 = −L7 × (1 − Assumptions!M34)"
+    },
+    {
+      "label": "核对毛利",
+      "value": "IS!L9 = L7 + L8，应与收入 × 毛利率相等"
     }
   ],
   "sources": [
     {
       "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
-      "at": "Finance 正文的工作簿评价维度"
+      "at": "Finance → Financial Modeling 评价维度及 Financial modeling 工作簿展示"
     },
     {
-      "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
-      "at": "Internal Finance Benchmark 图第一行"
+      "url": "https://statics.kimi.ai/kimi-blogs/kimi-k3-1/20261023/NVDA_model_EN_vF.xlsx",
+      "at": "Segment!L8:L10、Assumptions!M34、IS!L7:L9，Q3FY27E"
+    },
+    {
+      "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/f0a2d8ff95b181942bbe5a78405058ef.webp",
+      "at": "Internal Finance Benchmark 第一行，Financial Modeling"
     }
   ]
 }
