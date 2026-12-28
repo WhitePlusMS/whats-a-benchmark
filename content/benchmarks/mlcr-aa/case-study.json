@@ -1,37 +1,37 @@
 {
-  "kind": "result",
-  "title": "长病历综合判断，三位裁判怎样算通过？",
-  "locator": "AA 的 MLCR-AA Pass Rate，2026-12-28 查阅，Max、Default Fallback 档",
-  "input": "从最难两档保留题中取 60 题，每题运行三次。模型需要综合分散在长篇合成病历里的证据。",
-  "output": "Claude Opus 5.6 通过率为 58.9%，同档 Claude Sonnet 5.6 为 47.8%。",
-  "explanation": "只写出部分正确事实仍可能遗漏要求。每位裁判要同时确认回答完整且没有与记录矛盾的主张，两项同时满足才投通过票。",
-  "scoring": "三位模型裁判中至少两位通过才算该次通过，空答记失败。主指标统计通过比例，另列完整性。",
+  "kind": "demo",
+  "title": "右膝受伤后，每次就诊做了什么？",
+  "locator": "MLCR-AA 官网 Example Tasks → Chronology，公开题面，未附完整病历和参考答案。",
+  "input": "骨科、物理治疗和影像记录分开存放。要把其中涉及同一次右膝损伤的就诊找出来。",
+  "output": "按日期从早到晚列出每次就诊，逐条写清当天做了什么处理，并注明记录出处。",
+  "explanation": "如果先列完骨科记录，再列物理治疗记录，读者就看不出两次复诊之间做过哪些治疗。把三类记录排进同一条时间线，才能看清先后。",
+  "scoring": "另计的私有集有 60 题，每题跑 3 次。三位裁判中至少两位认定回答完整且没有说法与病历冲突才通过，空答失败。Max、Default Fallback 档下，Claude Opus 5.6 和 Sonnet 5.6 的整体通过率分别为 58.9% 和 47.8%。",
   "steps": [
     {
-      "label": "题量",
-      "value": "60 题各跑 3 次"
+      "label": "筛记录",
+      "value": "只留这次右膝伤相关条目"
     },
     {
-      "label": "裁判",
-      "value": "至少 2 票通过"
+      "label": "逐次摘录",
+      "value": "就诊日期、处理和出处"
     },
     {
-      "label": "Opus 5.6",
-      "value": "58.9%"
-    },
-    {
-      "label": "Sonnet 5.6",
-      "value": "47.8%"
+      "label": "合并排序",
+      "value": "三类记录按日期交叉排列"
     }
   ],
   "sources": [
     {
       "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "at": "Background 给出保留集、重复次数和多数裁决条件"
+      "at": "Example Tasks → Chronology，右膝伤题面的三类记录和逐次列举要求"
     },
     {
       "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "at": "MLCR-AA Pass Rate 段列明两个模型的配置及通过率"
+      "at": "Background，引用要求、私有题量、重复次数与裁判规则"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "at": "MLCR-AA Pass Rate 首段，Max、Default Fallback 档前两项"
     }
   ]
 }

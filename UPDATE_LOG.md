@@ -1,5 +1,50 @@
 # 更新说明
 
+## 2026-12-28 · 发布 28 张案例与对战流程更新
+
+- 本次发布范围为下方 `c66b1c39` 的 28 份案例文件、站内样例跳转、对战展示及配套校验。发布记录仅修改 `UPDATE_LOG.md`，保持已验收的应用和数据不变。
+- 通过 PR 检查后合入 main，触发国内站和 GitHub Pages 构建。发布后核对两站的案例正文、图解、演示标识及成员题目链接，并清理已合并分支。
+
+## 2026-12-28 · 14 张案例补充与 14 张动态对战流程
+
+- 基于 main 的 0149f615，新建本地分支 codex/cases-and-arenas-28。原卡片只有总成绩，用户难以看到实际任务。下表每行对应修改的 `content/benchmarks/<ID>/case-study.json`，各文件记录中文解释、步骤、计分边界及原文定位。保留榜单事实与访问限制，没有新增原题包、托管录音或改变模型分数。
+- 5 张结合具体任务或论文场景，4 张介绍配套材料，5 张引用站内成员样例。图解说明与榜单计分分开。14 个动态专项未取得可核验的固定对局，采用本站编写的观察流程，不声称发生过真实胜负。Document 和 Image-to-WebDev 官方榜页遇到访问验证，保留有日期的原成绩快照。
+- `src/content/schema.ts` 增加 arena 和仅供 component 使用的 memberSample。为避免悬空链接，`scripts/content-pipeline.ts` 按公开样例清单核对目标评测和题号，检查自引用并在删除影响分析列出依赖。
+- `src/components/CaseStudyPanel.vue` 添加对战步骤编号及成员题目跳转，手机纵排。`src/components/ComparisonExample.vue` 在对比页保留演示提示。`src/lib/sampleAccess.ts` 为动态对战提供准确的入口和标题。
+- `tests/case-studies.test.ts` 检查成员引用的适用范围与入口。`tests/browser/layout.test.ts` 核验静态 HTML 中的对战标识、跳转目标与样例参数。
+- 验收通过：839 张卡、1,232 条样例、22 份报告，448 项自动测试、38 项 Chrome 布局测试，913 个静态页面和 404。默认 Playwright 浏览器未安装，改用项目支持的本机 Chrome。逐卡检查宽 1366 和 390 两档的正文、步骤、链接及溢出，56 张截图通过。五个成员的十次跳转均核对发布后样例标题。本地对照页与截图在 `.scratch/cases28/`。未推送、合并或上线。
+
+| ID | 展示方式 | 中文图解主题 | 成员 / 题号 |
+| --- | --- | --- | --- |
+| `mlcr-aa` | 任务或场景 | 右膝受伤后，每次就诊做了什么？ | — |
+| `agentehr-bench` | 任务或场景 | 查完多张病历表，怎样选出诊断标签？ | — |
+| `aa-agentperf-local` | 任务或场景 | 从议会记录里找预算事项，为什么要跑 20 轮？ | — |
+| `cryoanalysisbench` | 任务或场景 | 把模型和专家的两张立体图叠起来，会看到什么？ | — |
+| `show3d` | 任务或场景 | 键盘从一只手传到另一只手，图里标了什么？ | — |
+| `aa-tts-controlled-voice` | 配套样例 | 学 Abbey 说话，怎么听出谁读得更自然？ | — |
+| `aa-tts-provider-voice` | 配套样例 | Harper 和 Emma 都是美式女声，听起来差在哪？ | — |
+| `full-duplex-bench` | 配套样例 | 说话人停了一下，回一声“嗯”算抢话吗？ | — |
+| `hlab-vals-v1-1` | 配套样例 | 两份材料里的利润差了 100 万美元，收购估价听谁的？ | — |
+| `jev-decision-index` | 成员案例 | 留出早餐和烘焙用的鸭蛋后，能卖多少钱？ | gsm8k / 0 |
+| `personal-superintelligence-index` | 成员案例 | 一笔订单为何多记了 45 美元？ | jobbench / data_entry_keyers__task1 |
+| `vals-index-v2-2` | 成员案例 | 哪家建材零售商的库存周转更快？ | finance-agent-v2-1 / public-006-hd-low |
+| `vals-finance-index` | 成员案例 | 首季签约的老客户，到次年底还贡献多少收入？ | excel-emb-v1-1 / dataroom-summaries-public |
+| `epoch-capabilities-index` | 成员案例 | 把最大数移到末尾后，还有多少对数顺序颠倒？ | frontiermath / public-case-frontiermath |
+| `aa-image-editing` | 动态对战 | 改图里的字，旁边的图案也变了吗？ | — |
+| `aa-image-t2i` | 动态对战 | 流程图里的箭头指对了吗？ | — |
+| `aa-music-generation` | 动态对战 | 听纯音乐时，怎样判断哪首更贴题？ | — |
+| `aa-video-editing` | 动态对战 | 镜头一动，改过的物体还跟得上吗？ | — |
+| `arena-document` | 动态对战 | 退票截止日，得看哪条规定？ | — |
+| `arena-image-to-webdev` | 动态对战 | 照着截图做商品页，换个颜色试试 | — |
+| `aa-video-editing-v1-2` | 动态对战 | 重新配音后，声音和口型还对得上吗？ | — |
+| `design-arena` | 动态对战 | 四张演出首页，哪张最容易找到购票入口？ | — |
+| `arena-text-to-image` | 动态对战 | 招牌上写对了店名，杯子摆对了吗？ | — |
+| `arena-image-edit` | 动态对战 | 只把红伞改成蓝伞，店名还一样吗？ | — |
+| `arena-text-to-video` | 动态对战 | 球先撞倒哪块骨牌？ | — |
+| `arena-image-to-video` | 动态对战 | 小船转弯后，还是照片里那一艘吗？ | — |
+| `arena-video-edit` | 动态对战 | 人走过广告牌时，新海报会盖住人吗？ | — |
+| `higgsfield-arena-code-to-video-llm` | 动态对战 | 倒数到零时，进度环刚好走完吗？ | — |
+
 ## 2026-12-28 · 发布 243 张评测详情更新
 
 - 发布范围为下方 4ab68297 的完整变更。仅更新本文件的发布记录，应用、数据和测试与已验收版本一致。

@@ -35,6 +35,22 @@ test("原题、实测结果和仅公开方法的评测都有明确入口", () =>
   assert.equal(sampleAction(byId.get("arc-easy")!), "查看真实案例");
 });
 
+test("对战流程在卡片和详情中都不标作原题或实测对局", () => {
+  const arena = byId.get("arena-document")!;
+  assert.equal(arena.caseStudy?.kind, "arena");
+  assert.equal(sampleSectionTitle(arena), "对战评审流程");
+  assert.equal(sampleAction(splitBenchmark(arena).summary), "查看对战流程");
+  assert.equal(sampleTarget(arena), "#samples");
+});
+
+test("组成项解读引用具体样例，其他解读不能冒用成员链接", () => {
+  const study = byId.get("jev-decision-index")!.caseStudy!;
+  assert.equal(study.memberSample?.benchmarkId, "gsm8k");
+  assert.ok(study.memberSample?.sampleId);
+  assert.equal(caseStudySchema.safeParse({ ...study, kind: "demo" }).success, false);
+  assert.equal(caseStudySchema.safeParse({ ...study, memberSample: { benchmarkId: "gsm8k" } }).success, false);
+});
+
 test("拒绝没有具体定位、证据重复或缺少图解的案例", () => {
   const example = byId.get("chaos-bench-ocr")!.caseStudy!;
   for (const change of [

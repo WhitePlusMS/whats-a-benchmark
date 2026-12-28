@@ -219,6 +219,17 @@ export async function loadContent(
   }
   for (const id of members.keys()) visit(id);
 
+  for (const [id, { memberSample }] of caseStudies) {
+    if (!memberSample) continue;
+    const { benchmarkId, sampleId } = memberSample;
+    const target = entries.find(entry => entry.id === benchmarkId);
+    checkReference(
+      id !== benchmarkId && publishedIds.has(benchmarkId) &&
+        !!target?.sampleSet?.samples.some(sample => sample.id === sampleId),
+      `content/benchmarks/${id}/case-study.json`, "memberSample", `${benchmarkId}/${sampleId}`,
+    );
+  }
+
   for (const release of releases)
     for (const id of release.benchmarkIds)
       checkReference(
@@ -339,6 +350,9 @@ export function publicProjection(
 }
 export function deletionImpact(workspace: ContentWorkspace, id: string) {
   const references = [
+    ...Array.from(workspace.caseStudies ?? [])
+      .filter(([, study]) => study.memberSample?.benchmarkId === id)
+      .map(([owner]) => `content/benchmarks/${owner}/case-study.json → memberSample`),
     ...workspace.documents
       .filter((doc) => doc.composition?.items.some((item) => item.id === id))
       .map((doc) => `content/benchmarks/${doc.id}/benchmark.json → composition.members`),

@@ -1,37 +1,49 @@
 {
-  "kind": "result",
-  "title": "七项个人助理评测合在一起，Muse Wonder Full 得多少分？",
-  "locator": "Meta Muse Wonder 发布表首行 · Personal Superintelligence Index",
-  "input": "Meta 把七项评测纳入同一指数，其中包括追踪多轮事务的 FocusBench、网页检索的 VBT 和职业任务 JobBench。",
-  "output": "在 max 档，Muse Wonder Full 得 59.1，Muse Wonder 得 54.3。",
-  "explanation": "看表格首行可以直接比较两个版本，差值是 4.8。单项表现可能有升有降，不能从这个差值判断哪项贡献最大。",
-  "scoring": "引用 Meta 的七项综合指数。模型卡列出成员但没有给齐权重，不能直接取算术平均。",
+  "kind": "component",
+  "memberSample": {
+    "benchmarkId": "jobbench",
+    "sampleId": "data_entry_keyers__task1"
+  },
+  "title": "一笔订单为何多记了 45 美元？",
+  "locator": "JobBench · Data Entry Keyers · task 1 · ORD-202507-0002",
+  "input": "季度审计前，核对扫描订单、客户管理系统（CRM）和财务系统（ERP）。这笔订单有 75 件，单价 89.99 美元，ERP 却记了 6,794.25 美元。差错出在哪？",
+  "output": "正确收入是 6,749.25 美元。差异日志应标为 ERP 计算错误，列出算式和多记的 45 美元。",
+  "explanation": "有扫描原单就以原单为准，缺失时优先采用 CRM。这笔订单的原单和 CRM 都与复算结果一致，因此能定位到 ERP。",
+  "scoring": "这是 JobBench 公开任务的一项检查。Meta 的七项综合指数在 max 档为 Muse Wonder Full 59.1、Muse Wonder 54.3，相差 4.8 分。",
   "steps": [
     {
-      "label": "组成",
-      "value": "7 项评测"
+      "label": "查原单",
+      "value": "75 件，每件 89.99 美元"
     },
     {
-      "label": "普通版",
-      "value": "54.3"
+      "label": "复算",
+      "value": "75 × 89.99 = 6,749.25"
     },
     {
-      "label": "Full 版",
-      "value": "59.1"
+      "label": "对账",
+      "value": "6,794.25 − 6,749.25 = 45"
     },
     {
-      "label": "指数差",
-      "value": "4.8"
+      "label": "登记",
+      "value": "ERP 计算错误，多记 45 美元"
     }
   ],
   "sources": [
     {
-      "url": "https://research.meta.ai/articles/introducing-muse-wonder/images/muse-evaluation-table-light-v6.webp",
-      "at": "首行指数与前两列模型名"
+      "url": "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/dataset/data_entry_keyers/task1/task_folder/TASK_INSTRUCTIONS.txt",
+      "at": "任务说明前两段，订单范围、来源优先级和差异日志要求"
+    },
+    {
+      "url": "https://huggingface.co/datasets/JobBench/job-bench/resolve/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9/tasks.parquet",
+      "at": "data_entry_keyers__task1 的 rubric_json 第 1 条，订单金额和错误分类"
     },
     {
       "url": "https://research.meta.ai/static/muse-wonder-model-card",
-      "at": "Personal Superintelligence Index 段，七个成员列表"
+      "at": "模型卡第 4–5 页，Personal Superintelligence Index 成员及 JobBench 说明"
+    },
+    {
+      "url": "https://research.meta.ai/articles/introducing-muse-wonder/images/muse-evaluation-table-light-v6.webp",
+      "at": "首行 Personal Superintelligence Index，前两列 max 档成绩"
     }
   ]
 }

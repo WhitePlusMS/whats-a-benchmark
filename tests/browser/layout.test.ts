@@ -420,6 +420,8 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
         sections: Array.from(doc.querySelectorAll<HTMLAnchorElement>(".detail-nav a"),a=>"#"+a.getAttribute("href")?.split("#")[1]),
         emptyCase: !!doc.querySelector("#samples .empty-state"),
         study: doc.querySelector("#samples .case-study")?.getAttribute("data-kind"),
+        studyLabel: doc.querySelector("#samples .case-study header span")?.textContent,
+        memberLink: doc.querySelector("#samples .member-sample")?.getAttribute("href"),
         steps: doc.querySelectorAll("#samples .case-study li").length,
         heading: doc.querySelector("#samples h2")?.textContent?.trim(),
         url: link?.getAttribute("href"),
@@ -440,6 +442,17 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
     assert.equal(actual.emptyGroup, false, item.id);
     assert.equal(actual.emptyCase, false, item.id);
     assert.equal(actual.study, item.caseStudy?.kind, item.id);
+    if (item.caseStudy?.kind === "arena") {
+      assert.match(actual.studyLabel ?? "", /非历史对局/, item.id);
+      assert.equal(actual.heading, "对战评审流程", item.id);
+    }
+    const member = item.caseStudy?.memberSample;
+    if (member) {
+      const url = new URL(actual.memberLink ?? "", "https://example.org");
+      assert.ok(url.pathname.endsWith(`/benchmarks/${member.benchmarkId}/`), item.id);
+      assert.equal(url.searchParams.get("sample"), member.sampleId, item.id);
+      assert.equal(url.hash, "#samples", item.id);
+    } else assert.equal(actual.memberLink, undefined, item.id);
     assert.equal(actual.steps, item.caseStudy?.steps.length ?? 0, item.id);
     if (!item.composition && item.sampleAccess.status !== "local") {
       assert.equal(
