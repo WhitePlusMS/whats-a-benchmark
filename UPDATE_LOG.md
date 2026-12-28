@@ -1,4 +1,9 @@
 # 更新说明
+## 2026-12-28 合并发布分支与清理开发分支
+
+- 核对已合入主线的 PR #174、#178–#185 的源提交。整合审核分支、12 月 27 日收录分支和 839 张卡片的发布分支。收录分支已在 7cd95267 中整合，重叠的 92 份评测主档与 92 份审核文件采用完成事实修订、补图及本地化的 a43a848a 版本。核对合并后应用代码、测试和数据与该验收提交一致。
+- GLOSSARY.md 收录原工作区的评测术语草案。UPDATE_LOG.md 补录 VibeFriends 工作区保留的 PR #182 发布回归结果与本次合并范围。两项仅为仓库文档。
+- 发布目标为 origin/main 触发的 GitHub Pages 和国内站。清理范围为本仓库的 12 个开发分支，保留工作区目录、本地审阅资料与原有暂存记录。
 
 ## 2026-12-28 全站发布方图标本地化
 
@@ -806,6 +811,9 @@
 
 - 在 Vue 3、Vite 与 Vite SSG 共享的 index.html 页头加入一份 VibeFriends 延迟加载脚本，供站点页面统计访问数据。作品 ID 和浏览器接入标识仅通过脚本的 data 属性传递，目标 Origin 为 https://benchmark.wplus.top。
 - UPDATE_LOG.md 记录接入范围与发布结果。本次代码改动限于共享页头，沿用主分支触发的 Coolify 自动部署。
+- 本地生产构建通过。逐份解析 760 份 HTML，其中 757 份页面（含 404）各有一个位于 head 内的统计标签，3 份立即跳转的 HTML 保留原样。
+- PR #182 的 Validate PR 和 GitHub Pages 流水线通过，合并提交为 e7ee382。Coolify 首次自动发布因本地基础镜像缺失失败。校验备份后恢复 localhost/benchmark-seed:d9dcedd，按原配置重试该提交，部署 26mpdjth636zzimtyoctumqa 完成。
+- https://benchmark.wplus.top/ 返回 HTTP 200，共用页头中的脚本成功加载。使用普通 Chrome 打开正式首页，浏览器的访问统计请求收到 HTTP 204。
 
 ## 2026-12-20 · OSWorld 2.1 单页搜索实验
 
