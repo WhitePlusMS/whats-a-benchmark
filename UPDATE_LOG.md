@@ -1,5 +1,102 @@
 # 更新说明
 
+## 2026-12-28 补齐 84 张评测卡片的发布方图标
+
+- 原因：84 张卡片的 brandIds 为空，目录和详情只能显示发布方文字。下表逐项列出修改的卡片目录、审核文件同名 ID 和对应资源。
+- content/benchmarks/<ID>/benchmark.json 仅修改 brandIds。content/reviews/<ID>.json 仅同步 contentSha256，逐一对比确认事实主张、证据与授权结论未动。未改前端、案例及成绩。
+- content/dictionaries/brands.json 增加 61 个品牌，22 张卡片复用 12 个原品牌，其中 ruc-ai-box 从远程图片改成本地文件。ScalarFlow 与 TUM VI 共用一份 TUM 标识。content/assets/logos/ 共增加 62 份资源，记录来源页和图标地址。保留 OOLONG 官网 favicon.svg 的原始空行缩进，git diff --check 仅报告该文件四处空行空格。
+- 无专属标识时选取团队或论文署名机构。SMT-COMP、EmbodiedX 使用组织账号头像，PMPP Hard 和 AgentForgetBench 使用维护者头像，不代表项目有独立商标。图标出处记录不构成授权证明。
+- tests/catalog-properties.test.ts 检查所有已发布卡片有品牌。tests/concrete-task-evidence.test.ts 验证 PMPP Hard 目录及详情渲染维护者本地图片，并保留未知项目回退测试。tests/browser/layout.test.ts 将 PMPP Hard 从无标识样例改为验证图标和标题互不遮挡。
+- 验收通过。839 张卡片、1,232 条案例、22 份报告，443 项自动化测试、11 项 Python 测试、38 项浏览器布局测试，类型检查及 913 个静态页面和 404。Chrome 对全部 839 个桌面详情及 84 个手机详情在布局稳定后检查图标路径、解码、实际宽度、文字回退及横向溢出。391 个本地图标、135 张案例图片、站点图标和 51 个现有外链图标解码成功。RoboMME 在拦截请求的测试中出现文字回退，改用本机 HTTP 服务，单独复验 6 次均通过，全部 65 张外链卡片也通过。外链可用性仍依赖外站。
+- 本地 .scratch/logo84/index.html 可查图标与出处，benchmark-839-logos.zip 已校验 3,249 个文件。未合并、推送或发布。
+
+| ID | 品牌 ID | content/assets 下的文件 |
+| --- | --- | --- |
+| afrimmlu | masakhane | logos/masakhane.png |
+| anyviewbench | toyota-research-institute | logos/toyota-research-institute.png |
+| autoscientistbench | autoscientistbench | logos/autoscientistbench.svg |
+| big-bench-hard | stanford-university | logos/stanford-university.png |
+| bluex | maritaca-ai | logos/maritaca-ai.svg |
+| browsecomp-v3 | peking-university | logos/peking-university.png |
+| c3-chinese-reading-comprehension | tencent-editorial | logos/tencent-editorial.png |
+| cad-arena | normal-research | logos/normal-research.png |
+| clawgym-bench | ruc-ai-box | logos/ruc-ai-box.png |
+| cloudopsbench | cloudopsbench | logos/cloudopsbench.svg |
+| ctibench | rochester-institute-of-technology | logos/rochester-institute-of-technology.png |
+| culture-mt | xiaohongshu | logos/xiaohongshu.png |
+| deepsecbench | vercel | logos/vercel.svg |
+| earnings-22 | rev | logos/rev.png |
+| edacc | edinburgh-cstr | logos/edinburgh-cstr.png |
+| embodied-first-exam | embodied-first-exam | logos/embodied-first-exam.svg |
+| evolvingresearch | zhejiang-university | logos/zhejiang-university.png |
+| gdpval-real | playground | logos/playground.svg |
+| groundedinter | tsinghua-university | logos/tsinghua-university.png |
+| hallusionbench | university-of-maryland | logos/university-of-maryland.svg |
+| hellaswag | ai2 | logos/ai2.png |
+| hoivg-bench | omnishow | logos/omnishow.png |
+| hr-bench | hr-bench | logos/hr-bench.webp |
+| impossiblebench | cmu | logos/cmu.png |
+| ispd26-buffering-sizing | ispd | logos/ispd.png |
+| j-tau-telecom | sb-intuitions | logos/sb-intuitions.svg |
+| kalahi | ai-singapore | logos/ai-singapore.png |
+| kbl | lbox | logos/lbox.webp |
+| kor-bench | map | logos/map.png |
+| kormedmcqa | kaist | logos/kaist.png |
+| lifeworld | lifeworld | logos/lifeworld.svg |
+| longcot-mini | longcot | logos/longcot.svg |
+| longembed | peking-university | logos/peking-university.png |
+| martian-code-review-bench | martian | logos/martian.png |
+| medmcqa | saama | logos/saama.svg |
+| medqa | mit-csail | logos/mit-csail.png |
+| misalignmentbench | antinuous | logos/antinuous.png |
+| mmbench | opencompass | logos/opencompass.svg |
+| mmsearch-plus | mmsearch-plus | logos/mmsearch-plus.png |
+| mmspec | mmspec | logos/mmspec.png |
+| mmsu | cuhk | logos/cuhk.png |
+| mochabench | meta | logos/meta.svg |
+| mypcbench | cmu | logos/cmu.png |
+| nl4opt | nl4opt | logos/nl4opt.jpg |
+| omni-streaming-eval | tsinghua-university | logos/tsinghua-university.png |
+| oolong | oolong | logos/oolong.svg |
+| orbia | orbia | logos/orbia.svg |
+| path-vqa | uc-san-diego | logos/uc-san-diego.png |
+| pcb-gym | diode | logos/diode.svg |
+| ped-bench | pedbench | logos/pedbench.png |
+| physics-iq-verified | anates-labs | logos/anates-labs.svg |
+| piqa | ai2 | logos/ai2.png |
+| qwenclawbench | qwen | logos/qwen.png |
+| rbench-revidgen | dagroup-pku | logos/dagroup-pku.webp |
+| realpdebench | westlake-ai4science | logos/westlake-ai4science.png |
+| realworldqa | xai | logos/xai.webp |
+| refvie-bench | kiwi-edit | logos/kiwi-edit.png |
+| robodeploy-0 | midcentury | logos/midcentury.png |
+| rsibench-agentexams | agentexams | logos/agentexams.svg |
+| saas-bench | unipat-ai | logos/unipat-ai.png |
+| scalarflow | technical-university-of-munich | logos/technical-university-of-munich.png |
+| shellbench | openclaw | logos/openclaw.png |
+| simplevqa | map | logos/map.png |
+| skill-use | tencent-editorial | logos/tencent-editorial.png |
+| smt-comp | smt-comp | logos/smt-comp.png |
+| snips-nlu | snips | logos/snips.png |
+| sparkle-bench | sparkle-bench | logos/sparkle-bench.png |
+| supergpqa | map | logos/map.png |
+| switchlingua | switchlingua | logos/switchlingua.png |
+| thaiocrbench | typhoon | logos/typhoon.svg |
+| the-well | the-well | logos/the-well.svg |
+| tum-vi | technical-university-of-munich | logos/technical-university-of-munich.png |
+| tvgbench | xiaomi | logos/xiaomi.png |
+| urgent24-asr | urgent-challenge | logos/urgent-challenge.jpg |
+| validation-bench-greptile | greptile | logos/greptile.svg |
+| visbrowse-bench | casia | logos/casia.png |
+| weavebench | tsinghua-university | logos/tsinghua-university.png |
+| websitebench | tiger-lab | logos/tiger-lab.webp |
+| embodiedx | efficient-embodied-ai | logos/efficient-embodied-ai.png |
+| pmpp-hard | sinatrasc | logos/sinatrasc.png |
+| musr | taur-lab | logos/taur-lab.png |
+| crosspoint-bench | casia | logos/casia.png |
+| wildsongbench | map | logos/map.png |
+| agentforgetbench | qclyu | logos/qclyu.jpg |
+
 ## 2026-12-28 全站 839 张卡片发布候选
 
 - 本地 codex/release-ready-839 从审核分支 bcfff511 建立，纳入原工作区的审核修订、脚本、说明与测试，以及 fcdb56a9 的收录内容。远端 main 核对为 392f449a。未改 main 或两个来源分支。收录明细见 AIHOT_1227_INTAKE.md。aa-capability-indexes、proactivevideoqa、terminal-bench-science-0-1 保留两侧的审读内容，统一日期和首发规模说明。

@@ -183,11 +183,11 @@ test("54ddfcd / 7e5ec7d / 9f6171c：页眉操作不越界，详情导航吸顶�
   );
 });
 
-test("1c39800 / 5fbc1d1：列表图标不会挤入标题，无标识时只出现一次发布方", async (t) => {
-  for (const [path, id, logo] of [
-    ["/?view=list&q=HumanEval", "human-eval", true],
-    ["/embodied/?view=list&q=SWEEP-Bench", "sweep-bench", true],
-    ["/?view=list&q=PMPP-Hard", "pmpp-hard", false],
+test("1c39800 / 5fbc1d1：列表图标不会挤入标题，发布方名称只出现一次", async (t) => {
+  for (const [path, id] of [
+    ["/?view=list&q=HumanEval", "human-eval"],
+    ["/embodied/?view=list&q=SWEEP-Bench", "sweep-bench"],
+    ["/?view=list&q=PMPP-Hard", "pmpp-hard"],
   ] as const) {
     const page = await visit(path);
     t.after(() => page.close());
@@ -213,9 +213,7 @@ test("1c39800 / 5fbc1d1：列表图标不会挤入标题，无标识时只出现
           await card.locator(".card-meta > span").first().innerText(),
           byId.get(id)!.publisher,
         );
-        if (logo) {
-          assert.ok(marks && marks.width > 0 && marks.right <= title.left + 1);
-        } else assert.equal(await card.locator(".publisher-marks").isVisible(), false);
+        assert.ok(marks && marks.width > 0 && marks.right <= title.left + 1);
         assert.equal(
           await card.locator(".card-top .publisher-name:visible").count(),
           0,

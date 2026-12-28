@@ -28,6 +28,11 @@ function routerFixture() {
   });
 }
 
+test("每张公开评测卡都配置发布方标识", () => {
+  const missing = allBenchmarks.filter(item => item.brandIds.length === 0);
+  assert.deepEqual(missing.map(item => item.id), []);
+});
+
 test("AA 指数通用名优先当前版，带版本的分享名称始终定位原版", () => {
   for (const [prefix, suffix, expected] of [
     ["AA Intelligence Index", "", "aa-intelligence-index-v5-1-1"],

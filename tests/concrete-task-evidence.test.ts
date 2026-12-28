@@ -507,7 +507,7 @@ test("SWEEP-Bench 默认显示输入、落碗验收及原作者同场正反配�
   }
 });
 
-test("PMPP-Hard 缺少官方标识时在目录和详情显示发布方", async () => {
+test("PMPP-Hard 在目录和详情显示维护者头像，未知项目回退到发布方名称", async () => {
   const { item } = await load("pmpp-hard");
   const Mark = (
     await import(
@@ -525,8 +525,8 @@ test("PMPP-Hard 缺少官方标识时在目录和详情显示发布方", async (
         large,
       }),
     );
-    assert.match(html, /class="publisher-name"[^>]*>PMPP Hard 项目（SinatrasC）</);
-    assert.doesNotMatch(html, /<img|<svg|本站图标|class="publisher-logo/);
+    assert.match(html, /<img src="\/logos\/sinatrasc\.[^"]+" alt="SinatrasC 标识"/);
+    assert.doesNotMatch(html, /class="publisher-name"|本站图标/);
   }
   const fake = await renderToString(
     createSSRApp(Mark, {
