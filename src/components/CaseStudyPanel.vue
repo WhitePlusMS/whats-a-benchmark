@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { CaseStudy } from "../content/schema";
+import { benchmarkPath } from "../lib/paths";
 
 const props = defineProps<{ study: CaseStudy }>();
 const labels = {
+  arena: ["本站演示 · 非历史对局", "对战条件", "比较要点"],
   task: ["原题转述", "题目给了什么", "答案与验收要求"],
   demo: ["公开示例", "示例场景", "交付与说明"],
   method: ["未公开原题", "任务形式", "交付要求"],
@@ -32,6 +34,7 @@ const percentages = computed(() => {
     <p>{{ study.input }}</p>
     <ol aria-label="案例图解">
       <li v-for="(step, i) in study.steps" :key="i">
+        <b v-if="study.kind === 'arena'" aria-hidden="true">{{ i + 1 }}</b>
         <span>{{ step.label }}</span>
         <strong>{{ step.value }}</strong>
         <span v-if="percentages[i] != null" class="bar" aria-hidden="true">
@@ -42,7 +45,16 @@ const percentages = computed(() => {
     <h4>{{ labels[study.kind][2] }}</h4>
     <p>{{ study.output }}</p>
     <p>{{ study.explanation }}</p>
-    <p class="grade"><strong>如何判分</strong>{{ study.scoring }}</p>
+    <p class="grade"><strong>{{ study.kind === 'arena' ? '榜单解读' : '如何判分' }}</strong>{{ study.scoring }}</p>
+    <RouterLink
+      v-if="study.memberSample"
+      class="text-link member-sample"
+      :to="{
+        path: benchmarkPath(study.memberSample.benchmarkId),
+        query: { sample: study.memberSample.sampleId },
+        hash: '#samples',
+      }"
+    >查看组成评测中的这道题 →</RouterLink>
     <footer>
       <p>{{ study.locator }}</p>
       <a v-for="(source, i) in study.sources" :key="i" :href="source.url"
@@ -105,10 +117,23 @@ li:not(:last-child)::after {
 [data-kind="result"] li:not(:last-child)::after { content: "·"; }
 .grade { padding: 12px 16px; }
 .grade strong { margin-right: 12px; }
+.member-sample { display: inline-block; margin-top: 14px; }
+li b {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  color: var(--surface);
+  background: var(--evidence-text);
+  font-size: .85rem;
+}
 footer { margin-top: 16px; line-height: 1.6; }
 footer p { flex-basis: 100%; }
 footer a { color: var(--evidence-text); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
+  [data-kind="arena"] li { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; }
+  li b { grid-row: span 2; }
   ol { grid-auto-flow: row; gap: 16px; }
   li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
   li:not(:last-child)::after {

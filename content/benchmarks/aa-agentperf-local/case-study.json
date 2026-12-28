@@ -1,37 +1,41 @@
 {
-  "kind": "result",
-  "title": "同跑 Qwen3.5-9B，哪台本地机器更快？",
-  "locator": "AA-AgentPerf-Local 2026-09-29 首发，Initial results 的统一内存设备对比",
-  "input": "三台设备各用单个智能体回放 8 个任务共 168 轮，使用四位量化的 Qwen3.5-9B，默认跳过工具执行耗时。",
-  "output": "DGX Spark 与 Ryzen AI Halo 用时打平。MacBook Pro M5 Pro（64 GB、20 核 GPU）比 Halo 慢 21%。",
-  "explanation": "每轮按记录生成固定数量的词元，所以机器不能靠少写内容来缩短用时。两台台式设备在这个模型上打平，其他模型的速度差不能套用到这一行。",
-  "scoring": "比较默认轨迹的端到端完成时间，越短越好。这里的百分比以 Halo 为比较对象，不是回答正确率。",
+  "kind": "demo",
+  "title": "从议会记录里找预算事项，为什么要跑 20 轮？",
+  "locator": "设备页 One Run: 8 Tasks, 168 Turns，第 1 项，共 20 轮模型调用。",
+  "input": "原任务要求智能体读一份议会会议逐字稿，列出会上提到的预算事项。测速时，各台设备重放这次会话。",
+  "output": "测速程序记录推理耗时，不给预算清单打分。20 轮指原会话调用模型的次数，和预算事项的数量无关。",
+  "explanation": "每轮都带上此前的对话，并按原记录生成相同数量的词元。这样即使模型想提前结束，也不能靠少写几句赢得速度优势。默认跳过工具执行时间。",
+  "scoring": "首发测速比较单个智能体跑完全部 8 项、168 轮的总耗时，越短越好。使用 Qwen3.5-9B 时，DGX Spark 与 Ryzen AI Halo 打平，MacBook Pro M5 Pro（64 GB、20 核 GPU）比 Halo 慢 21%。",
   "steps": [
     {
-      "label": "任务量",
-      "value": "8 个任务共 168 轮"
+      "label": "选会话",
+      "value": "提取议会逐字稿中的预算事项"
     },
     {
-      "label": "Halo",
-      "value": "比较基准"
+      "label": "逐轮回放",
+      "value": "每次带上此前的完整对话"
     },
     {
-      "label": "DGX Spark",
-      "value": "与 Halo 打平"
+      "label": "固定输出量",
+      "value": "每轮生成原记录指定的词元数"
     },
     {
-      "label": "M5 Pro",
-      "value": "比 Halo 慢 21%"
+      "label": "计时",
+      "value": "计入 20 轮推理，跳过工具耗时"
     }
   ],
   "sources": [
     {
-      "url": "https://artificialanalysis.ai/articles/aa-agentperf-local",
-      "at": "默认工作负载及首发配置段说明轮数、量化与工具延迟"
+      "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
+      "at": "One Run: 8 Tasks, 168 Turns → PinchBench 第 1 项，议会预算任务及 20 turns"
+    },
+    {
+      "url": "https://github.com/ArtificialAnalysis/aa-agentperf-local/blob/1fe80568c1e4b81b338ef276ccc6874a36d3704d/README.md#L143-L156",
+      "at": "固定版本 README 第 143–156 行，exact 策略与默认跳过工具时间的说明"
     },
     {
       "url": "https://artificialanalysis.ai/articles/aa-agentperf-local",
-      "at": "Initial results 第三、四条分别给出 Spark、M5 Pro 相对 Halo 的结果"
+      "at": "默认工作负载段及 Initial results 第 3、4 条，完整对话、固定输出量与 Qwen3.5-9B 整组结果"
     }
   ]
 }

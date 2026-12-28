@@ -3,6 +3,7 @@ import type { CaseStudy } from "../content/schema";
 import type { Benchmark } from "../types/benchmark";
 
 export function sampleSectionTitle(item: Benchmark) {
+  if (item.caseStudy?.kind === "arena") return "对战评审流程";
   if (item.caseStudy?.kind === "method") return "评测方法 · 未公开原题";
   if (item.caseStudy) return item.caseStudy.kind === "result" ? "实测结果解读" : "案例解读";
   if (item.composition) return "组成案例";
@@ -19,6 +20,7 @@ type SampleLink = {
 
 export function sampleAction(item: SampleLink) {
   const kind = item.caseStudyKind ?? item.caseStudy?.kind;
+  if (kind === "arena") return "查看对战流程";
   if (kind === "method") return "查看评测方法";
   if (kind) return kind === "result" ? "查看结果解读" : "查看案例解读";
   if (item.composition) return "查看组成案例";

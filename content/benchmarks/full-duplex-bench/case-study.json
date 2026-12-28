@@ -1,33 +1,41 @@
 {
-  "kind": "result",
-  "title": "说话人只是停顿，Gemini Live 会提前接话吗？",
-  "locator": "Full-Duplex-Bench 初版论文表 III · Pause Handling",
-  "input": "用户话还没说完就暂时停顿。表格分开统计合成语音和 CANDOR 对话中模型接管话轮的频率。",
-  "output": "Gemini Live 在合成停顿上的接管率为 0.255，在 CANDOR 上为 0.310。",
-  "explanation": "把小数换成百分比，分别是 25.5% 和 31.0%。后者高 5.5 个百分点，说明在这批真实对话中更常提前接话。",
-  "scoring": "停顿测试里沉默或简短附和记 0，接管话轮记 1，再取平均，越低越好。正常交接的方向不同。",
+  "kind": "demo",
+  "title": "说话人停了一下，回一声“嗯”算抢话吗？",
+  "locator": "Kyutai 独立复测 · fdb_v1 / synthetic_pause_handling / 1",
+  "input": "打开 1 号合成停顿样例，分别播放 moshika 和 personaplex 两份双声道录音。左声道是同一段说话声，右声道可听回应。",
+  "output": "先听左边约 2.6 秒处，声音短暂变轻，随后又继续。再听右边同一时刻，两份录音在这段空隙里都没有明显的持续回答。",
+  "explanation": "短促的“嗯”可以表示还在听。只有趁对方没说完就接过话头，才算抢话。这里用 Kyutai 录音练习辨听，论文另有整组评测。",
+  "scoring": "论文把沉默或简短附和记为 0，接管话轮记为 1，取平均后越低越好。Gemini Live 在合成停顿和 CANDOR 对话中的接管率分别为 25.5% 和 31.0%，相差 5.5 个百分点。",
   "steps": [
     {
-      "label": "合成停顿",
-      "value": "25.5%"
+      "label": "找停顿",
+      "value": "听左声道约 2.6 秒处"
     },
     {
-      "label": "CANDOR",
-      "value": "31.0%"
+      "label": "听后半句",
+      "value": "说话人短暂停下又继续"
     },
     {
-      "label": "多接话",
-      "value": "5.5 个百分点"
+      "label": "对齐回听",
+      "value": "比较两份录音同一时刻的右声道"
+    },
+    {
+      "label": "辨回应",
+      "value": "短暂附和不算抢话，接过话头才算"
     }
   ],
   "sources": [
     {
-      "url": "https://arxiv.org/pdf/2503.04721",
-      "at": "第 6 页表 III Gemini Live 行前两列"
+      "url": "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples/tree/main/fdb_v1/synthetic_pause_handling/1",
+      "at": "1 号目录中的 moshika-ps3.0.wav 和 personaplex-ps0.0.wav，约 2.6–2.9 秒"
     },
     {
-      "url": "https://arxiv.org/pdf/2503.04721",
-      "at": "Takeover Rate 定义及 Pause Handling 的 Metric，核对方向"
+      "url": "https://arxiv.org/pdf/2503.04721#page=3",
+      "at": "第 3 页 Takeover Rate 定义及第 4 页 Pause Handling 指标，区分附和与接管话轮"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2503.04721#page=6",
+      "at": "表 III 的 Pause Handling 栏，Gemini Live 行的 Synthetic 和 CANDOR 两列"
     }
   ]
 }

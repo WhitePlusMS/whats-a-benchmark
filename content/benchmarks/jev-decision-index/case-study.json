@@ -1,37 +1,41 @@
 {
-  "kind": "result",
-  "title": "三部分怎样加出 GLiDE 的 60.21 分？",
-  "locator": "Decision Index 0.3 · 2026-10-06 · decision-27b-ckpt-nothink",
-  "input": "社区复现记录把 Fastino GLiDE no-thinking (28B) 的公开任务、私有同技能任务和私有新领域任务分开。",
-  "output": "快照给出的三项加权贡献为 11.81、29.56 和 18.84，完整成绩 60.21。",
-  "explanation": "私有部分先映射到可比较的量尺。读 parts 字段时各项已乘权重，直接相加就是 60.21，再乘一次会低估。",
-  "scoring": "这个版本的完整分按公开 20%、同技能 50%、新领域 30% 加权。公开分 59.06 是另一栏。",
+  "kind": "component",
+  "memberSample": {
+    "benchmarkId": "gsm8k",
+    "sampleId": "0"
+  },
+  "title": "留出早餐和烘焙用的鸭蛋后，能卖多少钱？",
+  "locator": "GSM8K · test 第 1 题 · 鸭蛋收入",
+  "input": "珍妮特每天收 16 枚鸭蛋，早餐吃 3 枚，做松饼用 4 枚。剩下的每枚卖 2 美元，一天收入多少？",
+  "output": "每天卖出 9 枚，收入 18 美元。",
+  "explanation": "GSM8K 原题要求算出金额。Jev 0.3 把它改成选择题，从其他题里挑数值接近的答案当干扰项。这里展示原题的算法。",
+  "scoring": "复现榜上 GLiDE 28B（关闭思考）的公开分为 59.06。公开、私有同技能、私有新领域三项加权后分别贡献 11.81、29.56、18.84，合计 60.21 分。",
   "steps": [
     {
-      "label": "公开贡献",
-      "value": "11.81"
+      "label": "自用",
+      "value": "3 + 4 = 7 枚"
     },
     {
-      "label": "同技能贡献",
-      "value": "29.56"
+      "label": "能卖",
+      "value": "16 − 7 = 9 枚"
     },
     {
-      "label": "新领域贡献",
-      "value": "18.84"
-    },
-    {
-      "label": "合计",
-      "value": "60.21"
+      "label": "收入",
+      "value": "9 × 2 = 18 美元"
     }
   ],
   "sources": [
     {
-      "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index/raw/f03e5a6bcd25828757da1bedc899239f99d9ec11/data/index.json",
-      "at": "models 中该引擎的 v03.parts、pub 和 v 字段"
+      "url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl#L1",
+      "at": "test.jsonl 第 1 行，question 和 answer"
+    },
+    {
+      "url": "https://github.com/apolinario/decision-index",
+      "at": "README 搜索 GSM8K is rebuilt，查看 0.3 的干扰项来源"
     },
     {
       "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index/raw/f03e5a6bcd25828757da1bedc899239f99d9ec11/data/index.json",
-      "at": "suite.panel_id 与 formulas 的 balanced_skill，核实 0.3 权重"
+      "at": "models 中 decision-27b-ckpt-nothink 的 v03.pub、parts 和 v"
     }
   ]
 }

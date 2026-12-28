@@ -525,7 +525,8 @@ const entryStructure = z
 
 // 案例解读独立于可下载的题集，不能借此改变原题的访问与许可状态。
 export const caseStudySchema = z.strictObject({
-  kind: z.enum(["task", "demo", "component", "result", "method"]),
+  kind: z.enum(["task", "demo", "component", "result", "method", "arena"]),
+  memberSample: z.strictObject({ benchmarkId: idSchema, sampleId: text }).optional(),
   title: text,
   locator: text,
   input: text,
@@ -537,7 +538,7 @@ export const caseStudySchema = z.strictObject({
     (sources) => new Set(sources.map(({ url, at }) => JSON.stringify([url, at]))).size === sources.length,
     "来源定位不能重复",
   ),
-});
+}).refine(study => !study.memberSample || study.kind === "component", "只有组成项案例可以引用成员样例");
 export type CaseStudy = z.infer<typeof caseStudySchema>;
 
 export const publishedBenchmarkSchema = entryStructure.omit({ sampleSet: true }).extend({

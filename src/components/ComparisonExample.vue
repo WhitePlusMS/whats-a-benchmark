@@ -50,7 +50,7 @@ const destination = computed(() => ({
       </div>
     </header>
     <div v-if="item.caseStudy">
-      <small>{{ sampleAccessLabels[item.sampleAccess.status] }}</small>
+      <small>{{ item.caseStudy.kind === "arena" ? "本站演示 · 非历史对局" : sampleAccessLabels[item.sampleAccess.status] }}</small>
       <h3>{{ item.caseStudy.title }}</h3>
       <p>{{ item.caseStudy.input }}</p>
       <p>{{ item.caseStudy.output }}</p>
