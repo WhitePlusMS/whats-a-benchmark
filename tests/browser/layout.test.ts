@@ -442,7 +442,7 @@ test(
 test("Work360 切换任务后，图解、交付和题号同步变化", async (t) => {
   const page = await visit("/benchmarks/work360/#samples");
   t.after(() => page.close());
-  const panel = page.locator("#samples .case-study");
+  const panel = page.locator("[data-v-app] #samples .case-study");
   const picker = panel.getByLabel("切换公开示例");
   for (const [index, code, term] of [
     [1, "EDU-010", "实考记录"],
