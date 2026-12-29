@@ -2,7 +2,8 @@ import { osworld21 } from "../content/osworld21";
 import { benchmarkPath } from "./paths";
 import { classification } from "../content/tracks";
 import { categoryPages } from "../content/categories";
-import { resolveSiteUrl } from "./siteUrl";
+import { isDomesticSite, resolveSiteUrl } from "./siteUrl";
+import { domesticSearch } from "../content/domesticSearch";
 import type { CatalogSummary } from "./catalogDelivery";
 import type { Benchmark } from "../types/benchmark";
 import type { TrackMeta } from "../content/directory";
@@ -130,12 +131,13 @@ export function catalogHead(
 export function benchmarkHead(entry: CatalogSummary, track: TrackMeta) {
   const { name, id } = entry;
   const detail = id === osworld21.id ? osworld21 : undefined;
+  const search = isDomesticSite ? domesticSearch[id] : undefined;
   const summary = detail?.intro.summary ?? entry.officialDefinition.summary;
   const parent = categoryPages.find(p => p.category.id === classification(entry).category);
   const directory = new URL(track.path.slice(1), root).href;
   return pageHead(
-    detail?.title ?? name,
-    summary.startsWith(name) ? summary : name + "：" + summary,
+    search?.[0] ?? detail?.title ?? name,
+    search?.[1] ?? (summary.startsWith(name) ? summary : name + "：" + summary),
     benchmarkPath(id),
     "WebPage",
     {

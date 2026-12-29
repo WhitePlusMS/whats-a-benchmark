@@ -17,6 +17,7 @@ import {
 import { guideRoot, benchmarkPath } from "../lib/paths";
 import { byId } from "../content/catalog";
 import { discoveryLinks } from "../lib/comparisonGuide";
+import { isDomesticSite } from "../lib/siteUrl";
 import { formatPercent } from "../lib/displayFormats";
 import Icon from "./Icon.vue";
 import ScoreTerms from "./ScoreTerms.vue";
@@ -133,14 +134,19 @@ const paragraphs = computed(() => scoreParagraphs(item.metric.description));
           aria-label="推荐对比"
         >
           <strong><Icon name="compare" :size="17" />推荐对比</strong>
-          <RouterLink
-            v-for="pair in suggested"
-            :key="pair.id"
-            :to="pair.to"
-            :title="pair.reason"
-            ><span translate="no">{{ pair.name }}</span
-            ><ArrowUpRight :size="14"
-          /></RouterLink>
+          <template v-for="pair in suggested" :key="pair.id">
+            <button
+              v-if="isDomesticSite && pair.to.query"
+              type="button"
+              :title="pair.reason"
+              @click="$router.push(pair.to)"
+            >
+              <span translate="no">{{ pair.name }}</span><ArrowUpRight :size="14" />
+            </button>
+            <RouterLink v-else :to="pair.to" :title="pair.reason">
+              <span translate="no">{{ pair.name }}</span><ArrowUpRight :size="14" />
+            </RouterLink>
+          </template>
           <RouterLink
             v-if="links?.group"
             :to="links.group.path"

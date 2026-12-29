@@ -72,6 +72,8 @@ export async function finishSite(directory: string) {
         summaries.push(node.attrs.find(a => a.name === "content")?.value.trim() ?? "");
     }
     assert(pageTitles.length === 1 && pageTitles[0] && !titles.has(pageTitles[0]), "缺少或重复标题：" + route);
+    if (siteUrl.hostname === "benchmark.wplus.top")
+      assert.doesNotMatch(pageTitles[0], /(?:[?？]|测什么).*到底测什么？/, "标题与站名重复提问：" + route);
     assert(summaries.length === 1 && summaries[0] && !descriptions.has(summaries[0]), "缺少或重复摘要：" + route);
     const url = new URL(route, canonicalRoot).href;
     assert.deepEqual(canonical, [url], "标准网址错误：" + route);

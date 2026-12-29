@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { learningLinks } from "./lib/paths";
+import { compareRoot, learningLinks } from "./lib/paths";
+import { isDomesticSite } from "./lib/siteUrl";
 import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { routeViewKey } from "./lib/pages";
@@ -169,6 +170,9 @@ onUnmounted(comparison.dispose);
             <ul>
               <li v-for="link in learningLinks" :key="link.path">
                 <RouterLink :to="link.path">{{ link.label }}</RouterLink>
+              </li>
+              <li v-if="isDomesticSite">
+                <RouterLink :to="compareRoot">评测对比</RouterLink>
               </li>
             </ul>
           </div>

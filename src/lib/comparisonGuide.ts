@@ -1,6 +1,7 @@
 import { allBenchmarks, byId, classification } from "../content/catalog";
 import type { Benchmark } from "../types/benchmark";
 import { COMPARISON_LIMIT } from "./comparison";
+import { isDomesticSite } from "./siteUrl";
 import { comparisonLink, featuredFor, starters } from "./featuredComparisons";
 
 const peersByCategory = new Map<string, typeof allBenchmarks>();
@@ -84,6 +85,12 @@ function reading(item: Benchmark, { peers, matches }: ReturnType<typeof relatedP
   const links = matches.filter(({ other }) =>
     !linked.has(other.id) && !compared.has(other.id) && other.id !== next.id,
   ).slice(0, 3).map(({ other, reason }) => ({ ...other, reason }));
+  if (isDomesticSite) {
+    for (const { other, reason } of matches) {
+      if (compared.has(other.id) && !linked.has(other.id) && other.id !== next.id)
+        links.push({ ...other, reason });
+    }
+  }
   if (!linked.has(next.id)) links.push({ ...next, reason: "同类下一项" });
   return links;
 }
