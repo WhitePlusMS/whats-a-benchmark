@@ -1,0 +1,189 @@
+{
+  "benchmarkId": "biomni-eval1",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "7cc94dc214640345632d8f6e8ad5ef3fc34b0006569584ab64071e1d598d249f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "斯坦福 SNAP 团队随通用生物医学智能体 Biomni 发布的 433 题评测集，覆盖 10 类科研任务并采用无模型裁判的确定性二值评分。",
+        "task": "结合领域知识、生物数据库检索与代码分析完成单轮生物医学任务，包括因果基因定位、变异优先级排序、基因筛选、罕见病 OMIM 诊断、CRISPR 递送选择以及生物问答。",
+        "sourceUrls": [
+          "https://www.biorxiv.org/content/10.1101/2025.05.30.656746v1",
+          "https://huggingface.co/datasets/biomni/Eval1"
+        ]
+      },
+      "observed": {
+        "location": "bioRxiv 10.1101/2025.05.30.656746v1 与 HF biomni/Eval1 README",
+        "finding": "Biomni-Eval1 为通用生物医学智能体 Biomni 配套评测集，覆盖 10 类科研任务。"
+      },
+      "evidence": [
+        "https://www.biorxiv.org/content/10.1101/2025.05.30.656746v1",
+        "https://huggingface.co/datasets/biomni/Eval1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一道英文生物医学任务提示（如 GWAS 候选位点/基因列表、患者 HPO 表型 ID + Ensembl 基因 ID 或 CRISPR 细胞类型描述）及规定输出格式。",
+        "output": "按子任务要求提交精确基因符号、rs 变异 ID、字母选项或包含 disease_name/OMIM_ID 或 causal_gene 的 JSON 字符串。",
+        "environment": "通过 biomni Python 包（BiomniEval1）调用评测；允许智能体在受控环境中调用生物工具、数据库与 Python 代码，不同工具箱与数据库版本会影响可复现性。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/biomni/Eval1",
+          "https://github.com/snap-stanford/Biomni"
+        ]
+      },
+      "observed": {
+        "location": "HF biomni/Eval1 README（51f97feb）与 snap-stanford/Biomni（77488682）",
+        "finding": "通过 BiomniEval1 调用，支持基因符号、rs ID、字母选项及 JSON 格式答案。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/biomni/Eval1",
+        "https://github.com/snap-stanford/Biomni"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "HF 数据集 biomni/Eval1（固定修订 51f97feb9e377fac7384faae49046bc067283c38）全量共 433 条，均置于 HF test split 内，并由列 split 区分内部 val/test。",
+        "disclosure": "complete",
+        "scale": [
+          "433 道生物医学任务，涵盖 10 类子任务：crispr_delivery 10、gwas_causal_gene_gwas_catalog 50、gwas_causal_gene_opentargets 50、gwas_causal_gene_pharmaprojects 50、gwas_variant_prioritization 43、lab_bench_dbqa 50、lab_bench_seqqa 50、patient_gene_detection 50、rare_disease_diagnosis 30、screen_gene_retrieval 50"
+        ],
+        "splits": [
+          "HF 外层仅 1 个 test split（433 行），行内 split 字段进一步标记 val 等研究阶段划分；调用 evaluate() 须使用 task_instance_id。"
+        ],
+        "fields": [
+          "instance_id",
+          "task_instance_id",
+          "prompt",
+          "task_name",
+          "split",
+          "answer"
+        ],
+        "files": [
+          "default/test parquet 数据文件"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/biomni/Eval1"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server biomni/Eval1 test split 全量 433 行分组计数",
+        "finding": "实测总计 433 行（crispr 10、gwas_catalog 50、opentargets 50、pharmaprojects 50、variant 43、dbqa 50、seqqa 50、patient 50、rare_disease 30、screen 50）。",
+        "scaleNumbers": [
+          "433",
+          "10",
+          "10",
+          "50",
+          "50",
+          "50",
+          "43",
+          "50",
+          "50",
+          "50",
+          "30",
+          "50"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/biomni/Eval1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开免登录访问，代码与评测器均基于 Apache 2.0 协议发布。"
+        ],
+        "url": "https://huggingface.co/datasets/biomni/Eval1",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/biomni/Eval1"
+        ]
+      },
+      "observed": {
+        "location": "HF biomni/Eval1 数据集主页",
+        "finding": "公开免登录下载，无访问审批门控。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/biomni/Eval1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Biomni GitHub 仓与 HF 数据卡均标注 Apache 2.0（仅覆盖 Biomni 自有代码与原创整合部分）。",
+        "scope": "本站仅收录并展示 Biomni 自建子任务（crispr_delivery 与 rare_disease_diagnosis）的真实样例，保留 Apache 2.0 许可全文。",
+        "boundaries": [
+          "433 题中有 100 题（lab_bench_dbqa 50 + lab_bench_seqqa 50）抽样衍生自初版 LAB-Bench（约 12.5% 代表子集），Apache 2.0 不自动覆盖上游 LAB-Bench 及相关外部生物数据库的原始条款。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/biomni/Eval1",
+          "https://raw.githubusercontent.com/snap-stanford/Biomni/77488682d7f687486742a19f5177a1ea37cfb698/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "snap-stanford/Biomni LICENSE（77488682）与 HF 数据卡",
+        "finding": "Apache 2.0 覆盖 Biomni 自有代码与原创整合任务；已保存原文至 biomni-eval1-apache-2-0.txt，并明确不外推覆盖 100 条 LAB-Bench 衍生题。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/biomni/Eval1",
+        "https://raw.githubusercontent.com/snap-stanford/Biomni/77488682d7f687486742a19f5177a1ea37cfb698/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已避开衍生自 LAB-Bench 的 lab_bench_dbqa，直接从 HF 固定修订 51f97feb 选取 Biomni 自建的 crispr_delivery（instance_id 273）与 rare_disease_diagnosis（instance_id 243）两条真实题目。",
+        "url": "https://huggingface.co/datasets/biomni/Eval1",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/biomni/Eval1"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server biomni/Eval1 instance_id 273 与 243",
+        "finding": "避开 lab_bench_dbqa，实取 Biomni 自建 crispr_delivery（HEK293T→a）与 rare_disease_diagnosis（Gordon syndrome, OMIM 114300）。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/biomni/Eval1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Exact / Normalized Accuracy（二值确定性评分）",
+        "description": "无需 LLM-as-a-judge；基因符号、选项字母与 OMIM ID 等通过精确或大小写不敏感/格式归一化匹配给出 1.0 或 0.0 分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/biomni/Eval1",
+          "https://github.com/snap-stanford/Biomni"
+        ]
+      },
+      "observed": {
+        "location": "HF biomni/Eval1 README 代码示例与评估规范",
+        "finding": "evaluate() 使用确定性精确/归一化匹配返回二值奖励 0.0 或 1.0，无模型裁判。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/biomni/Eval1",
+        "https://github.com/snap-stanford/Biomni"
+      ],
+      "reason": null
+    }
+  ]
+}

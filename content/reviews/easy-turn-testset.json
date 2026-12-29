@@ -1,0 +1,198 @@
+{
+  "benchmarkId": "easy-turn-testset",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "9cd344a613a594ab54362490efb16ebc9fbcadc8d1a5b4c607d1e2d82ddba182",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "针对全双工中文语音对话的四态轮次检测小集，平衡收录真实录音与 CosyVoice 2 合成语音，判断用户话语是完整结束、尚未说完、附和反馈还是请求等待。",
+        "task": "输入一段用户中文语音，在 complete（完整）、incomplete（未完成）、backchannel（附和）与 wait（等待）四个对话轮次状态中做出分类判断。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2509.23938v1",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md"
+        ]
+      },
+      "observed": {
+        "location": "arXiv 2509.23938v1 与 HF 5812651 README",
+        "finding": "西工大 ASLP 与华为联合发布的中文全双工语音轮次测试集，定义 complete/incomplete/backchannel/wait 四态。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2509.23938v1",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "单条中文语音 WAV 文件（覆盖日常对话与人机交互；清单同时给出参考转写与情感/说话人元数据，实际无标签推理只输入音频）。",
+        "output": "四类轮次状态标签之一（<COMPLETE>、<INCOMPLETE>、<BACKCHANNEL>、<WAIT>）；部分外部论文仅取 complete/incomplete 做二分类。",
+        "environment": "离线单条音频分类评测，无需实时双声道流；注意引用外部成绩时必须区分 800 条四分类与 600 条二分类子集。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/incomplete_real_test.list"
+        ]
+      },
+      "observed": {
+        "location": "HF 5812651 README 与 complete_test.list/incomplete_real_test.list",
+        "finding": "输入单条中文语音 WAV，输出四态标签之一（<COMPLETE>/<INCOMPLETE>/<BACKCHANNEL>/<WAIT>）；外部部分论文仅测两态子集。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/incomplete_real_test.list"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "共 800 条音频（complete 300、incomplete 300、backchannel 100、wait 100），每一类内部真实录音与 CosyVoice 2 合成语音严格 1:1。",
+        "disclosure": "partial",
+        "scale": [
+          "全量 800 条：complete 300 条（真实 150 + 合成 150）、incomplete 300 条（真实 150 + 合成 150）、backchannel 100 条（真实 50 + 合成 50）、wait 100 条（真实 50 + 合成 50）。"
+        ],
+        "splits": [
+          "全部作为 testset 按状态与真/合分目录存放，不提供 train/dev 拆分（训练集另在 ASLP-lab/Easy-Turn-Trainset）。"
+        ],
+        "fields": [
+          "清单 JSONL 含 task、key、wav、txt（末附状态 token）、lang、speaker、emotion、gender、duration、state、extra。"
+        ],
+        "files": [
+          "testset/{complete,incomplete,backchannel,wait}/{real,synthetic}/*.wav 及对应 .list 清单文件。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/incomplete_real_test.list"
+        ]
+      },
+      "observed": {
+        "location": "HF 5812651 API tree 目录计数与 README",
+        "finding": "逐目录核计 complete 150+150、incomplete 150+150、backchannel 50+50、wait 50+50 = 800 条，真实录音与 CosyVoice 2 合成严格 1:1。",
+        "scaleNumbers": [
+          "800",
+          "300",
+          "150",
+          "150",
+          "300",
+          "150",
+          "150",
+          "100",
+          "50",
+          "50",
+          "100",
+          "50",
+          "50"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 仓库可免登录公开访问；完整引用时请同时注明原论文 2509.23938v1。"
+        ],
+        "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF API 元数据 5812651",
+        "finding": "gated: false，公开免登录访问与下载 WAV 及 .list 清单。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 数据卡标 Apache-2.0，但 README 明确 real 子集源自内部说话人录音、synthetic 子集使用 CosyVoice 2 结合 Emilia 参考语料合成，相关个人声音与自带 Logo 权利未单列授权。",
+        "scope": "本站仅整理协议说明、目录数量核验及两条真实 WAV 的官方直达链接与清单元数据，不镜像任何音频或自带 Logo。",
+        "boundaries": [
+          "不将 HF 数据卡 Apache-2.0 外推覆盖内部真实说话人录音个人权利、Emilia 参考音色或仓库 src/logo.png。",
+          "报告成绩时不得将 600 条二分类子集结果与 800 条四分类结果混算。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF 5812651 README Apache-2.0 标注与内部录音说明",
+        "finding": "数据卡标 Apache-2.0，但 README 明示含内部说话人真声及 Emilia 参考音色合成，个人声音与仓库 Logo 权利未单列；本站不镜像音频。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "可通过下方官方 HF 链接直接试听 complete_real_001.wav（完整提问）与 incomplete_real_001.wav（句尾停留在连接词未完），对比真实中文口语韵律差异；本站不镜像音频。",
+        "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_001.wav",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_001.wav",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_001.wav",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list",
+          "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/incomplete_real_test.list"
+        ]
+      },
+      "observed": {
+        "location": "complete_real_001.wav / incomplete_real_001.wav HEAD 与 .list 首行",
+        "finding": "核实 complete_real_001.wav（104,236 B, 3.256 s）与 incomplete_real_001.wav（79,404 B, 2.48 s）均为 HTTP 200，保留外链直达。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_001.wav",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_001.wav",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list",
+        "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/incomplete_real_test.list"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "四分类 / 二分类准确率与 F1",
+        "description": "按状态标签计算准确率与 F1（越高越好）。外部采用如 XTurnix（2610.04400v1）表 3/5 仅选取 complete 与 incomplete 共 600 条做二分类，未纳入 backchannel 与 wait，横比时必须核齐口径。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2509.23938v1",
+          "https://arxiv.org/abs/2610.04400v1"
+        ]
+      },
+      "observed": {
+        "location": "arXiv 2509.23938v1 与 XTurnix 2610.04400v1",
+        "finding": "按准确率/F1 衡量（越高越好），明确区分全量 800 条四分类与 XTurnix 表 3/5 的 600 条二分类口径。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2509.23938v1",
+        "https://arxiv.org/abs/2610.04400v1"
+      ],
+      "reason": null
+    }
+  ]
+}

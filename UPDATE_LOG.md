@@ -1,5 +1,19 @@
 # 更新说明
 
+## 2026-12-29 · 批量收录 38 项 AIHOT 评测、更新 11 张已有卡与 32 个官方品牌
+
+- **收录范围与基线**：基于 `origin/main`（`9de6f0a8`，含 #189/#190）独立提交，新增 **38 张评测卡**（目录总数 839 → **877**）、增量更新 **10 张已有卡 + 1 张联动卡（`voice-code-bench`）**，并在 `content/dictionaries/brands.json`（442 → **474** 条）与 `content/assets/logos/`（新增 **32** 份官方 Logo）补齐标识。本 PR **不包含** `MODEL_SCORE_STANDARD.md` V1.0 迁移改动，并保持 `origin/main` 现有 `evaluations/`、`metrics`、`primaryMetricId`、`src/` 及 `scripts/` 原样不动。
+- **暂未建卡**：**#2 供应链 Agent Benchmark（IBM × 徐工 × 火山引擎）** 因仅见新闻通稿与白皮书任务描述，缺乏公开题集、评分细则/权重、型号成绩、代码/HF 仓库与第三方采用，保持未建卡。
+- **分类与防撞名/防混用修正**：`turnbench`、`easy-turn-testset`、`ke-semanticvad-bench`、`smart-turn-bench` 归入 `multimodal/understanding`；`medagentsbench` 归入 `medical-legal/healthcare`；`new-yorker-caption-contest` 归入 `multimodal/understanding`；`industryor`/`earth-bench`/`biomni-eval1`/`chembench-jablonka`/`matscibench` 补挂 `topicId: "ai4s"`；`scitab` 归入 `context`；`hush-bench-asr`（原 #37 Hush-Bench）重命名消歧，避免撞名无关论文 `arXiv:2606.06055`。品牌归属校正：`instructttseval`→`fudan-nlp`、`gisa`→`ruc-nlpir`/`kuaishou`、`sstqa`→`opendatabox`、`biomni-eval1`→`stanford-university`、`voices-in-the-wild-bench`→`["ntusg","nus","shanghai-ai-lab"]`、`scitab`→`["nus","sea-ai-lab"]`、`matscibench`→`["ucla","upenn"]`、`ke-semanticvad-bench`→`["ke-team"]`、`elaipbench`→`["southeast-university","huawei"]`。
+- **真实案例、许可与测试**：新增 `content/assets/licenses/` 下 10 份许可原文（`biomni-eval1-apache-2-0.txt`、`chembench-jablonka-mit.txt`、`hush-bench-asr-cc0-1-0.txt`、`insightbench-mit.txt`、`librispeech-cc-by-4-0.txt`、`livekit-eot-zh-2258.txt`、`monsoon-asr-cc-by-4-0.txt`、`mortarbench-cc-by-4-0.txt`、`smart-turn-bench-cc-by-4-0.txt`、`test-of-time-cc-by-4-0.txt`）及 `livekit-eot-bench` 中文 `zh__2258` 原始 WAV 音频样例。同步更新 38 份新 `content/reviews/<id>.json` 与 11 份已有 review，并将 `tests/leaderboard-cards.test.ts` 的 `harness-leaderboard` 断言对齐至 `v0.1.24`（`2026-12-25` / `29 个公开 harness`）。
+- **11 张更新卡**：`senior-swe-bench`（订正表 1→表 3 与 95 题分母）、`robodojo`（补 Verified 2026-12-01 与 Epoch 审查，保留 pre-Verified 表 1）、`harness-leaderboard`（升锚点至 `v0.1.24`，保留 `v0.1.22` 历史快照）、`open-asr-leaderboard` 联动 `voice-code-bench`（补默认 9 列具名、15 语种与 CTEM `Qwen/Qwen3.8-27B judge`）、`full-duplex-bench`（补 v3 三场景与源码口径差异，严隔 v1）、`deepsecbench`（复用 `aa-cyber-index` 协议链接）、`owe-bench`（补 `arXiv:2611.30017v1` 与图 6 文字落差）、`livekit-eot-bench`（追加 `zh__2258`）、`oolong`（补 Droste 第 3 题实核记录）、`tum-vi`（修 `reuse.status` 为 `permitted` 并外链 OpenVINS CSV/KSF 视频）。
+- **本地验证结果（全绿）**：
+  - `npm run validate`：PASS（`Validated 877 public entries, 1254 samples and 22 reports.`）。
+  - `npm run content:generate`：PASS（`473 files, 27490166 → 2433088 bytes`；`Generated 877 public entries; excluded 0 drafts.`）。
+  - `npm run typecheck`：PASS（零类型错误）。
+  - `tsx --test --test-concurrency=2 tests/*.test.ts tests/*.test.mjs`：PASS（**449/449**，0 fail，0 skipped；注：默认高并发在当前 Windows 环境触发 OOM，降并发后全绿）。
+  - `npm run build`：PASS（`Verified 877 reconstructed benchmark records.`、`Verified 951 static pages and GitHub Pages 404.`）。
+
 ## 2026-12-29 · 主站标签页标题去掉重复提问
 
 - `src/content/domesticSearch.ts` 将 12 个试点标题改为“评测名：主题”，另为 OSWorld 2.1 单独指定主站标题，允许省略摘要以复用原文。MMLU 完整标题为“MMLU：学科知识与准确率 · 到底测什么？”。镜像继续使用原有标题。

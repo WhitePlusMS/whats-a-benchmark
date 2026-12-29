@@ -1,0 +1,204 @@
+{
+  "benchmarkId": "turnbench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "5a1b3cdd1900e03011fb97c0abb48da86f71a57b398a30340b5fd1c6baa1c8b6",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "在双声道真人对话录音里逐帧预测说完（EOT）与打断（INT），v2 用隐藏决策点 ROC-AUC 排名以杜绝简单规则刷分。",
+        "task": "因果处理双声道自然人际对话音频，逐帧输出每位说话人的 EOT 与 INT 概率；在严格过滤的隐藏决策点上区分换轮与继续停顿、真打断与附和。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2608.25218v1",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md",
+          "https://arxiv.org/abs/2612.05869v1"
+        ]
+      },
+      "observed": {
+        "location": "SesameAILabs/turnbench 74fde1c4 README、docs/V2.md 与 2612.05869v1",
+        "finding": "双声道真人对话 EOT 与 INT 轮次检测基准；采纳 KTH Gabriel Skantze 审计建议后冻结 v1 召回轨，v2 改为正负类同过滤决策点 AUC。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.25218v1",
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md",
+        "https://arxiv.org/abs/2612.05869v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "双声道真实人类对话音频（dev 38 段含标签用于本地验证，test 116 段仅音频、标签隐藏）。预测每一帧时只能依赖截至该帧结束的历史音频。",
+        "output": "为 dev 与 test 分别提交按帧排列的概率文件（probs-eot.json、probs-int.json、probs-test-eot.json、probs-test-int.json），数组长度须等于 floor(duration × frame_rate_hz)，可选申报 dev 选定的阈值。",
+        "environment": "使用 turnbench.v2.check 与 turnbench.v2.score 校验并计算 dev 得分；通过邮件提交私人下载链接由官方在隐藏 test 决策点打分上榜（test 预测禁公开）。",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md"
+        ]
+      },
+      "observed": {
+        "location": "docs/V2.md Submission 与 Protocol 节",
+        "finding": "须为 dev 与 test 因果输出逐帧 EOT/INT 概率 JSON（数组长度 floor(duration*frame_rate_hz)），经 turnbench.v2.check/score 校验后邮件私有链接打分。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "154 段双声道自然对话（约 30 小时、106 名说话人、6 类对话），每段经三人标注；38 段 dev 与 116 段 test 均设 Hugging Face 门禁。",
+        "disclosure": "partial",
+        "scale": [
+          "154 段双人对话（约 30 小时、106 位说话人、6 类场景），拆分 dev 38 段、test 116 段；公开 v2-dev-decision-points.json 含 38 个会话、12,492 条决策记录。"
+        ],
+        "splits": [
+          "dev（38 段）：含 EOT +0/+200ms 正 373 / 负 499、EOT +500ms 201 / 261、INT +200ms 正 333 / 负 3,191；test（116 段）：音频 gated、金标隐藏。"
+        ],
+        "fields": [
+          "决策点 JSON 含 dataset、min_silence_s（0.2）、conversations[id]；每条决策记录含 task（eot/int）、speaker、anchor_s、offset_s（0.0/0.2/0.5）、label（0/1）。"
+        ],
+        "files": [
+          "仓库 turnbench/splits/dev.txt、test.txt 与 results/v2-dev-decision-points.json；音频分别托管在 mundo-ai/turn-benchmark-dev 与 turn-benchmark-test。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/turnbench/splits/dev.txt",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/turnbench/splits/test.txt",
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-test"
+        ]
+      },
+      "observed": {
+        "location": "README 74fde1c4、dev.txt/test.txt 与 v2-dev-decision-points.json",
+        "finding": "实查 154 段双人对话（约 30 小时、106 说话人、6 类）、dev.txt 38 行、test.txt 116 行；v2-dev-decision-points.json 实计 38 会话、12,492 条决策记录。",
+        "scaleNumbers": [
+          "154",
+          "30",
+          "106",
+          "6",
+          "38",
+          "116",
+          "2",
+          "38",
+          "12492"
+        ]
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/turnbench/splits/dev.txt",
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/turnbench/splits/test.txt"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "requirements": [
+          "dev 与 test 数据集在 Hugging Face 均为 auto-gated，需登录并同意非商用及禁止声音克隆条款后下载；官方浏览器音频未登录时返回 HTTP 401。"
+        ],
+        "url": "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-test",
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF API 查询 mundo-ai/turn-benchmark-dev 与 test",
+        "finding": "两数据集均返回 gated: auto，需登录接受非商用禁克隆条款方可下载；官方浏览器音频未登录 HTTP 401。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+        "https://huggingface.co/datasets/mundo-ai/turn-benchmark-test",
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "GitHub 仓库代码为 MIT 许可；Hugging Face 音频数据集单独采用非商用许可（cardData.license 为 other），明确禁止声音克隆。",
+        "scope": "本站仅整理 v2 协议说明、公开统计与 v2-dev-decision-points.json 会话 20 的两条时间戳元数据，不下载或镜像任何对话音频与转录。",
+        "boundaries": [
+          "严禁把仓库代码的 MIT 许可外推到 Hugging Face 音频数据。",
+          "严禁使用数据音频进行声音克隆或将 test 逐帧预测文件公开发布。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-test"
+        ]
+      },
+      "observed": {
+        "location": "README 74fde1c4 License 节与 HF API cardData.license",
+        "finding": "GitHub 代码 MIT，但 HF dev/test 数据集标 license: other 且 README 明示非商用许可并禁止声音克隆；本站不镜像音频与转录。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+        "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+        "https://huggingface.co/datasets/mundo-ai/turn-benchmark-test"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "gated",
+        "reason": "dev 与 test 原声均受门禁保护（未授权浏览器访问音频 HTTP 401），本站不提供音频试听，仅通过公开的 v2-dev-decision-points.json 展示会话 20 的两条真实 EOT 决策点标注。",
+        "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+          "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+          "https://turnbench.sesame.com/"
+        ]
+      },
+      "observed": {
+        "location": "v2-dev-decision-points.json conversations.20",
+        "finding": "实地核出对话 20 在 anchor_s=374.251（+0.2 s=374.451 s, label=1）与 424.386（+0.2 s=424.586 s, label=0）两处 EOT 记录；原声受门禁不附音频。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+        "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "v2 +200 ms ROC-AUC（辅以 +0/+500 ms AUC 与平衡准确率）",
+        "description": "v2 以 +200 ms 决策点上的 ROC-AUC 作为主排名指标（0.5 为随机），无阈值依赖；同时报告 +0 ms 预判与 +500 ms 延后决策 AUC，以及所申报阈值（或 dev 最佳平衡准确率阈值）在 test 上的平衡准确率。EOT 正负类均要求双方静音至少 200 ms；INT 正负类均要求双方持续发声至决策点，消除时长与重叠线索泄漏。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md",
+          "https://turnbench.sesame.com/",
+          "https://arxiv.org/abs/2612.05869v1"
+        ]
+      },
+      "observed": {
+        "location": "docs/V2.md Metrics 表与官方榜单说明",
+        "finding": "主排名指标为 +200 ms ROC-AUC（越高越好），辅报 +0/+500 ms AUC 与申报阈值平衡准确率；v1 召回榜已冻结且 KTH 审计 2612.05869v1 证实其可被简单规则刷分。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md",
+        "https://turnbench.sesame.com/",
+        "https://arxiv.org/abs/2612.05869v1"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "crag",
+  "status": "published",
+  "name": "CRAG",
+  "publisher": "Meta（Reality Labs 与 FAIR）",
+  "aliases": [
+    "Comprehensive RAG Benchmark",
+    "Meta CRAG"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "meta"
+  ],
+  "order": 30370,
+  "year": 2024,
+  "releaseDate": "2024-06-07",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "score",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2406.04744",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/local_evaluation.py",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s3",
+      "s5"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s6"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s2",
+        "s3",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "rgb-rag-benchmark",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "entryId": "frames",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "含模拟网页与知识图谱接口的动态事实 RAG 基准",
+      "tags": [
+        "RAG",
+        "知识图谱",
+        "动态知识",
+        {
+          "ref": "retrieval"
+        },
+        {
+          "ref": "agents"
+        }
+      ],
+      "version": "KDD Cup 2024 / NeurIPS 2024 D&B（ad15188）",
+      "sourceLabels": {
+        "s1": "CRAG 论文（NeurIPS 2024 D&B / arXiv:2406.04744）",
+        "s2": "Meta CRAG 官方仓库（ad15188）",
+        "s3": "官方数据说明 docs/dataset.md",
+        "s4": "仓库根目录 LICENSE（CC BY-NC 4.0）",
+        "s5": "官方评测脚本 local_evaluation.py",
+        "s6": "官方 10 条样例 example_data/dev_data.jsonl.bz2",
+        "s7": "外部对比论文 arXiv:2612.33016（表 2）"
+      },
+      "summary": "用覆盖静态到实时变化的多领域事实问题，搭配模拟网页快照与知识图谱 API，检验 RAG 系统能否作答且避免幻觉扣分。",
+      "task": "依据问题、检索网页快照及可选的模拟知识图谱/API 返回信息作答；证据不足时应诚实拒答以避免错误扣分。",
+      "instructions": {
+        "input": "自然语言问题、时间戳（query_time）、最多 5 或 50 份网页检索 HTML 快照（视任务 1/2/3 而定）及模拟 KG/API 接口。",
+        "output": "简洁自然的事实回答，或明确说明无法确定/不知道。",
+        "environment": "Task 1 提供 5 份网页快照；Task 2 叠加 Mock KG/API；Task 3 扩展至 50 份网页快照加 Mock KG/API。"
+      },
+      "dataset": {
+        "summary": "论文共构建 4,409 条问答，覆盖 5 大领域、8 类问题、实体流行度分层及 4 档时间动态性。",
+        "scale": [
+          "4,409 道问答对，覆盖 5 个领域与 8 种题型；Task 1/2 每题附 5 份随机抽取的网页快照，Task 3 每题附最多 50 份网页快照。",
+          "官方仓库 example_data/dev_data.jsonl.bz2 仅包含 10 条示例记录；arXiv:2612.33016 仅取 578 题 KG 子集。"
+        ],
+        "splits": [
+          "split=0 为 validation，split=1 为 public test；另有 KDD Cup 2024 私有评测集。"
+        ],
+        "fields": [
+          "interaction_id、query_time、domain、question_type、static_or_dynamic、query、answer、alt_ans/alternative_answers、split、popularity（KG 问题非空）、search_results。"
+        ],
+        "files": [
+          "crag_task_1_and_2_dev_v4.jsonl.bz2、crag_task_3_dev_v4.tar.bz2.part1–4、mock_api 与 example_data/dev_data.jsonl.bz2。"
+        ]
+      },
+      "requirements": [
+        "公开仓库提供 v4 开发与公共测试包下载链接及 mock_api；运行自动评委脚本需准备评测模型环境。"
+      ],
+      "reuse": {
+        "license": "已核对仓库根目录 LICENSE 为 CC BY-NC 4.0（非商业性使用）；数据集内抓取的第三方网页 HTML 快照保留各自原权利。",
+        "scope": "本站仅作单条示例元数据与问答字段节选（promptOrigin: editorial），不转载或镜像任何网页快照正文。",
+        "boundaries": [
+          "CC BY-NC 4.0 禁止商业用途，且不涵盖 search_results 中第三方网页 HTML 的著作权。",
+          "使用样例与评测快照时应保留 query_time 上下文，避免脱离采集时点解释动态事实。"
+        ]
+      },
+      "examples": "展示官方 example_data/dev_data.jsonl.bz2 第 0 条（split=1 静态对比题），不含网页 HTML 快照。",
+      "scoring": {
+        "name": "CRAG 综合得分（正确 +1 / 拒答 0 / 错误 -1）",
+        "description": "结合规则匹配与 LLM 裁判将回答评为 correct (+1)、missing (0) 或 incorrect (-1)，鼓励证据不足时诚实拒答、惩罚事实幻觉；最终汇总均值。"
+      },
+      "limits": [
+        {
+          "text": "arXiv:2612.33016 表 2 仅评测 578 题 KG 子集，不能与 CRAG 4,409 全量或 KDD Cup 2024 Task 1/2/3 结果混比。",
+          "refs": [
+            "s1",
+            "s7"
+          ]
+        },
+        {
+          "text": "快变与实时问题（fast-changing / real-time）高度依赖采集时的 query_time 与静态快照；实网重跑答案可能已随时间改变。",
+          "refs": [
+            "s3",
+            "s6"
+          ]
+        },
+        {
+          "text": "官方 10 条 example_data 样例未包含文档所述的 popularity 字段，需查阅完整 v4 数据集方可区分 KG 与网页题标签。",
+          "refs": [
+            "s3",
+            "s6"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "CRAG 由 Meta 在 KDD Cup 2024 发起并录用 NeurIPS 2024 Datasets & Benchmarks Track，仓库从 AIcrowd 迁移至 facebookresearch/CRAG。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "已逐字节核对 facebookresearch/CRAG（ad15188）根目录 LICENSE 为标准 CC BY-NC 4.0（19,749 字符），并实读 example_data/dev_data.jsonl.bz2 共 10 行。",
+          "refs": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "relations": {
+        "rgb-rag-benchmark": {
+          "label": "静态文段 RAG 诊断对照",
+          "detail": "RGB 针对给定文段测抗噪/拒答/整合/反事实；CRAG 扩展到多领域模拟网页+KG API 搜索、实体流行度与时间动态性。"
+        },
+        "frames": {
+          "label": "维基百科多跳事实 QA 对照",
+          "detail": "FRAMES 侧重跨 2–15 篇维基文章的多跳检索与推理；CRAG 侧重带惩罚幻觉计分与动态/长尾事实的端到端 RAG 系统。"
+        }
+      }
+    }
+  }
+}

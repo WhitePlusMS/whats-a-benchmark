@@ -1,0 +1,182 @@
+{
+  "id": "test-of-time",
+  "name": "Test of Time",
+  "publisher": "Google Research / Google DeepMind",
+  "aliases": [
+    "ToT",
+    "Test of Time (ToT)",
+    "ToT Temporal Reasoning"
+  ],
+  "kind": "original",
+  "categoryId": "reasoning",
+  "status": "published",
+  "brandIds": [
+    "google-research",
+    "google-deepmind"
+  ],
+  "order": 612,
+  "year": 2025,
+  "releaseDate": "2024-06-13",
+  "verifiedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "%",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2406.09170",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://openreview.net/forum?id=44CoQe6VCq",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/baharef/ToT",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s3"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "tags": [
+        "时间推理",
+        "合成基准",
+        {
+          "ref": "multi-step-reasoning"
+        },
+        {
+          "ref": "english"
+        }
+      ],
+      "subtitle": "隔离预训练记忆的时间语义、图逻辑与算术推理",
+      "version": "ICLR 2025 版（HF 修订 736f3215）",
+      "sourceLabels": {
+        "s1": "arXiv:2406.09170 - Test of Time 论文",
+        "s2": "OpenReview - ICLR 2025 录用页（44CoQe6VCq）",
+        "s3": "Hugging Face - baharef/ToT 官方数据集",
+        "s4": "Creative Commons - CC BY 4.0 许可全文",
+        "s5": "arXiv:2612.33016 - 通用编码智能体对比（表 2 仅用 280 题子集）"
+      },
+      "summary": "用合成时间图、匿名事实与时间计算题分别测时间逻辑理解与时间算术，防止模型靠背诵真实历史日期作弊。",
+      "task": "根据给定的无向/单向时序事实集合或跨纪元时间描述，输出 JSON 格式的推理步骤与最终答案，涵盖先后顺序、重叠、持续时间、纪元加减等题型。",
+      "instructions": {
+        "input": "ToT-arithmetic 为一条含年份/纪元/持续时长的时间应用题；ToT-semantic 为数十至百条带起止年份的匿名三元组事实（如 E22 was the R88 of E25 from 1935 to 1945）及一道时间查询。",
+        "output": "要求仅输出含 explanation 与 answer 两个字段的 JSON 字符串（如 {\"answer\": \"352 BC\"} 或实体 ID \"E16\"）。",
+        "environment": "纯文本零样本或少样本推理；ToT-semantic 不同排序策略（如按目标实体与起始时间排序 vs 乱序）会显著改变模型准确率，报告成绩需注明子集与排序。"
+      },
+      "dataset": {
+        "summary": "Hugging Face 仓库 baharef/ToT（固定修订 736f32150f256cc8338562b189fa03e3396ab735）公开三个配置，全部位于 test split。",
+        "scale": [
+          "tot_arithmetic 1,850 条、tot_semantic 2,800 条、tot_semantic_large 46,480 条（HF 实测 splits/info）"
+        ],
+        "splits": [
+          "三个 config 均仅提供 test split（tot_arithmetic/test*、tot_semantic/test*、tot_semantic_large/test*）。"
+        ],
+        "fields": [
+          "tot_arithmetic：question_type / question / label",
+          "tot_semantic / tot_semantic_large：graph_gen_algorithm / prompt / question / question_type / sorting_type / label"
+        ],
+        "files": [
+          "各 config 目录下 test* 数据文件（未附独立 GitHub 代码仓，直接由 HF 发布）"
+        ]
+      },
+      "requirements": [
+        "公开免登录下载，CC BY 4.0 许可。"
+      ],
+      "reuse": {
+        "license": "Hugging Face 数据卡声明 CC BY 4.0。",
+        "scope": "可在署名原作者与来源前提下自由展示、改编和复现本数据集题目。",
+        "boundaries": [
+          "引述时请注明具体 config（tot_arithmetic / tot_semantic / tot_semantic_large）与排序策略，避免将不同规模子集直接相加或混算。"
+        ]
+      },
+      "examples": "已从 HF 固定修订 736f3215 同时截取 tot_arithmetic 第 0 行（BC 跨度计算）与 tot_semantic 第 49 行（ER 合成时间图 before_after 推理）两条真实样例。",
+      "scoring": {
+        "name": "Accuracy",
+        "description": "按抽取出的 JSON answer 字段与标准答案精确匹配计算准确率；论文重点考察不同图生成算法、图规模和事实排序下的稳健性。"
+      },
+      "limits": [
+        {
+          "text": "arXiv:2612.33016 表 2 仅评测 280 题子集（对比 Codex 与 REMem-I），不可等同 tot_arithmetic 1,850 条或 tot_semantic 2,800 条全量结果。",
+          "refs": [
+            "s5",
+            "s3"
+          ]
+        },
+        {
+          "text": "前沿推理模型在单步时间算术轨（ToT-arithmetic）上已接近饱和，但对乱序排列的大规模合成时间图逻辑仍具敏感性。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "规模纠偏（2026-12-29 实查）：baharef/ToT 的 README 正文把 ToT-semantic 写作 1,850 条、ToT-arithmetic 写作 2,800 条，与 HF datasets-server 实测 num_examples（tot_arithmetic=1,850、tot_semantic=2,800）正好对调。本卡以实测文件为准。",
+          "refs": [
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}

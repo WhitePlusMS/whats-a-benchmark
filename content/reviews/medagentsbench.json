@@ -1,0 +1,202 @@
+{
+  "benchmarkId": "medagentsbench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "faebb89a97525ff99a464490435df1067f8b09761e706b8037d23694b27496a3",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "耶鲁大学从 MedQA 等 8 套现有医学问答集中筛出高难子集，用于对比内化推理模型与外化多智能体协作框架。",
+        "task": "回答高难度临床诊断、治疗规划、生物医学证据判断与医学伦理选择题，评估不同思考模型（o1/o3-mini/R1）及多智能体协议（如 MDAgents）的准确率与成本帕累托前沿。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.07459",
+          "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2503.07459 摘要与 HF README（655f9706）",
+        "finding": "耶鲁 Gerstein 实验室从 8 大已有医学 QA 集筛困难子集，对比思考模型与多智能体框架。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.07459",
+        "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "来自 10 个子配置（8 个上游基准家族）的英文医学多项选择题与选项字典。",
+        "output": "单个正确选项字母（如 B）。",
+        "environment": "对比单模型直接推理、长思考模型与多角色智能体协作工作流；不同智能体脚手架的 token 成本差异显著。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.07459",
+          "https://github.com/gersteinlab/MedicalAgentsBench"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2503.07459 方法节与 GitHub gersteinlab/MedicalAgentsBench（43428a78）",
+        "finding": "输入 10 个上游子配置的英文医学选择题，输出单个选项字母，对比单模型与多角色协作。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.07459",
+        "https://github.com/gersteinlab/MedicalAgentsBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "HF 仓库 super-dainiu/MedicalAgentsBench（固定修订 655f9706ad00e8480ebdc1dbd9a68c1c4da284f7，2026-10-27 更新）提供全量 test（10,360 条）与困难子集 test_hard（891 条）。",
+        "disclosure": "complete",
+        "scale": [
+          "test_hard 修订后精确 891 题（full test 10,360 题），分布在 10 个 config：MedQA 100/1,273、MedMCQA 100/2,816、PubMedQA 100/500、MedExQA 100/935、MMLU-Pro 100/818、MedXpertQA-R 100/1,861、MedXpertQA-U 99/588、MedBullets 88/307、MMLU 73/1,089、AfrimedQA 31/173"
+        ],
+        "splits": [
+          "每个上游 config 均包含 test 与 test_hard 两个 split；2026-10 勘误剔除 3 题、更正 9 题且未重新编号。"
+        ],
+        "fields": [
+          "realidx",
+          "question",
+          "options",
+          "answer_idx",
+          "answer",
+          "meta_info / subject / reason（按上游不同）"
+        ],
+        "files": [
+          "10 个 config 各自的 test-* 与 test_hard-* parquet 分片"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench",
+          "https://github.com/gersteinlab/MedicalAgentsBench/issues/8"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server info 全量 10 config 统计（655f9706，2026-10-27）",
+        "finding": "修订后 test_hard 精确合计 891 题（full test 10,360 题），覆盖全部 10 个上游配置。",
+        "scaleNumbers": [
+          "891",
+          "10360",
+          "10",
+          "100",
+          "1273",
+          "100",
+          "2816",
+          "100",
+          "500",
+          "100",
+          "935",
+          "100",
+          "818",
+          "100",
+          "1861",
+          "99",
+          "588",
+          "88",
+          "307",
+          "73",
+          "1089",
+          "31",
+          "173"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench",
+        "https://github.com/gersteinlab/MedicalAgentsBench/issues/8"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开免登录访问；但本质为多套上游题库的聚合筛选集。"
+        ],
+        "url": "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench"
+        ]
+      },
+      "observed": {
+        "location": "HF super-dainiu/MedicalAgentsBench 主页",
+        "finding": "公开免登录访问，10 个 config 均含 test 与 test_hard split。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "仓库与 HF 数据卡均标注 MIT License（Gerstein Lab），但聚合许可不自动覆盖各上游 8 个医学问答数据集的原始许可条款。",
+        "scope": "本站暂以低优先观察卡收录，仅作结构梳理、命名消歧与原创中文案例概述，不镜像上游题目集合。",
+        "boundaries": [
+          "二次使用具体题目须逐一核对 MedQA / MedMCQA / MedXpertQA / PubMedQA / MedBullets / MMLU 等上游数据许可。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench",
+          "https://github.com/gersteinlab/MedicalAgentsBench"
+        ]
+      },
+      "observed": {
+        "location": "GitHub LICENSE（43428a78，MIT）与 HF 数据卡",
+        "finding": "MIT 仅覆盖 Gerstein Lab 聚合仓库，不自动覆盖上游 8 个医学题库许可，标 restricted。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench",
+        "https://github.com/gersteinlab/MedicalAgentsBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "已直读 HF 固定修订 655f9706 的 MedQA/test_hard 第 0 行（外科住院医师术中误切肌腱的伦理模拟题），以 case-study 概述（非临床建议）。",
+        "url": "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server MedQA/test_hard row 0",
+        "finding": "实读外科住院医师伦理模拟题（realidx 0，答案 B），标明非临床建议，以 case-study 概述。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy",
+        "description": "按选择题选项字母精确匹配计算准确率；须严格注明所用口径（2026-10 修订后 891 题 vs 修订前旧表 vs arXiv:2612.33016 表 2 的 432 题子集）。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2503.07459",
+          "https://arxiv.org/abs/2612.33016"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2503.07459 实验节与 arXiv:2612.33016 表 2",
+        "finding": "选择题精确匹配 Accuracy；严隔 891 题修订版、旧分与 432 题子集。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2503.07459",
+        "https://arxiv.org/abs/2612.33016"
+      ],
+      "reason": null
+    }
+  ]
+}

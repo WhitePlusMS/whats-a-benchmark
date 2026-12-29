@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "ami-meeting-corpus",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "f1e9157060a67058b45ebbd3c23915bd6d496ac90bc9133cc4e4d5294cf12acd",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "约 100 小时多模态同步录制的英文会议语料，含近场与远场阵列录音、口语停顿及重叠发言，广泛用于会议 ASR 与说话人区分。",
+        "task": "输入英文会议录音片段（近场麦或远场麦克风阵列），输出逐词英文转写文本；在 Open ASR 上采用清洗后的 AMI-Cleaned 测试集评估 WER。",
+        "sourceUrls": [
+          "https://www.openslr.org/16/",
+          "https://groups.inf.ed.ac.uk/ami/corpus/"
+        ]
+      },
+      "observed": {
+        "location": "OpenSLR SLR16 介绍与爱丁堡大学 AMI 语料官网",
+        "finding": "确为约 100 小时同步多模态英文会议录音语料，包含近场与远场麦克风信号。"
+      },
+      "evidence": [
+        "https://www.openslr.org/16/",
+        "https://groups.inf.ed.ac.uk/ami/corpus/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "16 kHz 英文多人会议录音（IHM 近场或 SDM/MDM 远场设置）。",
+        "output": "对应英文逐字转写文本。",
+        "environment": "统一文本归一化后在离线模式下评测词错误率；须标明采用原始 AMI 切分还是 Open ASR 的 AMI-Cleaned 子集。",
+        "sourceUrls": [
+          "https://www.openslr.org/16/",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        ]
+      },
+      "observed": {
+        "location": "OpenSLR SLR16 说明与 Open ASR 镜像 ami_cleaned 字段",
+        "finding": "输入会议音频（近场或远场），输出英文逐字转写并评估词错误率。"
+      },
+      "evidence": [
+        "https://www.openslr.org/16/",
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "原始语料包含约 100 小时英文会议音视频及同步时间标注；Open ASR 使用经清洗整理的 ami_cleaned 测试划分。",
+        "disclosure": "partial",
+        "scale": [
+          "原始语料约 100 小时多模态会议录音，同步采集近场头戴与远场麦克风阵列信号。"
+        ],
+        "splits": [
+          "经典研究常用 IHM/SDM/MDM 官方 dev/eval 划分；Open ASR 榜单使用独立清洗整理的 ami_cleaned/test 子集。"
+        ],
+        "fields": [
+          "id、dataset、audio（16 kHz）、audio_length_s、text。"
+        ],
+        "files": [
+          "OpenSLR SLR16 原始压缩包；AMI 官方主页；hf-audio/open-asr-leaderboard 的 ami_cleaned 配置。"
+        ],
+        "sourceUrls": [
+          "https://www.openslr.org/16/",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+          "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=ami_cleaned&split=test&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "OpenSLR SLR16 简介；ami_cleaned/test 第 0 行",
+        "finding": "原始会议语料约 100 小时；Open ASR 镜像使用独立清洗整理的 ami_cleaned/test（含 id/dataset/audio/audio_length_s/text 字段）。",
+        "scaleNumbers": [
+          "100"
+        ]
+      },
+      "evidence": [
+        "https://www.openslr.org/16/",
+        "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=ami_cleaned&split=test&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可通过 OpenSLR 16 与 AMI 官方页公开下载，但不同分发入口的许可标注存在差异，商业使用前须自行核对原始条款。"
+        ],
+        "url": "https://www.openslr.org/16/",
+        "sourceUrls": [
+          "https://www.openslr.org/16/",
+          "https://groups.inf.ed.ac.uk/ami/corpus/",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        ]
+      },
+      "observed": {
+        "location": "OpenSLR SLR16 页面与 AMI 官网下载入口",
+        "finding": "原始语料与 Open ASR 清洗测试子集均公开可访问，须自行查验不同入口许可。"
+      },
+      "evidence": [
+        "https://www.openslr.org/16/",
+        "https://groups.inf.ed.ac.uk/ami/corpus/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "OpenSLR SLR16 标注为 modified CC BY-NC-SA 2.0（非商业、相同方式共享且含修改条款）；AMI 官方主页及部分 Hugging Face 镜像则标为 CC BY 4.0。",
+        "scope": "本站保守按受限许可登记，仅提供中文任务概述、官方链接及 ami_cleaned/test 第 0 行文字定位，不镜像任何音频文件。",
+        "boundaries": [
+          "因两个官方分发入口的许可条款不一致，未核实完整原许可文本前不将音频镜像入库或视作商业可复用。"
+        ],
+        "sourceUrls": [
+          "https://www.openslr.org/16/",
+          "https://groups.inf.ed.ac.uk/ami/corpus/"
+        ]
+      },
+      "observed": {
+        "location": "OpenSLR SLR16 License 字段 vs AMI 官网页面",
+        "finding": "核实 OpenSLR 16 标注 modified CC BY-NC-SA 2.0，而官网/部分 HF 镜像标 CC BY 4.0；因条款差异保守标记 restricted 且不镜像音频。"
+      },
+      "evidence": [
+        "https://www.openslr.org/16/",
+        "https://groups.inf.ed.ac.uk/ami/corpus/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "案例解读引用 ami_cleaned/test 第 0 行（AMI_IS1009b_H03_FIO089_0023485_0026102，约 26.17 秒），原声在官方 Viewer 查看。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=ami_cleaned&split=test&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=ami_cleaned&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server ami_cleaned test offset=0",
+        "finding": "实取 AMI_IS1009b_H03_FIO089_0023485_0026102（26.17s）文本与时长，以 case-study.json 外链官方 Viewer 展示。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=ami_cleaned&split=test&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "词错误率（WER）",
+        "description": "按统一文本归一化后的参考转写计算词级替换、删除与插入率（越低越好）。原始 AMI 与 AMI-Cleaned 切分及归一化差异较大，不可混比分数。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "Open ASR 镜像与官方榜页",
+        "finding": "归一化词错误率 WER，越低越好；注明原版 AMI 与 AMI-Cleaned 口径不可混比。"
+      },
+      "evidence": [
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+      ],
+      "reason": null
+    }
+  ]
+}

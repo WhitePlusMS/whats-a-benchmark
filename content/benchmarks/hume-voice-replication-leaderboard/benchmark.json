@@ -1,0 +1,222 @@
+{
+  "id": "hume-voice-replication-leaderboard",
+  "status": "published",
+  "name": "Hume Voice Replication Leaderboard",
+  "publisher": "Hume AI",
+  "aliases": [
+    "Voice Replication Leaderboard",
+    "Hume Voice Cloning Leaderboard",
+    "HumeAI Voice Replication"
+  ],
+  "kind": "original",
+  "track": "media",
+  "categoryId": "audio-music-gen",
+  "brandIds": [
+    "hume-ai"
+  ],
+  "order": 30450,
+  "year": 2026,
+  "releaseDate": "2026-09-10",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "partial",
+  "metrics": [
+    {
+      "id": "same-speaker",
+      "unit": "score",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/spaces/HumeAI/voice-replication-leaderboard",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/spaces/HumeAI/voice-replication-leaderboard/blob/2e01ef58217021b9c9f6a1987fba03c48cfcefeb/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/spaces/HumeAI/voice-replication-leaderboard/blob/2e01ef58217021b9c9f6a1987fba03c48cfcefeb/build_boards.py",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/HumeAI/voice-replication-leaderboard-data",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://humeai-voice-replication-leaderboard.hf.space",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s3"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s4",
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "unknown",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s1",
+        "s2"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "aa-tts-controlled-voice",
+      "refs": [
+        "s2"
+      ]
+    },
+    {
+      "entryId": "seed-tts-eval",
+      "refs": [
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "授权目标声音的相似性与自然度",
+      "tags": [
+        "音色克隆",
+        "语音合成",
+        {
+          "ref": "human-preferences"
+        },
+        {
+          "ref": "leaderboard"
+        }
+      ],
+      "version": "Space 2e01ef58（13 个模型，初版 11 个；更新至 2026-09-23）",
+      "sourceLabels": {
+        "s1": "HF Space 正式交互榜单（HumeAI/voice-replication-leaderboard）",
+        "s2": "固定提交 README（2e01ef58，口径与数据封闭说明）",
+        "s3": "build_boards.py（13 模型名单与分轮盲评映射）",
+        "s4": "底层私有数据集入口（匿名访问 HTTP 401）",
+        "s5": "官方可访问页面与 Examples 展示入口（hf.space）"
+      },
+      "summary": "从短参考录音复刻 25 个普通/情绪/口音声音并读 7 句中性稿，由盲评员打身份相似度、音质与自然度并对照 TitaNet 余弦。",
+      "task": "评价声音复制（voice replication）模型保留目标说话人身份特征的能力，同时剥离音质与自然度维度，避免单一自动指标掩盖真实听感差异。",
+      "instructions": {
+        "input": "25 段参考录音（5 普通、5 情绪、15 口音）与 7 条语气中性的目标文本（每模型 175 条合成样片）。",
+        "output": "对应目标文本的复刻语音音频；提交至付费盲评池每条由 3 名评审员独立打分，并计算 TitaNet 说话人嵌入余弦相似度。",
+        "environment": "Hume 内部 humeval 流水线统一运行；跨轮次加入锚点模型（Round 2 用 fishaudio/s2-pro 与 cartesia/sonic-3.5，Round 3 用 cartesia/sonic-3.5 与 openbmb/VoxCPM2）做标尺校准，但各模型榜单分仅来自单个评审池。"
+      },
+      "dataset": {
+        "summary": "底层数据集 HumeAI/voice-replication-leaderboard-data 为私有仓库（匿名访问 HTTP 401）；当前 Space 展示 13 个模型（初版 11 个），共 25 个参考音色 × 7 句中性文本 = 175 样本/模型。",
+        "scale": [
+          "当前参评 13 个模型（初版 11 个），复用 25 个参考声（5 普通、5 情绪、15 口音）× 7 句中性文本 = 175 条样本/模型，每条由 3 位盲评员打分。"
+        ],
+        "splits": [
+          "榜单设 Overall（总榜）、Standard（普通）、Emotional（情绪）与 Accent（口音）四个子页签；Overall 对三类等权（各 1/3），而非按 5/5/15 样本数平均。"
+        ],
+        "fields": [
+          "看板列包含 Same speaker（主排序）、Quality、Naturalness（均 1–5 分）与 Objective speaker similarity（TitaNet 余弦，0–1 无单位）。"
+        ],
+        "files": [
+          "公开 Space 含 app.py、build_boards.py、README.md；样本音频（data/samples/**）与完整榜单 JSON 位于私有数据集。"
+        ]
+      },
+      "requirements": [
+        "可通过 HF Space 浏览器查看榜单排名、Detailed view 图表与公开 Examples；底层原始音频与评分明细不开放下载（HTTP 401）。"
+      ],
+      "reuse": {
+        "license": "Space 代码文件头部标 apache-2.0，但私有数据集与参考/生成音频无公开再发布许可。",
+        "scope": "本站仅整理官方 README 与 build_boards.py 披露的方法说明及外链入口，不转载任何音频或榜单截图。",
+        "boundaries": [
+          "网页 Examples 仅作展示入口，不构成下载、镜像或声音克隆再授权。",
+          "不将 Space 代码的 apache-2.0 标签外推至底层私有音频与人类评分数据。"
+        ]
+      },
+      "examples": "可打开官方 Space 浏览平铺的 Examples（仅保留 Standard 与 Accent 展示，Emotional 示例已移除）；注意页面中展示的 Qwen3-TTS 差例与 Higgs-audio-v3 好例并非同一输入，不可作同题 A/B 对照。",
+      "scoring": {
+        "name": "Same speaker 盲评（主排序）+ 音质/自然度 + TitaNet 余弦",
+        "description": "Same speaker、Quality、Naturalness 为 1–5 分盲评均值；Overall 对 Standard、Emotional、Accent 三类各取 1/3 等权，防止 15 个口音声音占 60% 权重。Objective speaker similarity 为 TitaNet 嵌入余弦（0–1，非概率/百分比），README 报 9 模型上与人工排名的 Spearman ρ = +0.70。"
+      },
+      "limits": [
+        {
+          "text": "底层数据集匿名访问 HTTP 401，完整提示文本、参考音频与逐条评分明细均未公开，第三方无法独立复跑完整榜单。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "text": "参考集仅 25 个声音 × 7 句文本、每条 3 名评审员，情绪与口音子项样本量较小、方差较大；Emotional 公开音频示例已被移除。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "公开 Examples 为单列表展示（不含 factor 字段），且跨模型样例并非同一输入，严禁当作严格同题对比。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实地核对 Space commit 2e01ef58（lastModified 2026-09-23）README 与 build_boards.py（确认 13 模型名单含 higgs-audio-v3、Qwen3-TTS-12Hz-1.7B-Base、VoxCPM2、LongCat-AudioDiT-3.5B、gemini-3.8-flash/lite 等；higgs-v2 因仍用 2026-08-27 前旧网格被过滤）。Boson AI 在 Higgs TTS 3 发布中外部引用了该榜单排名。",
+          "refs": [
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "relations": {
+        "aa-tts-controlled-voice": {
+          "label": "互补盲听榜（整体偏好 Elo）",
+          "detail": "AA Controlled Voice 对比同一参考音色下的整体听感二选一偏好 Elo，不单独拆分身份相似度；Hume 榜单专门剥离 Same speaker 与音质/自然度。"
+        },
+        "seed-tts-eval": {
+          "label": "互补客观集（自动 WER + SIM）",
+          "detail": "Seed-TTS Eval 依赖自动识别 WER 与说话人余弦，开源可复现；Hume 以付费盲评为主并保留 TitaNet 余弦作辅助核验。"
+        }
+      }
+    }
+  }
+}

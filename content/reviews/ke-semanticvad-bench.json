@@ -1,0 +1,192 @@
+{
+  "benchmarkId": "ke-semanticvad-bench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "74d1cc73dc58d5cae295a6b6f2b4273100c726de4affe82e979bf25f1d0754af",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "纯文本多轮语义轮次检测集（无音频）：输入对话历史与当前角色，判完成、未完、打断或附和；实测存在多处标签冲突。",
+        "task": "依据纯文本对话上下文与当前发言状态，在 human 发言时判别 <完成>/<未完>，在 agent 发言时判别 <打断>/<附和>（不依赖声学停顿或语调）。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+          "https://arxiv.org/abs/2502.14145v1"
+        ]
+      },
+      "observed": {
+        "location": "HF b5b536e9 README SemanticVAD 节与上游 arXiv 2502.14145v1",
+        "finding": "明确为纯文本对话历史语义轮次判定任务（无音频），依 human/agent 角色输出完成/未完/打断/附和四类控制标签。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+        "https://arxiv.org/abs/2502.14145v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "多轮人机对话历史文本 dialog（Human/Agent 轮次）及当前发言方标识（不包含音频文件）。",
+        "output": "四类控制标签之一：<完成>、<未完>、<打断> 或 <附和>；实测数据集中另有 9 条 <uncertain>。",
+        "environment": "离线纯文本分类评测；注意使用外层 label 字段评测时，须说明是否剔除 9 条 <uncertain>（4,400 − 9 = 4,391）。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json"
+        ]
+      },
+      "observed": {
+        "location": "HF b5b536e9 README 与 testset_4400.json 字段结构",
+        "finding": "输入 dialog 纯文本对话与当前发言方角色（不含音频），输出控制标签；实测外层 label 含 9 条 <uncertain>。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "testset_4400.json 含 4,400 条纯文本记录（中文 4,000、英文 400），上游标明来自 Tencent 论文 2502.14145v1 并经 Qwen2.5-72B-Instruct 重标校验；实际计数与 README 严重冲突。",
+        "disclosure": "partial",
+        "scale": [
+          "testset_4400.json 实计 4,400 条（中文 4,000、英文 400）：<完成> 1,100、<未完> 1,100、<打断> 1,607、<附和> 584、<uncertain> 9；剔除 uncertain 后四类共 4,391 条。"
+        ],
+        "splits": [
+          "仓库另有 trainset_15000.json（15,000 条训练样本）；测试集分中文 4,000 条（1,000/1,000/1,482/509/9）与英文 400 条（100/100/125/75/0）。"
+        ],
+        "fields": [
+          "dialog（含 speaker 与 text，末行含原 VAD 标签）、source、lang、type、label（重标后的外层标签）。"
+        ],
+        "files": [
+          "testset_4400.json（2,182,609 B）、trainset_15000.json（18,845,405 B）与 README.md。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset",
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json"
+        ]
+      },
+      "observed": {
+        "location": "实读下载 testset_4400.json（2,182,609 B）全量 Python 统计",
+        "finding": "实计 4,400 条（中文 4,000、英文 400）：<完成> 1,100、<未完> 1,100、<打断> 1,607、<附和> 584、<uncertain> 9，有效四类 4,391；同时检出 516 条 dialog[-1] 原 VAD 与外层 label 冲突。",
+        "scaleNumbers": [
+          "4400",
+          "4400",
+          "4000",
+          "400",
+          "1100",
+          "1100",
+          "1607",
+          "584",
+          "9",
+          "4391"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset",
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 仓库公开免登录下载；引用测试集时请同时注明上游 Tencent 论文 2502.14145v1 及实际采用的标签字段与子集数。"
+        ],
+        "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset",
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json"
+        ]
+      },
+      "observed": {
+        "location": "HF API 元数据 b5b536e9",
+        "finding": "gated: false，testset_4400.json 与 trainset_15000.json 均可公开匿名下载。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset",
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 数据卡标 Apache-2.0，但测试集上游源自 Tencent 论文且训练集融合 MagicData-RAMC、CANDOR 与 Ke-SpeechChat；上游测试集与语料各自授权边界未逐项清权。",
+        "scope": "本站仅整理协议说明、冲突实测统计及 row 0/2200/3303 的脱敏任务概述（不含参考标签泄露），不镜像完整 JSON 文件。",
+        "boundaries": [
+          "本评测纯属文本语义分类（无音频），严禁归入 speech-asr 或与含声学线索的语音轮次成绩直接混比。",
+          "不将 HF 仓库 Apache-2.0 标签外推至上游 Tencent 测试集及 MagicData-RAMC/CANDOR 等融合语料。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+          "https://arxiv.org/abs/2502.14145v1"
+        ]
+      },
+      "observed": {
+        "location": "HF b5b536e9 README Apache-2.0 与原始数据来源节",
+        "finding": "仓库标 Apache-2.0，但测试集上游为 Tencent 论文且训练集含 MagicData-RAMC、CANDOR、Ke-SpeechChat；上游权利未单清，保守标 restricted 且不镜像整集。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+        "https://arxiv.org/abs/2502.14145v1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "可经下方固定修订链接打开 testset_4400.json 核查 row 0、row 2200、row 3303 等纯文本记录及标签重标差异；本站仅做任务概述。",
+        "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json",
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md"
+        ]
+      },
+      "observed": {
+        "location": "testset_4400.json row 0 / 2200 / 3303 / 3300 实读",
+        "finding": "已核验 row 0、2200、3303 及冲突样例 row 3300（dialog[-1]=<附和>, label=<打断>），case-study.json 仅提供无答案泄露的纯文本输入概述与官方链接。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json",
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "四分类准确率 / 精确率 / 召回率 / F1（剔除 uncertain 或全量需明示）",
+        "description": "将模型预测的控制标签与金标比对（越高越好）。外部采用如 XTurnix（2610.04400v1）仅计 4,391 条有效四类（4,400 − 9 uncertain），且中文与英文分布严重不均（打断 1,607 vs 附和 584）。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+          "https://arxiv.org/abs/2610.04400v1"
+        ]
+      },
+      "observed": {
+        "location": "HF b5b536e9 README 与 XTurnix 2610.04400v1",
+        "finding": "按四类文本标签计算准确率/F1（越高越好）；已披露 XTurnix 的 4,391 条口径（剔除 9 条 uncertain）及 README“各 1,100”冲突。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+        "https://arxiv.org/abs/2610.04400v1"
+      ],
+      "reason": null
+    }
+  ]
+}

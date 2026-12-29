@@ -10,8 +10,8 @@
   ],
   "order": 600,
   "year": 2026,
-  "verifiedAt": "2026-12-28",
-  "updatedAt": "2026-12-28",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -24,6 +24,25 @@
       "id": "s1",
       "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
       "role": "definition"
+    },
+    {
+      "id": "s2",
+      "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://artificialanalysis.ai/methodology/cyber-index",
+      "role": "definition"
+    }
+  ],
+  "relations": [
+    {
+      "entryId": "aa-cyber-index",
+      "refs": [
+        "s2",
+        "s3"
+      ]
     }
   ],
   "evidence": {
@@ -72,7 +91,9 @@
       ],
       "version": "Vercel 原始版",
       "sourceLabels": {
-        "s1": "Vercel 官方发布"
+        "s1": "Vercel 官方发布",
+        "s2": "Artificial Analysis：DeepsecBench-AA 官方评测页",
+        "s3": "Artificial Analysis Cyber Index 官方方法"
       },
       "summary": "给模型一组私有代码的审查题，统计它在研究人员已经核实的问题中找到了多少，又报错了多少。",
       "task": "来自真实代码库的指定源文件和评测上下文。结构化的潜在安全问题报告。",
@@ -103,12 +124,29 @@
       },
       "limits": [
         {
-          "text": "题集和逐题结果私有；Artificial Analysis 使用单独的执行协议。",
+          "text": "题集和逐题结果私有；Artificial Analysis（DeepsecBench-AA）使用单独执行协议：在无网隔离沙箱中以 Stirrup 运行（单批最多 500 轮），由 LLM 裁判核验每条发现真伪并匹配参考集（重复发现扣精确率），运行 3 次取 F₂ 中位数；分数不可与 Vercel 原版直接混比。",
           "refs": [
-            "s1"
+            "s1",
+            "s2",
+            "s3"
           ]
         }
-      ]
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 增补：复用站内 aa-cyber-index 已登记的 DeepsecBench-AA 官方评测页（s2）与 Cyber Index 方法页（s3）补齐独立执行协议出处；保留原版 disclosure=not-public、私有状态及 evaluations/organizer-deepsecbench-results.json（Vercel 原榜）不动。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "aa-cyber-index": {
+          "label": "独立执行指数",
+          "detail": "AA Cyber Index v1 收录 DeepsecBench-AA（Stirrup 无网沙箱、LLM 裁判核验、重复扣精确率、3 次取 F₂ 中位数），成绩不可与 Vercel 原版直接混比。"
+        }
+      }
     }
   }
 }

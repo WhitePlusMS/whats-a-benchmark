@@ -1,0 +1,242 @@
+{
+  "id": "mortarbench",
+  "status": "published",
+  "name": "MortarBench",
+  "publisher": "Columbia University 等",
+  "aliases": [
+    "MortarBench: Evaluating Mortgage Loan Origination Agents",
+    "Mortgage Transaction Analysis and Reasoning Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "work",
+  "brandIds": [
+    "columbia-university"
+  ],
+  "order": 30430,
+  "year": 2026,
+  "releaseDate": "2026-06-17",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2606.19416",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.72/",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/mtoles/MortarBench/tree/6c6c5af328e21b934b3a68cf6527694fb980ad1d",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/test_cases.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    },
+    {
+      "id": "s8",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "instructions": [
+      "s4",
+      "s5"
+    ],
+    "dataset": [
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "scoring": [
+      "s4",
+      "s1"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s5",
+      "refs": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "realdocbench",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "房贷承销中银行流水与申请表的交叉取证",
+      "tags": [
+        {
+          "ref": "finance"
+        },
+        "房贷审核",
+        "交叉取证",
+        {
+          "ref": "agents"
+        }
+      ],
+      "version": "EMNLP 2026 Industry Track（HF ab3421d）",
+      "sourceLabels": {
+        "s1": "MortarBench 论文（arXiv:2606.19416）",
+        "s2": "EMNLP 2026 Industry Track 正式论文",
+        "s3": "官方代码仓 mtoles/MortarBench（6c6c5af）",
+        "s4": "Hugging Face 数据卡（CC BY 4.0，ab3421d）",
+        "s5": "data/questions.jsonl（90 题，ab3421d）",
+        "s6": "data/test_cases.jsonl（9 份合成贷款档案）",
+        "s7": "Creative Commons Attribution 4.0 许可",
+        "s8": "外部对比论文 arXiv:2612.33016（表 2）"
+      },
+      "summary": "向智能体同时提供合成银行流水 JSON 与 ULAD/MISMO 房贷申请表 XML，要求交叉核对租金、负债、大额入金并精确列出支撑交易 ID。",
+      "task": "结合银行流水（Plaid 格式 JSON）和标准化房贷申请表（ULAD/MISMO XML），回答承销核查问题并输出精确的交易 ID、账户后四位或布尔判定。",
+      "instructions": {
+        "input": "承销审核问题、嵌套编码的银行流水 JSON 字符串（bank_statement）以及 ULAD/MISMO XML 贷款申请文件（ulad_du）。",
+        "output": "依 answer_type 返回 yes/no、逗号分隔的交易 ID 列表、账户后四位列表，或表示无匹配证据的 none。",
+        "environment": "支持单文件或多银行 plaid_files 结构的文档解析与智能体工具链；答案需落实到具体证据 ID，禁止仅作自由文本概述。"
+      },
+      "dataset": {
+        "summary": "共 90 道核查题与 9 份合成美国房贷档案（582 笔交易、26 个账户，原编号跳过了 Test Case 8）；所有记录均为全合成数据。",
+        "scale": [
+          "90 道核查题，分布于 9 份合成贷款档案（582 笔交易、26 个账户）。",
+          "题型分布：交易 ID 列表 57 题、布尔判定 26 题、账户 ID 列表 7 题；含 7 道标为 pii=true 的合成身份字段题。"
+        ],
+        "splits": [
+          "Hugging Face 仅提供单一 test 划分（default 配置 90 行自包含；test_cases 配置 9 行档案）。"
+        ],
+        "fields": [
+          "question_id、loan_id、test_case_number、question、answer、answer_type、pii、bank_statement、ulad_du。"
+        ],
+        "files": [
+          "data/questions.jsonl（90 行）、data/test_cases.jsonl（9 行）及 raw/ 下对应的原始合成 PDF、XML 与 Plaid JSON。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 免审批公开下载；注意 bank_statement 为 JSON 字符串以兼容异构字段，需先 json.loads 解析。"
+      ],
+      "reuse": {
+        "license": "Hugging Face 数据卡标注 CC BY 4.0；GitHub 代码仓库根目录未见独立 LICENSE 文件（404）。",
+        "scope": "本站展示去识别化的 ID 1-4 合成租金支付核查案例并附 CC BY 4.0 许可全文，不保留任何模拟账号、地址或身份字段。",
+        "boundaries": [
+          "所有记录虽为作者声明的合成数据（不含真实个人隐私），本站仍仅摘录 pii=false 的交易核查字段。",
+          "GitHub 评估脚本与变异管道无显式 LICENSE，复用代码前请单独确认。"
+        ]
+      },
+      "examples": "展示固定版 questions.jsonl ID 1-4（pii=false）租金支付交叉取证记录及对应两笔 2,400 美元合成 Zelle 交易摘要。",
+      "scoring": {
+        "name": "集合精确匹配准确率 / F1",
+        "description": "按无序集合精确匹配核对交易 ID、账户后四位或布尔答案（其中 none 为真实合法标签，检验是否避免凭空编造证据）；论文另报告 F1 口径。"
+      },
+      "limits": [
+        {
+          "text": "仅包含 9 份合成贷款档案与 90 道题，样本池较小导致单档案分数方差大，且文件仅限美国 ULAD/MISMO 与英文格式、缺乏真实 OCR 噪声。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "论文披露主流模型在非英语申请人姓名上存在系统性偏差（并据此提出 CRIT 置信度校准框架），使用该基准评估公平性时须注意合成变异设定。",
+          "refs": [
+            "s1",
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "text": "GitHub README 与 HF 数据卡报告的最佳闭源模型分数为精确匹配 77.1%（CRIT 80.5%），而 ACL 摘要报告 F1 80.8%（CRIT 83.6%），引用时须区分指标口径。",
+          "refs": [
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已录用 EMNLP 2026 Industry Track（2026.emnlp-industry.72）及 FinNLP 2026 Workshop；arXiv:2612.33016 表 2 评测了全部 90 题（Codex 80.0 / CRIT 73.3）。",
+          "refs": [
+            "s2",
+            "s8"
+          ]
+        },
+        {
+          "text": "已实查 HF 修订 ab3421d：data/questions.jsonl 共 90 行、data/test_cases.jsonl 共 9 行；提取 ID 1-4（pii=false）两笔交易 plaid-1-00010 与 plaid-1-00033，均已去识别。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "text": "CC BY 4.0 许可全文已保存至 content/assets/licenses/mortarbench-cc-by-4-0.txt（18,657 字节）。",
+          "refs": [
+            "s7"
+          ]
+        }
+      ],
+      "relations": {
+        "realdocbench": {
+          "label": "行业文档字段抽取对照",
+          "detail": "RealDocBench 侧重行业文档字段级问答与 OCR 解析；MortarBench 聚焦合成房贷申请表 XML 与银行流水 JSON 的跨文档证据集合核对。"
+        }
+      }
+    }
+  }
+}

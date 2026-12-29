@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "论文潜在语言机制单选题与首行标注疑点实证",
+  "locator": "HF KangKang625/ELAIPBench（83bf09a8）· elabench.jsonl 第 1 行 · paper_id \"0\"（SA-MCQ）",
+  "input": "源论文为 ACL 2024《Do Llamas Work in English? On the Latent Language of Multilingual Transformers》（pp. 15366–15394，©2024 ACL）。题目（SA-MCQ）询问：在重复任务（repetition task）上，为何中文相比芬兰语较少经由英语作为中间表示，给出 A（中文语料更大）、B（专项 token 更多）、C（英芬更相似）、D（中文噪声多）四个选项。",
+  "output": "标注答案：B（中文拥有更多专项 token）。对应 relevant_passage 指出中文刻意选用 100% 单 token 词，显著高于俄语 13%、德语 43% 与法语 55%，因而绕行英语中间空间的现象减弱。",
+  "explanation": "核查发现重要标注疑点（本站不镜像 paper_content）：原题及选项 B 将模型写作“llama1”并把对比语种写成“Finnish（芬兰语）”，但直接检索该条 78,652 字符论文全文得 Llama-2 出现 49 次、Llama-1/llama1 为 0 次、Finnish 为 0 次，且所附证据段仅列举俄、德、法语。这表明题目可能存在人工转写或生成后未严格核校的问题。",
+  "scoring": "按 SA-MCQ/MA-MCQ 选项精确匹配计算准确率；arXiv:2612.33016 表 2 在 403 题上记录 AgentSPEX 45.7、Codex 45.2。若存在同类实体/语种错标，将直接影响细粒度得分信度。",
+  "steps": [
+    {
+      "label": "定位源论文",
+      "value": "ACL 2024 多语 Transformer 潜语言研究（全文 78,652 字符）"
+    },
+    {
+      "label": "读取证据段",
+      "value": "对比中文 100% 单 token 词与俄/德/法语比例"
+    },
+    {
+      "label": "比对标注答案",
+      "value": "SA-MCQ 选中选项 B（专用分词减少英语绕行）"
+    },
+    {
+      "label": "记录质量疑点",
+      "value": "全文 0 次 Finnish / 0 次 Llama-1 vs 49 次 Llama-2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+      "at": "elabench.jsonl 第 1 行（paper_id \"0\"，修订 83bf09a8）"
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.10549",
+      "at": "ELAIPBench 预印本，403 题与 SA-MCQ/MA-MCQ 评测协议"
+    },
+    {
+      "url": "https://tianchi.aliyun.com/competition/entrance/532359",
+      "at": "CCKS 2025 学术论文问答挑战赛采用说明"
+    }
+  ]
+}

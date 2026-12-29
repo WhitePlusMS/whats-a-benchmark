@@ -1,0 +1,207 @@
+{
+  "benchmarkId": "new-yorker-caption-contest",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "aa531d3659dfb020336bab2addb497a747538aa46e132905bd0cd5b9f6476cfa",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "依托《纽约客》每周无字漫画配文大赛，评测多模态模型能否理解视觉反常、社会隐喻与双关幽默，覆盖配文匹配、质量排名、笑点解释与人类盲评偏好。",
+        "task": "基座 Hessel 基准要求模型完成三类渐进任务：从候选配文中匹配当前漫画（Matching）、比较优劣配文（Ranking）、用自然语言解释笑点来源（Explanation）；后续 NeurIPS 2024 与 Mercor 2026 扩展至大规模偏好建模与决赛选手盲评对决。",
+        "sourceUrls": [
+          "https://aclanthology.org/2023.acl-long.41/",
+          "https://arxiv.org/abs/2209.06293"
+        ]
+      },
+      "observed": {
+        "location": "ACL 2023 Best Paper（2023.acl-long.41）与 arXiv:2209.06293 摘要",
+        "finding": "基于《纽约客》漫画配文大赛建立 Matching、Ranking 与 Explanation 三项幽默理解基准。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2023.acl-long.41/",
+        "https://arxiv.org/abs/2209.06293"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "一幅《纽约客》无字漫画（或 _from_pixels 外的场景文字描述）及若干配文候选；explanation 任务输入漫画和指定配文，ranking/matching 输入多项配文。",
+        "output": "Matching 与 Ranking 输出选项/排序；Explanation 输出解释该配文为何好笑的自由文本；生成偏好评测输出一条简短原创配文供人类盲选。",
+        "environment": "需同时区分“只读文字场景描述（description）”与“直接读原图（_from_pixels）”两种输入模式；不可混用人工专家盲评与 LLM-as-a-judge 裁判结果。",
+        "sourceUrls": [
+          "https://aclanthology.org/2023.acl-long.41/",
+          "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest"
+        ]
+      },
+      "observed": {
+        "location": "ACL 2023 §2 与 HF jmhessel/newyorker_caption_contest（d81cbab7）配置",
+        "finding": "提供文字描述与 _from_pixels 像素输入双模式，覆盖选择、排序与解释生成任务。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2023.acl-long.41/",
+        "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Hessel 基座 HF 仓库（修订 d81cbab7d0392708d5371d3a4960e69261824db4）含 matching、ranking、explanation 及其 5 折切分与 from_pixels 版本；后续生态含 NeurIPS 2024 大规模众包集与 Mercor 独立评测报告。",
+        "disclosure": "partial",
+        "scale": [
+          "Hessel 基座默认折（fold 0）：explanation test 131 条（train 2,340 / val 130）、matching test 528 条（train 9,792 / val 531）、ranking test 513 条（train 9,576 / val 507）",
+          "NeurIPS 2024 Humor in AI：8 年赛事、逾 220 万条配文、逾 2.5 亿次人类评分",
+          "Mercor 2026-12-22 独立盲评：141 幅漫画、40 名往届决赛选手/冠军裁判（专家组人类胜率 74%，普通组 62%）"
+        ],
+        "splits": [
+          "Hessel 基座每类任务含 5 折交叉验证（默认及 _1–_4），并提供仅含像素的 *_from_pixels 配置。"
+        ],
+        "fields": [
+          "contest_number",
+          "image",
+          "image_location",
+          "image_description",
+          "image_uncanny_description",
+          "caption_choices",
+          "label",
+          "instance_id"
+        ],
+        "files": [
+          "HF 数据集分片及官方关联资源（本站不镜像原漫画图片）"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+          "https://arxiv.org/abs/2406.10522"
+        ]
+      },
+      "observed": {
+        "location": "HF info 实测（d81cbab7）+ arXiv:2406.10522 摘要 + Mercor 报告摘要",
+        "finding": "基座 default 折 explanation 131/2,340/130、matching 528/9,792/531、ranking 513/9,576/507；NeurIPS 2024 逾 220 万配文/2.5 亿评分；Mercor 报告 141 图/40 专家（74%/62%）。",
+        "scaleNumbers": [
+          "0",
+          "131",
+          "2340",
+          "130",
+          "528",
+          "9792",
+          "531",
+          "513",
+          "9576",
+          "507",
+          "2024",
+          "8",
+          "220",
+          "2.5",
+          "2026",
+          "12",
+          "22",
+          "141",
+          "40",
+          "74",
+          "62"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+        "https://arxiv.org/abs/2406.10522"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hessel 标注数据公开可查；原漫画图像与配文权利独立归属原作者及《纽约客》出版方。"
+        ],
+        "url": "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest"
+        ]
+      },
+      "observed": {
+        "location": "HF jmhessel/newyorker_caption_contest 主页",
+        "finding": "标注集公开访问，原漫画图像及读者配文权利归属《纽约客》与原作者。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 数据卡标注 cc-by-4.0，仅覆盖研究团队新增的注释与元数据。",
+        "scope": "本站仅提供原创中文机制说明、研究梳理与官方来源外链，不镜像原漫画 JPEG 或逐字搬运受版权保护的决赛配文原文。",
+        "boundaries": [
+          "严禁将 CC BY 4.0 外推覆盖《纽约客》/ Condé Nast 原漫画图像及读者投稿配文版权。",
+          "不得把 Mercor 2026-12 的独立博客评估误标为原 Hessel 学术基准的发布方或总榜成绩。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest"
+        ]
+      },
+      "observed": {
+        "location": "HF jmhessel/newyorker_caption_contest README",
+        "finding": "CC BY 4.0 仅覆盖研究团队注释，不覆盖原漫画 JPEG 及配文；本站标 restricted 且不镜像原图/原文。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "因原漫画及配文存在明确版权限制，本站采用 case-study 概述模式（以 Hessel explanation test 第 2 行、第 471 期漫画为例），仅做原创中文场景与隐喻机制解读并外链官方数据集。",
+        "url": "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+          "https://blog.mercor.com/p/ai-still-cant-win-a-caption-contest"
+        ]
+      },
+      "observed": {
+        "location": "HF explanation test row 2（contest_number 471）",
+        "finding": "仅以 case-study 原创中文概述冰钓鲨鱼隐喻机制并外链官方 HF，未存储原漫画图片与版权配文全文。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+        "https://blog.mercor.com/p/ai-still-cant-win-a-caption-contest"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy / Win Rate（按子协议分列）",
+        "description": "Hessel 三任务分别报告 Matching/Ranking 准确率与 Explanation 文本质量评估；NeurIPS 2024 报告偏好排名与对齐收益；Mercor 2026 报告专家/普通读者盲选胜率。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://aclanthology.org/2023.acl-long.41/",
+          "https://arxiv.org/abs/2406.10522",
+          "https://blog.mercor.com/p/ai-still-cant-win-a-caption-contest"
+        ]
+      },
+      "observed": {
+        "location": "ACL 2023 §3、arXiv:2406.10522 与 Mercor 2026-12-22 报告",
+        "finding": "Hessel 三任务用准确率/文本评估，Mercor 盲评用人类偏好胜率；三代指标分开陈述。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2023.acl-long.41/",
+        "https://arxiv.org/abs/2406.10522",
+        "https://blog.mercor.com/p/ai-still-cant-win-a-caption-contest"
+      ],
+      "reason": null
+    }
+  ]
+}

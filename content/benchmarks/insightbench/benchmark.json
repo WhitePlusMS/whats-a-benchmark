@@ -1,0 +1,227 @@
+{
+  "id": "insightbench",
+  "status": "published",
+  "name": "InsightBench",
+  "publisher": "ServiceNow Research、Mila 与 UBC",
+  "aliases": [
+    "Insight-Bench",
+    "InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation"
+  ],
+  "kind": "original",
+  "categoryId": "work",
+  "brandIds": [
+    "servicenow"
+  ],
+  "order": 30420,
+  "year": 2024,
+  "releaseDate": "2024-07-08",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "score",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2407.06423",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/ServiceNow/insight-bench/tree/33c27c1282cb7ed73267d36fb84e27b6ea8aac2b",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/ServiceNow/insight_bench/blob/fd1a1cad6ee96be83d1949db1a3eef6b7b992934/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/ServiceNow/insight-bench/33c27c1282cb7ed73267d36fb84e27b6ea8aac2b/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://raw.githubusercontent.com/ServiceNow/insight-bench/33c27c1282cb7ed73267d36fb84e27b6ea8aac2b/data/notebooks/flag-1.json",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/ServiceNow/insight-bench/33c27c1282cb7ed73267d36fb84e27b6ea8aac2b/data/notebooks/csvs/flag-1.csv",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s5",
+      "s6"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s6"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "dataanalyticsbench",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "面向企业模拟业务表的多步骤数据洞察生成",
+      "tags": [
+        "数据分析",
+        "商业智能",
+        {
+          "ref": "agents"
+        },
+        {
+          "ref": "model-judge"
+        }
+      ],
+      "version": "GitHub 33c27c1 / HF fd1a1ca（含 100 数据集）",
+      "sourceLabels": {
+        "s1": "InsightBench 论文（ICLR / arXiv:2407.06423）",
+        "s2": "ServiceNow/insight-bench 仓库（33c27c1）",
+        "s3": "Hugging Face 数据卡（CC BY 4.0，fd1a1ca）",
+        "s4": "仓库 MIT 许可证",
+        "s5": "flag-1.json 标注与图表文件",
+        "s6": "flag-1.csv 模拟工单表（500 行）",
+        "s7": "外部对比论文 arXiv:2612.33016（表 2）"
+      },
+      "summary": "给数据分析智能体一张模拟企业工单或财务 CSV 和业务目标，要求它主动提问、多步下钻计算并汇总成带可执行建议的洞察报告。",
+      "task": "围绕业务分析目标生成多步分析问题，执行代码探索数据表，提炼描述性/诊断性/预测性/处方性洞察与高管摘要。",
+      "instructions": {
+        "input": "业务 CSV 数据表（如 flag-1.csv）、分析目标（goal）、角色背景及类别说明。",
+        "output": "多条结构化或自然语言业务洞察列表（pred_insights）与整体摘要（pred_summary）。",
+        "environment": "支持自主编写执行 Python 分析脚本的智能体管道（论文提供 AgentPoirot 基线），评分调用 LLaMA-3-Eval、G-Eval 或 ROUGE。"
+      },
+      "dataset": {
+        "summary": "早期版本发布 31 个模拟业务数据集，后续扩展至 100 个 flag 数据集（HF 共 319 个文件）；预埋人工策划的业务洞察与参考分析笔记本。",
+        "scale": [
+          "扩展版包含 100 个业务数据集（早期论文版为 31 个）；arXiv:2612.33016 仅取 25 个任务评测。",
+          "flag-1.csv 共 500 条模拟工单记录，flag-1.json 含 6 条参考洞察。"
+        ],
+        "splits": [
+          "无标准 train/test 切分，按 flag-1 至 flag-100 业务场景组织。"
+        ],
+        "fields": [
+          "dataset_csv_path、metadata（goal/role/category/dataset_description）、insight_list（data_type/insight/insight_value/plot/question）。"
+        ],
+        "files": [
+          "data/notebooks/flag-*.json、data/notebooks/flag-*.ipynb 与 data/notebooks/csvs/flag-*.csv。"
+        ]
+      },
+      "requirements": [
+        "公开免审批下载；通过 pip 安装仓库后可加载数据笔记本与评分器，使用 LLM 裁判需配置对应推理端点或 API。"
+      ],
+      "reuse": {
+        "license": "代码仓库为 MIT（Copyright 2024 ServiceNow），Hugging Face 数据集卡标注 CC BY 4.0。",
+        "scope": "本站展示 flag-1.json 首条原始洞察记录节选并附 MIT 许可全文，同时独立复算 flag-1.csv 核验数值。",
+        "boundaries": [
+          "已实测发现 flag-1.json 存在内部数值不一致（详见 limits），展示原记录旨在如实披露而非默认无误金标。"
+        ]
+      },
+      "examples": "展示 flag-1.json 首条真实洞察记录，并如实记录标注值 335 与同文件柱状图/CSV 复算 336 的冲突。",
+      "scoring": {
+        "name": "洞察与摘要语义匹配分（LLaMA-3-Eval / G-Eval）",
+        "description": "使用模型裁判（原论文主推开源 LLaMA-3-Eval 或 G-Eval）或 ROUGE-1 评估预测洞察集合与摘要覆盖参考洞察的程度。"
+      },
+      "limits": [
+        {
+          "text": "实测发现标注冲突：flag-1.json 首条洞察的 insight_value.y_val 标注为 335，但同一 JSON 的 plot.y_axis.value[0] 及独立复算 flag-1.csv（500 行）Hardware 类别计数均为 336（其余：Network 51 / Software 41 / Database 40 / Inquiry-Help 32）。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "text": "早期 31 数据集、扩展 100 数据集与 arXiv:2612.33016 的 25 任务子集规模不同，成绩不可混比。",
+          "refs": [
+            "s1",
+            "s3",
+            "s7"
+          ]
+        },
+        {
+          "text": "评分高度依赖模型裁判（LLaMA-3-Eval vs G-Eval vs 现代模型），更换裁判会显著影响绝对分值。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "已逐行复算 flag-1.csv 共 500 行（Hardware=336, Network=51, Software=41, Database=40, Inquiry / Help=32），确认与 flag-1.json insight_list[0].insight_value.y_val=335 冲突、与同对象 plot.y_axis.value[0]=336 一致。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "text": "MIT 许可原文已保存至 content/assets/licenses/insightbench-mit.txt。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "relations": {
+        "dataanalyticsbench": {
+          "label": "封闭前沿数仓分析对照",
+          "detail": "DataAnalyticsBench（Plotly/Mila，43 题风电数仓 SQL+绘图）为封闭受控集；InsightBench 为全公开的多步骤企业 CSV 洞察生成基准。"
+        }
+      }
+    }
+  }
+}

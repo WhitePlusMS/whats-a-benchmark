@@ -1,0 +1,45 @@
+{
+  "kind": "demo",
+  "title": "同样是中文真声：说完的问句 vs 悬在“然后就是”的未完句",
+  "locator": "ASLP-lab/Easy-Turn-Testset（5812651）· complete_real_001 / incomplete_real_001",
+  "input": "两条真实说话人中文录音均来自 testset/*/real/ 目录：complete_real_001.wav（3.256 s，104,236 B）对应转写“你有没有发生过一些童年趣事呀？”；incomplete_real_001.wav（2.48 s，79,404 B）对应转写“呀，我喜欢这种，然后就是”。",
+  "output": "模型需输出轮次状态标签：第一条应判为 <COMPLETE>（用户问句已结束，AI 可接话），第二条应判为 <INCOMPLETE>（话尾停在连词“然后就是”，AI 应继续倾听等待）。",
+  "explanation": "Easy Turn 测试集包含四态共 800 条（complete/incomplete 各 300、backchannel/wait 各 100，真/合严格 1:1）。注意如 XTurnix 等论文只取 600 条 complete/incomplete 做二分类，不含 backchannel 与 wait，引用成绩时务必核清口径。本站不镜像真实录音，请通过官方链接试听。",
+  "scoring": "单条语音分类比对参考标签计准确率与 F1；四分类全量 800 条与二分类 600 条、真实子集与合成子集应分别报告，不可混算。",
+  "steps": [
+    {
+      "label": "输入真实中文音频",
+      "value": "试听 complete_real_001.wav（3.256 s）与 incomplete_real_001.wav（2.48 s）"
+    },
+    {
+      "label": "捕捉声学与语义",
+      "value": "结合问句尾调完成感与“然后就是”未完语气判断"
+    },
+    {
+      "label": "输出轮次标签",
+      "value": "四态为 complete / incomplete / backchannel / wait"
+    },
+    {
+      "label": "严分评测口径",
+      "value": "区分全量 800 条四分类与部分论文 600 条二分类子集"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_001.wav",
+      "at": "complete_real_001.wav 官方真声（104,236 B，HTTP 200）"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_001.wav",
+      "at": "incomplete_real_001.wav 官方真声（79,404 B，HTTP 200）"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list",
+      "at": "complete_real_001 清单行（3.256 s，<COMPLETE>）"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/incomplete_real_test.list",
+      "at": "incomplete_real_001 清单行（2.48 s，<INCOMPLETE>）"
+    }
+  ]
+}

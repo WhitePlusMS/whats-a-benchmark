@@ -1,0 +1,211 @@
+{
+  "id": "sstqa",
+  "status": "published",
+  "name": "SSTQA",
+  "publisher": "上海交通大学 OpenDataBox 等",
+  "aliases": [
+    "Semi-Structured Table Question Answering",
+    "ST-Raptor SSTQA"
+  ],
+  "kind": "original",
+  "categoryId": "work",
+  "brandIds": [
+    "opendatabox"
+  ],
+  "order": 30400,
+  "year": 2025,
+  "releaseDate": "2025-08-25",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2508.18190",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/OpenDataBox/ST-Raptor/tree/3449c3df4ec66664a57f474e05e3db83cf69d00b",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://raw.githubusercontent.com/OpenDataBox/ST-Raptor/3449c3df4ec66664a57f474e05e3db83cf69d00b/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/13515257315Tzr/SSTQA/raw/7e805e8371e6f90cd41e58469e81b31a9aac55d6/test.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/13515257315Tzr/SSTQA/tree/7e805e8371e6f90cd41e58469e81b31a9aac55d6/table",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s4",
+      "s5"
+    ],
+    "scoring": [
+      "s1",
+      "s2"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s2",
+        "s4",
+        "s5"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s2"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "spreadsheetbench-v2",
+      "refs": [
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实合并单元格与嵌套表头的非规整 Excel 表格问答",
+      "tags": [
+        "电子表格",
+        "表格问答",
+        "半结构化数据",
+        {
+          "ref": "document-parsing"
+        }
+      ],
+      "version": "SIGMOD 2026（ST-Raptor 3449c3d / HF 7e805e8）",
+      "sourceLabels": {
+        "s1": "ST-Raptor 论文（SIGMOD 2026 / arXiv:2508.18190）",
+        "s2": "OpenDataBox/ST-Raptor 官方仓库（3449c3d）",
+        "s3": "ST-Raptor 仓库 MIT 许可证",
+        "s4": "Hugging Face SSTQA test.jsonl（764 行，7e805e8）",
+        "s5": "Hugging Face 原始 Excel 表格目录（102 表）",
+        "s6": "外部对比论文 arXiv:2612.33016（表 2）"
+      },
+      "summary": "从 2,000 余份真实业务表格中筛选 102 张含嵌套表头、合并单元格的复杂 Excel 表，考察模型能否准确解析版式并回答 764 道问题。",
+      "task": "给定真实半结构化 Excel 表格（或 HTML/CSV/Markdown 表示）与自然语言问题，跨多层行列头定位单元格并给出精确答案。",
+      "instructions": {
+        "input": "单份复杂版式业务表格文件（如 .xlsx，含合并单元格、嵌套表头、不规则布局）及自然语言查询。",
+        "output": "对应查询的简短文本、数值或列表答案。",
+        "environment": "支持纯 LLM、NL2SQL、VLM（如 ST-Raptor HO-Tree 流程）或带代码执行工具的通用智能体。"
+      },
+      "dataset": {
+        "summary": "仓库说明共筛选自 2,031 张真实表格，包含 102 张半结构化表与 764 道问题，覆盖 19 类现实业务场景。",
+        "scale": [
+          "102 张半结构化表格、764 道问答（从 2,031 张真实表中精选），覆盖 19 个业务场景。",
+          "arXiv:2612.33016 表 2 仅评测中文轨 191 题子集。"
+        ],
+        "splits": [
+          "GitHub 仓库 ./data 分 SSTQA-en 与 SSTQA-ch 双语目录；Hugging Face 发布统一 test.jsonl（764 行）。"
+        ],
+        "fields": [
+          "id、table_id、query、label（对应 table/[table_id].xlsx 原始工作簿）。"
+        ],
+        "files": [
+          "test.jsonl（764 行）与 table/1.xlsx 至 table/102.xlsx。"
+        ]
+      },
+      "requirements": [
+        "可通过 ST-Raptor GitHub 仓库或 Hugging Face（13515257315Tzr/SSTQA）免审批下载表格与 JSONL。"
+      ],
+      "reuse": {
+        "license": "OpenDataBox/ST-Raptor 仓库代码标注 MIT；Hugging Face 数据集未声明独立数据许可证。",
+        "scope": "本站仅摘录单条公开问答元数据（promptOrigin: editorial），不转存原始 Excel 工作簿。",
+        "boundaries": [
+          "代码仓 MIT 许可不覆盖来自真实业务收集的 102 张原始 Excel 表格自身权利。",
+          "arXiv:2612.33016 所用中文轨与 HF 英文 query 版字段语言不同，引用时须注明版本。"
+        ]
+      },
+      "examples": "展示 HF test.jsonl 第 1 条（id=1, table_id=1，“三支一扶”高校毕业生社保与生活补贴预算 587.81 million yuan）。",
+      "scoring": {
+        "name": "准确率（Accuracy）与 ROUGE-L",
+        "description": "主表同时报告回答准确率（%）与 ROUGE-L（%），分别衡量精确信息命中与文本重合度；不同解析管线（如 VLM vs NL2SQL）依赖表格读取方式。"
+      },
+      "limits": [
+        {
+          "text": "HF 数据集 13515257315Tzr/SSTQA 无 README 与显式数据许可字段，外部使用须核实原表版权边界。",
+          "refs": [
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "text": "arXiv:2612.33016 表 2 仅评测 191 题中文轨子集，不可混同为 764 题全量得分。",
+          "refs": [
+            "s6"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "ST-Raptor 论文已被 ACM SIGMOD 2026 接收；除原论文外，目前外部独立采用主要见 arXiv:2612.33016，仍处早期。",
+          "refs": [
+            "s1",
+            "s6"
+          ]
+        },
+        {
+          "text": "已实查 HF 修订 7e805e8：test.jsonl 共 764 行，第 1 行 id=1、table_id=1、label=\"587.81 million yuan\"。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "relations": {
+        "spreadsheetbench-v2": {
+          "label": "电子表格编辑交付对照",
+          "detail": "SpreadsheetBench 2 侧重跨工作表建模、修公式与生成图表交付 .xlsx 文件；SSTQA 侧重只读理解非规整合并单元格表并回答事实问题。"
+        }
+      }
+    }
+  }
+}

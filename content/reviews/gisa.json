@@ -1,0 +1,187 @@
+{
+  "benchmarkId": "gisa",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "0fde50f230577478aae5b4654ffd444c99a85c1724c1bf6c96db69c32597e8ee",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "以人类正向真实浏览需求构造 373 道兼顾深度推理与广度汇集的检索题，用四种结构化答案做确定性评分，并加密发布以防预训练污染。",
+        "task": "通过多轮网页搜索完成纵深推理或跨源信息汇总，按题目要求的 item / set / list / table 结构输出可确定性核对的答案。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2602.08543",
+          "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2602.08543 摘要与 GitHub RUC-NLPIR/GISA（8b05d80）README",
+        "finding": "GISA 评测通用信息检索助手（搜索智能体），采用正向真实需求构题并兼顾纵深推理与横向汇集。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2602.08543",
+        "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "经官方本地流程解密后的自然语言查询及指定的结构化答案类型（item、set、list 或 table）。",
+        "output": "对应结构化格式的精确答案（单项、集合、有序列表或表格 CSV）。",
+        "environment": "支持联网检索与浏览工具的搜索智能体环境；官方另提供人类搜索轨迹（search / result / click）作过程参照。",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.08543v2",
+          "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+          "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2602.08543v2 正文与 HF 417bdcd README Data Schema",
+        "finding": "本地解密后输入自然语言查询与答案类型（item/set/list/table），在联网检索环境中输出对应结构化答案。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.08543v2",
+        "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+        "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "373 道人工构造查询按时间稳定性分为 stable 与 live 两个子集，题面经 canary 加密存放。",
+        "disclosure": "partial",
+        "scale": [
+          "373 道人工构造真实信息需求查询，覆盖 10 个主题域；arXiv:2612.33016 仅取 50 题子集评测。"
+        ],
+        "splits": [
+          "分为 stable（长期稳定答案）与 live（定期更新答案防记忆）两个子集；未声明传统训练集。"
+        ],
+        "fields": [
+          "encrypted_question.jsonl 含 id、question（密文）、answer_type、question_type、topic、canary；另有 answer/[id].csv 与 trace/[id].json。"
+        ],
+        "files": [
+          "encrypted_question.jsonl、answer/[id].csv、trace/[id].json（加密文件公开可取，不以明文在线展示）。"
+        ],
+        "sourceUrls": [
+          "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+          "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "GitHub 8b05d80 README 与 HF 417bdcd README encrypted_question.jsonl 说明",
+        "finding": "官方载明 373 道人工构造查询，覆盖 10 个主题域并分 stable/live 子集；arXiv:2612.33016 表 2 仅取 50 题评测。",
+        "scaleNumbers": [
+          "373",
+          "10",
+          "2612.33016",
+          "50"
+        ]
+      },
+      "evidence": [
+        "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+        "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开仓库与 HF 可获取加密题面、答案 CSV 与轨迹文件；评测时须在本地使用官方 derive_key/decrypt 脚本解密，严禁在线公开明文。"
+        ],
+        "url": "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md",
+        "sourceUrls": [
+          "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+          "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF api/datasets/RUC-NLPIR/GISA（gated=False）及 README Loading Method",
+        "finding": "加密题面、答案 CSV 与人类轨迹 JSON 公开可拉取，需用官方 derive_key/decrypt 脚本在本地解密。"
+      },
+      "evidence": [
+        "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+        "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "代码与仓库标注 Apache 2.0，但作者在论文与发布说明中明确采用加密存储以防止模型预训练数据污染。",
+        "scope": "本站严格遵循防污染模板：仅引用论文正文公开的构题示例（promptOrigin: editorial），绝不解密或转载加密题库明文。",
+        "boundaries": [
+          "Apache 2.0 许可不得被解释为允许在线明文发布或镜像 encrypted_question.jsonl 解密后的题目与答案。",
+          "不把论文构题演示示例标作从加密计分集中解密提取的记录。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/RUC-NLPIR/GISA/8b05d80811f8f474d154e35496fc620807adf3f4/LICENSE",
+          "https://arxiv.org/html/2602.08543v2",
+          "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "GitHub 8b05d80 LICENSE（Apache 2.0）与 arXiv:2602.08543v2 防污染原文",
+        "finding": "虽标 Apache 2.0，但论文写明加密旨在防止预训练数据污染；本站遵循 browsecomp-zh 范式绝不解密或公开题库明文。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/RUC-NLPIR/GISA/8b05d80811f8f474d154e35496fc620807adf3f4/LICENSE",
+        "https://arxiv.org/html/2602.08543v2",
+        "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "严格参照站内 BrowseComp / BrowseComp-ZH 模板，仅展示论文 v2 §3.1.1 公开的韩国戒严历史先例构题示例，未解密任何题库行。",
+        "url": "https://arxiv.org/html/2602.08543v2",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.08543v2",
+          "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2602.08543v2 §3.1.1（Yoon Suk Yeol 戒严示例）",
+        "finding": "仅引论文正文公开的韩国戒严历史先例构题演示，未解密任何 encrypted_question.jsonl 行。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.08543v2",
+        "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "分题型确定性精确匹配 / F1",
+        "description": "针对 item、set、list、table 四类结构化答案分别使用严格匹配或集合/表格级指标进行确定性判分，避免依赖主观 LLM-as-a-judge。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/html/2602.08543v2",
+          "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4"
+        ]
+      },
+      "observed": {
+        "location": "GitHub 8b05d80 README Diverse answer formats 节",
+        "finding": "对 item/set/list/table 四类结构化答案使用严格匹配及集合/表格确定性指标，避开主观模型裁判，分值越高越好。"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2602.08543v2",
+        "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4"
+      ],
+      "reason": null
+    }
+  ]
+}

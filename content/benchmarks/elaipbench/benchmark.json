@@ -1,0 +1,188 @@
+{
+  "id": "elaipbench",
+  "name": "ELAIPBench",
+  "publisher": "Southeast University / Huawei Noah's Ark Lab（Dai 等）",
+  "aliases": [
+    "ELAIPBench: Expert-Level AI Paper Understanding",
+    "CCKS 2025 Academic Paper QA Challenge"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "status": "published",
+  "brandIds": [
+    "southeast-university",
+    "huawei"
+  ],
+  "order": 621,
+  "year": 2025,
+  "releaseDate": "2025-10-13",
+  "verifiedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "%",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2510.10549",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://tianchi.aliyun.com/competition/entrance/532359",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s2"
+    ],
+    "dataset": [
+      "s2",
+      "s1"
+    ],
+    "scoring": [
+      "s1",
+      "s4"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "tags": [
+        "论文理解",
+        "证据问答",
+        {
+          "ref": "long-context"
+        },
+        {
+          "ref": "multiple-choice"
+        }
+      ],
+      "subtitle": "面向专家级 AI 论文全文的深度理解与证据定位问答",
+      "version": "arXiv 2025-10 预印本版（HF 修订 83bf09a8）",
+      "sourceLabels": {
+        "s1": "arXiv:2510.10549 - ELAIPBench 预印本",
+        "s2": "Hugging Face - KangKang625/ELAIPBench（83bf09a8）",
+        "s3": "阿里云天池 - CCKS 2025 学术论文问答挑战赛",
+        "s4": "arXiv:2612.33016 - 通用编码智能体对比（表 2 用 403 题）"
+      },
+      "summary": "基于 137 篇机器学习、计算机视觉与自然语言处理顶会论文构建 403 道高难度单/多选题，要求模型阅读论文全文并依据关键证据片段作答。",
+      "task": "输入一篇 AI 研究论文全文（或含检索片段）与一道专家级选择题（SA-MCQ / MA-MCQ），输出正确选项字母，考察深层机制理解而非表面摘要匹配。",
+      "instructions": {
+        "input": "源论文全文（paper_content，约数万字符；另有 PDF 压缩包）及带 A–D 选项的专业问题；参考元数据附 relevant_passage 证据段。",
+        "output": "单选或多选选项字母（如 B）。",
+        "environment": "支持整篇长上下文直读或 RAG 检索模式；原论文报告朴素 RAG 与部分思考模式有时反而因噪声检索或过度思考降低准确率。"
+      },
+      "dataset": {
+        "summary": "HF 仓库 KangKang625/ELAIPBench（固定修订 83bf09a83de9b6919190d6a26e51b0ca5a129d26）以单文件 JSONL 提供 403 题，并附 380 MB 论文 PDF 包。",
+        "scale": [
+          "403 道专家标注选择题（单文件 elabench.jsonl，test split），覆盖 137 篇 ML / CV / NLP 论文"
+        ],
+        "splits": [
+          "全部 403 题置于单一 test split，另称部分子集用于 CCKS 2025 天池竞赛。"
+        ],
+        "fields": [
+          "paper_id",
+          "question_type",
+          "question",
+          "answer",
+          "relevant_passage",
+          "paper_content"
+        ],
+        "files": [
+          "elabench.jsonl（28.8 MB）",
+          "papers.zip（380.3 MB）",
+          "dataset_info.json"
+        ]
+      },
+      "requirements": [
+        "公开免登录下载；注意 HF datasets-server 在线 parquet 转换因 UTF-8 字节 0xd0 异常失败，须直接读取原 elabench.jsonl。"
+      ],
+      "reuse": {
+        "license": "HF 数据卡标注 MIT License，但该许可仅涵盖作者自编问题与标注，不覆盖上游 ACL/arXiv 原论文全文与 PDF 版权。",
+        "scope": "本站暂以低优先研究观察卡收录，仅作原创中文案例机制与标注疑点说明，绝不镜像 paper_content 或 papers.zip。",
+        "boundaries": [
+          "严禁将 MIT 许可外推至 ACL Anthology 等受版权保护的原论文全文（例如首行源文标有 ©2024 Association for Computational Linguistics）。"
+        ]
+      },
+      "examples": "已直读 HF 固定修订 83bf09a8 的 elabench.jsonl 第 1 行（paper_id \"0\"），以 case-study 概述题型结构并披露实体错标疑点，不镜像论文全文。",
+      "scoring": {
+        "name": "Accuracy",
+        "description": "按选择题选项与标准答案精确匹配计算准确率；原论文报告前沿模型最高仅约 39.95%，arXiv:2612.33016 表 2 中 Codex 为 45.2、AgentSPEX 为 45.7。"
+      },
+      "limits": [
+        {
+          "text": "显著标注质量疑点（首行实证）：elabench.jsonl 首行（paper_id \"0\"）题面与选项 B 将模型写作 llama1 并对比 Finnish（芬兰语），但同条 78,652 字符 paper_content 实测含 Llama-2 49 次、llama1/Llama-1 为 0 次、Finnish 为 0 次，且 relevant_passage 仅提俄/德/法语。作为仅 403 题的专家基准，需待作者全面复核纠错。",
+          "refs": [
+            "s2"
+          ]
+        },
+        {
+          "text": "目前仍为 arXiv 预印本（2025-10），外部可见采用主要为 CCKS 2025 区域赛事与 arXiv:2612.33016，尚缺顶会正式录用及主流国际前沿模型报告背书。",
+          "refs": [
+            "s1",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "text": "HF 数据集在线预览 API（datasets-server）因编码字节异常报错，无法直接浏览行记录。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实查纠偏：HF 数据卡元信息 size_categories 误标 1K<n<10K，dataset_info.json 与 README 确为 403 题。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}

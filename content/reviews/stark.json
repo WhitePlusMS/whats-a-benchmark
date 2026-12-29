@@ -1,0 +1,192 @@
+{
+  "benchmarkId": "stark",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "e33df4ad081c9abc3199fc86d73cda17b283f610d08e1e17dcc552413f93fa8f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让检索系统同时利用节点文本描述和多跳关系图边，从电商商品、学术论文或生物医学知识库里找出符合复合条件的实体集合。",
+        "task": "面对融合文本属性与多跳关系约束的自然语言查询，从半结构化知识库（SKB）返回排序后的目标实体节点 ID 列表。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2404.13207",
+          "https://stark.stanford.edu/"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2404.13207（NeurIPS 2024 D&B）摘要与 stark.stanford.edu 主页",
+        "finding": "STaRK 评测系统在融合文本属性与图关系的半结构化知识库（SKB）上的联合检索能力。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2404.13207",
+        "https://stark.stanford.edu/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言复合检索查询及对应的半结构化知识库（Amazon、MAG 或 PrimeKG）。",
+        "output": "按相关性排序的候选节点 ID 列表或集合。",
+        "environment": "支持向量检索、稀疏检索、GraphRAG、多步工具调用或 coding agent 等多种检索管道，可经 stark-qa pip 包加载。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2404.13207",
+          "https://github.com/snap-stanford/STaRK/tree/b246b9490b1dc216892ce78303140014506932c1",
+          "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md"
+        ]
+      },
+      "observed": {
+        "location": "GitHub snap-stanford/STaRK（b246b94）README 与 HF 88269e2 README Downstream Task",
+        "finding": "输入自然语言复合查询与对应 SKB（Amazon/MAG/PrimeKG），输出按相关性排序的候选节点 ID，兼容 stark-qa 包与 GraphRAG 管线。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2404.13207",
+        "https://github.com/snap-stanford/STaRK/tree/b246b9490b1dc216892ce78303140014506932c1",
+        "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "涵盖 Amazon（电商）、MAG（学术）与 PrimeKG（精准医疗）三大知识库，每库含合成查询及人工撰写评估集。",
+        "disclosure": "complete",
+        "scale": [
+          "3 个半结构化知识库，每个包含约 9,000 至 14,000 条合成查询及独立人工生成评测集。",
+          "固定版 PrimeKG test.index 共 2,801 条测试索引记录；arXiv:2612.33016 仅抽取 PrimeKG 700 题评测。"
+        ],
+        "splits": [
+          "每个知识库分 synthesized_all_split（按官方 train/val/test 索引切分）与人工评测集 humen_generated_eval（原数据卡拼写如此）。"
+        ],
+        "fields": [
+          "id、query、answer_ids（目标知识库节点 ID 列表）。"
+        ],
+        "files": [
+          "qa/{amazon,mag,prime}/stark_qa/stark_qa.csv、stark_qa_human_generated_eval.csv 与 split/test.index。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2404.13207",
+          "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md",
+          "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/stark_qa/stark_qa.csv",
+          "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/split/test.index"
+        ]
+      },
+      "observed": {
+        "location": "HF 88269e2 README Benchmarking 与实读 qa/prime/split/test.index",
+        "finding": "三库各有约 9k–14k 合成查询及 humen_generated_eval 人工查询集；实测 PrimeKG test.index 共 2,801 行，arXiv:2612.33016 表 2 仅评 700 题。",
+        "scaleNumbers": [
+          "3",
+          "9000",
+          "14000",
+          "2801",
+          "2612.33016",
+          "700"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2404.13207",
+        "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md",
+        "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/stark_qa/stark_qa.csv",
+        "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/split/test.index"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "可通过 Hugging Face 或 stark-qa 包免审批获取查询与索引文件；知识库图谱按官方说明自动下载。"
+        ],
+        "url": "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md",
+        "sourceUrls": [
+          "https://github.com/snap-stanford/STaRK/tree/b246b9490b1dc216892ce78303140014506932c1",
+          "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF api/datasets/snap-stanford/stark（gated=False）及 GitHub README",
+        "finding": "查询 CSV、划分索引与知识库均公开免审批获取。"
+      },
+      "evidence": [
+        "https://github.com/snap-stanford/STaRK/tree/b246b9490b1dc216892ce78303140014506932c1",
+        "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "STaRK 代码仓库为 MIT，Hugging Face 数据卡标注 CC BY 4.0。",
+        "scope": "本站仅作任务说明与 PrimeKG 单条查询记录节选（promptOrigin: editorial），不镜像知识库或全量查询。",
+        "boundaries": [
+          "数据卡 CC BY 4.0 不得笼统外推至上游 Amazon、Microsoft Academic Graph (MAG) 或 PrimeKG 的原始文本与元数据许可。",
+          "商业使用前需单独核查各上游知识库来源条款。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md",
+          "https://raw.githubusercontent.com/snap-stanford/STaRK/b246b9490b1dc216892ce78303140014506932c1/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "GitHub b246b94 LICENSE（MIT）与 HF 88269e2 README（cc-by-4.0）",
+        "finding": "代码仓为 MIT，数据卡为 CC BY 4.0；因上游 Amazon/MAG/PrimeKG 各自权利未统一覆盖，本站保守设为 restricted。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/snap-stanford/stark/blob/88269e23e90587f99476c5dd74e235a0877e69be/README.md",
+        "https://raw.githubusercontent.com/snap-stanford/STaRK/b246b9490b1dc216892ce78303140014506932c1/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示 PrimeKG 测试索引包含的 id=6517 真实生物医学多跳查询与 4 个目标节点 ID。",
+        "url": "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/stark_qa/stark_qa.csv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/stark_qa/stark_qa.csv",
+          "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/split/test.index"
+        ]
+      },
+      "observed": {
+        "location": "HF 88269e2 qa/prime/stark_qa/stark_qa.csv id=6517 与 test.index",
+        "finding": "实查 id=6517 存在于 test.index（2,801 行），对应药物 Travoprost 多跳查询与 answer_ids [56241, 55842, 56174, 56263]。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/stark_qa/stark_qa.csv",
+        "https://huggingface.co/datasets/snap-stanford/stark/raw/88269e23e90587f99476c5dd74e235a0877e69be/qa/prime/split/test.index"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Hit@1 / Hit@5 / Recall@20 / MRR",
+        "description": "按检索系统返回的实体节点排序与真实 answer_ids 集合比对，报告 Hit@1、Hit@5、Recall@20 及 MRR 等排序指标；不同子库与查询源（合成测试集 vs 人工查询集）分别计分。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2404.13207",
+          "https://huggingface.co/spaces/snap-stanford/stark-leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2404.13207 评测指标节与 stark-leaderboard Space",
+        "finding": "官方使用 Hit@1、Hit@5、Recall@20 与 MRR 评估排序节点 ID 命中质量，指标均越高越好。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2404.13207",
+        "https://huggingface.co/spaces/snap-stanford/stark-leaderboard"
+      ],
+      "reason": null
+    }
+  ]
+}

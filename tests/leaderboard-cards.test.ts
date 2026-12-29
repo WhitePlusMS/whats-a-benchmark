@@ -78,10 +78,10 @@ test("Factory EII 把通过率与 credits 设为 mixed，成员题使用官方�
   assert.match(entry.sampleAccess.url ?? "", /vllm-deepseek-streaming/);
 });
 
-test("Harness Leaderboard 用 composition 连接两个上游，并更新到 v0.1.22", () => {
+test("Harness Leaderboard 用 composition 连接两个上游，并更新到 v0.1.24", () => {
   const entry = card("harness-leaderboard");
-  assert.equal(entry.version, "v0.1.22（2026-12-23）");
-  assert.equal(entry.releaseDate, "2026-12-23");
+  assert.equal(entry.version, "v0.1.24（2026-12-25；2026-12-29 v0.1.25 仅增 /lite，主榜不变）");
+  assert.equal(entry.releaseDate, "2026-12-25");
   assert.equal(entry.sampleSet, undefined);
   assert.equal(entry.sampleAccess.status, "official");
   assert.ok(entry.composition);
@@ -92,7 +92,7 @@ test("Harness Leaderboard 用 composition 连接两个上游，并更新到 v0.1
   assert.equal(entry.composition.totalWeight, 2);
   assert.equal(entry.composition.items.reduce((sum, item) => sum + item.weight, 0), 2);
   assert.match(entry.dataProfile.scale.join(" "), /108 题/);
-  assert.match(entry.dataProfile.scale.join(" "), /25 个公开 harness/);
+  assert.match(entry.dataProfile.scale.join(" "), /29 个公开 harness/);
   assert.match(entry.dataProfile.scale.join(" "), /7 个模型/);
 });
 

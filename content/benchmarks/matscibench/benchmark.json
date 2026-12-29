@@ -1,0 +1,220 @@
+{
+  "id": "matscibench",
+  "name": "MatSciBench",
+  "publisher": "UCLA / Virginia Tech 等（Zhang / Wang 团队）",
+  "aliases": [
+    "MatSciBench: Benchmarking Materials Science Reasoning"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "ai4s",
+  "status": "published",
+  "brandIds": [
+    "ucla",
+    "upenn"
+  ],
+  "order": 622,
+  "year": 2025,
+  "releaseDate": "2025-10-14",
+  "verifiedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "%",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2510.12171",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/JunkaiZ/MatSciBench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/Jun-Kai-Zhang/MatSciBench",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s2",
+      "s1"
+    ],
+    "scoring": [
+      "s3",
+      "s4"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s1"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "compmat-bench",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "entryId": "matbench-discovery",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "tags": [
+        "材料科学",
+        "AI4S",
+        "多模态推理",
+        {
+          "ref": "multi-step-reasoning"
+        }
+      ],
+      "subtitle": "源自大学教材的材料科学定量、符号与多模态解题基准",
+      "version": "KDD '26 录用版（HF 修订 a8ddd710 / GH 042be285）",
+      "sourceLabels": {
+        "s1": "arXiv:2510.12171 - MatSciBench 论文（KDD '26）",
+        "s2": "Hugging Face - JunkaiZ/MatSciBench（a8ddd710）",
+        "s3": "GitHub - Jun-Kai-Zhang/MatSciBench 评测代码（042be285）",
+        "s4": "arXiv:2612.33016 - 通用编码智能体对比（表 2 仅用 244 题子集）"
+      },
+      "summary": "从多本本科与研究生材料科学教材整理 1,340 道定量、符号公式与带图选择题，覆盖 6 大主题与 31 个子领域并附逐步参考解答。",
+      "task": "依据英文材料科学题干及可选教材配图，完成计算、公式推导或选择作答，返回带单位的数值、符号表达式或选项。",
+      "instructions": {
+        "input": "一道大学材料科学问题（含 LaTeX 公式；其中 315 题含图表/示意图 image 字段）。",
+        "output": "数值/元组（附 unit 单位约束）、数学公式或多项选择答案，评测器支持基础提示、工具增强、自纠错与自一致性策略。",
+        "environment": "支持纯文本与多模态评测；数值题采用规则容限判分，符号公式题采用可选 LLM 裁判判分。"
+      },
+      "dataset": {
+        "summary": "HF 数据集 JunkaiZ/MatSciBench（固定修订 a8ddd710ba59818709b20f0e9cfc984aaa7a7f81）单文件 MatSciBench.parquet 实测 1,340 行（约 27.9 MB 下载体积）。",
+        "scale": [
+          "1,340 道大学材料科学题（test split 实测 1,340 行），论文报告覆盖 6 大主类、31 个子领域及 315 道带图多模态题"
+        ],
+        "splits": [
+          "全部 1,340 题置于单一 test split，按 difficulty_level、primary_category 与 type（如 NUM）细分。"
+        ],
+        "fields": [
+          "qid",
+          "type",
+          "question",
+          "image",
+          "solution",
+          "answer",
+          "unit",
+          "notes",
+          "number_of_answers",
+          "difficulty_level",
+          "primary_category",
+          "source",
+          "original_qid"
+        ],
+        "files": [
+          "MatSciBench.parquet"
+        ]
+      },
+      "requirements": [
+        "公开免登录访问；但数据集与代码仓库均未提供独立 LICENSE 文件，原题源自商业教材。"
+      ],
+      "reuse": {
+        "license": "许可冲突与缺位：arXiv 论文页（2510.12171）标 CC BY 4.0，但实查 HF 数据卡（a8ddd710）未填写 license 字段且 GitHub 仓库（042be285）/LICENSE 返回 HTTP 404。",
+        "scope": "本站暂以低优先观察卡收录，仅作原创中文解题结构概述并外链官方页面，严禁镜像原商业教材题干、完整解析或插图。",
+        "boundaries": [
+          "即使论文自身声明 CC BY 4.0，也无法覆盖其题源商业教材（如 Callister、Shackelford、Fried 等）的原始版权与配图权利。"
+        ]
+      },
+      "examples": "已直读 HF 修订 a8ddd710 第 0 行（Polymer_Science_and_Technology_Fried_Example 1.1），出于商业教材版权审慎，仅以 case-study 概述数值关系与答案。",
+      "scoring": {
+        "name": "Accuracy（规则判分 + 可选公式 LLM 裁判）",
+        "description": "数值答案按容限规则判分，公式类答案支持可选 LLM judge；arXiv:2612.33016 表 2 的 244 题子集上双方均得 78.7。"
+      },
+      "limits": [
+        {
+          "text": "arXiv:2612.33016 表 2 仅抽取 244 题子集（双方 78.7），不可等同 1,340 题全量结果（含 315 道多模态图题）。",
+          "refs": [
+            "s4",
+            "s2"
+          ]
+        },
+        {
+          "text": "商业教材版权风险高：题目直接标明 source 与 original_qid（例题取自 Fried、Callister 等教材），且预训练语料可能已包含部分经典教材例题，存在记忆污染与再分发限制。",
+          "refs": [
+            "s2",
+            "s1"
+          ]
+        },
+        {
+          "text": "目前除 KDD '26 录用与 arXiv:2612.33016 外，尚未形成主流前沿模型发布会的广泛独立采用。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实查纠偏：arXiv:2510.12171 论文页面挂 CC BY 4.0 图标（仅涵盖论文 PDF 本身）；HF JunkaiZ/MatSciBench 数据卡 license 字段为空、GitHub main/LICENSE 返回 HTTP 404，因此数据集与代码本身并无独立明确许可文件。",
+          "refs": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "compmat-bench": {
+          "label": "同领域不同形态",
+          "detail": "CompMat-Bench 考计算材料学模拟输入准备与结果分析，贴近科研工作流；MatSciBench 偏大学教材定量与多模态解题。"
+        },
+        "matbench-discovery": {
+          "label": "同领域不同形态",
+          "detail": "Matbench Discovery 考晶体结构热力学稳定性预测（第一性原理 ML 榜单）；MatSciBench 考教材公式与概念题。"
+        }
+      }
+    }
+  }
+}

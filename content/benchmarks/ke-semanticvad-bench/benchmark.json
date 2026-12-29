@@ -1,0 +1,225 @@
+{
+  "id": "ke-semanticvad-bench",
+  "status": "published",
+  "name": "SemanticVAD Bench（KE-Team）",
+  "publisher": "KE-Team（测试集上游源自 Tencent AI Lab 论文 2502.14145v1）",
+  "aliases": [
+    "SemanticVAD-Dataset",
+    "KE-SemanticVAD",
+    "SemanticVAD testset_4400"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "ke-team"
+  ],
+  "order": 30470,
+  "year": 2025,
+  "releaseDate": "2025-03-25",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset",
+      "role": "access"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/abs/2502.14145v1",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2610.04400v1",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s2",
+      "s4"
+    ],
+    "instructions": [
+      "s2",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "scoring": [
+      "s2",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s1",
+      "refs": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "turnbench",
+      "refs": [
+        "s2"
+      ]
+    },
+    {
+      "entryId": "easy-turn-testset",
+      "refs": [
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "纯文本对话历史的语义轮次判定",
+      "tags": [
+        "轮次切换",
+        "纯文本对话",
+        "对话状态",
+        {
+          "ref": "evaluation-data"
+        }
+      ],
+      "version": "HF b5b536e9（testset_4400.json · 存在标签计数冲突）",
+      "sourceLabels": {
+        "s1": "HF 数据集入口（KE-Team/SemanticVAD-Dataset）",
+        "s2": "固定版本 README（b5b536e9）",
+        "s3": "testset_4400.json 原始测试文件（b5b536e9）",
+        "s4": "上游论文 Tencent（2502.14145v1）",
+        "s5": "XTurnix 论文（外部采用，4,391 条口径）"
+      },
+      "summary": "纯文本多轮语义轮次检测集（无音频）：输入对话历史与当前角色，判完成、未完、打断或附和；实测存在多处标签冲突。",
+      "task": "依据纯文本对话上下文与当前发言状态，在 human 发言时判别 <完成>/<未完>，在 agent 发言时判别 <打断>/<附和>（不依赖声学停顿或语调）。",
+      "instructions": {
+        "input": "多轮人机对话历史文本 dialog（Human/Agent 轮次）及当前发言方标识（不包含音频文件）。",
+        "output": "四类控制标签之一：<完成>、<未完>、<打断> 或 <附和>；实测数据集中另有 9 条 <uncertain>。",
+        "environment": "离线纯文本分类评测；注意使用外层 label 字段评测时，须说明是否剔除 9 条 <uncertain>（4,400 − 9 = 4,391）。"
+      },
+      "dataset": {
+        "summary": "testset_4400.json 含 4,400 条纯文本记录（中文 4,000、英文 400），上游标明来自 Tencent 论文 2502.14145v1 并经 Qwen2.5-72B-Instruct 重标校验；实际计数与 README 严重冲突。",
+        "scale": [
+          "testset_4400.json 实计 4,400 条（中文 4,000、英文 400）：<完成> 1,100、<未完> 1,100、<打断> 1,607、<附和> 584、<uncertain> 9；剔除 uncertain 后四类共 4,391 条。"
+        ],
+        "splits": [
+          "仓库另有 trainset_15000.json（15,000 条训练样本）；测试集分中文 4,000 条（1,000/1,000/1,482/509/9）与英文 400 条（100/100/125/75/0）。"
+        ],
+        "fields": [
+          "dialog（含 speaker 与 text，末行含原 VAD 标签）、source、lang、type、label（重标后的外层标签）。"
+        ],
+        "files": [
+          "testset_4400.json（2,182,609 B）、trainset_15000.json（18,845,405 B）与 README.md。"
+        ]
+      },
+      "requirements": [
+        "Hugging Face 仓库公开免登录下载；引用测试集时请同时注明上游 Tencent 论文 2502.14145v1 及实际采用的标签字段与子集数。"
+      ],
+      "reuse": {
+        "license": "HF 数据卡标 Apache-2.0，但测试集上游源自 Tencent 论文且训练集融合 MagicData-RAMC、CANDOR 与 Ke-SpeechChat；上游测试集与语料各自授权边界未逐项清权。",
+        "scope": "本站仅整理协议说明、冲突实测统计及 row 0/2200/3303 的脱敏任务概述（不含参考标签泄露），不镜像完整 JSON 文件。",
+        "boundaries": [
+          "本评测纯属文本语义分类（无音频），严禁归入 speech-asr 或与含声学线索的语音轮次成绩直接混比。",
+          "不将 HF 仓库 Apache-2.0 标签外推至上游 Tencent 测试集及 MagicData-RAMC/CANDOR 等融合语料。"
+        ]
+      },
+      "examples": "可经下方固定修订链接打开 testset_4400.json 核查 row 0、row 2200、row 3303 等纯文本记录及标签重标差异；本站仅做任务概述。",
+      "scoring": {
+        "name": "四分类准确率 / 精确率 / 召回率 / F1（剔除 uncertain 或全量需明示）",
+        "description": "将模型预测的控制标签与金标比对（越高越好）。外部采用如 XTurnix（2610.04400v1）仅计 4,391 条有效四类（4,400 − 9 uncertain），且中文与英文分布严重不均（打断 1,607 vs 附和 584）。"
+      },
+      "limits": [
+        {
+          "text": "严重标签冲突：README 宣称测试集“每类各 1,100 条”，但实读 testset_4400.json 外层 label 为 完成 1,100 / 未完 1,100 / 打断 1,607 / 附和 584 / uncertain 9（4,391 + 9 = 4,400）；且有 516 条内层 dialog[-1] 原 VAD 标签（<附和>）与外层 Qwen2.5-72B-Instruct 重标结果（507 条变 <打断> + 9 条变 <uncertain>）直接冲突。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "无音频输入，完全缺失语调、停顿时长、呼吸与声学重叠信息，无法代表真实语音端到端轮次判断能力。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "KE-Team 属于二次重标托管方（上游源自 Tencent 论文 2502.14145v1），当前外部采用主要见于 XTurnix、TurnSense 等轻量轮次模型报告，且在站内轮次赛道已较拥挤，列为低优先参考。",
+          "refs": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实地下载并全量统计固定修订 b5b536e9 的 testset_4400.json（4,400 条）：lang={'中文': 4000, 'en': 400}，source={'Tencent': 4400}，label={'<完成>': 1100, '<未完>': 1100, '<打断>': 1607, '<附和>': 584, '<uncertain>': 9}，内/外标签不一致 516 条（如 row 3300 用户说“我喜欢周末吃披萨”，dialog[-1] 为 <附和> 而外层 label 为 <打断>）。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "分类说明：因完全不含音频，绝不放入 speech-asr；归入 multimodal/understanding 与站内轮次控制族邻近并显著标注“纯文本无音频”。待确定品牌时请区分 KE-Team 与上游 Tencent。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        }
+      ],
+      "relations": {
+        "turnbench": {
+          "label": "对照基准（双声道真实音频）",
+          "detail": "TurnBench v2 在真实双声道音频上做帧级 EOT/INT 概率 ROC-AUC；SemanticVAD 仅基于文本历史做离线分类。"
+        },
+        "easy-turn-testset": {
+          "label": "对照基准（中文语音四态）",
+          "detail": "Easy Turn Testset 输入真实或合成中文语音 WAV；SemanticVAD 不输入任何音频，且存在标签计数冲突。"
+        }
+      }
+    }
+  }
+}

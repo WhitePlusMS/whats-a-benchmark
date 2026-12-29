@@ -19,8 +19,8 @@
   "order": 1500,
   "year": 2025,
   "releaseDate": "2025-03-06",
-  "verifiedAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -88,6 +88,16 @@
       "id": "s12",
       "url": "https://huggingface.co/datasets/kyutai/interactivity-alignment-samples",
       "role": "data"
+    },
+    {
+      "id": "s13",
+      "url": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/main/v3/benchmark_data_v2.json",
+      "role": "data"
+    },
+    {
+      "id": "s14",
+      "url": "https://raw.githubusercontent.com/DanielLin94144/Full-Duplex-Bench/main/v3/evaluate_pass_rate.py",
+      "role": "code"
     }
   ],
   "evidence": {
@@ -175,7 +185,9 @@
         "s9": "作者现行数据入口、许可及各版本任务",
         "s10": "BetterUp · v1 CANDOR 子集（需要申请）",
         "s11": "Kyutai 独立复测 · v1 合成停顿样例目录",
-        "s12": "Kyutai 复测数据说明 · 用户与模型双轨音频"
+        "s12": "Kyutai 复测数据说明 · 用户与模型双轨音频",
+        "s13": "v3 场景定义（ecommerce_02、travel_09、travel_19）",
+        "s14": "v3 二值 Pass@1 评分源码（evaluate_pass_rate.py）"
       },
       "summary": "放一段用户说话的录音，看 AI 会不会在句中停顿处抢话、该附和时附和、用户说完及时接上，被打断后能否回到正题。",
       "task": "在可重叠的双向语音互动中评估暂停、反馈、轮次转换及用户打断等行为。",
@@ -255,6 +267,14 @@
           "refs": [
             "s12",
             "s11"
+          ]
+        },
+        {
+          "text": "2026-12-29 增补 v3（独立协议，不覆盖现 v1 case-study.json 与 evaluations/）：经核官方 v3 benchmark_data_v2.json（s13，100 条示例/79 场景），ecommerce_02 为 easy 无不流畅商品检索（search_products: wireless headphones, max_price 100），travel_09 为 medium 目的地自纠（Paris→Berlin，9 月 10 日），travel_19 为 hard 目的地+日期双重自纠与状态回滚（Rome Jun 1→Milan Jun 3）。另发现评分口径差异：论文（s5）§4 称 Pass@1 同时要求“all three conditions”且 §6.4 指 Gemini Live 3.1 有 3 例工具与参数全对但无语音输出导致潜在 Pass@1 损失；但官方源码 evaluate_pass_rate.py（s14）仅检查 tool_selection（召回+精确）与 argument_accuracy 两项二值条件，不含语音回复质量判定。",
+          "refs": [
+            "s5",
+            "s13",
+            "s14"
           ]
         }
       ],

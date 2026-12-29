@@ -1,0 +1,212 @@
+{
+  "id": "gigaspeech",
+  "status": "published",
+  "name": "GigaSpeech",
+  "publisher": "SpeechColab",
+  "aliases": [
+    "GigaSpeech-Cleaned",
+    "GigaSpeech 1.0.0"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "speechcolab"
+  ],
+  "order": 618,
+  "year": 2021,
+  "releaseDate": "2021-07-05",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "primaryMetricId": "primary",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2106.06909",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/SpeechColab/GigaSpeech",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://raw.githubusercontent.com/SpeechColab/GigaSpeech/main/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=gigaspeech_cleaned&split=test&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+      "role": "leaderboard"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s4",
+      "s5"
+    ],
+    "scoring": [
+      "s1",
+      "s6"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "partial",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s2"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "open-asr-leaderboard",
+      "type": "parent",
+      "refs": [
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "entryId": "voxpopuli",
+      "type": "comparison",
+      "refs": [
+        "s1",
+        "s6"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "播客、有声书与视频多领域英文识别",
+      "tags": [
+        {
+          "ref": "speech-recognition"
+        },
+        {
+          "ref": "english"
+        },
+        "播客与视频",
+        "经典基线"
+      ],
+      "version": "GigaSpeech 1.0.0（Interspeech 2021）；另对照 Open ASR GigaSpeech-Cleaned",
+      "sourceLabels": {
+        "s1": "GigaSpeech 原始论文（arXiv:2106.06909）",
+        "s2": "SpeechColab 官方仓库",
+        "s3": "仓库 Apache 2.0 许可（仅代码与脚本）",
+        "s4": "Open ASR 聚合镜像固定版本",
+        "s5": "gigaspeech_cleaned/test 第 0 行",
+        "s6": "Open ASR Leaderboard 官方榜"
+      },
+      "summary": "覆盖有声书、播客与 YouTube 的大规模多领域英文语音语料，补足朗读与多人会议之间的自发网络口语评测场景。",
+      "task": "输入来自有声书、播客或视频的英文语音片段，输出英文转写文本并评估归一化词错误率（WER）。",
+      "instructions": {
+        "input": "16 kHz 英文多领域音频片段（含自然语速与口语插入词）。",
+        "output": "对应英文逐词转写文本。",
+        "environment": "离线语音识别评测；须区分原始人工标注测试集与 Open ASR 的 GigaSpeech-Cleaned 清洗子集。"
+      },
+      "dataset": {
+        "summary": "XL 训练全集含 10,000 小时带转写音频，标准人工标注 test 约 40.3 小时；Open ASR 榜单使用 GigaSpeech-Cleaned 评测切分。",
+        "scale": [
+          "XL 规模达 10,000 小时已转写英文音频，标准 test 测试集约 40.3 小时（另有 XS/S/M/L 等分级训练子集）。"
+        ],
+        "splits": [
+          "原始语料提供分级训练集与人工精标 dev/test；Open ASR 镜像使用经清洗过滤的 gigaspeech_cleaned/test。"
+        ],
+        "fields": [
+          "id、dataset、audio（16 kHz）、audio_length_s、text。"
+        ],
+        "files": [
+          "SpeechColab 官方获取表单与脚本仓库；hf-audio/open-asr-leaderboard 的 gigaspeech_cleaned 配置。"
+        ]
+      },
+      "requirements": [
+        "完整原版需通过 SpeechColab 官方仓库填写表单申请；Open ASR 公开镜像可直接访问清洗测试子集。"
+      ],
+      "reuse": {
+        "license": "官方 GitHub 仓库代码与脚本使用 Apache 2.0 许可，但该许可不覆盖抓取自播客与 YouTube 的上游录音版权。",
+        "scope": "本站按受限许可登记，仅提供中文任务概述、官方链接与单条播客片段文字定位，不镜像任何音频。",
+        "boundaries": [
+          "严禁将代码仓 Apache 2.0 外推为音视频再发布权；商业使用须另核上游素材权利。"
+        ]
+      },
+      "examples": "案例解读引用 gigaspeech_cleaned/test 第 0 行（POD1000000005_S0000339，约 22.03 秒播客片段），原声须通过官方 Viewer 收听。",
+      "scoring": {
+        "name": "词错误率（WER）",
+        "description": "按参考转写统计替换、删除与插入词数之和除以参考词数，越低越好。GigaSpeech-Cleaned 与原版 test 的过滤和文本归一化口径不同，跨报告对比须注明。"
+      },
+      "limits": [
+        {
+          "text": "上游音频源自公开网络播客、视频及有声书，存在潜在训练集污染风险与第三方版权约束。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "Open ASR 的 GigaSpeech-Cleaned 成绩不能直接与原始 GigaSpeech test 论文成绩混比。",
+          "refs": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "relations": {
+        "open-asr-leaderboard": {
+          "label": "母榜成员",
+          "detail": "GigaSpeech-Cleaned 是 Open ASR Leaderboard 默认核心英文公开列之一，仍有明显区分余量。"
+        },
+        "voxpopuli": {
+          "label": "领域对照",
+          "detail": "VoxPopuli 聚焦欧洲议会正式发言；GigaSpeech 侧重播客与网络视频等非正式英文多领域语料。"
+        }
+      }
+    }
+  }
+}

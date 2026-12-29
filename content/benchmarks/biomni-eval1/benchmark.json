@@ -1,0 +1,206 @@
+{
+  "id": "biomni-eval1",
+  "name": "Biomni-Eval1",
+  "publisher": "Stanford SNAP（Biomni 研究团队）",
+  "aliases": [
+    "Biomni Eval1",
+    "biomni/Eval1"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "ai4s",
+  "status": "published",
+  "brandIds": [
+    "stanford-university"
+  ],
+  "order": 614,
+  "year": 2025,
+  "releaseDate": "2025-05-30",
+  "verifiedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "%",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.05.30.656746v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/biomni/Eval1",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/snap-stanford/Biomni",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/snap-stanford/Biomni/77488682d7f687486742a19f5177a1ea37cfb698/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s2",
+      "s3"
+    ],
+    "dataset": [
+      "s2"
+    ],
+    "scoring": [
+      "s2",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "labbench2",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "tags": [
+        "生物医学",
+        "AI4S",
+        {
+          "ref": "agents"
+        },
+        {
+          "ref": "tool-use"
+        }
+      ],
+      "subtitle": "覆盖 GWAS、CRISPR、罕见病诊断与生物检索的科研智能体评测",
+      "version": "bioRxiv 2025 预印本配套集（HF 修订 51f97feb）",
+      "sourceLabels": {
+        "s1": "bioRxiv 10.1101/2025.05.30.656746v1 - Biomni 预印本",
+        "s2": "Hugging Face - biomni/Eval1 数据集（51f97feb）",
+        "s3": "GitHub - snap-stanford/Biomni 框架与评测脚本",
+        "s4": "GitHub - Biomni Apache-2.0 LICENSE 原文",
+        "s5": "arXiv:2612.33016 - 通用编码智能体对比（表 2 仅用 203 题子集）"
+      },
+      "summary": "斯坦福 SNAP 团队随通用生物医学智能体 Biomni 发布的 433 题评测集，覆盖 10 类科研任务并采用无模型裁判的确定性二值评分。",
+      "task": "结合领域知识、生物数据库检索与代码分析完成单轮生物医学任务，包括因果基因定位、变异优先级排序、基因筛选、罕见病 OMIM 诊断、CRISPR 递送选择以及生物问答。",
+      "instructions": {
+        "input": "一道英文生物医学任务提示（如 GWAS 候选位点/基因列表、患者 HPO 表型 ID + Ensembl 基因 ID 或 CRISPR 细胞类型描述）及规定输出格式。",
+        "output": "按子任务要求提交精确基因符号、rs 变异 ID、字母选项或包含 disease_name/OMIM_ID 或 causal_gene 的 JSON 字符串。",
+        "environment": "通过 biomni Python 包（BiomniEval1）调用评测；允许智能体在受控环境中调用生物工具、数据库与 Python 代码，不同工具箱与数据库版本会影响可复现性。"
+      },
+      "dataset": {
+        "summary": "HF 数据集 biomni/Eval1（固定修订 51f97feb9e377fac7384faae49046bc067283c38）全量共 433 条，均置于 HF test split 内，并由列 split 区分内部 val/test。",
+        "scale": [
+          "433 道生物医学任务，涵盖 10 类子任务：crispr_delivery 10、gwas_causal_gene_gwas_catalog 50、gwas_causal_gene_opentargets 50、gwas_causal_gene_pharmaprojects 50、gwas_variant_prioritization 43、lab_bench_dbqa 50、lab_bench_seqqa 50、patient_gene_detection 50、rare_disease_diagnosis 30、screen_gene_retrieval 50"
+        ],
+        "splits": [
+          "HF 外层仅 1 个 test split（433 行），行内 split 字段进一步标记 val 等研究阶段划分；调用 evaluate() 须使用 task_instance_id。"
+        ],
+        "fields": [
+          "instance_id",
+          "task_instance_id",
+          "prompt",
+          "task_name",
+          "split",
+          "answer"
+        ],
+        "files": [
+          "default/test parquet 数据文件"
+        ]
+      },
+      "requirements": [
+        "公开免登录访问，代码与评测器均基于 Apache 2.0 协议发布。"
+      ],
+      "reuse": {
+        "license": "Biomni GitHub 仓与 HF 数据卡均标注 Apache 2.0（仅覆盖 Biomni 自有代码与原创整合部分）。",
+        "scope": "本站仅收录并展示 Biomni 自建子任务（crispr_delivery 与 rare_disease_diagnosis）的真实样例，保留 Apache 2.0 许可全文。",
+        "boundaries": [
+          "433 题中有 100 题（lab_bench_dbqa 50 + lab_bench_seqqa 50）抽样衍生自初版 LAB-Bench（约 12.5% 代表子集），Apache 2.0 不自动覆盖上游 LAB-Bench 及相关外部生物数据库的原始条款。"
+        ]
+      },
+      "examples": "已避开衍生自 LAB-Bench 的 lab_bench_dbqa，直接从 HF 固定修订 51f97feb 选取 Biomni 自建的 crispr_delivery（instance_id 273）与 rare_disease_diagnosis（instance_id 243）两条真实题目。",
+      "scoring": {
+        "name": "Exact / Normalized Accuracy（二值确定性评分）",
+        "description": "无需 LLM-as-a-judge；基因符号、选项字母与 OMIM ID 等通过精确或大小写不敏感/格式归一化匹配给出 1.0 或 0.0 分。"
+      },
+      "limits": [
+        {
+          "text": "Biomni 原论文目前仍为 bioRxiv 预印本（2025-05-30），尚未正式见刊 Cell/Nature/Science 等同行评议期刊。",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "text": "arXiv:2612.33016 表 2 仅评测 203 题子集（S1-NexusAgent 86.2 vs Codex 79.3），不可直接等同 433 题全量结果。",
+          "refs": [
+            "s5",
+            "s2"
+          ]
+        },
+        {
+          "text": "100 条 lab_bench_* 任务与初版 LAB-Bench 同源，横向对比或汇总时须注明与其他生物科研题库的重叠边界。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "实查提示：HF 数据卡元信息 size_categories 误标为 1K<n<10K，但实测全量 test split 为 433 条。",
+          "refs": [
+            "s2"
+          ]
+        }
+      ],
+      "relations": {
+        "labbench2": {
+          "label": "同源前代关联",
+          "detail": "Biomni-Eval1 内含 100 道抽自初版 LAB-Bench（DbQA/SeqQA）的任务，而站内 LABBench2 为 2026 年新版（1,900 项，gated），两者时代与题集不同。"
+        }
+      }
+    }
+  }
+}

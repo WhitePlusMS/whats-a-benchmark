@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "scitab",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "861ac6bbc711bcf46d9e90174b259fc2b9bbb9b0e7e9832ad71bc02cb6ae8d24",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "从真实学术论文中提取表格与自然语言科学声明，要求模型通过数值、逻辑与跨行跨列组合推理判定声明为支持、反驳或信息不足。",
+        "task": "输入一张来自真实论文的结构化实验表格（含标题、列名、单元格数组）和一句关于实验结果的声明，输出三分类标签 supports / refutes / not enough info。",
+        "sourceUrls": [
+          "https://aclanthology.org/2023.emnlp-main.483/",
+          "https://arxiv.org/abs/2305.13186"
+        ]
+      },
+      "observed": {
+        "location": "ACL Anthology 2023.emnlp-main.483 与 arXiv:2305.13186 摘要",
+        "finding": "SciTAB 基于真实学术论文表格构建科学声明组合推理与三分类事实验证基准。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2023.emnlp-main.483/",
+        "https://arxiv.org/abs/2305.13186"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "论文名称、paper_id、表题（table_caption，原字段拼写 table_cpation 见 README）、列名列表、二维单元格值及待核查声明文本。",
+        "output": "三选一真值标签：supports（支持）、refutes（反驳）或 not enough info（信息不足）。",
+        "environment": "纯文本/结构化表格推理；多类前沿模型在复杂组合比较与“未明确提及即信息不足”边界上仍常出错。",
+        "sourceUrls": [
+          "https://aclanthology.org/2023.emnlp-main.483/",
+          "https://github.com/XinyuanLu00/SciTab"
+        ]
+      },
+      "observed": {
+        "location": "EMNLP 2023 论文 §2 与 XinyuanLu00/SciTab（217cfbd7）README",
+        "finding": "输入论文表格与科学声明，输出 supports / refutes / not enough info 三分类标签。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2023.emnlp-main.483/",
+        "https://github.com/XinyuanLu00/SciTab"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "GitHub 仓库（固定提交 217cfbd71ebf39ba26a0938f0d87a9fce560e0fe）在 dataset/sci_tab.json 提供专家核验数据。",
+        "disclosure": "complete",
+        "scale": [
+          "实测 sci_tab.json 共 1,224 条科学表格声明记录（论文正文表述为 1,225 条，相差 1 条）"
+        ],
+        "splits": [
+          "公开仓库以单文件 sci_tab.json 发布全部专家核验声明。"
+        ],
+        "fields": [
+          "paper",
+          "paper_id",
+          "table_caption",
+          "table_column_names",
+          "table_content_values",
+          "id",
+          "claim",
+          "label",
+          "table_id"
+        ],
+        "files": [
+          "dataset/sci_tab.json"
+        ],
+        "sourceUrls": [
+          "https://github.com/XinyuanLu00/SciTab",
+          "https://aclanthology.org/2023.emnlp-main.483/"
+        ]
+      },
+      "observed": {
+        "location": "GitHub XinyuanLu00/SciTab dataset/sci_tab.json（217cfbd7）实测计数",
+        "finding": "精确读取 JSON 数组共 1,224 条（较论文正文宣称的 1,225 条少 1 条）。",
+        "scaleNumbers": [
+          "1224",
+          "1225",
+          "1"
+        ]
+      },
+      "evidence": [
+        "https://github.com/XinyuanLu00/SciTab",
+        "https://aclanthology.org/2023.emnlp-main.483/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开免登录访问 GitHub 仓库下载 JSON。"
+        ],
+        "url": "https://github.com/XinyuanLu00/SciTab",
+        "sourceUrls": [
+          "https://github.com/XinyuanLu00/SciTab"
+        ]
+      },
+      "observed": {
+        "location": "GitHub XinyuanLu00/SciTab 仓库",
+        "finding": "公开免登录下载单文件 dataset/sci_tab.json。"
+      },
+      "evidence": [
+        "https://github.com/XinyuanLu00/SciTab"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "代码与标注仓库为 MIT 许可，但该许可不覆盖被引学术论文的原始表格版权。",
+        "scope": "本站仅作案例机制与数值摘述并外链官方仓库，不镜像完整源数据集或引述论文原表文件。",
+        "boundaries": [
+          "二次分发引用论文原表内容须单独遵循各原始论文/arXiv 许可条款。"
+        ],
+        "sourceUrls": [
+          "https://github.com/XinyuanLu00/SciTab",
+          "https://raw.githubusercontent.com/XinyuanLu00/SciTab/217cfbd71ebf39ba26a0938f0d87a9fce560e0fe/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "GitHub XinyuanLu00/SciTab LICENSE（217cfbd7）",
+        "finding": "仓库标注 MIT，但被引学术论文原表版权独立归属原作者/出版方，故标 restricted。"
+      },
+      "evidence": [
+        "https://github.com/XinyuanLu00/SciTab",
+        "https://raw.githubusercontent.com/XinyuanLu00/SciTab/217cfbd71ebf39ba26a0938f0d87a9fce560e0fe/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "因 MIT 仅涵盖仓库标注不覆盖被引论文原表版权，本站以 case-study 概述模式呈现真实记录 068fc4e5-d40c-4788-a5a7-bad858cbd7c7（arXiv:1904.10743v1 表 1）。",
+        "url": "https://github.com/XinyuanLu00/SciTab",
+        "sourceUrls": [
+          "https://github.com/XinyuanLu00/SciTab"
+        ]
+      },
+      "observed": {
+        "location": "dataset/sci_tab.json id 068fc4e5-d40c-4788-a5a7-bad858cbd7c7",
+        "finding": "已直读 arXiv:1904.10743v1 表 1 与 BoC/BoW/ASM 声明（标签 supports），按 official case-study 概述。"
+      },
+      "evidence": [
+        "https://github.com/XinyuanLu00/SciTab"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy / Macro-F1",
+        "description": "按三分类标签（supports / refutes / not enough info）与专家标注比对计算准确率或 Macro-F1；arXiv:2612.33016 表 2 的 306 题子集上 CoT+MIPROv2 为 72.9、Codex 为 71.9。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://aclanthology.org/2023.emnlp-main.483/",
+          "https://arxiv.org/abs/2612.33016"
+        ]
+      },
+      "observed": {
+        "location": "EMNLP 2023 论文实验节与 arXiv:2612.33016 表 2",
+        "finding": "三分类标签精确匹配计算 Accuracy / Macro-F1（306 题子集上 CoT+MIPROv2 72.9、Codex 71.9）。"
+      },
+      "evidence": [
+        "https://aclanthology.org/2023.emnlp-main.483/",
+        "https://arxiv.org/abs/2612.33016"
+      ],
+      "reason": null
+    }
+  ]
+}

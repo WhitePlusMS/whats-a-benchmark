@@ -1,0 +1,223 @@
+{
+  "id": "ffasr-leaderboard",
+  "status": "published",
+  "name": "FFASR Leaderboard（Far-field ASR）",
+  "publisher": "Hugging Face × Treble Technologies",
+  "aliases": [
+    "FFASR",
+    "Far-field ASR Leaderboard"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "hugging-face",
+    "treble"
+  ],
+  "order": 30221,
+  "year": 2026,
+  "releaseDate": "2026-09-30",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "primaryMetricId": "primary",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2609.38897v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/spaces/treble-technologies/ffasr",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/spaces/treble-technologies/ffasr/raw/6a89b7f05e35180ca2692ab573b50a1baef9741e/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/spaces/treble-technologies/ffasr/raw/6a89b7f05e35180ca2692ab573b50a1baef9741e/benchmark/dataset.py",
+      "role": "code"
+    },
+    {
+      "id": "s5",
+      "url": "https://www.treble.tech",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s4"
+    ],
+    "dataset": [
+      "s1",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  },
+  "disclosure": "not-public",
+  "access": {
+    "data": {
+      "status": "private",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s1"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "open-asr-leaderboard",
+      "type": "sibling",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "entryId": "wildasr",
+      "type": "comparison",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "entryId": "notsofar-1",
+      "type": "comparison",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "物理房间声学仿真与防污染远场语音识别榜",
+      "tags": [
+        {
+          "ref": "speech-recognition"
+        },
+        {
+          "ref": "robustness"
+        },
+        {
+          "ref": "leaderboard"
+        },
+        "远场混响"
+      ],
+      "version": "arXiv 2609.38897v1（2026-09-30）；Space 6a89b7f0（2026-12-22 更新）",
+      "sourceLabels": {
+        "s1": "FFASR 原始论文（arXiv:2609.38897v1）",
+        "s2": "HF × Treble 官方榜单 Space",
+        "s3": "Space README（固定 6a89b7f0）",
+        "s4": "私有打包测试读取代码 dataset.py",
+        "s5": "Treble Technologies 官网"
+      },
+      "summary": "利用高精度混合波动/几何声学房间仿真构造永不公开的留出远场测试集，在九种混响、噪声与移动说话人条件下对比模型 WER 与速度。",
+      "task": "在隐藏的远场、混响、加噪及移动说话人声学条件下运行模型推理，按九个单变量受控条件衡量词错误率与速度折中。",
+      "instructions": {
+        "input": "经 14 间带家具房间脉冲响应卷积并叠加最多 3 个噪声源的 16 kHz 语音。",
+        "output": "对应英文逐字转写文本。",
+        "environment": "由榜单后台加载私有张量（packed/*.pt）执行评测；同时提供离线（RTFx）与流式（算法延迟）视图。"
+      },
+      "dataset": {
+        "summary": "包含 15,637 条新录制留出测试语音（15 名说话人），测试波形永不公开发布以防止训练数据污染。",
+        "scale": [
+          "共 15,637 条隐藏留出测试语音，由 15 名说话人新录制，卷积自 14 间带家具房间的物理仿真脉冲响应，覆盖 9 个声学条件。",
+          "另有 1 间实测办公实验室的 3 种布置与 48 组源—麦对，用于校验实测与仿真结果的一致性（平均相差约 1.7 个百分点）。"
+        ],
+        "splits": [
+          "九个受控条件含：无混响近场、办公实验室实测/仿真配对、高/中/低信噪比静态远场混合、以及同信噪比移动说话人变体。"
+        ],
+        "fields": [
+          "私有张量格式 packed/*.pt 含 waveform、sample_rate 与 transcript；不对外发布原题。"
+        ],
+        "files": [
+          "仅公开榜页 Space（含 Listen 条件演示页）与评测代码框架，正式测试集不公开。"
+        ]
+      },
+      "requirements": [
+        "正式测试集私有保密，不可下载自测；公开 Space 仅提供排行榜结果与 Listen 标签页声学条件演示。"
+      ],
+      "reuse": {
+        "license": "Space 未见针对演示音频的独立再发布许可；正式测试音频私有保密不对外授权。",
+        "scope": "本站按私有榜与受限许可登记，仅整理方法协议与官方 Listen 演示页外链，不镜像任何演示音频。",
+        "boundaries": [
+          "严禁搬运 Listen 页演示音频；不得将演示条件描述为隐藏计分题或编造原转录与题目 ID。"
+        ]
+      },
+      "examples": "官方 Space 的 Listen 标签页提供干声与高/中/低三档 SNR 条件演示音频；这些并非隐藏计分测试集，亦无公开参考转录。",
+      "scoring": {
+        "name": "远场多条件词错误率（WER）",
+        "description": "按九个声学条件分别与汇总计算平均 WER（越低越好），并同步展示 RTFx 或流式算法延迟（chunk 加 lookahead）的 Pareto 折中。"
+      },
+      "limits": [
+        {
+          "text": "无公开原题与原转录：因防污染设计，测试波形永不释放，无法在第三方本地直接逐题复核。",
+          "refs": [
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "text": "Listen 演示音频非计分集，且演示音频许可未明确；独立验证仍集中在实测与仿真 1.7 pp 偏差范围内的特定房间条件。",
+          "refs": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "relations": {
+        "open-asr-leaderboard": {
+          "label": "姊妹活榜",
+          "detail": "同由 Hugging Face 联合托管；Open ASR 偏常规近场/多域语料，FFASR 专攻物理仿真防污染远场条件。"
+        },
+        "wildasr": {
+          "label": "混响对照",
+          "detail": "WildASR 公开了混响与噪声合成划分；FFASR 采用混合波动声学仿真并保持测试集完全隐藏。"
+        },
+        "notsofar-1": {
+          "label": "远场对照",
+          "detail": "NOTSOFAR-1 是真实多会议室远场录音；FFASR 通过受控物理仿真分离混响、SNR 与说话人运动变量。"
+        }
+      }
+    }
+  }
+}

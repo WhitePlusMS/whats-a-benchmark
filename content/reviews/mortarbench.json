@@ -1,0 +1,194 @@
+{
+  "benchmarkId": "mortarbench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "8cf1bcb9b566d971fa28f57a86c0a1b2d3e4f4d8795340626cf35ec39cd7340f",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "向智能体同时提供合成银行流水 JSON 与 ULAD/MISMO 房贷申请表 XML，要求交叉核对租金、负债、大额入金并精确列出支撑交易 ID。",
+        "task": "结合银行流水（Plaid 格式 JSON）和标准化房贷申请表（ULAD/MISMO XML），回答承销核查问题并输出精确的交易 ID、账户后四位或布尔判定。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2606.19416",
+          "https://aclanthology.org/2026.emnlp-industry.72/",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2606.19416 摘要、ACL 2026.emnlp-industry.72 与 HF ab3421d README",
+        "finding": "MortarBench 评估房贷承销智能体交叉核对合成银行流水 JSON 与 ULAD/MISMO 房贷申请表 XML 的取证能力。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2606.19416",
+        "https://aclanthology.org/2026.emnlp-industry.72/",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "承销审核问题、嵌套编码的银行流水 JSON 字符串（bank_statement）以及 ULAD/MISMO XML 贷款申请文件（ulad_du）。",
+        "output": "依 answer_type 返回 yes/no、逗号分隔的交易 ID 列表、账户后四位列表，或表示无匹配证据的 none。",
+        "environment": "支持单文件或多银行 plaid_files 结构的文档解析与智能体工具链；答案需落实到具体证据 ID，禁止仅作自由文本概述。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "HF ab3421d README default fields / Answer format 与 Reading a bank statement",
+        "finding": "输入承销问题、JSON 字符串编码的 bank_statement 与 XML ulad_du，返回 yes/no、交易 ID 列表、账户后四位列表或 none。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "共 90 道核查题与 9 份合成美国房贷档案（582 笔交易、26 个账户，原编号跳过了 Test Case 8）；所有记录均为全合成数据。",
+        "disclosure": "complete",
+        "scale": [
+          "90 道核查题，分布于 9 份合成贷款档案（582 笔交易、26 个账户）。",
+          "题型分布：交易 ID 列表 57 题、布尔判定 26 题、账户 ID 列表 7 题；含 7 道标为 pii=true 的合成身份字段题。"
+        ],
+        "splits": [
+          "Hugging Face 仅提供单一 test 划分（default 配置 90 行自包含；test_cases 配置 9 行档案）。"
+        ],
+        "fields": [
+          "question_id、loan_id、test_case_number、question、answer、answer_type、pii、bank_statement、ulad_du。"
+        ],
+        "files": [
+          "data/questions.jsonl（90 行）、data/test_cases.jsonl（9 行）及 raw/ 下对应的原始合成 PDF、XML 与 Plaid JSON。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/test_cases.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "HF ab3421d README Contents 及实测 data/questions.jsonl、data/test_cases.jsonl",
+        "finding": "实测 questions.jsonl 共 90 行、test_cases.jsonl 共 9 行（582 笔交易、26 个账户）；题型分布 57 txn_id_list / 26 boolean / 7 account_id_list，含 7 道 pii=true。",
+        "scaleNumbers": [
+          "90",
+          "9",
+          "582",
+          "26",
+          "57",
+          "26",
+          "7",
+          "7"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/test_cases.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "Hugging Face 免审批公开下载；注意 bank_statement 为 JSON 字符串以兼容异构字段，需先 json.loads 解析。"
+        ],
+        "url": "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/test_cases.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "HF api/datasets/ManavMunjal/MortarBench（gated=False）",
+        "finding": "固定修订 ab3421d 的 data/questions.jsonl 与 data/test_cases.jsonl 支持免审批公开下载。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/test_cases.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Hugging Face 数据卡标注 CC BY 4.0；GitHub 代码仓库根目录未见独立 LICENSE 文件（404）。",
+        "scope": "本站展示去识别化的 ID 1-4 合成租金支付核查案例并附 CC BY 4.0 许可全文，不保留任何模拟账号、地址或身份字段。",
+        "boundaries": [
+          "所有记录虽为作者声明的合成数据（不含真实个人隐私），本站仍仅摘录 pii=false 的交易核查字段。",
+          "GitHub 评估脚本与变异管道无显式 LICENSE，复用代码前请单独确认。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "HF ab3421d README license=cc-by-4.0 与 GitHub 6c6c5af LICENSE（404）",
+        "finding": "HF 数据卡标 CC BY 4.0（全文已存 licenses/mortarbench-cc-by-4-0.txt），GitHub 无独立 LICENSE；所有记录为合成数据，仍仅摘 pii=false 去识别字段。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示固定版 questions.jsonl ID 1-4（pii=false）租金支付交叉取证记录及对应两笔 2,400 美元合成 Zelle 交易摘要。",
+        "url": "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF ab3421d data/questions.jsonl question_id=1-4",
+        "finding": "实核 ID 1-4（pii=false）两笔 2,400 美元租金 Zelle 交易 plaid-1-00010（2025-07-10）与 plaid-1-00033（2025-08-01），不含账户/地址/身份字段。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/raw/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/data/questions.jsonl",
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "集合精确匹配准确率 / F1",
+        "description": "按无序集合精确匹配核对交易 ID、账户后四位或布尔答案（其中 none 为真实合法标签，检验是否避免凭空编造证据）；论文另报告 F1 口径。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+          "https://arxiv.org/abs/2606.19416"
+        ]
+      },
+      "observed": {
+        "location": "HF ab3421d README Answer format / Reported results 与 arXiv:2606.19416",
+        "finding": "以无序集合精确匹配计分（README 报最佳闭源 77.1%、CRIT 80.5%），论文摘要另报 F1（80.8% / CRIT 83.6%），均越高越好。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/ManavMunjal/MortarBench/blob/ab3421d6b1a9f0cedbb9f98d34a4e1eb4473532f/README.md",
+        "https://arxiv.org/abs/2606.19416"
+      ],
+      "reason": null
+    }
+  ]
+}

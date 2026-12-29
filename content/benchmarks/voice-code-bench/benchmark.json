@@ -12,7 +12,8 @@
   "order": 2208,
   "year": 2026,
   "releaseDate": "2026-05-01",
-  "verifiedAt": "2026-12-01",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -50,6 +51,25 @@
       "id": "s6",
       "url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench/resolve/8edfa398aa5575816d940793e4e2b8c6430184da/data/audio/001.wav",
       "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/7b2b4e6a4a3d6065c671e8893356ba6884317d23/constants.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md",
+      "role": "definition"
+    }
+  ],
+  "relations": [
+    {
+      "entryId": "open-asr-leaderboard",
+      "refs": [
+        "s7",
+        "s8"
+      ]
     }
   ],
   "evidence": {
@@ -65,7 +85,9 @@
     ],
     "scoring": [
       "s1",
-      "s4"
+      "s4",
+      "s7",
+      "s8"
     ]
   },
   "disclosure": "partial",
@@ -109,7 +131,9 @@
         "s3": "固定版本实际读取的记录",
         "s4": "固定版本数据卡与指标口径",
         "s5": "VoiceCodeBench 论文",
-        "s6": "同题原始录音"
+        "s6": "同题原始录音",
+        "s7": "Open ASR 1.21.0 · VoiceCodeBench CTEM judge 配置",
+        "s8": "Open ASR：VoiceCodeBench CTEM 评分协议"
       },
       "summary": "给 AI 一段工作场景录音，里面夹着邮箱、文件路径和产品编号，让它转成文字，再看这些信息能否一字不差写出来。",
       "task": "输入语音，输出保留结构化实体的转写。",
@@ -152,7 +176,7 @@
       "examples": "可按样例链接听作者公开的同题录音，并查看原始元数据与参考转写。",
       "scoring": {
         "name": "CTEM、TSR 与 WER",
-        "description": "CTEM 是正确恢复的目标实体占比；TSR 是全部目标实体都正确的录音占比。辅助 WER 接受实体的朗读式或规范式写法，其余词按词级编辑距离计算。CTEM、TSR 越高越好，WER 越低越好。"
+        "description": "CTEM 是正确恢复的目标实体占比；TSR 是全部目标实体都正确的录音占比。辅助 WER 接受实体的朗读式或规范式写法，其余词按词级编辑距离计算。CTEM、TSR 越高越好，WER 越低越好。Open ASR Leaderboard（1.21.0）将其作为独立 CTEM 列（暂不纳入默认九列平均 WER），采用固定权重 Qwen/Qwen3.8-27B（Apache-2.0，vLLM temperature=0，严格 schema）担任 judge。"
       },
       "limits": [
         {
@@ -170,8 +194,21 @@
             "s3",
             "s6"
           ]
+        },
+        {
+          "text": "2026-12-29 联动更新：依据 Open ASR 1.21.0 constants.py（commit 7b2b4e6a）与 voice_code_bench.md，补充其独立 CTEM 评分实现使用固定开源权重 Qwen/Qwen3.8-27B（vLLM，temp=0，单次调用含全文与无损 256 字符分段，严格 schema，失败即停不重试，同跑波动约 0.1–0.4 CTEM）；主榜 WER 仍为程序计算，VoiceCodeBench 暂不计入 Open ASR 默认九列均值。",
+          "refs": [
+            "s7",
+            "s8"
+          ]
         }
-      ]
+      ],
+      "relations": {
+        "open-asr-leaderboard": {
+          "label": "集成榜单",
+          "detail": "Open ASR 1.21.0 独立展示 VoiceCodeBench Entity Match（CTEM，Qwen3.8-27B judge），未纳入其默认九列平均 WER。"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,202 @@
+{
+  "id": "new-yorker-caption-contest",
+  "name": "New Yorker Cartoon Caption Contest Benchmarks",
+  "publisher": "Jack Hessel 等（Allen Institute for AI / Cornell / UW）及后续研究团队",
+  "aliases": [
+    "New Yorker Caption Contest",
+    "Do Androids Laugh at Electric Sheep",
+    "Humor in AI"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "status": "published",
+  "brandIds": [
+    "cornell-university",
+    "ai2"
+  ],
+  "order": 613,
+  "year": 2023,
+  "releaseDate": "2022-09-13",
+  "verifiedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "task-metric",
+      "unit": "%",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://aclanthology.org/2023.acl-long.41/",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2209.06293",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/jmhessel/newyorker_caption_contest",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://arxiv.org/abs/2406.10522",
+      "role": "paper"
+    },
+    {
+      "id": "s5",
+      "url": "https://blog.mercor.com/p/ai-still-cant-win-a-caption-contest",
+      "role": "release"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s4",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s3",
+      "refs": [
+        "s3",
+        "s5"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "tags": [
+        "幽默理解",
+        "文化常识",
+        {
+          "ref": "visual-reasoning"
+        },
+        {
+          "ref": "human-preferences"
+        }
+      ],
+      "subtitle": "从漫画配文匹配、排名、解释到人类盲评笑点",
+      "version": "ACL 2023 基座（HF 修订 d81cbab7）+ NeurIPS 2024 + Mercor 2026-12",
+      "sourceLabels": {
+        "s1": "ACL 2023 Best Paper - Do Androids Laugh at Electric Sheep?",
+        "s2": "arXiv:2209.06293 - Hessel 等初版预印本",
+        "s3": "Hugging Face - jmhessel/newyorker_caption_contest（d81cbab7）",
+        "s4": "arXiv:2406.10522 - NeurIPS 2024 Humor in AI（2.5 亿众包偏好）",
+        "s5": "Mercor Blog（2026-12-22） - AI still can't win a caption contest"
+      },
+      "summary": "依托《纽约客》每周无字漫画配文大赛，评测多模态模型能否理解视觉反常、社会隐喻与双关幽默，覆盖配文匹配、质量排名、笑点解释与人类盲评偏好。",
+      "task": "基座 Hessel 基准要求模型完成三类渐进任务：从候选配文中匹配当前漫画（Matching）、比较优劣配文（Ranking）、用自然语言解释笑点来源（Explanation）；后续 NeurIPS 2024 与 Mercor 2026 扩展至大规模偏好建模与决赛选手盲评对决。",
+      "instructions": {
+        "input": "一幅《纽约客》无字漫画（或 _from_pixels 外的场景文字描述）及若干配文候选；explanation 任务输入漫画和指定配文，ranking/matching 输入多项配文。",
+        "output": "Matching 与 Ranking 输出选项/排序；Explanation 输出解释该配文为何好笑的自由文本；生成偏好评测输出一条简短原创配文供人类盲选。",
+        "environment": "需同时区分“只读文字场景描述（description）”与“直接读原图（_from_pixels）”两种输入模式；不可混用人工专家盲评与 LLM-as-a-judge 裁判结果。"
+      },
+      "dataset": {
+        "summary": "Hessel 基座 HF 仓库（修订 d81cbab7d0392708d5371d3a4960e69261824db4）含 matching、ranking、explanation 及其 5 折切分与 from_pixels 版本；后续生态含 NeurIPS 2024 大规模众包集与 Mercor 独立评测报告。",
+        "scale": [
+          "Hessel 基座默认折（fold 0）：explanation test 131 条（train 2,340 / val 130）、matching test 528 条（train 9,792 / val 531）、ranking test 513 条（train 9,576 / val 507）",
+          "NeurIPS 2024 Humor in AI：8 年赛事、逾 220 万条配文、逾 2.5 亿次人类评分",
+          "Mercor 2026-12-22 独立盲评：141 幅漫画、40 名往届决赛选手/冠军裁判（专家组人类胜率 74%，普通组 62%）"
+        ],
+        "splits": [
+          "Hessel 基座每类任务含 5 折交叉验证（默认及 _1–_4），并提供仅含像素的 *_from_pixels 配置。"
+        ],
+        "fields": [
+          "contest_number",
+          "image",
+          "image_location",
+          "image_description",
+          "image_uncanny_description",
+          "caption_choices",
+          "label",
+          "instance_id"
+        ],
+        "files": [
+          "HF 数据集分片及官方关联资源（本站不镜像原漫画图片）"
+        ]
+      },
+      "requirements": [
+        "Hessel 标注数据公开可查；原漫画图像与配文权利独立归属原作者及《纽约客》出版方。"
+      ],
+      "reuse": {
+        "license": "HF 数据卡标注 cc-by-4.0，仅覆盖研究团队新增的注释与元数据。",
+        "scope": "本站仅提供原创中文机制说明、研究梳理与官方来源外链，不镜像原漫画 JPEG 或逐字搬运受版权保护的决赛配文原文。",
+        "boundaries": [
+          "严禁将 CC BY 4.0 外推覆盖《纽约客》/ Condé Nast 原漫画图像及读者投稿配文版权。",
+          "不得把 Mercor 2026-12 的独立博客评估误标为原 Hessel 学术基准的发布方或总榜成绩。"
+        ]
+      },
+      "examples": "因原漫画及配文存在明确版权限制，本站采用 case-study 概述模式（以 Hessel explanation test 第 2 行、第 471 期漫画为例），仅做原创中文场景与隐喻机制解读并外链官方数据集。",
+      "scoring": {
+        "name": "Accuracy / Win Rate（按子协议分列）",
+        "description": "Hessel 三任务分别报告 Matching/Ranking 准确率与 Explanation 文本质量评估；NeurIPS 2024 报告偏好排名与对齐收益；Mercor 2026 报告专家/普通读者盲选胜率。"
+      },
+      "limits": [
+        {
+          "text": "三代工作（ACL 2023 三任务、NeurIPS 2024 大规模众包偏好、Mercor 2026-12 决赛选手盲评）题量、指标与裁判不同，严禁混为同一分数表。",
+          "refs": [
+            "s1",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "text": "Mercor 报告揭示明显裁判偏差：人类专家 74% 偏好人类配文，但若改用其他前沿模型做裁判，AI 生成配文反而更常胜出。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "历史赛事漫画及配文在互联网广泛流通，评测当代多模态模型存在潜在预训练记忆污染风险。",
+          "refs": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "Mercor 2026-12-22 博文（blog.mercor.com）测试环境返回拦截（curl 无法直读正文），其 141 图/40 专家/74% 与 62% 胜率数字经多家媒体与搜索摘要交叉印证；主发布方严格归属 Hessel 等原论文团队而非 Mercor。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

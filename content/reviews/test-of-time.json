@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "test-of-time",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "e74ea0fe669d5b31dcef31948df30fae978c987d52676d07cd693b7972453001",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用合成时间图、匿名事实与时间计算题分别测时间逻辑理解与时间算术，防止模型靠背诵真实历史日期作弊。",
+        "task": "根据给定的无向/单向时序事实集合或跨纪元时间描述，输出 JSON 格式的推理步骤与最终答案，涵盖先后顺序、重叠、持续时间、纪元加减等题型。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.09170",
+          "https://openreview.net/forum?id=44CoQe6VCq"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2406.09170 摘要与 OpenReview ICLR 2025（44CoQe6VCq）",
+        "finding": "Test of Time 以合成时间图与时间算术题隔离预训练世界知识，评测 LLM 时间逻辑与计算能力。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.09170",
+        "https://openreview.net/forum?id=44CoQe6VCq"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "ToT-arithmetic 为一条含年份/纪元/持续时长的时间应用题；ToT-semantic 为数十至百条带起止年份的匿名三元组事实（如 E22 was the R88 of E25 from 1935 to 1945）及一道时间查询。",
+        "output": "要求仅输出含 explanation 与 answer 两个字段的 JSON 字符串（如 {\"answer\": \"352 BC\"} 或实体 ID \"E16\"）。",
+        "environment": "纯文本零样本或少样本推理；ToT-semantic 不同排序策略（如按目标实体与起始时间排序 vs 乱序）会显著改变模型准确率，报告成绩需注明子集与排序。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.09170",
+          "https://huggingface.co/datasets/baharef/ToT"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2406.09170 §3 与 baharef/ToT（736f3215）prompt 实测",
+        "finding": "要求输出含 explanation 与 answer 的 JSON 字符串；ToT-semantic 按排序策略区分呈现顺序。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.09170",
+        "https://huggingface.co/datasets/baharef/ToT"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "Hugging Face 仓库 baharef/ToT（固定修订 736f32150f256cc8338562b189fa03e3396ab735）公开三个配置，全部位于 test split。",
+        "disclosure": "complete",
+        "scale": [
+          "tot_arithmetic 1,850 条、tot_semantic 2,800 条、tot_semantic_large 46,480 条（HF 实测 splits/info）"
+        ],
+        "splits": [
+          "三个 config 均仅提供 test split（tot_arithmetic/test*、tot_semantic/test*、tot_semantic_large/test*）。"
+        ],
+        "fields": [
+          "tot_arithmetic：question_type / question / label",
+          "tot_semantic / tot_semantic_large：graph_gen_algorithm / prompt / question / question_type / sorting_type / label"
+        ],
+        "files": [
+          "各 config 目录下 test* 数据文件（未附独立 GitHub 代码仓，直接由 HF 发布）"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/baharef/ToT"
+        ]
+      },
+      "observed": {
+        "location": "HF baharef/ToT（736f3215）datasets-server info 实测",
+        "finding": "tot_arithmetic 为 1,850 条、tot_semantic 为 2,800 条、tot_semantic_large 为 46,480 条（已纠正 README 正文对调）。",
+        "scaleNumbers": [
+          "1850",
+          "2800",
+          "46480"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/baharef/ToT"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开免登录下载，CC BY 4.0 许可。"
+        ],
+        "url": "https://huggingface.co/datasets/baharef/ToT",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/baharef/ToT"
+        ]
+      },
+      "observed": {
+        "location": "HF baharef/ToT 数据集主页",
+        "finding": "公开免登录下载，三个 config 均置于 test split。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/baharef/ToT"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "Hugging Face 数据卡声明 CC BY 4.0。",
+        "scope": "可在署名原作者与来源前提下自由展示、改编和复现本数据集题目。",
+        "boundaries": [
+          "引述时请注明具体 config（tot_arithmetic / tot_semantic / tot_semantic_large）与排序策略，避免将不同规模子集直接相加或混算。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/baharef/ToT",
+          "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+        ]
+      },
+      "observed": {
+        "location": "HF baharef/ToT 数据卡 license 字段与 CC BY 4.0 全文",
+        "finding": "明确声明 CC BY 4.0；已保存法律文本至 content/assets/licenses/test-of-time-cc-by-4-0.txt。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/baharef/ToT",
+        "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已从 HF 固定修订 736f3215 同时截取 tot_arithmetic 第 0 行（BC 跨度计算）与 tot_semantic 第 49 行（ER 合成时间图 before_after 推理）两条真实样例。",
+        "url": "https://huggingface.co/datasets/baharef/ToT",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/baharef/ToT"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server tot_arithmetic row 0 与 tot_semantic row 49",
+        "finding": "已完整保存一条公元前算术题（360 BC+8y=352 BC）及一条 83 事实 ER 合成时间图推理题（E22→E16）。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/baharef/ToT"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy",
+        "description": "按抽取出的 JSON answer 字段与标准答案精确匹配计算准确率；论文重点考察不同图生成算法、图规模和事实排序下的稳健性。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.09170",
+          "https://huggingface.co/datasets/baharef/ToT"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2406.09170 实验节与 HF JSON label 格式",
+        "finding": "从 JSON 抽取 answer 与标准答案精确匹配计 Accuracy。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.09170",
+        "https://huggingface.co/datasets/baharef/ToT"
+      ],
+      "reason": null
+    }
+  ]
+}

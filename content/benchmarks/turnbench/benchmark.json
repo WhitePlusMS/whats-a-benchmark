@@ -1,0 +1,260 @@
+{
+  "id": "turnbench",
+  "status": "published",
+  "name": "TurnBench",
+  "publisher": "Sesame AI、Mundo AI、CMU 与 oto 联合团队",
+  "aliases": [
+    "TurnBench v2",
+    "Sesame TurnBench"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "sesame",
+    "cmu"
+  ],
+  "order": 30421,
+  "year": 2026,
+  "releaseDate": "2026-08-25",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "auc200",
+      "unit": "score",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2608.25218v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://turnbench.sesame.com/",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s3",
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md",
+      "role": "definition"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2612.05869v1",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+      "role": "data"
+    },
+    {
+      "id": "s7",
+      "url": "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+      "role": "access"
+    },
+    {
+      "id": "s8",
+      "url": "https://huggingface.co/datasets/mundo-ai/turn-benchmark-test",
+      "role": "access"
+    },
+    {
+      "id": "s9",
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/turnbench/splits/dev.txt",
+      "role": "data"
+    },
+    {
+      "id": "s10",
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/turnbench/splits/test.txt",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "instructions": [
+      "s3",
+      "s4"
+    ],
+    "dataset": [
+      "s3",
+      "s6",
+      "s9",
+      "s10",
+      "s7",
+      "s8"
+    ],
+    "scoring": [
+      "s4",
+      "s2",
+      "s5"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "gated",
+      "sourceRef": "s7",
+      "refs": [
+        "s7",
+        "s8",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s7",
+        "s8"
+      ]
+    },
+    "examples": {
+      "status": "gated",
+      "sourceRef": "s6",
+      "refs": [
+        "s6",
+        "s7",
+        "s2"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "livekit-eot-bench",
+      "refs": [
+        "s4"
+      ]
+    },
+    {
+      "entryId": "full-duplex-bench",
+      "refs": [
+        "s4"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "双声道自然对话的结束与打断判定",
+      "tags": [
+        "轮次切换",
+        "全双工",
+        "双声道语音",
+        {
+          "ref": "leaderboard"
+        }
+      ],
+      "version": "v2 决策点协议（v1 已冻结为历史轨）· 仓 74fde1c4",
+      "sourceLabels": {
+        "s1": "TurnBench 原论文（2608.25218v1，2026-08-25）",
+        "s2": "TurnBench 官方榜单与交互浏览器",
+        "s3": "固定仓库 README（74fde1c4，MIT 代码与数据限制）",
+        "s4": "TurnBench v2 决策点协议文档（docs/V2.md）",
+        "s5": "KTH 独立审计论文（Skantze，2612.05869v1）",
+        "s6": "公开 dev 决策点清单（v2-dev-decision-points.json）",
+        "s7": "HF dev 数据集入口（mundo-ai/turn-benchmark-dev，gated）",
+        "s8": "HF test 数据集入口（mundo-ai/turn-benchmark-test，gated）",
+        "s9": "dev 切分会话 ID 列表（38 段）",
+        "s10": "test 切分会话 ID 列表（116 段）"
+      },
+      "summary": "在双声道真人对话录音里逐帧预测说完（EOT）与打断（INT），v2 用隐藏决策点 ROC-AUC 排名以杜绝简单规则刷分。",
+      "task": "因果处理双声道自然人际对话音频，逐帧输出每位说话人的 EOT 与 INT 概率；在严格过滤的隐藏决策点上区分换轮与继续停顿、真打断与附和。",
+      "instructions": {
+        "input": "双声道真实人类对话音频（dev 38 段含标签用于本地验证，test 116 段仅音频、标签隐藏）。预测每一帧时只能依赖截至该帧结束的历史音频。",
+        "output": "为 dev 与 test 分别提交按帧排列的概率文件（probs-eot.json、probs-int.json、probs-test-eot.json、probs-test-int.json），数组长度须等于 floor(duration × frame_rate_hz)，可选申报 dev 选定的阈值。",
+        "environment": "使用 turnbench.v2.check 与 turnbench.v2.score 校验并计算 dev 得分；通过邮件提交私人下载链接由官方在隐藏 test 决策点打分上榜（test 预测禁公开）。"
+      },
+      "dataset": {
+        "summary": "154 段双声道自然对话（约 30 小时、106 名说话人、6 类对话），每段经三人标注；38 段 dev 与 116 段 test 均设 Hugging Face 门禁。",
+        "scale": [
+          "154 段双人对话（约 30 小时、106 位说话人、6 类场景），拆分 dev 38 段、test 116 段；公开 v2-dev-decision-points.json 含 38 个会话、12,492 条决策记录。"
+        ],
+        "splits": [
+          "dev（38 段）：含 EOT +0/+200ms 正 373 / 负 499、EOT +500ms 201 / 261、INT +200ms 正 333 / 负 3,191；test（116 段）：音频 gated、金标隐藏。"
+        ],
+        "fields": [
+          "决策点 JSON 含 dataset、min_silence_s（0.2）、conversations[id]；每条决策记录含 task（eot/int）、speaker、anchor_s、offset_s（0.0/0.2/0.5）、label（0/1）。"
+        ],
+        "files": [
+          "仓库 turnbench/splits/dev.txt、test.txt 与 results/v2-dev-decision-points.json；音频分别托管在 mundo-ai/turn-benchmark-dev 与 turn-benchmark-test。"
+        ]
+      },
+      "requirements": [
+        "dev 与 test 数据集在 Hugging Face 均为 auto-gated，需登录并同意非商用及禁止声音克隆条款后下载；官方浏览器音频未登录时返回 HTTP 401。"
+      ],
+      "reuse": {
+        "license": "GitHub 仓库代码为 MIT 许可；Hugging Face 音频数据集单独采用非商用许可（cardData.license 为 other），明确禁止声音克隆。",
+        "scope": "本站仅整理 v2 协议说明、公开统计与 v2-dev-decision-points.json 会话 20 的两条时间戳元数据，不下载或镜像任何对话音频与转录。",
+        "boundaries": [
+          "严禁把仓库代码的 MIT 许可外推到 Hugging Face 音频数据。",
+          "严禁使用数据音频进行声音克隆或将 test 逐帧预测文件公开发布。"
+        ]
+      },
+      "examples": "dev 与 test 原声均受门禁保护（未授权浏览器访问音频 HTTP 401），本站不提供音频试听，仅通过公开的 v2-dev-decision-points.json 展示会话 20 的两条真实 EOT 决策点标注。",
+      "scoring": {
+        "name": "v2 +200 ms ROC-AUC（辅以 +0/+500 ms AUC 与平衡准确率）",
+        "description": "v2 以 +200 ms 决策点上的 ROC-AUC 作为主排名指标（0.5 为随机），无阈值依赖；同时报告 +0 ms 预判与 +500 ms 延后决策 AUC，以及所申报阈值（或 dev 最佳平衡准确率阈值）在 test 上的平衡准确率。EOT 正负类均要求双方静音至少 200 ms；INT 正负类均要求双方持续发声至决策点，消除时长与重叠线索泄漏。"
+      },
+      "limits": [
+        {
+          "text": "KTH（Gabriel Skantze，2612.05869v1）审计发现原 v1 基于事件窗口的召回率排名可被简单因果 VAD 规则刷至约 0.97 EOT / 0.98 INT 召回（FPR < 0.15）。v1 已冻结为历史轨，严禁与 v2 分数直接混比。",
+          "refs": [
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "text": "双声道 VAD 逻辑回归基线在 test +200 ms 仍可达约 0.72 EOT / 0.75 INT AUC；同时因果约束依赖提交方遵守，scorer 本身无法强制检验。",
+          "refs": [
+            "s4"
+          ]
+        },
+        {
+          "text": "EOT 仅在双方静音的停顿处计分，未覆盖说话途中误触发；另一声道的吸气预声音也可能泄露换轮线索。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实地核对 SesameAILabs/turnbench（74fde1c4）docs/V2.md、dev.txt（38 段）、test.txt（116 段）、v2-dev-decision-points.json（38 会话、12,492 记录）及 HF API 门禁状态（dev/test 均 gated: auto, license: other）。榜单已收录 MaAI、Chord、ISSEN-EOT 等外部提交。",
+          "refs": [
+            "s2",
+            "s3",
+            "s4",
+            "s6",
+            "s7",
+            "s8",
+            "s9",
+            "s10"
+          ]
+        }
+      ],
+      "relations": {
+        "livekit-eot-bench": {
+          "label": "同族轮次基准（单声道曲线）",
+          "detail": "LiveKit EoT Bench 评测 14 语种单声道用户语音的误截断率-延迟曲线；TurnBench 聚焦双声道自然对话 EOT+INT 决策点 AUC。"
+        },
+        "full-duplex-bench": {
+          "label": "同族交互基准（端到端行为）",
+          "detail": "Full-Duplex-Bench 评测语音大模型整体的停顿、附和、接话与打断回应；TurnBench 专门隔离帧级轮次检测能力。"
+        }
+      }
+    }
+  }
+}

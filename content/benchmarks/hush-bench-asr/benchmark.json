@@ -1,0 +1,226 @@
+{
+  "id": "hush-bench-asr",
+  "status": "published",
+  "name": "Hush-Bench（ASR 静音幻觉）",
+  "publisher": "Udgam Labs",
+  "aliases": [
+    "Hush-Bench",
+    "Udgam Hush-Bench"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "udgam-labs"
+  ],
+  "order": 2496,
+  "year": 2026,
+  "releaseDate": "2026-10-23",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "primaryMetricId": "primary",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "lower"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://udgamlabs.com/blog/hush-bench",
+      "role": "release"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/udgamlabs/hush-bench",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/clips.csv",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/results/per_clip_full.csv",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s3"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s3",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s3",
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "open-asr-leaderboard",
+      "type": "comparison",
+      "refs": [
+        "s3"
+      ]
+    },
+    {
+      "entryId": "wildasr",
+      "type": "comparison",
+      "refs": [
+        "s3"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "无人声频段里避免凭空编造转写",
+      "tags": [
+        {
+          "ref": "speech-recognition"
+        },
+        {
+          "ref": "robustness"
+        },
+        "幻觉检测",
+        "CC0"
+      ],
+      "version": "2026-10-23 首测 / 2026-11-08 计分（HF 修订 f8785d3e）",
+      "sourceLabels": {
+        "s1": "Udgam Labs 发布博客",
+        "s2": "HF 官方数据集仓库",
+        "s3": "固定版 README 与评分规则",
+        "s4": "clips.csv 音频清单与 SHA-256",
+        "s5": "per_clip_full.csv 逐片段实测输出",
+        "s6": "CC0 1.0 公有领域声明"
+      },
+      "summary": "向语音识别系统输入静音、环境噪声、纯音乐与非言语人声等无人声录音，量化模型凭空编造词语与重复套话的频率。",
+      "task": "输入无人说话的 16 kHz 单声道音频，验证模型是否输出空文本而非编造词句；另用 200 条语音加静音片段核查正常转写能力。",
+      "instructions": {
+        "input": "单声道 16 kHz 16-bit WAV 音频，涵盖数字静音、环境噪声、纯器乐、非言语人声及语音混合静音。",
+        "output": "转写文本；在无语音片段上去除字幕标签后不应包含任何词语。",
+        "environment": "按模型卡默认解码设定运行，并另行对照前置 Silero VAD v6.2（阈值 0.5）后的幻觉率与 WER 变化。"
+      },
+      "dataset": {
+        "summary": "共 1,000 条 CC0 或公有领域音频，其中 950 条计分（约 5.1 小时），核心主指标基于 659 条完全无人声片段。",
+        "scale": [
+          "全量 1,000 条音频：950 条计分（约 5.1 小时），包括 150 条静音、296 条噪声、213 条音乐、91 条非言语人声与 200 条语音加静音；主指标 headline 为 659 条完全无人声片段（静音+噪声+音乐）。",
+          "另有 50 条疑似含人声的自动筛查隔离片段（holdout.csv：34 条非言语人声、12 条音乐、4 条噪声），不计入公开评分。"
+        ],
+        "splits": [
+          "按来源分为 235 条作者自生成 CC0、401 段 Wikimedia Commons（CC0/PD）、164 条 FSD50K（CC0）及 200 条 Common Voice 17.0 英语混音测试集。"
+        ],
+        "fields": [
+          "id、category、subcategory、kind、file、dur_s、rms_dbfs、peak_dbfs、sha256、licence、recipe 与 per_clip_full.csv 中的各模型输出。"
+        ],
+        "files": [
+          "clips.csv、holdout.csv、vad.csv、scoring/ 计分脚本、outputs/ 原始 JSONL 与 results/per_clip_full.csv。"
+        ]
+      },
+      "requirements": [
+        "全部 1,000 条音频与逐条模型输出均免登录公开获取。"
+      ],
+      "reuse": {
+        "license": "作者自生成音频与 Mozilla Common Voice 17.0 句子均采用 CC0 1.0，Wikimedia Commons 与 FSD50K 片段为 CC0 或公有领域。",
+        "scope": "本站收录 sil-g001、noi-g025、mus-g012 三条全部由 Udgam Labs 合成生成的 CC0 1.0 原始 WAV（未改动，SHA-256 与清单一致）及固定版逐条实测输出节选。",
+        "boundaries": [
+          "仅打包作者自生成 CC0 音频，未搬运第三方录音；部分国家对公有领域定义存在差异，二次分发请核对 clips.csv。"
+        ]
+      },
+      "examples": "站内同时提供纯数字静音（sil-g001）、合成紫噪声（noi-g025）与合成器乐琶音（mus-g012）三段真实 WAV 及多款开源模型在同题上的实测输出。",
+      "scoring": {
+        "name": "无语音片段幻觉率（含编造词占比）",
+        "description": "去除 [Music]、(applause) 等字幕标签与音符符号后若仍含词（中日汉字按单字计），计为发生幻觉。主指标为 659 条无语音片段中的幻觉占比（越低越好），另报每分钟幻觉词数、91 条非言语人声占比及 200 条带语音片段 WER。"
+      },
+      "limits": [
+        {
+          "text": "与无关重名论文区分：本卡评测语音识别静音幻觉，不是测量对话智能体敏感历史记忆边界的同名论文 HUSH-Bench（arXiv:2606.06055）。",
+          "refs": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "无人工逐条盲听核验：1,000 条仅经自动检测筛查，50 条隔离集未计分；作者同时指出自身仅覆盖每种模型的一个解码设定与一个推理运行库，而相同 Whisper 权重在不同运行库下幻觉率可从 58% 升至 87%。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "不含真实电话通话、会议串音与多语种日常语音测试（带语音对照集仅英语 Common Voice）。",
+          "refs": [
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "与常规只测 WER 的榜单不同，该集专门揭露 ASR 在静默和纯噪声场景下吐出“Thank you”“1 kg of pork belly”或跨语种长句的顽疾；因 2026-10 刚发布且无顶会论文，本卡定位强 B 优先级，目录 ID 改为 hush-bench-asr 以消歧。",
+          "refs": [
+            "s1",
+            "s3",
+            "s5"
+          ]
+        }
+      ],
+      "relations": {
+        "open-asr-leaderboard": {
+          "label": "维度互补",
+          "detail": "Open ASR 专注有声转写 WER 与 RTFx；本卡补齐无人声场景负样本防幻觉。"
+        },
+        "wildasr": {
+          "label": "噪声对照",
+          "detail": "WildASR 测有声录音叠加噪声后的词错率；本卡测完全无人声时能否保持沉默。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "同一位说话人停顿后：200 ms 处是真说完还是没说完？",
+  "locator": "SesameAILabs/turnbench（74fde1c4）· results/v2-dev-decision-points.json · 会话 20",
+  "input": "在 dev 会话 20 中，说话人 1 分别在 374.251 s 与 424.386 s 停止发声，且双方随后至少保持 200 ms 静音（min_silence_s = 0.2）。原声与转录位于受门禁保护的 mundo-ai/turn-benchmark-dev，未授权浏览器访问音频返回 HTTP 401，本站不附音频。",
+  "output": "模型逐帧因果预测说话人 1 的 EOT 概率；评测器读取 374.451 s 与 424.586 s（即 anchor_s + 0.2 s）结束前最后一帧的概率值，与真实标签比较。",
+  "explanation": "v2 对正类（换轮 shift）和负类（保留 hold）施加完全相同的双方静音过滤条件，使“对方已经开口”或“停顿太短”等事后线索失效。在会话 20 的这两个点位上，374.451 s 标注为 label=1（shift，真结束），424.586 s 标注为 label=0（hold，句中停顿）。",
+  "scoring": "主排名指标为 +200 ms 决策点上的 ROC-AUC（0.5 为随机），同时报告 +0 ms 与 +500 ms 的 AUC 以及在所申报阈值下的平衡准确率；旧版 v1 召回榜已冻结，不与 v2 混比。",
+  "steps": [
+    {
+      "label": "定位停顿起点",
+      "value": "锚定说话人 1 停声时刻 anchor_s：374.251 s 与 424.386 s"
+    },
+    {
+      "label": "统一静音过滤",
+      "value": "两侧均需静音至少 200 ms，排除对手已先发声的泄漏样本"
+    },
+    {
+      "label": "决策点读取",
+      "value": "在 +200 ms（374.451 s / 424.586 s）读取帧级因果概率"
+    },
+    {
+      "label": "真值对照",
+      "value": "374.451 s 为 label=1（换轮），424.586 s 为 label=0（句中保持）"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/results/v2-dev-decision-points.json",
+      "at": "conversations.20：anchor_s 374.251 (label 1) 与 424.386 (label 0)"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SesameAILabs/turnbench/74fde1c4/docs/V2.md",
+      "at": "Protocol 过滤表与 +0/+200/+500 ms 指标定义"
+    },
+    {
+      "url": "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev",
+      "at": "dev 音频门禁入口（auto-gated，非商用禁克隆）"
+    }
+  ]
+}
