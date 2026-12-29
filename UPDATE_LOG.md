@@ -1,5 +1,16 @@
 # 更新说明
 
+## 2026-12-29 · 主站减少参数对比入口，保留海外镜像
+
+- `src/lib/siteUrl.ts` 按部署域名区分两站。显式部署仅对 benchmark.wplus.top 启用，本地无 SITE_URL 时用根路径演练主站。独立 canonical 配置仍由原逻辑处理。
+- `src/components/DetailScore.vue`、`src/styles/detail-reading.css` 将主站动态推荐改为点击后导航的原生按钮，保留外观、键盘操作、固定组合链接及原分享地址。没有屏蔽爬虫，也没有删除已分享的地址。动态推荐按钮本身不再提供浏览器的复制链接菜单，进入对比后可复制地址。
+- `src/lib/comparisonGuide.ts` 在同类评测中补回尚未直连的匹配项，保留原有推荐和下一项。`src/App.vue` 在主站学习资源页脚增加 /compare/ 入口。
+- `src/content/domesticSearch.ts`、`src/lib/pageHead.ts` 为 12 个主站评测补充具体检索问题及任务、判分或限制说明，同步社交分享标题和摘要。保留正文、原始定义和镜像文案。
+- `tests/browser/layout.test.ts` 新增静态链接、浏览器标题、点击生成参数和刷新还原的回归检查。449 项单元测试和 41 项浏览器测试通过。
+- 以 41cdcc97 的测试域构建为页面基线，按相对路径核对主站。预渲染参数链接由 1,443 降至 0，增加 1,122 处详情直链，原有直链无损失。839 个详情页均为本站规范地址，未出现 noindex。按两份 913 条 sitemap 离线计算 IndexNow 差异，765 条均为详情页，实际提交通知以生产上次接受的快照为准。
+- 主站和 GitHub Pages 分别构建通过，各验证 913 个静态页及 404。镜像 839 个详情页的标题、摘要和对比链接与基线一致，规范地址均保留镜像域名。用本机 Chrome 回归镜像首页及 anthropic-eci、osworld-2-1、arena-creative-writing、aa-video-t2v、zerobench-main、exploitgym 的地址、状态、标题和索引指令。
+- 未上线、未通知搜索引擎、未修改 DNS 或新增费用。上线后按相同统计窗口比较已验证 Bingbot 参数请求占比、详情抓取量、主站收录与曝光、镜像引用和点击。旧链接仍可回访。
+
 ## 2026-12-29 · 详情加载失败时保留评测摘要和索引信息
 
 - 原因是预渲染后若详情 JSON 请求失败，详情页会将已知评测当成缺失页面，移除正文并写入 noindex。

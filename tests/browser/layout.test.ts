@@ -301,6 +301,27 @@ test("从空对比页进入精选组合，单列样例失败可独立重试", as
   await page.locator(".picker a").first().waitFor();
 });
 
+test("主站推荐对比只在点击后生成参数，分享地址刷新可还原", async t => {
+  const path = "/benchmarks/anthropic-eci/";
+  const html = await readFile("dist" + path + "index.html", "utf8");
+  assert.doesNotMatch(html, /href="\/compare\/\?ids=/);
+  assert.match(html, /href="\/compare\/"/);
+  const page = await visit(path);
+  t.after(() => page.close());
+  const button = page.locator(".compare-inline button").first();
+  await button.waitFor();
+  assert.match(await page.title(), /Anthropic ECI 是什么/);
+  assert.equal(await page.locator('a[href*="/compare/?ids="]').count(), 0);
+  const peer = await button.innerText();
+  await button.click();
+  await page.waitForURL(url => url.pathname === "/compare/" &&
+    /^anthropic-eci,[^,]+$/.test(url.searchParams.get("ids") ?? ""));
+  const shared = page.url();
+  await page.reload();
+  await page.locator(".entry-name a").filter({ hasText: peer }).first().waitFor();
+  assert.equal(page.url(), shared);
+});
+
 test("推荐对比可切题、还原相同参数并搜索第三项", async (t) => {
   const page = await visit("/benchmarks/swe-bench/");
   t.after(() => page.close());
