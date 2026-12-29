@@ -310,7 +310,7 @@ test("主站推荐对比只在点击后生成参数，分享地址刷新可还�
   t.after(() => page.close());
   const button = page.locator(".compare-inline button").first();
   await button.waitFor();
-  assert.match(await page.title(), /Anthropic ECI 是什么/);
+  assert.equal(await page.title(), "Anthropic ECI：模型综合分数解读 · 到底测什么？");
   assert.equal(await page.locator('a[href*="/compare/?ids="]').count(), 0);
   const peer = await button.innerText();
   await button.click();
