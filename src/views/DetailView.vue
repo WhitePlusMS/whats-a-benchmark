@@ -39,9 +39,9 @@ import { pilots } from "../content/interactivePilots";
 
 const route = useRoute();
 const router = useRouter();
-const item = computed(() =>
-  route.meta.details?.get(String(route.meta.benchmarkId || route.params.id)),
-);
+const benchmarkId = computed(() => String(route.meta.benchmarkId));
+const summary = computed(() => byId.get(benchmarkId.value));
+const item = computed(() => route.meta.details?.get(benchmarkId.value));
 const pilot = computed(() => item.value && pilots[item.value.id]);
 // 页面实例持有进入时的令牌，旧实例不能替下一轮导航确认就绪。
 const entryToken = detailAnchor.token(route.fullPath);
@@ -146,14 +146,21 @@ const constituentSample = computed(
     compositionSample(item.value, route.meta.details, route.query.sample),
 );
 useHead(() => {
-  const entry = item.value;
+  // 详情请求失败不改变已发布页面的收录状态。
+  const entry = summary.value;
   return entry
     ? benchmarkHead(entry, TRACK_META_BY_ID[getBenchmarkTrack(entry)])
-    : pageHead("评测未加载", "评测详情暂时无法加载，请稍后重试。", "");
+    : pageHead("没有找到这个评测", "请返回目录查找评测。", "");
 });
 </script>
 
 <template>
+  <article v-if="!item && summary" class="container reading-page">
+    <h1>{{ summary.name }}</h1>
+    <p>{{ summary.subtitle }}</p>
+    <p>{{ summary.officialDefinition.summary }}</p>
+    <RouterLink :to="trackLocations[getBenchmarkTrack(summary)].value">返回目录</RouterLink>
+  </article>
   <DetailLoadError
     v-if="route.meta.failedDetails?.length"
     :ids="route.meta.failedDetails"
@@ -360,7 +367,7 @@ useHead(() => {
     <DetailData :item="item" :sample-source="sampleSource" />
   </div>
   <div
-    v-else-if="!route.meta.failedDetails?.length"
+    v-else-if="!summary"
     class="container empty-state"
   >
     <h1>没有找到这个评测</h1>

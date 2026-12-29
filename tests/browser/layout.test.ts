@@ -42,6 +42,40 @@ async function visit(path: string) {
   return page;
 }
 
+test("详情 JSON 失败时保留可索引摘要，重试恢复全文，404 仍禁止收录", async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  const entry = byId.get("finebench");
+  assert.ok(entry);
+  const path = "/benchmarks/finebench/";
+  const head = () => page.evaluate(() => ({
+    title: document.title,
+    description: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
+    canonical: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
+    schema: document.querySelector('script[type="application/ld+json"]')?.textContent,
+    robots: document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content,
+  }));
+  await page.route("**/details/finebench.*.json", route => route.fulfill({ status: 503 }));
+  await page.goto(origin + path);
+  const retry = page.getByRole("button", { name: "重新加载" });
+  await retry.waitFor();
+  const fallback = await head();
+  assert.doesNotMatch(fallback.robots ?? "", /noindex/i);
+  assert.ok(fallback.title.includes(entry.name));
+  assert.ok(fallback.description?.includes(entry.officialDefinition.summary));
+  assert.ok(fallback.canonical?.endsWith(path));
+  assert.ok(fallback.schema?.includes(entry.name));
+  assert.equal(await page.locator("h1").innerText(), entry.name);
+  assert.ok((await page.locator("main").innerText()).includes(entry.officialDefinition.summary));
+
+  await page.unroute("**/details/finebench.*.json");
+  await retry.click();
+  await page.locator("#samples").waitFor({ state: "attached" });
+  assert.deepEqual(await head(), fallback);
+  await page.goto(origin + "/404/");
+  assert.equal((await head()).robots, "noindex");
+});
+
 test("旧发布资料地址返回目录，详情直接链接官方报告", async () => {
   const page = await browser.newPage();
   try {
