@@ -163,6 +163,7 @@ test("损坏的详情响应会进入重新加载入口，重试后恢复评测�
   await retry.waitFor();
   damaged = false;
   await retry.click();
+  await page.locator("#samples").waitFor({ state: "attached" });
   await page.getByRole("heading", { name: "HumanEval", exact: true }).waitFor();
   assert.equal(await retry.count(), 0);
 });
