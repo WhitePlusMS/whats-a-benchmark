@@ -3,6 +3,7 @@ import { benchmarkPath } from "./paths";
 import { classification } from "../content/tracks";
 import { categoryPages } from "../content/categories";
 import { resolveSiteUrl } from "./siteUrl";
+import type { CatalogSummary } from "./catalogDelivery";
 import type { Benchmark } from "../types/benchmark";
 import type { TrackMeta } from "../content/directory";
 
@@ -126,7 +127,7 @@ export function catalogHead(
   );
 }
 
-export function benchmarkHead(entry: Benchmark, track: TrackMeta) {
+export function benchmarkHead(entry: CatalogSummary, track: TrackMeta) {
   const { name, id } = entry;
   const detail = id === osworld21.id ? osworld21 : undefined;
   const summary = detail?.intro.summary ?? entry.officialDefinition.summary;

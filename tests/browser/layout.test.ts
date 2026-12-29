@@ -42,6 +42,40 @@ async function visit(path: string) {
   return page;
 }
 
+test("详情 JSON 失败时保留可索引摘要，重试恢复全文，404 仍禁止收录", async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  const entry = byId.get("finebench");
+  assert.ok(entry);
+  const path = "/benchmarks/finebench/";
+  const head = () => page.evaluate(() => ({
+    title: document.title,
+    description: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content,
+    canonical: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
+    schema: document.querySelector('script[type="application/ld+json"]')?.textContent,
+    robots: document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content,
+  }));
+  await page.route("**/details/finebench.*.json", route => route.fulfill({ status: 503 }));
+  await page.goto(origin + path);
+  const retry = page.getByRole("button", { name: "重新加载" });
+  await retry.waitFor();
+  const fallback = await head();
+  assert.doesNotMatch(fallback.robots ?? "", /noindex/i);
+  assert.ok(fallback.title.includes(entry.name));
+  assert.ok(fallback.description?.includes(entry.officialDefinition.summary));
+  assert.ok(fallback.canonical?.endsWith(path));
+  assert.ok(fallback.schema?.includes(entry.name));
+  assert.equal(await page.locator("h1").innerText(), entry.name);
+  assert.ok((await page.locator("main").innerText()).includes(entry.officialDefinition.summary));
+
+  await page.unroute("**/details/finebench.*.json");
+  await retry.click();
+  await page.locator("#samples").waitFor({ state: "attached" });
+  assert.deepEqual(await head(), fallback);
+  await page.goto(origin + "/404/");
+  assert.equal((await head()).robots, "noindex");
+});
+
 test("旧发布资料地址返回目录，详情直接链接官方报告", async () => {
   const page = await browser.newPage();
   try {
@@ -129,6 +163,7 @@ test("损坏的详情响应会进入重新加载入口，重试后恢复评测�
   await retry.waitFor();
   damaged = false;
   await retry.click();
+  await page.locator("#samples").waitFor({ state: "attached" });
   await page.getByRole("heading", { name: "HumanEval", exact: true }).waitFor();
   assert.equal(await retry.count(), 0);
 });
@@ -407,7 +442,7 @@ test(
 test("Work360 切换任务后，图解、交付和题号同步变化", async (t) => {
   const page = await visit("/benchmarks/work360/#samples");
   t.after(() => page.close());
-  const panel = page.locator("#samples .case-study");
+  const panel = page.locator("[data-v-app] #samples .case-study");
   const picker = panel.getByLabel("切换公开示例");
   for (const [index, code, term] of [
     [1, "EDU-010", "实考记录"],
