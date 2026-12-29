@@ -1,0 +1,234 @@
+{
+  "id": "instructttseval",
+  "status": "published",
+  "name": "InstructTTSEval",
+  "publisher": "复旦大学自然语言处理研究团队（Kexin Huang 等）",
+  "aliases": [
+    "InstructTTS-Eval",
+    "Instruct TTS Eval"
+  ],
+  "kind": "original",
+  "track": "media",
+  "categoryId": "audio-music-gen",
+  "brandIds": [
+    "fudan-nlp"
+  ],
+  "order": 30411,
+  "year": 2025,
+  "releaseDate": "2025-06-19",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "aps",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2506.16381v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/html/2506.16381v1",
+      "role": "definition"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/KexinHUANG19/InstructTTSEval/blob/b7e4120c/README.md",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://raw.githubusercontent.com/KexinHUANG19/InstructTTSEval/b7e4120c/eval/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s7",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=en&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s8",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=zh&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s9",
+      "url": "https://arxiv.org/abs/2601.15621",
+      "role": "vendor-report"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s5",
+      "s6"
+    ],
+    "dataset": [
+      "s3",
+      "s7",
+      "s8",
+      "s2"
+    ],
+    "scoring": [
+      "s6",
+      "s2"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s2",
+        "s5"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s7",
+        "s8"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "subtitle": "按复杂自然语言指令控制语音合成",
+      "tags": [
+        "语音合成",
+        {
+          "ref": "instruction-following"
+        },
+        {
+          "ref": "model-judge"
+        },
+        "中英双语"
+      ],
+      "version": "arXiv v1（2025-06-19）· HF b12cdf28 / GitHub b7e4120c",
+      "sourceLabels": {
+        "s1": "InstructTTSEval 论文摘要页（2506.16381v1）",
+        "s2": "论文正文：NCSSD/影视来源与表 4 人类一致性",
+        "s3": "固定版本 HF 数据卡 README（b12cdf28）",
+        "s4": "Hugging Face 数据集入口",
+        "s5": "固定版本 GitHub 仓库说明（b7e4120c）",
+        "s6": "评测脚本 README（gemini-2.5-pro-preview-05-06）",
+        "s7": "英文 split 第 0 行 API 定位（en_0）",
+        "s8": "中文 split 第 0 行 API 定位（zh_0）",
+        "s9": "Qwen3-TTS 技术报告（外部采用，2601.15621）"
+      },
+      "summary": "让语音合成模型按自由自然语言描述（声学参数、风格描写或角色情境）朗读目标文本，由 Gemini 自动判定合成语音是否遵循指令，分英文与中文各测三层难度。",
+      "task": "给定目标文本与复杂自然语言风格指令，按声学参数规范（APS）、风格描述指令（DSD）与角色扮演情境（RP）三类任务生成语音并判别指令一致性。",
+      "instructions": {
+        "input": "目标文本 text、单条任务指令（APS、DSD 或 RP 三选一），以及随数据集附带的 16 kHz 参考音频 reference_audio。",
+        "output": "对应的合成语音文件（WAV/MP3 等 Gemini API 支持格式），由评测脚本逐条提交判分。",
+        "environment": "按语言分 en、zh 两个 JSONL 文件组织；运行 run_gemini_eval.sh 调用默认模型 models/gemini-2.5-pro-preview-05-06，输出布尔字段 gemini_score 并汇总三类成功率及宏平均。"
+      },
+      "dataset": {
+        "summary": "中英双语各 1,000 条记录，每条附带 APS、DSD、RP 三种渐进难度指令，合计 6,000 次语音生成评测任务。",
+        "scale": [
+          "en 与 zh 各 1,000 条记录，每条 3 类指令（APS/DSD/RP），共 6,000 个生成评测任务。"
+        ],
+        "splits": [
+          "按语言拆分为 en（en.parquet）与 zh（zh.parquet）两个 split，无独立 train/dev 划分。"
+        ],
+        "fields": [
+          "id、text、APS、DSD、RP、reference_audio（嵌入 Parquet 的 16 kHz WAV）。"
+        ],
+        "files": [
+          "CaasiHUANG/InstructTTSEval 含 en.parquet、zh.parquet 与 README.md；评测代码位于 KexinHUANG19/InstructTTSEval 的 eval 目录。"
+        ]
+      },
+      "requirements": [
+        "HF 数据集可匿名公开下载，评测脚本需自备 Gemini API Key（GENAI_API_KEY）。"
+      ],
+      "reuse": {
+        "license": "HF 数据卡标 MIT，但论文 §3.2.1 明确上游参考音频源自 NCSSD 及影视素材，片段版权未单独确认；GitHub 源码仓无 LICENSE 文件。",
+        "scope": "本站仅整理协议说明、字段结构与 en_0/zh_0 的任务文本概述，并提供官方 HF 数据集与论文外链。",
+        "boundaries": [
+          "不镜像、不剪辑、不转载或用于音色克隆任何数据集参考音频。",
+          "不将 HF 数据卡的 MIT 标注外推至上游 NCSSD/影视音频或无许可证的 GitHub 评测源码。"
+        ]
+      },
+      "examples": "可通过官方 Hugging Face 数据集浏览 en_0 与 zh_0 的文本、APS/DSD/RP 三层指令及 16 kHz 参考音频；本站不转载音频。",
+      "scoring": {
+        "name": "Gemini 自动裁判二值通过率（APS / DSD / RP）",
+        "description": "eval 脚本使用 Gemini（默认 models/gemini-2.5-pro-preview-05-06）按 eval_prompt.txt 输出布尔一致性判定 gemini_score（true/false）。各任务通过率以有效响应数（总数减去 null）为分母，AVG 为三类宏平均。论文表 4 报告与人类标注的一致性为：英文 APS 86%、DSD 78%、RP 66%（均值 76.7%）；中文 APS 88%、DSD 80%、RP 76%（均值 81.3%）；总均值 APS 87%、DSD 79%、RP 71%（79.0%）。"
+      },
+      "limits": [
+        {
+          "text": "依赖闭源 Gemini 裁判（默认 models/gemini-2.5-pro-preview-05-06），更换裁判版本或提示词会影响可比性，且 RP（角色扮演）维度人类一致性仅 71%（英文 66%）。",
+          "refs": [
+            "s2",
+            "s6"
+          ]
+        },
+        {
+          "text": "外部报告若缺省某一子任务（例如只报 APS 与 DSD 而未报 RP），不能与完整三任务宏平均混比。",
+          "refs": [
+            "s6",
+            "s9"
+          ]
+        },
+        {
+          "text": "上游音频涉及 NCSSD 与影视来源，版权未逐段清权；源码仓缺失 LICENSE 文件，商用集成前须单独确认授权。",
+          "refs": [
+            "s2",
+            "s5"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实地核对 HF 数据卡（b12cdf28）、en_0 与 zh_0 API 记录、GitHub eval/README.md（b7e4120c，确认默认裁判字符串 models/gemini-2.5-pro-preview-05-06 及 LICENSE 404），以及 arXiv 2506.16381v1 表 4 人类一致性数据。外部模型采用已见于 Qwen3-TTS 技术报告（2601.15621）与 MOSS/Step-Audio 等生态。",
+          "refs": [
+            "s2",
+            "s3",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ]
+        },
+        {
+          "text": "品牌隔离提示：站内已有的 fudan-disc 属于不同实验室，绝不混用；待核实 FudanNLP 官方独立 Logo 后再补录 brandIds。",
+          "refs": [
+            "s1",
+            "s5"
+          ]
+        }
+      ]
+    }
+  }
+}

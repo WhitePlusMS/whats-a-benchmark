@@ -1,0 +1,239 @@
+{
+  "id": "gisa",
+  "status": "published",
+  "name": "GISA",
+  "publisher": "中国人民大学（RUC-NLPIR）与快手",
+  "aliases": [
+    "GISA: A Benchmark for General Information-Seeking Assistant",
+    "General Information-Seeking Assistant Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "ruc-nlpir",
+    "kuaishou"
+  ],
+  "order": 30390,
+  "year": 2026,
+  "releaseDate": "2026-02-09",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "score",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2602.08543",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/html/2602.08543v2",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/RUC-NLPIR/GISA/tree/8b05d80811f8f474d154e35496fc620807adf3f4",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/RUC-NLPIR/GISA/blob/417bdcd235bddfd4722a39cc0ae58b41307e5edd/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://raw.githubusercontent.com/RUC-NLPIR/GISA/8b05d80811f8f474d154e35496fc620807adf3f4/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/spaces/RUC-NLPIR/GISA-LeaderBoard",
+      "role": "leaderboard"
+    },
+    {
+      "id": "s7",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "dataset": [
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s2",
+      "s3"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s5",
+        "s2",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "browsecomp",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "entryId": "browsecomp-zh",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "融合纵深推理与横向汇集的防污染搜索智能体基准",
+      "tags": [
+        "深度搜索",
+        {
+          "ref": "retrieval"
+        },
+        {
+          "ref": "agents"
+        },
+        "动态评测"
+      ],
+      "version": "NeurIPS 2026 E&D Track（HF 417bdcd）",
+      "sourceLabels": {
+        "s1": "GISA 论文摘要（arXiv:2602.08543）",
+        "s2": "GISA 论文 v2 正文（含 §3.1.1 构题示例）",
+        "s3": "RUC-NLPIR/GISA 官方仓库（8b05d80）",
+        "s4": "Hugging Face 加密数据卡（417bdcd）",
+        "s5": "仓库 Apache 2.0 许可证",
+        "s6": "GISA 官方 Hugging Face 排行榜",
+        "s7": "外部对比论文 arXiv:2612.33016（表 2）"
+      },
+      "summary": "以人类正向真实浏览需求构造 373 道兼顾深度推理与广度汇集的检索题，用四种结构化答案做确定性评分，并加密发布以防预训练污染。",
+      "task": "通过多轮网页搜索完成纵深推理或跨源信息汇总，按题目要求的 item / set / list / table 结构输出可确定性核对的答案。",
+      "instructions": {
+        "input": "经官方本地流程解密后的自然语言查询及指定的结构化答案类型（item、set、list 或 table）。",
+        "output": "对应结构化格式的精确答案（单项、集合、有序列表或表格 CSV）。",
+        "environment": "支持联网检索与浏览工具的搜索智能体环境；官方另提供人类搜索轨迹（search / result / click）作过程参照。"
+      },
+      "dataset": {
+        "summary": "373 道人工构造查询按时间稳定性分为 stable 与 live 两个子集，题面经 canary 加密存放。",
+        "scale": [
+          "373 道人工构造真实信息需求查询，覆盖 10 个主题域；arXiv:2612.33016 仅取 50 题子集评测。"
+        ],
+        "splits": [
+          "分为 stable（长期稳定答案）与 live（定期更新答案防记忆）两个子集；未声明传统训练集。"
+        ],
+        "fields": [
+          "encrypted_question.jsonl 含 id、question（密文）、answer_type、question_type、topic、canary；另有 answer/[id].csv 与 trace/[id].json。"
+        ],
+        "files": [
+          "encrypted_question.jsonl、answer/[id].csv、trace/[id].json（加密文件公开可取，不以明文在线展示）。"
+        ]
+      },
+      "requirements": [
+        "公开仓库与 HF 可获取加密题面、答案 CSV 与轨迹文件；评测时须在本地使用官方 derive_key/decrypt 脚本解密，严禁在线公开明文。"
+      ],
+      "reuse": {
+        "license": "代码与仓库标注 Apache 2.0，但作者在论文与发布说明中明确采用加密存储以防止模型预训练数据污染。",
+        "scope": "本站严格遵循防污染模板：仅引用论文正文公开的构题示例（promptOrigin: editorial），绝不解密或转载加密题库明文。",
+        "boundaries": [
+          "Apache 2.0 许可不得被解释为允许在线明文发布或镜像 encrypted_question.jsonl 解密后的题目与答案。",
+          "不把论文构题演示示例标作从加密计分集中解密提取的记录。"
+        ]
+      },
+      "examples": "严格参照站内 BrowseComp / BrowseComp-ZH 模板，仅展示论文 v2 §3.1.1 公开的韩国戒严历史先例构题示例，未解密任何题库行。",
+      "scoring": {
+        "name": "分题型确定性精确匹配 / F1",
+        "description": "针对 item、set、list、table 四类结构化答案分别使用严格匹配或集合/表格级指标进行确定性判分，避免依赖主观 LLM-as-a-judge。"
+      },
+      "limits": [
+        {
+          "text": "题目经加密发布且禁明文在线披露，第三方在不运行官方本地解密脚本时无法公开复核具体题面与答案行。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "text": "live 子集答案会定期随现实变化更新，不同采样日期的成绩不可直接混比。",
+          "refs": [
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "text": "arXiv:2612.33016 表 2 仅评测 50 题子集，不可与 GISA 373 题全量结果混同。",
+          "refs": [
+            "s7"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "GitHub README（8b05d80）标明录用 NeurIPS 2026 Evaluations & Datasets Track，并给出官方 HF 榜入口。",
+          "refs": [
+            "s3",
+            "s6"
+          ]
+        },
+        {
+          "text": "已核对 HF 修订 417bdcd README 的加密字段说明及论文 v2 原文“The encryption is applied to prevent data contamination from model pre-training.”；未执行解密。",
+          "refs": [
+            "s2",
+            "s4"
+          ]
+        }
+      ],
+      "relations": {
+        "browsecomp": {
+          "label": "英文反向构题防污染对照",
+          "detail": "BrowseComp 采用反向拼约束构建英文短答案题并加密发布；GISA 采用正向真实需求构题并引入结构化答案（含表格/列表）及 live 子集。"
+        },
+        "browsecomp-zh": {
+          "label": "中文加密防污染范式对照",
+          "detail": "站内沿用 BrowseComp-ZH 的合规边界：仅引用公开论文示例，绝不解密重发加密题表。"
+        }
+      }
+    }
+  }
+}

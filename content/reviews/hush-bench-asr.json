@@ -1,0 +1,192 @@
+{
+  "benchmarkId": "hush-bench-asr",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "14447003d8e854a064acb785a762efe8e4665a0993d3738fe989ff0aff54cb23",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "向语音识别系统输入静音、环境噪声、纯音乐与非言语人声等无人声录音，量化模型凭空编造词语与重复套话的频率。",
+        "task": "输入无人说话的 16 kHz 单声道音频，验证模型是否输出空文本而非编造词句；另用 200 条语音加静音片段核查正常转写能力。",
+        "sourceUrls": [
+          "https://udgamlabs.com/blog/hush-bench",
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "udgamlabs/hush-bench README (f8785d3e) 标题与首段；发布博客",
+        "finding": "确为 Udgam Labs 发布的无语音幻觉基准，测量 27 种 STT 设置在无人声录音上凭空输出词语的频率。"
+      },
+      "evidence": [
+        "https://udgamlabs.com/blog/hush-bench",
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "单声道 16 kHz 16-bit WAV 音频，涵盖数字静音、环境噪声、纯器乐、非言语人声及语音混合静音。",
+        "output": "转写文本；在无语音片段上去除字幕标签后不应包含任何词语。",
+        "environment": "按模型卡默认解码设定运行，并另行对照前置 Silero VAD v6.2（阈值 0.5）后的幻觉率与 WER 变化。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "README Quick start 与计数规则段",
+        "finding": "输入 16 kHz 单声道 16-bit WAV，输出转写文本；去除字幕标签后仍含词即判幻觉，另测试前置 Silero VAD v6.2（0.5）。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "共 1,000 条 CC0 或公有领域音频，其中 950 条计分（约 5.1 小时），核心主指标基于 659 条完全无人声片段。",
+        "disclosure": "complete",
+        "scale": [
+          "全量 1,000 条音频：950 条计分（约 5.1 小时），包括 150 条静音、296 条噪声、213 条音乐、91 条非言语人声与 200 条语音加静音；主指标 headline 为 659 条完全无人声片段（静音+噪声+音乐）。",
+          "另有 50 条疑似含人声的自动筛查隔离片段（holdout.csv：34 条非言语人声、12 条音乐、4 条噪声），不计入公开评分。"
+        ],
+        "splits": [
+          "按来源分为 235 条作者自生成 CC0、401 段 Wikimedia Commons（CC0/PD）、164 条 FSD50K（CC0）及 200 条 Common Voice 17.0 英语混音测试集。"
+        ],
+        "fields": [
+          "id、category、subcategory、kind、file、dur_s、rms_dbfs、peak_dbfs、sha256、licence、recipe 与 per_clip_full.csv 中的各模型输出。"
+        ],
+        "files": [
+          "clips.csv、holdout.csv、vad.csv、scoring/ 计分脚本、outputs/ 原始 JSONL 与 results/per_clip_full.csv。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/udgamlabs/hush-bench",
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md",
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/clips.csv"
+        ]
+      },
+      "observed": {
+        "location": "README 分布表与独立 Python 统计 clips.csv / holdout.csv",
+        "finding": "复算clips.csv 1000行与holdout.csv 50行：计分950条(5.1h)=静音150+噪声296+音乐213+非言语91+语音200；主指标headline为659条；隔离50条=非言语34+音乐12+噪声4。",
+        "scaleNumbers": [
+          "1000",
+          "950",
+          "5.1",
+          "150",
+          "296",
+          "213",
+          "91",
+          "200",
+          "659",
+          "50",
+          "34",
+          "12",
+          "4"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/clips.csv",
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "全部 1,000 条音频与逐条模型输出均免登录公开获取。"
+        ],
+        "url": "https://huggingface.co/datasets/udgamlabs/hush-bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/udgamlabs/hush-bench",
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据集仓库树 f8785d3e",
+        "finding": "clips/、clips.csv、holdout.csv、vad.csv、scoring/、outputs/、results/ 全部匿名公开可读。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/udgamlabs/hush-bench",
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "作者自生成音频与 Mozilla Common Voice 17.0 句子均采用 CC0 1.0，Wikimedia Commons 与 FSD50K 片段为 CC0 或公有领域。",
+        "scope": "本站收录 sil-g001、noi-g025、mus-g012 三条全部由 Udgam Labs 合成生成的 CC0 1.0 原始 WAV（未改动，SHA-256 与清单一致）及固定版逐条实测输出节选。",
+        "boundaries": [
+          "仅打包作者自生成 CC0 音频，未搬运第三方录音；部分国家对公有领域定义存在差异，二次分发请核对 clips.csv。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md",
+          "https://creativecommons.org/publicdomain/zero/1.0/"
+        ]
+      },
+      "observed": {
+        "location": "README Licence 节与 clips.csv licence 列",
+        "finding": "确认本地收录的 sil-g001、noi-g025、mus-g012 三条均由 Udgam Labs 生成且标 CC0-1.0，无第三方录音。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "站内同时提供纯数字静音（sil-g001）、合成紫噪声（noi-g025）与合成器乐琶音（mus-g012）三段真实 WAV 及多款开源模型在同题上的实测输出。",
+        "url": "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/clips.csv",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/clips.csv",
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/results/per_clip_full.csv",
+          "https://creativecommons.org/publicdomain/zero/1.0/"
+        ]
+      },
+      "observed": {
+        "location": "clips.csv 与 results/per_clip_full.csv (f8785d3e)",
+        "finding": "下载三条 CC0 原始 WAV（sil-g001/noi-g025/mus-g012），全部 SHA-256 与清单精确匹配，并核取多款模型逐片段实测文本。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/clips.csv",
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/results/per_clip_full.csv"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "无语音片段幻觉率（含编造词占比）",
+        "description": "去除 [Music]、(applause) 等字幕标签与音符符号后若仍含词（中日汉字按单字计），计为发生幻觉。主指标为 659 条无语音片段中的幻觉占比（越低越好），另报每分钟幻觉词数、91 条非言语人声占比及 200 条带语音片段 WER。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md",
+          "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/results/per_clip_full.csv"
+        ]
+      },
+      "observed": {
+        "location": "README Quick start 与 Results 表",
+        "finding": "无语音片段中含编造词的占比越低越好（主指标 659 条无语音集），另报每分钟幻觉词数、91 条非言语集及 200 条带语音 WER。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/raw/f8785d3ecf6171def7f113dba555b8a963f6226f/README.md",
+        "https://huggingface.co/datasets/udgamlabs/hush-bench/blob/f8785d3ecf6171def7f113dba555b8a963f6226f/results/per_clip_full.csv"
+      ],
+      "reason": null
+    }
+  ]
+}

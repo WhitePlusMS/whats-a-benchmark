@@ -1,0 +1,191 @@
+{
+  "benchmarkId": "instructttseval",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "e7f75da12f67fb3b943df8663a617bb2c5b96f5b18662b75d5b8b8f0d80ec987",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "让语音合成模型按自由自然语言描述（声学参数、风格描写或角色情境）朗读目标文本，由 Gemini 自动判定合成语音是否遵循指令，分英文与中文各测三层难度。",
+        "task": "给定目标文本与复杂自然语言风格指令，按声学参数规范（APS）、风格描述指令（DSD）与角色扮演情境（RP）三类任务生成语音并判别指令一致性。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2506.16381v1",
+          "https://arxiv.org/html/2506.16381v1",
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "arXiv 2506.16381v1 摘要页与 HF b12cdf28 README",
+        "finding": "论文与固定 HF README 均定义为评测 TTS 模型遵循复杂自然语言指令的三层任务（APS/DSD/RP），含中英双语。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2506.16381v1",
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "目标文本 text、单条任务指令（APS、DSD 或 RP 三选一），以及随数据集附带的 16 kHz 参考音频 reference_audio。",
+        "output": "对应的合成语音文件（WAV/MP3 等 Gemini API 支持格式），由评测脚本逐条提交判分。",
+        "environment": "按语言分 en、zh 两个 JSONL 文件组织；运行 run_gemini_eval.sh 调用默认模型 models/gemini-2.5-pro-preview-05-06，输出布尔字段 gemini_score 并汇总三类成功率及宏平均。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+          "https://github.com/KexinHUANG19/InstructTTSEval/blob/b7e4120c/README.md",
+          "https://raw.githubusercontent.com/KexinHUANG19/InstructTTSEval/b7e4120c/eval/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF b12cdf28 README Dataset Structure 与 GitHub b7e4120c eval/README.md",
+        "finding": "输入目标文本、APS/DSD/RP 单类指令与 16 kHz 参考音频；输出合成音频提交 run_gemini_eval.sh（默认 models/gemini-2.5-pro-preview-05-06）输出布尔 gemini_score。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+        "https://raw.githubusercontent.com/KexinHUANG19/InstructTTSEval/b7e4120c/eval/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "中英双语各 1,000 条记录，每条附带 APS、DSD、RP 三种渐进难度指令，合计 6,000 次语音生成评测任务。",
+        "disclosure": "partial",
+        "scale": [
+          "en 与 zh 各 1,000 条记录，每条 3 类指令（APS/DSD/RP），共 6,000 个生成评测任务。"
+        ],
+        "splits": [
+          "按语言拆分为 en（en.parquet）与 zh（zh.parquet）两个 split，无独立 train/dev 划分。"
+        ],
+        "fields": [
+          "id、text、APS、DSD、RP、reference_audio（嵌入 Parquet 的 16 kHz WAV）。"
+        ],
+        "files": [
+          "CaasiHUANG/InstructTTSEval 含 en.parquet、zh.parquet 与 README.md；评测代码位于 KexinHUANG19/InstructTTSEval 的 eval 目录。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+          "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=en&offset=0&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=zh&offset=0&length=1",
+          "https://arxiv.org/html/2506.16381v1"
+        ]
+      },
+      "observed": {
+        "location": "HF b12cdf28 README Dataset Structure 与 rows API en_0/zh_0",
+        "finding": "en 与 zh 各 1,000 条记录（en.parquet/zh.parquet），每条含 id、text、APS、DSD、RP、reference_audio（16 kHz 嵌入 WAV），合计 6,000 次生成评测任务。",
+        "scaleNumbers": [
+          "1000",
+          "3",
+          "6000"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+        "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=en&offset=0&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=zh&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "HF 数据集可匿名公开下载，评测脚本需自备 Gemini API Key（GENAI_API_KEY）。"
+        ],
+        "url": "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md"
+        ]
+      },
+      "observed": {
+        "location": "Hugging Face API 元数据与 GitHub b7e4120c eval/README.md",
+        "finding": "CaasiHUANG/InstructTTSEval 为公开非 gated 数据集可匿名下载；运行官方 Gemini 自动评测脚本需配置 GENAI_API_KEY。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 数据卡标 MIT，但论文 §3.2.1 明确上游参考音频源自 NCSSD 及影视素材，片段版权未单独确认；GitHub 源码仓无 LICENSE 文件。",
+        "scope": "本站仅整理协议说明、字段结构与 en_0/zh_0 的任务文本概述，并提供官方 HF 数据集与论文外链。",
+        "boundaries": [
+          "不镜像、不剪辑、不转载或用于音色克隆任何数据集参考音频。",
+          "不将 HF 数据卡的 MIT 标注外推至上游 NCSSD/影视音频或无许可证的 GitHub 评测源码。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+          "https://arxiv.org/html/2506.16381v1",
+          "https://github.com/KexinHUANG19/InstructTTSEval/blob/b7e4120c/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF b12cdf28 README YAML license: mit、论文 §3.2.1 及 GitHub LICENSE 404 检查",
+        "finding": "HF 数据卡标 MIT，但论文 §3.2.1 明示音频来自 NCSSD 及影视素材且版权未逐段清权；GitHub 源码仓无 LICENSE（404）。本站不镜像音频。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval/blob/b12cdf288e78cfddb1d1975fd0e05d6fd61ac0d2/README.md",
+        "https://arxiv.org/html/2506.16381v1",
+        "https://github.com/KexinHUANG19/InstructTTSEval/blob/b7e4120c/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "可通过官方 Hugging Face 数据集浏览 en_0 与 zh_0 的文本、APS/DSD/RP 三层指令及 16 kHz 参考音频；本站不转载音频。",
+        "url": "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+          "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=en&offset=0&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=zh&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据集入口与 datasets-server en_0/zh_0",
+        "finding": "核实 en_0 与 zh_0 的 text 及 APS/DSD/RP 三层指令字段可匿名读取；参考音频保留官方链接，不镜像入库。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/CaasiHUANG/InstructTTSEval",
+        "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=en&offset=0&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=zh&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Gemini 自动裁判二值通过率（APS / DSD / RP）",
+        "description": "eval 脚本使用 Gemini（默认 models/gemini-2.5-pro-preview-05-06）按 eval_prompt.txt 输出布尔一致性判定 gemini_score（true/false）。各任务通过率以有效响应数（总数减去 null）为分母，AVG 为三类宏平均。论文表 4 报告与人类标注的一致性为：英文 APS 86%、DSD 78%、RP 66%（均值 76.7%）；中文 APS 88%、DSD 80%、RP 76%（均值 81.3%）；总均值 APS 87%、DSD 79%、RP 71%（79.0%）。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/KexinHUANG19/InstructTTSEval/b7e4120c/eval/README.md",
+          "https://arxiv.org/html/2506.16381v1"
+        ]
+      },
+      "observed": {
+        "location": "GitHub b7e4120c eval/README.md 与论文 HTML 表 4",
+        "finding": "默认 models/gemini-2.5-pro-preview-05-06 二值判分，有效分母剔除 null，AVG 为三任务宏平均。表 4 人类一致性：EN 86%/78%/66%（76.7%）、ZH 88%/80%/76%（81.3%）、Avg 87%/79%/71%（79.0%）。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/KexinHUANG19/InstructTTSEval/b7e4120c/eval/README.md",
+        "https://arxiv.org/html/2506.16381v1"
+      ],
+      "reason": null
+    }
+  ]
+}

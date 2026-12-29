@@ -1,0 +1,190 @@
+{
+  "id": "scitab",
+  "name": "SciTAB",
+  "publisher": "National University of Singapore / MBZUAI 等（Lu 等）",
+  "aliases": [
+    "SCITAB",
+    "SciTab"
+  ],
+  "kind": "original",
+  "categoryId": "context",
+  "status": "published",
+  "brandIds": [
+    "nus",
+    "sea-ai-lab"
+  ],
+  "order": 616,
+  "year": 2023,
+  "releaseDate": "2023-05-22",
+  "verifiedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "%",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://aclanthology.org/2023.emnlp-main.483/",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://arxiv.org/abs/2305.13186",
+      "role": "paper"
+    },
+    {
+      "id": "s3",
+      "url": "https://github.com/XinyuanLu00/SciTab",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://raw.githubusercontent.com/XinyuanLu00/SciTab/217cfbd71ebf39ba26a0938f0d87a9fce560e0fe/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s2"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s3",
+      "s1"
+    ],
+    "scoring": [
+      "s1",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s3",
+      "refs": [
+        "s3"
+      ]
+    }
+  },
+  "text": {
+    "zh-CN": {
+      "tags": [
+        "科学表格",
+        "事实验证",
+        {
+          "ref": "multi-step-reasoning"
+        },
+        {
+          "ref": "english"
+        }
+      ],
+      "subtitle": "真实科研论文表格上的组合推理与声明核查",
+      "version": "EMNLP 2023 主会版（GitHub 217cfbd7）",
+      "sourceLabels": {
+        "s1": "ACL Anthology - EMNLP 2023 主会论文（2023.emnlp-main.483）",
+        "s2": "arXiv:2305.13186 - SciTAB 预印本",
+        "s3": "GitHub - XinyuanLu00/SciTab 代码与 sci_tab.json",
+        "s4": "GitHub - SciTab MIT LICENSE 原文",
+        "s5": "arXiv:2612.33016 - 通用编码智能体对比（表 2 仅用 306 题子集）"
+      },
+      "summary": "从真实学术论文中提取表格与自然语言科学声明，要求模型通过数值、逻辑与跨行跨列组合推理判定声明为支持、反驳或信息不足。",
+      "task": "输入一张来自真实论文的结构化实验表格（含标题、列名、单元格数组）和一句关于实验结果的声明，输出三分类标签 supports / refutes / not enough info。",
+      "instructions": {
+        "input": "论文名称、paper_id、表题（table_caption，原字段拼写 table_cpation 见 README）、列名列表、二维单元格值及待核查声明文本。",
+        "output": "三选一真值标签：supports（支持）、refutes（反驳）或 not enough info（信息不足）。",
+        "environment": "纯文本/结构化表格推理；多类前沿模型在复杂组合比较与“未明确提及即信息不足”边界上仍常出错。"
+      },
+      "dataset": {
+        "summary": "GitHub 仓库（固定提交 217cfbd71ebf39ba26a0938f0d87a9fce560e0fe）在 dataset/sci_tab.json 提供专家核验数据。",
+        "scale": [
+          "实测 sci_tab.json 共 1,224 条科学表格声明记录（论文正文表述为 1,225 条，相差 1 条）"
+        ],
+        "splits": [
+          "公开仓库以单文件 sci_tab.json 发布全部专家核验声明。"
+        ],
+        "fields": [
+          "paper",
+          "paper_id",
+          "table_caption",
+          "table_column_names",
+          "table_content_values",
+          "id",
+          "claim",
+          "label",
+          "table_id"
+        ],
+        "files": [
+          "dataset/sci_tab.json"
+        ]
+      },
+      "requirements": [
+        "公开免登录访问 GitHub 仓库下载 JSON。"
+      ],
+      "reuse": {
+        "license": "代码与标注仓库为 MIT 许可，但该许可不覆盖被引学术论文的原始表格版权。",
+        "scope": "本站仅作案例机制与数值摘述并外链官方仓库，不镜像完整源数据集或引述论文原表文件。",
+        "boundaries": [
+          "二次分发引用论文原表内容须单独遵循各原始论文/arXiv 许可条款。"
+        ]
+      },
+      "examples": "因 MIT 仅涵盖仓库标注不覆盖被引论文原表版权，本站以 case-study 概述模式呈现真实记录 068fc4e5-d40c-4788-a5a7-bad858cbd7c7（arXiv:1904.10743v1 表 1）。",
+      "scoring": {
+        "name": "Accuracy / Macro-F1",
+        "description": "按三分类标签（supports / refutes / not enough info）与专家标注比对计算准确率或 Macro-F1；arXiv:2612.33016 表 2 的 306 题子集上 CoT+MIPROv2 为 72.9、Codex 为 71.9。"
+      },
+      "limits": [
+        {
+          "text": "arXiv:2612.33016 表 2 仅评测 306 题子集（72.9 vs 71.9），不可等同全量 1,224 题结果。",
+          "refs": [
+            "s5",
+            "s3"
+          ]
+        },
+        {
+          "text": "体量较小（1,224 条）且属 2023 年垂直学术集，非主流通用大模型发布会的必测大榜；部分原表存在 [BOLD] 等排版标记与轻度噪声。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "实查差异（2026-12-29）：GitHub main 提交 217cfbd7 下 dataset/sci_tab.json 精确计得 1,224 条，较 EMNLP 2023 论文宣称的 1,225 条少 1 条；另 README 文档中字段名误拼为 table_cpation，实际 JSON 键名为 table_caption。",
+          "refs": [
+            "s3",
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}

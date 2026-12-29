@@ -14,8 +14,8 @@
   "order": 23060,
   "year": 2026,
   "releaseDate": "2026-07-06",
-  "verifiedAt": "2026-12-27",
-  "updatedAt": "2026-12-27",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -73,12 +73,34 @@
       "id": "s10",
       "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "role": "vendor-report"
+    },
+    {
+      "id": "s11",
+      "url": "https://robodojo-benchmark.com/report/simulation-lessons",
+      "role": "release"
+    },
+    {
+      "id": "s12",
+      "url": "https://epoch.ai/benchmarks/robodojo-sim/review",
+      "role": "definition"
+    },
+    {
+      "id": "s13",
+      "url": "https://arxiv.org/html/2612.26417",
+      "role": "paper"
+    },
+    {
+      "id": "s14",
+      "url": "https://raw.githubusercontent.com/robodojo-benchmark/RoboDojo/main/task/RoboDojo/tasks/play_Xylophone.py",
+      "role": "code"
     }
   ],
   "evidence": {
     "definition": [
       "s1",
-      "s2"
+      "s2",
+      "s11",
+      "s12"
     ],
     "instructions": [
       "s1",
@@ -86,11 +108,15 @@
     ],
     "dataset": [
       "s1",
-      "s2"
+      "s2",
+      "s11"
     ],
     "scoring": [
       "s1",
-      "s2"
+      "s2",
+      "s12",
+      "s13",
+      "s14"
     ]
   },
   "disclosure": "partial",
@@ -141,7 +167,7 @@
           "ref": "bimanual-coordination"
         }
       ],
-      "version": "官方公开版本",
+      "version": "官方公开版本（2026-12-01 发布 Verified 修订）",
       "sourceLabels": {
         "s1": "官方项目与评测说明",
         "s2": "论文或官方补充资料",
@@ -152,7 +178,11 @@
         "s7": "扫积木演示轨迹 HDF5 固定版本",
         "s8": "SenseNova 评测日志数据卡",
         "s9": "第三方 RoboDojo 测试日志与录像归档",
-        "s10": "Anthropic：Fable 5.2 与 Mythos 5.2 发布评测表"
+        "s10": "Anthropic：Fable 5.2 与 Mythos 5.2 发布评测表",
+        "s11": "RoboDojo Verified 2026-12-01 修订报告",
+        "s12": "Epoch AI：RoboDojo-Sim Verified (L3) 审查（2026-12-02）",
+        "s13": "XR-Harness 论文表 4（4 维 vs 5 维口径）",
+        "s14": "play_Xylophone.py 接触评分修复源码"
       },
       "summary": "机器人策略分别完成仿真和真机两套操作任务。两边都报告成功率和部分进度得分，成绩分开比较。",
       "task": "在仿真和真实机器人上分别完成涉及泛化、记忆、精度和长流程的操作任务。",
@@ -184,7 +214,7 @@
       "examples": "已核对官方扫积木演示及同编号 HDF5，也展示第三方对齐积木评测的两个预算截点及视频。",
       "scoring": {
         "name": "评测指标",
-        "description": "仿真报告二元成功率和平均进度得分，综合表现取五个能力维度的均值。真机任务由三位评分员独立评分后取均值，单独报告成功率和部分进度得分。"
+        "description": "仿真报告二元成功率和平均进度得分，综合表现取五个能力维度的均值。真机任务由三位评分员独立评分后取均值，单独报告成功率和部分进度得分。部分任务在 2026-12-01 Verified 修订中强化了物理接触判定（如 play_Xylophone.py 新增最小撞击力 2.0 N、向下速度 0.3 m/s、击打新接触起始 require_contact_onset=True、锤头容差与相邻击打抬升 0.025 m）；此外 XR-Harness 论文表 4 报出的 4 维均值排除了 Open 维度，与官方 5 维均值口径不同，不可直接混比。"
       },
       "limits": [
         {
@@ -192,6 +222,20 @@
           "refs": [
             "s1",
             "s2"
+          ]
+        },
+        {
+          "text": "Epoch AI 于 2026-12-02 审查 RoboDojo-Sim Verified (L3) 评为 Flawed：核查 42 题评分代码后发现至少 11 题（26%）存在误判，且榜单既有条目尚未在 Verified 上完成重跑；既有论文表 1（evaluations/paper-robodojo-results.json）与 Anthropic 2026-11-09 成绩均早于 Verified 修订，仅作 pre-Verified 历史快照。",
+          "refs": [
+            "s11",
+            "s12",
+            "s10"
+          ]
+        },
+        {
+          "text": "第三方论文（如 XR-Harness 表 4）报告的 4 维均值排除了 Open 维度，不可与官方 5 维均值直接混比。",
+          "refs": [
+            "s13"
           ]
         }
       ],
@@ -216,9 +260,18 @@
           ]
         },
         {
-          "text": "Anthropic 2026-11-09 发布表：RoboDojo Sim 使用各模型最高可用推理档位，由 Anthropic 内部运行。Fable 5.2 64.9%，Fable 5.1 27.6%，Opus 5.5 39.4%，GPT-6 Astra 29.8%，Gemini 4 Carbon 未列成绩。",
+          "text": "Anthropic 2026-11-09 发布表（pre-Verified 历史快照）：RoboDojo Sim 使用各模型最高可用推理档位，由 Anthropic 内部运行。Fable 5.2 64.9%，Fable 5.1 27.6%，Opus 5.5 39.4%，GPT-6 Astra 29.8%，Gemini 4 Carbon 未列成绩。",
           "refs": [
             "s10"
+          ]
+        },
+        {
+          "text": "2026-12-29 增补：官方 2026-12-01 发布 RoboDojo Verified（资产提交 7289160）及代码审计修复报告（s11），如 play_Xylophone.py（s14）增加撞击力/速度/新接触起始与锤头位置容差校验；Epoch AI 2026-12-02 审查（s12）对 L3 轨评为 Flawed（42 题中至少 11 题存在评分错误，且既有榜单成绩尚未全量在 Verified 重跑）。XR-Harness（arXiv:2612.26417 表 4，s13）将 4 维均值（排除 Open）与 5 维均值并列（如 GPT-6.3-Astra 93.9/92.2% vs 93.6/90.8%；DeepSeek-V4.1-Flash-1214 45.9/37.7% vs 45.6%），引用时须标清维度口径。原有论文表 1（evaluations/paper-robodojo-results.json）保留未改，标注为 pre-Verified。",
+          "refs": [
+            "s11",
+            "s12",
+            "s13",
+            "s14"
           ]
         }
       ],

@@ -1,0 +1,224 @@
+{
+  "id": "smart-turn-bench",
+  "status": "published",
+  "name": "Smart-Turn Bench",
+  "publisher": "Pipecat / Daily",
+  "aliases": [
+    "Smart-Turn v3.2 Test",
+    "smart-turn-data-v3.2-test",
+    "Smart Turn"
+  ],
+  "kind": "original",
+  "categoryId": "multimodal",
+  "topicId": "understanding",
+  "brandIds": [
+    "pipecat"
+  ],
+  "order": 30431,
+  "year": 2025,
+  "releaseDate": "2025-10",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/pipecat-ai/smart-turn",
+      "role": "code"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+      "role": "access"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/LICENSE",
+      "role": "access"
+    },
+    {
+      "id": "s5",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fsmart-turn-data-v3.2-test&config=default&split=train&offset=0&length=3",
+      "role": "data"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/abs/2610.04400v1",
+      "role": "paper"
+    },
+    {
+      "id": "s7",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "role": "access"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s5"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "permitted",
+      "refs": [
+        "s4",
+        "s7"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s2",
+        "s4"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "pipecat-stt-benchmark",
+      "refs": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "entryId": "livekit-eot-bench",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "判断单段语音是否已经说完",
+      "tags": [
+        "回合结束检测",
+        "多语种",
+        "轮次切换",
+        {
+          "ref": "evaluation-data"
+        }
+      ],
+      "version": "v3.2 test（HF dfc17924）",
+      "sourceLabels": {
+        "s1": "Pipecat Smart-Turn 官方仓库",
+        "s2": "HF 数据集入口（smart-turn-data-v3.2-test）",
+        "s3": "固定版本数据卡 README（dfc17924）",
+        "s4": "数据集 CC BY 4.0 许可全文（dfc17924）",
+        "s5": "Datasets Server API：default/train 第 0–2 行",
+        "s6": "XTurnix 论文（外部采用参考，2610.04400v1）",
+        "s7": "CC BY 4.0 国际许可协议"
+      },
+      "summary": "输入多语种单句录音，二分类判定本轮发言是否已结束（含句中/句尾填充词停顿），与连续流式延迟曲线评测互补。",
+      "task": "对单条音频话语做出端点二分类判断，识别真正结束发言与因犹豫、填充词导致的未完成停顿。",
+      "instructions": {
+        "input": "单条 16 kHz 多语种用户音频片段（无上下文对话历史，且该版本 spoken_text 为空）。",
+        "output": "布尔预测 endpoint_bool（true 表示轮次结束，false 表示未完成应继续等待）或相应置信概率。",
+        "environment": "按单条离线分类方式在 test 全集评估，无统一强制流式时延预算；在 LiveKit EoT 等外部框架中可另作事件-延迟曲线测评。"
+      },
+      "dataset": {
+        "summary": "pipecat-ai/smart-turn-data-v3.2-test（HF 中 split 命名为 train）共 31,527 条多语种音频，覆盖合成与真实语音及填充词标注。",
+        "scale": [
+          "v3.2 test 共 31,527 条记录，分 10 个 Parquet 分片托管于 Hugging Face。"
+        ],
+        "splits": [
+          "数据集本身作为测试集发布，HF 配置固定为 default/train（仅此一个 split）。"
+        ],
+        "fields": [
+          "audio、id、language、endpoint_bool、midfiller、endfiller、synthetic、spoken_text、dataset。"
+        ],
+        "files": [
+          "data/train-00000-of-00010.parquet 至 data/train-00009-of-00010.parquet 及 LICENSE、README.md。"
+        ]
+      },
+      "requirements": [
+        "公开免登录访问与下载，遵循 CC BY 4.0 署名。"
+      ],
+      "reuse": {
+        "license": "HF 数据集 README 与 LICENSE 均声明 Creative Commons Attribution 4.0 International（CC BY 4.0）。",
+        "scope": "本站保留 CC BY 4.0 署名及完整许可文本，收录固定修订 dfc17924 中 row 0（eng）与 row 2（hin）两段经无损解码的 16 kHz PCM WAV 原始音频。",
+        "boundaries": [
+          "原缓存音频为 FLAC 格式，仅做无损解码转为 PCM WAV 以适配浏览器播放，未裁切、降噪或变速。",
+          "引用数据需保留 Pipecat/Daily 及上游署名来源（README 亦列明部分 Freesound 鸣谢链接）。"
+        ]
+      },
+      "examples": "已内嵌两段固定修订 dfc17924 的真实 WAV 样例（英语已说完正例 row 0 与印地语含句尾填充词未完负例 row 2），可在本页直接试听并对比标签。",
+      "scoring": {
+        "name": "端点二分类准确率（endpoint_bool）及正负均衡指标",
+        "description": "将模型输出与 endpoint_bool 真值比较，统计准确率、精确率/召回率或 F1（越高越好）。注意本集采用单条音频离线二分类，不能与 LiveKit EoT 的固定时延预算误截断率曲线直接互换。"
+      },
+      "limits": [
+        {
+          "text": "该版 spoken_text 字段为空，缺乏参考转写辅助阅读；同时含 synthetic=true 合成语音，与纯真人自然双声道对话存在分布差异。",
+          "refs": [
+            "s5"
+          ]
+        },
+        {
+          "text": "单条话语二分类无法直接衡量流式抢话延迟与连续对话上下文；XTurnix（2610.04400v1）虽引用 Smart-Turn Bench，但未在本核验中确认其所用的精确数据集修订哈希。",
+          "refs": [
+            "s6",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 核对 dfc17924 修订（gated: false，31,527 行，CC BY 4.0）。row 0（0000945c）FLAC 148,875 B → PCM WAV 244,132 B（16 kHz, 7.628 s）；row 2（00012542）FLAC 211,861 B → PCM WAV 322,604 B（16 kHz, 10.08 s）。站内 pipecat-stt-benchmark 使用的是更早的 smart-turn-data-v3.1-train，二者切分与任务均不同。",
+          "refs": [
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "relations": {
+        "pipecat-stt-benchmark": {
+          "label": "同源发布方（STT 评测）",
+          "detail": "Pipecat STT Benchmark 复用 smart-turn-data-v3.1-train（1,000 条）评测流式转写 WER 与延迟，而非本卡的 v3.2 test（31,527 条）端点分类。"
+        },
+        "livekit-eot-bench": {
+          "label": "同族轮次基准（事件-延迟曲线）",
+          "detail": "LiveKit EoT Bench 按时间预算衡量误截断率与延迟，其本地评测记录已收录 SmartTurn v3.2 模型（46.8%）。"
+        }
+      }
+    }
+  }
+}

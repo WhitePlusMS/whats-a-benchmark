@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "成都 2022-08-13 TVDI 城市干旱热点占比计算",
+  "locator": "HF LvZTTTT/Earth-Bench-V2（5115836f）· question.json · question4（未下载两张原始 TIFF）",
+  "input": "给定 2022 年 8 月 13 日成都城区及周边的温度与植被遥感目录（benchmark/data/question4，含 Chengdu_2022-08-13_LST.tif 与 Chengdu_2022-08-13_NDVI.tif），提供指令遵循（IF）与自主规划（AP）两种问法，要求计算温度植被干旱指数（TVDI）分布并统计 TVDI > 0.75 的像素占比。",
+  "output": "参考工具轨迹依次调用 get_filelist → compute_tvdi → calculate_threshold_ratio（threshold=0.75），返回 14.981845082199078%，对应候选项 A（14.98%）；其余选项为 22.76%、30.45%、38.79%。",
+  "explanation": "该题体现 Earth-Bench 区别于普通 RGB 视觉问答的核心设计：智能体必须能发现多光谱/反演 GeoTIFF 产品并串联专业遥感工具完成定量像素阈值统计。注：本次未下载两张原始 TIFF 文件，不作视觉图像附件展示。",
+  "scoring": "结果层通过 string matching 考核选项 A 是否匹配（Acc）；过程层同步衡量 Eff、TAO（工具无序重合）、TIO（有序重合）、TEM（精确轨迹匹配）与 Param（参数准确率）。",
+  "steps": [
+    {
+      "label": "列举观测文件",
+      "value": "调用 get_filelist 发现 LST.tif 与 NDVI.tif"
+    },
+    {
+      "label": "反演干旱指数",
+      "value": "调用 compute_tvdi 生成 tvdi_2022-08-13.tif"
+    },
+    {
+      "label": "阈值像元统计",
+      "value": "调用 calculate_threshold_ratio（0.75）得 14.98%"
+    },
+    {
+      "label": "双层评测判分",
+      "value": "比对最终选项 A 及五项工具轨迹指标"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/LvZTTTT/Earth-Bench-V2",
+      "at": "question.json · question4（固定修订 5115836f）"
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.23141",
+      "at": "Earth-Agent 论文（ICLR 2026），双层工具轨迹评测协议"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.12533",
+      "at": "Earth-Agent-Pro 论文，IF / AP / OW 三模式划分"
+    }
+  ]
+}

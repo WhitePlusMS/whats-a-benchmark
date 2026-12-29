@@ -1,0 +1,186 @@
+{
+  "benchmarkId": "speechfc-eval",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "f5d22c68ee14da38ebab2b339d19775e0848a4ce532670b3c9df33036b243e50",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "把英文和中文的单轮及并行函数调用请求变成语音输入（含 TTS 合成与部分真人录音），要求语音模型结合候选工具 schema 输出可执行的函数名与参数。",
+        "task": "接收用户口头请求录音与候选函数定义 JSON，生成与参考调用匹配的单个或多个函数调用及参数，按 BFCL 或 ACEBench 评测脚本计分。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2512.20156v1",
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+        ]
+      },
+      "observed": {
+        "location": "FunAudioLLM/SpeechFCEval 4c8a6eb README 与论文 2512.20156v1",
+        "finding": "定义为中英双语语音函数调用评测集，覆盖开源文本集语音化（BFCL/ACEBench）与构建智能交互场景（SmartInteract）。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2512.20156v1",
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "用户语音文件（WAV）、候选工具列表 JSON（function）；ACEBench 子集另含时间信息 time。",
+        "output": "符合工具 schema 的函数调用及参数，涵盖单函数与并行多函数调用。",
+        "environment": "BFCL 与 SmartInteract 子集复用上游 BFCL 评测脚本；ACEBench 子集复用上游 ACEBench 评测脚本（model_eval）。",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+          "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard/bfcl_eval"
+        ]
+      },
+      "observed": {
+        "location": "HF 4c8a6eb README Data Format 与 Evaluation 节",
+        "finding": "输入 WAV 语音与 JSON 工具列表（ACEBench 附 time），输出单/并行函数调用；BFCL/SmartInteract 复用 bfcl_eval，ACEBench 复用 model_eval。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+        "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard/bfcl_eval"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "聚合 5 个子集共 1,914 条记录：BFCL 单/并行（英文 TTS）950 条、SmartInteract（中文 TTS）668 条、ACEBench 单/并行（中文真人录音）296 条。",
+        "disclosure": "partial",
+        "scale": [
+          "共 5 个子集 1,914 条：SpeechFC-BFCL-Single 578 条、SpeechFC-BFCL-Parallel 372 条、SpeechFC_SmartInteract 668 条、SpeechFC_ACEBench_Single 208 条、SpeechFC_ACEBench_Parallel 88 条。"
+        ],
+        "splits": [
+          "按来源与单/并行模式分成 5 个目录，无独立 train/dev 划分；SmartInteract 使用 54 个工具。"
+        ],
+        "fields": [
+          "utterance、file_name、function、time、ground_truth、category、dataset_key、index。"
+        ],
+        "files": [
+          "各子集目录下包含 metadata.jsonl 与 wav/ 文件夹（如 SpeechFC_BFCL_Single/wav/simple_python_0.wav）。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval",
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/metadata.jsonl"
+        ]
+      },
+      "observed": {
+        "location": "HF 4c8a6eb README Dataset Subsets 表格",
+        "finding": "实计 5 子集：578+372+668+208+88 = 1,914 条，含英 TTS（950）、中 TTS（668）与中真人录音（296），字段完整核对。",
+        "scaleNumbers": [
+          "5",
+          "1914",
+          "578",
+          "372",
+          "668",
+          "208",
+          "88"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/metadata.jsonl"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "HF 数据集可公开匿名下载；评测需参考上游 BFCL 与 ACEBench 评分脚本。"
+        ],
+        "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval",
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF API 元数据 4c8a6eb",
+        "finding": "gated: false，可匿名下载 5 子集 metadata.jsonl 与 wav 目录；注意 README 提及的 GitHub 脚本仓当前返回 404。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval",
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 聚合仓库标 Apache-2.0，但 README 明确要求同时遵守 BFCL 与 ACEBench 等原始上游许可与使用条款；TTS 合成音色及 ACEBench 真人录音权利未逐项单独确认。",
+        "scope": "本站仅整理协议说明、5 子集构成及 simple_python_0 记录与官方 WAV 直达链接，不镜像音频文件。",
+        "boundaries": [
+          "不将聚合仓库的 Apache-2.0 标签外推覆盖上游 BFCL/ACEBench/SmartInteract 题目与人声录音版权。",
+          "不把语音版得分与纯文本 BFCL 榜单分数直接混比。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF 4c8a6eb README YAML license: apache-2.0 与 Acknowledgements 节",
+        "finding": "聚合仓标 Apache-2.0 但明确要求尊重 BFCL/ACEBench 原许可，上游与人声权利未单清；本站只外链不镜像音频。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "可通过官方 Hugging Face 链接直接试听 simple_python_0.wav（297,058 字节）并对照 metadata.jsonl 首行工具定义与标准答案；本站不镜像音频。",
+        "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/wav/simple_python_0.wav",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/wav/simple_python_0.wav",
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/metadata.jsonl",
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md"
+        ]
+      },
+      "observed": {
+        "location": "SpeechFC_BFCL_Single/metadata.jsonl 第 1 行与 WAV HEAD 检查",
+        "finding": "核实 simple_python_0（底 10 高 5 三角形面积 → calculate_triangle_area）记录与官方 WAV HTTP 200（297,058 B），仅作外链展示。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/metadata.jsonl",
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/wav/simple_python_0.wav"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "函数调用执行/AST 匹配准确率",
+        "description": "BFCL 与 SmartInteract 子集按上游 BFCL 评测框架比对函数名与参数候选（AST 检查），ACEBench 子集按上游 ACEBench 评测脚本判定调用正确性；不同子集语音类型（TTS vs 真人）与语种（英 vs 中）不同，宜分项查看。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+          "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard/bfcl_eval"
+        ]
+      },
+      "observed": {
+        "location": "HF 4c8a6eb README Evaluation 节与 bfcl_eval 入口",
+        "finding": "采用上游 BFCL（AST 参数匹配）与 ACEBench 调用准确率（越高越好）；已如实备注 Qwen Audio 3.1 Live 82.65 未钉住分片。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+        "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard/bfcl_eval"
+      ],
+      "reason": null
+    }
+  ]
+}

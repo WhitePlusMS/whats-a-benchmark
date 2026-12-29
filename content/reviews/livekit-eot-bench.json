@@ -1,7 +1,7 @@
 {
   "benchmarkId": "livekit-eot-bench",
   "reviewedAt": "",
-  "contentSha256": "9039411f201fb5b5234ff834266058c63737f8152cb9c5692241cf061b57fc17",
+  "contentSha256": "5f92bc6d9512a3558565a97197b96c3fbf17518fd4e55900126d0e819f918cec",
   "results": [
     {
       "field": "officialDefinition",
@@ -55,23 +55,25 @@
           "公开 validation 7,342 条。其中 v1.1 新增 800 条口音英语和 1,088 条短语音；后者有 544 条止于句中停顿，无结束标注。"
         ],
         "splits": [
-          "all/validation 与语言子配置共用结构；本站这条出自 ar/validation、general。"
+          "all/validation 与语言子配置共用结构；本站两条样例分别出自 ar/validation（ar__462）与 zh/validation（zh__2258），均为 general。"
         ],
         "fields": [
           "id、audio、language、duration、silence_spans、words、messages、cohort。"
         ],
         "files": [
-          "data/ar/validation-00000-of-00001.parquet"
+          "data/ar/validation-00000-of-00001.parquet",
+          "data/zh/validation-00000-of-00001.parquet"
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
           "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/zh/validation-00000-of-00001.parquet",
           "https://huggingface.co/datasets/livekit/eot-bench-data"
         ]
       },
       "observed": {
-        "location": "固定 README → Version 1.1、Languages、Schema；固定 ar/validation Parquet；本地样例",
-        "finding": "固定公开抽样版共有 7342 条验证记录，版本 v1.1 加入 800 条带口音英语和 1088 条短回答。短回答有 544 条停在句中，因而无回合结束标记。样例属于 ar/validation 的 general，用统一字段结构。",
+        "location": "固定 README 与 zh/validation Parquet（ae834af9）",
+        "finding": "追加同版真实中文样例 zh__2258（general，12.783375s），保留原 ar__462 不覆盖。",
         "scaleNumbers": [
           "7342",
           "1.1",
@@ -83,7 +85,7 @@
       "evidence": [
         "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
         "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
-        "https://huggingface.co/datasets/livekit/eot-bench-data"
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/zh/validation-00000-of-00001.parquet"
       ],
       "reason": null
     },
@@ -118,7 +120,7 @@
         "license": "音频与标注由 LiveKit 按 CC BY 4.0 发布；评测代码 Apache-2.0。",
         "scope": "仅收录同一记录的完整短音频和原始停顿标注。",
         "boundaries": [
-          "音频从原单声道 WAV 转码 MP3，未裁切或变速；时间标注以原音频为准。"
+          "ar__462 从原单声道 WAV 转码 MP3，未裁切或变速；zh__2258 保留未转码原始 16 kHz 单声道 16-bit PCM WAV（409,112 字节，12.783375 秒）；时间标注均以原音频为准。"
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md",
@@ -140,19 +142,21 @@
       "status": "insufficient",
       "claim": {
         "status": "local",
-        "reason": "可直接试听固定公开版中的阿拉伯语语音，判断哪些停顿不该触发结束。",
+        "reason": "可直接试听固定公开版中的阿拉伯语（ar__462）与中文（zh__2258）语音，判断哪些停顿不该触发结束。",
         "url": "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
         "sourceUrls": [
           "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet",
+          "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/zh/validation-00000-of-00001.parquet",
           "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · Hugging Face 官方数据集入口；固定分片页访问失败",
-        "finding": "官方数据集入口标示 CC BY 4.0；固定阿拉伯语 parquet 未能访问，故无法确认 ar__462 的实际音频、标签、完整性及转码说明。"
+        "location": "固定 ae834af9 ar/validation ar__462 与 zh/validation zh__2258",
+        "finding": "已提取未转码原始 WAV livekit-eot-zh-2258.wav（409,112 字节，sha256 3142af94...）并写入 CC BY 4.0 许可文件，保留原 ar__462。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/ar/validation-00000-of-00001.parquet"
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/data/zh/validation-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/livekit/eot-bench-data/blob/ae834af9e9bddf73d1f550c190aaeb99bf31f523/README.md"
       ],
       "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
     },

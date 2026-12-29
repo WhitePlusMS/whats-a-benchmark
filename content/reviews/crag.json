@@ -1,0 +1,200 @@
+{
+  "benchmarkId": "crag",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "6171c02a11e96acea44d7b5ad07694a200a1933ce21db8eeb9faf3d387e7d7d0",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "用覆盖静态到实时变化的多领域事实问题，搭配模拟网页快照与知识图谱 API，检验 RAG 系统能否作答且避免幻觉扣分。",
+        "task": "依据问题、检索网页快照及可选的模拟知识图谱/API 返回信息作答；证据不足时应诚实拒答以避免错误扣分。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.04744",
+          "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2406.04744（NeurIPS 2024 D&B）摘要与 Meta CRAG ad15188 README",
+        "finding": "CRAG 为 Meta 推出的综合事实 RAG 基准，配合模拟网页与 KG/API 接口评估静态至实时动态知识问答。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.04744",
+        "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "自然语言问题、时间戳（query_time）、最多 5 或 50 份网页检索 HTML 快照（视任务 1/2/3 而定）及模拟 KG/API 接口。",
+        "output": "简洁自然的事实回答，或明确说明无法确定/不知道。",
+        "environment": "Task 1 提供 5 份网页快照；Task 2 叠加 Mock KG/API；Task 3 扩展至 50 份网页快照加 Mock KG/API。",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/local_evaluation.py"
+        ]
+      },
+      "observed": {
+        "location": "GitHub ad15188 docs/dataset.md 与 local_evaluation.py",
+        "finding": "输入问题、query_time、5/50 份网页快照及可选 Mock KG/API（Task 1/2/3），输出简洁事实答案或拒答。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/local_evaluation.py"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "论文共构建 4,409 条问答，覆盖 5 大领域、8 类问题、实体流行度分层及 4 档时间动态性。",
+        "disclosure": "complete",
+        "scale": [
+          "4,409 道问答对，覆盖 5 个领域与 8 种题型；Task 1/2 每题附 5 份随机抽取的网页快照，Task 3 每题附最多 50 份网页快照。",
+          "官方仓库 example_data/dev_data.jsonl.bz2 仅包含 10 条示例记录；arXiv:2612.33016 仅取 578 题 KG 子集。"
+        ],
+        "splits": [
+          "split=0 为 validation，split=1 为 public test；另有 KDD Cup 2024 私有评测集。"
+        ],
+        "fields": [
+          "interaction_id、query_time、domain、question_type、static_or_dynamic、query、answer、alt_ans/alternative_answers、split、popularity（KG 问题非空）、search_results。"
+        ],
+        "files": [
+          "crag_task_1_and_2_dev_v4.jsonl.bz2、crag_task_3_dev_v4.tar.bz2.part1–4、mock_api 与 example_data/dev_data.jsonl.bz2。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.04744",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+          "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2406.04744、ad15188 docs/dataset.md 与实读 example_data/dev_data.jsonl.bz2",
+        "finding": "全集 4,409 问答覆盖 5 领域 8 题型（Task 1/2 每题 5 页、Task 3 最多 50 页）；实读 example_data 共 10 条（无 popularity），2612.33016 仅取 578 KG 题。",
+        "scaleNumbers": [
+          "4409",
+          "5",
+          "8",
+          "1",
+          "2",
+          "5",
+          "3",
+          "50",
+          "2",
+          "10",
+          "2612.33016",
+          "578"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.04744",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+        "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开仓库提供 v4 开发与公共测试包下载链接及 mock_api；运行自动评委脚本需准备评测模型环境。"
+        ],
+        "url": "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+          "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2"
+        ]
+      },
+      "observed": {
+        "location": "GitHub ad15188 docs/dataset.md Download 节",
+        "finding": "v4 开发/公共测试 bz2 包、mock_api 与 10 条 example_data 均通过公开链接下载。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md",
+        "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "已核对仓库根目录 LICENSE 为 CC BY-NC 4.0（非商业性使用）；数据集内抓取的第三方网页 HTML 快照保留各自原权利。",
+        "scope": "本站仅作单条示例元数据与问答字段节选（promptOrigin: editorial），不转载或镜像任何网页快照正文。",
+        "boundaries": [
+          "CC BY-NC 4.0 禁止商业用途，且不涵盖 search_results 中第三方网页 HTML 的著作权。",
+          "使用样例与评测快照时应保留 query_time 上下文，避免脱离采集时点解释动态事实。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/LICENSE",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md"
+        ]
+      },
+      "observed": {
+        "location": "GitHub ad15188 根目录 LICENSE（19,749 字符）与 docs/dataset.md search_results 说明",
+        "finding": "逐字节核实根目录 LICENSE 为标准 CC BY-NC 4.0（禁商），且 search_results 含第三方网页 HTML 快照，故标 restricted。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/LICENSE",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "展示官方 example_data/dev_data.jsonl.bz2 第 0 条（split=1 静态对比题），不含网页 HTML 快照。",
+        "url": "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2",
+        "sourceUrls": [
+          "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md"
+        ]
+      },
+      "observed": {
+        "location": "GitHub ad15188 example_data/dev_data.jsonl.bz2 第 0 行",
+        "finding": "实解 bz2 核实 interaction_id 3dbed55e-66a3-4dcd-907d-096f49387e41（split=1, static comparison, Office 2019 vs 2013 → yes），未复制 HTML 正文。"
+      },
+      "evidence": [
+        "https://github.com/facebookresearch/CRAG/raw/ad1518887dd4d9ebcd7de95388c7a62751e7705c/example_data/dev_data.jsonl.bz2",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/docs/dataset.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "CRAG 综合得分（正确 +1 / 拒答 0 / 错误 -1）",
+        "description": "结合规则匹配与 LLM 裁判将回答评为 correct (+1)、missing (0) 或 incorrect (-1)，鼓励证据不足时诚实拒答、惩罚事实幻觉；最终汇总均值。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2406.04744",
+          "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+          "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/local_evaluation.py"
+        ]
+      },
+      "observed": {
+        "location": "GitHub ad15188 README Evaluation Metrics 与 local_evaluation.py",
+        "finding": "规则与 LLM 裁判组合判为 correct (+1)、missing (0)、incorrect (-1)，惩罚幻觉、鼓励合理拒答，汇总均值越高越好。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.04744",
+        "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+        "https://raw.githubusercontent.com/facebookresearch/CRAG/ad1518887dd4d9ebcd7de95388c7a62751e7705c/local_evaluation.py"
+      ],
+      "reason": null
+    }
+  ]
+}

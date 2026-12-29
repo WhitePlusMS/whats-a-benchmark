@@ -1,0 +1,45 @@
+{
+  "kind": "demo",
+  "title": "同样克隆目标声音，为什么公开示例不能直接拿来横比？",
+  "locator": "HumeAI/voice-replication-leaderboard（2e01ef58）· 公开 Examples",
+  "input": "正式评测让 13 个模型分别复刻同一套 25 个参考声（5 普通、5 情绪、15 口音）并朗读 7 句中性文本，每条 175 样本/模型。底层数据仓库匿名访问返回 HTTP 401，仅 HF Space 页面开放有限 Examples 试听。",
+  "output": "Space 在单层 Examples 区域平铺展示 Standard 与 Accent 的参考音色及模型生成片段（Emotional 试听已移除），并列显示盲评 Same speaker、Quality、Naturalness 与 TitaNet 余弦分。",
+  "explanation": "特别提示：官方公开 Examples 中出现的 Qwen3-TTS 差例与 Higgs-audio-v3 好例并非同一输入，只用于直观展示“像不像本人”与常见失真形态，绝不能当作同题 A/B 胜负对比。如需查看同网格公平排名，请访问官方交互榜单页的 Overall 与三类子页签。",
+  "scoring": "Overall 对 Standard、Emotional、Accent 三类各取 1/3 等权（避免 15 个口音声音占据 60% 权重）；主排序列 Same speaker 为 1–5 分盲评均值（3 评审员/条），TitaNet 余弦（0–1 无单位）作为人工排名的自动交叉检查（9 模型 Spearman ρ = +0.70）。",
+  "steps": [
+    {
+      "label": "统一 25 声网格",
+      "value": "5 普通 + 5 情绪 + 15 口音参考声 × 7 句中性文本"
+    },
+    {
+      "label": "三维盲评打分",
+      "value": "3 名付费评审员分别评身份相似度、音质与自然度（1–5）"
+    },
+    {
+      "label": "客观交叉检查",
+      "value": "计算 TitaNet 嵌入余弦（0–1）对照人工排名偏差"
+    },
+    {
+      "label": "审慎解读示例",
+      "value": "公开 Examples 跨模型输入不同（Qwen3-TTS 差例 ≠ Higgs 好例）"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://humeai-voice-replication-leaderboard.hf.space",
+      "at": "官方 Space 页面与公开 Examples 展示入口"
+    },
+    {
+      "url": "https://huggingface.co/spaces/HumeAI/voice-replication-leaderboard/blob/2e01ef58217021b9c9f6a1987fba03c48cfcefeb/README.md",
+      "at": "三类等权规则、跨轮锚点校准与 Examples 平铺说明"
+    },
+    {
+      "url": "https://huggingface.co/spaces/HumeAI/voice-replication-leaderboard/blob/2e01ef58217021b9c9f6a1987fba03c48cfcefeb/build_boards.py",
+      "at": "ROSTER 13 模型名单与 HUMAN_STUDY 分轮记录"
+    },
+    {
+      "url": "https://huggingface.co/datasets/HumeAI/voice-replication-leaderboard-data",
+      "at": "底层私有数据集（匿名访问 HTTP 401）"
+    }
+  ]
+}

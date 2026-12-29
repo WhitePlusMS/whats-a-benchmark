@@ -1,0 +1,183 @@
+{
+  "benchmarkId": "elaipbench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "89b93eccea629c55c4cef1fb175c93aa42a3d79a4ec30885f75fa2cb8984e82d",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "基于 137 篇机器学习、计算机视觉与自然语言处理顶会论文构建 403 道高难度单/多选题，要求模型阅读论文全文并依据关键证据片段作答。",
+        "task": "输入一篇 AI 研究论文全文（或含检索片段）与一道专家级选择题（SA-MCQ / MA-MCQ），输出正确选项字母，考察深层机制理解而非表面摘要匹配。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.10549",
+          "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2510.10549 摘要与 HF KangKang625/ELAIPBench README（83bf09a8）",
+        "finding": "基于 137 篇 ML/CV/NLP 论文构建 403 道专家级单/多选题并配证据段，称被 CCKS 2025 采用。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.10549",
+        "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "源论文全文（paper_content，约数万字符；另有 PDF 压缩包）及带 A–D 选项的专业问题；参考元数据附 relevant_passage 证据段。",
+        "output": "单选或多选选项字母（如 B）。",
+        "environment": "支持整篇长上下文直读或 RAG 检索模式；原论文报告朴素 RAG 与部分思考模式有时反而因噪声检索或过度思考降低准确率。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.10549",
+          "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2510.10549 方法节与 HF dataset_info.json",
+        "finding": "输入论文全文（paper_content）与 SA-MCQ/MA-MCQ 问题，输出选项字母。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.10549",
+        "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "HF 仓库 KangKang625/ELAIPBench（固定修订 83bf09a83de9b6919190d6a26e51b0ca5a129d26）以单文件 JSONL 提供 403 题，并附 380 MB 论文 PDF 包。",
+        "disclosure": "complete",
+        "scale": [
+          "403 道专家标注选择题（单文件 elabench.jsonl，test split），覆盖 137 篇 ML / CV / NLP 论文"
+        ],
+        "splits": [
+          "全部 403 题置于单一 test split，另称部分子集用于 CCKS 2025 天池竞赛。"
+        ],
+        "fields": [
+          "paper_id",
+          "question_type",
+          "question",
+          "answer",
+          "relevant_passage",
+          "paper_content"
+        ],
+        "files": [
+          "elabench.jsonl（28.8 MB）",
+          "papers.zip（380.3 MB）",
+          "dataset_info.json"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+          "https://arxiv.org/abs/2510.10549"
+        ]
+      },
+      "observed": {
+        "location": "HF KangKang625/ELAIPBench dataset_info.json 与 README（83bf09a8）",
+        "finding": "单文件 elabench.jsonl（28.8 MB）实载 403 题，涵盖 137 篇论文，另附 380.3 MB papers.zip。",
+        "scaleNumbers": [
+          "403",
+          "137"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+        "https://arxiv.org/abs/2510.10549"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开免登录下载；注意 HF datasets-server 在线 parquet 转换因 UTF-8 字节 0xd0 异常失败，须直接读取原 elabench.jsonl。"
+        ],
+        "url": "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+        ]
+      },
+      "observed": {
+        "location": "HF KangKang625/ELAIPBench 文件列表",
+        "finding": "公开免登录下载；datasets-server 在线 parquet 转换因 UTF-8 0xd0 字节异常报错。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "HF 数据卡标注 MIT License，但该许可仅涵盖作者自编问题与标注，不覆盖上游 ACL/arXiv 原论文全文与 PDF 版权。",
+        "scope": "本站暂以低优先研究观察卡收录，仅作原创中文案例机制与标注疑点说明，绝不镜像 paper_content 或 papers.zip。",
+        "boundaries": [
+          "严禁将 MIT 许可外推至 ACL Anthology 等受版权保护的原论文全文（例如首行源文标有 ©2024 Association for Computational Linguistics）。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据卡 license: mit 与首行 ACL 2024 版权声明",
+        "finding": "MIT 不覆盖上游 ACL/arXiv 原论文全文（首行含 ©2024 ACL），标 restricted 且不镜像全文。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KangKang625/ELAIPBench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "已直读 HF 固定修订 83bf09a8 的 elabench.jsonl 第 1 行（paper_id \"0\"），以 case-study 概述题型结构并披露实体错标疑点，不镜像论文全文。",
+        "url": "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+          "https://arxiv.org/abs/2510.10549"
+        ]
+      },
+      "observed": {
+        "location": "HF elabench.jsonl 第 1 行（paper_id \"0\"，字节 0–85,177）",
+        "finding": "实证首行题面写 llama1/Finnish，但全文含 Llama-2 49 次、Llama-1 0 次、Finnish 0 次，以 case-study 披露。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+        "https://arxiv.org/abs/2510.10549"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "Accuracy",
+        "description": "按选择题选项与标准答案精确匹配计算准确率；原论文报告前沿模型最高仅约 39.95%，arXiv:2612.33016 表 2 中 Codex 为 45.2、AgentSPEX 为 45.7。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2510.10549",
+          "https://arxiv.org/abs/2612.33016"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2510.10549 实验节与 arXiv:2612.33016 表 2",
+        "finding": "选择题精确匹配计 Accuracy（原论文最高约 39.95%，表 2 为 45.2 vs 45.7）。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2510.10549",
+        "https://arxiv.org/abs/2612.33016"
+      ],
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "id": "nyra-verbatim-speech-benchmark",
+  "status": "published",
+  "name": "Nyra Verbatim Speech Benchmark",
+  "publisher": "Nyra Labs / Nyra Health（基于 AMAAI DisfluencySpeech）",
+  "aliases": [
+    "Nyra Verbatim",
+    "Nyra Disfluency Speech English"
+  ],
+  "kind": "original",
+  "track": "specialized",
+  "categoryId": "speech-asr",
+  "brandIds": [
+    "nyra-health",
+    "amaai-lab"
+  ],
+  "order": 608,
+  "year": 2026,
+  "releaseDate": "2026-04",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "primaryMetricId": "primary",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+      "role": "code"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/nyralabs/disfluency_speech_english",
+      "role": "data"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+      "role": "readme"
+    },
+    {
+      "id": "s4",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=nyralabs%2Fdisfluency_speech_english&config=default&split=test&offset=0&length=1",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://arxiv.org/abs/2406.08820",
+      "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/amaai-lab/DisfluencySpeech",
+      "role": "data"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3",
+      "s5"
+    ],
+    "instructions": [
+      "s1",
+      "s3"
+    ],
+    "dataset": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s3"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3",
+        "s6"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s1",
+        "s3",
+        "s6"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "voice-arena-dictation-bench",
+      "type": "comparison",
+      "refs": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "entryId": "open-asr-leaderboard",
+      "type": "comparison",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "逐字保留停顿、重复与非词汇声",
+      "tags": [
+        {
+          "ref": "speech-recognition"
+        },
+        {
+          "ref": "english"
+        },
+        "逐字转写",
+        "不流畅检测"
+      ],
+      "version": "Nyra 基准仓（2026-04）；英语 HF 修订 723e9e69",
+      "sourceLabels": {
+        "s1": "Nyra Verbatim 官方评测仓（MIT）",
+        "s2": "HF 英语数据集入口",
+        "s3": "固定版数据卡与标注规范（Apache 2.0）",
+        "s4": "default/test 第 0 行（DISFLUENCY_TEST_000000）",
+        "s5": "上游 AMAAI DisfluencySpeech 论文",
+        "s6": "上游 AMAAI 原始数据集"
+      },
+      "summary": "同时提供逐字与意图双份参考稿，专门衡量语音识别模型能否忠实保留填充词、词内截断、重复以及笑声咳嗽等副语言声音。",
+      "task": "听取带自然不流畅的口语录音，逐字输出说话人实际发出的词句、填充词（[UH]/[UM]）、截断词（*）、重复词与副语言事件（如 [laughter]）。",
+      "instructions": {
+        "input": "含口语不流畅与副语言声音的单人对话音频（英语或德语）。",
+        "output": "遵循显式标签规范的逐字转写文本。",
+        "environment": "通过评测脚本同时对齐 verbatim_transcript 与 intended_transcript，按英、德两语种分开报告多项细粒度指标。"
+      },
+      "dataset": {
+        "summary": "基于 AMAAI DisfluencySpeech 重整为配对的逐字与意图双参考格式，英语共 4,957 条，德语另计 202 条。",
+        "scale": [
+          "英语共 4,957 条（约 9.4 小时）：train 4,458 条、validation 250 条、test 249 条。",
+          "基准仓另设德语评测表，共 202 条，与英语结果分开报告。"
+        ],
+        "splits": [
+          "英语数据提供 train / validation / test 三分；官方榜单中部分模型标注仅在 n=249 的 test 上评测。"
+        ],
+        "fields": [
+          "id、audio、duration_in_s、split、speaker、verbatim_transcript、intended_transcript。"
+        ],
+        "files": [
+          "nyralabs/disfluency_speech_english Parquet 文件；nyrahealth/nyra_verbatim_speech_benchmark 评测代码与规范。"
+        ]
+      },
+      "requirements": [
+        "英语数据卡与评测代码均公开免登录访问。"
+      ],
+      "reuse": {
+        "license": "评测代码仓标 MIT；派生数据集及上游 amaai-lab/DisfluencySpeech 数据卡均标 Apache 2.0，上游论文为 CC BY 4.0。",
+        "scope": "本站保守不镜像原人声音频，仅提供官方 Viewer 外链定位与 default/test 第 0 行双参考文本对照。",
+        "boundaries": [
+          "人声录音涉及说话人权益与防声音克隆考量，二次使用前须另核上游 DisfluencySpeech 原始录音条款。"
+        ]
+      },
+      "examples": "案例解读展示英语 default/test 第 0 行（DISFLUENCY_TEST_000000，7.84 秒）的逐字参考与意图参考对比，音频须通过官方页收听。",
+      "scoring": {
+        "name": "不流畅事件与逐字保留指标（含 Disfluency F1）",
+        "description": "区别于标准 WER 常抹平口语细节，本基准分项报告填充词、重复词、截断词、副语言声音事件（如 F1，越高越好）及意图文本错误率等 20 余项细粒度指标。"
+      },
+      "limits": [
+        {
+          "text": "英语 test 划分仅 249 条，且为单说话人数据集派生，样本量与说话人多样性有限；德语仅 202 条，英德分数不可混算。",
+          "refs": [
+            "s1",
+            "s3",
+            "s5"
+          ]
+        },
+        {
+          "text": "对比各商业模型或 API 时须留意是否使用带 Prompt 的逐字输出模式，以及评测分母是全量 4,957 条还是 249 条 test。",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "relations": {
+        "voice-arena-dictation-bench": {
+          "label": "正交互补",
+          "detail": "Dictation Bench 要求删去口吃与改口、整理成干净意图稿；本基准恰恰相反，要求逐字保留不流畅与副语言。"
+        },
+        "open-asr-leaderboard": {
+          "label": "维度互补",
+          "detail": "Open ASR 侧重归一化语义 WER；本基准补齐医疗、庭审等需要逐字忠实记录的评测空白。"
+        }
+      }
+    }
+  }
+}

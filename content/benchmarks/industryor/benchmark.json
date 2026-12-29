@@ -1,0 +1,228 @@
+{
+  "id": "industryor",
+  "status": "published",
+  "name": "IndustryOR",
+  "publisher": "杉数科技（Cardinal Operations）等",
+  "aliases": [
+    "IndustryOR Benchmark",
+    "ORLM IndustryOR"
+  ],
+  "kind": "original",
+  "categoryId": "research",
+  "topicId": "ai4s",
+  "brandIds": [
+    "cardinal-operations"
+  ],
+  "order": 30350,
+  "year": 2024,
+  "releaseDate": "2024-05-28",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "primary",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2405.17743",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/Cardinal-Operations/ORLM/tree/33bc47d0a1d1710d24ab839118bdf4cb89b9e31b",
+      "role": "code"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/CardinalOperations/IndustryOR/blob/28c2230f775171fb3887a7219914e79b92642f89/README.md",
+      "role": "definition"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/CardinalOperations/IndustryOR/raw/28c2230f775171fb3887a7219914e79b92642f89/IndustryOR.json",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://github.com/Cardinal-Operations/SIRL/tree/b329ff288e9240ecd41813fa41e7f003fd5ca47d",
+      "role": "code"
+    },
+    {
+      "id": "s6",
+      "url": "https://arxiv.org/abs/2612.33016",
+      "role": "paper"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s1",
+      "s3",
+      "s4"
+    ],
+    "dataset": [
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s1",
+      "s3",
+      "s5"
+    ]
+  },
+  "disclosure": "complete",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s4",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3",
+        "s4"
+      ]
+    },
+    "examples": {
+      "status": "local",
+      "sourceRef": "s4",
+      "refs": [
+        "s4",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "nl4opt",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "entryId": "optiguide",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "真实工业场景的端到端运筹优化建模与求解",
+      "tags": [
+        "运筹优化",
+        "数学建模",
+        "工业决策",
+        {
+          "ref": "multi-step-reasoning"
+        }
+      ],
+      "version": "ORLM 原版及官方修订版（固定 HF 28c2230）",
+      "sourceLabels": {
+        "s1": "ORLM 论文（Operations Research 2025 / arXiv:2405.17743）",
+        "s2": "ORLM 官方代码仓库（33bc47d）",
+        "s3": "IndustryOR 数据卡与许可说明（28c2230）",
+        "s4": "IndustryOR.json 完整测试文件（100 题）",
+        "s5": "SIRL 仓库（含 IndustryOR_fixedV2 复核版本）",
+        "s6": "外部对比论文 arXiv:2612.33016（表 2）"
+      },
+      "summary": "给出工厂排班、库存调度等真实工业运筹问题描述，让模型独立建立数学优化模型并调用求解器得出最优目标值。",
+      "task": "将自然语言工业运筹问题形式化为优化模型并生成可执行求解代码，比较求得的目标值与参考最优值。",
+      "instructions": {
+        "input": "包含业务背景、参数表与约束条件的英文工业运筹问题描述。",
+        "output": "数学规划模型、可执行求解器代码及对应的最优目标值。",
+        "environment": "通常配合 Gurobi/COPT 等优化求解器执行建模代码；代码生成、求解时限及是否允许修订均会影响最终准确率。"
+      },
+      "dataset": {
+        "summary": "固定版 IndustryOR.json 包含 100 道真实工业运筹题，覆盖 5 类规划问题与 3 档难度。",
+        "scale": [
+          "100 道测试题；5 类优化问题（线性规划、整数规划、混合整数规划、非线性规划及其他），共 3 个难度等级。"
+        ],
+        "splits": [
+          "Hugging Face 数据卡仅定义单一 test 划分，无官方训练集。"
+        ],
+        "fields": [
+          "id、question、optimal_value、model（含建模描述等修订字段）。"
+        ],
+        "files": [
+          "IndustryOR.json（195,660 字节，固定修订 28c2230f775171fb3887a7219914e79b92642f89）。"
+        ]
+      },
+      "requirements": [
+        "公开免审批下载，可结合 ORLM 或第三方求解器脚本本地运行。"
+      ],
+      "reuse": {
+        "license": "Hugging Face 数据卡标注 CC BY-NC 4.0（署名-非商业性使用）。",
+        "scope": "本站仅作任务概述与单条原始题面节选（promptOrigin: editorial），不镜像完整题库。",
+        "boundaries": [
+          "CC BY-NC 4.0 禁止商业用途，再分发或改编须署名并遵守非商业条款。",
+          "涉及社区修订版（如 SIRL 中的 IndustryOR_fixedV2）时须分别核对版本差异与引用。"
+        ]
+      },
+      "examples": "展示固定版 IndustryOR.json ID 1 工厂工人排班成本最小化任务概述及参考最优值 219888 元。",
+      "scoring": {
+        "name": "求解准确率（最优值匹配）",
+        "description": "在指定数值容差内检查模型生成并经求解器执行得到的目标值是否与参考最优值一致；统计通过题数占总题数（100 题）的比例。"
+      },
+      "limits": [
+        {
+          "text": "与站内 OR-Bench（Over-Refusal 误拒基准）名字相近但任务完全无关，切勿混淆或建立错误关联。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "官方已据社区反馈修订部分自然语言歧义与求解器未达精确最优的问题，后续 SIRL 等工作亦发布过 IndustryOR_fixedV2，不同修订版本分数不可直接混比。",
+          "refs": [
+            "s3",
+            "s5"
+          ]
+        },
+        {
+          "text": "部分强化学习/微调研究曾取用 IndustryOR 子集进行训练或测试时优化，引用外部成绩时需核查防污染边界。",
+          "refs": [
+            "s5",
+            "s6"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "论文已于 INFORMS Operations Research (2025, 73(6), 2986–3009) 正式发表；arXiv:2612.33016 表 2 对其 100 题全集做了编码智能体与专用智能体对比。",
+          "refs": [
+            "s3",
+            "s6"
+          ]
+        },
+        {
+          "text": "已实读固定版 IndustryOR.json 共 100 行，并核对 ID 1 题面与 optimal_value=219888。",
+          "refs": [
+            "s4"
+          ]
+        }
+      ],
+      "relations": {
+        "nl4opt": {
+          "label": "线性规划建模前置基准",
+          "detail": "NL4Opt 侧重从文字抽取线性规划目标与约束声明（289 条）；IndustryOR 扩展到真实工业多类型优化（LP/IP/MIP/NLP）及端到端求解验证。"
+        },
+        "optiguide": {
+          "label": "供应链优化假设问答",
+          "detail": "OptiGuide 基于既有供应链模型回答 what-if 变动问题；IndustryOR 要求从零建模并求出最优目标值。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "benchmarkId": "gigaspeech",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "c94862c3e7763efa84c86718cc5f1a2d96ce4a7734c87f714c8780145715a0e1",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "覆盖有声书、播客与 YouTube 的大规模多领域英文语音语料，补足朗读与多人会议之间的自发网络口语评测场景。",
+        "task": "输入来自有声书、播客或视频的英文语音片段，输出英文转写文本并评估归一化词错误率（WER）。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2106.06909",
+          "https://github.com/SpeechColab/GigaSpeech"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2106.06909 与 SpeechColab/GigaSpeech README",
+        "finding": "确为覆盖有声书、播客与 YouTube 的 10,000 小时多领域英文演化式 ASR 语料（Interspeech 2021）。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2106.06909",
+        "https://github.com/SpeechColab/GigaSpeech"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "16 kHz 英文多领域音频片段（含自然语速与口语插入词）。",
+        "output": "对应英文逐词转写文本。",
+        "environment": "离线语音识别评测；须区分原始人工标注测试集与 Open ASR 的 GigaSpeech-Cleaned 清洗子集。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2106.06909",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要与 Open ASR 镜像 gigaspeech_cleaned 字段",
+        "finding": "输入 16 kHz 多领域英文录音，输出逐词转写文本并计算词错误率。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2106.06909",
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "XL 训练全集含 10,000 小时带转写音频，标准人工标注 test 约 40.3 小时；Open ASR 榜单使用 GigaSpeech-Cleaned 评测切分。",
+        "disclosure": "partial",
+        "scale": [
+          "XL 规模达 10,000 小时已转写英文音频，标准 test 测试集约 40.3 小时（另有 XS/S/M/L 等分级训练子集）。"
+        ],
+        "splits": [
+          "原始语料提供分级训练集与人工精标 dev/test；Open ASR 镜像使用经清洗过滤的 gigaspeech_cleaned/test。"
+        ],
+        "fields": [
+          "id、dataset、audio（16 kHz）、audio_length_s、text。"
+        ],
+        "files": [
+          "SpeechColab 官方获取表单与脚本仓库；hf-audio/open-asr-leaderboard 的 gigaspeech_cleaned 配置。"
+        ],
+        "sourceUrls": [
+          "https://arxiv.org/abs/2106.06909",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb",
+          "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=gigaspeech_cleaned&split=test&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2106.06909；gigaspeech_cleaned/test 第 0 行",
+        "finding": "XL 训练全集 10,000 小时，标准 test 测试集约 40.3 小时；Open ASR 使用经清洗整理的 gigaspeech_cleaned/test。",
+        "scaleNumbers": [
+          "10000",
+          "40.3"
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2106.06909",
+        "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=gigaspeech_cleaned&split=test&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "partial",
+        "requirements": [
+          "完整原版需通过 SpeechColab 官方仓库填写表单申请；Open ASR 公开镜像可直接访问清洗测试子集。"
+        ],
+        "url": "https://github.com/SpeechColab/GigaSpeech",
+        "sourceUrls": [
+          "https://github.com/SpeechColab/GigaSpeech",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        ]
+      },
+      "observed": {
+        "location": "SpeechColab/GigaSpeech README Download 节；HF 镜像",
+        "finding": "原版须填写 Google Form 获取访问；Open ASR 的清洗测试子集可直接通过 HF 访问。"
+      },
+      "evidence": [
+        "https://github.com/SpeechColab/GigaSpeech",
+        "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "官方 GitHub 仓库代码与脚本使用 Apache 2.0 许可，但该许可不覆盖抓取自播客与 YouTube 的上游录音版权。",
+        "scope": "本站按受限许可登记，仅提供中文任务概述、官方链接与单条播客片段文字定位，不镜像任何音频。",
+        "boundaries": [
+          "严禁将代码仓 Apache 2.0 外推为音视频再发布权；商业使用须另核上游素材权利。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/SpeechColab/GigaSpeech/main/LICENSE",
+          "https://github.com/SpeechColab/GigaSpeech"
+        ]
+      },
+      "observed": {
+        "location": "SpeechColab/GigaSpeech LICENSE 文件",
+        "finding": "仓库 LICENSE 为 Apache 2.0，仅覆盖代码与脚本，不自动授予第三方播客/YouTube 音频再发布权，故标 restricted 且不镜像音频。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/SpeechColab/GigaSpeech/main/LICENSE",
+        "https://github.com/SpeechColab/GigaSpeech"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "案例解读引用 gigaspeech_cleaned/test 第 0 行（POD1000000005_S0000339，约 22.03 秒播客片段），原声须通过官方 Viewer 收听。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=gigaspeech_cleaned&split=test&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=gigaspeech_cleaned&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/tree/de79e57adf9983993bcc72586d7313460825f5eb"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server gigaspeech_cleaned test offset=0",
+        "finding": "核取 POD1000000005_S0000339（22.025 秒）原文与 ID，以 case-study.json 外链官方 Viewer 展示。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=hf-audio%2Fopen-asr-leaderboard&config=gigaspeech_cleaned&split=test&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "词错误率（WER）",
+        "description": "按参考转写统计替换、删除与插入词数之和除以参考词数，越低越好。GigaSpeech-Cleaned 与原版 test 的过滤和文本归一化口径不同，跨报告对比须注明。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2106.06909",
+          "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
+        ]
+      },
+      "observed": {
+        "location": "论文摘要与 Open ASR 官方榜",
+        "finding": "评估指标为词错误率 WER，越低越好；注明原版 test 与 GigaSpeech-Cleaned 口径有别。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2106.06909",
+        "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
+      ],
+      "reason": null
+    }
+  ]
+}

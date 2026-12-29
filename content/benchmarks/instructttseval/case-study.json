@@ -1,0 +1,45 @@
+{
+  "kind": "demo",
+  "title": "同一句话，怎样用三层自然语言指令控制语气和角色？",
+  "locator": "CaasiHUANG/InstructTTSEval（b12cdf28）· en_0 / zh_0",
+  "input": "中文示例 zh_0 的目标句是“他不行了,都怪我害了他,他就相信您叶老师,您救救他吧。”（en_0 为“Yeah, later. That was when I wanted to take it.”），数据集为每条配好 16 kHz 参考音频及 APS、DSD、RP 三种写法。",
+  "output": "被测 TTS 模型分别按三类指令生成语音，不直接输出文字答案：APS 拆列性别、音高、语速、音量、清晰度、情绪、口音等 12 个维度；DSD 凝练成一段风格描述；RP 则给出情境（如“深夜单独打电话寻求朋友原谅的青年，声音紧张且略带哭腔”）。",
+  "explanation": "三层任务从低层声学参数控制逐步走向高层语境角色扮演，考察模型能否把自然语言描述稳定转化为韵律、音色和情感表达。本站仅转述指令结构，不镜像涉及 NCSSD/影视来源的参考音频。",
+  "scoring": "每条生成语音与对应指令提交 Gemini（默认 models/gemini-2.5-pro-preview-05-06）判 true/false，单任务分母为有效判分条数（总数减去 null）。论文表 4 显示总人类一致性为 APS 87%、DSD 79%、RP 71%（均值 79.0%）。",
+  "steps": [
+    {
+      "label": "APS 声学参数",
+      "value": "逐项给定性别、音高、语速、音量、哭腔与情绪等参数"
+    },
+    {
+      "label": "DSD 风格描述",
+      "value": "用一句连贯的自然语言概括发音、音色质感与情绪走向"
+    },
+    {
+      "label": "RP 角色扮演",
+      "value": "只给人物与对话情境，要求模型自行推断恰当的语音表演"
+    },
+    {
+      "label": "Gemini 判分",
+      "value": "二值判定生成语音是否贴合指令，按有效分母求三类宏平均"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=zh&offset=0&length=1",
+      "at": "zh_0 原始文本与 APS / DSD / RP 三层指令"
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/rows?dataset=CaasiHUANG%2FInstructTTSEval&config=default&split=en&offset=0&length=1",
+      "at": "en_0 原始文本与 APS / DSD / RP 三层指令"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/KexinHUANG19/InstructTTSEval/b7e4120c/eval/README.md",
+      "at": "Gemini 默认裁判模型与 valid/null 统计示例"
+    },
+    {
+      "url": "https://arxiv.org/html/2506.16381v1",
+      "at": "§3.2.1 音频来源与表 4 人类一致性"
+    }
+  ]
+}

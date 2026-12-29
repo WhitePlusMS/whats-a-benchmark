@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "只看对话文本（不听音频），怎么判断该回复、等待还是停说？",
+  "locator": "KE-Team/SemanticVAD-Dataset（b5b536e9）· testset_4400.json · row 0 / 2200 / 3303",
+  "input": "三段不含参考答案的纯文本对话输入节选：row 0（Human 单轮提问冰拿铁咖啡做法是否不同，当前 Human 发言）、row 2200（Human 话语“那如果我的信息被泄露了，我”截断于句中，当前 Human 发言）、row 3303（Human 询护肤品→Agent 介绍肤质与问题→Human 简短回应“对，我理解。”，当前 Agent 发言中）。",
+  "output": "要求模型只基于文字上下文与发言方身份输出控制标签（human 发言时判完成/未完；agent 发言时判打断/附和）。",
+  "explanation": "重要数据警示：官方 README 宣称测试集四类各 1,100 条，但实测 testset_4400.json 外层 label 实为完成 1,100 / 未完 1,100 / 打断 1,607 / 附和 584 / uncertain 9（4,391+9=4,400），且 516 条内层原 VAD 标签（<附和>）与外层 Qwen2.5-72B-Instruct 重标标签存在直接冲突（例如 row 3300 的跑题句“我喜欢周末吃披萨”，内层仍标 <附和>，外层已改为 <打断>）。",
+  "scoring": "比对输出控制标签与金标计算准确率/F1；若复现 XTurnix（2610.04400v1）的 4,391 条口径，需先剔除 9 条 <uncertain>，并明示实际采用的标签字段与语言分片（中 4,000 / 英 400）。",
+  "steps": [
+    {
+      "label": "识别当前角色",
+      "value": "区分 Human 发言阶段（完/未完）与 Agent 发言阶段（打断/附和）"
+    },
+    {
+      "label": "仅靠纯文本判断",
+      "value": "无任何声学停顿或语调信息，只依赖句法完整度与语义关联"
+    },
+    {
+      "label": "对照原文件标签",
+      "value": "打开固定修订 testset_4400.json 核查外层 label（如 row 0/2200/3303）"
+    },
+    {
+      "label": "记录双重冲突",
+      "value": "保留 README“各 1,100”vs 实测 1100/1100/1607/584/9 及 516 条内外不一致说明"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/resolve/b5b536e96076a156e79b7e6db9ca8fd100d3f976/testset_4400.json",
+      "at": "row 0 / 2200 / 3303 / 3300 原始记录与全量标签计数"
+    },
+    {
+      "url": "https://huggingface.co/datasets/KE-Team/SemanticVAD-Dataset/blob/b5b536e96076a156e79b7e6db9ca8fd100d3f976/README.md",
+      "at": "测试集“每类各 1,100 条”说明与 Qwen2.5-72B-Instruct 校验表述"
+    },
+    {
+      "url": "https://arxiv.org/abs/2502.14145v1",
+      "at": "上游 Tencent 全双工对话管理论文"
+    }
+  ]
+}

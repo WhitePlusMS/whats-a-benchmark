@@ -1,0 +1,213 @@
+{
+  "id": "speechfc-eval",
+  "status": "published",
+  "name": "SpeechFCEval",
+  "publisher": "FunAudioLLM 团队（Alibaba Group）",
+  "aliases": [
+    "SpeechFC",
+    "Speech Function Calling Benchmark"
+  ],
+  "kind": "original",
+  "categoryId": "agents",
+  "brandIds": [
+    "funaudiollm"
+  ],
+  "order": 30440,
+  "year": 2025,
+  "releaseDate": "2025-12",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "researchStatus": "pass-with-limitations",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://arxiv.org/abs/2512.20156v1",
+      "role": "paper"
+    },
+    {
+      "id": "s2",
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval",
+      "role": "access"
+    },
+    {
+      "id": "s3",
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+      "role": "data"
+    },
+    {
+      "id": "s4",
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/metadata.jsonl",
+      "role": "data"
+    },
+    {
+      "id": "s5",
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/wav/simple_python_0.wav",
+      "role": "access"
+    },
+    {
+      "id": "s6",
+      "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard/bfcl_eval",
+      "role": "code"
+    }
+  ],
+  "evidence": {
+    "definition": [
+      "s1",
+      "s3"
+    ],
+    "instructions": [
+      "s3",
+      "s6"
+    ],
+    "dataset": [
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "scoring": [
+      "s3",
+      "s6"
+    ]
+  },
+  "disclosure": "partial",
+  "access": {
+    "data": {
+      "status": "public",
+      "sourceRef": "s2",
+      "refs": [
+        "s2",
+        "s3"
+      ]
+    },
+    "reuse": {
+      "status": "restricted",
+      "refs": [
+        "s3"
+      ]
+    },
+    "examples": {
+      "status": "official",
+      "sourceRef": "s5",
+      "refs": [
+        "s5",
+        "s4",
+        "s3"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "entryId": "bfcl",
+      "refs": [
+        "s3",
+        "s6"
+      ]
+    }
+  ],
+  "text": {
+    "zh-CN": {
+      "subtitle": "听语音指令直接调用函数与工具",
+      "tags": [
+        {
+          "ref": "tool-calling"
+        },
+        "语音交互",
+        "函数调用",
+        "中英双语"
+      ],
+      "version": "HF 4c8a6eb（Fun-Audio-Chat 论文 2512.20156v1）",
+      "sourceLabels": {
+        "s1": "Fun-Audio-Chat 技术报告（2512.20156v1）",
+        "s2": "HF 数据集入口（FunAudioLLM/SpeechFCEval）",
+        "s3": "固定版本 HF README（4c8a6eb，5 子集清单）",
+        "s4": "SpeechFC_BFCL_Single/metadata.jsonl",
+        "s5": "simple_python_0.wav 官方音频直达（297,058 B）",
+        "s6": "上游 BFCL 评测脚本（bfcl_eval）"
+      },
+      "summary": "把英文和中文的单轮及并行函数调用请求变成语音输入（含 TTS 合成与部分真人录音），要求语音模型结合候选工具 schema 输出可执行的函数名与参数。",
+      "task": "接收用户口头请求录音与候选函数定义 JSON，生成与参考调用匹配的单个或多个函数调用及参数，按 BFCL 或 ACEBench 评测脚本计分。",
+      "instructions": {
+        "input": "用户语音文件（WAV）、候选工具列表 JSON（function）；ACEBench 子集另含时间信息 time。",
+        "output": "符合工具 schema 的函数调用及参数，涵盖单函数与并行多函数调用。",
+        "environment": "BFCL 与 SmartInteract 子集复用上游 BFCL 评测脚本；ACEBench 子集复用上游 ACEBench 评测脚本（model_eval）。"
+      },
+      "dataset": {
+        "summary": "聚合 5 个子集共 1,914 条记录：BFCL 单/并行（英文 TTS）950 条、SmartInteract（中文 TTS）668 条、ACEBench 单/并行（中文真人录音）296 条。",
+        "scale": [
+          "共 5 个子集 1,914 条：SpeechFC-BFCL-Single 578 条、SpeechFC-BFCL-Parallel 372 条、SpeechFC_SmartInteract 668 条、SpeechFC_ACEBench_Single 208 条、SpeechFC_ACEBench_Parallel 88 条。"
+        ],
+        "splits": [
+          "按来源与单/并行模式分成 5 个目录，无独立 train/dev 划分；SmartInteract 使用 54 个工具。"
+        ],
+        "fields": [
+          "utterance、file_name、function、time、ground_truth、category、dataset_key、index。"
+        ],
+        "files": [
+          "各子集目录下包含 metadata.jsonl 与 wav/ 文件夹（如 SpeechFC_BFCL_Single/wav/simple_python_0.wav）。"
+        ]
+      },
+      "requirements": [
+        "HF 数据集可公开匿名下载；评测需参考上游 BFCL 与 ACEBench 评分脚本。"
+      ],
+      "reuse": {
+        "license": "HF 聚合仓库标 Apache-2.0，但 README 明确要求同时遵守 BFCL 与 ACEBench 等原始上游许可与使用条款；TTS 合成音色及 ACEBench 真人录音权利未逐项单独确认。",
+        "scope": "本站仅整理协议说明、5 子集构成及 simple_python_0 记录与官方 WAV 直达链接，不镜像音频文件。",
+        "boundaries": [
+          "不将聚合仓库的 Apache-2.0 标签外推覆盖上游 BFCL/ACEBench/SmartInteract 题目与人声录音版权。",
+          "不把语音版得分与纯文本 BFCL 榜单分数直接混比。"
+        ]
+      },
+      "examples": "可通过官方 Hugging Face 链接直接试听 simple_python_0.wav（297,058 字节）并对照 metadata.jsonl 首行工具定义与标准答案；本站不镜像音频。",
+      "scoring": {
+        "name": "函数调用执行/AST 匹配准确率",
+        "description": "BFCL 与 SmartInteract 子集按上游 BFCL 评测框架比对函数名与参数候选（AST 检查），ACEBench 子集按上游 ACEBench 评测脚本判定调用正确性；不同子集语音类型（TTS vs 真人）与语种（英 vs 中）不同，宜分项查看。"
+      },
+      "limits": [
+        {
+          "text": "约 50% 题目（950/1,914）源自已有 BFCL 文本集的 TTS 语音化，并非自然口语不流畅录音；另 668 条 SmartInteract 也为 TTS 合成，仅 ACEBench 子集 296 条为真人录音。",
+          "refs": [
+            "s3"
+          ]
+        },
+        {
+          "text": "目前外部采用仍主要集中于 FunAudioLLM / Qwen Audio 生态内部。外部资料曾提及 Qwen Audio 3.1 Live 报告 82.65 分，但未钉住具体子集分片与脚本版本，不得视作全量 1,914 题可比总分。",
+          "refs": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "researchNotes": [
+        {
+          "text": "2026-12-29 实地核对 HF 固定修订 4c8a6eb README、SpeechFC_BFCL_Single/metadata.jsonl 首行（simple_python_0）及 simple_python_0.wav HTTP 200（297,058 B）。站内已有母卡 bfcl，暂无独立 acebench 卡（仅 workspace-bench-lite 正文提及）。",
+          "refs": [
+            "s3",
+            "s4",
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "text": "备注：README 指向的 GitHub 仓地址 https://github.com/FunAudioLLM/SpeechFCEval 当前核查返回 404，评测脚本需按上游 BFCL/ACEBench 链接查对。",
+          "refs": [
+            "s3",
+            "s6"
+          ]
+        }
+      ],
+      "relations": {
+        "bfcl": {
+          "label": "上游文本母集（950/1,914 条）",
+          "detail": "SpeechFC-BFCL-Single (578) 与 Parallel (372) 源自 BFCL 并转为英文 TTS 语音；两卡输入模态不同，分数不可直接混比。"
+        }
+      }
+    }
+  }
+}

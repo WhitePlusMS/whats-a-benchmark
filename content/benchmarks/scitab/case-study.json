@@ -1,0 +1,41 @@
+{
+  "kind": "task",
+  "title": "跨模型核查 BoC 特征是否优于 BoW 与 ASM",
+  "locator": "GitHub XinyuanLu00/SciTab（217cfbd7）· dataset/sci_tab.json · id 068fc4e5 · arXiv:1904.10743v1 Table 1",
+  "input": "表格取自论文《A bag-of-concepts model improves relation extraction in a narrow knowledge domain with limited data》表 1，含 6 种特征行（+BoW、+BoC (Wiki-PubMed-PMC)、+BoC (GloVe)、+ASM、+SEs、+BoC+SEs）与 LR/SVM/ANN 三种分类器的 P/R/F1 共 10 列；待核查声明为“使用 BoC 的模型优于使用 BoW 和 ASM 特征的模型”。",
+  "output": "专家标注标签：supports（支持）。在核心特征 +BoC (Wiki-PubMed-PMC) 上，LR 的 F1 为 0.93（高于 +BoW 的 0.92 与 +ASM 的 0.88），SVM 为 0.93、ANN 为 0.91（均标有 [BOLD] 最优标记，优于 +ASM 的 0.88/0.89，与 +BoW 持平）。",
+  "explanation": "典型科研表格组合推理样例：核查者既要从带 [BOLD] 文本标记的 6×10 矩阵里准确对齐多模型子列，还要理解原论文中“BoC 优于或持平基线”的学术声明语境，避免机械误判。",
+  "scoring": "三分类标签（supports / refutes / not enough info）精确匹配计算准确率或 Macro-F1；若模型忽略 SVM/ANN 并列最高而误判为 refutes，或遗漏 ASM 列，即会失分。",
+  "steps": [
+    {
+      "label": "解析多列结构",
+      "value": "对齐 LR / SVM / ANN 各自的 P、R、F1 共 10 列"
+    },
+    {
+      "label": "提取关键行",
+      "value": "定位 +BoC (Wiki-PubMed-PMC)、+BoW 与 +ASM"
+    },
+    {
+      "label": "跨指标比较",
+      "value": "LR F1 0.93 > 0.92 > 0.88；SVM/ANN 并列最高"
+    },
+    {
+      "label": "给出裁决",
+      "value": "输出三分类标签 supports"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/XinyuanLu00/SciTab",
+      "at": "dataset/sci_tab.json · id 068fc4e5-d40c-4788-a5a7-bad858cbd7c7"
+    },
+    {
+      "url": "https://aclanthology.org/2023.emnlp-main.483/",
+      "at": "EMNLP 2023 主会论文，三分类定义与评估指标"
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.13186",
+      "at": "arXiv:2305.13186，表格组合推理构造与实验分析"
+    }
+  ]
+}

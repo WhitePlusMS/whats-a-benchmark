@@ -1,0 +1,195 @@
+{
+  "benchmarkId": "voices-in-the-wild-bench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "19cf01dd660fc50829ec904432289a8dab00f4485460658b02f3a92e628a1fea",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "覆盖噪声、远场、遮挡、回声、录音伪影、电子失真与传输丢包七类声学退化及复合场景的中英双语鲁棒语音识别基准。",
+        "task": "输入叠加真实或模拟复合声学退化的中文或英文短语音，输出准确转写并分条件统计错误率。",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.19833",
+          "https://github.com/xzf-thu/Voices-in-the-Wild-Bench"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2605.19833 摘要与 GitHub README",
+        "finding": "确为 Mega-ASR 团队发布的中英双语真实与复合声学退化鲁棒 ASR 基准，涵盖七类退化与混合场景。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.19833",
+        "https://github.com/xzf-thu/Voices-in-the-Wild-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "经噪声、远场、回声、遮挡、丢包或复合退化处理的中英双语录音。",
+        "output": "对应中文或英文逐字转写文本。",
+        "environment": "按 16 个分片（real/syn 各 8 个声学条件）与中英语种分别评估。",
+        "sourceUrls": [
+          "https://github.com/xzf-thu/Voices-in-the-Wild-Bench",
+          "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench"
+        ]
+      },
+      "observed": {
+        "location": "GitHub README 与 HF 分片字段",
+        "finding": "输入叠加各类声学退化的中英短语音，输出转写文本并按 16 个分片分条件与语种评测。"
+      },
+      "evidence": [
+        "https://github.com/xzf-thu/Voices-in-the-Wild-Bench",
+        "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "HF 公开测试集共 5,000 条双语样例（真实录音 1,500 + 合成语音 3,500），分布在 8 类声学条件分片中。",
+        "disclosure": "complete",
+        "scale": [
+          "公开集共 5,000 行：real 分组 1,500 条（7 个单条件分片各 150 条、real_mixed 450 条）；syn 分组 3,500 条（7 个单条件分片各 350 条、syn_mixed 1,050 条）。",
+          "切勿将 5,000 条底层样本跨 8 类声学条件误算为 40,000 条独立测试题；论文另建训练集 Voices-in-the-Wild-2M 涵盖 54 种复合场景。"
+        ],
+        "splits": [
+          "real_ 与 syn_ 各自包含 distortion、dropout、echo、far_field、mixed、noise、obstructed、recording 八个分片（real_noise 等混排中英样本）。"
+        ],
+        "fields": [
+          "file_name、audio_path、audio、question、answer、text、subset、prediction、name、index。"
+        ],
+        "files": [
+          "zhifeixie/Voices-in-the-Wild-Bench 16 个分片 Parquet；xzf-thu/Voices-in-the-Wild-Bench 评测脚本。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench",
+          "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=100&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server size 接口（16 splits 实计数）",
+        "finding": "实核共 5,000 行：real 1,500（7×150+450）与 syn 3,500（7×350+1,050），并非 40,000 独立题；另区隔论文训练集 Voices-in-the-Wild-2M（54 复合场景）。",
+        "scaleNumbers": [
+          "5000",
+          "1500",
+          "7",
+          "150",
+          "450",
+          "3500",
+          "7",
+          "350",
+          "1050",
+          "5000",
+          "8",
+          "40000",
+          "2",
+          "54"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench",
+        "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=100&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "HF 数据集与 GitHub 评测脚本均公开免登录访问。"
+        ],
+        "url": "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench",
+          "https://github.com/xzf-thu/Voices-in-the-Wild-Bench"
+        ]
+      },
+      "observed": {
+        "location": "HF 数据集入口与 GitHub 仓库",
+        "finding": "16 个 Parquet 分片与 GitHub 评测工具均公开免登录访问。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench",
+        "https://github.com/xzf-thu/Voices-in-the-Wild-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "GitHub 代码与评测脚本仓标注 MIT 许可证，但音频与上游语音素材未附独立明确媒体许可。",
+        "scope": "本站按受限许可登记，仅提供中文概述及 real_noise 分片中英各一条文字定位，不镜像音频。",
+        "boundaries": [
+          "严禁将 GitHub 仓库的 MIT 许可外推覆盖数据集内的音频媒体。"
+        ],
+        "sourceUrls": [
+          "https://raw.githubusercontent.com/xzf-thu/Voices-in-the-Wild-Bench/main/LICENSE",
+          "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench"
+        ]
+      },
+      "observed": {
+        "location": "GitHub LICENSE 文件与 HF 数据入口",
+        "finding": "GitHub LICENSE 为 MIT，但仅涵盖代码脚本，数据集音频未见独立明确媒体许可，故标 restricted 不镜像音频。"
+      },
+      "evidence": [
+        "https://raw.githubusercontent.com/xzf-thu/Voices-in-the-Wild-Bench/main/LICENSE",
+        "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "案例解读同时展示 real_noise 分片的英文 row 100 与中文 row 0（并明示中文样本不计入 Cohere 英文八条件成绩），原声须在官方 Viewer 收听。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=100&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=100&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=0&length=1",
+          "https://huggingface.co/datasets/zhifeixie/Voices-in-the-Wild-Bench"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server real_noise offset=100 与 offset=0",
+        "finding": "核实英文 row 100（vitw_04461_real_en_noise）与中文 row 0（vitw_03505_real_zh_noise），标明中文行不计入纯英成绩。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=100&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=zhifeixie%2FVoices-in-the-Wild-Bench&config=default&split=real_noise&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "词错误率（WER）与字符错误率（CER）",
+        "description": "按声学条件与中英语种分别报告 WER/CER（越低越好）；引用外部模型均分时须确认是否仅计英文子集。",
+        "direction": "lower",
+        "sourceUrls": [
+          "https://arxiv.org/abs/2605.19833",
+          "https://github.com/xzf-thu/Voices-in-the-Wild-Bench"
+        ]
+      },
+      "observed": {
+        "location": "arXiv:2605.19833 与 GitHub README",
+        "finding": "按声学退化条件与中英语种分别报告 WER/CER，越低越好。"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2605.19833",
+        "https://github.com/xzf-thu/Voices-in-the-Wild-Bench"
+      ],
+      "reason": null
+    }
+  ]
+}

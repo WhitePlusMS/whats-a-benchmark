@@ -1,0 +1,41 @@
+{
+  "kind": "demo",
+  "title": "把“求底 10 高 5 的三角形面积”说出口，模型该怎么调工具？",
+  "locator": "FunAudioLLM/SpeechFCEval（4c8a6eb）· SpeechFC_BFCL_Single · simple_python_0",
+  "input": "用户语音音频 simple_python_0.wav（英文 TTS 合成，297,058 B），对应参考转写“Find the area of a triangle with a base of 10 units and height of 5 units.”，并给出候选工具 calculate_triangle_area（必填 base/height，可选 unit 默认 units）。",
+  "output": "参考调用 ground_truth 为 calculate_triangle_area(base=[10], height=[5], unit=[\"units\", \"\"])，要求模型直接从语音里解析数值参数并按 schema 产出可执行函数调用。",
+  "explanation": "该示例来自英文 TTS 子集 SpeechFC-BFCL-Single（578 条），与纯文本 BFCL 的核心差异在于输入是音频而非文本，模型必须克服语音识别误差与数字听写歧义。全量 1,914 条中仅 ACEBench 子集 296 条使用中文真人录音。本站不镜像音频，请点击下方官方 WAV 直达试听。",
+  "scoring": "BFCL 与 SmartInteract 子集复用上游 BFCL AST 检查脚本比对函数名与参数候选（此处 unit 接受 \"units\" 或空串）；ACEBench 子集使用 ACEBench model_eval 脚本计分。",
+  "steps": [
+    {
+      "label": "听取语音请求",
+      "value": "播放 simple_python_0.wav（英文 TTS），提取底 10 与高 5"
+    },
+    {
+      "label": "匹配工具定义",
+      "value": "在候选 JSON schema 中选中 calculate_triangle_area"
+    },
+    {
+      "label": "生成参数调用",
+      "value": "填入整数 base=10、height=5 及可选 unit 字段"
+    },
+    {
+      "label": "AST 结构核验",
+      "value": "按 BFCL 脚本比对 ground_truth 允许的函数与参数取值"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/metadata.jsonl",
+      "at": "第 1 行：simple_python_0 的 utterance、function 与 ground_truth"
+    },
+    {
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/resolve/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/SpeechFC_BFCL_Single/wav/simple_python_0.wav",
+      "at": "同题官方 WAV 音频（297,058 字节，HTTP 200）"
+    },
+    {
+      "url": "https://huggingface.co/datasets/FunAudioLLM/SpeechFCEval/blob/4c8a6ebcebce9caf7dd8f455ac183f47c1786553/README.md",
+      "at": "5 子集规模、TTS/真人划分与评测脚本说明"
+    }
+  ]
+}

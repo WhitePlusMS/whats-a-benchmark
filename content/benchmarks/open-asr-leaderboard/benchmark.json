@@ -16,8 +16,8 @@
   "order": 30190,
   "year": 2023,
   "releaseDate": "2026-05-06",
-  "verifiedAt": "2026-12-27",
-  "updatedAt": "2026-12-27",
+  "verifiedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -80,6 +80,16 @@
       "id": "s11",
       "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/29ccead56306d048f4fc6307fd58dfe52781306b/init.py#L28",
       "role": "code"
+    },
+    {
+      "id": "s12",
+      "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/7b2b4e6a4a3d6065c671e8893356ba6884317d23/constants.py",
+      "role": "code"
+    },
+    {
+      "id": "s13",
+      "url": "https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md",
+      "role": "definition"
     }
   ],
   "evidence": {
@@ -88,7 +98,9 @@
       "s2",
       "s3",
       "s4",
-      "s11"
+      "s11",
+      "s12",
+      "s13"
     ],
     "instructions": [
       "s1",
@@ -96,21 +108,25 @@
       "s3",
       "s4",
       "s9",
-      "s11"
+      "s11",
+      "s12"
     ],
     "dataset": [
       "s1",
       "s5",
       "s3",
       "s4",
-      "s11"
+      "s11",
+      "s12"
     ],
     "scoring": [
       "s1",
       "s2",
       "s4",
       "s9",
-      "s11"
+      "s11",
+      "s12",
+      "s13"
     ]
   },
   "disclosure": "partial",
@@ -169,7 +185,9 @@
         "s8": "Open ASR 聚合数据卡固定版本",
         "s9": "Open ASR 榜单 · 默认 WER 计算代码",
         "s10": "LibriSpeech · test.clean 第 0 行",
-        "s11": "Open ASR 1.21.0 · 默认评测列"
+        "s11": "Open ASR 1.21.0 · 默认评测列",
+        "s12": "Open ASR 1.21.0 · constants.py（成员、语种与 CTEM 裁判）",
+        "s13": "Open ASR：VoiceCodeBench CTEM 评分协议"
       },
       "summary": "把录音转成文字，对照参考文本统计错词、漏词和多写的词，再比较不同模型的转写速度。",
       "task": "输入语音，输出逐字转录。论文 v4 分英文短音频、英文长音频和多语种短音频三轨，按轨道比较归一化后的 WER，另报 RTFx。",
@@ -186,8 +204,9 @@
           "论文 v4 记录 86 个系统、2026-03-27 的 26 家机构快照；榜单继续增长。"
         ],
         "splits": [
-          "英文短音频：ESB 数据集（AMI、Earnings22、GigaSpeech、LibriSpeech clean/other、SPGISpeech、TED-LIUM v3、VoxPopuli）。",
-          "多语种短音频：CoVoST-2、FLEURS、MLS；英文长音频：CORAAL、Earnings21、Earnings22、TED-LIUM v3（Earnings22、TED-LIUM v3 跨短/长轨）。"
+          "论文 v4 口径：英文短音频 ESB（AMI、Earnings22、GigaSpeech、LibriSpeech clean/other、SPGISpeech、TED-LIUM v3、VoxPopuli）；多语种短音频（CoVoST-2、FLEURS、MLS）；英文长音频（CORAAL、Earnings21、Earnings22、TED-LIUM v3）。",
+          "榜单 1.21.0 默认九列（英文短榜）：7 列公开（AMI-Cleaned、Earnings22-Cleaned-AA-chunked、Gigaspeech-Cleaned、SPGISpeech、URGENT24、Voice Arena Monsoon、Voxpopuli-AA-Cleaned）+ 2 列私有汇总（Private (scripted)、Private (conversational)）；LibriSpeech 已移出默认短榜（仅作历史版本切换列）。",
+          "榜单 1.21.0 多语种轨扩展至 15 种语言：原 11 种（fr/de/es/it/pt/hi/nl/hy/zh/ur/vi）+ 新增 4 种（tr 土耳其语、pl 波兰语[FLEURS+MLS]、ne 尼泊尔语、ko 韩语[CER]）；其中 zh 与 ko 使用 CER，hi 使用 lattice voi-oiwer。"
         ],
         "fields": [
           "音频、参考转录、数据集与轨道标签；公开榜报告 WER 与 RTFx；私有轨只公开汇总指标。"
@@ -208,7 +227,7 @@
           "私有轨数据不公开，不能把公开数据卡当作其授权。"
         ]
       },
-      "examples": "Open ASR 没有独立题集；站内展示的 LibriSpeech 只是成员记录，用于说明音频到转写的格式；官方榜单和聚合数据卡可查看。",
+      "examples": "Open ASR 没有独立题集；站内 samples.json 展示的 LibriSpeech（test.clean row 0）仅作历史成员记录（仅作格式说明），榜单 1.21.0 默认英文短榜已移出 LibriSpeech；官方榜单和聚合数据卡可查看。",
       "scoring": {
         "name": "平均词错误率 WER 与实时倍速 RTFx",
         "description": "主榜按所选评测列的平均 WER 升序排列。2026 年 5 月默认只用公开集。1.21.0 默认九列含两列私有汇总分，私有页按所选分组先求组内均值，再将有值的组等权平均。实时倍速 RTFx 是音频时长除以转写耗时，越高越快。"
@@ -250,14 +269,24 @@
             "s4",
             "s8"
           ]
+        },
+        {
+          "text": "2026-12-29 增补：直核 Space main init.py/constants.py（commit 7b2b4e6a）与 voice_code_bench.md，补齐 v1.21.0 默认九列具名、新增 4 语种（tr/pl/ne/ko，共 15 语种）、默认短榜移出 LibriSpeech 说明，以及 VoiceCodeBench CTEM 独立列使用固定 Qwen/Qwen3.8-27B judge 的协议（已同步联动更新 voice-code-bench 卡）。",
+          "refs": [
+            "s11",
+            "s12",
+            "s13"
+          ]
         }
       ],
       "interpretation": {
         "judge": {
-          "text": "WER 与 RTFx 由程序计算；外部通过 PR 提交评测脚本，Hugging Face 在统一环境验证运行；不是人工或模型裁判。",
+          "text": "主榜 WER 与 RTFx 由程序计算，不是人工或模型裁判（外部通过 PR 提交脚本并在统一环境验证）。例外是可选附加列 VoiceCodeBench Entity Match（CTEM，不纳入默认平均 WER）：由固定开源权重 Qwen/Qwen3.8-27B（Apache-2.0，vLLM temperature=0，严格 schema，失败即停不重试，同跑波动约 0.1–0.4 CTEM）担任 judge。",
           "refs": [
             "s1",
-            "s2"
+            "s2",
+            "s12",
+            "s13"
           ]
         },
         "comparison": {
@@ -303,18 +332,18 @@
           },
           {
             "label": "多语种短音频",
-            "detail": "CoVoST-2、FLEURS、MLS",
-            "badge": "5 语种",
+            "detail": "FLEURS、MCV、MLS 等（1.21.0 新增 tr/pl/ne/ko）",
+            "badge": "15 语种",
             "tone": "input"
           },
           {
             "label": "统一归一化计分",
-            "detail": "论文分三轨报告，榜单按所选列计算平均 WER",
-            "badge": "WER · RTFx",
+            "detail": "论文分三轨报告；1.21.0 按所选列算平均 WER，另设 VoiceCodeBench CTEM 独立列",
+            "badge": "WER · RTFx · CTEM",
             "tone": "output"
           }
         ],
-        "note": "1.21.0 默认纳入两列私有汇总成绩。RTFx 应在同一硬件环境下比较。"
+        "note": "1.21.0 默认九列含两列私有汇总并移出 LibriSpeech；CTEM（Qwen3.8-27B judge）不混入默认平均 WER。"
       }
     }
   }

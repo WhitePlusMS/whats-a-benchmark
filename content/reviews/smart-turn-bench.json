@@ -1,0 +1,185 @@
+{
+  "benchmarkId": "smart-turn-bench",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "cc592786db9e096c0cdadbd19b1123c7b48d71e1e74ef0c9f71c2a2a49bf73d8",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "输入多语种单句录音，二分类判定本轮发言是否已结束（含句中/句尾填充词停顿），与连续流式延迟曲线评测互补。",
+        "task": "对单条音频话语做出端点二分类判断，识别真正结束发言与因犹豫、填充词导致的未完成停顿。",
+        "sourceUrls": [
+          "https://github.com/pipecat-ai/smart-turn",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+        ]
+      },
+      "observed": {
+        "location": "pipecat-ai/smart-turn 仓库与 HF dfc17924 README",
+        "finding": "定义单段语音端点检测任务，输出 endpoint_bool 布尔值判断说话人是否真正结束轮次，包含句中/句尾填充词负例。"
+      },
+      "evidence": [
+        "https://github.com/pipecat-ai/smart-turn",
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "单条 16 kHz 多语种用户音频片段（无上下文对话历史，且该版本 spoken_text 为空）。",
+        "output": "布尔预测 endpoint_bool（true 表示轮次结束，false 表示未完成应继续等待）或相应置信概率。",
+        "environment": "按单条离线分类方式在 test 全集评估，无统一强制流式时延预算；在 LiveKit EoT 等外部框架中可另作事件-延迟曲线测评。",
+        "sourceUrls": [
+          "https://github.com/pipecat-ai/smart-turn",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF dfc17924 rows API 与 Smart-Turn 仓库说明",
+        "finding": "输入单条 16 kHz 多语种用户音频（spoken_text 为空、无历史上下文），输出布尔 endpoint_bool（true 结束 / false 未完）离线分类。"
+      },
+      "evidence": [
+        "https://github.com/pipecat-ai/smart-turn",
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "pipecat-ai/smart-turn-data-v3.2-test（HF 中 split 命名为 train）共 31,527 条多语种音频，覆盖合成与真实语音及填充词标注。",
+        "disclosure": "complete",
+        "scale": [
+          "v3.2 test 共 31,527 条记录，分 10 个 Parquet 分片托管于 Hugging Face。"
+        ],
+        "splits": [
+          "数据集本身作为测试集发布，HF 配置固定为 default/train（仅此一个 split）。"
+        ],
+        "fields": [
+          "audio、id、language、endpoint_bool、midfiller、endfiller、synthetic、spoken_text、dataset。"
+        ],
+        "files": [
+          "data/train-00000-of-00010.parquet 至 data/train-00009-of-00010.parquet 及 LICENSE、README.md。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md",
+          "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fsmart-turn-data-v3.2-test&config=default&split=train&offset=0&length=3"
+        ]
+      },
+      "observed": {
+        "location": "HF dfc17924 tree/data 目录与 datasets-server splits/rows",
+        "finding": "实查 default/train 共 31,527 条、10 个 Parquet 分片，含 audio、id、language、endpoint_bool、midfiller、endfiller、synthetic、spoken_text、dataset 字段。",
+        "scaleNumbers": [
+          "3.2",
+          "31527",
+          "10"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md",
+        "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fsmart-turn-data-v3.2-test&config=default&split=train&offset=0&length=3"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "公开免登录访问与下载，遵循 CC BY 4.0 署名。"
+        ],
+        "url": "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF API 元数据 dfc17924",
+        "finding": "数据集 gated: false，公开免登录访问与下载。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "permitted",
+        "license": "HF 数据集 README 与 LICENSE 均声明 Creative Commons Attribution 4.0 International（CC BY 4.0）。",
+        "scope": "本站保留 CC BY 4.0 署名及完整许可文本，收录固定修订 dfc17924 中 row 0（eng）与 row 2（hin）两段经无损解码的 16 kHz PCM WAV 原始音频。",
+        "boundaries": [
+          "原缓存音频为 FLAC 格式，仅做无损解码转为 PCM WAV 以适配浏览器播放，未裁切、降噪或变速。",
+          "引用数据需保留 Pipecat/Daily 及上游署名来源（README 亦列明部分 Freesound 鸣谢链接）。"
+        ],
+        "sourceUrls": [
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/LICENSE",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "observed": {
+        "location": "HF dfc17924 LICENSE 全文（18,657 字节）",
+        "finding": "完整核对并入库 Creative Commons Attribution 4.0 International（CC BY 4.0）许可全文（licenses/smart-turn-bench-cc-by-4-0.txt），允许署名复用并无损转码 WAV。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/LICENSE",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "local",
+        "reason": "已内嵌两段固定修订 dfc17924 的真实 WAV 样例（英语已说完正例 row 0 与印地语含句尾填充词未完负例 row 2），可在本页直接试听并对比标签。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fsmart-turn-data-v3.2-test&config=default&split=train&offset=0&length=3",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fsmart-turn-data-v3.2-test&config=default&split=train&offset=0&length=3",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/LICENSE"
+        ]
+      },
+      "observed": {
+        "location": "dfc17924 datasets-server row 0 与 row 2 下载校验",
+        "finding": "已下载并无损解码 row 0（eng 0000945c，7.628 s，244,132 B，SHA-256 406ad579...）与 row 2（hin 00012542，10.08 s，322,604 B，SHA-256 81d490d4...）至 assets/audio/。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=pipecat-ai%2Fsmart-turn-data-v3.2-test&config=default&split=train&offset=0&length=3",
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/LICENSE"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "端点二分类准确率（endpoint_bool）及正负均衡指标",
+        "description": "将模型输出与 endpoint_bool 真值比较，统计准确率、精确率/召回率或 F1（越高越好）。注意本集采用单条音频离线二分类，不能与 LiveKit EoT 的固定时延预算误截断率曲线直接互换。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/pipecat-ai/smart-turn",
+          "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+        ]
+      },
+      "observed": {
+        "location": "pipecat-ai/smart-turn 仓库与 HF dfc17924 README",
+        "finding": "按 endpoint_bool 二分类计算准确率及均衡指标（越高越好），区别于 LiveKit EoT 的固定预算误截断率曲线。"
+      },
+      "evidence": [
+        "https://github.com/pipecat-ai/smart-turn",
+        "https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test/blob/dfc179241fee65b0efe81ca37786f41ce26f38ec/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}

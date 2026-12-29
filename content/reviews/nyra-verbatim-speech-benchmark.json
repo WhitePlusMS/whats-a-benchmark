@@ -1,0 +1,189 @@
+{
+  "benchmarkId": "nyra-verbatim-speech-benchmark",
+  "reviewedAt": "2026-12-29",
+  "contentSha256": "a2aeadae216f39e7c2bb3ee5273ac7cd366067b12158d175f427eacb905bf213",
+  "results": [
+    {
+      "field": "officialDefinition",
+      "status": "passed",
+      "claim": {
+        "summary": "同时提供逐字与意图双份参考稿，专门衡量语音识别模型能否忠实保留填充词、词内截断、重复以及笑声咳嗽等副语言声音。",
+        "task": "听取带自然不流畅的口语录音，逐字输出说话人实际发出的词句、填充词（[UH]/[UM]）、截断词（*）、重复词与副语言事件（如 [laughter]）。",
+        "sourceUrls": [
+          "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+          "https://arxiv.org/abs/2406.08820"
+        ]
+      },
+      "observed": {
+        "location": "nyrahealth/nyra_verbatim_speech_benchmark README；HF README (723e9e69)",
+        "finding": "确为基于 AMAAI DisfluencySpeech 重整的逐字 ASR 评测基准，提供逐字与意图双参考稿。"
+      },
+      "evidence": [
+        "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+        "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "taskContract",
+      "status": "passed",
+      "claim": {
+        "input": "含口语不流畅与副语言声音的单人对话音频（英语或德语）。",
+        "output": "遵循显式标签规范的逐字转写文本。",
+        "environment": "通过评测脚本同时对齐 verbatim_transcript 与 intended_transcript，按英、德两语种分开报告多项细粒度指标。",
+        "sourceUrls": [
+          "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF README Transcription Conventions 节",
+        "finding": "规范明确截断词用 *、填充词用 [UH]/[UM]、声音事件用 [laughter]/[cough] 等方括号标签，重复词原样重复写出。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+        "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataProfile",
+      "status": "passed",
+      "claim": {
+        "summary": "基于 AMAAI DisfluencySpeech 重整为配对的逐字与意图双参考格式，英语共 4,957 条，德语另计 202 条。",
+        "disclosure": "complete",
+        "scale": [
+          "英语共 4,957 条（约 9.4 小时）：train 4,458 条、validation 250 条、test 249 条。",
+          "基准仓另设德语评测表，共 202 条，与英语结果分开报告。"
+        ],
+        "splits": [
+          "英语数据提供 train / validation / test 三分；官方榜单中部分模型标注仅在 n=249 的 test 上评测。"
+        ],
+        "fields": [
+          "id、audio、duration_in_s、split、speaker、verbatim_transcript、intended_transcript。"
+        ],
+        "files": [
+          "nyralabs/disfluency_speech_english Parquet 文件；nyrahealth/nyra_verbatim_speech_benchmark 评测代码与规范。"
+        ],
+        "sourceUrls": [
+          "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+          "https://datasets-server.huggingface.co/rows?dataset=nyralabs%2Fdisfluency_speech_english&config=default&split=test&offset=0&length=1"
+        ]
+      },
+      "observed": {
+        "location": "HF README Dataset Structure 节与 GitHub 德语表",
+        "finding": "核实英语 4,957 条（约 9.4 小时）：train 4,458 / validation 250 / test 249；GitHub 另列德语 202 条，英德分计。",
+        "scaleNumbers": [
+          "4957",
+          "9.4",
+          "4458",
+          "250",
+          "249",
+          "202"
+        ]
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+        "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark"
+      ],
+      "reason": null
+    },
+    {
+      "field": "dataAccess",
+      "status": "passed",
+      "claim": {
+        "status": "public",
+        "requirements": [
+          "英语数据卡与评测代码均公开免登录访问。"
+        ],
+        "url": "https://huggingface.co/datasets/nyralabs/disfluency_speech_english",
+        "sourceUrls": [
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+          "https://huggingface.co/datasets/amaai-lab/DisfluencySpeech"
+        ]
+      },
+      "observed": {
+        "location": "HF nyralabs/disfluency_speech_english 与上游 amaai-lab 入口",
+        "finding": "派生英语数据集与基准代码仓均公开免登录访问。"
+      },
+      "evidence": [
+        "https://huggingface.co/datasets/nyralabs/disfluency_speech_english",
+        "https://huggingface.co/datasets/amaai-lab/DisfluencySpeech"
+      ],
+      "reason": null
+    },
+    {
+      "field": "reusePolicy",
+      "status": "passed",
+      "claim": {
+        "status": "restricted",
+        "license": "评测代码仓标 MIT；派生数据集及上游 amaai-lab/DisfluencySpeech 数据卡均标 Apache 2.0，上游论文为 CC BY 4.0。",
+        "scope": "本站保守不镜像原人声音频，仅提供官方 Viewer 外链定位与 default/test 第 0 行双参考文本对照。",
+        "boundaries": [
+          "人声录音涉及说话人权益与防声音克隆考量，二次使用前须另核上游 DisfluencySpeech 原始录音条款。"
+        ],
+        "sourceUrls": [
+          "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md",
+          "https://huggingface.co/datasets/amaai-lab/DisfluencySpeech"
+        ]
+      },
+      "observed": {
+        "location": "GitHub MIT badge；HF README Apache 2.0 frontmatter",
+        "finding": "代码仓 MIT、派生与上游数据卡 Apache 2.0；但考虑人声录音权益与防克隆风险，本站保守标 restricted 不镜像音频。"
+      },
+      "evidence": [
+        "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+        "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md"
+      ],
+      "reason": null
+    },
+    {
+      "field": "sampleAccess",
+      "status": "passed",
+      "claim": {
+        "status": "official",
+        "reason": "案例解读展示英语 default/test 第 0 行（DISFLUENCY_TEST_000000，7.84 秒）的逐字参考与意图参考对比，音频须通过官方页收听。",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=nyralabs%2Fdisfluency_speech_english&config=default&split=test&offset=0&length=1",
+        "sourceUrls": [
+          "https://datasets-server.huggingface.co/rows?dataset=nyralabs%2Fdisfluency_speech_english&config=default&split=test&offset=0&length=1",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "HF datasets-server nyralabs/disfluency_speech_english test offset=0",
+        "finding": "直读确认 DISFLUENCY_TEST_000000（7.843s）的逐字与意图双参考稿，以 case-study.json 外链展示。"
+      },
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=nyralabs%2Fdisfluency_speech_english&config=default&split=test&offset=0&length=1"
+      ],
+      "reason": null
+    },
+    {
+      "field": "metric",
+      "status": "passed",
+      "claim": {
+        "name": "不流畅事件与逐字保留指标（含 Disfluency F1）",
+        "description": "区别于标准 WER 常抹平口语细节，本基准分项报告填充词、重复词、截断词、副语言声音事件（如 F1，越高越好）及意图文本错误率等 20 余项细粒度指标。",
+        "direction": "higher",
+        "sourceUrls": [
+          "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+          "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md"
+        ]
+      },
+      "observed": {
+        "location": "GitHub README 与 HF README",
+        "finding": "分项报告填充词、重复、截断、声音事件（如 Disfluency F1，越高越好）及意图文本错误率等细粒度指标。"
+      },
+      "evidence": [
+        "https://github.com/nyrahealth/nyra_verbatim_speech_benchmark",
+        "https://huggingface.co/datasets/nyralabs/disfluency_speech_english/raw/723e9e69bfbdc8214a9b8ce8815985e90afcbaa3/README.md"
+      ],
+      "reason": null
+    }
+  ]
+}
