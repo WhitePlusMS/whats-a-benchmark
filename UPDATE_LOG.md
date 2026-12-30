@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · R5 分阶段实施基准
+
+- 收录 SCORE_TABLE_PROPOSAL.md，保留评审结论及六文件对账范围。初期先验证配置与执行身份，之后逐批推进，不把评审数字作为永久白名单。
+
 ## 2026-12-30 · 合并卡片审核与成绩展示
 
 - UPDATE_LOG.md 保留两侧记录。核对自动合并的 content/benchmarks/mls-bench/benchmark.json 和 tests/browser/layout.test.ts，沿用 #195 的同指标分组和本分支的核验与样例展示规则。
