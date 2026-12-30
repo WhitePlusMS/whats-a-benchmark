@@ -1,0 +1,228 @@
+import type { Row } from "./scores";
+
+// 分项来自原表列或榜单选择器。逐项出处见 SCORE_GROUPS.csv。
+const rowSettings = new Set([
+  "aa-speech-to-speech-index-v2-1",
+  "aishell-4",
+  "anli",
+  "big-bench-audio",
+  "docci",
+  "embodiedbench",
+  "euroc-mav",
+  "frontierml-synthetic-sciences",
+  "gift-eval-ctx",
+  "hot3d",
+  "human-eval",
+  "league-of-robot-runners-2024",
+  "locomujoco",
+  "mbpp",
+  "mmsearch-plus",
+  "new-yorker-caption-contest",
+  "osworld-2",
+  "r2r-vlnce",
+  "roborefit",
+  "robotwin-early",
+  "semianalysis-agentx",
+  "show3d",
+  "sol-execbench",
+  "squad",
+  "textvqa",
+  "video-mme-v2",
+  "viewspatial-bench",
+  "visbrowse-bench",
+]);
+
+function task(row: Row) {
+  if (rowSettings.has(row.benchmarkId)) return "";
+  const c = row.conditions;
+  const subset = c?.subset ?? "";
+  const parts = subset.split(" · ");
+  switch (row.benchmarkId) {
+    case "smt-comp":
+      return [
+        c?.framework,
+        c?.datasetVersion,
+        row.metricId === "winner" ? "Winners" : parts[0],
+      ].join(" · ");
+    case "rbench-revidgen":
+    case "finch-finworkbench":
+    case "online-mind2web":
+    case "webvoyager":
+      return c?.judge ?? "";
+    case "clinseek-bench":
+    case "embodied-first-exam":
+    case "medmcqa":
+    case "physical-engineerings-last-exam":
+    case "rtaste":
+    case "workbuddy-bench-office":
+      return c?.framework ?? "";
+    case "docops":
+      return [c?.framework, row.configuration].filter(Boolean).join(" · ");
+    case "hiddenbench":
+    case "spreadsheetbench-v2-verified":
+    case "strable":
+      return row.configuration ?? "";
+    case "charades":
+      if (row.metricId !== "map") return "";
+      // 两表共用的 IDT 只计在表 2 的模型对比中。
+      return !row.configuration || row.configuration === "K=256 · HOG+HOF+MBH"
+        ? "表 2 · 动作分类"
+        : "表 3 · IDT";
+    case "detailcaps-4870":
+      if (row.configuration?.startsWith("表 6 · ")) return "表 6 · 消融";
+      if (row.configuration?.startsWith("表 7 · ")) return "表 7 · 训练数据";
+      return subset || "DetailCaps-4870";
+    case "tvgbench":
+      return row.configuration?.split(" ").slice(0, 2).join(" ") ?? "";
+    case "hle":
+      if (subset === "HLE (Text-only)") return "text-only";
+      if (subset === "HLE-Full (w/ tools)") return "Full w/ tools";
+      return subset === "HLE-Full" ? "Full" : subset;
+    case "agentharm":
+      return parts[0];
+    case "martian-code-review-bench":
+      return [c?.judge, subset].join(" · ");
+    case "earth-bench":
+      return subset || c?.framework || "";
+    case "countbenchqa":
+      return ["224px", "448px"].includes(subset) ? "Table 1" : "Table 4";
+    case "weatherbench-2":
+      return parts.slice(0, 4).join(" · ");
+    case "aa-agentperf":
+      return row.subject.name.split(" · ").at(-1)!;
+    case "aa-slt":
+      return parts[0];
+    case "livecodebench-pro":
+      return parts.at(-1)!;
+    case "vsi-bench":
+      return subset === "tiny" ? "VSI-Bench (tiny)" : "VSI-Bench";
+    case "humanoidbench":
+      return parts[0];
+    case "graspnet-1billion":
+      return parts.slice(0, 2).join(" · ");
+    case "robochallenge-table30-v2":
+      return subset || "Overall";
+    case "locomo":
+      return ["Base", "Long context"].includes(parts[0])
+        ? "Base / Long context"
+        : "RAG";
+    case "mazebench":
+      return subset;
+    case "ztts2-eval":
+      return [parts[0], c?.language ?? "ALL"].join(" · ");
+    case "taxcalcbench":
+    case "pipecat-stt-benchmark":
+    case "mcp-atlas":
+    case "artificial-analysis-search-index":
+    case "conceptual-reasoning-index":
+    case "dataanalyticsbench":
+    case "dual-arm-sim":
+    case "edacc":
+    case "manipulationnet":
+    case "sugarcrepe":
+    case "mmsi-bench":
+    case "vibench-2":
+    case "vidore-v3":
+    case "extractbench":
+
+    case "memoryarena":
+    case "saas-bench":
+    case "libero":
+      return "";
+    default:
+      return [c?.datasetVersion, subset, c?.language]
+        .filter(Boolean)
+        .join(" · ");
+  }
+}
+export function displayName(row: Row) {
+  const subset = row.conditions?.subset;
+  if (rowSettings.has(row.benchmarkId))
+    return [row.subject.name, subset].filter(Boolean).join(" · ");
+  switch (row.benchmarkId) {
+    case "smt-comp":
+      return [
+        row.subject.name,
+        row.metricId === "winner" ? subset : subset?.split(" · ").at(-1),
+      ].join(" · ");
+    case "charades":
+      if (row.configuration && task(row) === "表 3 · IDT")
+        return row.configuration;
+      return row.subject.name;
+    case "detailcaps-4870":
+      return [row.subject.name, row.configuration?.split(" · ").at(-1)]
+        .filter(Boolean)
+        .join(" · ");
+    case "chinese-ecomqa":
+    case "gamedevbench":
+    case "zerobench-main":
+    case "crit-bench":
+    case "mls-bench":
+    case "swe-contextbench":
+    case "browsecomp-v3":
+      return [row.subject.name, row.configuration].filter(Boolean).join(" · ");
+    case "skill-use":
+    case "swe-bench-multimodal":
+    case "shellbench":
+      return [row.subject.name, row.conditions?.framework].filter(Boolean).join(" · ");
+    case "aa-paperpusher":
+      return [row.subject.name, row.conditions?.tools?.join("、")].join(" · ");
+    case "tvgbench": {
+      const setting = row.configuration?.split(" · ");
+      if (setting?.[0].startsWith("表 2 ")) return setting[0];
+      if (setting?.[0] === "表 4") return setting[1];
+      return row.subject.name;
+    }
+    case "edacc":
+      return [row.subject.name, row.conditions?.datasetVersion].join(" · ");
+    case "agentharm":
+    case "graspnet-1billion":
+    case "humanoidbench":
+    case "aa-slt":
+      return [row.subject.name, subset?.split(" · ").at(-1)].join(" · ");
+    case "aa-agentperf":
+      return [row.subject.name.split(" · ")[0], subset?.split(" · ")[0]].join(
+        " · ",
+      );
+    case "countbenchqa":
+    case "locomo":
+      return [row.subject.name, subset].filter(Boolean).join(" · ");
+    case "ztts2-eval":
+      return [row.subject.name, ...(subset?.split(" · ").slice(1) ?? [])].join(
+        " · ",
+      );
+    default:
+      return row.subject.name;
+  }
+}
+const initialTask: Record<string, string> = {
+  "aa-agentperf": "kimi-k3-1-pro",
+  "ztts2-eval": "clean · ALL",
+  "vsi-bench": "VSI-Bench",
+  "sierra-mu-bench": "overall",
+  "aime-2025": "AIME I + II",
+  "robochallenge-table30-v2": "Overall",
+};
+export function subsetOptions(rows: readonly Row[]) {
+  // 复测论文的表 12、13 与原论文同存时，原论文的任务在前。
+  const original = new Set<string>();
+  const retest = new Set<string>();
+  for (const row of rows) {
+    const group = row.batchId.endsWith("-codex-agents") ? retest : original;
+    group.add(task(row));
+  }
+  const options = [...new Set([...original, ...retest])];
+  if (options.length < 2) return [];
+  const id = rows[0].benchmarkId;
+  const first =
+    id === "dai-asr-i18n"
+      ? options.find((s) => s.startsWith("DAIS v1.6 · All · "))
+      : initialTask[id];
+  if (!first) return options;
+  const index = options.indexOf(first);
+  if (index > 0) options.unshift(...options.splice(index, 1));
+  return options;
+}
+export function inSubset(rows: Row[], subset: string | undefined) {
+  return subset === undefined ? rows : rows.filter((r) => task(r) === subset);
+}

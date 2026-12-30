@@ -3,7 +3,7 @@ import { glob, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { metric, metricsFor, rowsFor } from "../src/preview/scores";
+import { inSubset, metricsFor, rowsFor, subsetOptions } from "../src/preview/scores";
 import {
   loadEvaluationScores,
   projectEvaluationScores,
@@ -416,17 +416,139 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(flash?.subject.provider, "Google");
   assert.equal(flash.value, 75.07109);
   const pro = byBenchmark.get("livecodebench-pro")!;
-  const groups = metricsFor(pro);
-  assert.equal(groups[0].conditions?.subset, "Non-Reasoning Models · Easy");
-  const hard = groups.find((r) => r.conditions?.subset === "Non-Reasoning Models · Hard");
-  assert.ok(hard);
-  const zeros = rowsFor(pro, metric(hard));
-  assert.equal(zeros.length, 11);
+  assert.equal(metricsFor(pro).length, 1);
+  assert.deepEqual(subsetOptions(pro.rows), ["Hard", "Medium", "Easy"]);
+  assert.equal(inSubset(rowsFor(pro, "pass@1"), "Hard").length, 20);
+  for (const [id, metric, count] of [
+    ["memoryarena", "sr", 12],
+    ["video-mme-v2", "score", 55],
+    ["extractbench", "f1", 14],
+    ["frontierml-synthetic-sciences", "score", 5],
+    ["mmsearch-plus", "accuracy", 16],
+    ["human-eval", "pass@1", 125],
+    ["mbpp", "pass@1", 89],
+    ["squad", "exactMatch", 178],
+    ["dataanalyticsbench", "passed", 98],
+    ["edacc", "test", 4],
+    ["dual-arm-sim", "progress", 20],
+    ["vibench-2", "pass@1", 15],
+    ["semianalysis-agentx", "throughput", 10],
+    ["vidore-v3", "ndcg@10", 17],
+    ["taxcalcbench", "strict", 73],
+    ["aa-speech-to-speech-index-v2-1", "index", 30],
+    ["mcp-atlas", "successRate", 12],
+    ["pipecat-stt-benchmark", "semanticWerMean", 27],
+    ["libero", "average", 7],
+  ] as const) {
+    const entries = rowsFor(byBenchmark.get(id)!, metric);
+    assert.deepEqual(subsetOptions(entries), [], id);
+    assert.equal(entries.length, count, id);
+  }
+  for (const [id, metricId, count] of [
+    ["aime-2025", "pass@1", 270],
+    ["gpqa-diamond", "pass@1", 632],
+    ["healthbench", "lengthAdjusted", 48],
+    ["hle", "textAccuracy", 686],
+    ["ifbench", "pass@1", 452],
+    ["math-500", "scoreAA", 203],
+    ["mmlu-pro", "pass@1", 349],
+  ] as const) {
+    const sheet = byBenchmark.get(id)!;
+    assert.equal(metricsFor(sheet)[0].metricId, metricId);
+    const raw = sheet.rows.filter((r) => r.metricId === metricId);
+    assert.equal(inSubset(raw, subsetOptions(raw)[0]).length, count, id);
+  }
+  for (const [id, sizes] of [
+    ["rbench-revidgen", [30, 20]],
+    ["spreadsheetbench-v2-verified", [8, 5]],
+    ["charades", [7, 14]],
+    ["detailcaps-4870", [26, 3, 2, 7, 6]],
+    ["clinseek-bench", [9, 12]],
+    ["docops", [12, 12, 10, 10, 10, 10]],
+    ["embodied-first-exam", [3, 3, 1]],
+    ["finch-finworkbench", [2, 2]],
+    ["hiddenbench", [5, 5, 5, 5, 5]],
+    ["medmcqa", [4, 4, 4]],
+    ["online-mind2web", [6, 6, 6, 6]],
+    ["rtaste", [6, 6]],
+    ["strable", [10, 10, 10]],
+    ["tvgbench", [6, 7, 9, 7]],
+    ["webvoyager", [3, 3, 3]],
+    ["workbuddy-bench-office", [7, 7]],
+    ["physical-engineerings-last-exam", [12, 12, 13, 12, 12, 12, 12, 1]],
+  ] as const) {
+    const sheet = byBenchmark.get(id)!;
+    const metric = metricsFor(sheet)[0].metricId;
+    const entries = sheet.rows.filter((row) => row.metricId === metric);
+    const options = subsetOptions(entries);
+    assert.ok(!options.includes(""), id);
+    assert.deepEqual(options.map((key) => inSubset(entries, key).length), sizes, id);
+  }
+  const docops = rowsFor(byBenchmark.get("docops")!, "success");
+  for (const [model, framework, enabled, disabled] of [
+    ["GPT-5.5", "Codex", 0.671, 0.648],
+    ["Claude Sonnet 4.6", "Claude Code", 0.519, 0.552],
+  ] as const) {
+    const pair = docops.filter((r) => r.subject.name === model);
+    assert.equal(inSubset(pair, framework + " · w/ Skill")[0].value, enabled);
+    assert.equal(inSubset(pair, framework + " · w/o Skill")[0].value, disabled);
+  }
+  assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), ["Public", "Private"]);
+  assert.equal(subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length, 9);
+  const competition = byBenchmark.get("smt-comp")!;
+  assert.equal(subsetOptions(rowsFor(competition, "winner")).length, 5);
+  assert.ok(inSubset(rowsFor(competition, "contribution"),
+    "incremental · 2026 · Parallel Performance").length > 1);
+  const earth = byBenchmark.get("earth-bench")!.rows.filter((r) => r.metricId === "accuracy");
+  assert.deepEqual(subsetOptions(earth).slice(0, 2), ["Auto-Planning", "Instruction-Following"]);
+  assert.equal(metricsFor(byBenchmark.get("scicode")!)[0].metricId, "subproblemPass@1");
+  const humanoid = rowsFor(byBenchmark.get("humanoidbench")!, "average");
+  assert.equal(inSubset(humanoid, "walk").length, 3);
+  assert.equal(subsetOptions(byBenchmark.get("locomo")!.rows).length, 2);
+  assert.equal(subsetOptions(byBenchmark.get("sierra-mu-bench")!.rows)[0], "overall");
+  const maze = byBenchmark.get("mazebench")!.rows;
+  assert.deepEqual(subsetOptions(maze), ["ASCII · Tools", "ASCII · No tools"]);
+  const ztts = rowsFor(byBenchmark.get("ztts2-eval")!, "wer");
+  assert.equal(subsetOptions(ztts)[0], "clean · ALL");
+  assert.equal(inSubset(ztts, "clean · ALL").length, 23);
+  const perf = rowsFor(byBenchmark.get("aa-agentperf")!, "throughput");
+  assert.equal(subsetOptions(perf).length, 7);
+  assert.equal(inSubset(perf, "kimi-k3-1-pro").length, 26);
+  const zeros = rowsFor(pro, "pass@1").filter(
+    (r) => r.conditions?.subset === "Non-Reasoning Models · Hard",
+  );
+  assert.equal(zeros.length, 12);
   assert.ok(zeros.every((r) => r.value === 0));
   const frontier = byBenchmark.get("frontiercode-1-1-extended")!;
-  const group = metric(metricsFor(frontier)[0]);
-  assert.deepEqual(rowsFor(frontier, group).map((r) => r.value), [
-    0.608, 0.5083, 0.4446, 0.436, 0.3293, 0.3044,
+  assert.equal(rowsFor(frontier, "score").length, 36);
+  const repo = byBenchmark.get("nl2repo-bench")!;
+  assert.equal(metricsFor(repo).length, 1);
+  assert.deepEqual(subsetOptions(repo.rows), []);
+  const weather = byBenchmark.get("weatherbench-2")!;
+  assert.equal(metricsFor(weather)[0].metricId, "rmse");
+  const errors = rowsFor(weather, "rmse");
+  assert.equal(errors.length, 3384);
+  assert.equal(subsetOptions(errors).length, 3);
+  for (const level of subsetOptions(errors)) {
+    const series = inSubset(errors, level);
+    assert.equal(series.length, 1128);
+    for (const row of series) {
+      assert.match(row.conditions!.subset!, / · (Analysis|ERA5) · [0-9]+ h$/);
+    }
+  }
+  for (const sheet of byBenchmark.values()) {
+    const metrics = metricsFor(sheet);
+    assert.equal(metrics.length, new Set(sheet.rows.map((r) => r.metricId)).size);
+    for (const { metricId } of metrics) {
+      const rows = rowsFor(sheet, metricId);
+      const options = subsetOptions(rows);
+      const displayed = options.length ? options.flatMap((key) => inSubset(rows, key)) : rows;
+      assert.equal(displayed.length, rows.length);
+      assert.equal(new Set(displayed.map((r) => r.id)).size, rows.length);
+    }
+  }
+  assert.deepEqual(rowsFor(repo, "score").map((r) => r.value), [
+    55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5,
   ]);
   const preview = byBenchmark
     .get("livecodebench-pro")!

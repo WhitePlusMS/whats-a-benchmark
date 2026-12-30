@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 合并卡片审核与成绩展示
+
+- UPDATE_LOG.md 保留两侧记录。核对自动合并的 content/benchmarks/mls-bench/benchmark.json 和 tests/browser/layout.test.ts，沿用 #195 的同指标分组和本分支的核验与样例展示规则。
+
 ## 2026-12-30 · Workspace-Bench Lite 任务图本地预览
 
 - 在 `content/benchmarks/workspace-bench-lite/assets/images/workspace-bench-figure-5.png` 保存论文 v1 的 Figure 5 原图，帮助读者对照任务 107 的文件依赖和评分细则。
@@ -443,12 +447,60 @@
 - 删除 content/verification-baseline.json 和固定名单哈希。scripts/content-pipeline.ts、new-card-review.ts 对每张非草稿校验七项主张、来源、核验日期与内容指纹。保留有具体原因的既有证据缺口，禁止待核新卡、失败、冲突和已核字段倒退。清除名单不代表事实补证完成。
 - .github/workflows/pr-ci.yml 传入 PR 目标提交，存在待核时需 Git 工作区。scripts/review-status.ts 不再为缺记录开例外，verify-migration.ts 不再比较已删除名单。更新 README.md、REVIEW.md。
 - tests/content.test.ts、directory-maintenance.test.ts、review-status.test.ts 用真实校验流程测试夹具，覆盖新卡、草稿、相同缺口数下的字段替换及旧证据校验。
+## 2026-12-30 · 同步主分支成绩分组
+
+- 合并 #195，保留 UPDATE_LOG.md 两侧记录。核对 MLS-Bench、Physical Engineering’s Last Exam 和 Skill-Use 的指标显示名变动与卡片内 review.json，指标定义、方向和成绩保持不变。
 
 ## 2026-12-30 · 将审核记录和样例公开规则归入各自卡片
 
 - 将 `content/reviews/<id>.json` 的 877 份记录移至 `content/benchmarks/<id>/review.json`，将 `content/publication/gsm8k.json` 移至对应目录的 `publication.json`。删除无读取方的旧站点日志 `content/changelog.json`。保留历史核验豁免清单和发布报告，模型、成绩及样例数据不变。
 - `scripts/content-pipeline.ts`、`new-card-review.ts`、`review-status.ts`、`content-maintenance.ts` 和 `content-cli.ts` 统一读写卡片内记录，保留链接和覆盖检查。整卡删除会同时移除审读记录，共享附件保留。将核验指南从原目录移至根目录 `REVIEW.md`，同步 `README.md`。
 - `scripts/verify-migration.ts` 对照旧快照核查新位置，`verify-public-output.ts` 和 `sitemap-dates.ts` 读取卡片内的 GSM8K 规则。更新 `tests/{content,directory-maintenance,review-status,sitemap-dates}.test.ts`，覆盖发布校验、删除范围、核验状态及站点地图日期。
+## 2026-12-30 · PR #195 复查其余 606 项的原始分组
+
+- `SCORE_GROUPS.csv` 逐项更新 6ae2531c 中仅做来源匹配的 606 行，保留此前 261 行。补写指标对应的原表列、对照条件或披露范围，并从页面逻辑重新计算分项数、默认项及首图记录数。`MODEL_SCORE_STANDARD.md` 说明采用榜单或发布结果、论文和厂商披露的区别，以及未收录的条件与重复基线如何处理。
+- `src/preview/scoreTasks.ts` 修正 17 个评测。RBench、Finch、Online-Mind2Web、WebVoyager 按裁判切换。ClinSeek、Embodied First Exam、MedMCQA、PLE、RTaste、WorkBuddy Office 按原表的输入、框架或研究设置切换。DocOps 按框架和 Skill 列切换。HiddenBench、SpreadsheetBench Verified、Strable 分别按成员比例、调用上限和特征类型切换。Charades、DetailCaps-4870、TVGBench 分开主结果与不同实验表，复用的测量不重复记分。
+- 同文件在模型旁保留 AA-PaperPusher 的工具、Chinese EcomQA 的 RAG、GameDevBench 的输入、ZeroBench 的解码、Crit-Bench、MLS-Bench、SWE-ContextBench、BrowseComp V3 的设置，以及 Skill-Use、SWE-bench Multimodal、ShellBench 的框架。避免条件相异的同名柱无法辨认，也避免按发布批次拆图。
+- `content/benchmarks/docops/evaluations/paper-docops-results.json` 对照论文表 2 的 64 个非空单元格，修复 Codex 与 Claude Code 共 40 条缺失或颠倒的 Skill 标记。`content/benchmarks/detailcaps-4870/evaluations/paper-detailcaps-4870-results-core.json` 补上表 17 的三项微调与表 33 的两项学生模型条件。保留全部原始数值。
+- `content/benchmarks/mls-bench/benchmark.json`、`content/benchmarks/physical-engineerings-last-exam/benchmark.json`、`content/benchmarks/skill-use/benchmark.json` 去除误用于整个指标的单项配置名 Agent、Codex 和 Claude Code，防止切换设置后标题仍指向另一配置。
+- `tests/evaluation-scores.test.ts` 增加 17 项各分组记录数、空选项与 DocOps 原表列方向断言。全站 867 项有成绩，1,863 个指标，106,725 个值。另 10 项没有成绩，不生成图表。
+- 验证通过。逐项对比清单共 606 个唯一 ID，17 项新增分项，589 项保留同指标同图。类型检查和 33 项成绩测试通过。在 Chrome 实测 21 个详情页，覆盖 17 项切换及 NL2Repo-Bench 等 4 项同图展示。静态构建及 45 项布局测试在最后两项附表调整前通过，调整后重新生成内容并复测相关详情页。
+
+## 2026-12-30 · 复查保留多个分项的原表并调整行属性
+
+- src/preview/scoreTasks.ts 将模型设置统一作为行标签处理，避免重复列举。Video-MME v2 的帧数、DOCCI 的评估模式、TextVQA 词表、MMSearch+ 的搜索方式、OSWorld 2 的动作方式等回到同表。MemoryArena、ExtractBench、SaaS-Bench 及 FrontierML 保留原表行及限制。AgentHarm 按公开和私有表切换，Martian 按原始数据的裁判与范围选择。
+- SCORE_GROUPS.csv 补充 173 项原表分项说明。这一版 867 项中，261 项做分组专项核对，覆盖当前仍有多个分项的全部 201 项。其余 606 项只做自动来源匹配。分组核对适用于已收录范围，不代表补齐原榜、复核每个分值或复现全部官网控件。
+- tests/evaluation-scores.test.ts 增加八项原表行数及分组检查。33 项成绩测试通过，17 个详情页在 Chrome 检查首图记录数，包括 AgentHarm 的 39 条公开记录、Video-MME v2 的 55 条和 NL2Repo-Bench 的 7 条。原始数据未修改。
+
+## 2026-12-30 · 核对榜单分项和首图来源
+
+- src/preview/scoreTasks.ts 调整 SMT-COMP 各赛道的 Winners 和 Performance 表，贡献表的 Division 保留在行内。拆分 Earth-Bench 的 AP 与 IF 列，原始实验先于另文复测展示。CountBenchQA 按表 1、4，HOT3D、SHOW3D、LocoMuJoCo 和 SOL-ExecBench 保留同一指标下各行的设置。HLE 合并明确同义的标签，未注明条件的结果不擅自归类。
+- src/preview/scores.ts 修正 SciCode、AIME 2025、GPQA Diamond、HealthBench、HLE、IFBench、MATH-500 和 MMLU-Pro 的默认指标。使用已收录的统一测评列，各厂商的其他指标仍能切换查看。本站展示优先级不代表评测主办方背书。
+- tests/evaluation-scores.test.ts 增加分组、默认指标和记录数检查。新增 SCORE_GROUPS.csv，列出 867 个有成绩评测的代表来源、原表定位、默认指标和核对方式。MODEL_SCORE_STANDARD.md 记录证据范围和局限。88 项专项核对，779 项自动匹配。自动命中不能当作逐页确认。
+- 本地成绩测试 33 项、类型检查通过。构建验证 877 项内容、951 个静态页面及 404，Chrome 通过 4 个成绩相关用例。最后调整默认指标后另对 12 个详情页检查实际渲染条数，成绩原始文件未改。
+
+## 2026-12-30 · 区分原榜的行标记和任务切换项
+
+- 从 src/preview/scores.ts 提取 src/preview/scoreTasks.ts，集中维护原榜分项、默认项与行名。EvalPlus 对话标记、SQuAD 单模型和集成、ViBench 两版结果、EdAcc 版本、Dual-Arm 的重测说明等按原表同图展示。LoCoMo 依表 2、3 切换，HumanoidBench 同一任务的不同训练步数放回同图，GraspNet 同一相机和类别的论文与仓库行同图。μ-bench 先展示综合项，DAI-ASR-I18N 优先已收录的 v1.6 全集，Table30 V2 将总表与具体任务区分。
+- src/preview/ScoreBoard.vue 的搜索支持图中行名。tests/evaluation-scores.test.ts 增加原表数量及分组断言，tests/browser/layout.test.ts 覆盖 HumanEval 单图和 LiveCodeBench Pro 切换难度后的表格。只调整展示，不改成绩、引用或计算名次。
+
+## 2026-12-30 · 对照原榜修正硬件、语音和论文表格的分项
+
+- src/preview/scores.ts 依据 [AA-AgentPerf](https://artificialanalysis.ai/hardware-inference-stack/datacenter) 按运行模型选组，[AA-SLT](https://artificialanalysis.ai/articles/independent-analysis-of-leading-gpus-amd-nvidia) 按低并发和峰值切换。硬件和并发数留在结果上。语音模型表保留 Astra、Sol 行，ZTTS2 按任务和语言，Maze Bench 按官方 manifest 的模式和工具开关划分。
+- LiveCodeBench Pro 按论文表 1 的三个难度列，VSI-Bench 按图 6 区分全量和 tiny。LIBERO 表 III 的预训练脚注、TaxCalcBench 的旧版沿用案例、Pipecat 的重测行、MCP-Atlas 公开集的不同拼写均不另拆。原始成绩及限制不变。
+- src/preview/CardScores.vue、ScoreBoard.vue、ScorePlot.vue 共用显示名称，保留必要的硬件和语音配置。tests/evaluation-scores.test.ts 增加原表分组与行数检查。
+
+## 2026-12-30 · 保留原榜任务划分，WeatherBench 按预报时长画折线
+
+- src/preview/scores.ts、CardScores.vue、ScoreBoard.vue 读取已收录的原表子集、版本、语种，SMT-COMP 保留赛道，AA-AgentPerf 按并发数切换。没有采用记录数阈值。首页按原始顺序取任务，详情在同一图内切换；不同日期与披露表不再单独开页。
+- 依据 [WeatherBench 确定性预报](https://sites.research.google/gr/weatherbench/deterministic-scores/) 和 [概率预报](https://sites.research.google/gr/weatherbench/probabilistic-scores/)，src/preview/ScorePlot.vue 及新增 WeatherLines.vue 按气压层切换，时长作横轴，模型与验证参照构成系列，图例可显隐曲线。默认 RMSE、850 hPa，首页缩略图展示原表首个时效和参照。仅覆盖已收录的 2022 全球气温绝对分数。
+- MODEL_SCORE_STANDARD.md 同步规则。tests/evaluation-scores.test.ts 覆盖全部指标的记录完整性、WeatherBench 层级和格式。tests/browser/layout.test.ts 验证 NL2Repo 首页与详情、逐行引用，天气折线、图例、切换和窄屏。
+
+## 2026-12-30 · 全站同一指标的成绩放在一张图中
+
+- 原先按披露批次和测试条件切换，导致 NL2Repo-Bench 的 7 条成绩分散在 5 页。src/preview/scores.ts 和 CardScores.vue 改为在每个评测内只按指标取数，首页展示主指标全部成绩，每条柱子使用自己的来源和条件。
+- src/preview/ScoreBoard.vue 和 ScorePlot.vue 同步调整竖图、横图、表格、筛选和 SVG。多批次不再以第一条的链接代表全图，表格逐行链接原表。保留重复参评记录、原榜名次及描述性指标的顺序，不合成跨条件名次。
+- MODEL_SCORE_STANDARD.md 同步展示规则。tests/evaluation-scores.test.ts 更新跨子集和跨批次断言。成绩文件及底层可比性分组保持原样。
 
 ## 2026-12-30 · 发布评测卡片与详情成绩，移除独立成绩目录
 
