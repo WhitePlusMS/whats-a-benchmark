@@ -17,7 +17,7 @@
   "order": 27261,
   "year": 2025,
   "releaseDate": "2025-10-01",
-  "verifiedAt": "2026-12-06",
+  "verifiedAt": "2026-12-30",
   "updatedAt": "2026-12-06",
   "researchStatus": "pass-with-limitations",
   "metrics": [
@@ -65,17 +65,27 @@
       "id": "s5",
       "url": "https://arxiv.org/abs/2409.03025",
       "role": "paper"
+    },
+    {
+      "id": "s6",
+      "url": "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark",
+      "role": "data"
     }
   ],
   "evidence": {
     "definition": [
-      "s1"
+      "s1",
+      "s5",
+      "s6"
     ],
     "instructions": [
-      "s2"
+      "s2",
+      "s5",
+      "s6"
     ],
     "dataset": [
-      "s4"
+      "s4",
+      "s6"
     ],
     "scoring": [
       "s3"
@@ -119,22 +129,23 @@
         "s2": "固定三图组 benchmark/3.json",
         "s3": "Apple CoRe 论文表 2 采用记录",
         "s4": "固定版本数据目录",
-        "s5": "TrueMatch 论文（TMLR / arXiv:2409.03025）"
+        "s5": "TrueMatch 论文（TMLR / arXiv:2409.03025）",
+        "s6": "固定版分组目录"
       },
       "summary": "把 3、5 或 7 张高度相似的图放进一组，让 AI 给其中一张写描述，再看描述能否在组里认出原图。",
       "task": "对图组内每张图像独立生成详细描述，再由文本-图像检索器匹配最符合描述的图像并统计首命中率。",
       "instructions": {
         "input": "包含 3、5 或 7 张语义高度相近图像的子图组（源自 COCO 图像 ID）。",
-        "output": "对每张图生成的细粒度文本描述，经 CLIP/SigLIP 等检索器在同组内做图文匹配。",
+        "output": "生成细粒度文本描述，再由图文检索器在组内匹配原图。",
         "environment": "组内图像规模（3/5/7）越大、干扰项越相似，对描述细节精准度的要求越高。"
       },
       "dataset": {
-        "summary": "按 3、5、7 张相似图分组组织（`benchmark/3.json` 等），配对测试描述模型区分细微差异的能力。",
+        "summary": "以相似图像组成候选组。本卡成绩使用三图、五图和七图组，数据归档还提供十图分组文件。",
         "scale": [
-          "提供 3 图组、5 图组、7 图组三档难度的完整分组与图像文件。"
+          "3 图组 254 组、5 图组 104 组、7 图组 93 组，另有 10 图组 38 组。"
         ],
         "splits": [
-          "按每组干扰图像数量划分（3 / 5 / 7）。"
+          "按每组图片总数区分组别，不把图片总数当成干扰项数。"
         ],
         "fields": [
           "每组记录对应的 COCO 图像 ID 列表及配对图像文件。"

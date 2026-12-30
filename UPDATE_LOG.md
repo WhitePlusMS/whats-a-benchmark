@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A13 组七张评测卡片
+
+- content/benchmarks 下的 simple-embodied sqa3d swe-rebench tonebench truematch vbt worldarena。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。统计 SQA3D 33403 题、TrueMatch 额外分组，区分 WorldArena 版本并移除 VBT 未披露条件。
+
 ## 2026-12-30 · 按来源复核 A8 组七张评测卡片
 
 - content/benchmarks 下的 frontier-memory frontiercs-2 gdp-xlsx gdpval-aa global-mmlu-lite grafana-o11y-bench graphwalks。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核研发、办公、运维与记忆评测的原始数据和展示范围。

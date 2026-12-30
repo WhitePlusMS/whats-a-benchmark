@@ -1,56 +1,66 @@
 {
   "benchmarkId": "truematch",
-  "reviewedAt": "",
-  "contentSha256": "fec0bf4a33a328a289c2693bdce7dfd404e3f4a8bccaaaa3a217a69468886a40",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "df3a59de86f87c6a49869ed10e25712ac5ac5ed66488ed59b19a62b84bcf5139",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "把 3、5 或 7 张高度相似的图放进一组，让 AI 给其中一张写描述，再看描述能否在组里认出原图。",
         "task": "对图组内每张图像独立生成详细描述，再由文本-图像检索器匹配最符合描述的图像并统计首命中率。",
         "sourceUrls": [
-          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark"
+          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark",
+          "https://arxiv.org/abs/2409.03025",
+          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1 字符附近 · Dataset",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "论文自检索任务及固定分组清单",
+        "finding": "描述图像后在相似候选中找回原图，本卡选取三个报告组规模。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark"
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark",
+        "https://arxiv.org/abs/2409.03025",
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "包含 3、5 或 7 张语义高度相近图像的子图组（源自 COCO 图像 ID）。",
-        "output": "对每张图生成的细粒度文本描述，经 CLIP/SigLIP 等检索器在同组内做图文匹配。",
+        "output": "生成细粒度文本描述，再由图文检索器在组内匹配原图。",
         "environment": "组内图像规模（3/5/7）越大、干扰项越相似，对描述细节精准度的要求越高。",
         "sourceUrls": [
-          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json"
+          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json",
+          "https://arxiv.org/abs/2409.03025",
+          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 项目页 TrueMatch；代码仓库 README",
-        "finding": "初审线索，原链接或范围待复核。官方项目说明是每张图生成caption，再用self-retrieval在相似图袋中检索；卡片额外指定CLIP/SigLIP等检索器，原始协议细节未由可访问材料证实。"
+        "location": "分组 JSON 与论文自检索流程",
+        "finding": "输入为相似图像组，按单张生成描述后在同组内做图文匹配。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json",
+        "https://arxiv.org/abs/2409.03025",
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "summary": "按 3、5、7 张相似图分组组织（`benchmark/3.json` 等），配对测试描述模型区分细微差异的能力。",
+        "summary": "以相似图像组成候选组。本卡成绩使用三图、五图和七图组，数据归档还提供十图分组文件。",
         "disclosure": "complete",
         "scale": [
-          "提供 3 图组、5 图组、7 图组三档难度的完整分组与图像文件。"
+          "3 图组 254 组、5 图组 104 组、7 图组 93 组，另有 10 图组 38 组。"
         ],
         "splits": [
-          "按每组干扰图像数量划分（3 / 5 / 7）。"
+          "按每组图片总数区分组别，不把图片总数当成干扰项数。"
         ],
         "fields": [
           "每组记录对应的 COCO 图像 ID 列表及配对图像文件。"
@@ -59,16 +69,29 @@
           "Hugging Face 数据集包含分组 JSON 与对应 JPEG 图像。"
         ],
         "sourceUrls": [
-          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6"
+          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6",
+          "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 项目页表1说明；HF固定目录",
-        "finding": "初审线索，原链接或范围待复核。项目页报告3/5/7图袋分别254/104/93组；卡片称数据完整并以图袋大小划分，但指定快照文件数无法核实。",
-        "scaleNumbers": []
+        "location": "固定 benchmark 目录四份 JSON",
+        "finding": "逐文件统计三、五、七、十图分组分别为 254、104、93、38 组。十图文件单列，不补造榜单指标。",
+        "scaleNumbers": [
+          "3",
+          "254",
+          "5",
+          "104",
+          "7",
+          "93",
+          "10",
+          "38"
+        ]
       },
-      "evidence": [],
-      "reason": "未找到能覆盖规模、划分及计数单位的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6",
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/tree/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark"
+      ],
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -94,7 +117,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "数据卡标注 Apache-2.0；底层 COCO 原照片版权与条款单独核实。",
@@ -107,17 +130,17 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 48 字符附近 · License",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据卡许可字段",
+        "finding": "分组材料标注 Apache 2.0，不把许可扩展到每张 COCO 照片。"
       },
       "evidence": [
         "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示固定版 `benchmark/3.json` 首组三个匹配 COCO 图像 ID 的对比检索任务结构。",
@@ -127,11 +150,13 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · truematch / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "benchmark/3.json 第一个数组",
+        "finding": "首组三个图像 ID 依次为 94610、285742、281397。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/manu-gaur/NDLB-TrueMatch-Benchmark/blob/c65b9e46eedf4870de651aeec3510a5a085bfdd6/benchmark/3.json"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
