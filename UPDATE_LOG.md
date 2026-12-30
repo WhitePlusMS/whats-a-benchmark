@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 标明 MemHarmBench 撤稿和访问限制
+
+- content/benchmarks 下的 memharmbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留历史来源，撤回未能确认的公开访问及许可判断，具体计分依据仍待核。
+
 ## 2026-12-30 · 核对 A12 组六份研究评测
 
 - content/benchmarks 下的 mcif mdpbench mindcube mmlongbench-doc mmsi-bench mteb-code。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照任务、原文和访问范围，完成六张卡逐项审核。
