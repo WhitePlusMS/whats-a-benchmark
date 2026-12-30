@@ -156,23 +156,8 @@ export async function loadContent(
   const authorEntries = documents
     .filter((doc): doc is ContentEntry => doc.status !== "draft")
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-  const pending = new Map<string, string[]>();
-  for (const entry of authorEntries) {
-    const file = `content/benchmarks/${entry.id}/review.json`;
-    try {
-      const record = await readJson(join(root, file));
-      const publishing = overrides.has(entry.id + "/benchmark.json") && entry.status === "published";
-      if (!publishing && record && typeof record === "object" && "reviewedAt" in record && record.reviewedAt === "")
-        pending.set(entry.id, checkPendingReview(entry, record));
-      else checkReview(entry, record);
-    } catch (error) {
-      throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-  checkReviewProgress(root, pending);
   const entries: ContentEntry[] = [];
-  for (const original of authorEntries) {
-    const entry = reviewedPublication(original, pending.get(original.id));
+  for (const entry of authorEntries) {
     if (entry.id === "gsm8k" && entry.sampleSet) {
       const manifest = await readJson(join(root, "content/benchmarks/gsm8k/publication.json"));
       entries.push(gsm8kPublication(entry, manifest));
@@ -241,7 +226,7 @@ export async function loadContent(
   for (const [id, { memberSample }] of caseStudies) {
     if (!memberSample) continue;
     const { benchmarkId, sampleId } = memberSample;
-    const target = authorEntries.find(entry => entry.id === benchmarkId);
+    const target = entries.find(entry => entry.id === benchmarkId);
     checkReference(
       id !== benchmarkId && publishedIds.has(benchmarkId) &&
         !!target?.sampleSet?.samples.some(sample => sample.id === sampleId),
@@ -282,7 +267,21 @@ export async function loadContent(
         `${path}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
   }
-  return workspace;
+  const pending = new Map<string, string[]>();
+  for (const entry of authorEntries) {
+    const file = `content/benchmarks/${entry.id}/review.json`;
+    try {
+      const record = await readJson(join(root, file));
+      const publishing = overrides.has(entry.id + "/benchmark.json") && entry.status === "published";
+      if (!publishing && record && typeof record === "object" && "reviewedAt" in record && record.reviewedAt === "")
+        pending.set(entry.id, checkPendingReview(entry, record));
+      else checkReview(entry, record);
+    } catch (error) {
+      throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  checkReviewProgress(root, pending);
+  return { ...workspace, entries: entries.map(entry => reviewedPublication(entry, pending.get(entry.id))) };
 }
 
 // 只收紧发布副本，编辑原件及核验指纹保持不变。
