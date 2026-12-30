@@ -1434,3 +1434,30 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   assert.ok(conditions.every((s) => s.includes("Easy")));
   assert.ok(conditions.some((s) => s.includes("Non-Reasoning Models")));
 });
+
+test("成绩来源按模型跨报告查找，窄屏主图只画官方组合", async t => {
+  const page = await visit("/benchmarks/terminal-bench-2/#results");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 390, height: 844 });
+  const board = page.locator("#results .board");
+  const bars = board.locator(".column");
+  await bars.first().waitFor();
+  assert.equal(await bars.count(), 55);
+  await bars.nth(1).locator(".value").click();
+  const dialog = page.getByRole("dialog", { name: "按模型查来源" });
+  await dialog.waitFor();
+  assert.equal(await dialog.getByLabel("查看模型").inputValue(), "claude-opus-4-5");
+  assert.equal(await dialog.locator("section").count(), 2);
+  for (const group of await dialog.locator("section").all())
+    assert.equal(await group.locator(".record").count(), 5);
+  assert.match(await dialog.innerText(), /128K 思考预算/);
+  assert.match(await dialog.innerText(), /Moonshot AI/);
+  assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+  await dialog.getByLabel("查看模型").selectOption("deepseek-v3-2");
+  assert.match(await dialog.innerText(), /39\.3%/);
+  assert.doesNotMatch(await dialog.innerText(), /128K 思考预算/);
+  await page.keyboard.press("Escape");
+  await board.getByRole("button", {name: "按模型查来源"}).click();
+  await dialog.getByLabel("关闭模型来源").click();
+  assert.equal(await bars.count(), 55);
+});

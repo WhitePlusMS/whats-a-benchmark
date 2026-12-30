@@ -143,6 +143,8 @@ function task(row: Row) {
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
+  if (row.benchmarkId === "terminal-bench-2")
+    return [row.subject.name, row.conditions?.framework, row.conditions?.effort].filter(Boolean).join(" · ");
   if (rowSettings.has(row.benchmarkId))
     return [row.subject.name, subset].filter(Boolean).join(" · ");
   switch (row.benchmarkId) {

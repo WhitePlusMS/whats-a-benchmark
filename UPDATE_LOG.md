@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 在成绩图和表格按模型查看跨报告来源
+
+- src/preview/ModelEvidence.vue 新增按模型查出处的共用弹窗，按主办方优先列实测，另列不计入实测的报告对照和原链接。ScoreBoard.vue 与 ScorePlot.vue 仅在含对照数据时启用入口，支持选择模型、点击竖柱、横条及表格。scoreTasks.ts 在 Terminal-Bench 2.0 标明 Agent 和思考预算，scores.ts 复用报告简名并按行显示来源角色。tests/browser/layout.test.ts 增加窄屏跨报告切换和数量验证，点击得分避开斜标签包围盒。476 项自动化测试及 11 项 Python 测试通过，951 页构建正常。已有 45 项浏览器测试通过，新项修正点击定位后单独重跑通过。390px 下无横向溢出。
+
 ## 2026-12-30 · 试点收录 Terminal-Bench 2.0 官方论文与厂商对照
 
 - content/benchmarks/terminal-bench-2/evaluations 下新增主办方论文初版表 2 的 55 组模型与 Agent 组合及原表 95% 置信半宽、Anthropic Opus 4.5 系统卡表 2.3.A 的 4 项自测与 3 项对照。该卡仅标注月份，不代填日。为原有智谱、Moonshot 和 Qwen 共 8 份报告的 17 项实测补稳定行标识和角色，按原表另收 43 项对照，不从自测列传播设置或推断复测。SCORE_GROUPS.csv 更新默认来源。tests/evaluation-scores.test.ts 核查官方 55 项、全卡 76 项实测、46 项对照以及 Claude Opus 4.5 的 5 项实测与 5 项对照。38 项测试通过。

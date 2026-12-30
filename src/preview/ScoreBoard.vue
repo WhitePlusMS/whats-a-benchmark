@@ -26,6 +26,7 @@ import {
   chartScale,
   unitLabel,
 } from "./scores";
+import ModelEvidence from "./ModelEvidence.vue";
 import ScorePlot from "./ScorePlot.vue";
 const props = defineProps<{ benchmark: string; title: string }>();
 const sheet = await sheetFor(props.benchmark);
@@ -42,6 +43,7 @@ const views = [
 const chosen = ref<string[]>([]);
 const search = ref("");
 const chooser = useTemplateRef<HTMLDialogElement>("chooser");
+const evidence = useTemplateRef<InstanceType<typeof ModelEvidence>>("evidence");
 const plot = useTemplateRef<InstanceType<typeof ScorePlot>>("plot");
 const tables = computed(() => tablesFor(sheet, current.value));
 const selectedTable = ref(tables.value[0].id);
@@ -141,7 +143,7 @@ selectAll();
             {{ batch ? sourceLabel(sheet, first) : table.head.source.publisher + " · 自测与复测" }} · {{ unit }}
             <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
           </p>
-          <div v-if="tables.length > 1 || subsets.length" class="filters">
+          <div v-if="tables.length > 1 || subsets.length || sheet.mentions" class="filters">
           <select
             v-if="tables.length > 1"
             aria-label="原始成绩表"
@@ -159,6 +161,7 @@ selectAll();
           >
             <option v-for="s in subsets" :key="s" :value="s">{{ s || "原表未分项" }}</option>
           </select>
+          <button v-if="sheet.mentions" class="lookup" @click="evidence?.show(first)">按模型查来源</button>
           </div>
           <p v-if="!batch">同表分角色收录，具体范围见表格中的逐行来源。</p>
           <p v-if="batch?.coverage">{{ batch.coverage }}</p>
@@ -194,6 +197,7 @@ selectAll();
       <ScorePlot
         v-if="view !== '表格'"
         ref="plot"
+        @evidence="evidence?.show($event)"
         :sheet="sheet"
         :rows="rows"
         :color="color"
@@ -216,7 +220,8 @@ selectAll();
             <tr v-for="r in rows" :key="r.id">
               <td>
                 <i :style="{ background: color(r) }" />
-                {{ displayName(r) }}
+                <button v-if="sheet.mentions" class="lookup" @click="evidence?.show(r)">{{ displayName(r) }}</button>
+                <template v-else>{{ displayName(r) }}</template>
               </td>
               <td>{{ score(r) }}</td>
               <td>{{ provider(r) || "—" }}</td>
@@ -253,7 +258,8 @@ selectAll();
         ><small v-else>各条成绩的来源和测试条件见表格</small><span>what’s a benchmark?</span>
       </div>
     </div>
-    <dialog ref="chooser" :aria-label="'选择' + noun">
+    <ModelEvidence v-if="sheet.mentions" ref="evidence" :sheet="sheet" />
+    <dialog class="chooser" ref="chooser" :aria-label="'选择' + noun">
       <div class="dialog-head">
         选择{{ noun
         }}<button aria-label="关闭" @click="chooser?.close()">
@@ -470,7 +476,8 @@ i {
   flex: none;
   margin-right: 7px;
 }
-dialog {
+.lookup { color: var(--accent-text); padding: 4px 6px; border-radius: 5px; }
+.chooser {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);

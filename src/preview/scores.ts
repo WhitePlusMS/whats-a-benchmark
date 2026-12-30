@@ -31,6 +31,9 @@ function ordered(rows: Row[]) {
   );
 }
 // 每个指标先按原表归属分开，任务顺序取自原文，最后才对图中的值排序。
+export function reportName(batch: ScoreIndexEntry["batches"][string]) {
+  return batch.name ?? batch.source.url.match(/^https:\/\/huggingface\.co\/(?!datasets\/|spaces\/)[^/]+\/([^/?#]+)/)?.[1];
+}
 export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
   const grouped = new Map<string, Row[]>();
   for (const row of sheet.rows) {
@@ -48,8 +51,7 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
   const entries = [...grouped].map(([id, rows]) => {
     const head = sheet.batches[id];
     const source = head.source;
-    const modelCard = source.url.match(/^https:\/\/huggingface\.co\/(?!datasets\/|spaces\/)[^/]+\/([^/?#]+)/)?.[1];
-    const detail = head.name ?? modelCard ??
+    const detail = reportName(head) ??
       head.conditions?.subset ?? head.conditions?.framework ??
       (rows.length === 1 ? rows[0].subject.name : undefined);
     const label = [...new Set([source.publisher, detail, source.publishedAt])].filter(Boolean).join(" · ");
@@ -93,7 +95,8 @@ export function metricsFor(sheet: ScoreIndexEntry) {
 }
 export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {
   const { kind, publisher, publishedAt } = sheet.batches[row.batchId].source;
-  return [roles[kind], publisher, publishedAt].filter(Boolean).join(" · ");
+  const rowRole = { self: "自测", retest: "复测", cited: "转引", comparison: "对照" };
+  return [row.role ? rowRole[row.role] : roles[kind], publisher, publishedAt].filter(Boolean).join(" · ");
 }
 function settings(r: Row) {
   const c = r.conditions;

@@ -28,6 +28,12 @@ const props = defineProps<{
   horizontal: boolean;
   caption: string;
 }>();
+const emit = defineEmits<{ evidence: [row: Row] }>();
+function activate(event: MouseEvent, row: Row) {
+  if (!props.sheet.mentions) return inspect(event, row);
+  clearTip();
+  emit("evidence", row);
+}
 const box = useTemplateRef<HTMLDivElement>("box");
 const svg = useTemplateRef<SVGSVGElement>("svg");
 const width = ref(920);
@@ -275,7 +281,8 @@ defineExpose({ download });
           class="column"
           :class="{ active: point?.row.id === r.id }"
           @mouseenter="inspect($event, r)"
-          @click="inspect($event, r)"
+          :style="sheet.mentions ? { cursor: 'pointer' } : undefined"
+          @click="activate($event, r)"
           @mouseleave="clearTip"
         >
           <desc>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
@@ -377,7 +384,8 @@ defineExpose({ download });
           :key="r.id"
           :transform="layout.items[i].position"
           @pointermove="inspect($event, r)"
-          @click="inspect($event, r)"
+          :style="sheet.mentions ? { cursor: 'pointer' } : undefined"
+          @click="activate($event, r)"
           @pointerleave="point = undefined"
         >
           <title>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</title>
@@ -487,6 +495,7 @@ defineExpose({ download });
       </div>
       <small>{{ sourceLabel(sheet, point.row) }}</small>
       <small v-if="context(point.row)">{{ context(point.row) }}</small>
+      <small v-if="sheet.mentions">点击查看该模型的全部来源</small>
     </div>
   </div>
 </template>
