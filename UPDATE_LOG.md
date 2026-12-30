@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A14 组七张评测卡片
+
+- content/benchmarks 下的 meta-world mieb-lite mujoco-playground robocasa365 robochallenge-table30-v2 robolab-120 robomimic。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。解析环境注册表、RoboCasa 任务目录和分片，核对 Table30 第 188 回合三相机文件。
+
 ## 2026-12-30 · 避免组合案例指向待核附件
 
 - scripts/content-pipeline.ts 在原件层检查案例成员存在性，公开目录暂时省略指向许可待核样例的链接。保留案例解读和编辑引用，原件缺失仍会报错。

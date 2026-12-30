@@ -1,7 +1,7 @@
 {
   "benchmarkId": "meta-world",
-  "reviewedAt": "",
-  "contentSha256": "19d703e496493991a724e5255a16c3c0aab32113123b07df2985faa7c65d039f",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "c94926e34ab01bdf1b2be454e40d8796e57d6f778d92b95aa4079df99e52eb71",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,7 +24,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "机器人和物体状态或视觉观测，取决于环境与策略设置。",
         "output": "执行连续控制动作完成抓取、推拉、开门等任务。",
@@ -35,17 +35,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · Benchmark Descriptions：MT50、ML10",
-        "finding": "官方文档确认 MT50 用任务 one-hot，物体与目标位置固定；ML10 不提供任务 ID 且随机化位置。卡片对输入的通用描述不够区分协议。"
+        "location": "官方 MT50、ML10 协议与原论文",
+        "finding": "连续控制任务基于 MuJoCo，多任务和元学习的任务可见范围不同。"
       },
       "evidence": [
+        "https://arxiv.org/abs/1910.10897",
         "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md"
       ],
-      "reason": "初审曾提出异议。尚不能据此判错。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "基准包含 50 个机器人操作任务；ML10 使用 10 个训练任务和 5 个保留测试任务。",
         "disclosure": "partial",
@@ -67,18 +68,25 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 基准说明；LeRobot 文档",
-        "finding": "50 项任务、MT50 全任务且无测试任务、ML10 为 10 训练加 5 保留测试，均获官方文档支持；LeRobot 演示集及特定轨迹未在本次可访问页面核实。",
-        "scaleNumbers": []
+        "location": "任务描述与环境映射 ML10 表",
+        "finding": "MT50 使用 50 个技能，ML10 有 10 个训练任务和 5 个保留任务，后者包含 lever-pull-v3。",
+        "scaleNumbers": [
+          "50",
+          "10",
+          "10",
+          "5"
+        ]
       },
       "evidence": [
-        "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md"
+        "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md",
+        "https://huggingface.co/datasets/lerobot/metaworld_mt50/tree/b46a1c185a2368660650a82ac5a5083a56722f48",
+        "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/metaworld/env_dict.py"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -91,17 +99,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 120 字符附近 · Dataset viewer",
-        "finding": "无需登录即可读取该说明页，文中含 Dataset viewer。未据此推断全部数据可下载。"
+        "location": "LeRobot 版本目录与数据卡",
+        "finding": "该入口提供转换后的训练演示，不能将演示当作保留集的评测结果。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/lerobot/metaworld_mt50/tree/b46a1c185a2368660650a82ac5a5083a56722f48",
         "https://huggingface.co/docs/lerobot/metaworld"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "LeRobot MT50 转换数据卡标 Apache-2.0；本站 ML10 本地复现使用 Meta-World MIT 许可代码。",
@@ -118,17 +127,20 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "转换集数据卡和 Meta-World LICENSE",
+        "finding": "转换数据标注 Apache 2.0，环境代码使用 MIT，本地仿真和演示来源分开。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/lerobot/metaworld_mt50/tree/b46a1c185a2368660650a82ac5a5083a56722f48",
+        "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/metaworld/env_dict.py",
+        "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/metaworld/policies/sawyer_lever_pull_v3_policy.py",
         "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/LICENSE"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示第三方 MT50 训练演示，以及本站按官方 ML10 测试配置运行脚本专家得到的一次仿真记录；两者分别标注。",
@@ -140,31 +152,38 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 卡片确错",
-        "finding": "摘要把学会已有任务与适应新任务写成同一套评测前后两步。固定 c0dafaf 的官方文档明确 MT50 用 50 项既定任务，提供独热任务标识，物体与目标位置固定，没有保留任务；ML10 则用 10 项元训练任务与 5 项保留测试任务，不提供任务 ID，随机化物体和目标位置。正文已把两套协议及样例分开。2019 是论文首发年，2021 是论文修订年；固定代码的 pyproject.toml 为 3.1.1，官方划分确有 lever-pull-v3。固定 LeRobot 数据卡为 Apache-2.0，元数据确认仅 train、80 fps；Meta-World 固定代码为 MIT。本地脚本专家录像和轨迹逐帧结果未在本次复跑，不能视为官方评分。"
+        "location": "训练数据目录与 lever-pull-v3 脚本",
+        "finding": "可核对训练轨迹入口和保留任务的脚本专家实现，站内生成画面明确为本地仿真。"
       },
       "evidence": [
-        "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/metaworld/env_dict.py"
+        "https://huggingface.co/datasets/lerobot/metaworld_mt50/tree/b46a1c185a2368660650a82ac5a5083a56722f48",
+        "https://huggingface.co/docs/lerobot/metaworld",
+        "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/metaworld/env_dict.py",
+        "https://github.com/Farama-Foundation/Metaworld/blob/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/metaworld/policies/sawyer_lever_pull_v3_policy.py"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务成功率",
         "description": "按官方协议统计任务完成情况；对比时核对 MT / ML 协议、目标位置与软件版本。",
         "direction": "higher",
         "sourceUrls": [
-          "https://arxiv.org/abs/1910.10897"
+          "https://arxiv.org/abs/1910.10897",
+          "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方基准说明页未见评分定义",
-        "finding": "初审线索，原链接或范围待复核。卡片称“任务成功率”且越高越好，但未给出每回合成功判定、汇总方式或评测轮数；提供的官方基准说明页未核实这些细节。"
+        "location": "论文任务成功率和各协议介绍",
+        "finding": "按任务成功率比较，需标明任务集、目标配置及多任务或元学习协议。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/1910.10897",
+        "https://github.com/Farama-Foundation/Metaworld/blob/main/docs/benchmark/benchmark_descriptions.md"
+      ],
+      "reason": null
     }
   ]
 }
