@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 区分 AA 端到端语音和视频编辑历史口径
+
+- content/benchmarks 下的 aa-speech-to-speech-index-v2-0 artificial-analysis-speech-to-speech-index aa-video-editing。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按版本核对，早期有声题量未核实，不借用新版结果。
+
 ## 2026-12-30 · 核对 Arena Hard v2 与 Agent 题集
 
 - content/benchmarks 下的 arena-hard-v2 arena-agent。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补核七个字段，用户原题与文章摘句的许可仍待确认。
