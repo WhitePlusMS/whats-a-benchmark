@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B14 组七张评测卡片
+
+- content/benchmarks 下的 robotarena-infinity rws-mgate short-story spatialbench-verified strongreject swe-marathon-v1-2 yc-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核最后七张 B 组卡，短例或提示的再发布许可缺口保持待核。
+
 ## 2026-12-30 · 复核 A15 组最后五张卡片
 
 - content/benchmarks 下的 parsebench-2 plawbench robochallenge shade-arena vials-aa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照公开规则、平台论文和任务归属表，核验数据与样例出处。
