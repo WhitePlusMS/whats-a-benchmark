@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 纠正 MAI Figure 10 三列的分项名
+
+- 阶段 4。mai-held-out-math、mai-held-out-qa、mai-held-out-stem 各自 evaluations 内自测及复测两份 JSON。依照各文件 Figure 10 定位，更正复制的 Held-Out Code 分项，保留原数值。
+
 ## 2026-12-30 · 迁移实验条件第 10 组（tvgbench 至 zerobench-main）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 11 份披露，共 397 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-tvgbench-results、vals-vals-finance-index-1229、vals-vals-index-1229、vals-vals-index-v2-2-1229、independent-vials-aa-results、vals-vibe-code-bench-1-100-1229、organizer-vibe-code-bench-v1-1-1-results、organizer-voice-code-bench-results、paper-wandr-results、organizer-worldleague-results、organizer-zerobench-main-results。
