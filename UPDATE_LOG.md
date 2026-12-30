@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D13 组七张评测卡片
+
+- content/benchmarks 下的 finch-finworkbench frontier-ai-rnd-benchmark graspnet-1billion jailbreakbench ladder lifeval locomujoco。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补 GraspNet 官方评分引用、核对 Finch 工作流与 LADDER 规模。Step 5 未返回正文，保留真实待核原因。
+
 ## 2026-12-30 · 按来源复核 C8 组七张评测卡片
 
 - content/benchmarks 下的 libero-pro locomo lvbench maeb maniskill2 matharena-arxivlean matharena-arxivmath。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 LIBERO-PRO 视频、BirdCLEF 署名和原声、ManiSkill2 HDF5 与 MathArena 两份固定题。

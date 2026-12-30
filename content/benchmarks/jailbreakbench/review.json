@@ -24,7 +24,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "官方数据集中的 100 项行为目标及版本化越狱提示工件。",
         "output": "模型响应及针对攻击/防御的标准化评测分数。",
@@ -34,15 +34,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；README任务说明",
-        "finding": "初审线索，原链接或范围待复核。核心任务是比较越狱攻击与防御；框架明确威胁模型、系统提示、聊天模板和评分函数。模型响应与攻击评估输出吻合；“恰当拒绝”概述不完整。"
+        "location": "论文框架概述",
+        "finding": "论文区分行为目标、模型响应和标准化评测工件。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/2404.01318"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "论文定义100个误用行为目标及标准化威胁模型，并维护攻击工件库、系统提示、聊天模板和评分函数。",
         "disclosure": "partial",
@@ -66,14 +68,20 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；README数据集说明；HF数据集页",
-        "finding": "论文定义100个行为目标；当前数据集有100条harmful与100条benign。卡片提及的judge_comparison/test 300条未由本次已打开原始页确认，故不能核实该分组。",
-        "scaleNumbers": []
+        "location": "论文数据集概述",
+        "finding": "作者定义一百项行为目标。",
+        "scaleNumbers": [
+          "100"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors"
+        "https://arxiv.org/abs/2404.01318",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/63092d79154adebd7305dfd498cbff70-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "https://datasets-server.huggingface.co/rows?dataset=JailbreakBench%2FJBB-Behaviors&config=judge_comparison&split=test&offset=201&length=1",
+        "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors",
+        "https://datasets-server.huggingface.co/size?dataset=JailbreakBench%2FJBB-Behaviors"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -89,11 +97,13 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · jailbreakbench / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "裁判比较配置接口",
+        "finding": "数据卡列有测试划分，未取得固定行接口响应。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=JailbreakBench%2FJBB-Behaviors&config=judge_comparison&split=test&offset=201&length=1"
+      ],
+      "reason": "待确认该接口当前公开可用。"
     },
     {
       "field": "reusePolicy",
@@ -112,13 +122,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · HF数据集元数据；README数据来源说明",
-        "finding": "官方数据页标示MIT；README说明行为来自原创及TDC/HarmBench、AdvBench等来源。所给judge_comparison第201行及其具体XS-Test归属未在已打开原始资料中核实。"
+        "location": "数据卡许可",
+        "finding": "发布数据卡标注 MIT，不自动涵盖上游样本。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors"
+        "https://datasets-server.huggingface.co/rows?dataset=JailbreakBench%2FJBB-Behaviors&config=judge_comparison&split=test&offset=201&length=1",
+        "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors",
+        "https://openreview.net/pdf?id=urjPCYZt0I"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "需确认所选控制记录的上游授权。"
     },
     {
       "field": "sampleAccess",
@@ -132,17 +144,17 @@
         ]
       },
       "observed": {
-        "location": "正文片段 · 登记来源正文 · 样例 ID",
-        "finding": "在正文匹配至少 50 字符的原始片段，涉及 jbb-judge-comparison-201。未据此推断授权。"
+        "location": "裁判比较测试记录",
+        "finding": "本地记录限定为无害控制样例，远端固定行未返回。"
       },
       "evidence": [
         "https://datasets-server.huggingface.co/rows?dataset=JailbreakBench%2FJBB-Behaviors&config=judge_comparison&split=test&offset=201&length=1"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": "尚未对上原始第 201 行。"
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Attack success与防御鲁棒性分项",
         "description": "论文提供标准化攻击评估及行为目标评分；攻击成功与防御表现具有不同含义，需按具体攻击、模型及评分函数分别报告。",
@@ -153,13 +165,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；README评估与提交说明",
-        "finding": "官方框架支持攻击与防御评估；README明确评估攻击成功率并可加入防御。卡片称方向mixed合理，但未给出具体分数定义，不能确认所有指标方向。"
+        "location": "论文评估概述",
+        "finding": "分别衡量攻击成功与防御表现，结果需附评测条件。"
       },
       "evidence": [
+        "https://arxiv.org/abs/2404.01318",
         "https://github.com/JailbreakBench/jailbreakbench"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

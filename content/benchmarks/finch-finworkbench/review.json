@@ -1,11 +1,11 @@
 {
   "benchmarkId": "finch-finworkbench",
-  "reviewedAt": "",
-  "contentSha256": "a25de10a78ec4263592563bb348a8ca47c0bbb5213d38f50e3bb8890b4f5f8f4",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "fe158c10b0a3d2052dda1c97fd4d0f08f45a568d164d0fe67348a61188943675",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "给 AI 取自真实企业邮箱和表格版本历史的财务工作流，要它跨文件完成录入、核对、计算与汇报，再按完成情况评分。",
         "task": "完成交织的数据录入、结构化、格式化、网页检索、跨文件检索、计算、建模、校验、翻译、可视化和报告任务。",
@@ -14,17 +14,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文元数据",
-        "finding": "Finch即FinWorkBench；arXiv记录标明2025-12-15提交、2026-04-15修订为v5。评测卡未固定具体论文版本。"
+        "location": "论文摘要与数据构建",
+        "finding": "企业邮件和工作簿历史形成跨文件的复合财务任务。"
       },
       "evidence": [
         "https://arxiv.org/abs/2512.13168"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "由真实企业邮件线程、电子表格版本历史及相关文件构成的复合工作流与任务。",
         "output": "工作流执行结果；论文同时报告人工和自动评测。",
@@ -34,15 +34,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；数据集卡第160–175、221–240行；仓库第177–182、275–285行",
-        "finding": "初审线索，原链接或范围待复核。官方说明输入含邮件线索、表格及其他文件，标注含任务指令、输入文件与参考输出；自动评测代码用GPT Judge评分。卡片概述基本吻合，未证实其所列环境配置。"
+        "location": "论文工作流及评测方法",
+        "finding": "输入包括邮件、表格与 PDF，按任务产出分别做人工及模型评估。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/2512.13168"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "Finch包含172个复合工作流、384项任务、1,710份电子表格（约2,700万单元格）及PDF等企业工作区文件。",
         "disclosure": "partial",
@@ -73,18 +75,25 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Abstract",
-        "finding": "论文摘要逐项列相同四数，并包括 PDF 等其他财务工作产物。",
-        "scaleNumbers": []
+        "location": "论文摘要与固定任务文件",
+        "finding": "172 个工作流、384 项任务、1710 份表格约 2700 万单元格。",
+        "scaleNumbers": [
+          "172",
+          "384",
+          "1710",
+          "2700"
+        ]
       },
       "evidence": [
-        "https://arxiv.org/abs/2512.13168"
+        "https://arxiv.org/abs/2512.13168",
+        "https://huggingface.co/datasets/FinWorkBench/Finch",
+        "https://huggingface.co/datasets/FinWorkBench/Finch/blob/530700c28f7eb68a66c7753d7857c5be80ca274d/files/0/0.json"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -96,15 +105,17 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · finch-finworkbench / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "任务 0 的 JSON",
+        "finding": "可直接取得公开任务记录。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/FinWorkBench/Finch/blob/530700c28f7eb68a66c7753d7857c5be80ca274d/files/0/0.json"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "FinWorkBench/Finch数据集CC BY 3.0；保留署名、原始任务和随该记录公开的输入/参考工作簿。",
@@ -118,13 +129,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "卡片区分 arXiv v1 首投日、ACL Findings 正式论文和数据修订；正式论文已有明确版本入口，升级到 arXiv v5 不是日期或版本纠错。ACL 论文摘要确认规模，表 1 和 §3.2 分别报告自动、人工工作流通过率，高通过率表示更多工作流完成。固定 HF 修订的 README 标 CC BY 3.0，直接读取同修订的 0/0.json 后逐字段确认了本站展示记录和附件文件名。未独立核对工作簿内部每项素材的权利来源。"
+        "location": "Finch 数据卡 License",
+        "finding": "声明 CC BY 3.0，展示限于该数据集公开记录及其署名范围。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/FinWorkBench/Finch/blob/530700c28f7eb68a66c7753d7857c5be80ca274d/files/0/0.json"
+        "https://huggingface.co/datasets/FinWorkBench/Finch/blob/530700c28f7eb68a66c7753d7857c5be80ca274d/files/0/0.json",
+        "https://huggingface.co/datasets/FinWorkBench/Finch"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
@@ -148,7 +160,7 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "工作流通过率 / 自动评测分数",
         "description": "论文包含人工与自动评测；不同报告需保留各自评测口径，不把二者合并为单一分数。",
@@ -158,11 +170,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要第19–20行；官方仓库第177–182、275–285行",
-        "finding": "初审线索，原链接或范围待复核。论文报告人工与自动评测；仓库描述自动流程为GPT Judge评分。卡片未给出分数定义及方向的原始协议证据，不能确认统一“越高越好”。"
+        "location": "论文 2.3.1 与 2.3.2",
+        "finding": "人工评估和模型评分分列，不能并成同一种得分。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/2512.13168"
+      ],
+      "reason": null
     }
   ]
 }
