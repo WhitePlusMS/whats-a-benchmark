@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核四项原始记录、目录与论文图
+
+- content/benchmarks 下的 evt-bench crosby-redlinebench rxr lifeval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。解压多语路径与三份追踪任务，核实合同任务分组与标准文本末尾空格，比对 LifeVal 论文图。
+
 ## 2026-12-30 · 按来源复核 C11 组七张评测卡片
 
 - content/benchmarks 下的 humanoidbench hym140 inferencebench itbench-aa jobbench legalreasonbench libero-max。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 LegalReasonBench 固定 15 行与官网，纠正附件数与罚分项混淆，实际罚分项 36。
