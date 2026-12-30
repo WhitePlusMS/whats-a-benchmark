@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按版本核对 AA 智能指数和编程智能体指数
+
+- content/benchmarks 下的 aa-intelligence-index aa-intelligence-index-v5-0-1 aa-intelligence-index-v5-0-2 artificial-analysis-coding-agent-index artificial-analysis-coding-agent-index-v2-0。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实组成项、网站复用边界和两条固定版本的终端任务，避免混用不同指数版本。
+
 ## 2026-12-30 · 复核微软 MAI 三个留出集的 11 项缺口
 
 - content/benchmarks 下的 mai-held-out-math mai-held-out-qa mai-held-out-stem。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按原始技术报告区分汇总成绩与题文公开状态，未将报告可访问推断为题库可下载或获得转载许可。
