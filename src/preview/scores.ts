@@ -25,13 +25,35 @@ export function rowsFor(sheet: ScoreIndexEntry, metricId: string) {
     direction === "lower" ? a.value - b.value : b.value - a.value,
   );
 }
+// 沿用原表任务列。披露日期、来源批次和模型运行配置不参与切图。
+function task(row: Row) {
+  const c = row.conditions;
+  if (row.benchmarkId === "weatherbench-2")
+    return c?.subset?.split(" · ").slice(0, 4).join(" · ") ?? "";
+  if (row.benchmarkId === "aa-agentperf")
+    return c?.subset?.split(" · ")[0] ?? "";
+  return [
+    row.benchmarkId === "smt-comp" && c?.framework,
+    c?.datasetVersion,
+    c?.subset,
+    c?.language,
+  ].filter(Boolean).join(" · ");
+}
+export function subsetOptions(rows: readonly Row[]) {
+  const options = [...new Set(rows.map(task))];
+  return options.length > 1 ? options : [];
+}
+export function inSubset(rows: Row[], subset: string | undefined) {
+  return subset === undefined ? rows : rows.filter((r) => task(r) === subset);
+}
 export function metricsFor(sheet: ScoreIndexEntry) {
   const metrics = new Map<string, Row>();
   for (const row of sheet.rows) {
     if (!metrics.has(row.metricId)) metrics.set(row.metricId, row);
   }
+  const primary = sheet.rows[0]?.benchmarkId === "weatherbench-2" ? "rmse" : sheet.primaryMetricId;
   return [...metrics.values()].sort(
-    (a, b) => Number(b.metricId === sheet.primaryMetricId) - Number(a.metricId === sheet.primaryMetricId),
+    (a, b) => Number(b.metricId === primary) - Number(a.metricId === primary),
   );
 }
 export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {

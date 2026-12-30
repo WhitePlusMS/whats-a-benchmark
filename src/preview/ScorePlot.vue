@@ -9,6 +9,7 @@ import {
   onUnmounted,
   watch,
 } from "vue";
+import WeatherLines from "./WeatherLines.vue";
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 import {
   type Row,
@@ -101,7 +102,9 @@ function barHeight(value: number) {
 function start(value: number) {
   return props.scale.zero + Math.min(0, value) / props.scale.range;
 }
+const weather = computed(() => props.rows[0].benchmarkId === "weatherbench-2");
 const w = computed(() =>
+  weather.value ? Math.max(640, width.value) :
   props.horizontal
     ? Math.max(240, width.value)
     : Math.ceil(inset.value + step.value * props.rows.length + 4),
@@ -137,6 +140,7 @@ const layout = computed(() => {
   return { items, height: Math.max(...offsets) + 2 };
 });
 const h = computed(() =>
+  weather.value ? 580 :
   props.horizontal
     ? layout.value.height
     : base + 53 + Math.ceil(Math.max(...tags.value.map((t) => t.width)) * 0.87),
@@ -227,7 +231,15 @@ defineExpose({ download });
       role="img"
       :aria-label="caption"
     >
-      <template v-if="!horizontal">
+      <WeatherLines
+        v-if="weather"
+        :key="caption"
+        :rows="rows"
+        :width="w"
+        @inspect="inspect"
+        @leave="clearTip"
+      />
+      <template v-else-if="!horizontal">
         <g>
           <line
             v-for="n in 5"

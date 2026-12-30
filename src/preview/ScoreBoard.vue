@@ -4,6 +4,7 @@ import { sheetFor } from "./available";
 import { computed, ref, useTemplateRef } from "vue";
 import {
   ArrowUpRight,
+  ChartLine,
   ChartBar,
   ChartColumn,
   Table2,
@@ -13,6 +14,8 @@ import {
 } from "@lucide/vue";
 import {
   metricsFor,
+  subsetOptions,
+  inSubset,
   rowsFor,
   subjectLabel,
   sourceLabel,
@@ -28,18 +31,24 @@ const props = defineProps<{ benchmark: string; title: string }>();
 const sheet = await sheetFor(props.benchmark);
 const metrics = metricsFor(sheet);
 const current = ref(metrics[0].metricId);
+const weather = props.benchmark === "weatherbench-2";
 const views = [
+  ...(weather ? [{ name: "折线", icon: ChartLine }] : [
   { name: "竖排", icon: ChartColumn },
   { name: "横排", icon: ChartBar },
+  ]),
   { name: "表格", icon: Table2 },
 ];
 const chosen = ref<string[]>([]);
 const search = ref("");
 const chooser = useTemplateRef<HTMLDialogElement>("chooser");
 const plot = useTemplateRef<InstanceType<typeof ScorePlot>>("plot");
-const all = computed(() => rowsFor(sheet, current.value));
+const results = computed(() => rowsFor(sheet, current.value));
+const subsets = computed(() => subsetOptions(sheet.rows.filter((r) => r.metricId === current.value)));
+const subset = ref(subsets.value[0]);
+const all = computed(() => inSubset(results.value, subset.value));
 const color = computed(() => seriesColors(all.value));
-const view = ref("竖排");
+const view = ref(views[0].name);
 const first = computed(() => all.value[0]);
 const batches = computed(() => [...new Set(all.value.map((r) => sheet.batches[r.batchId]))]);
 const batch = computed(() => batches.value.length === 1 ? batches.value[0] : undefined);
@@ -75,6 +84,10 @@ function selectAll() {
 }
 function change(k: string) {
   current.value = k;
+  changeSubset(subsets.value[0]);
+}
+function changeSubset(value: string) {
+  subset.value = value;
   selectAll();
 }
 function open() {
@@ -122,6 +135,14 @@ selectAll();
             {{ batch ? sourceLabel(sheet, first) : batches.length + " 份来源" }} · {{ unit }}
             <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
           </p>
+          <select
+            v-if="subsets.length"
+            aria-label="测试子集"
+            :value="subset"
+            @change="changeSubset(($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="s in subsets" :key="s" :value="s">{{ s || "原表未分项" }}</option>
+          </select>
           <p v-if="batch?.coverage">{{ batch.coverage }}</p>
           <p v-if="batch?.notes">{{ batch.notes }}</p>
         </div>
@@ -146,7 +167,7 @@ selectAll();
               <Download :size="16" />
             </button>
           </div>
-          <button class="choose" @click="open">
+          <button v-if="!weather" class="choose" @click="open">
             {{ rows.length }} / {{ all.length }} {{ noun === "成绩" ? "条" : "个" }}{{ noun
             }}<ChevronDown :size="14" />
           </button>
@@ -160,7 +181,7 @@ selectAll();
         :color="color"
         :horizontal="view === '横排'"
         :scale="scale"
-        :caption="title + '（' + unit + '）'"
+        :caption="[title + '（' + unit + '）', subset].filter(Boolean).join(' · ')"
       />
       <div v-else class="scroll">
         <table>
@@ -296,7 +317,7 @@ button:hover {
   overflow: auto;
   scrollbar-width: thin;
 }
-.tabs select {
+select {
   max-width: 100%;
   padding: 6px 9px;
   font: inherit;
@@ -483,6 +504,7 @@ label input {
   }
   .top {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
   .controls {

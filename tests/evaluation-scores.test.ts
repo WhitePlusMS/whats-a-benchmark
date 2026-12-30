@@ -3,7 +3,7 @@ import { glob, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { metricsFor, rowsFor } from "../src/preview/scores";
+import { inSubset, metricsFor, rowsFor, subsetOptions } from "../src/preview/scores";
 import {
   loadEvaluationScores,
   projectEvaluationScores,
@@ -426,6 +426,30 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(rowsFor(frontier, "score").length, 36);
   const repo = byBenchmark.get("nl2repo-bench")!;
   assert.equal(metricsFor(repo).length, 1);
+  assert.deepEqual(subsetOptions(repo.rows), []);
+  const weather = byBenchmark.get("weatherbench-2")!;
+  assert.equal(metricsFor(weather)[0].metricId, "rmse");
+  const errors = rowsFor(weather, "rmse");
+  assert.equal(errors.length, 3384);
+  assert.equal(subsetOptions(errors).length, 3);
+  for (const level of subsetOptions(errors)) {
+    const series = inSubset(errors, level);
+    assert.equal(series.length, 1128);
+    for (const row of series) {
+      assert.match(row.conditions!.subset!, / · (Analysis|ERA5) · [0-9]+ h$/);
+    }
+  }
+  for (const sheet of byBenchmark.values()) {
+    const metrics = metricsFor(sheet);
+    assert.equal(metrics.length, new Set(sheet.rows.map((r) => r.metricId)).size);
+    for (const { metricId } of metrics) {
+      const rows = rowsFor(sheet, metricId);
+      const options = subsetOptions(rows);
+      const displayed = options.length ? options.flatMap((key) => inSubset(rows, key)) : rows;
+      assert.equal(displayed.length, rows.length);
+      assert.equal(new Set(displayed.map((r) => r.id)).size, rows.length);
+    }
+  }
   assert.deepEqual(rowsFor(repo, "score").map((r) => r.value), [
     55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5,
   ]);

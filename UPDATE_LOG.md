@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 保留原榜任务划分，WeatherBench 按预报时长画折线
+
+- src/preview/scores.ts、CardScores.vue、ScoreBoard.vue 读取已收录的原表子集、版本、语种，SMT-COMP 保留赛道，AA-AgentPerf 按并发数切换。没有采用记录数阈值。首页按原始顺序取任务，详情在同一图内切换；不同日期与披露表不再单独开页。
+- 依据 [WeatherBench 确定性预报](https://sites.research.google/gr/weatherbench/deterministic-scores/) 和 [概率预报](https://sites.research.google/gr/weatherbench/probabilistic-scores/)，src/preview/ScorePlot.vue 及新增 WeatherLines.vue 按气压层切换，时长作横轴，模型与验证参照构成系列，图例可显隐曲线。默认 RMSE、850 hPa，首页缩略图展示原表首个时效和参照。仅覆盖已收录的 2022 全球气温绝对分数。
+- MODEL_SCORE_STANDARD.md 同步规则。tests/evaluation-scores.test.ts 覆盖全部指标的记录完整性、WeatherBench 层级和格式。tests/browser/layout.test.ts 验证 NL2Repo 首页与详情、逐行引用，天气折线、图例、切换和窄屏。
+
 ## 2026-12-30 · 全站同一指标的成绩放在一张图中
 
 - 原先按披露批次和测试条件切换，导致 NL2Repo-Bench 的 7 条成绩分散在 5 页。src/preview/scores.ts 和 CardScores.vue 改为在每个评测内只按指标取数，首页展示主指标全部成绩，每条柱子使用自己的来源和条件。
