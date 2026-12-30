@@ -96,6 +96,7 @@ const rowFields = {
   values,
 };
 const tableSchema = z.strictObject({
+  tableId: id.optional(),
   id,
   source,
   conditions: context.optional(),
@@ -364,12 +365,35 @@ export function projectEvaluationScores(
     addBatch({ ...table, benchmarkId: file.benchmarkId }, rows, file.path);
   }
 
+  // 先读取全部披露，再检查显式归属。相同链接本身不能证明是同一张表。
+  for (const batch of batches.values()) {
+    if (!batch.tableId) continue;
+    const head = batches.get(batch.tableId);
+    if (
+      !head ||
+      head.tableId ||
+      head.benchmarkId !== batch.benchmarkId ||
+      batch.source.kind !== "vendor-retest" ||
+      head.source.kind !== "vendor" ||
+      head.source.publisher !== batch.source.publisher ||
+      head.source.url !== batch.source.url ||
+      head.source.locator !== batch.source.locator ||
+      head.source.publishedAt !== batch.source.publishedAt ||
+      JSON.stringify(head.conditions ?? {}) !==
+        JSON.stringify(batch.conditions ?? {})
+    ) {
+      throw new Error(`${batch.id}: invalid tableId "${batch.tableId}"`);
+    }
+  }
+
   function indexEntry(rows: readonly ScoreRow[]): ScoreIndexEntry {
     const includedBatches = new Map<string, Batch>();
     for (const { batchId } of rows) {
       const batch = batches.get(batchId);
       if (!batch) throw new Error(`Missing projected batch "${batchId}"`);
       includedBatches.set(batchId, batch);
+      if (batch.tableId)
+        includedBatches.set(batch.tableId, batches.get(batch.tableId)!);
     }
     return {
       batches: Object.fromEntries(includedBatches),

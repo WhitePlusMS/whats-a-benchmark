@@ -104,6 +104,33 @@ test("独立运行必须能逐次区分，缺号的单条照常通过", () => {
   assert.equal(scores[0].comparisonGroup, scores[1].comparisonGroup);
   assert.equal(project().byBenchmark.get("task")!.rows[0].runId, undefined);
 });
+test("复测需要显式指向同一卡片的同一原表", () => {
+  const retest = {
+    ...table,
+    id: "retest",
+    tableId: "scores",
+    source: { ...source, kind: "vendor-retest" },
+    notes: "self-evaluated",
+    rows: [
+      { subject: { kind: "method", name: "baseline" }, values: row.values },
+    ],
+  };
+  const pair = (patch: Record<string, unknown>) =>
+    projectEvaluationScores(
+      [{ data: model, path: "m.json" }],
+      [input({ ...retest, ...patch }, "retest.json"), input()],
+      definitions,
+    );
+  assert.equal(pair({}).byBenchmark.get("task")?.rows.length, 2);
+  for (const patch of [
+    { tableId: "missing" },
+    { tableId: "retest" },
+    { conditions: { samples: 4 } },
+    { source: { ...retest.source, locator: "Table 2" } },
+    { source: { ...retest.source, publishedAt: "2024-03-02" } },
+  ])
+    assert.throws(() => pair(patch), /invalid tableId/);
+});
 test("插入错误可使识别错误率超过百分之百，仍禁止负值", () => {
   function result(unit: string, value: number) {
     return projectEvaluationScores(

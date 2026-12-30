@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 显式关联同表角色并拆分 Whisper 两种解码
+
+- 阶段 4。scripts/evaluation-scores.ts、MODEL_SCORE_STANDARD.md、tests/evaluation-scores.test.ts 约束 tableId 单跳，核对来源、条件、卡片和角色，36 项通过。content/benchmarks 下 29 份同表复测指向对应自测，不合并文件或来源。AMI 的 vendor-ami-meeting-corpus-results 行 0–19 保持 ID，20–39 对应同名前缀加 -table-9 的 0–19；表 8 的 28 行复测与 20 行自测对齐。多张表或定位不清继续分开。
+
 ## 2026-12-30 · 纠正 MAI Figure 10 三列的分项名
 
 - 阶段 4。mai-held-out-math、mai-held-out-qa、mai-held-out-stem 各自 evaluations 内自测及复测两份 JSON。依照各文件 Figure 10 定位，更正复制的 Held-Out Code 分项，保留原数值。
