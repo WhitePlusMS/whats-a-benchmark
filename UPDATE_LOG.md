@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实 DAYJOB 金融、法律及税务 3 张卡片的 10 项缺口
+
+- content/benchmarks 下的 dayjob-finance dayjob-law dayjob-tax。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。读取三份固定版数据卡、七份任务指令和七份评分配置，逐项比对样例原委托及 12 条评分节选，独立计数每题标准，移除缺乏直接依据的 test 划分说法。
+
 ## 2026-12-30 · 核对 Arena 图像与视频 4 张卡片的题集和公开范围
 
 - content/benchmarks 下的 arena-image-edit arena-image-to-webdev arena-text-to-video arena-video-edit。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按固定数据版本检查 1511 行和 119 行记录，保留未公开示例的实际状态。四份完整核验通过。
