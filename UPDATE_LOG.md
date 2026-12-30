@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 复核 A 组三份媒体与文档原始记录
+
+- content/benchmarks 下的 omni-extract-bench robocasa robovqa simpler。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对 Omni 30 页和标注、Simpler 两份视频、RoboCasa 片段首尾及 RoboVQA 元数据，保留授权和分片规模缺口。
+
 ## 2026-12-30 · 追溯授权原帖、合同问答和原始演示
 
 - content/benchmarks 下的 bright legalbench real-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。同步修正三份 samples.json 的出处和许可。BRIGHT 三条原帖均为 CC BY-SA 4.0，合同问答 CC BY 4.0，REAL 的作者站点原视频逐字节复核。

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "robovqa",
   "reviewedAt": "",
-  "contentSha256": "f131a4381b42ea8aa5758c90a7d4f7346575a7b2c5722bab58cdc537c4bf0ae3",
+  "contentSha256": "56cada2a7a7c5238e632bbd7dc991f19d3b45b36f1c5cb2d0c929cc8ce6e4f78",
   "results": [
     {
       "field": "officialDefinition",
@@ -73,19 +73,19 @@
         ]
       },
       "observed": {
-        "location": "镜像 Extracting before training",
-        "finding": "镜像说明拆分文件为 clips_extracted.tar.*，与卡片给出的归档模式存在差异。"
+        "location": "镜像 55a8773 文件树、原始问答与官方加载笔记本",
+        "finding": "版本清单有 100 份 clips_part 分片及 6 份 JSON，样例问答含 task_metadata 标签字段，当前 README 的归档命名不适用于该清单。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
         "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
         "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
       ],
-      "reason": "需核对固定版本实际文件树、六份 JSON 和十类任务。"
+      "reason": "仍需从上游独立核实十类任务与九份 TFRecord 的准确划分。"
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -94,18 +94,20 @@
         "url": "https://github.com/google-deepmind/robovqa",
         "sourceUrls": [
           "https://github.com/google-deepmind/robovqa",
-          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
         ]
       },
       "observed": {
-        "location": "上游仓库与镜像说明",
-        "finding": "公开说明可查，镜像注明仅提供适配加载器的子集。"
+        "location": "固定镜像文件树、问答原件和第一份 clips 分片",
+        "finding": "无需鉴权即可访问问答 JSON，分片 clips_part_000.tar.gz 的字节范围请求返回 206 与 gzip 文件头。"
       },
       "evidence": [
         "https://github.com/google-deepmind/robovqa",
-        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
       ],
-      "reason": "未能确认片段和标注两个文件入口均可免鉴权下载。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -134,7 +136,7 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "操作视频在项目原站播放。本站展示中文任务介绍和一条台球操作的问答元数据。",
@@ -145,14 +147,14 @@
         ]
       },
       "observed": {
-        "location": "镜像样例定位",
-        "finding": "本地保留台球问答标识与视频链接。"
+        "location": "固定修订 55a8773 的 robovqa_reasoning_0.json 第一项",
+        "finding": "按 uid 5155567267780533234 匹配 metadata.task_metadata，视频名、训练划分、任务类型、指令、问题和答案与站内节选相符。项目视频另取自演示地址。"
       },
       "evidence": [
         "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4",
         "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
       ],
-      "reason": "未能下载对应 JSON 逐条核实 5155567267780533234。"
+      "reason": null
     },
     {
       "field": "metric",
