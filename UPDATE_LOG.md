@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C7 组七张评测卡片
+
+- content/benchmarks 下的 deltascience detailcaps-4870 dexarena dpg-bench ebim embodiedx embspatial-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核 DeltaScience 的百分制汇总及 EmbodiedX 容器复测和保留集等。
+
 ## 2026-12-30 · 按来源复核 A9 组七张评测卡片
 
 - content/benchmarks 下的 omnidocbench online-mind2web open-tts-leaderboard orca-bench physicianbench pinchbench posteriorbench-transluce。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 1657 行预览与 1651 正式页、任务文件中的模板，以及 140 条中的 21 条正式任务。
