@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 记录第一批 C 组 3 张仍缺复用许可的卡片
+
+- content/benchmarks 下的 swe-bench-multilingual swe-bench-multimodal tau2-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。仅改 review.json。补充原表定位、逐行比对结果和授权链缺口，保留 insufficient，不改变许可或审核日期。
+
 ## 2026-12-30 · 补核第一批 C 组 5 张卡片的原始数据与复用范围
 
 - content/benchmarks 下的 squad textvqa webvoyager wmt24pp winogrande。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 SQuAD 段落及署名、TextVQA 照片和其余三张的原始数据行。五份完整核验通过。
