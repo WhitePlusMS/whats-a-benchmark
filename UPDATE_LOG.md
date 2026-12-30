@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 7 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-wild-omnidocbench-results、paper-mdpbench、paper-cua-world、paper-speed-bench-results、paper-bankertoolbench-results、paper-linuxarena-results、paper-mmeb-v3、paper-sparkle-bench-results、paper-mls-bench-results、paper-benchcad-results、paper-exploitgym-results、paper-strable-results、paper-eva-bench-results、paper-exploitbench-results、paper-saas-bench-results、paper-omni-streaming-eval-results、paper-voices-in-the-wild-bench-results、paper-finebench、paper-vla-replica-results、paper-agents-last-exam-results、paper-simple-embodied-results、paper-weavebench-results、paper-coffeebench-results、paper-mortarbench-results、paper-osworld-2。
+
 ## 2026-12-30 · 核实论文披露日第 6 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-robotarena-infinity-results、paper-oolong-results、paper-thaiocrbench-results、paper-prbench-results、paper-cimemories-results、paper-av-speakerbench-results、paper-finch-finworkbench-results、organizer-speechfc-eval-results、paper-rlm-longcot-mini、paper-rlm-oolong、paper-longbench-pro-results、paper-mem-gallery-results、paper-vidore-v3-results、paper-anyviewbench-results、paper-groundedinter-results、paper-swe-contextbench-results、paper-gisa-results、paper-gamedevbench-results、paper-zoombench-results、paper-memoryarena-results、paper-refvie-bench-results、paper-posttrainbench-results、vendor-cohere-tiny-aya-global、vendor-retest-cohere-tiny-aya-global、paper-visbrowse-bench-results。
