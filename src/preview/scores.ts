@@ -1,5 +1,7 @@
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 
+export { displayName, subsetOptions, inSubset } from "./scoreTasks";
+
 export type Row = ScoreIndexEntry["rows"][number];
 export function subjectLabel(row: Row) {
   return {
@@ -17,54 +19,38 @@ export const roles = {
   vendor: "厂商披露",
   "vendor-retest": "厂商复测",
 };
-export function metric(r: Row) {
-  // 描述性指标按原表与条件一起展示，沿用原顺序，不生成排名。
-  return (
-    r.comparisonGroup ??
-    JSON.stringify([r.batchId, r.metricId, r.conditions, r.configuration])
-  );
-}
-export function rowsFor(sheet: ScoreIndexEntry, group: string) {
-  const rows = sheet.rows.filter((r) => metric(r) === group);
+export function rowsFor(sheet: ScoreIndexEntry, metricId: string) {
+  const rows = sheet.rows.filter((r) => r.metricId === metricId);
   const direction = rows[0]?.direction;
   if (direction === "mixed") return rows;
   return rows.sort((a, b) =>
     direction === "lower" ? a.value - b.value : b.value - a.value,
   );
 }
+const primaryMetrics: Record<string, string> = {
+  "weatherbench-2": "rmse",
+  scicode: "subproblemPass@1",
+  "aime-2025": "pass@1",
+  "gpqa-diamond": "pass@1",
+  healthbench: "lengthAdjusted",
+  hle: "textAccuracy",
+  ifbench: "pass@1",
+  "math-500": "scoreAA",
+  "mmlu-pro": "pass@1",
+};
 export function metricsFor(sheet: ScoreIndexEntry) {
-  const order = Object.keys(roles);
-  const groups = new Map<string, Row>();
-  const sizes = new Map<string, number>();
-  const visible = new Map<string, number>();
-  const metrics = new Map<string, number>();
-  const key = (r: Row) => r.batchId + "/" + r.metricId;
+  const metrics = new Map<string, Row>();
   for (const row of sheet.rows) {
-    const group = metric(row);
-    if (!groups.has(group)) groups.set(group, row);
-    sizes.set(group, (sizes.get(group) ?? 0) + 1);
-    if (row.value !== 0) visible.set(group, (visible.get(group) ?? 0) + 1);
-    if (!metrics.has(key(row))) metrics.set(key(row), metrics.size);
+    if (!metrics.has(row.metricId)) metrics.set(row.metricId, row);
   }
-  const priority = (r: Row) =>
-    order.indexOf(sheet.batches[r.batchId].source.kind);
-  // 仅当默认组全部为零时，在同批次同指标内选可见柱最多的组。
-  const ordered = [...groups.values()].sort(
-    (a, b) =>
-      priority(a) - priority(b) ||
-      Number(b.metricId === sheet.primaryMetricId) - Number(a.metricId === sheet.primaryMetricId) ||
-      metrics.get(key(a))! - metrics.get(key(b))! ||
-      sizes.get(metric(b))! - sizes.get(metric(a))!,
+  const primary = primaryMetrics[sheet.rows[0]?.benchmarkId] ?? sheet.primaryMetricId;
+  return [...metrics.values()].sort(
+    (a, b) => Number(b.metricId === primary) - Number(a.metricId === primary),
   );
-  const first = ordered[0];
-  if (first && !visible.has(metric(first))) {
-    const count = (r: Row) => visible.get(metric(r)) ?? 0;
-    const best = ordered.reduce((a, b) =>
-      key(b) === key(first) && count(b) > count(a) ? b : a,
-    );
-    if (best !== first) return [best, ...ordered.filter((r) => r !== best)];
-  }
-  return ordered;
+}
+export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {
+  const { kind, publisher, publishedAt } = sheet.batches[row.batchId].source;
+  return [roles[kind], publisher, publishedAt].filter(Boolean).join(" · ");
 }
 function settings(r: Row) {
   const c = r.conditions;
@@ -87,34 +73,6 @@ function settings(r: Row) {
     .filter(Boolean)
     .join(" · ");
 }
-export function groupLabel(sheet: ScoreIndexEntry, groups: Row[], r: Row) {
-  const peers = groups.filter((x) => x.metricId === r.metricId);
-  if (peers.length === 1) return r.metricName;
-  const src = sheet.batches[r.batchId].source;
-  const multipleSources = peers.some(
-    (x) =>
-      sheet.batches[x.batchId].source.kind !== src.kind ||
-      sheet.batches[x.batchId].source.publisher !== src.publisher,
-  );
-  const repeatedSource = peers.some((x) => {
-    const other = sheet.batches[x.batchId].source;
-    return (
-      x.batchId !== r.batchId &&
-      other.kind === src.kind &&
-      other.publisher === src.publisher &&
-      settings(x) === settings(r)
-    );
-  });
-  return [
-    r.metricName,
-    multipleSources ? roles[src.kind] + " · " + src.publisher : "",
-    repeatedSource ? src.publishedAt || src.locator : "",
-    settings(r) || (multipleSources || r.configuration ? "" : "未注明配置"),
-    r.configuration,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-}
 export function context(r: Row) {
   return [
     r.rank && "原榜 #" + r.rank,
@@ -123,6 +81,7 @@ export function context(r: Row) {
     r.confidenceInterval &&
       "置信区间 " + r.confidenceInterval.map(scoreNumber).join("–"),
     settings(r),
+    r.configuration,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -133,7 +92,7 @@ export function evidenceLinks(row: Row) {
 export function rowNotes(row: Row) {
   return row.notes
     ?.split("；")
-    .filter((note) => !note.includes("https://"))
+    .filter((note) => !note.includes("https://") && !note.trim().startsWith("配置 "))
     .join("；");
 }
 const units: Record<string, { label: string; suffix: string }> = {
