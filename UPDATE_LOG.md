@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 全站同一指标的成绩放在一张图中
+
+- 原先按披露批次和测试条件切换，导致 NL2Repo-Bench 的 7 条成绩分散在 5 页。src/preview/scores.ts 和 CardScores.vue 改为在每个评测内只按指标取数，首页展示主指标全部成绩，每条柱子使用自己的来源和条件。
+- src/preview/ScoreBoard.vue 和 ScorePlot.vue 同步调整竖图、横图、表格、筛选和 SVG。多批次不再以第一条的链接代表全图，表格逐行链接原表。保留重复参评记录、原榜名次及描述性指标的顺序，不合成跨条件名次。
+- MODEL_SCORE_STANDARD.md 同步展示规则。tests/evaluation-scores.test.ts 更新跨子集和跨批次断言。成绩文件及底层可比性分组保持原样。
+
 ## 2026-12-30 · 发布评测卡片与详情成绩，移除独立成绩目录
 
 - 在主分支 #191 基础上保留搜索、详情加载降级和新增卡片，按已核实的指标接入 877 张卡片中的 867 张成绩。两表规范见 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md)。历史快照讨论稿、采集草稿、测试截图和临时文件不发布。

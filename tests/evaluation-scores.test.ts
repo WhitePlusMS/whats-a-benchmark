@@ -3,7 +3,7 @@ import { glob, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { metric, metricsFor, rowsFor } from "../src/preview/scores";
+import { metricsFor, rowsFor } from "../src/preview/scores";
 import {
   loadEvaluationScores,
   projectEvaluationScores,
@@ -416,17 +416,18 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(flash?.subject.provider, "Google");
   assert.equal(flash.value, 75.07109);
   const pro = byBenchmark.get("livecodebench-pro")!;
-  const groups = metricsFor(pro);
-  assert.equal(groups[0].conditions?.subset, "Non-Reasoning Models · Easy");
-  const hard = groups.find((r) => r.conditions?.subset === "Non-Reasoning Models · Hard");
-  assert.ok(hard);
-  const zeros = rowsFor(pro, metric(hard));
-  assert.equal(zeros.length, 11);
+  assert.equal(metricsFor(pro).length, 1);
+  const zeros = rowsFor(pro, "pass@1").filter(
+    (r) => r.conditions?.subset === "Non-Reasoning Models · Hard",
+  );
+  assert.equal(zeros.length, 12);
   assert.ok(zeros.every((r) => r.value === 0));
   const frontier = byBenchmark.get("frontiercode-1-1-extended")!;
-  const group = metric(metricsFor(frontier)[0]);
-  assert.deepEqual(rowsFor(frontier, group).map((r) => r.value), [
-    0.608, 0.5083, 0.4446, 0.436, 0.3293, 0.3044,
+  assert.equal(rowsFor(frontier, "score").length, 36);
+  const repo = byBenchmark.get("nl2repo-bench")!;
+  assert.equal(metricsFor(repo).length, 1);
+  assert.deepEqual(rowsFor(repo, "score").map((r) => r.value), [
+    55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5,
   ]);
   const preview = byBenchmark
     .get("livecodebench-pro")!

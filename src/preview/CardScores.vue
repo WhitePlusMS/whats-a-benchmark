@@ -7,8 +7,8 @@ import { ChevronLeft, ChevronRight } from "@lucide/vue";
 import { benchmarkPath } from "../lib/paths";
 import {
   chartScale,
-  roles,
-  metric,
+  context,
+  sourceLabel,
   metricsFor,
   rowsFor,
   type Row,
@@ -18,26 +18,17 @@ import {
 const props = defineProps<{ benchmark: string }>();
 const emit = defineEmits<{ badge: [value: ScoreBadge] }>();
 const sheet = await sheetFor(props.benchmark);
-const groups = metricsFor(sheet);
-const first = groups[0];
-const rows = rowsFor(sheet, metric(first));
+const first = metricsFor(sheet)[0];
+const rows = rowsFor(sheet, first.metricId);
 const color = seriesColors(rows);
 emit("badge", scoreBadge(rows));
-const subset = first.conditions?.subset;
-const showSubset = subset && groups.some(
-  (r) => r.batchId === first.batchId && r.metricId === first.metricId && r.conditions?.subset !== subset,
-);
 const allZero = rows.every((r) => r.value === 0);
 const scale = chartScale(rows);
 const active = ref(0);
 const current = computed(() => rows[active.value]);
 function modelLabel(row: Row) {
-  return [provider(row), row.subject.name, score(row), subset].filter(Boolean).join(" · ");
+  return [provider(row), row.subject.name, score(row), context(row), sourceLabel(sheet, row)].filter(Boolean).join(" · ");
 }
-const sourceLabel = computed(() => {
-  const { kind, publisher } = sheet.batches[current.value.batchId].source;
-  return `${roles[kind]} · ${publisher}`;
-});
 const bars = useTemplateRef<HTMLButtonElement[]>("bars");
 function move(delta: number) {
   active.value = (active.value + delta + rows.length) % rows.length;
@@ -51,7 +42,6 @@ const label = first.metricName;
     <RouterLink class="list-metric" :to="target">
       {{ label }}
     </RouterLink>
-    <div v-if="showSubset" class="subset" :title="subset">{{ subset }}</div>
     <div
       class="mini-plot"
       :class="{
@@ -98,15 +88,8 @@ const label = first.metricName;
       <RouterLink
         class="score-readout"
         :to="target"
-        :title="modelLabel(current) + '｜' + sourceLabel"
-        :aria-label="
-          modelLabel(current) +
-          '，' +
-          sourceLabel +
-          '，查看' +
-          label +
-          '详情'
-        "
+        :title="modelLabel(current)"
+        :aria-label="modelLabel(current) + '，查看' + label + '详情'"
       >
         <img v-if="logo(current)" :src="logo(current)" alt="" />
         <i v-else />
@@ -150,13 +133,6 @@ const label = first.metricName;
 
 .list-metric {
   display: none;
-}
-.subset {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--text-secondary);
-  font-size: 11px;
 }
 .mini-plot .zero-summary {
   position: absolute;
@@ -331,7 +307,6 @@ const label = first.metricName;
   border: 0;
   padding: 0;
 }
-.list-view .subset,
 .list-view .mini-plot,
 .list-view .selection {
   display: none;

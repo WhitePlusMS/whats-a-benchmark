@@ -9,14 +9,17 @@ import {
   onUnmounted,
   watch,
 } from "vue";
+import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 import {
   type Row,
   type chartScale,
   score,
   scoreNumber,
   context,
+  sourceLabel,
 } from "./scores";
 const props = defineProps<{
+  sheet: ScoreIndexEntry;
   rows: Row[];
   color: (row: Row) => string;
   scale: ReturnType<typeof chartScale>;
@@ -256,7 +259,7 @@ defineExpose({ download });
           @click="inspect($event, r)"
           @mouseleave="clearTip"
         >
-          <desc>{{ r.subject.name }} · {{ score(r) }}</desc>
+          <desc>{{ r.subject.name }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
           <rect
             class="stripe"
             :x="-step / 2"
@@ -355,9 +358,10 @@ defineExpose({ download });
           :key="r.id"
           :transform="layout.items[i].position"
           @pointermove="inspect($event, r)"
+          @click="inspect($event, r)"
           @pointerleave="point = undefined"
         >
-          <title>{{ r.subject.name }} · {{ score(r) }}</title>
+          <title>{{ r.subject.name }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</title>
           <rect
             :width="slot"
             :height="layout.items[i].size"
@@ -462,6 +466,7 @@ defineExpose({ download });
       <div>
         {{ provider(point.row) }} <b>{{ score(point.row) }}</b>
       </div>
+      <small>{{ sourceLabel(sheet, point.row) }}</small>
       <small v-if="context(point.row)">{{ context(point.row) }}</small>
     </div>
   </div>
@@ -506,6 +511,7 @@ defineExpose({ download });
   margin-left: 6px;
 }
 .tip small {
+  display: block;
   color: var(--muted);
   font-size: 11px;
 }

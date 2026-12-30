@@ -15,11 +15,9 @@ import {
   metricsFor,
   rowsFor,
   subjectLabel,
-  roles,
-  groupLabel,
+  sourceLabel,
   rowNotes,
   evidenceLinks,
-  metric,
   score,
   context,
   chartScale,
@@ -28,12 +26,8 @@ import {
 import ScorePlot from "./ScorePlot.vue";
 const props = defineProps<{ benchmark: string; title: string }>();
 const sheet = await sheetFor(props.benchmark);
-const groups = metricsFor(sheet);
-const keys = groups.map(metric);
-const labels = new Map(
-  groups.map((r) => [metric(r), groupLabel(sheet, groups, r)]),
-);
-const current = ref(keys[0]);
+const metrics = metricsFor(sheet);
+const current = ref(metrics[0].metricId);
 const views = [
   { name: "竖排", icon: ChartColumn },
   { name: "横排", icon: ChartBar },
@@ -47,13 +41,18 @@ const all = computed(() => rowsFor(sheet, current.value));
 const color = computed(() => seriesColors(all.value));
 const view = ref("竖排");
 const first = computed(() => all.value[0]);
-const batch = computed(() => sheet.batches[first.value.batchId]);
+const batches = computed(() => [...new Set(all.value.map((r) => sheet.batches[r.batchId]))]);
+const batch = computed(() => batches.value.length === 1 ? batches.value[0] : undefined);
 const desc = computed(() => first.value.direction === "higher");
-const title = computed(() => props.title + " · " + labels.get(current.value));
+const title = computed(() => first.value.metricName === props.title
+  ? props.title
+  : props.title + " · " + first.value.metricName);
 const unit = computed(() => unitLabel(first.value));
 const scale = computed(() => chartScale(all.value));
 const noun = computed(() =>
-  all.value.some((r) => r.subject.kind !== first.value.subject.kind)
+  new Set(all.value.map((r) => r.subject.name)).size < all.value.length
+    ? "成绩"
+    : all.value.some((r) => r.subject.kind !== first.value.subject.kind)
     ? "参评对象"
     : subjectLabel(first.value),
 );
@@ -63,7 +62,7 @@ const rows = computed(() => {
 });
 const filtered = computed(() =>
   all.value.filter((r) =>
-    (provider(r) + " " + r.subject.name)
+    [provider(r), r.subject.name, context(r), sourceLabel(sheet, r)].join(" ")
       .toLowerCase()
       .includes(search.value.trim().toLowerCase()),
   ),
@@ -86,48 +85,45 @@ selectAll();
 </script>
 <template>
   <article class="board">
-    <div v-if="keys.length > 10" class="tabs">
+    <div v-if="metrics.length > 10" class="tabs">
       <select
-        aria-label="选择指标、来源与条件"
+        aria-label="选择指标"
         :value="current"
         @change="change(($event.target as HTMLSelectElement).value)"
       >
-        <option v-for="k in keys" :key="k" :value="k">
-          {{ labels.get(k) }}
+        <option v-for="m in metrics" :key="m.metricId" :value="m.metricId">
+          {{ m.metricName }}
         </option>
       </select>
     </div>
-    <div v-else-if="keys.length > 1" class="tabs">
+    <div v-else-if="metrics.length > 1" class="tabs">
       <button
-        v-for="k in keys"
-        :key="k"
-        :aria-pressed="current === k"
-        @click="change(k)"
+        v-for="m in metrics"
+        :key="m.metricId"
+        :aria-pressed="current === m.metricId"
+        @click="change(m.metricId)"
       >
-        {{ labels.get(k) }}
+        {{ m.metricName }}
       </button>
     </div>
     <div class="body">
       <div class="top">
         <div>
           <a
+            v-if="batch"
             :href="batch.source.url"
             target="_blank"
             rel="noopener"
             class="title"
             >{{ title }} <ArrowUpRight :size="15"
           /></a>
+          <span v-else class="title">{{ title }}</span>
           <p>
-            {{ roles[batch.source.kind] }} · {{ batch.source.publisher }} ·
-            {{ unit
-            }}<template v-if="first.direction !== 'mixed'">
-              · 越{{ desc ? "高" : "低" }}越好</template
-            ><span v-if="batch.source.publishedAt">
-              · {{ batch.source.publishedAt }}</span
-            >
+            {{ batch ? sourceLabel(sheet, first) : batches.length + " 份来源" }} · {{ unit }}
+            <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
           </p>
-          <p v-if="batch.coverage">{{ batch.coverage }}</p>
-          <p v-if="batch.notes">{{ batch.notes }}</p>
+          <p v-if="batch?.coverage">{{ batch.coverage }}</p>
+          <p v-if="batch?.notes">{{ batch.notes }}</p>
         </div>
         <div class="controls">
           <div class="actions">
@@ -151,7 +147,7 @@ selectAll();
             </button>
           </div>
           <button class="choose" @click="open">
-            {{ rows.length }} / {{ all.length }} 个{{ noun
+            {{ rows.length }} / {{ all.length }} {{ noun === "成绩" ? "条" : "个" }}{{ noun
             }}<ChevronDown :size="14" />
           </button>
         </div>
@@ -159,6 +155,7 @@ selectAll();
       <ScorePlot
         v-if="view !== '表格'"
         ref="plot"
+        :sheet="sheet"
         :rows="rows"
         :color="color"
         :horizontal="view === '横排'"
@@ -171,7 +168,8 @@ selectAll();
             <tr>
               <th>{{ noun }}</th>
               <th>{{ first.metricName }}</th>
-              <th>来源标识</th>
+              <th>厂商</th>
+              <th>成绩来源</th>
               <th>测试条件</th>
             </tr>
           </thead>
@@ -183,6 +181,15 @@ selectAll();
               </td>
               <td>{{ score(r) }}</td>
               <td>{{ provider(r) || "—" }}</td>
+              <td>
+                <a :href="sheet.batches[r.batchId].source.url" target="_blank" rel="noopener">
+                  {{ sourceLabel(sheet, r) }} · {{ sheet.batches[r.batchId].source.locator }} ↗
+                </a>
+                <template v-if="!batch">
+                  <p v-if="sheet.batches[r.batchId].coverage">{{ sheet.batches[r.batchId].coverage }}</p>
+                  <p v-if="sheet.batches[r.batchId].notes">{{ sheet.batches[r.batchId].notes }}</p>
+                </template>
+              </td>
               <td>
                 {{ rowContext(r) }}
                 <a
@@ -199,9 +206,9 @@ selectAll();
         </table>
       </div>
       <div class="source">
-        <a :href="batch.source.url" target="_blank" rel="noopener"
+        <a v-if="batch" :href="batch.source.url" target="_blank" rel="noopener"
           >{{ batch.source.locator }} ↗</a
-        ><span>what’s a benchmark?</span>
+        ><small v-else>各条成绩的来源和测试条件见表格</small><span>what’s a benchmark?</span>
       </div>
     </div>
     <dialog ref="chooser" :aria-label="'选择' + noun">
@@ -214,7 +221,7 @@ selectAll();
       <input
         v-model="search"
         type="search"
-        :placeholder="'搜索' + noun + '或厂商'"
+        :placeholder="'搜索' + noun + '、厂商或条件'"
       />
       <div class="dialog-head">
         <button @click="selectAll">全选</button
@@ -232,7 +239,9 @@ selectAll();
             type="checkbox"
             :disabled="chosen.length === 1 && chosen.includes(r.id)"
             :value="r.id"
-          /><i :style="{ background: color(r) }" />{{ r.subject.name }}</label
+          /><i :style="{ background: color(r) }" /><span>{{ r.subject.name }}
+              <small>{{ [context(r), sourceLabel(sheet, r)].filter(Boolean).join(" · ") }}</small>
+            </span></label
         >
         <p v-if="!filtered.length">没有匹配项</p>
       </div>
@@ -397,6 +406,10 @@ th {
   padding: 9px 12px;
   border-bottom: 1px solid var(--border);
 }
+td:nth-child(n + 4) {
+  min-width: 200px;
+  white-space: normal;
+}
 td:nth-child(2),
 th:nth-child(2) {
   text-align: right;
@@ -440,6 +453,10 @@ label {
   overflow-wrap: anywhere;
   cursor: pointer;
   padding: 6px 0;
+}
+label small {
+  display: block;
+  color: var(--text-secondary);
 }
 label input {
   margin-right: 10px;
