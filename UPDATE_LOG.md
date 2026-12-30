@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 通过原版任务清单核对论文图示编号
+
+- content/benchmarks 下的 medagentbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补充作者固定提交，匹配论文图 2(a) 对应的任务 ID。未复制病例信息，权利范围继续待核。
+
 ## 2026-12-30 · 按首发协议和固定 CSV 修正 FACTS 题量说明
 
 - content/benchmarks 下的 facts-parametric。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。删除未能重现的旧榜单数字，保留首发公开与私有划分和实际下载版本，旧说法的核查过程记在审核文件。
