@@ -89,7 +89,11 @@ const subject = z.discriminatedUnion("kind", [
     providerOnly: z.boolean().optional(),
   }),
 ]);
+const role = z.enum(["self", "retest", "cited", "comparison"]);
+const citation = z.strictObject({ batchId: id, rowId: id });
 const rowFields = {
+  role: role.optional(),
+  cites: citation.optional(),
   rowId: id.optional(),
   runId: label.optional(),
   conditions: context.optional(),
@@ -157,6 +161,8 @@ type Model = z.infer<typeof modelSchema>;
 type Batch = Omit<Table, "rows"> & { benchmarkId: string };
 type ScoreRow = z.infer<typeof details> & {
   id: string;
+  role?: z.infer<typeof role>;
+  cites?: z.infer<typeof citation>;
   batchId: string;
   benchmarkId: string;
   metricId: string;
@@ -183,6 +189,7 @@ export type ScoreIndexEntry = {
   primaryMetricId?: string;
   batches: Readonly<Record<string, Batch>>;
   rows: readonly ScoreRow[];
+  mentions?: readonly ScoreRow[];
   replays?: readonly ScoreRow[];
 };
 type ScoreIndex = {
@@ -267,8 +274,18 @@ export function projectEvaluationScores(
     ]);
     const measurements = disclosures.get(disclosure) ?? new Map<string, Runs>();
     disclosures.set(disclosure, measurements);
+    const hasRoles = rows.some((row) => row.role);
+    if (hasRoles && batch.source.kind !== "vendor")
+      throw new Error(path + ": row roles require a vendor report");
+    if (hasRoles && !rows.some((r) => r.role === "self" || r.role === "retest"))
+      throw new Error(path + ": missing measured row");
+    const reported = new Set<string>();
     for (const [rowIndex, row] of rows.entries()) {
       const location = `${path}: batch ${batch.id}, row ${rowIndex}`;
+      if (hasRoles && !(row.rowId && row.role))
+        throw new Error(location + ": mixed report requires rowId and role");
+      if (row.rowId && /^\d+$/.test(row.rowId))
+        throw new Error(location + ": numeric rowId can collide with a row index");
       const anchor = row.rowId && batch.id + "/" + row.rowId;
       if (anchor) {
         if (originals.has(anchor))
@@ -293,12 +310,19 @@ export function projectEvaluationScores(
         participant = row.subject;
       }
       const owner = participant.provider;
-      if (batch.source.kind === "vendor" && owner !== batch.source.publisher)
+      const mention = row.role === "cited" || row.role === "comparison";
+      if ((row.role === "cited") !== !!row.cites)
+        throw new Error(location + ": cited rows require cites exclusively");
+      if (mention && row.runId)
+        throw new Error(location + ": a mention is not a run");
+      if (row.role === "retest" && (!owner || !row.notes))
+        throw new Error(location + ": retest requires a provider and evidence in notes");
+      if (batch.source.kind === "vendor" && (!row.role || row.role === "self") && owner !== batch.source.publisher)
         throw new Error(
           `${location}: vendor must only disclose its own models`,
         );
       if (
-        batch.source.kind === "vendor-retest" &&
+        (batch.source.kind === "vendor-retest" || row.role === "retest") &&
         owner === batch.source.publisher
       )
         throw new Error(
@@ -326,21 +350,29 @@ export function projectEvaluationScores(
             `${location}: invalid ${metric.unit} for "${metricId}"`,
           );
         const key = JSON.stringify([participant, conditions, metricId]);
+        if (hasRoles && !row.runId) {
+          if (reported.has(key)) throw new Error(location + ": duplicate report row");
+          reported.add(key);
+        }
         const runs = measurements.get(key) ?? new Map<string, string>();
         const run = row.runId ?? "";
         // 缺号的行与同一测量下的任何运行冲突，不能依赖录入顺序。
         const previous = run
           ? (runs.get(run) ?? runs.get(""))
           : runs.values().next().value;
-        if (previous !== undefined)
+        if (!mention && previous !== undefined)
           throw new Error(
             `${location}: duplicate measurement (first at ${previous})`,
           );
-        runs.set(run, location);
-        measurements.set(key, runs);
+        if (!mention) {
+          runs.set(run, location);
+          measurements.set(key, runs);
+        }
         const score: ScoreRow = {
           ...measurement,
-          id: `${batch.id}/${rowIndex}/${metricId}`,
+          id: `${batch.id}/${row.rowId ?? rowIndex}/${metricId}`,
+          ...(row.role && { role: row.role }),
+          ...(row.cites && { cites: row.cites }),
           batchId: batch.id,
           benchmarkId: batch.benchmarkId,
           metricId,
@@ -351,11 +383,11 @@ export function projectEvaluationScores(
           ...(Object.keys(conditions).length && { conditions }),
           ...(row.notes && { notes: row.notes }),
           ...(row.runId && { runId: row.runId }),
-          ...(metric.direction !== "mixed" && {
+          ...(!mention && metric.direction !== "mixed" && {
             comparisonGroup: JSON.stringify([batch.id, metricId, conditions]),
           }),
         };
-        if (anchor) originals.get(anchor)!.set(metricId, score);
+        if (anchor && !mention) originals.get(anchor)!.set(metricId, score);
         benchmark.push(score);
         modelScores?.push(score);
       }
@@ -370,6 +402,21 @@ export function projectEvaluationScores(
       );
     }
     addBatch({ ...table, benchmarkId: file.benchmarkId }, rows, file.path);
+  }
+
+  // 引用只指向同一模型、指标和评测下有稳定标识的原始测量，不允许链式转引。
+  for (const rows of benchmarkRows.values()) {
+    for (const row of rows) {
+      if (!row.cites) continue;
+      const { batchId, rowId } = row.cites;
+      const base = originals.get(batchId + "/" + rowId)?.get(row.metricId);
+      if (!base || batchId === row.batchId || base.benchmarkId !== row.benchmarkId ||
+          base.subject.kind !== "model" || row.subject.kind !== "model" ||
+          base.subject.modelId !== row.subject.modelId || base.value !== row.value ||
+          Object.entries(row.conditions ?? {}).some(([key, value]) =>
+            JSON.stringify(base.conditions?.[key as keyof Conditions]) !== JSON.stringify(value)))
+        throw new Error(row.id + ": invalid citation");
+    }
   }
 
   // 先读取全部披露，再检查显式归属。相同链接本身不能证明是同一张表。
@@ -477,9 +524,15 @@ export function projectEvaluationScores(
     }
   }
 
-  function indexEntry(rows: readonly ScoreRow[]): ScoreIndexEntry {
+  function indexEntry(records: readonly ScoreRow[]): ScoreIndexEntry {
+    const rows: ScoreRow[] = [];
+    const mentions: ScoreRow[] = [];
+    for (const record of records) {
+      if (record.role === "comparison" || record.role === "cited") mentions.push(record);
+      else rows.push(record);
+    }
     const includedBatches = new Map<string, Batch>();
-    for (const { batchId } of rows) {
+    for (const { batchId } of records) {
       const batch = batches.get(batchId);
       if (!batch) throw new Error(`Missing projected batch "${batchId}"`);
       includedBatches.set(batchId, batch);
@@ -488,6 +541,7 @@ export function projectEvaluationScores(
     }
     return {
       batches: Object.fromEntries(includedBatches),
+      ...(mentions.length && { mentions }),
       rows,
     };
   }

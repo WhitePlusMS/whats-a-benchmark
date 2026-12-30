@@ -56,6 +56,33 @@ function project(data: unknown = table, m: unknown = model) {
     definitions,
   );
 }
+test("按模型找跨报告记录，引用与对照不计作实测，调换行序不改变成绩键", () => {
+  const own = { ...row, rowId: "own", role: "self" };
+  const other = { ...own, modelId: "other", rowId: "other" };
+  const ref = { ...own, role: "cited", cites: { batchId: "scores", rowId: "own" } };
+  function run(rows: unknown[]) {
+    return projectEvaluationScores(
+      [{ data: model, path: "m.json" }, { data: { ...model, id: "other", publisher: "Other" }, path: "other.json" }],
+      [input({ ...table, id: "report", source: { ...source, publisher: "Other" }, rows }, "report.json"),
+        input({ ...table, rows: [own] })], definitions);
+  }
+  const a = run([ref, other]);
+  const b = run([other, ref]);
+  const m = a.byModel.get("m")!;
+  assert.deepEqual(m, b.byModel.get("m"));
+  assert.deepEqual(m.rows.map(r => r.id), ["scores/own/pass@1"]);
+  assert.equal(m.mentions?.[0].id, "report/own/pass@1");
+  assert.equal(m.mentions?.[0].comparisonGroup, undefined);
+  assert.equal(a.byBenchmark.get("task")!.rows.length, 2);
+  assert.equal(run([other, { ...own, role: "comparison" }]).byModel.get("m")!.mentions?.length, 1);
+  assert.equal(run([other, { ...own, role: "retest", notes: "Table 1 *" }]).byModel.get("m")!.rows.length, 2);
+  for (const invalid of [own, { ...ref, rowId: undefined }, { ...ref, cites: undefined },
+    { ...ref, cites: { batchId: "scores", rowId: "missing" } },
+    { ...ref, values: { "pass@1": 1 } }, { ...ref, modelId: "other" },
+    { ...ref, conditions: { effort: "low" } }, { ...own, role: "retest" }])
+    assert.throws(() => run([other, invalid]));
+});
+
 test("配置按短语集合比较，表级与行级不覆盖", () => {
   const config = (...configuration: string[]) => ({
     ...row,
@@ -485,7 +512,15 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   const linked = new Set<string>();
   for (const id of files.keys()) assert.ok(byBenchmark.has(id), id);
-  for (const [id, { rows, batches }] of byBenchmark) {
+  for (const [id, { rows, batches, mentions = [] }] of byBenchmark) {
+    for (const record of mentions) {
+      assert.ok(record.role === "comparison" || record.role === "cited");
+      if (record.subject.kind === "model") {
+        const reverse = byModel.get(record.subject.modelId)!;
+        assert.deepEqual(reverse.mentions?.find(r => r.id === record.id), record);
+        assert.ok(!reverse.rows.some(r => r.id === record.id));
+      }
+    }
     for (const row of rows) {
       const batch = batches[row.batchId];
       assert.equal(batch.benchmarkId, id);
@@ -516,21 +551,28 @@ test("preserves reported values and omits cards without score data", async () =>
           source: { url: string; locator: string };
           rows: {
             modelId?: string;
+            role?: string;
             values: Record<string, number | { value: number }>;
           }[];
         } = JSON.parse(await readFile(join(benchmarkDirectory, name), "utf8"));
         assert.deepEqual(batches[table.id].source, table.source, name);
+        const references = table.rows.filter(r => r.role === "comparison" || r.role === "cited");
+        assert.deepEqual(mentions.filter(r => r.batchId === table.id).map(r => [
+          r.subject.kind === "model" ? r.subject.modelId : undefined, r.metricId, r.value,
+        ]), references.flatMap(r => Object.entries(r.values).map(([key, v]) =>
+          [r.modelId, key, typeof v === "number" ? v : v.value])), name);
+        const measured = table.rows.filter(r => !references.includes(r));
         const actual = rows.filter((row) => row.batchId === table.id);
         assert.deepEqual(
           actual.map((row) =>
             row.subject.kind === "model" ? row.subject.modelId : undefined,
           ),
-          table.rows.flatMap((row) =>
+          measured.flatMap((row) =>
             Object.keys(row.values).map(() => row.modelId),
           ),
           name,
         );
-        return table;
+        return { ...table, rows: measured };
       }),
     );
     assert.deepEqual(
