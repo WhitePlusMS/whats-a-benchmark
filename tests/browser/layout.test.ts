@@ -1361,3 +1361,63 @@ test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
   assert.equal(new URL(page.url()).hash, "#results");
   assert.ok(!(await readdir("dist")).includes("scorecards"));
 });
+
+test("NL2Repo-Bench 同图显示三个来源的七条成绩", async (t) => {
+  const page = await visit("/?q=NL2Repo-Bench");
+  t.after(() => page.close());
+  const card = page.locator(".benchmark-card:visible").filter({
+    has: page.locator('a.card-title[href="/benchmarks/nl2repo-bench/"]'),
+  }).first();
+  await card.locator(".score-readout").waitFor();
+  assert.equal(await card.locator(".mini-plot button").count(), 7);
+  await card.locator(".score-readout").click();
+  const board = page.locator("#results .board");
+  await board.locator(".column").first().waitFor();
+  assert.equal(await board.locator(".column").count(), 7);
+  assert.equal(await board.locator(".tabs, select").count(), 0);
+  await board.getByLabel("表格").click();
+  const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
+    (nodes) => nodes.map((n) => n.getAttribute("href")),
+  );
+  assert.equal(links.length, 7);
+  assert.equal(new Set(links).size, 3);
+});
+
+test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {
+  const page = await visit("/benchmarks/weatherbench-2/#results");
+  t.after(() => page.close());
+  const board = page.locator("#results .board");
+  const lines = board.locator(".weather polyline");
+  await lines.first().waitFor();
+  assert.equal(await lines.count(), 24);
+  assert.equal(await board.locator(".weather circle").count(), 1128);
+  await board.locator('.weather [role="button"]').first().click();
+  assert.equal(await lines.count(), 23);
+  await board.getByLabel("测试子集").selectOption({ index: 1 });
+  assert.equal(await lines.count(), 24);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await board.getByRole("button", { name: "CRPS", exact: true }).click();
+  assert.equal(await lines.count(), 7);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+});
+
+test("原表行标记不拆图，原表任务切换后同步刷新成绩", async (t) => {
+  const page = await visit("/benchmarks/human-eval/#results");
+  t.after(() => page.close());
+  const board = page.locator("#results .board");
+  const columns = board.locator(".column");
+  await columns.first().waitFor();
+  assert.equal(await columns.count(), 125);
+  assert.equal(await board.locator("select").count(), 0);
+  await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
+  const select = board.getByLabel("测试子集");
+  await select.waitFor();
+  assert.deepEqual(await select.locator("option").allTextContents(), ["Hard", "Medium", "Easy"]);
+  await select.selectOption("Easy");
+  assert.equal(await columns.count(), 20);
+  await board.getByLabel("表格").click();
+  const conditions = await board.locator("tbody td:last-child").allTextContents();
+  assert.equal(conditions.length, 20);
+  assert.ok(conditions.every((s) => s.includes("Easy")));
+  assert.ok(conditions.some((s) => s.includes("Non-Reasoning Models")));
+});

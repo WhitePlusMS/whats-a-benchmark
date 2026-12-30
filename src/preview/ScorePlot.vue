@@ -9,14 +9,19 @@ import {
   onUnmounted,
   watch,
 } from "vue";
+import WeatherLines from "./WeatherLines.vue";
+import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 import {
   type Row,
   type chartScale,
   score,
   scoreNumber,
   context,
+  displayName,
+  sourceLabel,
 } from "./scores";
 const props = defineProps<{
+  sheet: ScoreIndexEntry;
   rows: Row[];
   color: (row: Row) => string;
   scale: ReturnType<typeof chartScale>;
@@ -78,7 +83,7 @@ function tag(name: string) {
     height: lines.length === 1 ? 19 : 29,
   };
 }
-const tags = computed(() => props.rows.map((r) => tag(r.subject.name)));
+const tags = computed(() => props.rows.map((r) => tag(displayName(r))));
 const inset = computed(() =>
   Math.max(25, Math.ceil(tags.value[0].width * 0.5) + 1),
 );
@@ -98,7 +103,9 @@ function barHeight(value: number) {
 function start(value: number) {
   return props.scale.zero + Math.min(0, value) / props.scale.range;
 }
+const weather = computed(() => props.rows[0].benchmarkId === "weatherbench-2");
 const w = computed(() =>
+  weather.value ? Math.max(640, width.value) :
   props.horizontal
     ? Math.max(240, width.value)
     : Math.ceil(inset.value + step.value * props.rows.length + 4),
@@ -117,7 +124,7 @@ const span = computed(
 const names = computed(() =>
   props.rows.map((r) =>
     wrapName(
-      r.subject.name,
+      displayName(r),
       stacked.value ? slot.value - 126 : xStart.value - 46,
     ),
   ),
@@ -134,6 +141,7 @@ const layout = computed(() => {
   return { items, height: Math.max(...offsets) + 2 };
 });
 const h = computed(() =>
+  weather.value ? 580 :
   props.horizontal
     ? layout.value.height
     : base + 53 + Math.ceil(Math.max(...tags.value.map((t) => t.width)) * 0.87),
@@ -224,7 +232,15 @@ defineExpose({ download });
       role="img"
       :aria-label="caption"
     >
-      <template v-if="!horizontal">
+      <WeatherLines
+        v-if="weather"
+        :key="caption"
+        :rows="rows"
+        :width="w"
+        @inspect="inspect"
+        @leave="clearTip"
+      />
+      <template v-else-if="!horizontal">
         <g>
           <line
             v-for="n in 5"
@@ -256,7 +272,7 @@ defineExpose({ download });
           @click="inspect($event, r)"
           @mouseleave="clearTip"
         >
-          <desc>{{ r.subject.name }} · {{ score(r) }}</desc>
+          <desc>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
           <rect
             class="stripe"
             :x="-step / 2"
@@ -355,9 +371,10 @@ defineExpose({ download });
           :key="r.id"
           :transform="layout.items[i].position"
           @pointermove="inspect($event, r)"
+          @click="inspect($event, r)"
           @pointerleave="point = undefined"
         >
-          <title>{{ r.subject.name }} · {{ score(r) }}</title>
+          <title>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</title>
           <rect
             :width="slot"
             :height="layout.items[i].size"
@@ -456,12 +473,13 @@ defineExpose({ download });
     >
       <strong
         ><i :style="{ background: color(point.row) }" />{{
-          point.row.subject.name
+          displayName(point.row)
         }}</strong
       >
       <div>
         {{ provider(point.row) }} <b>{{ score(point.row) }}</b>
       </div>
+      <small>{{ sourceLabel(sheet, point.row) }}</small>
       <small v-if="context(point.row)">{{ context(point.row) }}</small>
     </div>
   </div>
@@ -506,6 +524,7 @@ defineExpose({ download });
   margin-left: 6px;
 }
 .tip small {
+  display: block;
   color: var(--muted);
   font-size: 11px;
 }
