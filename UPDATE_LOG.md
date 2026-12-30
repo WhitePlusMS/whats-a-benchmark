@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 A1 组七张卡片的原始方法与数据
+
+- content/benchmarks 下的 agents-last-exam autoform-hard beyondarena bi-dexhands chaos-bench-ocr chinese-ecomqa compmat-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 150 个收录任务与 122 项活动任务，核对划分、任务代码及奖励文件等。
+
 ## 2026-12-30 · 核对 C1 组七项评测的金融与抽取任务
 
 - content/benchmarks 下的 eva-multilingual excel-emb extractbench finance-agent-v2-1 finbenchmark finqa finsearchcomp。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张通过。eva-multilingual 与 excel-emb 仍缺原文或授权，保留具体待核原因。
