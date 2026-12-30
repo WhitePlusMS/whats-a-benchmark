@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 Arena 搜索、对齐指数及主卡题集
+
+- content/benchmarks 下的 arena-search arena-alignment-index arena。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。移除无原表支持的快照数字，保留首发统计，区分 33K 与 55K 来源，主卡的 55K 复用仍待核。
+
 ## 2026-12-30 · 核对 Kimi 业务、演示、设计及金融五张卡片
 
 - content/benchmarks 下的 kimi-business-operation kimi-deck-arena kimi-design-bench kimi-financial-modeling kimi-financial-research。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照官网图表与完整披露表，记录 Business Operation 两处数字的差异，保持原始成绩不变。

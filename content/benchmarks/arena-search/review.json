@@ -1,7 +1,7 @@
 {
   "benchmarkId": "arena-search",
-  "reviewedAt": "",
-  "contentSha256": "6f392cacb725b97269bad59cc2556d74212422b930014ef762ce58905c1a822a",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "4916521a6c6ab48521e0a1131aad97d3b5e438657e1d0ca2c6f19e1d68ac4295",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,28 +24,31 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "真实、多语言、可多轮的搜索问题。",
         "output": "两个匿名模型各自联网作答，可附来源。平台记录用户偏好（A、B、平局或两者都差），没有统一参考答案。",
         "environment": "在Arena搜索模式匿名对比；历史研究使用引用格式标准化/随机化分析潜在身份泄漏与格式影响。",
         "sourceUrls": [
           "https://arena.ai/blog/search-arena",
-          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md"
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方首发文第58、65–66、81–86行；24k数据卡第124、130–134行",
-        "finding": "官方确认同一任务下匿名回答成对比较、用户投偏好；但“真实、多语言、可多轮”描述的是样本概况，不能确认为每轮任务的硬性输入契约。"
+        "location": "Search Arena 文章的 style randomization、Table 1；24k、7k 两份数据卡；7k 分片的 winner 列。",
+        "finding": "多语种、多轮会话对比两个匿名搜索系统。作者随机展示统一或原生引用格式以检验格式偏差。7k 的 winner 只有 model_a、model_b、tie、tie (bothbad)，记录偏好而非参考答案。"
       },
       "evidence": [
-        "https://arena.ai/blog/search-arena"
+        "https://arena.ai/blog/search-arena",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "历史 24k 数据卡报告 24,069 个会话和 12,652 个偏好票，收集于 2025-03-18 至 05-08；两者都不是现行榜单规模。",
         "disclosure": "partial",
@@ -68,14 +71,24 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile / officialDefinition · 24k 快照有 24069 组多轮对话",
-        "finding": "between March 18, 2025 and May 8, 2025. It includes **24,069** multi-turn conversations with search-LLMs across diverse intents, languages, and topics—alongside **12,652** human",
-        "scaleNumbers": []
+        "location": "24k 数据卡 fac8dcf8 第 7、12、18–23 行；7k 数据卡 06865038 第 7、12 行及 test Parquet 文件元数据。",
+        "finding": "24k 报告 2025 年 3 月 18 日至 5 月 8 日的 24,069 段会话、12,652 票。7k 取自同年 3 月 18 日至 4 月 13 日，实读 7,000 行。两卡均列 default/test。7k 文件大小 66,812,584 字节，按原始字节计算 SHA-256 与登记值相同。",
+        "scaleNumbers": [
+          "7",
+          "7000",
+          "2025",
+          "03",
+          "18",
+          "04",
+          "13"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md"
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -103,7 +116,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "所选用户提示 CC BY 4.0；仅附原记录的匿名投票标记。模型回答不适用此许可。",
@@ -116,36 +129,44 @@
           "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
           "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
           "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
-          "https://creativecommons.org/licenses/by/4.0/"
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 2245",
-        "finding": "从资料中检出许可标记 CC-BY-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "7k 与 24k 数据卡的 License；leaderboard-dataset 元数据 license；CC BY 4.0 署名条款；原表 question_id 3830、4344。",
+        "finding": "两份数据卡均区分用户提示 CC BY 4.0 和遵循供应方条款的模型回答；汇总榜另标 CC BY 4.0。所选两条仅含用户问题、语言、轮次、题号和投票，不含回答、姓名、用户标识或引用网页。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md"
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "站内展示两条历史对战的原始提问和实际匿名投票；因答案条款另计，两侧模型回答不在站内重发，故不是完整回放。",
         "url": "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet",
         "sourceUrls": [
-          "https://huggingface.co/datasets/lmarena-ai/search-arena-24k/blob/fac8dcf86146c8773ef020095c5694c9b2bc98d7/README.md",
+          "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
           "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
         ]
       },
       "observed": {
-        "location": "旧档索引 · arena-search / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "06865038 的 search-arena-v1-preference-7k.parquet，question_id 3830 和 4344。",
+        "finding": "逐项核对两行的 question_id、turn、language、messages_a 第一条用户消息和 winner，中文问题对应 model_a，英文问题对应 tie。两行均未展示后续模型回复。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/blob/06865038ceb415c1942e58bff8f14150cbc9fbcd/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/search-arena-v1-7k/resolve/06865038ceb415c1942e58bff8f14150cbc9fbcd/data/search-arena-v1-preference-7k.parquet"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

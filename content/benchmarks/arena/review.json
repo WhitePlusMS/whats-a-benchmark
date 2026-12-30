@@ -1,7 +1,7 @@
 {
   "benchmarkId": "arena",
   "reviewedAt": "",
-  "contentSha256": "ea849bd6fedaa2c6db967b79b8f1f373e3f39afcfb974eb1c152029a3f23e55f",
+  "contentSha256": "3b7a3706efaa15a43aae95eafbd2f0e3788ec7bfa8a673b490fe240842cec2d6",
   "results": [
     {
       "field": "officialDefinition",
@@ -92,37 +92,40 @@
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "partial",
         "requirements": [
           "榜单和 Battle Mode 可在线浏览与参与；官方只定期分享平台部分数据，而不发布完整对话日志",
-          "33K HF 数据卡要求用户登录并同意其数据使用条件；页面标许可证字段 cc（非明确版本/具体 CC 子许可），并含不尝试确定数据中个体身份的要求。",
+          "33K 对话数据需登录并同意使用条件，不得尝试识别个人。数据卡正文将用户提示和模型输出分别标为 CC BY 4.0 和 CC BY-NC 4.0，使用输出还需查看对应模型条款。",
           "arena-human-preference-55k HF 页面标注 Apache-2.0。"
         ],
         "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
         "sourceUrls": [
-          "https://arena.ai/faq#supporting--contributing",
-          "https://arena.ai/blog/policy#sharing-data",
-          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations#L70-L85",
-          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k#L74-L90"
+          "https://arena.ai/faq",
+          "https://arena.ai/blog/policy",
+          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · lmsys/chatbot_arena_conversations#L70-L85",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "Arena 政策 Sharing data；FAQ 的 conversation data；LMSYS 33K 数据卡的访问门槛、Disclaimers and Terms、License；55K 固定数据卡第 2 行。",
+        "finding": "Arena 定期公开部分去标识数据。33K 需登录同意条件、不得识别个人，正文明确区分提示与输出许可；55K 声明 Apache-2.0。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations#L70-L85"
+        "https://arena.ai/faq",
+        "https://arena.ai/blog/policy",
+        "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
       "status": "insufficient",
       "claim": {
         "status": "restricted",
-        "license": "不同快照的许可标注不一致：55k 数据集页面标注 Apache-2.0，历史对话快照未确认相同许可；平台整体没有单一数据许可。",
+        "license": "55K 数据卡标注 Apache-2.0。33K 对话数据卡则分别列出用户提示 CC BY 4.0、模型输出 CC BY-NC 4.0。不同快照的条款不能混用。",
         "scope": "只在公开 55K 快照内展示短用户提示、选定字段及一组简短回答；不扩展到其他数据集或平台实时记录。",
         "boundaries": [
           "公开前移除个人信息并评估模型输出、用户提示及第三方内容权利。",
@@ -130,43 +133,54 @@
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
-          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
-          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=2&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "LMSYS 33K 数据卡 License 和 Disclaimers and Terms；55K 版本 18c29834 的 README 开头及 train 的四条记录。",
+        "finding": "33K 数据卡的用户提示与输出适用不同条款；55K 标为 Apache-2.0。本站展示四条简短请求与投票，其中 887722 也包含两条模型回复。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
+        "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=2&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "55K 的数据集标记无法单独确认两段模型原始输出或用户提示的上游再发布范围，不能借用 33K 的条款。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "保留四条同版历史对战：三条展示请求和投票资料，字母约束题另外展示两段真实回答。投票结果仅反映当次选择。",
         "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2",
         "sourceUrls": [
-          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/viewer/default/train?row=2",
-          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+          "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=2&length=1",
           "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
           "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
           "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
-          "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations"
+          "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
         ]
       },
       "observed": {
-        "location": "正文片段 · 登记来源正文 · 样例 ID",
-        "finding": "在正文匹配至少 50 字符的原始片段，涉及 arena-55k-row-65089, arena-55k-row-96401, arena-55k-row-497862, arena-55k-row-887722。未据此推断授权。"
+        "location": "arena-human-preference-55k 的 default/train，零基行 2、3、10、16，逐字段比较原始 JSON。",
+        "finding": "四行 ID 依次为 65089、96401、497862、887722。站内模型名、请求与所选胜负标记逐一对应，只有 887722 展示两段真实回答。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k"
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=2&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=3&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=10&length=1",
+        "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Farena-human-preference-55k&config=default&split=train&offset=16&length=1",
+        "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/blob/18c298340948c0e7f7727399fd459cca6ce0ca6f/README.md"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
