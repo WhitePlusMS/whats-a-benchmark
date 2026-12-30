@@ -132,6 +132,59 @@ test("复测需要显式指向同一卡片的同一原表", () => {
   ])
     assert.throws(() => pair(patch), /invalid tableId/);
 });
+test("原榜复用不新增测量，不继承原榜名次或误差", () => {
+  const original = {
+    ...table,
+    rows: [
+      {
+        ...row,
+        rowId: "base",
+        values: { "pass@1": { value: 0, rank: 1, uncertainty: 0.2 } },
+      },
+    ],
+  };
+  const reuse = {
+    from: "scores",
+    rowId: "base",
+    position: 1,
+    metric: "pass@1",
+  };
+  const run = (change: Record<string, unknown> = {}, refs = [reuse]) =>
+    projectEvaluationScores(
+      [{ path: "m.json", data: model }],
+      [
+        input(
+          {
+            ...table,
+            id: "later",
+            source: { ...source, publishedAt: "2024-03-02" },
+            rows: [{ ...row, conditions: { effort: "low" } }],
+            reused: refs,
+            ...change,
+          },
+          "later.json",
+        ),
+        input(original),
+      ],
+      definitions,
+    );
+  const result = run();
+  const projected = result.byBenchmark.get("task")!.replays![0];
+  assert.equal(projected.value, 0);
+  assert.equal(projected.rank, undefined);
+  assert.equal(projected.uncertainty, undefined);
+  assert.equal(result.byModel.get("m")!.rows.length, 2);
+  for (const patch of [
+    { from: "later" },
+    { rowId: "missing" },
+    { metric: "mixed" },
+    { position: 3 },
+  ]) {
+    assert.throws(() => run({}, [{ ...reuse, ...patch }]), /invalid reuse/);
+  }
+  assert.throws(() => run({}, [reuse, reuse]), /invalid reuse/);
+  assert.throws(() => run({ conditions: { samples: 5 } }), /invalid reuse/);
+});
 test("插入错误可使识别错误率超过百分之百，仍禁止负值", () => {
   function result(unit: string, value: number) {
     return projectEvaluationScores(
@@ -685,6 +738,28 @@ test("preserves reported values and omits cards without score data", async () =>
     tablesFor(api, api.rows[0].metricId).map((t) => t.rows.length),
     [6],
   );
+  const plotly = byBenchmark.get("dataanalyticsbench")!;
+  const boards = tablesFor(plotly, "passed");
+  assert.deepEqual(
+    boards.map((t) => t.rows.length).sort((a, b) => a - b),
+    [4, 22, 76],
+  );
+  assert.deepEqual(
+    boards[0].rows
+      .filter((r) => r.replay)
+      .map((r) => [r.replay!.position, r.value]),
+    [
+      [47, 43],
+      [33, 42],
+      [16, 38],
+      [24, 35],
+    ],
+  );
+  const count = tablesFor(byBenchmark.get("countbenchqa")!, "accuracy")[0];
+  assert.deepEqual(
+    inSubset(count.rows, "Table 4").map((r) => r.value),
+    [83.5, 81.9, 80.6, 78.3],
+  );
   const weather = byBenchmark.get("weatherbench-2")!;
   assert.equal(metricsFor(weather)[0].metricId, "rmse");
   const errors = rowsFor(weather, "rmse");
@@ -723,8 +798,14 @@ test("preserves reported values and omits cards without score data", async () =>
           ? t.subsets.flatMap((key) => inSubset(t.rows, key))
           : t.rows;
       });
-      assert.equal(displayed.length, rows.length);
-      assert.equal(new Set(displayed.map((r) => r.id)).size, rows.length);
+      const originals = displayed.filter((r) => !r.replay);
+      assert.equal(originals.length, rows.length);
+      assert.equal(
+        displayed.length,
+        rows.length +
+          (sheet.replays ?? []).filter((r) => r.metricId === metricId).length,
+      );
+      assert.equal(new Set(displayed.map((r) => r.id)).size, displayed.length);
     }
   }
   assert.deepEqual(

@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-30 · 复用原始测量还原主榜与对照列
+
+- scripts/evaluation-scores.ts、src/preview/{scores.ts,scoreTasks.ts,ScoreBoard.vue,ScorePlot.vue} 新增单跳展示引用，只投影分值，原表链接与引用出处均可查。dataanalyticsbench 的 11 月对照表、12 月主榜及 countbenchqa 的原始 JSON 增加稳定行号或引用。逐行比对 Plotly 的 76 条，主榜恢复 16、24、33、47 四个位置。CountBenchQA 表 4 恢复 81.9 的对照列。同步两份规范及 tests/evaluation-scores.test.ts，37 项测试通过。
+
+## 2026-12-30 · 本地预览 PR #196
+
+- 以 46641322 的 dist 构建启动 http://127.0.0.1:5196/，保留 5189 旧实例，便于对照。Chrome 验证首页与三张详情页可打开，LiveCodeBench Pro 默认 Easy，Terminal-Bench 2.0 按原表分组，DataAnalyticsBench 当前展示 72 条。仅本地更新 UPDATE_LOG.md，未改代码、成绩或部署。
+
 ## 2026-12-30 · 删除配置备注解析与重复投影
 
 - 阶段 6。scripts/evaluation-scores.ts 只读结构化条件，去除重复配置字符串。src/preview/scores.ts、scoreTasks.ts 按需格式化条件，备注恢复完整呈现。tests/evaluation-scores.test.ts 验证备注不能改变身份，36 项通过。MODEL_SCORE_STANDARD.md 与 SCORE_TABLE_PROPOSAL.md 明确现行规则和设计原稿边界。阶段 5 最终新增 253 个披露日期（239 份论文和 14 份报告），其余 494 份仍留空。内容校验通过 877 卡、1,212 样例、22 报告。

@@ -222,6 +222,9 @@ selectAll();
                 <a :href="sheet.batches[r.batchId].source.url" target="_blank" rel="noopener">
                   {{ sourceLabel(sheet, r) }} · {{ sheet.batches[r.batchId].source.locator }} ↗
                 </a>
+                <a v-if="r.replay" :href="sheet.batches[r.replay.from].source.url" target="_blank" rel="noopener">
+                  原测量 · {{ sheet.batches[r.replay.from].source.locator }} ↗
+                </a>
                 <template v-if="!batch">
                   <p v-if="sheet.batches[r.batchId].coverage">{{ sheet.batches[r.batchId].coverage }}</p>
                   <p v-if="sheet.batches[r.batchId].notes">{{ sheet.batches[r.batchId].notes }}</p>

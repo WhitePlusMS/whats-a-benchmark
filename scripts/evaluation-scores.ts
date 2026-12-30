@@ -90,12 +90,26 @@ const subject = z.discriminatedUnion("kind", [
   }),
 ]);
 const rowFields = {
+  rowId: id.optional(),
   runId: label.optional(),
   conditions: context.optional(),
   notes: label.optional(),
   values,
 };
 const tableSchema = z.strictObject({
+  name: label.max(48).optional(),
+  reused: z
+    .array(
+      z.strictObject({
+        from: id,
+        rowId: id,
+        metric: label,
+        position: count,
+        label: label.optional(),
+      }),
+    )
+    .nonempty()
+    .optional(),
   tableId: id.optional(),
   id,
   source,
@@ -152,6 +166,7 @@ type ScoreRow = z.infer<typeof details> & {
   conditions?: Conditions;
   notes?: string;
   runId?: string;
+  replay?: { from: string; position: number; label?: string };
   comparisonGroup?: string;
   subject:
     | z.infer<typeof subject>
@@ -168,6 +183,7 @@ export type ScoreIndexEntry = {
   primaryMetricId?: string;
   batches: Readonly<Record<string, Batch>>;
   rows: readonly ScoreRow[];
+  replays?: readonly ScoreRow[];
 };
 type ScoreIndex = {
   byBenchmark: Map<string, ScoreIndexEntry & { benchmarkId: string }>;
@@ -202,6 +218,7 @@ export function projectEvaluationScores(
   const models = new Map<string, { model: Model; rows: ScoreRow[] }>();
   const metrics = new Map<string, Map<string, Metric>>();
   const batches = new Map<string, Batch>();
+  const originals = new Map<string, Map<string, ScoreRow>>();
   const benchmarkRows = new Map<string, ScoreRow[]>();
   type Runs = Map<string, string>;
   const disclosures = new Map<string, Map<string, Runs>>();
@@ -252,6 +269,12 @@ export function projectEvaluationScores(
     disclosures.set(disclosure, measurements);
     for (const [rowIndex, row] of rows.entries()) {
       const location = `${path}: batch ${batch.id}, row ${rowIndex}`;
+      const anchor = row.rowId && batch.id + "/" + row.rowId;
+      if (anchor) {
+        if (originals.has(anchor))
+          throw new Error(location + ": duplicate rowId");
+        originals.set(anchor, new Map());
+      }
       let modelScores: ScoreRow[] | undefined;
       let participant: ScoreRow["subject"];
       if ("modelId" in row) {
@@ -332,6 +355,7 @@ export function projectEvaluationScores(
             comparisonGroup: JSON.stringify([batch.id, metricId, conditions]),
           }),
         };
+        if (anchor) originals.get(anchor)!.set(metricId, score);
         benchmark.push(score);
         modelScores?.push(score);
       }
@@ -369,6 +393,90 @@ export function projectEvaluationScores(
     }
   }
 
+  // 引用只读真实测量，不读取其他投影，也不向模型历史写回。
+  const replays = new Map<string, ScoreRow[]>();
+  for (const target of batches.values()) {
+    if (!target.reused) continue;
+    const list = replays.get(target.benchmarkId) ?? [];
+    replays.set(target.benchmarkId, list);
+    const used = new Set<string>();
+    const positions = new Map<string, number>();
+    for (const ref of [...target.reused].sort(
+      (a, b) => a.position - b.position,
+    )) {
+      const original = originals
+        .get(ref.from + "/" + ref.rowId)
+        ?.get(ref.metric);
+      const source = batches.get(ref.from);
+      const fail = new Error(
+        target.id + ": invalid reuse " + ref.from + "/" + ref.rowId,
+      );
+      if (
+        !original ||
+        !source ||
+        target.tableId ||
+        source.tableId ||
+        target.benchmarkId !== source.benchmarkId ||
+        target.source.kind !== source.source.kind ||
+        target.source.publisher !== source.source.publisher ||
+        used.has(original.id) ||
+        (ref.from === target.id && !ref.label)
+      )
+        throw fail;
+      const native = benchmarkRows
+        .get(target.benchmarkId)!
+        .filter((r) => r.batchId === target.id && r.metricId === ref.metric);
+      const size = positions.get(ref.metric) ?? native.length;
+      if (
+        !native.length ||
+        ref.position > size + 1 ||
+        list.some(
+          (r) =>
+            r.batchId === target.id &&
+            r.metricId === ref.metric &&
+            r.replay?.position === ref.position,
+        )
+      )
+        throw fail;
+      positions.set(ref.metric, size + 1);
+      used.add(original.id);
+      for (const key of Object.keys(
+        target.conditions ?? {},
+      ) as (keyof Conditions)[]) {
+        if (
+          original.conditions?.[key] !== undefined &&
+          JSON.stringify(original.conditions[key]) !==
+            JSON.stringify(target.conditions?.[key])
+        )
+          throw fail;
+      }
+      const conditions = { ...original.conditions, ...target.conditions };
+      if (
+        ref.from !== target.id &&
+        native.some(
+          (r) =>
+            JSON.stringify(r.subject) === JSON.stringify(original.subject) &&
+            JSON.stringify(r.conditions ?? {}) === JSON.stringify(conditions),
+        )
+      )
+        throw fail;
+      // 本表只复用分值。名次、误差、票数和原表备注不传播。
+      list.push({
+        id: target.id + "/reuse/" + original.id,
+        benchmarkId: target.benchmarkId,
+        batchId: target.id,
+        subject: original.subject,
+        metricId: ref.metric,
+        metricName: original.metricName,
+        unit: original.unit,
+        direction: original.direction,
+        value: original.value,
+        conditions,
+        replay: { from: ref.from, position: ref.position, label: ref.label },
+      });
+    }
+  }
+
   function indexEntry(rows: readonly ScoreRow[]): ScoreIndexEntry {
     const includedBatches = new Map<string, Batch>();
     for (const { batchId } of rows) {
@@ -392,6 +500,9 @@ export function projectEvaluationScores(
           primaryMetricId: benchmarks.get(benchmarkId)?.find((m) => m.primary)
             ?.id,
           ...indexEntry(rows),
+          ...(replays.has(benchmarkId) && {
+            replays: replays.get(benchmarkId),
+          }),
         },
       ]),
     ),

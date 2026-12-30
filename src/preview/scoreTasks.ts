@@ -90,7 +90,7 @@ function task(row: Row) {
     case "earth-bench":
       return subset || c?.framework || "";
     case "countbenchqa":
-      return ["224px", "448px"].includes(subset) ? "Table 1" : "Table 4";
+      return !row.replay && ["224px", "448px"].includes(subset) ? "Table 1" : "Table 4";
     case "weatherbench-2":
       return parts.slice(0, 4).join(" · ");
     case "aa-agentperf":
@@ -191,6 +191,7 @@ export function displayName(row: Row) {
         " · ",
       );
     case "countbenchqa":
+      return [row.subject.name,row.replay?.label ?? subset].filter(Boolean).join(" · ");
     case "locomo":
       return [row.subject.name, subset].filter(Boolean).join(" · ");
     case "ztts2-eval":

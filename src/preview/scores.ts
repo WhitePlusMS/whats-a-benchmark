@@ -40,6 +40,10 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
     if (group) group.push(row);
     else grouped.set(id, [row]);
   }
+  for (const row of sheet.replays ?? []) {
+    if (row.metricId === metricId && row.replay)
+      grouped.get(row.batchId)!.splice(row.replay.position - 1, 0, row);
+  }
   const priority = { organizer: 0, independent: 1, paper: 2, vendor: 3, "vendor-retest": 4 };
   const entries = [...grouped].map(([id, rows]) => {
     const head = sheet.batches[id];
