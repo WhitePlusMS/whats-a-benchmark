@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移六份试点并核对 Epoch 原始运行
+
+- 阶段 2。content/benchmarks 下 AA AgentPerf、AgentEHR、CLINC150、DocOps、RealPDEBench 和 SWE Verified 的 Epoch 披露。原地整理 960 行，保留另 24 行，653 个点位只作证据。按 https://epoch.ai/data/benchmark_data.zip 的 swe_bench_verified.csv 核实两次 GPT-5.1 high。tests/evaluation-scores.test.ts 锁定编号、均值和标准误。先内存对照后落盘，3,936 个值与模型索引对齐，35 项测试通过。
+
 ## 2026-12-30 · 校验结构化配置与可追溯的独立运行
 
 - 阶段 1。MODEL_SCORE_STANDARD.md、scripts/evaluation-scores.ts 定义 configuration 和行级 runId，避免按备注顺序或运行日期误判，迁移期间继续读取旧备注。tests/evaluation-scores.test.ts 覆盖重排、条件冲突、缺号与同号，35 项通过。

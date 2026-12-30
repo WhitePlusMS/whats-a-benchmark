@@ -349,6 +349,26 @@ test("preserves reported values and omits cards without score data", async () =>
     files.set(id, list);
   }
   const { byBenchmark, byModel } = await loadEvaluationScores(root, benchmarks);
+  const points = byBenchmark.get("aa-agentperf")!.rows;
+  assert.equal(points.length, 2612);
+  assert.ok(
+    points.every(
+      (r) => r.notes?.includes("点位 ID ") && !r.runId && !r.configuration,
+    ),
+  );
+  const runs = byBenchmark
+    .get("swe-bench-verified")!
+    .rows.filter((r) => r.runId);
+  assert.deepEqual(
+    runs.map((r) => [r.runId, r.metricId, r.value]),
+    [
+      ["YoHtZpMNdsRE6qdj2K4Ucj", "epochMean", 67.97520661157024],
+      ["YoHtZpMNdsRE6qdj2K4Ucj", "epochStdErr", 2.122974956319103],
+      ["G5hTYKeE5buuWzwRQK7EgS", "epochMean", 65.9090909090909],
+      ["G5hTYKeE5buuWzwRQK7EgS", "epochStdErr", 2.1568422716496705],
+    ],
+  );
+  assert.ok(runs.every((r) => r.notes?.includes("运行 ID " + r.runId)));
   assert.equal(byBenchmark.get("aider-polyglot")?.primaryMetricId, "accuracy");
   assert.equal(byBenchmark.get("fleurs")?.primaryMetricId, "wer");
   const retrieval = byBenchmark.get("rteb")!;
