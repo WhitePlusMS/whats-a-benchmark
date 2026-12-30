@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A11 组七张评测卡片
+
+- content/benchmarks 下的 embodiedbench embodiedlab ewmbench fantasticml focusbench frontierml-synthetic-sciences gdpval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 EB-Nav 轨迹、EWMBench 指标、GDPval 数据范围及内部任务边界。
+
 ## 2026-12-30 · 按来源复核 D12 组七张评测卡片
 
 - content/benchmarks 下的 roboflow-vision-evals roboquest robotwin-1 robovqa rxr scanqa shift-crash。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复算 DRRM 文件摘要和 ScanQA 两条完整对话，核对 Roboflow 现行规则、碰撞论文图示，保留未取到的轨迹与归档待核。
