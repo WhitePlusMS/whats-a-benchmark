@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核公开元数据并固定双臂评测许可版本
+
+- content/benchmarks 下的 linuxarena roboeval-bimanual-challenge。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对公开主任务元数据，RoboEval 许可固定到 4f16f335，文件内容一致。
+
 ## 2026-12-30 · 对照导航原始包、双臂演示和 HARD-51 计分依据
 
 - content/benchmarks 下的 r2r-vlnce roboeval-bimanual-challenge swe-bench-pro-v2-hard。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐项对照运行编号与轨迹、原版视频和两帧图像。核实 HARD-51 作者报告的 51 条参考和空补丁对照结果，未复跑任务。
