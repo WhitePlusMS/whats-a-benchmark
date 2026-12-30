@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 10 组（tvgbench 至 zerobench-main）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 11 份披露，共 397 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-tvgbench-results、vals-vals-finance-index-1229、vals-vals-index-1229、vals-vals-index-v2-2-1229、independent-vials-aa-results、vals-vibe-code-bench-1-100-1229、organizer-vibe-code-bench-v1-1-1-results、organizer-voice-code-bench-results、paper-wandr-results、organizer-worldleague-results、organizer-zerobench-main-results。
+
 ## 2026-12-30 · 迁移实验条件第 9 组（scicode 至 tonebench）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 446 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 independent-aa-scicode、organizer-scicode-verified-results、organizer-sealqa-results、paper-shellbench-results、organizer-short-story-results、epoch-simpleqa-verified-simpleqa-verified、organizer-skillsbench-1-1-leaderboard、organizer-spatialbench-verified-results、paper-spgispeech-results、organizer-spreadsheetbench-v2-verified-results、paper-strable-results、paper-swe-bench-results、paper-swe-contextbench-results、paper-tabarena-results、independent-tau-banking-voice-aa-results、independent-tau-entity-aa-results、independent-tau-voice-results、independent-tau-voice-2-0-aa-results、paper-tau3-banking-results、vals-tax-agent-bench-1229、independent-tinkerbench-results、organizer-tonebench-results。
