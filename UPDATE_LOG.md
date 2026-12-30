@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C10 组七张评测卡片
+
+- content/benchmarks 下的 arc-agi-3 babyvision balrog-nethack bhl-ocr-eval bigym-2 blenderworld browsecomp-plus。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核验 LS20 两个得分、BALROG 971 步轨迹及 BHL 两卷，保留 BlenderWorld 题文授权待核。
+
 ## 2026-12-30 · 发布时区分待核与可复用
 
 - scripts/content-pipeline.ts 先核对编辑原件，再生成公开副本。待核卡保留受阻或标为部分核验。许可未证实的可复用声明降为未知，相关样例仅保留原始来源入口，不删除编辑原件、媒体或成绩。

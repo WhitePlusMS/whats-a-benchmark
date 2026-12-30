@@ -1,7 +1,7 @@
 {
   "benchmarkId": "browsecomp-plus",
-  "reviewedAt": "",
-  "contentSha256": "05f8f5766bfd30e9750db536baef423806b96808376ee06a7bb22acb154bd037",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "c55d50630f7420288e9ca01a909ced6017628e16b227e2010389e7bf5c9030ad",
   "results": [
     {
       "field": "officialDefinition",
@@ -25,7 +25,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "原 BrowseComp 的问题子集，以及固定文档库和可替换的检索器。",
         "output": "问题的最终答案；评测还可单独检查检索和引用。",
@@ -36,17 +36,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1291 字符附近 · given",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "项目页固定语料构造与仓库检索评测说明",
+        "finding": "从 BrowseComp 选取问题，在固定语料上替换检索方法，比较最终回答并另检验检索与引用，区别于开放网络即时搜索。"
       },
       "evidence": [
-        "https://texttron.github.io/BrowseComp-Plus/"
+        "https://texttron.github.io/BrowseComp-Plus/",
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "包括精选的支撑文档和容易误导检索的负例。",
         "disclosure": "partial",
@@ -69,18 +70,23 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · dataProfile.scale/splits/summary",
-        "finding": "830条问题为test，语料100,195篇；卡片规模近似准确。公开来源未支持“精选支撑文档”作为全部文档特征，实际还含hard negatives。",
-        "scaleNumbers": []
+        "location": "项目页语料构造和数据查看器 test 分组",
+        "finding": "数据卡测试分组 830 条，项目说明语料约 100K 篇，含正例及干扰材料，按标识、正文与网址组织。",
+        "scaleNumbers": [
+          "830",
+          "10"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+        "https://texttron.github.io/BrowseComp-Plus/",
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -93,17 +99,18 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · Tevatron/browsecomp-plus",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "数据卡发布方式和仓库使用说明",
+        "finding": "可按官方流程使用发布材料，页面明示勿将评测数据以明文发布到网上。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+        "https://huggingface.co/datasets/Tevatron/browsecomp-plus-corpus"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "restricted",
         "license": "数据卡标注 MIT，并要求不得在网上发布明文评测数据。",
@@ -116,13 +123,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "BrowseComp-Plus 官方数据卡标 MIT，注明字段混淆用于防泄漏，且保留勿在网上以明文发布评测内容的 canary。上游 BrowseComp 官方发布页直接提出相同的公开传播请求。Luna 质疑的请求有原文依据，但应和 MIT 许可文字、网页语料权利分开。"
+        "location": "数据卡 license 和评测数据警示",
+        "finding": "数据卡标 MIT，同时明确要求不得在线发布明文测试数据。本站仅说明公开方法与汇总结果，未转贴题库。"
       },
       "evidence": [
         "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
@@ -145,7 +152,7 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "答案准确率",
         "description": "以最终答案正确率比较配置；检索效果、引用和搜索次数与准确率分开考察。",
@@ -156,13 +163,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · metric",
-        "finding": "答案准确率越高越好，且另报检索Recall、搜索次数、校准误差；卡片把引用作为单独检查的说法未获此处证据。"
+        "location": "项目页 Accuracy vs. number of search calls 和论文评测方法",
+        "finding": "以最终答案正确率比较模型与检索器组合，越高越好。搜索调用次数及引用等诊断分项报告。"
       },
       "evidence": [
-        "https://texttron.github.io/BrowseComp-Plus/"
+        "https://texttron.github.io/BrowseComp-Plus/",
+        "https://arxiv.org/abs/2508.06600v1"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

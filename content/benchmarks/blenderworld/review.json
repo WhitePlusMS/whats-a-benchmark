@@ -1,7 +1,7 @@
 {
   "benchmarkId": "blenderworld",
   "reviewedAt": "",
-  "contentSha256": "4105f7af20f06e630e27ecde9c97301cee8b71151582501d6cfd88ebd06e35de",
+  "contentSha256": "cc813c3055de2ade8ffff6e1198b7cc4b0ca8f48b920da571bee1d9a0fa6477e",
   "results": [
     {
       "field": "officialDefinition",
@@ -28,29 +28,33 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "instruction.md 给出任务正文与输入文件位置；本例 Inputs 段列出 reference_images 为 /workspace/inputs/references/image_01.jpg，原请求另存 query.txt。",
         "output": "可编辑工程 /workspace/exports/final.blend，请求的图片、视频与纹理依赖放在 /workspace/exports/ 下并用相对路径引用。",
         "environment": "每题 task.toml 声明 8 CPU、16 GiB 内存、100 GiB 存储与 1 GPU，生成与校验各 28,800 秒；运行时钉定 Blender 4.2.10、Node.js 22.17.0、Codex CLI 0.147.0 或 Claude Code 2.1.220，校验在独立容器中进行。",
         "sourceUrls": [
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
-          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
-          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md"
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2440 字符附近 · Input",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "bw_0001 的 Inputs、交付段、task.toml 和仓库环境版本说明",
+        "finding": "题目指定输入图及 final.blend 输出和相对依赖，资源、时限及验证器隔离在任务配置中规定，工具版本按运行指南固定。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md"
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "223 题、2,651 条二元 rubric，覆盖 9 大类 22 子类，从产品、建筑室内到环境、角色、动画与科学可视化。",
         "disclosure": "complete",
@@ -69,49 +73,71 @@
         ],
         "files": [
           "每题目录为 bw_XXXX 下 instruction.md、task.toml、environment/inputs/ 与 tests/，评测数据集在 tests/dataset/tasks/<task_id>/。",
-          "Hugging Face 数据仓共 8,901 个文件，任务文件在数据仓内，不在 GitHub 仓库根目录。"
+          "任务和测试资源由 Hugging Face 数据仓提供，GitHub 另提供评测工具。"
         ],
         "sourceUrls": [
-          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+          "https://arxiv.org/abs/2610.23986",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · GitHub README 第180–189行；arXiv页面第15–17行",
-        "finding": "README 与论文均记 223 题、2,651 条二元标准；README列出文字78、图文130、视频文15。未见训练/测试划分说明。",
-        "scaleNumbers": []
+        "location": "论文任务模态及附件分布、HF 数据卡和 bw_0001 元数据",
+        "finding": "总计 223 题，130 题含图、15 题含视频，余 78 题纯文字。另有 59 题附规格，合计 2651 条评审要求，首题 12 条。",
+        "scaleNumbers": [
+          "223",
+          "0001",
+          "0223",
+          "78",
+          "130",
+          "15",
+          "59",
+          "2651",
+          "0001",
+          "12"
+        ]
       },
       "evidence": [
-        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md"
+        "https://arxiv.org/abs/2610.23986",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
           "Hugging Face 直取，非 gated；GitHub 仓库另给 bw download 与 bw verify 的下载校验流程。",
-          "复现评分需 Blender 4.2.10、Node.js 22.17.0、ffmpeg 与三个评审端点变量，以及支持 GPU 的 Linux 环境。"
+          "复现评分需 Linux、GPU、Blender 4.2.10、Node.js 22.17.0、ffmpeg/ffprobe、渲染工具和视觉评审服务。"
         ],
         "url": "https://huggingface.co/datasets/Qwen/BlenderWorld",
         "sourceUrls": [
-          "https://huggingface.co/datasets/Qwen/BlenderWorld",
+          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
-          "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md"
+          "https://huggingface.co/datasets/Qwen/BlenderWorld",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2821 字符附近 · available for",
-        "finding": "无需登录即可读取该说明页，文中含 available for。未据此推断全部数据可下载。"
+        "location": "公开固定任务、GitHub 的下载与校验说明及评审环境",
+        "finding": "任务正文、配置和评分条目无需授权即可读取，独立复现还需指定软件与视觉服务。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md"
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -133,17 +159,20 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "HF 数据卡末尾许可范围和仓库 LICENSE",
+        "finding": "数据卡头标注 MIT，但正文将 MIT 范围明确写为适配器和评测器代码。本站另摘录题文与评判字段。"
       },
       "evidence": [
-        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/LICENSE"
+        "https://github.com/QwenLM/BlenderWorld/blob/dd4f3571faed4ed45cc720ac94835534b9f67836/LICENSE",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/README.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "未找到明确覆盖任务说明和评审条目原文的独立许可，第三方图像只给来源。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "两道实际建模题均可打开同题参考，雪山题还能在作者展厅对照同题模型产物。模型产物不是标准答案。",
@@ -154,17 +183,26 @@
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/environment/inputs/references/image_01.jpg",
           "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/instruction.md",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/task.toml",
+          "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/tests/dataset/tasks/bw_0064/rubric.json",
           "https://blenderworld.github.io/#case=bw_0064&model=GPT-6-Astra"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 3479 字符附近 · preview",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "bw_0001 与 bw_0064 的 instruction.md、评分文件和展厅链接",
+        "finding": "两则题面节选均能定位到原文件。参考入口和模型产物分开，未将模型展示当作标准答案。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md"
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/instruction.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/task.toml",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/tests/dataset/tasks/bw_0001/rubric.json",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0001/environment/inputs/references/image_01.jpg",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/instruction.md",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/task.toml",
+        "https://huggingface.co/datasets/Qwen/BlenderWorld/blob/e67837a78e2d963447bc1b147db42f46bc6ef07f/bw_0064/tests/dataset/tasks/bw_0064/rubric.json",
+        "https://blenderworld.github.io/#case=bw_0064&model=GPT-6-Astra"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
