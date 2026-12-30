@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B4 组七张评测卡片
+
+- content/benchmarks 下的 cursorbench-4 decision-lcr excel-emb-v1-1 finance-agent floras-50 frontiercode-aa-2-0 frontierrsi-v1-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。四张完成，保留两项复用授权与 FLORAS-50 的阿拉伯语样例核验缺口。
+
 ## 2026-12-30 · 按来源复核 A4 组七张评测卡片
 
 - content/benchmarks 下的 chartqapro clinseek-bench codeactionbench comprecap contractnli critpt-v2 culturalriddles。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 ChartQAPro 原报告、123 份合同以及 6291 个谜面和作答表等，七张均完成。
