@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 Kimi 业务、演示、设计及金融五张卡片
+
+- content/benchmarks 下的 kimi-business-operation kimi-deck-arena kimi-design-bench kimi-financial-modeling kimi-financial-research。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照官网图表与完整披露表，记录 Business Operation 两处数字的差异，保持原始成绩不变。
+
 ## 2026-12-30 · 补核 Kimi 编程、长任务和事实性三张卡片
 
 - content/benchmarks 下的 kimi-code-bench-2 kimi-code-bench-3-long-horizon kimi-hallu-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查两份固定模型卡及发布页，保留题目未公开及模型回退条件。
