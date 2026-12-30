@@ -1,7 +1,7 @@
 {
   "benchmarkId": "longmemeval",
-  "reviewedAt": "",
-  "contentSha256": "75e2c20c40082f872e1e2a8bbe26189c02d0c2ae2e4eb59208f6d3468d3c2ee7",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "55b526a0dfbd4ff3db94071df68b7058f693796abfd49ecff870db9a934eb2e6",
   "results": [
     {
       "field": "officialDefinition",
@@ -117,7 +117,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "LongMemEval作者数据集卡标注MIT；展示oracle公开记录的字段投影。",
@@ -131,17 +131,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · 数据集页 License与预览；仓库历史构造说明",
-        "finding": "数据集页标注MIT且展示Oracle样例；作者仓库说明无关历史含ShareGPT、UltraChat来源。公开页未单独证明卡片两条指定案例的许可覆盖范围，故不能据此确认案例再用授权。"
+        "location": "longmemeval-cleaned 数据卡许可与 oracle 文件",
+        "finding": "作者数据卡标注 MIT，展示范围为公开记录的选定字段。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json",
         "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示原版评测的两条 Oracle 记录：按时间回忆最先发生的事，以及在历史说法更新后回答当前状态。",
@@ -151,15 +152,17 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · longmemeval / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "98d7416 的 Oracle JSON 按 question_id 定位",
+        "finding": "500 条记录中 gpt4_2655b836 属于时间推理，cc5ded98 属于知识更新。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "问答正确率与弃答准确率；检索另报 Recall@k、NDCG@k",
         "description": "官方脚本由模型裁判逐题判断回答正确性，弃答题计入问答并另报准确率；检索汇总排除这 30 题。",
@@ -173,13 +176,16 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 3914 字符附近 · metric",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "QA 判分及两套汇总脚本",
+        "finding": "裁判标注按题汇总，另算弃答准确率。检索脚本排除标有 _abs 的 30 题，统计召回与 NDCG。"
       },
       "evidence": [
-        "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py"
+        "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py",
+        "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py",
+        "https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_retrieval_metrics.py",
+        "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

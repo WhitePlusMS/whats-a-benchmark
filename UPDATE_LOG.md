@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A5 组七张评测卡片
+
+- content/benchmarks 下的 lhtb livebench livekit-eot-bench longmemeval matharena-brokenarxiv medcalc-bench-verified mirrorcode。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实 LHTB、LiveBench、LiveKit、LongMemEval 等固定数据，收窄历史计数与上传时间。
+
 ## 2026-12-30 · 按来源复核 B6 组七张评测卡片
 
 - content/benchmarks 下的 suctionnet-1billion sudo-l7 svgbench tau-banking-voice-aa tau-voice-2-0-aa tau3-banking terminal-bench-4-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 SuctionNet 标签数量、场景图和 SVGBench 原始提示授权待核，其余五张已解。
