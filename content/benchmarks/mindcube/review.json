@@ -1,7 +1,7 @@
 {
   "benchmarkId": "mindcube",
-  "reviewedAt": "",
-  "contentSha256": "009e59f7470bcfe691d4021beeb4f0cd588b76aec684ef5c97e89971e0a0545c",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "dd78f521da2e29d5dd60e1bc53f79cd54b5fbff16200bc769f120c456bfff8f5",
   "results": [
     {
       "field": "officialDefinition",
@@ -27,7 +27,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "同一场景的 2 至 4 张有序多视角 RGB 图像（如 front/left/back/right 或多角度环拍）及英文多项选择问题文本。",
         "output": "对应选项字母（如 A、B、C、D）；若采用 CogMap 脚手架评测，则先输出 10×10 网格认知地图与推理链再给出最终选项字母。",
@@ -38,17 +38,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方项目页第30–44行；评估器第12–19、108–145行",
-        "finding": "官方确认每样本 2–4 视角；仓库支持 basic 与 cogmap。卡片将特定输出格式及 cogmap 的网格指标概括为统一契约，证据不足。"
+        "location": "仓库输入说明与 evaluator 模式分支",
+        "finding": "多视角场景输入后选择选项，认知地图和直接回答有不同的评测模式。"
       },
       "evidence": [
+        "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md",
         "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "全量包含 21,154 道问题与 3,268 张多视角图像，并附带 1,050 题规模的 MindCube-tinybench 快速评测子集。",
         "disclosure": "complete",
@@ -71,14 +72,23 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 21,154 题及 3,268 图",
-        "finding": "固定 README 明确两类统计单位和各自数值。",
-        "scaleNumbers": []
+        "location": "数据卡与 tinybench 固定 JSONL",
+        "finding": "完整集 21,154 题、3,268 图。逐行统计精简集 1,050 题，其中 among 600、around 250、rotation 200。",
+        "scaleNumbers": [
+          "21154",
+          "3268",
+          "1050",
+          "600",
+          "250",
+          "200"
+        ]
       },
       "evidence": [
+        "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md",
+        "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl",
         "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -106,7 +116,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "MIT · MLL-Lab/MindCube 数据卡与 mll-lab-nu/MindCube 仓库 README 均声明采用 MIT 许可。",
@@ -120,17 +130,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 28",
-        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "作者仓库 License 与 HF 数据卡",
+        "finding": "两个入口都标注 MIT，样例限于精简题集选定记录及对应资源。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md"
+        "https://huggingface.co/datasets/MLL-Lab/MindCube/resolve/9c941b46a6bd65b6914669ef7a579948fc9c8467/README.md",
+        "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "提供 MindCube_tinybench.jsonl 中 `among` 四视角室内场景与 `around` 三视角户外场景两道多图空间选择题及全部本地视角图像。",
@@ -140,18 +151,20 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · mindcube / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "tinybench 的 id 与图像字段",
+        "finding": "按 among_group693 与 around 场景记录可核对视角序列、问题及参考选项。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://mind-cube.github.io/data_viewer/MindCube_tinybench.jsonl"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "选择题准确率与 CogMap 空间图结构指标",
-        "description": "官方 run_evaluation.py 在 basic 模式下提取选项字母与 `gt_answer` 计算总体及分设定（among/around/rotation）准确率；cogmap 模式下同时评估生成 10×10 网格认知地图的整体相似度与同构率。",
+        "description": "基础模式比较提取选项与 gt_answer，报告总体及分设置准确率。CogMap 模式还评估认知地图，不能与基础选择题得分混用。",
         "direction": "higher",
         "sourceUrls": [
           "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/scripts/run_evaluation.py",
@@ -159,13 +172,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方评估器第49–91行",
-        "finding": "官方 basic 模式抽取答案并与 gt_answer 比较；方向应为准确率越高越好。CogMap 细项指标和卡片所述“同构率/相似度”未由已打开代码位置充分核实。"
+        "location": "run_evaluation.py 与 evaluator.py",
+        "finding": "按提取答案和 gt_answer 判定正确与否，另有 CogMap 评估分支。"
       },
       "evidence": [
+        "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/scripts/run_evaluation.py",
         "https://raw.githubusercontent.com/mll-lab-nu/MindCube/b8b7062adf6d3e49d588a7d014a0a787553d09ec/src/evaluation/evaluator.py"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

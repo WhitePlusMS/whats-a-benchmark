@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 A12 组六份研究评测
+
+- content/benchmarks 下的 mcif mdpbench mindcube mmlongbench-doc mmsi-bench mteb-code。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照任务、原文和访问范围，完成六张卡逐项审核。
+
 ## 2026-12-30 · 按来源复核 D13 组七张评测卡片
 
 - content/benchmarks 下的 finch-finworkbench frontier-ai-rnd-benchmark graspnet-1billion jailbreakbench ladder lifeval locomujoco。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补 GraspNet 官方评分引用、核对 Finch 工作流与 LADDER 规模。Step 5 未返回正文，保留真实待核原因。
