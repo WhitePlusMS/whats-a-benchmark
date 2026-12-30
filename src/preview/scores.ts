@@ -48,14 +48,19 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
   const entries = [...grouped].map(([id, rows]) => {
     const head = sheet.batches[id];
     const source = head.source;
-    const label = [source.publisher, source.publishedAt, source.locator].filter(Boolean).join(" · ");
+    const modelCard = source.url.match(/^https:\/\/huggingface\.co\/(?!datasets\/|spaces\/)[^/]+\/([^/?#]+)/)?.[1];
+    const detail = head.name ?? modelCard ??
+      head.conditions?.subset ?? head.conditions?.framework ??
+      (rows.length === 1 ? rows[0].subject.name : undefined);
+    const label = [...new Set([source.publisher, detail, source.publishedAt])].filter(Boolean).join(" · ");
     const subsets = subsetOptions(rows);
     const initial = initialSubset(rows, subsets);
     return { id, label, head, subsets, initial, rows: ordered(rows) };
   });
-  const labels = new Set(entries.map(e => e.label));
-  if (labels.size !== entries.length) {
-    for (const e of entries) e.label += " · " + e.id;
+  const labels = entries.map(e => e.label);
+  for (const entry of entries) {
+    if (labels.indexOf(entry.label) !== labels.lastIndexOf(entry.label))
+      entry.label += " · " + roles[entry.head.source.kind];
   }
   // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
   function order({ id, head }: typeof entries[number]) {

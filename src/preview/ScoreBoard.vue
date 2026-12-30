@@ -141,11 +141,12 @@ selectAll();
             {{ batch ? sourceLabel(sheet, first) : table.head.source.publisher + " · 自测与复测" }} · {{ unit }}
             <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
           </p>
+          <div v-if="tables.length > 1 || subsets.length" class="filters">
           <select
             v-if="tables.length > 1"
             aria-label="原始成绩表"
             :value="table.id"
-            :title="table.label"
+            :title="table.head.source.locator"
             @change="changeTable(($event.target as HTMLSelectElement).value)"
           >
             <option v-for="t in tables" :key="t.id" :value="t.id">{{ t.label }}</option>
@@ -158,6 +159,7 @@ selectAll();
           >
             <option v-for="s in subsets" :key="s" :value="s">{{ s || "原表未分项" }}</option>
           </select>
+          </div>
           <p v-if="!batch">同表分角色收录，具体范围见表格中的逐行来源。</p>
           <p v-if="batch?.coverage">{{ batch.coverage }}</p>
           <p v-if="batch?.notes">{{ batch.notes }}</p>
@@ -184,7 +186,7 @@ selectAll();
             </button>
           </div>
           <button v-if="!weather" class="choose" @click="open">
-            {{ rows.length }} / {{ all.length }} {{ noun === "成绩" ? "条" : "个" }}{{ noun
+            已选 {{ rows.length }} / {{ all.length }} {{ noun === "成绩" ? "条" : "个" }}{{ noun
             }}<ChevronDown :size="14" />
           </button>
         </div>
@@ -335,6 +337,12 @@ button:hover {
   gap: 13px;
   overflow: auto;
   scrollbar-width: thin;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
 }
 select {
   max-width: min(100%, 32rem);

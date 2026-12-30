@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 原表选择器使用短标题并区分选择数量
+
+- src/preview/scores.ts 统一选择简名、模型卡名称、分项和来源日期，重名仅追加角色，详情完整定位保留在来源链接；ScoreBoard.vue 适配窄屏换行并标明已选数量。MODEL_SCORE_STANDARD.md 记录可选 name。Terminal-Bench、DataAnalyticsBench、AMI、BEHAVIOR、Build-a-Chip、RBench 与 τ² 的 36 份披露补充明确短标题。全量 114 张多表卡、106730 个展示位置无同指标选项重名，类型检查通过。
+
 ## 2026-12-30 · 复用原始测量还原主榜与对照列
 
 - scripts/evaluation-scores.ts、src/preview/{scores.ts,scoreTasks.ts,ScoreBoard.vue,ScorePlot.vue} 新增单跳展示引用，只投影分值，原表链接与引用出处均可查。dataanalyticsbench 的 11 月对照表、12 月主榜及 countbenchqa 的原始 JSON 增加稳定行号或引用。逐行比对 Plotly 的 76 条，主榜恢复 16、24、33、47 四个位置。CountBenchQA 表 4 恢复 81.9 的对照列。同步两份规范及 tests/evaluation-scores.test.ts，37 项测试通过。
