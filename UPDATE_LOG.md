@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 5 组（gamedevbench 至 gpqa-diamond）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 7 份披露，共 477 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-gamedevbench-results、independent-gdp-pdf-results、organizer-gdpval-aa-v2-1-results、vendor-genebench-pro-results、paper-gpqa-results、epoch-gpqa-diamond-gpqa-diamond、independent-aa-gpqa-diamond。
+
 ## 2026-12-30 · 迁移实验条件第 4 组（datacenterbench-tier-1 至 frontierphysics）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 478 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-datacenterbench-tier-1-results、paper-deepshop-results、paper-dense200-results、paper-detailcaps-4870-results、paper-ebench、paper-egoplan-bench2、independent-enterpriseops-gym-aa-results、paper-eva-bench-results、vals-excel-emb-1229、vals-excel-emb-v1-1-1229、paper-facts-parametric-results-retest、vals-finance-agent-1229、vals-finance-agent-v2-1-1229、paper-finebench、paper-finqa、independent-frontiercode-1-1-main-results、independent-frontiercode-aa-2-0-results、epoch-frontiermath-frontiermath、epoch-frontiermath-tier-4-frontiermath、epoch-frontiermath-tier-4-v2-frontiermath-v2-tier-4、epoch-frontiermath-tiers-1-3-v2-frontiermath-v2-tiers-1-3、independent-frontierphysics-results。
