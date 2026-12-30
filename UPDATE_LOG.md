@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 3 组（chess-puzzles 至 cybergym-e2e）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 416 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 epoch-chess-puzzles-chess-puzzles、organizer-chexpert-results、paper-chime-6-results、vendor-chime-6-results、vendor-retest-chime-6-results、paper-chinese-ecomqa、paper-vendor-retest-chinese-ecomqa-results、vals-code-migration-1229、vals-code-migration-v1-1-1229、independent-code2video-aa-results、paper-codeactionbench-results、paper-compmat-bench-results、organizer-compression-bench-wasm-1、paper-crit-bench-results、independent-critpt-results、independent-critpt-v2-results、vendor-cryoanalysisbench-results、paper-culturalriddles-results、official-cve-rediscovery、independent-cwe-bench-v1-results、organizer-cyberbench-patch-v1-1-results、independent-cybergym-e2e-results。
+
 ## 2026-12-30 · 迁移实验条件第 2 组（arc-agi-2 至 charxiv）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 340 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-arc-agi-2-results、organizer-arc-agi-3-results、arena-text-20261228-arena-creative-writing、arena-text-style-control-20261228-arena-creative-writing、independent-atlas-finance-aa-results、organizer-audio-decision-bench-results、organizer-autoform-hard-results、organizer-automationbench-aa-1-5-results、qwen3-5-35b-a3b-babyvision、qwen3-5-397b-a17b-babyvision、qwen3-5-9b-babyvision、qwen3-8-max-babyvision、paper-beyondarena-results、organizer-bhl-ocr-eval-results、organizer-bluejay-callm-whitepaper、results-bluejay-callm-1229、paper-browsecomp-plus-results、organizer-browsecomp-v3-results、paper-casablanca-results、paper-charades-results、paper-chartqa、qwen3-8-max-charxiv。
