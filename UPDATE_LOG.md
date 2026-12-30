@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D5 组七张评测卡片
+
+- content/benchmarks 下的 r2r-vlnce razavi-bench relarena-alpha rlbench roboeval-bimanual-challenge robospatial rsi-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐一核对 RSI 46 个任务入口和 RoboSpatial 两个分片，保留导航归档、机器人演示与代码许可的待核项。
+
 ## 2026-12-30 · 按来源复核 B5 组七张评测卡片
 
 - content/benchmarks 下的 mmau mmlu-redux-2-0 multi-if musique ocr-reasoning ocrbench-v2 openeqa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 MMLU-Redux、Multi-IF、MuSiQue 和 OCR 等原始记录及 OpenEQA 脚本。保留 OCRBench v2 研究用途限制。
