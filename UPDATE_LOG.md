@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 复核 A15 组最后五张卡片
+
+- content/benchmarks 下的 parsebench-2 plawbench robochallenge shade-arena vials-aa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照公开规则、平台论文和任务归属表，核验数据与样例出处。
+
 ## 2026-12-30 · 保留原件校验顺序
 
 - scripts/content-pipeline.ts 在组合引用、分类和附件检查后再核对证据及生成受限副本，防止指纹错误掩盖具体路径与分类错误。原始附件即使暂不展示也继续检查。
