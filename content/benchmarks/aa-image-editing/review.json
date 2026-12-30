@@ -1,7 +1,7 @@
 {
   "benchmarkId": "aa-image-editing",
-  "reviewedAt": "",
-  "contentSha256": "0d9a65c3d5cb1f08a74c4343df5fda93122f6f2e716c9884aa351c710e11eb3b",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "981e6820d7273565a5d7158a68568acd1a15a27ed7cb43d59e633325fe311137",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,35 +24,35 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "input": "一张经筛选的真实或合成参考图，以及针对该图的英文人工编辑指令。",
-        "output": "一张编辑后的图像；同一参考图与指令下比较两个模型的输出。",
-        "environment": "每提示生成 1 张，1:1，seed 42，通常 1024×1024；最低分辨率更高的模型按最小支持尺寸生成，再缩至 1024×1024 供 Arena 展示。其余采用供应商公布的默认设置。",
+        "input": "一张源图和为它编写的编辑指令。源图包括公有领域照片、评测方拍摄的照片和生成图片。",
+        "output": "每条指令生成一张编辑图，评审对照同一源图比较两份结果。",
+        "environment": "每个模型使用指定参考接口和模型默认设置，按 1:1 生成、以 1024×1024 展示。两份结果隐藏模型名称，左右位置随机。",
         "sourceUrls": [
           "https://artificialanalysis.ai/methodology/image"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方方法页第90、130–132行",
-        "finding": "官方确认输入为同一来源图与编辑指令、每提示生成一张编辑图；卡片补充英文指令、seed 42、分辨率规则等未获官方页面支持。"
+        "location": "AA-Image-Editing v2.1 的 Image generation 与 Voting",
+        "finding": "两模型接收相同源图和指令，各生成一张方图。评审在 1024×1024 下对照原图盲选，左右随机。"
       },
       "evidence": [
         "https://artificialanalysis.ai/methodology/image"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "summary": "v2.1 沿用 v2.0 的任务分类与按月更新；十类用途乘七类编辑动作，参考图与指令成对策划，未公开完整题包数量。",
+        "summary": "约 1,500 组源图与指令，按用途和编辑动作的组合均衡抽样。每月更新，约 95% 的提示不在公开 Arena 展示。",
         "disclosure": "partial",
         "scale": [
           "10 类用途；7 类编辑动作；按用途与动作组合均衡采样。"
         ],
         "splits": [
-          "统计 AA-Image-Editing v2 测试集、且两模型均在 v2.1 范围内的投票；模型更换 Arena host 后早期输出的投票不再计入。"
+          "正式评分只统计付费评审组的有效票，公开 Arena 的投票不计分。"
         ],
         "fields": [
           "参考图",
@@ -66,14 +66,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方方法页第93、96–117、120–129行",
-        "finding": "官方称约1500条提示，按10种用途与7种编辑动作配对均衡；卡片所述测试集投票范围及host变更排除规则未在该页证实。",
-        "scaleNumbers": []
+        "location": "AA-Image-Editing v2.1 的 Prompt taxonomy、Prompts 与 Voting",
+        "finding": "约 1,500 组题，表中有十种用途和七类编辑动作。各组合等权，按月换题，约 95% 不公开展示，公开投票不进入正式评分。",
+        "scaleNumbers": [
+          "10",
+          "7"
+        ]
       },
       "evidence": [
         "https://artificialanalysis.ai/methodology/image"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
