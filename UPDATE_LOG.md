@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-30 · 许可待核的详情页保留任务与来源
+
+- src/views/DetailView.vue 在无可发布样例和专题时展示有引用的任务说明、访问原因与获取入口，避免误报未收录。
+- tests/browser/layout.test.ts 增加待核说明及零公开记录断言；混合媒体间距改用仍公开的 LIBERO 和 Meta-World，RLBench 轨迹授权待核。
+
 ## 2026-12-30 · 按来源复核 C13 组七张评测卡片
 
 - content/benchmarks 下的 cwe-bench-v1 cybergym-e2e cyscenariobench deeprsi design-arena ebr-bench fev-text。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。仅核对安全评测公开统计与发布范围，区分其他卡的官网描述、原始场次和数据授权。Design Arena 原始页面及 EBR 引文许可仍待核。

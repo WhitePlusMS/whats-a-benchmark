@@ -313,8 +313,15 @@ useHead(() => {
         </template>
       </SampleViewer>
       <CaseStudyPanel v-else-if="item.caseStudy" :key="item.id" :study="item.caseStudy" />
-      <div v-else class="empty-state">
-        <p>本站暂未收录站内案例。</p>
+      <div v-else class="external-sample">
+        <p>
+          <CitedText
+            :text="item.officialDefinition.task"
+            :sources="item.sources"
+            :urls="item.officialDefinition.sourceUrls"
+          />
+        </p>
+        <p>{{ item.sampleAccess.reason }}</p>
         <RouterLink
           class="secondary-button"
           :to="{ path: route.path, query: route.query, hash: '#sample-access' }"
