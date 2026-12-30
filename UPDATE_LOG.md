@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按首发协议和固定 CSV 修正 FACTS 题量说明
+
+- content/benchmarks 下的 facts-parametric。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。删除未能重现的旧榜单数字，保留首发公开与私有划分和实际下载版本，旧说法的核查过程记在审核文件。
+
 ## 2026-12-30 · 补核公开元数据并固定双臂评测许可版本
 
 - content/benchmarks 下的 linuxarena roboeval-bimanual-challenge。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对公开主任务元数据，RoboEval 许可固定到 4f16f335，文件内容一致。
