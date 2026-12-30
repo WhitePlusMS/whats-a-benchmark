@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 4 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-insightbench-results、vendor-countbenchqa-results、paper-realsi-results-retest、paper-realsi-results、paper-toolsandbox-results、paper-cybench-results、paper-longbench-cite、paper-truematch-results、paper-kalahi-results、paper-maniskill3-results、paper-kor-bench、paper-agentharm-results、paper-longmemeval-results、paper-milu、paper-hot3d-results、paper-egoplan-bench2、paper-comprecap-results、paper-vsi-bench-results、paper-ocrbench-v2-results、paper-medagentbench、paper-embodiedbench-results、paper-wmt24pp-results、paper-toolret-results、paper-full-duplex-bench-results、paper-medagentsbench-results。
+
 ## 2026-12-30 · 核实论文披露日第 3 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-musr-results、paper-followbench-results、paper-financemath-results、paper-gpqa-results、paper-gaia-results、paper-vbench-results、paper-vstar-bench-results、paper-webvoyager-results、paper-colosseum-results、paper-locomo-results、paper-kormedmcqa、paper-humanoidbench-results、paper-jailbreakbench-results、paper-ruler-results、paper-osworld、paper-stark-results、paper-industryor-results、paper-detailcaps-4870-results、paper-or-bench-results、paper-afrimmlu-results、paper-crag-results、paper-ctibench-results、paper-test-of-time-results、paper-agentdojo-results、paper-cv-bench-results。
