@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 1 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-charades-results、paper-sciq-results、paper-r2r-results、paper-tum-vi-results、paper-textvqa-results、paper-social-iqa-results、paper-publaynet-results、paper-clinc150-results、paper-anli-results、paper-alfred-results、paper-banking77-results、paper-path-vqa-results、paper-chime-6-results、paper-euroc-mav-results、paper-medqa-results、paper-rxr-results、paper-hover-results、paper-mtedx-results、paper-suctionnet-1billion-results、paper-spgispeech-results、paper-aishell-4-results、paper-nisqa-speech-quality-corpus-results、paper-gigaspeech-results、paper-robomimic-results、paper-finqa。
+
 ## 2026-12-30 · 核实报告披露日第 1 组（14 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。核对原始 PDF 首页、文章署名日期或文章发布时间元数据。Kimi K3.1 Pro 见 https://www.kimi.ai/blog/ 技术文章索引。 变更文件（省略 .json）为 organizer-aa-paperpusher-results、vendor-cryoanalysisbench-results、official-cve-rediscovery、organizer-frontierml-synthetic-sciences-results、official-kimi-business-operation、official-kimi-financial-modeling、official-kimi-financial-research、official-kimi-hallu-bench、kimi-k31-osworld-2-1、official-putnam-2026、organizer-six-easy-tasks-results、organizer-spreadsheetbench-v2-verified-results、kimi-retest-xdev-bench-hard、official-xdev-bench-hard。
