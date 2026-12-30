@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 8 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-beyondarena-results、paper-switchlingua-results、paper-robodojo-results、paper-voxenes-2026-results、paper-inferencebench-results、paper-handbook-md-results、paper-labbench2-results、paper-rle-bench-results、paper-ffasr-leaderboard-results、paper-compmat-bench-results、paper-ke-semanticvad-bench-results、paper-smart-turn-bench-results、paper-humanitys-sixth-sense-results、paper-roboquest-results、paper-opendecisions-results、paper-embodied-playground、paper-embodiedlab-results、paper-rtaste-results、paper-memharmbench-results、paper-dexarena-results、paper-safe-teen-results、paper-culturalcrosswords-results、paper-everydaybench、paper-medguardbench-results、paper-posteriorbench-transluce-results。
+
 ## 2026-12-30 · 核实论文披露日第 7 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-wild-omnidocbench-results、paper-mdpbench、paper-cua-world、paper-speed-bench-results、paper-bankertoolbench-results、paper-linuxarena-results、paper-mmeb-v3、paper-sparkle-bench-results、paper-mls-bench-results、paper-benchcad-results、paper-exploitgym-results、paper-strable-results、paper-eva-bench-results、paper-exploitbench-results、paper-saas-bench-results、paper-omni-streaming-eval-results、paper-voices-in-the-wild-bench-results、paper-finebench、paper-vla-replica-results、paper-agents-last-exam-results、paper-simple-embodied-results、paper-weavebench-results、paper-coffeebench-results、paper-mortarbench-results、paper-osworld-2。
