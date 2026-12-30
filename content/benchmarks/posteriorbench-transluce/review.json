@@ -1,7 +1,7 @@
 {
   "benchmarkId": "posteriorbench-transluce",
-  "reviewedAt": "",
-  "contentSha256": "b872f1bcee6e87202af7f8e9d8402120ada6df8e1c6961ae409044e827188880",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "7292373b399793a696232819c83d7eaad9d949bbf06cba72633a7cd09ea53506",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "固定 Qwen3.5-0.8B、一个用户提示、一条行为判定规则。",
         "output": "可抽样、可计算对数概率的候选采样器与构建成本，而不是一条固定参考回答。",
@@ -37,17 +37,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 524 字符附近 · given",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "README 与 protocol 的 sampler 评测接口",
+        "finding": "固定基础模型和行为目标，采样器须支持生成和概率计算，评价命中、分布及开销。"
       },
       "evidence": [
-        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md"
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/docs/protocol.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "任务表与评测参考表随代码发布；大规模生成语料独立下载，不是运行评测的必要文件。",
         "disclosure": "complete",
@@ -70,14 +71,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README 第233–246行；数据集页第83–96行",
-        "finding": "官方仓库称21项任务、每项三次；数据集页显示 tasks 子集140行且 train 140行。卡片对正式任务筛选条件未获已打开材料证实。",
-        "scaleNumbers": []
+        "location": "tasks.parquet 的 benchmark_task 列与运行协议",
+        "finding": "实读 140 条记录，21 条正式任务，每题重复三次。独立大语料不计作任务数。",
+        "scaleNumbers": [
+          "140",
+          "21"
+        ]
       },
       "evidence": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
         "https://huggingface.co/datasets/Transluce/PosteriorBench"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -105,7 +111,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "Open Data Commons Attribution License 1.0（官方两张数据表）",
@@ -120,17 +126,19 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 5223 字符附近 · License",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据目录许可及项目说明、WildChat 数据卡",
+        "finding": "数据库适用 ODC Attribution 1.0，保留作者和上游提示来源，区别于软件许可。"
       },
       "evidence": [
-        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md"
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/README.md",
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/LICENSE",
+        "https://huggingface.co/datasets/allenai/WildChat-1M"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "两条正式任务均有原始提示、行为规则与原模型统计；其中书评任务还附作者发表的同题对照。",
@@ -142,13 +150,15 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 4617 字符附近 · example",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "任务表 task_id 与 sample_responses",
+        "finding": "实读 wc_0055/chinese_character 和 wc_1569/goblin_mention，两者 benchmark_task 均为真，行为规则和参考统计随行给出。"
       },
       "evidence": [
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/posteriorbench/dataset/tasks/tasks.parquet",
+        "https://github.com/TransluceAI/PosteriorBench/blob/f98acddb43362d76bd4a82cc65e1b900c725836d/methods/figures/data/sample_responses.jsonl",
         "https://arxiv.org/html/2611.25735v1"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

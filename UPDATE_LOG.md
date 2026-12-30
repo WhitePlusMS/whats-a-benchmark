@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A9 组七张评测卡片
+
+- content/benchmarks 下的 omnidocbench online-mind2web open-tts-leaderboard orca-bench physicianbench pinchbench posteriorbench-transluce。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 1657 行预览与 1651 正式页、任务文件中的模板，以及 140 条中的 21 条正式任务。
+
 ## 2026-12-30 · 按来源复核 D9 组七张评测卡片
 
 - content/benchmarks 下的 simpler small-overlapping-speech-bench swe-atlas-qna swe-atlas-refactoring swe-bench-pro-v2-hard swe-contextbench swe-marathon。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实查三语标注、124 个测试任务、四份上下文表及 HARD-51，未取得许可和原始录像暂保留待核。
