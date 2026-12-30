@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A4 组七张评测卡片
+
+- content/benchmarks 下的 chartqapro clinseek-bench codeactionbench comprecap contractnli critpt-v2 culturalriddles。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 ChartQAPro 原报告、123 份合同以及 6291 个谜面和作答表等，七张均完成。
+
 ## 2026-12-30 · 复核 D3 组原始分片、任务与许可范围
 
 - content/benchmarks 下的 agentehr-bench anli atlas-finance automationbench-aa autoresearchexam bright calvin。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。重算 BRIGHT 十二分片，核对 ANLI 三轮记录、CALVIN、金融表、点云和临床数据访问条件。五张保留授权或版本问题。
