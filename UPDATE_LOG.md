@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C12 组七张评测卡片
+
+- content/benchmarks 下的 real-bench realsi rle-bench roboarena robocasa robodojo roboeval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 RoboDojo 视频及轨迹和 RoboEval 的演示许可，历史链接或授权未核实的字段保留原因。
+
 ## 2026-12-30 · 按来源复核 C14 组七张评测卡片
 
 - content/benchmarks 下的 agentharm aloha apex-agents-1-1 audio-decision-bench biomysterybench cve-rediscovery cybench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 ALOHA 两份分片摘要、音频首条和受控任务公开元数据。保留无法取得的版本证据和未核实例。
