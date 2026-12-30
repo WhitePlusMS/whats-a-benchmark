@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核查 C3 组数学、语音及浏览器评测
+
+- content/benchmarks 下的 u-math vals-finance-index video-mme-v2 voice-code-bench vstar-bench webarena-verified xdev-bench-hard。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实核 U-MATH 的 1100 行、VoiceCodeBench 录音及实体数量，核查 WebArena 两份清单等，七份记录通过。
+
 ## 2026-12-30 · 核查 B3 组软件、税表及工具任务
 
 - content/benchmarks 下的 swe-clar sweep-bench taxcalcbench terminal-bench-4 toolathlon-verified toolret toolsandbox。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对两份 SWEEP 视频和固定终端任务清单，订正 taxcalcbench/samples.json 的 W2 节选说明，保留原始值。

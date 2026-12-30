@@ -1,7 +1,7 @@
 {
   "benchmarkId": "video-mme-v2",
-  "reviewedAt": "",
-  "contentSha256": "4df7b0325370242d6e4be9f66028a269cdb0f4a015abd11c2851141d4c800cfb",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "be7a6eb1e88cb8901657de528706558f386e0facff218c16a25dd8f5c33494bf",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,23 +26,25 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "input": "官方逐题脚本每次输入视频采样帧和一道选择题，同视频四题在评分时成组。字幕可拼接或按时间插入。论文按模型和设置选用字幕、语音转写或原始音频，部分模型直接输入视频。",
+        "input": "每次提供一道选择题和视频内容。官方评测把同组的四道相关题合并计分。",
         "output": "逐题选择 A–H；推理设置另要求输出推理以及可提取的最终选项。",
-        "environment": "区分只用视频帧、拼接字幕、按时间穿插字幕、直接音频和是否启用推理。不同设置的成绩不宜混比。",
+        "environment": "区分纯视觉、使用字幕或原始音频以及是否开启推理等设置。不同设置的成绩不宜直接混比。",
         "sourceUrls": [
-          "https://github.com/MME-Benchmarks/Video-MME-v2"
+          "https://github.com/MME-Benchmarks/Video-MME-v2",
+          "https://arxiv.org/html/2604.05015"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 仓库 Evaluation Pipeline，行 241–270、428",
-        "finding": "支持视频帧、可选字幕及推理提示；标准输出 A–H 单字母，推理模式要求 Final Answer。仓库也记录原始音频用于部分模型，但四题组作为单一输入的细节未完全证实。"
+        "location": "Video-MME-v2 的 Evaluation Pipeline 问题模板、四题分组说明及论文评测设置。",
+        "finding": "常规模板要求选择 A–H 中的字母，推理模板另要求 Final Answer。结果表区分纯视频帧和额外字幕或音频，计分按四题成组。"
       },
       "evidence": [
-        "https://github.com/MME-Benchmarks/Video-MME-v2"
+        "https://github.com/MME-Benchmarks/Video-MME-v2",
+        "https://arxiv.org/html/2604.05015"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -121,7 +123,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "prohibited",
         "license": "HF 数据卡标 MIT，但官方仓库禁止未经事先许可复制、分发、发布数据集的任何部分；视频版权属于原权利人。",
@@ -135,13 +137,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 卡片确错",
-        "finding": "作者仓库 Evaluation Pipeline 的常规与推理提示各次只放一道选择题，论文 v1 §3.3 在评测时再按同视频四题的正确性联合计分。当前输入描述把一组四题写成模型的单次输入。固定 Parquet 核对为 3,200 行，字段与卡片一致。4 月 7 日是作者的项目发布公告日，论文 v1 页眉写 4 月 6 日；卡片采用前者。固定 HF 数据卡的 MIT 标记与作者仓库的限制均已在现卡列出，未据此判断整体再发布权。"
+        "location": "项目仓库版权与许可段落；HF 数据修订 6e4bebb 的 License 栏。",
+        "finding": "HF 标记 MIT，但官方仓库明确声明视频归原权利人，未经预先批准不可复制、分发或发布数据集全部或部分。本站采用仓库文中的限制。"
       },
       "evidence": [
-        "https://github.com/MME-Benchmarks/Video-MME-v2"
+        "https://github.com/MME-Benchmarks/Video-MME-v2",
+        "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2/tree/6e4bebb03202e1ddbf3d37703e560e51c5aa2d64"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
