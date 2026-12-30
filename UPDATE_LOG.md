@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 将三份逐帧核验结论归入各卡样例字段
+
+- content/benchmarks 下的 behavior-1k calvin rlbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。上次提交只记录检查步骤，本次将对应样例结论与原件引用写入三张卡的审核文件，复用字段仍待核。
+
 ## 2026-12-30 · 核实 RoboVQA 官方分片与镜像范围
 
 - content/benchmarks 下的 robovqa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照官方目录中 175 份训练、9 份验证分片，核实十类任务与镜像的一百份视频分卷和六份 JSON。
