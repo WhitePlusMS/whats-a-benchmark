@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 复核 A2 组语音、文档、检索与推理任务
+
+- content/benchmarks 下的 full-duplex-bench gdp-pdf global-mmlu harvey-lab-aa-v1-1 hle-diamond hotpotqa hover。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 NOAA 历史 PDF 与当前版本。核实 HotpotQA 7405 行分片和 HLE Diamond 受控条件等。
+
 ## 2026-12-30 · 核对 C2 组七项评测的原始来源与样本
 
 - content/benchmarks 下的 medcode memoryarena metr-time-horizon minimax-code-plus-plus mka mlcr-aa mobileworld。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 METR 日志、MiniMax 报告和 MKA 元数据及样例，七份完整核验通过。
