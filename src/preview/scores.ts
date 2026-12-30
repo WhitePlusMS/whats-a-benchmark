@@ -27,12 +27,23 @@ export function rowsFor(sheet: ScoreIndexEntry, metricId: string) {
     direction === "lower" ? a.value - b.value : b.value - a.value,
   );
 }
+const primaryMetrics: Record<string, string> = {
+  "weatherbench-2": "rmse",
+  scicode: "subproblemPass@1",
+  "aime-2025": "pass@1",
+  "gpqa-diamond": "pass@1",
+  healthbench: "lengthAdjusted",
+  hle: "textAccuracy",
+  ifbench: "pass@1",
+  "math-500": "scoreAA",
+  "mmlu-pro": "pass@1",
+};
 export function metricsFor(sheet: ScoreIndexEntry) {
   const metrics = new Map<string, Row>();
   for (const row of sheet.rows) {
     if (!metrics.has(row.metricId)) metrics.set(row.metricId, row);
   }
-  const primary = sheet.rows[0]?.benchmarkId === "weatherbench-2" ? "rmse" : sheet.primaryMetricId;
+  const primary = primaryMetrics[sheet.rows[0]?.benchmarkId] ?? sheet.primaryMetricId;
   return [...metrics.values()].sort(
     (a, b) => Number(b.metricId === primary) - Number(a.metricId === primary),
   );

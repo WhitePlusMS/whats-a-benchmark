@@ -439,6 +439,27 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.deepEqual(subsetOptions(entries), [], id);
     assert.equal(entries.length, count, id);
   }
+  for (const [id, metricId, count] of [
+    ["aime-2025", "pass@1", 270],
+    ["gpqa-diamond", "pass@1", 632],
+    ["healthbench", "lengthAdjusted", 48],
+    ["hle", "textAccuracy", 686],
+    ["ifbench", "pass@1", 452],
+    ["math-500", "scoreAA", 203],
+    ["mmlu-pro", "pass@1", 349],
+  ] as const) {
+    const sheet = byBenchmark.get(id)!;
+    assert.equal(metricsFor(sheet)[0].metricId, metricId);
+    const raw = sheet.rows.filter((r) => r.metricId === metricId);
+    assert.equal(inSubset(raw, subsetOptions(raw)[0]).length, count, id);
+  }
+  const competition = byBenchmark.get("smt-comp")!;
+  assert.equal(subsetOptions(rowsFor(competition, "winner")).length, 5);
+  assert.ok(inSubset(rowsFor(competition, "contribution"),
+    "incremental · 2026 · Parallel Performance").length > 1);
+  const earth = byBenchmark.get("earth-bench")!.rows.filter((r) => r.metricId === "accuracy");
+  assert.deepEqual(subsetOptions(earth).slice(0, 2), ["Auto-Planning", "Instruction-Following"]);
+  assert.equal(metricsFor(byBenchmark.get("scicode")!)[0].metricId, "subproblemPass@1");
   const humanoid = rowsFor(byBenchmark.get("humanoidbench")!, "average");
   assert.equal(inSubset(humanoid, "walk").length, 3);
   assert.equal(subsetOptions(byBenchmark.get("locomo")!.rows).length, 2);

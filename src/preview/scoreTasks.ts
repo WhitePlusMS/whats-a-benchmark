@@ -6,6 +6,20 @@ function task(row: Row) {
   const subset = c?.subset ?? "";
   const parts = subset.split(" · ");
   switch (row.benchmarkId) {
+    case "smt-comp":
+      return [
+        c?.framework,
+        c?.datasetVersion,
+        row.metricId === "winner" ? "Winners" : parts[0],
+      ].join(" · ");
+    case "hle":
+      if (subset === "HLE (Text-only)") return "text-only";
+      if (subset === "HLE-Full (w/ tools)") return "Full w/ tools";
+      return subset === "HLE-Full" ? "Full" : subset;
+    case "earth-bench":
+      return subset || c?.framework || "";
+    case "countbenchqa":
+      return ["224px", "448px"].includes(subset) ? "Table 1" : "Table 4";
     case "weatherbench-2":
       return parts.slice(0, 4).join(" · ");
     case "aa-agentperf":
@@ -53,6 +67,10 @@ function task(row: Row) {
     case "dataanalyticsbench":
     case "dual-arm-sim":
     case "edacc":
+    case "hot3d":
+    case "show3d":
+    case "locomujoco":
+    case "sol-execbench":
     case "manipulationnet":
     case "sugarcrepe":
     case "mmsi-bench":
@@ -61,12 +79,7 @@ function task(row: Row) {
     case "libero":
       return "";
     default:
-      return [
-        row.benchmarkId === "smt-comp" && c?.framework,
-        c?.datasetVersion,
-        subset,
-        c?.language,
-      ]
+      return [c?.datasetVersion, subset, c?.language]
         .filter(Boolean)
         .join(" · ");
   }
@@ -74,6 +87,11 @@ function task(row: Row) {
 export function displayName(row: Row) {
   const subset = row.conditions?.subset;
   switch (row.benchmarkId) {
+    case "smt-comp":
+      return [
+        row.subject.name,
+        row.metricId === "winner" ? subset : subset?.split(" · ").at(-1),
+      ].join(" · ");
     case "edacc":
       return [row.subject.name, row.conditions?.datasetVersion].join(" · ");
     case "graspnet-1billion":
@@ -98,6 +116,11 @@ export function displayName(row: Row) {
     case "semianalysis-agentx":
     case "squad":
     case "viewspatial-bench":
+    case "hot3d":
+    case "show3d":
+    case "locomujoco":
+    case "sol-execbench":
+    case "countbenchqa":
     case "locomo":
     case "big-bench-audio":
       return [row.subject.name, subset].filter(Boolean).join(" · ");
@@ -114,10 +137,18 @@ const initialTask: Record<string, string> = {
   "ztts2-eval": "clean · ALL",
   "vsi-bench": "VSI-Bench",
   "sierra-mu-bench": "overall",
+  "aime-2025": "AIME I + II",
   "robochallenge-table30-v2": "Overall",
 };
 export function subsetOptions(rows: readonly Row[]) {
-  const options = [...new Set(rows.map(task))];
+  // 复测论文的表 12、13 与原论文同存时，原论文的任务在前。
+  const original = new Set<string>();
+  const retest = new Set<string>();
+  for (const row of rows) {
+    const group = row.batchId.endsWith("-codex-agents") ? retest : original;
+    group.add(task(row));
+  }
+  const options = [...new Set([...original, ...retest])];
   if (options.length < 2) return [];
   const id = rows[0].benchmarkId;
   const first =

@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-30 · 核对榜单分项和首图来源
+
+- src/preview/scoreTasks.ts 调整 SMT-COMP 各赛道的 Winners 和 Performance 表，贡献表的 Division 保留在行内。拆分 Earth-Bench 的 AP 与 IF 列，原始实验先于另文复测展示。CountBenchQA 按表 1、4，HOT3D、SHOW3D、LocoMuJoCo 和 SOL-ExecBench 保留同一指标下各行的设置。HLE 合并明确同义的标签，未注明条件的结果不擅自归类。
+- src/preview/scores.ts 修正 SciCode、AIME 2025、GPQA Diamond、HealthBench、HLE、IFBench、MATH-500 和 MMLU-Pro 的默认指标。使用已收录的统一测评列，各厂商的其他指标仍能切换查看。本站展示优先级不代表评测主办方背书。
+- tests/evaluation-scores.test.ts 增加分组、默认指标和记录数检查。新增 SCORE_GROUPS.csv，列出 867 个有成绩评测的代表来源、原表定位、默认指标和核对方式。MODEL_SCORE_STANDARD.md 记录证据范围和局限。88 项专项核对，779 项自动匹配。自动命中不能当作逐页确认。
+- 本地成绩测试 33 项、类型检查通过。构建验证 877 项内容、951 个静态页面及 404，Chrome 通过 4 个成绩相关用例。最后调整默认指标后另对 12 个详情页检查实际渲染条数，成绩原始文件未改。
+
 ## 2026-12-30 · 区分原榜的行标记和任务切换项
 
 - 从 src/preview/scores.ts 提取 src/preview/scoreTasks.ts，集中维护原榜分项、默认项与行名。EvalPlus 对话标记、SQuAD 单模型和集成、ViBench 两版结果、EdAcc 版本、Dual-Arm 的重测说明等按原表同图展示。LoCoMo 依表 2、3 切换，HumanoidBench 同一任务的不同训练步数放回同图，GraspNet 同一相机和类别的论文与仓库行同图。μ-bench 先展示综合项，DAI-ASR-I18N 优先已收录的 v1.6 全集，Table30 V2 将总表与具体任务区分。
