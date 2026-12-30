@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · Workspace-Bench Lite 任务图本地预览
+
+- 在 `content/benchmarks/workspace-bench-lite/assets/images/workspace-bench-figure-5.png` 保存论文 v1 的 Figure 5 原图，帮助读者对照任务 107 的文件依赖和评分细则。
+- 同目录 `samples.json` 通过已有图片组件展示原图，补充中文替代文本、含评分参考的图注、作者、来源和 CC BY 4.0 许可。保留原题节选，支持点击放大。
+- 同目录 `benchmark.json` 和 `review.json` 同步原图使用范围并重新核对内容指纹。独立工作区附件不在转载范围内，未修改其他卡片或成绩。
+
 ## 2026-12-30 · 通过原版任务清单核对论文图示编号
 
 - content/benchmarks 下的 medagentbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补充作者固定提交，匹配论文图 2(a) 对应的任务 ID。未复制病例信息，权利范围继续待核。
