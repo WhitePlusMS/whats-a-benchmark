@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 复核微软 MAI 三个留出集的 11 项缺口
+
+- content/benchmarks 下的 mai-held-out-math mai-held-out-qa mai-held-out-stem。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按原始技术报告区分汇总成绩与题文公开状态，未将报告可访问推断为题库可下载或获得转载许可。
+
 ## 2026-12-30 · 核实 DAYJOB 金融、法律及税务 3 张卡片的 10 项缺口
 
 - content/benchmarks 下的 dayjob-finance dayjob-law dayjob-tax。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。读取三份固定版数据卡、七份任务指令和七份评分配置，逐项比对样例原委托及 12 条评分节选，独立计数每题标准，移除缺乏直接依据的 test 划分说法。
