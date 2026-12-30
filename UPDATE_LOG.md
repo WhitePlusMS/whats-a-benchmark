@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 交叉核对 FEV 数据许可及两份公开任务记录
+
+- content/benchmarks 下的 fev-bench hle when2call。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按数据卡与 BEA 声明核对权利范围，复查 HLE 题量变化和 When2Call 排除记录，HLE 样例待核。
+
 ## 2026-12-30 · 复核 B 组模型卡与公开推理案例
 
 - content/benchmarks 下的 agentehr-bench conceptual-reasoning-index。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。交叉核实 Common 和 Rare 的 F1 指标及 setting030 两行评分。
