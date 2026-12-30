@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 固定四份可核验的正式发布包
+
+- content/benchmarks 下 Ladder、FEV Text、ParseBench 2、OOLONG Pairs 的成绩文件引用正式版本。对照 GitHub Release 的 published_at，分别核对 README、两份 CSV、榜单 CSV 和报告共五份文件，确认与此前来源逐字节一致。仅记录所引发布包的公开日，无提交日期回填。
+
 ## 2026-12-30 · 核对 13 份 DeepSeek 公告图表与 J-tau 修订版
 
 - content/benchmarks/*/evaluations 的 V3.2-Exp 八表、V3.1 四表和 R1-0528 的 Aider 改引带有对应实测数据的官方公告，V3.1 另标明模型卡配置版本。J-tau telecom 根据文首明确的实施修订说明和新版 16 项分数改引 8 月 17 日，去掉过期的待核提示。其余无法覆盖全部列的公告未套用。
