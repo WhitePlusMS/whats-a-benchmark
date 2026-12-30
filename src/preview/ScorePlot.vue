@@ -203,6 +203,12 @@ function download() {
   text.setAttribute("font-size", "16");
   text.textContent = props.caption;
   chart.prepend(text);
+  const evidence = document.createElementNS("http://www.w3.org/2000/svg", "desc");
+  evidence.textContent = [...new Set(props.rows.flatMap(row => row.replay ? [row.batchId, row.replay.from] : [row.batchId]))].map(id => {
+    const { source, coverage, notes } = props.sheet.batches[id];
+    return [source.publisher, source.publishedAt, source.url, source.locator, coverage, notes].filter(Boolean).join(" · ");
+  }).join("\n");
+  chart.append(evidence);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
     new Blob([new XMLSerializer().serializeToString(chart)], {

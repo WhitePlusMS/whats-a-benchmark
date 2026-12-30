@@ -1,5 +1,6 @@
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 
+import { initialSubset, subsetOptions } from "./scoreTasks";
 export { displayName, subsetOptions, inSubset } from "./scoreTasks";
 
 export type Row = ScoreIndexEntry["rows"][number];
@@ -20,12 +21,54 @@ export const roles = {
   "vendor-retest": "厂商复测",
 };
 export function rowsFor(sheet: ScoreIndexEntry, metricId: string) {
-  const rows = sheet.rows.filter((r) => r.metricId === metricId);
+  return ordered(sheet.rows.filter((r) => r.metricId === metricId));
+}
+function ordered(rows: Row[]) {
   const direction = rows[0]?.direction;
   if (direction === "mixed") return rows;
   return rows.sort((a, b) =>
     direction === "lower" ? a.value - b.value : b.value - a.value,
   );
+}
+// 每个指标先按原表归属分开，任务顺序取自原文，最后才对图中的值排序。
+export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
+  const grouped = new Map<string, Row[]>();
+  for (const row of sheet.rows) {
+    if (row.metricId !== metricId) continue;
+    const id = sheet.batches[row.batchId].tableId ?? row.batchId;
+    const group = grouped.get(id);
+    if (group) group.push(row);
+    else grouped.set(id, [row]);
+  }
+  for (const row of sheet.replays ?? []) {
+    if (row.metricId === metricId && row.replay)
+      grouped.get(row.batchId)!.splice(row.replay.position - 1, 0, row);
+  }
+  const priority = { organizer: 0, independent: 1, paper: 2, vendor: 3, "vendor-retest": 4 };
+  const entries = [...grouped].map(([id, rows]) => {
+    const head = sheet.batches[id];
+    const source = head.source;
+    const modelCard = source.url.match(/^https:\/\/huggingface\.co\/(?!datasets\/|spaces\/)[^/]+\/([^/?#]+)/)?.[1];
+    const detail = head.name ?? modelCard ??
+      head.conditions?.subset ?? head.conditions?.framework ??
+      (rows.length === 1 ? rows[0].subject.name : undefined);
+    const label = [...new Set([source.publisher, detail, source.publishedAt])].filter(Boolean).join(" · ");
+    const subsets = subsetOptions(rows);
+    const initial = initialSubset(rows, subsets);
+    return { id, label, head, subsets, initial, rows: ordered(rows) };
+  });
+  const labels = entries.map(e => e.label);
+  for (const entry of entries) {
+    if (labels.indexOf(entry.label) !== labels.lastIndexOf(entry.label))
+      entry.label += " · " + roles[entry.head.source.kind];
+  }
+  // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
+  function order({ id, head }: typeof entries[number]) {
+    if (id === "plotly-dataanalyticsbench-full-20261222" || id === "organizer-frontierrsi-v1-1-results") return -1;
+    if (id.endsWith("-codex-agents")) return 5;
+    return priority[head.source.kind];
+  }
+  return entries.sort((a,b) => order(a) - order(b));
 }
 const primaryMetrics: Record<string, string> = {
   "weatherbench-2": "rmse",
@@ -81,7 +124,7 @@ export function context(r: Row) {
     r.confidenceInterval &&
       "置信区间 " + r.confidenceInterval.map(scoreNumber).join("–"),
     settings(r),
-    r.configuration,
+    r.conditions?.configuration?.join(" · "),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -92,7 +135,7 @@ export function evidenceLinks(row: Row) {
 export function rowNotes(row: Row) {
   return row.notes
     ?.split("；")
-    .filter((note) => !note.includes("https://") && !note.trim().startsWith("配置 "))
+    .filter((note) => !note.includes("https://"))
     .join("；");
 }
 const units: Record<string, { label: string; suffix: string }> = {
