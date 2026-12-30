@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D9 组七张评测卡片
+
+- content/benchmarks 下的 simpler small-overlapping-speech-bench swe-atlas-qna swe-atlas-refactoring swe-bench-pro-v2-hard swe-contextbench swe-marathon。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实查三语标注、124 个测试任务、四份上下文表及 HARD-51，未取得许可和原始录像暂保留待核。
+
 ## 2026-12-30 · 按来源复核 C6 组七张评测卡片
 
 - content/benchmarks 下的 time-series-time toto vibe-code-bench-v1-1 vibe-code-bench-v1-1-1 vibench-2 vibeprevisbench vidore-v3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对时序、视频与检索等评测，两版 Vibe Code 的公开 Gist 转载许可仍待确认。

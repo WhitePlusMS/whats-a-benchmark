@@ -1,7 +1,7 @@
 {
   "benchmarkId": "swe-atlas-qna",
-  "reviewedAt": "",
-  "contentSha256": "7e5ab91637d50f2f54b2f39d31da256e5bacc2ec657196beddd8564a28a3bcd7",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "e0e3bb0053c5add2eca5fe8e108989c1e21d7316dab1f09211b77f2918e21698",
   "results": [
     {
       "field": "officialDefinition",
@@ -46,7 +46,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "原版与 AA 评分版是同 124 题、同仓库与固定 commit；AA 在 1,306 项 rubric 中改写 127 项，并保留 original_title 和 change 以便逐项对照。",
         "disclosure": "partial",
@@ -79,18 +79,25 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · Scale数据卡第70–77、192–198行；AA卡第143、246–252行",
-        "finding": "原版官方页确认 test 共124题、11仓库；AA页面也列124行。AA版本与原版逐题相同有说明，但指定固定提交的逐条数据未能直接核实。",
-        "scaleNumbers": []
+        "location": "原版和 AA 两个固定分片",
+        "finding": "实数 124 个任务，repository_url 去重为 11 个仓库。",
+        "scaleNumbers": [
+          "124",
+          "11"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
+        "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA",
+        "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FSWE-Atlas-QnA&config=default&split=test&offset=0&length=1",
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md",
+        "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA/blob/fcdc7f8a9814e4c678c9a66d938d57afd67bc335/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/data/test-00000-of-00001.parquet"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -103,15 +110,18 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · swe-atlas-qna / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "AA 数据卡与预览",
+        "finding": "两个版本都能公开读取测试记录。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FSWE-Atlas-QnA&config=default&split=test&offset=0&length=1",
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "AA 固定版本明确声明 Apache-2.0（与上游相同），附 LICENSE 与 NOTICE。",
@@ -126,17 +136,19 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 606",
-        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "AA 版本的 NOTICE 和 LICENSE",
+        "finding": "NOTICE 明确 Scale 原作及 AA 修订为 Apache 2.0，并附归属。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md",
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/NOTICE",
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/LICENSE"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "同一套 Grafana 实例展示原题和参考答案中的稀疏矩阵结果，并对比同一条 rubric 的 Scale 与 AA 措辞。",
@@ -148,13 +160,15 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 548 字符附近 · preview",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "对照两个版本的 6905333b74f22949d97ba9b6",
+        "finding": "同属 grafana/grafana，两份对应参考答案均 10804 字符，按任务号比对。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA/blob/fcdc7f8a9814e4c678c9a66d938d57afd67bc335/data/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/data/test-00000-of-00001.parquet",
         "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA/blob/1f28d51b6e191e9f2bfdc22b09d92eecdab6654e/README.md"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
