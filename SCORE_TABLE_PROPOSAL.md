@@ -1,6 +1,6 @@
 # 原始榜单与成绩存储方案
 
-R5 · 主线程与侧线程共同接受的试点设计。现行 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md) 继续有效。本文是设计稿，未变更数据格式或发布规则。
+R5 · 设计评审原稿。以下数字和试点边界均为实施前记录。实施后以 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md) 为准，阶段记录见 [UPDATE_LOG.md](UPDATE_LOG.md)。
 
 **裁决：先保住每次测量，再谈完整还原每一张表。** 首轮仅试验 6 份文件中实验配置和运行证据的无损整理。原表关联、历史选择和自动排名不进入首轮。暂时接受部分原表只能通过出处看全，页面和导出都必须说清缺口。
 

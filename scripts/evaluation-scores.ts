@@ -151,7 +151,6 @@ type ScoreRow = z.infer<typeof details> & {
   direction: Metric["direction"];
   conditions?: Conditions;
   notes?: string;
-  configuration?: string;
   runId?: string;
   comparisonGroup?: string;
   subject:
@@ -287,21 +286,6 @@ export function projectEvaluationScores(
         row.conditions ?? {},
         location,
       );
-      // 补充配置影响可比性，原表别名和证据链接不影响分组。
-      const settings =
-        conditions.configuration ??
-        [
-          ...new Set(
-            row.notes
-              ?.split("；")
-              .map((part) => part.trim())
-              .filter((part) => part.startsWith("配置 "))
-              .map((part) => part.slice(3).trim())
-              .filter(Boolean),
-          ),
-        ].sort();
-      if (settings.length) conditions.configuration = settings;
-      const configuration = settings.join(" · ");
       for (const [metricId, input] of Object.entries(row.values)) {
         const metric = metricDefinitions.get(metricId);
         if (!metric)
@@ -344,7 +328,6 @@ export function projectEvaluationScores(
           ...(Object.keys(conditions).length && { conditions }),
           ...(row.notes && { notes: row.notes }),
           ...(row.runId && { runId: row.runId }),
-          ...(configuration && { configuration }),
           ...(metric.direction !== "mixed" && {
             comparisonGroup: JSON.stringify([batch.id, metricId, conditions]),
           }),

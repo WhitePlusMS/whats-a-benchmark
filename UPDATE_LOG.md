@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 删除配置备注解析与重复投影
+
+- 阶段 6。scripts/evaluation-scores.ts 只读结构化条件，去除重复配置字符串。src/preview/scores.ts、scoreTasks.ts 按需格式化条件，备注恢复完整呈现。tests/evaluation-scores.test.ts 验证备注不能改变身份，36 项通过。MODEL_SCORE_STANDARD.md 与 SCORE_TABLE_PROPOSAL.md 明确现行规则和设计原稿边界。阶段 5 最终新增 253 个披露日期（239 份论文和 14 份报告），其余 494 份仍留空。内容校验通过 877 卡、1,212 样例、22 报告。
+
 ## 2026-12-30 · 核实论文披露日第 10 组（14 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-elaipbench-codex-agents、paper-financemath-codex-agents、paper-gisa-codex-agents、paper-industryor-codex-agents、paper-insightbench-codex-agents、paper-matscibench-codex-agents、paper-medagentsbench-codex-agents、paper-mortarbench-codex-agents、paper-multihiertt-codex-agents、paper-scitab-codex-agents、paper-sstqa-codex-agents、paper-stark-codex-agents、paper-test-of-time-codex-agents、paper-agentforgetbench-results。

@@ -322,8 +322,11 @@ test("checks identifiers, complete metrics, duplicate and mirrored disclosures",
 });
 
 test("同一模型的不同上下文分组，改写来源或调整配置顺序不产生新测量", () => {
-  const wide = { ...row, notes: "配置 1M context；配置 v2" };
-  const narrow = { ...row, notes: "配置 272k context；配置 v2" };
+  const wide = { ...row, conditions: { configuration: ["1M context", "v2"] } };
+  const narrow = {
+    ...row,
+    conditions: { configuration: ["272k context", "v2"] },
+  };
   const rows = project({ ...table, rows: [wide, narrow] }).byBenchmark.get(
     "task",
   )!.rows;
@@ -334,13 +337,21 @@ test("同一模型的不同上下文分组，改写来源或调整配置顺序�
         ...table,
         rows: [
           wide,
-          { ...row, notes: "原表 A；配置 v2；配置 1M context；配置 v2" },
+          {
+            ...row,
+            conditions: { configuration: ["v2", "1M context"] },
+            notes: "原表 A",
+          },
         ],
       }),
     /duplicate measurement/,
   );
   assert.throws(
-    () => project({ ...table, rows: [row, { ...row, notes: "原表 B" }] }),
+    () =>
+      project({
+        ...table,
+        rows: [row, { ...row, notes: "原表 B；配置 不参与身份" }],
+      }),
     /duplicate measurement/,
   );
 });
@@ -381,7 +392,10 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(points.length, 2612);
   assert.ok(
     points.every(
-      (r) => r.notes?.includes("点位 ID ") && !r.runId && !r.configuration,
+      (r) =>
+        r.notes?.includes("点位 ID ") &&
+        !r.runId &&
+        !r.conditions?.configuration,
     ),
   );
   const runs = byBenchmark

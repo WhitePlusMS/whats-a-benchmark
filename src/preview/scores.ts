@@ -115,7 +115,7 @@ export function context(r: Row) {
     r.confidenceInterval &&
       "置信区间 " + r.confidenceInterval.map(scoreNumber).join("–"),
     settings(r),
-    r.configuration,
+    r.conditions?.configuration?.join(" · "),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -126,7 +126,7 @@ export function evidenceLinks(row: Row) {
 export function rowNotes(row: Row) {
   return row.notes
     ?.split("；")
-    .filter((note) => !note.includes("https://") && !note.trim().startsWith("配置 "))
+    .filter((note) => !note.includes("https://"))
     .join("；");
 }
 const units: Record<string, { label: string; suffix: string }> = {
