@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按原始数据卡存档补核 DAI-ASR-I18N 授权
+
+- content/benchmarks 下的 dai-asr-i18n。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实申请入口、录音禁止再分发以及评测代码的单独许可。
+
 ## 2026-12-30 · 按来源复核 A14 组七张评测卡片
 
 - content/benchmarks 下的 meta-world mieb-lite mujoco-playground robocasa365 robochallenge-table30-v2 robolab-120 robomimic。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。解析环境注册表、RoboCasa 任务目录和分片，核对 Table30 第 188 回合三相机文件。
