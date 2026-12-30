@@ -1,7 +1,7 @@
 {
   "benchmarkId": "spreadsheetbench-v2",
-  "reviewedAt": "",
-  "contentSha256": "2830fca064d3b9cebc1c1209468a589aea807886ee004159a6ba721950ffcc1e",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "6121879ef9782e00ada64a8cb30713196c5b02abc7efd8c055b68adb7e7d6bf0",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,24 +26,25 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "instruction 与 spreadsheet_path 指定的业务工作簿；只读挂载当题输入，golden_response_path 对应的黄金文件留给评分端。",
         "output": "写入该任务独立输出目录的 .xlsx 工作簿；可视化任务在工作簿内创建图表，评分端再导出图表图像。",
-        "environment": "固定 SWE-agent scaffold，最多 50 轮，使用 bash、view_xlsx 和 submit；评测前以 LibreOffice 重算工作簿。可视化导出需 Windows Excel/WPS COM，再由 GLM-4.6V 逐条判断。",
+        "environment": "按论文的 SWE-agent 设置使用 bash、view_xlsx 和 submit。可使用 LibreOffice 重算工作簿。图表可由 Windows 上的 Excel 或 WPS 导出，论文使用 GLM-4.6V 评判。",
         "sourceUrls": [
           "https://arxiv.org/html/2606.29955v1",
           "https://github.com/RUCKBReasoning/SpreadsheetBench-2"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文第69、96–100、128–153行；仓库README第177–193、215–269行",
-        "finding": "输入为自然语言指令和进行中的工作簿，黄金工作簿供比对；三类编辑加可视化任务。卡片所述只读挂载、目录隔离属运行实现，论文称实验为Docker沙箱、最多50轮。"
+        "location": "论文工具与评判说明、仓库工作簿及图表导出选项",
+        "finding": "工具用于读表、执行和提交，评分端使用参考工作簿。图表导出有不同平台选项，视觉裁判按论文设置说明。"
       },
       "evidence": [
-        "https://arxiv.org/html/2606.29955v1"
+        "https://arxiv.org/html/2606.29955v1",
+        "https://github.com/RUCKBReasoning/SpreadsheetBench-2"
       ],
-      "reason": "初审曾提出异议。尚不能据此判错。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -109,7 +110,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "unknown",
         "license": "官方仓库链接的 KAKA22/SpreadsheetBench-v2 数据卡声明 MIT；本站调试与图表两条题文可在该固定发布样例包中核对。官网财务建模片段尚未映射到数据包，网站图片和第三方工作簿不据此取得统一授权。",
@@ -127,17 +128,20 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "KAKA22 数据卡、样例压缩包及主页",
+        "finding": "数据卡标注 MIT，样例包含调试与可视化任务。主页财务示例的统一授权未证实，保留未知状态。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/blob/5a2215ed4121945ab09d8723df2995602090b042/README.md"
+        "https://github.com/RUCKBReasoning/SpreadsheetBench-2/blob/a7bdc2d358e052d35a94768e1f487c0d9e9c0011/README.md",
+        "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/blob/5a2215ed4121945ab09d8723df2995602090b042/README.md",
+        "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/resolve/5a2215ed4121945ab09d8723df2995602090b042/data_example_05_11.zip",
+        "https://spreadsheetbench.github.io/"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "3 条真实案例可在本站切换查看，原字段及数据入口保留。每条解析说明具体任务和取样范围；公开示例不代替完整题集。",
@@ -145,17 +149,21 @@
         "sourceUrls": [
           "https://spreadsheetbench.github.io/",
           "https://github.com/RUCKBReasoning/SpreadsheetBench-2",
-          "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"
+          "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2",
+          "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/resolve/5a2215ed4121945ab09d8723df2995602090b042/data_example_05_11.zip"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 3073 字符附近 · example",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "官网财务示例和样例包 Debugging、Visualization",
+        "finding": "官网有财务建模展示，固定归档含调试和图表题的独立 dataset.json，分开说明三个案例的来源。"
       },
       "evidence": [
-        "https://github.com/RUCKBReasoning/SpreadsheetBench-2"
+        "https://spreadsheetbench.github.io/",
+        "https://github.com/RUCKBReasoning/SpreadsheetBench-2",
+        "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2",
+        "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2/resolve/5a2215ed4121945ab09d8723df2995602090b042/data_example_05_11.zip"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

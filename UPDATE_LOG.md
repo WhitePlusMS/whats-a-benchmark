@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A6 组七张评测卡片
+
+- content/benchmarks 下的 scicode scienceagentbench-verified senior-swe-bench shopping-mmlu singlecellbench spreadsheetbench-v2 spreadsheetbench-v2-verified。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查两份 JSONL、三个归档和修订分片，区分论文 338 步和文件 341 步。
+
 ## 2026-12-30 · 按来源复核 C5 组七张评测卡片
 
 - content/benchmarks 下的 openvibeeval osworld-2-1 personal-superintelligence-index pope prbench programbench pusht。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张完整核验。OpenVibeEval 缺动态题面和授权，个人智能指数的方向和单位待核。
