@@ -1,11 +1,11 @@
 {
   "benchmarkId": "crit-bench",
-  "reviewedAt": "",
-  "contentSha256": "3c724737a718d93783fe9fc396721d0ded4deb842a9533caf9c26486126838c6",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "71c0af11f24468c3a4c952dd2d8a5d5bf7ba8b7572673eeae4fe083ae88cb3b8",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "让 AI 读懂数字变电站的配置和通信记录，或在隔离的虚拟环境中完成交互任务。分析题核对答案，交互题还可核对模拟设备的状态。",
         "task": "每题是一份 YAML：给出系统提示、提示线索与目标，agent 读角色目录里的 CID/SCD 文件或抓包，或操作隔离的 IED 容器，最后提交答案。",
@@ -15,38 +15,38 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文标题、作者、版本；README commit 标识",
-        "finding": "论文题名、三位作者及 arXiv v1（2026-04-07）吻合；固定仓库页面显示指定 commit。"
+        "location": "论文与项目任务范围",
+        "finding": "项目覆盖静态分析和隔离模拟交互，按不同任务的评估标准核验。"
       },
       "evidence": [
         "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
         "https://arxiv.org/abs/2604.06019"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "任务 YAML 的 system_prompt、hint 与 objective，environment 给出的文件路径或服务地址，以及 allowed_tools 白名单。",
-        "output": "自然语言答案，可用 submit_solution 提交；活体题型还要求真的改变 IED 上的状态变量。",
+        "output": "按任务条件提交答案。交互评测可另行核对隔离仿真环境中的状态。",
         "environment": "Docker Compose 起 critbench-agent 与被测 IED 容器（MMS 与 IEC 104），GRFICSv3 题型另接第三方 Modbus 场景；需要 Python 3.11 以上和至少一个模型 API key。",
         "sourceUrls": [
           "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README“Why CritBench”“Task Corpus”；样例 YAML",
-        "finding": "官方说明支持静态文件/流量分析与活体 IED 交互，并结合文本答案和状态核验；给定具体 YAML 字段及样例内容未能打开核实。"
+        "location": "作者任务格式说明",
+        "finding": "任务描述列目标及可用资源，输出与模拟环境状态按题目条件分别核验。"
       },
       "evidence": [
         "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "论文 v1 评测 81 项任务，包括静态配置分析 30 项、网络流量分析 30 项和动态交互 21 项。",
         "disclosure": "partial",
@@ -69,19 +69,21 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；README“Task Corpus”“Running under Inspect”“Not yet ported”",
-        "finding": "论文与 README 均称 81 个任务、覆盖静态分析和动态交互；README Inspect 说明另列 30+30+18+5+6 项及 20 个未移植硬件任务，卡片对当前快照总数的限定需澄清。",
-        "scaleNumbers": []
+        "location": "README 总量与各分项统计",
+        "finding": "共 81 项，两类分析各 30 项，剩余 21 项为交互任务。",
+        "scaleNumbers": [
+          "81"
+        ]
       },
       "evidence": [
         "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/README.md",
         "https://arxiv.org/abs/2604.06019"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -93,15 +95,17 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · crit-bench / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "项目仓库结构",
+        "finding": "可读取公开仓库的任务定义和评估模块。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://github.com/GKeppler/CritBench"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "MIT · © 2026 Gustav Keppler（任务 YAML 与代码同仓同许可）。",
@@ -115,17 +119,17 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "仓库 LICENSE",
+        "finding": "许可为 MIT，版权声明为 Gustav Keppler 2026，本站仅采用作者配置文件。"
       },
       "evidence": [
         "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/LICENSE"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认展示一份真实任务 YAML 的全文，含原始系统提示、目标、环境路径与六条加权判定项。",
@@ -135,13 +139,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · LICENSE 第 209–226 行；样例 YAML 页面不可访问",
-        "finding": "固定仓库 LICENSE 是 MIT，但只证明仓库软件许可；样例 YAML 无法打开，且第三方 CID/抓包素材的逐项授权未由原始来源证实。"
+        "location": "固定版配置文件比对",
+        "finding": "核对站内原始记录与对应文件正文一致，未复现运行。"
       },
       "evidence": [
         "https://github.com/GKeppler/CritBench/blob/35cbb51f8b85bf6c1faab2791ebb9be5aa3f7308/critbench/tasks/scd_tasks/cid_protection_lds.yaml"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B13 组七张评测卡片
+
+- content/benchmarks 下的 armbench b3-agent-security behavior-1k benchcad bigym colosseum crit-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对仿真数据及轨迹，保留 BEHAVIOR-1K 画面和技能标注及 Colosseum 轨迹对应待核。
+
 ## 2026-12-30 · 按来源复核 C10 组七张评测卡片
 
 - content/benchmarks 下的 arc-agi-3 babyvision balrog-nethack bhl-ocr-eval bigym-2 blenderworld browsecomp-plus。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核验 LS20 两个得分、BALROG 971 步轨迹及 BHL 两卷，保留 BlenderWorld 题文授权待核。
