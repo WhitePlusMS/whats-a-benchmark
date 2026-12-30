@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 回查 FLEURS、FRAMES 与四项 Frontier 评测的原始资料
+
+- content/benchmarks 下的 fleurs frames frontierfinance frontiermath frontierphysics frontierscience。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。匹配两行测试转写、三行 FRAMES 原始表，复查模型裁判、数学样题参考值、论文与数据声明及金融文件访问条件。
+
 ## 2026-12-30 · 区分 AA 端到端语音和视频编辑历史口径
 
 - content/benchmarks 下的 aa-speech-to-speech-index-v2-0 artificial-analysis-speech-to-speech-index aa-video-editing。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按版本核对，早期有声题量未核实，不借用新版结果。
