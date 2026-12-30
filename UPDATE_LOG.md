@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A8 组七张评测卡片
+
+- content/benchmarks 下的 frontier-memory frontiercs-2 gdp-xlsx gdpval-aa global-mmlu-lite grafana-o11y-bench graphwalks。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核研发、办公、运维与记忆评测的原始数据和展示范围。
+
 ## 2026-12-30 · 核对 B12 组并固定 Rapidata 样例来源
 
 - content/benchmarks 下的 nc-bench nisqa-speech-quality-corpus objectnav omniparsebench opendecisions prbench-legal rapidata-svg。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。纠正 ObjectNav 许可标注和 Rapidata 六条样例地址，原始内容不变，未确认的授权继续待核。
