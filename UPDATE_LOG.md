@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 3 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-musr-results、paper-followbench-results、paper-financemath-results、paper-gpqa-results、paper-gaia-results、paper-vbench-results、paper-vstar-bench-results、paper-webvoyager-results、paper-colosseum-results、paper-locomo-results、paper-kormedmcqa、paper-humanoidbench-results、paper-jailbreakbench-results、paper-ruler-results、paper-osworld、paper-stark-results、paper-industryor-results、paper-detailcaps-4870-results、paper-or-bench-results、paper-afrimmlu-results、paper-crag-results、paper-ctibench-results、paper-test-of-time-results、paper-agentdojo-results、paper-cv-bench-results。
+
 ## 2026-12-30 · 核实论文披露日第 2 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-contractnli-results、paper-scanqa、paper-chartqa、paper-repcount-a-results、paper-doclaynet-results、paper-bi-dexhands-results、paper-ocwcourses-results-retest、paper-ocwcourses-results、paper-vima-bench-results、paper-sqa3d-results、paper-armbench-results、paper-api-bank-results、paper-vendor-api-bank-results、paper-aloha-results、paper-pope-results、paper-toto-results、paper-optiguide-results、paper-bluex-results、paper-roborefit-results、paper-legalbench-results、paper-longbench、paper-rgb-rag-benchmark-results、paper-swe-bench-results、paper-geneval-results、paper-habitat-3-results。
