@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B6 组七张评测卡片
+
+- content/benchmarks 下的 suctionnet-1billion sudo-l7 svgbench tau-banking-voice-aa tau-voice-2-0-aa tau3-banking terminal-bench-4-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 SuctionNet 标签数量、场景图和 SVGBench 原始提示授权待核，其余五张已解。
+
 ## 2026-12-30 · 按来源复核 D5 组七张评测卡片
 
 - content/benchmarks 下的 r2r-vlnce razavi-bench relarena-alpha rlbench roboeval-bimanual-challenge robospatial rsi-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐一核对 RSI 46 个任务入口和 RoboSpatial 两个分片，保留导航归档、机器人演示与代码许可的待核项。
