@@ -8,6 +8,7 @@ import { benchmarkPath } from "../lib/paths";
 import {
   chartScale,
   context,
+  displayName,
   sourceLabel,
   metricsFor,
   subsetOptions,
@@ -33,7 +34,7 @@ const scale = chartScale(rows);
 const active = ref(0);
 const current = computed(() => rows[active.value]);
 function modelLabel(row: Row) {
-  return [provider(row), row.subject.name, score(row), context(row), sourceLabel(sheet, row)].filter(Boolean).join(" · ");
+  return [provider(row), displayName(row), score(row), context(row), sourceLabel(sheet, row)].filter(Boolean).join(" · ");
 }
 const bars = useTemplateRef<HTMLButtonElement[]>("bars");
 function move(delta: number) {
@@ -100,7 +101,7 @@ const label = first.metricName;
       >
         <img v-if="logo(current)" :src="logo(current)" alt="" />
         <i v-else />
-        <span translate="no">{{ current.subject.name }}</span>
+        <span translate="no">{{ displayName(current) }}</span>
         <b>{{ score(current) }}</b>
       </RouterLink>
       <button v-if="rows.length > 1" aria-label="下一项" @click="move(1)">

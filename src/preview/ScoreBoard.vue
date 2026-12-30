@@ -23,6 +23,7 @@ import {
   evidenceLinks,
   score,
   context,
+  displayName,
   chartScale,
   unitLabel,
 } from "./scores";
@@ -198,7 +199,7 @@ selectAll();
             <tr v-for="r in rows" :key="r.id">
               <td>
                 <i :style="{ background: color(r) }" />
-                {{ r.subject.name }}
+                {{ displayName(r) }}
               </td>
               <td>{{ score(r) }}</td>
               <td>{{ provider(r) || "—" }}</td>
@@ -260,7 +261,7 @@ selectAll();
             type="checkbox"
             :disabled="chosen.length === 1 && chosen.includes(r.id)"
             :value="r.id"
-          /><i :style="{ background: color(r) }" /><span>{{ r.subject.name }}
+          /><i :style="{ background: color(r) }" /><span>{{ displayName(r) }}
               <small>{{ [context(r), sourceLabel(sheet, r)].filter(Boolean).join(" · ") }}</small>
             </span></label
         >

@@ -417,6 +417,27 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(flash.value, 75.07109);
   const pro = byBenchmark.get("livecodebench-pro")!;
   assert.equal(metricsFor(pro).length, 1);
+  assert.deepEqual(subsetOptions(pro.rows), ["Hard", "Medium", "Easy"]);
+  assert.equal(inSubset(rowsFor(pro, "pass@1"), "Hard").length, 20);
+  for (const [id, metric, count] of [
+    ["taxcalcbench", "strict", 73],
+    ["aa-speech-to-speech-index-v2-1", "index", 30],
+    ["mcp-atlas", "successRate", 12],
+    ["pipecat-stt-benchmark", "semanticWerMean", 27],
+    ["libero", "average", 7],
+  ] as const) {
+    const entries = rowsFor(byBenchmark.get(id)!, metric);
+    assert.deepEqual(subsetOptions(entries), [], id);
+    assert.equal(entries.length, count, id);
+  }
+  const maze = byBenchmark.get("mazebench")!.rows;
+  assert.deepEqual(subsetOptions(maze), ["ASCII · Tools", "ASCII · No tools"]);
+  const ztts = rowsFor(byBenchmark.get("ztts2-eval")!, "wer");
+  assert.equal(subsetOptions(ztts)[0], "clean · ALL");
+  assert.equal(inSubset(ztts, "clean · ALL").length, 23);
+  const perf = rowsFor(byBenchmark.get("aa-agentperf")!, "throughput");
+  assert.equal(subsetOptions(perf).length, 7);
+  assert.equal(inSubset(perf, "kimi-k3-1-pro").length, 26);
   const zeros = rowsFor(pro, "pass@1").filter(
     (r) => r.conditions?.subset === "Non-Reasoning Models · Hard",
   );

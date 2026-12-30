@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 对照原榜修正硬件、语音和论文表格的分项
+
+- src/preview/scores.ts 依据 [AA-AgentPerf](https://artificialanalysis.ai/hardware-inference-stack/datacenter) 按运行模型选组，[AA-SLT](https://artificialanalysis.ai/articles/independent-analysis-of-leading-gpus-amd-nvidia) 按低并发和峰值切换。硬件和并发数留在结果上。语音模型表保留 Astra、Sol 行，ZTTS2 按任务和语言，Maze Bench 按官方 manifest 的模式和工具开关划分。
+- LiveCodeBench Pro 按论文表 1 的三个难度列，VSI-Bench 按图 6 区分全量和 tiny。LIBERO 表 III 的预训练脚注、TaxCalcBench 的旧版沿用案例、Pipecat 的重测行、MCP-Atlas 公开集的不同拼写均不另拆。原始成绩及限制不变。
+- src/preview/CardScores.vue、ScoreBoard.vue、ScorePlot.vue 共用显示名称，保留必要的硬件和语音配置。tests/evaluation-scores.test.ts 增加原表分组与行数检查。
+
 ## 2026-12-30 · 保留原榜任务划分，WeatherBench 按预报时长画折线
 
 - src/preview/scores.ts、CardScores.vue、ScoreBoard.vue 读取已收录的原表子集、版本、语种，SMT-COMP 保留赛道，AA-AgentPerf 按并发数切换。没有采用记录数阈值。首页按原始顺序取任务，详情在同一图内切换；不同日期与披露表不再单独开页。

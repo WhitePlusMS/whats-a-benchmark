@@ -17,6 +17,7 @@ import {
   score,
   scoreNumber,
   context,
+  displayName,
   sourceLabel,
 } from "./scores";
 const props = defineProps<{
@@ -82,7 +83,7 @@ function tag(name: string) {
     height: lines.length === 1 ? 19 : 29,
   };
 }
-const tags = computed(() => props.rows.map((r) => tag(r.subject.name)));
+const tags = computed(() => props.rows.map((r) => tag(displayName(r))));
 const inset = computed(() =>
   Math.max(25, Math.ceil(tags.value[0].width * 0.5) + 1),
 );
@@ -123,7 +124,7 @@ const span = computed(
 const names = computed(() =>
   props.rows.map((r) =>
     wrapName(
-      r.subject.name,
+      displayName(r),
       stacked.value ? slot.value - 126 : xStart.value - 46,
     ),
   ),
@@ -271,7 +272,7 @@ defineExpose({ download });
           @click="inspect($event, r)"
           @mouseleave="clearTip"
         >
-          <desc>{{ r.subject.name }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
+          <desc>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
           <rect
             class="stripe"
             :x="-step / 2"
@@ -373,7 +374,7 @@ defineExpose({ download });
           @click="inspect($event, r)"
           @pointerleave="point = undefined"
         >
-          <title>{{ r.subject.name }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</title>
+          <title>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</title>
           <rect
             :width="slot"
             :height="layout.items[i].size"
@@ -472,7 +473,7 @@ defineExpose({ download });
     >
       <strong
         ><i :style="{ background: color(point.row) }" />{{
-          point.row.subject.name
+          displayName(point.row)
         }}</strong
       >
       <div>
