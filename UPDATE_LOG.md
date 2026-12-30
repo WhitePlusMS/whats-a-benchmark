@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 6 组（harness-leaderboard 至 itbench-aa）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 20 份披露，共 538 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 harness-leaderboard-v0-1-25、harness-ties-0122、independent-harvey-lab-results、organizer-harvey-lab-results-tenet-open、independent-harvey-lab-aa-v1-1-results、organizer-harvey-lab-contracts-results-tenet、independent-aa-healthbench、independent-aa-healthbench-professional、paper-hiddenbench-results、vals-hlab-vals-v1-1-1229、independent-aa-hle、qwen3-5-35b-a3b-hle、qwen3-5-397b-a17b-hle、qwen3-8-max-hle、paper-hscodecomp-results、independent-aa-ifbench、paper-include-results、paper-inferencebench-results、paper-insightbench-results、independent-itbench-aa-results。
+
 ## 2026-12-30 · 迁移实验条件第 5 组（gamedevbench 至 gpqa-diamond）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 7 份披露，共 477 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-gamedevbench-results、independent-gdp-pdf-results、organizer-gdpval-aa-v2-1-results、vendor-genebench-pro-results、paper-gpqa-results、epoch-gpqa-diamond-gpqa-diamond、independent-aa-gpqa-diamond。
