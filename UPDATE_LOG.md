@@ -1,8 +1,14 @@
 # 更新说明
 
+## 2026-12-30 · 发布评测卡片与详情成绩，移除独立成绩目录
+
+- 在主分支 #191 基础上保留搜索、详情加载降级和新增卡片，按已核实的指标接入 877 张卡片中的 867 张成绩。两表规范见 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md)。历史快照讨论稿、采集草稿、测试截图和临时文件不发布。
+- 移除本地预览页 src/preview/ScoreCards.vue 及 src/main.ts 的 /scorecards/ 路由和 fullScoreCard 分支。src/preview/available.ts 在正式构建中按评测加载成绩，src/components/BenchmarkCard.vue 只在卡片接近视口时加载，src/views/DetailView.vue 在浏览器挂载后绘制图表，保留静态案例、来源与站内锚点。
+- tests/browser/layout.test.ts 按生成索引核对有无成绩时的导航顺序，增加首页进入详情、成绩渲染和无独立成绩目录的回归用例。沿用主分支双站发布工作流。
+
 ## 2026-12-30 · Benchmark 版本与榜单历史优化方案
 
-- 新增 [BENCHMARK_HISTORY_PLAN.md](BENCHMARK_HISTORY_PLAN.md) 讨论稿，区分独立建卡、成绩可比性和快照留存，提出动态榜单可选标识及观察时间、按批次关联证据、去重与修订、默认展示和历史回放方案。
+- 新增 本地 BENCHMARK_HISTORY_PLAN.md 讨论稿，区分独立建卡、成绩可比性和快照留存，提出动态榜单可选标识及观察时间、按批次关联证据、去重与修订、默认展示和历史回放方案。
 - 复核已发布卡片与成绩文件基线，列出 10 张未收录卡片的处置边界、四类试点、分阶段验收与回退要求。检查 13 个本地链接、Markdown 表格列数及 JSON 示例语法。仅更新文档，未修改现行两表规范、业务数据、校验器或前端。
 
 ## 2026-12-30 · 集中管理发布方 Logo 尺寸
