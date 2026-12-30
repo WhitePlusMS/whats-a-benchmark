@@ -1,7 +1,7 @@
 {
   "benchmarkId": "prbench",
-  "reviewedAt": "",
-  "contentSha256": "120ef0eabdd136486633136be8b533c056d7d917da981ae2266509f8db00bdab",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "d3148669a129280a306cef8a10013df6b443c72af393b4a6eb2312ac9909e798",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,28 +24,31 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "input": "prompt_0–prompt_9、已有 response/model 历史和该轮 reference_texts；代码将参考文本前置到对应 user prompt。rubric 与 scratchpad 用于参考/评分，不作为末轮答题输入。",
-        "output": "针对给定单轮问题或多轮对话的最后一条助手回答；官方默认 sampled 模式只生成末轮，而非重新生成全部历史轮次。",
+        "input": "按轮次读取 prompt_0 至 prompt_9 和已有 response 历史，将 reference_texts 前置到对应的用户消息中。rubric 与 scratchpad 不作为对话消息。",
+        "output": "在 sampled 模式下，模型根据已有对话生成末轮助手回答。",
         "environment": "evals.py 读取指定 HF split，拼接公开对话历史、生成末轮回答，再按 criterion 调 LLM judge；缓存回答/评分，最终保存 results 与逐题 outputs。",
         "sourceUrls": [
-          "https://github.com/scaleapi/PRBench",
-          "https://arxiv.org/abs/2511.11562"
+          "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+          "https://github.com/scaleapi/PRBench/blob/main/util.py",
+          "https://github.com/scaleapi/PRBench/blob/main/criteria.py"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 402 字符附近 · response",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "evals.py 的 process_row_get_convo、sampled 分支及 util.py 的 process_reference_texts",
+        "finding": "执行器前置各轮参考材料，逐轮追加用户提示和已有回答，生成末轮回复后按标准评审并缓存。model 字段未作为对话消息。"
       },
       "evidence": [
-        "https://github.com/scaleapi/PRBench"
+        "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+        "https://github.com/scaleapi/PRBench/blob/main/util.py",
+        "https://github.com/scaleapi/PRBench/blob/main/criteria.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "金融与法律共 1,100 项任务。作者发布时统计 19,356 条准则，数据 v2 修订为 18,692 条，任务数不变。",
         "disclosure": "complete",
@@ -65,22 +68,38 @@
           "cache/ 保存模型末轮回答和裁判缓存；results/ 输出 mean_normalized、mean_clipped 和各任务 grades/points/weights 等诊断。"
         ],
         "sourceUrls": [
-          "https://huggingface.co/datasets/ScaleAI/PRBench",
+          "https://labs.scale.com/papers/prbench",
+          "https://huggingface.co/datasets/ScaleAI/PRBench/raw/main/README.md",
+          "https://huggingface.co/datasets/ScaleAI/PRBench/discussions/2",
           "https://github.com/scaleapi/PRBench/blob/main/evals.py",
           "https://github.com/scaleapi/PRBench/blob/main/util.py",
-          "https://labs.scale.com/papers/prbench",
-          "https://huggingface.co/datasets/ScaleAI/PRBench/discussions/2"
+          "https://github.com/scaleapi/PRBench/blob/main/criteria.py"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据卡 split 元数据；HF 讨论 #2",
-        "finding": "现行数据卡为金融600、法律500，Hard分别300、250；v2标准数18,692。卡片数字吻合。",
-        "scaleNumbers": []
+        "location": "Scale 首发论文页，数据卡 splits 段，合并修订 #2 及执行器",
+        "finding": "发布时 1100 题、19356 项标准，data_v2 修订为 18692 项。金融 600、法律 500，困难子集分别 300 和 250。数据卡列逐轮字段，执行器定义评分和缓存。",
+        "scaleNumbers": [
+          "1100",
+          "600",
+          "500",
+          "550",
+          "300",
+          "250",
+          "19356",
+          "2",
+          "18692"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/ScaleAI/PRBench/discussions/2"
+        "https://labs.scale.com/papers/prbench",
+        "https://huggingface.co/datasets/ScaleAI/PRBench/raw/main/README.md",
+        "https://huggingface.co/datasets/ScaleAI/PRBench/discussions/2",
+        "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+        "https://github.com/scaleapi/PRBench/blob/main/util.py",
+        "https://github.com/scaleapi/PRBench/blob/main/criteria.py"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -104,7 +123,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "ScaleAI官方PRBench数据卡标注CC-BY-4.0。",
@@ -114,19 +133,21 @@
           "不复制回复、scratchpad、rubric或canary值。"
         ],
         "sourceUrls": [
-          "https://huggingface.co/datasets/ScaleAI/PRBench",
+          "https://huggingface.co/datasets/ScaleAI/PRBench/raw/main/README.md",
           "https://datasets-server.huggingface.co/first-rows?dataset=ScaleAI%2FPRBench&config=default&split=finance",
           "https://github.com/scaleapi/PRBench"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 112 字符附近 · License",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "ScaleAI/PRBench 数据卡 YAML 的 license 及字段列表",
+        "finding": "数据卡标注 cc-by-4.0，本站仅节选任务元数据与首轮提示并标注来源。未包含完整回答、评判标准、参考文本及 canary。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/ScaleAI/PRBench"
+        "https://huggingface.co/datasets/ScaleAI/PRBench/raw/main/README.md",
+        "https://datasets-server.huggingface.co/first-rows?dataset=ScaleAI%2FPRBench&config=default&split=finance",
+        "https://github.com/scaleapi/PRBench"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
