@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 退役首次 75 张候选复审工具
+
+- 移除 package.json 的 content:reaudit-check、scripts/validate-reaudit-candidates.ts 和 artifacts/content-pre-reaudit/benchmarks 下 75 份旧快照。旧命令要求本地候选文件与固定名单完全一致，所有 ID 现均有独立审核记录，改用 content review-status 和 validate。旧快照仍可从 687dde78 取回，不动现行卡片和本地研究档案。
+
 ## 2026-12-30 · PR 194 全库复核与验收
 
 - 对比 fe60529b，469 张历史卡均更新 review.json，385 张完整通过，84 张共 106 项待核。原 1729 项缺口解决 1623 项。剩余涉及许可 56、样例 31、指标 6、数据说明 6、数据访问 5、任务条件 2。使用 npm run content -- review-status 查看实时清单。
