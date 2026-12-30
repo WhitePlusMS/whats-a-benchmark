@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 交叉复核四项任务的原始图像和轨迹
+
+- content/benchmarks 下的 cv-bench robotwin-1 roboquest ladder。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补全原始引用，逐字节核对 CV-Bench 两图、RoboTwin 预测图、RoboQuest 演示及 LADDER 三套运行文件。
+
 ## 2026-12-30 · 补核 FLORAS-50 公开测试样例
 
 - content/benchmarks 下的 floras-50。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对多语测试集首条阿拉伯语音频、转录和空译文摘要。
