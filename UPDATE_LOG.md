@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 C1 组七项评测的金融与抽取任务
+
+- content/benchmarks 下的 eva-multilingual excel-emb extractbench finance-agent-v2-1 finbenchmark finqa finsearchcomp。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张通过。eva-multilingual 与 excel-emb 仍缺原文或授权，保留具体待核原因。
+
 ## 2026-12-30 · 核对 B1 组七项评测的来源、样例与评分
 
 - content/benchmarks 下的 deep-swe-v1-1 deepresearch-bench-ii deepsearchqa deepshop dense200 doclaynet drop。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对仓库与分片、DocLayNet 图像及 18 个框。同步更正 deepresearch-bench-ii 与 drop 的 samples.json 许可标签或来源说明，保留原始记录。
