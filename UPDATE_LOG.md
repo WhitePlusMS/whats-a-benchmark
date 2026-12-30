@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 使用留存的 Step 5 发布页正文复查四项评测
+
+- content/benchmarks 下的 frontier-ai-rnd-benchmark deskwork-arena frontier-autodata-bench office-core。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补核汇总分数、盲评规模与评测范围，区分成果展示与正式题集。
+
 ## 2026-12-30 · 按来源复核 C9 组七张评测卡片
 
 - content/benchmarks 下的 robotwin-2 robotwin-early rsi-infra-bench-preview rtaste safe-teen sec-bench-pro short-form-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 rTaste 的交付结果与逐行计数，保留 RoboTwin 2 固定媒体访问和短文授权待核。
