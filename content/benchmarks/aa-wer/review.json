@@ -1,11 +1,11 @@
 {
   "benchmarkId": "aa-wer",
-  "reviewedAt": "",
-  "contentSha256": "8ba16a9cb94b01ec68403baecff7dd63cc1a0dcb21c9119e03ed6b7ed1c70d59",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "30613ff813188ecb1abb96ffdb1f55074edf86bab15bbd347ae434bbba018115",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "把多口音朗读、议会发言和财报电话会议转成文字，按词错误率评分，整段转写和实时转写分开比较。",
         "task": "把英语音频转成逐字文本；与人工核对参考转录统一规范化后计算替换、插入和删除错误。",
@@ -14,13 +14,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方方法页 §Version History, lines 293–300",
-        "finding": "发布方与当前版本可对上；但卡片把 v2.2 标为 2025 年，官方版本史显示 v2.2 于 2026 年 5 月开始。"
+        "location": "AA-WER 的 WER 公式、Datasets、Normalization Process 及 Streaming 部分",
+        "finding": "三类英语录音按流式和非流式分别比较。识别文本与参考转录经统一规范化，替换、插入、删除次数之和除以参考词数。"
       },
       "evidence": [
         "https://artificialanalysis.ai/methodology/speech-to-text"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "taskContract",
@@ -44,7 +44,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "当前 1,103 音频样本由私有 AgentTalk 469 条和两套公开 test 清洗转录 634 条组成；官方规模约 8 小时，不代表三套原始语料全量。",
         "disclosure": "partial",
@@ -56,7 +56,7 @@
         "splits": [
           "AgentTalk：proprietary held-out。",
           "VoxPopuli、Earnings22：各自 default 配置 / test split，清洗转录发布版本1.0。",
-          "历史 AMI SDM：Single Distant Microphone（单远场麦克风），不是所有多通道音频；未确认 AA 旧版子集等于上游完整 sdm/test。"
+          "历史版本曾使用 AMI SDM，v2 因转录质量问题将其移出；不将旧版子集等同于完整的 sdm/test。"
         ],
         "fields": [
           "id、duration、transcript、language、url、dataset、file_name；VoxPopuli另有gender。"
@@ -80,16 +80,44 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['AA-AgentTalk｜50%：469 条，8–109 秒，约250分钟；参与者朗读为语音代理场景设计的",
-        "finding": "官方表报告 469 条 AgentTalk。实际取固定 JSONL 分别读取 VoxPopuli 628 行、Earnings22 6 行，时长字段求和 7122.378375 和 6895 秒。",
-        "scaleNumbers": []
+        "location": "v2 发布文的 AA-AgentTalk、方法页 Datasets、07adf4a 和 5999936 的 test 清单与数据卡",
+        "finding": "私有脚本朗读 469 条，六种内容、十七类口音、八种风格。复读 280621 字节的 VoxPopuli 文件得 628 行、7122.378375 秒；93751 字节的 Earnings22 文件得 6 行、6895 秒。共 1,103 条，按 50%、25%、25% 汇总。",
+        "scaleNumbers": [
+          "50",
+          "469",
+          "8",
+          "109",
+          "250",
+          "6",
+          "17",
+          "8",
+          "25",
+          "628",
+          "5",
+          "38",
+          "628",
+          "7122.378375",
+          "118.7",
+          "22",
+          "25",
+          "6",
+          "14",
+          "22",
+          "6",
+          "6895",
+          "114.9"
+        ]
       },
       "evidence": [
+        "https://artificialanalysis.ai/methodology/speech-to-text",
         "https://artificialanalysis.ai/articles/aa-wer-v2",
+        "https://huggingface.co/datasets/ArtificialAnalysis/VoxPopuli-Cleaned-AA/blob/07adf4a242e2e5dd955a230909c177573c978ee3/README.md",
+        "https://huggingface.co/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA/blob/5999936ee3d8d3cde160e3c65a8cc6ff5b7c5276/README.md",
         "https://huggingface.co/datasets/ArtificialAnalysis/VoxPopuli-Cleaned-AA/blob/07adf4a242e2e5dd955a230909c177573c978ee3/voxpopuli_cleaned_aa_v1.jsonl",
-        "https://huggingface.co/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA/blob/75a2e09892d05c3a52106a3762d5bdc620348bb1/earnings22_cleaned_aa_v1.jsonl"
+        "https://huggingface.co/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA/blob/5999936ee3d8d3cde160e3c65a8cc6ff5b7c5276/earnings22_cleaned_aa_v1.jsonl",
+        "https://huggingface.co/datasets/edinburghcstr/ami/blob/9429bb0d3192aaa7d49baee9a642cd03db3a1f4b/README.md"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -148,25 +176,29 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "三条固定 test 记录可打开同题录音：两段欧洲议会发言、一段财报电话会。参考转录在作者页面和固定 JSONL；本站只列定位字段，不存音频或逐字稿。AgentTalk 仅有官方示例，不代表完整留出集。",
         "url": "https://artificialanalysis.ai/methodology/speech-to-text#datasets",
         "sourceUrls": [
           "https://artificialanalysis.ai/methodology/speech-to-text#datasets",
-          "https://artificialanalysis.ai/methodology/speech-to-text#audio-samples"
+          "https://artificialanalysis.ai/methodology/speech-to-text#audio-samples",
+          "https://huggingface.co/datasets/ArtificialAnalysis/VoxPopuli-Cleaned-AA/blob/07adf4a242e2e5dd955a230909c177573c978ee3/voxpopuli_cleaned_aa_v1.jsonl",
+          "https://huggingface.co/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA/blob/5999936ee3d8d3cde160e3c65a8cc6ff5b7c5276/earnings22_cleaned_aa_v1.jsonl"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方方法页 §Datasets 与 §Audio Samples, lines 117–129, 137–165",
-        "finding": "官方页展示数据集样例并链接清洗数据集，但本次未打开固定数据卡核验 Apache-2.0 及上游 ESB 权利条件；许可链仍不足以确认。"
+        "location": "方法页 Audio Samples 与固定 JSONL 的 file_name 列，按站内三个样例 ID 反查",
+        "finding": "两个议会样本和一个财报样本的录音文件名与 JSONL 一一对应，三个链接均返回音频。站内只保存定位数据，公开示例不能替代 AgentTalk 留出集。"
       },
       "evidence": [
         "https://artificialanalysis.ai/methodology/speech-to-text#datasets",
-        "https://artificialanalysis.ai/methodology/speech-to-text#audio-samples"
+        "https://artificialanalysis.ai/methodology/speech-to-text#audio-samples",
+        "https://huggingface.co/datasets/ArtificialAnalysis/VoxPopuli-Cleaned-AA/blob/07adf4a242e2e5dd955a230909c177573c978ee3/voxpopuli_cleaned_aa_v1.jsonl",
+        "https://huggingface.co/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA/blob/5999936ee3d8d3cde160e3c65a8cc6ff5b7c5276/earnings22_cleaned_aa_v1.jsonl"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

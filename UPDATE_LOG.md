@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按官方方法补核 AA 任务、机器人与语音 6 张卡片
+
+- content/benchmarks 下的 aa-analyst-agent aa-cyber-index aa-decision-index-v2-1 aa-robotics aa-robotics-sim aa-wer。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查 CMS 公开材料、决策和机器人测试范围，用 WER 清单复算时长并核查条款。
+
 ## 2026-12-30 · 核对 Arena 视觉、写作及网页开发三项评测
 
 - content/benchmarks 下的 arena-vision arena-creative-writing arena-webdev。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按官网说明收窄题集与方法表述，保留用户原始提示的复用缺口。
