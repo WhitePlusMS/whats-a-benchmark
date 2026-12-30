@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C13 组七张评测卡片
+
+- content/benchmarks 下的 cwe-bench-v1 cybergym-e2e cyscenariobench deeprsi design-arena ebr-bench fev-text。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。仅核对安全评测公开统计与发布范围，区分其他卡的官网描述、原始场次和数据授权。Design Arena 原始页面及 EBR 引文许可仍待核。
+
 ## 2026-12-30 · 清理中文维护指引
 
 - README_ZH.md 移除旧名单和摘要更新步骤，改为逐字段核查、同步日期和待核材料的发布规则。
