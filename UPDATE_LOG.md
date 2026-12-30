@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核 15 份论文的原表与公开版本
+
+- content/benchmarks 下 BiGym、Belebele、HaluEval、MedMCQA、Mind2Web、RoboCasa、SCITAB、VoxPopuli、SNIPS 两表、MultiHiertt、New Yorker、Clotho-AQA、KBL、HOIVG 的 evaluations 采用有版本日期的作者论文。核对表号、分值和比例单位，去掉旧版 PDF 的页码。TVGBench 的候选预印本数值不符，保留原文不填。
+
 ## 2026-12-30 · 固定四份可核验的正式发布包
 
 - content/benchmarks 下 Ladder、FEV Text、ParseBench 2、OOLONG Pairs 的成绩文件引用正式版本。对照 GitHub Release 的 published_at，分别核对 README、两份 CSV、榜单 CSV 和报告共五份文件，确认与此前来源逐字节一致。仅记录所引发布包的公开日，无提交日期回填。
