@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核第一批 C 组 5 张卡片的原始数据与复用范围
+
+- content/benchmarks 下的 squad textvqa webvoyager wmt24pp winogrande。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 SQuAD 段落及署名、TextVQA 照片和其余三张的原始数据行。五份完整核验通过。
+
 ## 2026-12-30 · 补核第一批 A 组 9 张卡片的评测指标、许可与样例入口
 
 - content/benchmarks 下的 3dsrbench 4dcodebench aa-lcr aa-multilingual-index arc-challenge chartqa cmlocrbench egoplan-bench2 enterpriseops-gym-aa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核 ARC 测试分片、4DCodeBench 任务、AA-LCR 和 CMLOCRBench 评分方法及各自许可边界。EgoPlan 区分标注与视频许可，不将未知授权写成允许转载。九份完整核验通过。
