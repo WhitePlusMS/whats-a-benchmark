@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 保留第一批 B 组 5 张卡片未证实的复用范围
+
+- content/benchmarks 下的 eq-bench-4 mrcr-v2 livecodebench-pro medscribe odysseys。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐项记录材料定位和不足。MRCR v2 的代码许可未能证明独立 CSV 的复用范围，旧展示状态需后续处理，不据此签发完整核验。
+
 ## 2026-12-30 · 核对第一批 B 组 4 张卡片的许可及样例边界
 
 - content/benchmarks 下的 mmmu mmmu-pro pmpp-hard mmlu-prox。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。依据作者声明与原始记录核对题号、选项字母、配置及验证和测试划分。四份完整核验通过。
