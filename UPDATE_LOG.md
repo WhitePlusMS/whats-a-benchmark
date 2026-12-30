@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D4 组七张评测卡片
+
+- content/benchmarks 下的 harvey-lab hlab-vals-v1-1 hle hyper-tau-bench jev-decision-index ko-gdpval legalbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实查五份外层任务配置、韩语论文图表、两套法律数据划分与指数说明。保留 HLE 旧版题量与示例、Contract QA 复用范围缺口。
+
 ## 2026-12-30 · 按来源复核 C4 组七张评测卡片
 
 - content/benchmarks 下的 frontierscience-research frontierswe-v2 gdpval-aa-v2-1 geneval gift-eval gift-eval-ctx habitat-3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对两份 GIFT-Eval 数据、GenEval 聚合方法及 Habitat 配置，FrontierSWE v2 仍缺原文授权。
