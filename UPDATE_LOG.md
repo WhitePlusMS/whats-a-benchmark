@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实三张具身卡的固定回合、视频和标注
+
+- content/benchmarks 下的 behavior-1k calvin rlbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。从验证归档取原始数组、对照两个视频全部 582 帧及九张截图，确认轨迹与标注编号差异。三卡均保留未确认的上游授权。
+
 ## 2026-12-30 · 交叉核对 FEV 数据许可及两份公开任务记录
 
 - content/benchmarks 下的 fev-bench hle when2call。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按数据卡与 BEA 声明核对权利范围，复查 HLE 题量变化和 When2Call 排除记录，HLE 样例待核。
