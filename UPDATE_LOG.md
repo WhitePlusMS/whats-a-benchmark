@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D10 组七张评测卡片
+
+- content/benchmarks 下的 claw-eval code2video-aa cref-live crosby-redlinebench cv-bench dai-asr-i18n embodied-playground。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐行统计 CV-Bench、比对合同标准、库存任务和演示清单。明确归档、图像、协议等待核项。
+
 ## 2026-12-30 · 按来源复核 C7 组七张评测卡片
 
 - content/benchmarks 下的 deltascience detailcaps-4870 dexarena dpg-bench ebim embodiedx embspatial-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核 DeltaScience 的百分制汇总及 EmbodiedX 容器复测和保留集等。
