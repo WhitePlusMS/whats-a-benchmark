@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 首页详情与导出按原表选取同一组成绩
+
+- 阶段 4。src/preview 的 scores.ts、scoreTasks.ts 统一原表和分项选择，CardScores、ScoreBoard、ScorePlot 共用结果，导出注明收录范围与证据。FMR 对齐同表定位，CountBenchQA 与 DataAnalyticsBench 说明缺口。同步 MODEL_SCORE_STANDARD.md、SCORE_GROUPS.csv 和 tests 下 evaluation-scores、browser/layout 用例。867 张有成绩卡中 114 张至少一项可切换原表，106,725 项均可达，原表内无重名选项或可避免的首项全零。36 项测试通过。
+
 ## 2026-12-30 · 显式关联同表角色并拆分 Whisper 两种解码
 
 - 阶段 4。scripts/evaluation-scores.ts、MODEL_SCORE_STANDARD.md、tests/evaluation-scores.test.ts 约束 tableId 单跳，核对来源、条件、卡片和角色，36 项通过。content/benchmarks 下 29 份同表复测指向对应自测，不合并文件或来源。AMI 的 vendor-ami-meeting-corpus-results 行 0–19 保持 ID，20–39 对应同名前缀加 -table-9 的 0–19；表 8 的 28 行复测与 20 行自测对齐。多张表或定位不清继续分开。

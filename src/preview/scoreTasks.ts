@@ -56,6 +56,10 @@ function task(row: Row) {
     case "rtaste":
     case "workbuddy-bench-office":
       return c?.framework ?? "";
+    case "financemath":
+      return subset || c?.framework || "";
+    case "include":
+      return [subset, row.configuration].filter(Boolean).join(" · ");
     case "docops":
       return [c?.framework, row.configuration].filter(Boolean).join(" · ");
     case "hiddenbench":
@@ -196,6 +200,7 @@ export function displayName(row: Row) {
   }
 }
 const initialTask: Record<string, string> = {
+  financemath: "PoT",
   "aa-agentperf": "kimi-k3-1-pro",
   "ztts2-eval": "clean · ALL",
   "vsi-bench": "VSI-Bench",
@@ -222,6 +227,12 @@ export function subsetOptions(rows: readonly Row[]) {
   const index = options.indexOf(first);
   if (index > 0) options.unshift(...options.splice(index, 1));
   return options;
+}
+export function initialSubset(rows: readonly Row[], options: string[]) {
+  if (!options.length) return undefined;
+  if (rows[0].benchmarkId === "livecodebench-pro" && options.includes("Easy")) return "Easy";
+  const nonZero = new Set(rows.filter(r => r.value !== 0).map(task));
+  return options.find(s => nonZero.has(s)) ?? options[0];
 }
 export function inSubset(rows: Row[], subset: string | undefined) {
   return subset === undefined ? rows : rows.filter((r) => task(r) === subset);

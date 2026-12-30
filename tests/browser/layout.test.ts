@@ -1366,25 +1366,32 @@ test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
   assert.ok(!(await readdir("dist")).includes("scorecards"));
 });
 
-test("NL2Repo-Bench 同图显示三个来源的七条成绩", async (t) => {
+test("NL2Repo-Bench 首页与详情同源，三表七条均可查看", async (t) => {
   const page = await visit("/?q=NL2Repo-Bench");
   t.after(() => page.close());
   const card = page.locator(".benchmark-card:visible").filter({
     has: page.locator('a.card-title[href="/benchmarks/nl2repo-bench/"]'),
   }).first();
   await card.locator(".score-readout").waitFor();
-  assert.equal(await card.locator(".mini-plot button").count(), 7);
+  assert.equal(await card.locator(".mini-plot button").count(), 2);
   await card.locator(".score-readout").click();
   const board = page.locator("#results .board");
-  await board.locator(".column").first().waitFor();
-  assert.equal(await board.locator(".column").count(), 7);
-  assert.equal(await board.locator(".tabs, select").count(), 0);
+  const select = board.getByLabel("原始成绩表");
+  await select.waitFor();
+  assert.equal(await select.locator("option").count(), 3);
+  assert.equal(await board.locator(".column").count(), 2);
   await board.getByLabel("表格").click();
-  const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
-    (nodes) => nodes.map((n) => n.getAttribute("href")),
-  );
-  assert.equal(links.length, 7);
-  assert.equal(new Set(links).size, 3);
+  const urls = new Set<string>();
+  for (const [index, count] of [2, 3, 2].entries()) {
+    await select.selectOption({ index });
+    const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
+      nodes => nodes.map(n => n.getAttribute("href")),
+    );
+    assert.equal(links.length, count);
+    assert.equal(new Set(links).size, 1);
+    urls.add(links[0]!);
+  }
+  assert.equal(urls.size, 3);
 });
 
 test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {
@@ -1417,6 +1424,8 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   const select = board.getByLabel("测试子集");
   await select.waitFor();
   assert.deepEqual(await select.locator("option").allTextContents(), ["Hard", "Medium", "Easy"]);
+  assert.equal(await select.inputValue(), "Easy");
+  await select.selectOption("Hard");
   await select.selectOption("Easy");
   assert.equal(await columns.count(), 20);
   await board.getByLabel("表格").click();

@@ -11,9 +11,8 @@ import {
   displayName,
   sourceLabel,
   metricsFor,
-  subsetOptions,
+  tablesFor,
   inSubset,
-  rowsFor,
   type Row,
   score,
   scoreNumber,
@@ -22,9 +21,9 @@ const props = defineProps<{ benchmark: string }>();
 const emit = defineEmits<{ badge: [value: ScoreBadge] }>();
 const sheet = await sheetFor(props.benchmark);
 const first = metricsFor(sheet)[0];
-const results = rowsFor(sheet, first.metricId);
-const subset = subsetOptions(sheet.rows.filter((r) => r.metricId === first.metricId))[0];
-const taskRows = inSubset(results, subset);
+const table = tablesFor(sheet, first.metricId)[0];
+const subset = table.initial;
+const taskRows = inSubset(table.rows, subset);
 const preview = props.benchmark === "weatherbench-2" ? first.conditions?.subset : undefined;
 const rows = preview ? taskRows.filter((r) => r.conditions?.subset === preview) : taskRows;
 const color = seriesColors(rows);

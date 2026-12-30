@@ -8,6 +8,7 @@ import {
   metricsFor,
   rowsFor,
   subsetOptions,
+  tablesFor,
 } from "../src/preview/scores";
 import {
   loadEvaluationScores,
@@ -655,6 +656,21 @@ test("preserves reported values and omits cards without score data", async () =>
   const repo = byBenchmark.get("nl2repo-bench")!;
   assert.equal(metricsFor(repo).length, 1);
   assert.deepEqual(subsetOptions(repo.rows), []);
+  assert.deepEqual(
+    tablesFor(repo, "score").map((t) => t.rows.length),
+    [2, 3, 2],
+  );
+  const ami = byBenchmark.get("ami-meeting-corpus")!;
+  assert.deepEqual(
+    tablesFor(ami, ami.rows[0].metricId).map((t) => t.rows.length),
+    [91, 20, 48],
+  );
+  assert.equal(tablesFor(pro, "pass@1")[0].initial, "Easy");
+  const api = byBenchmark.get("api-bank")!;
+  assert.deepEqual(
+    tablesFor(api, api.rows[0].metricId).map((t) => t.rows.length),
+    [6],
+  );
   const weather = byBenchmark.get("weatherbench-2")!;
   assert.equal(metricsFor(weather)[0].metricId, "rmse");
   const errors = rowsFor(weather, "rmse");
@@ -675,10 +691,24 @@ test("preserves reported values and omits cards without score data", async () =>
     );
     for (const { metricId } of metrics) {
       const rows = rowsFor(sheet, metricId);
-      const options = subsetOptions(rows);
-      const displayed = options.length
-        ? options.flatMap((key) => inSubset(rows, key))
-        : rows;
+      const options = tablesFor(sheet, metricId);
+      assert.equal(new Set(options.map((t) => t.label)).size, options.length);
+      const displayed = options.flatMap((t) => {
+        const initial = inSubset(t.rows, t.initial);
+        assert.ok(
+          initial.length &&
+            (initial.some((r) => r.value !== 0) ||
+              t.rows.every((r) => r.value === 0)),
+        );
+        assert.ok(
+          t.rows.every(
+            (r) => (sheet.batches[r.batchId].tableId ?? r.batchId) === t.id,
+          ),
+        );
+        return t.subsets.length
+          ? t.subsets.flatMap((key) => inSubset(t.rows, key))
+          : t.rows;
+      });
       assert.equal(displayed.length, rows.length);
       assert.equal(new Set(displayed.map((r) => r.id)).size, rows.length);
     }
