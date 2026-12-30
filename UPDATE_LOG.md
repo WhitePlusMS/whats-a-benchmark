@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实 LocoMuJoCo 两份媒体和 Workspace-Bench 原图
+
+- content/benchmarks 下的 locomujoco workspace-bench-lite。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐字节对照固定提交及站内文件，并核对论文原图第 5 条与任务 107 的交付文件。
+
 ## 2026-12-30 · 退役首次 75 张候选复审工具
 
 - 移除 package.json 的 content:reaudit-check、scripts/validate-reaudit-candidates.ts 和 artifacts/content-pre-reaudit/benchmarks 下 75 份旧快照。旧命令要求本地候选文件与固定名单完全一致，所有 ID 现均有独立审核记录，改用 content review-status 和 validate。旧快照仍可从 687dde78 取回，不动现行卡片和本地研究档案。
