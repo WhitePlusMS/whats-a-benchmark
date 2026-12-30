@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实报告披露日第 1 组（14 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。核对原始 PDF 首页、文章署名日期或文章发布时间元数据。Kimi K3.1 Pro 见 https://www.kimi.ai/blog/ 技术文章索引。 变更文件（省略 .json）为 organizer-aa-paperpusher-results、vendor-cryoanalysisbench-results、official-cve-rediscovery、organizer-frontierml-synthetic-sciences-results、official-kimi-business-operation、official-kimi-financial-modeling、official-kimi-financial-research、official-kimi-hallu-bench、kimi-k31-osworld-2-1、official-putnam-2026、organizer-six-easy-tasks-results、organizer-spreadsheetbench-v2-verified-results、kimi-retest-xdev-bench-hard、official-xdev-bench-hard。
+
 ## 2026-12-30 · 首页详情与导出按原表选取同一组成绩
 
 - 阶段 4。src/preview 的 scores.ts、scoreTasks.ts 统一原表和分项选择，CardScores、ScoreBoard、ScorePlot 共用结果，导出注明收录范围与证据。FMR 对齐同表定位，CountBenchQA 与 DataAnalyticsBench 说明缺口。同步 MODEL_SCORE_STANDARD.md、SCORE_GROUPS.csv 和 tests 下 evaluation-scores、browser/layout 用例。867 张有成绩卡中 114 张至少一项可切换原表，106,725 项均可达，原表内无重名选项或可避免的首项全零。36 项测试通过。
