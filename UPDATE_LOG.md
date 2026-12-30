@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 清理十份已过期的一次性校验输出
+
+- 移除 artifacts 目录下 2026-10-08 的 aihot-browser-validation、aihot-extra-ui-validation、all-cases-coverage、all-cases-validation，2026-10-09 的 raw-data-summary、raw-data-validation，以及 citation-placement-validation、citation-validation、content-migration-check、uiux-fixes-validation 十份 JSON。旧报告对应早期 49 或 151 张卡片迁移和当时页面快照，无当前引用。保留采纳记录、原始来源、许可与现行测试。
+
 ## 2026-12-30 · 核对 HLE 论文第六页原始示例
 
 - content/benchmarks 下的 hle。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。同步 samples.json 论文原始出处，核对第十一版第六页公式和文字。
