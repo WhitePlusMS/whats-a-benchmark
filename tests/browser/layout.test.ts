@@ -1251,9 +1251,9 @@ test("纯图组与混合媒体共用图注间距，只有纯图组切换多列",
   assert.deepEqual(images, { bottom: "0px", caption: "5px", columns: 4 });
   await page.setViewportSize({ width: 390, height: 844 });
   assert.deepEqual(await spacing(), { ...images, columns: 2 });
-  for (const id of ["meta-world", "libero"]) {
-    await page.goto(origin + "/benchmarks/" + id + "/");
-    assert.deepEqual(await spacing(), { ...images, columns: 1 }, id);
+  for (const path of ["meta-world/", "colosseum/?sample=colosseum-slide-episode4"]) {
+    await page.goto(origin + "/benchmarks/" + path);
+    assert.deepEqual(await spacing(), { ...images, columns: 1 }, path);
   }
   await page.goto(origin + "/benchmarks/vima-bench/");
   assert.deepEqual(await spacing(), { bottom: "20px", caption: "8px", columns: 1 });
