@@ -109,7 +109,6 @@ export function sitemapDates(entries: readonly SitemapEntry[], root = process.cw
     "content/assets",
     ...Object.values(dictionaries).flat(),
     ...new Set(Object.values(sources).flat()),
-    "content/publication",
   );
   for (const commit of log.split(/^@/m).filter(Boolean)) {
     const [header, ...lines] = commit.trim().split(/\r?\n/);
@@ -236,7 +235,7 @@ export function sitemapDates(entries: readonly SitemapEntry[], root = process.cw
     if (entry.id === "osworld-2-1") include(route, files.get(sources.detail[0]));
     for (const member of entry.composition?.items ?? [])
       include(route, cards.get(member.id));
-    if (entry.id === "gsm8k") include(route, files.get("content/publication/gsm8k.json"));
+    if (entry.id === "gsm8k") include(route, files.get("content/benchmarks/gsm8k/publication.json"));
     const track = getBenchmarkTrack(entry);
     if (entry.status === "published") {
       include(TRACK_META_BY_ID[track].path.slice(1), stamp);

@@ -87,7 +87,7 @@ test("新 ID 从目录和样例生成审读，并保留已有记录", async (con
   const path = await arenaDraft(cards, id);
   const original = await readFile(path, "utf8");
   const review = await prepareReview(root, id);
-  assert.equal(review, join(content, "reviews", id + ".json"));
+  assert.equal(review, join(content, "benchmarks", id, "review.json"));
   const template = await readFile(review, "utf8");
   assert.equal((await readRecord(review)).benchmarkId, id);
   assert.match(template, /待核对原始来源/);
@@ -97,8 +97,8 @@ test("新 ID 从目录和样例生成审读，并保留已有记录", async (con
 
   const outside = join(root, "outside");
   await mkdir(outside);
-  await rm(join(content, "reviews"), { recursive: true });
-  await symlink(outside, join(content, "reviews"), process.platform === "win32" ? "junction" : "dir");
+  await rm(review);
+  await symlink(outside, review, process.platform === "win32" ? "junction" : "dir");
   await assert.rejects(prepareReview(root, id), /链接/);
   assert.deepEqual(await readdir(outside), []);
 });
@@ -108,9 +108,9 @@ test("发布前核对审读记录，归档说明可选且恢复时移除", async
   const id = "other-arena";
   const path = await arenaDraft(cards, id);
   const original = await readFile(path, "utf8");
-  await assert.rejects(setStatus(root, id, "published"), /reviews/);
+  await assert.rejects(setStatus(root, id, "published"), /review\.json/);
   const review = await prepareReview(root, id);
-  await assert.rejects(setStatus(root, id, "published"), /reviews/);
+  await assert.rejects(setStatus(root, id, "published"), /review\.json/);
   assert.equal(await readFile(path, "utf8"), original);
 
   const entry = projectBenchmark(
@@ -182,7 +182,7 @@ test("删除检查受同一把锁约束，阻止被引用的卡片，保留共�
   });
   const owned = join(dirname(path), "assets", "images", "owned.png");
   const shared = join(content, "assets", "images", "shared.png");
-  const review = join(content, "reviews", id + ".json");
+  const review = join(content, "benchmarks", id, "review.json");
   await writeJson(owned, "owned");
   await writeJson(shared, "shared");
   await writeJson(review, "review");
@@ -203,11 +203,11 @@ test("删除检查受同一把锁约束，阻止被引用的卡片，保留共�
   await writeJson(draftPath, { id: "referrer", status: "draft" });
   const impact = await deleteEntry(root, id);
   assert.equal(impact.directory, `content/benchmarks/${id}`);
-  assert.deepEqual(impact.files, ["assets/images/owned.png", "benchmark.json"]);
+  assert.deepEqual(impact.files, ["assets/images/owned.png", "benchmark.json", "review.json"]);
   await assert.rejects(readFile(path), { code: "ENOENT" });
   await assert.rejects(readFile(owned), { code: "ENOENT" });
   assert.equal(await readFile(shared, "utf8"), '"shared"');
-  assert.equal(await readFile(review, "utf8"), '"review"');
+  await assert.rejects(readFile(review), { code: "ENOENT" });
   assert.deepEqual(await readdir(cards), ["referrer"]);
 });
 

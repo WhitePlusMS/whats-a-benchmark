@@ -105,7 +105,8 @@ function readCards(root: string, snapshot: boolean, report: Difference[]): Side 
       const file = join(root, path);
       if (folder) {
         const types = new Map([["benchmark.json", "file"], ["samples.json", "file"],
-          ["assets", "directory"], ["evaluations", "directory"]]);
+          ["review.json", "file"], ["assets", "directory"], ["evaluations", "directory"]]);
+        if (id === "gsm8k") types.set("publication.json", "file");
         for (const child of readdirSync(dirname(file), { withFileTypes: true })) {
           const type = child.isDirectory() ? "directory" : child.isFile() ? "file" : undefined;
           if (!type || types.get(child.name) !== type)
@@ -225,9 +226,14 @@ async function verifyAssets(before: Side, after: Side, report: Difference[]) {
 }
 
 function verifyReviews(before: Side, after: Side, aliases: ReadonlySet<string>, report: Difference[]) {
-  const files = (side: Side) => inventory(side.root, "content/reviews", report);
-  const original = files(before);
-  const current = files(after);
+  const original = inventory(before.root, "content/reviews", report);
+  original.delete("content/reviews/README.md");
+  const current = new Map<string, Fingerprint>();
+  for (const id of after.cards.keys()) {
+    const path = join(after.root, "content/benchmarks", id, "review.json");
+    if (lstatSync(path, { throwIfNoEntry: false })?.isFile())
+      current.set(`content/reviews/${id}.json`, fingerprint(path));
+  }
   const reviewHashes: string[] = [];
   for (const file of new Set([...original.keys(), ...current.keys()])) {
     const id = /^content\/reviews\/([a-z0-9-]+)\.json$/.exec(file)?.[1];
@@ -238,7 +244,7 @@ function verifyReviews(before: Side, after: Side, aliases: ReadonlySet<string>, 
       continue;
     }
     const readReview = (side: Side, card: Card, label: string) => attempt(`${label}/${file}`, report, () => {
-      const input = readJson(join(side.root, file));
+      const input = readJson(join(side.root, side === before ? file : `content/benchmarks/${id}/review.json`));
       checkReview(card.entry, input);
       return z.looseObject({ contentSha256: z.string() }).parse(input);
     });
@@ -298,7 +304,10 @@ async function main([from = ".scratch/full/source/content/benchmarks", to = "con
   differences(expectedCounts.aliases, aliases.size, "例外/别名数量", report);
   const reviewHashes = verifyReviews(before, after, aliases, report);
   differences(expectedCounts.reviewHashes, reviewHashes.length, "例外/审读哈希数量", report);
-  for (const path of ["content/dictionaries", "content/models", "content/publication"]) {
+  const policy = "content/benchmarks/gsm8k/publication.json";
+  attempt(policy, report, () => compareFile(fingerprint(join(before.root, "content/publication/gsm8k.json")),
+    fingerprint(join(after.root, policy)), policy, report));
+  for (const path of ["content/dictionaries", "content/models"]) {
     const oldFiles = inventory(before.root, path, report);
     const newFiles = inventory(after.root, path, report);
     if (path === "content/dictionaries") {

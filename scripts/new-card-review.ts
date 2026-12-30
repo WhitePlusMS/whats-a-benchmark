@@ -1,7 +1,7 @@
 import { readBenchmarkSamples } from "./benchmark-samples";
 import { projectBenchmark } from "./benchmark-entry";
 import { createHash, randomUUID } from "node:crypto";
-import { link, mkdir, rm, writeFile } from "node:fs/promises";
+import { link, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
@@ -116,10 +116,9 @@ export async function prepareReview(root: string, id: string) {
   return withContentWorkspaceLock(root, async () => {
     const { directory, card } = await readDirectoryCard(root, id);
     const entry = reviewEntry(directory, card);
-    const reviews = join(directory, "..", "..", "reviews");
-    if (!(await requireContentPath(reviews, "directory", true))) await mkdir(reviews);
-    const path = join(reviews, id + ".json");
-    const temporary = join(reviews, `.review-${randomUUID()}.tmp`);
+    const path = join(directory, "review.json");
+    await requireContentPath(path, "file", true);
+    const temporary = join(directory, `.review-${randomUUID()}.tmp`);
     try {
       await writeFile(temporary, JSON.stringify(reviewTemplate(entry), null, 2) + "\n", { flag: "wx" });
       await link(temporary, path);

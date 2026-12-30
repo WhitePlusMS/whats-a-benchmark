@@ -17,7 +17,7 @@ try {
         "npm run content -- check-delete <id>",
         "npm run content -- delete <id>",
         "主档位于 content/benchmarks/<id>/benchmark.json。填写完整后，用 review 生成待核验记录，复核后再发布。",
-        "用 check-delete 查看引用和影响。delete 移除整张卡片目录，保留共享附件和已有审读记录。",
+        "用 check-delete 查看引用和影响。delete 移除整张卡片目录（含审读记录、成绩及专属附件），保留共享附件。",
       ].join("\n"),
     );
   } else if (command === "review-status") {

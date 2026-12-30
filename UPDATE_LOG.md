@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2026-12-30 · 同步主分支成绩分组
+
+- 合并 #195，保留 UPDATE_LOG.md 两侧记录。核对 MLS-Bench、Physical Engineering’s Last Exam 和 Skill-Use 的指标显示名变动与卡片内 review.json，指标定义、方向和成绩保持不变。
+
+## 2026-12-30 · 将审核记录和样例公开规则归入各自卡片
+
+- 将 `content/reviews/<id>.json` 的 877 份记录移至 `content/benchmarks/<id>/review.json`，将 `content/publication/gsm8k.json` 移至对应目录的 `publication.json`。删除无读取方的旧站点日志 `content/changelog.json`。保留历史核验豁免清单和发布报告，模型、成绩及样例数据不变。
+- `scripts/content-pipeline.ts`、`new-card-review.ts`、`review-status.ts`、`content-maintenance.ts` 和 `content-cli.ts` 统一读写卡片内记录，保留链接和覆盖检查。整卡删除会同时移除审读记录，共享附件保留。将核验指南从原目录移至根目录 `REVIEW.md`，同步 `README.md`。
+- `scripts/verify-migration.ts` 对照旧快照核查新位置，`verify-public-output.ts` 和 `sitemap-dates.ts` 读取卡片内的 GSM8K 规则。更新 `tests/{content,directory-maintenance,review-status,sitemap-dates}.test.ts`，覆盖发布校验、删除范围、核验状态及站点地图日期。
 ## 2026-12-30 · PR #195 复查其余 606 项的原始分组
 
 - `SCORE_GROUPS.csv` 逐项更新 6ae2531c 中仅做来源匹配的 606 行，保留此前 261 行。补写指标对应的原表列、对照条件或披露范围，并从页面逻辑重新计算分项数、默认项及首图记录数。`MODEL_SCORE_STANDARD.md` 说明采用榜单或发布结果、论文和厂商披露的区别，以及未收录的条件与重复基线如何处理。
