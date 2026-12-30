@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 比对公开无害控制记录与仿真轨迹
+
+- content/benchmarks 下的 jailbreakbench maniskill3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对第 201 行全部十二字段以及 105 步 HDF5 与两段视频。控制记录上游授权仍待核。
+
 ## 2026-12-30 · 二次核查 A 组原始帧、报告与图例
 
 - content/benchmarks 下的 colosseum de-novo-binder-design-24h eva-multilingual。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。抽核 Colosseum 第 0、47、94 帧，核对系统卡第 207、251 页统计及 EVA 原图，未确认的授权仍保留。
