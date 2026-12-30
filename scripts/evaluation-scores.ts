@@ -21,6 +21,15 @@ const context = z
     through: date.optional(),
     taskCount: count.optional(),
     language: label.optional(),
+    configuration: z
+      .array(label)
+      .nonempty()
+      .refine(
+        (items) => new Set(items).size === items.length,
+        "duplicate configuration",
+      )
+      .transform((items) => items.sort())
+      .optional(),
   })
   .refine(
     (c) => !c.from || !c.through || c.from <= c.through,
@@ -81,6 +90,7 @@ const subject = z.discriminatedUnion("kind", [
   }),
 ]);
 const rowFields = {
+  runId: label.optional(),
   conditions: context.optional(),
   notes: label.optional(),
   values,
@@ -141,6 +151,7 @@ type ScoreRow = z.infer<typeof details> & {
   conditions?: Conditions;
   notes?: string;
   configuration?: string;
+  runId?: string;
   comparisonGroup?: string;
   subject:
     | z.infer<typeof subject>
@@ -176,10 +187,7 @@ function parseFile<Schema extends z.ZodType>(schema: Schema, file: InputFile) {
 }
 function conditionsFor(common: Conditions, row: Conditions, location: string) {
   for (const key of Object.keys(row) as (keyof Conditions)[]) {
-    if (
-      Object.hasOwn(common, key) &&
-      JSON.stringify(common[key]) !== JSON.stringify(row[key])
-    ) {
+    if (Object.hasOwn(common, key)) {
       throw new Error(`${location}: conflicting condition "${key}"`);
     }
   }
@@ -195,7 +203,8 @@ export function projectEvaluationScores(
   const metrics = new Map<string, Map<string, Metric>>();
   const batches = new Map<string, Batch>();
   const benchmarkRows = new Map<string, ScoreRow[]>();
-  const disclosures = new Map<string, Map<string, string>>();
+  type Runs = Map<string, string>;
+  const disclosures = new Map<string, Map<string, Runs>>();
 
   for (const [benchmarkId, definitions] of benchmarks) {
     id.parse(benchmarkId);
@@ -239,8 +248,7 @@ export function projectEvaluationScores(
       batch.source.publisher,
       batch.source.publishedAt,
     ]);
-    const measurements =
-      disclosures.get(disclosure) ?? new Map<string, string>();
+    const measurements = disclosures.get(disclosure) ?? new Map<string, Runs>();
     disclosures.set(disclosure, measurements);
     for (const [rowIndex, row] of rows.entries()) {
       const location = `${path}: batch ${batch.id}, row ${rowIndex}`;
@@ -279,18 +287,20 @@ export function projectEvaluationScores(
         location,
       );
       // 补充配置影响可比性，原表别名和证据链接不影响分组。
-      const configuration = [
-        ...new Set(
-          row.notes
-            ?.split("；")
-            .map((part) => part.trim())
-            .filter((part) => part.startsWith("配置 "))
-            .map((part) => part.slice(3).trim())
-            .filter(Boolean),
-        ),
-      ]
-        .sort()
-        .join(" · ");
+      const settings =
+        conditions.configuration ??
+        [
+          ...new Set(
+            row.notes
+              ?.split("；")
+              .map((part) => part.trim())
+              .filter((part) => part.startsWith("配置 "))
+              .map((part) => part.slice(3).trim())
+              .filter(Boolean),
+          ),
+        ].sort();
+      if (settings.length) conditions.configuration = settings;
+      const configuration = settings.join(" · ");
       for (const [metricId, input] of Object.entries(row.values)) {
         const metric = metricDefinitions.get(metricId);
         if (!metric)
@@ -304,19 +314,22 @@ export function projectEvaluationScores(
             (measurement.value < 0 || measurement.value > 100)) ||
           (metric.unit === "error-percent" && measurement.value < 0)
         )
-          throw new Error(`${location}: invalid ${metric.unit} for "${metricId}"`);
-        const key = JSON.stringify([
-          participant,
-          conditions,
-          configuration,
-          metricId,
-        ]);
-        const previous = measurements.get(key);
+          throw new Error(
+            `${location}: invalid ${metric.unit} for "${metricId}"`,
+          );
+        const key = JSON.stringify([participant, conditions, metricId]);
+        const runs = measurements.get(key) ?? new Map<string, string>();
+        const run = row.runId ?? "";
+        // 缺号的行与同一测量下的任何运行冲突，不能依赖录入顺序。
+        const previous = run
+          ? (runs.get(run) ?? runs.get(""))
+          : runs.values().next().value;
         if (previous !== undefined)
           throw new Error(
             `${location}: duplicate measurement (first at ${previous})`,
           );
-        measurements.set(key, location);
+        runs.set(run, location);
+        measurements.set(key, runs);
         const score: ScoreRow = {
           ...measurement,
           id: `${batch.id}/${rowIndex}/${metricId}`,
@@ -329,14 +342,10 @@ export function projectEvaluationScores(
           subject: participant,
           ...(Object.keys(conditions).length && { conditions }),
           ...(row.notes && { notes: row.notes }),
+          ...(row.runId && { runId: row.runId }),
           ...(configuration && { configuration }),
           ...(metric.direction !== "mixed" && {
-            comparisonGroup: JSON.stringify([
-              batch.id,
-              metricId,
-              conditions,
-              configuration || null,
-            ]),
+            comparisonGroup: JSON.stringify([batch.id, metricId, conditions]),
           }),
         };
         benchmark.push(score);
@@ -373,7 +382,8 @@ export function projectEvaluationScores(
         benchmarkId,
         {
           benchmarkId,
-          primaryMetricId: benchmarks.get(benchmarkId)?.find((m) => m.primary)?.id,
+          primaryMetricId: benchmarks.get(benchmarkId)?.find((m) => m.primary)
+            ?.id,
           ...indexEntry(rows),
         },
       ]),

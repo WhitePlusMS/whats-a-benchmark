@@ -3,7 +3,12 @@ import { glob, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { inSubset, metricsFor, rowsFor, subsetOptions } from "../src/preview/scores";
+import {
+  inSubset,
+  metricsFor,
+  rowsFor,
+  subsetOptions,
+} from "../src/preview/scores";
 import {
   loadEvaluationScores,
   projectEvaluationScores,
@@ -50,6 +55,55 @@ function project(data: unknown = table, m: unknown = model) {
     definitions,
   );
 }
+test("配置按短语集合比较，表级与行级不覆盖", () => {
+  const config = (...configuration: string[]) => ({
+    ...row,
+    conditions: { configuration },
+  });
+  for (const invalid of [[], [" "], ["v2", " v2 "]])
+    assert.throws(() => project({ ...table, rows: [config(...invalid)] }));
+  assert.throws(
+    () =>
+      project({
+        ...table,
+        conditions: { configuration: ["v2"] },
+        rows: [config("v2")],
+      }),
+    /conflicting/,
+  );
+  assert.throws(
+    () =>
+      project({
+        ...table,
+        rows: [config("v2", " 4-bit"), config("4-bit", "v2")],
+      }),
+    /duplicate measurement/,
+  );
+  assert.equal(
+    project({ ...table, rows: [config("a · b"), config("b", "a")] }).byModel
+      .size,
+    1,
+  );
+});
+test("独立运行必须能逐次区分，缺号的单条照常通过", () => {
+  const a = { ...row, runId: "A" },
+    b = { ...row, runId: "B", values: { "pass@1": 2 } };
+  for (const rows of [
+    [a, row],
+    [row, a],
+    [a, { ...b, runId: "A" }],
+  ])
+    assert.throws(() => project({ ...table, rows }), /duplicate measurement/);
+  const scores = project({ ...table, rows: [a, b] }).byBenchmark.get(
+    "task",
+  )!.rows;
+  assert.deepEqual(
+    scores.map((r) => r.runId),
+    ["A", "B"],
+  );
+  assert.equal(scores[0].comparisonGroup, scores[1].comparisonGroup);
+  assert.equal(project().byBenchmark.get("task")!.rows[0].runId, undefined);
+});
 test("插入错误可使识别错误率超过百分之百，仍禁止负值", () => {
   function result(unit: string, value: number) {
     return projectEvaluationScores(
@@ -308,7 +362,10 @@ test("preserves reported values and omits cards without score data", async () =>
         r.conditions?.subset === subset &&
         r.metricId === "ndcg",
     );
-    assert.deepEqual(rows.map((r) => r.value), values);
+    assert.deepEqual(
+      rows.map((r) => r.value),
+      values,
+    );
     assert.ok(rows.every((r) => r.subject.kind === "model"));
   }
   const linked = new Set<string>();
@@ -411,7 +468,9 @@ test("preserves reported values and omits cards without score data", async () =>
   const live = byBenchmark.get("livecodebench")!.rows;
   assert.ok(live.length >= 28 && live.every((r) => r.subject.provider));
   const flash = live.find(
-    (r) => r.subject.kind === "model" && r.subject.modelId === "gemini-2-5-flash-preview-04-17",
+    (r) =>
+      r.subject.kind === "model" &&
+      r.subject.modelId === "gemini-2-5-flash-preview-04-17",
   );
   assert.equal(flash?.subject.provider, "Google");
   assert.equal(flash.value, 75.07109);
@@ -482,7 +541,11 @@ test("preserves reported values and omits cards without score data", async () =>
     const entries = sheet.rows.filter((row) => row.metricId === metric);
     const options = subsetOptions(entries);
     assert.ok(!options.includes(""), id);
-    assert.deepEqual(options.map((key) => inSubset(entries, key).length), sizes, id);
+    assert.deepEqual(
+      options.map((key) => inSubset(entries, key).length),
+      sizes,
+      id,
+    );
   }
   const docops = rowsFor(byBenchmark.get("docops")!, "success");
   for (const [model, framework, enabled, disabled] of [
@@ -493,19 +556,40 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.equal(inSubset(pair, framework + " · w/ Skill")[0].value, enabled);
     assert.equal(inSubset(pair, framework + " · w/o Skill")[0].value, disabled);
   }
-  assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), ["Public", "Private"]);
-  assert.equal(subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length, 9);
+  assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), [
+    "Public",
+    "Private",
+  ]);
+  assert.equal(
+    subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length,
+    9,
+  );
   const competition = byBenchmark.get("smt-comp")!;
   assert.equal(subsetOptions(rowsFor(competition, "winner")).length, 5);
-  assert.ok(inSubset(rowsFor(competition, "contribution"),
-    "incremental · 2026 · Parallel Performance").length > 1);
-  const earth = byBenchmark.get("earth-bench")!.rows.filter((r) => r.metricId === "accuracy");
-  assert.deepEqual(subsetOptions(earth).slice(0, 2), ["Auto-Planning", "Instruction-Following"]);
-  assert.equal(metricsFor(byBenchmark.get("scicode")!)[0].metricId, "subproblemPass@1");
+  assert.ok(
+    inSubset(
+      rowsFor(competition, "contribution"),
+      "incremental · 2026 · Parallel Performance",
+    ).length > 1,
+  );
+  const earth = byBenchmark
+    .get("earth-bench")!
+    .rows.filter((r) => r.metricId === "accuracy");
+  assert.deepEqual(subsetOptions(earth).slice(0, 2), [
+    "Auto-Planning",
+    "Instruction-Following",
+  ]);
+  assert.equal(
+    metricsFor(byBenchmark.get("scicode")!)[0].metricId,
+    "subproblemPass@1",
+  );
   const humanoid = rowsFor(byBenchmark.get("humanoidbench")!, "average");
   assert.equal(inSubset(humanoid, "walk").length, 3);
   assert.equal(subsetOptions(byBenchmark.get("locomo")!.rows).length, 2);
-  assert.equal(subsetOptions(byBenchmark.get("sierra-mu-bench")!.rows)[0], "overall");
+  assert.equal(
+    subsetOptions(byBenchmark.get("sierra-mu-bench")!.rows)[0],
+    "overall",
+  );
   const maze = byBenchmark.get("mazebench")!.rows;
   assert.deepEqual(subsetOptions(maze), ["ASCII · Tools", "ASCII · No tools"]);
   const ztts = rowsFor(byBenchmark.get("ztts2-eval")!, "wer");
@@ -538,18 +622,24 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const sheet of byBenchmark.values()) {
     const metrics = metricsFor(sheet);
-    assert.equal(metrics.length, new Set(sheet.rows.map((r) => r.metricId)).size);
+    assert.equal(
+      metrics.length,
+      new Set(sheet.rows.map((r) => r.metricId)).size,
+    );
     for (const { metricId } of metrics) {
       const rows = rowsFor(sheet, metricId);
       const options = subsetOptions(rows);
-      const displayed = options.length ? options.flatMap((key) => inSubset(rows, key)) : rows;
+      const displayed = options.length
+        ? options.flatMap((key) => inSubset(rows, key))
+        : rows;
       assert.equal(displayed.length, rows.length);
       assert.equal(new Set(displayed.map((r) => r.id)).size, rows.length);
     }
   }
-  assert.deepEqual(rowsFor(repo, "score").map((r) => r.value), [
-    55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5,
-  ]);
+  assert.deepEqual(
+    rowsFor(repo, "score").map((r) => r.value),
+    [55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5],
+  );
   const preview = byBenchmark
     .get("livecodebench-pro")!
     .rows.filter((r) => r.subject.name.startsWith("Gemini 2.5"));

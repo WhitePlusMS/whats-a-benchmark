@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 校验结构化配置与可追溯的独立运行
+
+- 阶段 1。MODEL_SCORE_STANDARD.md、scripts/evaluation-scores.ts 定义 configuration 和行级 runId，避免按备注顺序或运行日期误判，迁移期间继续读取旧备注。tests/evaluation-scores.test.ts 覆盖重排、条件冲突、缺号与同号，35 项通过。
+
 ## 2026-12-30 · R5 分阶段实施基准
 
 - 收录 SCORE_TABLE_PROPOSAL.md，保留评审结论及六文件对账范围。初期先验证配置与执行身份，之后逐批推进，不把评审数字作为永久白名单。
