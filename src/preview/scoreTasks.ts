@@ -44,6 +44,36 @@ function task(row: Row) {
         c?.datasetVersion,
         row.metricId === "winner" ? "Winners" : parts[0],
       ].join(" · ");
+    case "rbench-revidgen":
+    case "finch-finworkbench":
+    case "online-mind2web":
+    case "webvoyager":
+      return c?.judge ?? "";
+    case "clinseek-bench":
+    case "embodied-first-exam":
+    case "medmcqa":
+    case "physical-engineerings-last-exam":
+    case "rtaste":
+    case "workbuddy-bench-office":
+      return c?.framework ?? "";
+    case "docops":
+      return [c?.framework, row.configuration].filter(Boolean).join(" · ");
+    case "hiddenbench":
+    case "spreadsheetbench-v2-verified":
+    case "strable":
+      return row.configuration ?? "";
+    case "charades":
+      if (row.metricId !== "map") return "";
+      // 两表共用的 IDT 只计在表 2 的模型对比中。
+      return !row.configuration || row.configuration === "K=256 · HOG+HOF+MBH"
+        ? "表 2 · 动作分类"
+        : "表 3 · IDT";
+    case "detailcaps-4870":
+      if (row.configuration?.startsWith("表 6 · ")) return "表 6 · 消融";
+      if (row.configuration?.startsWith("表 7 · ")) return "表 7 · 训练数据";
+      return subset || "DetailCaps-4870";
+    case "tvgbench":
+      return row.configuration?.split(" ").slice(0, 2).join(" ") ?? "";
     case "hle":
       if (subset === "HLE (Text-only)") return "text-only";
       if (subset === "HLE-Full (w/ tools)") return "Full w/ tools";
@@ -115,6 +145,34 @@ export function displayName(row: Row) {
         row.subject.name,
         row.metricId === "winner" ? subset : subset?.split(" · ").at(-1),
       ].join(" · ");
+    case "charades":
+      if (row.configuration && task(row) === "表 3 · IDT")
+        return row.configuration;
+      return row.subject.name;
+    case "detailcaps-4870":
+      return [row.subject.name, row.configuration?.split(" · ").at(-1)]
+        .filter(Boolean)
+        .join(" · ");
+    case "chinese-ecomqa":
+    case "gamedevbench":
+    case "zerobench-main":
+    case "crit-bench":
+    case "mls-bench":
+    case "swe-contextbench":
+    case "browsecomp-v3":
+      return [row.subject.name, row.configuration].filter(Boolean).join(" · ");
+    case "skill-use":
+    case "swe-bench-multimodal":
+    case "shellbench":
+      return [row.subject.name, row.conditions?.framework].filter(Boolean).join(" · ");
+    case "aa-paperpusher":
+      return [row.subject.name, row.conditions?.tools?.join("、")].join(" · ");
+    case "tvgbench": {
+      const setting = row.configuration?.split(" · ");
+      if (setting?.[0].startsWith("表 2 ")) return setting[0];
+      if (setting?.[0] === "表 4") return setting[1];
+      return row.subject.name;
+    }
     case "edacc":
       return [row.subject.name, row.conditions?.datasetVersion].join(" · ");
     case "agentharm":

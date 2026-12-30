@@ -458,6 +458,41 @@ test("preserves reported values and omits cards without score data", async () =>
     const raw = sheet.rows.filter((r) => r.metricId === metricId);
     assert.equal(inSubset(raw, subsetOptions(raw)[0]).length, count, id);
   }
+  for (const [id, sizes] of [
+    ["rbench-revidgen", [30, 20]],
+    ["spreadsheetbench-v2-verified", [8, 5]],
+    ["charades", [7, 14]],
+    ["detailcaps-4870", [26, 3, 2, 7, 6]],
+    ["clinseek-bench", [9, 12]],
+    ["docops", [12, 12, 10, 10, 10, 10]],
+    ["embodied-first-exam", [3, 3, 1]],
+    ["finch-finworkbench", [2, 2]],
+    ["hiddenbench", [5, 5, 5, 5, 5]],
+    ["medmcqa", [4, 4, 4]],
+    ["online-mind2web", [6, 6, 6, 6]],
+    ["rtaste", [6, 6]],
+    ["strable", [10, 10, 10]],
+    ["tvgbench", [6, 7, 9, 7]],
+    ["webvoyager", [3, 3, 3]],
+    ["workbuddy-bench-office", [7, 7]],
+    ["physical-engineerings-last-exam", [12, 12, 13, 12, 12, 12, 12, 1]],
+  ] as const) {
+    const sheet = byBenchmark.get(id)!;
+    const metric = metricsFor(sheet)[0].metricId;
+    const entries = sheet.rows.filter((row) => row.metricId === metric);
+    const options = subsetOptions(entries);
+    assert.ok(!options.includes(""), id);
+    assert.deepEqual(options.map((key) => inSubset(entries, key).length), sizes, id);
+  }
+  const docops = rowsFor(byBenchmark.get("docops")!, "success");
+  for (const [model, framework, enabled, disabled] of [
+    ["GPT-5.5", "Codex", 0.671, 0.648],
+    ["Claude Sonnet 4.6", "Claude Code", 0.519, 0.552],
+  ] as const) {
+    const pair = docops.filter((r) => r.subject.name === model);
+    assert.equal(inSubset(pair, framework + " · w/ Skill")[0].value, enabled);
+    assert.equal(inSubset(pair, framework + " · w/o Skill")[0].value, disabled);
+  }
   assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), ["Public", "Private"]);
   assert.equal(subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length, 9);
   const competition = byBenchmark.get("smt-comp")!;

@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-30 · PR #195 复查其余 606 项的原始分组
+
+- `SCORE_GROUPS.csv` 逐项更新 6ae2531c 中仅做来源匹配的 606 行，保留此前 261 行。补写指标对应的原表列、对照条件或披露范围，并从页面逻辑重新计算分项数、默认项及首图记录数。`MODEL_SCORE_STANDARD.md` 说明采用榜单或发布结果、论文和厂商披露的区别，以及未收录的条件与重复基线如何处理。
+- `src/preview/scoreTasks.ts` 修正 17 个评测。RBench、Finch、Online-Mind2Web、WebVoyager 按裁判切换。ClinSeek、Embodied First Exam、MedMCQA、PLE、RTaste、WorkBuddy Office 按原表的输入、框架或研究设置切换。DocOps 按框架和 Skill 列切换。HiddenBench、SpreadsheetBench Verified、Strable 分别按成员比例、调用上限和特征类型切换。Charades、DetailCaps-4870、TVGBench 分开主结果与不同实验表，复用的测量不重复记分。
+- 同文件在模型旁保留 AA-PaperPusher 的工具、Chinese EcomQA 的 RAG、GameDevBench 的输入、ZeroBench 的解码、Crit-Bench、MLS-Bench、SWE-ContextBench、BrowseComp V3 的设置，以及 Skill-Use、SWE-bench Multimodal、ShellBench 的框架。避免条件相异的同名柱无法辨认，也避免按发布批次拆图。
+- `content/benchmarks/docops/evaluations/paper-docops-results.json` 对照论文表 2 的 64 个非空单元格，修复 Codex 与 Claude Code 共 40 条缺失或颠倒的 Skill 标记。`content/benchmarks/detailcaps-4870/evaluations/paper-detailcaps-4870-results-core.json` 补上表 17 的三项微调与表 33 的两项学生模型条件。保留全部原始数值。
+- `content/benchmarks/mls-bench/benchmark.json`、`content/benchmarks/physical-engineerings-last-exam/benchmark.json`、`content/benchmarks/skill-use/benchmark.json` 去除误用于整个指标的单项配置名 Agent、Codex 和 Claude Code，防止切换设置后标题仍指向另一配置。
+- `tests/evaluation-scores.test.ts` 增加 17 项各分组记录数、空选项与 DocOps 原表列方向断言。全站 867 项有成绩，1,863 个指标，106,725 个值。另 10 项没有成绩，不生成图表。
+- 验证通过。逐项对比清单共 606 个唯一 ID，17 项新增分项，589 项保留同指标同图。类型检查和 33 项成绩测试通过。在 Chrome 实测 21 个详情页，覆盖 17 项切换及 NL2Repo-Bench 等 4 项同图展示。静态构建及 45 项布局测试在最后两项附表调整前通过，调整后重新生成内容并复测相关详情页。
+
 ## 2026-12-30 · 复查保留多个分项的原表并调整行属性
 
 - src/preview/scoreTasks.ts 将模型设置统一作为行标签处理，避免重复列举。Video-MME v2 的帧数、DOCCI 的评估模式、TextVQA 词表、MMSearch+ 的搜索方式、OSWorld 2 的动作方式等回到同表。MemoryArena、ExtractBench、SaaS-Bench 及 FrontierML 保留原表行及限制。AgentHarm 按公开和私有表切换，Martian 按原始数据的裁判与范围选择。
