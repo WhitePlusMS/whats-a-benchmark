@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 7 组（kor-bench 至 medcode）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 16 份披露，共 437 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-kor-bench、vals-legal-research-vals-1229、vals-legal-research-vals-v2-1229、organizer-legalreasonbench-results、organizer-lhtb-terminus-2、vendor-librispeech-results、vendor-retest-librispeech-results、organizer-liveav-bench-results、organizer-liveworldbench-results、independent-aa-math-500、qwen3-5-35b-a3b-mathvision、qwen3-5-397b-a17b-mathvision、qwen3-5-9b-mathvision、qwen3-8-max-mathvision、paper-medagentbench、vals-medcode-1229。
+
 ## 2026-12-30 · 迁移实验条件第 6 组（harness-leaderboard 至 itbench-aa）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 20 份披露，共 538 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 harness-leaderboard-v0-1-25、harness-ties-0122、independent-harvey-lab-results、organizer-harvey-lab-results-tenet-open、independent-harvey-lab-aa-v1-1-results、organizer-harvey-lab-contracts-results-tenet、independent-aa-healthbench、independent-aa-healthbench-professional、paper-hiddenbench-results、vals-hlab-vals-v1-1-1229、independent-aa-hle、qwen3-5-35b-a3b-hle、qwen3-5-397b-a17b-hle、qwen3-8-max-hle、paper-hscodecomp-results、independent-aa-ifbench、paper-include-results、paper-inferencebench-results、paper-insightbench-results、independent-itbench-aa-results。
