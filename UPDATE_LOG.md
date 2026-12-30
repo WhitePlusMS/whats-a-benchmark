@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A7 组七张评测卡片
+
+- content/benchmarks 下的 aishell-4 alfred alignbench analog-design-bench apex-agents autoformbench bankertoolbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实核语料许可差异、轨迹与视频、中文题目及银行任务权重等。
+
 ## 2026-12-30 · 按来源复核 D7 组七张评测卡片
 
 - content/benchmarks 下的 epiq-corporatebench epoch-capabilities-index eva-bench factory-legacy-bench facts-parametric fev-bench finance-last-exam。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 EVA 三个场景文件和 FACTS 的 1052 行公开 CSV，保留历史榜单数值及消费表上游授权缺口。

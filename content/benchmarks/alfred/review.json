@@ -1,7 +1,7 @@
 {
   "benchmarkId": "alfred",
-  "reviewedAt": "",
-  "contentSha256": "86110f4604e43703c7d166491e46ac31e55e4776e2499909b490bc16fce84dae",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "455fb8ff2279203a0b316a82dfb09791b4ce50c9986e3e6740cab02330f8cff1",
   "results": [
     {
       "field": "officialDefinition",
@@ -44,7 +44,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "官方数据说明包含 8,000 多条专家演示，每条轨迹至少对应三种语言标注。",
         "disclosure": "partial",
@@ -63,18 +63,22 @@
           "Lite 包含 traj_data.json；完整包另含原始图像、PDDL 和视频。"
         ],
         "sourceUrls": [
-          "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+          "https://github.com/askforalfred/alfred/blob/master/data/README.md",
+          "https://ai2-vision-alfred.s3-us-west-2.amazonaws.com/json_2.1.0.7z"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据 README 行173-186；论文第3节；仓库 Leaderboard",
-        "finding": "官方说明为 8k+ 演示、每条至少3条语言标注；论文给出25,743条指令、8,055集及120场景。官方仓库可见 train 与 seen/unseen 评测规则。",
-        "scaleNumbers": []
+        "location": "数据说明开篇、下载选项和 Lite 目录",
+        "finding": "作者说明有 8,000 多条演示，每条至少三份语言标注。Lite 提供轨迹，完整包另有图像、PDDL 和视频。",
+        "scaleNumbers": [
+          "8000"
+        ]
       },
       "evidence": [
-        "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+        "https://github.com/askforalfred/alfred/blob/master/data/README.md",
+        "https://ai2-vision-alfred.s3-us-west-2.amazonaws.com/json_2.1.0.7z"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -100,7 +104,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "unknown",
         "license": "代码仓库为 MIT；演示数据、场景资产及媒体的独立转载许可尚未核实。",
@@ -112,18 +116,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · 官方数据 README 下载与文件结构；项目仓库许可证范围",
-        "finding": "官方数据说明支持 Lite 轨迹 JSON 与完整包视频；但未找到演示数据、视频及场景资产的明确独立转载许可，卡片许可状态应保留未核实。"
+        "location": "仓库许可标识及分包下载说明",
+        "finding": "MIT 标识覆盖仓库代码，未从分包说明确认额外媒体及场景资产的独立授权，保留未知。"
       },
       "evidence": [
         "https://github.com/askforalfred/alfred",
         "https://github.com/askforalfred/alfred/blob/master/data/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "已从官方 Lite 轨迹包核对训练集和未见场景验证集记录，并找到后者对应的官方专家演示视频链接。",
@@ -134,31 +138,36 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方数据 README 下载与文件结构；项目仓库许可证范围",
-        "finding": "官方数据说明支持 Lite 轨迹 JSON 与完整包视频；但未找到演示数据、视频及场景资产的明确独立转载许可，卡片许可状态应保留未核实。"
+        "location": "Lite 的 train 和 valid_unseen 路径与视频",
+        "finding": "直接检查 7z 索引，405868 位于未见验证集，105385 位于训练集，前者专家视频可取得。"
       },
       "evidence": [
-        "https://github.com/askforalfred/alfred/blob/master/data/README.md"
+        "https://github.com/askforalfred/alfred/blob/master/data/README.md",
+        "https://ai2-vision-alfred.s3-us-west-2.amazonaws.com/json_2.1.0.7z",
+        "https://ai2-vision-alfred-data-explorer.s3-us-west-2.amazonaws.com/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004321_405868/video.mp4"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务成功率与目标条件完成率",
         "description": "完整目标条件全部满足为任务成功；另可报告部分目标条件完成率与路径长度加权指标。",
         "direction": "higher",
         "sourceUrls": [
-          "https://github.com/askforalfred/alfred"
+          "https://github.com/askforalfred/alfred",
+          "https://arxiv.org/abs/1912.01734"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文第5.1节及表3",
-        "finding": "初审线索，原链接或范围待复核。Task Success 为全部目标条件满足的二元结果；Goal-Condition Success 为完成条件比例；另有路径加权版本。论文表格以百分比呈现，越高越好。"
+        "location": "论文任务目标与路径加权评估",
+        "finding": "全部目标条件满足才计成功，另可度量条件完成比例，并按执行路径长度加权。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/1912.01734"
+      ],
+      "reason": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "aishell-4",
-  "reviewedAt": "",
-  "contentSha256": "b56e7bdaf24e94ad1b6f5388f642692cb6a4ee099aed339bf522d67c3af44832",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "a0fbdf6c31f9b80860567e4af33ff1e71318fa08e08bb2a2605079c18ac06a8b",
   "results": [
     {
       "field": "officialDefinition",
@@ -28,28 +28,33 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "会议音频。原始语料记录 8 通道；站内试听选取其中 1 个通道。",
         "output": "按任务输出增强或分离后的音频、转写文本，或标出每个人的发言区间。VAD 示例只标有没有人在说话。",
         "environment": "原始会议按 8 通道录制并附标注。站内 VAD 示例用 14 秒单通道片段对应原始标注。",
         "sourceUrls": [
           "https://www.openslr.org/111/",
-          "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming"
+          "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming",
+          "https://www.aishelltech.com/aishell_4",
+          "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 任务输入、输出及样例输入形式",
-        "finding": "八通道会议录音与语音活动标注有原始来源支持；Qwen文档称Tiny每160毫秒输出因果VAD判断。单通道14秒样例及其与评测处理一致性未证实。"
+        "location": "发布方会议语料说明与测试录音 RTTM",
+        "finding": "八通道会议可用于识别和说话人分段。节选只检查片段中的说话区间，不等同于完整任务。"
       },
       "evidence": [
-        "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming"
+        "https://www.openslr.org/111/",
+        "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/benchmarks.md#qwen-audio-31-jev-tiny-streaming",
+        "https://www.aishelltech.com/aishell_4",
+        "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "211 场真实录制会议，约 120 小时；提供音频、时间标注和转录。",
         "disclosure": "complete",
@@ -73,14 +78,23 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 总体规模、训练/测试划分、样例文件",
-        "finding": "211场、约120小时及191场训练/20场评估获论文与规格支持；原始资料称evaluation，OpenSLR提供test档案。单条S_R004S03C01确属该固定test目录未能直接打开核实。",
-        "scaleNumbers": []
+        "location": "数据规格训练及评测集划分与 SLR111 档案",
+        "finding": "211 场约 120 小时。训练 191 场共 107.50 小时，测试 20 场共 12.72 小时。两组场地无交集，仅一位说话人重合。",
+        "scaleNumbers": [
+          "211",
+          "120",
+          "191",
+          "107.50",
+          "20",
+          "12.72"
+        ]
       },
       "evidence": [
-        "https://www.openslr.org/111/"
+        "https://www.openslr.org/111/",
+        "https://huggingface.co/datasets/AISHELL/AISHELL-4/tree/aada72727856313b19d4a030383c426364931dbf",
+        "https://aishell-4.oss-cn-hangzhou.aliyuncs.com/AISHELL-4%20Data-Specification.pdf#page=1"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -108,7 +122,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "OpenSLR SLR111 标为 CC BY-SA 4.0；AISHELL 公司介绍页标为 CC BY-NC-SA 4.0。两个入口的许可标注不同，本站仅作非商业学习展示，不据此确认商业复用权。",
@@ -123,32 +137,37 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · 指定测试片段、许可及改编说明",
-        "finding": "OpenSLR及语料规格标注CC BY-SA 4.0，允许依条款分享及改编并要求署名、相同方式共享；但指定HF RTTM和音频文件页无法访问，无法核实其文件内容、快照及许可是否覆盖该具体案例。"
+        "location": "OpenSLR 许可栏与 AISHELL-4 发布方许可栏",
+        "finding": "两处分别列 CC BY-SA 4.0、CC BY-NC-SA 4.0，不能据此推断商业使用权，节选保留非商业与相同方式共享说明。"
       },
       "evidence": [
         "https://www.openslr.org/111/",
-        "https://creativecommons.org/licenses/by-sa/4.0/"
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://www.aishelltech.com/aishell_4"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "站内可试听同条录音，并核对参考标注。",
         "url": "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
         "sourceUrls": [
-          "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm"
+          "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+          "https://www.openslr.org/111/"
         ]
       },
       "observed": {
-        "location": "旧档索引 · aishell-4 / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "S_R004S03C01.rttm 前 14 秒",
+        "finding": "核对发言起点 6.1039 和 12.2624 秒，对应 001-M 与 002-F，均落在节选区间。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/AISHELL/AISHELL-4/blob/aada72727856313b19d4a030383c426364931dbf/test/TextGrid/S_R004S03C01.rttm",
+        "https://www.openslr.org/111/"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
