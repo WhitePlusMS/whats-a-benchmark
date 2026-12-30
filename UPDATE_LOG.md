@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 10 组（14 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-elaipbench-codex-agents、paper-financemath-codex-agents、paper-gisa-codex-agents、paper-industryor-codex-agents、paper-insightbench-codex-agents、paper-matscibench-codex-agents、paper-medagentsbench-codex-agents、paper-mortarbench-codex-agents、paper-multihiertt-codex-agents、paper-scitab-codex-agents、paper-sstqa-codex-agents、paper-stark-codex-agents、paper-test-of-time-codex-agents、paper-agentforgetbench-results。
+
 ## 2026-12-30 · 核实论文披露日第 9 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 vendor-ami-meeting-corpus-results-table-9、vendor-ami-meeting-corpus-results、vendor-retest-ami-meeting-corpus-results、vendor-chime-6-results、vendor-retest-chime-6-results、vendor-librispeech-results、vendor-retest-librispeech-results、paper-maniskill2-results、paper-snips-pan、paper-sugarcrepe-results、paper-robovqa-results、paper-physics-iq-verified-results、paper-locomujoco-results、paper-robocoliseum-season-1-results、paper-shellbench-results、paper-autoformbench-results、paper-deltascience、paper-nl2repo-pro、paper-strongreject-results、vendor-retest-shift-crash-results、vendor-shift-crash-results、paper-biomni-eval1-codex-agents、paper-chembench-jablonka-codex-agents、paper-crag-codex-agents、paper-earth-bench-codex-agents。
