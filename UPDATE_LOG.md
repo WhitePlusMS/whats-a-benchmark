@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 B1 组七项评测的来源、样例与评分
+
+- content/benchmarks 下的 deep-swe-v1-1 deepresearch-bench-ii deepsearchqa deepshop dense200 doclaynet drop。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对仓库与分片、DocLayNet 图像及 18 个框。同步更正 deepresearch-bench-ii 与 drop 的 samples.json 许可标签或来源说明，保留原始记录。
+
 ## 2026-12-30 · 回查 FLEURS、FRAMES 与四项 Frontier 评测的原始资料
 
 - content/benchmarks 下的 fleurs frames frontierfinance frontiermath frontierphysics frontierscience。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。匹配两行测试转写、三行 FRAMES 原始表，复查模型裁判、数学样题参考值、论文与数据声明及金融文件访问条件。

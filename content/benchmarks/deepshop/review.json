@@ -1,7 +1,7 @@
 {
   "benchmarkId": "deepshop",
-  "reviewedAt": "",
-  "contentSha256": "b29e2aaa84c4b8c89cd13eb1412f6bc1c0b2209f4ae2098ca8d7b64b405428eb",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "f067dbd8b9262f024a11b9f061c359c9e5c85864c4be173cc3dab7a38bd7f60f",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,11 +26,11 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "英文购物查询、目标网站，以及网页智能体逐步看到的页面。",
         "output": "定位满足约束的商品，按任务要求给出候选或在网页完成指定动作。",
-        "environment": "使用真实网站；目录、价格和页面随地区、时间与账号变化。",
+        "environment": "在真实购物网站中操作，页面状态会随操作更新。",
         "sourceUrls": [
           "https://arxiv.org/html/2506.02839v1",
           "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
@@ -38,17 +38,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文第3.1节、第3.6节",
-        "finding": "论文定义输入为购物查询及随交互更新的网页观察；评分核对属性、筛选、排序并要求所有适用项满足。卡片称“网页完成指定动作”未被该定义完整证实。"
+        "location": "DeepShop 论文第 3.1 节 Task Formulation 与公开 JSONL 的 ques、web 字段",
+        "finding": "每条记录给出购物请求与目标网站。智能体观察页面并采取操作，环境随动作更新。评价对象是购物查询的完成情况。"
       },
       "evidence": [
-        "https://arxiv.org/html/2506.02839v1"
+        "https://arxiv.org/html/2506.02839v1",
+        "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "作者从 600 条候选挑选 150 道公开评测题，使五类商品各有 30 道。",
         "disclosure": "partial",
@@ -62,7 +63,7 @@
           "记录含 id、ques、web、attribute、filter、sort、category 和 difficulty 等。"
         ],
         "files": [
-          "作者提供 deepshop.jsonl；Ai2 公开运行代码所用文件与该固定文件字节一致。"
+          "作者提供 deepshop.jsonl，Ai2 公开运行代码中的对应文件与作者版逐行相同。"
         ],
         "sourceUrls": [
           "https://arxiv.org/html/2506.02839v1",
@@ -72,15 +73,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文第3.5节；数据集页 Split",
-        "finding": "论文称600条池中选150条，五类各30；作者数据集页显示单一 train split、150行。卡片所述不是训练集或动态快照的排除说法未获此处证实。",
-        "scaleNumbers": []
+        "location": "论文第 3.5 节图 3 后的抽样说明，96cd194 数据文件及 Ai2 的 9c1b1c0 版本",
+        "finding": "计数得到 150 条，Books、Electronics、Home、Fashion、Sports 各 30 条。论文给出 600 条候选，两个版本逐行相同，首行包含题号、查询、网站、属性、筛选、排序、品类和难度字段。",
+        "scaleNumbers": [
+          "5",
+          "30"
+        ]
       },
       "evidence": [
         "https://arxiv.org/html/2506.02839v1",
-        "https://huggingface.co/datasets/DeepShop/DeepShop"
+        "https://huggingface.co/datasets/DeepShop/DeepShop/blob/96cd194a8dfddfd072fc61eb7747a0e9d09f4103/deepshop.jsonl",
+        "https://github.com/allenai/molmoweb/blob/9c1b1c099c1384c049060ebee9edc70fa86801d2/benchmarks/jsons/deepshop.jsonl"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
