@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 HLE 论文第六页原始示例
+
+- content/benchmarks 下的 hle。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。同步 samples.json 论文原始出处，核对第十一版第六页公式和文字。
+
 ## 2026-12-30 · 将三份逐帧核验结论归入各卡样例字段
 
 - content/benchmarks 下的 behavior-1k calvin rlbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。上次提交只记录检查步骤，本次将对应样例结论与原件引用写入三张卡的审核文件，复用字段仍待核。
