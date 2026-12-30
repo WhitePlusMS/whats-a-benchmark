@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 二次核查 A 组原始帧、报告与图例
+
+- content/benchmarks 下的 colosseum de-novo-binder-design-24h eva-multilingual。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。抽核 Colosseum 第 0、47、94 帧，核对系统卡第 207、251 页统计及 EVA 原图，未确认的授权仍保留。
+
 ## 2026-12-30 · 按完整快照重算 olmOCR 检查数与评分口径
 
 - content/benchmarks 下的 olmocr-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对七份 JSONL、全部 PDF 目录与默认基础检查分组，保留两个原 PDF 的授权待核。
