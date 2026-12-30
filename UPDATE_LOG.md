@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 2 组（arc-agi-2 至 charxiv）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 340 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-arc-agi-2-results、organizer-arc-agi-3-results、arena-text-20261228-arena-creative-writing、arena-text-style-control-20261228-arena-creative-writing、independent-atlas-finance-aa-results、organizer-audio-decision-bench-results、organizer-autoform-hard-results、organizer-automationbench-aa-1-5-results、qwen3-5-35b-a3b-babyvision、qwen3-5-397b-a17b-babyvision、qwen3-5-9b-babyvision、qwen3-8-max-babyvision、paper-beyondarena-results、organizer-bhl-ocr-eval-results、organizer-bluejay-callm-whitepaper、results-bluejay-callm-1229、paper-browsecomp-plus-results、organizer-browsecomp-v3-results、paper-casablanca-results、paper-charades-results、paper-chartqa、qwen3-8-max-charxiv。
+
 ## 2026-12-30 · 迁移实验条件第 1 组（aa-3d 至 ami-meeting-corpus）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 420 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-aa-3d-results、organizer-aa-3d-v2-0-results、organizer-aa-analyst-agent-results、organizer-aa-briefcase-results、organizer-aa-cyber-index-results、organizer-aa-image-editing-results、organizer-aa-image-t2i-results、organizer-aa-inboxbench-results、organizer-aa-intelligence-index-v5-1-1-results、organizer-aa-lcr-results、organizer-aa-omniscience-results、organizer-aa-aa-personalitybench、organizer-aa-tts-provider-voice-results、organizer-aa-video-editing-v1-2-results、organizer-aa-video-i2v-results、organizer-aa-video-t2v-results、organizer-aa-wer-results、paper-afrimmlu-results、paper-agents-last-exam-results、independent-aa-aime-2025、vendor-ami-meeting-corpus-results、vendor-retest-ami-meeting-corpus-results。
