@@ -156,8 +156,23 @@ export async function loadContent(
   const authorEntries = documents
     .filter((doc): doc is ContentEntry => doc.status !== "draft")
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-  const entries: ContentEntry[] = [];
+  const pending = new Map<string, string[]>();
   for (const entry of authorEntries) {
+    const file = `content/benchmarks/${entry.id}/review.json`;
+    try {
+      const record = await readJson(join(root, file));
+      const publishing = overrides.has(entry.id + "/benchmark.json") && entry.status === "published";
+      if (!publishing && record && typeof record === "object" && "reviewedAt" in record && record.reviewedAt === "")
+        pending.set(entry.id, checkPendingReview(entry, record));
+      else checkReview(entry, record);
+    } catch (error) {
+      throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  checkReviewProgress(root, pending);
+  const entries: ContentEntry[] = [];
+  for (const original of authorEntries) {
+    const entry = reviewedPublication(original, pending.get(original.id));
     if (entry.id === "gsm8k" && entry.sampleSet) {
       const manifest = await readJson(join(root, "content/benchmarks/gsm8k/publication.json"));
       entries.push(gsm8kPublication(entry, manifest));
@@ -267,22 +282,36 @@ export async function loadContent(
         `${path}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
   }
-  const pending = new Map<string, string[]>();
-  for (const entry of authorEntries) {
-    const file = `content/benchmarks/${entry.id}/review.json`;
-    try {
-      const record = await readJson(join(root, file));
-      const publishing = overrides.has(entry.id + "/benchmark.json") && entry.status === "published";
-      if (!publishing && record && typeof record === "object" && "reviewedAt" in record && record.reviewedAt === "")
-        pending.set(entry.id, checkPendingReview(entry, record));
-      else checkReview(entry, record);
-    } catch (error) {
-      throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-  checkReviewProgress(root, pending);
   return workspace;
 }
+
+
+// 只收紧发布副本，编辑原件及核验指纹保持不变。
+export function reviewedPublication(entry: ContentEntry, pending?: readonly string[]): ContentEntry {
+  if (!pending?.length) return entry;
+  const result = { ...entry };
+  if (result.researchStatus !== "blocked") result.researchStatus = "partial";
+  if (pending.includes("reusePolicy") && entry.reusePolicy.status === "permitted") {
+    result.reusePolicy = {
+      status: "unknown",
+      license: "复用许可待核实",
+      scope: "尚未确认本站所选材料的完整授权范围。",
+      boundaries: ["请按原始来源的许可条款使用。"],
+      sourceUrls: entry.reusePolicy.sourceUrls,
+    };
+    if (entry.sampleSet) {
+      delete result.sampleSet;
+      result.sampleAccess = {
+        status: "license-pending",
+        reason: "样例复用许可尚未核实，请查阅原始来源。",
+        url: entry.sampleAccess.url ?? entry.sampleAccess.sourceUrls[0],
+        sourceUrls: entry.sampleAccess.sourceUrls,
+      };
+    }
+  }
+  return result;
+}
+
 // Resolve asset symlinks too: a content reference must not read outside the asset root.
 export async function sourceAssetPath(root: string, file: string, owner?: string): Promise<string> {
   const content = await realpath(join(root, "content"));

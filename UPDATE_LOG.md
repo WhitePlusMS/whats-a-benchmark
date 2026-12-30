@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-30 · 发布时区分待核与可复用
+
+- scripts/content-pipeline.ts 先核对编辑原件，再生成公开副本。待核卡保留受阻或标为部分核验。许可未证实的可复用声明降为未知，相关样例仅保留原始来源入口，不删除编辑原件、媒体或成绩。
+- tests/content.test.ts 覆盖样例隐藏、非许可缺口与补证恢复。REVIEW.md 同步发布边界。
+
 ## 2026-12-30 · 按来源复核 A13 组七张评测卡片
 
 - content/benchmarks 下的 simple-embodied sqa3d swe-rebench tonebench truematch vbt worldarena。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。统计 SQA3D 33403 题、TrueMatch 额外分组，区分 WorldArena 版本并移除 VBT 未披露条件。

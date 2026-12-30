@@ -32,6 +32,7 @@ import {
   generateContent,
   replaceGenerated,
   publicProjection,
+  reviewedPublication,
   deletionImpact,
   writeJson,
   readJson,
@@ -1211,4 +1212,20 @@ test("F8：favicon 输入失败后，已有产物的任意字节都还在", asyn
     await assert.rejects(generateContent(root), /favicon.svg/);
     assert.deepEqual(await readFile(target), Buffer.from(prior));
   }), { numRuns: 6 });
+});
+
+test("复用证据不足时仅发布来源入口，补证后恢复原样例", () => {
+  const entry = readBenchmarkFixture("mmlu-pro");
+  assert.ok(entry.sampleSet);
+  assert.equal(entry.reusePolicy.status, "permitted");
+  const limited = reviewedPublication(entry, ["reusePolicy"]);
+  assert.equal(limited.researchStatus, "partial");
+  assert.equal(limited.reusePolicy.status, "unknown");
+  assert.equal(limited.sampleAccess.status, "license-pending");
+  assert.ok(limited.sampleAccess.url);
+  assert.equal(limited.sampleSet, undefined);
+  entrySchema.parse(limited);
+  assert.equal(reviewedPublication(entry, ["metric"]).sampleSet, entry.sampleSet);
+  assert.equal(reviewedPublication(entry, []), entry);
+  assert.ok(entry.sampleSet);
 });
