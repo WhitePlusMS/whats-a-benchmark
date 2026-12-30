@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对四张评测的公开统计与资料边界
+
+- content/benchmarks 下的 de-novo-binder-design-24h evt-bench exploitbench exploitgym。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 EVT 三份压缩包，补全计数来源。其他卡仅核对汇总信息和许可，不引入任务材料。
+
 ## 2026-12-30 · 使用留存的 Step 5 发布页正文复查四项评测
 
 - content/benchmarks 下的 frontier-ai-rnd-benchmark deskwork-arena frontier-autodata-bench office-core。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补核汇总分数、盲评规模与评测范围，区分成果展示与正式题集。
