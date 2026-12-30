@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 对照 GAO 原文及 Figshare 版次许可复核两张卡
+
+- content/benchmarks 下的 longbench-cite matbench-discovery。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对引文来源、两份压缩文件、DFT 真值与版次授权。
+
 ## 2026-12-30 · 按来源复核 C12 组七张评测卡片
 
 - content/benchmarks 下的 real-bench realsi rle-bench roboarena robocasa robodojo roboeval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 RoboDojo 视频及轨迹和 RoboEval 的演示许可，历史链接或授权未核实的字段保留原因。
