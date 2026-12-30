@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "待回答问题及给定长文，评测时对原文句子编号以定位证据。",
         "output": "带细粒度证据引用的答案或摘要。",
@@ -37,17 +37,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 任务输入输出",
-        "finding": "论文确认任务是长上下文问答并生成细粒度引用；卡片所述句子编号、具体字段与“答案或摘要”合同未能从已访问原始数据页核实。"
+        "location": "论文方法及 README Evaluation",
+        "finding": "长上下文问题要求细粒度句级引证，评测集与训练集分列。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2409.02897v1"
+        "https://arxiv.org/abs/2409.02897v1",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "官方文件提供长上下文、问题和参考答案等字段，包含多个来源的数据子集。",
         "disclosure": "complete",
@@ -70,18 +71,26 @@
         ]
       },
       "observed": {
-        "location": "计数 · 固定数据文件 · rows",
-        "finding": "按文件独立统计 rows = 1000",
-        "scaleNumbers": []
+        "location": "固定提交 LongBench-Cite.json 按 dataset 和 language 统计",
+        "finding": "1000 条中英 585 中 415，四组各 200，英文多字段 150，聊天 50。",
+        "scaleNumbers": [
+          "1000",
+          "585",
+          "415",
+          "200",
+          "150",
+          "50"
+        ]
       },
       "evidence": [
-        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json"
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/README.md"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -95,11 +104,15 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · longbench-cite / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "仓库固定 JSON",
+        "finding": "无需鉴权读取完整记录，包括问题、上下文和参考答案。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://raw.githubusercontent.com/THUDM/LongCite/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
+        "https://www.gao.gov/products/gao-18-319"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -119,18 +132,20 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · gov-report-813 案例及复用说明",
-        "finding": "GAO页面确认报告 GAO-18-319 及其远程办公空间规划内容；GAO称其产品通常不受美国版权保护，但报告内第三方材料可能另需许可。样例记录及选取文本仍无法核验。"
+        "location": "GovReport 813 来源",
+        "finding": "记录可定位到 GAO 报告，尚未取得该报告的具体版权声明。"
       },
       "evidence": [
         "https://www.gao.gov/products/gao-18-319",
-        "https://www.gao.gov/copyright"
+        "https://www.gao.gov/copyright",
+        "https://arxiv.org/abs/2409.02897v1",
+        "https://www.gao.gov/assets/gao-18-319.pdf"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "核实正文和摘要是否含第三方受限材料。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "可对照同一条正式评测记录查看英文原题、报告摘录和参考答案节选。",
@@ -141,13 +156,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · gov-report-813 案例及复用说明",
-        "finding": "GAO页面确认报告 GAO-18-319 及其远程办公空间规划内容；GAO称其产品通常不受美国版权保护，但报告内第三方材料可能另需许可。样例记录及选取文本仍无法核验。"
+        "location": "LongBench-Cite.json idx 813",
+        "finding": "题文完全相同，GSA 网页正文及参考答案均在同条记录内逐字命中。"
       },
       "evidence": [
+        "https://github.com/THUDM/LongCite/blob/d7d772e39fb15357749f54a2fe1e2dce77df5255/LongBench-Cite/LongBench-Cite.json",
         "https://www.gao.gov/products/gao-18-319"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
