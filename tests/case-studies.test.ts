@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { caseStudySchema } from "../src/content/schema";
 import { restoreBenchmark, splitBenchmark } from "../src/lib/catalogDelivery";
-import { sampleAction, sampleSectionTitle, sampleTarget } from "../src/lib/sampleAccess";
+import { sampleAction, sampleLabel, sampleSectionTitle, sampleTarget } from "../src/lib/sampleAccess";
 import { allBenchmarks, byId } from "./fixtures/fullCatalog";
 
 test("案例解读随详情分发，目录只有类型，访问状态仍指原题", () => {
@@ -34,6 +34,8 @@ test("原题、实测结果和教学演示都有明确入口", () => {
   assert.equal(sampleSectionTitle(vbt), "评测方法演示");
   assert.equal(sampleAction(byId.get("openai-internal-coding")!), "查看官方演示");
   assert.equal(sampleAction(byId.get("arc-easy")!), "查看真实案例");
+  assert.equal(sampleLabel(splitBenchmark(byId.get("arc-easy")!).summary), "真实案例");
+  assert.equal(sampleLabel(splitBenchmark(vbt).summary), "教学示例");
 });
 
 test("对战流程在卡片和详情中都不标作原题或实测对局", () => {

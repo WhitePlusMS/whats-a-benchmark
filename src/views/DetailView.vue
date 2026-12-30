@@ -8,7 +8,7 @@ import DetailData from "../components/DetailData.vue";
 import { useDetailReading } from "../composables/detailReading";
 import { classification } from "../content/tracks";
 import { dataAccessLabels, researchStatusLabels } from "../content/labels";
-import { computed, ref, useTemplateRef, watch } from "vue";
+import { computed, defineAsyncComponent, onMounted, ref, useTemplateRef, watch } from "vue";
 import DetailLoadError from "../components/DetailLoadError.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useHead } from "@unhead/vue";
@@ -36,6 +36,7 @@ import { kindLabels } from "../content/catalog";
 import BenchmarkDetailHeader from "../components/BenchmarkDetailHeader.vue";
 import { detailAnchor } from "../lib/deferredDetailAnchor";
 import { pilots } from "../content/interactivePilots";
+import { hasScores } from "../preview/available";
 
 const route = useRoute();
 const router = useRouter();
@@ -43,6 +44,10 @@ const benchmarkId = computed(() => String(route.meta.benchmarkId));
 const summary = computed(() => byId.get(benchmarkId.value));
 const item = computed(() => route.meta.details?.get(benchmarkId.value));
 const pilot = computed(() => item.value && pilots[item.value.id]);
+const ScoreBoard = defineAsyncComponent(() => import("../preview/ScoreBoard.vue"));
+const mounted = ref(false);
+onMounted(() => { mounted.value = true; });
+const showChart = computed(() => !!item.value && hasScores(item.value.id));
 // 页面实例持有进入时的令牌，旧实例不能替下一轮导航确认就绪。
 const entryToken = detailAnchor.token(route.fullPath);
 function reportSamplesReady() {
@@ -210,6 +215,7 @@ useHead(() => {
       </div>
     </dl>
     <DetailNavigation
+      :has-results="!!showChart"
       :active="activeSection"
       :all-shown="allShown"
       @toggle="toggleFolds"
@@ -350,6 +356,17 @@ useHead(() => {
           </dl>
         </div>
       </details>
+    </section>
+
+    <section
+      v-if="showChart"
+      id="results"
+      class="detail-section"
+      aria-label="评测成绩"
+    >
+      <Suspense v-if="mounted" :key="item.id">
+        <ScoreBoard :benchmark="item.id" :title="item.name" />
+      </Suspense>
     </section>
 
     <section id="sample-access" class="detail-section reader-section">

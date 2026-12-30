@@ -184,8 +184,11 @@
     "population": [
       {
         "forMetrics": [
-          "semanticWer",
-          "ttfs",
+          "semanticWerMean",
+          "semanticWerPooled",
+          "ttfsMedian",
+          "ttfsP95",
+          "ttfsP99",
           "perfect"
         ],
         "include": "returned"
@@ -270,45 +273,66 @@
   ],
   "metrics": [
     {
-      "id": "semanticWer",
-      "direction": "lower",
+      "id": "semanticWerMean",
+      "name": "平均语义词错率",
       "unit": "percent",
-      "statistics": [
-        "mean",
-        "pooled"
-      ],
+      "direction": "lower",
       "calculation": "model-judge",
       "criterion": "meaning-changing-errors"
     },
     {
-      "id": "ttfs",
+      "id": "semanticWerPooled",
+      "name": "合并语义词错率",
+      "unit": "percent",
       "direction": "lower",
+      "calculation": "model-judge",
+      "criterion": "meaning-changing-errors"
+    },
+    {
+      "id": "ttfsMedian",
+      "name": "延迟中位数",
       "unit": "ms",
-      "statistics": [
-        "median",
-        "p95",
-        "p99"
-      ],
+      "direction": "lower",
+      "calculation": "elapsed-time",
+      "start": "vad-stop-minus-stop_secs",
+      "end": "last-transcript-arrival"
+    },
+    {
+      "id": "ttfsP95",
+      "name": "延迟 P95",
+      "unit": "ms",
+      "direction": "lower",
+      "calculation": "elapsed-time",
+      "start": "vad-stop-minus-stop_secs",
+      "end": "last-transcript-arrival"
+    },
+    {
+      "id": "ttfsP99",
+      "name": "延迟 P99",
+      "unit": "ms",
+      "direction": "lower",
       "calculation": "elapsed-time",
       "start": "vad-stop-minus-stop_secs",
       "end": "last-transcript-arrival"
     },
     {
       "id": "perfect",
-      "direction": "higher",
+      "name": "语义零错率",
       "unit": "percent",
+      "direction": "higher",
       "calculation": "threshold-rate",
-      "input": "semanticWer",
-      "equals": 0
+      "equals": 0,
+      "criterion": "semantic WER = 0"
     },
     {
       "id": "transcripts",
-      "direction": "higher",
+      "name": "转写返回率",
       "unit": "percent",
+      "direction": "higher",
       "calculation": "response-rate"
     }
   ],
-  "primaryMetricId": "semanticWer",
+  "primaryMetricId": "semanticWerMean",
   "text": {
     "zh-CN": {
       "subtitle": "流式语音转写的语义准确与延迟",

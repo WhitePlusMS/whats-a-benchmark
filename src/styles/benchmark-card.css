@@ -12,67 +12,104 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 310px;
 }
+.card-body {
+  display: contents;
+}
+.cards:not(.list-view) > .score-thumbnail,
+.cards:not(.list-view) > .benchmark-card:has(.score-kind) {
+  container: score-card / inline-size;
+}
+@container score-card (max-width: 239px) {
+  .card-top {
+    column-gap: 7px;
+  }
+  .card-top .card-title h3 {
+    font-size: 16px;
+  }
+}
+@container score-card (min-width: 396px) {
+  .score-thumbnail .card-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 18px;
+    align-items: start;
+  }
+  .score-thumbnail .card-body .card-scores {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    margin: 0;
+    padding: 0 0 0 16px;
+    border: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+@container score-card (396px <= width < 475px) {
+  .score-thumbnail .card-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    column-gap: 12px;
+  }
+  .score-thumbnail .card-top {
+    grid-column: 1 / -1;
+  }
+  .score-thumbnail .card-body .card-scores {
+    grid-row: 2 / 5;
+    padding-left: 12px;
+  }
+}
 .card-top {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 11px;
-}
-.card-badges {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
+  align-items: center;
   flex-wrap: wrap;
-  min-width: 0;
-}
-.kind-label {
-  border: 1px solid var(--border);
-  padding: 2px 5px;
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  white-space: nowrap;
+  gap: 6px 10px;
+  margin-bottom: 4px;
 }
 .benchmark-card .status-dot {
   font-size: 11px;
 }
-.benchmark-card .card-top .publisher-marks {
-  min-height: 32px;
-  gap: 5px;
-}
-.benchmark-card .card-top .publisher-logo {
-  width: 32px;
-  height: 32px;
-  flex-basis: 32px;
+.score-kind {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin-left: auto;
+  padding: 3px 6px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
   border-radius: 5px;
-}
-.benchmark-card .card-top .publisher-logo img {
-  width: 28px;
-  height: 28px;
-}
-.benchmark-card .card-top .publisher-logo.is-fallback {
-  width: auto;
-  height: auto;
-  min-height: 32px;
-  flex: 0 1 auto;
-}
-.benchmark-card .card-top .publisher-logo.wide {
-  width: 62px;
-  flex-basis: 62px;
-}
-.benchmark-card .card-top .publisher-logo.wide img {
-  width: 58px;
-}
-.benchmark-card .card-top .publisher-name {
-  backdrop-filter: none;
-  box-shadow: none;
-  background: var(--surface-sunken);
-  border-color: var(--border);
+  background: color-mix(in srgb, currentColor 9%, transparent);
   font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+@container score-card (width < 300px) {
+  .score-kind {
+    padding-inline: 4px;
+  }
+  .score-kind > span {
+    display: none;
+  }
+}
+.list-view .score-kind {
+  display: none;
+}
+.cards:not(.list-view) .card-top:has(.score-kind) .card-title {
+  flex-basis: 90px;
+}
+@container score-card (min-width: 475px) {
+  .score-thumbnail .card-top:has(.score-kind) {
+    grid-column: 1 / -1;
+  }
+  .score-thumbnail .card-body:has(.score-kind) .card-scores {
+    grid-row: 2 / 5;
+  }
 }
 .card-title {
   display: block;
+  flex: 1 1 132px;
+  min-width: 0;
 }
 .card-title::after {
   content: "";
@@ -87,6 +124,7 @@
   color: var(--text-strong);
   overflow-wrap: anywhere;
   line-height: 1.45;
+  text-wrap: balance;
 }
 .benchmark-card:hover .card-title h3,
 .card-title:hover h3 {
@@ -102,31 +140,40 @@
 }
 .card-summary {
   line-height: 1.75;
+  text-wrap: pretty;
   margin: 7px 0 10px;
   color: var(--muted);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
-.benchmark-card > .tags {
-  margin-top: 0;
+.card-body > .tags {
+  margin-top: auto;
   gap: 5px;
 }
-.benchmark-card > .tags > span {
+.card-body:has(.card-scores) > .tags {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+@container score-card (min-width: 396px) {
+  .score-thumbnail .card-body > .tags {
+    margin-bottom: 0;
+  }
+}
+.card-body > .tags > span {
   font-size: 11px;
   padding: 2px 7px;
   border: 0;
   border-radius: 4px;
-  background: var(--surface-sunken);
-  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--muted) 6%, var(--surface));
+  color: var(--muted);
 }
 .card-meta {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 9px;
-  margin-top: auto;
   padding: 12px 0 10px;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 92%, var(--surface));
   font-size: 11px;
 }
 .card-meta > span:first-child {
@@ -183,11 +230,11 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: 6px;
   padding: 5px 8px;
   min-height: 32px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -231,19 +278,9 @@
   grid-row: 1 / 5;
   margin-inline-end: var(--list-card-gap);
 }
-/* 列表已有完整的发布方字段；无 Logo 或加载失败时不重复占位。 */
-.list-view .card-top > .publisher-marks > :is(.publisher-name, .is-fallback),
-.list-view
-  .card-top
-  > .publisher-marks:not(
-    :has(> .publisher-logo:not(.is-fallback))
-  ) {
-  display: none;
-}
-.list-view .card-badges {
+.list-view .benchmark-card .status-dot {
   grid-column: 2;
   grid-row: 4;
-  justify-content: flex-start;
   margin-top: 6px;
 }
 .list-view .card-title,

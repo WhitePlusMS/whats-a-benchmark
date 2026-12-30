@@ -8,6 +8,7 @@ import { comparisonKey, createComparison } from "./composables/compare";
 import { directory, TRACKS } from "./content/directory";
 import Icon from "./components/Icon.vue";
 import ComparisonSelectionBar from "./components/ComparisonSelectionBar.vue";
+import BackToTop from "./components/BackToTop.vue";
 import ThemeSwitcher from "./components/ThemeSwitcher.vue";
 import { initTheme, useTheme } from "./lib/theme";
 // 引用同一份 SVG 的图形片段，使页眉可继承主题变量；独立 favicon 使用默认配色。
@@ -234,6 +235,7 @@ onUnmounted(comparison.dispose);
       </div>
     </div>
   </footer>
+  <BackToTop :raised="showCompareDock" />
   <Transition name="motion-float" @before-leave="stopExitingInteraction">
     <ComparisonSelectionBar v-if="showCompareDock" />
   </Transition>

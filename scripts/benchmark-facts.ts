@@ -159,7 +159,7 @@ const metric = z.strictObject({
   id: text,
   direction: z.enum(["higher", "lower", "mixed"]),
   unit: text.optional(),
-  name: bilingual.optional(),
+  name: text.optional(),
   breakdowns: strings.optional(),
   calculation: text.optional(),
   requiresAllRotations: z.boolean().optional(),
