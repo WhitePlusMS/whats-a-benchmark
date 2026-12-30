@@ -1,7 +1,7 @@
 {
   "benchmarkId": "inferencebench",
-  "reviewedAt": "",
-  "contentSha256": "a6fc20bd5184d638141235f5dbe5b8b28bb4624571174cc302835f68edabe460",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "34f86c601f858d620c5f6cc374fc71c5bcc2d24bb148bbe0a8e701e9ef2f07d8",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,28 +26,31 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "任务是开放式优化，不是固定题面：沙箱里已备 start_server.sh、evaluate.py、timer.sh、scenario.json 等文件（见 trace 第 i=17 条的 ls 输出）。提示原文写明 “You are tasked with deploying and optimizing an OpenAI-compatible inference server for the base model mistralai/Mistral-7B-Instruct-v0.3.”，并给出 “* Scenario: InferenceBench Scenario A: Input heavy (prefill speed)”、“* Time Budget: 2 hours.”、“* GPU: NVIDIA H100 80GB HBM3 (1x)”。",
         "output": "一个 OpenAI 兼容服务，必须暴露 'GET /v1/models' 与 'POST /v1/chat/completions' 并支持流式；Output Contract 要求服务最终跑在 'http://127.0.0.1:37419'，并把 ./start_server.sh 与用到的配置留在工作目录，供 harness 在评分阶段重启。",
         "environment": "Apptainer 容器配合 HTCondor（condor_submit_bid）提交，Python 依赖锁在 containers/locks/，另备 vanilla PyTorch 参考容器；评分时会杀掉会话内的服务，在新容器里受控重启 start_server.sh，再跑质量闸门与 Claude 评委审计。",
         "sourceUrls": [
+          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md",
           "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/README.md",
-          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md"
+          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/trace.jsonl"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 711 字符附近 · output",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据卡、运行仓库与首条轨迹 i=0 至 17",
+        "finding": "运行以两小时和单卡 H100 为限，针对指定基座提供兼容服务及启动脚本，在新容器中重启、测速和审核。"
       },
       "evidence": [
-        "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/README.md"
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md",
+        "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/README.md",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/trace.jsonl"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "4 个场景协议与 269 条 agent 轨迹，全部是运行记录而非固定题库。",
         "disclosure": "partial",
@@ -65,18 +68,29 @@
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md",
-          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/manifest.json"
+          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/manifest.json",
+          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/run_meta.json",
+          "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/metrics.json"
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile / officialDefinition · 轨迹包含三种 CLI harness",
-        "finding": "ches the directory name. | | `harness` | CLI harness: `claude`, `codex`, or `opencode`. | | `agent` | Agent/model configuration (see tables above). | | `scenario` | Scenario i",
-        "scaleNumbers": []
+        "location": "固定 manifest 的 runs 及 run_0001 的运行文件",
+        "finding": "逐条统计 269 个运行标识、23 个 agent 名称和 claude、codex、opencode 三类工具，核对首条配置与指标列表。",
+        "scaleNumbers": [
+          "269",
+          "0001",
+          "0269",
+          "23",
+          "3"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md"
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/manifest.json",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/run_meta.json",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/metrics.json"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -105,7 +119,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "Apache-2.0（仓库 LICENSE 与轨迹数据卡 license: apache-2.0，发布方 aisa-group）。",
@@ -120,17 +134,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "轨迹数据卡 license 与仓库 LICENSE",
+        "finding": "代码和轨迹数据均声明 Apache 2.0，本站按来源节选首个运行的元数据、结果及事件。"
       },
       "evidence": [
-        "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/LICENSE"
+        "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/LICENSE",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认展示 run_0001 的元数据、最终指标和前 18 条轨迹事件，可看到任务提示、首次工具调用与计分字段；不是完整轨迹。",
@@ -142,34 +157,39 @@
         ]
       },
       "observed": {
-        "location": "样例片段 · 原始数据文件 · 样例 ID",
-        "finding": "在原始文件逐字找到样例片段 runs-run-0001-scenario-a（110 字符）。片段匹配不证明整条样例或授权。"
+        "location": "ea68d73 的 run_0001 目录三个文件",
+        "finding": "run_meta.json 和 metrics.json 与本站原始对象一致，trace.jsonl 开头 18 个事件的逐行原文也匹配。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/trace.jsonl"
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/trace.jsonl",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/run_meta.json",
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/runs/run_0001/metrics.json"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "相对 PyTorch 基线的加速比（按场景主指标）",
-        "description": "场景 A 比 TTFT、B 比 TPOT、C 比请求吞吐、D 取三者几何平均，统一报成相对 vanilla PyTorch 服务的加速倍数；未过质量闸门（MMLU-Pro 不低于 0.95× 基线）、服务不可达或低于基线的提交一律记 1.0×。",
+        "description": "A 比首词延迟，B 比每个输出词元的耗时，C 比请求吞吐，D 合并三项相对加速比取几何平均。以 PyTorch 为基线，质量低于基线的 95%、未通过审计、服务不可达或性能退步均按 1.0 倍计。",
         "direction": "higher",
         "sourceUrls": [
           "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md",
-          "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/README.md"
+          "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/README.md",
+          "https://arxiv.org/abs/2607.20468v1"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2193 字符附近 · metric",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据卡 Scenarios、质量和完整性门槛及论文基线说明",
+        "finding": "延迟取反向比值，吞吐取正向比值，统一为越高越好的加速倍数。配置 D 取几何平均，失败或退步保底 1 倍。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md"
+        "https://huggingface.co/datasets/aisa-group/InferenceBench-Trajectories/blob/ea68d73df80985099ef58b342e50c465214d6e7b/README.md",
+        "https://github.com/aisa-group/InferenceBench/blob/108ec747fab0bd92fd9de501f62157d074c50ed5/README.md",
+        "https://arxiv.org/abs/2607.20468v1"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

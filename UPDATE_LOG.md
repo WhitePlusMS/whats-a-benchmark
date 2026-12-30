@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C11 组七张评测卡片
+
+- content/benchmarks 下的 humanoidbench hym140 inferencebench itbench-aa jobbench legalreasonbench libero-max。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 LegalReasonBench 固定 15 行与官网，纠正附件数与罚分项混淆，实际罚分项 36。
+
 ## 2026-12-30 · 按来源复核 B14 组七张评测卡片
 
 - content/benchmarks 下的 robotarena-infinity rws-mgate short-story spatialbench-verified strongreject swe-marathon-v1-2 yc-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核最后七张 B 组卡，短例或提示的再发布许可缺口保持待核。
