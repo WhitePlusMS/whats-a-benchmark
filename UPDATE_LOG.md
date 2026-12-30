@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 1 组（aa-3d 至 ami-meeting-corpus）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 420 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-aa-3d-results、organizer-aa-3d-v2-0-results、organizer-aa-analyst-agent-results、organizer-aa-briefcase-results、organizer-aa-cyber-index-results、organizer-aa-image-editing-results、organizer-aa-image-t2i-results、organizer-aa-inboxbench-results、organizer-aa-intelligence-index-v5-1-1-results、organizer-aa-lcr-results、organizer-aa-omniscience-results、organizer-aa-aa-personalitybench、organizer-aa-tts-provider-voice-results、organizer-aa-video-editing-v1-2-results、organizer-aa-video-i2v-results、organizer-aa-video-t2v-results、organizer-aa-wer-results、paper-afrimmlu-results、paper-agents-last-exam-results、independent-aa-aime-2025、vendor-ami-meeting-corpus-results、vendor-retest-ami-meeting-corpus-results。
+
 ## 2026-12-30 · 迁移六份试点并核对 Epoch 原始运行
 
 - 阶段 2。content/benchmarks 下 AA AgentPerf、AgentEHR、CLINC150、DocOps、RealPDEBench 和 SWE Verified 的 Epoch 披露。原地整理 960 行，保留另 24 行，653 个点位只作证据。按 https://epoch.ai/data/benchmark_data.zip 的 swe_bench_verified.csv 核实两次 GPT-5.1 high。tests/evaluation-scores.test.ts 锁定编号、均值和标准误。先内存对照后落盘，3,936 个值与模型索引对齐，35 项测试通过。
