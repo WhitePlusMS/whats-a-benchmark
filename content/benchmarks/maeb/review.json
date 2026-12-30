@@ -1,7 +1,7 @@
 {
   "benchmarkId": "maeb",
-  "reviewedAt": "",
-  "contentSha256": "bb9313cfb8a73d00ad0344283aa268128fe2cea9c7cd57b96cc14b1df0d74837",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "c7dc11db9451ae37c0253e1807755617a2b9eaa60efd890c7dc369b79ce8815f",
   "results": [
     {
       "field": "officialDefinition",
@@ -25,24 +25,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "按子任务输入短录音、标签或文本查询；有些任务只使用音频，有些需要同时编码文本。",
         "output": "模型输出嵌入向量；探针分类器、聚类或检索流程用这些向量完成各子任务。",
         "environment": "在 MTEB 中运行 MAEB(v1)。论文将输入最长截到 30 秒，再按模型要求重采样。",
         "sourceUrls": [
           "https://arxiv.org/abs/2602.16008",
-          "https://github.com/embeddings-benchmark/mteb"
+          "https://github.com/embeddings-benchmark/mteb",
+          "https://docs.mteb.org/overview/available_benchmarks/"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 49 字符附近 · Submit",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "MAEB 论文任务分类和输入预处理，MTEB 基准目录",
+        "finding": "模型编码音频或文本，用嵌入完成分类、聚类或跨模态检索。论文最长 30 秒并按模型和资源进一步截短及重采样。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2602.16008"
+        "https://arxiv.org/abs/2602.16008",
+        "https://github.com/embeddings-benchmark/mteb",
+        "https://docs.mteb.org/overview/available_benchmarks/"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -131,7 +134,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "MTEB 官方 BirdCLEF 行逐条标记 cc-by-nc 4.0；iNaturalist Observation 141081033 的 sounds 列表将 sound 559075 标记 cc-by-nc，attribution 原值为 “(c) isa_piga, some rights reserved (CC BY-NC)”。",
@@ -142,46 +145,53 @@
           "此样本属于 MAEB 的 BirdCLEF 音频分类子任务，不是 Clotho 检索子任务，也不代表整个 MAEB 的统一输入格式。"
         ],
         "sourceUrls": [
-          "https://arxiv.org/abs/2602.16008",
-          "https://github.com/embeddings-benchmark/mteb",
           "https://huggingface.co/datasets/mteb/birdclef25-mini/blob/582215665b247604b555da7ff4e071f82d3617db/data/train-00000-of-00001.parquet",
-          "https://huggingface.co/datasets/mteb/birdclef25-mini",
           "https://static.inaturalist.org/sounds/559075.wav",
           "https://creativecommons.org/licenses/by-nc/4.0/",
           "https://api.inaturalist.org/v1/observations/141081033"
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · MTEB BirdCLEF任务定义第340–342、361行；Hugging Face数据集查看器",
-        "finding": "MTEB将BirdCLEF标为cc-by-nc-4.0并指向固定数据集修订；但样本文件页无法访问，iNaturalist记录也未打开成功，故单条录音、作者归属及样本级许可未证实。"
+        "location": "BirdCLEF 固定训练分片首条与 iNaturalist 141081033 的 sounds[0]",
+        "finding": "训练记录署名字段为 Unknown，许可 cc-by-nc 4.0。上游录音 559075 标注 cc-by-nc 并署名 isa_piga。仅在署名与非商业条件下复用该录音。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/mteb/birdclef25-mini"
+        "https://huggingface.co/datasets/mteb/birdclef25-mini/blob/582215665b247604b555da7ff4e071f82d3617db/data/train-00000-of-00001.parquet",
+        "https://static.inaturalist.org/sounds/559075.wav",
+        "https://creativecommons.org/licenses/by-nc/4.0/",
+        "https://api.inaturalist.org/v1/observations/141081033"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "可直接听 BirdCLEF 音频分类子任务的一条录音，并核对分类标签。这不是 MAEB 的全部任务格式。",
         "url": "https://huggingface.co/datasets/mteb/birdclef25-mini/blob/582215665b247604b555da7ff4e071f82d3617db/data/train-00000-of-00001.parquet",
         "sourceUrls": [
           "https://huggingface.co/datasets/mteb/birdclef25-mini/blob/582215665b247604b555da7ff4e071f82d3617db/data/train-00000-of-00001.parquet",
-          "https://docs.mteb.org/overview/available_benchmarks/"
+          "https://static.inaturalist.org/sounds/559075.wav",
+          "https://api.inaturalist.org/v1/observations/141081033",
+          "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39"
         ]
       },
       "observed": {
-        "location": "旧档索引 · maeb / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "birdclef25-mini 固定分片第一条及 iNaturalist sound 559075",
+        "finding": "首条类别 amekes，学名 Falco sparverius。录音源文件与本地 WAV 字节一致，对应 BirdCLEF 分类子任务。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/mteb/birdclef25-mini/blob/582215665b247604b555da7ff4e071f82d3617db/data/train-00000-of-00001.parquet",
+        "https://static.inaturalist.org/sounds/559075.wav",
+        "https://api.inaturalist.org/v1/observations/141081033",
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "各音频嵌入子任务指标",
         "description": "各子任务分别计分，例如 BirdCLEF 用分类准确率。论文另报 MAEB 全集与仅音频子集的 Borda 排名；名次和原始任务指标不是同一数值。",
@@ -193,13 +203,15 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 metric.description · 各子任务分别计分，例如 BirdCLEF 用分类准确率。论文另报 MAEB 全集与仅音频子集的 Borda 排",
-        "finding": "Benchmark Ranking 定义 Borda 将任务视为选票，同时保留任务原始均值，Table 2 给全部与仅音频两种排名。"
+        "location": "论文 Borda 聚合说明及 bird_clef.py 的 main_score",
+        "finding": "分类脚本以 accuracy 为主分，越高越好。论文汇总使用基于不同任务顺序的 Borda 排名，名次越低越靠前。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2602.16008"
+        "https://arxiv.org/abs/2602.16008",
+        "https://github.com/embeddings-benchmark/mteb",
+        "https://github.com/embeddings-benchmark/mteb/blob/9806a210785a0172c5a9b4be8b5324b0c4511d5b/mteb/tasks/classification/zxx/bird_clef.py#L7-L39"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

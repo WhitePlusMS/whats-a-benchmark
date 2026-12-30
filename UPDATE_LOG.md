@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C8 组七张评测卡片
+
+- content/benchmarks 下的 libero-pro locomo lvbench maeb maniskill2 matharena-arxivlean matharena-arxivmath。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 LIBERO-PRO 视频、BirdCLEF 署名和原声、ManiSkill2 HDF5 与 MathArena 两份固定题。
+
 ## 2026-12-30 · 按来源复核 B11 组七张评测卡片
 
 - content/benchmarks 下的 gdpx genebench-pro gm-100 harvey-lab-contracts hm3d-ovon hscodecomp humanitys-first-exam。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。纠正 HM3D-OVON 首图许可标签，区分回合数据和示意图权利，未证实部分仍待核。
