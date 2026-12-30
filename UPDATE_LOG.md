@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核第一批 A 组 9 张卡片的评测指标、许可与样例入口
+
+- content/benchmarks 下的 3dsrbench 4dcodebench aa-lcr aa-multilingual-index arc-challenge chartqa cmlocrbench egoplan-bench2 enterpriseops-gym-aa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核 ARC 测试分片、4DCodeBench 任务、AA-LCR 和 CMLOCRBench 评分方法及各自许可边界。EgoPlan 区分标注与视频许可，不将未知授权写成允许转载。九份完整核验通过。
+
 ## 2026-12-30 · 移除历史整卡豁免，按字段阻止核验倒退
 
 - 删除 content/verification-baseline.json 和固定名单哈希。scripts/content-pipeline.ts、new-card-review.ts 对每张非草稿校验七项主张、来源、核验日期与内容指纹。保留有具体原因的既有证据缺口，禁止待核新卡、失败、冲突和已核字段倒退。清除名单不代表事实补证完成。
