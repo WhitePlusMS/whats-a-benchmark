@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核代码、文档、个人记忆及导航评测
+
+- content/benchmarks 下的 nl2repo-bench nl2repo-pro officeqa-pro officeqa-pro-v2 personamem-v2 prbench-finance r2r frontiercode-1-1-main。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。固定提交实查 104 个 start.md、Go PDF 任务包与逐题结果、PersonaMem 第 0 和 34 行、两代文档规模及评分脚本。FrontierCode 无许可声明按未知处理，R2R 场景授权待核。
+
 ## 2026-12-30 · 核对 B2 组题集版本及原始许可
 
 - content/benchmarks 下的 ifmtbench imo-answerbench into-the-unknown linuxarena liveclawbench mathvision mathvista。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 LinuxArena 定位、MathVision 竞赛题许可及 MathVista 上游许可不一致三项缺口，未改样例。

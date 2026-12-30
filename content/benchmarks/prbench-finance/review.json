@@ -1,7 +1,7 @@
 {
   "benchmarkId": "prbench-finance",
-  "reviewedAt": "",
-  "contentSha256": "5997487ece991ed1a04027caaa8682254db7cf4410924cef43f53df10d65aa54",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "31f7b9d2ec06719b3546e99443888f8b4ea03b94e47d61ddbbf40eb3d98707a8",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,24 +24,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "prompt_0–prompt_9、已有 response/model 历史和该轮 reference_texts；代码将参考文本前置到对应 user prompt。rubric 与 scratchpad 用于参考/评分，不作为末轮答题输入。",
         "output": "针对给定单轮问题或多轮对话的最后一条助手回答；官方默认 sampled 模式只生成末轮，而非重新生成全部历史轮次。",
         "environment": "evals.py 读取指定 HF split，拼接公开对话历史、生成末轮回答，再按 criterion 调 LLM judge；缓存回答/评分，最终保存 results 与逐题 outputs。",
         "sourceUrls": [
           "https://github.com/scaleapi/PRBench",
-          "https://arxiv.org/abs/2511.11562"
+          "https://arxiv.org/abs/2511.11562",
+          "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+          "https://github.com/scaleapi/PRBench/blob/main/util.py"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 402 字符附近 · response",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "evals.py 组装对话和 sampled 分支；util.py 的参考材料预处理",
+        "finding": "参考文字合入对应用户轮次，保留历史作答，默认采样末轮，再将对话与标准交给裁判，保存分数与输出。"
       },
       "evidence": [
-        "https://github.com/scaleapi/PRBench"
+        "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+        "https://github.com/scaleapi/PRBench/blob/main/util.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -152,7 +155,7 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "金融 rubric score",
         "description": "金融分项用 true/false 准则满足值乘带符号权重，逐题除以正权重总和，再取题均值并将总体下限截为 0（mean_clipped）。需区分 finance 600 条与 finance_hard 300 条；不是金融答题准确率或跨域综合指数。",
@@ -160,17 +163,20 @@
         "sourceUrls": [
           "https://github.com/scaleapi/PRBench/blob/main/evals.py",
           "https://github.com/scaleapi/PRBench/blob/main/util.py",
-          "https://github.com/scaleapi/PRBench/blob/main/criteria.py"
+          "https://github.com/scaleapi/PRBench/blob/main/criteria.py",
+          "https://arxiv.org/abs/2511.11562"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · evals.py 第615-632、691-701行；项目 README 第196-198行",
-        "finding": "官方代码对 rubric 权重计分并报告 mean_clipped，取题均值且下限截为0；越高越好。卡片的正权重归一化细节未由已打开代码摘录直接证实。"
+        "location": "论文任务统计表；util.py get_clipped_points 与 evals.py mean_clipped",
+        "finding": "金融 600 题，困难集 300 题。逐题按真假结果乘带符号权重后除以正权重总和，对题均分取与 0 的较大值。"
       },
       "evidence": [
-        "https://github.com/scaleapi/PRBench/blob/main/evals.py"
+        "https://github.com/scaleapi/PRBench/blob/main/evals.py",
+        "https://github.com/scaleapi/PRBench/blob/main/util.py",
+        "https://arxiv.org/abs/2511.11562"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }
