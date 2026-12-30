@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实 RoboVQA 官方分片与镜像范围
+
+- content/benchmarks 下的 robovqa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照官方目录中 175 份训练、9 份验证分片，核实十类任务与镜像的一百份视频分卷和六份 JSON。
+
 ## 2026-12-30 · 核实三张具身卡的固定回合、视频和标注
 
 - content/benchmarks 下的 behavior-1k calvin rlbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。从验证归档取原始数组、对照两个视频全部 582 帧及九张截图，确认轨迹与标注编号差异。三卡均保留未确认的上游授权。
