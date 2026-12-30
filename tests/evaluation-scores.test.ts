@@ -468,6 +468,18 @@ test("preserves reported values and omits cards without score data", async () =>
     files.set(id, list);
   }
   const { byBenchmark, byModel } = await loadEvaluationScores(root, benchmarks);
+  const terminal = byBenchmark.get("terminal-bench-2")!;
+  const official = tablesFor(terminal, "resolution")[0];
+  assert.equal(official.head.source.kind, "organizer");
+  assert.equal(official.rows.length, 55);
+  assert.equal(terminal.rows.length, 76);
+  assert.equal(terminal.mentions?.length, 46);
+  const opus = byModel.get("claude-opus-4-5")!;
+  const pilot = opus.rows.filter(r => r.benchmarkId === "terminal-bench-2");
+  assert.equal(pilot.length, 5);
+  assert.deepEqual(pilot.map(r => r.value).sort((a,b) => a-b), [51.9, 52.1, 57.8, 57.8, 59.3]);
+  assert.equal(opus.mentions?.filter(r => r.benchmarkId === "terminal-bench-2").length, 5);
+  assert.ok(terminal.rows.every(r => !/\/\d+\//.test(r.id)));
   const points = byBenchmark.get("aa-agentperf")!.rows;
   assert.equal(points.length, 2612);
   assert.ok(

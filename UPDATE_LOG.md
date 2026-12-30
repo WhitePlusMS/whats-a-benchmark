@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 试点收录 Terminal-Bench 2.0 官方论文与厂商对照
+
+- content/benchmarks/terminal-bench-2/evaluations 下新增主办方论文初版表 2 的 55 组模型与 Agent 组合及原表 95% 置信半宽、Anthropic Opus 4.5 系统卡表 2.3.A 的 4 项自测与 3 项对照。该卡仅标注月份，不代填日。为原有智谱、Moonshot 和 Qwen 共 8 份报告的 17 项实测补稳定行标识和角色，按原表另收 43 项对照，不从自测列传播设置或推断复测。SCORE_GROUPS.csv 更新默认来源。tests/evaluation-scores.test.ts 核查官方 55 项、全卡 76 项实测、46 项对照以及 Claude Opus 4.5 的 5 项实测与 5 项对照。38 项测试通过。
+
 ## 2026-12-30 · 按稳定行标识区分模型实测和报告对照
 
 - scripts/evaluation-scores.ts 增加厂商原表行级角色、来源引用校验和稳定的成绩键，按模型及评测将对照与转引放入 mentions，排除出实测、重放及排序。MODEL_SCORE_STANDARD.md 明确试点数据归属和查询规则。tests/evaluation-scores.test.ts 验证换序、跨报告查询、引用冲突、复测证据和双索引逐值核对。
