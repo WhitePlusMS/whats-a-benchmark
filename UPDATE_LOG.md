@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 为详情横纵柱状图绘制原始误差范围
+
+- 为解决原表已有 ± 而详情柱图只显示得分的问题，src/preview/scores.ts 优先使用 confidenceInterval 的原始上下界，缺少上下界时由 value ± uncertainty 计算，保留零误差，缺失时不补值。src/preview/ScoreBoard.vue 仅为详情柱图启用包含区间的刻度。src/preview/ScoreErrorBar.vue 共用 SVG 线段、端帽与主题描边，src/preview/ScorePlot.vue 统一竖图和横图的比例、标签避让、悬停范围与下载。首页不画误差棒，数据和两表格式不变。tests/score-interval.test.ts 覆盖零值、缺失、非对称和跨界范围，tests/browser/layout.test.ts 核查真实柱长、两端位置、悬停、下载和切表。Terminal-Bench 2.0 的 55 组及 DeepFinance 的 34 组已在本地对照，深浅主题、桌面与手机截图复核。严格类型检查、478 项自动化测试、47 项浏览器测试与 951 页构建通过。
+
 ## 2026-12-30 · 在成绩图和表格按模型查看跨报告来源
 
 - src/preview/ModelEvidence.vue 新增按模型查出处的共用弹窗，按主办方优先列实测，另列不计入实测的报告对照和原链接。ScoreBoard.vue 与 ScorePlot.vue 仅在含对照数据时启用入口，支持选择模型、点击竖柱、横条及表格。scoreTasks.ts 在 Terminal-Bench 2.0 标明 Agent 和思考预算，scores.ts 复用报告简名并按行显示来源角色。tests/browser/layout.test.ts 增加窄屏跨报告切换和数量验证，点击得分避开斜标签包围盒。476 项自动化测试及 11 项 Python 测试通过，951 页构建正常。已有 45 项浏览器测试通过，新项修正点击定位后单独重跑通过。390px 下无横向溢出。

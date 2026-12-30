@@ -194,11 +194,32 @@ function limit(peak: number) {
   const step = 10 ** (Math.floor(Math.log10(peak)) - 1);
   return Math.ceil((peak * 1.05) / step) * step;
 }
-export function chartScale(rows: Row[]) {
-  const values = rows.map((r) => r.value);
-  const top = limit(Math.max(0, ...values));
-  const bottom = limit(-Math.min(0, ...values));
+type Estimate = Pick<Row, "value" | "uncertainty" | "confidenceInterval">;
+
+// 优先使用原表上下界，避免把非对称区间改成对称范围。
+export function scoreInterval(row: Estimate): readonly [number, number] | undefined {
+  if (row.confidenceInterval) return row.confidenceInterval;
+  if (row.uncertainty === undefined) return;
+  return [row.value - row.uncertainty, row.value + row.uncertainty];
+}
+
+export function rangeLabel(row: Row) {
+  const interval = scoreInterval(row);
+  if (!interval) return "";
+  const format = (value: number) => score({ ...row, value, uncertainty: undefined });
+  return interval.map(format).join(" – ");
+}
+
+export function chartScale(rows: readonly (Estimate & Pick<Row, "unit">)[], withIntervals = false) {
+  let min = 0, max = 0;
+  for (const row of rows) {
+    const bounds = withIntervals ? scoreInterval(row) : undefined;
+    min = Math.min(min, row.value, bounds?.[0] ?? 0);
+    max = Math.max(max, row.value, bounds?.[1] ?? 0);
+  }
+  const top = limit(max);
+  const bottom = limit(-min);
   const range =
-    (rows[0].unit === "percent" ? Math.min(100, top) : top) + bottom || 1;
+    (rows[0].unit === "percent" && max <= 100 ? Math.min(100, top) : top) + bottom || 1;
   return { zero: bottom / range, range };
 }

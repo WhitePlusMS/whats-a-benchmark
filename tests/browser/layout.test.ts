@@ -1461,3 +1461,43 @@ test("成绩来源按模型跨报告查找，窄屏主图只画官方组合", as
   await dialog.getByLabel("关闭模型来源").click();
   assert.equal(await bars.count(), 55);
 });
+
+test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保持一致", async t => {
+  const page = await visit("/benchmarks/terminal-bench-2/");
+  t.after(() => page.close());
+  const board = page.locator("#results .board");
+  const marks = board.locator(".error-bar");
+  // 在同一帧读取 SVG 几何尺寸，排除描边和页面滚动的影响。
+  const measure = () => marks.nth(1).evaluate(mark => {
+    const bar = mark.parentElement!.querySelector(".score-bar")!;
+    return [mark, bar].map(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    });
+  });
+  const value = board.locator(".column").nth(1).locator(".value");
+  await value.waitFor();
+  assert.equal(await marks.count(), 55);
+  assert.equal(await value.locator("tspan").textContent(), "±2.5");
+  await value.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await value.hover();
+  assert.match(await board.locator(".tip").innerText({ timeout: 3000 }), /55\.3%.*60\.3%/);
+  const [vertical, column] = await measure();
+  assert.ok(Math.abs(vertical.y + vertical.height / 2 - column.y) < 1);
+  assert.ok(Math.abs(vertical.height - column.height * 5 / 57.8) < 1);
+
+  await board.getByRole("button", { name: "横排" }).click();
+  assert.equal(await marks.count(), 55);
+  const [horizontal, row] = await measure();
+  assert.ok(Math.abs(horizontal.x + horizontal.width / 2 - row.x - row.width) < 1);
+  assert.ok(Math.abs(horizontal.width - row.width * 5 / 57.8) < 1);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    board.getByRole("button", { name: "下载 SVG" }).click(),
+  ]);
+  const svg = await readFile(await file.path(), "utf8");
+  assert.equal(svg.match(/class="error-bar"/g)?.length, 55);
+  await board.getByLabel("原始成绩表").selectOption({ index: 1 });
+  assert.equal(await marks.count(), 0);
+  assert.ok(await board.locator(".score-bar").count() > 0);
+});

@@ -61,7 +61,7 @@ const title = computed(() => first.value.metricName === props.title
   ? props.title
   : props.title + " · " + first.value.metricName);
 const unit = computed(() => unitLabel(first.value));
-const scale = computed(() => chartScale(all.value));
+const scale = computed(() => chartScale(all.value, !weather));
 const noun = computed(() =>
   new Set(all.value.map((r) => r.subject.name)).size < all.value.length
     ? "成绩"

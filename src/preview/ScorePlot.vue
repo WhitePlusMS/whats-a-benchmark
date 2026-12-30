@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { logo, provider } from "./scoreAppearance";
 import ScoreBar from "./ScoreBar.vue";
+import ScoreErrorBar from "./ScoreErrorBar.vue";
 import {
   computed,
   ref,
@@ -16,6 +17,8 @@ import {
   type chartScale,
   score,
   scoreNumber,
+  scoreInterval,
+  rangeLabel,
   context,
   displayName,
   sourceLabel,
@@ -93,18 +96,29 @@ const tags = computed(() => props.rows.map((r) => tag(displayName(r))));
 const inset = computed(() =>
   Math.max(25, Math.ceil(tags.value[0].width * 0.5) + 1),
 );
+const intervals = computed(() => props.rows.map(scoreInterval));
+const hasErrors = computed(() => intervals.value.some(Boolean));
 const step = computed(() =>
   Math.max(
-    37,
+    hasErrors.value ? 44 : 37,
     Math.min(94, (width.value - inset.value - 4) / props.rows.length),
   ),
 );
 const bar = computed(() => Math.min(32, step.value * 0.73));
-const height = 192;
-const base = height + 23;
-const zero = computed(() => -height * props.scale.zero);
+const height = computed(() => hasErrors.value ? 226 : 192);
+const base = computed(() => height.value + (hasErrors.value ? 35 : 23));
+const zero = computed(() => -height.value * props.scale.zero);
+const foot = computed(() => props.scale.zero && hasErrors.value ? 29 : 0);
+function labelY(row: Row, i: number) {
+  const bounds = intervals.value[i];
+  const top = Math.max(row.value, bounds?.[1] ?? row.value);
+  const bottom = Math.min(row.value, bounds?.[0] ?? row.value);
+  if (row.value < 0)
+    return zero.value + barHeight(bottom) + (bounds ? 15 : 12);
+  return zero.value - barHeight(top) - (row.uncertainty !== undefined ? 19 : bounds ? 7 : 5);
+}
 function barHeight(value: number) {
-  return (height * Math.abs(value)) / props.scale.range;
+  return (height.value * Math.abs(value)) / props.scale.range;
 }
 function start(value: number) {
   return props.scale.zero + Math.min(0, value) / props.scale.range;
@@ -150,10 +164,10 @@ const h = computed(() =>
   weather.value ? 580 :
   props.horizontal
     ? layout.value.height
-    : base + 53 + Math.ceil(Math.max(...tags.value.map((t) => t.width)) * 0.87),
+    : base.value + foot.value + 53 + Math.ceil(Math.max(...tags.value.map((t) => t.width)) * 0.87),
 );
 function columnPosition(i: number) {
-  return `translate(${inset.value + step.value * (i + 0.5)},${base})`;
+  return `translate(${inset.value + step.value * (i + 0.5)},${base.value})`;
 }
 const point = ref<{ x: number; y: number; row: Row }>();
 function inspect(e: MouseEvent, row: Row) {
@@ -298,7 +312,7 @@ defineExpose({ download });
             :x="-step / 2"
             :y="-base"
             :width="step"
-            :height="base + 27"
+            :height="base + foot + 27"
             fill="transparent"
           />
           <ScoreBar
@@ -310,11 +324,15 @@ defineExpose({ download });
             :width="bar"
             :height="barHeight(r.value)"
           />
+          <ScoreErrorBar
+            v-if="intervals[i]"
+            :interval="intervals[i]"
+            :pixels-per-unit="height / scale.range"
+            :transform="`translate(0 ${zero}) rotate(-90)`"
+          />
           <text
             class="value"
-            :y="
-              zero - (height * r.value) / scale.range + (r.value < 0 ? 12 : -5)
-            "
+            :y="labelY(r, i)"
             stroke="var(--surface)"
             stroke-width="2.5"
             paint-order="stroke"
@@ -322,51 +340,56 @@ defineExpose({ download });
             font-weight="550"
           >
             {{ scoreNumber(r.value) }}
+            <tspan v-if="r.uncertainty !== undefined" x="0" dy="12"
+              font-size="10.5" font-weight="500" fill="var(--text-secondary)"
+            >±{{ scoreNumber(r.uncertainty) }}</tspan>
           </text>
-          <g v-if="logo(r)">
-            <rect x="-9.5" y="7" width="19" height="19" rx="4" fill="white" />
-            <image :href="logo(r)" x="-7.5" y="9" width="15" height="15" />
-          </g>
-          <g v-else>
-            <rect
-              x="-7.5"
-              y="9"
-              width="15"
-              height="15"
-              rx="3"
-              :fill="color(r)"
-            />
-            <text y="20.5" font-size="11" fill="white" font-weight="700">
-              {{ (provider(r) || r.subject.name)[0] }}
-            </text>
-          </g>
-          <g transform="translate(0 36) rotate(-60)" text-anchor="end">
-            <rect
-              class="badge"
-              :x="-tags[i].width"
-              :y="-tags[i].height / 2"
-              :width="tags[i].width"
-              :height="tags[i].height"
-              rx="4"
-              :fill="color(r)"
-              fill-opacity=".11"
-            />
-            <text
-              class="model-name"
-              :font-family="labelFont"
-              :font-size="labelSize"
-              font-weight="500"
-              fill="var(--text-strong)"
-            >
-              <tspan
-                v-for="(line, j) in tags[i].lines"
-                :key="j"
-                x="-6"
-                :y="4 + (j - (tags[i].lines.length - 1) / 2) * 13"
+          <g :transform="`translate(0 ${foot})`">
+            <g v-if="logo(r)">
+              <rect x="-9.5" y="7" width="19" height="19" rx="4" fill="white" />
+              <image :href="logo(r)" x="-7.5" y="9" width="15" height="15" />
+            </g>
+            <g v-else>
+              <rect
+                x="-7.5"
+                y="9"
+                width="15"
+                height="15"
+                rx="3"
+                :fill="color(r)"
+              />
+              <text y="20.5" font-size="11" fill="white" font-weight="700">
+                {{ (provider(r) || r.subject.name)[0] }}
+              </text>
+            </g>
+            <g transform="translate(0 36) rotate(-60)" text-anchor="end">
+              <rect
+                class="badge"
+                :x="-tags[i].width"
+                :y="-tags[i].height / 2"
+                :width="tags[i].width"
+                :height="tags[i].height"
+                rx="4"
+                :fill="color(r)"
+                fill-opacity=".11"
+              />
+              <text
+                class="model-name"
+                :font-family="labelFont"
+                :font-size="labelSize"
+                font-weight="500"
+                fill="var(--text-strong)"
               >
-                {{ line }}
-              </tspan>
-            </text>
+                <tspan
+                  v-for="(line, j) in tags[i].lines"
+                  :key="j"
+                  x="-6"
+                  :y="4 + (j - (tags[i].lines.length - 1) / 2) * 13"
+                >
+                  {{ line }}
+                </tspan>
+              </text>
+            </g>
           </g>
         </g>
       </template>
@@ -468,6 +491,12 @@ defineExpose({ download });
             height="10"
             fill="var(--muted)"
           />
+          <ScoreErrorBar
+            v-if="intervals[i]"
+            :interval="intervals[i]"
+            :pixels-per-unit="span / scale.range"
+            :transform="`translate(${xStart + span * scale.zero} ${stacked ? layout.items[i].size - 19 : 20})`"
+          />
           <text
             :x="slot - 4"
             :y="stacked ? 15 : 25"
@@ -493,6 +522,9 @@ defineExpose({ download });
       <div>
         {{ provider(point.row) }} <b>{{ score(point.row) }}</b>
       </div>
+      <small v-if="point.row.uncertainty !== undefined && !point.row.confidenceInterval">
+        误差范围 {{ rangeLabel(point.row) }}
+      </small>
       <small>{{ sourceLabel(sheet, point.row) }}</small>
       <small v-if="context(point.row)">{{ context(point.row) }}</small>
       <small v-if="sheet.mentions">点击查看该模型的全部来源</small>
