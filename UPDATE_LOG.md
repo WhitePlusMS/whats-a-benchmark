@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 6 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-robotarena-infinity-results、paper-oolong-results、paper-thaiocrbench-results、paper-prbench-results、paper-cimemories-results、paper-av-speakerbench-results、paper-finch-finworkbench-results、organizer-speechfc-eval-results、paper-rlm-longcot-mini、paper-rlm-oolong、paper-longbench-pro-results、paper-mem-gallery-results、paper-vidore-v3-results、paper-anyviewbench-results、paper-groundedinter-results、paper-swe-contextbench-results、paper-gisa-results、paper-gamedevbench-results、paper-zoombench-results、paper-memoryarena-results、paper-refvie-bench-results、paper-posttrainbench-results、vendor-cohere-tiny-aya-global、vendor-retest-cohere-tiny-aya-global、paper-visbrowse-bench-results。
+
 ## 2026-12-30 · 核实论文披露日第 5 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-online-mind2web-results、paper-chartqapro-results、paper-ewmbench-results、paper-hiddenbench-results、paper-robofac-results、paper-ocr-reasoning、paper-viewspatial-bench、paper-mmsi-bench-results、paper-mmsu、paper-finance-reasoning、paper-shade-arena-results、paper-instructttseval-results、paper-robotwin-2-results、paper-mindcube-results、paper-proactivevideoqa-results、paper-mcif-results、paper-sstqa-results、paper-mmsearch-plus-results、organizer-gaia2-results、paper-earth-bench-results、paper-easy-turn-testset-results、paper-open-asr-leaderboard-results、paper-warc-bench-results、paper-elaipbench-results、paper-matscibench-results。
