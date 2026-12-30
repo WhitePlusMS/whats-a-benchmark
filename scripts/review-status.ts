@@ -18,7 +18,7 @@ export async function reviewStatus(root: string, id?: string) {
   const pending: { id: string; reason: string; changes?: ReturnType<typeof reviewChanges> }[] = [];
   for (const key of ids) {
     const { card, directory } = await readDirectoryCard(root, key);
-    const path = join(content, "reviews", key + ".json");
+    const path = join(directory, "review.json");
     if (!(await requireContentPath(path, "file", true))) {
       (baseline.has(key) ? legacy : missing).push(key);
       continue;

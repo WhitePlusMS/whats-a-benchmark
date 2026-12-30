@@ -57,7 +57,7 @@ test("目录迁移保留页面日期，后续内容修改更新受影响的页�
 
   rmSync(join(root, "content/benchmarks/libero.json"));
   write("content/benchmarks/libero/benchmark.json", '{"schemaVersion":1,"entry":{"title":"LIBERO"}}');
-  write("content/publication/gsm8k.json", "{}");
+  write("content/benchmarks/gsm8k/publication.json", "{}");
   commit(2);
   const afterMove = sitemapDates(entries, root);
   for (const route of dependentPages)

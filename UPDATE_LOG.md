@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 将审核记录和样例公开规则归入各自卡片
+
+- 将 `content/reviews/<id>.json` 的 877 份记录移至 `content/benchmarks/<id>/review.json`，将 `content/publication/gsm8k.json` 移至对应目录的 `publication.json`。删除无读取方的旧站点日志 `content/changelog.json`。保留历史核验豁免清单和发布报告，模型、成绩及样例数据不变。
+- `scripts/content-pipeline.ts`、`new-card-review.ts`、`review-status.ts`、`content-maintenance.ts` 和 `content-cli.ts` 统一读写卡片内记录，保留链接和覆盖检查。整卡删除会同时移除审读记录，共享附件保留。将核验指南从原目录移至根目录 `REVIEW.md`，同步 `README.md`。
+- `scripts/verify-migration.ts` 对照旧快照核查新位置，`verify-public-output.ts` 和 `sitemap-dates.ts` 读取卡片内的 GSM8K 规则。更新 `tests/{content,directory-maintenance,review-status,sitemap-dates}.test.ts`，覆盖发布校验、删除范围、核验状态及站点地图日期。
+
 ## 2026-12-30 · 发布评测卡片与详情成绩，移除独立成绩目录
 
 - 在主分支 #191 基础上保留搜索、详情加载降级和新增卡片，按已核实的指标接入 877 张卡片中的 867 张成绩。两表规范见 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md)。历史快照讨论稿、采集草稿、测试截图和临时文件不发布。

@@ -159,7 +159,7 @@ export async function loadContent(
   const entries: ContentEntry[] = [];
   for (const entry of authorEntries) {
     if (entry.id === "gsm8k" && entry.sampleSet) {
-      const manifest = await readJson(join(root, "content/publication/gsm8k.json"));
+      const manifest = await readJson(join(root, "content/benchmarks/gsm8k/publication.json"));
       entries.push(gsm8kPublication(entry, manifest));
     } else {
       entries.push(entry);
@@ -272,7 +272,7 @@ export async function loadContent(
   ));
   for (const entry of authorEntries) {
     if (baseline.has(entry.id)) continue;
-    const file = "content/reviews/" + entry.id + ".json";
+    const file = `content/benchmarks/${entry.id}/review.json`;
     try {
       checkReview(entry, await readJson(join(root, file)));
     } catch (error) {

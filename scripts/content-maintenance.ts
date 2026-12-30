@@ -151,9 +151,7 @@ export async function setStatus(
     const next: Record<string, unknown> = { ...card, status };
     delete next.archiveNote;
     if (status === "archived" && note?.trim()) next.archiveNote = note.trim();
-    const reviews = join(directory, "..", "..", "reviews");
-    if (await requireContentPath(reviews, "directory", true))
-      await requireContentPath(join(reviews, `${id}.json`), "file", true);
+    await requireContentPath(join(directory, "review.json"), "file", true);
     const { loadContent } = await import("./content-pipeline");
     const workspace = await loadContent(root, new Map([[`${id}/benchmark.json`, next]]));
     if (!workspace.documents.some((doc) => doc.id === id && doc.status === status))
@@ -213,7 +211,7 @@ export async function deleteEntry(root: string, id: string) {
       await logChange(root, `移出 ${impact.directory}，残留目录 ${temporary}`);
       throw new Error(`卡片已移出目录，残留文件清理失败：${temporary}`, { cause: error });
     }
-    await logChange(root, `删除 ${impact.directory} 及其专属资源，共享素材和审读记录保留`);
+    await logChange(root, `删除 ${impact.directory} 及其审读记录、成绩和专属资源，共享素材保留`);
     return impact;
   });
 }

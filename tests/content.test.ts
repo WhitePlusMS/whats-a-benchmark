@@ -142,10 +142,10 @@ test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直�
   const entry = projectBenchmark(author, samples);
   const draft = { ...author, status: "draft" };
   await writeJson(path, draft);
-  await assert.rejects(setStatus(root, entry.id, "published"), /reviews/);
+  await assert.rejects(setStatus(root, entry.id, "published"), /review\.json/);
   const file = await prepareReview(root, entry.id);
   await assert.rejects(prepareReview(root, entry.id), /EEXIST/);
-  await assert.rejects(setStatus(root, entry.id, "published"), /reviews/);
+  await assert.rejects(setStatus(root, entry.id, "published"), /review\.json/);
   const template = reviewTemplate(entry);
   assert.deepEqual(await readJson(file), template);
   const results = template.results.map(record => ({
@@ -591,8 +591,7 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   await writeJson(sampleInput, sampleFile);
   const authorBytes = await readFile(input);
   const sampleBytes = await readFile(sampleInput);
-  const policy = join(root, "content/publication/gsm8k.json");
-  await mkdir(dirname(policy));
+  const policy = join(root, "content/benchmarks/gsm8k/publication.json");
   const permissions: Record<string, string[]> = Object.fromEntries(samples.map(s => [s.id, []]));
   permissions["0"] = [primary.path, shared.path];
   permissions["1"] = [shared.path];

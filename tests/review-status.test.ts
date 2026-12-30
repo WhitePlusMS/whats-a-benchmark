@@ -8,7 +8,7 @@ import { reviewStatus } from "../scripts/review-status";
 import { readBenchmarkFixture } from "./fixtures/benchmark";
 
 const id = "modal-bench";
-const recordPath = join("content", "reviews", id + ".json");
+const recordPath = join("content", "benchmarks", id, "review.json");
 
 test("记录可以保留证据缺口，未完成不能发布，已核字段仍要有登记依据", async () => {
   const entry = readBenchmarkFixture(id);
@@ -29,7 +29,7 @@ test("记录可以保留证据缺口，未完成不能发布，已核字段仍�
 test("每份历史豁免都能对应到有原因的待核记录，并保留七组原始主张", async () => {
   const ids: string[] = JSON.parse(await readFile("content/verification-baseline.json", "utf8"));
   for (const benchmarkId of ids) {
-    const path = join("content", "reviews", benchmarkId + ".json");
+    const path = join("content", "benchmarks", benchmarkId, "review.json");
     const input: unknown = JSON.parse(await readFile(path, "utf8"));
     const entry = readBenchmarkFixture(benchmarkId);
     assert.doesNotThrow(() => checkPendingReview(entry, input), benchmarkId);
@@ -69,7 +69,6 @@ test("只读检查区分豁免、缺记录、记录损坏和已匹配，单卡�
   assert.deepEqual((await reviewStatus(root)).legacy, [id]);
   await writeFile(baseline, "[]");
   assert.deepEqual((await reviewStatus(root)).missing, [id]);
-  await mkdir(join(content, "reviews"));
   const path = join(root, recordPath);
   await writeFile(path, "{");
   assert.equal((await reviewStatus(root)).pending[0].id, id);

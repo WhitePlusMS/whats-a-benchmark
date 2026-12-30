@@ -159,7 +159,7 @@ async function verifyHtmlAssets(directory: string, files: string[]) {
 async function verifyGsm8kWithdrawal(directory: string, workspace: ContentWorkspace, root: string, files: string[]) {
   const author = workspace.documents.find(doc => doc.id === "gsm8k");
   if (!author || author.status === "draft" || !author.sampleSet) return;
-  const manifest = gsm8kManifestSchema.parse(JSON.parse(await readFile(join(root, "content/publication/gsm8k.json"), "utf8")));
+  const manifest = gsm8kManifestSchema.parse(JSON.parse(await readFile(join(root, "content/benchmarks/gsm8k/publication.json"), "utf8")));
   const denied = author.sampleSet.samples.filter(sample => !Object.hasOwn(manifest.samples, sample.id));
   const sampleFile = "samples/gsm8k.json";
   const ids = Object.keys(manifest.samples).sort();
