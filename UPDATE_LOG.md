@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D8 组七张评测卡片
+
+- content/benchmarks 下的 medagentbench medguardbench mem-gallery mls-bench mysterymechanism olmocr-bench omni-extract-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补入固定合规文件并核对第 3579 行，实查 620 行文档清单与图示映射。保留未解决的授权、完整分片与嵌套记录问题。
+
 ## 2026-12-30 · 按来源复核 B8 组七张评测卡片
 
 - content/benchmarks 下的 handbook-md humanitys-sixth-sense kora-v2 labbench2 legal-research-vals libero-dynamic libero-plus。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。法律样题原文与 LIBERO Plus 场景素材仍缺授权，另五张完成。

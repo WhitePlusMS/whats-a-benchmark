@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "pdfs/<doc_id>.pdf 与该行 manifest 内联的 JSON Schema（bytes，解码后是完整 Schema 文本，含每个字段的取值范围与归一化规则）；每份文档的 Schema 都不同。",
         "output": "符合该 Schema 的 JSON。以本页样例为例，要交出 19 个必填字段，其中五组是剖面表行数组，每行 7 个必填子字段。",
@@ -37,17 +37,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1015 字符附近 · prediction",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "README 输入结构与说明",
+        "finding": "PDF 与清单中内嵌的序列化 Schema 一同限定逐字段提取结果。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/README.md"
+        "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/README.md",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "620 份文档来自四家厂商的既有基准，逐 suite 许可不同；每行自带内联 Schema 与 gold 路径。",
         "disclosure": "complete",
@@ -69,18 +70,26 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Data / Manifest schema",
-        "finding": "固定修订数据卡写明 620 份文档，manifest 的 schema 列内联每份文档的 JSON Schema。",
-        "scaleNumbers": []
+        "location": "manifest 的 suite 列",
+        "finding": "实读 620 行，分类计数依次为 329、202、42、47。",
+        "scaleNumbers": [
+          "620",
+          "329",
+          "202",
+          "42",
+          "1",
+          "47"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md"
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/README.md",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -94,13 +103,14 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · datalab-to/omni_extract_bench",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "仓库清单和 README",
+        "finding": "可公开读取清单与示例参考数据，不等同于取得全部上游文件许可。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/datalab-to/omni_extract_bench"
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench",
+        "https://raw.githubusercontent.com/datalab-to/omni_extract_bench/10e54923c8df4d0be1d14006a5e137483c9deff2/README.md"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -142,11 +152,14 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · omni-extract-bench / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "micro1 ACS 清单和标注",
+        "finding": "同一文档的 Schema 为 25601 字节，核对五个 Schema 属性和十个顶层标注值。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/manifest.parquet",
+        "https://huggingface.co/datasets/datalab-to/omni_extract_bench/resolve/be82fa4fd27d00641a38c2521bec4093cd1fa2fd/gold/06_10_26_American_Community_Survey_ACS_5_year_estimates_f507236a_sampl.json"
+      ],
+      "reason": "三组嵌套行按节选展示，仍需比对 PDF 和行级标注。"
     },
     {
       "field": "metric",
