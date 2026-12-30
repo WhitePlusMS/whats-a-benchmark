@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 通过榜单更新日志确认四期公布时间
+
+- content/benchmarks 下 BackOfficeBench、Vending-Bench 3 根据榜单正文的 Changelog 记录日期，并标明 Vending-Bench 3 仅收录前十项。FrontierSWE V2 逐值核对全部 29 个配置，对照 https://www.frontierswe.com/changelog 的 Gemini Helium 上榜记录。GDPx 官网切换全选后核对全部 33 项，用 https://gdpx.semianalysis.com/changelog 的 12 月 21 日综合榜记录，排除次日的网络安全单榜。
+
 ## 2026-12-30 · 保留厂商报告简名并同步成绩分组核对表
 
 - content/benchmarks/*/evaluations 内 62 个有多份成绩来源的报告显式保留版本名称，避免从模型卡改引技术报告后下拉框仅剩厂商和日期。SCORE_GROUPS.csv 更新 53 条相符的代表原表链接和定位。重放全站 106,730 个展示位置，未发现同指标选项重名或可避免的全零默认分项。
