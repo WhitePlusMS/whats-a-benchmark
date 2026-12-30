@@ -1,7 +1,7 @@
 {
   "benchmarkId": "olmocr-bench",
   "reviewedAt": "",
-  "contentSha256": "5bd9b1f920680336d671bd9cab3fe9870094db7193d84c94149b94158ff8307a",
+  "contentSha256": "0a1b9769256351044963aa0d79f4fbccda89db0cb4105b07c17ee11665183729",
   "results": [
     {
       "field": "officialDefinition",
@@ -46,7 +46,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "Ai2 发布按页面关联的 PDF 输入和 JSONL 验收记录。",
         "disclosure": "complete",
@@ -74,21 +74,29 @@
           "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
           "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
           "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
-          "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py"
+          "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py",
+          "https://huggingface.co/datasets/allenai/olmOCR-bench/tree/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data"
         ]
       },
       "observed": {
-        "location": "数据卡和固定分片",
-        "finding": "作者说明 1403 个 PDF 及 7010 条内容测试。"
+        "location": "54a96a6 的 bench_data 全部七份 JSONL 与文件树",
+        "finding": "按 pdf 去重得到 1403 份，与文件树一致。7019 条中显式 baseline 为 9，余下 7010 条内容检查。",
+        "scaleNumbers": [
+          "1403",
+          "7019",
+          "7010",
+          "9"
+        ]
       },
       "evidence": [
         "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
         "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/arxiv_math.jsonl",
         "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/pdfs/arxiv_math/2502.15977_pg21.pdf",
         "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data/table_tests.jsonl",
-        "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py"
+        "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py",
+        "https://huggingface.co/datasets/allenai/olmOCR-bench/tree/54a96a6fb6a2bd3b297e59869491db4d3625b711/bench_data"
       ],
-      "reason": "尚未从完整快照逐条区分 9 条基础检查和其余内容检查。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -169,10 +177,10 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "单元检查通过率",
-        "description": "按原始验收记录逐条判通过。公式在文本匹配后可用渲染匹配回退；表格按 Markdown 或 HTML 的单元格与邻接关系判定，不要求输出与参考文件逐字一致。评分脚本默认会为缺少基础检查的 PDF 补查。",
+        "description": "按原始验收记录逐条判通过。公式在文本匹配后可用渲染匹配回退；表格按 Markdown 或 HTML 的单元格与邻接关系判定，不要求输出与参考文件逐字一致。评分脚本默认给缺少基础检查的 PDF 补查。原有基础检查计入所属文件，自动补查单独成组。各文件和补查组先算通过率，再等权平均。",
         "direction": "higher",
         "sourceUrls": [
           "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py",
@@ -181,15 +189,15 @@
         ]
       },
       "observed": {
-        "location": "tests.py 公式与表格解析",
-        "finding": "有公式渲染比较及 HTML 和 Markdown 表格解析。"
+        "location": "benchmark.py 读取测试、补查与按文件汇总，tests.py 的公式和表格判定",
+        "finding": "显式基础检查随原文件统计，缺失时默认补入单独的 baseline 组，最终按各组通过率等权平均。"
       },
       "evidence": [
         "https://github.com/allenai/olmocr/blob/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/tests.py",
         "https://huggingface.co/datasets/allenai/olmOCR-bench/blob/54a96a6fb6a2bd3b297e59869491db4d3625b711/README.md",
         "https://raw.githubusercontent.com/allenai/olmocr/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d/olmocr/bench/benchmark.py"
       ],
-      "reason": "尚需确认分类汇总和基础检查在总分中的处理方式。"
+      "reason": null
     }
   ]
 }

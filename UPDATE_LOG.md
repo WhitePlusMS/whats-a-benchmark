@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按完整快照重算 olmOCR 检查数与评分口径
+
+- content/benchmarks 下的 olmocr-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对七份 JSONL、全部 PDF 目录与默认基础检查分组，保留两个原 PDF 的授权待核。
+
 ## 2026-12-30 · 核实 LocoMuJoCo 两份媒体和 Workspace-Bench 原图
 
 - content/benchmarks 下的 locomujoco workspace-bench-lite。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐字节对照固定提交及站内文件，并核对论文原图第 5 条与任务 107 的交付文件。
