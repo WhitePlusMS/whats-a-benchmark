@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 C2 组七项评测的原始来源与样本
+
+- content/benchmarks 下的 medcode memoryarena metr-time-horizon minimax-code-plus-plus mka mlcr-aa mobileworld。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 METR 日志、MiniMax 报告和 MKA 元数据及样例，七份完整核验通过。
+
 ## 2026-12-30 · 补核代码、文档、个人记忆及导航评测
 
 - content/benchmarks 下的 nl2repo-bench nl2repo-pro officeqa-pro officeqa-pro-v2 personamem-v2 prbench-finance r2r frontiercode-1-1-main。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。固定提交实查 104 个 start.md、Go PDF 任务包与逐题结果、PersonaMem 第 0 和 34 行、两代文档规模及评分脚本。FrontierCode 无许可声明按未知处理，R2R 场景授权待核。

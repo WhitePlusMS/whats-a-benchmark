@@ -1,7 +1,7 @@
 {
   "benchmarkId": "medcode",
-  "reviewedAt": "",
-  "contentSha256": "895e1324b3b3379a24fdd2e6854d238a91a6a3bb7e7c2f05f4e1bd5bebfdc80b",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "10df2c4fba314bc0c51b1740ac7609c887dad2884637f362a9a1c3dfe0c21147",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,9 +24,9 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "input": "脱敏出院总结、住院期间病程和会诊文档，以及用ZIP代码前三位映射的地区/人口资料；专家编码标签不提供给模型。",
+        "input": "脱敏的出院总结、住院病程和会诊记录，以及按邮编前三位匹配的地区和人口资料。",
         "output": "主诊断与次诊断 ICD-10-CM 编码。",
         "environment": "官方温度 1、最大 30k 输出 tokens；由两位认证编码人员标注并协调差异。",
         "sourceUrls": [
@@ -34,13 +34,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方方法，L306-309",
-        "finding": "官方页支持脱敏住院记录含出院总结、病程及会诊材料，输出主次诊断 ICD-10-CM；未提 ZIP 三位映射资料。"
+        "location": "MedCode 的数据准备和模型评测段落。",
+        "finding": "住院文档先去标识，再按三位邮编关联地区资料。两位认证编码人员独立标注并协商分歧。模型以温度 1、最多 30k tokens 输出 ICD-10-CM 主次诊断。"
       },
       "evidence": [
         "https://www.vals.ai/benchmarks/medcode"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -119,22 +119,22 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "private",
-        "reason": "官方未公开可读取的患者级文档/编码样例或下载；仅有方法、模型分项与错误类型图，不能当病例viewer。",
+        "reason": "官方方法页展示诊断代码和错误类型的汇总分析，未提供可逐条复核的患者文档与对应编码。",
         "sourceUrls": [
           "https://www.vals.ai/benchmarks/medcode"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 201 字符附近 · Preview",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "MedCode 的数据说明、Additional Findings 和 Primary vs Secondary Pass Rates。",
+        "finding": "所列材料说明病例构成并比较编码准确率。代码层级示例是单个代码的解释，不是可下载的病人病历与编码对。"
       },
       "evidence": [
         "https://www.vals.ai/benchmarks/medcode"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
