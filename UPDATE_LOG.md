@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 对照导航原始包、双臂演示和 HARD-51 计分依据
+
+- content/benchmarks 下的 r2r-vlnce roboeval-bimanual-challenge swe-bench-pro-v2-hard。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐项对照运行编号与轨迹、原版视频和两帧图像。核实 HARD-51 作者报告的 51 条参考和空补丁对照结果，未复跑任务。
+
 ## 2026-12-30 · 清理十份已过期的一次性校验输出
 
 - 移除 artifacts 目录下 2026-10-08 的 aihot-browser-validation、aihot-extra-ui-validation、all-cases-coverage、all-cases-validation，2026-10-09 的 raw-data-summary、raw-data-validation，以及 citation-placement-validation、citation-validation、content-migration-check、uiux-fixes-validation 十份 JSON。旧报告对应早期 49 或 151 张卡片迁移和当时页面快照，无当前引用。保留采纳记录、原始来源、许可与现行测试。
