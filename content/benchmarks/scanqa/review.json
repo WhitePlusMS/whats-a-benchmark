@@ -1,7 +1,7 @@
 {
   "benchmarkId": "scanqa",
-  "reviewedAt": "",
-  "contentSha256": "2d16e37cb6d421fd33cb60fc455f3711346ac4e8baed11df265724f918c0af1a",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "fdc0c734da9d7708a1ee3485e8cabfcabe061b59f40368d5a2cbd539445bc7ef",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "ScanNet v2 室内三维场景点云（含颜色、法向或可选 ENet 多视角特征）与一条针对场景物体及其空间关系的英文问题。",
         "output": "给出英文自由文本答案，可按候选排序报告 Top-1 和 Top-10。联合定位设置还预测三维位置，固定基线每题提交一个 bbox。test_wo_obj 是无对象标注的问答测试集。",
@@ -38,17 +38,19 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 14 字符附近 · Question",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "仓库预测脚本及任务介绍",
+        "finding": "对室内场景点云和英文问题预测答案，可选择附加视觉特征。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/README.md"
+        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/README.md",
+        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/scripts/score.py",
+        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/scripts/predict.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "ScanQA v1.0 共收录 41,363 个问题（其中 32,337 个去重问题）和 58,191 个答案，覆盖 ScanNet 800 个室内扫描场景。",
         "disclosure": "complete",
@@ -73,14 +75,23 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2227 字符附近 · samples",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "论文 Dataset Statistics 表 2",
+        "finding": "共 41363 问、58191 答、32337 个不同问题，分布于 800 个场景。",
+        "scaleNumbers": [
+          "41363",
+          "58191",
+          "32337",
+          "800"
+        ]
       },
       "evidence": [
+        "https://arxiv.org/abs/2112.10482",
+        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/docs/dataset.md",
+        "https://huggingface.co/datasets/3dllm/ScanQA/resolve/0876a9b78db49dc405615d7e4907781196f8abcc/LLaVA_ScanQA_v1.0_train.json",
+        "https://huggingface.co/datasets/3dllm/ScanQA/resolve/0876a9b78db49dc405615d7e4907781196f8abcc/convert4json_ScanQA.ipynb",
         "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/lib/dataset.py"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -110,7 +121,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "restricted",
         "license": "CC-BY-NC-SA-3.0 · ATR-DBI/ScanQA 仓库 LICENSE 声明采用 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported 许可；底层 ScanNet 资产另有非商业研究条款。",
@@ -124,17 +135,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 卡片确错",
-        "finding": "论文 §3.1 明确某些题需要多个相关目标框；正式数据也含无对象标注的测试划分。卡片把框定位写成普遍契约并在摘要暗示单目标。object_ids/object_names 是标注对象 ID 和名称，不是预测框几何。论文的定位 Acc@0.25/0.5 与固定 scripts/score.py 评分的文本答案是两项不同评估。官方脚本本身加载 ScanQA_v1.0_val.json，v1.0 有固定来源；41,363 问题规模与划分也有原论文支持。固定第三方对话转换文件存在，单独授权范围仍需审读。"
+        "location": "仓库 LICENSE",
+        "finding": "采用署名、非商业性使用、相同方式共享 3.0，扫描数据另取。"
       },
       "evidence": [
+        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/LICENSE",
         "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "提供固定修订 3dllm/ScanQA 中两条不同室内场景的 3D QA 结构化摘录及中文任务解读，三维扫描场景须从 ScanNet 官方渠道获取。",
@@ -144,15 +156,17 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · scanqa / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "固定训练 JSON 原始对象比对",
+        "finding": "scene0000_00 与 scene0031_00 两个完整对话对象均在原始数组中完全匹配。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/3dllm/ScanQA/resolve/0876a9b78db49dc405615d7e4907781196f8abcc/LLaVA_ScanQA_v1.0_train.json"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "EM@1 / EM@10 与多维度文本生成匹配指标",
         "description": "scripts/score.py 对 Top-1 和 Top-10 预测计算精确匹配率（EM@1、EM@10）。词形还原 Unigram F1 只用 Top-1。 BLEU-1..4、METEOR、ROUGE-L、CIDEr 和可选 SPICE 也使用 Top-1。论文在另行评估物体定位时报告基于三维框 IoU 的 Acc@0.25 和 Acc@0.5。",
@@ -163,13 +177,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · score.py 第50–81、83–116行；论文第8页",
-        "finding": "官方脚本按参考答案精确匹配计算 Top1/Top10 EM，并以Top1计算词元F值及文本指标；论文另报告定位Acc@0.25。卡片未列定位指标，评分方向未由所引脚本明示。"
+        "location": "score.py score_list",
+        "finding": "分别计算前一及前十候选的精确匹配，并另报文本匹配指标。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/scripts/score.py"
+        "https://raw.githubusercontent.com/ATR-DBI/ScanQA/0a9f162112c80b439903062a4097d63015a70cad/scripts/score.py",
+        "https://arxiv.org/abs/2112.10482"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

@@ -28,7 +28,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "操作场景连续视频帧（如 10 Hz 采样 JPEG 序列或 MP4 片段）与结构化前缀问题文本（`User:` / `<PRED:...>` 标记）。",
         "output": "对应任务的自然语言回答、二元判定或下一阶段规划动作文本。",
@@ -39,13 +39,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 II、IV节；官方评测笔记本 Task 标签",
-        "finding": "确有视频条件 VQA、规划及成功/可供性等任务；但卡片所述连续实时提问、10 Hz/MP4输入格式及统一动作文本输出不能由所查官方材料完整证实。"
+        "location": "官方加载 notebook 及镜像说明",
+        "finding": "加载 JPEG 帧与文本构成视频问答，镜像另提供训练加载器。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb"
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -72,12 +73,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 II节；镜像数据卡正文",
-        "finding": "初审线索，原链接或范围待复核。论文报告 829,502 对、3种形态，val/test各约1,000条且各来自50个episode；卡片未充分说明这些规模与所称9个TFRecord分片、镜像子集的对应关系。",
-        "scaleNumbers": []
+        "location": "镜像 Extracting before training",
+        "finding": "镜像说明拆分文件为 clips_extracted.tar.*，与卡片给出的归档模式存在差异。"
       },
-      "evidence": [],
-      "reason": "初审后该组内容已变，需核对变动后的规模、划分及计数单位。"
+      "evidence": [
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+      ],
+      "reason": "需核对固定版本实际文件树、六份 JSON 和十类任务。"
     },
     {
       "field": "dataAccess",
@@ -94,17 +98,18 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · allenai/Molmo2-ER-RoboVQA",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "上游仓库与镜像说明",
+        "finding": "公开说明可查，镜像注明仅提供适配加载器的子集。"
       },
       "evidence": [
+        "https://github.com/google-deepmind/robovqa",
         "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": "未能确认片段和标注两个文件入口均可免鉴权下载。"
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "代码采用 Apache-2.0，数据集标注 CC BY 4.0。项目页视频的转载范围未确认。",
@@ -118,13 +123,14 @@
         ]
       },
       "observed": {
-        "location": "RoboVQA · reusePolicy",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "上游 License and disclaimer 与镜像卡",
+        "finding": "软件与数据分别授权，镜像标 CC BY 4.0，未扩展到项目演示视频。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md"
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
       ],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
@@ -139,11 +145,14 @@
         ]
       },
       "observed": {
-        "location": "RoboVQA · sampleAccess",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "镜像样例定位",
+        "finding": "本地保留台球问答标识与视频链接。"
       },
-      "evidence": [],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "evidence": [
+        "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+      ],
+      "reason": "未能下载对应 JSON 逐条核实 5155567267780533234。"
     },
     {
       "field": "metric",

@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D12 组七张评测卡片
+
+- content/benchmarks 下的 roboflow-vision-evals roboquest robotwin-1 robovqa rxr scanqa shift-crash。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复算 DRRM 文件摘要和 ScanQA 两条完整对话，核对 Roboflow 现行规则、碰撞论文图示，保留未取到的轨迹与归档待核。
+
 ## 2026-12-30 · 按来源复核 D11 组七张评测卡片
 
 - content/benchmarks 下的 lifescibench longbench-cite longform-writing manipulationnet maniskill3 matbench-discovery mazebench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实算长文引用集语言分布与积木三种模式，逐条核对五份提示和迷宫地图，对无法证明的许可与样例保留待核。
