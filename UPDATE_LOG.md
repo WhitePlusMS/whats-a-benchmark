@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B7 组七张评测卡片
+
+- content/benchmarks 下的 build-a-chip-bench chartography clotho-aqa conceptual-reasoning-index creative-writing-v3 critpt cyberbench-patch-v1-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张完成，DTBench 存档内样例和创意写作原文复用范围仍待核。
+
 ## 2026-12-30 · 按来源复核 A6 组七张评测卡片
 
 - content/benchmarks 下的 scicode scienceagentbench-verified senior-swe-bench shopping-mmlu singlecellbench spreadsheetbench-v2 spreadsheetbench-v2-verified。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查两份 JSONL、三个归档和修订分片，区分论文 338 步和文件 341 步。
