@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B10 组七张评测卡片
+
+- content/benchmarks 下的 vima-bench vlabench where2place wildasr work360 worldleague acl-60-60。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。修订 Where2Place 数据卡地址和 WildASR 录音说明，保留 ACL 原文译文授权待核。
+
 ## 2026-12-30 · 按来源复核 A10 组七张评测卡片
 
 - content/benchmarks 下的 swe-sweep taptap-maker tau-entity-aa tau-voice tax-agent-bench terminal-bench-science-0-1 vending-bench-2。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补充 SWE 论文、区分语音评测的不同版本及 TapTap 的三次汇总披露。
