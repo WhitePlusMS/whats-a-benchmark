@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C9 组七张评测卡片
+
+- content/benchmarks 下的 robotwin-2 robotwin-early rsi-infra-bench-preview rtaste safe-teen sec-bench-pro short-form-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 rTaste 的交付结果与逐行计数，保留 RoboTwin 2 固定媒体访问和短文授权待核。
+
 ## 2026-12-30 · 标明 MemHarmBench 撤稿和访问限制
 
 - content/benchmarks 下的 memharmbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留历史来源，撤回未能确认的公开访问及许可判断，具体计分依据仍待核。
