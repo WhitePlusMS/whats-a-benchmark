@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按四份历史论文的原表核准日期和参评名称
+
+- content/benchmarks 下 3dsrbench 改引初版表 2 的 8 个模型和 40 个值，按论文更正网页三处名称，保留网页旧称。sealqa 改引初版表 1 的 15 项，数据卡误拼的 Qwen3 按论文全名关联既有 qwen3-235b-a22b，保留旧写法。mmmu-pro 采用初版表 1 共有 18 项，libero-plus 采用 v2 表 2 中已收录的 86 项，未补两项有争议的总分。SCORE_GROUPS.csv 同步 4 个出处。按版本历史核准本批日期并复核 136 份日期与原表，余 358 份未证实。全库成绩仍为 106725 个，模型反向索引由 46509 增至 46510。
+
 ## 2026-12-30 · 锁定七份主办方与 IBM 原始报告并归并同表展示
 
 - content/benchmarks 下 BlenderWorld、FR-Bench PDF2MD、FrontierCutBench 改引主办方论文表 2，IBM Creative Layouts 与 DocLayNet v2 的 4 份数据按模型卡直接链接的技术报告表 5、6 定位，原始配置、列、模型与成绩保持不变。两个复测文件显式使用 tableId 对应同表自测，首图各显示 10 项并保留角色，标明模型卡未列的 Flash 配置及 Chandra 原名。SCORE_GROUPS.csv 同步本批与前批的 9 项定位。本轮原缺 494 份已核实 132 份，362 份没有可安全采用的日期。
