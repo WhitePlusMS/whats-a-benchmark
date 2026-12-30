@@ -1,5 +1,496 @@
 # 更新说明
 
+## 2026-12-30 · 发布评测卡片与详情成绩，移除独立成绩目录
+
+- 在主分支 #191 基础上保留搜索、详情加载降级和新增卡片，按已核实的指标接入 877 张卡片中的 867 张成绩。两表规范见 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md)。历史快照讨论稿、采集草稿、测试截图和临时文件不发布。
+- 移除本地预览页 src/preview/ScoreCards.vue 及 src/main.ts 的 /scorecards/ 路由和 fullScoreCard 分支。src/preview/available.ts 在正式构建中按评测加载成绩，src/components/BenchmarkCard.vue 只在卡片接近视口时加载，src/views/DetailView.vue 在浏览器挂载后绘制图表，保留静态案例、来源与站内锚点。
+- tests/browser/layout.test.ts 按生成索引核对有无成绩时的导航顺序，增加首页进入详情、成绩渲染和无独立成绩目录的回归用例。沿用主分支双站发布工作流。
+
+## 2026-12-30 · Benchmark 版本与榜单历史优化方案
+
+- 新增 本地 BENCHMARK_HISTORY_PLAN.md 讨论稿，区分独立建卡、成绩可比性和快照留存，提出动态榜单可选标识及观察时间、按批次关联证据、去重与修订、默认展示和历史回放方案。
+- 复核已发布卡片与成绩文件基线，列出 10 张未收录卡片的处置边界、四类试点、分阶段验收与回退要求。检查 13 个本地链接、Markdown 表格列数及 JSON 示例语法。仅更新文档，未修改现行两表规范、业务数据、校验器或前端。
+
+## 2026-12-30 · 集中管理发布方 Logo 尺寸
+
+- `src/components/PublisherMarks.vue` 统一管理卡片、列表、详情和移动端的容器与图片尺寸、横标与字标、品牌留白、窄卡间距和文字降级。通过组件内 CSS 变量复用尺寸，列表横标高度显式设为 44px，避免依赖 flex 方向。未新增厂商或单卡判断。
+- `src/styles/benchmark-card.css` 删除 Logo 子元素的尺寸与外观覆盖，仅保留列表中整组标识的网格位置和外部间距。不改品牌数据、图片及成绩柱形。
+- Chrome 对照 Voices-in-the-Wild-Bench 的方标、横标和字标，卡片、列表、桌面详情和移动详情的容器与图片实测尺寸均与改前一致。375px、1280px 扫描四个目录 877 张卡片的 912 个 Logo 容器，无超限。vue-tsc 和 IFMTBench 标识测试通过。
+
+## 2026-12-30 · 修正卡片横向 Logo 过大及溢出
+
+- `src/components/PublisherMarks.vue` 将 148×56px 字标容器限定到大图详情模式，图片在 132×48px 范围内等比缩放，避免近方形原图超出容器。
+- `src/styles/benchmark-card.css` 统一卡片横向标识和字标为 52×26px，普通图片显示区 48×22px，方形标识保持 26×26px。列表横标宽 44px，多标识空间不足时允许换行。保留原图、指定留白和加载失败回退。
+- vue-tsc 通过。Chrome 在 375px 和 1280px 下检查四个目录 877 张卡片的 912 个 Logo 容器，均未超过卡片尺寸上限。另实测 DPG-Bench、InstructTTSEval、SPGISpeech、Voices-in-the-Wild-Bench、FFASR 和 VoxENES 的字标图片均为 48×22px。
+
+## 2026-12-30 · 区分具身榜单中的不同实验方案
+
+- 核查本地生成数据的 116 张具身卡片。默认组有 12 张单柱，55 张多柱同色，其中 49 张未列发布方，原先都回退到青色。调整后剩余 6 张多柱同色，逐项核对为 OpenAI 一张、Qwen 三张、ATR-DBI 一张、Amazon FAR 一张。Amazon FAR 没有匹配品牌色，保留类别回退色。未改动厂商、分数、图标或品牌字典。
+- `src/preview/scoreAppearance.ts` 新增组内系列配色，按完整组的原表名称排序，为未标发布方的具身非模型方案分配深浅主题色，保留已有品牌映射。系列色只用于图内区分，不代表厂商。
+- `src/preview/CardScores.vue`、`src/preview/ScoreBoard.vue` 在筛选前生成配色，读数、表格和筛选标记复用。`src/preview/ScorePlot.vue`、`src/preview/ScoreBar.vue` 接收统一颜色用于横竖图和提示。
+- `tests/score-appearance.test.ts` 补充多方案、排序、分数与品牌优先测试。36 项测试及 vue-tsc 通过。`.scratch/check51/color-audit.ts` 和 `.scratch/check51/color-audit.json` 用于全量统计。Chrome 抽查 ALFRED、CALVIN、SuctionNet、BiGym 2，ALFRED 横竖配色一致。截图位于 `artifacts/chart-preview/colors-alfred.png`、`artifacts/chart-preview/colors-calvin.png`。
+
+## 2026-12-30 · 右下角回到顶部
+
+- 在 `src/App.vue` 全站挂载 `src/components/BackToTop.vue`，方便浏览长榜单后返回页首。向下滚动超过 400px 显示 44px 圆形箭头按钮，回到上方自动隐藏。点击或键盘激活后平滑滚动，系统偏好减少动态效果时直接返回。
+- 使用主题色和安全区边距，对比栏出现时按钮上移。vue-tsc 通过，在具身首页实测 1280px 深色、375px 浅色及减少动态效果，点击及 Enter 均返回顶部，对比栏与按钮无重叠。
+
+## 2026-12-30 · 窄卡片收起成绩类型文字
+
+- `src/components/BenchmarkCard.vue` 将类型文字与图标分开，保留完整悬停提示和无障碍名称。`src/styles/benchmark-card.css` 复用卡片容器查询，内容区不足 300px 时仅保留图标并缩小内边距，较宽时恢复文字，列表仍隐藏标签。标签可悬停，不改成绩和分类规则。
+- 使用 `.scratch/check51/badge-audit.ts` 按现有默认成绩组核对大模型首页，638 张中 254 张带标签、376 张有成绩但不符合现有标签条件、8 张无成绩。Chrome 实测 LiveCodeBench 在 375、1280、1800px 窗口下内容宽分别为 286、278、390px，前两者仅显示图标，后者显示图文，悬停目标可达且无溢出。vue-tsc 通过。
+
+## 2026-12-30 · 成绩卡片右上角增加参评对象标签
+
+- `src/preview/scoreAppearance.ts` 复用柱形分类，集中定义基础模型、产品、框架、具身策略的文字、图标和深浅色。以默认图表整组为准，混合柱形或无法确认是模型的实心柱组不贴标签。
+- `src/preview/CardScores.vue` 复用已加载的成绩组向上发送标签，无额外数据请求。`src/components/BenchmarkCard.vue` 在标题右侧显示，不随悬停切换。`src/styles/benchmark-card.css` 调整标题换行、宽卡布局和标签边框底色，列表隐藏标签。无成绩卡片及非 scores 模式不新增标签。
+- `tests/score-appearance.test.ts` 补充四种标签、空组和混合组断言。35 项测试及 vue-tsc 通过。Chrome 下 375、1024、1800px 检查四张代表卡片，标题与标签未重叠，卡片无横向溢出。1280px 深色实测截图保存在 `artifacts/chart-preview/cardlivecodebench.png` 和 `artifacts/chart-preview/cardmartian-code-review-bench.png`。
+
+## 2026-12-30 · 成绩卡片与详情共用柱形组件
+
+- 将 `src/preview/scores.ts` 中的厂商、图标与配色逻辑移入 `src/preview/scoreAppearance.ts`，集中按目录赛道和参评对象类型决定柱形。具身优先使用 F 内芯，服务描边，框架斜纹，其他对象实心。已有品牌色优先，缺失时用类别色，不根据名称推断厂商。
+- 新增 `src/preview/ScoreBar.vue`，统一绘制柱体、选中透明度和横竖向内芯。斜纹使用独立 SVG 图案编号。父组件仍负责尺寸、数值范围、零点和交互。
+- `src/preview/CardScores.vue` 接入共享组件。缩略图恢复 84px 高度和网格，具身柱收窄居中，柱顶仅显示选中值，图标、名称、完整成绩统一放在下方，多项均可用箭头切换。减细键盘焦点框，保留零值和负值处理。
+- `src/preview/ScorePlot.vue` 横竖图共用柱体，导出保留本地斜纹引用。`src/preview/ScoreBoard.vue` 表格及筛选沿用同一配色。
+- 新增 `tests/score-appearance.test.ts` 覆盖赛道优先、对象分类、品牌保持和缺图降级。vue-tsc 通过，成绩与样式测试共 35 项通过。Chrome 检查 LIBERO、LiveCodeBench、Martian 和 Harness 首页及详情、横排、表格、SVG 下载，375px 键盘切换无卡片横向溢出。
+- 保留原有开发环境 scores 模式开关，不修改业务数据、排序、发布配置或线上站点。
+
+## 2026-12-30 · 具身原型选定 F 内芯柱
+
+- 按用户选定的 F 版，修改 `artifacts/chart-preview/index.html`，默认打开三类对照，具身卡片默认使用内芯柱。保留六版对照，模型与产品样式、正式页面和数据不变。
+- 更新同目录 `three.png`、`robotdark.png`、`robots.png`，分别展示三类并排及深浅主题下的具身卡片。
+
+## 2026-12-30 · 具身竖柱六版对照
+
+- 修改 `artifacts/chart-preview/index.html`。为便于判断具身图与已认可的模型、产品图是否协调，保留后二者样式，新增默认「具身六版」页签。具身竖柱收窄并居中，提供窄实柱、渐变柱、侧边线、双细柱、细斜纹和内芯柱。
+- 六版共用所选榜单和选中项，可切换四张已有具身榜单。点击「三类对照」将该版本带入完整卡片并排查看，具身智能页同步应用。原型默认使用 B，正式站和成绩数据不变。
+- 同目录新增 `six.png`、`sixlight.png`，刷新 `three.png`、`tools.png`、`robots.png`、`robotdark.png`。Chrome 实测六图联动、切换榜单、三类对照、主题与弹窗，375、768、1080、1440 像素宽下四页均无横向溢出。
+
+## 2026-12-30 · 统一成绩卡片原型的竖柱样式
+
+- 修改 `artifacts/chart-preview/index.html`。具身分段柱和常驻数字过于密集，改用与模型、工具相同的竖柱布局、选中读数与切换操作。具身用半透明柱身和顶部色线区分。限制选中底色宽度，给分数预留顶部空间，调整首尾数字位置。
+- 更新同目录 `three.png`、`tools.png`、`robotdark.png`、`robots.png` 对照截图。只影响独立预览，正式页面和数据未修改。
+- Chrome 验证三个页签、样式切换、明暗主题、成绩弹窗及箭头交互，375、768、1080、1440 像素宽度下卡片无横向溢出。
+
+## 2026-12-30 · 具身评测改用分段竖柱
+
+- artifacts/chart-preview/index.html 将四张具身卡片的横条替换为青绿色分段竖柱，顶部标出原始百分比，底部显示策略名称。柱高按实际数值连续计算，分段只作纹理。高分标签预留 20 像素，超出宽度时图内可滚动，切换选中项时自动跟随。其余类型与正式页面、数据表不变。
+- 更新 artifacts/chart-preview/three.png、robots.png，新增 robotdark.png。验证深浅色、分类与原柱形切换、成绩弹窗、翻项，检查 375、768、1080、1440 像素宽度；具身页面柱顶分数无裁切。
+
+## 2026-12-30 · 不同参评对象的成绩图表原型
+
+- 新增 [独立原型](artifacts/chart-preview/index.html)，内嵌现有卡片、图标和 7 张榜单各一组真实成绩快照，保留原始来源。原型仅对选定卡片指定展示类别，未修改正式页面、分类逻辑或两张数据表。
+- 基础模型用实心柱，审查产品用描边柱，Harness 用斜纹柱并标注共同底座。厂商未确认时使用类别色。具身策略用统一青绿色横条，直接列名称和数值，超过五项可切换。支持对比原柱形、深浅色、键盘与鼠标选项、当前分组完整成绩弹窗。
+- artifacts/chart-preview/ 下 three.png、tools.png、robots.png 为三类对照、编程与工具、具身智能的浏览器截图。实测切换、弹窗和翻项，375、768、1080、1440 像素宽均无页面或卡片横向溢出。原型为独立静态快照，未接入生产构建。
+
+## 2026-12-30 · 修正全零成绩缩略图和同组顺序
+
+- LiveCodeBench Pro 论文表 1 的非推理困难组 11 项均为 0%，原预览选择该组后看似空图。src/preview/scores.ts 仅在原默认组全零时，优先展示同一披露、同一指标下非零项最多的组。其他组仍可选，未改变比较条件或原始 JSON。
+- src/preview/CardScores.vue 在同一指标有不同子集时标注当前子集，提示中也保留该信息。零分用基线标记，全零组显示说明。src/preview/ScoreBoard.vue 和缩略图共用 rowsFor，越高越好降序、越低越好升序，同分保持原序，混合方向沿用原表。选中项、横纵图和表格同步。
+- tests/evaluation-scores.test.ts 增加默认组、困难组零分保留和 FrontierCode 1.1 Extended 顺序断言。33 项成绩测试、类型检查通过。逐组检查 867 张卡的 17,366 组和 106,725 个值。首页直接定位超时，改在全卡预览中验证同组件深浅主题，并抽查三张详情的横纵图和表格。
+
+## 2026-12-30 · 补 LiveCodeBench 及同类成绩的发布方
+
+- LiveCodeBench 有 16 条原表名称没有绑定模型或厂商，导致 Gemini 等显示为灰色。核对 [主办方的模型标识](https://github.com/LiveCodeBench/LiveCodeBench/blob/main/lcb_runner/lm_styles.py) 及厂商模型卡，修改 content/benchmarks/livecodebench/evaluations/organizer-livecodebench-results.json。28 条都已绑定具体模型。o3-mini (Med) 和 XBai o4-medium 的 Medium 归入推理条件，因此首页同组缩略图从 19 柱变成 17 柱，完整成绩仍在详情页各条件分组中。保留原文和数值。
+- content/models/ 增加 opencodereasoning-nemotron-1-1-32b.json、openreasoning-nemotron-32b.json、xbai-o4.json。content/dictionaries/brands.json 与 scripts/score-brands.ts 加入 MetaStone、ECMWF 和 Huawei 的显式映射，复用已有华为图标，在 content/assets/logos/ 增加 metastone.png 与 ecmwf.png。
+- 本轮涉及 50 张卡片的 51 个成绩文件，逐条文件、名称、版本、厂商和出处见 [厂商补录明细](artifacts/score-provider-recheck.csv)。除 LiveCodeBench 外，只为可确认归属的原表对象补 subject.provider，不将这些名称直接绑定到具体发布版。共修正 5,297 行、16,799 个值的品牌展示，默认色从 39,958 个值降至 23,159 个。保留缺少证据、匿名、组合方法及品牌尚缺的条目。刷新 artifacts 下成绩覆盖、披露、模型引用、品牌、缺口与复查 CSV。
+- src/preview/CardScores.vue 在柱子和选中项的提示中展示厂商并区分披露方，长名称均衡换行。tests/evaluation-scores.test.ts 增加 LiveCodeBench 厂商完整性和 Gemini 04-17 版本、分数断言。
+- 内容生成、校验、类型检查和 468 项测试通过。核对全部 106,725 个指标值和模型索引，浏览器验证 359 个品牌图标、867 张成绩卡的浅深主题各 15,354 根柱子，另查 LiveCodeBench 详情及首页 Gemini 选中态。仅更新本地预览。
+
+## 2026-12-30 · 第二轮复查 51 张未齐榜单
+
+- 按 [逐卡复查表](artifacts/score-recheck-51.csv) 保留本轮起点、当前行数、指标增量、证据和未决原因。29 张有新增数值，净增 7,689 行和 26,741 个值。19 张按所列披露核齐，19 张仍只核实部分，6 张存在版本或数值冲突，7 张缺少可靠成绩。未齐的 32 张中有 10 张留空。原先空白的 Harvey LAB 2.0 仅补共识第一占比，未估 Elo，Anthropic ECI 单列 12 月图 1 的公开数据。
+- [文件清单](artifacts/score-recheck-files.csv) 列出涉及的模型、卡片指标、披露、品牌和引用。按两表规范在 content/models/ 补 56 份档案，在 content/benchmarks/ 对应目录中调整 benchmark.json 的指标及主指标引用、写入或更新 48 份 evaluations/*.json，去掉与 RoboChallenge 主办方重复的 KDDI 自报文件。保留同一测量的原始来源说明。模型和指标均由生成器供前端读取，未改界面。
+- 展开 Open TTS 36 语种、CRI 全部模型、WeatherBench 2 三个温度层、DAIS 分声道与语种、RoboChallenge 总榜和任务等。剔除榜单徽章对模型名称的污染，分离各来源、批次与测试条件。DAIS 的 MAI-Transcribe-2.5 和 Arena 的 Gemini Helium 披露早于模型公开发布，仅保留原表名称。对 Vending-Bench 2 原有 8 条、CoffeeBench 和 Short-Form Bench 各 10 条重新逐项读取美元和误差，修复千分位拆分问题。
+- content/dictionaries/brands.json、content/assets/logos/ 和 scripts/score-brands.ts 补充 11 个图标，复用已有品牌并核对映射，发布方映射从 335 增至 356。保留无法确认身份的原文或中性色。刷新 artifacts/ 下的 score-brand-audit、score-brand-gaps、score-model-references、score-model-gaps、score-source-audit、score-row-coverage、score-card-coverage、score-batch-01、score-remaining-audit、score-changed-values、score-next-review 和 score-no-scores 等 CSV。累计表从原 744 张分批时起算，本轮增量看逐卡复查表。
+- 全站 877 张中 867 张有成绩，678 张至少关联一个模型版本，1,615 个模型档案。1,273 份披露中 527 份有明确日期。逐项核对 50,939 行、106,725 个值及其生成索引、来源和模型反向引用。停掉本项目预览后重新生成，已恢复 5189 端口。首次高并发测试内存不足，降低并发后 468 项全部通过，内容校验、类型检查通过。浏览器抽查 15 张详情页的横排、竖排、表格和来源，最终双主题各 867 张缩略卡、15,356 根柱及 356 个品牌图标验证通过。未提交或发布。
+
+## 2026-12-30 · 并行复核 744 张评测卡片的成绩与模型引用
+
+- 补回 RTEB 的 NVIDIA 记录及 Arena 模型关联后，468 项测试通过。浏览器复验 335 个发布方的图标和 865 张成绩卡，浅色、深色模式各核对 14,877 根柱。连续加载全站卡片后进入 Arena 详情曾超时，单独重跑 Arena 和 Arena Creative Writing 的首、中、末组，横排、竖排、表格与来源链接均通过。连续跳转超时原因尚未确认。
+
+- 以 [上轮分批清单](artifacts/score-remaining-batches.csv) 为起点，四路按互斥的评测 ID 核对主办方数据、独立实测、论文和厂商原始报告。对照 `MODEL_SCORE_STANDARD.md`，将有原始证据的成绩写入 `content/benchmarks/<id>/evaluations/`，相应指标写入同目录上级的 `benchmark.json`，核实的独立模型写入 `content/models/`。同名别称、配置、复测条件和发布日期分别检查，暂不将未能定位的对象加入模型时间轴。
+- `scripts/evaluation-scores.ts` 和 `tests/evaluation-scores.test.ts` 使用原表明确的补充配置区分同模型不同条件的成绩，别名和来源链接不能用来绕过去重。语音识别中插入错误可能使错误率超过百分之百，增加非负的 `error-percent` 单位，仍严格限制普通百分比。
+- `src/preview/scores.ts` 与 `src/preview/ScoreBoard.vue` 按批次、指标与条件一起展示无优劣方向的描述性指标，沿用原表顺序。大量指标或配置使用下拉选择，减少横向翻找，保留主题配色和来源跳转，避免超长小数遮挡图表。补充分位、词数和错误率的单位显示。
+- 本批 744 张均做过来源核查，其中 693 张按所列原始披露收齐，36 张只核实部分记录，6 张发现版本或分数冲突，9 张无可用分数。全站有成绩的卡片从 414 增至 865，共 43,250 行、79,984 个指标值，674 张至少有一个确切模型版本。剩余 12 张空白包含版本不符的榜单。完整度限于逐卡写明的原表与条件。
+- [逐文件变更](artifacts/score-change-files.csv) 对照操作前快照记录了 495 个指标定义文件、824 份新增披露、155 份修订披露、334 个新模型、2 份修正的 Qwen 模型档案和 33 个新增标识的路径、原始来源与影响。RTEB 两家厂商起初使用同一个文件名，检查模型反向引用时发现 NVIDIA 三行被覆盖，现已从原表恢复，分别按 16 和 15 项任务保存，在测试中检查两组数值。Arena 依据主办方模型许可清单补上 32 行版本关联。原表有确定分数但不能锁定模型版本时保留原名，组合系统不拆给单一模型。RoboLab-120 移出了来自旧版 80 任务的五行，Arena 四项原整数改用官方原始精度，详见 [旧值核对](artifacts/score-changed-values.csv)。
+- `scripts/content-pipeline.ts`、`scripts/evaluation-scores.ts` 把卡片主指标传到查询索引，区分来源、指标及同一模型的测试条件。`src/preview/scores.ts` 补全时间、费用、吞吐和物理单位。原卡已核验的综合方向与具体指标各自保留。`tests/evaluation-scores.test.ts` 按来源、测试条件核对旧成绩，增加主指标与多版本分数验证。
+- `content/dictionaries/brands.json`、`content/assets/logos/` 与 `scripts/score-brands.ts` 按官网和正式发布账号补图标与展示色，已覆盖 335 个发布方名称。沿用同厂映射，个人头像、无法确认的组织关系保留文字和默认色。详见 [品牌核查](artifacts/score-brand-audit.csv)、[默认色](artifacts/score-brand-gaps.csv)、[版本反查](artifacts/score-model-references.csv)。
+- [本批核查](artifacts/score-remaining-audit.csv)、[待补记录](artifacts/score-next-review.csv)、[空白卡片](artifacts/score-no-scores.csv) 标出核查范围、冲突、保留原因与链接。[全部卡片](artifacts/score-card-coverage.csv)、[行级覆盖](artifacts/score-row-coverage.csv)、[缺少版本关联](artifacts/score-model-gaps.csv)、[首批卡片](artifacts/score-batch-01.csv) 已刷新。保留原分批表作为起点。
+- [披露来源](artifacts/score-source-audit.csv) 共 1260 份，其中 517 份已存公开日期，其余 743 份未据抓取或提交日补写。[论文日期证据](artifacts/score-publication-audit.csv) 单列原有记录、公告与 OAI 元数据。无法确认披露版次与日期对应关系时留空。
+- 已完成内容校验、索引生成、类型检查和项目测试。对照源文件逐值核对评测索引、模型反向索引、条件、来源链接、品牌与指标。Chrome 检查全部有成绩卡片的明暗主题，并抽查 15 张详情页多组来源、横排、竖排、表格及链接。只更新本地工作区和预览，未提交或上线。
+
+## 2026-12-29 · 复核剩余成绩覆盖情况并重新分批
+
+- 新增 [剩余核查清单](artifacts/score-remaining-batches.csv)。原分批表包含已经补过的卡片，为避免重复派发，重新按评测 ID 对照 877 张卡片、436 份披露、逐表覆盖记录和前两轮 50 张、86 张的结果。核对了成绩文件路径、行数、成绩值数、关联模型的值数，以及已核全卡片的原表总量。只核对项目记录，未重新访问外部榜单。
+- 有成绩的 414 张中，按所引版本和指标已核全 133 张。A01–A05 共 175 张需确定原表总量，A06–A08 共 102 张需核对厂商披露与复测范围。X01 单列 CheXpert、Conceptual Reasoning Index、Arena、Jev 共 4 张。前两张合计暂缓 8 项，Arena 缺旧快照，Jev 的 396 项跨版本差额不计入缺项。
+- B01–B10 单列尚无成绩的 463 张，优先核对 144 张有候选表的卡片。清单共 744 个互不重复的评测 ID，保留原批次、链接、定位及核查重点，已回读验证。未修改旧分批清单、模型、成绩、品牌和前端。
+
+## 2026-12-29 · 核查 86 张标为节选的榜单，补录原表参评项
+
+- 按 `MODEL_SCORE_STANDARD.md` 核对本批 86 张卡片所引版本、表格、指标及条件。更新 `content/benchmarks/<id>/evaluations/*.json` 共 90 份披露，其中 3 份新建。74 张新增 1417 行，11 张原有参评范围已齐，Arena 旧快照无法核全。合计从 658 行增至 2075 行、2097 个成绩值。逐份比对，原指标分值和原有模型绑定均保留。见 [逐卡范围、原始链接、定位和文件名](artifacts/score-expand-86.csv)。
+- HumanEval 从 8 行补至 125 行，MBPP 从 8 行补至 89 行，两者均区分对话和补全。SQuAD 1.1 录入 178 个系统提交，区分单模型、集成及未注明类型。Bluejay CALLM、Build-a-Chip-Bench 和 SkillsBench 的后续披露各自建档，只补不重合参评项。未证实另行复测的同名异分保留首发值。Arena 保留英语榜和文本榜共 4 行，未将滚动更新的分数并入旧榜，差额留空。90 份披露中 67 份未填无法核实的发布日期。
+- 核对 `content/benchmarks/<id>/benchmark.json` 中的指标定义及单位，涉及 finance-reasoning、frontierfinance、milu、mmar、mmau-pro、mmsu、mypcbench、osworld-2、puredocbench。FinanceReasoning 分开记录 CoT 与 PoT 均分，以原 CoT 为主指标。MyPCBench 将完全成功率明确为百分比。
+- `content/models/*.json` 新建 285 份模型档案，均有发布依据，其中 46 份有可确认到日的发布日期。此次引用 625 个具体版本，1518 行关联模型，240 行仅保留原表名称，286 行为方法，31 行为服务。未用名称近似关系强行绑定模型。详见 [模型档案、发布方和引用卡片](artifacts/score-expand-86-models.csv)。
+- `content/dictionaries/brands.json`、`content/assets/logos/` 和 `scripts/score-brands.ts` 增加 33 个发布方的图标、展示色、来源和显式映射。Moss 与 MOSS AI 分开。优先使用官网和项目标识，配色用于本站图表。20 个模型发布方涉及 47 行，未取得可核实标识的保留文字与中性色。见 [品牌与素材](artifacts/score-brand-audit.csv) 和 [待核标识及涉及卡片](artifacts/score-expand-86-fallback.csv)。
+- `src/preview/scores.ts` 对同一发布方、同指标和同条件的不同披露显示日期或来源定位。避免用组内第一个模型的名字代称整组，保留配置区别。`tests/evaluation-scores.test.ts` 分别验证 HumanEval 和 MBPP 两类模式的行数与分组，替换原先仅断言 8 行的检查。
+- 同步 `artifacts/score-card-coverage.csv`、`score-row-coverage.csv`、`score-model-gaps.csv`、`score-batch-01.csv` 及品牌审计表。全站 414 张有成绩的卡片共 7929 行、8613 个成绩值，其中 6399 个关联到模型版本。另有 463 张卡片未收录成绩，未扩大本次核查范围。
+- 内容校验和生成、Vue 类型检查、466 项测试通过。检查本批全部 2097 个值的源行、批次、指标、条件和适用的模型反向引用。Chrome 解码 286 个发布方图标映射，深浅主题分别核对 414 张卡的 4611 根柱子。86 张详情逐组核对来源、名称、图标、颜色、表格及横竖图共 4194 次绘制。390 像素宽度实测四张长榜首尾切换和四张详情宽度。已重启本地 5189 预览，未提交、未发布。
+
+## 2026-12-29 · 补录 50 张已有成绩的榜单，复核品牌和前端引用
+
+- 范围仅限上一轮标为“已核出差额”的 50 张卡。按 `MODEL_SCORE_STANDARD.md` 复查各自引用的原表，不把其他版本的新榜混入。上轮 OpenVibeEval 的 Muse Ember 行为 N/A，说明中的 a11y 被误算为数值，故可核对的有名有分项从 2927 修正为 2926。Jev 版本冲突仍单列，未改其成绩。
+- `content/benchmarks/<id>/evaluations/*.json` 沿用原披露和完整指标键，49 张增长，1 张只有混合输出未新增。由 535 行增至 2918 行，增加 2383 行。20 张 Vals 共 1279 行，9 张 Artificial Analysis 连同 Open ASR、OmniDocBench、BHL OCR 共 618 行，其他 18 张共 1021 行。原 535 行的指标及分值均保留。更新原表定位、覆盖范围及条件，保留原榜名次、区间、模型别名与特殊对象。详见 [50 张卡及对应成绩文件](artifacts/score-expand-50.csv)。
+- 48 张按所引表格和指标收齐。CheXpert 的 desmond、adoudou 共 5 行同名异分未能区分版本，Multi-CNN ensemble、Haruka_Hamasaki 各有一条重复待核。原先不计入分母的 13 条无名提交仍未收录。Conceptual Reasoning Index 的 Gemini 4 Neon 混入 Argon 与不同推理设置的输出，仍不作为单模型成绩。以上 8 项与 1 条无分数记录见 [排除说明](artifacts/score-expand-50-exclusions.csv)。
+- `content/models/*.json` 新建 303 份独立版本档案，均附发布依据，81 份有核实到日的发布日期。此次使用 616 份模型档案。2304 行引用具体版本，另 614 行按原名、服务或方法保留，不进入具体模型索引。逐项列出 [档案文件、归属和引用卡片](artifacts/score-expand-50-models.csv)。全站共 414 张有成绩、6512 行、7184 个成绩值，其中 5359 个绑定模型。
+- `content/dictionaries/brands.json`、`content/assets/logos/`、`scripts/score-brands.ts` 新增 39 份品牌记录与对应图标，补全 Fireworks AI、Zyphra、Nyra Health、Subquadratic、Hume AI 的展示色，复用 Amap，新增 45 个明确发布方映射。图标取自产品官网或发布团队主页，配色用于本站展示。17 个发布方涉及 24 个模型，未确认可复用标识，保留单项降级。详见 [品牌出处与文件](artifacts/score-brand-audit.csv) 和 [待核标识](artifacts/score-expand-50-fallback.csv)。
+- `src/preview/scores.ts` 在同一披露同一指标内优先展示参评项数较多的可比组，原表行顺序、来源优先级、条件隔离保持不变。`src/preview/CardScores.vue` 为密集缩略图保留可操作的最小柱宽并允许横向滚动。`src/preview/ScoreBoard.vue` 在同一组包含不同对象类型时使用“参评对象”，避免把方法和服务标成模型。仍限本地 scores 预览。
+- 同步 `artifacts/score-card-coverage.csv`、`score-model-gaps.csv`、`score-row-coverage.csv`、`score-missing-entries.csv`、`score-batch-01.csv` 的数量、定位和排除说明。未收录明细保留本轮 8 项及此前 Jev 单列的 396 个配置。原批次分配及历史快照不变。
+- 验收时 Vite 占用生成目录导致 Windows 重命名失败，重启本项目 5189 预览后完成生成。内容校验、Vue 类型检查和 466 项测试通过。对照全部 3070 个目标成绩值检查来源、条件、指标、模型和反向索引。Chrome 成功解码 253 个发布方映射的图标，深浅主题各核对 414 张预览卡片的 3847 根柱子，逐组核验 50 张详情的来源链接、表格名称、横竖图共 6140 次绘制及图标、颜色。390 像素宽度实测长榜首尾切换和四张详情页。未提交、未发布。
+
+## 2026-12-29 · 已有成绩的卡片与来源表差额核查
+
+- 上一批“新增成绩”只统计有记录的卡片，无法判断整榜是否收齐。新增 [逐卡核查表](artifacts/score-row-coverage.csv)，覆盖 414 张已有成绩的卡片、433 份披露、4129 行。分别统计原表参评项、入库行、未收录项、已收录但未绑定具体版本的行、不同版本数和成绩值数。未核定的差额留空，不按零计。
+- 用项目引用的原榜快照、固定提交和论文表格比对。第 1 批 11 张原表合计 297 项，已收 171 行，差 126 项。此前 39 张原表 2630 项，已收 364 行，差 2266 项。合计 50 张差 2392 项。TaxCalcBench 按 bdb7f04 的 TY 2025 主表核对名称、搜索条件及 strict 值，73 项中已收 56 项。未混用更新的主表。
+- 单列 Jev 版本冲突。卡片标题为 0.3，但固定提交 3c7e6c3 的 v03.json 内部标注 0.4.1，407 个公开配置中已收 11 个。差 396 个配置不能计为 0.3 缺项。其余 363 张待核，含 86 张说明有节选线索、102 张仅有厂商披露或复测、175 张尚未核定总量。
+- 新增 [未收录项清单](artifacts/score-missing-entries.csv)，含可定位的 2359 项及单列的 Jev 396 项，附表内顺序（可核实时）、名称或配置和来源。Matbench Discovery 的 58 项中仅取得前 25 项名称，另 33 项只计数量。差额包括基线、不同推理条件、系统组合、版本不明或样本不全的记录，不能直接当作独立模型数或可补录数。
+- 校验两个 CSV 的列数、评测 ID 唯一性、来源、明细与逐卡数量及原表差额，逐卡成绩值数与已有覆盖统计一致。只新增核查报表并更新本日志，未改模型、评测、成绩、前端或原批次分配。
+
+## 2026-12-29 · 第 1 批成绩核查，51 张中 48 张新增成绩
+
+- 按 `artifacts/score-review-batches.csv` 第 01 批编号 1–51 核查，不改后续批次编号。研究范围登记于本地 `artifacts/candidates/scores-b01/manifest.json`。新增 [逐卡核查表](artifacts/score-batch-01.csv)，列出全部 51 张卡的文件名、核查结果、披露日期、原始来源、表格定位和限制。新增 [模型清单](artifacts/score-batch-01-models.csv)，列出本次 116 份模型文件、发布依据、引用评测、图标及配色。
+- `content/benchmarks/<id>/benchmark.json` 对 48 张已录入卡片补充具名指标、单位、方向和必要的主指标引用。保留原卡中多种统计口径的整体方向，各成绩指标分别按实际方向展示。未修改卡片正文和样例。对应 `evaluations/*.json` 新增 48 份原始披露，869 行、1262 个成绩值，其中 993 个关联 272 个明确的模型版本。25 份披露可确定发布日期，另外 23 份不使用抓取时间或网页修改日代填。部分榜单只收录可核实的子集或指定列，范围见逐卡记录。
+- M-GATE 的两项均值分别取 30 语种语法和 29 个目标语种困难翻译。RelArena-α 的模型榜与模型加系统榜分别保存，SEC-bench Pro 使用 v2 的三组数据。Higgsfield 复核专项榜前十，未使用综合视频榜。MASK 主办方未注明测试集提交哈希，AA-AgentPerf-Local 未注明运行工具提交版本，按官方榜单单独披露并在卡内注明边界。DeepResearch Bench II、WorldArena、RelArena-α、AA-AgentPerf-Local、Artificial Analysis Search Index 共 5 张保留原表名、研究系统、方法、硬件构建或搜索服务，不强制绑定基础模型。
+- 暂缓 3 张，未建空成绩文件。CursorBench 官网现为 4.1，卡片固定 4.0。Fireworks 公开数据为 12 月 28 日，缺少卡片要求的 12 月 11 日分区快照。AA-Video-Editing 官网现为 v1.2，卡片固定 v1.1。
+- `content/models/*.json` 新增 116 个版本，均有发布链接，其中 41 个有明确发布日，其余 75 个省略日期。`scripts/score-brands.ts`、`content/dictionaries/brands.json` 与 `content/assets/logos/` 增加 18 个发布方映射，复用 LAION、Boson AI 的原图，另存 16 个经核对的机构或项目标识。更新 [发布方来源](artifacts/score-brand-audit.csv) 和 [208 个发布方的色板](artifacts/score-brand-palette.png)。基色是官网或标识代表色。本批 51 个值仍使用灰色，其中 47 个无明确单一发布方，另 4 个涉及 Lefei、Kairos Materials 和 WizardLM Team，未使用个人或默认头像。
+- `src/preview/scores.ts` 为分钟、比值、名次、Elo 和 MCC 补充单位，统一缩短绝对值小于 1 且文本超过 7 个字符的数值及区间显示。`src/preview/CardScores.vue`、`src/preview/ScorePlot.vue` 复用相同的读数格式，避免 EVA 等长小数挤占图表。原始成绩、数值计算和置信区间精度不变。
+- 刷新 [全量清单](artifacts/score-card-coverage.csv)、[未关联模型清单](artifacts/score-model-gaps.csv) 和 [筛选页](artifacts/score-coverage.html)。877 张公开卡片中 414 张有成绩，366 张至少关联一个模型，48 张仅有特殊对象，463 张没有成绩。全站共 433 份披露、4744 个值，3488 个值已关联具体版本。原分批计划第 2–11 批尚有 503 张，和本批 3 张暂缓、5 张无具体模型关联分别统计。
+- 内容校验、内容生成、Vue 类型检查、466 项测试通过。对照原始披露检查正反索引、模型引用及日期顺序。Chrome 解码 208 个发布方标识，深浅主题分别检查 414 张卡片的 2602 根柱子，逐组对照新增 48 个详情页的来源链接以及横竖图上的名称、颜色和图标，共 2524 次展示检查通过。统计页另验分类、搜索、重置与 390px 窄屏。本地预览端口 5189，未提交或发布。
+
+## 2026-12-29 · 将 554 张未关联具体模型的评测卡片分为 11 批
+
+- 新增 [分批核查清单](artifacts/score-review-batches.csv)，以 `artifacts/score-model-gaps.csv` 为基础增加批次、批内序号、范围和核查重点，保留原有来源链接及排查记录。按现有证据和分类组织，每批 38 至 58 张，方便分别核查和验收。
+- 第 1 至 4 批共 195 张有候选表，先查同时有榜单链接的 51 张。第 5 至 7 批分别处理 55 张有榜单链接但未检出静态表的卡片、38 张上次清单未覆盖的新增卡片、56 张来源或口径存疑的卡片。第 8 至 10 批按领域拆分其余 167 张未检出静态表的卡片。第 11 批单列 43 张已有成绩的卡片，先核对 11 张原表名称，再确认 32 张方法、服务和框架的对象类型。
+- 回读 CSV，对照 `artifacts/score-card-coverage.csv` 检查 554 个评测 ID 无重复、无遗漏。仅制定计划，未采集或改写成绩、模型、品牌及前端。
+
+## 2026-12-29 · 统计全站评测成绩与具体模型的关联情况
+
+- 上次清单仅有 839 张卡片。本次按 877 张公开卡片逐一读取 `content/benchmarks/*/evaluations/*.json` 和 `content/models/*.json`，对照前端卡片目录和按评测、按模型的两份成绩索引。385 份披露共 3482 个成绩值，其中 2495 个关联到 513 个具体模型版本。以有效的 `modelId` 为准，厂商配色或图标不参与判断。
+- 新增 [全量清单](artifacts/score-card-coverage.csv)，列出板块、分类、成绩值数、模型版本数、未关联的原表名称及来源。511 张没有成绩，43 张有成绩但没有具体模型关联，172 张部分关联，151 张全部关联。保留原来的 `artifacts/score-coverage-2026-12-29.csv`，历史排查线索和最新收录情况分列。
+- 新增 [未关联具体模型的 554 张卡片](artifacts/score-model-gaps.csv)。优先列出同时具备卡片榜单链接和上次候选表线索的 51 张。43 张已有成绩的卡片中，11 张只有原表名称，另外 32 张记录方法、服务或框架，不能直接当成模型。未重新核查外部榜单，未新增或修改业务数据和前端代码。
+- 新增 [可筛选统计页](artifacts/score-coverage.html)，默认列出未收录成绩的卡片。Chrome 验证五个状态计数、榜单及候选表筛选、板块与分类联动、LiveCodeBench 搜索、重置和 390px 窄屏。两份 CSV 分别回读 877 和 554 个唯一评测 ID，原表成绩值、模型档案与双向索引核对通过。
+
+## 2026-12-29 · 复核 86 项评测中缺少品牌的 447 条成绩
+
+- 以操作前的 393 行、447 个指标值为范围，按 GUI 与视觉、音频与检索、机器人、其余评测分组核对主办方原表、论文、发布仓库和模型卡。核查清单保存在本地 `artifacts/candidates/gray-identities/{list.md,manifest.json}`。逐文件变更原因及影响见 [gray-score-files.csv](artifacts/gray-score-files.csv)。
+- `content/models/*.json` 新建 107 份独立版本档案。保留确切版本后缀，47 份有可核实的发布日期，其余 60 份省略日期。未改动原有 414 份档案。119 个成绩值关联到 115 个模型版本，包括复用的 8 个版本。UI-Vision 原有 13 个灰色项均已关联模型，包括 Jedi、TongUI、UGround、ShowUI，原榜名称与对应版本均在核查表中保留。
+- `content/benchmarks/*/evaluations/*.json` 修改 81 份披露文件中的 308 行，另外 5 份保持原样。只确认署名的 227 个指标值保留原类型，分别为方法 148、原表名称 50、服务 21、框架 8。对照原始快照，86 份披露的行序、指标值、条件、来源、日期、范围及非目标行一致。未新增成绩，仍为 3482 个值。
+- `scripts/evaluation-scores.ts`、`src/preview/scores.ts` 为方法和框架支持可选的发布方，继续通过模型表或特殊主体读取署名。`tests/evaluation-scores.test.ts` 验证该署名能传到图表且不进入模型索引。
+- `scripts/score-brands.ts` 补充 98 个明确的发布方映射。`content/dictionaries/brands.json` 为 22 个已有品牌补色，新增 76 个品牌及其来源，原图保存于 `content/assets/logos/`。图表基色取自官网、发布材料或组织标识中的代表色，包含本站为多色和黑白标识选用的展示色。未把个人头像、默认头像或联合署名中的单个机构用作项目图标。更新 [190 个发布方的来源及用量](artifacts/score-brand-audit.csv) 和 [图标色板](artifacts/score-brand-palette.png)。
+- [逐项核查表](artifacts/gray-score-audit.csv) 记录原表定位、模型与署名依据、品牌及素材链接。321 条已有品牌，另外 [126 条保留灰色](artifacts/gray-score-pending.csv)，其中 101 条归属待核，25 条有署名但缺少可单独使用的可靠标识。暂缓项包括匿名系统、组合方法及来源冲突的条目。
+- 内容校验通过 877 项、1254 个案例、22 份报告。重新生成内容，Vue 类型检查和 466 项测试通过。Chrome 解码 190 个发布方的标识，在深浅两种主题分别检查 366 张成绩卡的 2112 根柱子。86 个详情页逐组核对原表链接和横竖图的模型名、颜色、图标，共 894 次目标成绩展示检查通过。保留 [UI-Vision 深色横图截图](artifacts/gray-ui-vision.png)。
+
+## 2026-12-29 · 详情页先看站内案例，再看评测成绩
+
+- `src/composables/detailReading.ts` 和 `src/components/DetailNavigation.vue` 将导航与滚动高亮顺序统一为站内案例、评测成绩、样例获取、评分解读、数据与来源。默认选中站内案例，无成绩时继续跳过评测成绩。
+- `src/views/DetailView.vue` 将成绩区移动到案例和任务要求之后、样例获取之前。保留原有锚点，点击首页分数仍可直接跳转成绩区。
+- Vue 类型检查通过。Chrome 在 1280px 和 390px 宽度核对 MathVista 导航和正文顺序、前三项点击定位、滚动高亮与 `#results` 直达。另核对 MedGuardBench 无成绩时仅显示四项导航，无空成绩区。
+
+## 2026-12-29 · 详情页评测成绩跟随全站深浅主题
+
+- `src/preview/ScoreBoard.vue` 去掉强制浅色模式和固定白底，面板、来源、分组标签、操作按钮、表格、模型选择弹窗和搜索框改用全站主题变量。现在跟随系统或手动切换，保持当前选择。
+- `src/preview/ScorePlot.vue` 让横竖图的底色、分数描边、文字、网格线、零线、条形轨道、悬停高亮和提示框跟随主题。给品牌原图保留小块白色衬底，避免黑色标识融入深色背景。下载 SVG 时写入当前实际颜色，脱离网页后仍能看清。
+- `src/preview/scores.ts`、`src/preview/CardScores.vue` 合并首页和详情页的品牌配色逻辑，深色背景共用同一套亮度处理。未变更品牌字典、模型、成绩或引用。
+- 验证通过 Vue 类型检查及 31 项成绩与品牌测试。在 Chrome 验证 MathVista 跟随系统、手动切换、悬停、表格和模型选择，测试 390px 窄屏与桌面端，并在浅色环境独立打开深色横竖图 SVG 验证底色及柱色。另检查 AA-Briefcase 多分组与 UI-Vision 双列横排。
+
+## 2026-12-29 · 首页和成绩预览统一移除成绩表头
+
+- 之前只有首页缩略卡片通过 CSS 隐藏表头，独立成绩页仍显示厂商来源、数量和箭头。`src/preview/CardScores.vue` 直接删除这组标签及柱图下重复的厂商说明，当前项来源随选中成绩切换，在模型读数悬停提示及无障碍名称中保留。卡片仍可点击模型和分数进入详情，列表模式仅以指标名称作为成绩入口。
+- `src/styles/benchmark-card.css` 移除原来只对首页缩略卡片生效的隐藏规则。未修改成绩、模型、详情页及引用。
+- Vue 类型检查通过。Chrome 核对 `/scorecards/` 的 366 张卡片和对应列表行，首页抽查当前加载的 10 张带成绩卡片及对应列表行，均不再显示来源和数量标签。点击列表指标可进入详情成绩区。
+
+## 2026-12-29 · 复核模型成绩的发布方配色和图标
+
+- `content/dictionaries/brands.json` 按本轮操作前的 475 条字典记录核对，新接入 55 个品牌，共 530 条。修正 28 个已有品牌的基色，为已有但缺色的条目补色，整理 Qwen、Tencent、Z.ai 显示名。Qwen 以前用了阿里橙，现按 Qwen Chat 和 Qwen3.8 发布主图选用蓝色 `#082dff`，覆盖其 56 个模型和 270 条成绩值。Alibaba 保留独立橙色。LAION 白色图标增加深底，避免在白底消失。
+- `content/assets/logos/` 新增 55 份品牌素材。替换 `qwen.png`、`bytedance.png`、`mistral-ai.webp`，解决标识版本与小尺寸留白问题。素材来自产品官网、发布组织或项目账号。具体文件名、原始资源和出处逐项列在 `artifacts/score-brand-audit.csv`。核查表区分官网取色状态、报告图和本站选色理由，缺少品牌规定时只作展示选色。`artifacts/score-brand-palette.png` 按生成后的 92 个发布方名称展示图标与浅底基色。
+- `scripts/score-brands.ts` 将 56 个模型发布方和其他明确标注的成绩主体共 92 个名称显式对应到 91 个品牌，Cohere Labs 与 Cohere 共用品牌。414 个模型均有映射。3,482 条成绩值中 3,035 条有明确发布方，其余 447 条保留中性色，不按名称猜测。未修改模型、成绩、卡片的业务数据或引用。
+- `MODEL_SCORE_STANDARD.md`、`src/content/schema.ts` 在品牌字典明确可选的深底色 `darkColor`，LiveKit 按品牌指南在浅底用 `#002cf2`、深底用 `#1fd5f9`。`src/preview/scores.ts`、`src/preview/CardScores.vue` 统一暗色卡片柱子和选中栏的配色，取消专门针对 OpenAI 的处理。缺少官方暗色版时对低亮度颜色统一提亮。`src/preview/ScorePlot.vue` 给横竖图的柱子加细轮廓，便于辨认浅色。
+- `tests/score-brands.test.ts` 核验映射唯一性、素材加载、颜色传递、Qwen 与 Alibaba 分离及别名复用。重新生成内容后，877 张卡片内容校验、Vue 类型检查、465 项测试全部通过。Chrome 验证 92 个发布方图标可解码，366 张成绩卡片在深浅主题下各核对 2,112 根柱子，详情横竖图抽查共 728 根柱子覆盖 92 个名称。本轮未发布。
+
+## 2026-12-29 · 批量收录 38 项 AIHOT 评测、更新 11 张已有卡与 32 个官方品牌
+
+- **收录范围与基线**：对照待审清单（39 NEW + 10 UPDATE）与本地 `main`（`1834ddc7`，较 `origin/main` `9de6f0a8` 落后 2 个前端提交，不涉及 `content/benchmarks/`），在保留工作区既有 V1.0 模型成绩迁移改动的前提下，新增 **38 张评测卡**（目录总数 839 → **877**）、增量更新 **10 张已有卡 + 1 张联动卡（`voice-code-bench`）**，并在 `content/dictionaries/brands.json`（442 → **530** 条，含 V1.0 迁移新增项与本次 **32 个**新官方品牌）及 `content/assets/logos/`（新增 32 份官方 Logo）完成标识补齐。
+- **暂未建卡**：**#2 供应链 Agent Benchmark（IBM × 徐工 × 火山引擎）** 因仅见新闻通稿与白皮书任务描述，缺乏公开题集、评分细则/权重、型号成绩、代码/HF 仓库与第三方采用，评为 D 档暂不建卡。
+- **分类与防撞名/防混用修正**：
+  - `turnbench`、`easy-turn-testset`、`ke-semanticvad-bench`、`smart-turn-bench` 按站内同族惯例统一归入 `multimodal/understanding`（未放 `speech-asr`）；`medagentsbench` 修正为 `medical-legal/healthcare`；`new-yorker-caption-contest` 修正为 `multimodal/understanding`；`industryor`/`earth-bench`/`biomni-eval1`/`chembench-jablonka`/`matscibench` 补挂 `topicId: "ai4s"`；`scitab` 归入 `context` 对齐 `hover`。
+  - **`hush-bench-asr`**（原 #37 Hush-Bench）重命名消歧，避免撞名无关论文 `arXiv:2606.06055`（对话代理敏感记忆边界）。
+  - 品牌反混用与归属校正：`instructttseval` 用 `fudan-nlp`（禁混 `fudan-disc`）、`gisa` 用 `ruc-nlpir`/`kuaishou`（禁混 `ruc-ai-box`）、`sstqa` 用 `opendatabox`（禁混 `sjtu-agentehr`）、`biomni-eval1` 用 `stanford-university`（禁混 `edison-scientific`）；`voices-in-the-wild-bench` 依 `arXiv:2605.19833` 首页校正 `publisher` 为“Mega-ASR 作者团队（NTU、NUS 与上海 AI Lab）”并配 `["ntusg","nus","shanghai-ai-lab"]`；`scitab` 纠偏为 `["nus","sea-ai-lab"]`；`matscibench` 依 `arXiv:2510.12171` 设为 `["ucla","upenn"]`；`ke-semanticvad-bench` 设为 `["ke-team"]` 并注明上游源自 Tencent AI Lab；`elaipbench` 设为 `["southeast-university","huawei"]`。
+- **集成收口修复**：
+  - 消除 10 处与既有目录的 `order` 碰撞（`instructttseval`→30411、`turnbench`→30421、`open-universal-arabic-asr-leaderboard`→30201、`casablanca`→30211、`smart-turn-bench`→30431、`ami-meeting-corpus`→617、`gigaspeech`→618、`librispeech`→619、`monsoon-asr`→29111、`ffasr-leaderboard`→30221）。
+  - 修复质量门禁与测试暴露的 21 处问题：`gisa`/`industryor` 移除 `raw` 违禁键 `*_excerpt`（改为 `paper_sentence`/`question`）；8 张卡 `summary` 精简至 ≤80 字；`voxenes-2026`/`earth-bench`/`robodojo` 的 `limitations` 移除“本站”视角表述；`test-of-time` 去除两条 `explanation` 中的答案剧透；`smart-turn-bench`/`librispeech`/`monsoon-asr` 的 `sample.source` 固定为 HF commit `tree/<sha>`；`open-asr-leaderboard` 恢复“成员记录”表述；`tests/leaderboard-cards.test.ts` 对齐 `harness-leaderboard` `v0.1.24` 与 `29 个公开 harness`；相关卡片均已同步重签 `content/reviews/<id>.json` 并通过 `checkReview`/`checkPendingReview`。
+- **真实案例与许可要点**：
+  - 含 `samples.json` 与本地合规音频/许可原文：`librispeech`（CC BY 4.0，`test.other` MP3）、`monsoon-asr`（CC BY 4.0，清除元数据 MP3，隐藏 12 项个人/设备属性）、`hush-bench-asr`（CC0，3 段原始 WAV）、`smart-turn-bench`（CC BY 4.0，2 段无损 WAV）、`livekit-eot-bench`（追加 CC BY 4.0 `zh__2258` 原始 WAV 并保留 `ar-462`）；另有 `insightbench`（MIT，实证 `flag-1` 335 vs 336 冲突）、`chembench-jablonka`（MIT）、`test-of-time`（CC BY 4.0）、`biomni-eval1`（Apache 2.0，避开 LAB-Bench 子题）、`mortarbench`（CC BY 4.0）等。
+  - 版权/加密受限项（`voices-in-the-wild-bench`、`new-yorker-caption-contest`、`turnbench`、`gisa`、`ffasr-leaderboard`、`matscibench`、`elaipbench`、`medagentsbench`、`ami-meeting-corpus`、`gigaspeech`、`spgispeech`、`casablanca`、`chime-6`、`hume-voice-replication-leaderboard`、`instructttseval`、`speechfc-eval`、`easy-turn-testset`、`ke-semanticvad-bench`、`voxenes-2026`、`nyra-verbatim-speech-benchmark` 等）严格走 `case-study.json` 或纯文字 `editorial` 节录，不镜像未授权音频/漫画/教材/论文全文或解密题库。
+  - 11 张更新卡：`senior-swe-bench`（订正表 1→表 3 与 95 题分母）、`robodojo`（补 Verified 2026-12-01 与 Epoch 审查，保留 pre-Verified 表 1）、`harness-leaderboard`（升锚点至 `v0.1.24`，保留 `v0.1.22` 历史快照；未证实的 506/165,425 等数字暂未写入）、`open-asr-leaderboard` 联动 `voice-code-bench`（补默认 9 列具名、15 语种与 CTEM `Qwen/Qwen3.8-27B judge`）、`full-duplex-bench`（补 v3 三场景与源码口径差异，严隔 v1）、`deepsecbench`（复用 `aa-cyber-index` 协议链接）、`owe-bench`（补 `arXiv:2611.30017v1` 与图 6 文字落差）、`livekit-eot-bench`（追加 `zh__2258`）、`oolong`（补 Droste 第 3 题实核记录）、`tum-vi`（修 `reuse.status` 为 `permitted` 并外链 OpenVINS CSV/KSF 视频）。
+- **最终验证结果（全绿）**：
+  - `npm run validate`：**PASS**（`877 public entries, 1254 samples and 22 reports`）。
+  - `npm run content:generate`：**PASS**（停掉当时占用 `.generated/` 的 `.scratch/serve-preview.mjs` PID `30756` 后成功生成 `877 public entries; excluded 0 drafts`；该服务随后又由父进程 PID `37784` 拉起为 PID `11516`，建议后续给 `.scratch/serve-preview.mjs` 的 `watch.ignored` 补忽略 `.generated/`）。
+  - `node_modules/.bin/tsx.cmd --test tests/*.test.ts tests/*.test.mjs`（基于最新 `.generated/`）：**465/465 PASS（0 fail）**。
+  - `vue-tsc --noEmit`：**PASS**（零类型错误）。
+  - `node_modules/.bin/tsx.cmd scripts/build-site.ts`：**PASS**（`Verified 877 reconstructed benchmark records`、`Verified 951 static pages and GitHub Pages 404`；末尾 `replaceOutput` 交换 `dist/` 时遇瞬时 Windows `EPERM`，已将通过校验的 `.dist-stage-iVhtIg/next` 移入 `dist/` 并清理暂存目录，确认 `dist/index.html` 与 `dist/benchmarks/` 877 个目录就绪）。
+  - 合并提示：后续合入 `origin/main`（`9de6f0a8`）时需手动解决 `UPDATE_LOG.md` 与 `src/views/DetailView.vue` 两处既有重叠冲突。
+
+## 2026-12-29 · 收窄宽屏目录两侧留白
+
+- `src/styles/catalog.css` 将四个评测目录页的容器最大宽度从 1400px 提至 1600px。目录页的页头、搜索区、分类栏、卡片区与页脚沿用同一条对齐线。分类栏和列间距保持不变，新增宽度由卡片均分。评测详情页及手机端保留原宽度。
+- 本地 Chrome 在 1665px 视口对照调整前后，两侧各减少 100px 留白，单卡从 357px 增至约 424px，保留三列等宽和简介下方的成绩图。检查四个目录、两种视图及 320 至 1920px 的 15 档宽度，未发现列宽异常或横向溢出。点击成绩进入详情，确认详情容器仍为 1400px。
+
+## 2026-12-29 · 统一目录卡片宽度
+
+- `src/styles/benchmark-card.css` 删除依据相邻成绩卡片切换弹性布局和跨列宽度的规则，解决 MBPP 夹在普通卡片之间时单独占满一行的问题。复用 `src/styles/catalog.css` 现有网格，超过 1190 像素为三列，701 至 1190 像素为双列，700 像素及以下为单列。保留卡片内部的简介、标签、成绩图表和原有自适应布局。未改动内容数据和排序。
+- 本地 Chrome 检查四个目录、839 张卡片、卡片及列表两种视图和 11 档视口宽度，未发现列宽异常或横向溢出。1070 像素视口下 MBPP 与 LiveCodeBench 各宽 388 像素，1360 像素下与 SWE-bench 同排各宽 339 像素，390 像素下为单列。三种布局均可悬停切换模型名和成绩。
+
+## 2026-12-29 · 启动并检查本地成绩预览
+
+- 复用已运行的 Vite 成绩预览服务 `http://127.0.0.1:5189/`。Chrome 实测首页 615 张卡片中有 303 张带成绩缩略图，滚动至 LiveBench 2.0 验证按需加载。跨目录的 `/scorecards/` 显示 366 张带成绩的卡片。
+- 用 SWE-bench Verified 核对悬停切换模型和分数，再点击成绩跳转到详情原表定位。本次仅更新 `UPDATE_LOG.md`，未更改前端、数据或线上站点。
+
+## 2026-12-29 · 复核已收录的模型、成绩和暂缓项
+
+- 本轮范围固定为上轮已有的模型、成绩和暂缓清单。操作前将模型、评测卡片、披露、清单和更新记录保存到本地 `artifacts/research/score-v1/recheck/start.zip`，未扩展卡片或模型目录。
+- 在 `artifacts/research/score-v1/` 保留模型、论文、网站复核结果及 `recheck/` 下的原表核对材料。逐格对照原先 76 批厂商模型卡的 412 个原值（含暂缓项），检查表头、原始分数、特殊脚注、榜单版本和日期。动榜历史观测与原始披露分别核对。
+- `content/models/*.json` 修改 36 份档案。核实 31 个原缺失发布日期，修正 Qwen2-VL 7B 的日期，更新部分官方原文链接。414 个版本中有 364 个核到日，50 个保留空缺。DeepSeek-V3 Base 的公告明确链接开源权重。DeepSeek-Coder-V2 的 API 升级与独立开源 Instruct 版本没有混用。Vicuna 版本按 FastChat 权重表、LLaVA-1.5 按公告和 Model Zoo 对照。
+- `content/benchmarks/*/evaluations/*.json` 更新原有 236 份，另将原先暂缓的 25 个数值分入 5 份独立复测批次。IBM 的 DocLayNet v2、Creative Layouts 按相同内部留出页和评分方法各恢复 7 项。Kimi 的 DeepSearchQA、FinSearchComp 仅恢复明确标星的 4 项和 2 项。Z.ai 在 MCP-Atlas 的统一复测恢复 5 项。均沿用迁移前原值，禁止转引竞品混入厂商自报。
+- 核对 154 批论文、150 批网站来源和 76 批模型卡。89 个论文链接补充版本或表格定位。独立核对版本、可公开查阅的日期和原文数据，论文单版公开日交叉核对分日公告及 arXiv OAI 记录。缺证据不套用模型发布日、论文提交日、榜单更新日或采集日。原 380 批有日期的从 15 增至 127，拆分后的 5 批中另有 3 批同源有日期。合计 385 批中 130 批有日期，255 批未定。Arena 两批按历史快照展示，记录实时榜差异。
+- `content/benchmarks/*/benchmark.json` 修订 53 张卡片的指标、名称和单位。FLEURS 的英语 WER 与 CER 分开。Bluejay CALLM 的原名次对应 pass⁵，撤下错误附在 pass@1 上的 7 个名次。LiveCodeBench Pro 表 3 确认两条 Gemini 2.5 分别为实验版和预览版，保留原成绩，解除与正式模型的关联。修正 5 处来源定位，补充 ProgramBench Pro 的运行框架、任务数和局部裁判范围。
+- `scripts/evaluation-scores.ts`、`src/preview/scores.ts` 生成展示分组时保留行备注中明确标为「配置」的限制，区分基础模型、提示与取分策略、预算及回退设置等差异。原表名称、参考链接不参与该分组。两类业务 JSON 未扩充字段。`tests/evaluation-scores.test.ts` 复查当前存量的披露与版本先后、正式版误挂、复测行数和来源、指标、排名与分组。
+- `artifacts/score-coverage-2026-12-29.csv` 同步 839 张卡片的覆盖、定位、URL 和批次路径。`artifacts/score-migration-review.csv` 保留 251 个暂缓原值和原因。`artifacts/score-source-audit.csv` 逐批记录 385 份原始来源、日期、定位和复核程度。论文缩写、跨列及合并单元格等未能自动确认的情况单独说明。未将数值命中等同于已核实具体模型版本。
+- 本地 `artifacts/research/score-v1/{models.csv,missing-model-date.csv,missing-date.csv}` 同步最新清单，`disclosures.csv` 仍保留迁移前的历史批次记录。`recheck/{vendor-match.csv,page-match.csv,recovered.csv,release-evidence.json,extra/}` 保存厂商表、网站行列、恢复依据、补查公告及原表材料。121 批共 1,905 个网站数值通过原表、图表数据或原文定位对照，其中 106 批使用采集快照，15 批直接回查页面。核验针对来源与引用，未重新运行外部评测。
+- 对照 `before.zip` 的 3,733 个原始数值，展示 3,482 个，暂缓 251 个。366 张有成绩的卡片保持不变。406 个具体版本关联 2,376 个值，另 1,106 个值属于原表名称、方法、服务或框架。保留 686 个适用的原榜名次、324 项置信区间及 293 项误差。未新增模型、评测或外部测量，未发布。
+- 验收通过。全套 464 项测试、Vue 类型检查及内容校验通过。最后补全定位和 ProgramBench Pro 框架后，重新生成索引，复跑 30 项成绩专项测试、原值对账与内容校验。Chrome 再次逐组切换 366 张卡片的详情，核对首页默认组 2,112 个图表值及详情 3,482 个值、名称、单位、来源链接、发布方、定位及有记录的披露日，零失败。另检查四个目录、两种视图和七档宽度，以及品牌配色、缺图降级、无成绩和横纵图表。预览保持本地模式。
+
+## 2026-12-29 · 按 V1.0 整理已有模型与成绩
+
+- 迁移前将 437 个模型、368 份披露、367 张相关卡片、品牌字典、成绩投影、测试和预览源码存入本地核验副本 `artifacts/research/score-v1/before.zip`，保留 3,733 个原数值、历史观察日和原始条件。此次仅整理存量。
+- `scripts/evaluation-scores.ts`、`scripts/benchmark-facts.ts`、`scripts/content-pipeline.ts`、`src/content/schema.ts` 改用 V1 模型、披露、指标与颜色校验。投影按目录、批次、行和完整指标生成双向引用，阻止跨厂商自报、重复测量、条件冲突和无效日期。
+- `content/models/*.json` 仅保留模型身份与有出处的发布日期、链接。Muse Spark 1.3 Max 归为 max 档，LLaVA-NeXT-34B 对齐同一发布，缺少可区分版本依据的 DeepSeek 标签、Gemini 1.5 Pro 0523 沿用原表对象，移出具体版本索引。EdgeBench 明示的预览版单独处理。区分 Google 独立发布的 Gemini 3.8 Live 两个型号。
+- `content/benchmarks/*/{benchmark.json,evaluations/*.json}` 拆分指标、保留原始数值、原榜名次、区间、票数和正负误差。运行窗口、样本总量、配置及链接按原义保存在说明和核验记录。厂商复测独立分批，移出未确认原测的对照列。MedGuardBench 暂缓展示。[Social IQa 原论文第 4 节及表 2](https://arxiv.org/html/1904.09728#S4.T2.2) 确认作者独立微调和测试，3 项恢复为原表对象。卡片简介和标签保留。未将旧观察日、论文提交日、测试日替代公开日期。
+- `content/dictionaries/brands.json`、`content/assets/logos/deepseek.svg`（从 `src/preview/` 移入）、`scripts/score-brands.ts` 集中处理厂商品牌、配色及已有素材。独立生成预览用品牌表，不将成绩装入公开目录。`src/preview/{scores.ts,ScoreBoard.vue,CardScores.vue,ScorePlot.vue}` 按来源和有效条件分别展示，沿用原表顺序，按单项降级缺失图标，详情展示出处、条件与限制。维持本地预览开关。
+- `tests/evaluation-scores.test.ts` 覆盖 V1 格式、旧字段拒绝、异常数值、跨厂商误归属、重复测量、逐表原值与双向索引。`artifacts/score-coverage-2026-12-29.csv` 更新 839 张卡片覆盖情况，`artifacts/score-migration-review.csv` 保留暂缓项、原行序号、数值、依据及原因。`artifacts/research/score-v1/` 为本地核验材料与备份，未纳入前端。
+- `scripts/content-maintenance.ts` 与 `tests/directory-maintenance.test.ts` 将删除检查改为列出评测目录中的成绩文件，避免沿用已移除的模型内嵌成绩字段。`MODEL_SCORE_STANDARD.md` 仅更新开头实施状态，采集规则保持原样。
+- 整理后 414 份档案均有来源，333 份有发布日期。21 项身份尚待确认，改按原表名称保留，另有 2 项合并。405 个型号关联 2,357 个成绩值。另有 1,100 个值属于原表名称、服务、方法或框架。366 张卡片共 380 批，主办方 121、独立机构 28、论文 117、厂商自报 92、厂商复测 22。15 批核到披露日，365 批留空。模型、批次日期及版本缺口见本地 `artifacts/research/score-v1/{models.csv,disclosures.csv,missing-date.csv,unlinked.csv}`。
+- 对照迁移前副本，保留 3,457 个数值，暂缓 276 个，合计 3,733 个。逐项检查对象和数值，核对 693 项原榜名次、324 项置信区间记录和 293 项正负误差。原始来源做了针对性复核，未逐条重新复现全部外部评测。
+- 内容校验通过（839 张卡片、1,232 个案例、22 份报告），Vue TypeScript 检查及 464 项自动测试通过。浏览器发现并修正卡片读数区被隐藏的问题后，重新核对 366 张成绩卡片的 2,504 根默认柱和详情切换后的全部 3,457 个值、来源链接、署名、日期及定位。四个目录、七种宽度、卡片与列表视图未检出溢出。另测横竖图、同厂配色、单项缺图和无数据隐藏。未提交或发布。
+
+## 2026-12-29 · 定稿模型与评测成绩采集规范 V1.0
+
+- 新增 [MODEL_SCORE_STANDARD.md](MODEL_SCORE_STANDARD.md)。为避免重复收录厂商对照列、混用采集日与披露日、跨版本或不同测试条件误排名，明确模型五字段、成绩来源分类与去重、指标键值结构、12 个测试条件、特殊对象和缺失值处理，附原始出处与核验示例。
+- 明确复用品牌字典统一配色和 Logo、按模型发布方解析品牌、单项缺图降级，以及首页、详情和时间轴的引用与比较规则。列出历史记录迁移和验收要求。
+- 本地 `docs/CONTENT_MAINTENANCE.md` 补充模型文件归属与规范入口，`docs/RESEARCH_WORKFLOW.md` 增加采集前的来源核对入口。因 Git 忽略 `docs/`，正式规范放在根目录。已检查 6 段 JSON 示例、模型与指标引用、示例品牌资源及条件白名单。此次只更新文档，未迁移数据、调整校验器或改变前端行为。
+
+## 2026-12-29 · 复查剩余 668 张评测的公开成绩
+
+- 以原清单的 668 张空卡为边界，补查原论文正文、项目说明、数据集说明和公开图表。原有 171 张不重复录入。按下方规范只用模型档案和评测共享表维护数据。
+- 首批在 `content/benchmarks/{simpleqa,open-asr-leaderboard,swe-bench,autoform-hard,vibe-code-bench-v1-1-1,terminal-bench-2-1,swe-sweep}/evaluations/` 增加 7 张原表节选共 55 个数值。对应主档 `benchmark.json` 按来源补充指标或单位，`content/models/*.json` 追加 12 份有明确版本的模型档案。保留原表名称、框架、推理配置和引用。SimpleQA 只用全题正确率，SWE-bench 只用 BM25 设置下的完整测试，终端任务版本对照只用 2.1 列。
+- `src/preview/scores.ts` 单独显示平均词错率，避免与语义词错率混淆。仅涉及本地成绩预览。
+- 第二批从 Artificial Analysis 各评测的公开图表读取 27 张卡、723 个数值。来源链接逐表存入对应 `evaluations/*.json`，以图表的发布版本和配置为准，模型档案只维护身份。保留推理档位、回退设置、区间和换算精度。主档标明百分比单位，指数与相对评级不加百分号。APEX-Agents 特别注明 452 题独立复测，FrontierCode 1.1 Main 与 2.0 分开。成绩预览增加三次全对率、五次全对率及全部条件通过率的中文名称。
+- 分领域复核编程、智能体、多模态、科学推理及其他卡片。保留论文、主办方、独立复测的各自批次、测试范围和条件。例如 SWE-rebench 只录 2026 年 7–10 月的 100 题更新，PerfRace 按方法而非固定模型入表，MisalignmentBench 使用监控对照版中未开启监控时的终点得分。每批修改涉及的主档、模型档案、对照表及原表链接统一汇总到逐卡清单。
+- `src/preview/{scores.ts,CardScores.vue,ScorePlot.vue,ScoreBoard.vue}` 为美元、百分点、速度倍数增加对应单位。标题和读数使用同一份单位定义。加入带零线的比例尺，缩略图、横条、竖柱统一保留负值方向，避免 AA-Omniscience 负分被截断或产生负尺寸。增加监控对照版的指标名。
+- 对用户提供的单页谱系图按色块坐标与原文次序交叉检查，识别 7 区、125 条产品线和 427 个色块，修正 CloudRobo-WM 跨行。原文件只读，图中月份仅作定位，身份与成绩分别取证。
+
+## 2026-12-29 · 按模型档案与评测共享表补录成绩并核对卡片引用
+
+### 录入范围与身份规则
+
+- 本轮以 839 个公开评测为范围。原有 9 张卡、10 批、309 个数值。本轮增加 162 张、162 批、1,005 个数值，包含原先只在预览里出现的 14 个数值。现有 171 张、172 批、1,314 个数值。一个切片或统计量按一个数值计，不代表模型数量或一次独立实测。
+- `content/models/*.json` 新建 164 份命名版本档案，沿用既有 5 份，共 169 个有成绩的模型版本。档案仅维护 ID、名称、版本、厂商与身份类型，成绩没有再抄到模型档案。对照表使用 `content/benchmarks/<id>/evaluations/<batch>.json` 存放。文件与来源逐卡见 [全站核查清单](artifacts/score-coverage-2026-12-29.csv)。同一模型只按可确认的版本关联，基础版、指令版和具体日期版本分开，推理档位、工具、子集、统计量、原文别名、表格脚注等随披露保存。asOf 为本次来源快照日期或原榜日期，不能当作模型发布时间。
+- `terminal-bench-4/evaluations/tb40-max-original.json`、`terminal-bench-4-1/evaluations/tb41-max-regrade.json`、`human-eval/evaluations/evalplus-humaneval-base-chat.json` 的 28 行由单纯的 reported-label 改为 modelId，保留原表名称与条件并把展示说明移到各自 coverage。数值未改。两个 Terminal-Bench 版本仍独立，分别引用[官方对照图](https://www.tbench.ai/news/terminal-bench-4-1#leaderboard-score-comparison-plot)。HumanEval 与 MBPP 采用 [EvalPlus](https://evalplus.github.io/leaderboard.html) 对话模式各自基础测试的 pass@1 前 8 条，分别读取 [结果数据](https://evalplus.github.io/results.json) 的 humaneval 与 mbpp 字段。
+- SWE-bench Verified 和 Terminal-Bench 2.0 各 7 行迁到 `evaluations/glm-5-swe-bench-verified.json` 和 `evaluations/glm-5-terminal-bench-2.json`，引用 [GLM-5 报告](https://huggingface.co/zai-org/GLM-5#benchmark) 的 OpenHands 与 Terminus 2 对应行。2.0 只取未加 † 的原版列，排除 Claude Code 行。额外来源包括 DeepSeek、Qwen、Kimi 等厂商模型卡、Vals AI 分版本榜单和原论文结果表。多数为节选，未复跑模型。未明确单位的原始分数不自行乘 100 或添加百分号。
+- 本轮在 64 个 `content/benchmarks/<id>/benchmark.json` 的原有 primary 指标补百分比单位，加上前次已改的 3 份共 67 份，沿用原方向。FLEURS 英语识别词错率仍为越低越好。模型侧共可反查 867 个数值。其余 172 个原表标签、189 个服务、78 个方法、8 个框架仅投影到对应评测。此轮新增中分别有 833 个已关联模型的成绩、129 个原表标签和 43 个方法成绩。未仅凭厂商和相似名称认领版本。
+- `artifacts/score-coverage-2026-12-29.csv` 是一次核查清单，不参与运行时读数。覆盖每张卡的 ID、状态、数值与关联计数、定位、来源链接、共享表路径。扫描 709 个项目或榜单网址、459 个论文 HTML 地址、30 份模型卡。关联来源仅用于查找候选，须再看表题、行列、版本和指标。未收录的 668 张包括 332 张候选表待核、14 张口径待核、269 张未检出候选静态表、13 张访问未成功、40 张无本轮可扫描的页面或论文入口。未命中不等于官方没有发布，动态页面、图片、PDF 和其他来源仍可能有数据。空缺不补零。
+
+### 渲染与回归
+
+- 删除原型 `src/preview/glmReport.ts`。修改 `src/preview/available.ts`、`src/preview/scores.ts`，移除两张卡的存在性特判和前端分数兜底。由生成的 by-benchmark 文件决定是否有成绩，按需加载，按批次与指标区分视图，补齐厂商配色和标识。保留 `vite --mode scores` 的本地预览范围，正式构建不开放预览入口。
+- `src/components/BenchmarkCard.vue`、`src/views/DetailView.vue` 等待对应卡片的异步索引，首页接近视口后才加载。修改 `src/preview/CardScores.vue`、`src/preview/ScoreBoard.vue`，窄图只压缩柱顶文本，选中项和详情保留原精度。详情用行 ID 选取，引用当前批次的 URL 和原表定位，表格可查报告名称、运行条件、可用的 Vals 模型链接。详情切换批次后重置行选择，避免同名覆盖和旧来源残留。简介、标签和案例入口保留。
+- `tests/evaluation-scores.test.ts` 从内容目录发现全部评测与共享表，逐表核对源信息、数值顺序、modelId 及按模型反查的记录集合，保留已知样本断言。运行 `npm test` 449 项通过，`vue-tsc --noEmit` 通过，内容生成 839 项。`.generated/scores/by-benchmark` 与 `by-model` 均为构建产物。
+- 本地浏览器检查 171 张卡片的 1,091 个预览柱、详情各指标 1,314 个数值及其批次链接与定位，四个目录的卡片和列表在 7 种宽度下无检查到的容器横向溢出。逐一悬停前次 28 条并验证详情跳转。对本次新增和重关联共 1,033 个值，按原表名称、所在表格及数值回查本地快照，均找到对应记录。存量六张的 281 个值只检查了项目数据流，未重做外部逐条核验。匹配结果不代表独立复测或对所有实验条件的认证。
+- `.scratch/` 保存本轮来源抓取、筛选、核对、浏览器检查脚本及本地依赖，`artifacts/research/score-audit-1229/` 保存本轮本地研究快照，`docs/home-coding-scores.png`、`docs/home-light.png` 为本地预览截图，均不参与项目构建。本轮未提交、推送或部署。
+
+## 2026-12-29 · 补齐首页截图中的 Terminal-Bench 4.0、4.1 和 HumanEval 成绩
+
+- content/benchmarks/terminal-bench-4、terminal-bench-4-1、human-eval 下的 benchmark.json 为原有 primary 指标补充百分比单位。分别新增 evaluations/tb40-max-original.json、evaluations/tb41-max-regrade.json、evaluations/evalplus-humaneval-base-chat.json，通过现有生成流程写入成绩索引，原有案例及其他评测数据未改动。
+- Terminal-Bench 两个版本各收录 [官方重评对照图](https://www.tbench.ai/news/terminal-bench-4-1#leaderboard-score-comparison-plot) 默认展示的 10 组 max 档模型与智能体成绩。原始列和重评列分开存储，保留 Claude Code 或 Codex 条件及 4.1 未能重评时沿用原分的说明。HumanEval 取 [EvalPlus](https://evalplus.github.io/leaderboard.html) [结果数据](https://evalplus.github.io/results.json) 中对话模式、基础测试的 pass@1 前 8 项，未采用扩展测试列。这 28 条均为公开数据节选，未在本地重新运行模型。
+- src/preview/scores.ts 增加 pass@1 名称及 Qwen 标识、配色。src/preview/ScoreBoard.vue 说明三个批次的选择范围和实验条件。src/preview/CardScores.vue 支持 10 列厂商标识，窄图上 9 至 10 列时柱顶取整，较宽时显示至多一位小数，选中项和详情保留原始成绩。
+- tests/evaluation-scores.test.ts 更新成绩索引数量，校验原始与重评的参与者及工具对应关系、单位、代表分数和 HumanEval 指标。15 项成绩测试、npm run content:generate、vue-tsc --noEmit 通过。生成目录曾被本地预览占用，已停服后重新生成。常规启动超时后通过 .scratch/serve-preview.mjs 限定依赖扫描入口及监听目录，恢复本地 5189 预览，未改项目启动配置，未上线。
+- 本地 .scratch/fetch-card-sources.cjs、extract-coding-scores.cjs、verify-coding-scores.cjs 保存并提取来源快照、逐项核对页面。调整 .scratch/verify-home.cjs、check-home.cjs、check-card-layout.cjs 的卡片断言及超时。Chrome 检查 28 条选中项、详情表格和来源链接，以及 839 项的 7 种宽度布局。生成 docs/home-coding-scores.png 并刷新 docs/home-{window,desktop,mobile,scores,light}.png。
+
+## 2026-12-29 · 固定 PR #190 上线前的双站搜索基线
+
+- 按上线前已读取的 Google 和 Bing 站长后台记录整理本地归档，未重新登录。新增于忽略目录 `.scratch/seo/2026-12-29-pr190/`，不随站点发布。README.md 记录来源、截止日和比较方法，baseline.csv 保存分平台指标，google-daily.csv 保存同窗曝光和点击，bing-inspection.csv 固定 24 条网址检查结果，bing-mirror-pages.csv 保存镜像产生点击或引用的 5 页。
+- 1 月 5 日原复查任务已关联上述文件，要求区分 AI 展示与引用、抽查与总收录，以及长短统计窗口。本次仅追加更新说明和本地报告，未修改站点、站长配置或部署。
+
+## 2026-12-29 · 校正首页卡片内部间距
+
+- 按截图的 1258px 窗口复测，首两行卡片横纵间距均为 14px，第一张卡的柱间距均约 11.3px，保持原值。横排成绩卡的标题下额外留了 6px、标签下重复留了 12px，导致首行比第二行高 18px。
+- src/components/BenchmarkCard.vue、src/styles/benchmark-card.css 移除横排成绩卡重复间距，保留上下排列时标签和图表之间的间距。普通卡片将等高布局的剩余空间移到标签上方，使同排标签和发布方对齐。短简介下方会多留一行空间，正文不截断。
+- 本地 .scratch/measure-spacing.cjs 和 docs/home-spacing-{current,trial,after}.png 用于记录修改前、试排和落地效果。相同窗口下首两行标题至副标题均为 9px、标签至发布方均为 12px，卡高约 266px。更新 docs/home-{scores,window,desktop,mobile,light}.png。Chrome 下四个目录共 839 项的卡片与列表通过 7 种宽度溢出检查，案例、成绩详情跳转和 vue-tsc --noEmit 通过。未发布。
+
+## 2026-12-29 · 移除目录卡片成绩图的说明行
+
+- src/styles/benchmark-card.css 在目录卡片的成绩缩略图中隐藏指标名、方向、来源、模型数量和箭头所在的整行，删除对应的窄卡字号规则。保留柱子、厂商标识、模型名和分数。列表视图和独立成绩预览仍保留原有入口。
+- src/preview/CardScores.vue 为模型名称和分数链接补充包含指标的无障碍名称，点击仍可进入完整成绩详情。未修改成绩数据。
+- 本地 .scratch/verify-home.cjs 改为检查说明行不可见、模型分数跳转及列表入口，更新 docs/home-window.png、docs/home-desktop.png、docs/home-scores.png、docs/home-mobile.png 和 docs/home-light.png。Chrome 验证四个目录共 839 项在 7 种宽度下的卡片与列表布局，首页前两张卡的成绩详情跳转和 vue-tsc --noEmit 都已通过。仅本地预览，未上线。
+
+## 2026-12-29 · 首页标题与标识同行，成绩卡按可用宽度排版
+
+- src/components/BenchmarkCard.vue 将评测标题放在发布方标识旁，把标题、简介、标签和成绩放入同一个正文容器。保留完整简介、标签、选中模型、真实案例和对比入口。
+- src/styles/benchmark-card.css 收紧标题区，长标题自然换行，减少标签底色、发布方和日期的视觉权重，对比按钮仅在悬停或选中时突出边框。有成绩的目录按原顺序弹性排布，连续成绩卡优先平分一行，单张成绩卡适当加宽，减少普通卡被成绩图拉伸的留白。成绩卡正文可用宽度达到 396px 时左右排列，低于该宽度时上下排列。列表保留独立布局。
+- src/preview/CardScores.vue 将首页图表自 54px 增至 66px，柱宽上限自 16px 增至 20px。最多 8 项、包含多家厂商且标识齐全时，在柱底标出厂商和选中位置。密集图、单一厂商或标识不齐时保留原有选中项显示。src/preview/scores.ts 和 src/preview/deepseek.svg 增加来自 [DeepSeek API 文档](https://api-docs.deepseek.com/img/favicon.svg) 的本地厂商标识，未修改成绩数据。
+- 本地 .scratch/check-home.cjs、.scratch/verify-home.cjs 与 .scratch/check-card-layout.cjs 检查宽窄窗口、深浅色、案例和成绩跳转及四个目录中的卡片和列表。生成 docs/home-scores.png、docs/home-window.png、docs/home-desktop.png、docs/home-mobile.png、docs/home-light.png。修复列表误用宽卡布局导致的溢出，Chrome 下 839 项、7 种宽度的卡片与列表复测通过，vue-tsc --noEmit 通过。当前成绩仍只在本地 scores 预览模式展示，未发布。
+
+## 2026-12-29 · 简化目录卡片的类型与案例入口
+
+- src/components/BenchmarkCard.vue 和 src/styles/benchmark-card.css 删除卡片和列表里的评测类型角标及其容器样式，保留必要的资料状态提示。评测类型仍可在筛选和详情中查看。简介、标签、成绩和对比入口不变。
+- src/lib/sampleAccess.ts 提取案例名称供卡片使用，真实案例、官方演示和教学示例等入口统一省去“查看”，保留图标、原有数量和跳转目标。对比页仍使用带“查看”的完整文案。
+- tests/case-studies.test.ts 增加真实案例和教学示例的目录短名称断言，6 项测试及 vue-tsc --noEmit 通过。本地 .scratch/verify-home.cjs 增加角标移除、短名称、类型筛选及案例跳转检查，更新 docs/home-scores.png 和 docs/home-mobile.png。Chrome 7 种宽度检查通过，内置浏览器已核对首屏卡片。仅本地预览，未发布。
+
+## 2026-12-29 · 调整首页成绩卡片留白与分数层次
+
+- src/components/BenchmarkCard.vue 将有成绩卡片的标签下方留白从 10px 增至 16px，分开评测简介和成绩区。无成绩卡片保持原样。
+- src/preview/CardScores.vue 将缩略图高度从 46px 调至 54px，柱宽上限从 18px 调至 16px，增加分数和柱顶间距，弱化未选中柱子的分数字重。恢复较大的图表标题和模型名称行，成绩区顶部留白增至 12px，模型标志统一白底。卡片随内容略增高，简介、标签和成绩仍同时显示。
+- 重新生成 docs/home-scores.png、docs/home-mobile.png。Chrome 在 320 至 1360 像素的 7 种宽度检查首两张卡片，未见横向溢出，模型悬停和详情跳转正常。vue-tsc --noEmit 通过。内置浏览器原标签页仍显示旧切换按钮，已刷新并确认新版无切换行。仅更新本地预览。
+
+## 2026-12-29 · 卡片同时展示标签与成绩
+
+- src/components/BenchmarkCard.vue 删除“成绩 / 标签”按钮、切换状态和互斥显示规则。首页和成绩预览的卡片均在简介后保留原有标签，有数据时在标签下方展示模型成绩。右上角评测类型、无成绩卡片和紧凑列表布局保持原样。
+- src/preview/CardScores.vue 让缩略图沿用成绩区的顶部分隔线、间距和自动对齐，区分标签与图表，保留模型悬停和成绩详情入口。
+- 本地 .scratch/check-home.cjs 和 .scratch/verify-home.cjs 去掉切换操作，改为检查简介、标签与图表同时可见且顺序正确，重新生成 docs/home-scores.png 和 docs/home-mobile.png。Chrome 深色模式下首页首两张卡在 320 至 1360 像素共 7 种宽度无横向溢出，悬停和详情跳转正常，成绩预览页 8 张卡均显示标签和图表。vue-tsc --noEmit 通过。仅本地预览，未发布。
+
+## 2026-12-29 · 恢复首页成绩卡片右上角的评测类型
+
+- src/components/BenchmarkCard.vue 恢复首页卡片原有的左侧发布方标志和右上角评测类型布局，移除窄卡隐藏类型的规则。将“成绩 / 标签”切换移到常显简介下方，默认展示成绩。无成绩卡片保持原样。
+- src/preview/CardScores.vue 删除与正文图表重复的彩条缩略图、spark 参数及样式，保留模型选取、分数和详情入口。
+- 本地 .scratch/verify-home.cjs 增加前两张卡片类型靠右、切换位置和移除彩条的检查。重新生成 docs/home-scores.png、docs/home-tabs.png、docs/home-mobile.png。Chrome 深色模式验证 320 至 1360 像素共 7 种宽度，切换、简介、模型悬停、详情跳转通过。vue-tsc --noEmit 通过。仅本地预览，未发布。
+
+## 2026-12-29 · 首页成绩卡片始终显示简介
+
+- src/components/BenchmarkCard.vue 保留标题和副标题下方的完整简介，移除成绩模式隐藏简介的样式。切换按钮改为“标签 / 成绩”，只切换下方内容。去掉原标签区额外留白。显示成绩时卡片随正文增高，未改动数据或发布。
+- 本地 .scratch/check-home.cjs 和 .scratch/verify-home.cjs 更新按钮定位与可见性检查，重新生成 docs/home-scores.png、docs/home-tabs.png、docs/home-mobile.png。Chrome 深色模式在 320 至 1360 像素的 7 种宽度验证两种状态简介可见，首卡无横向溢出，成绩详情跳转正常。
+
+## 2026-12-29 · 首页原卡内切换简介与成绩缩略图
+
+- src/components/BenchmarkCard.vue 为有数据的首页卡片增加独立的简介和成绩切换按钮。默认显示紧凑成绩，简介恢复原文和标签。标题、案例、对比入口保留，其他卡片维持原布局。src/preview/CardScores.vue 增加按钮内微型柱图、紧凑读数、厂商披露标记，深色背景将 OpenAI 柱改为浅灰并给柱体加边。src/preview/ScoreCards.vue 保留单独汇总页原大图样式。
+- 为在首页首排直接预览，src/preview/glmReport.ts 摘录 https://huggingface.co/zai-org/GLM-5 的 SWE-bench Verified（OpenHands）和 Terminal-Bench 2.0（Terminus 2）各 7 个值，排除带 † 的修订版和 Claude Code 行。厂商自报，仅本机试样，未写入正式成绩库、未复跑。src/preview/available.ts 允许这两张卡预览，src/preview/scores.ts 接入试样、解决率、厂商颜色与标识，src/preview/ScoreBoard.vue 补充来源及测试条件。汇总页从 6 项变为 8 项。
+- 本地 docs/home-scores.png、home-tabs.png、home-mobile.png 为深色首页效果与切换截图，.scratch/check-home.cjs、verify-home.cjs 为本地检查脚本。Chrome 在 320、390、768、901、920、1191、1360 像素检查首卡无横向溢出，验证两卡独立切换、悬停、详情跳转与各 7 项数值数量。vue-tsc --noEmit 和 git diff --check 通过。生产 Vite 客户端内存构建仍为 35 个脚本分块，预览目录只保留开关模块，无试样、成绩索引与预览路由。未发布。
+
+## 2026-12-29 · 单域名双节点实施依据复核
+
+- 按减少平台试错的要求，对照阿里云智能解析、Let’s Encrypt 多服务器验证、腾讯云轻量海外地域价格、Cloudflare Pages 自定义域名规则，以及 V2EX 和双节点部署教程。仅更新本说明，未购买、部署或调整 DNS。
+- 建议保留上海节点，新增腾讯云新加坡轻量 Linux 服务器，用阿里云默认与境外两条 A 记录和 DNS-01 证书续期，构建一次分发到两端。海外入门型目录价 30 元/月，含 512 GB 月流量，超额可能另计。此为待批准方案，不承诺网络可用率或自动故障切换。正式站和 GitHub Pages 保持原状。
+
+## 2026-12-29 · 海外静态托管替代方案核对
+
+- 仅更新本说明。对照 Cloudflare Pages、腾讯云 EdgeOne Pages 与 Netlify 免费方案，核对测试构建最大文件约 7.92 MiB，符合 Cloudflare Pages 单文件 25 MiB 限制。可先试免费静态托管，再单独验证阿里云境外 CNAME 与国内 A 记录并存时的域名状态及证书续期。Cloudflare 文档提醒 DNS 改指其他目标会使自定义域名失效，尚未验证分线路长期稳定性。
+- 未开通服务、创建站点、上传海外文件、修改 DNS 或调整正式站。
+
+## 2026-12-29 · test-benchmark.wplus.top 国内侧隔离预演
+
+- 为验证分线路部署而不影响正式域名，核对权威 DNS 和 Google 公共 DNS，测试子域名为 NXDOMAIN。阿里云 DNS、AWS 国际区内置浏览器均停留在登录页。没有创建 DNS 记录、证书或 AWS 资源，没有申请索引，没有修改正式站或发布流程。
+- 使用独立工作区 `E:/项目demo/benchmark-noindex-1229` 的已发布提交 41cdcc97，按测试域名和根路径重建该工作区 dist，规范网址指向国内主站。日志为该工作区 `.scratch/test-domain-build.log`。构建核验 839 条评测、913 个静态页面及 404。
+- 原工作区新增忽略目录 `.scratch/test-benchmark-1229/`，含 package.py、site.tar.gz 和 remote-path.txt。打包排除地图、llms.txt、站长验证标签及隐藏文件，增加 noindex、区域标志及独立 Nginx 配置。3,299 个站点文件与配置已传至上海既有服务器的独立暂存目录，核对 SHA-256 一致，未写入正式站目录。
+- 在服务器使用本机已有 Nginx 镜像、只读卷和无网络隔离容器，使用测试域名 Host 在容器内访问。首页、FineBench、详情 JSON、图片、视频均返回 200 且带 noindex 和 cn-shanghai 标志。缺失地址与 sitemap.xml 返回 404。容器已停止并删除，保留测试包和解压目录。未开放公网端口。公网 DNS、HTTPS、海外分发、证书续期与跨地区测试尚未完成，S3 可能收费的操作未执行。
+
+## 2026-12-29 · 六张有成绩的目录卡片预览
+
+- src/components/BenchmarkCard.vue 在本地成绩模式下对有数据的卡片用小图替换标签，保留标题、简介、案例与对比入口，无数据时使用原卡。src/preview/CardScores.vue 新增首个分榜或指标的窄柱、厂商色、条件差异提示和横向名称读数；支持指针、触摸及左右方向键，长榜补翻项按钮。列表视图保留简短成绩入口。点击指标或选中项读数前往详情 #results。Arena 预览文本榜的 3 项，英语榜在详情切换。
+- src/main.ts、src/preview/ScoreCards.vue 增加本机 /scorecards/，汇集六张已发布且有成绩的卡片。src/preview/available.ts 集中控制 vite --mode scores 的本机加载与数据文件发现，src/views/DetailView.vue 改用这个判断，移除手工 ID 表。src/preview/scores.ts 与 src/preview/ScoreBoard.vue 共享成绩索引、指标顺序与参评类型，保持卡片与详情一致。
+- docs/score-cards.png 为本机截图。临时检查文件 .scratch/inspect-cards.cjs、verify-cards.cjs、cards-mobile.png、cards-list.png 用于预览和浏览器核查。没有修改评测原始数据或部署。
+- Chrome 验证六张卡的跳转、首个指标数量、搜索结果、27 项服务切换和方向键，1360、1024、768、390、320 像素下卡片和列表无卡片越界。vue-tsc --noEmit 和 git diff --check 通过。初版生产客户端内存构建误含预览数据，未发布；将动态导入收进开发条件后复核 35 个 JS 分块，只有开关模块，未含成绩 JSON、预览组件或预览路由。未执行整站静态生成。
+
+## 2026-12-29 · 单域名分线路部署与费用评估
+
+- 仅补充 UPDATE_LOG.md，核对 wplus.top 现用阿里云 DNS、主站构建产物（3,302 个文件，约 169.1 MiB）和服务商公开方案。阿里云免费版支持默认与境外线路。建议先用测试子域验证国内上海服务器和境外 CloudFront + S3 的同路径发布、证书续期、缓存与回退，保留原 GitHub Pages 入口。
+- CloudFront Free 固定套餐为每月 0 美元，含 100 万请求、100 GB 传输和 5 GB S3 标准存储抵扣。S3 上传、读取等操作可能另计，未核验账号资格与真实月账单。未开通资源、变更 DNS、签发证书、修改代码或部署。
+
+## 2026-12-29 · 恢复单排窄柱并为名称加底色
+
+- 按新参考图，src/preview/ScoreBoard.vue 恢复默认竖排，保留横排和表格供切换。src/preview/ScorePlot.vue 将分行柱图改回共用基线的单排窄柱，数值置于柱顶，按厂商固定配色为 60° 名称加浅色标签，长名称按量得的文本宽度分行。悬停或触摸时高亮对应列，白色浮窗在柱顶附近正排显示全名、成绩及已知条件。窄屏横向滑动查看其余条目。数据和公开站点未更新。
+- 重建本地 docs/score-detail.html。docs/score-badges-27.png、score-badges-8.png、score-badges-hover.png、score-badges-mobile.png 记录长榜、短榜、悬停和手机效果。 .scratch/check-badges.cjs、.scratch/verify-badges.cjs 为本地截图和检查脚本。
+- vue-tsc --noEmit 与 git diff --check 通过。Chrome 在 1390、960、390、320 像素各遍历六张评测的 281 个值，检查标签原名、画布边界、相邻柱顶数字、横排与表格数量、筛选及 SVG 下载。390 像素触摸模拟确认详情页最后一项可点开提示。
+
+## 2026-12-29 · 海外可达性复测与双站定位
+
+- 维持 README.md 和 README_ZH.md 已有约定，benchmark.wplus.top 为国内主站，GitHub Pages 为海外访问入口。仅更新本日志，未修改 DNS、跳转、canonical、站点地图、IndexNow 或部署。
+- 使用 Globalping 对美国、德国、日本、新加坡、英国、澳大利亚、加拿大、韩国同组探针进行三轮首页 HTTPS GET。国内主站 21/24 返回 200，东京 AS3258 三轮 TCP 建连约 15 秒超时；海外镜像 24/24 返回 200。成功样本按 total 减 download 估算的首字节中位数分别为 984 和 180.5 毫秒。日本额外五探针复测均成功，包括同一 ASN，无法认定日本全境不可用。探针数据不代表完整页面加载或长期可用率。
+- Globalping 测量编号按主站与镜像配对为 2m5bPqSKpTNxAeJuW00021lug / 2jTgIz5xmsWQY7KtQ00021luh、2ufEQdVvBIRSWF1Pd00021luh / 2pmS84d1SfvpRAeif00021luh、2gqh5ZrOF1xTiMoUY00021luh / 2xStMtS2lpPz5gBZb00021luh。日本追加测试为 2sNJOzwRRHzlRsyW000021lui。考虑海外链路不稳定，暂缓跨域 canonical 试验。
+
+## 2026-12-29 · Bing 主站零曝光诊断
+
+- 为区分未发现、抓取异常、未索引和排名问题，只读检查 Bing Webmaster Tools、主站 Nginx 与反向代理日志、两站公开 HTML、构建配置和对比内链。仅更新本说明，未提交索引、调整站长设置、修改业务代码或部署。
+- 主站搜索明细 12 月 23–27 日全类型 0 展示、0 点击。地图 27 日读取成功，发现 776 个网址，当前两站地图各 913 个。IndexNow 报告 26–27 日提交 729、抓取和索引均为 0，仅代表该报告范围。屏蔽记录 0，抓取速度默认，外链报告暂无数据。
+- 首页、guide、arena-creative-writing、anthropic-eci、osworld-2-1、finebench、benchcad、human-eval、aa-multilingual-index 在主站均显示已发现未抓取，镜像除 FineBench 外其余 8 页已收录。主站首页和 Arena 实时测试均允许索引。另 6 个已有 Bingbot 200 记录的主站页面 aa-image-editing、aa-intelligence-index-v5-1、aa-image-t2i、aa-music-generation、aa-omniscience、aa-inboxbench 也显示已发现未抓取。样本不能代替全站收录数。
+- 按微软公布的 Bingbot 网段核对 12 月 25 日 05:46 UTC 起至 28 日结束的现存代理日志，排除 29 日主动实时测试。197 次请求均返回 200，其中 104 次为评测详情、79 次为对比路径。Nginx 同期可见 79 次带 ids 的对比请求。服务器接收请求与索引库更新是不同环节。
+- 首页和三张被引用评测的跨域正文相同，两站各自声明规范网址，地图与 IndexNow 也各自发布。重复页面竞争是待验证假设，未见 Bing 明示重复处罚。建议先对低风险样本统一首选网址、保留对照，再评估镜像配置与参数对比链接调整；不改动已有引用的镜像页面。
+
+## 2026-12-29 · 成绩图完整展示模型名称
+
+- 上版 11px 倾斜标签和横排省略号妨碍辨识模型版本。src/preview/ScorePlot.vue 改用 14px 正排加粗，按文字实测宽度分行，取消截断。宽屏长榜按左列到右列排列，补充厂商名；小屏单列行高随名称变化。柱状图分行共享尺度，分数放在柱顶，完整名称放在图标正下方。src/preview/scores.ts 去掉旧倾斜标签分割函数。src/preview/ScoreBoard.vue 在超过 10 项或初始屏宽小于 700px 时优先横排，仍可切换到竖排和表格。
+- 重新生成本地 docs/score-detail.html。docs/score-readable-27.png、score-readable-8.png、score-readable-vertical.png、score-readable-mobile.png 记录双列、短榜、分行柱图和手机版。新增 .scratch/check-readable.cjs、verify-readable.cjs 及 readable-page、readable-chart 系列临时验收截图。沿用原有分数和配色，未上线。
+- vue-tsc --noEmit 通过。Chrome 离线页在 1390、960、390、320 像素各核查 281 个值，逐项比对横竖图可见标签与完整名称，检查边界、名称之间及名称和分数间的重叠，未发现问题。复测筛选、SVG 导出、表格以及本地 Pipecat 27 项和 3DSRBench 8 项详情页。
+
+## 2026-12-29 · 详情页内嵌成绩图表试用版
+
+- 为检验 27 项服务与 8 个模型在真实详情页中的图表密度，src/views/DetailView.vue 仅在 vite --mode scores 的开发环境中为六个已有成绩的评测加载组件，置于案例之前。src/components/DetailNavigation.vue 和 src/composables/detailReading.ts 增加按需展示的 results 锚点与滚动定位。scripts/evaluation-scores.ts 仅导出已有 ScoreIndexEntry 类型，不改变数据生成。
+- 新增 src/preview/ScoreBoard.vue，读取已有六张本地索引，提供指标和分榜切换、筛选、图表与表格、出处链接。src/preview/ScorePlot.vue 绘制窄柱、柱内数字、短柱外标、细横条、倾斜分行标签、提示和 SVG 导出。src/preview/scores.ts 集中维护展示名称、指标方向相关的取值、比例尺和 20 个颜色键，缺少图标时用字母，未确认的参评对象用灰色。Claude 名称按 Anthropic 配色，未更改档案。Pipecat 使用表内真实服务数据，测试配置不同，仅按数值呈现；语义词错率为零的比例标作语义零错率。
+- 本机 docs/score-detail.html 可离线切换六张评测，docs/score-detail-27.png 和 docs/score-detail-8.png 为真实详情页截图。未覆盖上两版。临时文件 .scratch/build-board.mjs、board-entry.js、verify-board.cjs 用于打包和验证，score-page27.png、score-page8.png、score-mobile3.png 及 scores-vite*.log 用于预览排查。仅在 127.0.0.1:5189 启动本地预览，未部署。
+- vue-tsc --noEmit 通过。成绩索引、详情资源、延迟锚点 28 项测试通过。Chrome 实测两张详情页；离线版在 1390、390、320 像素分别遍历 281 个数值，检查三视图记录数量、筛选与 SVG 下载，桌面最右柱裁切已修复。Vite 生产客户端内存构建 35 个 JS 分块均未包含预览模块与成绩索引。未执行整站静态生成或全套浏览器回归。首次 Vite 冷启动扫描历史缓存 HTML 报缺失脚本，随后依赖优化完成，预览可访问。
+
+## 2026-12-29 · 评测详情 noindex 修复已合并上线
+
+- 在独立工作区 `E:/项目demo/benchmark-noindex-1229` 完成 [PR #189](https://github.com/WhitePlusMS/whats-a-benchmark/pull/189)，最终提交 068a5ba0 通过 [CI](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/52428932803)，合并至远端 main 的 41cdcc97。该版本在 `src/lib/pageHead.ts`、`src/views/DetailView.vue` 使用目录摘要维持页面头、可读正文及重试入口，避免网络故障导致错误禁止索引。`tests/browser/layout.test.ts` 覆盖 503 与重试，修正 HumanEval 全文恢复与 Work360 挂载等待条件。同步更新该分支的 UPDATE_LOG.md。
+- 本地 449 项测试及最终 40 项浏览器测试通过，构建核验 839 项评测、913 页。独立工作区 .scratch 下的 check.mjs、list.mjs、work360.mjs 及测试日志仅用于验证。历史 39 页在本地模拟详情请求中断时均保留标题、规范网址与结构化数据，375 像素宽无横向溢出。
+- [国内主站部署](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/52429584559) 和 [GitHub Pages 发布](https://github.com/WhitePlusMS/whats-a-benchmark/actions/runs/52429584457) 均成功。发布后分别在测试浏览器拦截两站 FineBench 详情请求并返回 503，确认摘要标题与规范网址保留、没有 noindex、重试恢复全文。两站真实缺失路径均返回 404 和 noindex。未改变服务器响应规则或申请重新收录。
+- 原工作区有并行的成绩预览改动，涉及同一详情组件和日志。本地仅补充本条记录，未覆盖或提交这些改动，也未将此工作区强制切换到远端版本。
+
+## 2026-12-29 · 同厂商固定色与横竖成绩图原型
+
+- 新增本地 docs/score-lines.html，复用 docs/score-preview.html 的六张评测快照，不覆盖旧原型。融合 Epoch AI 同行排列、Promptea 细线和 Artificial Analysis 柱顶分数、柱底标识。横排、竖排与表格可切换，横竖切换保留指标、搜索词和厂商筛选。加入厂商图例过滤、悬浮条件、点击详情和模型反查，补齐弹窗关闭图标。手机横排将线条置于名称下，竖排支持横滑。3DSRBench 竖排从零起按指标最大值自动选上限，横排按百分制。
+- 采用 20 个固定展示色键，Claude 标签按 Anthropic 配色，AWS、Azure、Rime 按服务原名配色，LLaVA、Cambrian 按项目区分。无明确关联的框架与方法用中性灰，不改原始身份。docs/score-horizontal.png 和 docs/score-vertical.png 为桌面效果。未收集新分数或更改正式页面和部署。
+- .scratch/score-lines.html 为本地生成模板，.scratch/lines-horizontal.png、.scratch/lines-vertical.png 为手机截图，.scratch/aa-orient.png、.scratch/aa-settings.png 用于查看参考站图表与显示设置。预览及临时文件均沿用本机忽略规则。
+- Chrome 在 1320、390、320 像素分别核对横竖视图 281 个测量值及 20 种标识对应的实际渲染颜色，未见页面级横向溢出或柱顶数字重叠。验证厂商过滤、方向切换保留分项、名称搜索、详情开关和跨评测反查。
+
+## 2026-12-29 · 横线式模型成绩榜参考
+
+- 根据用户草图查找同起点、按分数降序排列的横向榜单。新增本机参考截图 docs/score-ref-hle.png（Epoch AI，模型和横条同排）、docs/score-ref-promp.png（Promptea，模型下方细线）、docs/score-ref-scale.png（Scale Labs，横条带误差线）。均为网页局部快照，只用来讨论样式，不作为成绩数据或正式站资源。
+- .scratch/lines-*.png 保存筛选阶段临时页面截图。此次仅作调研，没有修改现有交互原型、前端、评测内容或部署。
+
+## 2026-12-29 · 重做模型成绩交互预览
+
+- 参考 SWE-bench 的紧凑榜单和 Artificial Analysis 的多指标列，解决旧预览模型与得分距离远、分项难以同时对照的问题。更新本地 docs/score-preview.html，沿用现有站标与字体，增加评测插图、模型标识、总分与分项同表、同条件排序和热力着色、勾选筛查、单指标图表、原始出处与明细。保留搜索、分榜和已关联模型跨评测跳转。默认打开 3DSRBench。手机表格可横滑，固定名称列。重新生成 docs/score-preview.png。
+- .scratch/score-design.html 是本次生成预览的临时模板，.scratch/score-mobile.png 为移动验收截图，.scratch/score-ref-*.png 是参考站临时观察截图，Arena 的浏览器页面出现验证，仅参考可读网页结构。docs 和 .scratch 文件仅保留在本机。原型基于上一版静态数据，分数没有更新，插图只为示意，未更改正式站或部署。
+- Chrome 1320、390、320 像素宽度分别遍历 6 项评测、两张 Arena 分榜，各确认 281 个成绩单元格，检查图表指标切换、勾选过滤与恢复、位置列排序、空搜索恢复及 GSM8K 到 Arena 的模型反查。
+
+## 2026-12-29 · 复现评测详情加载失败写入 noindex
+
+- 为区分历史爬虫资源缺失和页面主动禁止索引，只读检查主站 Nginx 与代理日志。12 月 23–25 日 UTC 可匹配 Googlebot HTML 的 26 个异常页中 25 个未见同 ID 详情请求，名单外为 6/62。未发现该窗口 Googlebot 详情请求批量 404，具体网络原因仍不确定。
+- 新增本地忽略目录 `.scratch/noindex-1229/` 的 `repro.mjs`、`original.log`、`排查报告.md` 和 `summary.patch`。本地拦截详情 JSON，FineBench 404 连续 3 次导致 noindex 和正文 H1 消失，超时、中断、503 和结构异常亦可复现。
+- 同目录 `trial/` 为隔离副本，含源文件与生成数据副本、`trial.py`、限制四页的 Vite 配置、构建输出及 `build.log`、`trial.log`。仅在副本的 `src/lib/pageHead.ts` 和 `src/views/DetailView.vue` 试验以目录摘要生成页面头和降级正文。副本类型检查、11 项浏览器场景和独立 404 noindex 检查通过，候选补丁通过 git apply --check。
+- 除本日志外未修改正式项目文件。未发布、未改服务器或站长配置、未申请收录，未运行全站回归。保留工作区其他更新。
+
+## 2026-12-29 · 复查搜索表现、AI 引用和索引
+
+- 仅在 UPDATE_LOG.md 记录与 12 月 26 日对比的实测结果。通过内置浏览器读取站长报告、测试 FineBench 实时网址并抽查线上响应。未修改内容、业务代码、站长配置或部署，未申请编入索引。
+- Bing AI Performance 近三个月窗口止于 28 日，明细到 26 日。主站 0 次，GitHub 根站 15 次扣除工业机器人项目 5 次，镜像仍为 Anthropic ECI 4、OSWorld 2.1 和 Arena Creative Writing 各 3 次。25、26 日无新增。Bing 搜索根站 35 条页面明细中项目占 33 条，合计 124 展示、4 点击，分别为 Anthropic ECI 2、aa-video-t2v 和 zerobench-main 各 1。根站 25 日有 2 点击。主站搜索报告为 0 展示、0 点击。
+- Google 搜索截至 27 日主站 140 展示、0 点击、平均排名 6.4，镜像按项目路径筛选为 310、0、5.9。25–27 日主站逐日 54、17、6，镜像 14、9、8。主站有展示的页面从 37 增至 59，排名靠前的 10 条可见查询中 8 条是 site: 查询。Google AI 展示仍为主站 ExploitGym 和镜像首页各 1 次，无点击。
+- Google 主站索引截至 25 日已索引 194 页、未索引 575 页，含已发现未索引 529、noindex 39、规范页替代 5、已抓取未索引 2。Google 当日地图读取 755 个网址，29 日公网地图有 913 个，时间不同。39 个页面当前均返回 200、自指规范网址且 HTML 头及响应头均未发现禁止索引。FineBench 25 日 Googlebot 手机端记录有 robots noindex，29 日 Google 实时测试可索引。src/content/detailLoader.ts、src/views/DetailView.vue 和 src/lib/pageHead.ts 显示详情加载失败可触发 noindex，尚未证实历史触发原因。
+
+## 2026-12-29 · 评测成绩展示方案与离线预览
+
+- 为核对之前的双向查分设计，检查现有 839 张评测卡、7 份共享成绩表、5 份模型档案与构建输出。6 张卡生成 281 个测量值，成绩文件仍在公开目录之外。
+- 新增本地 docs/score-preview.html，内嵌本机生成的六张成绩表节选，展示同组百分比、分榜、分项、指标方向、来源链接、名称检索和按已确认模型 ID 反查。预览省略部分技术条件，使用固定快照，未重新抓取或复测。docs/score-preview.png 为桌面截图。两文件沿用 docs 的 Git 忽略规则。
+- Chrome 在 1100 和 375 像素宽度下分别遍历全部选项，各显示 281 个值，未检测到页面横向溢出。验证从 GSM8K 的 Llama 3.1 70B Instruct 反查 Arena 英语榜并定位。仅更新本日志与本地预览，未改发布数据、正式页面或构建配置，未部署。
+
 ## 2026-12-29 · 批量收录 38 项 AIHOT 评测、更新 11 张已有卡与 32 个官方品牌
 
 - **收录范围与基线**：基于 `origin/main`（`9de6f0a8`，含 #189/#190）独立提交，新增 **38 张评测卡**（目录总数 839 → **877**）、增量更新 **10 张已有卡 + 1 张联动卡（`voice-code-bench`）**，并在 `content/dictionaries/brands.json`（442 → **474** 条）与 `content/assets/logos/`（新增 **32** 份官方 Logo）补齐标识。本 PR **不包含** `MODEL_SCORE_STANDARD.md` V1.0 迁移改动，并保持 `origin/main` 现有 `evaluations/`、`metrics`、`primaryMetricId`、`src/` 及 `scripts/` 原样不动。

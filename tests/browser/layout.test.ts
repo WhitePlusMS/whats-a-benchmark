@@ -480,6 +480,7 @@ test("Work360 切换任务后，图解、交付和题号同步变化", async (t)
 test("各详情按实际样例状态提供标题、官方入口和非空的数据说明", async (t) => {
   const page = await browser.newPage();
   t.after(() => page.close());
+  const scored = new Set(await readdir(".generated/scores/by-benchmark"));
   for (const item of allBenchmarks) {
     const html = await readFile(
       "dist/benchmarks/" + item.id + "/index.html",
@@ -507,7 +508,7 @@ test("各详情按实际样例状态提供标题、官方入口和非空的数�
     assert.equal(actual.title, "站内案例", item.id);
     assert.deepEqual(
       actual.sections,
-      ["#samples", "#sample-access", "#score", "#data"],
+      ["#samples", ...(scored.has(item.id + ".json") ? ["#results"] : []), "#sample-access", "#score", "#data"],
       item.id,
     );
     assert.ok(actual.url, item.id);
@@ -950,7 +951,7 @@ test("编号引用能展开资料，再次点击、刷新仍可定位，窄屏�
       ),
       String(width),
     );
-    assert.equal(await page.locator(".detail-nav a").count(), 4);
+    assert.equal(await page.locator(".detail-nav a").count(), 5);
   }
 });
 
@@ -1347,4 +1348,16 @@ test("从详情进入指南时案例区的间距与直接访问一致", async (t
     assert.equal(await page.evaluate(() => performance.timeOrigin), loadedAt);
     assert.deepEqual(await spacing(), direct, String(width));
   }
+});
+
+test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
+  const page = await visit("/?q=LiveCodeBench");
+  t.after(() => page.close());
+  const card = page.locator(".benchmark-card:visible").filter({
+    has: page.locator('a.card-title[href="/benchmarks/livecodebench/"]'),
+  }).first();
+  await card.locator(".score-readout").click();
+  await page.locator("#results .score-bar").first().waitFor();
+  assert.equal(new URL(page.url()).hash, "#results");
+  assert.ok(!(await readdir("dist")).includes("scorecards"));
 });

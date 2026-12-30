@@ -1,0 +1,486 @@
+<script setup lang="ts">
+import { seriesColors, provider } from "./scoreAppearance";
+import { sheetFor } from "./available";
+import { computed, ref, useTemplateRef } from "vue";
+import {
+  ArrowUpRight,
+  ChartBar,
+  ChartColumn,
+  Table2,
+  Download,
+  ChevronDown,
+  X,
+} from "@lucide/vue";
+import {
+  metricsFor,
+  rowsFor,
+  subjectLabel,
+  roles,
+  groupLabel,
+  rowNotes,
+  evidenceLinks,
+  metric,
+  score,
+  context,
+  chartScale,
+  unitLabel,
+} from "./scores";
+import ScorePlot from "./ScorePlot.vue";
+const props = defineProps<{ benchmark: string; title: string }>();
+const sheet = await sheetFor(props.benchmark);
+const groups = metricsFor(sheet);
+const keys = groups.map(metric);
+const labels = new Map(
+  groups.map((r) => [metric(r), groupLabel(sheet, groups, r)]),
+);
+const current = ref(keys[0]);
+const views = [
+  { name: "竖排", icon: ChartColumn },
+  { name: "横排", icon: ChartBar },
+  { name: "表格", icon: Table2 },
+];
+const chosen = ref<string[]>([]);
+const search = ref("");
+const chooser = useTemplateRef<HTMLDialogElement>("chooser");
+const plot = useTemplateRef<InstanceType<typeof ScorePlot>>("plot");
+const all = computed(() => rowsFor(sheet, current.value));
+const color = computed(() => seriesColors(all.value));
+const view = ref("竖排");
+const first = computed(() => all.value[0]);
+const batch = computed(() => sheet.batches[first.value.batchId]);
+const desc = computed(() => first.value.direction === "higher");
+const title = computed(() => props.title + " · " + labels.get(current.value));
+const unit = computed(() => unitLabel(first.value));
+const scale = computed(() => chartScale(all.value));
+const noun = computed(() =>
+  all.value.some((r) => r.subject.kind !== first.value.subject.kind)
+    ? "参评对象"
+    : subjectLabel(first.value),
+);
+const rows = computed(() => {
+  const selected = new Set(chosen.value);
+  return all.value.filter((r) => selected.has(r.id));
+});
+const filtered = computed(() =>
+  all.value.filter((r) =>
+    (provider(r) + " " + r.subject.name)
+      .toLowerCase()
+      .includes(search.value.trim().toLowerCase()),
+  ),
+);
+function rowContext(row: typeof first.value) {
+  return [context(row), rowNotes(row)].filter(Boolean).join(" · ") || "—";
+}
+function selectAll() {
+  chosen.value = all.value.map((r) => r.id);
+}
+function change(k: string) {
+  current.value = k;
+  selectAll();
+}
+function open() {
+  search.value = "";
+  chooser.value?.showModal();
+}
+selectAll();
+</script>
+<template>
+  <article class="board">
+    <div v-if="keys.length > 10" class="tabs">
+      <select
+        aria-label="选择指标、来源与条件"
+        :value="current"
+        @change="change(($event.target as HTMLSelectElement).value)"
+      >
+        <option v-for="k in keys" :key="k" :value="k">
+          {{ labels.get(k) }}
+        </option>
+      </select>
+    </div>
+    <div v-else-if="keys.length > 1" class="tabs">
+      <button
+        v-for="k in keys"
+        :key="k"
+        :aria-pressed="current === k"
+        @click="change(k)"
+      >
+        {{ labels.get(k) }}
+      </button>
+    </div>
+    <div class="body">
+      <div class="top">
+        <div>
+          <a
+            :href="batch.source.url"
+            target="_blank"
+            rel="noopener"
+            class="title"
+            >{{ title }} <ArrowUpRight :size="15"
+          /></a>
+          <p>
+            {{ roles[batch.source.kind] }} · {{ batch.source.publisher }} ·
+            {{ unit
+            }}<template v-if="first.direction !== 'mixed'">
+              · 越{{ desc ? "高" : "低" }}越好</template
+            ><span v-if="batch.source.publishedAt">
+              · {{ batch.source.publishedAt }}</span
+            >
+          </p>
+          <p v-if="batch.coverage">{{ batch.coverage }}</p>
+          <p v-if="batch.notes">{{ batch.notes }}</p>
+        </div>
+        <div class="controls">
+          <div class="actions">
+            <button
+              v-for="v in views"
+              :key="v.name"
+              :aria-label="v.name"
+              :title="v.name"
+              :aria-pressed="view === v.name"
+              @click="view = v.name"
+            >
+              <component :is="v.icon" :size="16" />
+            </button>
+            <button
+              v-if="view !== '表格'"
+              aria-label="下载 SVG"
+              title="下载 SVG"
+              @click="plot?.download()"
+            >
+              <Download :size="16" />
+            </button>
+          </div>
+          <button class="choose" @click="open">
+            {{ rows.length }} / {{ all.length }} 个{{ noun
+            }}<ChevronDown :size="14" />
+          </button>
+        </div>
+      </div>
+      <ScorePlot
+        v-if="view !== '表格'"
+        ref="plot"
+        :rows="rows"
+        :color="color"
+        :horizontal="view === '横排'"
+        :scale="scale"
+        :caption="title + '（' + unit + '）'"
+      />
+      <div v-else class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ noun }}</th>
+              <th>{{ first.metricName }}</th>
+              <th>来源标识</th>
+              <th>测试条件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in rows" :key="r.id">
+              <td>
+                <i :style="{ background: color(r) }" />
+                {{ r.subject.name }}
+              </td>
+              <td>{{ score(r) }}</td>
+              <td>{{ provider(r) || "—" }}</td>
+              <td>
+                {{ rowContext(r) }}
+                <a
+                  v-for="url in evidenceLinks(r)"
+                  :key="url"
+                  :href="url"
+                  target="_blank"
+                  rel="noopener"
+                  >原记录 ↗</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="source">
+        <a :href="batch.source.url" target="_blank" rel="noopener"
+          >{{ batch.source.locator }} ↗</a
+        ><span>what’s a benchmark?</span>
+      </div>
+    </div>
+    <dialog ref="chooser" :aria-label="'选择' + noun">
+      <div class="dialog-head">
+        选择{{ noun
+        }}<button aria-label="关闭" @click="chooser?.close()">
+          <X :size="17" />
+        </button>
+      </div>
+      <input
+        v-model="search"
+        type="search"
+        :placeholder="'搜索' + noun + '或厂商'"
+      />
+      <div class="dialog-head">
+        <button @click="selectAll">全选</button
+        ><button
+          v-if="filtered.length"
+          @click="chosen = filtered.map((r) => r.id)"
+        >
+          仅看搜索结果
+        </button>
+      </div>
+      <div class="options">
+        <label v-for="r in filtered" :key="r.id"
+          ><input
+            v-model="chosen"
+            type="checkbox"
+            :disabled="chosen.length === 1 && chosen.includes(r.id)"
+            :value="r.id"
+          /><i :style="{ background: color(r) }" />{{ r.subject.name }}</label
+        >
+        <p v-if="!filtered.length">没有匹配项</p>
+      </div>
+      <button class="done" @click="chooser?.close()">
+        查看 {{ chosen.length }} 项
+      </button>
+    </dialog>
+  </article>
+</template>
+<style scoped>
+.board {
+  margin: 18px 0 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font:
+    13px/1.5 "Inter Variable",
+    Arial,
+    "Microsoft YaHei",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+}
+button:hover {
+  background: var(--accent-softer);
+}
+.tabs,
+.actions,
+.top,
+.source,
+.dialog-head {
+  display: flex;
+  align-items: center;
+}
+.tabs {
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 15px;
+  gap: 13px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tabs select {
+  max-width: 100%;
+  padding: 6px 9px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.tabs button {
+  white-space: nowrap;
+  font-weight: 550;
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: 4px;
+}
+button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.body {
+  padding: 16px;
+}
+.top,
+.source,
+.dialog-head {
+  justify-content: space-between;
+  gap: 15px;
+}
+.top {
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.title,
+.source span {
+  font-family: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+}
+.top > div:first-child,
+.source a,
+td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.title {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.35px;
+}
+.title svg {
+  color: var(--muted);
+  vertical-align: baseline;
+}
+a:hover {
+  text-decoration: underline;
+}
+p {
+  font-size: 12px;
+  margin: 3px 0;
+  color: var(--muted);
+}
+.controls {
+  display: grid;
+  justify-items: end;
+  gap: 9px;
+}
+.actions {
+  gap: 5px;
+}
+.actions button,
+.dialog-head button {
+  height: 31px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.choose {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 215px;
+  height: 31px;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+.source {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.source span {
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+.scroll,
+.options {
+  overflow: auto;
+  max-height: 55vh;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+}
+td:nth-child(2),
+th:nth-child(2) {
+  text-align: right;
+}
+i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: none;
+  margin-right: 7px;
+}
+dialog {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  width: min(420px, 94vw);
+}
+dialog::backdrop {
+  background: var(--dock-shadow);
+}
+.dialog-head {
+  font-weight: 550;
+  margin-bottom: 10px;
+}
+input[type="search"] {
+  width: 100%;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  padding: 4px 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  color: inherit;
+  background: var(--surface-sunken);
+}
+label {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  padding: 6px 0;
+}
+label input {
+  margin-right: 10px;
+  accent-color: var(--accent-text);
+}
+.done {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--accent);
+  color: var(--text-inverse);
+  height: 36px;
+  border-radius: 6px;
+}
+.done:hover {
+  background: var(--accent-hover);
+}
+@media (max-width: 700px) {
+  .tabs {
+    padding: 7px;
+    gap: 3px;
+  }
+  .body {
+    padding: 12px;
+  }
+  .top {
+    display: grid;
+    gap: 10px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .choose {
+    width: auto;
+    gap: 5px;
+  }
+  .source span {
+    display: none;
+  }
+}
+</style>

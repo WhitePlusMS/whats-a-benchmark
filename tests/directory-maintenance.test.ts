@@ -141,22 +141,19 @@ test("发布前核对审读记录，归档说明可选且恢复时移除", async
   await writeJson(model, {
     id: "test-model",
     name: "Test Model",
-    version: "1",
     publisher: "Test",
-    identity: "named-release",
-    evaluations: [
-      {
-        id: "test-evaluation",
-        benchmarkId: id,
-        source: { kind: "vendor", url: "https://example.org/test-evaluation", locator: "Test fixture" },
-        values: [{ metricId, value: 1 }],
-      },
-    ],
+  });
+  const table = join(dirname(path), "evaluations/test-evaluation.json");
+  await writeJson(table, {
+    id: "test-evaluation",
+    source: { kind: "vendor", publisher: "Test", url: "https://example.org/test-evaluation", locator: "Test fixture" },
+    rows: [{ modelId: "test-model", values: { [metricId]: 1 } }],
   });
   assert.deepEqual((await inspectDeletion(root, id)).references, [
-    "content/models/test-model.json → evaluations",
+    `content/benchmarks/${id}/evaluations/test-evaluation.json`,
   ]);
-  await assert.rejects(deleteEntry(root, id), /content\/models\/test-model\.json/);
+  await assert.rejects(deleteEntry(root, id), /evaluations\/test-evaluation\.json/);
+  await rm(table);
   await rm(model);
   await setStatus(root, id, "archived", "  本站暂停维护  ");
   assert.equal((await loadContent(root)).entries[0]?.status, "archived");

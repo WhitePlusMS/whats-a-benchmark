@@ -31,17 +31,21 @@ type SampleLink = {
   embodied?: { taskExample?: unknown };
 };
 
-export function sampleAction(item: SampleLink) {
+export function sampleLabel(item: SampleLink) {
   const kind = item.caseStudyKind ?? item.caseStudy?.kind;
-  if (kind === "illustration") return "查看教学示例";
-  if (kind === "showcase") return "查看官方演示";
-  if (kind === "arena") return "查看对战流程";
-  if (kind === "method") return "查看评测方法";
-  if (kind) return kind === "result" ? "查看结果解读" : "查看案例解读";
-  if (item.composition) return "查看组成案例";
-  if (item.sampleAccess.status === "local") return "查看真实案例";
-  if (item.embodied?.taskExample) return "查看任务示例";
-  return "查看样例获取";
+  if (kind === "illustration") return "教学示例";
+  if (kind === "showcase") return "官方演示";
+  if (kind === "arena") return "对战流程";
+  if (kind === "method") return "评测方法";
+  if (kind) return kind === "result" ? "结果解读" : "案例解读";
+  if (item.composition) return "组成案例";
+  if (item.sampleAccess.status === "local") return "真实案例";
+  if (item.embodied?.taskExample) return "任务示例";
+  return "样例获取";
+}
+
+export function sampleAction(item: SampleLink) {
+  return "查看" + sampleLabel(item);
 }
 
 /** 站内案例进入样例页；没有站内案例时进入始终存在的样例获取页。 */

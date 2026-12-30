@@ -52,6 +52,8 @@ export const categorySchema = z.strictObject({
 export const brandSchema = z.strictObject({
   id: idSchema,
   name: text,
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  darkColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   sourceUrl: https,
   assetUrl: https,
   wide: z.boolean().optional(),

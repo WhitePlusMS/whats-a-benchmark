@@ -1,6 +1,7 @@
 import { embodiedGroups } from "../src/content/embodiedCategories";
 import { getBenchmarkTrack, DEFAULT_TRACK } from "../src/content/tracks";
 import { prepareLogos } from "./optimize-logos";
+import { scoreBrands } from "./score-brands";
 import {
   readFile,
   readdir,
@@ -37,7 +38,7 @@ import { replaceOutput } from "./replace-output";
 import { gsm8kPublication } from "./gsm8k-publication";
 import { benchmarkSchema, publishBenchmark } from "./benchmark-entry";
 import { readBenchmarkSamples } from "./benchmark-samples";
-import { loadEvaluationScores } from "./evaluation-scores";
+import { loadEvaluationScores, type MetricDefinition } from "./evaluation-scores";
 import { checkReview } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
@@ -114,7 +115,7 @@ export async function loadContent(
   unique(brands, "content/dictionaries/brands.json");
   unique(releases, "content/releases.json");
   const documents: ContentDocument[] = [];
-  const metricsByBenchmark = new Map<string, { id: string; unit?: string; direction?: string }[]>();
+  const metricsByBenchmark = new Map<string, MetricDefinition[]>();
   const caseStudies = new Map<string, CaseStudy>();
   const sharedAssets = new Map<string, ReadonlySet<string>>();
   const files = await readdir(join(root, "content/benchmarks"), { withFileTypes: true });
@@ -145,7 +146,10 @@ export async function loadContent(
     } catch (error) {
       throw new Error(file + ": " + (error instanceof Error ? error.message : String(error)));
     }
-    metricsByBenchmark.set(card.id, card.metrics);
+    metricsByBenchmark.set(card.id, card.metrics.map((m) => ({
+      ...m,
+      primary: m.id === card.primaryMetricId || card.metrics.length === 1,
+    })));
   }
   unique(documents, "content/benchmarks");
   const evaluationScores = metricsByBenchmark.size ? await loadEvaluationScores(root, metricsByBenchmark) : undefined;
@@ -437,6 +441,8 @@ async function generateContentWithLock(root: string) {
     await writeCatalogDelivery(next, projection.catalog);
     // Score indexes are isolated build artifacts and stay out of the public catalog.
     if (workspace.evaluationScores) {
+      const providers = await scoreBrands(workspace.brands, async file => readFile(await sourceAssetPath(root, file)));
+      await writeJson(join(next, "scores/brands.json"), providers);
       for (const [id, scores] of workspace.evaluationScores.byBenchmark)
         await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
       for (const [id, scores] of workspace.evaluationScores.byModel)

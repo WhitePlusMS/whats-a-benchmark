@@ -1,351 +1,362 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { glob, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { loadEvaluationScores, projectEvaluationScores } from "../scripts/evaluation-scores";
-
-const sampleMetrics = new Map([["gsm8k", [{ id: "accuracy", unit: "percent", direction: "higher" }]]]);
-const source = { kind: "vendor", url: "https://example.com/results", locator: "Table 1" };
+import { metric, metricsFor, rowsFor } from "../src/preview/scores";
+import {
+  loadEvaluationScores,
+  projectEvaluationScores,
+} from "../scripts/evaluation-scores";
 const model = {
-  id: "example-model",
-  name: "Example Model",
-  version: "1",
-  publisher: "Example",
-  identity: "named-release",
+  id: "m",
+  name: "Model",
+  publisher: "Lab",
+  releaseDate: "2024-02-29",
+  releaseUrl: "https://example.org/release",
 };
-const shared = {
-  id: "shared-table",
-  benchmarkVersion: "main",
-  source,
-  coverage: "sample",
-  conditions: { shots: 8, calculator: null },
-  rows: [
-    {
-      modelId: model.id,
-      conditions: { chainOfThought: true },
-      values: [{ metricId: "accuracy", value: 90, slice: { split: "test" } }],
-    },
-    {
-      subject: { kind: "reported-label", name: model.name },
-      values: [{ metricId: "accuracy", value: 91 }],
-    },
-  ],
+const source = {
+  kind: "vendor",
+  publisher: "Lab",
+  url: "https://example.org/results",
+  locator: "Table 1",
+  publishedAt: "2024-03-01",
 };
-const modelFile = (data: unknown) => ({ path: "models/example-model.json", data });
-const tableFile = (data: unknown) => ({
-  path: "evaluations/shared-table.json",
-  benchmarkId: "gsm8k",
+const row = {
+  modelId: "m",
+  conditions: { effort: "high" },
+  values: { "pass@1": 0 },
+};
+const table = { id: "scores", source, conditions: { samples: 3 }, rows: [row] };
+const def = {
+  id: "pass@1",
+  name: "单次通过率",
+  unit: "percent",
+  direction: "higher",
+};
+const definitions = new Map([
+  ["task", [def, { ...def, id: "mixed", direction: "mixed" }]],
+  ["empty", [def]],
+]);
+const input = (data: unknown = table, path = "scores.json") => ({
+  benchmarkId: "task",
+  path,
   data,
 });
-const score = { metricId: "accuracy", value: 90 };
-
-test("shared and standalone disclosures appear in both indexes with their own conditions", () => {
-  const evaluation = {
-    id: "own-table",
-    benchmarkId: "gsm8k",
-    benchmarkVersion: "main",
-    source: { ...source, kind: "independent" },
-    conditions: { shots: 4, chainOfThought: false },
-    values: [{ metricId: "accuracy", value: 86 }],
-  };
-  const index = projectEvaluationScores(
-    [modelFile({ ...model, evaluations: [evaluation] })],
-    [tableFile(shared)],
-    sampleMetrics,
+function project(data: unknown = table, m: unknown = model) {
+  return projectEvaluationScores(
+    [{ data: m, path: "m.json" }],
+    [input(data)],
+    definitions,
   );
-  const benchmark = index.byBenchmark.get("gsm8k");
-  const modelScores = index.byModel.get(model.id);
-  assert.ok(benchmark && modelScores);
-  assert.deepEqual(
-    benchmark.rows.map((row) => row.value),
-    [90, 91, 86],
-  );
-  assert.deepEqual(modelScores.rows, [benchmark.rows[0], benchmark.rows[2]]);
-  assert.deepEqual(modelScores.rows[0].conditions, { chainOfThought: true });
-  assert.deepEqual(modelScores.rows[0].slice, { split: "test" });
-  assert.deepEqual(modelScores.batches["shared-table"].conditions, shared.conditions);
-  assert.deepEqual(modelScores.batches["own-table"].conditions, evaluation.conditions);
-  assert.deepEqual(modelScores.batches["own-table"].source, evaluation.source);
-  assert.equal(modelScores.batches["own-table"].origin, "model");
-  assert.equal(modelScores.rows[1].unit, "percent");
-  assert.equal(modelScores.rows[1].direction, "higher");
-});
-
-const invalidInputs = [
-  {
-    name: "unknown model",
-    data: { ...shared, rows: [{ modelId: "missing", values: [score] }] },
-    error: /unknown model "missing"/,
-  },
-  {
-    name: "unknown metric",
-    data: { ...shared, rows: [{ modelId: model.id, values: [{ ...score, metricId: "missing" }] }] },
-    error: /unknown metric "missing"/,
-  },
-  {
-    name: "ambiguous subject",
-    data: {
-      ...shared,
-      rows: [{ modelId: model.id, subject: { kind: "method", name: "Example" }, values: [score] }],
-    },
-    error: /rows\.0/,
-  },
-  {
-    name: "string score",
-    data: { ...shared, rows: [{ modelId: model.id, values: [{ ...score, value: "90" }] }] },
-    error: /rows\.0/,
-  },
-  {
-    name: "undeclared score unit",
-    data: { ...shared, rows: [{ modelId: model.id, values: [{ ...score, unit: "ms" }] }] },
-    error: /rows\.0/,
-  },
-  {
-    name: "simulated source",
-    data: { ...shared, source: { ...source, kind: "simulation" } },
-    error: /source\.kind/,
-  },
-  {
-    name: "private file URL",
-    data: { ...shared, source: { ...source, url: "file:///preview.json" } },
-    error: /source\.url/,
-  },
-];
-for (const { name, data, error } of invalidInputs) {
-  test(`rejects ${name}`, () => {
-    assert.throws(() => projectEvaluationScores([modelFile(model)], [tableFile(data)], sampleMetrics), error);
-  });
 }
-
-test("checks the benchmark reference and global batch IDs of standalone evaluations", () => {
-  const evaluation = {
-    id: shared.id,
-    source,
-    benchmarkVersion: "main",
-    benchmarkId: "gsm8k",
-    values: [score],
-  };
-  assert.throws(
-    () =>
-      projectEvaluationScores(
-        [modelFile({ ...model, evaluations: [{ ...evaluation, benchmarkId: "missing" }] })],
-        [],
-        sampleMetrics,
-      ),
-    /unknown benchmark "missing"/,
-  );
-  assert.throws(
-    () =>
-      projectEvaluationScores(
-        [modelFile({ ...model, evaluations: [evaluation] })],
-        [tableFile(shared)],
-        sampleMetrics,
-      ),
-    /duplicate batch "shared-table"/,
-  );
-});
-
-test("omits scoreless benchmarks and models while preserving a reported zero", () => {
-  const benchmarks = new Map([...sampleMetrics, ["empty-card", []]]);
-  const files = [modelFile(model)];
-  const empty = projectEvaluationScores(files, [], benchmarks);
-  assert.equal(empty.byBenchmark.size, 0);
-  assert.equal(empty.byModel.size, 0);
-
-  const reported = { ...shared, rows: [{ modelId: model.id, values: [{ ...score, value: 0 }] }] };
-  const index = projectEvaluationScores(files, [tableFile(reported)], benchmarks);
-  assert.deepEqual([...index.byBenchmark.keys()], ["gsm8k"]);
-  const benchmarkRow = index.byBenchmark.get("gsm8k")?.rows[0];
-  assert.equal(benchmarkRow?.value, 0);
-  assert.equal(index.byModel.get(model.id)?.rows[0], benchmarkRow);
-});
-
-test("rejects duplicates within or across files for one disclosure regardless of value or key order", () => {
-  const first = { modelId: model.id, values: [{ ...score, slice: { split: "test", subset: "a" } }] };
-  const second = {
-    modelId: model.id,
-    values: [{ ...score, value: 99, slice: { subset: "a", split: "test" } }],
-  };
-  assert.throws(
-    () =>
-      projectEvaluationScores(
-        [modelFile(model)],
-        [tableFile({ ...shared, rows: [first, second] })],
-        sampleMetrics,
-      ),
-    /row 1, value 0: duplicate measurement.*row 0, value 0/,
-  );
-  const duplicateValues = { ...first, values: [...first.values, ...second.values] };
-  assert.throws(
-    () =>
-      projectEvaluationScores(
-        [modelFile(model)],
-        [tableFile({ ...shared, rows: [duplicateValues] })],
-        sampleMetrics,
-      ),
-    /row 0, value 1: duplicate measurement.*row 0, value 0/,
-  );
-  const evaluation = {
-    id: "different-file",
-    benchmarkId: "gsm8k",
-    benchmarkVersion: shared.benchmarkVersion,
-    conditions: shared.conditions,
-    source,
-    values: second.values,
-  };
-  assert.throws(
-    () =>
-      projectEvaluationScores(
-        [modelFile({ ...model, evaluations: [evaluation] })],
-        [tableFile({ ...shared, rows: [first] })],
-        sampleMetrics,
-      ),
-    /duplicate measurement in the same disclosure/,
-  );
-});
-
-test("groups rows by protocol and disclosure, with no comparison group for mixed or unknown directions", () => {
-  const benchmarks = new Map([
-    ["gsm8k", [...sampleMetrics.get("gsm8k")!, { id: "mixed", direction: "mixed" }, { id: "unspecified" }]],
-  ]);
-  const row = { modelId: model.id, runId: "run-a", conditions: { judge: { effort: "high", budget: 2 } } };
-  const measurement = { ...score, statistic: "mean", slice: { split: "test" } };
-  const first = {
-    ...shared,
-    rows: [
-      {
-        ...row,
-        values: [
-          measurement,
-          { ...measurement, statistic: "median" },
-          { ...measurement, slice: { split: "dev" } },
-        ],
-      },
-      {
-        ...row,
-        runId: "run-b",
-        conditions: { judge: { budget: 2, effort: "high" }, ...shared.conditions },
-        values: [measurement],
-      },
-      { ...row, conditions: { judge: { effort: "low", budget: 2 } }, values: [measurement] },
-      {
-        ...row,
-        values: [
-          { ...score, metricId: "mixed" },
-          { ...score, metricId: "unspecified" },
-        ],
-      },
-    ],
-  };
-  const later = { ...first, id: "later", benchmarkVersion: "v2" };
-  const independent = {
-    ...first,
-    id: "independent",
-    source: { ...source, kind: "independent", url: "https://example.com/retest" },
-  };
-  const index = projectEvaluationScores(
-    [modelFile(model)],
-    [
-      tableFile(first),
-      { ...tableFile(later), path: "evaluations/later.json" },
-      { ...tableFile(independent), path: "evaluations/independent.json" },
-    ],
-    benchmarks,
-  );
-  const rows = index.byBenchmark.get("gsm8k")?.rows;
-  assert.ok(rows);
-  assert.ok(rows[0].comparisonGroup);
-  assert.equal(rows[0].comparisonGroup, rows[3].comparisonGroup);
-  assert.equal(rows[3].runId, "run-b");
-  for (const position of [1, 2, 4, 7, 14]) {
-    assert.ok(rows[position].comparisonGroup);
-    assert.notEqual(rows[position].comparisonGroup, rows[0].comparisonGroup);
-  }
-  assert.equal(rows[5].direction, "mixed");
-  assert.equal(rows[5].comparisonGroup, undefined);
-  assert.equal(rows[6].comparisonGroup, undefined);
-});
-
-test("reports conflicting row conditions and slice values with their location", () => {
-  for (const row of [
-    { modelId: model.id, conditions: { shots: 4 }, values: [score] },
-    { modelId: model.id, values: [{ ...score, slice: { shots: 4 } }] },
-  ]) {
-    assert.throws(
-      () =>
-        projectEvaluationScores([modelFile(model)], [tableFile({ ...shared, rows: [row] })], sampleMetrics),
-      /shared-table.*row 0.*conflicting condition "shots"/,
+test("插入错误可使识别错误率超过百分之百，仍禁止负值", () => {
+  function result(unit: string, value: number) {
+    return projectEvaluationScores(
+      [{ data: model, path: "m.json" }],
+      [input({ ...table, rows: [{ ...row, values: { "pass@1": value } }] })],
+      new Map([["task", [{ ...def, unit, direction: "lower" }]]]),
     );
   }
+  assert.equal(
+    result("error-percent", 211.7).byBenchmark.get("task")?.rows[0].value,
+    211.7,
+  );
+  assert.throws(() => result("error-percent", -1), /invalid error-percent/);
+  assert.throws(() => result("percent", 101), /invalid percent/);
+});
+test("方法和框架可记录实际提供方，保持原类型且不进入模型时间轴", () => {
+  const subjects = [
+    { kind: "method", name: "Method", provider: "Team" },
+    { kind: "framework", name: "Harness", provider: "Team", version: "v1" },
+    { kind: "method", name: "Baseline" },
+  ];
+  const { byBenchmark, byModel } = project({
+    ...table,
+    source: { ...source, kind: "organizer" },
+    rows: [
+      row,
+      ...subjects.map((subject) => ({ subject, values: row.values })),
+    ],
+  });
+  assert.deepEqual(
+    byBenchmark
+      .get("task")
+      ?.rows.slice(1)
+      .map((r) => r.subject),
+    subjects,
+  );
+  assert.equal(byModel.get("m")?.rows.length, 1);
+});
+test("joins two dates, row conditions and a reported zero without inventing missing scores", () => {
+  const { byBenchmark, byModel } = project({
+    ...table,
+    rows: [
+      row,
+      {
+        ...row,
+        conditions: { effort: "low" },
+        values: {
+          "pass@1": {
+            value: 5,
+            rank: 1,
+            confidenceInterval: [2, 9],
+            rankSpread: [1, 4],
+            votes: 0,
+            uncertainty: 0,
+          },
+          mixed: 1,
+        },
+      },
+      {
+        subject: { kind: "reported-label", name: "M", provider: "Lab" },
+        values: row.values,
+      },
+    ],
+  });
+  assert.equal(byBenchmark.has("empty"), false);
+  const scores = byModel.get("m")!;
+  const [a, b, c] = scores.rows;
+  assert.equal(scores.rows.length, 3);
+  assert.equal(byBenchmark.get("task")?.rows.length, 4);
+  assert.equal(a.value, 0);
+  assert.equal(a.metricName, def.name);
+  assert.equal(
+    a.subject.kind === "model" && a.subject.releaseDate,
+    model.releaseDate,
+  );
+  assert.equal(scores.batches.scores.source.publishedAt, source.publishedAt);
+  assert.deepEqual(a.conditions, { samples: 3, effort: "high" });
+  assert.notEqual(a.comparisonGroup, b.comparisonGroup);
+  assert.equal(c.comparisonGroup, undefined);
+  assert.deepEqual(b.confidenceInterval, [2, 9]);
+  assert.equal(b.uncertainty, 0);
+  assert.equal(b.votes, 0);
+  assert.equal(
+    projectEvaluationScores([{ path: "m.json", data: model }], [], definitions)
+      .byModel.size,
+    0,
+  );
+});
+for (const [label, patch] of Object.entries({
+  "legacy asOf": { source: { ...source, asOf: "2026-12-01" } },
+  "legacy benchmark version": { benchmarkVersion: "v2" },
+  "missing issuer": { source: { ...source, publisher: "" } },
+  "invalid date": { source: { ...source, publishedAt: "2026-02-29" } },
+  "unknown field": { conditions: { temperature: 0 } },
+  "invalid tools": { conditions: { tools: true } },
+  "zero trials": { conditions: { samples: 0 } },
+  "reversed window": {
+    conditions: { from: "2024-01-02", through: "2024-01-01" },
+  },
+  conflict: { conditions: { effort: "low" } },
+  "foreign self-report": { source: { ...source, publisher: "Other" } },
+  "self retest": {
+    source: { ...source, kind: "vendor-retest" },
+    notes: "Table 1",
+  },
+  "retest without evidence": {
+    source: { ...source, kind: "vendor-retest", publisher: "Other" },
+  },
+  "empty rows": { rows: [] },
+  "unknown model": { rows: [{ ...row, modelId: "missing" }] },
+  "ambiguous participant": {
+    rows: [{ ...row, subject: { kind: "method", name: "A" } }],
+  },
+  "same observation": {
+    rows: [
+      row,
+      {
+        ...row,
+        values: { "pass@1": 2 },
+        conditions: { samples: 3, effort: "high" },
+      },
+    ],
+  },
+}))
+  test(`rejects ${label}`, () =>
+    assert.throws(() => project({ ...table, ...patch })));
+for (const [label, values] of Object.entries({
+  "legacy array": [{ metricId: "pass@1", statistic: "mean", value: 0 }],
+  missing: {},
+  unknown: { primary: 2 },
+  range: { "pass@1": 101 },
+  nan: { "pass@1": NaN },
+  rank: { "pass@1": { value: 1, rank: 0 } },
+  votes: { "pass@1": { value: 1, votes: -1 } },
+  spread: { "pass@1": { value: 1, rankSpread: [2, 1] } },
+  interval: { "pass@1": { value: 1, confidenceInterval: [10, 1] } },
+  error: { "pass@1": { value: 1, uncertainty: -1 } },
+}))
+  test(`rejects invalid value ${label}`, () =>
+    assert.throws(() => project({ ...table, rows: [{ ...row, values }] })));
+test("model identity and source fields are strict", () => {
+  for (const patch of [
+    { family: "family" },
+    { version: "v1" },
+    { aliases: [] },
+    { identity: "named-release" },
+    { evaluations: [] },
+    { releaseDate: "2024-13-30" },
+    { releaseUrl: undefined },
+    { releaseUrl: "http://host" },
+    { id: "other" },
+  ])
+    assert.throws(() => project(table, { ...model, ...patch }));
+});
+test("checks identifiers, complete metrics, duplicate and mirrored disclosures", () => {
+  const run = (files: ReturnType<typeof input>[], metrics = definitions) =>
+    projectEvaluationScores([{ path: "m.json", data: model }], files, metrics);
+  assert.throws(() => run([input(), input()]), /duplicate batch/);
+  assert.throws(() => run([input(table, "wrong.json")]), /filename/);
+  assert.throws(
+    () => run([{ ...input(), benchmarkId: "missing" }]),
+    /unknown benchmark/,
+  );
+  assert.throws(
+    () => run([input()], new Map([["task", [def, def]]])),
+    /duplicate metric/,
+  );
+  assert.throws(() =>
+    run([input()], new Map([["task", [{ ...def, name: "" }]]])),
+  );
+  const mirror = {
+    ...table,
+    id: "mirror",
+    source: { ...source, url: "https://example.org/mirror" },
+  };
+  assert.throws(
+    () => run([input(), input(mirror, "mirror.json")]),
+    /duplicate measurement/,
+  );
+  const other = {
+    ...mirror,
+    source: { ...mirror.source, kind: "independent", publisher: "Other" },
+  };
+  const { rows } = run([input(), input(other, "mirror.json")]).byBenchmark.get(
+    "task",
+  )!;
+  assert.notEqual(rows[0].comparisonGroup, rows[1].comparisonGroup);
 });
 
-test("validates duplicate metric declarations, filenames and benchmark references", () => {
-  assert.throws(
-    () => projectEvaluationScores([], [], new Map([["gsm8k", [{ id: "accuracy" }, { id: "accuracy" }]]])),
-    /duplicate metric "accuracy"/,
-  );
-  assert.throws(
-    () => projectEvaluationScores([modelFile(model), modelFile(model)], [], sampleMetrics),
-    /must match the filename and be unique/,
-  );
+test("同一模型的不同上下文分组，改写来源或调整配置顺序不产生新测量", () => {
+  const wide = { ...row, notes: "配置 1M context；配置 v2" };
+  const narrow = { ...row, notes: "配置 272k context；配置 v2" };
+  const rows = project({ ...table, rows: [wide, narrow] }).byBenchmark.get(
+    "task",
+  )!.rows;
+  assert.notEqual(rows[0].comparisonGroup, rows[1].comparisonGroup);
   assert.throws(
     () =>
-      projectEvaluationScores(
-        [modelFile(model)],
-        [{ ...tableFile(shared), path: "evaluations/wrong.json" }],
-        sampleMetrics,
-      ),
-    /must match the filename/,
+      project({
+        ...table,
+        rows: [
+          wide,
+          { ...row, notes: "原表 A；配置 v2；配置 1M context；配置 v2" },
+        ],
+      }),
+    /duplicate measurement/,
   );
   assert.throws(
-    () =>
-      projectEvaluationScores(
-        [modelFile(model)],
-        [{ ...tableFile(shared), benchmarkId: "missing" }],
-        sampleMetrics,
-      ),
-    /unknown benchmark "missing"/,
+    () => project({ ...table, rows: [row, { ...row, notes: "原表 B" }] }),
+    /duplicate measurement/,
   );
 });
 
-test("preserves all 281 reported values and omits cards without score data", async () => {
+test("preserves reported values and omits cards without score data", async () => {
   const root = fileURLToPath(new URL("../", import.meta.url));
-  const expected = new Map([
-    ["gsm8k", 5],
-    ["arena", 4],
-    ["3dsrbench", 40],
-    ["libero", 35],
-    ["harness-leaderboard", 8],
-    ["pipecat-stt-benchmark", 189],
-  ]);
+  const benchmarkDirectory = join(root, "content/benchmarks");
+  const entries = await readdir(benchmarkDirectory, { withFileTypes: true });
   const benchmarks = new Map(
     await Promise.all(
-      [...expected.keys()].map(async (id) => {
-        const path = join(root, "content/benchmarks", id, "benchmark.json");
-        const card: { metrics: { id: string; unit?: string; direction?: string }[] } = JSON.parse(
-          await readFile(path, "utf8"),
-        );
-        return [id, card.metrics] as const;
-      }),
+      entries
+        .filter((entry) => entry.isDirectory())
+        .map(async ({ name: id }) => {
+          const path = join(root, "content/benchmarks", id, "benchmark.json");
+          const card: {
+            primaryMetricId?: string;
+            metrics: { id: string; unit?: string; direction?: string }[];
+          } = JSON.parse(await readFile(path, "utf8"));
+          const metrics = card.metrics.map((m) => ({
+            ...m,
+            primary: m.id === card.primaryMetricId,
+          }));
+          return [id, metrics] as const;
+        }),
     ),
   );
-  const benchmarkDirectory = join(root, "content/benchmarks");
-  const legacyCards = (await readdir(benchmarkDirectory, { withFileTypes: true })).filter(
-    (entry) => entry.isFile() && entry.name.endsWith(".json"),
-  );
-  for (const card of legacyCards) benchmarks.set(card.name.slice(0, -5), []);
+  const files = new Map<string, string[]>();
+  for await (const name of glob("*/evaluations/*.json", {
+    cwd: benchmarkDirectory,
+  })) {
+    const id = name.split(/[\\/]/)[0];
+    const list = files.get(id) ?? [];
+    list.push(name);
+    files.set(id, list);
+  }
   const { byBenchmark, byModel } = await loadEvaluationScores(root, benchmarks);
-  assert.equal(byBenchmark.size, expected.size);
-  for (const [id, count] of expected) {
-    const rows = byBenchmark.get(id)?.rows;
-    assert.equal(rows?.length, count, id);
-    const directory = join(benchmarkDirectory, id, "evaluations");
-    const tableNames = (await readdir(directory)).filter((name) => name.endsWith(".json")).sort();
+  assert.equal(byBenchmark.get("aider-polyglot")?.primaryMetricId, "accuracy");
+  assert.equal(byBenchmark.get("fleurs")?.primaryMetricId, "wer");
+  const retrieval = byBenchmark.get("rteb")!;
+  for (const [publisher, subset, values] of [
+    ["NVIDIA", "RTEB · 16 public tasks", [61.98, 72.38, 78.46]],
+    ["Minish Lab", "RTEB(beta) · 15 public tasks", [27.62, 38.63]],
+  ] as const) {
+    const rows = retrieval.rows.filter(
+      (r) =>
+        retrieval.batches[r.batchId].source.publisher === publisher &&
+        r.conditions?.subset === subset &&
+        r.metricId === "ndcg",
+    );
+    assert.deepEqual(rows.map((r) => r.value), values);
+    assert.ok(rows.every((r) => r.subject.kind === "model"));
+  }
+  const linked = new Set<string>();
+  for (const id of files.keys()) assert.ok(byBenchmark.has(id), id);
+  for (const [id, { rows, batches }] of byBenchmark) {
+    for (const row of rows) {
+      const batch = batches[row.batchId];
+      assert.equal(batch.benchmarkId, id);
+      assert.ok(
+        batch.source.url.startsWith("https://") && batch.source.locator.trim(),
+      );
+      if (row.subject.kind !== "model") continue;
+      if (row.subject.releaseDate && batch.source.publishedAt) {
+        assert.ok(
+          row.subject.releaseDate <= batch.source.publishedAt,
+          `${row.id} predates ${row.subject.modelId}, verify the exact release`,
+        );
+      }
+      const reverse = byModel.get(row.subject.modelId);
+      assert.ok(reverse, row.id);
+      assert.deepEqual(
+        reverse.rows.find((entry) => entry.id === row.id),
+        row,
+      );
+      assert.deepEqual(reverse.batches[row.batchId], batch);
+      linked.add(row.id);
+    }
+    const tableNames = (files.get(id) ?? []).sort();
     const tables = await Promise.all(
       tableNames.map(async (name) => {
-        const table: { rows: { values: { value: number }[] }[] } = JSON.parse(
-          await readFile(join(directory, name), "utf8"),
+        const table: {
+          id: string;
+          source: { url: string; locator: string };
+          rows: {
+            modelId?: string;
+            values: Record<string, number | { value: number }>;
+          }[];
+        } = JSON.parse(await readFile(join(benchmarkDirectory, name), "utf8"));
+        assert.deepEqual(batches[table.id].source, table.source, name);
+        const actual = rows.filter((row) => row.batchId === table.id);
+        assert.deepEqual(
+          actual.map((row) =>
+            row.subject.kind === "model" ? row.subject.modelId : undefined,
+          ),
+          table.rows.flatMap((row) =>
+            Object.keys(row.values).map(() => row.modelId),
+          ),
+          name,
         );
         return table;
       }),
@@ -353,60 +364,227 @@ test("preserves all 281 reported values and omits cards without score data", asy
     assert.deepEqual(
       rows.map((row) => row.value),
       tables.flatMap((table) =>
-        table.rows.flatMap((row) => row.values.map((measurement) => measurement.value)),
+        table.rows.flatMap((row) =>
+          Object.values(row.values).map((m) =>
+            typeof m === "number" ? m : m.value,
+          ),
+        ),
       ),
       id,
     );
   }
-  assert.equal(byModel.size, 5);
-  assert.equal(
-    [...byModel.values()].reduce((count, model) => count + model.rows.length, 0),
-    6,
+  assert.deepEqual(
+    [...byModel.values()]
+      .flatMap((model) => model.rows.map((row) => row.id))
+      .sort(),
+    [...linked].sort(),
   );
-  assert.equal(
-    [...byBenchmark.values()].reduce((count, card) => count + Object.keys(card.batches).length, 0),
-    7,
+  for (const [id, scores] of [
+    ["swe-bench-verified", [77.8, 73.8]],
+    ["terminal-bench-2", [56.2, 41]],
+  ] as const) {
+    const sheet = byBenchmark.get(id)!;
+    const original = sheet.rows.filter(
+      (r) =>
+        r.batchId === "glm-5-" + id &&
+        (id !== "terminal-bench-2" ||
+          (r.conditions?.framework === "Terminus 2" &&
+            r.conditions.subset === "original")),
+    );
+    assert.deepEqual(
+      original.map((r) => r.value),
+      scores,
+    );
+    assert.ok(original.every((r) => r.subject.kind === "model"));
+    assert.equal(
+      sheet.batches[original[0].batchId].source.url,
+      "https://z.ai/blog/glm-5",
+    );
+    assert.equal(
+      sheet.batches[original[0].batchId].source.publishedAt,
+      "2026-02-12",
+    );
+  }
+
+  assert.ok(byBenchmark.get("bluejay-callm")!.rows.every((r) => !r.rank));
+  assert.equal(byBenchmark.get("fleurs")!.rows[0].metricId, "wer");
+  const live = byBenchmark.get("livecodebench")!.rows;
+  assert.ok(live.length >= 28 && live.every((r) => r.subject.provider));
+  const flash = live.find(
+    (r) => r.subject.kind === "model" && r.subject.modelId === "gemini-2-5-flash-preview-04-17",
   );
+  assert.equal(flash?.subject.provider, "Google");
+  assert.equal(flash.value, 75.07109);
+  const pro = byBenchmark.get("livecodebench-pro")!;
+  const groups = metricsFor(pro);
+  assert.equal(groups[0].conditions?.subset, "Non-Reasoning Models · Easy");
+  const hard = groups.find((r) => r.conditions?.subset === "Non-Reasoning Models · Hard");
+  assert.ok(hard);
+  const zeros = rowsFor(pro, metric(hard));
+  assert.equal(zeros.length, 11);
+  assert.ok(zeros.every((r) => r.value === 0));
+  const frontier = byBenchmark.get("frontiercode-1-1-extended")!;
+  const group = metric(metricsFor(frontier)[0]);
+  assert.deepEqual(rowsFor(frontier, group).map((r) => r.value), [
+    0.608, 0.5083, 0.4446, 0.436, 0.3293, 0.3044,
+  ]);
+  const preview = byBenchmark
+    .get("livecodebench-pro")!
+    .rows.filter((r) => r.subject.name.startsWith("Gemini 2.5"));
+  assert.equal(preview.length, 6);
+  assert.equal(new Set(preview.map((r) => r.subject.name)).size, 2);
+  assert.ok(preview.every((r) => r.subject.kind === "reported-label"));
+
+  for (const [id, count] of [
+    ["mcp-atlas", 5],
+    ["deepsearchqa", 4],
+    ["finsearchcomp", 2],
+    ["doclaynet-v2-ibm", 7],
+    ["creative-layouts-ibm", 7],
+  ] as const) {
+    const sheet = byBenchmark.get(id)!;
+    const retests = sheet.rows.filter(
+      (r) => sheet.batches[r.batchId].source.kind === "vendor-retest",
+    );
+    assert.equal(retests.length, count, id);
+    if (id === "finsearchcomp" || id === "deepsearchqa")
+      assert.ok(retests.every((r) => r.notes?.includes("复测标记 *")));
+  }
+  for (const id of ["harness-leaderboard", "mathvision"]) {
+    const rows = byBenchmark
+      .get(id)!
+      .rows.filter((r) =>
+        id === "mathvision"
+          ? r.batchId === "qwen3-5-397b-a17b-mathvision"
+          : r.conditions?.effort === "high",
+      );
+    assert.equal(
+      new Set(rows.map((r) => r.comparisonGroup)).size,
+      id === "mathvision" ? 2 : 6,
+      id,
+    );
+  }
+
+  const original = byBenchmark.get("terminal-bench-4")!.rows;
+  const regraded = byBenchmark.get("terminal-bench-4-1")!.rows;
+  assert.deepEqual(
+    original.map(({ subject, conditions }) => [subject, conditions]),
+    regraded.map(({ subject, conditions }) => [subject, conditions]),
+  );
+  assert.equal(original.length, 10);
+  assert.equal(original[0].value, 64.85);
+  assert.equal(regraded[0].value, 65.76);
+  const humanEval = byBenchmark.get("human-eval")!.rows;
+  for (const [id, chat, completion] of [
+    ["human-eval", 80, 45],
+    ["mbpp", 67, 22],
+  ] as const) {
+    const rows = byBenchmark.get(id)!.rows;
+    assert.equal(rows.length, chat + completion);
+    assert.equal(
+      rows.filter((r) => r.conditions?.subset === "chat").length,
+      chat,
+    );
+    assert.equal(
+      rows.filter((r) => r.conditions?.subset === "completion").length,
+      completion,
+    );
+    assert.equal(new Set(rows.map((r) => r.comparisonGroup)).size, 2);
+  }
+  assert.equal(humanEval[0].value, 96.3);
+  assert.ok(humanEval.every((row) => row.metricId === "pass@1"));
+  assert.ok(
+    [...original, ...regraded, ...humanEval].every(
+      (row) => row.unit === "percent",
+    ),
+  );
+  assert.equal(byBenchmark.get("fleurs")?.rows[0].direction, "lower");
+  assert.equal(
+    byBenchmark.get("fleurs")?.rows[0].subject.kind,
+    "reported-label",
+  );
+  assert.equal(byBenchmark.get("mbpp")?.rows[0].value, 95.5);
 
   const llama = byModel.get("llama-3-1-70b-instruct");
   assert.ok(llama);
   assert.deepEqual(
-    llama.rows.map((row) => row.value),
-    [1321, 95.1],
+    llama.rows
+      .filter(
+        (row) => row.batchId === "arena-en-1215" || row.benchmarkId === "gsm8k",
+      )
+      .map((row) => row.value),
+    [1321.2102002888332, 95.1],
   );
-  assert.deepEqual(llama.rows[0].uncertainty, { kind: "reported-plus-minus", value: 5 });
-  assert.deepEqual(llama.rows[0].rankSpread, [275, 309]);
-  assert.equal(llama.batches["arena-en-1215"].source.asOf, "2026-12-15");
-  const libero = byBenchmark.get("libero");
-  assert.ok(libero);
-  assert.equal(libero.batches["limode-t3"].benchmarkVersion, undefined);
-  assert.deepEqual(libero.rows[0].slice, { suite: "spatial" });
-  assert.deepEqual(byBenchmark.get("harness-leaderboard")?.rows[0].conditions, {
-    effort: "high",
-    fixedModel: "Mistral 5 Nano Preview",
-  });
-  const pipecat = byBenchmark.get("pipecat-stt-benchmark");
-  assert.ok(pipecat);
-  const archived = pipecat.rows.filter((row) => row.conditions?.archive);
-  assert.equal(archived.length, 24 * 7);
+  assert.deepEqual(
+    llama.rows.find((r) => r.batchId === "arena-en-1215")!.confidenceInterval,
+    [1316.3366410312242, 1326.0837595464427],
+  );
+  assert.deepEqual(
+    llama.rows.find((r) => r.batchId === "arena-en-1215")!.rankSpread,
+    [275, 309],
+  );
+  assert.equal(llama.batches["arena-en-1215"].source.publishedAt, "2026-12-15");
+  assert.equal(byBenchmark.get("libero")?.rows[0].metricId, "average");
+  assert.equal(
+    byBenchmark.get("harness-leaderboard")?.rows[0].conditions?.samples,
+    3,
+  );
+  const aime = byBenchmark.get("aime-2024")!;
+  assert.deepEqual(
+    aime.rows
+      .filter(
+        (r) => r.batchId === "deepseek-r1-aime-2024" && r.metricId === "pass@1",
+      )
+      .map((r) => r.value),
+    [39.2, 79.8, 28.9, 55.5, 69.7, 72.6, 50.4, 70],
+  );
+  assert.ok(
+    aime.rows
+      .filter((r) => r.batchId === "deepseek-r1-aime-2024")
+      .every(
+        (r) =>
+          ["pass@1", "cons64"].includes(r.metricId) &&
+          r.subject.kind === "model" &&
+          r.subject.provider === "DeepSeek",
+      ),
+  );
+  assert.equal(
+    byModel.get("deepseek-r1")!.rows.find((r) => r.benchmarkId === "aime-2024")
+      ?.value,
+    79.8,
+  );
+  const simple = byBenchmark.get("simpleqa")!;
+  assert.deepEqual(
+    new Set(Object.values(simple.batches).map((b) => b.source.kind)),
+    new Set(["vendor", "vendor-retest"]),
+  );
+  const pipecat = byBenchmark.get("pipecat-stt-benchmark")!;
+  assert.equal(pipecat.rows.length, 27 * 7);
+  assert.equal(
+    pipecat.rows.filter((r) => r.notes?.includes("run.json")).length,
+    24 * 7,
+  );
+  assert.ok(
+    pipecat.rows.every((r) => !r.conditions?.samples && !r.conditions?.from),
+  );
   for (const [name, pr] of [
     ["nova-3-general", 75],
     ["scribe_v3_live", 76],
     ["Gemini Transcribe Live 1", 73],
   ] as const) {
-    const rows: typeof pipecat.rows = pipecat.rows.filter(
+    const rows = pipecat.rows.filter(
       (row) => row.subject.kind === "service" && row.subject.name === name,
     );
     assert.equal(rows.length, 7);
-    for (const row of rows) {
-      assert.equal(row.conditions?.report, "https://github.com/pipecat-ai/stt-benchmark/pull/" + pr);
-      assert.equal(row.conditions?.archive, undefined);
-      assert.equal(row.conditions?.measuredAt, null);
-    }
+    assert.ok(
+      rows.every((r) =>
+        r.notes?.includes(
+          "https://github.com/pipecat-ai/stt-benchmark/pull/" + pr,
+        ),
+      ),
+    );
   }
-  const latency = pipecat.rows.find((row) => row.statistic === "p95");
-  assert.equal(latency?.subject.kind, "service");
-  assert.equal(latency?.metricId, "ttfs");
+  const latency = pipecat.rows.find((row) => row.metricId === "ttfsP95");
   assert.equal(latency?.unit, "ms");
   assert.equal(latency?.direction, "lower");
 });

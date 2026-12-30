@@ -2,38 +2,77 @@ import { readdir, readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { z } from "zod";
 
-const label = z.string().refine((value) => value.trim().length > 0, "Expected non-blank text");
+const label = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const jsonValue = z.json();
-const context = z.record(label, jsonValue);
+const url = z.url({ protocol: /^https$/ });
+const date = z.iso.date();
+const count = z.int().positive();
+const context = z
+  .strictObject({
+    effort: label.optional(),
+    thinking: z.boolean().optional(),
+    tools: z.array(label).optional(),
+    framework: label.optional(),
+    datasetVersion: label.optional(),
+    subset: label.optional(),
+    samples: count.optional(),
+    judge: label.optional(),
+    from: date.optional(),
+    through: date.optional(),
+    taskCount: count.optional(),
+    language: label.optional(),
+  })
+  .refine(
+    (c) => !c.from || !c.through || c.from <= c.through,
+    "reversed date range",
+  );
 const source = z.strictObject({
-  kind: z.enum(["organizer", "vendor", "paper", "independent"]),
-  url: z.url({ protocol: /^https?$/ }),
+  kind: z.enum([
+    "organizer",
+    "vendor",
+    "vendor-retest",
+    "paper",
+    "independent",
+  ]),
+  publisher: label,
+  publishedAt: date.optional(),
+  url,
   locator: label,
-  asOf: z.iso.date().optional(),
 });
-const value = z.strictObject({
-  metricId: label,
+const details = z.strictObject({
   value: z.number(),
-  slice: context.optional(),
-  statistic: label.optional(),
-  uncertainty: z
-    .strictObject({
-      kind: z.literal("reported-plus-minus"),
-      value: z.number().nonnegative(),
-    })
-    .optional(),
-  reportedRank: z.int().positive().optional(),
+  rank: count.optional(),
   rankSpread: z
-    .tuple([z.int().positive(), z.int().positive()])
-    .refine(([first, last]) => first <= last, "Rank spread must be ordered")
+    .tuple([count, count])
+    .refine(([a, b]) => a <= b, "reversed rank spread")
     .optional(),
+  confidenceInterval: z
+    .tuple([z.number(), z.number()])
+    .refine(([a, b]) => a <= b, "reversed confidence interval")
+    .optional(),
+  uncertainty: z.number().nonnegative().optional(),
   votes: z.int().nonnegative().optional(),
 });
+const values = z
+  .record(label, z.union([z.number(), details]))
+  .refine((v) => Object.keys(v).length > 0, "empty values");
 const subject = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("reported-label"), name: label, provider: label.optional() }),
-  z.strictObject({ kind: z.literal("framework"), name: label, version: label.nullable().optional() }),
-  z.strictObject({ kind: z.literal("method"), name: label }),
+  z.strictObject({
+    kind: z.literal("reported-label"),
+    name: label,
+    provider: label.optional(),
+  }),
+  z.strictObject({
+    kind: z.literal("framework"),
+    name: label,
+    provider: label.optional(),
+    version: label.optional(),
+  }),
+  z.strictObject({
+    kind: z.literal("method"),
+    name: label,
+    provider: label.optional(),
+  }),
   z.strictObject({
     kind: z.literal("service"),
     name: label,
@@ -42,86 +81,86 @@ const subject = z.discriminatedUnion("kind", [
   }),
 ]);
 const rowFields = {
-  runId: label.optional(),
   conditions: context.optional(),
-  values: z.array(value).nonempty(),
-};
-const evaluationFields = {
-  id,
-  benchmarkVersion: label.optional(),
-  source,
-  conditions: context.optional(),
+  notes: label.optional(),
+  values,
 };
 const tableSchema = z.strictObject({
-  ...evaluationFields,
-  coverage: label,
+  id,
+  source,
+  conditions: context.optional(),
+  coverage: label.optional(),
+  notes: label.optional(),
   rows: z
     .array(
-      z.union([z.strictObject({ ...rowFields, modelId: id }), z.strictObject({ ...rowFields, subject })]),
+      z.union([
+        z.strictObject({ ...rowFields, modelId: id }),
+        z.strictObject({ ...rowFields, subject }),
+      ]),
     )
     .nonempty(),
 });
-const summary = z.strictObject({ summary: label });
-const modelSchema = z.strictObject({
-  id,
-  name: label,
-  version: label,
-  publisher: label,
-  identity: z.literal("named-release"),
-  text: z.strictObject({ "zh-CN": summary, en: summary }).optional(),
-  evaluations: z
-    .array(
-      z.strictObject({
-        ...evaluationFields,
-        benchmarkId: id,
-        coverage: label.optional(),
-        runId: rowFields.runId,
-        values: rowFields.values,
-      }),
-    )
-    .optional(),
-});
-
+const modelSchema = z
+  .strictObject({
+    id,
+    name: label,
+    publisher: label,
+    releaseDate: date.optional(),
+    releaseUrl: url.optional(),
+  })
+  .refine(
+    (m) => !m.releaseDate || !!m.releaseUrl,
+    "releaseDate requires releaseUrl",
+  );
 const metricSchema = z.object({
   id: label,
+  name: label.optional(),
   unit: label.optional(),
-  direction: z.enum(["higher", "lower", "mixed"]).optional(),
+  direction: z.enum(["higher", "lower", "mixed"]),
 });
 type Metric = z.infer<typeof metricSchema>;
-type MetricDefinition = { id: string; unit?: string; direction?: string };
-type JsonValue = z.infer<typeof jsonValue>;
+export type MetricDefinition = {
+  id: string;
+  primary?: boolean;
+  name?: string;
+  unit?: string;
+  direction?: string;
+};
 type Conditions = z.infer<typeof context>;
 type Table = z.infer<typeof tableSchema>;
 type Model = z.infer<typeof modelSchema>;
-type Batch = Omit<Table, "rows" | "coverage"> & {
+type Batch = Omit<Table, "rows"> & { benchmarkId: string };
+type ScoreRow = z.infer<typeof details> & {
+  id: string;
+  batchId: string;
   benchmarkId: string;
-  coverage?: string;
-  origin: "benchmark" | "model";
+  metricId: string;
+  metricName: string;
+  unit: string;
+  direction: Metric["direction"];
+  conditions?: Conditions;
+  notes?: string;
+  configuration?: string;
+  comparisonGroup?: string;
+  subject:
+    | z.infer<typeof subject>
+    | {
+        kind: "model";
+        modelId: string;
+        name: string;
+        provider: string;
+        releaseDate?: string;
+        releaseUrl?: string;
+      };
 };
-type ScoreRow = z.infer<typeof value> &
-  Omit<Metric, "id"> & {
-    id: string;
-    batchId: string;
-    benchmarkId: string;
-    runId?: string;
-    conditions?: Conditions;
-    comparisonGroup?: string;
-    subject:
-      | z.infer<typeof subject>
-      | {
-          kind: "model";
-          modelId: string;
-          name: string;
-          provider: string;
-        };
-  };
-type ScoreIndexEntry = {
+export type ScoreIndexEntry = {
+  primaryMetricId?: string;
   batches: Readonly<Record<string, Batch>>;
   rows: readonly ScoreRow[];
 };
 type ScoreIndex = {
-  byBenchmark: ReadonlyMap<string, ScoreIndexEntry & { benchmarkId: string }>;
-  byModel: ReadonlyMap<string, ScoreIndexEntry & { modelId: string }>;
+  byBenchmark: Map<string, ScoreIndexEntry & { benchmarkId: string }>;
+  byModel: Map<string, ScoreIndexEntry & { modelId: string }>;
 };
 type InputFile = { path: string; data: unknown };
 
@@ -135,23 +174,16 @@ function parseFile<Schema extends z.ZodType>(schema: Schema, file: InputFile) {
   }
   return result.data;
 }
-
-function canonicalJson(value: JsonValue): string {
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  const entries = Object.keys(value)
-    .sort()
-    .map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`);
-  return `{${entries.join(",")}}`;
-}
-
-function mergeConditions(common: Conditions, row: Conditions, location: string): Conditions {
-  for (const [key, value] of Object.entries(row)) {
-    if (Object.hasOwn(common, key) && canonicalJson(common[key]) !== canonicalJson(value)) {
+function conditionsFor(common: Conditions, row: Conditions, location: string) {
+  for (const key of Object.keys(row) as (keyof Conditions)[]) {
+    if (
+      Object.hasOwn(common, key) &&
+      JSON.stringify(common[key]) !== JSON.stringify(row[key])
+    ) {
       throw new Error(`${location}: conflicting condition "${key}"`);
     }
   }
-  return { ...common, ...row };
+  return context.parse({ ...common, ...row });
 }
 
 export function projectEvaluationScores(
@@ -159,7 +191,7 @@ export function projectEvaluationScores(
   tableFiles: readonly (InputFile & { benchmarkId: string })[],
   benchmarks: ReadonlyMap<string, readonly MetricDefinition[]>,
 ): ScoreIndex {
-  const models = new Map<string, { model: Model; path: string; rows: ScoreRow[] }>();
+  const models = new Map<string, { model: Model; rows: ScoreRow[] }>();
   const metrics = new Map<string, Map<string, Metric>>();
   const batches = new Map<string, Batch>();
   const benchmarkRows = new Map<string, ScoreRow[]>();
@@ -169,8 +201,12 @@ export function projectEvaluationScores(
     id.parse(benchmarkId);
     const byId = new Map<string, Metric>();
     for (const [index, definition] of definitions.entries()) {
-      const metric = parseFile(metricSchema, { path: `${benchmarkId}: metrics.${index}`, data: definition });
-      if (byId.has(metric.id)) throw new Error(`${benchmarkId}: duplicate metric "${metric.id}"`);
+      const metric = parseFile(metricSchema, {
+        path: `${benchmarkId}: metrics.${index}`,
+        data: definition,
+      });
+      if (byId.has(metric.id))
+        throw new Error(`${benchmarkId}: duplicate metric "${metric.id}"`);
       byId.set(metric.id, metric);
     }
     metrics.set(benchmarkId, byId);
@@ -178,9 +214,11 @@ export function projectEvaluationScores(
   for (const file of modelFiles) {
     const model = parseFile(modelSchema, file);
     if (`${model.id}.json` !== basename(file.path) || models.has(model.id)) {
-      throw new Error(`${file.path}: model ID "${model.id}" must match the filename and be unique`);
+      throw new Error(
+        `${file.path}: model ID "${model.id}" must match the filename and be unique`,
+      );
     }
-    models.set(model.id, { model, path: file.path, rows: [] });
+    models.set(model.id, { model, rows: [] });
   }
 
   function addBatch(batch: Batch, rows: Table["rows"], path: string) {
@@ -188,80 +226,118 @@ export function projectEvaluationScores(
     if (!metricDefinitions) {
       throw new Error(`${path}: unknown benchmark "${batch.benchmarkId}"`);
     }
-    if (batches.has(batch.id)) throw new Error(`${path}: duplicate batch "${batch.id}"`);
+    if (batches.has(batch.id))
+      throw new Error(`${path}: duplicate batch "${batch.id}"`);
     batches.set(batch.id, batch);
     const benchmark = benchmarkRows.get(batch.benchmarkId) ?? [];
     benchmarkRows.set(batch.benchmarkId, benchmark);
+    if (batch.source.kind === "vendor-retest" && !batch.notes)
+      throw new Error(`${path}: vendor-retest requires evidence in notes`);
+    // 镜像地址、表头文字和文件名不能让同一项测量重复入榜。
     const disclosure = JSON.stringify([
       batch.benchmarkId,
-      batch.benchmarkVersion,
-      new URL(batch.source.url).href,
-      batch.source.locator.trim(),
-      batch.source.asOf,
+      batch.source.publisher,
+      batch.source.publishedAt,
     ]);
-    const measurements = disclosures.get(disclosure) ?? new Map<string, string>();
+    const measurements =
+      disclosures.get(disclosure) ?? new Map<string, string>();
     disclosures.set(disclosure, measurements);
-    const common = batch.conditions ?? {};
-
     for (const [rowIndex, row] of rows.entries()) {
       const location = `${path}: batch ${batch.id}, row ${rowIndex}`;
       let modelScores: ScoreRow[] | undefined;
       let participant: ScoreRow["subject"];
       if ("modelId" in row) {
         const entry = models.get(row.modelId);
-        if (!entry) throw new Error(`${location}: unknown model "${row.modelId}"`);
+        if (!entry)
+          throw new Error(`${location}: unknown model "${row.modelId}"`);
+        const {
+          id: modelId,
+          name,
+          publisher: provider,
+          ...release
+        } = entry.model;
+        participant = { kind: "model", modelId, name, provider, ...release };
         modelScores = entry.rows;
-        participant = {
-          kind: "model",
-          modelId: row.modelId,
-          name: entry.model.name,
-          provider: entry.model.publisher,
-        };
       } else {
         participant = row.subject;
       }
-
-      const participantKey = canonicalJson("modelId" in row ? row.modelId : row.subject);
-      const effectiveConditions = mergeConditions(common, row.conditions ?? {}, location);
-      const rowConditions = Object.fromEntries(
-        Object.entries(effectiveConditions).filter(([key]) => !Object.hasOwn(common, key)),
+      const owner = participant.provider;
+      if (batch.source.kind === "vendor" && owner !== batch.source.publisher)
+        throw new Error(
+          `${location}: vendor must only disclose its own models`,
+        );
+      if (
+        batch.source.kind === "vendor-retest" &&
+        owner === batch.source.publisher
+      )
+        throw new Error(
+          `${location}: vendor-retest must refer to a different publisher`,
+        );
+      const conditions = conditionsFor(
+        batch.conditions ?? {},
+        row.conditions ?? {},
+        location,
       );
-      for (const [valueIndex, measurement] of row.values.entries()) {
-        const valueLocation = `${location}, value ${valueIndex}`;
-        const metric = metricDefinitions.get(measurement.metricId);
-        if (!metric) {
-          throw new Error(`${valueLocation}: unknown metric "${measurement.metricId}"`);
-        }
-        const slice = measurement.slice ?? {};
-        mergeConditions(effectiveConditions, slice, valueLocation);
-        const dimensions: JsonValue[] = [metric.id, measurement.statistic ?? null, slice];
-        const measurementKey = canonicalJson([
-          participantKey,
-          row.runId ?? null,
-          effectiveConditions,
-          ...dimensions,
+      // 补充配置影响可比性，原表别名和证据链接不影响分组。
+      const configuration = [
+        ...new Set(
+          row.notes
+            ?.split("；")
+            .map((part) => part.trim())
+            .filter((part) => part.startsWith("配置 "))
+            .map((part) => part.slice(3).trim())
+            .filter(Boolean),
+        ),
+      ]
+        .sort()
+        .join(" · ");
+      for (const [metricId, input] of Object.entries(row.values)) {
+        const metric = metricDefinitions.get(metricId);
+        if (!metric)
+          throw new Error(`${location}: unknown metric "${metricId}"`);
+        if (!metric.name || !metric.unit)
+          throw new Error(`${location}: incomplete metric "${metricId}"`);
+        const measurement =
+          typeof input === "number" ? { value: input } : input;
+        if (
+          (metric.unit === "percent" &&
+            (measurement.value < 0 || measurement.value > 100)) ||
+          (metric.unit === "error-percent" && measurement.value < 0)
+        )
+          throw new Error(`${location}: invalid ${metric.unit} for "${metricId}"`);
+        const key = JSON.stringify([
+          participant,
+          conditions,
+          configuration,
+          metricId,
         ]);
-        const previous = measurements.get(measurementKey);
-        if (previous !== undefined) {
+        const previous = measurements.get(key);
+        if (previous !== undefined)
           throw new Error(
-            `${valueLocation}: duplicate measurement in the same disclosure (first at ${previous})`,
+            `${location}: duplicate measurement (first at ${previous})`,
           );
-        }
-        measurements.set(measurementKey, valueLocation);
-        const comparable = metric.direction === "higher" || metric.direction === "lower";
+        measurements.set(key, location);
         const score: ScoreRow = {
           ...measurement,
-          id: `${batch.id}/${rowIndex}/${valueIndex}`,
+          id: `${batch.id}/${rowIndex}/${metricId}`,
           batchId: batch.id,
           benchmarkId: batch.benchmarkId,
+          metricId,
+          metricName: metric.name,
+          direction: metric.direction,
+          unit: metric.unit,
           subject: participant,
-          ...(row.runId === undefined ? {} : { runId: row.runId }),
-          ...(row.conditions === undefined ? {} : { conditions: row.conditions }),
-          ...(metric.unit === undefined ? {} : { unit: metric.unit }),
-          ...(metric.direction === undefined ? {} : { direction: metric.direction }),
-          ...(comparable
-            ? { comparisonGroup: `${batch.id}/${canonicalJson([rowConditions, ...dimensions])}` }
-            : {}),
+          ...(Object.keys(conditions).length && { conditions }),
+          ...(row.notes && { notes: row.notes }),
+          ...(configuration && { configuration }),
+          ...(metric.direction !== "mixed" && {
+            comparisonGroup: JSON.stringify([
+              batch.id,
+              metricId,
+              conditions,
+              configuration || null,
+            ]),
+          }),
         };
         benchmark.push(score);
         modelScores?.push(score);
@@ -272,14 +348,11 @@ export function projectEvaluationScores(
   for (const file of tableFiles) {
     const { rows, ...table } = parseFile(tableSchema, file);
     if (`${table.id}.json` !== basename(file.path)) {
-      throw new Error(`${file.path}: batch ID "${table.id}" must match the filename`);
+      throw new Error(
+        `${file.path}: batch ID "${table.id}" must match the filename`,
+      );
     }
-    addBatch({ ...table, benchmarkId: file.benchmarkId, origin: "benchmark" }, rows, file.path);
-  }
-  for (const { model, path } of models.values()) {
-    for (const { values, runId, ...evaluation } of model.evaluations ?? []) {
-      addBatch({ ...evaluation, origin: "model" }, [{ modelId: model.id, values, runId }], path);
-    }
+    addBatch({ ...table, benchmarkId: file.benchmarkId }, rows, file.path);
   }
 
   function indexEntry(rows: readonly ScoreRow[]): ScoreIndexEntry {
@@ -296,21 +369,34 @@ export function projectEvaluationScores(
   }
   return {
     byBenchmark: new Map(
-      [...benchmarkRows].map(([benchmarkId, rows]) => [benchmarkId, { benchmarkId, ...indexEntry(rows) }]),
+      [...benchmarkRows].map(([benchmarkId, rows]) => [
+        benchmarkId,
+        {
+          benchmarkId,
+          primaryMetricId: benchmarks.get(benchmarkId)?.find((m) => m.primary)?.id,
+          ...indexEntry(rows),
+        },
+      ]),
     ),
     byModel: new Map(
       [...models]
         .filter(([, { rows }]) => rows.length > 0)
-        .map(([modelId, { rows }]) => [modelId, { modelId, ...indexEntry(rows) }]),
+        .map(([modelId, { rows }]) => [
+          modelId,
+          { modelId, ...indexEntry(rows) },
+        ]),
     ),
   };
 }
 
 async function readJsonFiles(directory: string): Promise<InputFile[]> {
-  const entries = await readdir(directory, { withFileTypes: true }).catch((error: unknown) => {
-    if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
-    throw error;
-  });
+  const entries = await readdir(directory, { withFileTypes: true }).catch(
+    (error: unknown) => {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT")
+        return [];
+      throw error;
+    },
+  );
   const names = entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
     .map((entry) => entry.name)
@@ -341,7 +427,13 @@ export async function loadEvaluationScores(
     readJsonFiles(join(root, "content", "models")),
     Promise.all(
       benchmarkIds.map(async (benchmarkId) => {
-        const directory = join(root, "content", "benchmarks", benchmarkId, "evaluations");
+        const directory = join(
+          root,
+          "content",
+          "benchmarks",
+          benchmarkId,
+          "evaluations",
+        );
         const files = await readJsonFiles(directory);
         return files.map((file) => ({ ...file, benchmarkId }));
       }),

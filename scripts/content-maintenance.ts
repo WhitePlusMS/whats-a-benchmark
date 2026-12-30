@@ -180,10 +180,9 @@ async function deletionPlan(root: string, id: string) {
   const workspace = await loadContent(root);
   if (!workspace.documents.some((doc) => doc.id === id)) throw new Error(`条目不存在：${id}`);
   const impact = deletionImpact(workspace, id);
-  for (const [modelId, model] of workspace.evaluationScores?.byModel ?? []) {
-    if (Object.values(model.batches).some((batch) => batch.benchmarkId === id && batch.origin === "model"))
-      impact.references.push(`content/models/${modelId}.json → evaluations`);
-  }
+  for (const file of card.files)
+    if (file.startsWith("evaluations/") && file.endsWith(".json"))
+      impact.references.push(`content/benchmarks/${id}/${file}`);
   return { card, impact: { ...impact, directory: `content/benchmarks/${id}`, files: card.files } };
 }
 

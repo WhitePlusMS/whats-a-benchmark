@@ -6,10 +6,12 @@ const route = useRoute();
 defineProps<{
   active: DetailSection;
   allShown: boolean;
+  hasResults?: boolean;
 }>();
 defineEmits<{ toggle: [] }>();
 const labels = {
   samples: "站内案例",
+  results: "评测成绩",
   "sample-access": "样例获取",
   score: "评分解读",
   data: "数据与来源",
@@ -18,7 +20,7 @@ const labels = {
 <template>
   <nav class="detail-nav" aria-label="详情导航">
     <RouterLink
-      v-for="id in sections"
+      v-for="id in sections.filter(key => key !== 'results' || hasResults)"
       :key="id"
       :to="{ path: route.path, query: route.query, hash: '#' + id }"
       custom

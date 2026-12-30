@@ -79,53 +79,91 @@ watch(
 </template>
 
 <style scoped>
+/* 容器和图像分别定宽高，避免 flex 方向改变标识尺寸。 */
 .publisher-marks {
+  --mark-size: 26px;
+  --image-size: 22px;
+  --wide-width: 52px;
+  --mark-gap: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  flex-wrap: wrap;
+  gap: var(--mark-gap);
+  min-height: var(--mark-size);
   min-width: 0;
   max-width: 100%;
+}
+.publisher-marks.large {
+  --mark-size: 54px;
+  --image-size: 48px;
+  --wide-width: 84px;
+  --mark-gap: 8px;
+  flex-wrap: nowrap;
+}
+@media (max-width: 600px) {
+  .publisher-marks.large {
+    --mark-size: 40px;
+    --image-size: 36px;
+    --mark-gap: 4px;
+  }
+}
+:global(.list-view .publisher-marks) {
+  --wide-width: 44px;
+  --wide-height: 44px;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
 }
 .publisher-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  flex: none;
+  width: var(--mark-size);
+  height: var(--mark-size);
   background: white;
+}
+.publisher-marks:not(.large) .publisher-logo {
+  border-radius: 5px;
+}
+.publisher-logo:is(.wide, .wordmark) {
+  width: var(--wide-width);
+  height: var(--wide-height, var(--mark-size));
+  --image-width: calc(100% - 4px);
+}
+.large .publisher-logo.wordmark {
+  width: 148px;
+  height: 56px;
+  --image-width: 132px;
+  --image-size: 48px;
 }
 .publisher-logo img {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: var(--image-width, var(--image-size));
+  height: var(--image-size);
   object-fit: contain;
 }
-/* 官方 LlamaIndex 小版标识，保留至少四分之一图标宽度的周边留白。 */
-.publisher-marks .publisher-logo.inset img {
+/* 保留品牌字典指定的安全留白。 */
+.publisher-logo.inset img {
   width: 60%;
   height: 60%;
 }
-/* 官方要求深色底，且四周留白至少等于标识高度。 */
-.publisher-marks .publisher-logo.compact img {
+.publisher-logo.compact img {
   width: 33%;
   height: 33%;
 }
-.publisher-logo.is-fallback {
+.publisher-marks .publisher-logo.is-fallback {
+  width: auto;
   height: auto;
-  min-height: 44px;
+  min-height: var(--mark-size);
+  flex: 0 1 auto;
   background: transparent;
 }
-/* 横向标识在详情页和移动端也保持横向尺寸，避免被large规则覆盖。 */
-.publisher-logo.wide,
-.large .publisher-logo.wide {
-  width: 84px;
-  flex-basis: 84px;
-}
-.publisher-logo.wide img,
-.large .publisher-logo.wide img {
-  width: 80px;
+@container score-card (max-width: 239px) {
+  .publisher-logo + .publisher-logo:not(.wide, .wordmark) {
+    margin-left: -7px;
+    outline: 2px solid var(--surface);
+  }
 }
 .publisher-name {
   /* 文字占位使用主题色的半透明玻璃底，柔化边缘并透出后方背景。 */
@@ -142,54 +180,19 @@ watch(
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.large .publisher-logo {
-  width: 54px;
-  height: 54px;
-  flex-basis: 54px;
-}
-.large .publisher-logo img {
-  width: 48px;
-  height: 48px;
-}
 .large .publisher-name {
   max-width: 110px;
 }
-/* 腾讯媒体资源原 PNG 含透明边。保留至少 22px 的可见字高和半个字高的留白。 */
-.publisher-marks .publisher-logo.wordmark:not(.is-fallback) {
-  width: 148px;
-  height: 56px;
-  flex: none;
+.publisher-marks:not(.large) .publisher-name {
+  backdrop-filter: none;
+  box-shadow: none;
+  background: var(--surface-sunken);
+  border-color: var(--border);
+  font-size: 11px;
 }
-.publisher-marks
-  .publisher-logo.wordmark:not(.is-fallback)
-  img {
-  width: 132px;
-  height: auto;
+/* 列表另有发布方文字，加载失败时不重复占位。 */
+:global(.list-view .publisher-marks > :is(.publisher-name, .is-fallback)),
+:global(.list-view .publisher-marks:not(:has(> .publisher-logo:not(.is-fallback)))) {
+  display: none;
 }
-:global(.list-view .publisher-marks) {
-  flex-direction: column;
-  align-items: flex-start;
-}
-:global(.list-view .publisher-logo.wide) {
-  width: 44px;
-  flex-basis: 44px;
-}
-:global(.list-view .publisher-logo.wide img) {
-  width: 44px;
-}
-@media (max-width: 600px) {
-  .large {
-    gap: 4px;
-  }
-  .large .publisher-logo {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-  }
-  .large .publisher-logo img {
-    width: 36px;
-    height: 36px;
-  }
-}
-
 </style>
