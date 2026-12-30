@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实 17 份论文成绩的版本日期
+
+- content/benchmarks 下 CALVIN、ClawGym、DAVIS、FLORES 等 16 张卡片的 17 份 evaluations 固定 arXiv 论文版本与表格位置，按对应版本记录 publishedAt，保留页码。核对论文版本历史、表格与模型时间，逐文件断言成绩行未变。此日期仅表示所引版本。
+
 ## 2026-12-30 · 原表选择器使用短标题并区分选择数量
 
 - src/preview/scores.ts 统一选择简名、模型卡名称、分项和来源日期，重名仅追加角色，详情完整定位保留在来源链接；ScoreBoard.vue 适配窄屏换行并标明已选数量。MODEL_SCORE_STANDARD.md 记录可选 name。Terminal-Bench、DataAnalyticsBench、AMI、BEHAVIOR、Build-a-Chip、RBench 与 τ² 的 36 份披露补充明确短标题。全量 114 张多表卡、106730 个展示位置无同指标选项重名，类型检查通过。
