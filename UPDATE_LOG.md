@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 复核 B 组模型卡与公开推理案例
+
+- content/benchmarks 下的 agentehr-bench conceptual-reasoning-index。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。交叉核实 Common 和 Rare 的 F1 指标及 setting030 两行评分。
+
 ## 2026-12-30 · 复核 A 组三份媒体与文档原始记录
 
 - content/benchmarks 下的 omni-extract-bench robocasa robovqa simpler。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对 Omni 30 页和标注、Simpler 两份视频、RoboCasa 片段首尾及 RoboVQA 元数据，保留授权和分片规模缺口。
