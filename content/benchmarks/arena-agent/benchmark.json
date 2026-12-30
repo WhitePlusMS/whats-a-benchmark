@@ -17,7 +17,7 @@
   "year": 2026,
   "releaseDate": "2026-06-04",
   "verifiedAt": "2026-12-13",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-30",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -130,8 +130,6 @@
     ],
     "scoring": [
       "s6",
-      "s5",
-      "s11",
       "s15"
     ]
   },
@@ -151,7 +149,7 @@
       "status": "unknown",
       "refs": [
         "s8",
-        "s9",
+        "s2",
         "s12"
       ]
     },
@@ -159,10 +157,8 @@
       "status": "local",
       "url": "https://arena.ai/agent",
       "refs": [
-        "s5",
-        "s7",
-        "s12",
-        "s3"
+        "s3",
+        "s12"
       ]
     }
   },
@@ -198,12 +194,12 @@
       "instructions": {
         "input": "真实用户任务、上下文和Agent Mode可用工具；不是固定合成题包。",
         "output": "执行轨迹、交付结果与用户确认/反馈。",
-        "environment": "随机路由的单线程多轮Agent Mode；当前评估orchestrator，不把子代理或整个harness的因果效应全部归给它。"
+        "environment": "Agent Mode 在新会话中分配负责协调工具的模型。首发方法考察编排模型，不把整个工具环境的表现等同于单个子代理效果。"
       },
       "dataset": {
         "summary": "官方持续发布模型级汇总和历史快照，另有 Agent Arena 10k 会话子集。",
         "scale": [
-          "综合指数的四项输入为 Task Completion、Praise vs Complaint、Steerability 和 Tool Use。工具使用一项细分为六个信号。",
+          "四项信号为任务完成、用户满意度、可引导性与工具使用。工具使用再细分为六项。",
           "固定数据文件包含发布日期为 2026-11-22 的 69 条 overall 模型汇总记录，不是 69 条原始会话。"
         ],
         "splits": [
@@ -214,7 +210,7 @@
         ],
         "files": [
           "官方数据集提供按榜单和信号组织的 Parquet 快照，不含完整会话或附件。",
-          "10k 的 outcomes 分片有 160,092 条结果记录。同一会话可有多条结果。另有 300 条筛选出的 Alignment 问题，不用于估计总体错误率。"
+          "10k 数据集的 outcomes 分片有 160,092 行结果记录。另行发布的 Alignment 数据集选取了 300 个已确认的失误案例，不能据此估计总体错误率。"
         ]
       },
       "requirements": [
@@ -222,7 +218,7 @@
         "可从 10k 数据卡查看公开子集。其覆盖范围与全流量榜单不同。"
       ],
       "reuse": {
-        "license": "公开leaderboard-dataset声明CC BY4.0；原始会话/附件/模型输出不由此一并获许可。",
+        "license": "汇总榜标注 CC BY 4.0。10k 对用户提示标注 CC BY 4.0，模型输出另按提供商条款。",
         "scope": "中文转述方法和匿名案例，仅摘录官方摘要首句，不转载附件、对话或作品。",
         "boundaries": [
           "公开榜单与汇总数据不等于原始任务已公开；模型许可列也不是评测数据许可。"
@@ -230,8 +226,8 @@
       },
       "examples": "保留匿名任务摘要。10k 分片的零基第 21 行为 task_outcome_explicit，标注 success、1.0。该行只用于解释字段，与下方租约示例无对应关系。 Arena 公告另公开介绍一次匿名任务：用户提交 57 页 PDF 账册并要求 Excel 工作簿，智能体重建 1,039 条记录，并回渲染工作簿与原页核对。公告仅发布这段案例经过。",
       "scoring": {
-        "name": "Agent Arena Index（锚定模型的综合指数）",
-        "description": "2026-11-18 官方说明：综合指数和信号分锚定一组已确立的模型；信号可切换为原始成功率。综合指数不是单题通过率，也不是 Bradley–Terry 评分。历史首发方法的净改善分与当前显示口径需分别引用。 2026 年 12 月，Tool Use 替换 Bash Reliability，在综合指数中的权重不变。六个信号里文件写入与管理、读取效率权重最高，进程控制最低。公告未给出精确系数。"
+        "name": "Agent Arena Index（综合指数）",
+        "description": "综合任务完成、用户满意度、可引导性和工具使用信号，分数越高越好。2026 年 12 月，工具使用替换 Bash Reliability，总权重不变。六项工具信号中，文件写入与管理、读取效率权重最高，进程控制最低。"
       },
       "limits": [
         {

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "arena-agent",
   "reviewedAt": "",
-  "contentSha256": "c787c1e4c87f8a5528bf50708e11de27d25467db242fc5aad237afac5e45dd69",
+  "contentSha256": "949e1cc19b433ea5b79bca5d03492f5cc02e6d89714f9f5be7031020a7fc97bf",
   "results": [
     {
       "field": "officialDefinition",
@@ -27,31 +27,34 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "真实用户任务、上下文和Agent Mode可用工具；不是固定合成题包。",
         "output": "执行轨迹、交付结果与用户确认/反馈。",
-        "environment": "随机路由的单线程多轮Agent Mode；当前评估orchestrator，不把子代理或整个harness的因果效应全部归给它。",
+        "environment": "Agent Mode 在新会话中分配负责协调工具的模型。首发方法考察编排模型，不把整个工具环境的表现等同于单个子代理效果。",
         "sourceUrls": [
           "https://arena.ai/blog/agent-arena-methodology",
           "https://help.arena.ai/articles/5432423882-how-to-use-agent-mode"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · taskContract、dataProfile.files",
-        "finding": "初审线索，原链接或范围待复核。真实Agent Mode任务、工具轨迹和反馈符合官方定义；10k数据集实际含完整会话、工具结果及工作区文件，卡片称其不含完整会话或附件与官方发布说明冲突。"
+        "location": "Agent Arena Methodology 的 causal tracing 和 orchestrator 说明；How to Use Agent Mode 的工具、文件上传和任务反馈步骤。",
+        "finding": "用户提交实际需求及可选文件，模型可调用工具、请求澄清和交付结果，用户可反馈或要求继续。首发榜的比较对象为编排模型。"
       },
-      "evidence": [],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "evidence": [
+        "https://arena.ai/blog/agent-arena-methodology",
+        "https://help.arena.ai/articles/5432423882-how-to-use-agent-mode"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "官方持续发布模型级汇总和历史快照，另有 Agent Arena 10k 会话子集。",
         "disclosure": "partial",
         "scale": [
-          "综合指数的四项输入为 Task Completion、Praise vs Complaint、Steerability 和 Tool Use。工具使用一项细分为六个信号。",
+          "四项信号为任务完成、用户满意度、可引导性与工具使用。工具使用再细分为六项。",
           "固定数据文件包含发布日期为 2026-11-22 的 69 条 overall 模型汇总记录，不是 69 条原始会话。"
         ],
         "splits": [
@@ -62,7 +65,7 @@
         ],
         "files": [
           "官方数据集提供按榜单和信号组织的 Parquet 快照，不含完整会话或附件。",
-          "10k 的 outcomes 分片有 160,092 条结果记录。同一会话可有多条结果。另有 300 条筛选出的 Alignment 问题，不用于估计总体错误率。"
+          "10k 数据集的 outcomes 分片有 160,092 行结果记录。另行发布的 Alignment 数据集选取了 300 个已确认的失误案例，不能据此估计总体错误率。"
         ],
         "sourceUrls": [
           "https://arena.ai/blog/agent-arena-paper",
@@ -75,14 +78,26 @@
         ]
       },
       "observed": {
-        "location": "计数 · 固定数据文件 · rows",
-        "finding": "按文件独立统计 rows = 69",
-        "scaleNumbers": []
+        "location": "Agent Arena Signals 的 Indexes；新工具信号公告；87a0ab6f 的 agent/latest；98b397ac 的 outcomes 分片；Agent Arena 数据发布说明。",
+        "finding": "逐列确认 69 行均为 overall、日期 2026-11-22，含分数、上下界及会话计数。10k 的 outcomes 实读 160,092 行，独立的 Alignment 选录 300 个案例。四个信号和六个工具子项按更新后的公告呈现。",
+        "scaleNumbers": [
+          "2026",
+          "11",
+          "22",
+          "69",
+          "69"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet"
+        "https://arena.ai/blog/agent-arena-paper",
+        "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+        "https://arena.ai/resources/agent-arena-signals",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet",
+        "https://arena.ai/blog/new-tool-use-signals"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -116,70 +131,71 @@
       "status": "insufficient",
       "claim": {
         "status": "unknown",
-        "license": "公开leaderboard-dataset声明CC BY4.0；原始会话/附件/模型输出不由此一并获许可。",
+        "license": "汇总榜标注 CC BY 4.0。10k 对用户提示标注 CC BY 4.0，模型输出另按提供商条款。",
         "scope": "中文转述方法和匿名案例，仅摘录官方摘要首句，不转载附件、对话或作品。",
         "boundaries": [
           "公开榜单与汇总数据不等于原始任务已公开；模型许可列也不是评测数据许可。"
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
-          "https://arena.ai/how-it-works",
+          "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/README.md",
           "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories"
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "不含完整会话或附件指 leaderboard-dataset 的模型级快照。10k 会话数据是卡片另列的数据集，官方发布说明包含会话、工具结果和工作区文件，outcomes 的 160,092 条是标签。对固定 Parquet 仅读模型级元数据，核实共 69 行，发布日期列唯一值为 2026-11-22。primary 的 higher 适用于综合指数，官方也明确 Alignment Index 越高越好，其原始失败率越低越好。现卡已标注各时期口径，官方匿名租约摘要可对照，汇总数据许可不能代替会话附件或模型输出的权利依据。"
+        "location": "leaderboard-dataset 的 license；Agent Arena 10k 数据卡第 141–143 行；多模态指数公告的 scanned lease 示例。",
+        "finding": "汇总榜及 10k 用户提示标为 CC BY 4.0，模型输出另按供应方条款。站内英文摘录来自公告中的任务概述，不是 10k 数据行。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/4ca698d9bb5780db156459679d5c7e6dff4edbd3/README.md",
+        "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/README.md",
         "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "数据集许可不能直接用于公告正文，尚未查到覆盖这句英文任务概述的明确转载许可。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "保留匿名任务摘要。10k 分片的零基第 21 行为 task_outcome_explicit，标注 success、1.0。该行只用于解释字段，与下方租约示例无对应关系。 Arena 公告另公开介绍一次匿名任务：用户提交 57 页 PDF 账册并要求 Excel 工作簿，智能体重建 1,039 条记录，并回渲染工作簿与原页核对。公告仅发布这段案例经过。",
         "url": "https://arena.ai/agent",
         "sourceUrls": [
-          "https://arena.ai/blog/agent-arena-methodology",
-          "https://help.arena.ai/articles/5432423882-how-to-use-agent-mode",
-          "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories",
-          "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet"
+          "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet",
+          "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories"
         ]
       },
       "observed": {
-        "location": "Agent Arena · sampleAccess",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "98b397ac 的 outcomes/train-00000.parquet 零基行 21；多模态指数公告 Document 的账册和租约两例。",
+        "finding": "第 21 行实读 task_outcome_explicit、success、1.0。公告另列 57 页账册重建 1,039 条及渲染核对的经过；17 页扫描租约案例的首句与站内节选一致，未将分片结果配给租约。"
       },
-      "evidence": [],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "evidence": [
+        "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k/blob/98b397aca56e6214c37f9c3c86c359be25511136/data/outcomes/train-00000.parquet",
+        "https://arena.ai/blog/introducing-the-multimodal-index-and-occupational-categories"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "name": "Agent Arena Index（锚定模型的综合指数）",
-        "description": "2026-11-18 官方说明：综合指数和信号分锚定一组已确立的模型；信号可切换为原始成功率。综合指数不是单题通过率，也不是 Bradley–Terry 评分。历史首发方法的净改善分与当前显示口径需分别引用。 2026 年 12 月，Tool Use 替换 Bash Reliability，在综合指数中的权重不变。六个信号里文件写入与管理、读取效率权重最高，进程控制最低。公告未给出精确系数。",
+        "name": "Agent Arena Index（综合指数）",
+        "description": "综合任务完成、用户满意度、可引导性和工具使用信号，分数越高越好。2026 年 12 月，工具使用替换 Bash Reliability，总权重不变。六项工具信号中，文件写入与管理、读取效率权重最高，进程控制最低。",
         "direction": "higher",
         "sourceUrls": [
           "https://arena.ai/resources/agent-arena-signals",
-          "https://arena.ai/blog/agent-arena-methodology",
-          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/agent/latest-00000-of-00001.parquet",
           "https://arena.ai/blog/new-tool-use-signals"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · metric.direction、metric.description",
-        "finding": "指数锚定既定模型，原始信号率可切换；能力信号越高越好。对齐失败率越低越好，因此笼统写direction=higher会误导；工具指数六信号及权重描述获官方支持。"
+        "location": "Agent Arena Signals 的 Agent Arena Index；2026 年 12 月 16 日工具信号公告第 68–69、129、139–145 行。",
+        "finding": "官方列出四项综合信号，工具部分由六项加权。更新保留工具部分总权重；文件管理和读取效率最高，进程控制最低。操作错误率降低对应得分提升。"
       },
       "evidence": [
         "https://arena.ai/resources/agent-arena-signals",
         "https://arena.ai/blog/new-tool-use-signals"
       ],
-      "reason": "当前指数说明将第二项称为 User Satisfaction。卡片中的 Praise vs Complaint 需注明对应的历史版本，避免混用不同日期的指标名。"
+      "reason": null
     }
   ]
 }

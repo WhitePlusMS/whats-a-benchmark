@@ -1,7 +1,7 @@
 {
   "benchmarkId": "arena-hard-v2",
   "reviewedAt": "",
-  "contentSha256": "945187e0a068932517010dcc5509b13b32a796615bd24773a5d63aa4c4682e5b",
+  "contentSha256": "74f2e9c9245bf325bfb5c8d670f7b81b1e9ccb86aad5599159ed368e98a10a8f",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,7 +24,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "被测模型接收用户提示。参考模型的回答不随题输入，而是在评分时与被测回答一起交给裁判。",
         "output": "被测模型提交回答；裁判对两种展示顺序分别判胜、负或平局，并区分轻微与明显优势。",
@@ -37,13 +37,16 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · gen_judgment.py：pairwise_judgment；配置文件不可访问",
-        "finding": "官方固定脚本将题目、基线回答和被测回答交给成对裁判；但卡片所列两类基线及 GPT-4.1 默认配置未能从已访问文件核实。"
+        "location": "Arena-OSS 提交 48e797c1 的 utils/judge_utils.py 第 5–18 行、gen_judgment.py 第 90–113 行及 config/arena-hard-v2.0.yaml。",
+        "finding": "固定配置启用 gpt-4.1；困难题基线为 o3-mini-2025-01-31，创作题为 gemini-2.0-flash-001。裁判接收问题和两个回答，并交换展示顺序，以方向和优势强度判定。"
       },
       "evidence": [
-        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/gen_judgment.py"
+        "https://github.com/lmarena/arena-hard-auto#about",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/utils/judge_utils.py",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/gen_judgment.py",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/config/arena-hard-v2.0.yaml"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -115,50 +118,53 @@
       "claim": {
         "status": "restricted",
         "license": "仓库与 Hugging Face 数据集标注 Apache-2.0；提示源自用户查询，公开许可不解决上游对话内容的权利问题。",
-        "scope": "仅保留所选公开任务/字段/必要原文片段及本站解析，具体范围见每条说明；没有据此取得完整题库、第三方附件或模型输出的统一再发布权。",
+        "scope": "本站展示四条创作任务的记录和一段编程提示，另列一组换位判定。",
         "boundaries": [
-          "未经上游权利核验，不将用户提示或模型输出作为公开再发布样例。",
-          "Leaderboard 与结果文件应注明数据集和模型版本。"
+          "用户原始提问及其中引用的第三方材料还需分别核对授权。",
+          "引用结果时注明数据集与模型版本。"
         ],
         "sourceUrls": [
           "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE",
-          "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto"
+          "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto",
+          "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "代码仓库 LICENSE、HF 卡 License、问题文件第 1、503、507、510、695 行。",
+        "finding": "项目和数据集均标注 Apache-2.0。第一条编程提示引用 Advent of Code，其余四条是用户创作请求。"
       },
       "evidence": [
-        "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE"
+        "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE",
+        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto",
+        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "未找到分别覆盖原始用户提示与其引用的第三方编程材料的授权依据。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "五条同版真实提示保留；歌词案例另附一组换位盲评结果，并直达同 UID 两份回答和裁判文件。",
+        "reason": "站内展示四条创作任务和一段编程任务提示。歌词任务附同一 UID 的两次换位判定及原文件链接。",
         "url": "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
         "sourceUrls": [
           "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
-          "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto",
-          "https://github.com/lmarena/arena-hard-auto/blob/main/LICENSE"
+          "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_judgment/gpt-4.1/gpt-4.1-mini.jsonl#L475"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 128 字符附近 · Preview",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "固定版本 15f3746e 的 question.jsonl 第 1、503、507、510、695 行；gpt-4.1/gpt-4.1-mini.jsonl 第 475 行。",
+        "finding": "第一条原始提示是第 1 行的节选，其余四条与原始记录逐字段相同。UID 9f74a2159faa4c94 的两次裁判分数分别为 A>B、B>A。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto"
+        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/resolve/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/question.jsonl",
+        "https://huggingface.co/datasets/lmarena-ai/arena-hard-auto/blob/15f3746e21432264ce9b453999bde4f3c946d2e6/data/arena-hard-v2.0/model_judgment/gpt-4.1/gpt-4.1-mini.jsonl#L475"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "LLM-judge preference win rate",
         "description": "剔除任一顺序缺判定的记录；平局计半，明显胜负默认按三个结果计入。启用风格控制时用 Bradley–Terry 拟合；分数是相对基线的偏好，不是正确率或真人投票。",
@@ -170,13 +176,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README：About、Leaderboard；show_result.py",
-        "finding": "已核实官方采用自动裁判近似人类偏好且有不同 judge 配置；双顺序、平局计半、三档计权及风格控制计算细节未能从可读源码片段完整确认。"
+        "location": "48e797c1 的 show_result.py 第 12、31–54、96 行和 print_leaderboard_with_style_features。",
+        "finding": "任一方向缺判定即剔除。平局映射 0.5，明显胜负按默认权重 3 展开，首轮反向后合并。风格控制分支使用 bt 损失，榜单按相对胜率降序排列。"
       },
       "evidence": [
-        "https://github.com/lmarena/arena-hard-auto#about"
+        "https://github.com/lmarena/arena-hard-auto#about",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/show_result.py",
+        "https://github.com/Arena-OSS/arena-hard-auto/blob/48e797c1eea94d4307f4fe2af00cc2e21cbfd10f/README.md#leaderboard"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }
