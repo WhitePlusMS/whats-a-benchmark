@@ -241,7 +241,7 @@ export async function loadContent(
   for (const [id, { memberSample }] of caseStudies) {
     if (!memberSample) continue;
     const { benchmarkId, sampleId } = memberSample;
-    const target = entries.find(entry => entry.id === benchmarkId);
+    const target = authorEntries.find(entry => entry.id === benchmarkId);
     checkReference(
       id !== benchmarkId && publishedIds.has(benchmarkId) &&
         !!target?.sampleSet?.samples.some(sample => sample.id === sampleId),
@@ -284,7 +284,6 @@ export async function loadContent(
   }
   return workspace;
 }
-
 
 // 只收紧发布副本，编辑原件及核验指纹保持不变。
 export function reviewedPublication(entry: ContentEntry, pending?: readonly string[]): ContentEntry {
@@ -367,10 +366,16 @@ export function publicProjection(
   workspace: ContentWorkspace,
   inclusionDates: ReadonlyMap<string, string> = new Map(),
 ) {
-    const catalog = workspace.entries.map(({ sampleSet, ...entry }) => ({
+  const studies = new Map(workspace.caseStudies);
+  for (const [id, { memberSample, ...study }] of studies) {
+    if (!memberSample) continue;
+    const target = workspace.entries.find(entry => entry.id === memberSample.benchmarkId);
+    if (target?.sampleAccess.status === "license-pending") studies.set(id, study);
+  }
+  const catalog = workspace.entries.map(({ sampleSet, ...entry }) => ({
       ...entry,
       includedOn: inclusionDates.get(entry.id),
-      ...(workspace.caseStudies?.has(entry.id) && { caseStudy: workspace.caseStudies.get(entry.id) }),
+      ...(studies.has(entry.id) && { caseStudy: studies.get(entry.id) }),
       sampleCount: sampleSet?.samples.length || 0,
     }));
   const brandIds = new Set(

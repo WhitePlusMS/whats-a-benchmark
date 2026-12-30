@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 避免组合案例指向待核附件
+
+- scripts/content-pipeline.ts 在原件层检查案例成员存在性，公开目录暂时省略指向许可待核样例的链接。保留案例解读和编辑引用，原件缺失仍会报错。
+
 ## 2026-12-30 · 按来源复核 B13 组七张评测卡片
 
 - content/benchmarks 下的 armbench b3-agent-security behavior-1k benchcad bigym colosseum crit-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对仿真数据及轨迹，保留 BEHAVIOR-1K 画面和技能标注及 Colosseum 轨迹对应待核。
