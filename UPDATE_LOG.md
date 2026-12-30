@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 清理中文维护指引
+
+- README_ZH.md 移除旧名单和摘要更新步骤，改为逐字段核查、同步日期和待核材料的发布规则。
+
 ## 2026-12-30 · 修复 RoboDojo 实例来源并纠正 CREF 归档许可
 
 - content/benchmarks 下的 cref-live robodojo。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。两张卡同步检查 samples.json。RoboDojo 引用改至实读的同一回合官方修订。CREF 区分美国劳工统计局原数据与预测归档自定义条款，移除未证实的 CC BY 4.0，许可和原始预测仍待核实。
