@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核查 A3 组七项评测的题量与公开样例
+
+- content/benchmarks 下的 realdocbench riemann-bench scicode-verified simplebench speech-agent-arena speed-bench sugarcrepe。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 RealDoc 文件实数与自述差异，核对 SPEED-Bench 两个分片及 SugarCrepe 七份原表。
+
 ## 2026-12-30 · 核查 C3 组数学、语音及浏览器评测
 
 - content/benchmarks 下的 u-math vals-finance-index video-mme-v2 voice-code-bench vstar-bench webarena-verified xdev-bench-hard。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实核 U-MATH 的 1100 行、VoiceCodeBench 录音及实体数量，核查 WebArena 两份清单等，七份记录通过。
