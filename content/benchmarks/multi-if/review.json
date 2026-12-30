@@ -1,7 +1,7 @@
 {
   "benchmarkId": "multi-if",
-  "reviewedAt": "",
-  "contentSha256": "da67544216e9822b0ccc4e506f5128d4ef55affe77f40bbb75d50610047c1d23",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "0db26f3cc18202456a72b5dd9f629649a386e4ff0fad4be34574904bfae99296",
   "results": [
     {
       "field": "officialDefinition",
@@ -49,7 +49,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "官方固定 CSV 含 4,501 条三轮对话，覆盖八种语言。",
         "disclosure": "complete",
@@ -87,15 +87,24 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据统计；split",
-        "finding": "论文确认 4,501 条、八种语言；HF 页面显示 train 4.5k 行。卡片所列逐语言计数与“固定 CSV”未在已核原文处逐项确认。",
-        "scaleNumbers": []
+        "location": "固定版 CSV 按 language 计数和 Viewer 返回字段",
+        "finding": "4501 行，英 909、法 548、印地 542、葡 524、西 516、俄 515、意 493、中 454。三轮提示与约束分列，Viewer 的 train 是托管标签。",
+        "scaleNumbers": [
+          "909",
+          "548",
+          "542",
+          "524",
+          "516",
+          "515",
+          "493",
+          "454"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/facebook/Multi-IF",
-        "https://arxiv.org/html/2410.15553v1"
+        "https://datasets-server.huggingface.co/rows?dataset=facebook%2FMulti-IF&config=default&split=train&offset=0&length=1",
+        "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -126,7 +135,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "CC BY-NC 2.0（官方数据卡）；署名 Meta / Facebook Research Multi-IF。",
@@ -142,18 +151,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · 样例；复用许可",
-        "finding": "示例记录可在官方 HF Viewer 看到；数据卡标 CC BY-NC 2.0，代码仓库另为 Apache-2.0。案例上游素材权利及指定 CSV 行号未由已核页面单独证实。"
+        "location": "Meta 数据卡、代码仓库及 CC 条款",
+        "finding": "数据卡为 CC BY-NC 2.0，代码仓库 Apache 2.0，样例提供数据来源及非商业条件。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/facebook/Multi-IF",
         "https://github.com/facebookresearch/Multi-IF",
-        "https://huggingface.co/datasets/facebook/Multi-IF"
+        "https://creativecommons.org/licenses/by-nc/2.0/"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "两条同一固定数据版的三轮记录分别展示英语、中文：每轮精确提示以及累积约束。",
@@ -164,11 +174,13 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · multi-if / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "固定版 CSV 按 key 查找",
+        "finding": "核对 1019:16:en 和 1001:10:zh 三轮提示和各轮约束，分别对应英文与中文记录。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/facebook/Multi-IF/blob/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

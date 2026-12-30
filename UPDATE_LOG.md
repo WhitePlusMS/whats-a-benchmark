@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B5 组七张评测卡片
+
+- content/benchmarks 下的 mmau mmlu-redux-2-0 multi-if musique ocr-reasoning ocrbench-v2 openeqa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 MMLU-Redux、Multi-IF、MuSiQue 和 OCR 等原始记录及 OpenEQA 脚本。保留 OCRBench v2 研究用途限制。
+
 ## 2026-12-30 · 按来源复核 D4 组七张评测卡片
 
 - content/benchmarks 下的 harvey-lab hlab-vals-v1-1 hle hyper-tau-bench jev-decision-index ko-gdpval legalbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实查五份外层任务配置、韩语论文图表、两套法律数据划分与指数说明。保留 HLE 旧版题量与示例、Contract QA 复用范围缺口。
