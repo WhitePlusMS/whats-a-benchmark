@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 B2 组题集版本及原始许可
+
+- content/benchmarks 下的 ifmtbench imo-answerbench into-the-unknown linuxarena liveclawbench mathvision mathvista。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 LinuxArena 定位、MathVision 竞赛题许可及 MathVista 上游许可不一致三项缺口，未改样例。
+
 ## 2026-12-30 · 核对 A1 组七张卡片的原始方法与数据
 
 - content/benchmarks 下的 agents-last-exam autoform-hard beyondarena bi-dexhands chaos-bench-ocr chinese-ecomqa compmat-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 150 个收录任务与 122 项活动任务，核对划分、任务代码及奖励文件等。

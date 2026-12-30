@@ -1,13 +1,13 @@
 {
   "benchmarkId": "mathvista",
   "reviewedAt": "",
-  "contentSha256": "2eb05e26adcc12064e948a61d1bb5bbe8f5ccfb6e766964c78fd264b944fdb70",
+  "contentSha256": "ea062dc6350c2c715fbddcd7941288b618da1d429c0e72cd118a601e831d84a1",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "summary": "题目取自数学与视觉问答数据集，配图多为拼图和函数图；给 AI 图和问题，让它算出结果或选出选项，按对错计分。",
+        "summary": "模型结合图像回答数学问题，按题目要求选择选项或给出数值等答案。",
         "task": "依据图像和问题作答，可为多项选择或自由回答；部分任务提供选项、单位或精度要求。",
         "sourceUrls": [
           "https://mathvista.github.io/",
@@ -15,13 +15,14 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Leaderboard / Accuracy scores",
-        "finding": "项目页按数学推理与视觉上下文类型列准确率，并区分使用代码的 PoT 和其他运行方案。"
+        "location": "MathVista 官网基准介绍及作者仓库数据格式中的 question_type、choices、unit、precision",
+        "finding": "任务结合图像与数学问题，可采用选择或自由回答。数据格式对选项、答案单位和小数精度分别设字段。"
       },
       "evidence": [
-        "https://mathvista.github.io/"
+        "https://mathvista.github.io/",
+        "https://github.com/lupantech/MathVista"
       ],
-      "reason": "论文举例包括拼图和函数图，不能直接推断二者占多数。"
+      "reason": null
     },
     {
       "field": "taskContract",
@@ -112,7 +113,7 @@
       "status": "insufficient",
       "claim": {
         "status": "permitted",
-        "license": "MathVista 新增数据及整理贡献为 CC BY-SA 4.0；CLEVR-Math 场景图按上游数据卡的 CC BY 4.0 署名。",
+        "license": "MathVista 新增贡献采用 CC BY-SA 4.0。CLEVR-Math 的元数据标记 CC BY 4.0，但正文写有 Share Alike，具体条款待核。",
         "scope": "五条公开题目与标注；同题图限 CLEVR-Math pid 4 及 MathVista 作者新建的 FunctionQA pid 23。",
         "boundaries": [
           "TextVQA行缺少原始OpenImages/Flickr逐图作者映射，GeoQA+未取得明确图像许可，SciBench图片亦未镜像。",
@@ -128,13 +129,16 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1199",
-        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "MathVista 数据卡 License、CLEVR-Math 数据卡 License 与 BibTeX、CC BY 和 BY-SA 4.0 条款",
+        "finding": "MathVista 的新增贡献含 FunctionQA，按 CC BY-SA 4.0 发布，禁止作为训练集。CLEVR-Math 元数据写 cc-by-4.0，正文和 BibTeX 却写 Share Alike。两类表述不能互相替代。"
       },
       "evidence": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://huggingface.co/datasets/AI4Math/MathVista#license",
+        "https://huggingface.co/datasets/dali-does/clevr-math",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
       ],
-      "reason": "CLEVR-Math 数据卡的 YAML 和正文分别涉及 BY 和 BY-SA，尚缺对应 pid 4 的明确许可。"
+      "reason": "pid 4 的上游许可文字与标签不一致，须确认实际适用条件。其余第三方原题的再发布授权也未逐项核实。"
     },
     {
       "field": "sampleAccess",
