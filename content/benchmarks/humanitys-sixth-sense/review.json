@@ -1,7 +1,7 @@
 {
   "benchmarkId": "humanitys-sixth-sense",
-  "reviewedAt": "",
-  "contentSha256": "bbbe96cf47c5a1073d1b4f4d62076bff32d88910028ea74ccf83b319e798955b",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "9fc8d7d8355150f163a02e023430475efd84a3623734faed2f291e8ad0d385e2",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "一张图片或一段无音轨的视频，以及一条英文问题；证据时间段属于参考标注，不是任务提示。",
         "output": "一段自然语言回答，没有固定格式要求，由 LLM 裁判对照标准逐条判定。",
@@ -37,17 +37,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方榜单第29–35、62–67行；固定提交数据卡不可访问",
-        "finding": "官方榜单确认图像/视频与人工问题、自由回答，并由 Claude-Opus-5 按 rubric 逐项判定；记录字段及证据时间段未核实。"
+        "location": "HSS 任务格式与 Scale 评测说明",
+        "finding": "图片或静音视频配问题，证据区间是参考数据。回答由裁判按逐条要求判断。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
         "https://labs.scale.com/leaderboard/hss"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "公开 522 条只含 test 的任务，每题配 1 至 7 条评分标准，另附 522 个媒体文件。",
         "disclosure": "complete",
@@ -69,14 +70,22 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 935 字符附近 · Tasks",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "固定数据卡任务统计和筛选流程",
+        "finding": "3466 个候选经三轮审核留下 522 项，288 张图、234 段视频，合计 723 条要求。",
+        "scaleNumbers": [
+          "522",
+          "288",
+          "234",
+          "723",
+          "3466",
+          "522",
+          "15.1"
+        ]
       },
       "evidence": [
         "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -102,7 +111,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "MIT（数据卡对 prompt、参考答案、评分标准与分类标注的授权）。",
@@ -116,13 +125,13 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 72",
-        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡 License",
+        "finding": "问题、答案、评分标准与分类采用 MIT，媒体另归原始权利方，本站仅链接。"
       },
       "evidence": [
         "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
@@ -150,23 +159,25 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Pass@1（单次作答通过率）",
         "description": "Claude Opus 5 逐条判定评分标准；一次作答满足全部标准才算通过。论文主表通常每题尝试三次，先求每题有效尝试的通过比例，再对 522 题等权平均。95% 置信区间按题重采样，同一题的尝试保留在一起。",
         "direction": "higher",
         "sourceUrls": [
-          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+          "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+          "https://labs.scale.com/leaderboard/hss"
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Scoring、Updates",
-        "finding": "固定数据卡 Scoring 指定 Opus 5 和全标准同时满足；论文审稿流水为 3,466→1,164→559→522，522/3,466≈15.06%，其中图片 288、视频 234。数据查看器首题一个评分标准，明确无人能在原地触及灯柱。"
+        "location": "作者评判说明与 Scale 榜单计分方法",
+        "finding": "Opus 5 逐条检查，全部通过才计分。对各题三次尝试的通过比例取平均，区间按任务聚类重采样。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md"
+        "https://huggingface.co/datasets/ScaleAI/HSS/blob/9add42c59783cdd0d5b871473374e59f05f2b3cb/README.md",
+        "https://labs.scale.com/leaderboard/hss"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

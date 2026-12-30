@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 B8 组七张评测卡片
+
+- content/benchmarks 下的 handbook-md humanitys-sixth-sense kora-v2 labbench2 legal-research-vals libero-dynamic libero-plus。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。法律样题原文与 LIBERO Plus 场景素材仍缺授权，另五张完成。
+
 ## 2026-12-30 · 按来源复核 A7 组七张评测卡片
 
 - content/benchmarks 下的 aishell-4 alfred alignbench analog-design-bench apex-agents autoformbench bankertoolbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实核语料许可差异、轨迹与视频、中文题目及银行任务权重等。
