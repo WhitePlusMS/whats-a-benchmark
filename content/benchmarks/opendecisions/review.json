@@ -1,7 +1,7 @@
 {
   "benchmarkId": "opendecisions",
-  "reviewedAt": "",
-  "contentSha256": "e12a109703c8ec66450d86a9295ef705084c1f9dea59908721d19555180d57c5",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "03cea8d4d654e1569c5d3270346d2f75d2b5d32393cafd71b02e5d86c30b79a2",
   "results": [
     {
       "field": "officialDefinition",
@@ -25,7 +25,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "一行一题的 JSON 对象：state 为输入文本或 JSON，question 含 type（choice、noul 即是/否、score 即有序档位）、instructions 与 criteria。",
         "output": "一个 JSONL 预测文件，每行 {\"id\": …, \"probs\": {…}}，choice 给每个 label 一个概率、是/否给 yes 与 no、score 给每个档位一个概率。",
@@ -36,17 +36,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 529 字符附近 · question",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据卡格式和 score.py",
+        "finding": "按 id 提交各标签概率，覆盖 choice、noul 与 score，脚本检查概率分布有效性。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "2,352 道 Jev 式决策题，构造成分对齐 JevBench v1.6 的题型、难度档、题族与语言，但不含 JevBench 的题。",
         "disclosure": "complete",
@@ -64,22 +65,41 @@
           "provenance 内逐条记来源与许可，panel 给出三个标注模型各自的答案、每选项平均概率与一致程度。"
         ],
         "files": [
-          "opendecisions.jsonl（4,931,936 字节，2,352 行）、score.py（11,463 字节）与 predict_letters.py 同仓发布。"
+          "opendecisions.jsonl 共 2,352 行，score.py 与 predict_letters.py 同仓发布。"
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
-          "https://huggingface.co/datasets/jgeuter/OpenDecisions"
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions",
+          "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 难度 443/407/581/921，语言 1842+510",
-        "finding": "固定数据卡按难度和语种列示这些统计；两种分组分别都加总为 2352。",
-        "scaleNumbers": []
+        "location": "opendecisions.jsonl 分组实计",
+        "finding": "2352 行，三题型分别 1178、586、588，四档 443、407、581、921。英语 1842，剩余 510；同时复算最大五个题族。",
+        "scaleNumbers": [
+          "2352",
+          "1178",
+          "586",
+          "588",
+          "443",
+          "407",
+          "581",
+          "921",
+          "1842",
+          "510",
+          "21",
+          "694",
+          "422",
+          "236",
+          "213",
+          "162"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -107,11 +127,11 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "数据 CC BY-SA 4.0（© 2026 Jonathan Geuter、Andrew Cheng、David Alvarez-Melis）；score.py 与 predict_letters.py 为 MIT。",
-        "scope": "仅展示官方数据文件中的两条安全样例，按 CC BY-SA 4.0 署名；不转载整个题库。",
+        "scope": "仅展示官方数据文件中的四条安全样例，按 CC BY-SA 4.0 署名；不转载整个题库。",
         "boundaries": [
           "ShareAlike：本站对该题原文的引用同样按 CC BY-SA 4.0 提供，转载或改编须署名、注明改动并沿用同一许可。",
           "310 条取自真实请求的题目沿用各自源许可（Chatbot Arena 55k 为 Apache-2.0、Dolly 为 CC BY-SA 3.0、GSM8K 与 MATH-500 为 MIT），由各条 provenance 逐条写明；示例所选题目不属这一类。",
@@ -124,17 +144,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 cc-by-sa-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡 Licence 与四条 provenance",
+        "finding": "四条均标注 CC BY-SA 4.0，未选取另有上游许可的真实用户请求，脚本许可另为 MIT。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md",
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示固定版 opendecisions.jsonl 的四条真实记录，覆盖 choice、calibration、noul（二元判断）与 score（等级计数）三种题型。",
@@ -146,17 +167,17 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1674 字符附近 · example",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "固定 JSONL 的四条 ID",
+        "finding": "四条 raw 均与完整记录逐对象相等，分别属于 llm_router、calibration 和两个 jaggedness 例。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/opendecisions.jsonl"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Capability（Intelligence 与 Calibration 的均值）",
         "description": "Capability 为 Intelligence 与 Calibration 的均值。Intelligence 将选择题和是非题按随机机会校正，有序题比较期望档位的误差，按难度 0.1／0.2／0.3／0.4 加权，再按题型等权。Calibration 中，选择题只看 hard 档的置信度校准；是非题校准 P(yes)；有序题结合置信度误差与有序概率误差。129 条精确分布题还单列总变差距离（TVD），不把这个 TVD 直接计入 Capability。",
@@ -167,13 +188,14 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 metric.description · 机会校正选择题，按 0.1、0.2、0.3、0.4 加权",
-        "finding": "固定 score.py 文档与常量列出权重、选择题机会校正公式和区分不同题型。"
+        "location": "score.py 与数据卡指标定义",
+        "finding": "Capability 是 Intelligence 与 Calibration 均值，分档加权并区分题型，129 项分布检查的 TVD 单列。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py"
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/score.py",
+        "https://huggingface.co/datasets/jgeuter/OpenDecisions/blob/ff0b640be2b72c7d06d9d656a34ad6eed79ec7fe/README.md"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

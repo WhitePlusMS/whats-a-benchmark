@@ -1,78 +1,91 @@
 {
   "benchmarkId": "rapidata-svg",
-  "reviewedAt": "",
-  "contentSha256": "241efc51fb8b8563d3d776c2918b5df49ba5d9bf8451948da672db9f3df1b9e6",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "6eea749abbffdec8308457a3ac915733e668a2a7553ab1485465283772e3e872",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "给 AI 一句画某物的提示，收下它写的 SVG 代码并渲染成图，由真人两两比较，看观感、画面干净和贴合提示。",
         "task": "从文本生成静态 SVG，匿名比较同一提示的渲染结果；不以自动图像分数替代真人判断。",
         "sourceUrls": [
-          "https://huggingface.co/datasets/Rapidata/svg-benchmark"
+          "https://huggingface.co/datasets/Rapidata/svg-benchmark",
+          "https://www.benchmark.ai/methodology",
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · benchmark.ai/benchmarks 第151-169行；benchmark.ai/svg 第379行",
-        "finding": "初审线索，原链接或范围待复核。Rapidata 官方目录确认 SVG v1 于 2026-08-20 发布；但日期与用户卡片环境日期 2026-12-27 相符，名称 SVG Generation v1 有据。"
+        "location": "Rapidata 数据说明与人工偏好方法",
+        "finding": "同提示输出配对，按整体偏好、连贯性和提示匹配分项收集人工反馈。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖身份与版本的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/Rapidata/svg-benchmark",
+        "https://www.benchmark.ai/methodology",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
+      ],
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "固定的英语文本提示。",
         "output": "原始 SVG markup，渲染为图片供比较。",
         "environment": "同提示输出成对抽样，合格标注者提供多次反馈；live 轮持续累积投票。",
         "sourceUrls": [
           "https://huggingface.co/datasets/Rapidata/svg-benchmark",
-          "https://www.benchmark.ai/methodology"
+          "https://www.benchmark.ai/methodology",
+          "https://huggingface.co/datasets/Rapidata/svg-benchmark/resolve/f5c382c80029a2b8f9a58ab0056515471cbb4599/data/train-00000-of-00082.parquet"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 127 字符附近 · output",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "旧版数据结构及平台方法",
+        "finding": "旧版包含原始 SVG 和渲染图，匿名成对收集真人比较结果，发布文件与持续投票分开。"
       },
       "evidence": [
-        "https://www.benchmark.ai/methodology"
+        "https://huggingface.co/datasets/Rapidata/svg-benchmark",
+        "https://www.benchmark.ai/methodology",
+        "https://huggingface.co/datasets/Rapidata/svg-benchmark/resolve/f5c382c80029a2b8f9a58ab0056515471cbb4599/data/train-00000-of-00082.parquet"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "summary": "HF 公开静态 SVG 比较发布集，含代码、渲染图和三维人工偏好；该数据快照不等同持续更新的 live 榜单。",
+        "summary": "公开快照记录静态 SVG 渲染图及人工比较，旧版另有 SVG 代码。线上投票持续变化。",
         "disclosure": "partial",
         "scale": [],
         "splits": [
           "HF 发布集 train；不是模型训练授权或评测划分的统一定义。"
         ],
         "fields": [
-          "prompt、svg1、svg2、image1、image2、model1、model2。",
+          "两版均有 prompt、image1、image2、model1 和 model2，旧版另有 svg1 和 svg2。",
           "偏好：weighted_results_image1_preference、weighted_results_image2_preference、detailed_results_preference。",
           "连贯性：weighted_results_image1_coherence、weighted_results_image2_coherence、detailed_results_coherence。",
           "提示匹配：weighted_results_image1_alignment、weighted_results_image2_alignment、detailed_results_alignment。"
         ],
         "files": [
-          "HF data/存放发布记录，media/保存渲染媒体；Viewer逐条呈现同prompt的SVG代码、两张图片和三维人工反馈。"
+          "两版均使用 data/ 下的 Parquet 文件，分片名称和字段随版本变化。"
         ],
         "sourceUrls": [
-          "https://huggingface.co/datasets/Rapidata/svg-benchmark"
+          "https://huggingface.co/datasets/Rapidata/svg-benchmark",
+          "https://huggingface.co/datasets/Rapidata/svg-benchmark/resolve/f5c382c80029a2b8f9a58ab0056515471cbb4599/data/train-00000-of-00082.parquet",
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00010.parquet"
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile / officialDefinition · 评测对象为文字生成 SVG",
-        "finding": "Rapidata/text-to-svg-human-feedback-benchmark · Datasets at Hugging Face Dataset Viewer Auto-converted to Parq",
+        "location": "两个固定版 Parquet 的字段清单",
+        "finding": "旧版包含 svg1、svg2。新版样例分片无这两列，含图片、模型及三组反馈，两版均属静态记录。",
         "scaleNumbers": []
       },
       "evidence": [
-        "https://huggingface.co/datasets/Rapidata/svg-benchmark"
+        "https://huggingface.co/datasets/Rapidata/svg-benchmark",
+        "https://huggingface.co/datasets/Rapidata/svg-benchmark/resolve/f5c382c80029a2b8f9a58ab0056515471cbb4599/data/train-00000-of-00082.parquet",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00010.parquet"
       ],
-      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -98,7 +111,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "数据卡明确将该发布集 prompt set 标注为 CC BY 4.0；SVG/PNG 输出分别受模型提供方条款约束。",
@@ -113,40 +126,43 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · HF Viewer 第81-100行；榜单第377行",
-        "finding": "HF当前卡片标注CC BY 4.0且公开train样例；官方榜单链接可下载数据。卡片所列旧固定Parquet及各案例prompt来源/逐项许可未在访问页核实。"
+        "location": "更名后数据卡 Licensing & attribution",
+        "finding": "提示集 CC BY 4.0，注明 Yupp AI 归属。生成输出按各模型方条款，站内不复制这些输出。"
       },
       "evidence": [
         "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "6 条真实案例可切换：首条由固定 f5c382c 版 Parquet 的 prompt 列验证；另五条来自更名后数据集的本轮 Rows API 响应。二者分别标明快照，模型名及比较值是原记录事实，不是参考答案或模型总分。",
+        "reason": "首条核对 f5c382c 版，另五条核对 6cc53afc 版的固定分片。模型与比较值是当次配对的记录。",
         "url": "https://huggingface.co/datasets/Rapidata/svg-benchmark/viewer/default/train?row=0",
         "sourceUrls": [
-          "https://huggingface.co/datasets/Rapidata/svg-benchmark",
-          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/viewer/default/train?row=5000",
-          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/viewer/default/train?row=10000",
-          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/viewer/default/train?row=15000",
-          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/viewer/default/train?row=20000",
-          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/viewer/default/train?row=50000",
           "https://huggingface.co/datasets/Rapidata/svg-benchmark/resolve/f5c382c80029a2b8f9a58ab0056515471cbb4599/data/train-00000-of-00082.parquet",
-          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00010.parquet",
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00020.parquet",
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00030.parquet",
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00040.parquet",
+          "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00100.parquet"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · HF Viewer 第81-100行；榜单第377行",
-        "finding": "HF当前卡片标注CC BY 4.0且公开train样例；官方榜单链接可下载数据。卡片所列旧固定Parquet及各案例prompt来源/逐项许可未在访问页核实。"
+        "location": "两版 Parquet 的首行与分片 10、20、30、40、100",
+        "finding": "旧版首条提示已核对。动态 Viewer 行号已错位，按原记 6cc53afc 的五个分片首行复核全部所录字段，均一致。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
+        "https://huggingface.co/datasets/Rapidata/svg-benchmark/resolve/f5c382c80029a2b8f9a58ab0056515471cbb4599/data/train-00000-of-00082.parquet",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00010.parquet",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00020.parquet",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00030.parquet",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00040.parquet",
+        "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark/resolve/6cc53afc6f98c1a333dc077e2211849245c55225/data/train-00100.parquet"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

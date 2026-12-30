@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 B12 组并固定 Rapidata 样例来源
+
+- content/benchmarks 下的 nc-bench nisqa-speech-quality-corpus objectnav omniparsebench opendecisions prbench-legal rapidata-svg。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。纠正 ObjectNav 许可标注和 Rapidata 六条样例地址，原始内容不变，未确认的授权继续待核。
+
 ## 2026-12-30 · 核对四张评测的公开统计与资料边界
 
 - content/benchmarks 下的 de-novo-binder-design-24h evt-bench exploitbench exploitgym。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 EVT 三份压缩包，补全计数来源。其他卡仅核对汇总信息和许可，不引入任务材料。
