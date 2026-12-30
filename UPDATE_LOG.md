@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 Arena 图像与视频 4 张卡片的题集和公开范围
+
+- content/benchmarks 下的 arena-image-edit arena-image-to-webdev arena-text-to-video arena-video-edit。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按固定数据版本检查 1511 行和 119 行记录，保留未公开示例的实际状态。四份完整核验通过。
+
 ## 2026-12-30 · 核查 AA 图像、音乐及视频 6 张卡片
 
 - content/benchmarks 下的 aa-image-editing aa-image-t2i aa-music-generation aa-video-editing-v1-2 aa-video-i2v aa-video-t2v。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按对应版本的方法页及公告核对规模与任务边界，移除无依据的固定种子、强制时长，核对示例音视频轨。六份完整核验通过。
