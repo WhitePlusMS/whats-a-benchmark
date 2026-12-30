@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 锁定七份主办方与 IBM 原始报告并归并同表展示
+
+- content/benchmarks 下 BlenderWorld、FR-Bench PDF2MD、FrontierCutBench 改引主办方论文表 2，IBM Creative Layouts 与 DocLayNet v2 的 4 份数据按模型卡直接链接的技术报告表 5、6 定位，原始配置、列、模型与成绩保持不变。两个复测文件显式使用 tableId 对应同表自测，首图各显示 10 项并保留角色，标明模型卡未列的 Flash 配置及 Chandra 原名。SCORE_GROUPS.csv 同步本批与前批的 9 项定位。本轮原缺 494 份已核实 132 份，362 份没有可安全采用的日期。
+
 ## 2026-12-30 · 通过榜单更新日志确认四期公布时间
 
 - content/benchmarks 下 BackOfficeBench、Vending-Bench 3 根据榜单正文的 Changelog 记录日期，并标明 Vending-Bench 3 仅收录前十项。FrontierSWE V2 逐值核对全部 29 个配置，对照 https://www.frontierswe.com/changelog 的 Gemini Helium 上榜记录。GDPx 官网切换全选后核对全部 33 项，用 https://gdpx.semianalysis.com/changelog 的 12 月 21 日综合榜记录，排除次日的网络安全单榜。
