@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-30 · 区分原榜的行标记和任务切换项
+
+- 从 src/preview/scores.ts 提取 src/preview/scoreTasks.ts，集中维护原榜分项、默认项与行名。EvalPlus 对话标记、SQuAD 单模型和集成、ViBench 两版结果、EdAcc 版本、Dual-Arm 的重测说明等按原表同图展示。LoCoMo 依表 2、3 切换，HumanoidBench 同一任务的不同训练步数放回同图，GraspNet 同一相机和类别的论文与仓库行同图。μ-bench 先展示综合项，DAI-ASR-I18N 优先已收录的 v1.6 全集，Table30 V2 将总表与具体任务区分。
+- src/preview/ScoreBoard.vue 的搜索支持图中行名。tests/evaluation-scores.test.ts 增加原表数量及分组断言，tests/browser/layout.test.ts 覆盖 HumanEval 单图和 LiveCodeBench Pro 切换难度后的表格。只调整展示，不改成绩、引用或计算名次。
+
 ## 2026-12-30 · 对照原榜修正硬件、语音和论文表格的分项
 
 - src/preview/scores.ts 依据 [AA-AgentPerf](https://artificialanalysis.ai/hardware-inference-stack/datacenter) 按运行模型选组，[AA-SLT](https://artificialanalysis.ai/articles/independent-analysis-of-leading-gpus-amd-nvidia) 按低并发和峰值切换。硬件和并发数留在结果上。语音模型表保留 Astra、Sol 行，ZTTS2 按任务和语言，Maze Bench 按官方 manifest 的模式和工具开关划分。

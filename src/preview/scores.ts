@@ -1,5 +1,7 @@
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 
+export { displayName, subsetOptions, inSubset } from "./scoreTasks";
+
 export type Row = ScoreIndexEntry["rows"][number];
 export function subjectLabel(row: Row) {
   return {
@@ -24,74 +26,6 @@ export function rowsFor(sheet: ScoreIndexEntry, metricId: string) {
   return rows.sort((a, b) =>
     direction === "lower" ? a.value - b.value : b.value - a.value,
   );
-}
-// 分项来自原表列或榜单选择器。逐项出处见 SCORE_GROUPS.csv。
-function task(row: Row) {
-  const c = row.conditions;
-  const subset = c?.subset ?? "";
-  const parts = subset.split(" · ");
-  switch (row.benchmarkId) {
-    case "weatherbench-2":
-      return parts.slice(0, 4).join(" · ");
-    case "aa-agentperf":
-      return row.subject.name.split(" · ").at(-1)!;
-    case "aa-slt":
-      return parts[0];
-    case "livecodebench-pro":
-      return parts.at(-1)!;
-    case "vsi-bench":
-      return subset === "tiny" ? "VSI-Bench (tiny)" : "VSI-Bench";
-    case "mazebench":
-      return subset;
-    case "ztts2-eval":
-      return [parts[0], c?.language ?? "ALL"].join(" · ");
-    case "aa-speech-to-speech-index-v2-1":
-    case "big-bench-audio":
-    case "taxcalcbench":
-    case "pipecat-stt-benchmark":
-    case "mcp-atlas":
-    case "libero":
-      return "";
-    default:
-      return [
-        row.benchmarkId === "smt-comp" && c?.framework,
-        c?.datasetVersion,
-        subset,
-        c?.language,
-      ].filter(Boolean).join(" · ");
-  }
-}
-export function displayName(row: Row) {
-  const subset = row.conditions?.subset;
-  switch (row.benchmarkId) {
-    case "aa-slt":
-      return [row.subject.name, subset?.split(" · ").at(-1)].join(" · ");
-    case "aa-agentperf":
-      return [row.subject.name.split(" · ")[0], subset?.split(" · ")[0]].join(" · ");
-    case "aa-speech-to-speech-index-v2-1":
-    case "big-bench-audio":
-      return [row.subject.name, subset].filter(Boolean).join(" · ");
-    case "ztts2-eval":
-      return [row.subject.name, ...subset?.split(" · ").slice(1) ?? []].join(" · ");
-    default:
-      return row.subject.name;
-  }
-}
-const initialTask: Record<string, string> = {
-  "aa-agentperf": "kimi-k3-1-pro",
-  "ztts2-eval": "clean · ALL",
-  "vsi-bench": "VSI-Bench",
-};
-export function subsetOptions(rows: readonly Row[]) {
-  const options = [...new Set(rows.map(task))];
-  if (options.length < 2) return [];
-  const first = initialTask[rows[0].benchmarkId];
-  const index = options.indexOf(first);
-  if (index > 0) options.unshift(...options.splice(index, 1));
-  return options;
-}
-export function inSubset(rows: Row[], subset: string | undefined) {
-  return subset === undefined ? rows : rows.filter((r) => task(r) === subset);
 }
 export function metricsFor(sheet: ScoreIndexEntry) {
   const metrics = new Map<string, Row>();

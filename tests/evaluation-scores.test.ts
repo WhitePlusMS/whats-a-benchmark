@@ -420,6 +420,15 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(pro.rows), ["Hard", "Medium", "Easy"]);
   assert.equal(inSubset(rowsFor(pro, "pass@1"), "Hard").length, 20);
   for (const [id, metric, count] of [
+    ["human-eval", "pass@1", 125],
+    ["mbpp", "pass@1", 89],
+    ["squad", "exactMatch", 178],
+    ["dataanalyticsbench", "passed", 98],
+    ["edacc", "test", 4],
+    ["dual-arm-sim", "progress", 20],
+    ["vibench-2", "pass@1", 15],
+    ["semianalysis-agentx", "throughput", 10],
+    ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
     ["mcp-atlas", "successRate", 12],
@@ -430,6 +439,10 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.deepEqual(subsetOptions(entries), [], id);
     assert.equal(entries.length, count, id);
   }
+  const humanoid = rowsFor(byBenchmark.get("humanoidbench")!, "average");
+  assert.equal(inSubset(humanoid, "walk").length, 3);
+  assert.equal(subsetOptions(byBenchmark.get("locomo")!.rows).length, 2);
+  assert.equal(subsetOptions(byBenchmark.get("sierra-mu-bench")!.rows)[0], "overall");
   const maze = byBenchmark.get("mazebench")!.rows;
   assert.deepEqual(subsetOptions(maze), ["ASCII · Tools", "ASCII · No tools"]);
   const ztts = rowsFor(byBenchmark.get("ztts2-eval")!, "wer");

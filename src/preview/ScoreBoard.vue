@@ -72,7 +72,7 @@ const rows = computed(() => {
 });
 const filtered = computed(() =>
   all.value.filter((r) =>
-    [provider(r), r.subject.name, context(r), sourceLabel(sheet, r)].join(" ")
+    [provider(r), displayName(r), r.subject.name, context(r), sourceLabel(sheet, r)].join(" ")
       .toLowerCase()
       .includes(search.value.trim().toLowerCase()),
   ),

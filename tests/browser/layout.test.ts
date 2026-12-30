@@ -1400,3 +1400,24 @@ test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) 
   assert.equal(await lines.count(), 7);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 });
+
+test("原表行标记不拆图，原表任务切换后同步刷新成绩", async (t) => {
+  const page = await visit("/benchmarks/human-eval/#results");
+  t.after(() => page.close());
+  const board = page.locator("#results .board");
+  const columns = board.locator(".column");
+  await columns.first().waitFor();
+  assert.equal(await columns.count(), 125);
+  assert.equal(await board.locator("select").count(), 0);
+  await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
+  const select = board.getByLabel("测试子集");
+  await select.waitFor();
+  assert.deepEqual(await select.locator("option").allTextContents(), ["Hard", "Medium", "Easy"]);
+  await select.selectOption("Easy");
+  assert.equal(await columns.count(), 20);
+  await board.getByLabel("表格").click();
+  const conditions = await board.locator("tbody td:last-child").allTextContents();
+  assert.equal(conditions.length, 20);
+  assert.ok(conditions.every((s) => s.includes("Easy")));
+  assert.ok(conditions.some((s) => s.includes("Non-Reasoning Models")));
+});
