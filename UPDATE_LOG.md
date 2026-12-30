@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 13 份 DeepSeek 公告图表与 J-tau 修订版
+
+- content/benchmarks/*/evaluations 的 V3.2-Exp 八表、V3.1 四表和 R1-0528 的 Aider 改引带有对应实测数据的官方公告，V3.1 另标明模型卡配置版本。J-tau telecom 根据文首明确的实施修订说明和新版 16 项分数改引 8 月 17 日，去掉过期的待核提示。其余无法覆盖全部列的公告未套用。
+
 ## 2026-12-30 · 按五份厂商原表核实 38 个披露日期
 
 - content/benchmarks/*/evaluations 的 Kimi K2 Thinking、K2.5、K3.1 Pro 和 GLM-4.7、5.1 改引官方技术博客。对照原文表格、嵌入的成绩列、发布日期和脚注，包括 K2.5 的 Terminal-Bench 关闭思考说明。保留自家模型范围、条件、分数与原始批次 ID，旧模型卡链接保留在变更历史。
