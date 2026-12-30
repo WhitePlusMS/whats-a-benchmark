@@ -13,7 +13,6 @@ import {
   link,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { createHash } from "node:crypto";
 import { prepareReview, checkReview, reviewTemplate } from "../scripts/new-card-review";
 import { spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -60,6 +59,24 @@ function projectFixture(path: string) {
   return readJson(path).then(value => projectBenchmark(value, readBenchmarkSamples(dirname(path))));
 }
 
+// 测试夹具也通过真实发布校验。仅在构造合法输入时显式同步测试记录。
+async function reviewFixture(path: string, input?: ReturnType<typeof projectBenchmark>) {
+  const entry = input ?? await projectFixture(path);
+  const template = reviewTemplate(entry);
+  await writeJson(join(dirname(path), "review.json"), {
+    ...template, reviewedAt: entry.verifiedAt,
+    results: template.results.map(item => ({
+      ...item, status: "passed", reason: null, evidence: [item.claim.sourceUrls[0]],
+      observed: {
+        location: "测试夹具位置 " + item.field,
+        finding: "测试夹具结论 " + item.field,
+        ...(item.field === "dataProfile" ? { scaleNumbers: entry.dataProfile.scale.flatMap(line =>
+          line.replaceAll(",", "").match(/\d+(?:\.\d+)?/g) ?? []) } : {}),
+      },
+    })),
+  });
+}
+
 async function fixture(t: TestContext) {
   const root = await mkdtemp(join(tmpdir(), "whats-a-benchmark-content-"));
   t.after(async () => {
@@ -93,15 +110,13 @@ async function fixture(t: TestContext) {
     await cp(source, target);
   }
   await writeJson(join(root, "content/releases.json"), []);
-  await writeJson(join(root, "content/verification-baseline.json"), [
-    "mmlu-pro", "second", "suite", "referrer", "gsm8k",
-  ]);
   const card = authorFixture("mmlu-pro");
   delete card.relations;
   delete card.text["zh-CN"].relations;
   const path = benchmarkPath(root, card.id);
   await writeJson(path, card);
   await cp("content/benchmarks/mmlu-pro/samples.json", join(dirname(path), "samples.json"));
+  await reviewFixture(path);
   return { root, card, path, entry: await projectFixture(path) };
 }
 
@@ -117,14 +132,6 @@ test("正式卡片拒绝空标签、重复标签和仅在空格或句末标点�
     assert.ok(!result.success);
     assert.deepEqual(result.error.issues[0].path, ["officialDefinition", "summary"]);
   }
-});
-
-test("原 597 张历史卡中已有 128 张完成核验，剩余豁免名单禁止扩大或替换", async () => {
-  const ids = await readJson("content/verification-baseline.json");
-  assert.ok(Array.isArray(ids));
-  assert.equal(new Set(ids).size, 469);
-  assert.equal(createHash("sha256").update(JSON.stringify(ids)).digest("hex"),
-    "0045fda265474e0dc104b2632f03055bd9d1d00be80bbf4b322e19d3ff0d1143");
 });
 
 test("新卡核验拦截伪造规模、过期记录及绕过发布命令的直接写入", async t => {
@@ -212,6 +219,7 @@ test("有来源的出向关系在发布、草稿、恢复发布之间完整保�
   const second = benchmarkPath(root, "second");
   await writeJson(second, { ...card, id: "second" });
   await cp(join(dirname(path), "samples.json"), join(dirname(second), "samples.json"));
+  await reviewFixture(second);
   entry.related = [
     {
       id: "second",
@@ -223,6 +231,7 @@ test("有来源的出向关系在发布、草稿、恢复发布之间完整保�
   card.relations = [{ entryId: "second", refs: [card.sources[0].id] }];
   card.text["zh-CN"].relations = { second: { label: "关联", detail: "保留来源的关系" } };
   await writeJson(path, card);
+  await reviewFixture(path);
   await setStatus(root, entry.id, "draft");
   const withdrawn = await generateContent(root);
   assert(!withdrawn.entries.some((item) => item.id === entry.id));
@@ -245,6 +254,7 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
   const second = benchmarkPath(root, "second");
   await writeJson(second, { ...card, id: "second" });
   await cp(join(dirname(memberPath), "samples.json"), join(dirname(second), "samples.json"));
+  await reviewFixture(second);
   const suite = {
     ...card,
     id: "suite",
@@ -271,6 +281,7 @@ test("指数组成参与发布、撤回、投影与删除保护，不产生失�
     sourceUrls: [entry.sources[0].url],
   };
   await writeJson(path, suite);
+  await reviewFixture(path);
   const workspace = await generateContent(root);
   assert.deepEqual(
     publicProjection(workspace).catalog.find((item) => item.id === "suite")
@@ -469,6 +480,8 @@ test("更新只改变指定条目的日期与内容，样例不进入目录模�
   card.releaseDate = "2026-09-22";
   card.text["zh-CN"].summary = "已更新的说明";
   await writeJson(path, card);
+  await reviewFixture(path);
+  await reviewFixture(benchmarkPath(root, "second"));
   const projection = publicProjection(await generateContent(root));
   assert.equal(
     projection.catalog.find((item) => item.id === "mmlu-pro")?.releaseDate,
@@ -515,6 +528,7 @@ test("归档保留详情投影；撤回样例后旧样例和独占许可退出�
   card.text["zh-CN"].examples = "测试撤回样例后只保留来源说明。";
   await unlink(join(dirname(path), "samples.json"));
   await writeJson(path, card);
+  await reviewFixture(path);
   workspace = await generateContent(root);
   const files = await listFiles(join(root, ".generated/public"));
   assert(
@@ -589,6 +603,7 @@ test("GSM8K 允许视图支持单独撤回附件和零条样例", async (t) => {
   const output = join(root, ".generated/public");
   await writeJson(input, author);
   await writeJson(sampleInput, sampleFile);
+  await reviewFixture(input);
   const authorBytes = await readFile(input);
   const sampleBytes = await readFile(sampleInput);
   const policy = join(root, "content/benchmarks/gsm8k/publication.json");
@@ -677,6 +692,7 @@ test("硬删除列出评测、草稿和报告引用；阻止公开内容指向�
     } } },
   });
   await cp(join(dirname(path), "samples.json"), join(dirname(referrer), "samples.json"));
+  await reviewFixture(referrer);
   await writeJson(benchmarkPath(root, "draft-ref"), {
     id: "draft-ref",
     status: "draft",
@@ -733,10 +749,12 @@ test("删除后重建不遗留样例；共享原始素材保留；产物检查�
 test("发布日期保留有效月份精度，其他日期不放宽", async (t) => {
   const { root, card, path } = await fixture(t);
   const override = new Map([[`${card.id}/benchmark.json`, { ...card, releaseDate: "2026-01" }]]);
+  await reviewFixture(path, { ...await projectFixture(path), releaseDate: "2026-01" });
   assert.equal((await loadContent(root, override)).entries[0]?.releaseDate, "2026-01");
   assert.deepEqual(await readJson(path), card);
   for (const releaseDate of ["2026-01", "2026-12", "2024-02-29"]) {
     await writeJson(path, { ...card, releaseDate });
+    await reviewFixture(path);
     const projection = publicProjection(await generateContent(root));
     assert.equal(
       projection.catalog.find((item) => item.id === card.id)?.releaseDate,
@@ -1140,6 +1158,7 @@ test("F1：撤回再发布保留任意有效的关系来源及其顺序", async 
   const second = benchmarkPath(root, "second");
   await writeJson(second, { ...card, id: "second" });
   await cp(join(dirname(path), "samples.json"), join(dirname(second), "samples.json"));
+  await reviewFixture(second);
   await fc.assert(fc.asyncProperty(fc.shuffledSubarray(card.sources, { minLength: 1 }), async sources => {
     const refs = sources.map(({ id }) => id);
     const candidate = {
@@ -1150,6 +1169,7 @@ test("F1：撤回再发布保留任意有效的关系来源及其顺序", async 
       } } },
     };
     await writeJson(path, candidate);
+    await reviewFixture(path);
     for (const status of ["draft", "published"] as const) {
       await setStatus(root, card.id, status);
       assert.deepEqual(await readJson(path), { ...candidate, status });

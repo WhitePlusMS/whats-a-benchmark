@@ -39,7 +39,7 @@ import { gsm8kPublication } from "./gsm8k-publication";
 import { benchmarkSchema, publishBenchmark } from "./benchmark-entry";
 import { readBenchmarkSamples } from "./benchmark-samples";
 import { loadEvaluationScores, type MetricDefinition } from "./evaluation-scores";
-import { checkReview } from "./new-card-review";
+import { checkPendingReview, checkReview, checkReviewProgress } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
@@ -267,18 +267,20 @@ export async function loadContent(
         `${path}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
   }
-  const baseline = new Set(z.array(z.string()).parse(
-    await readJson(join(root, "content/verification-baseline.json")),
-  ));
+  const pending = new Map<string, string[]>();
   for (const entry of authorEntries) {
-    if (baseline.has(entry.id)) continue;
     const file = `content/benchmarks/${entry.id}/review.json`;
     try {
-      checkReview(entry, await readJson(join(root, file)));
+      const record = await readJson(join(root, file));
+      const publishing = overrides.has(entry.id + "/benchmark.json") && entry.status === "published";
+      if (!publishing && record && typeof record === "object" && "reviewedAt" in record && record.reviewedAt === "")
+        pending.set(entry.id, checkPendingReview(entry, record));
+      else checkReview(entry, record);
     } catch (error) {
       throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
     }
   }
+  checkReviewProgress(root, pending);
   return workspace;
 }
 // Resolve asset symlinks too: a content reference must not read outside the asset root.

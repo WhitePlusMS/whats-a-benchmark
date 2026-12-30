@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 移除历史整卡豁免，按字段阻止核验倒退
+
+- 删除 content/verification-baseline.json 和固定名单哈希。scripts/content-pipeline.ts、new-card-review.ts 对每张非草稿校验七项主张、来源、核验日期与内容指纹。保留有具体原因的既有证据缺口，禁止待核新卡、失败、冲突和已核字段倒退。清除名单不代表事实补证完成。
+- .github/workflows/pr-ci.yml 传入 PR 目标提交，存在待核时需 Git 工作区。scripts/review-status.ts 不再为缺记录开例外，verify-migration.ts 不再比较已删除名单。更新 README.md、REVIEW.md。
+- tests/content.test.ts、directory-maintenance.test.ts、review-status.test.ts 用真实校验流程测试夹具，覆盖新卡、草稿、相同缺口数下的字段替换及旧证据校验。
+
 ## 2026-12-30 · 将审核记录和样例公开规则归入各自卡片
 
 - 将 `content/reviews/<id>.json` 的 877 份记录移至 `content/benchmarks/<id>/review.json`，将 `content/publication/gsm8k.json` 移至对应目录的 `publication.json`。删除无读取方的旧站点日志 `content/changelog.json`。保留历史核验豁免清单和发布报告，模型、成绩及样例数据不变。

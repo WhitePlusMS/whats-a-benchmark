@@ -325,9 +325,9 @@ async function main([from = ".scratch/full/source/content/benchmarks", to = "con
     }
     compareInventory(oldFiles,newFiles,report);
   }
-  for (const file of ["content/verification-baseline.json", "content/releases.json"])
-    attempt(file, report, () => compareFile(fingerprint(join(before.root, file)),
-      fingerprint(join(after.root, file)), file, report));
+  const releases = "content/releases.json";
+  attempt(releases, report, () => compareFile(fingerprint(join(before.root, releases)),
+    fingerprint(join(after.root, releases)), releases, report));
   const assetCount = await verifyAssets(before, after, report);
   try {
     const workspace = await loadContent(after.root);

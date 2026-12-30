@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readBenchmarkSamples } from "./benchmark-samples";
 import { projectBenchmark } from "./benchmark-entry";
 import { createHash, randomUUID } from "node:crypto";
@@ -137,14 +138,15 @@ export function checkReview(entry: ContentEntry, input: unknown) {
   if (review.contentSha256 !== fingerprint(entry)) throw new Error("卡片内容已变更，请重新核验");
 }
 
-// 历史卡保留未决项时，已采纳的证据仍须满足正式发布的逐项要求。
+// 保留未决项时，已采纳的证据仍须满足正式发布的逐项要求。
 export function checkPendingReview(entry: ContentEntry, input: unknown) {
   const review = workingReviewSchema.parse(input);
   if (review.benchmarkId !== entry.id || review.reviewedAt !== "" || review.contentSha256 !== fingerprint(entry))
-    throw new Error("历史待核记录与卡片不一致，或误填了完成日期");
+    throw new Error("待核记录与卡片不一致，或误填了完成日期");
   if (review.results.every((result) => result.status === "passed"))
-    throw new Error("请结束历史豁免并按完整记录核验");
+    throw new Error("请填写完成日期并按完整记录核验");
   checkFields(entry, review.results, true);
+  return review.results.filter(item => item.status !== "passed").map(item => item.field);
 }
 
 function checkFields(entry: ContentEntry, results: z.infer<typeof reviewSchema>["results"], allowPending: boolean) {
@@ -155,6 +157,7 @@ function checkFields(entry: ContentEntry, results: z.infer<typeof reviewSchema>[
     if (!evidence.every((url) => entry[field].sourceUrls.includes(url)))
       throw new Error(field + " 核验依据未登记在该字段的来源中");
     if (allowPending && status !== "passed") {
+      if (status !== "insufficient") throw new Error(field + " 核验失败或存在冲突");
       if (!reason) throw new Error(field + " 缺少待核原因");
       if (!isDeepStrictEqual(claim, entry[field])) throw new Error(field + " 与待核主张不一致");
       continue;
@@ -176,5 +179,29 @@ function checkFields(entry: ContentEntry, results: z.infer<typeof reviewSchema>[
         throw new Error("dataProfile.scale 数字与独立核验值不一致");
     }
     if (!isDeepStrictEqual(claim, entry[field])) throw new Error(field + " 与已核验主张不一致");
+  }
+}
+
+// 对比 PR 目标提交（本地默认 HEAD），待核只能逐字段减少。只读取发生变化的旧记录。
+export function checkReviewProgress(root: string, pending: ReadonlyMap<string, readonly string[]>,
+  base = process.env.REVIEW_BASE_SHA || "HEAD") {
+  if (!pending.size) return;
+  if (base !== "HEAD" && !/^[a-f0-9]{40}$/.test(base)) throw new Error("无效的审核对比提交");
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
+  const path = "content/benchmarks";
+  const tracked = new Set(git("ls-tree", "-r", "--name-only", base, "--", path).split("\n"));
+  const changed = new Set(git("diff", "--name-only", "--no-renames", base, "--", path).split("\n"));
+  for (const [id, fields] of pending) {
+    const review = `${path}/${id}/review.json`;
+    const card = `${path}/${id}/benchmark.json`;
+    if (!tracked.has(review) || !tracked.has(card)) throw new Error(`${id} 新卡不能带待核字段发布`);
+    if (changed.has(card) && JSON.parse(git("show", base + ":" + card)).status === "draft")
+      throw new Error(`${id} 草稿发布前必须完成核验`);
+    if (!changed.has(review)) continue;
+    const previous = workingReviewSchema.parse(JSON.parse(git("show", base + ":" + review)));
+    for (const field of fields) {
+      if (!previous.results.some(item => item.field === field && item.status === "insufficient"))
+        throw new Error(`${id} 不能新增待核字段 ${field}`);
+    }
   }
 }

@@ -34,7 +34,6 @@ async function fixture(context: TestContext) {
   await writeJson(join(content, "dictionaries/categories.json"), categories);
   await writeJson(join(content, "dictionaries/brands.json"), []);
   await writeJson(join(content, "releases.json"), []);
-  await writeJson(join(content, "verification-baseline.json"), []);
   return { root, content, cards };
 }
 
@@ -169,7 +168,7 @@ test("发布前核对审读记录，归档说明可选且恢复时移除", async
   assert.equal((await readRecord(path)).archiveNote, "保留已停用版本");
 });
 
-test("删除检查受同一把锁约束，阻止被引用的卡片，保留共享资源与审读", async (context) => {
+test("删除检查受同一把锁约束，阻止被引用的卡片，保留共享资源并移除卡片审读", async (context) => {
   const { root, content, cards } = await fixture(context);
   const id = "test-card";
   const path = await createDraft(root, id);
