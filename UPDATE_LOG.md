@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 迁移实验条件第 9 组（scicode 至 tonebench）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 446 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 independent-aa-scicode、organizer-scicode-verified-results、organizer-sealqa-results、paper-shellbench-results、organizer-short-story-results、epoch-simpleqa-verified-simpleqa-verified、organizer-skillsbench-1-1-leaderboard、organizer-spatialbench-verified-results、paper-spgispeech-results、organizer-spreadsheetbench-v2-verified-results、paper-strable-results、paper-swe-bench-results、paper-swe-contextbench-results、paper-tabarena-results、independent-tau-banking-voice-aa-results、independent-tau-entity-aa-results、independent-tau-voice-results、independent-tau-voice-2-0-aa-results、paper-tau3-banking-results、vals-tax-agent-bench-1229、independent-tinkerbench-results、organizer-tonebench-results。
+
 ## 2026-12-30 · 迁移实验条件第 8 组（medscribe 至 robotrack-bench）
 
 - 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 434 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 vals-medscribe-1229、paper-mind2web-results、independent-mka-results、independent-mlcr-aa-results、paper-mls-bench-results、independent-aa-mmlu-pro、organizer-modal-bench-results、vals-mysterymechanism-1229、paper-officeqa-pro-results、organizer-olmocr-bench-results、organizer-omni-extract-bench-results、organizer-omnidocbench-results、organizer-omniparsebench-results、organizer-open-tts-leaderboard-results、paper-open-universal-arabic-asr-leaderboard-results、paper-optiguide-results、organizer-pcb-gym-results、paper-pcbworld-bench-results、pipecat-202611、organizer-pmpp-hard-results、paper-realdocbench-results、organizer-robotrack-bench-results。
