@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核 FLORAS-50 公开测试样例
+
+- content/benchmarks 下的 floras-50。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对多语测试集首条阿拉伯语音频、转录和空译文摘要。
+
 ## 2026-12-30 · 补核四项原始记录、目录与论文图
 
 - content/benchmarks 下的 evt-bench crosby-redlinebench rxr lifeval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。解压多语路径与三份追踪任务，核实合同任务分组与标准文本末尾空格，比对 LifeVal 论文图。
