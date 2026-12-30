@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对 SMT-COMP 结果公布和 AISLE 公开修订版
+
+- content/benchmarks/smt-comp/evaluations 的五条赛道依据主办方宣布在 SMT Workshop 公布结果、7 月 25 日 Session 9 议程（https://smt-workshop.cs.uiowa.edu/2026/program.shtml）及同日五份成绩表交叉核实。content/benchmarks/aisle-ai-scientists-last-exam/evaluations 按原文件明示的公开快照 11 月 29 日修订版记录，区别 11 月 22 日模型批次。核对 2,138 个赛道值与 14 个实验值，未修改成绩。
+
 ## 2026-12-30 · 补核 15 份论文的原表与公开版本
 
 - content/benchmarks 下 BiGym、Belebele、HaluEval、MedMCQA、Mind2Web、RoboCasa、SCITAB、VoxPopuli、SNIPS 两表、MultiHiertt、New Yorker、Clotho-AQA、KBL、HOIVG 的 evaluations 采用有版本日期的作者论文。核对表号、分值和比例单位，去掉旧版 PDF 的页码。TVGBench 的候选预印本数值不符，保留原文不填。
