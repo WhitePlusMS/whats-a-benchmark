@@ -1,7 +1,7 @@
 {
   "benchmarkId": "atlas-finance",
-  "reviewedAt": "",
-  "contentSha256": "0a76b502443cbf170c9673ee14a0710d281cb41944af247a8aaf0461837f9273",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "8e480a7cc4efa2fd391ed0c4167ee53c1958b67ae4f299c77c47362588f8ee22",
   "results": [
     {
       "field": "officialDefinition",
@@ -28,7 +28,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "在模拟公司的邮箱、聊天记录和共享文件中寻找交易材料与修订通知。",
         "output": "交付含可重算公式的 Excel 工作簿，按任务约定命名、保存并发送。",
@@ -39,13 +39,14 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2132 字符附近 · instructions",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "v2 tasks.jsonl 的 montfortkeene-env8__task_05 与变更日志",
+        "finding": "需从多应用业务材料定位输入，按指令交付可重算的工作簿。任务环境在 v2 变化，旧运行不能直接复用。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/blob/e4d23e249ce2a043e2327fd6878c3315ff549c7d/CHANGELOG.md"
+        "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/blob/e4d23e249ce2a043e2327fd6878c3315ff549c7d/CHANGELOG.md",
+        "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/blob/e4d23e249ce2a043e2327fd6878c3315ff549c7d/tasks.jsonl"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -134,7 +135,7 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "先看 v2.0 任务，另保留两条 v1.1 历史案例。",
@@ -146,17 +147,18 @@
         ]
       },
       "observed": {
-        "location": "样例片段 · 原始数据文件 · 样例 ID",
-        "finding": "在原始文件逐字找到样例片段 alderwick-env3__task_01（1591 字符）、alderwick-env3__task_02（32 字符）。片段匹配不证明整条样例或授权。"
+        "location": "两版本 tasks.jsonl 按 task_slug 定位",
+        "finding": "v2 的 montfortkeene-env8__task_05 与旧版 alderwick-env3__task_01、task_02 分别在对应百题文件中，第一条历史题仅展示部分要求和评分项。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/blob/e4d23e249ce2a043e2327fd6878c3315ff549c7d/tasks.jsonl",
         "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/blob/2adfdd89ce74ff62d84f4a7a293c9f104d82f07b/tasks.jsonl"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务通过率与加权得分",
         "description": "权重至少为 10 的关键项必须全部满足，且不能触发罚项，任务才算通过。另计 0–1 的加权得分。工作簿缺失或打不开记零，未评分时保留空值。",
@@ -167,13 +169,13 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · CHANGELOG v2.0.0",
-        "finding": "v2 变更日志证实两个通过条件，独立 reward 为 0–1，评判或运行故障时两个值均为 null。"
+        "location": "CHANGELOG v2.0.0 的 pass 与 reward",
+        "finding": "关键项阈值 10，全部达到且无罚项才通过。另报 0 到 1 的 reward。无法评分为 null，工作簿不存在或不可读得零。"
       },
       "evidence": [
         "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/blob/e4d23e249ce2a043e2327fd6878c3315ff549c7d/CHANGELOG.md"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 复核 D3 组原始分片、任务与许可范围
+
+- content/benchmarks 下的 agentehr-bench anli atlas-finance automationbench-aa autoresearchexam bright calvin。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。重算 BRIGHT 十二分片，核对 ANLI 三轮记录、CALVIN、金融表、点云和临床数据访问条件。五张保留授权或版本问题。
+
 ## 2026-12-30 · 核查 A3 组七项评测的题量与公开样例
 
 - content/benchmarks 下的 realdocbench riemann-bench scicode-verified simplebench speech-agent-arena speed-bench sugarcrepe。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 RealDoc 文件实数与自述差异，核对 SPEED-Bench 两个分片及 SugarCrepe 七份原表。
