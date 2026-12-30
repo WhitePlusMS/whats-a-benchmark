@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核实论文披露日第 5 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-online-mind2web-results、paper-chartqapro-results、paper-ewmbench-results、paper-hiddenbench-results、paper-robofac-results、paper-ocr-reasoning、paper-viewspatial-bench、paper-mmsi-bench-results、paper-mmsu、paper-finance-reasoning、paper-shade-arena-results、paper-instructttseval-results、paper-robotwin-2-results、paper-mindcube-results、paper-proactivevideoqa-results、paper-mcif-results、paper-sstqa-results、paper-mmsearch-plus-results、organizer-gaia2-results、paper-earth-bench-results、paper-easy-turn-testset-results、paper-open-asr-leaderboard-results、paper-warc-bench-results、paper-elaipbench-results、paper-matscibench-results。
+
 ## 2026-12-30 · 核实论文披露日第 4 组（25 份）
 
 - 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-insightbench-results、vendor-countbenchqa-results、paper-realsi-results-retest、paper-realsi-results、paper-toolsandbox-results、paper-cybench-results、paper-longbench-cite、paper-truematch-results、paper-kalahi-results、paper-maniskill3-results、paper-kor-bench、paper-agentharm-results、paper-longmemeval-results、paper-milu、paper-hot3d-results、paper-egoplan-bench2、paper-comprecap-results、paper-vsi-bench-results、paper-ocrbench-v2-results、paper-medagentbench、paper-embodiedbench-results、paper-wmt24pp-results、paper-toolret-results、paper-full-duplex-bench-results、paper-medagentsbench-results。
