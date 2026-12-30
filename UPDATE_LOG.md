@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补核 Kimi 编程、长任务和事实性三张卡片
+
+- content/benchmarks 下的 kimi-code-bench-2 kimi-code-bench-3-long-horizon kimi-hallu-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查两份固定模型卡及发布页，保留题目未公开及模型回退条件。
+
 ## 2026-12-30 · 按版本核对 AA 智能指数和编程智能体指数
 
 - content/benchmarks 下的 aa-intelligence-index aa-intelligence-index-v5-0-1 aa-intelligence-index-v5-0-2 artificial-analysis-coding-agent-index artificial-analysis-coding-agent-index-v2-0。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实组成项、网站复用边界和两条固定版本的终端任务，避免混用不同指数版本。
