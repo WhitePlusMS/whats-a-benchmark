@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C14 组七张评测卡片
+
+- content/benchmarks 下的 agentharm aloha apex-agents-1-1 audio-decision-bench biomysterybench cve-rediscovery cybench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 ALOHA 两份分片摘要、音频首条和受控任务公开元数据。保留无法取得的版本证据和未核实例。
+
 ## 2026-12-30 · 交叉复核四项任务的原始图像和轨迹
 
 - content/benchmarks 下的 cv-bench robotwin-1 roboquest ladder。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补全原始引用，逐字节核对 CV-Bench 两图、RoboTwin 预测图、RoboQuest 演示及 LADDER 三套运行文件。
