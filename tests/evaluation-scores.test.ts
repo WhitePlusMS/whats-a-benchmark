@@ -420,6 +420,11 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(pro.rows), ["Hard", "Medium", "Easy"]);
   assert.equal(inSubset(rowsFor(pro, "pass@1"), "Hard").length, 20);
   for (const [id, metric, count] of [
+    ["memoryarena", "sr", 12],
+    ["video-mme-v2", "score", 55],
+    ["extractbench", "f1", 14],
+    ["frontierml-synthetic-sciences", "score", 5],
+    ["mmsearch-plus", "accuracy", 16],
     ["human-eval", "pass@1", 125],
     ["mbpp", "pass@1", 89],
     ["squad", "exactMatch", 178],
@@ -453,6 +458,8 @@ test("preserves reported values and omits cards without score data", async () =>
     const raw = sheet.rows.filter((r) => r.metricId === metricId);
     assert.equal(inSubset(raw, subsetOptions(raw)[0]).length, count, id);
   }
+  assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), ["Public", "Private"]);
+  assert.equal(subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length, 9);
   const competition = byBenchmark.get("smt-comp")!;
   assert.equal(subsetOptions(rowsFor(competition, "winner")).length, 5);
   assert.ok(inSubset(rowsFor(competition, "contribution"),

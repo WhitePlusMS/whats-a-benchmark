@@ -1,7 +1,39 @@
 import type { Row } from "./scores";
 
 // 分项来自原表列或榜单选择器。逐项出处见 SCORE_GROUPS.csv。
+const rowSettings = new Set([
+  "aa-speech-to-speech-index-v2-1",
+  "aishell-4",
+  "anli",
+  "big-bench-audio",
+  "docci",
+  "embodiedbench",
+  "euroc-mav",
+  "frontierml-synthetic-sciences",
+  "gift-eval-ctx",
+  "hot3d",
+  "human-eval",
+  "league-of-robot-runners-2024",
+  "locomujoco",
+  "mbpp",
+  "mmsearch-plus",
+  "new-yorker-caption-contest",
+  "osworld-2",
+  "r2r-vlnce",
+  "roborefit",
+  "robotwin-early",
+  "semianalysis-agentx",
+  "show3d",
+  "sol-execbench",
+  "squad",
+  "textvqa",
+  "video-mme-v2",
+  "viewspatial-bench",
+  "visbrowse-bench",
+]);
+
 function task(row: Row) {
+  if (rowSettings.has(row.benchmarkId)) return "";
   const c = row.conditions;
   const subset = c?.subset ?? "";
   const parts = subset.split(" · ");
@@ -16,6 +48,10 @@ function task(row: Row) {
       if (subset === "HLE (Text-only)") return "text-only";
       if (subset === "HLE-Full (w/ tools)") return "Full w/ tools";
       return subset === "HLE-Full" ? "Full" : subset;
+    case "agentharm":
+      return parts[0];
+    case "martian-code-review-bench":
+      return [c?.judge, subset].join(" · ");
     case "earth-bench":
       return subset || c?.framework || "";
     case "countbenchqa":
@@ -44,38 +80,23 @@ function task(row: Row) {
       return subset;
     case "ztts2-eval":
       return [parts[0], c?.language ?? "ALL"].join(" · ");
-    case "aa-speech-to-speech-index-v2-1":
-    case "big-bench-audio":
     case "taxcalcbench":
     case "pipecat-stt-benchmark":
     case "mcp-atlas":
-    case "human-eval":
-    case "mbpp":
-    case "new-yorker-caption-contest":
-    case "aishell-4":
-    case "anli":
-    case "euroc-mav":
-    case "league-of-robot-runners-2024":
-    case "r2r-vlnce":
-    case "roborefit":
-    case "robotwin-early":
-    case "semianalysis-agentx":
-    case "squad":
-    case "viewspatial-bench":
     case "artificial-analysis-search-index":
     case "conceptual-reasoning-index":
     case "dataanalyticsbench":
     case "dual-arm-sim":
     case "edacc":
-    case "hot3d":
-    case "show3d":
-    case "locomujoco":
-    case "sol-execbench":
     case "manipulationnet":
     case "sugarcrepe":
     case "mmsi-bench":
     case "vibench-2":
     case "vidore-v3":
+    case "extractbench":
+
+    case "memoryarena":
+    case "saas-bench":
     case "libero":
       return "";
     default:
@@ -86,6 +107,8 @@ function task(row: Row) {
 }
 export function displayName(row: Row) {
   const subset = row.conditions?.subset;
+  if (rowSettings.has(row.benchmarkId))
+    return [row.subject.name, subset].filter(Boolean).join(" · ");
   switch (row.benchmarkId) {
     case "smt-comp":
       return [
@@ -94,6 +117,7 @@ export function displayName(row: Row) {
       ].join(" · ");
     case "edacc":
       return [row.subject.name, row.conditions?.datasetVersion].join(" · ");
+    case "agentharm":
     case "graspnet-1billion":
     case "humanoidbench":
     case "aa-slt":
@@ -102,27 +126,8 @@ export function displayName(row: Row) {
       return [row.subject.name.split(" · ")[0], subset?.split(" · ")[0]].join(
         " · ",
       );
-    case "aa-speech-to-speech-index-v2-1":
-    case "human-eval":
-    case "mbpp":
-    case "new-yorker-caption-contest":
-    case "aishell-4":
-    case "anli":
-    case "euroc-mav":
-    case "league-of-robot-runners-2024":
-    case "r2r-vlnce":
-    case "roborefit":
-    case "robotwin-early":
-    case "semianalysis-agentx":
-    case "squad":
-    case "viewspatial-bench":
-    case "hot3d":
-    case "show3d":
-    case "locomujoco":
-    case "sol-execbench":
     case "countbenchqa":
     case "locomo":
-    case "big-bench-audio":
       return [row.subject.name, subset].filter(Boolean).join(" · ");
     case "ztts2-eval":
       return [row.subject.name, ...(subset?.split(" · ").slice(1) ?? [])].join(

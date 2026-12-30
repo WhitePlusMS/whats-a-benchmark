@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 复查保留多个分项的原表并调整行属性
+
+- src/preview/scoreTasks.ts 将模型设置统一作为行标签处理，避免重复列举。Video-MME v2 的帧数、DOCCI 的评估模式、TextVQA 词表、MMSearch+ 的搜索方式、OSWorld 2 的动作方式等回到同表。MemoryArena、ExtractBench、SaaS-Bench 及 FrontierML 保留原表行及限制。AgentHarm 按公开和私有表切换，Martian 按原始数据的裁判与范围选择。
+- SCORE_GROUPS.csv 补充 173 项原表分项说明。这一版 867 项中，261 项做分组专项核对，覆盖当前仍有多个分项的全部 201 项。其余 606 项只做自动来源匹配。分组核对适用于已收录范围，不代表补齐原榜、复核每个分值或复现全部官网控件。
+- tests/evaluation-scores.test.ts 增加八项原表行数及分组检查。33 项成绩测试通过，17 个详情页在 Chrome 检查首图记录数，包括 AgentHarm 的 39 条公开记录、Video-MME v2 的 55 条和 NL2Repo-Bench 的 7 条。原始数据未修改。
+
 ## 2026-12-30 · 核对榜单分项和首图来源
 
 - src/preview/scoreTasks.ts 调整 SMT-COMP 各赛道的 Winners 和 Performance 表，贡献表的 Division 保留在行内。拆分 Earth-Bench 的 AP 与 IF 列，原始实验先于另文复测展示。CountBenchQA 按表 1、4，HOT3D、SHOW3D、LocoMuJoCo 和 SOL-ExecBench 保留同一指标下各行的设置。HLE 合并明确同义的标签，未注明条件的结果不擅自归类。
