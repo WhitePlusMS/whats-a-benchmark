@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核查 B3 组软件、税表及工具任务
+
+- content/benchmarks 下的 swe-clar sweep-bench taxcalcbench terminal-bench-4 toolathlon-verified toolret toolsandbox。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对两份 SWEEP 视频和固定终端任务清单，订正 taxcalcbench/samples.json 的 W2 节选说明，保留原始值。
+
 ## 2026-12-30 · 复核 A2 组语音、文档、检索与推理任务
 
 - content/benchmarks 下的 full-duplex-bench gdp-pdf global-mmlu harvey-lab-aa-v1-1 hle-diamond hotpotqa hover。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 NOAA 历史 PDF 与当前版本。核实 HotpotQA 7405 行分片和 HLE Diamond 受控条件等。
