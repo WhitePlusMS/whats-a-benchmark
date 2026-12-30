@@ -1,7 +1,7 @@
 {
   "benchmarkId": "vidore-v3",
-  "reviewedAt": "",
-  "contentSha256": "723435c19fa5e2545fa0171ddb32a398f7f701e136163441e4dfa22957ce89fa",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "cf00f3dfaf3d50f072d8014e21e1d517882181764ae88137e16fc7e9ece1d60d",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,24 +26,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "原始查询与供检索的候选文档页。",
         "output": "按相关性由高到低排列的页面 ID。",
         "environment": "面向页面级相关性排序；公开与私有领域分开报告，不以生成问答或 OCR 成绩代替。",
         "sourceUrls": [
           "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
-          "https://arxiv.org/html/2601.08620"
+          "https://arxiv.org/html/2601.08620",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 任务合同",
-        "finding": "官方定义支持查询与页面语料、页面图像及页面级相关性标注；排序页面是检索评估目标。卡片简述未覆盖完整RAG基准的生成与视觉定位任务。"
+        "location": "ViDoRe V3 论文的页面检索、领域划分与公开 HR 语料",
+        "finding": "查询对应一组页面及相关性标签，检索任务以相关页排序为输出，另留私有领域。本卡范围限定到检索，不将生成和视觉定位分数并入。"
       },
       "evidence": [
-        "https://arxiv.org/html/2601.08620"
+        "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+        "https://arxiv.org/html/2601.08620",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -115,7 +118,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "作者标注和选中的欧盟报告页均为 CC BY 4.0。",
@@ -126,21 +129,25 @@
         "sourceUrls": [
           "https://huggingface.co/datasets/vidore/vidore_v3_hr",
           "https://op.europa.eu/en/publication-detail/-/publication/4826f429-0545-11f0-b1a3-01aa75ed71a1/language-en",
-          "https://creativecommons.org/licenses/by/4.0/"
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://op.europa.eu/o/opportal-service/download-handler?identifier=4826f429-0545-11f0-b1a3-01aa75ed71a1&format=PDF&language=en&productionSystem=cellar"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1199",
-        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "HR 数据卡 License information，欧盟报告 PDF 第 6 页版权和第 13 页图 1、图 2",
+        "finding": "数据卡对标注声明 CC BY 4.0，源文件分别核对。所选 KE-01-25-066-EN-N 报告为 © European Union 2025，版权页授权 CC BY 4.0 并保留第三方例外。"
       },
       "evidence": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr",
+        "https://op.europa.eu/en/publication-detail/-/publication/4826f429-0545-11f0-b1a3-01aa75ed71a1/language-en",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://op.europa.eu/o/opportal-service/download-handler?identifier=4826f429-0545-11f0-b1a3-01aa75ed71a1&format=PDF&language=en&productionSystem=cellar"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认展示英文原始查询及一个标为相关的真实语料页。 同一条欧盟绿色转型和劳动力技能查询 query-test-85，在 OCR 相关性表中有 17 个相关页，本站原例的 corpus-test-4 标为 1。BM25s 重排版的 50 个候选只含其中 6 个相关页，且不含 corpus-test-4。",
@@ -148,16 +155,27 @@
         "sourceUrls": [
           "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
           "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/corpus/test?row=4",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/queries/test?row=85",
+          "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet",
           "https://huggingface.co/datasets/mteb/Vidore3HrOCRRetrieval/tree/dfd4b43eb04bc516860fe5d3cbff67769944833e",
-          "https://huggingface.co/datasets/mteb/Vidore3HrBM25sReranking.v2/blob/d857702d9d2ae6513de4ccdd70dd9774573af8f1/english-top_ranked/test-00000-of-00001.parquet"
+          "https://huggingface.co/datasets/mteb/Vidore3HrBM25sReranking.v2/blob/d857702d9d2ae6513de4ccdd70dd9774573af8f1/english-top_ranked/test-00000-of-00001.parquet",
+          "https://op.europa.eu/o/opportal-service/download-handler?identifier=4826f429-0545-11f0-b1a3-01aa75ed71a1&format=PDF&language=en&productionSystem=cellar"
         ]
       },
       "observed": {
-        "location": "ViDoRe V3 · sampleAccess",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "HR 测试集 queries、qrels 和 corpus 第 4 号页面，MTEB OCR 相关表与 BM25s 候选表",
+        "finding": "英文查询 85 对应 17 个相关页，语料页 4 标为 1，图文内容对应欧盟报告图 1 和图 2。重排表 50 个候选与相关集合交集为 6，未包含第 4 页。"
       },
-      "evidence": [],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "evidence": [
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/tree/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/corpus/test?row=4",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/viewer/queries/test?row=85",
+        "https://huggingface.co/datasets/vidore/vidore_v3_hr/blob/0cdf0979f2c5a0fd3e335e6373b9da48a9fe3bc3/qrels/test-00000-of-00001.parquet",
+        "https://huggingface.co/datasets/mteb/Vidore3HrOCRRetrieval/tree/dfd4b43eb04bc516860fe5d3cbff67769944833e",
+        "https://huggingface.co/datasets/mteb/Vidore3HrBM25sReranking.v2/blob/d857702d9d2ae6513de4ccdd70dd9774573af8f1/english-top_ranked/test-00000-of-00001.parquet",
+        "https://op.europa.eu/o/opportal-service/download-handler?identifier=4826f429-0545-11f0-b1a3-01aa75ed71a1&format=PDF&language=en&productionSystem=cellar"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

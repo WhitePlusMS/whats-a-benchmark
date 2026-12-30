@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C6 组七张评测卡片
+
+- content/benchmarks 下的 time-series-time toto vibe-code-bench-v1-1 vibe-code-bench-v1-1-1 vibench-2 vibeprevisbench vidore-v3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对时序、视频与检索等评测，两版 Vibe Code 的公开 Gist 转载许可仍待确认。
+
 ## 2026-12-30 · 按来源复核 B9 组七张评测卡片
 
 - content/benchmarks 下的 posttrainbench posttrainbench-1-2 proactivevideoqa real5-omnidocbench refspatial-bench robopro robotrack-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 Real5 图例中的照片区域占比，保留 ProactiveVideoQA 标注复用授权缺口。
