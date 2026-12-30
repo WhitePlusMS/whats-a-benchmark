@@ -1,7 +1,7 @@
 {
   "benchmarkId": "geneval",
-  "reviewedAt": "",
-  "contentSha256": "d99fb927e0a6c7c9d743f06c2e1dac49402b2579be936aa5dad937ffe3554b17",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "3e65cfba569218d01559f84a18e2581bd436641f0df19430a65619a553868125",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,25 +26,33 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "包含 1–2 个 COCO 类别及其数量、颜色或相对位置约束的简短英文提示。",
         "output": "对应提示的生成图像，由 Mask2Former / CLIP 颜色分类器与几何规则逐项检查是否全部满足条件。",
         "environment": "固定 553 条 `evaluation_metadata.jsonl`，每条通常生成多张候选图后按全条件通过率统计。",
         "sourceUrls": [
-          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+          "https://arxiv.org/abs/2310.11513",
+          "https://github.com/djghosh13/geneval",
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 仓库 README 的 Image generation 与 Evaluation",
-        "finding": "初审线索，原链接或范围待复核。原始 README 支持提示生成图像并逐图输出 correct/reason；但生成器示例每条提示生成4张，卡片未说明该候选数，且未证实“Mask2Former / CLIP颜色分类器”这一组合细节。"
+        "location": "论文检测器和颜色判别方法、固定 prompts/evaluation_metadata.jsonl、evaluate_images.py 的约束判定。",
+        "finding": "提示基于一个或两个物体类别生成多张图。逐图以分割模型、颜色分类和位置规则验证要求；未满足的子句令本图不通过。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/2310.11513",
+        "https://github.com/djghosh13/geneval",
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "共 553 条提示，涵盖单对象、双对象、计数、颜色、空间位置与属性绑定 6 类任务。",
         "disclosure": "complete",
@@ -61,18 +69,24 @@
           "MIT 开源仓库直接提供完整提示集与自动评测脚本。"
         ],
         "sourceUrls": [
-          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE",
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · evaluation_metadata.jsonl 文件信息；README 提示集说明",
-        "finding": "固定版本元数据文件显示553行；README称原论文提示集在 prompts/。卡片列出的六类及案例的具体提示内容未逐项核实。",
-        "scaleNumbers": []
+        "location": "固定提交 af4902f2 的 evaluation_metadata.jsonl 逐行统计、仓库 LICENSE 与评分脚本。",
+        "finding": "单对象 80、双对象 99、计数 80、颜色 94、位置 100、属性绑定 100，合计 553。记录包含 prompt、tag、include 和可选的 exclude。",
+        "scaleNumbers": [
+          "553"
+        ]
       },
       "evidence": [
-        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE",
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py"
       ],
-      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -141,23 +155,25 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "全条件通过率（Overall / Per-task Accuracy）",
-        "description": "检测图像中出现的目标类别、数量、颜色与相对位置是否同时满足 `include` 且不触发 `exclude`。",
+        "description": "逐图核对类别、数量、颜色与相对位置。必须满足所有要求且不触发排除条件才算通过。按类别计算图像通过率，Overall 是六类通过率的算术平均。",
         "direction": "higher",
         "sourceUrls": [
-          "https://arxiv.org/abs/2310.11513"
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py",
+          "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/summary_scores.py"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README 主结果表与评测说明；论文摘要",
-        "finding": "README证实按任务及总体汇总评分；论文称评估对象共现、位置、数量、颜色。卡片的全条件通过率口径和“越高越好”缺少已打开原文中的明确定义。"
+        "location": "固定提交 evaluate_images.py 中 correct 的更新及 summary_scores.py 的 Task breakdown 与 Overall score。",
+        "finding": "任一条件不满足使 correct 为假。按 tag 对逐图 correct 求均值，再对六个任务均值等权平均。该值越高越好，与逐提示至少一张通过的统计不同。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2310.11513"
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py",
+        "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/summary_scores.py"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

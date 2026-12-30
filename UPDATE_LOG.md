@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 C4 组七张评测卡片
+
+- content/benchmarks 下的 frontierscience-research frontierswe-v2 gdpval-aa-v2-1 geneval gift-eval gift-eval-ctx habitat-3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对两份 GIFT-Eval 数据、GenEval 聚合方法及 Habitat 配置，FrontierSWE v2 仍缺原文授权。
+
 ## 2026-12-30 · 按来源复核 B4 组七张评测卡片
 
 - content/benchmarks 下的 cursorbench-4 decision-lcr excel-emb-v1-1 finance-agent floras-50 frontiercode-aa-2-0 frontierrsi-v1-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。四张完成，保留两项复用授权与 FLORAS-50 的阿拉伯语样例核验缺口。
