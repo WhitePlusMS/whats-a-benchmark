@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 保留厂商报告简名并同步成绩分组核对表
+
+- content/benchmarks/*/evaluations 内 62 个有多份成绩来源的报告显式保留版本名称，避免从模型卡改引技术报告后下拉框仅剩厂商和日期。SCORE_GROUPS.csv 更新 53 条相符的代表原表链接和定位。重放全站 106,730 个展示位置，未发现同指标选项重名或可避免的全零默认分项。
+
 ## 2026-12-30 · 核对 SMT-COMP 结果公布和 AISLE 公开修订版
 
 - content/benchmarks/smt-comp/evaluations 的五条赛道依据主办方宣布在 SMT Workshop 公布结果、7 月 25 日 Session 9 议程（https://smt-workshop.cs.uiowa.edu/2026/program.shtml）及同日五份成绩表交叉核实。content/benchmarks/aisle-ai-scientists-last-exam/evaluations 按原文件明示的公开快照 11 月 29 日修订版记录，区别 11 月 22 日模型批次。核对 2,138 个赛道值与 14 个实验值，未修改成绩。
