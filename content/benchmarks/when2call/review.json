@@ -47,7 +47,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "NVIDIA 公开了训练集与两种测试文件。裁判用的 300 行是原始多选测试集的子集，不是额外题目。AA 的 3,423 题是另一套筛选结果。",
         "disclosure": "partial",
@@ -75,15 +75,21 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · dataProfile",
-        "finding": "固定版官方卡列出MCQ测试3652例、裁判测试300例；仓库确认后者是子集。AA的3423例及229例排除未由本次打开的官方原始资料证实。",
-        "scaleNumbers": []
+        "location": "ca9b4b48 两个测试 JSONL 及 AA 的筛选段",
+        "finding": "多选实数 3652 个不同 UUID，裁判版 300 条逐条完全匹配。按 AA 排除 229 条得 3423。",
+        "scaleNumbers": [
+          "3652",
+          "229",
+          "3423",
+          "300"
+        ]
       },
       "evidence": [
-        "https://github.com/NVIDIA/When2Call",
-        "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7"
+        "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_llm_judge.jsonl",
+        "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl",
+        "https://artificialanalysis.ai/evaluations/when2call"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -111,7 +117,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "The pinned NVIDIA Hugging Face dataset card declares CC-BY-4.0.",
@@ -127,14 +133,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "固定 NVIDIA 两份测试分别有 3,652 和 300 条；按 UUID 验得裁判集的 300 条与多选集完整记录一致。AA 官方明确从多选题筛除 229 条，保留 3,423 条；本站例子的 source_id 属原始多选测试，也出现在 AA 排除名单中。卡片已分别说明论文决策准确率与 AA v2.1 概率 Decision Score，两种分数的主要方向均是越高越好。固定数据卡许可也已限定在该版本，BFCL 上游权利需要独立依据。"
+        "location": "ca9b4b48 数据仓 README / License/Terms of Use",
+        "finding": "NVIDIA 的固定数据卡明确 CC BY 4.0，未将该声明扩展到外部工具。"
       },
       "evidence": [
-        "https://github.com/NVIDIA/When2Call",
         "https://huggingface.co/datasets/nvidia/When2Call/tree/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
@@ -148,11 +153,13 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · when2call / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "多选测试第 1 行",
+        "finding": "首行 UUID 为 5ce19067 开头，AA 说明排除数量但未列逐题排除表。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/nvidia/When2Call/resolve/ca9b4b48225b8236ed7a3d3bc0b78986c19991d7/test/when2call_test_mcq.jsonl#L1"
+      ],
+      "reason": "未能确认首行确实被 AA 排除，不能只据汇总数字认定。"
     },
     {
       "field": "metric",

@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D6 组七张评测卡片
+
+- content/benchmarks 下的 voice-arena-dictation-bench warc-bench weirdml-v2 when2call wild-omnidocbench workspace-bench-lite zerobench-main。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读口述 151 行、WARC 白名单及 When2Call 两份 JSONL。保留原题排除明细和 Workspace 图文比对缺口。
+
 ## 2026-12-30 · 按来源复核 A5 组七张评测卡片
 
 - content/benchmarks 下的 lhtb livebench livekit-eot-bench longmemeval matharena-brokenarxiv medcalc-bench-verified mirrorcode。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实 LHTB、LiveBench、LiveKit、LongMemEval 等固定数据，收窄历史计数与上传时间。
