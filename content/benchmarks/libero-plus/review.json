@@ -44,7 +44,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "官方仓库描述 10,030 个任务，覆盖七个扰动维度。",
         "disclosure": "partial",
@@ -67,14 +67,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方仓库README第199、249–253行；Hugging Face数据集概览",
-        "finding": "官方仓库称10,030项任务、评测每任务1次。所列LeRobot训练集页面显示14.3k episodes、28,694 rows；不能据此把训练集当成评测划分或测试成绩。",
-        "scaleNumbers": []
+        "location": "项目 README 与 LeRobot episode_000000",
+        "finding": "10,030 项任务包括七种扰动，训练文件第零条含 277 帧状态与动作，不能当作测试成绩。",
+        "scaleNumbers": [
+          "10030"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot"
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot",
+        "https://github.com/sylvestf/LIBERO-plus",
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/data/chunk-000/episode_000000.parquet"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -116,19 +120,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "论文 §6 和官方 README 证实 10,030 项、七类扰动及难度分层，README 另给出每项一次和分扰动总榜。卡片把评测任务数、官方链接的 LeRobot 训练轨迹与第三方冒烟样例分开，未用 Hugging Face 的 episode 或行数代指评测规模。数据卡标 MIT；卡片已经限定上游场景资产需另核，第三方录像只链接原片。"
+        "location": "LeRobot 数据卡与第三方运行说明",
+        "finding": "训练卡标 MIT，第三方说明另要求遵守上游场景资产条件。"
       },
       "evidence": [
         "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot",
-        "https://github.com/sylvestf/LIBERO-plus",
         "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "本站托管训练相机视频，未核实其中场景素材是否允许随视频再发布。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "已下载训练轨迹与相机视频，也核对第三方冒烟测试记录及对应视频；两者分开展示。",
@@ -143,17 +146,20 @@
         ]
       },
       "observed": {
-        "location": "样例片段 · 原始数据文件 · 样例 ID",
-        "finding": "在原始文件逐字找到样例片段 libero-plus-pi05-moka-smoke（105 字符）。片段匹配不证明整条样例或授权。"
+        "location": "episode_000000、元数据与 smoke 运行清单",
+        "finding": "第零条轨迹 277 帧，与训练清单一致。第三方 smoke 的 8828e5b81b 视频对应试次 0、240 步、成功。"
       },
       "evidence": [
-        "https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/plus-pro/plus-smoke/episodes.jsonl"
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/data/chunk-000/episode_000000.parquet",
+        "https://huggingface.co/datasets/Sylvest/libero_plus_lerobot/blob/22c57433fef692b5b9ecc0795344daac7fa867a5/meta/episodes.jsonl",
+        "https://github.com/ctegdf/pi05-libero-eval/blob/3a02da0c37ce82022fd5f58e92203d571d2383cd/results/plus-pro/plus-smoke/episodes.jsonl",
+        "https://huggingface.co/datasets/ctegdf/pi05-libero-rollouts/resolve/4b03350d65593f39b2f12fe83c866f1ac1902b7d/videos/plus/smoke/plus_libero_10_Background-Textures_task-0001_trial-00_attempt-00_success_8828e5b81b.mp4"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "不同扰动条件下的成功率",
         "description": "分别报告扰动类别及总成功率；不要与原始 LIBERO 或 LIBERO-PRO 结果直接混比。",
@@ -163,13 +169,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方仓库README第249–267行",
-        "finding": "仓库说明将每任务试验数设为1，并按扰动类别及总计列成功率；成功率越高越好符合指标含义。卡片未说明聚合细节。"
+        "location": "仓库 Benchmark Leaderboard",
+        "finding": "榜单按相机、机器人、语言、灯光、背景、噪声、布局及总成绩分列，保持同协议比较。"
       },
       "evidence": [
         "https://github.com/sylvestf/LIBERO-plus"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "robovqa",
-  "reviewedAt": "",
-  "contentSha256": "f131a4381b42ea8aa5758c90a7d4f7346575a7b2c5722bab58cdc537c4bf0ae3",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "8a0dd1439b6b18c620eec243c43039545cd2eb24ecdc36c23677a7ff7061d61c",
   "results": [
     {
       "field": "officialDefinition",
@@ -28,7 +28,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "操作场景连续视频帧（如 10 Hz 采样 JPEG 序列或 MP4 片段）与结构化前缀问题文本（`User:` / `<PRED:...>` 标记）。",
         "output": "对应任务的自然语言回答、二元判定或下一阶段规划动作文本。",
@@ -39,17 +39,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 II、IV节；官方评测笔记本 Task 标签",
-        "finding": "确有视频条件 VQA、规划及成功/可供性等任务；但卡片所述连续实时提问、10 Hz/MP4输入格式及统一动作文本输出不能由所查官方材料完整证实。"
+        "location": "官方加载 notebook 及镜像说明",
+        "finding": "加载 JPEG 帧与文本构成视频问答，镜像另提供训练加载器。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb"
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "采集机器人、人单臂操作及人手持抓取工具的视频。人工标注操作片段后自动生成问答。",
         "disclosure": "complete",
@@ -57,7 +58,7 @@
           "涵盖跨三种操作形态的 10 种细粒度推理任务类型（如 `future_prediction`、`past_description`、`success:discrete`、`planning` 等）。"
         ],
         "splits": [
-          "上游公开 `train` 与 `val`（9 个 TFRecord 分片）；外部镜像 `allenai/Molmo2-ER-RoboVQA` 另将视频片段与 JSON 问答重整供多模态大模型训练与评测。"
+          "上游列出 `train` 175 个、`val` 9 个 TFRecord 分片；外部镜像 `allenai/Molmo2-ER-RoboVQA` 另将视频片段与 JSON 问答重整供多模态大模型训练与评测。"
         ],
         "fields": [
           "上游 TFRecord 含 `images`（JPEG 帧序列）与 `texts`（带任务标签文本）；镜像 JSON 含 `video`、`conversations` 与 `metadata.task_metadata`（`uid`、`split`、`task`、`instruction`、`question`、`answer`）。"
@@ -66,45 +67,64 @@
           "官方指向 `gs://anon_robovqa/tfrecord/{train,val}/`；`allenai/Molmo2-ER-RoboVQA` 公开 `clips/clips_part_*.tar.gz` 与 6 份 JSON 文件。"
         ],
         "sourceUrls": [
+          "https://arxiv.org/abs/2311.00899",
           "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
           "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
-          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
+          "https://storage.googleapis.com/storage/v1/b/anon_robovqa/o?prefix=tfrecord/&fields=items(name),nextPageToken",
+          "https://huggingface.co/api/datasets/allenai/Molmo2-ER-RoboVQA/revision/55a877313ef68083d7f9575be1bc55651117ea3c"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 II节；镜像数据卡正文",
-        "finding": "初审线索，原链接或范围待复核。论文报告 829,502 对、3种形态，val/test各约1,000条且各来自50个episode；卡片未充分说明这些规模与所称9个TFRecord分片、镜像子集的对应关系。",
-        "scaleNumbers": []
+        "location": "论文图注、GCS 的 tfrecord/ 目录及 55a8773 镜像清单",
+        "finding": "论文说明自动生成十种问答对。逐文件统计官方训练 175、验证 9 个分片，固定镜像有 100 个视频分卷和 6 份 JSON。",
+        "scaleNumbers": [
+          "10"
+        ]
       },
-      "evidence": [],
-      "reason": "初审后该组内容已变，需核对变动后的规模、划分及计数单位。"
+      "evidence": [
+        "https://arxiv.org/abs/2311.00899",
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/data_loading_and_eval.ipynb",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
+        "https://storage.googleapis.com/storage/v1/b/anon_robovqa/o?prefix=tfrecord/&fields=items(name),nextPageToken",
+        "https://huggingface.co/api/datasets/allenai/Molmo2-ER-RoboVQA/revision/55a877313ef68083d7f9575be1bc55651117ea3c"
+      ],
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
-          "直接访问上游 GCS 路径需通过 TensorFlow/gsutil 凭据；Hugging Face 公开镜像 `allenai/Molmo2-ER-RoboVQA` 提供免鉴权直接下载的 MP4 片段与 JSON 标注。"
+          "上游 GCS 目录可公开列出，直接请求验证分片时返回 403；Hugging Face 公开镜像 `allenai/Molmo2-ER-RoboVQA` 提供可免鉴权下载的视频分卷与 JSON 标注。"
         ],
         "url": "https://github.com/google-deepmind/robovqa",
         "sourceUrls": [
           "https://github.com/google-deepmind/robovqa",
-          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA",
+          "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
+          "https://storage.googleapis.com/storage/v1/b/anon_robovqa/o?prefix=tfrecord/&fields=items(name),nextPageToken",
+          "https://huggingface.co/api/datasets/allenai/Molmo2-ER-RoboVQA/revision/55a877313ef68083d7f9575be1bc55651117ea3c"
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · allenai/Molmo2-ER-RoboVQA",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "固定镜像文件树、问答原件和第一份 clips 分片",
+        "finding": "无需鉴权即可访问问答 JSON，分片 clips_part_000.tar.gz 的字节范围请求返回 206 与 gzip 文件头。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA"
+        "https://github.com/google-deepmind/robovqa",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
+        "https://storage.googleapis.com/storage/v1/b/anon_robovqa/o?prefix=tfrecord/&fields=items(name),nextPageToken",
+        "https://huggingface.co/api/datasets/allenai/Molmo2-ER-RoboVQA/revision/55a877313ef68083d7f9575be1bc55651117ea3c"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "代码采用 Apache-2.0，数据集标注 CC BY 4.0。项目页视频的转载范围未确认。",
@@ -118,17 +138,18 @@
         ]
       },
       "observed": {
-        "location": "RoboVQA · reusePolicy",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "上游 License and disclaimer 与镜像卡",
+        "finding": "软件与数据分别授权，镜像标 CC BY 4.0，未扩展到项目演示视频。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md"
+        "https://raw.githubusercontent.com/google-deepmind/robovqa/93f183129a224a6ca48b1eb26025422c418ff7f2/README.md",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/README.md"
       ],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "操作视频在项目原站播放。本站展示中文任务介绍和一条台球操作的问答元数据。",
@@ -139,11 +160,14 @@
         ]
       },
       "observed": {
-        "location": "RoboVQA · sampleAccess",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "固定修订 55a8773 的 robovqa_reasoning_0.json 第一项",
+        "finding": "按 uid 5155567267780533234 匹配 metadata.task_metadata，视频名、训练划分、任务类型、指令、问题和答案与站内节选相符。项目视频另取自演示地址。"
       },
-      "evidence": [],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "evidence": [
+        "https://robovqa.github.io/videos/RoboVQA/rate_100.0_c2e3b99b9ce92c7a246f.mp4",
+        "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

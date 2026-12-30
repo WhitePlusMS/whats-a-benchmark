@@ -1,7 +1,7 @@
 {
   "benchmarkId": "locomo",
-  "reviewedAt": "",
-  "contentSha256": "566910c8934ca7e737eb15c7f461e9c829de6ff2dcda6b46f751ef48b2817593",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "4d87842ff493cf2094d80cfd11b203c2fcf9de6b100fdae93d217f6dc8550f76",
   "results": [
     {
       "field": "officialDefinition",
@@ -25,7 +25,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "跨多次会话的双人对话及时间信息；问答设置还会提供针对对话内容的问题。",
         "output": "按任务回答关于对话事实和时间的问题、总结说话人的重要事件，或生成后续多模态对话。",
@@ -36,13 +36,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；仓库 README「Data」「Code」",
-        "finding": "部分支持：论文和仓库确认问答、事件总结、多模态对话生成；仓库明确问答可用截断对话作上下文。卡片所列各配置输入细节并未逐项证实。"
+        "location": "论文的三类长对话任务和 README 的 RAG 评测设置",
+        "finding": "含时间信息的多会话对话用于问答、事件总结和多模态续写。问答可取截断历史，检索实验区分对话、观测或摘要。"
       },
       "evidence": [
+        "https://arxiv.org/abs/2402.17753",
         "https://github.com/snap-research/locomo"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -114,7 +115,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "Snap Research LoCoMo 的作者自有材料采用 CC BY-NC 4.0；仅在满足非商业使用条件时允许复制、分享及改编。",
@@ -129,17 +130,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · 固定 JSON QA 字段；LICENSE 第0行及第126–137行；README「Data」",
-        "finding": "部分支持：固定数据含卡片所述问答及证据字段；仓库许可证为 CC BY-NC 4.0，限非商业复制/改编并需署名。外链图片不在发布文件内，不能由该许可一并确认。"
+        "location": "Snap Research 仓库 LICENSE.txt 的授权范围与许可条件",
+        "finding": "CC BY-NC 4.0 允许非商业分享与改编，需署名、保留许可并标明改动。本站范围限于作者自有对话文本，不推及外部素材。"
       },
       "evidence": [
         "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "站内展示公开问答的原始记录节选：一道按会话日期推断，另一道汇总不同会话的证据。",
@@ -149,17 +150,17 @@
         ]
       },
       "observed": {
-        "location": "样例片段 · 原始数据文件 · 样例 ID",
-        "finding": "在原始文件逐字找到样例片段 conv-26-qa-0（134 字符）、conv-42-qa-49（107 字符）。片段匹配不证明整条样例或授权。"
+        "location": "固定 locomo10.json 的 conv-26 与 conv-42 的 qa 列表",
+        "finding": "两条本地问答对象逐字段匹配原列表，分别为日期推断和跨会话汇总，保留原证据引用。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "问答 F1 / 证据召回 / 事件与多模态生成分项",
         "description": "问答用词项 F1，多跳题可分别匹配子答案，不可回答题另判；检索增强实验另报证据召回。事件总结与多模态续写分别报告 FactScore 和 MM-Relevance 等指标。",
@@ -171,13 +172,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · evaluation.py：eval_question_answering、f1_score",
-        "finding": "冲突：固定版本计分代码对 QA 依类别算词项 F1，多跳题拆分子答案；类别5按拒答措辞计分。卡片将“不可回答题另判”概括过宽，且未找到官方依据确认总方向。"
+        "location": "论文问答、摘要及多模态评价段与 evaluation.py 的 F1 和召回逻辑",
+        "finding": "问答依据词项匹配计算 F1，多跳和不可回答题分别处理。检索另看证据召回，摘要和多模态分别报告 FactScore、MM-Relevance 等，均以高值为优。"
       },
       "evidence": [
+        "https://arxiv.org/abs/2402.17753",
+        "https://aclanthology.org/2024.acl-long.747/",
         "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     }
   ]
 }

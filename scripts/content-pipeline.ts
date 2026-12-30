@@ -39,7 +39,7 @@ import { gsm8kPublication } from "./gsm8k-publication";
 import { benchmarkSchema, publishBenchmark } from "./benchmark-entry";
 import { readBenchmarkSamples } from "./benchmark-samples";
 import { loadEvaluationScores, type MetricDefinition } from "./evaluation-scores";
-import { checkReview } from "./new-card-review";
+import { checkPendingReview, checkReview, checkReviewProgress } from "./new-card-review";
 
 export const MAX_PUBLISHED_ASSET_BYTES = 25 * 1024 * 1024;
 
@@ -267,20 +267,49 @@ export async function loadContent(
         `${path}: 单个发布附件不得超过 25 MiB，请改用经许可的轻量真实片段或官方入口`,
       );
   }
-  const baseline = new Set(z.array(z.string()).parse(
-    await readJson(join(root, "content/verification-baseline.json")),
-  ));
+  const pending = new Map<string, string[]>();
   for (const entry of authorEntries) {
-    if (baseline.has(entry.id)) continue;
     const file = `content/benchmarks/${entry.id}/review.json`;
     try {
-      checkReview(entry, await readJson(join(root, file)));
+      const record = await readJson(join(root, file));
+      const publishing = overrides.has(entry.id + "/benchmark.json") && entry.status === "published";
+      if (!publishing && record && typeof record === "object" && "reviewedAt" in record && record.reviewedAt === "")
+        pending.set(entry.id, checkPendingReview(entry, record));
+      else checkReview(entry, record);
     } catch (error) {
       throw new Error(`${file} → ${error instanceof Error ? error.message : String(error)}`);
     }
   }
-  return workspace;
+  checkReviewProgress(root, pending);
+  return { ...workspace, entries: entries.map(entry => reviewedPublication(entry, pending.get(entry.id))) };
 }
+
+// 只收紧发布副本，编辑原件及核验指纹保持不变。
+export function reviewedPublication(entry: ContentEntry, pending?: readonly string[]): ContentEntry {
+  if (!pending?.length) return entry;
+  const result = { ...entry };
+  if (result.researchStatus !== "blocked") result.researchStatus = "partial";
+  if (pending.includes("reusePolicy") && entry.reusePolicy.status === "permitted") {
+    result.reusePolicy = {
+      status: "unknown",
+      license: "复用许可待核实",
+      scope: "尚未确认本站所选材料的完整授权范围。",
+      boundaries: ["请按原始来源的许可条款使用。"],
+      sourceUrls: entry.reusePolicy.sourceUrls,
+    };
+    if (entry.sampleSet) {
+      delete result.sampleSet;
+      result.sampleAccess = {
+        status: "license-pending",
+        reason: "样例复用许可尚未核实，请查阅原始来源。",
+        url: entry.sampleAccess.url ?? entry.sampleAccess.sourceUrls[0],
+        sourceUrls: entry.sampleAccess.sourceUrls,
+      };
+    }
+  }
+  return result;
+}
+
 // Resolve asset symlinks too: a content reference must not read outside the asset root.
 export async function sourceAssetPath(root: string, file: string, owner?: string): Promise<string> {
   const content = await realpath(join(root, "content"));
@@ -336,10 +365,16 @@ export function publicProjection(
   workspace: ContentWorkspace,
   inclusionDates: ReadonlyMap<string, string> = new Map(),
 ) {
-    const catalog = workspace.entries.map(({ sampleSet, ...entry }) => ({
+  const studies = new Map(workspace.caseStudies);
+  for (const [id, { memberSample, ...study }] of studies) {
+    if (!memberSample) continue;
+    const target = workspace.entries.find(entry => entry.id === memberSample.benchmarkId);
+    if (target?.sampleAccess.status === "license-pending") studies.set(id, study);
+  }
+  const catalog = workspace.entries.map(({ sampleSet, ...entry }) => ({
       ...entry,
       includedOn: inclusionDates.get(entry.id),
-      ...(workspace.caseStudies?.has(entry.id) && { caseStudy: workspace.caseStudies.get(entry.id) }),
+      ...(studies.has(entry.id) && { caseStudy: studies.get(entry.id) }),
       sampleCount: sampleSet?.samples.length || 0,
     }));
   const brandIds = new Set(

@@ -1,11 +1,11 @@
 {
   "benchmarkId": "aloha",
-  "reviewedAt": "",
-  "contentSha256": "1a04e2c71ee21bdf91b765bb878bf5d823b2c89735f7892f7da220158f71a38b",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "59d0183717da960b346b064e8882c0f680033b845f8a8c8e078f14c465d3801a",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "用双臂机器人做需要两手配合的事，例如在仿真里交接方块、在固定式真机上装电池。Mobile ALOHA 还要让底盘和双臂配合，例如走到吊柜前开门放锅。",
         "task": "固定式 ALOHA 评测仿真和真机的双臂操作。Mobile ALOHA 加上移动底盘，评测开关吊柜、烹饪和取物等移动操作。",
@@ -18,19 +18,21 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · arXiv 摘要；gym-aloha README",
-        "finding": "论文对应 ALOHA/ACT（2023）及 Mobile ALOHA（2024）；gym-aloha 是另一个仿真环境项目，不构成统一评测版本。"
+        "location": "两篇论文及项目介绍",
+        "finding": "区分固定双臂与额外使用移动底盘的操作评测。"
       },
       "evidence": [
         "https://arxiv.org/abs/2304.13705",
         "https://arxiv.org/abs/2401.02117",
-        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md"
+        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+        "https://tonyzhaozh.github.io/aloha/",
+        "https://mobile-aloha.github.io/"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "gym-aloha 支持 RGB 像素观测，或同时返回像素与双臂关节位置的 pixels_agent_pos 模式。LeRobot 仿真插孔示教保存顶部 RGB 和 14 维关节/夹爪状态，真机吊柜示教另有左右腕部相机及 14 维 observation.effort。",
         "output": "gym-aloha 接受 14 维连续动作，每臂 6 个关节目标和 1 个夹爪目标。两份 LeRobot 示教的 action 字段均为 14 维。Mobile ALOHA 论文的真机策略将双臂目标与底盘线速度、角速度拼接为 16 维动作。",
@@ -44,17 +46,21 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README 的 Action Space、Observation Space、Arguments",
-        "finding": "gym-aloha 文档支持仿真 14 维动作与像素/位置观测；卡片把它扩展成多相机、effort 和移动底盘统一接口，来源未证实这些是该环境契约。"
+        "location": "gym-aloha 观测及示教 info",
+        "finding": "像素可与关节位置共同返回，移动端的观测和动作按真机配置记录。"
       },
       "evidence": [
-        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md"
+        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+        "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/README.md",
+        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/info.json",
+        "https://tonyzhaozh.github.io/aloha/",
+        "https://mobile-aloha.github.io/"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "包含 50 回合（25,000 帧）的 MuJoCo 双臂仿真示教集与 85 回合（127,500 帧）的 Mobile ALOHA 真机移动操作集。",
         "disclosure": "partial",
@@ -76,18 +82,26 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · Mobile ALOHA 摘要；数据集 info.json 不可访问",
-        "finding": "原论文称 Mobile ALOHA 多数任务各用 50 条示教，并评测实机任务；卡片所列两个 LeRobot 数据集的回合数及 train 范围未能从可访问原始元信息核实。",
-        "scaleNumbers": []
+        "location": "两份固定 info.json",
+        "finding": "仿真 50 回合共 25000 帧，移动端 85 回合共 127500 帧，两者均每秒 50 帧。",
+        "scaleNumbers": [
+          "50",
+          "500",
+          "50",
+          "85",
+          "127500",
+          "50"
+        ]
       },
       "evidence": [
+        "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/meta/info.json",
         "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/meta/info.json"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -101,17 +115,19 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · lerobot/aloha_mobile_cabinet",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "两个 LeRobot 数据卡与仿真项目",
+        "finding": "公开示教可分片下载，真机复现实验另有硬件要求。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet"
+        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet",
+        "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human",
+        "https://github.com/huggingface/gym-aloha"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的公开范围与实际访问条件。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "ACT、Mobile ALOHA 代码与 aloha_sim_insertion_human 标注 MIT；gym-aloha 与 aloha_mobile_cabinet 数据集标注 Apache-2.0。",
@@ -123,21 +139,26 @@
           "https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/LICENSE",
           "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/LICENSE",
           "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/LICENSE",
+          "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human",
           "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/README.md"
         ]
       },
       "observed": {
-        "location": "ALOHA / Mobile ALOHA · reusePolicy",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "ACT 与移动端许可、仿真数据卡及移动数据卡",
+        "finding": "两个实现与仿真示教为 MIT，gym 及移动吊柜集标 Apache 2.0。"
       },
       "evidence": [
-        "https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/LICENSE"
+        "https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/LICENSE",
+        "https://github.com/MarkFzp/mobile-aloha/blob/0e403249c76054a68e757e590d4da4dba401c9e3/LICENSE",
+        "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/LICENSE",
+        "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human",
+        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/README.md"
       ],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示仿真插孔与真机存放锅具的第 0 回合轨迹片段，移动操作视频链接到作者网站。",
@@ -149,15 +170,19 @@
         ]
       },
       "observed": {
-        "location": "ALOHA / Mobile ALOHA · sampleAccess",
-        "finding": "记录已随本轮展示范围更新。完整版本或复用范围仍需逐项核实。"
+        "location": "两个固定 file-000.parquet",
+        "finding": "插孔与吊柜两份原始分片的 SHA-256 均与站内第零回合记录一致。"
       },
-      "evidence": [],
-      "reason": "未取得覆盖当前字段全部表述的同版证据。"
+      "evidence": [
+        "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/data/chunk-000/file-000.parquet",
+        "https://mobile-aloha.github.io/resources/skills/use_cabinets.mp4"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务成功率与阶段奖励（1–4 分）",
         "description": "gym-aloha 的插接与方块交接各有四级阶段奖励，达到最高分 4 记为成功。Mobile ALOHA 论文按有条件的阶段成功率评估真机任务，有多个阶段时用各阶段成功率的乘积计算整项成功率。",
@@ -169,14 +194,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · gym-aloha README 的 Rewards、Success Criteria；Mobile ALOHA 摘要",
-        "finding": "gym-aloha 两任务按阶段给 1–4 分，最高 4 为成功；这不能证明 Mobile ALOHA 真机统一采用该阶段奖励。成功率越高越好有论文摘要支持。"
+        "location": "gym-aloha Rewards 与论文",
+        "finding": "仿真插接与转交各设四级奖励，满分视为成功，真机另计成功比例。"
       },
       "evidence": [
         "https://github.com/huggingface/gym-aloha/blob/6203fac50be47065056b69094e44308972202258/README.md",
+        "https://arxiv.org/abs/2304.13705",
         "https://arxiv.org/abs/2401.02117"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

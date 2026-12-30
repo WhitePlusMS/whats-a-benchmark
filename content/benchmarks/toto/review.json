@@ -1,7 +1,7 @@
 {
   "benchmarkId": "toto",
-  "reviewedAt": "",
-  "contentSha256": "15e2356749c722e35cfc1ac2431e367f662fd2aaa4441b1fc8743596358b4a1b",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "82a4f529c441785a23661a66587f1e91f520b773c5cbd506078f1fe01d9928cc",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,7 +24,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "真实机器人离线轨迹包含 RGB-D 图像、七维关节角观测和目标动作；具体策略输入依实现而定。",
         "output": "控制机械臂：舀取任务从碗中舀起材料；倾倒任务把杯中材料倒入桌上目标杯。",
@@ -35,17 +35,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 卡片 officialDefinition、taskContract",
-        "finding": "两项任务和机器人描述大体吻合；论文动作是关节目标，数据含图像、关节状态、动作和奖励。卡片未清楚区分舀取到勺中与舀入目标容器。"
+        "location": "论文任务套件、硬件和训练测试设置，assets/README.md Format",
+        "finding": "Panda 使用 RealSense RGB-D 与七维关节观测和动作。两项任务分别为舀取、倾倒，测试容器、材料和位置变化。"
       },
       "evidence": [
-        "https://arxiv.org/html/2306.00942"
+        "https://arxiv.org/html/2306.00942",
+        "https://github.com/AGI-Labs/toto_benchmark/blob/main/assets/README.md"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "论文与官网列舀取 1,895 条、倾倒 1,003 条真实轨迹；仓库数据说明对舀取写作 1,900 条。",
         "disclosure": "partial",
@@ -67,15 +68,21 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 卡片 dataProfile、taskContract.environment",
-        "finding": "论文给舀取 1,895、倾倒 1,003 条；官方仓库 README 写舀取 1,900、倾倒 1,003。论文评测按已见/未见位置分组，每组 18 次；卡片 splits 留空。",
-        "scaleNumbers": []
+        "location": "论文轨迹数量表、仓库 Format 与公开 cloud-data-scooping/parsed.pkl",
+        "finding": "论文列舀取 1895、倾倒 1003，仓库另写 1900。对公开二进制流只读统计到 1895 个不同时间戳轨迹标识，与论文一致。",
+        "scaleNumbers": [
+          "1895",
+          "1003",
+          "1900",
+          "1895"
+        ]
       },
       "evidence": [
         "https://github.com/AGI-Labs/toto_benchmark/blob/main/assets/README.md",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/parsed.pkl",
         "https://arxiv.org/html/2306.00942"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -124,10 +131,10 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
-        "reason": "已读取两条真实舀取轨迹并核看各自首、中、末相机画面；另提供作者项目页动画原片链接。",
+        "reason": "展示两条真实舀取轨迹的首、中、末步状态与动作，附对应相机画面及作者项目页动画链接。",
         "sourceUrls": [
           "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/parsed.pkl",
           "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-01-14-12-17/c0-818312070212-1648836737259.7883-color.jpeg",
@@ -143,13 +150,23 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 卡片 cases、reusePolicy",
-        "finding": "论文与官方仓库可确认案例所依托的数据类型；仓库 BSD-2-Clause 明确许可代码，但未见数据独立许可声明，案例许可不能据此确认。"
+        "location": "parsed.pkl 轨迹标识 22-04-01-14-12-17、22-04-13-15-58-38 和六个 JPEG 直链",
+        "finding": "公开轨迹文件的 SHA-256 与样本保存值一致，两个标识均在文件中，六个相机文件都能访问，首张照片哈希与样本记录相符。"
       },
       "evidence": [
-        "https://github.com/AGI-Labs/toto_benchmark/blob/main/assets/README.md"
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/parsed.pkl",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-01-14-12-17/c0-818312070212-1648836737259.7883-color.jpeg",
+        "https://github.com/AGI-Labs/toto_benchmark/blob/main/assets/README.md",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-01-14-12-17/c0-818312070212-1648836745065.47-color.jpeg",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-01-14-12-17/c0-818312070212-1648836752871.1748-color.jpeg",
+        "https://vdean.github.io/toto-benchmark.html",
+        "https://vdean.github.io/toto-benchmark_files/bc_video_scoop_train4.gif",
+        "https://vdean.github.io/toto-benchmark_files/test_video_pour.gif",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-13-15-58-38/c0-818312070212-1649879918313.029-color.jpeg",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-13-15-58-38/c0-818312070212-1649879924074.9077-color.jpeg",
+        "https://storage.googleapis.com/toto-dataset/cloud-data-scooping/data/22-04-13-15-58-38/c0-818312070212-1649879929779.8867-color.jpeg"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

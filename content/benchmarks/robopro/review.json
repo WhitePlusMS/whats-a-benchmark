@@ -1,7 +1,7 @@
 {
   "benchmarkId": "robopro",
-  "reviewedAt": "",
-  "contentSha256": "6105ed3463df2e5636c34195ff76e91b3e57c279712b544977885f49d4176d8e",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "bb454ce172129b61720e762b2cb435a8242d57ecaf4d58510021711541973597",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "任务配置、目标物体和目标位姿。默认先加载任务支持的冻结环境包，再尝试冻结种子，均不可用时从指定起点扫描。",
         "output": "策略 rollout 的每个 episode 结果：_result.txt 汇总成功率，_episodes.jsonl 记逐 episode 成功与碰撞统计。",
@@ -38,13 +38,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · eval/README.md 第172-219行",
-        "finding": "官方评测以任务名和 YAML 配置运行，记录 rollout 成功与碰撞；固定 seed 文件每配置通常 clean 20、其他2。卡片称任务输入还含目标位姿、结果文件成功率细节，未由已访问页面完整证实。"
+        "location": "环境安装、固定种子与 eval_policy_client",
+        "finding": "固定 SAPIEN 3.0.0b1，优先使用冻结环境或预选种子，评测输出逐回合记录与汇总。"
       },
       "evidence": [
-        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/README.md"
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/README.md",
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/README.md",
+        "https://raw.githubusercontent.com/robopro-bench/RoboPRO/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/eval_policy_client.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -116,7 +118,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "MIT，© 2025-2026 RoboPRO authors；演示数据另为 CC BY 4.0。",
@@ -128,21 +130,24 @@
         ],
         "sourceUrls": [
           "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/LICENSE",
-          "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/README.md"
+          "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/README.md",
+          "https://huggingface.co/datasets/RoboPRO/RoboPRO_data/blob/main/README.md"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "仓库 LICENSE 和演示数据卡",
+        "finding": "作者代码为 MIT，第三方资产、子模块与运行时另计。演示数据卡标 CC BY 4.0。"
       },
       "evidence": [
-        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/LICENSE"
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/README.md",
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/LICENSE",
+        "https://huggingface.co/datasets/RoboPRO/RoboPRO_data/blob/main/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认展示 Office #6 的判定代码、任务语言描述与干净场景配置原文。",
@@ -154,17 +159,19 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · check_success",
-        "finding": "论文定义 SR 为成功比例、CR 为发生碰撞比例、HSR 为成功且无碰撞比例。规模从 80×(100+10×10)=16,000 重算，HF 数据卡独立列 15,999。鼠标固定代码逐 x/y 检查严格小于 0.02 m 并检查双夹爪张开，干净配置的 episode_num=100。"
+        "location": "Office #6 任务表、put_mouse_on_pad.py 和干净配置",
+        "finding": "任务代码的 check_success 对应鼠标垫放置目标，配置与任务语言可在同版仓库核对。"
       },
       "evidence": [
-        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/bench_envs/office/put_mouse_on_pad.py"
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/bench_envs/office/put_mouse_on_pad.py",
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/bench_task_config/bench_demo_office_clean.yml",
+        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/benchmark/TASKS.md"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "成功率（SR）、碰撞率（CR）与无碰撞成功率（HSR）",
         "description": "论文报告成功率 SR、无碰撞成功率 HSR（越高越好）与碰撞率 CR（越低越好），另分物体和家具碰撞率。运行时读取环境的成功标记。双环境客户端逐回合记录成功与碰撞，未取得碰撞统计时记为 null，不能当作零碰撞。",
@@ -177,13 +184,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · eval/README.md 第207-228行；论文摘要",
-        "finding": "官方评测说明冻结种子、逐episode成功与碰撞记录，且密度变化保持同seed目标位姿；但卡片仅列成功率且称越高越好，论文还定义安全事件指标，故指标呈现不完整。"
+        "location": "RoboPRO 论文指标定义与客户端碰撞记录",
+        "finding": "论文 HSR 为成功且无碰撞，SR 和 CR 分开报告，客户端未记录碰撞时为 null。"
       },
       "evidence": [
-        "https://github.com/robopro-bench/RoboPRO/blob/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/README.md"
+        "https://arxiv.org/abs/2611.26971",
+        "https://raw.githubusercontent.com/robopro-bench/RoboPRO/b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c/eval/eval_policy_client.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

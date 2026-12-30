@@ -1,51 +1,52 @@
 {
   "benchmarkId": "design-arena",
   "reviewedAt": "",
-  "contentSha256": "10c273a817b7d372f4dc1d5f6a21128336cdd279a387e51cc1c0e18d31950a17",
+  "contentSha256": "954bc7bd7d89eb528157e7fd1408e6c98f94d02809983f818d0f99d87fe8b89b",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "把同一个提示同时交给四个模型生成同类设计作品，隐去名字让用户两两投票，胜场再折算成各模型的相对偏好排名。",
-        "task": "平台包含代码、Slides、图片、视频、音频和 builder 任务；Overall Frontend 是 Text-to-HTML 子榜。",
+        "task": "用户选定设计任务类别，通过匿名成对比较给生成作品排序。不同类别分别列榜。",
         "sourceUrls": [
           "https://www.designarena.ai/about",
           "https://www.designarena.ai/leaderboard"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 方法页第57–61行；HTML榜单第104、597–599行",
-        "finding": "官方当前称 DesignArena/DesignArena (HTML)，持续更新榜单；未见固定版本号。卡片的“实时平台”基本吻合，但不属于可复现的指定版本。"
+        "location": "About 的 Tournament format 与分类榜",
+        "finding": "同一提示分给四个模型，用户匿名比较作品。成对偏好用于相对排名，方法页与榜单区分不同类别。"
       },
       "evidence": [
-        "https://www.designarena.ai/about"
+        "https://www.designarena.ai/about",
+        "https://www.designarena.ai/leaderboard"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "input": "用户提示及所选任务类别，部分任务包含参考媒体。",
+        "input": "用户提供的设计提示和任务类别。",
         "output": "该类别的代码、页面或媒体成果。",
-        "environment": "用户选择任务类别，四模型接收同提示同时生成；隐藏身份进行两个初轮、胜者/败者组和决胜共五场投票，形成四模型排序。Builder另有一次生成比较流程。",
+        "environment": "赛事模式抽取四个模型同时生成，先随机分两组匿名比较，再比较胜者和败者，排出四个名次。Builder 流程另列。",
         "sourceUrls": [
           "https://www.designarena.ai/about"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 方法页第16–43行；HTML榜单第245行",
-        "finding": "方法页支持用户提示、选类别、四模型同提示匿名生成、五场比较；HTML榜单称任务为单文件 HTML。卡片所列所有媒体类型不适用于该 HTML 子榜。"
+        "location": "About 的 Tournament Process 与 Builder Process",
+        "finding": "所有参赛模型使用相同提示，匿名逐对投票并排出第一至第四名。官方未在该段固定总票数。"
       },
       "evidence": [
         "https://www.designarena.ai/about"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "子榜、方法和在线生成结果入口公开；本次未确认平台完整任务与投票数据库公开。",
         "disclosure": "partial",
@@ -54,40 +55,48 @@
         "fields": [],
         "files": [],
         "sourceUrls": [
-          "https://www.designarena.ai/leaderboard"
+          "https://www.designarena.ai/leaderboard",
+          "https://www.designarena.ai/about"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · HTML榜单第245–268行、第272–289行",
-        "finding": "初审线索，原链接或范围待复核。HTML榜单公开总览、任务分类及各模型 battle 数；未说明固定数据集规模或训练/验证/测试划分。卡片未确认完整任务和投票库公开，与可见榜单信息一致。",
+        "location": "Leaderboard 的类别导航与 About 的计票说明",
+        "finding": "可查询多种子榜、方法及胜率等汇总。没有从页面推断完整提示与投票数据库可下载。",
         "scaleNumbers": []
       },
-      "evidence": [],
-      "reason": "目前可以核对平台大类和匿名偏好投票，尚缺能把 Overall Frontend 与 Text-to-HTML 明确等同的版本证据。暂不判错。"
+      "evidence": [
+        "https://www.designarena.ai/leaderboard",
+        "https://www.designarena.ai/about"
+      ],
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "partial",
         "requirements": [
-          "先选择具体子榜；Design Arena 与 Arena/LMArena 属于不同平台。"
+          "可按榜单类别查阅公开排名和计算说明。未确认完整原始提示或投票记录可获取。"
         ],
         "url": "https://www.designarena.ai/leaderboard",
         "sourceUrls": [
+          "https://www.designarena.ai/about",
           "https://www.designarena.ai/leaderboard"
         ]
       },
       "observed": {
-        "location": "旧档索引 · design-arena / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "官方 About 和分类榜入口",
+        "finding": "方法、各类榜单和部分结果可公开查看，不能据此推定原始投票明细开放。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://www.designarena.ai/about",
+        "https://www.designarena.ai/leaderboard"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "unknown",
         "license": "未核实覆盖题目、参考内容和输出的统一再发布许可证。",
@@ -100,33 +109,33 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "卡片用“平台包含”描述跨媒体范围，并单列 Overall Frontend（Text-to-HTML）；官方 HTML 榜限定单文件输出，和卡片的平台说明可以同时成立。官方方法支持匿名四模型五场比较及 Builder 单轮流程。旧赛事页本次仍无法取证，现卡已暂停样例。API 榜单数据授权不能外推到全部作品和提示。"
+        "location": "About 的方法和公开范围说明",
+        "finding": "官方说明评测方法可公开讨论，未给出统一覆盖用户输入及生成作品的再发布声明。本站仅概述规则。"
       },
       "evidence": [
         "https://www.designarena.ai/about"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
       "status": "insufficient",
       "claim": {
         "status": "unverified",
-        "reason": "旧tournament案例暂不在本站作为已核实原题展示：本轮浏览器返回403，历史存档未找到原先所称的API响应体。保留官方入口及待核原因，不能将取不到数据写成官方未公开。",
+        "reason": "原赛事链接返回 403，暂未核实该场提示与输出。本站保留原入口，不将其标为已核验的示例。",
         "url": "https://www.designarena.ai/tournaments/33d366af-ea0b-4220-8cb1-c275096a452e",
         "sourceUrls": [
           "https://www.designarena.ai/tournaments/33d366af-ea0b-4220-8cb1-c275096a452e"
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "卡片用“平台包含”描述跨媒体范围，并单列 Overall Frontend（Text-to-HTML）；官方 HTML 榜限定单文件输出，和卡片的平台说明可以同时成立。官方方法支持匿名四模型五场比较及 Builder 单轮流程。旧赛事页本次仍无法取证，现卡已暂停样例。API 榜单数据授权不能外推到全部作品和提示。"
+        "location": "官方 tournaments/33d366af-ea0b-4220-8cb1-c275096a452e",
+        "finding": "复查官网赛事链接返回 HTTP 403，未取得能确认题面和作品的原始响应。"
       },
       "evidence": [
         "https://www.designarena.ai/tournaments/33d366af-ea0b-4220-8cb1-c275096a452e"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": "尚缺该场次可访问的原始页面或官方存档。"
     },
     {
       "field": "metric",

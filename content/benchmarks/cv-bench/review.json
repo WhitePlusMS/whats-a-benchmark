@@ -1,7 +1,7 @@
 {
   "benchmarkId": "cv-bench",
-  "reviewedAt": "",
-  "contentSha256": "396377059d793133e9bc57f338c293418e87dd14c0c1c54e69bb2421278d8932",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "53080066094f179b2d468b86addb285443b6e87a964d7ac699e2e794ccdf244b",
   "results": [
     {
       "field": "officialDefinition",
@@ -27,7 +27,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "单张室内或街景图像（3D 题目在图上以红/蓝/绿边界框高亮目标物体）及格式化英文选择题文本。",
         "output": "对应选项字母，如 `(A)`、`(B)`。",
@@ -38,17 +38,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 51 字符附近 · question",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据字典及 test_3d 首行",
+        "finding": "图片框出桌子和书柜，要求选择离镜头较近的物体并返回选项字母。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "含 2,638 道人工复核选择题，其中 2D 部分 1,438 题、3D 部分 1,200 题。",
         "disclosure": "complete",
@@ -71,14 +72,27 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Dataset Description",
-        "finding": "固定数据卡明确 2638，源自 ADE20K、COCO、Omni3D；二维关系、三维深度距离契合具身空间理解。",
-        "scaleNumbers": []
+        "location": "固定提交的两份 JSONL 逐行计数",
+        "finding": "二维 788 计数加 650 关系，三维两个任务各 600 且三个图像来源各 400，共 2638。",
+        "scaleNumbers": [
+          "2638",
+          "2",
+          "20",
+          "788",
+          "650",
+          "3",
+          "3",
+          "400",
+          "600",
+          "600"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_2d.jsonl",
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.jsonl"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -106,7 +120,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "CV-Bench 数据卡与 Cambrian-1 仓库均声明 Apache-2.0；3D 样例所用 Omni3D_Hypersim 原图来自 Apple Hypersim（CC BY-SA 3.0）。",
@@ -121,17 +135,19 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡、仓库及 Hypersim 许可",
+        "finding": "项目 Apache 2.0 与 Hypersim 原图 CC BY-SA 3.0 需分别遵循。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md",
+        "https://raw.githubusercontent.com/cambrian-mllm/cambrian/539ffc3254bba004e5d012b65c0ad6cb308897c5/LICENSE",
+        "https://github.com/apple/ml-hypersim"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "提供两条源自 `Omni3D_Hypersim` 的 3D 深度排序选择题，直接从固定版本 `test_3d.parquet` 解出原图与结构化字段。",
@@ -142,15 +158,17 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · cv-bench / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "bc284db 固定 test_3d.parquet 的前两条 Depth 记录",
+        "finding": "逐字段匹配两题的题面、选项、答案和源文件名。两张内嵌 JPEG 分别为 205794 和 122302 字节，与站内图片逐字节相同。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/test_3d.parquet"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "加权组合准确率（CV-Bench Accuracy）",
         "description": "先分别计算 ADE20K、COCO 与 Omni3D 三个来源子集的准确率，再将 2D（ADE20K 与 COCO 的均值）与 3D（Omni3D 准确率）等权平均得到总分，而不是直接对全部 2,638 题算简单平均。",
@@ -160,13 +178,13 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 4107 字符附近 · Accuracy",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "README Accuracy 公式",
+        "finding": "ADE 与 COCO 准确率先平均，再与 Omni3D 等权平均。"
       },
       "evidence": [
         "https://huggingface.co/datasets/nyu-visionx/CV-Bench/resolve/bc284db50d036958861cb60cdd7b77612052ce0d/README.md"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

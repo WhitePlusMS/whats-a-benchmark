@@ -1,11 +1,11 @@
 {
   "benchmarkId": "locomujoco",
-  "reviewedAt": "",
-  "contentSha256": "644fbc2379d3b5ec2f61eae06b021b20d8ba23e51f9bce051a588edfed898f91",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "960ed30c85b83c7f4915d2011a14b03cf693d5f53310aad29c384ba89d590472",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "让人形、四足或人体骨骼模型模仿动作捕捉记录，比较关节运动与参考轨迹的相似程度。",
         "task": "在 MuJoCo 与 GPU 并行 MJX / MuJoCo Warp 物理仿真中控制多类全身本体跟踪动作捕捉参考轨迹或完成强化学习运控目标，并支持真机部署验证。",
@@ -16,17 +16,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · PyPI 1.2.1元数据；arXiv 2611.26293摘要",
-        "finding": "评测身份属实；PyPI列出1.2.1，2026论文描述新版全身控制。卡片所称作者单位未由已访问页面确认。"
+        "location": "项目环境与模仿学习说明",
+        "finding": "用物理仿真比较多种本体的控制轨迹与参考动作。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2611.26293"
+        "https://arxiv.org/abs/2311.02496",
+        "https://arxiv.org/abs/2611.26293",
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/README.md"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "本体浮动基座高度与四元数姿态、关节位置与速度以及参考轨迹目标特征（如 UnitreeH1 默认 49 维观测与 GoalTrajMimic 目标）。",
         "output": "连续电机控制动作，支持 DefaultControl 归一化力矩（[-1, 1]）与 PDControl 关节位置目标（如 UnitreeH1 为 19 维、UnitreeG1 为 23 维）。",
@@ -37,15 +39,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 固定提交 jax_rl_mimic/conf.yaml 第20–50、104–151行",
-        "finding": "初审线索，原链接或范围待复核。官方示例确认G1、GoalTrajMimic、MimicReward及DefaultControl/PDControl配置；卡片所列观测维数与动作维数未在已访问证据中核实。"
+        "location": "UnitreeH1 默认观测与任务配置",
+        "finding": "默认 49 维包含浮动基座高度、姿态和关节信息，用连续动作控制。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/docs/environments/index.md",
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/loco_mujoco/environments/humanoids/unitreeH1.py"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "覆盖 16 种标准化全身本体与单文件 JAX 基线算法，配套多来源动作捕捉参考轨迹配置。",
         "disclosure": "partial",
@@ -68,18 +73,29 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['收录 9 个人形机器人（19–56 DoF）、3 个人体骨骼/肌肉模型（27–151 DoF）及 4 个四",
-        "finding": "固定版本环境总表为 16 种，9 人形、3 人体、4 四足，列出无浮动基座的 DoF。",
-        "scaleNumbers": []
+        "location": "环境索引及配置",
+        "finding": "九个人形、三个人体和四个四足模型，自由度区间依次为 19 至 56、27 至 151 和 12。",
+        "scaleNumbers": [
+          "9",
+          "19",
+          "56",
+          "3",
+          "27",
+          "151",
+          "4",
+          "12"
+        ]
       },
       "evidence": [
-        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/docs/environments/index.md"
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/docs/environments/index.md",
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/loco_mujoco/task_factories/dataset_confs.py",
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/examples/training_examples/jax_rl_mimic/conf.yaml"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "partial",
         "requirements": [
@@ -92,17 +108,18 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · robfiras/loco-mujoco-datasets",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "仓库与配套数据卡",
+        "finding": "项目实现和数据集分发分开，动作素材需按来源获取。"
       },
       "evidence": [
+        "https://github.com/robfiras/loco-mujoco",
         "https://huggingface.co/datasets/robfiras/loco-mujoco-datasets"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "robfiras/loco-mujoco 代码、文档图表与演示视频采用 MIT 许可；配套 robfiras/loco-mujoco-datasets 的 .npz 动捕轨迹采用 CC-BY-NC-ND-4.0。",
@@ -117,17 +134,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "仓库 LICENSE 与配套数据卡",
+        "finding": "代码仓库 MIT，配套数据卡另列 CC BY-NC-ND 4.0。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/LICENSE"
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/LICENSE",
+        "https://huggingface.co/datasets/robfiras/loco-mujoco-datasets"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示 MIT 官方仓库固定提交中的 AgiBot X2 Ultra Sim-to-Real 演示视频、16 本体概览图及 jax_rl_mimic 任务配置；CC-BY-NC-ND-4.0 .npz 轨迹保留在官方 Hugging Face 仓库。",
@@ -139,11 +157,15 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · locomujoco / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "固定提交 663605c 的 x2_sim2real.mp4、benchmark_embodiments.png 和示例配置",
+        "finding": "官方视频和本体图分别为 1734901 和 258667 字节，两份 SHA-256 均与站内文件相同，模仿学习配置位于 jax_rl_mimic。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://media.githubusercontent.com/media/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/docs/_static/media/x2_sim2real.mp4",
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/docs/_static/figures/benchmark_embodiments.png",
+        "https://raw.githubusercontent.com/robfiras/loco-mujoco/663605c5e1ac1a2cf1b6c05e331ac262e41718fb/examples/training_examples/jax_rl_mimic/conf.yaml"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

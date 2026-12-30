@@ -1,7 +1,7 @@
 {
   "benchmarkId": "apex-agents",
-  "reviewedAt": "",
-  "contentSha256": "d911ff66083e685a464896fdfafafeaabe2a07a22410cb765b35507eb9cac494",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "41b74a8e12a9cffdd83e396583606839b9a2533bf6ee0f2c087eee002d0c6cdb",
   "results": [
     {
       "field": "officialDefinition",
@@ -44,13 +44,13 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "summary": "原版 480 题；AA 452 题 Stirrup 实施在本页单列，1.1 的 240 题修订另见关联条目。",
+        "summary": "原版 480 题；AA 452 题 Stirrup 实施在本页单列。修订版另见关联条目。",
         "disclosure": "not-public",
         "scale": [
           "480 个任务，三个职业领域各 160 题；33 个 worlds。",
-          "APEX-Agents-AA：从原版 480 题排除依赖外部 API 的 Investment Banking Worlds 244、246，剩余 452 题；不是 1.1 的 240 题集。"
+          "APEX-Agents-AA：从原版 480 题排除有外部运行依赖的 Investment Banking Worlds 244、246，剩余 452 题。"
         ],
         "splits": [
           "官方页面未声明标准 train/dev/test split。"
@@ -68,14 +68,23 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · ['480 个任务，三个职业领域各 160 题；33 个 worlds。', 'APEX-Agents-AA：",
-        "finding": "原论文分别给 480、33 worlds、160×3；AA 方法说明去掉外部 API 依赖的 244、246 world 并剩 452 项。",
-        "scaleNumbers": []
+        "location": "原版数据卡任务分布与 AA 方法页",
+        "finding": "原版 480 项，三类各 160 项、合计 33 个工作世界。AA 移除有外部依赖的 244 与 246 号世界后为 452 项。",
+        "scaleNumbers": [
+          "480",
+          "160",
+          "33",
+          "480",
+          "244",
+          "246",
+          "452"
+        ]
       },
       "evidence": [
-        "https://artificialanalysis.ai/evaluations/apex-agents-aa"
+        "https://huggingface.co/datasets/mercor/apex-agents",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#apex-agents-aa"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -101,7 +110,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "unknown",
         "license": "样例页标注“for illustration only”，但没有声明内容复用许可；任务附件与版本范围未说明。",
@@ -115,17 +124,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · Mercor样例第743–754行；数据卡第74–76、179–180行",
-        "finding": "Mercor页实际展示样题并标注仅供说明；原版数据卡标注 CC-BY 4.0，但未明确该许可是否覆盖此网页样题及附件，故复用许可未知。"
+        "location": "Mercor 任务展示页说明",
+        "finding": "示例仅供说明，未确认对其完整附件的再发布授权，保留未知状态。"
       },
       "evidence": [
         "https://www.mercor.com/apex/apex-agents-leaderboard/management-consultant-agent/"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "保留一条历史公开题句短引及来源说明；",
@@ -135,17 +144,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · Mercor样例第743–754行；数据卡第74–76、179–180行",
-        "finding": "Mercor页实际展示样题并标注仅供说明；原版数据卡标注 CC-BY 4.0，但未明确该许可是否覆盖此网页样题及附件，故复用许可未知。"
+        "location": "Mercor 的生命周期分析任务",
+        "finding": "原句询问四对生命周期组合及最常见的两种平台或应用，展示仅限该片段。"
       },
       "evidence": [
         "https://www.mercor.com/apex/apex-agents-leaderboard/management-consultant-agent/"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Rubric pass rate",
         "description": "原版报告 Pass@1、Pass@8、Pass^8 与平均分；按 rubric 的逐项二元条件判定，分别表达单次、至少一次和多次均成功。 AA 452 题协议：Gemini 3 Flash（low）裁判通过 Archipelago local file grader 同时读取 Finish 最终答复与前后文件系统差异；单次必须满足所有 rubric 才通过，汇总三次重复的平均 pass@1，不是 pass@3，也不是 rubric 分项均值。",
@@ -156,13 +165,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据卡第 176–176、207–211 行",
-        "finding": "数据卡列出 Pass@1、Pass@8、Pass^8及平均分，rubric为逐项二元评分；本页未见“higher”方向的直接定义，也未证实卡片所述 AA 协议。"
+        "location": "原始成绩表和 AA 的 APEX-Agents-AA 实施段",
+        "finding": "原榜分列一次、八次至少一次、八次全过与均分。AA 的三次重复逐次要求所有条目通过，按最终答复和文件差异判定，再取平均。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/mercor/apex-agents"
+        "https://huggingface.co/datasets/mercor/apex-agents",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking#apex-agents-aa"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

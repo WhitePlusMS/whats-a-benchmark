@@ -1,7 +1,7 @@
 {
   "benchmarkId": "robotwin-2",
   "reviewedAt": "",
-  "contentSha256": "3eeef65c147ab33e1cb412bb4b2053cba688c48f65529e061e33f47039622ed8",
+  "contentSha256": "00cc09f13acbff136c074df770d0f95162e161d263ef2956db2bf72ec5dd92c0",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,23 +24,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "相机观测和任务信息；具体状态和动作空间依机器人及策略配置。",
         "output": "协调双臂完成物体抓取、传递或放置等任务。",
         "environment": "官方列出 50 项任务、5 种机器人具身，区分 clean 与 randomized 条件。",
         "sourceUrls": [
-          "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/README.md"
+          "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/README.md",
+          "https://arxiv.org/abs/2506.18088",
+          "https://robotwin-platform.github.io/leaderboard"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 5349 字符附近 · instructions",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "RoboTwin 2.0 论文的五种机器人、50 项任务与官方榜单设置",
+        "finding": "论文列 50 项双臂操作任务和五种机器人。策略根据观测和指令控制机械臂，榜单分别测试 clean 与 randomized 情形。"
       },
       "evidence": [
-        "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/README.md"
+        "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/README.md",
+        "https://arxiv.org/abs/2506.18088",
+        "https://robotwin-platform.github.io/leaderboard"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -106,18 +110,20 @@
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/README.md",
+          "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/LICENSE",
           "https://huggingface.co/datasets/VincentNi/robotwin-sft-8tasks-sapien-eval"
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "论文 v2 的 50 项和 5 种具身是基准总范围。官方榜单则固定 Aloha-AgileX，50 项各用 50 条 clean 演示，并在 clean 和 randomized 条件各评估 100 次。卡片已把两组数字分别归于总体环境与榜单协议，未宣称榜单覆盖全部具身；8 项 SAPIEN 数据也已明确为第三方回放。第三方回放数据卡标 Apache-2.0；转换集固定 README 未能打开，已有样例说明分别标注媒体与数值来源。"
+        "location": "robotensor 固定数据卡和 VincentNi 的 SAPIEN 数据页",
+        "finding": "第三方回放页标注 Apache 2.0。未登录读取 robotensor 固定版 README 和 LICENSE 均返回 401。"
       },
       "evidence": [
         "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/README.md",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/LICENSE",
         "https://huggingface.co/datasets/VincentNi/robotwin-sft-8tasks-sapien-eval"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "训练转换视频对应固定版本的 MIT 声明仍无法复核。"
     },
     {
       "field": "sampleAccess",
@@ -145,31 +151,52 @@
         ]
       },
       "observed": {
-        "location": "样例片段 · 原始数据文件 · 样例 ID",
-        "finding": "在原始文件逐字找到样例片段 robotwin2-sapien-eval-handover-block-123500000-g000（42 字符）。片段匹配不证明整条样例或授权。"
+        "location": "handover_block 的诊断 JSON 与回放、训练转换库的固定文件",
+        "finding": "交接方块诊断和回放可读，视频与本站逐字节相同。lerobot 表含状态、动作和任务索引。robotensor 的任务说明与视频未授权访问。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/VincentNi/robotwin-sft-8tasks-sapien-eval/blob/1d983da91efdcd5fba132dd29234be2b18947d91/handover_block/robotwin_handover_block_123500000/robotwin_handover_block_123500000_g000_s42_diag.json"
+        "https://huggingface.co/docs/lerobot/en/robotwin",
+        "https://huggingface.co/datasets/lerobot/robotwin_unified/blob/1287871839fae2296bc27b88a5457c3e1eba8e1f/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/lerobot/robotwin_unified/blob/1287871839fae2296bc27b88a5457c3e1eba8e1f/meta/tasks.parquet",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/README.md",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes.jsonl",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/LICENSE",
+        "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes/adjust_bottle/episode_0000000/instruction.json",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes/adjust_bottle/episode_0000000/head_camera.mp4",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes/beat_block_hammer/episode_0000000/instruction.json",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes/beat_block_hammer/episode_0000000/head_camera.mp4",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes/stack_blocks_two/episode_0000000/instruction.json",
+        "https://huggingface.co/datasets/robotensor/robotwin-aloha-clean/blob/f0332a22c7e3a7b537f9eb4eba1ba70432aa1785/episodes/stack_blocks_two/episode_0000000/head_camera.mp4",
+        "https://huggingface.co/datasets/VincentNi/robotwin-sft-8tasks-sapien-eval",
+        "https://huggingface.co/datasets/VincentNi/robotwin-sft-8tasks-sapien-eval/blob/1d983da91efdcd5fba132dd29234be2b18947d91/handover_block/robotwin_handover_block_123500000/robotwin_handover_block_123500000_g000_s42_diag.json",
+        "https://huggingface.co/datasets/VincentNi/robotwin-sft-8tasks-sapien-eval/blob/1d983da91efdcd5fba132dd29234be2b18947d91/handover_block/robotwin_handover_block_123500000/robotwin_handover_block_123500000_g000_s42_sapien.mp4"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": "三项训练转换样本的原始说明和画面仍待与固定文件核对。"
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务成功率",
         "description": "按官方 clean 与 randomized 条件分别统计成功率；任务页的数据生成成功率不等于模型榜单成绩。",
         "direction": "higher",
         "sourceUrls": [
-          "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/README.md"
+          "https://robotwin-platform.github.io/leaderboard",
+          "https://arxiv.org/abs/2506.18088",
+          "https://robotwin-platform.github.io/doc/tasks/handover_block.html"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · metric",
-        "finding": "初审线索，原链接或范围待复核。榜单分列clean2clean、clean2random并给出平均成功率；“任务成功率越高越好”与协议相符，但卡片未说明平均排名口径。"
+        "location": "官网 Benchmark Setting 和论文分项实验",
+        "finding": "榜单按每题 100 次分别报告 clean 与 randomized 成功率，高值更优。论文另报数据生成成功率，两者不混用。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+      "evidence": [
+        "https://robotwin-platform.github.io/leaderboard",
+        "https://arxiv.org/abs/2506.18088",
+        "https://robotwin-platform.github.io/doc/tasks/handover_block.html"
+      ],
+      "reason": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "dpg-bench",
-  "reviewedAt": "",
-  "contentSha256": "7719100d20ee3c6e791ad2256bed694989e00cae79df080e7dfff563f56528ae",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "78a1e32f0d2018feee223d171397487ff14a0f75caa990113a8e104850a29b3a",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,24 +26,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "平均长度显著高于传统短提示的密集英文描述（`prompts/*.txt`），每条对应多条带依赖关系的判定问句。",
         "output": "对应长提示的多张生成图像，经 mPLUG-large VQA 按依赖链条计算通过率。",
         "environment": "前置实体问题未通过时，依赖该实体的后续属性/关系子问题自动计为失败。",
         "sourceUrls": [
+          "https://arxiv.org/abs/2403.05135",
           "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
           "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文§4；脚本模型与单样本评分逻辑",
-        "finding": "论文说明输入密集提示、每条生成4张图，由mPLUG-large按问题裁决；脚本默认mPLUG VQA并以回答“yes”记通过。卡片所称提示均为英文，来源未证实。"
+        "location": "ELLA 论文提示长度统计和固定脚本 MPLUG、父题依赖判断",
+        "finding": "长英文提示对应多条问题。脚本对生成图像逐题调用 mPLUG-large，任一有效父问题未通过则将子问题归零，再按问题和图像平均。"
       },
       "evidence": [
+        "https://arxiv.org/abs/2403.05135",
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
         "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -81,52 +84,62 @@
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
-          "GitHub 公开仓库（Apache-2.0）提供完整提示集、依赖问答 CSV 与评估脚本。"
+          "ELLA 公开仓库提供提示文件、带依赖关系的问答 CSV 与评分脚本。"
         ],
         "url": "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv",
         "sourceUrls": [
-          "https://github.com/TencentQQGYLab/ELLA"
+          "https://github.com/TencentQQGYLab/ELLA/tree/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench",
+          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py",
+          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 959 字符附近 · Download",
-        "finding": "无需登录即可读取该说明页，文中含 Download。未据此推断全部数据可下载。"
+        "location": "3c228f1 的 dpg_bench 目录、提示示例、CSV 和脚本",
+        "finding": "公开仓库提供提示文件、完整问答表与评分脚本，可独立读取。"
       },
       "evidence": [
-        "https://github.com/TencentQQGYLab/ELLA"
+        "https://github.com/TencentQQGYLab/ELLA/tree/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench",
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/compute_dpg_bench.py",
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "Apache-2.0（TencentQQGYLab/ELLA）。",
-        "scope": "可公开引用与展示提示全文、CSV 依赖问答字段与维度标签。",
+        "scope": "本站节选同一仓库的两条提示及相应问答结构，保留仓库来源和许可说明。",
         "boundaries": [
           "自动评分依赖 mPLUG-large VQA 模型判断，受 VQA 模型自身识别能力限制。"
         ],
         "sourceUrls": [
-          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE"
+          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE",
+          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+          "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "固定修订根目录 LICENSE 及 dpg_bench 提示和 CSV 文件",
+        "finding": "仓库声明 Apache 2.0，所选提示与问答文件在该修订内。范围限于所选文本和结构，不涉及外部 VQA 权重。"
       },
       "evidence": [
-        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE"
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/LICENSE",
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示仓库固定 `partiprompts97` 与 `partiprompts301` 两条长提示及其依赖问答结构。",
@@ -137,13 +150,14 @@
         ]
       },
       "observed": {
-        "location": "样例片段 · 原始数据文件 · 样例 ID",
-        "finding": "在原始文件逐字找到样例片段 partiprompts301（418 字符）。片段匹配不证明整条样例或授权。"
+        "location": "固定版 partiprompts97.txt 和 dpg_bench.csv 的 97、301 行组",
+        "finding": "第 97 号提示与四行问答摘录在原表中逐条匹配，第 301 号整行也与 CSV 对应，保留提示及依赖关系。"
       },
       "evidence": [
+        "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/prompts/partiprompts97.txt",
         "https://github.com/TencentQQGYLab/ELLA/blob/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench/dpg_bench.csv"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

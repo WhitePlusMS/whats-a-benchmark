@@ -1,7 +1,7 @@
 {
   "benchmarkId": "robomimic",
-  "reviewedAt": "",
-  "contentSha256": "aed91a72ec6cabbef562a10b8c1a0bb71fdbda8ae15cc35b4f545eeec39ca421",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "85d91ade4a20cacda4ff0a276659d0877df37682c753de14094c0b252a8a3444",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "低维状态观测（如 robot0_eef_pos、robot0_eef_quat、robot0_gripper_qpos、object）或 84×84 uint8 多视角图像观测（前视/侧视/肩视与腕部相机）。",
         "output": "归一化至 [-1, 1] 区间的连续机械臂控制动作（shape (N, A)，如末端执行器位姿增量与夹爪指令）。",
@@ -38,17 +38,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据集概览，HDF5 Structure；v0.1 数据集文档，版本说明",
-        "finding": "partial：官方 HDF5 文档证实数据含观测、动作、奖励等序列；给定图像尺寸、控制动作归一化范围及统一输出形状未由所查原始资料完整证实。"
+        "location": "观测格式、robosuite 环境与 BC 配置",
+        "finding": "可用低维状态或多视角图像，输出归一化连续动作，评估按环境中的实际执行回合统计。"
       },
       "evidence": [
-        "https://robomimic.github.io/docs/datasets/overview.html"
+        "https://robomimic.github.io/docs/datasets/overview.html",
+        "https://robomimic.github.io/docs/datasets/robosuite.html",
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "包含 5 项仿真与 3 项真机任务，涵盖 Proficient-Human（PH，每任务 200 条）、Multi-Human（MH，每任务 300 条）、Machine-Generated（MG）与 Paired 四类数据。",
         "disclosure": "complete",
@@ -71,18 +73,31 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；研究页 Lesson 6；数据集版本说明",
-        "finding": "partial：论文证实五项仿真、三项真机任务；官方研究页证实每项真机任务收集 200 条。卡片所列所有 PH/MH/MG/Paired 规模及划分规则未在已查原始页面逐项核实。",
-        "scaleNumbers": []
+        "location": "数据集 v0.1 分类说明及下载映射",
+        "finding": "PH 每项 200 条，含 5 项仿真与 3 项真机；MH 为 6 人各 50 条共 300。MG 两项为 1,500 和 3,900 条，配对集 100 对共 200 条。",
+        "scaleNumbers": [
+          "200",
+          "5",
+          "3",
+          "6",
+          "50",
+          "300",
+          "1500",
+          "3900",
+          "100",
+          "200"
+        ]
       },
       "evidence": [
-        "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html"
+        "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html",
+        "https://robomimic.github.io/docs/datasets/overview.html",
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/scripts/download_datasets.py"
       ],
-      "reason": "50 回合、400 步来自模板。论文真机试验为 30 回合，步数也因数据集而异，应给默认条件加上配置名。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -95,21 +110,22 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · robomimic/robomimic_datasets",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "官方 HF 数据集与版本下载页面",
+        "finding": "可获得仿真数据和下载脚本，真机数据按对应链接获取，版本及观测类型需要匹配。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/robomimic/robomimic_datasets"
+        "https://huggingface.co/datasets/robomimic/robomimic_datasets",
+        "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "ARISE-Initiative/robomimic 仓库与 robomimic/robomimic_datasets 数据集卡均采用 MIT 许可证。",
-        "scope": "展示官方学习研究页公开发布的 Can / Tool Hang 任务演示与评测视频、数据集结构图及默认训练评测配置字段。",
+        "scope": "保留学习研究页中选定任务演示与配置的出处，不将软件许可外推至独立第三方素材。",
         "boundaries": [
           "MIT 许可复用须保留原作者版权声明；单条任务演示或单次真机回放仅反映特定算法设定，不代表所有任务或数据分型的汇总成绩。"
         ],
@@ -119,17 +135,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "代码 LICENSE 与 HF 数据集卡",
+        "finding": "仓库和数据卡均标 MIT，保留版权及许可通知，不扩展至其他独立素材。"
       },
       "evidence": [
-        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/LICENSE"
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/LICENSE",
+        "https://huggingface.co/datasets/robomimic/robomimic_datasets/blob/74fa018461f479cd9fd15b924a16103012096203/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "提供 robomimic Tool Hang (PH) 演示回放、Can 多视角视觉观测与真机评测视频，以及三类数据集构成图与官方 bc.json 配置字段。",
@@ -140,20 +157,21 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 6740 字符附近 · examples",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "官方研究演示与 bc.json",
+        "finding": "Tool Hang 和 Can 的演示对照研究页展示，BC 配置提供训练与策略回合设置。"
       },
       "evidence": [
-        "https://robomimic.github.io/study/"
+        "https://robomimic.github.io/study/",
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务成功率（Rollout Success Rate）",
-        "description": "在仿真或真机环境中以给定任务初始状态分布执行多回合策略评估（默认 50 回合，最长 400 步，成功即终止），统计成功回合占比。",
+        "description": "在给定初始状态分布下，统计成功回合占比。所查 bc.json 配置为 50 回合、每回合最多 400 步，成功即停止；不同任务的运行预算可另设。",
         "direction": "higher",
         "sourceUrls": [
           "https://arxiv.org/abs/2108.03298",
@@ -161,13 +179,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 研究页 Lesson 6；论文摘要",
-        "finding": "partial：官方研究页报告 rollout success rate，支持成功率作为结果指标且越高越好；默认 50 回合、最长 400 步及成功终止协议未能从已访问原始页面确认。"
+        "location": "bc.json 的 experiment.rollout 与论文",
+        "finding": "示例配置 n 为 50、horizon 为 400、成功时终止。按实际回合成功比例评价。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2108.03298"
+        "https://arxiv.org/abs/2108.03298",
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/exps/templates/bc.json"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

@@ -16,8 +16,8 @@
   "order": 444,
   "year": 2025,
   "releaseDate": "2025-11-13",
-  "verifiedAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -97,6 +97,11 @@
       "id": "s14",
       "url": "https://huggingface.co/datasets/ScaleAI/PRBench/blob/01947c6ef913df518e6e52626a7b29f132b12d4f/data/finance-00000-of-00001.parquet",
       "role": "data"
+    },
+    {
+      "id": "s15",
+      "url": "https://huggingface.co/datasets/ScaleAI/PRBench/raw/main/README.md",
+      "role": "readme"
     }
   ],
   "evidence": {
@@ -104,15 +109,17 @@
       "s1"
     ],
     "instructions": [
-      "s4",
-      "s2"
-    ],
-    "dataset": [
-      "s3",
       "s5",
       "s6",
+      "s7"
+    ],
+    "dataset": [
       "s1",
-      "s13"
+      "s15",
+      "s13",
+      "s5",
+      "s6",
+      "s7"
     ],
     "scoring": [
       "s5",
@@ -132,7 +139,7 @@
     "reuse": {
       "status": "permitted",
       "refs": [
-        "s3",
+        "s15",
         "s9",
         "s4"
       ]
@@ -194,13 +201,14 @@
         "s11": "2026-10-19 核验的官方原始记录",
         "s12": "2026-10-19 核验的官方原始记录",
         "s13": "Scale AI 数据 v2 评分标准修订说明",
-        "s14": "Finance Parquet（固定版，第 1 行为 CCAR 案例）"
+        "s14": "Finance Parquet（固定版，第 1 行为 CCAR 案例）",
+        "s15": "ScaleAI 数据卡原文"
       },
       "summary": "法律和金融从业者按客户的实际需求设计开放式问题，两类答案分别按专家标准评分，分项单独收录。",
       "task": "在单轮或多轮专业情景中给出完整回答，按专家定义的标准评分。",
       "instructions": {
-        "input": "prompt_0–prompt_9、已有 response/model 历史和该轮 reference_texts；代码将参考文本前置到对应 user prompt。rubric 与 scratchpad 用于参考/评分，不作为末轮答题输入。",
-        "output": "针对给定单轮问题或多轮对话的最后一条助手回答；官方默认 sampled 模式只生成末轮，而非重新生成全部历史轮次。",
+        "input": "按轮次读取 prompt_0 至 prompt_9 和已有 response 历史，将 reference_texts 前置到对应的用户消息中。rubric 与 scratchpad 不作为对话消息。",
+        "output": "在 sampled 模式下，模型根据已有对话生成末轮助手回答。",
         "environment": "evals.py 读取指定 HF split，拼接公开对话历史、生成末轮回答，再按 criterion 调 LLM judge；缓存回答/评分，最终保存 results 与逐题 outputs。"
       },
       "dataset": {

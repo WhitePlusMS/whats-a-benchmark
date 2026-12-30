@@ -1,7 +1,7 @@
 {
   "benchmarkId": "robotwin-early",
-  "reviewedAt": "",
-  "contentSha256": "959343bc844258941499cebabae8c2939312fb4431b7776fb37f01e08bdce727",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "d9d77706d8f7cb2bc24e754f57b7de5c4dd9b278a7dfc25a77447202d9bda12c",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,23 +24,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "任务配置、相机与点云等观测，依具体策略设置。",
         "output": "控制双臂完成指定物体操作。",
         "environment": "早期数字孪生仿真环境；论文还讨论真实机器人实验。",
         "sourceUrls": [
-          "https://github.com/RoboTwin-Platform/RoboTwin/tree/early_version"
+          "https://github.com/RoboTwin-Platform/RoboTwin/blob/early_version/README.md",
+          "https://arxiv.org/html/2409.02920v1",
+          "https://huggingface.co/datasets/YaoMarkMu/robotwin_dataset"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · early_version README：数据格式、policy.get_action",
-        "finding": "部分支持：官方接口显示策略输入观测并返回动作序列，数据含点云或RGB-D；卡片所列相机观测与双臂操作概括基本吻合。未核实具体任务输入配置和实机/仿真边界。"
+        "location": "early_version README 相机和仿真说明、早期论文实验设置",
+        "finding": "双臂机器人在数字孪生环境中利用多视角观测、点云执行物体操作。论文另报告真实机器人实验。"
       },
       "evidence": [
-        "https://github.com/RoboTwin-Platform/RoboTwin/tree/early_version"
+        "https://github.com/RoboTwin-Platform/RoboTwin/blob/early_version/README.md",
+        "https://arxiv.org/html/2409.02920v1",
+        "https://huggingface.co/datasets/YaoMarkMu/robotwin_dataset"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -96,7 +100,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "官方 RoboTwin 早期版数据集卡标注 MIT。",
@@ -109,17 +113,17 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 52 字符附近 · License",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "YaoMarkMu/robotwin_dataset 的 License 和点云设置说明",
+        "finding": "数据仓库声明 MIT。本站可视化来自三帧点云，未将派生渲染图当作相机原图，也未扩展到独立场景资源。"
       },
       "evidence": [
         "https://huggingface.co/datasets/YaoMarkMu/robotwin_dataset"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "已取得早期版官方 Diverse Bottles Pick 数据包，展示同一条演示的三帧数值和点云渲染图。",
@@ -129,31 +133,36 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 116 字符附近 · Dataset Viewer",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "固定压缩包 diverse_bottles_pick.zip 的 diverse_bottles_pick_pkl/episode0",
+        "finding": "只读访问压缩目录并逐一计算三帧成员的 SHA-256，均与本站记录相符。只按字节核对，未执行序列化对象。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/YaoMarkMu/robotwin_dataset"
+        "https://huggingface.co/datasets/YaoMarkMu/robotwin_dataset",
+        "https://huggingface.co/datasets/YaoMarkMu/robotwin_dataset/blob/53fda493155c73c4a1829a6638535f787ca11009/diverse_bottles_pick.zip"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "任务完成情况",
-        "description": "应按早期版本论文及任务设置核对；不要将 1.0 和 2.0 的评测设置直接套用。",
+        "description": "按早期论文中各项操作的完成条件统计试验成功率。不同版本与任务设置分开比较。",
         "direction": "higher",
         "sourceUrls": [
-          "https://github.com/RoboTwin-Platform/RoboTwin/tree/early_version"
+          "https://arxiv.org/html/2409.02920v1",
+          "https://github.com/RoboTwin-Platform/RoboTwin/blob/early_version/README.md"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方数据集卡 leaderboard；评测协议缺项",
-        "finding": "初审线索，原链接或范围待复核。官方数据集页面列DP3在10、20、50条演示设置下的任务成功率，方向可判为越高越好；但已打开页面未给出测试轮数、成功判定和统计协议，卡片也未具体说明。"
+        "location": "早期版原论文实验段的各任务成功判据与表格",
+        "finding": "每项任务按自身完成条件判定，统计成功试验占比并比较不同演示数量下的结果，越高越好。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/html/2409.02920v1",
+        "https://github.com/RoboTwin-Platform/RoboTwin/blob/early_version/README.md"
+      ],
+      "reason": null
     }
   ]
 }

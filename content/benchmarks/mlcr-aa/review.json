@@ -1,7 +1,7 @@
 {
   "benchmarkId": "mlcr-aa",
-  "reviewedAt": "",
-  "contentSha256": "40f0466da2015232e4186399074b38ae69088f7dfe0485115a9bc8cc050f9db2",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "1b04432df4e03e667bfa11bd4a3c370dd864bfe1085216466a03f3f818435a86",
   "results": [
     {
       "field": "officialDefinition",
@@ -45,7 +45,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "公开 MLCR 有 6 难度层；AA 采用私有的 60 道最高难度题，公开数据不包含该计分集。",
         "disclosure": "partial",
@@ -56,12 +56,10 @@
           "Wisedocs 公开版与 AA 私有 expert / compound 保留集分开。"
         ],
         "fields": [
-          "公开questions配置：case_uuid、prompt_id、question、answer、difficulty；cases_summaries：case_uuid、summary_file、summary_text。",
-          "公开filler_files配置：subdir_name、file_name、ocr_text；这些是Wisedocs公开数据字段，不代表AA expert/compound私有题库schema。"
+          "公开数据分为 questions、cases_summaries 和 filler_files，不代表 AA 私有评测字段。"
         ],
         "files": [
-          "公开原始questions.parquet、cases_summaries.parquet、filler_files.parquet；download --prepare-for-harness重建cases/<uuid>/prompts、answers、summaries与difficulties.csv。",
-          "公开运行器的runs/<uuid>/保存prompt.txt/result.json/summary.csv，评分写results_scoring.csv；HF发布不含source images。"
+          "Wisedocs 提供 download --prepare-for-harness；运行器按任务记录结果，另保存 summary.csv 和 results_scoring.csv。"
         ],
         "sourceUrls": [
           "https://github.com/Wisedocs-AI/medical-long-context-reasoning",
@@ -70,15 +68,21 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · AA 评测页 Background；Wisedocs 数据卡 Configs",
-        "finding": "官方确认六难度层，AA 取最难两层的私有留出集共 60 题、每题 3 次，与公开数据集分开。公开数据卡列出 questions、cases_summaries、filler_files；未证实卡片所列运行器文件路径和全部字段细节。",
-        "scaleNumbers": []
+        "location": "AA 的 MLCR-AA 评测简介、Pass Rate 和 FAQ；Wisedocs 的公开数据卡与运行器 README。",
+        "finding": "AA 从六层难度中选择 expert 与 compound 两层，私有 60 题各运行 3 次。记录约 25,000–64,000 tokens。公开数据配置及汇总文件属于 Wisedocs，和 AA 的保留题分开。",
+        "scaleNumbers": [
+          "60",
+          "3",
+          "25",
+          "64"
+        ]
       },
       "evidence": [
+        "https://github.com/Wisedocs-AI/medical-long-context-reasoning",
         "https://huggingface.co/datasets/Wisedocs/mlcr-dataset",
         "https://artificialanalysis.ai/evaluations/mlcr-aa"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -106,10 +110,10 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "restricted",
-        "license": "AA 网站条款仅授予个人非商业访问，并限制复制、再发布及托管站内内容；官网三条示例未获独立题文再发布许可。Wisedocs 公开集许可不覆盖 AA 示例或私有留出题。",
+        "license": "AA 网站条款限定个人非商业访问，限制复制、再发布及托管网站内容。Wisedocs 公开集的许可范围不能直接用于 AA 的题目。",
         "scope": "本站仅保留独立任务说明和官方来源入口，不转载 AA 的示例题文、私有留出题或病历材料。",
         "boundaries": [
           "官方可公开查看不等于获准复制或再发布题文。",
@@ -122,15 +126,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · AA 评测页 Background；HF 数据卡 License；AA Terms 第 9–12 行",
-        "finding": "官方说明 AA 使用私有留出题，公开 Wisedocs 数据集与之分开；数据卡标注 license 为 other。AA 条款确认网站内容受版权保护，但所查条款不足以证实卡片所述个人非商业授权及具体再发布限制。"
+        "location": "Artificial Analysis Terms of Use 的 Access to the Site 及限制段落；MLCR-AA 介绍与 Wisedocs 数据集。",
+        "finding": "网站条款限定个人非商业访问，限制复制、分发、托管及转载。AA 明示私有集独立于公开集；本站只保留解释和入口，没有把公开集许可当作 AA 题目授权。"
       },
       "evidence": [
         "https://artificialanalysis.ai/terms-of-use",
         "https://artificialanalysis.ai/evaluations/mlcr-aa",
         "https://huggingface.co/datasets/Wisedocs/mlcr-dataset"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",

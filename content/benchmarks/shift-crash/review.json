@@ -1,11 +1,11 @@
 {
   "benchmarkId": "shift-crash",
-  "reviewedAt": "",
-  "contentSha256": "d3e2dcdc8c87fa112dfd79ba697f022dd3e96239af3505e8b6796febc06c7c24",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "d5f8d28d3fef4e16ecc64af0f7fe43ef37cfd81cbac0e7efcb1e9bef2667ca8d",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "给 AI 一辆模拟汽车的初始结构，看它能否预测正面碰撞后车身各处如何移动和折叠，再与参考仿真比对。",
         "task": "从初始车身网格及条件预测正面碰撞后指定时刻的结构响应。",
@@ -15,17 +15,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 评测名称、版本和发布方",
-        "finding": "SHIFT-Crash 是 Luminary 的数据集；论文 v1 标题为 Crashtral，发布于 2026-12-02。称其为“Mistral 位移评测协议”证据不符。"
+        "location": "项目介绍和论文 Figure 27",
+        "finding": "根据初始网格预测正面碰撞变形，并与验证仿真结果比较。"
       },
       "evidence": [
+        "https://luminary.ai/resources/shift-crash-bringing-physics-ai-to-full-vehicle-crashworthiness-prediction/",
         "https://arxiv.org/html/2612.04257v1#A8.SS1"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "Mistral 比较使用未变形网格节点坐标、材料编码和查询时刻。",
         "output": "Mistral 的公开对比使用指定时刻的节点位移，并从变形后的网格计算折角。Armadillo 还预测壳单元等效应力和有效塑性应变。",
@@ -36,14 +37,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据字段与比较任务",
-        "finding": "数据卡确认未变形网格、设计参数及逐节点位移/应力等时序场。论文协议还以查询时间、冲击速度和障碍距离作条件；卡片所列协议输入不完整。"
+        "location": "论文网格特征与节点位移预测",
+        "finding": "输入几何、材料及时刻，输出节点位移，进一步求相邻三角面折角。"
       },
       "evidence": [
         "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
         "https://arxiv.org/html/2612.04257v1#A8.SS1"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -114,7 +115,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "Luminary 数据包标 CC BY-NC 4.0；Mistral 预印本图 27 为 CC BY 4.0，二者分开。",
@@ -129,17 +130,19 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 70",
-        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据页 License 与预印本页首",
+        "finding": "数据集标 CC BY-NC 4.0，论文图随文章标 CC BY 4.0。"
       },
       "evidence": [
-        "https://arxiv.org/html/2612.04257v1"
+        "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash",
+        "https://arxiv.org/html/2612.04257v1",
+        "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认可看一条未公开编号的论文验证结果；另可查看发布方给出的具名参数文档示例。两者不是同一条记录。",
@@ -149,17 +152,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文案例与原始数据许可",
-        "finding": "图 27 是论文中的 SHIFT-Crash 验证案例；论文页面标 CC BY 4.0。Luminary 数据卡标 CC BY-NC 4.0，许可范围须分开。所给图像直链未单独核验。"
+        "location": "论文图 27 与数据卡文件示例",
+        "finding": "图注未列样本编号，yaris_x00001 单独出现在参数示例中。"
       },
       "evidence": [
+        "https://arxiv.org/html/2612.04257v1/appendix_predictions_car_yaris.png",
         "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "位移 L2 误差与折角误差（Mistral 协议）",
         "description": "将预测节点位移与有限元参考比较，再用相邻壳单元的折角差检验局部折叠。两项误差均越低越好。论文公开对照报告这两项误差，Armadillo 另有应力与塑性应变输出。",
@@ -170,14 +174,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 指标定义、方向和汇总值",
-        "finding": "论文报告位移 L2 与折角误差，且两者均越低越好；7.00 mm 是测试集汇总。论文来源是 Crashtral，非卡片所称 Mistral 协议。"
+        "location": "论文 bending error 与 displacement",
+        "finding": "位移误差与相邻三角面二面角误差分开度量，两项均越小越好。"
       },
       "evidence": [
         "https://arxiv.org/html/2612.04257v1#A9.SS1",
         "https://arxiv.org/html/2612.04257v1"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

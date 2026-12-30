@@ -1,7 +1,7 @@
 {
   "benchmarkId": "refspatial-bench",
-  "reviewedAt": "",
-  "contentSha256": "595de31e9fe43fe331c332e301732f7b28a0d969fcdd8e6493cf759a8c469390",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "9e7e0e14475a320b814248bb131399d88e864aab59e11cb4a17e6c2c2188b053",
   "results": [
     {
       "field": "officialDefinition",
@@ -28,7 +28,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "室内场景图像（尺寸随样本变化）和英文指代文本 prompt。按模型选择坐标格式提示，数据中的 suffix 是 RoboRefer 的格式提示。",
         "output": "归一化二维点坐标列表 `[(x1, y1), ...]` 或对应模型格式的 XML / JSON 坐标点。",
@@ -40,19 +40,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据集样本字段；推理和坐标解析",
-        "finding": "官方样本含图像、prompt、suffix、step，示例坐标为[0,1]归一化点；脚本按模型定制提示和解析。卡片所称统一640×480输入及XML/JSON并非所有样本的统一契约。"
+        "location": "数据卡及 test_benchmark、summarize_acc 脚本",
+        "finding": "依据模型选择提示和点坐标解析方法，按掩码判断命中。"
       },
       "evidence": [
         "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
         "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/test_benchmark.py",
         "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/Evaluation/summarize_acc.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "原版有 200 道人工标注题。其中 77 道另列为 Unseen，用来检验训练时没见过的空间关系组合。",
         "disclosure": "complete",
@@ -77,14 +77,24 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据集卡片任务划分及样本行",
-        "finding": "官方页列 Location 100、Placement 100、Unseen 77，与277总数相符。卡片称Unseen为训练期未见组合，官方卡片支持该定义。",
-        "scaleNumbers": []
+        "location": "三个固定 Parquet 文件的行数与提示交叉核对",
+        "finding": "两主组各 100 行。77 行 Unseen 中，21 行提示属于 Location、56 行属于 Placement，不能与 200 题相加。",
+        "scaleNumbers": [
+          "100",
+          "77",
+          "21",
+          "56",
+          "277",
+          "200"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench"
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet",
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/unseen/0000.parquet"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -112,7 +122,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "BAAI/RefSpatial-Bench 数据卡与 Zhoues/RoboRefer 仓库均声明为 Apache-2.0 许可。",
@@ -126,17 +136,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡与仓库许可证",
+        "finding": "数据和代码各标 Apache 2.0，本站注明所选样本的来源与划分。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench",
         "https://raw.githubusercontent.com/Zhoues/RoboRefer/d97a995ad28376720a4c8beb64915c58ed16c844/LICENSE"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的代码、数据及第三方素材的复用范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "提供 Location（单步物体指代）与 Placement（3 步空间组合空位定位）两条真实样本的输入图像与真值掩码。",
@@ -147,11 +158,14 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · refspatial-bench / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "location 和 placement 的 Parquet 首行",
+        "finding": "首条分别指橙色盒子与画框旁的架顶空位，两条均有图像、掩码和步骤。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/location/0000.parquet",
+        "https://huggingface.co/datasets/BAAI/RefSpatial-Bench/resolve/d7fa7ed009317550665e61e1b3e825dfa17b4ab7/default/placement/0000.parquet"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

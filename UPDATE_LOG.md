@@ -1,5 +1,452 @@
 # 更新说明
 
+## 2026-12-30 · 合并卡片审核与成绩展示
+
+- UPDATE_LOG.md 保留两侧记录。核对自动合并的 content/benchmarks/mls-bench/benchmark.json 和 tests/browser/layout.test.ts，沿用 #195 的同指标分组和本分支的核验与样例展示规则。
+
+## 2026-12-30 · Workspace-Bench Lite 任务图本地预览
+
+- 在 `content/benchmarks/workspace-bench-lite/assets/images/workspace-bench-figure-5.png` 保存论文 v1 的 Figure 5 原图，帮助读者对照任务 107 的文件依赖和评分细则。
+- 同目录 `samples.json` 通过已有图片组件展示原图，补充中文替代文本、含评分参考的图注、作者、来源和 CC BY 4.0 许可。保留原题节选，支持点击放大。
+- 同目录 `benchmark.json` 和 `review.json` 同步原图使用范围并重新核对内容指纹。独立工作区附件不在转载范围内，未修改其他卡片或成绩。
+
+## 2026-12-30 · 通过原版任务清单核对论文图示编号
+
+- content/benchmarks 下的 medagentbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补充作者固定提交，匹配论文图 2(a) 对应的任务 ID。未复制病例信息，权利范围继续待核。
+
+## 2026-12-30 · 按首发协议和固定 CSV 修正 FACTS 题量说明
+
+- content/benchmarks 下的 facts-parametric。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。删除未能重现的旧榜单数字，保留首发公开与私有划分和实际下载版本，旧说法的核查过程记在审核文件。
+
+## 2026-12-30 · 补核公开元数据并固定双臂评测许可版本
+
+- content/benchmarks 下的 linuxarena roboeval-bimanual-challenge。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对公开主任务元数据，RoboEval 许可固定到 4f16f335，文件内容一致。
+
+## 2026-12-30 · 对照导航原始包、双臂演示和 HARD-51 计分依据
+
+- content/benchmarks 下的 r2r-vlnce roboeval-bimanual-challenge swe-bench-pro-v2-hard。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐项对照运行编号与轨迹、原版视频和两帧图像。核实 HARD-51 作者报告的 51 条参考和空补丁对照结果，未复跑任务。
+
+## 2026-12-30 · 清理十份已过期的一次性校验输出
+
+- 移除 artifacts 目录下 2026-10-08 的 aihot-browser-validation、aihot-extra-ui-validation、all-cases-coverage、all-cases-validation，2026-10-09 的 raw-data-summary、raw-data-validation，以及 citation-placement-validation、citation-validation、content-migration-check、uiux-fixes-validation 十份 JSON。旧报告对应早期 49 或 151 张卡片迁移和当时页面快照，无当前引用。保留采纳记录、原始来源、许可与现行测试。
+
+## 2026-12-30 · 核对 HLE 论文第六页原始示例
+
+- content/benchmarks 下的 hle。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。同步 samples.json 论文原始出处，核对第十一版第六页公式和文字。
+
+## 2026-12-30 · 将三份逐帧核验结论归入各卡样例字段
+
+- content/benchmarks 下的 behavior-1k calvin rlbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。上次提交只记录检查步骤，本次将对应样例结论与原件引用写入三张卡的审核文件，复用字段仍待核。
+
+## 2026-12-30 · 核实 RoboVQA 官方分片与镜像范围
+
+- content/benchmarks 下的 robovqa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照官方目录中 175 份训练、9 份验证分片，核实十类任务与镜像的一百份视频分卷和六份 JSON。
+
+## 2026-12-30 · 核实三张具身卡的固定回合、视频和标注
+
+- content/benchmarks 下的 behavior-1k calvin rlbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。从验证归档取原始数组、对照两个视频全部 582 帧及九张截图，确认轨迹与标注编号差异。三卡均保留未确认的上游授权。
+
+## 2026-12-30 · 交叉核对 FEV 数据许可及两份公开任务记录
+
+- content/benchmarks 下的 fev-bench hle when2call。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按数据卡与 BEA 声明核对权利范围，复查 HLE 题量变化和 When2Call 排除记录，HLE 样例待核。
+
+## 2026-12-30 · 复核 B 组模型卡与公开推理案例
+
+- content/benchmarks 下的 agentehr-bench conceptual-reasoning-index。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。交叉核实 Common 和 Rare 的 F1 指标及 setting030 两行评分。
+
+## 2026-12-30 · 复核 A 组三份媒体与文档原始记录
+
+- content/benchmarks 下的 omni-extract-bench robocasa robovqa simpler。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对 Omni 30 页和标注、Simpler 两份视频、RoboCasa 片段首尾及 RoboVQA 元数据，保留授权和分片规模缺口。
+
+## 2026-12-30 · 追溯授权原帖、合同问答和原始演示
+
+- content/benchmarks 下的 bright legalbench real-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。同步修正三份 samples.json 的出处和许可。BRIGHT 三条原帖均为 CC BY-SA 4.0，合同问答 CC BY 4.0，REAL 的作者站点原视频逐字节复核。
+
+## 2026-12-30 · 比对公开无害控制记录与仿真轨迹
+
+- content/benchmarks 下的 jailbreakbench maniskill3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对第 201 行全部十二字段以及 105 步 HDF5 与两段视频。控制记录上游授权仍待核。
+
+## 2026-12-30 · 二次核查 A 组原始帧、报告与图例
+
+- content/benchmarks 下的 colosseum de-novo-binder-design-24h eva-multilingual。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。抽核 Colosseum 第 0、47、94 帧，核对系统卡第 207、251 页统计及 EVA 原图，未确认的授权仍保留。
+
+## 2026-12-30 · 按完整快照重算 olmOCR 检查数与评分口径
+
+- content/benchmarks 下的 olmocr-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对七份 JSONL、全部 PDF 目录与默认基础检查分组，保留两个原 PDF 的授权待核。
+
+## 2026-12-30 · 核实 LocoMuJoCo 两份媒体和 Workspace-Bench 原图
+
+- content/benchmarks 下的 locomujoco workspace-bench-lite。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐字节对照固定提交及站内文件，并核对论文原图第 5 条与任务 107 的交付文件。
+
+## 2026-12-30 · 退役首次 75 张候选复审工具
+
+- 移除 package.json 的 content:reaudit-check、scripts/validate-reaudit-candidates.ts 和 artifacts/content-pre-reaudit/benchmarks 下 75 份旧快照。旧命令要求本地候选文件与固定名单完全一致，所有 ID 现均有独立审核记录，改用 content review-status 和 validate。旧快照仍可从 687dde78 取回，不动现行卡片和本地研究档案。
+
+## 2026-12-30 · PR 194 全库复核与验收
+
+- 对比 fe60529b，469 张历史卡均更新 review.json，385 张完整通过，84 张共 106 项待核。原 1729 项缺口解决 1623 项。剩余涉及许可 56、样例 31、指标 6、数据说明 6、数据访问 5、任务条件 2。使用 npm run content -- review-status 查看实时清单。
+- 全库共 877 张，793 张七项通过。对比 1254 条样例 ID 和 raw 字段均不变，未修改模型或成绩表。仅本次站点发布副本暂缓 19 张卡的 50 条样例，核查 dist 实际保留 1204 条，19 个对应样例文件均未输出。
+- 在独立工作区以 #193 提交为对照验证 135ec5ec。内容校验、类型检查、生产构建通过，核对 951 个静态页面及 404。项目测试 471 项、系统 Chrome 布局 42 项、Python 11 项通过。本次汇总仅修改 UPDATE_LOG.md，尚未合并、部署或执行主分支 CI。
+
+## 2026-12-30 · 使用通用混合媒体组件验证间距
+
+- tests/browser/layout.test.ts 改用 Colosseum 已公开的指定回合和 Meta-World 验证图注间距。LIBERO 首条使用专用交互播放器，不经过待测组件。
+
+## 2026-12-30 · 许可待核的详情页保留任务与来源
+
+- src/views/DetailView.vue 在无可发布样例和专题时展示有引用的任务说明、访问原因与获取入口，避免误报未收录。
+- tests/browser/layout.test.ts 增加待核说明及零公开记录断言；混合媒体间距改用仍公开的 LIBERO 和 Meta-World，RLBench 轨迹授权待核。
+
+## 2026-12-30 · 按来源复核 C13 组七张评测卡片
+
+- content/benchmarks 下的 cwe-bench-v1 cybergym-e2e cyscenariobench deeprsi design-arena ebr-bench fev-text。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。仅核对安全评测公开统计与发布范围，区分其他卡的官网描述、原始场次和数据授权。Design Arena 原始页面及 EBR 引文许可仍待核。
+
+## 2026-12-30 · 清理中文维护指引
+
+- README_ZH.md 移除旧名单和摘要更新步骤，改为逐字段核查、同步日期和待核材料的发布规则。
+
+## 2026-12-30 · 修复 RoboDojo 实例来源并纠正 CREF 归档许可
+
+- content/benchmarks 下的 cref-live robodojo。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。两张卡同步检查 samples.json。RoboDojo 引用改至实读的同一回合官方修订。CREF 区分美国劳工统计局原数据与预测归档自定义条款，移除未证实的 CC BY 4.0，许可和原始预测仍待核实。
+
+## 2026-12-30 · 对照 GAO 原文及 Figshare 版次许可复核两张卡
+
+- content/benchmarks 下的 longbench-cite matbench-discovery。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对引文来源、两份压缩文件、DFT 真值与版次授权。
+
+## 2026-12-30 · 按来源复核 C12 组七张评测卡片
+
+- content/benchmarks 下的 real-bench realsi rle-bench roboarena robocasa robodojo roboeval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 RoboDojo 视频及轨迹和 RoboEval 的演示许可，历史链接或授权未核实的字段保留原因。
+
+## 2026-12-30 · 按来源复核 C14 组七张评测卡片
+
+- content/benchmarks 下的 agentharm aloha apex-agents-1-1 audio-decision-bench biomysterybench cve-rediscovery cybench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 ALOHA 两份分片摘要、音频首条和受控任务公开元数据。保留无法取得的版本证据和未核实例。
+
+## 2026-12-30 · 交叉复核四项任务的原始图像和轨迹
+
+- content/benchmarks 下的 cv-bench robotwin-1 roboquest ladder。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补全原始引用，逐字节核对 CV-Bench 两图、RoboTwin 预测图、RoboQuest 演示及 LADDER 三套运行文件。
+
+## 2026-12-30 · 补核 FLORAS-50 公开测试样例
+
+- content/benchmarks 下的 floras-50。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对多语测试集首条阿拉伯语音频、转录和空译文摘要。
+
+## 2026-12-30 · 补核四项原始记录、目录与论文图
+
+- content/benchmarks 下的 evt-bench crosby-redlinebench rxr lifeval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。解压多语路径与三份追踪任务，核实合同任务分组与标准文本末尾空格，比对 LifeVal 论文图。
+
+## 2026-12-30 · 按来源复核 C11 组七张评测卡片
+
+- content/benchmarks 下的 humanoidbench hym140 inferencebench itbench-aa jobbench legalreasonbench libero-max。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 LegalReasonBench 固定 15 行与官网，纠正附件数与罚分项混淆，实际罚分项 36。
+
+## 2026-12-30 · 按来源复核 B14 组七张评测卡片
+
+- content/benchmarks 下的 robotarena-infinity rws-mgate short-story spatialbench-verified strongreject swe-marathon-v1-2 yc-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核最后七张 B 组卡，短例或提示的再发布许可缺口保持待核。
+
+## 2026-12-30 · 复核 A15 组最后五张卡片
+
+- content/benchmarks 下的 parsebench-2 plawbench robochallenge shade-arena vials-aa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照公开规则、平台论文和任务归属表，核验数据与样例出处。
+
+## 2026-12-30 · 保留原件校验顺序
+
+- scripts/content-pipeline.ts 在组合引用、分类和附件检查后再核对证据及生成受限副本，防止指纹错误掩盖具体路径与分类错误。原始附件即使暂不展示也继续检查。
+
+## 2026-12-30 · 按原始数据卡存档补核 DAI-ASR-I18N 授权
+
+- content/benchmarks 下的 dai-asr-i18n。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实申请入口、录音禁止再分发以及评测代码的单独许可。
+
+## 2026-12-30 · 按来源复核 A14 组七张评测卡片
+
+- content/benchmarks 下的 meta-world mieb-lite mujoco-playground robocasa365 robochallenge-table30-v2 robolab-120 robomimic。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。解析环境注册表、RoboCasa 任务目录和分片，核对 Table30 第 188 回合三相机文件。
+
+## 2026-12-30 · 避免组合案例指向待核附件
+
+- scripts/content-pipeline.ts 在原件层检查案例成员存在性，公开目录暂时省略指向许可待核样例的链接。保留案例解读和编辑引用，原件缺失仍会报错。
+
+## 2026-12-30 · 按来源复核 B13 组七张评测卡片
+
+- content/benchmarks 下的 armbench b3-agent-security behavior-1k benchcad bigym colosseum crit-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对仿真数据及轨迹，保留 BEHAVIOR-1K 画面和技能标注及 Colosseum 轨迹对应待核。
+
+## 2026-12-30 · 按来源复核 C10 组七张评测卡片
+
+- content/benchmarks 下的 arc-agi-3 babyvision balrog-nethack bhl-ocr-eval bigym-2 blenderworld browsecomp-plus。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核验 LS20 两个得分、BALROG 971 步轨迹及 BHL 两卷，保留 BlenderWorld 题文授权待核。
+
+## 2026-12-30 · 发布时区分待核与可复用
+
+- scripts/content-pipeline.ts 先核对编辑原件，再生成公开副本。待核卡保留受阻或标为部分核验。许可未证实的可复用声明降为未知，相关样例仅保留原始来源入口，不删除编辑原件、媒体或成绩。
+- tests/content.test.ts 覆盖样例隐藏、非许可缺口与补证恢复。REVIEW.md 同步发布边界。
+
+## 2026-12-30 · 按来源复核 A13 组七张评测卡片
+
+- content/benchmarks 下的 simple-embodied sqa3d swe-rebench tonebench truematch vbt worldarena。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。统计 SQA3D 33403 题、TrueMatch 额外分组，区分 WorldArena 版本并移除 VBT 未披露条件。
+
+## 2026-12-30 · 按来源复核 A8 组七张评测卡片
+
+- content/benchmarks 下的 frontier-memory frontiercs-2 gdp-xlsx gdpval-aa global-mmlu-lite grafana-o11y-bench graphwalks。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核研发、办公、运维与记忆评测的原始数据和展示范围。
+
+## 2026-12-30 · 核对 B12 组并固定 Rapidata 样例来源
+
+- content/benchmarks 下的 nc-bench nisqa-speech-quality-corpus objectnav omniparsebench opendecisions prbench-legal rapidata-svg。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。纠正 ObjectNav 许可标注和 Rapidata 六条样例地址，原始内容不变，未确认的授权继续待核。
+
+## 2026-12-30 · 核对四张评测的公开统计与资料边界
+
+- content/benchmarks 下的 de-novo-binder-design-24h evt-bench exploitbench exploitgym。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 EVT 三份压缩包，补全计数来源。其他卡仅核对汇总信息和许可，不引入任务材料。
+
+## 2026-12-30 · 使用留存的 Step 5 发布页正文复查四项评测
+
+- content/benchmarks 下的 frontier-ai-rnd-benchmark deskwork-arena frontier-autodata-bench office-core。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补核汇总分数、盲评规模与评测范围，区分成果展示与正式题集。
+
+## 2026-12-30 · 按来源复核 C9 组七张评测卡片
+
+- content/benchmarks 下的 robotwin-2 robotwin-early rsi-infra-bench-preview rtaste safe-teen sec-bench-pro short-form-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 rTaste 的交付结果与逐行计数，保留 RoboTwin 2 固定媒体访问和短文授权待核。
+
+## 2026-12-30 · 标明 MemHarmBench 撤稿和访问限制
+
+- content/benchmarks 下的 memharmbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留历史来源，撤回未能确认的公开访问及许可判断，具体计分依据仍待核。
+
+## 2026-12-30 · 核对 A12 组六份研究评测
+
+- content/benchmarks 下的 mcif mdpbench mindcube mmlongbench-doc mmsi-bench mteb-code。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照任务、原文和访问范围，完成六张卡逐项审核。
+
+## 2026-12-30 · 按来源复核 D13 组七张评测卡片
+
+- content/benchmarks 下的 finch-finworkbench frontier-ai-rnd-benchmark graspnet-1billion jailbreakbench ladder lifeval locomujoco。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补 GraspNet 官方评分引用、核对 Finch 工作流与 LADDER 规模。Step 5 未返回正文，保留真实待核原因。
+
+## 2026-12-30 · 按来源复核 C8 组七张评测卡片
+
+- content/benchmarks 下的 libero-pro locomo lvbench maeb maniskill2 matharena-arxivlean matharena-arxivmath。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 LIBERO-PRO 视频、BirdCLEF 署名和原声、ManiSkill2 HDF5 与 MathArena 两份固定题。
+
+## 2026-12-30 · 按来源复核 B11 组七张评测卡片
+
+- content/benchmarks 下的 gdpx genebench-pro gm-100 harvey-lab-contracts hm3d-ovon hscodecomp humanitys-first-exam。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。纠正 HM3D-OVON 首图许可标签，区分回合数据和示意图权利，未证实部分仍待核。
+
+## 2026-12-30 · 按来源复核 A11 组七张评测卡片
+
+- content/benchmarks 下的 embodiedbench embodiedlab ewmbench fantasticml focusbench frontierml-synthetic-sciences gdpval。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 EB-Nav 轨迹、EWMBench 指标、GDPval 数据范围及内部任务边界。
+
+## 2026-12-30 · 按来源复核 D12 组七张评测卡片
+
+- content/benchmarks 下的 roboflow-vision-evals roboquest robotwin-1 robovqa rxr scanqa shift-crash。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复算 DRRM 文件摘要和 ScanQA 两条完整对话，核对 Roboflow 现行规则、碰撞论文图示，保留未取到的轨迹与归档待核。
+
+## 2026-12-30 · 按来源复核 D11 组七张评测卡片
+
+- content/benchmarks 下的 lifescibench longbench-cite longform-writing manipulationnet maniskill3 matbench-discovery mazebench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实算长文引用集语言分布与积木三种模式，逐条核对五份提示和迷宫地图，对无法证明的许可与样例保留待核。
+
+## 2026-12-30 · 按来源复核 B10 组七张评测卡片
+
+- content/benchmarks 下的 vima-bench vlabench where2place wildasr work360 worldleague acl-60-60。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。修订 Where2Place 数据卡地址和 WildASR 录音说明，保留 ACL 原文译文授权待核。
+
+## 2026-12-30 · 按来源复核 A10 组七张评测卡片
+
+- content/benchmarks 下的 swe-sweep taptap-maker tau-entity-aa tau-voice tax-agent-bench terminal-bench-science-0-1 vending-bench-2。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补充 SWE 论文、区分语音评测的不同版本及 TapTap 的三次汇总披露。
+
+## 2026-12-30 · 按来源复核 D10 组七张评测卡片
+
+- content/benchmarks 下的 claw-eval code2video-aa cref-live crosby-redlinebench cv-bench dai-asr-i18n embodied-playground。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐行统计 CV-Bench、比对合同标准、库存任务和演示清单。明确归档、图像、协议等待核项。
+
+## 2026-12-30 · 按来源复核 C7 组七张评测卡片
+
+- content/benchmarks 下的 deltascience detailcaps-4870 dexarena dpg-bench ebim embodiedx embspatial-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核 DeltaScience 的百分制汇总及 EmbodiedX 容器复测和保留集等。
+
+## 2026-12-30 · 按来源复核 A9 组七张评测卡片
+
+- content/benchmarks 下的 omnidocbench online-mind2web open-tts-leaderboard orca-bench physicianbench pinchbench posteriorbench-transluce。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 1657 行预览与 1651 正式页、任务文件中的模板，以及 140 条中的 21 条正式任务。
+
+## 2026-12-30 · 按来源复核 D9 组七张评测卡片
+
+- content/benchmarks 下的 simpler small-overlapping-speech-bench swe-atlas-qna swe-atlas-refactoring swe-bench-pro-v2-hard swe-contextbench swe-marathon。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实查三语标注、124 个测试任务、四份上下文表及 HARD-51，未取得许可和原始录像暂保留待核。
+
+## 2026-12-30 · 按来源复核 C6 组七张评测卡片
+
+- content/benchmarks 下的 time-series-time toto vibe-code-bench-v1-1 vibe-code-bench-v1-1-1 vibench-2 vibeprevisbench vidore-v3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对时序、视频与检索等评测，两版 Vibe Code 的公开 Gist 转载许可仍待确认。
+
+## 2026-12-30 · 按来源复核 B9 组七张评测卡片
+
+- content/benchmarks 下的 posttrainbench posttrainbench-1-2 proactivevideoqa real5-omnidocbench refspatial-bench robopro robotrack-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 Real5 图例中的照片区域占比，保留 ProactiveVideoQA 标注复用授权缺口。
+
+## 2026-12-30 · 按来源复核 D8 组七张评测卡片
+
+- content/benchmarks 下的 medagentbench medguardbench mem-gallery mls-bench mysterymechanism olmocr-bench omni-extract-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补入固定合规文件并核对第 3579 行，实查 620 行文档清单与图示映射。保留未解决的授权、完整分片与嵌套记录问题。
+
+## 2026-12-30 · 按来源复核 B8 组七张评测卡片
+
+- content/benchmarks 下的 handbook-md humanitys-sixth-sense kora-v2 labbench2 legal-research-vals libero-dynamic libero-plus。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。法律样题原文与 LIBERO Plus 场景素材仍缺授权，另五张完成。
+
+## 2026-12-30 · 按来源复核 A7 组七张评测卡片
+
+- content/benchmarks 下的 aishell-4 alfred alignbench analog-design-bench apex-agents autoformbench bankertoolbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实核语料许可差异、轨迹与视频、中文题目及银行任务权重等。
+
+## 2026-12-30 · 按来源复核 D7 组七张评测卡片
+
+- content/benchmarks 下的 epiq-corporatebench epoch-capabilities-index eva-bench factory-legacy-bench facts-parametric fev-bench finance-last-exam。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 EVA 三个场景文件和 FACTS 的 1052 行公开 CSV，保留历史榜单数值及消费表上游授权缺口。
+
+## 2026-12-30 · 按来源复核 B7 组七张评测卡片
+
+- content/benchmarks 下的 build-a-chip-bench chartography clotho-aqa conceptual-reasoning-index creative-writing-v3 critpt cyberbench-patch-v1-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张完成，DTBench 存档内样例和创意写作原文复用范围仍待核。
+
+## 2026-12-30 · 按来源复核 A6 组七张评测卡片
+
+- content/benchmarks 下的 scicode scienceagentbench-verified senior-swe-bench shopping-mmlu singlecellbench spreadsheetbench-v2 spreadsheetbench-v2-verified。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查两份 JSONL、三个归档和修订分片，区分论文 338 步和文件 341 步。
+
+## 2026-12-30 · 按来源复核 C5 组七张评测卡片
+
+- content/benchmarks 下的 openvibeeval osworld-2-1 personal-superintelligence-index pope prbench programbench pusht。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张完整核验。OpenVibeEval 缺动态题面和授权，个人智能指数的方向和单位待核。
+
+## 2026-12-30 · 按来源复核 D6 组七张评测卡片
+
+- content/benchmarks 下的 voice-arena-dictation-bench warc-bench weirdml-v2 when2call wild-omnidocbench workspace-bench-lite zerobench-main。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读口述 151 行、WARC 白名单及 When2Call 两份 JSONL。保留原题排除明细和 Workspace 图文比对缺口。
+
+## 2026-12-30 · 按来源复核 A5 组七张评测卡片
+
+- content/benchmarks 下的 lhtb livebench livekit-eot-bench longmemeval matharena-brokenarxiv medcalc-bench-verified mirrorcode。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实 LHTB、LiveBench、LiveKit、LongMemEval 等固定数据，收窄历史计数与上传时间。
+
+## 2026-12-30 · 按来源复核 B6 组七张评测卡片
+
+- content/benchmarks 下的 suctionnet-1billion sudo-l7 svgbench tau-banking-voice-aa tau-voice-2-0-aa tau3-banking terminal-bench-4-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 SuctionNet 标签数量、场景图和 SVGBench 原始提示授权待核，其余五张已解。
+
+## 2026-12-30 · 按来源复核 D5 组七张评测卡片
+
+- content/benchmarks 下的 r2r-vlnce razavi-bench relarena-alpha rlbench roboeval-bimanual-challenge robospatial rsi-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐一核对 RSI 46 个任务入口和 RoboSpatial 两个分片，保留导航归档、机器人演示与代码许可的待核项。
+
+## 2026-12-30 · 按来源复核 B5 组七张评测卡片
+
+- content/benchmarks 下的 mmau mmlu-redux-2-0 multi-if musique ocr-reasoning ocrbench-v2 openeqa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 MMLU-Redux、Multi-IF、MuSiQue 和 OCR 等原始记录及 OpenEQA 脚本。保留 OCRBench v2 研究用途限制。
+
+## 2026-12-30 · 按来源复核 D4 组七张评测卡片
+
+- content/benchmarks 下的 harvey-lab hlab-vals-v1-1 hle hyper-tau-bench jev-decision-index ko-gdpval legalbench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实查五份外层任务配置、韩语论文图表、两套法律数据划分与指数说明。保留 HLE 旧版题量与示例、Contract QA 复用范围缺口。
+
+## 2026-12-30 · 按来源复核 C4 组七张评测卡片
+
+- content/benchmarks 下的 frontierscience-research frontierswe-v2 gdpval-aa-v2-1 geneval gift-eval gift-eval-ctx habitat-3。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对两份 GIFT-Eval 数据、GenEval 聚合方法及 Habitat 配置，FrontierSWE v2 仍缺原文授权。
+
+## 2026-12-30 · 按来源复核 B4 组七张评测卡片
+
+- content/benchmarks 下的 cursorbench-4 decision-lcr excel-emb-v1-1 finance-agent floras-50 frontiercode-aa-2-0 frontierrsi-v1-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。四张完成，保留两项复用授权与 FLORAS-50 的阿拉伯语样例核验缺口。
+
+## 2026-12-30 · 按来源复核 A4 组七张评测卡片
+
+- content/benchmarks 下的 chartqapro clinseek-bench codeactionbench comprecap contractnli critpt-v2 culturalriddles。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 ChartQAPro 原报告、123 份合同以及 6291 个谜面和作答表等，七张均完成。
+
+## 2026-12-30 · 复核 D3 组原始分片、任务与许可范围
+
+- content/benchmarks 下的 agentehr-bench anli atlas-finance automationbench-aa autoresearchexam bright calvin。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。重算 BRIGHT 十二分片，核对 ANLI 三轮记录、CALVIN、金融表、点云和临床数据访问条件。五张保留授权或版本问题。
+
+## 2026-12-30 · 核查 A3 组七项评测的题量与公开样例
+
+- content/benchmarks 下的 realdocbench riemann-bench scicode-verified simplebench speech-agent-arena speed-bench sugarcrepe。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 RealDoc 文件实数与自述差异，核对 SPEED-Bench 两个分片及 SugarCrepe 七份原表。
+
+## 2026-12-30 · 核查 C3 组数学、语音及浏览器评测
+
+- content/benchmarks 下的 u-math vals-finance-index video-mme-v2 voice-code-bench vstar-bench webarena-verified xdev-bench-hard。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实核 U-MATH 的 1100 行、VoiceCodeBench 录音及实体数量，核查 WebArena 两份清单等，七份记录通过。
+
+## 2026-12-30 · 核查 B3 组软件、税表及工具任务
+
+- content/benchmarks 下的 swe-clar sweep-bench taxcalcbench terminal-bench-4 toolathlon-verified toolret toolsandbox。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。比对两份 SWEEP 视频和固定终端任务清单，订正 taxcalcbench/samples.json 的 W2 节选说明，保留原始值。
+
+## 2026-12-30 · 复核 A2 组语音、文档、检索与推理任务
+
+- content/benchmarks 下的 full-duplex-bench gdp-pdf global-mmlu harvey-lab-aa-v1-1 hle-diamond hotpotqa hover。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 NOAA 历史 PDF 与当前版本。核实 HotpotQA 7405 行分片和 HLE Diamond 受控条件等。
+
+## 2026-12-30 · 核对 C2 组七项评测的原始来源与样本
+
+- content/benchmarks 下的 medcode memoryarena metr-time-horizon minimax-code-plus-plus mka mlcr-aa mobileworld。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 METR 日志、MiniMax 报告和 MKA 元数据及样例，七份完整核验通过。
+
+## 2026-12-30 · 补核代码、文档、个人记忆及导航评测
+
+- content/benchmarks 下的 nl2repo-bench nl2repo-pro officeqa-pro officeqa-pro-v2 personamem-v2 prbench-finance r2r frontiercode-1-1-main。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。固定提交实查 104 个 start.md、Go PDF 任务包与逐题结果、PersonaMem 第 0 和 34 行、两代文档规模及评分脚本。FrontierCode 无许可声明按未知处理，R2R 场景授权待核。
+
+## 2026-12-30 · 核对 B2 组题集版本及原始许可
+
+- content/benchmarks 下的 ifmtbench imo-answerbench into-the-unknown linuxarena liveclawbench mathvision mathvista。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。保留 LinuxArena 定位、MathVision 竞赛题许可及 MathVista 上游许可不一致三项缺口，未改样例。
+
+## 2026-12-30 · 核对 A1 组七张卡片的原始方法与数据
+
+- content/benchmarks 下的 agents-last-exam autoform-hard beyondarena bi-dexhands chaos-bench-ocr chinese-ecomqa compmat-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。区分 150 个收录任务与 122 项活动任务，核对划分、任务代码及奖励文件等。
+
+## 2026-12-30 · 核对 C1 组七项评测的金融与抽取任务
+
+- content/benchmarks 下的 eva-multilingual excel-emb extractbench finance-agent-v2-1 finbenchmark finqa finsearchcomp。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张通过。eva-multilingual 与 excel-emb 仍缺原文或授权，保留具体待核原因。
+
+## 2026-12-30 · 核对 B1 组七项评测的来源、样例与评分
+
+- content/benchmarks 下的 deep-swe-v1-1 deepresearch-bench-ii deepsearchqa deepshop dense200 doclaynet drop。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对仓库与分片、DocLayNet 图像及 18 个框。同步更正 deepresearch-bench-ii 与 drop 的 samples.json 许可标签或来源说明，保留原始记录。
+
+## 2026-12-30 · 回查 FLEURS、FRAMES 与四项 Frontier 评测的原始资料
+
+- content/benchmarks 下的 fleurs frames frontierfinance frontiermath frontierphysics frontierscience。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。匹配两行测试转写、三行 FRAMES 原始表，复查模型裁判、数学样题参考值、论文与数据声明及金融文件访问条件。
+
+## 2026-12-30 · 区分 AA 端到端语音和视频编辑历史口径
+
+- content/benchmarks 下的 aa-speech-to-speech-index-v2-0 artificial-analysis-speech-to-speech-index aa-video-editing。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按版本核对，早期有声题量未核实，不借用新版结果。
+
+## 2026-12-30 · 核对 Arena Hard v2 与 Agent 题集
+
+- content/benchmarks 下的 arena-hard-v2 arena-agent。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补核七个字段，用户原题与文章摘句的许可仍待确认。
+
+## 2026-12-30 · 按官方方法补核 AA 任务、机器人与语音 6 张卡片
+
+- content/benchmarks 下的 aa-analyst-agent aa-cyber-index aa-decision-index-v2-1 aa-robotics aa-robotics-sim aa-wer。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查 CMS 公开材料、决策和机器人测试范围，用 WER 清单复算时长并核查条款。
+
+## 2026-12-30 · 核对 Arena 视觉、写作及网页开发三项评测
+
+- content/benchmarks 下的 arena-vision arena-creative-writing arena-webdev。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按官网说明收窄题集与方法表述，保留用户原始提示的复用缺口。
+
+## 2026-12-30 · 核对 Arena 搜索、对齐指数及主卡题集
+
+- content/benchmarks 下的 arena-search arena-alignment-index arena。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。移除无原表支持的快照数字，保留首发统计，区分 33K 与 55K 来源，主卡的 55K 复用仍待核。
+
+## 2026-12-30 · 核对 Kimi 业务、演示、设计及金融五张卡片
+
+- content/benchmarks 下的 kimi-business-operation kimi-deck-arena kimi-design-bench kimi-financial-modeling kimi-financial-research。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。对照官网图表与完整披露表，记录 Business Operation 两处数字的差异，保持原始成绩不变。
+
+## 2026-12-30 · 补核 Kimi 编程、长任务和事实性三张卡片
+
+- content/benchmarks 下的 kimi-code-bench-2 kimi-code-bench-3-long-horizon kimi-hallu-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核查两份固定模型卡及发布页，保留题目未公开及模型回退条件。
+
+## 2026-12-30 · 按版本核对 AA 智能指数和编程智能体指数
+
+- content/benchmarks 下的 aa-intelligence-index aa-intelligence-index-v5-0-1 aa-intelligence-index-v5-0-2 artificial-analysis-coding-agent-index artificial-analysis-coding-agent-index-v2-0。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核实组成项、网站复用边界和两条固定版本的终端任务，避免混用不同指数版本。
+
+## 2026-12-30 · 复核微软 MAI 三个留出集的 11 项缺口
+
+- content/benchmarks 下的 mai-held-out-math mai-held-out-qa mai-held-out-stem。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按原始技术报告区分汇总成绩与题文公开状态，未将报告可访问推断为题库可下载或获得转载许可。
+
+## 2026-12-30 · 核实 DAYJOB 金融、法律及税务 3 张卡片的 10 项缺口
+
+- content/benchmarks 下的 dayjob-finance dayjob-law dayjob-tax。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。读取三份固定版数据卡、七份任务指令和七份评分配置，逐项比对样例原委托及 12 条评分节选，独立计数每题标准，移除缺乏直接依据的 test 划分说法。
+
+## 2026-12-30 · 核对 Arena 图像与视频 4 张卡片的题集和公开范围
+
+- content/benchmarks 下的 arena-image-edit arena-image-to-webdev arena-text-to-video arena-video-edit。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按固定数据版本检查 1511 行和 119 行记录，保留未公开示例的实际状态。四份完整核验通过。
+
+## 2026-12-30 · 核查 AA 图像、音乐及视频 6 张卡片
+
+- content/benchmarks 下的 aa-image-editing aa-image-t2i aa-music-generation aa-video-editing-v1-2 aa-video-i2v aa-video-t2v。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。按对应版本的方法页及公告核对规模与任务边界，移除无依据的固定种子、强制时长，核对示例音视频轨。六份完整核验通过。
+
+## 2026-12-30 · 保留第一批 B 组 5 张卡片未证实的复用范围
+
+- content/benchmarks 下的 eq-bench-4 mrcr-v2 livecodebench-pro medscribe odysseys。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐项记录材料定位和不足。MRCR v2 的代码许可未能证明独立 CSV 的复用范围，旧展示状态需后续处理，不据此签发完整核验。
+
+## 2026-12-30 · 核对第一批 B 组 4 张卡片的许可及样例边界
+
+- content/benchmarks 下的 mmmu mmmu-pro pmpp-hard mmlu-prox。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。依据作者声明与原始记录核对题号、选项字母、配置及验证和测试划分。四份完整核验通过。
+
+## 2026-12-30 · 记录第一批 C 组 3 张仍缺复用许可的卡片
+
+- content/benchmarks 下的 swe-bench-multilingual swe-bench-multimodal tau2-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。仅改 review.json。补充原表定位、逐行比对结果和授权链缺口，保留 insufficient，不改变许可或审核日期。
+
+## 2026-12-30 · 补核第一批 C 组 5 张卡片的原始数据与复用范围
+
+- content/benchmarks 下的 squad textvqa webvoyager wmt24pp winogrande。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。核对 SQuAD 段落及署名、TextVQA 照片和其余三张的原始数据行。五份完整核验通过。
+
+## 2026-12-30 · 补核第一批 A 组 9 张卡片的评测指标、许可与样例入口
+
+- content/benchmarks 下的 3dsrbench 4dcodebench aa-lcr aa-multilingual-index arc-challenge chartqa cmlocrbench egoplan-bench2 enterpriseops-gym-aa。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。复核 ARC 测试分片、4DCodeBench 任务、AA-LCR 和 CMLOCRBench 评分方法及各自许可边界。EgoPlan 区分标注与视频许可，不将未知授权写成允许转载。九份完整核验通过。
+
+## 2026-12-30 · 移除历史整卡豁免，按字段阻止核验倒退
+
+- 删除 content/verification-baseline.json 和固定名单哈希。scripts/content-pipeline.ts、new-card-review.ts 对每张非草稿校验七项主张、来源、核验日期与内容指纹。保留有具体原因的既有证据缺口，禁止待核新卡、失败、冲突和已核字段倒退。清除名单不代表事实补证完成。
+- .github/workflows/pr-ci.yml 传入 PR 目标提交，存在待核时需 Git 工作区。scripts/review-status.ts 不再为缺记录开例外，verify-migration.ts 不再比较已删除名单。更新 README.md、REVIEW.md。
+- tests/content.test.ts、directory-maintenance.test.ts、review-status.test.ts 用真实校验流程测试夹具，覆盖新卡、草稿、相同缺口数下的字段替换及旧证据校验。
 ## 2026-12-30 · 同步主分支成绩分组
 
 - 合并 #195，保留 UPDATE_LOG.md 两侧记录。核对 MLS-Bench、Physical Engineering’s Last Exam 和 Skill-Use 的指标显示名变动与卡片内 review.json，指标定义、方向和成绩保持不变。

@@ -1,54 +1,65 @@
 {
   "benchmarkId": "balrog-nethack",
-  "reviewedAt": "",
-  "contentSha256": "2e3233a448c1fb9946e7e63b18d1b2a1ac2739a0af3a547cd1661f107f781367",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "2f9445eefba3655586c05a81ee5ac967d3f9572938906c8db6ca4d211707a3c6",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "在 NetHack 里根据每回合的地图、背包和状态决定按键，按人类通关概率折算探索进度。",
         "task": "智能体以文本/符号观测为输入、按键动作为输出，在数千步回合内尽量深入地牢并提升官方 Progression 指标。",
         "sourceUrls": [
+          "https://arxiv.org/html/2411.13543v2#A6.SS2",
           "https://balrogai.com/index.html",
-          "https://github.com/balrog-ai/experiments"
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 8 字符附近 · Benchmark",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "BALROG 论文 NetHack 进度定义与官方日志",
+        "finding": "根据地图、背包和消息逐步行动，进度根据历史玩家成就与通关概率折算，最终通关记为满进度。"
       },
       "evidence": [
-        "https://balrogai.com/index.html"
+        "https://arxiv.org/html/2411.13543v2#A6.SS2",
+        "https://balrogai.com/index.html",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "NetHack Learning Environment 每步输出的地形、角色状态、背包与游戏消息观测。",
         "output": "单步离散动作指令，按官方日志先执行动作、再记录下一步观测的原生交互循环。",
         "environment": "原生协议与保留跨回合记忆或改动无效动作回退的论文衍生协议（如 PRO-LONG）不可混比分数。",
         "sourceUrls": [
-          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0"
+          "https://arxiv.org/html/2411.13543v2#A6.SS2",
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+          "https://arxiv.org/html/2607.20064v3#S3.SS2",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · §3.1–3.2、附录 F.1",
-        "finding": "初审线索，原链接或范围待复核。论文描述智能体按步接收文本观察与历史并输出下一动作；NetHack 语言包装器将状态转文本、文本动作转离散动作。卡片所述地图、背包、状态大体吻合。"
+        "location": "NetHack 逐步日志列和 PRO-LONG 的记忆策略说明",
+        "finding": "原始 CSV 逐步列出动作、观测、奖励和终止状态。使用跨回合记忆等变体时，须与原生协议分开。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/html/2411.13543v2#A6.SS2",
+        "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+        "https://arxiv.org/html/2607.20064v3#S3.SS2",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "官方榜单仓库公开多模型在 `NetHackChallenge-v0` 上的逐局 JSON 结果与 CSV 动作轨迹日志。",
         "disclosure": "complete",
         "scale": [
-          "多组随机种子下的完整长程地牢回合轨迹与汇总指标。"
+          "所选提交中同一环境有多组逐局结果与动作轨迹。"
         ],
         "splits": [
           "按提交模型与环境划分（`NetHackChallenge-v0_run_00.json` 等）。"
@@ -60,20 +71,28 @@
           "`balrog-ai/experiments` 仓库保存各提交模型的运行结果与轨迹日志。"
         ],
         "sourceUrls": [
-          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0"
+          "https://github.com/balrog-ai/experiments",
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.json",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 附录 F.3；卡片固定提交仓库路径",
-        "finding": "初审线索，原链接或范围待复核。论文称 NetHack 结果使用 5 个种子；卡片列出的固定提交逐局 JSON/CSV、字段及完整轨迹规模，论文未证实。",
+        "location": "固定提交目录及 run_00 的 JSON 和 CSV",
+        "finding": "目录列出五组配对文件，JSON 包括进度、回报、步数、深度、分数及最高成就等，CSV 保留逐步轨迹。",
         "scaleNumbers": []
       },
-      "evidence": [],
-      "reason": "未找到能覆盖规模、划分及计数单位的同版核查记录。"
+      "evidence": [
+        "https://github.com/balrog-ai/experiments",
+        "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.json",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
+      ],
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -81,17 +100,23 @@
         ],
         "url": "https://github.com/balrog-ai/experiments",
         "sourceUrls": [
-          "https://github.com/balrog-ai/experiments"
+          "https://github.com/balrog-ai/experiments",
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.json",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2184 字符附近 · access to",
-        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+        "location": "官方 experiments 仓库提交目录和第 0 局的两份记录",
+        "finding": "固定提交下可公开读取结果 JSON 和动作 CSV，无需额外凭据。"
       },
       "evidence": [
-        "https://github.com/balrog-ai/experiments"
+        "https://github.com/balrog-ai/experiments",
+        "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.json",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -118,21 +143,27 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "official",
         "reason": "官方榜单仓库公开完整逐局 JSON 与 CSV 轨迹（如 `NetHackChallenge-v0_run_00.json`，progression=0.2061、num_steps=971），轨迹许可待确认故直接指向源仓库。",
         "url": "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
         "sourceUrls": [
-          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0"
+          "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.json",
+          "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
         ]
       },
       "observed": {
-        "location": "旧档索引 · balrog-nethack / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "bf4b839 提交的 NetHackChallenge-v0_run_00",
+        "finding": "结果 progression 为 0.206128548，num_steps 为 971，CSV 恰有 971 条步骤。仅链接原始记录。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://github.com/balrog-ai/experiments/tree/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.json",
+        "https://github.com/balrog-ai/experiments/blob/bf4b8395b827832af773ac54d9aae75e38002de0/submissions/LLM/20260918_naive_gpt-6-astra-max/nle/NetHackChallenge-v0/NetHackChallenge-v0_run_00.csv"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

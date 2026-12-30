@@ -1,7 +1,7 @@
 {
   "benchmarkId": "finbenchmark",
-  "reviewedAt": "",
-  "contentSha256": "ff72fbdf5f7dbcacfc3136ed127a9ec66b7eb3fd23a125e20a4bbd062a484ca4",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "66ad760b35be95b25460e82a68f79e38202cd45efff7b603aa99de34fdf5d81e",
   "results": [
     {
       "field": "officialDefinition",
@@ -24,27 +24,29 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "金融情景、任务参数和相关材料。",
         "output": "按 type 返回选择答案、数值、可执行代码、符合 output_schema 的 JSON、Markdown 表格、SQL 或政策/rubric 回答；评分器提取 parsed_answer。",
         "environment": "官方 harness；方法页描述温度 0、每题 3 次运行，按任务容差或参考实现验证。",
         "sourceUrls": [
-          "https://finbenchmark.ai/methodology"
+          "https://finbenchmark.ai/methodology",
+          "https://github.com/gaschwanden/finbenchmark/blob/main/harness/finbench/schemas.py"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README.md第339–348行；方法页第27–29、46–51行",
-        "finding": "官方说明支持选择、数值、代码执行及v3结构化输出等评分；卡片列出的全部输出形式与schema细节未逐一核实。"
+        "location": "方法页三个独立尝试与温度设定；harness/finbench/schemas.py 的 TaskType、Task 和 TaskAttempt。",
+        "finding": "类型枚举明确选择、数值、代码、JSON、Markdown 表、SQL、policy 和 rubric。输入由 prompt 和可选上下文构成，判定可指定容差与参考函数，输出解析存 parsed_answer。官方方法写明温度 0，每题三次。"
       },
       "evidence": [
-        "https://finbenchmark.ai/methodology"
+        "https://finbenchmark.ai/methodology",
+        "https://github.com/gaschwanden/finbenchmark/blob/main/harness/finbench/schemas.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "仓库全集列出 119 题、17 类；v2 方法页对应 73 题、8 域。不同 task set 不能混用。",
         "disclosure": "partial",
@@ -60,23 +62,31 @@
           "TaskAttempt 记录 task_id、run_index、raw_response、parsed_answer、passed、score、error、latency_ms、input_tokens、output_tokens、confidence 和 abstained。"
         ],
         "files": [
-          "tasks/<category>/tasks.json；quant 另有 tasks_v21.json。harness/finbench/reference_answers.py 与 scoring.py 实现参考数值和判分。",
-          "results/ 的 RunResult 保存 harness_version、task_set_version、runs_per_task、temperature、category_scores 和每次 attempts。"
+          "任务仓库按类别组织 JSON，完整运行结果 RunResult 记录 harness_version、task_set_version、runs_per_task、temperature、category_scores 和 attempts。"
         ],
         "sourceUrls": [
+          "https://finbenchmark.ai/methodology",
           "https://github.com/gaschwanden/finbenchmark",
           "https://github.com/gaschwanden/finbenchmark/blob/main/harness/finbench/schemas.py"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 171 字符附近 · tasks",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "FinBenchmark 方法页 Task set 和保留任务说明；仓库目录树 tasks/；schemas.py 的 Task、TaskAttempt、RunResult。",
+        "finding": "仓库目录跨版本共 119 题、17 类。v2 方法说明限 73 题、8 域，每类保留 3 题。核对任务字段、每次运行解析和完整结果的三个结构，未混用两个规模。",
+        "scaleNumbers": [
+          "119",
+          "17",
+          "2",
+          "73",
+          "8"
+        ]
       },
       "evidence": [
-        "https://github.com/gaschwanden/finbenchmark"
+        "https://finbenchmark.ai/methodology",
+        "https://github.com/gaschwanden/finbenchmark",
+        "https://github.com/gaschwanden/finbenchmark/blob/main/harness/finbench/schemas.py"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",

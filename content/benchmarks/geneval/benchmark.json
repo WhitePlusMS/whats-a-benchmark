@@ -16,8 +16,8 @@
   "order": 27259,
   "year": 2023,
   "releaseDate": "2023-10-17",
-  "verifiedAt": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "verifiedAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -93,6 +93,16 @@
       "id": "s6",
       "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/LICENSE",
       "role": "code"
+    },
+    {
+      "id": "s7",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py",
+      "role": "code"
+    },
+    {
+      "id": "s8",
+      "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/summary_scores.py",
+      "role": "code"
     }
   ],
   "evidence": {
@@ -101,13 +111,19 @@
       "s2"
     ],
     "instructions": [
-      "s5"
+      "s1",
+      "s2",
+      "s5",
+      "s7"
     ],
     "dataset": [
-      "s5"
+      "s5",
+      "s6",
+      "s7"
     ],
     "scoring": [
-      "s1"
+      "s7",
+      "s8"
     ]
   },
   "disclosure": "complete",
@@ -149,7 +165,9 @@
         "s3": "固定提示元数据第 180 行",
         "s4": "Apple CoRe 论文表 3 / 表 24 采用记录",
         "s5": "完整提示元数据 evaluation_metadata.jsonl",
-        "s6": "仓库开源许可 LICENSE"
+        "s6": "仓库开源许可 LICENSE",
+        "s7": "固定评测脚本 evaluate_images.py",
+        "s8": "固定评测脚本 summary_scores.py"
       },
       "summary": "给 AI 一句要求画两个时钟、或让狗站在泰迪熊右边的短提示，再用目标检测模型核对物体、颜色和位置是否全部满足。",
       "task": "根据受控模板生成的文本提示生成图像，再由目标检测与分类模型自动校验对象类别、数量、颜色与空间方位。",
@@ -186,7 +204,7 @@
       "examples": "展示仓库固定 `evaluation_metadata.jsonl` 中计数、空间位置与颜色属性绑定三类真实提示与约束结构。",
       "scoring": {
         "name": "全条件通过率（Overall / Per-task Accuracy）",
-        "description": "检测图像中出现的目标类别、数量、颜色与相对位置是否同时满足 `include` 且不触发 `exclude`。"
+        "description": "逐图核对类别、数量、颜色与相对位置。必须满足所有要求且不触发排除条件才算通过。按类别计算图像通过率，Overall 是六类通过率的算术平均。"
       },
       "limits": [
         {

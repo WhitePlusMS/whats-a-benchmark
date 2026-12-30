@@ -1,7 +1,7 @@
 {
   "benchmarkId": "deep-swe-v1-1",
-  "reviewedAt": "",
-  "contentSha256": "9d495b250a0893fb26810fd67c46f1d4d1d41bc8b086200781d7df5b78e9cbd5",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "a4ee95cc3443dc783b0f5f127a3f1d09443b3682b21ae78b5fa59f0713b6ad69",
   "results": [
     {
       "field": "officialDefinition",
@@ -46,7 +46,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "固定 v1.1 发布目录包含 113 个任务，来源表列 91 个不同上游仓库。",
         "disclosure": "partial",
@@ -76,15 +76,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 固定提交 README lines 170–180；官网首页 lines 151–159；任务目录页",
-        "finding": "113项、五种语言获固定 README 支持；官网称91仓库。未见训练/验证/测试划分，卡片表述可接受；任务目录完整计数未从已打开页独立确认。",
-        "scaleNumbers": []
+        "location": "0b9fabb 的 README 开头及 Task format、PROVENANCE 表、官网顶部概览",
+        "finding": "逐行计数 113 条任务，对上游仓库列去重得 91 项。README 列五种语言及 task.toml、指令、环境、测试、离线参考解和 verifier 输出文件，没有给出训练集切分。",
+        "scaleNumbers": [
+          "113",
+          "91"
+        ]
       },
       "evidence": [
         "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md",
+        "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/PROVENANCE.md",
         "https://deepswe.datacurve.ai/"
       ],
-      "reason": "已有局部证据，待核实规模、划分及计数单位的其余范围。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -169,10 +173,10 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "官方任务得分（%）",
-        "description": "官方 v1.1 榜单将百分比列标记为 Pass@1，并展示置信区间。公开配置数据按所有计分尝试计算通过率，例如 113 道题各跑四次的配置以 452 次尝试为分母。verifier 另输出任务级 binary reward 和 pass fractions；对比时应核对所用 agent、预算与重试规则。",
+        "description": "官方 v1.1 榜单将百分比列标记为 Pass@1，并展示误差范围。公开配置数据按所有计分尝试计算通过率，例如 113 道题各跑四次的配置以 452 次尝试为分母。verifier 另输出任务级 binary reward 和 pass fractions；对比时应核对所用 agent、预算与重试规则。",
         "direction": "higher",
         "sourceUrls": [
           "https://deepswe.datacurve.ai/",
@@ -180,14 +184,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 固定提交 README lines 181–190、209；官网 leaderboard",
-        "finding": "官方说明有任务级 binary reward 与 pass fractions，榜单展示百分比及置信区间；但已打开页面未明确标注 Pass@1 或卡片所述多次尝试分母，评分口径证据不完整。"
+        "location": "官网模型榜 Pass@1 列和内嵌数据 unit、n_passed、n_attempted、completed_by_attempt，README 的 verifier 输出段",
+        "finding": "页面说明按计分尝试计算通过率。例如 335 次通过除以 452 次尝试约 74.1%，四轮各 113 次。页面显示误差范围，任务级 reward 文件另含二元结果和通过比例。"
       },
       "evidence": [
         "https://deepswe.datacurve.ai/",
         "https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/README.md"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

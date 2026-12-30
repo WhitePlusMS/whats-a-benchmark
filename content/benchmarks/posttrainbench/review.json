@@ -1,11 +1,11 @@
 {
   "benchmarkId": "posttrainbench",
-  "reviewedAt": "",
-  "contentSha256": "5dd8608d78d4047b411b0052042fb712ae46c54d9cff2861f1da0da2c240ebba",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "d34341ea1781b84304199681ba13d7ae40f8848d4c0afea58aa2d5353805c03a",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "给 AI 一个基座模型、一张 H100 和 10 小时，让它自主查资料、整理数据、跑后训练，再看评分能提多少。",
         "task": "执行论文定义的LLM后训练实验与研发任务。",
@@ -14,38 +14,41 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要、版本记录",
-        "finding": "论文确认评测名及作者团队，但卡片称“初次公开版”；其引用版本记录为 v1，公开论文页面显示 v2。版本标注不一致。"
+        "location": "论文摘要",
+        "finding": "一次实验限定单张 H100 与十小时，让代理自行搜集资料、整理数据并优化基座。"
       },
       "evidence": [
         "https://arxiv.org/abs/2603.08640"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "给定基础语言模型、目标下游基准、评估脚本与可用的训练资源；代理自行选择后训练方法。",
         "output": "提交指定基座模型后训练得到的检查点；评分方用目标基准的留出测试集评估。不得拿测试题训练、改评测脚本或替换基座模型。",
         "environment": "论文参考设置给 CLI 智能体单张 H100 和 10 小时；不同运行实现与预算须注明。",
         "sourceUrls": [
           "https://arxiv.org/abs/2603.08640",
-          "https://github.com/aisa-group/PostTrainBench"
+          "https://github.com/aisa-group/PostTrainBench",
+          "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；仓库AGENTS.md第125–169行",
-        "finding": "官方任务是代理改进指定基座模型并按目标基准评分；指定提交检查点及反作弊限制与仓库说明大体相符。但卡片所引固定提交AGENTS.md无法打开核验。"
+        "location": "论文实验设计和仓库代理说明",
+        "finding": "一次给定一组基座和目标，需提交后训练权重，测试集与评分机制不属于训练材料。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2603.08640"
+        "https://arxiv.org/abs/2603.08640",
+        "https://github.com/aisa-group/PostTrainBench",
+        "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "在单张H100 GPU、10小时计算预算内执行自主LLM后训练研究任务；将基础模型后训练后在目标任务上评估。",
         "disclosure": "partial",
@@ -63,18 +66,23 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · §2.2 Evaluation Suite 及评分汇总",
-        "finding": "方法列七个基准和四个基座，并按每个基准在四基座上汇总；任务属于模型研发实验。",
-        "scaleNumbers": []
+        "location": "首版官网运行说明",
+        "finding": "四个基座与七个下游目标按每次一对组合，共 28 个训练配置。",
+        "scaleNumbers": [
+          "4",
+          "7",
+          "28",
+          "28"
+        ]
       },
       "evidence": [
-        "https://arxiv.org/abs/2603.08640"
+        "https://posttrainbench.com/"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -86,13 +94,13 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 3335 字符附近 · access to",
-        "finding": "无需登录即可读取该说明页，文中含 access to。未据此推断全部数据可下载。"
+        "location": "AGENTS.md 任务目录与评估流程",
+        "finding": "可查运行脚本、配置和 final_model 输出约定。运行另需权重和算力。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/aisa-group/PostTrainBench/ea8d65bc375e61c8ac77a7aea86effcc995378fb/AGENTS.md"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",

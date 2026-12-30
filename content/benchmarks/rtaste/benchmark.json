@@ -15,8 +15,8 @@
   "order": 24530,
   "year": 2026,
   "releaseDate": "2026-10-29",
-  "verifiedAt": "2026-11-27",
-  "updatedAt": "2026-12-01",
+  "verifiedAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -70,11 +70,13 @@
     ],
     "instructions": [
       "s1",
-      "s5"
+      "s5",
+      "s3"
     ],
     "dataset": [
       "s1",
-      "s5"
+      "s5",
+      "s3"
     ],
     "scoring": [
       "s5",
@@ -132,7 +134,7 @@
       "instructions": {
         "input": "种子论文正文、逐页图片、代码读权限与 arXiv 检索能力；agent 需提交 5 个 MVE，每个写明假设、最近的先行工作，以及一个事先设定阈值的注册事件。本例原文为 “The nuisance-residualized retention mask identifies the fine-tuning task on more than three quarters of held-out adapters.”，relation = \"greater\"、threshold = 0.75。",
         "output": "每个 MVE 的注册事件、发生概率与 5 个 MVE 的排序；之后由两名执行者之一在单卡上实现，重跑得到的统计量与该 MVE 的审计结论、研究价值评分一并落库。",
-        "environment": "研究流程由 rTaste harness 编排（propose / execute / audit / review 四个子命令），实现与重跑在 GPU 机器上进行；本行记录 rerun_on = \"a100-large\"、rerun_seconds = 221。重跑需要 OpenAI、Anthropic、xAI、Meta 的 API 凭据与可启动 GPU Jobs 的 HF 账号。"
+        "environment": "rTaste 按提出、执行、审计和复核组织流程。示例重跑机器为 a100-large，用时 221 秒。"
       },
       "dataset": {
         "summary": "8 个 config 记录 415 个 MVE 的注册、预测、排序、审计与调用明细。",
@@ -164,7 +166,7 @@
       "examples": "默认展示 mves 第 1 行的注册事件、实跑统计量、预测与审计标签，可对照注册阈值直接判断事件是否发生。",
       "scoring": {
         "name": "每条件 5 个 MVE 中判为 sound、valuable、new 的个数",
-        "description": "主表按条件统计 5 个 MVE 里同时满足 sound、valuable、new 的个数并取均值，另列「超越原文且非显然」的条数、informative evidence 比例、注册事件实际发生率与每 100 美元的产出。sound 需三名审计中至少两人判 faithful、两人判 valid，valuable 需审计研究价值中位数不低于 2，new 需两名新颖性审计都认为没有近似先行工作。"
+        "description": "每个条件统计五项实验中交付有效重跑结果且同时满足 sound、valuable、new 的数量，再取均值。忠实性和有效性各需至少两名审计者认可，研究价值中位数至少为 2，两名新颖性审计者都要认可。另报非显然贡献、信息量、事件发生率与每 100 美元产出。"
       },
       "limits": [
         {

@@ -1,24 +1,28 @@
 {
   "benchmarkId": "bankertoolbench",
-  "reviewedAt": "",
-  "contentSha256": "2cf1f4250eeaf6d9ba5a5ad600bb4559a7fcd9677b46c7e1527d4eb209eb86b0",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "208c9f7cb04198a0df4edaa8af9d54c200fe0f1c909df02a91416d1d34182387",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "根据银行家的要求、项目资料和市场行情，AI 要制作估值表、路演幻灯片和报告，按专家制定的细则评分。",
         "task": "处理金融数据并制作模型、演示文稿或报告等成果。",
         "sourceUrls": [
-          "https://arxiv.org/abs/2604.11304"
+          "https://arxiv.org/abs/2604.11304",
+          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · GitHub README 第359–371行；Hugging Face v1.1提交页第81–94行",
-        "finding": "初审线索，原链接或范围待复核。评测名称和 v1.1 可由官方仓库确认；卡片所列固定修订号与官方 v1.1 发布提交不一致，不能确认其固定版本。"
+        "location": "论文摘要与作者数据卡",
+        "finding": "任务来自投资银行工作，提交表格、演示或文档等交付物，按专家细则判定。"
       },
-      "evidence": [],
-      "reason": "初审曾提出异议。尚不能据此判错。"
+      "evidence": [
+        "https://arxiv.org/abs/2604.11304",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench"
+      ],
+      "reason": null
     },
     {
       "field": "taskContract",
@@ -43,7 +47,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "v1.1 数据卡和任务文件列出 100 个任务。",
         "disclosure": "partial",
@@ -65,14 +69,19 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 51 字符附近 · Tasks",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "6407cdc 固定任务文件与数据说明",
+        "finding": "实读 tasks.jsonl 共 100 行，包含 task_id、final_prompt 及任务细则。",
+        "scaleNumbers": [
+          "1.1",
+          "100"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench"
+        "https://arxiv.org/abs/2604.11304",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/resolve/6407cdc22a218d59a1e41d8598679d02d821d6ff/tasks.jsonl"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -98,7 +107,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "CC BY 4.0；来源 Handshake AI Research，BankerToolBench v1.1，原文节选并标注来源。",
@@ -108,17 +117,20 @@
         ],
         "sourceUrls": [
           "https://creativecommons.org/licenses/by/4.0/",
-          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/resolve/6407cdc22a218d59a1e41d8598679d02d821d6ff/tasks.jsonl"
+          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/resolve/6407cdc22a218d59a1e41d8598679d02d821d6ff/tasks.jsonl",
+          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1199",
-        "finding": "从资料中检出许可标记 CC BY 4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡授权标识与 CC BY 条款",
+        "finding": "数据标为 CC BY 4.0，保留发布者、版本和出处，未外推至第三方资产。"
       },
       "evidence": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/resolve/6407cdc22a218d59a1e41d8598679d02d821d6ff/tasks.jsonl",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
@@ -142,24 +154,29 @@
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "专家细则评分与任务通过",
-        "description": "v1.1 按专家细则逐项自动判定，权重为 1、3、5、10。任务得分是通过条目的权重之和除以总权重。全部权重为 10 的条目通过才算任务通过。论文 v1.0 的通过条件则是加权分严格高于 0.8。",
+        "description": "v1.1 使用专家细则评分，条目权重为 1、3、5、10。任务通过要求所有权重为 10 的条目均通过。论文使用的是 v1.0，比较成绩时须注明版本。",
         "direction": "higher",
         "sourceUrls": [
           "https://arxiv.org/abs/2604.11304",
-          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/raw/main/CHANGELOG.md"
+          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/raw/main/CHANGELOG.md",
+          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench",
+          "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/resolve/6407cdc22a218d59a1e41d8598679d02d821d6ff/tasks.jsonl"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · GitHub README 第190–205、362–363行；官方变更记录第130–134行",
-        "finding": "官方 v1.1 规则为所有权重10的关键标准均须通过；README另述标准按1/3/5/10加权。卡片只写专家细则得分及越高越好，未说明关键项通过规则。"
+        "location": "任务文件 aggregated_rubric_json 与版本记录",
+        "finding": "逐行统计细则权重只有 1、3、5、10，更新记录确认 1.1 要求所有权重 10 项通过，论文为旧版。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/raw/main/CHANGELOG.md"
+        "https://arxiv.org/abs/2604.11304",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/raw/main/CHANGELOG.md",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench",
+        "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench/resolve/6407cdc22a218d59a1e41d8598679d02d821d6ff/tasks.jsonl"
       ],
-      "reason": "v1.1 权重 10 的条目全部通过这一点成立。早期论文正文用“超过”，附录相对风险统计用 ≥，用途不同。未核实 v1.0 实现前只说 80% 阈值，不推断恰好 80% 时的判定。"
+      "reason": null
     }
   ]
 }

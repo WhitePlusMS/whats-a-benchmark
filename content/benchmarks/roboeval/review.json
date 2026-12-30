@@ -1,11 +1,11 @@
 {
   "benchmarkId": "roboeval",
-  "reviewedAt": "",
-  "contentSha256": "ef29fad5d0cb1a0595294f57ceabe41d45f3639cb0c4d2c2d88a457e8b1d2cb7",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "641f10be3d838514fcde22c754b67fc7fb55e0baf40a1fb5810bf10a36a7d0b0",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "把抬托盘、装箱、转阀门等双臂任务拆成几个阶段，记录 AI 做到哪一步，同时统计碰撞、打滑和双手配合情况。",
         "task": "在双臂仿真任务中完成指定操作，同时记录过程、效率、稳定性与协调指标。",
@@ -15,33 +15,38 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 身份与版本",
-        "finding": "RoboEval 是双臂操作仿真基准。卡片写“官方公开版本”未指明版本；官方挑战规则指定 corl2026-challenge，且论文/站点基准统计与任务文档存在30/28种变体差异。"
+        "location": "RoboEval 首页与任务文档",
+        "finding": "双臂仿真评测覆盖托盘、装箱和阀门操作，同时分析阶段进展、碰撞、稳定性与协作。"
       },
       "evidence": [
         "https://robo-eval.github.io/index.html",
         "https://robo-eval.github.io/RoboEval-Documentation/tasks/index.html"
       ],
-      "reason": "初审曾提出异议。尚不能据此判错。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "双臂仿真操作任务和相应机器人观测，任务包含举托盘、装箱、旋转阀门等变体。",
         "output": "控制双臂完成任务；除成功与否外，还可根据任务阶段检查对齐、抓取和双臂协同等行为。",
         "environment": "基于 MuJoCo 的双臂机器人操作仿真及阶段诊断。",
         "sourceUrls": [
           "https://robo-eval.github.io/index.html",
-          "https://robo-eval.github.io/RoboEval-Documentation/tasks/index.html"
+          "https://robo-eval.github.io/RoboEval-Documentation/tasks/index.html",
+          "https://robo-eval.github.io/challenge.html"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 任务输入输出",
-        "finding": "初审线索，原链接或范围待复核。官方协议支持 MuJoCo 双臂 Franka Panda、观测输入和双臂动作输出，并记录分阶段进度；卡片举例中的“抬托盘、装箱、转阀门”可核实，描述大体相符。"
+        "location": "任务变体说明和挑战赛模拟器设置",
+        "finding": "在 MuJoCo 双臂平台中根据观测执行任务，检查抓取、对齐和协同等阶段表现。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://robo-eval.github.io/index.html",
+        "https://robo-eval.github.io/RoboEval-Documentation/tasks/index.html",
+        "https://robo-eval.github.io/challenge.html"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -87,54 +92,62 @@
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "partial",
         "requirements": [
-          "公开资料、代码、数据及实机接入条件以官方页面为准；未逐项确认完整资源的开放程度。"
+          "可读取挑战赛公开示范、任务列表与规则。本站核对了 LiftTray 中的首个回合，未提交挑战赛评测。"
         ],
         "url": "https://robo-eval.github.io/index.html",
         "sourceUrls": [
-          "https://robo-eval.github.io/index.html"
+          "https://robo-eval.github.io/challenge.html",
+          "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/data/chunk-000/file-000.parquet",
+          "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/meta/episodes/chunk-000/file-000.parquet",
+          "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/meta/info.json"
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 卡片确错",
-        "finding": "基础卡的评分描述列出任务成功、阶段进度和效率、安全、协调等分项，页面却统一显示通常越高越好。基础评测官方指标手册明确成功与进度越高越好，滑移次数、碰撞次数、路径长度和双臂速度差等原始量越低越好。RDS 加权属于独立挑战赛。基础任务文档标题称 8 个任务族、28 种变体，表内逐行计数则不一致；项目首页另列 30 种。现卡引用 28 为文档口径并提醒按运行版本核对，因此不换成 30。官方挑战页确实链接公开训练数据；本次未独立复验固定提交的 Lift Tray 轨迹。"
+        "location": "挑战页和 LiftTray 数据分片与示范元数据",
+        "finding": "未经登录可下载示范及表格，训练用数据入口与比赛评测分别处理。"
       },
       "evidence": [
-        "https://robo-eval.github.io/index.html"
+        "https://robo-eval.github.io/challenge.html",
+        "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/meta/episodes/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/meta/info.json"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
-        "license": "挑战赛规则声明评测资源及演示数据采用 MIT；代码仓库另列 Apache 2.0。",
+        "license": "挑战赛规则将基准、资源与示范标为 MIT。固定版 README 同样列出 MIT，MuJoCo 另用 Apache 2.0。",
         "scope": "本站引用 RoboEval 官方站点的任务演示；许可按资源类型分别核对。",
         "boundaries": [
           "视频属于官方任务示范，未标明挑战赛的具体位置和姿态扰动，不代表评测成绩。"
         ],
         "sourceUrls": [
+          "https://robo-eval.github.io/challenge.html",
           "https://robo-eval.github.io/challenge-rules.html",
-          "https://robo-eval.github.io/index.html"
+          "https://github.com/Robo-Eval/RoboEval/blob/c8b79598c9fb9021652128020517d1847abe4c95/README.md"
         ]
       },
       "observed": {
-        "location": "挑战赛规则 Licensing & Conduct 及项目首页演示视频区",
-        "finding": "挑战赛规则将基准资源及演示数据标为 MIT。首页展示 Lift Tray 和 Stack Two Cubes 视频，未单独标注视频条款。"
+        "location": "挑战规则 Licensing & Conduct 和固定版 README Licenses",
+        "finding": "基准资产与演示采用 MIT。Apache 2.0 是 README 所列的 MuJoCo 依赖许可，不能当成整个项目许可。"
       },
       "evidence": [
+        "https://robo-eval.github.io/challenge.html",
         "https://robo-eval.github.io/challenge-rules.html",
-        "https://robo-eval.github.io/index.html"
+        "https://github.com/Robo-Eval/RoboEval/blob/c8b79598c9fb9021652128020517d1847abe4c95/README.md"
       ],
-      "reason": "没有查到首页两段演示视频单独的转载条款，不能确认其是否落在挑战赛演示数据的许可范围内。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示公开示范记录、真实观测和官方任务演示；训练数据与挑战赛评测分别标明。",
@@ -147,13 +160,16 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 8659 字符附近 · examples",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "LiftTray 固定版首回合 cam_head 第 0、70 帧及官网两段任务示范",
+        "finding": "离线读取首回合，首尾两张画面均与文件内 cam_head 逐像素匹配。托盘、堆叠演示分别与官网视频逐字节匹配。"
       },
       "evidence": [
-        "https://robo-eval.github.io/challenge.html"
+        "https://robo-eval.github.io/challenge.html",
+        "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/data/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/meta/episodes/chunk-000/file-000.parquet",
+        "https://huggingface.co/datasets/helen9975/roboeval_ee_delta_20hz_scaled/blob/918b4072cd1d15f28b1f96a440ac7aa84591ce92/LiftTray/meta/info.json"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

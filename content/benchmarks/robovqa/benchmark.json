@@ -15,7 +15,7 @@
   "order": 28002,
   "year": 2023,
   "releaseDate": "2023-11",
-  "verifiedAt": "2026-12-27",
+  "verifiedAt": "2026-12-30",
   "researchStatus": "pass-with-limitations",
   "metrics": [
     {
@@ -76,6 +76,16 @@
       "id": "s9",
       "url": "https://huggingface.co/datasets/allenai/Molmo2-ER-RoboVQA/resolve/55a877313ef68083d7f9575be1bc55651117ea3c/robovqa_reasoning_0.json",
       "role": "data"
+    },
+    {
+      "id": "s10",
+      "url": "https://storage.googleapis.com/storage/v1/b/anon_robovqa/o?prefix=tfrecord/&fields=items(name),nextPageToken",
+      "role": "data"
+    },
+    {
+      "id": "s11",
+      "url": "https://huggingface.co/api/datasets/allenai/Molmo2-ER-RoboVQA/revision/55a877313ef68083d7f9575be1bc55651117ea3c",
+      "role": "data"
     }
   ],
   "evidence": {
@@ -89,9 +99,12 @@
       "s8"
     ],
     "dataset": [
+      "s1",
       "s5",
       "s8",
-      "s9"
+      "s9",
+      "s10",
+      "s11"
     ],
     "scoring": [
       "s5",
@@ -105,7 +118,10 @@
       "sourceRef": "s3",
       "refs": [
         "s3",
-        "s7"
+        "s7",
+        "s9",
+        "s10",
+        "s11"
       ]
     },
     "reuse": {
@@ -154,7 +170,9 @@
         "s6": "官方项目页操作演示视频（rate_100.0_c2e3b99b9ce92c7a246f.mp4）",
         "s7": "allenai/Molmo2-ER-RoboVQA 公开镜像数据集",
         "s8": "Molmo2-ER-RoboVQA 固定数据卡（55a87731）",
-        "s9": "Molmo2-ER-RoboVQA 固定标注文件 robovqa_reasoning_0.json（55a87731）"
+        "s9": "Molmo2-ER-RoboVQA 固定标注文件 robovqa_reasoning_0.json（55a87731）",
+        "s10": "RoboVQA 官方存储桶的 TFRecord 文件清单",
+        "s11": "RoboVQA 公开镜像固定修订清单"
       },
       "summary": "根据连续操作录像回答下一步该做什么、刚才是否成功等问题。论文请人判断回答是否正确，公开验证集示例另演示 BLEU。",
       "task": "输入机器人或人类操作视角的连续视频帧序列与自然语言问题，完成未来动作预测、过去行为描述、指令达成判定、可供性判断与多轮思维链推理。",
@@ -169,7 +187,7 @@
           "涵盖跨三种操作形态的 10 种细粒度推理任务类型（如 `future_prediction`、`past_description`、`success:discrete`、`planning` 等）。"
         ],
         "splits": [
-          "上游公开 `train` 与 `val`（9 个 TFRecord 分片）；外部镜像 `allenai/Molmo2-ER-RoboVQA` 另将视频片段与 JSON 问答重整供多模态大模型训练与评测。"
+          "上游列出 `train` 175 个、`val` 9 个 TFRecord 分片；外部镜像 `allenai/Molmo2-ER-RoboVQA` 另将视频片段与 JSON 问答重整供多模态大模型训练与评测。"
         ],
         "fields": [
           "上游 TFRecord 含 `images`（JPEG 帧序列）与 `texts`（带任务标签文本）；镜像 JSON 含 `video`、`conversations` 与 `metadata.task_metadata`（`uid`、`split`、`task`、`instruction`、`question`、`answer`）。"
@@ -179,7 +197,7 @@
         ]
       },
       "requirements": [
-        "直接访问上游 GCS 路径需通过 TensorFlow/gsutil 凭据；Hugging Face 公开镜像 `allenai/Molmo2-ER-RoboVQA` 提供免鉴权直接下载的 MP4 片段与 JSON 标注。"
+        "上游 GCS 目录可公开列出，直接请求验证分片时返回 403；Hugging Face 公开镜像 `allenai/Molmo2-ER-RoboVQA` 提供可免鉴权下载的视频分卷与 JSON 标注。"
       ],
       "reuse": {
         "license": "代码采用 Apache-2.0，数据集标注 CC BY 4.0。项目页视频的转载范围未确认。",

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "alignbench",
-  "reviewedAt": "",
-  "contentSha256": "ff16b726edd6d09a83a91cd58c8f400434fd016df965404d336fb6b145b499c5",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "4241696642b68da15cf1d8f5c590d13ff93e25f728512259fe02af4ef3c0a396",
   "results": [
     {
       "field": "officialDefinition",
@@ -25,7 +25,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "被测模型只收到中文问题；评分阶段另给裁判题目、参考回答和被测回答。数据发布文件可附外部证据，但不等于都输入裁判。",
         "output": "被测模型提交中文回答；裁判给出维度解释与 1–10 分。",
@@ -37,13 +37,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README 第234-241、265-279行",
-        "finding": "README 说明评测器输入问题、模型回答和参考答案，输出多维分析及1–10分；但未能核实卡片所称证据字段不输入裁判及默认模型差异。"
+        "location": "v1.1 文档与 judge.py 请求体",
+        "finding": "模型回答问题，裁判另看参考答案并分维度给分。榜单记 gpt-4-0613，脚本请求体写 gpt-4。"
       },
       "evidence": [
+        "https://github.com/THUDM/AlignBench#L190-L204",
+        "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py",
         "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/README.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -120,7 +122,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "unknown",
         "license": "未找到覆盖 AlignBench 整体数据与代码的官方许可证声明。",
@@ -135,17 +137,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · 论文摘要；README 第202-227行",
-        "finding": "论文称真实场景问题并含人工核验参考；README称主要来自 ChatGLM 在线真实用户问题、少量研究者构造。官方材料未给出数据再发布许可，所列案例授权无法确认。"
+        "location": "项目说明与论文材料范围",
+        "finding": "未从所查项目说明确认全库再发布授权，保留未知状态并限定所引问题与来源。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2311.18743#L3-L6"
+        "https://github.com/THUDM/AlignBench#L148-L164",
+        "https://arxiv.org/abs/2311.18743#L3-L6",
+        "https://github.com/THUDM/AlignBench#L204-L232"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "七条真实短指令可切换；保留官方问题字段和出处。历史题附参考结论，其余参考原文和外部证据只从官方数据查看。",
@@ -159,17 +163,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文摘要；README 第202-227行",
-        "finding": "论文称真实场景问题并含人工核验参考；README称主要来自 ChatGLM 在线真实用户问题、少量研究者构造。官方材料未给出数据再发布许可，所列案例授权无法确认。"
+        "location": "v1.1 JSONL 按 question_id 比对",
+        "finding": "逐字对照题号 8、238、344、164、439、526、651 的 question 字段，七条均可定位。"
       },
       "evidence": [
-        "https://arxiv.org/abs/2311.18743#L3-L6"
+        "https://raw.githubusercontent.com/THUDM/AlignBench/5b79d4a84e566db26e755c719935c62a0e1b0527/data/data_v1.1_release.jsonl"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "1–10 judge score",
         "description": "官方方法由 judge 按任务维度分析后输出经规则校准的单题评分；leaderboard 另列 overall、reasoning、language 等聚合结果。",
@@ -181,11 +185,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README 第234-241、295-318行",
-        "finding": "初审线索，原链接或范围待复核。官方文档确认多维度、规则校准评分及1–10分，榜单汇总 overall、reasoning、language；卡片称高分更好合理，但官方文字未直接写明指标方向。"
+        "location": "judge.py 评分提示及分类榜",
+        "finding": "裁判先解释各项维度，再按 1 到 10 给综合分，榜单另有总体及分类统计。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖计分函数、聚合条件及方向的同版核查记录。"
+      "evidence": [
+        "https://github.com/THUDM/AlignBench#L190-L204",
+        "https://github.com/THUDM/AlignBench#L295-L320",
+        "https://github.com/THUDM/AlignBench/blob/5b79d4a84e566db26e755c719935c62a0e1b0527/judge.py"
+      ],
+      "reason": null
     }
   ]
 }

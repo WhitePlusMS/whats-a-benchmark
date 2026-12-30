@@ -1,11 +1,11 @@
 {
   "benchmarkId": "audio-decision-bench",
-  "reviewedAt": "",
-  "contentSha256": "122f56757547d08d53b25940f023201935428be5f6fe1f4be27a4886536303a7",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "8306f245ecae1c054a4c234c57b17799ad07bea90bda283414510f29f20cdf4c",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "给 AI 一段 30 秒以内的录音、一句问题和一张选项表，要它给每个选项一个概率，按排在第一位的选项算分。",
         "task": "全量 9,989 条决策题，每条给一段音频、一句问题、可空的上下文文本和一张选项表，模型只看到这些输入，需返回每个选项的概率；发布方公开其中 1,989 条，含答案键与评分脚本。",
@@ -15,17 +15,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 328 字符附近 · benchmark",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "数据卡概览与方法",
+        "finding": "音频加问题、可选上下文与选项构成决策，按选项概率回答。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+        "https://decagon.ai/blog/audiodecisionbench-and-decibel"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "30 秒以内的录音、一道问题、可能为空的上下文和带 ID 的选项表。",
         "output": "每题输出一行 JSON，包含 decision_id 与 probabilities；每个选项 ID 都对应非负概率，全部概率合计为 1，缺行或非法行记错。",
@@ -37,17 +38,19 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 234 字符附近 · question",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "字段说明与计分脚本",
+        "finding": "预测按决策编号匹配选项分布，答案键仅用于计分。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/eval/benchmark_protocol_v13.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "公开集 1,989 条带答案键、评分脚本与音频；按 345 个 cluster 整块划分公开与隐藏。",
         "disclosure": "partial",
@@ -69,18 +72,27 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2076 字符附近 · questions",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "数据卡公开及保留分区",
+        "finding": "总数 9989、公开 1989，345 个簇分为公开 106 与保留 239，四十类任务公开三十二类。",
+        "scaleNumbers": [
+          "9989",
+          "1989",
+          "345",
+          "106",
+          "239",
+          "40",
+          "32"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -94,17 +106,18 @@
         ]
       },
       "observed": {
-        "location": "访问实测 · Hugging Face · decagon-ai/AudioDecisionBench-v0",
-        "finding": "未登录可读取数据集介绍页。仍需按具体文件确认下载和访问条件。"
+        "location": "测试划分数据卡",
+        "finding": "公开部分含答案键及评分代码，按完整簇划分。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
       ],
-      "reason": "已有局部证据，待核实公开范围与实际访问条件的其余范围。"
+      "reason": null
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "Apache-2.0（Decagon 自有的题目、选项表、上下文规则、标注、评分代码与文档）；第三方音频、源文本与继承标注保留各自原许可。",
@@ -120,17 +133,19 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 127",
-        "finding": "从资料中检出许可标记 apache-2.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "LICENSE 与 THIRD_PARTY_NOTICES",
+        "finding": "作者自有内容按 Apache 2.0，第三方素材不随之重新授权。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/THIRD_PARTY_NOTICES.md",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/LICENSE"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "公开测试首题可在作者数据查看器播放同一录音。题面、选项和答案键一并展示，原始计时可在原始数据中核对。",
@@ -143,17 +158,20 @@
         ]
       },
       "observed": {
-        "location": "正文片段 · 登记来源正文 · 样例 ID",
-        "finding": "在正文匹配至少 50 字符的原始片段，涉及 d4_74774a95f1f0a47eae850e9f。未据此推断授权。"
+        "location": "测试第零行 rows 接口",
+        "finding": "编号、组、问题、上下文及解析后的 record_json 与本地字段完全一致。"
       },
       "evidence": [
-        "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/data/test-00000-of-00008.parquet",
+        "https://datasets-server.huggingface.co/rows?dataset=decagon-ai%2FAudioDecisionBench-v0&config=default&split=test&offset=0&length=1",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/viewer/default/test?row=0"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Expected accuracy（附 Group accuracy、Brier）",
         "description": "Expected accuracy 取模型首选项在答案键中的权重，再跨题平均。固定 v13 调用 v12，报告 Brier、任务与上下文宏平均及完整硬标签多条关系组的全对率。宏平均的 95% 区间按 group_id 重采样。README 另列 Log loss 并建议按 component_id 重采样，但固定脚本不输出 Log loss。去音频和逆序选项两项对照需另行运行。",
@@ -165,13 +183,15 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Scoring、Construction and evaluation",
-        "finding": "固定数据卡正文核实 9,989/1,989 和 345 组（106 公开、239 保留）。Expected accuracy 取首选项在答案键中的权重；v13 代码调用 v12 并要求 --exclusions。"
+        "location": "README Expected accuracy 与 v13 调用",
+        "finding": "首选项取答案权重后求均值，v13 调用 v12 的评分实现，另报分组及概率误差。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md"
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/blob/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/eval/benchmark_protocol_v13.py",
+        "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/resolve/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/eval/benchmark_protocol_v12.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

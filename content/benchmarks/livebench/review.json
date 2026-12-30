@@ -1,7 +1,7 @@
 {
   "benchmarkId": "livebench",
-  "reviewedAt": "",
-  "contentSha256": "f6ad791b2d2fd6c97696c649b3ac8739fefef2df9a3e60b2f2b283b1bb3745d6",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "351b46c96be76b1b293f0e7c7e2a8172a543a91f5245127b2e240d3819e805b2",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,33 +26,34 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "1.0 的输入依类别而定，例如逻辑线索、数学问题、代码题或待处理表格；须按发布日期选择评测快照。",
         "output": "按题目要求给出可由相应评分程序验证的答案或代码；答案格式随任务变化。",
         "environment": "1.0 的 run_livebench.py 按类别与 livebench-release-option 生成回答并调用评分器；编程题依赖 code_runner，agentic coding 另构建任务 Docker 镜像。",
         "sourceUrls": [
-          "https://github.com/livebench/livebench"
+          "https://github.com/LiveBench/LiveBench/blob/main/v1/README.md",
+          "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 662 字符附近 · question",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "v1 README 运行与编程题依赖，首发数据说明",
+        "finding": "类别和发布选项共同确定题集，生成答案后按任务评分，代码执行与智能体题另有运行依赖。"
       },
       "evidence": [
-        "https://github.com/livebench/livebench"
+        "https://github.com/LiveBench/LiveBench/blob/main/v1/README.md",
+        "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
-        "summary": "1.0 首发为 6 类、18 项任务、960 题；2026-06-25 的 1.0 榜单曾显示 7 类、23 项任务。官网另发布 2.0，不能将两版题目与分数混同。",
+        "summary": "首发题集覆盖六类能力。后续会更新题目，须区分 1.0 和 2.0。",
         "disclosure": "partial",
         "scale": [
-          "首发：6 个能力类别、18 项任务、960 道题。",
-          "2026-06-25 的 LiveBench 1.0 版本显示 7 个类别、23 项任务；不代表 2.0 的任务集合。"
+          "首发 6 类、960 道评测题。"
         ],
         "splits": [
           "首发 datasheet 将 960 题全部定位为评测 test set；公开类别数据再按 livebench-release-option 及 release/removal 日期筛选。",
@@ -63,25 +64,31 @@
           "turns 是模型输入，ground_truth 是自动评分答案；发布日期与移除日期用于固定 release，类别额外字段应按对应数据卡查看。"
         ],
         "files": [
-          "HF 的类别数据集（如 livebench/reasoning）提供 test 记录；livebench/model_answer 保存作者发布的模型原始回答。",
+          "HF 按类别提供 test 记录，例如 livebench/reasoning。",
           "仓库 run_livebench.py 执行推理和评分，show_livebench_result.py 汇总结果；编程评分还依赖 code_runner。"
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/livebench/reasoning",
-          "https://github.com/livebench/livebench",
-          "https://github.com/LiveBench/LiveBench/blob/main/docs/DATASHEET.md",
+          "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md",
+          "https://github.com/LiveBench/LiveBench/blob/main/v1/README.md",
           "https://livebench.ai/"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 §2；reasoning 数据集页 split 概览",
-        "finding": "论文确认首版 18 项任务、6 类；数据集页面显示 reasoning 的 test split 为 200 行。卡片所称首发总计 960 题及后续 2026-06-25 的 7 类、23 项任务未由本次原始页面核实。",
-        "scaleNumbers": []
+        "location": "首发 DATASHEET、reasoning 数据卡及 v1 说明",
+        "finding": "首发六类共 960 题均用于测试，类别数据卡列出问答、难度和发布时间字段。官网当前的新版题集不用于反推旧榜。",
+        "scaleNumbers": [
+          "6",
+          "960"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/livebench/reasoning"
+        "https://huggingface.co/datasets/livebench/reasoning",
+        "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md",
+        "https://github.com/LiveBench/LiveBench/blob/main/v1/README.md",
+        "https://livebench.ai/"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -107,7 +114,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "官方 datasheet 声明首发 benchmark suite 按 Apache License 2.0 发布。",
@@ -116,18 +123,17 @@
           "保留许可证与来源信息；后续快照仍应核对对应数据卡。"
         ],
         "sourceUrls": [
-          "https://github.com/LiveBench/LiveBench/blob/main/docs/DATASHEET.md",
           "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 5473 字符附近 · license",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "固定 DATASHEET 数据分发段",
+        "finding": "首发套件注明 Apache 2.0，授权范围限于数据说明所述内容，不覆盖外部素材。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/LiveBench/LiveBench/24364d65076429adfcba7be18af4d44fddc43dce/docs/DATASHEET.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",

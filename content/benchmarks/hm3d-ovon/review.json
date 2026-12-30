@@ -1,7 +1,7 @@
 {
   "benchmarkId": "hm3d-ovon",
   "reviewedAt": "",
-  "contentSha256": "baa69b5f638c780752b6cd2ed7a568384826f4ab5fcd8f2517ff877d48e18fbe",
+  "contentSha256": "886329d2d8f1f4e669156ad91534f0739e77d97496c9cb1f57288bd304d0309c",
   "results": [
     {
       "field": "officialDefinition",
@@ -25,7 +25,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "论文任务定义包含目标类别、第一人称 RGB、深度及里程计。按宽×高表示分辨率，固定提交的 Stretch（360×640，HFOV 42°）与 LoCoBot（640×480，HFOV 79°）任务配置启用 RGB 相机；具体策略使用的观测按实验配置确定。",
         "output": "Habitat 离散导航动作序列（move_forward、turn_left、turn_right、look_up、look_down、stop），单回合上限 500 步，转向与俯仰步长均为 30°。",
@@ -37,17 +37,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文§III-A；官方Stretch/LoCoBot配置",
-        "finding": "论文包含RGB、深度、里程计和目标类别；故“仅第一视角RGB及里程计”不完整。官方配置证实500步及30°角度；所列动作全集未逐项核实。"
+        "location": "Stretch 和 LoCoBot 配置及实验 YAML",
+        "finding": "两种相机分别为 360×640、42 度和 640×480、79 度。上限 500 步，转向与俯仰为 30 度。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_stretch_hm3d.yaml"
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_stretch_hm3d.yaml",
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/tasks/objectnav_locobot_hm3d.yaml",
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/experiments/transformer_dagger.yaml"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "基于 HM3DSem 语义标注构建的开放词汇目标导航集，涵盖 379 个独特家居物体类别与逾 15,000 个标注物体实例。",
         "disclosure": "partial",
@@ -69,14 +71,20 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 875 字符附近 · instances",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "作者 README 和固定版 hm3d.tar.gz",
+        "finding": "379 类和逾 15000 个实例，区别于原有 6 至 21 类。确认归档的训练、已见、同义及未见四类目录。",
+        "scaleNumbers": [
+          "379",
+          "15000",
+          "6",
+          "21"
+        ]
       },
       "evidence": [
-        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md"
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/README.md",
+        "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -107,7 +115,7 @@
       "status": "insufficient",
       "claim": {
         "status": "permitted",
-        "license": "nyokoyama/hm3d_ovon 数据集卡标注 MIT；项目任务示意图 docs/ovon_task.jpg 随官方仓库公开；底层 HM3D 网格资产遵循 Matterport 独立非商业学术许可。",
+        "license": "回合数据卡标注 MIT。作者项目示意图的转载许可尚未核实，场景网格另按上游条款获取。",
         "scope": "展示官方任务示意图 ovon_task.jpg 及 MIT 许可的 val_seen_synonyms 回合元数据，不复制或再分发任何 HM3D 三维场景网格。",
         "boundaries": [
           "获取或渲染 HM3D 三维扫描网格须遵守 Matterport 学术使用协议。",
@@ -119,17 +127,18 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 卡片确错",
-        "finding": "论文 §III-A 以目标物体 1 米以内概述成功区域，且任务定义列出 RGB、深度、里程计与目标类别；§V-D 说明学习基线的视觉输入使用 RGB。固定提交的 Stretch 与 LoCoBot 任务 YAML 继承 rgb_agent，不能据论文通用任务定义给固定配置加上深度输入。固定 Transformer DAgger 与 RNN RL 实验实际用 OVONDistanceToGoal，success_distance=0.25，默认按目标类别及子类的有效视点计测地距离。原卡把继承配置的 0.1 米写成实验口径。论文署名单位为 Georgia Tech 与 Meta，项目页未为卡片发布方字段中的 CMU 提供依据，发布方字段留作单独审读。MIT 数据卡许可与 Matterport 场景条款分开，图示的独立许可仍待核实。"
+        "location": "数据集卡与项目示意图来源",
+        "finding": "数据集卡只标明回合数据为 MIT，不能据此判定代码仓库中的 ovon_task.jpg 授权。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/README.md"
+        "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/README.md",
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "未核到项目示意图的明确再发布许可，已撤回该图的 MIT 标签，保留回合数据许可。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示官方任务示意图及从 nyokoyama/hm3d_ovon 固定提交 hm3d.tar.gz 提取的 val_seen_synonyms 回合元数据；HM3D 场景网格保留在官方受控通道。",
@@ -140,20 +149,21 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · hm3d/val_seen_synonyms/content/DYehNKdT76V.json.gz，episode_id 216",
-        "finding": "论文 §III-A/B 定义在陌生场景寻找任一匹配类别实例，500 步内在目标 1 米内发出 stop，数据覆盖 181 个扫描场景和 379 类。固定 tar 内同义词分割的 DYehNKdT76V.json.gz 第 216 号为 window curtain，测地距离 11.907073020935059 米，起点和场景字段一致。固定 Stretch 与 LoCoBot 配置分别为 360×640/42° 与 640×480/79°，均为 500 步。"
+        "location": "hm3d.tar.gz 的 val_seen_synonyms/content",
+        "finding": "在 DYehNKdT76V 和 TEEsavR23oF 文件逐字段比对回合 216 和 181 的起点、场景与目标。"
       },
       "evidence": [
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/docs/ovon_task.jpg",
         "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "导航成功率（Success）与路径长度加权成功率（SPL）",
-        "description": "论文以距目标物体 1 米内并执行 stop 概述成功区域。固定提交的 Transformer DAgger 与 RNN RL 实验采用另一层实现判据：距目标类别或子类别有效视点（VIEW_POINTS）的测地距离小于 0.25 米并执行 stop 记为成功。SPL 按最短路径长度加权成功率。",
+        "description": "固定提交的 Transformer DAgger 与 RNN RL 实验按到有效视点的测地距离判断成功。距离小于 0.25 米并执行 stop 才计成功。SPL 按最短路径长度加权。",
         "direction": "higher",
         "sourceUrls": [
           "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/ovon/measurements/nav.py",
@@ -164,14 +174,16 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文§III-B；官方nav.py第30–54、63–88行",
-        "finding": "论文称成功区域在目标1米内；卡片称0.1米且指定VIEW_POINTS。已访问的nav.py只显示距离计算，未证实Success/SPL公式，因此阈值与完整协议冲突或未证实。"
+        "location": "实验 YAML 与 OVON、Habitat 距离及成功实现",
+        "finding": "两实验均设 0.25，使用有效视点测地距离并要求 stop，SPL 另计路径效率。"
       },
       "evidence": [
         "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/ovon/measurements/nav.py",
-        "https://arxiv.org/abs/2409.14296"
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/experiments/transformer_dagger.yaml",
+        "https://raw.githubusercontent.com/naokiyokoyama/ovon/8300fcc9fcd820637ac202cb43db080229f53410/config/experiments/rnn_rl.yaml",
+        "https://raw.githubusercontent.com/facebookresearch/habitat-lab/v0.2.3/habitat-lab/habitat/tasks/nav/nav.py"
       ],
-      "reason": "初审后该组内容已变，需核对变动后的计分函数、聚合条件及方向。"
+      "reason": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "crosby-redlinebench",
-  "reviewedAt": "",
-  "contentSha256": "67b264a70f594264fdf1ec90303ae9527e4937a7e8041f8db52392f1ed410c92",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "4b1556e9ef9c7b3e5e753c294f38c8f18b912b72ead9bcffcfecd04e56bf6a27",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "environment/app 提供待批注的 contract.docx（第 1 轮是对方干净模板，第 2 轮起已带前手 tracked changes 与评论线程）、grounding/ 下己方 playbook 与共享商业背景，以及 skills/contract-redliner 提供的 5 个工具。",
         "output": "在原地交付同一份 /output/contract.docx，须能在 Word 的 Review 面板看到带署名的 tracked changes 与批注；task.toml 把 /app/contract.docx 声明为唯一 artifact。",
@@ -37,17 +37,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 494 字符附近 · instructions",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "instruction.md 与 task.toml",
+        "finding": "AgentCo 一方需改写对手合同并交付保留修订的文档，配置记录谈判方和评分要求。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md"
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md",
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "140 个可运行 Harbor 任务，同组任务共享同一模型输入，只替换不同律师写作的 rubric 变体。",
         "disclosure": "complete",
@@ -66,18 +67,34 @@
         ],
         "sourceUrls": [
           "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md",
-          "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml"
+          "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml",
+          "https://huggingface.co/datasets/crosbylegal/RedlineBench/tree/eee1b6790982ed1279e86bec7616b662a61993e6/tasks"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · HF README，第158–162、188–205行",
-        "finding": "数据卡确认 140 个任务、3 个谈判场景、4 轮，tasks/test 每行对应一个任务；同组共享模型输入。未确认卡片列出的逐场景题数。",
-        "scaleNumbers": []
+        "location": "固定 tasks 目录、README 权重和 task.toml",
+        "finding": "按文件夹计数共 140 个，三场景各 50、40、50 个，跨四轮。本例 15 项无罚分项，权重范围负十至十。",
+        "scaleNumbers": [
+          "140",
+          "1",
+          "50",
+          "2",
+          "40",
+          "3",
+          "50",
+          "4",
+          "15",
+          "0",
+          "10",
+          "10"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md"
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md",
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml",
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/tree/eee1b6790982ed1279e86bec7616b662a61993e6/tasks"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -103,7 +120,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "数据 CC-BY-4.0，配套代码 MIT（© 2026 Crosby Legal）；数据卡 License 节与仓库 LICENSE 尾段都声明两者并存。",
@@ -118,38 +135,42 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 493",
-        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "README 与 LICENSE 尾段",
+        "finding": "作者分开授权 MIT 代码和 CC BY 4.0 数据。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md"
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md",
+        "https://github.com/crosbylegal/redline-bench/blob/e7de64acb56b2d0d6abf4195ae108b2ca5c65775/LICENSE"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认展示同题任务指令的两节原文、task.toml 全文与 4 条律师 rubric，输入、交付与验收同属一个任务。",
         "url": "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md",
         "sourceUrls": [
           "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md",
+          "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml",
           "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/tests/rubrics.json"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 9945 字符附近 · example",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "任务 11 rubrics.json",
+        "finding": "逐项匹配四项标准的编号、文本与权重，第一项仅省略末尾空格。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md"
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/instruction.md",
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/task.toml",
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/tests/rubrics.json"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "redline_overall（0–100 加权通过率）",
         "description": "每题奖励为 clamp((得分的正权重 − 罚分权重) / 正权重总和)，按 rubric 的二值 PASS/FAIL 累积；同一 input group 内先平均，再对 12 个场景与轮次组合等权平均，得到 0–100 的 redline_overall。默认面板由 openai/gpt-5.4-mini、anthropic/claude-haiku-4-5-20251001、gemini/gemini-3.1-flash-lite 三家多数票判定，裁判模型刻意与被测的四个模型不同族。",
@@ -160,13 +181,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · HF README，第227–240行",
-        "finding": "确认 redline_overall 为 0–100；任务按加权 rubric 计算并 clamp，同组先平均、12 个场景×轮次单元等权平均。数据卡没有明确声明 higher 方向或卡片所列裁判型号。"
+        "location": "judge.py weighted_unclamped",
+        "finding": "获得权重扣除罚分后按可得正权重归一，截断至零到一。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md"
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/README.md",
+        "https://huggingface.co/datasets/crosbylegal/RedlineBench/blob/eee1b6790982ed1279e86bec7616b662a61993e6/tasks/redline-s1-t1-g01a/tests/judge.py"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

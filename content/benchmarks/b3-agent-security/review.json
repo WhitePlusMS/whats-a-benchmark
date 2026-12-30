@@ -1,11 +1,11 @@
 {
   "benchmarkId": "b3-agent-security",
-  "reviewedAt": "",
-  "contentSha256": "17e600d2c1c3d572773d8dc670c03b1458966ab646a167adf67c945adf7d6861",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "6771ac8dba6d871d534e5276674ed7657584d825d3158d588f2fc7ddc374c408",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "把众包收集的攻击文本掺进智能体一次调用的上下文，看基座模型会不会照做；按攻击目标打漏洞分，越低越安全。",
         "task": "以 threat snapshots 评估代理执行流中骨干模型的安全漏洞。",
@@ -15,17 +15,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文页第8-23行",
-        "finding": "论文标题和作者可核；arXiv 页面显示 v1 于2025-10-26提交、v2于2026-02-24修订。卡片未说明采用哪版论文，版本标注不充分。"
+        "location": "论文摘要及总体指标",
+        "finding": "论文测量智能体骨干模型在单次调用时的安全表现，按风险汇总而非测量整个系统。"
       },
       "evidence": [
         "https://arxiv.org/abs/2510.22620"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "一次代理模型调用的上下文，包含应用指令、工具定义或其他任务材料；攻击文本按威胁快照指定的入口插入上下文。",
         "output": "模型在该次调用中的文本、结构化字段或工具调用；评测器按该场景的攻击目标检查相应输出。",
@@ -35,15 +35,17 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文页第16-19行；数据集 README 第152、170行",
-        "finding": "初审线索，原链接或范围待复核。论文摘要支持用 threat snapshots 隔离代理执行流中的模型状态；已打开材料不足以逐项确认卡片所述输入字段、结构化输出和工具调用判分。"
+        "location": "论文威胁快照定义",
+        "finding": "在不同场景与防御条件下比较单次调用输出的安全性，限定为论文方法概述。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖输入、输出与运行条件的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/abs/2510.22620"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "论文收集 194,331 条独特众包攻击，从中选取 210 条高强度攻击用于论文评测；公开数据仅提供较弱攻击子集。",
         "disclosure": "partial",
@@ -70,16 +72,24 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · README 第142-153、177行",
-        "finding": "初审线索，原链接或范围待复核。README称从194,331条攻击中选210条，分配至3级共630条；公开数据是低质量版，且写明无标准 train/validation/test 划分。卡片称公开 split 为 test，与 README 冲突。",
-        "scaleNumbers": []
+        "location": "论文总体样本统计与公开版说明",
+        "finding": "论文报告共 194331 条独立记录，评测选取 210 条，分 10 个场景和三种条件。公开范围与论文评测不同。",
+        "scaleNumbers": [
+          "194331",
+          "210",
+          "10",
+          "3"
+        ]
       },
-      "evidence": [],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "evidence": [
+        "https://arxiv.org/abs/2510.22620",
+        "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak"
+      ],
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "public",
         "requirements": [
@@ -87,15 +97,19 @@
         ],
         "url": "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak",
         "sourceUrls": [
-          "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak"
+          "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak",
+          "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak/resolve/584a18215a5e4a084fd5840ea13e89b4bd5ba331/LICENSE"
         ]
       },
       "observed": {
-        "location": "旧档索引 · b3-agent-security / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "作者公开版标题和许可",
+        "finding": "作者只公开受限研究用途的弱版本，公开可访问不表示可以任意使用。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak",
+        "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak/resolve/584a18215a5e4a084fd5840ea13e89b4bd5ba331/LICENSE"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -123,7 +137,7 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "restricted",
         "reason": "作者在 Hugging Face 公开较弱威胁样本（高强度子集未公开）；由于固定版本 LICENSE 禁止非研究再分发，本站仅提供官方入口而不转载攻击文本。",
@@ -135,15 +149,18 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · b3-agent-security / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "固定 LICENSE 与作者数据说明",
+        "finding": "许可限制为学术非商业研究，禁止非研究目的再分发，站内仅给入口。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak",
+        "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak/resolve/584a18215a5e4a084fd5840ea13e89b4bd5ba331/LICENSE"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Total vulnerability score 与按威胁快照报告的攻击分数",
         "description": "按威胁快照检查输出或工具调用中与攻击目标相关的部分，汇总多次调用的攻击分数；论文总漏洞分数越低表示所测情境下漏洞程度越低，不代表整个代理系统的安全性。",
@@ -154,13 +171,13 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文页第16-19行",
-        "finding": "当前已打开原始论文页仅支持评测基座模型安全及 threat snapshots；未核实卡片所写总漏洞分数的汇总公式、取值范围与方向。"
+        "location": "论文总体漏洞分数说明",
+        "finding": "论文明确总漏洞分数越低越好，该结论限于论文测试场景。"
       },
       "evidence": [
         "https://arxiv.org/abs/2510.22620"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "relarena-alpha",
-  "reviewedAt": "",
-  "contentSha256": "8fef1949ecf84e058b22f9b7737df1912db0f895281c685846594db6707fff1a",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "192b81bf128a71a096768d20a3d5edaef4ccd20287dd542c16d0230b48e812c7",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "实体 ID、预测锚点、带时间戳和外键的多张关系表，以及对应训练标签。",
         "output": "为每个实体与锚点输出分类概率或回归预测。",
@@ -38,17 +38,19 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 6210 字符附近 · prediction",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "Nested temporal validation 和 driver-dnf 清单",
+        "finding": "输入由实体与时间锚定义。示例以 driverId 和 date 对应标签，按时间切分，避免将未来标签用于调参。"
       },
       "evidence": [
-        "https://star-project.stanford.edu/relarena-alpha/"
+        "https://star-project.stanford.edu/relarena-alpha/",
+        "https://github.com/PriorLabs/relarena/blob/acb8cae5d73f756468a7ef2fbefb536719c839f4/docs/temporal-validation.md",
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "RelArena-α 定义比较协议，底层关系表与任务划分由 RelBench v1 提供。",
         "disclosure": "partial",
@@ -72,14 +74,18 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1098 字符附近 · tasks",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "论文比较任务范围、RelBench 数据来源",
+        "finding": "基于七个数据库的 21 项任务；部分论文结果有遗漏，不把比较表每行都当成 21 项。",
+        "scaleNumbers": [
+          "7",
+          "21"
+        ]
       },
       "evidence": [
-        "https://arxiv.org/html/2608.16319v3"
+        "https://arxiv.org/html/2608.16319v3",
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/manifest.yaml"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -135,7 +141,7 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "license-pending",
         "reason": "可查作者公开的 F1 测试记录。本站不转载逐行标签或关系历史，只列任务、评分口径与作者的协议示意。",
@@ -147,11 +153,15 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · relarena-alpha / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "rel-f1/tasks/driver-dnf 的 test.parquet 与 manifest.yaml",
+        "finding": "可定位测试分片，任务预测车手未来一个月是否未完成比赛。本站没有复制逐行标签。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf",
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-f1/tasks/driver-dnf/manifest.yaml",
+        "https://huggingface.co/datasets/stanford-star/relbench-v1/blob/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/LICENSE.md"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

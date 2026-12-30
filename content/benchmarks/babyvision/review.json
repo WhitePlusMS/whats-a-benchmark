@@ -1,51 +1,54 @@
 {
   "benchmarkId": "babyvision",
-  "reviewedAt": "",
-  "contentSha256": "73daa27534e464596dab8732b70f7d4b05d970600e9606bc1c04b8741876894a",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "3b1b26a3ea965f80b25e6087661a9483367dba893b1d7cf4b14f2c4bf85fa509",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "看图找不同、走迷宫、折纸、补图案这类题目，让 AI 用文字作答；另有变体让生图模型直接在图上圈出答案。",
         "task": "MLLM 轨回答包含图像的视觉问题；另有 BabyVision-Gen 轨要求图像生成模型以图形标注作答。",
         "sourceUrls": [
-          "https://arxiv.org/abs/2601.06521",
+          "https://arxiv.org/html/2601.06521v2#S3.SS1",
           "https://github.com/UniPat-AI/BabyVision"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 200 字符附近 · benchmark",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "论文任务分类与作者 README 的主轨、Gen 说明",
+        "finding": "主轨用文本回答图像问题，Gen 轨生成带定位标注的图像。找不同、追踪、空间和图案识别分别对应四类视觉能力。"
       },
       "evidence": [
+        "https://arxiv.org/html/2601.06521v2#S3.SS1",
         "https://github.com/UniPat-AI/BabyVision"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "MLLM 轨输入视觉问题和图片；Gen 轨输入视觉谜题与标注指令。类别为 fine-grained discrimination、visual tracking、spatial perception、visual pattern recognition。",
         "output": "MLLM 以 \\boxed{Answer} 格式作答；Gen 轨输出带圆圈、线或箭头标注的图像。",
         "environment": "官方实现调用模型及 judge API；Gen 使用图像生成与图像 judge 流程。工具、thinking 与轮次由运行配置决定，并非统一固定协议。",
         "sourceUrls": [
+          "https://arxiv.org/html/2601.06521v2#S3.SS1",
           "https://github.com/UniPat-AI/BabyVision"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · taskContract",
-        "finding": "主轨输入图像和视觉问题，输出 boxed 文本答案；Gen 输入谜题并要求标注原图，输出图像。卡片主述吻合；Mini 的具体契约未证实。"
+        "location": "官方 README 输出模板、Gen 流程和论文任务定义",
+        "finding": "主轨用 boxed 模板给出答案，Gen 用图形标注。图像生成与判定独立配置，不将某一运行的工具设置当作统一协议。"
       },
       "evidence": [
+        "https://arxiv.org/html/2601.06521v2#S3.SS1",
         "https://github.com/UniPat-AI/BabyVision"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "论文称主 benchmark 有 388 项、22 个子类和四大类别；官方还维护独立的 BabyVision-Gen 轨及 20 题 BabyVision-Mini pilot 子集。",
         "disclosure": "partial",
@@ -64,23 +67,33 @@
           "官方仓库列出 babyvision_data.zip、babyvision_gen_data.zip、mllm_results.zip；HF 有 MLLM 与 Gen Viewer。"
         ],
         "sourceUrls": [
-          "https://arxiv.org/abs/2601.06521",
-          "https://github.com/UniPat-AI/BabyVision",
-          "https://huggingface.co/collections/UnipatAI/babyvision",
-          "https://unipat.ai/blog/BabyVision",
           "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md",
+          "https://huggingface.co/datasets/UnipatAI/BabyVision/viewer/default/train?row=0",
+          "https://arxiv.org/html/2601.06521v2#S3.SS1",
+          "https://github.com/UniPat-AI/BabyVision",
           "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · dataProfile",
-        "finding": "论文主轨 388 题、22 子类、4 类；Gen 为 280 题、21 子类。官方数据卡称主轨单一 train split（388 条），卡片注明这是发布分组而非训练集，表述相符；Mini 20 题未在所查原始来源证实。",
-        "scaleNumbers": []
+        "location": "论文主集、Gen 与 Mini 抽样段落，两个数据查看器及仓库下载清单",
+        "finding": "主轨 388 题、22 子类和 4 类，生成轨 280 题。查看器分别为 388 和 280 行，Mini 另取 20 个样本。",
+        "scaleNumbers": [
+          "388",
+          "22",
+          "4",
+          "388",
+          "280",
+          "20"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md"
+        "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md",
+        "https://huggingface.co/datasets/UnipatAI/BabyVision/viewer/default/train?row=0",
+        "https://arxiv.org/html/2601.06521v2#S3.SS1",
+        "https://github.com/UniPat-AI/BabyVision",
+        "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -109,7 +122,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "restricted",
         "license": "作者 Hugging Face 数据卡标为 MIT；GitHub README 另称用于研究。论文说明部分题图来自网络、筛选标准为可用于学术研究，不能据数据卡推定每张底层图均可公开再发布。",
@@ -124,17 +137,19 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡 license、论文题图来源与 GitHub 研究用途说明",
+        "finding": "数据卡写 MIT，论文说明部分题图来自网络且筛选用于学术研究。本站仅给查看入口，不把数据卡许可解释成所有图片均可转载。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md"
+        "https://github.com/UniPat-AI/BabyVision",
+        "https://huggingface.co/datasets/UnipatAI/BabyVision/blob/849cbeea2b1d00ad334e9e1e2b49a1960c9ff3f3/README.md",
+        "https://arxiv.org/html/2601.06521v2#S3.SS1"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "license-pending",
         "reason": "可在作者数据查看器打开同一题 #445：给一张 7×7 图案阵列，找出唯一不同的图案并输出行列坐标。另可查看 Gen 轨的正式图像任务。两种任务的题图权利未独立核实，本站不复制。",
@@ -147,13 +162,16 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1073 字符附近 · Preview",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "作者主轨查看器第 0 行及 Gen train 预览",
+        "finding": "主轨编号 445 的文字明确给出 7 行 7 列老虎图案，要求给出不同图案的坐标。Gen 为单独入口，本站未复制图片。"
       },
       "evidence": [
-        "https://github.com/UniPat-AI/BabyVision"
+        "https://www.unipat.ai/blog/BabyVision",
+        "https://github.com/UniPat-AI/BabyVision",
+        "https://huggingface.co/datasets/UnipatAI/BabyVision/viewer/default/train?row=0",
+        "https://huggingface.co/datasets/UnipatAI/BabyVision-Gen/viewer/default/train?row=0"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

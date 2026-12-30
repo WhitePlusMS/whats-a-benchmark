@@ -1,11 +1,11 @@
 {
   "benchmarkId": "claw-eval",
-  "reviewedAt": "",
-  "contentSha256": "0562d4fbed7a987a68375322d2faf0cf006f2fb8ad677a97c98e18b9ccc341e5",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "c4ef651262a31eaabf7da87898c556a8ac14c4d89a1608217272552cb133e849",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "给 AI 用户目标和工具，比如查库存、补货下单，让它在模拟服务里做完，三次都通过才算成功，并检查是否越权。",
         "task": "读用户目标和可用工具，查询环境或执行操作，由评测核对实际状态与交付。",
@@ -15,17 +15,18 @@
         ]
       },
       "observed": {
-        "location": "12-27 抽查 · Evaluation Logic (Updated March 2026)",
-        "finding": "官方 Evaluation Logic 明确主指标为 Pass^3，设 N=3，三次全过才记一次成功。"
+        "location": "仓库 Primary Metric 与库存 grader",
+        "finding": "模拟库存任务同时检查工具操作与补货，主榜要求连续三次成功。"
       },
       "evidence": [
-        "https://github.com/claw-eval/claw-eval"
+        "https://github.com/claw-eval/claw-eval",
+        "https://arxiv.org/abs/2604.06132v1"
       ],
-      "reason": "已有局部证据，待核实身份与版本的其余范围。"
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "用户指令、工具接口与预设工作区或服务状态；有文本、多模态和多轮任务。",
         "output": "完成所需操作并给出结果；视任务提交文件、事实答复或产生可查验的状态变化。",
@@ -37,17 +38,19 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 2048 字符附近 · response",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "T019zh task.yaml 与 grader.py",
+        "finding": "中文指令要求查库存下单，工具读取重置后的库存，脚本检查缺货项和订单。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+        "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "作者公开数据卡的 300 条人工核验任务。",
         "disclosure": "complete",
@@ -75,14 +78,21 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 43 字符附近 · Tasks",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。",
-        "scaleNumbers": []
+        "location": "数据集 configs 与 splits",
+        "finding": "三类划分依次为 general 161、multimodal 101 和 multi_turn 38。",
+        "scaleNumbers": [
+          "161",
+          "101",
+          "38"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+        "https://huggingface.co/datasets/claw-eval/Claw-Eval",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/fixtures/inventory/products.json",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -133,7 +143,7 @@
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "展示一条中文模拟补货任务和作者提供的初始库存记录。",
@@ -145,15 +155,19 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · claw-eval / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "T019zh prompt 与 products.json",
+        "finding": "补货提示与蓝牙耳机 Pro 库存 3、阈值 20 可回查。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/task.yaml",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/fixtures/inventory/products.json",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "Pass³（官方榜单主指标）",
         "description": "同一任务需三次独立试验全部通过才记为通过。逐题规则检查状态与工具轨迹，部分要求由评分模型判断。",
@@ -165,13 +179,15 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 531 字符附近 · Metric",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "Primary Metric 及库存检查器",
+        "finding": "Pass^3 对同题三次独立尝试要求全部通过，单次由任务检查器判分。"
       },
       "evidence": [
-        "https://github.com/claw-eval/claw-eval"
+        "https://github.com/claw-eval/claw-eval",
+        "https://github.com/claw-eval/claw-eval/blob/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7/tasks/T019zh_inventory_check/grader.py",
+        "https://claw-eval.github.io/"
       ],
-      "reason": "已有局部证据，待核实计分函数、聚合条件及方向的其余范围。"
+      "reason": null
     }
   ]
 }

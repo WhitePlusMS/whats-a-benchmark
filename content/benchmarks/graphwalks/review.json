@@ -1,7 +1,7 @@
 {
   "benchmarkId": "graphwalks",
-  "reviewedAt": "",
-  "contentSha256": "1d184d72e169c4e13ee26e2b09dfaa181fde23da4d39b1ced414ea419563ef71",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "fe7478ea1c2b01578aa2172832b69375a031c43fbb1e08901c329293c949fb6f",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "四个作答示范，随后是正式图的有向边及操作要求。",
         "output": "在最后一行用 Final Answer: [节点列表] 提交；父节点不含目标自身，BFS 不纳入更早已访问的节点或起点。",
@@ -34,21 +34,25 @@
         "sourceUrls": [
           "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
           "https://openai.com/index/gpt-4-1/",
-          "https://github.com/NVIDIA-NeMo/Gym/blob/dd09637342d6e87f4067d47481a242f09ffcba60/benchmarks/graphwalks/README.md"
+          "https://github.com/NVIDIA-NeMo/Gym/blob/dd09637342d6e87f4067d47481a242f09ffcba60/benchmarks/graphwalks/README.md",
+          "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 109 字符附近 · given",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "短档实际 prompt 与题型说明",
+        "finding": "固定文件中可看到四个示范，随后给出正式图；作答按最终节点列表格式，按所问操作确定集合。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md",
+        "https://openai.com/index/gpt-4-1/",
+        "https://github.com/NVIDIA-NeMo/Gym/blob/dd09637342d6e87f4067d47481a242f09ffcba60/benchmarks/graphwalks/README.md",
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "OpenAI 发布两份 Parquet；短上下文和超长上下文分开评估。",
         "disclosure": "complete",
@@ -73,14 +77,25 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 数据集主页、README「Dataset Statistics」",
-        "finding": "官方页确认总计 1,150 行；当前查看器显示合并 train。两档分别 750/400 及各类型数量无法从已访问原始页面正文核实。",
-        "scaleNumbers": []
+        "location": "be6cc6e 两份 Parquet 的行数和 problem_type",
+        "finding": "短档 750 条，父节点 400、BFS 350；256K 至 1M 长档 400 条，合计 1,150 条。",
+        "scaleNumbers": [
+          "750",
+          "400",
+          "350",
+          "256",
+          "1",
+          "400",
+          "1150"
+        ]
       },
       "evidence": [
-        "https://huggingface.co/datasets/openai/graphwalks"
+        "https://huggingface.co/datasets/openai/graphwalks",
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_256k_to_1mil.parquet",
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -107,7 +122,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "OpenAI GraphWalks 数据集卡标注 MIT。",
@@ -121,17 +136,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 mit。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "OpenAI 固定数据卡许可字段",
+        "finding": "数据集标注 MIT，展示限于该文件任务及答案，不外推至第三方封装。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks",
         "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "可切换查看真实父节点题和 BFS 第 2 层题。默认展示正式图与操作；原始数据区保留相应完整提示和答案字段。",
@@ -142,13 +158,14 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 187 字符附近 · Example",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "短档 prompt、answer_nodes 与 problem_type",
+        "finding": "同一分片提供父节点和指定深度 BFS 两种任务，参考节点随对应提示保存。"
       },
       "evidence": [
+        "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/graphwalks_128k_and_shorter.parquet",
         "https://huggingface.co/datasets/openai/graphwalks/blob/be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7/README.md"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

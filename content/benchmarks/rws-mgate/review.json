@@ -1,11 +1,11 @@
 {
   "benchmarkId": "rws-mgate",
   "reviewedAt": "",
-  "contentSha256": "0728499126530b89fd4661aaa963644f68485aba964978eaac55ad12b2045509",
+  "contentSha256": "f3db3d49e7be72cc6ef9b719b3ec223dc422a6023bffd0970dc34285b3cea847",
   "results": [
     {
       "field": "officialDefinition",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "判断疑难句有无错误，检查英文译出再译回后是否保留原意，另比较各语言文本平均每个词元能编码多少字符。",
         "task": "识别语言特有的语法问题，将英语译成目标语言再译回，另记录处理效率。",
@@ -15,33 +15,39 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · arXiv v1，标题、摘要及提交记录",
-        "finding": "初审线索，原链接或范围待复核。论文确认名称、RWS TrainAI 作者及 v1（2026-08-04）；30语言、语法/往返翻译/补充 tokenizer 三项相符。"
+        "location": "论文方法概述",
+        "finding": "分别评语法、往返翻译和分词效率，指标不能混为一个正确率。"
       },
-      "evidence": [],
-      "reason": "初审后该组内容已变，需核对变动后的身份与版本。"
+      "evidence": [
+        "https://arxiv.org/abs/2608.03803",
+        "https://arxiv.org/html/2608.03803"
+      ],
+      "reason": null
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "语法：单句、语言名及英语 Yes/No 指令；翻译：共享英语源句，经 29 个目标语言往返；效率：每种语言各自的语法测试句，拼为一条消息。",
         "output": "语法回答 Yes（有语法/拼写问题）或 No；翻译先生成目标语言文本再返回英语；tokenizer 效率由计数得到，不要求模型自行报告 token 数。",
         "environment": "语法逐句运行并解析 Yes/No，失败时 Haiku 4.5 分类；每语言 100 句各含 50 有错/50 无错。往返译文由三提供商裁判评估语义保持，并与专业人类标注验证。",
         "sourceUrls": [
-          "https://arxiv.org/abs/2608.03803"
+          "https://arxiv.org/abs/2608.03803",
+          "https://arxiv.org/html/2608.03803v1"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 §3.2.4、§3.2.5、§3.3.3、§3.4；RWS 发布说明",
-        "finding": "初审线索，原链接或范围待复核。单句语法输入与英语 Yes/No、英语→目标语→英语流程相符；但 tokenizer 不仅计数，还报告延迟，卡片未写延迟，且其语法标签方向写反。"
+        "location": "论文语法提示、往返翻译及分词效率段",
+        "finding": "语法逐句判定，按语言各 100 句；英语源句跨 29 种目标语往返。分词效率使用输入统计。"
       },
-      "evidence": [],
-      "reason": "初审后该组内容已变，需核对变动后的输入、输出与运行条件。"
+      "evidence": [
+        "https://arxiv.org/html/2608.03803v1"
+      ],
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "实时测试项私有；论文公开方法，并指定 m-gate.ai 为结果与非 live 示例入口。",
         "disclosure": "not-public",
@@ -54,35 +60,45 @@
         "fields": [],
         "files": [],
         "sourceUrls": [
-          "https://arxiv.org/abs/2608.03803"
+          "https://arxiv.org/abs/2608.03803",
+          "https://arxiv.org/html/2608.03803v1"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 §3.2.5、§3.3.2、§7",
-        "finding": "初审线索，原链接或范围待复核。语法每语言100句、错误与正确各50；翻译100条英语源句跨29语言，吻合。卡片称其为共享源句；论文注明 live 项私有、示例非 live。",
-        "scaleNumbers": []
+        "location": "论文材料披露和方法",
+        "finding": "覆盖 30 种语言，语法每语言 100 条，另有 29 个翻译目标语言。公开仅非正式例题。",
+        "scaleNumbers": [
+          "30",
+          "100",
+          "29"
+        ]
       },
-      "evidence": [],
-      "reason": "未找到能覆盖规模、划分及计数单位的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/html/2608.03803v1"
+      ],
+      "reason": null
     },
     {
       "field": "dataAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "private",
         "requirements": [
           "可读论文与官方示例，完整测试项保持私有。"
         ],
         "sourceUrls": [
-          "https://www.rws.com/artificial-intelligence/train-ai-data-services/research/m-gate-access/"
+          "https://www.rws.com/artificial-intelligence/train-ai-data-services/research/m-gate-access/",
+          "https://arxiv.org/html/2608.03803v1"
         ]
       },
       "observed": {
-        "location": "旧档索引 · rws-mgate / dataAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "论文公开范围说明",
+        "finding": "作者明确保留正式测试题，仅给示意性非正式样例。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖公开范围与实际访问条件的同版核查记录。"
+      "evidence": [
+        "https://arxiv.org/html/2608.03803v1"
+      ],
+      "reason": null
     },
     {
       "field": "reusePolicy",
@@ -95,21 +111,23 @@
           "正式活榜题库不公开；新闻示范是否属于计分未披露，论文探针明确不参与计分。"
         ],
         "sourceUrls": [
-          "https://arxiv.org/html/2608.03803v1"
+          "https://arxiv.org/html/2608.03803v1",
+          "https://www.rws.com/about/news/2026/TrainAI-launches-m-gate/"
         ]
       },
       "observed": {
-        "location": "12-26 案例核验 · RWS发布说明；论文附录 F.3 与许可信息",
-        "finding": "RWS新闻短例可核为语法示例；论文附录F.3示例标为未晋升、非 live。两者适用的再发布许可未由已核官方材料明确，不能确认卡片所述许可边界。"
+        "location": "论文材料公开边界与 RWS 新闻",
+        "finding": "作者新闻和附录可定位示例，但论文存档不等于样例再发布授权。"
       },
       "evidence": [
-        "https://arxiv.org/html/2608.03803v1"
+        "https://arxiv.org/html/2608.03803v1",
+        "https://www.rws.com/about/news/2026/TrainAI-launches-m-gate/"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "尚未核到本站转载两句原文的明确许可。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "两条分别来自 RWS 新闻与论文附录的公开短例，显示实际输入并注明官方语法判定或非计分探针的观测结果；不是正式题库。",
@@ -121,15 +139,14 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · RWS发布说明；论文附录 F.3 与许可信息",
-        "finding": "RWS新闻短例可核为语法示例；论文附录F.3示例标为未晋升、非 live。两者适用的再发布许可未由已核官方材料明确，不能确认卡片所述许可边界。"
+        "location": "RWS 发布稿第一个难句示例及论文否定范围探针",
+        "finding": "新闻例句被作者判为语法正确。附录的否定歧义句属于非正式探针，双方材料分开展示。"
       },
       "evidence": [
         "https://www.rws.com/about/news/2026/TrainAI-launches-m-gate/",
-        "https://arxiv.org/html/2608.03803v1#Ax6.SSx3",
-        "https://arxiv.org/html/2608.03803v1"
+        "https://arxiv.org/html/2608.03803v1#Ax6.SSx3"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

@@ -1,7 +1,7 @@
 {
   "benchmarkId": "worldleague",
-  "reviewedAt": "",
-  "contentSha256": "7ace18738c5523deb56a3c74815def2dac21999575e55f72320c89334663b866",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "f18be26f056eaccc6a9fd066317e1f3bbab4f5217a334c1d68a65d33c02b1b2c",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,7 +26,7 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "公开目标与场景观测；WorldHarness 中的视觉语言模型还可获得动作反馈，并按接口使用可保留的观测和记录。",
         "output": "通过对应控制接口行动，留下可验证的物理轨迹；部分配置另在结束后进行文字问答。",
@@ -38,17 +38,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文§3.3–3.4",
-        "finding": "论文支持公开目标、场景观测及交互后按轨迹评物理进展和成功；卡片所述可保留记录、动作反馈及具体接口细节未逐项核实。"
+        "location": "论文与 WorldHarness 接口",
+        "finding": "目标、观察、动作反馈和终局问题分开，策略按控制接口交互，物理结果与文本回答分评。"
       },
       "evidence": [
-        "https://arxiv.org/html/2611.30989v1"
+        "https://arxiv.org/html/2611.30989v1",
+        "https://github.com/xyangzhou/WorldLeague/blob/a385c81fe3f517c8c828a49915061e02c3b7e361/README.md",
+        "https://github.com/xyangzhou/WorldLeague/blob/a385c81fe3f517c8c828a49915061e02c3b7e361/docs/scoring.md"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "60 项仿真任务组成 WorldSeek、WorldShape、WorldShift 三条赛道，覆盖导航、目标定位、几何、物理推理、时序记忆和约束管理。",
         "disclosure": "partial",
@@ -72,14 +74,23 @@
         ]
       },
       "observed": {
-        "location": "计数 · 固定数据文件 · tasks",
-        "finding": "按文件独立统计 tasks = 60",
-        "scaleNumbers": []
+        "location": "任务目录、README 及论文范围说明",
+        "finding": "60 项任务与 73 个终局问题。VLM 评 60 项，连续控制剔除初始已满足的 T52，剩 59 项。",
+        "scaleNumbers": [
+          "60",
+          "6",
+          "73",
+          "60",
+          "59",
+          "52"
+        ]
       },
       "evidence": [
+        "https://arxiv.org/html/2611.30989v1",
+        "https://github.com/xyangzhou/WorldLeague/blob/a385c81fe3f517c8c828a49915061e02c3b7e361/README.md",
         "https://huggingface.co/datasets/xyangzhou/WorldLeague/blob/bec5a4ca0da48321e0a59be601852193680347fe/catalogue.json"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -107,7 +118,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "MIT，适用于作者发布的 benchmark 材料和评测代码；源许可署名为 WorldLeague contributors。",
@@ -124,17 +135,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 MIT License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "任务库及代码库的 LICENSE",
+        "finding": "两处均为 WorldLeague contributors 2026 的 MIT 许可，未涵盖第三方模拟器资产。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/xyangzhou/WorldLeague/blob/bec5a4ca0da48321e0a59be601852193680347fe/LICENSE"
+        "https://huggingface.co/datasets/xyangzhou/WorldLeague/blob/bec5a4ca0da48321e0a59be601852193680347fe/LICENSE",
+        "https://github.com/xyangzhou/WorldLeague/blob/a385c81fe3f517c8c828a49915061e02c3b7e361/LICENSE"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "公开 GF2-1 的原始物理目标、环境文字和同题验收约束；没有视频、传感器帧或完整可运行场景。",
@@ -146,13 +158,14 @@
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1226 字符附近 · example",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "catalogue 和 tasks/GF2-1.yaml",
+        "finding": "目录映射 GF2-1 至放置果汁盒的任务，需从前口放入并使盒子完全处于隔层内部。"
       },
       "evidence": [
-        "https://github.com/xyangzhou/WorldLeague/blob/a385c81fe3f517c8c828a49915061e02c3b7e361/docs/scoring.md"
+        "https://huggingface.co/datasets/xyangzhou/WorldLeague/blob/bec5a4ca0da48321e0a59be601852193680347fe/catalogue.json",
+        "https://huggingface.co/datasets/xyangzhou/WorldLeague/blob/bec5a4ca0da48321e0a59be601852193680347fe/tasks/GF2-1.yaml"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",

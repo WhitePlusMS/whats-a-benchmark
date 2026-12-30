@@ -1,7 +1,7 @@
 {
   "benchmarkId": "embspatial-bench",
-  "reviewedAt": "",
-  "contentSha256": "2b7b3974a9efcc5ed1f1dd42ee2078637f71b1dead8934ac6168c92cd98b51b2",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "863139a328b9a20dc39efd6a065a90c88ceb1d62d3abc99ab62f19a0a24d5106",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,33 +26,36 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "单张具身第一视角室内 RGB 图像（源自 MP3D、AI2-THOR 或 ScanNet）、英文空间提问及 4 个候选答案（`answer_options`）。",
         "output": "选出唯一正确选项（对应 `answer` 索引 0–3）。",
-        "environment": "离线单图多项选择评测；论文采用 Generation（直接生成选项判定）与 Likelihood（对数概率排序）双策略评测，并已被 OpenCompass / VLMEvalKit 集成。",
+        "environment": "离线单图选择题。论文分别采用直接生成选项和按候选答案似然排序两种方式评测。",
         "sourceUrls": [
           "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
-          "https://arxiv.org/abs/2406.05756"
+          "https://arxiv.org/abs/2406.05756",
+          "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json"
         ]
       },
       "observed": {
-        "location": "补查正文 · 登记来源 · 正文第 1251 字符附近 · Question",
-        "finding": "定位到相关原文，尚缺对本字段完整说法的核验。"
+        "location": "论文数据构造和实验策略、官方 README 选择题示例及固定版题目",
+        "finding": "单图配英文提问、四个选项及从 0 开始的正确选项索引。论文区分生成选项与比较似然两种方式。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
+        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md",
+        "https://arxiv.org/abs/2406.05756",
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "embspatial_bench.json 收录 3,640 道人工校验的空间选择题，覆盖 2,181 张图像与 294 个物体类别。",
         "disclosure": "complete",
         "scale": [
-          "全集 3,640 道四选一问答（2,181 张图像、294 类物体、277 个场景边界统计），均匀覆盖 Matterport3D（1,201 题 / 928 图）、AI2-THOR（1,239 题 / 683 图）与 ScanNet（1,200 题 / 570 图），聚焦 6 类第一视角空间关系。"
+          "共 3,640 题，涉及 2,181 张图、294 类物体和 277 个场景。Matterport3D 有 1,201 题、928 图，AI2-THOR 有 1,239 题、683 图，ScanNet 有 1,200 题、570 图，覆盖 6 种空间关系。"
         ],
         "splits": [
           "Phineas476/EmbSpatial-Bench 公开评测集 embspatial_bench.json（3,640 题）以及基于 MP3D 训练集单独构建的指令微调集 embspatial_sft.json（约 25k 样本）。"
@@ -70,14 +73,30 @@
         ]
       },
       "observed": {
-        "location": "12-11 旧档 · 12-11 核查 dataProfile.scale · 3640 问题、2181 图、294 类物体、277 场景",
-        "finding": "表 1 Overall 明列；题数和图数按三个源分别累加为 3640 与 2181，场景采用 overall 行的统计口径。",
-        "scaleNumbers": []
+        "location": "论文表 1、空间关系与训练集段落、数据卡和固定版 JSON",
+        "finding": "论文按三类来源列出题量、图片、物体及场景统计，合计 3640 题、2181 张图、294 类物体、277 场景。约 25K 指令数据来自独立的 MP3D 训练场景。",
+        "scaleNumbers": [
+          "3640",
+          "2181",
+          "294",
+          "277",
+          "3",
+          "1201",
+          "928",
+          "2",
+          "1239",
+          "683",
+          "1200",
+          "570",
+          "6"
+        ]
       },
       "evidence": [
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json",
         "https://arxiv.org/abs/2406.05756"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -105,7 +124,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "CC-BY-4.0 · Phineas476/EmbSpatial-Bench Hugging Face 数据卡声明标注采用 CC-BY-4.0；内嵌场景图像源自 Matterport3D、AI2-THOR 与 ScanNet。",
@@ -119,17 +138,18 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 13",
-        "finding": "从资料中检出许可标记 cc-by-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "Phineas476 固定版数据卡 YAML、仓库来源说明与样本字段",
+        "finding": "数据卡声明 CC BY 4.0。本站只保留题目与物体框等结构字段，排除嵌入图片，未把标注许可套用于三方场景图。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md"
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/README.md",
+        "https://raw.githubusercontent.com/mengfeidu/EmbSpatial-Bench/75792fc5957b0142fab8ff1d47574ffcf73e02c9/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "提供从固定修订 embspatial_bench.json 提取且已剥离 `image` base64 载荷的 3 条纯文本 MCQ（覆盖 above、under、close 关系标签及物体 bbox 元数据）。",
@@ -139,11 +159,13 @@
         ]
       },
       "observed": {
-        "location": "旧档索引 · embspatial-bench / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "固定版 embspatial_bench.json 的 mp3d_1071、scannet_171、mp3d_0",
+        "finding": "对三条记录逐键核对，本站保留的所有键值与原始记录一致，均未转载 image 载荷。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/Phineas476/EmbSpatial-Bench/resolve/e2733cacf0f20371518c687176e881d79644e61e/embspatial_bench.json"
+      ],
+      "reason": null
     },
     {
       "field": "metric",

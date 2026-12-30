@@ -1,7 +1,7 @@
 {
   "benchmarkId": "vibeprevisbench",
-  "reviewedAt": "",
-  "contentSha256": "253af93237917006d55af65e576c019db6ef8ef0dd2b67ea2107ab3fb8e72851",
+  "reviewedAt": "2026-12-30",
+  "contentSha256": "8cf254391ae1b3600749e54251bd449c351cdf037abf0428954ee847eecad213",
   "results": [
     {
       "field": "officialDefinition",
@@ -26,24 +26,27 @@
     },
     {
       "field": "taskContract",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "input": "四类输入之一：94 个剧本任务、39 个照片任务、23 个续接任务、86 个参考视频任务。文字 brief 在 tasks/<ID>/prompt.txt，结构化规格与媒体哈希在 task.json。",
         "output": "一个可独立运行的 Blender Python 程序，以及按 output_spec 渲染出的灰模代理视频（帧数、分辨率、机位与切点都由 brief 规定）。",
-        "environment": "Linux + Docker，Python 3.12、ffmpeg/ffprobe 5.1+、Blender 5.2.2；每任务 8 核 16 GB、无 GPU、4 小时预算，沙箱无外网、无外部素材、不能访问评分器。",
+        "environment": "Linux + Docker，Python 3.12、ffmpeg/ffprobe 5.1+、Blender 5.2.2。每任务 8 核、16 GB、无 GPU，预算 4 小时。仅允许调用模型 API，禁止外部素材及读取评分标注。",
         "sourceUrls": [
           "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
           "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json"
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 官方仓库 README 第30–40、62–74、154–157行",
-        "finding": "官方仓库描述四类 brief，交付可执行 Blender 场景程序并重放检查场景和代理视频；卡片列出的任务字段和各题规格未能独立核实。"
+        "location": "官方 README 的四类输入、Prepare、Agent、Collect 与预算表及 B250_135 任务规格",
+        "finding": "四类数量依次为 94、39、23、86。每个容器提供 brief 和任务媒体，生成 Blender 脚本及预览，执行预算和网络限制按论文协议，标注不挂载到容器。"
       },
       "evidence": [
-        "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md"
+        "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json"
       ],
-      "reason": "已有局部证据，待核实输入、输出与运行条件的其余范围。"
+      "reason": null
     },
     {
       "field": "dataProfile",
@@ -112,7 +115,7 @@
     },
     {
       "field": "reusePolicy",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "permitted",
         "license": "任务 brief、标注与清单为 CC BY-NC-SA 4.0（© KlingAI Research）。第三方输入媒体不适用该许可，权利留在原主。仓库代码另行 Apache-2.0。",
@@ -125,36 +128,47 @@
         "sourceUrls": [
           "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
           "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/NOTICE.md",
-          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/resolve/5c7500f6e7ceec48ff77c7cc15f46517471f961a/LICENSE"
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/resolve/5c7500f6e7ceec48ff77c7cc15f46517471f961a/LICENSE",
+          "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md"
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 28",
-        "finding": "从资料中检出许可标记 cc-by-nc-sa-4.0。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "数据卡许可、NOTICE 的 B250_135 条目及代码 README 的 License 段",
+        "finding": "标注和 brief 属 CC BY-NC-SA 4.0，代码为 Apache-2.0。该题三张照片来自 ScanNet++，另受非商业研究和教育限制，本站未转载照片。"
       },
       "evidence": [
-        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md"
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/README.md",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/NOTICE.md",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/resolve/5c7500f6e7ceec48ff77c7cc15f46517471f961a/LICENSE",
+        "https://raw.githubusercontent.com/vibeprevisbench/vibeprevisbench/ec8f54240f3842bb5265ef7864620639dbe4e1e4/README.md"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": null
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "默认显示 B250_135 的原始 brief、task.json 的 output_spec 真实取值，以及该题隐藏标注的维度计数与 3 个物体事实。",
         "url": "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/prompt.txt",
         "sourceUrls": [
           "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/prompt.txt",
-          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json"
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/rubrics/B250_135/task.json",
+          "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/rubrics/B250_135/gt_facts.json"
         ]
       },
       "observed": {
-        "location": "旧档索引 · vibeprevisbench / sampleAccess",
-        "finding": "旧档没有可直接关联本组已登记链接的结论。"
+        "location": "B250_135 目录 prompt.txt、两份 task.json 及 gt_facts.json",
+        "finding": "逐项比对 brief、媒体哈希、两个版本的 output_spec、r2 标注 counts 与三项物体属性，均和对应文件一致。"
       },
-      "evidence": [],
-      "reason": "未找到能覆盖样例原始出处及本站展示范围的同版核查记录。"
+      "evidence": [
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/prompt.txt",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/tasks/B250_135/task.json",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/rubrics/B250_135/task.json",
+        "https://huggingface.co/datasets/Kling-Keye/vibeprevisbench/raw/5c7500f6e7ceec48ff77c7cc15f46517471f961a/rubrics/B250_135/gt_facts.json"
+      ],
+      "reason": null
     },
     {
       "field": "metric",
