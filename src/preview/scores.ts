@@ -183,7 +183,7 @@ export function scoreNumber(value: number) {
   if (Math.abs(value) < 1) return String(Number(value.toPrecision(4)));
   return String(Number(value.toFixed(2)));
 }
-export function score(r: Row) {
+export function score(r: Pick<Row, "value" | "unit" | "uncertainty">) {
   const prefix = r.unit.toLowerCase() === "usd" ? "$" : "";
   const spread =
     r.uncertainty !== undefined ? " ± " + scoreNumber(r.uncertainty) : "";
@@ -206,8 +206,7 @@ export function scoreInterval(row: Estimate): readonly [number, number] | undefi
 export function rangeLabel(row: Row) {
   const interval = scoreInterval(row);
   if (!interval) return "";
-  const format = (value: number) => score({ ...row, value, uncertainty: undefined });
-  return interval.map(format).join(" – ");
+  return interval.map(value => score({ value, unit: row.unit })).join(" – ");
 }
 
 export function chartScale(rows: readonly (Estimate & Pick<Row, "unit">)[], withIntervals = false) {

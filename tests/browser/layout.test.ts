@@ -1478,17 +1478,27 @@ test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保�
   const value = board.locator(".column").nth(1).locator(".value");
   await value.waitFor();
   assert.equal(await marks.count(), 55);
-  assert.equal(await value.locator("tspan").textContent(), "±2.5");
+  assert.equal((await value.textContent())?.trim(), "57.8");
+  const visibleErrors = board.locator(".plot text").filter({ hasText: "±" });
+  assert.equal(await visibleErrors.count(), 0);
   await value.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await value.hover();
-  assert.match(await board.locator(".tip").innerText({ timeout: 3000 }), /55\.3%.*60\.3%/);
+  const tooltip = board.locator(".tip");
+  const detail = /57\.8 ± 2\.5%[\s\S]*55\.3%.*60\.3%/;
+  assert.match(await tooltip.innerText({ timeout: 3000 }), detail);
   const [vertical, column] = await measure();
   assert.ok(Math.abs(vertical.y + vertical.height / 2 - column.y) < 1);
   assert.ok(Math.abs(vertical.height - column.height * 5 / 57.8) < 1);
 
   await board.getByRole("button", { name: "横排" }).click();
   assert.equal(await marks.count(), 55);
+  assert.equal(await visibleErrors.count(), 0);
+  const label = board.locator(".plot text").filter({ hasText: /^57\.8%$/ }).first();
+  await label.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await label.hover();
+  assert.match(await tooltip.innerText({ timeout: 3000 }), detail);
   const [horizontal, row] = await measure();
+  assert.ok(vertical.width < 8 && vertical.width === horizontal.height);
   assert.ok(Math.abs(horizontal.x + horizontal.width / 2 - row.x - row.width) < 1);
   assert.ok(Math.abs(horizontal.width - row.width * 5 / 57.8) < 1);
   const [file] = await Promise.all([
@@ -1497,6 +1507,7 @@ test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保�
   ]);
   const svg = await readFile(await file.path(), "utf8");
   assert.equal(svg.match(/class="error-bar"/g)?.length, 55);
+  assert.doesNotMatch(svg, /<text\b[^>]*>[^<]*±/);
   await board.getByLabel("原始成绩表").selectOption({ index: 1 });
   assert.equal(await marks.count(), 0);
   assert.ok(await board.locator(".score-bar").count() > 0);

@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 淡化共用误差棒并仅在悬停时显示正负数值
+
+- 为减少详情图的文字和线条干扰，src/preview/ScoreErrorBar.vue 集中提供可配置的端帽宽度、描边宽度和不透明度，默认 5px、1px、65%，按实际上下界绘制的区间长度不变。src/preview/ScorePlot.vue 的横图和竖图常驻标签仅显示点值，收紧竖图留白，横图改用 SVG 描述以避免原生提示重复，悬停保留正负误差和区间。src/preview/scores.ts 缩小分数格式化的入参范围，主分数与上下界复用单位格式。tests/browser/layout.test.ts 校验两方向的点值、悬停提示、误差棒比例和 SVG 导出。未改首页、数据及存储格式。构建验证 951 页，478 项自动化测试及 3 项相关浏览器测试通过，另复核桌面深色和移动浅色截图。
+
 ## 2026-12-30 · 为详情横纵柱状图绘制原始误差范围
 
 - 为解决原表已有 ± 而详情柱图只显示得分的问题，src/preview/scores.ts 优先使用 confidenceInterval 的原始上下界，缺少上下界时由 value ± uncertainty 计算，保留零误差，缺失时不补值。src/preview/ScoreBoard.vue 仅为详情柱图启用包含区间的刻度。src/preview/ScoreErrorBar.vue 共用 SVG 线段、端帽与主题描边，src/preview/ScorePlot.vue 统一竖图和横图的比例、标签避让、悬停范围与下载。首页不画误差棒，数据和两表格式不变。tests/score-interval.test.ts 覆盖零值、缺失、非对称和跨界范围，tests/browser/layout.test.ts 核查真实柱长、两端位置、悬停、下载和切表。Terminal-Bench 2.0 的 55 组及 DeepFinance 的 34 组已在本地对照，深浅主题、桌面与手机截图复核。严格类型检查、478 项自动化测试、47 项浏览器测试与 951 页构建通过。

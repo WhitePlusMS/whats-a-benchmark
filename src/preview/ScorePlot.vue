@@ -106,16 +106,16 @@ const step = computed(() =>
 );
 const bar = computed(() => Math.min(32, step.value * 0.73));
 const height = computed(() => hasErrors.value ? 226 : 192);
-const base = computed(() => height.value + (hasErrors.value ? 35 : 23));
+const base = computed(() => height.value + 23);
 const zero = computed(() => -height.value * props.scale.zero);
-const foot = computed(() => props.scale.zero && hasErrors.value ? 29 : 0);
+const foot = computed(() => props.scale.zero && hasErrors.value ? 17 : 0);
 function labelY(row: Row, i: number) {
   const bounds = intervals.value[i];
   const top = Math.max(row.value, bounds?.[1] ?? row.value);
   const bottom = Math.min(row.value, bounds?.[0] ?? row.value);
   if (row.value < 0)
     return zero.value + barHeight(bottom) + (bounds ? 15 : 12);
-  return zero.value - barHeight(top) - (row.uncertainty !== undefined ? 19 : bounds ? 7 : 5);
+  return zero.value - barHeight(top) - (bounds ? 6 : 5);
 }
 function barHeight(value: number) {
   return (height.value * Math.abs(value)) / props.scale.range;
@@ -340,9 +340,6 @@ defineExpose({ download });
             font-weight="550"
           >
             {{ scoreNumber(r.value) }}
-            <tspan v-if="r.uncertainty !== undefined" x="0" dy="12"
-              font-size="10.5" font-weight="500" fill="var(--text-secondary)"
-            >±{{ scoreNumber(r.uncertainty) }}</tspan>
           </text>
           <g :transform="`translate(0 ${foot})`">
             <g v-if="logo(r)">
@@ -411,7 +408,7 @@ defineExpose({ download });
           @click="activate($event, r)"
           @pointerleave="point = undefined"
         >
-          <title>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</title>
+          <desc>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
           <rect
             :width="slot"
             :height="layout.items[i].size"
@@ -504,7 +501,7 @@ defineExpose({ download });
             font-size="13"
             font-weight="600"
           >
-            {{ score(r) }}
+            {{ score({ value: r.value, unit: r.unit }) }}
           </text>
         </g>
       </template>
