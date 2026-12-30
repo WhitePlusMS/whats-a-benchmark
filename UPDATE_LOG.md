@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核对第一批 B 组 4 张卡片的许可及样例边界
+
+- content/benchmarks 下的 mmmu mmmu-pro pmpp-hard mmlu-prox。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。依据作者声明与原始记录核对题号、选项字母、配置及验证和测试划分。四份完整核验通过。
+
 ## 2026-12-30 · 记录第一批 C 组 3 张仍缺复用许可的卡片
 
 - content/benchmarks 下的 swe-bench-multilingual swe-bench-multimodal tau2-bench。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。仅改 review.json。补充原表定位、逐行比对结果和授权链缺口，保留 insufficient，不改变许可或审核日期。
