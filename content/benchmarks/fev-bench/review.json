@@ -49,7 +49,7 @@
     },
     {
       "field": "dataProfile",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "summary": "固定版任务清单与时间序列分别公开。",
         "disclosure": "partial",
@@ -75,15 +75,26 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 3.1；数据卡 us_consumption_1Y；v0.7.0 配置",
-        "finding": "论文确认 100 项任务、96 套数据、滚动窗口；官方数据卡列美国消费年频 31 条、每条 64 点。卡片所称该任务恰为 10 个五年窗未由当前已查配置片段独立确认。",
-        "scaleNumbers": []
+        "location": "论文任务统计和 us_consumption 文件",
+        "finding": "100 个任务，96 套数据，7 领域，46 项含协变量。年频文件实数 31 行，第一条 64 个观测。",
+        "scaleNumbers": [
+          "100",
+          "96",
+          "7",
+          "46",
+          "31",
+          "64",
+          "10"
+        ]
       },
       "evidence": [
         "https://arxiv.org/html/2509.26468v5",
-        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+        "https://huggingface.co/datasets/autogluon/fev_datasets",
+        "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+        "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
       ],
-      "reason": "尚未按同一顺序独立确认规模栏的全部数字与单位。"
+      "reason": null
     },
     {
       "field": "dataAccess",
@@ -130,17 +141,21 @@
         ]
       },
       "observed": {
-        "location": "许可文字 · 登记来源正文 · 字符 1",
-        "finding": "从资料中检出许可标记 Apache License。仍需区分代码、数据和第三方媒体的适用范围。"
+        "location": "代码 LICENSE、NOTICE 与上游表入口",
+        "finding": "代码为 Apache 2.0；数据集来源多样，不能套用单一代码许可。"
       },
       "evidence": [
-        "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE"
+        "https://huggingface.co/datasets/autogluon/fev_datasets",
+        "https://github.com/autogluon/fev/blob/v0.7.0/LICENSE",
+        "https://github.com/autogluon/fev/blob/v0.7.0/NOTICE",
+        "https://apps.bea.gov/iTable/?reqid=19&step=3&isuri=1&nipa_table_list=2017&categories=underlying",
+        "https://www.bea.gov/help/faq/147"
       ],
-      "reason": "已有局部证据，待核实代码、数据及第三方素材的复用范围的其余范围。"
+      "reason": "仍需直接核对消费统计的上游表版本与转载边界。"
     },
     {
       "field": "sampleAccess",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "status": "local",
         "reason": "美国消费案例给出真实历史节选与五年留出值；GFC12 说明预测和温度输入要求并链接该数据配置。",
@@ -152,18 +167,19 @@
         ]
       },
       "observed": {
-        "location": "12-26 二读 · 二读 · 模型误读",
-        "finding": "arXiv v1 的提交日确为 2025-09-30，v5 是方法引用。卡片主指标命名为 MASE 与 SQL，二者都是越低越好的误差；正文另列跨任务胜率与技能分，论文 §4.1 说明后二者越高越好。单向元数据适用于该卡所列主指标。v0.7.0 的 us_consumption_1Y 确为 10 窗、每窗预测 5 年；固定 Parquet 实读 31 条、每条 64 个点，样例日期及数值吻合。GFC12 样例仅列 Apache-2.0 任务配置，消费样例注明 BEA 来源，卡片已注明第三方数据无统一再分发许可。"
+        "location": "消费分片 clothing_and_footwear 与 tasks.yaml",
+        "finding": "站内最后五个留出值与第一行序列末五值一致，最后一期为 6121458。"
       },
       "evidence": [
         "https://huggingface.co/datasets/autogluon/fev_datasets/blob/d3e7e720f4158eab03ebcb021f1cce779cd92acc/us_consumption/1Y/train-00000-of-00001.parquet",
-        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+        "https://huggingface.co/datasets/autogluon/fev_datasets/tree/d3e7e720f4158eab03ebcb021f1cce779cd92acc/proenfo_gfc12"
       ],
-      "reason": "已有局部证据，待核实样例原始出处及本站展示范围的其余范围。"
+      "reason": null
     },
     {
       "field": "metric",
-      "status": "insufficient",
+      "status": "passed",
       "claim": {
         "name": "MASE（点值）与 SQL（分位数）",
         "description": "MASE 是按历史季节误差缩放的点预测误差；SQL 是同样缩放的分位数损失。WAPE 和 WQL 为补充指标。论文另外用胜率与相对技能分给出跨任务比较及自助法置信区间。",
@@ -175,14 +191,15 @@
         ]
       },
       "observed": {
-        "location": "12-26 初审 · 论文 3.2 与 4.1；配置将 SQL 设为主要任务指标",
-        "finding": "论文定义 MASE 与 SQL，并明确误差越低越好；聚合胜率和技能分则越高越好。卡片把 MASE、SQL 方向概括为 lower，未区分聚合指标方向，表述不完整。"
+        "location": "论文评价段及任务配置",
+        "finding": "点预测与分位预测分别用 MASE 和 SQL，按季节性基线缩放；跨任务还报告胜率。"
       },
       "evidence": [
         "https://arxiv.org/html/2509.26468v5",
-        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml"
+        "https://raw.githubusercontent.com/autogluon/fev/refs/tags/v0.7.0/benchmarks/fev_bench/tasks.yaml",
+        "https://huggingface.co/spaces/autogluon/fev-bench"
       ],
-      "reason": "初审曾提出异议。二读判断为模型误读，需对齐具体出处。"
+      "reason": null
     }
   ]
 }

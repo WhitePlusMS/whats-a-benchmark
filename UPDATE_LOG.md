@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 D7 组七张评测卡片
+
+- content/benchmarks 下的 epiq-corporatebench epoch-capabilities-index eva-bench factory-legacy-bench facts-parametric fev-bench finance-last-exam。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。实读 EVA 三个场景文件和 FACTS 的 1052 行公开 CSV，保留历史榜单数值及消费表上游授权缺口。
+
 ## 2026-12-30 · 按来源复核 B7 组七张评测卡片
 
 - content/benchmarks 下的 build-a-chip-bench chartography clotho-aqa conceptual-reasoning-index creative-writing-v3 critpt cyberbench-patch-v1-1。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。五张完成，DTBench 存档内样例和创意写作原文复用范围仍待核。
