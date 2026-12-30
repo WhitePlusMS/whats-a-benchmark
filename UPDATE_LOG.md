@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 按来源复核 A10 组七张评测卡片
+
+- content/benchmarks 下的 swe-sweep taptap-maker tau-entity-aa tau-voice tax-agent-bench terminal-bench-science-0-1 vending-bench-2。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。补充 SWE 论文、区分语音评测的不同版本及 TapTap 的三次汇总披露。
+
 ## 2026-12-30 · 按来源复核 D10 组七张评测卡片
 
 - content/benchmarks 下的 claw-eval code2video-aa cref-live crosby-redlinebench cv-bench dai-asr-i18n embodied-playground。更新审核记录（review.json）和涉及的卡片定义（benchmark.json）。逐行统计 CV-Bench、比对合同标准、库存任务和演示清单。明确归档、图像、协议等待核项。
