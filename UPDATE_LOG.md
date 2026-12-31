@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段 · 首轮档案与原始成绩
+
+- content/models 下按官方发布记录分组核对 68 个档案，覆盖通义、DeepSeek、Google、Salesforce、AI2 等。替换 CodeT5+ 失效出处，保留无法精确到日的空日期。按官方名称订正 Stable Code 3B、Audio-Reasoner-7B、Code Millenials 34B。每批路径随对应提交列出。
+- content/reports 下 probayes-openvalue-la-poste、baidu、gengluo-li、ling-fu、blink 五份报告按原表与模型卡回绑三款模型共十个值，保留行号、来源及原值。qwen/codeqwen1-5-release.json 分开 0-shot、3-shot 与 SWE-bench，增强版未混入。bud-ecosystem/code-millenials-34b-release.json 仅采用发布公告明确披露的 HumanEval pass@1。
+- 修复后 43 项成绩测试、3,481 页构建、两项浏览器定位回归通过。原始材料仅保留出处，不落盘。
+
 ## 2026-12-31 · 模型成绩精确跳转
 
 - scripts/score-pages.ts 传递成绩 ID。src/preview/ScoreBoard.vue 和 scoreTasks.ts 还原相应指标、原表与分项，转引及对照打开来源。ModelEvidence.vue 按批次和原始行归并未绑定对象的多个指标。
