@@ -1425,7 +1425,9 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   const options = await sources.locator("option").evaluateAll(items =>
     items.map(item => item.getAttribute("value")),
   );
-  assert.equal(options.length, 21);
+  assert.equal(options.length, 22);
+  assert.ok(options.includes("magicoder-deepseek-table-4-human-eval"));
+  assert.ok(!options.includes("deepseek-coder-table-10-human-eval"));
   assert.deepEqual(options.filter(id => id?.startsWith("mistral-codestral-")).sort(), [
     "mistral-codestral-fim",
     "mistral-codestral-languages",
