@@ -15,8 +15,9 @@ export const matrixStyle = `
 .sheet details p{margin:8px 0}
 .sheet ol{padding-left:1.4em}
 .sheet li{padding:4px 0;border:0}
-.matrix{--side:195px;--surface:light-dark(#f6f8fb,#1c212a);--tint:light-dark(#edf6ff,#192c41);border:1px solid var(--line);border-radius:10px;scroll-padding-left:var(--side)}
+.matrix{--side:195px;--surface:light-dark(#f6f8fb,#1c212a);--tint:light-dark(#edf6ff,#192c41);border:1px solid var(--line);border-radius:10px;max-height:max(360px,76svh);scroll-padding:84px 0 0 var(--side)}
 .matrix table{border-collapse:separate;border-spacing:0;min-width:100%;line-height:1.4}
+.matrix thead{position:sticky;top:0;z-index:2}
 .matrix th,.matrix td{box-sizing:border-box;text-align:right;padding:13px 14px;vertical-align:middle}
 .matrix thead th{background:var(--surface);font-size:14px;min-width:110px}
 .matrix .side{position:sticky;left:0;z-index:1;width:var(--side);min-width:var(--side);max-width:var(--side);border-right:1px solid var(--line);text-align:left;background:var(--surface);font-size:14px}
@@ -35,10 +36,19 @@ export const matrixStyle = `
 .matrix{--side:134px}
 .matrix th,.matrix td{padding:10px 9px;font-size:14px}
 .matrix .side,.matrix thead th{font-size:13px}
-.matrix thead th:not(.side){min-width:94px}
+.matrix thead th:not(.side){min-width:max(92px,calc((90vw - var(--side) - 2px)/2))}
 .sheet h2{font-size:18px}
 }
 `;
+
+// 刷新时浏览器可能只还原外层页面的滚动位置，表格会退回首列。
+export const matrixAnchorScript = `<script>
+window.addEventListener("pageshow", event => {
+  if (event.persisted || !location.hash) return;
+  requestAnimationFrame(() => document.querySelector(".matrix :target")
+    ?.scrollIntoView({block:"center",inline:"nearest"}));
+});
+</script>`;
 
 type Column = ReportMatrix["columns"][number];
 type Group = NonNullable<ReportMatrix["groups"]>[number];

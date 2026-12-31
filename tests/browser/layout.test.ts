@@ -1536,11 +1536,15 @@ test("发布原表保留分组、行列方向与缺测，模型链接精确落�
     if (!cell) return false;
     const box = cell.getBoundingClientRect();
     const name = cell.closest("tr")!.querySelector("th")!.getBoundingClientRect();
-    return box.left >= name.right - 1 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+    const header = cell.closest("table")!.querySelector("thead")!.getBoundingClientRect();
+    return box.left >= name.right - 1 && box.right <= innerWidth &&
+      header.top >= 0 && box.top >= header.bottom && box.bottom <= innerHeight;
   }, undefined, { timeout: 5000 });
   await targetVisible();
-  await page.reload();
-  await targetVisible();
+  for (let i = 0; i < 3; i++) {
+    await page.reload();
+    await targetVisible();
+  }
   assert.equal(await page.locator("td:target").innerText(), "62.2%");
   assert.equal(await page.locator(".matrix td[id]").count(), 116);
   assert.equal(await page.locator(".matrix .group a").count(), 4);

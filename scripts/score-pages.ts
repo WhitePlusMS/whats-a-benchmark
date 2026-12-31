@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ContentWorkspace } from "./content-pipeline";
 import { esc, labels, link, participant } from "./score-html";
-import { matrixStyle, renderMatrix } from "./score-matrix";
+import { matrixAnchorScript, matrixStyle, renderMatrix } from "./score-matrix";
 import {
   context,
   score,
@@ -100,10 +100,12 @@ export async function writeScorePages(
     path: string,
     title: string,
     body: string,
-    { extraStyle = "", heading = title } = {},
+    { matrix = false, heading = title } = {},
   ) {
     const root = path.split("/").length === 2 ? "../" : "../../";
-    const script = body.includes('class="find"') ? filterScript : "";
+    const extraStyle = matrix ? matrixStyle : "";
+    const script = (body.includes('class="find"') ? filterScript : "") +
+      (matrix ? matrixAnchorScript : "");
     const dir = join(directory, path);
     await mkdir(dir, { recursive: true });
     await writeFile(
@@ -199,7 +201,7 @@ export async function writeScorePages(
         blocks.join(""),
       {
         heading: r.name ?? id,
-        extraStyle: r.tables.some((t) => "columns" in t) ? matrixStyle : "",
+        matrix: r.tables.some((t) => "columns" in t),
       },
     );
   }
