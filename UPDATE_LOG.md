@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · Qwen2 和 Qwen2.5 小模型
+
+- content/reports/qwen 新增两份首发博客的小模型 Base 与 Instruct 表。横线跳过，旧代及竞品只作对照；未明示子集或版本的 GPQA、TruthfulQA 等暂缓。content/models/qwen 中两代 0.5B 和 1.5B 共八份档案按发布博客补日期与链接。
+
 ## 2026-12-31 · 第一阶段 · Yi-1.5 官方四图
 
 - content/models/01-ai/yi-1-5-* 六款按官方 News 补系列公开日。content/reports/01-ai/yi-1-5-release.json 按首发模型卡四张图分别录入 Base、Chat 及对照，原图只以链接定位。human-eval、mbpp、big-bench-hard 的 benchmark.json 保留原主指标并补 reportedPercent，避免推断未明示的统计口径。未混入增强版、MATH、MT-Bench、ArenaHard、AlpacaEval 2.0；Chinese SimpleQA 未确认版本，保留原始标签。
