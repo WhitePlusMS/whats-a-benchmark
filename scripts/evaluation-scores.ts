@@ -273,7 +273,8 @@ export function projectEvaluationScores(
     const disclosure = JSON.stringify([
       batch.benchmarkId,
       batch.source.publisher,
-      batch.source.publishedAt,
+      batch.source.publishedAt ?? (batch.seriesId && batch.observedAt
+        ? [batch.seriesId, batch.observedAt] : null),
     ]);
     const measurements = disclosures.get(disclosure) ?? new Map<string, Runs>();
     disclosures.set(disclosure, measurements);
@@ -284,8 +285,6 @@ export function projectEvaluationScores(
       batch.source.kind !== "vendor-retest"
     )
       throw new Error(path + ": row roles require a vendor report");
-    if (hasRoles && !rows.some((r) => r.role === "self" || r.role === "retest"))
-      throw new Error(path + ": missing measured row");
     const reported = new Set<string>();
     for (const [rowIndex, row] of rows.entries()) {
       const location = `${path}: batch ${batch.id}, row ${rowIndex}`;
@@ -770,6 +769,13 @@ function expandMatrix(table: ReportMatrix): z.infer<typeof singleTable>[] {
 function reportBlocks(report: Report) {
   if (new Set(report.tables.map((t) => t.id)).size !== report.tables.length)
     throw new Error(report.id + ": duplicate table ID");
+  // 厂商原表至少含一次实测。展开后的稀疏列可只有对照。
+  if (report.source.kind === "vendor") {
+    for (const table of report.tables) {
+      if (!table.rows.some(r => r.role === "self" || r.role === "retest"))
+        throw new Error(table.id + ": missing measured row");
+    }
+  }
   return report.tables.flatMap((t) => "columns" in t ? expandMatrix(t) : [t]);
 }
 

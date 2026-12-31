@@ -102,3 +102,32 @@ test("矩阵拒绝无效映射、冲突、缺失引用和重复测量", () => {
   for (const ids of [["rival"], ["m-high", "missing"], ["m-high", "m-high"]])
     assert.throws(() => build({ groups: ids.map((fromRowId) => ({ fromRowId, label: "Fig" })) }), /invalid group/);
 });
+
+test("稀疏列只有对照时保留来源，整表只有对照仍拒绝", () => {
+  const { byBenchmark } = build({ rows: [
+    { ...own, values: { plain: 0 } }, matrix.rows[1],
+  ] });
+  assert.deepEqual(byBenchmark.get("exam")!.rows.map(r => r.value), [0]);
+  assert.equal(byBenchmark.get("exam")!.mentions?.[0].value, 42);
+  assert.throws(() => build({ rows: [matrix.rows[1]] }), /missing measured row/);
+});
+
+test("未披露日期的不同快照允许并存，同期镜像和已知披露日重复仍拒绝", () => {
+  function snap(id: string, day: string, publishedAt?: string) {
+    return reportTables({
+      id, seriesId: "board", observedAt: day,
+      source: { ...source, kind: "organizer", publishedAt },
+      tables: [{ id, benchmarkId: "exam", locator: "All",
+        rows: [{ rowId: "r", subject: { kind: "reported-label", name: "R" },
+          values: { "pass@1": 12 } }] }],
+    });
+  }
+  function project(day: string, published?: string) {
+    return projectEvaluationScores([], [
+      ...snap("one", "2026-12-20", published), ...snap("two", day, published),
+    ], new Map([["exam", [metric]]]));
+  }
+  assert.equal(project("2026-12-21").byBenchmark.get("exam")!.rows.length, 2);
+  assert.throws(() => project("2026-12-20"), /duplicate measurement/);
+  assert.throws(() => project("2026-12-21", "2026-12-19"), /duplicate measurement/);
+});
