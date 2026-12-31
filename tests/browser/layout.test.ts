@@ -1422,7 +1422,16 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   assert.equal(await board.getByLabel("测试子集").count(), 0);
   const sources = board.getByLabel("原始成绩表");
   assert.equal(await sources.inputValue(), "evalplus-humaneval-base-chat");
-  assert.equal(await sources.locator("option").count(), 17);
+  const options = await sources.locator("option").evaluateAll(items =>
+    items.map(item => item.getAttribute("value")),
+  );
+  assert.equal(options.length, 21);
+  assert.deepEqual(options.filter(id => id?.startsWith("mistral-codestral-")).sort(), [
+    "mistral-codestral-fim",
+    "mistral-codestral-languages",
+    "mistral-codestral-python-human-eval",
+  ]);
+  assert.ok(options.includes("bigcode-sc2-instruct-evalplus-human-eval"));
   await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
   const select = board.getByLabel("测试子集");
   await select.waitFor();
