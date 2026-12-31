@@ -101,6 +101,7 @@ const rowFields = {
   values,
 };
 const tableSchema = z.strictObject({
+  reportId:id.optional(), seriesId:id.optional(), observedAt:date.optional(),
   name: label.max(48).optional(),
   reused: z
     .array(
@@ -275,7 +276,7 @@ export function projectEvaluationScores(
     const measurements = disclosures.get(disclosure) ?? new Map<string, Runs>();
     disclosures.set(disclosure, measurements);
     const hasRoles = rows.some((row) => row.role);
-    if (hasRoles && batch.source.kind !== "vendor")
+    if (hasRoles && batch.source.kind !== "vendor" && batch.source.kind !== "vendor-retest")
       throw new Error(path + ": row roles require a vendor report");
     if (hasRoles && !rows.some((r) => r.role === "self" || r.role === "retest"))
       throw new Error(path + ": missing measured row");
@@ -315,7 +316,7 @@ export function projectEvaluationScores(
         throw new Error(location + ": cited rows require cites exclusively");
       if (mention && row.runId)
         throw new Error(location + ": a mention is not a run");
-      if (row.role === "retest" && (!owner || !row.notes))
+      if (row.role === "retest" && ((!owner && batch.source.kind !== "vendor-retest") || !(row.notes || batch.notes)))
         throw new Error(location + ": retest requires a provider and evidence in notes");
       if (batch.source.kind === "vendor" && (!row.role || row.role === "self") && owner !== batch.source.publisher)
         throw new Error(
@@ -597,29 +598,60 @@ async function readJsonFiles(directory: string): Promise<InputFile[]> {
   );
 }
 
-export async function loadEvaluationScores(
-  root: string,
-  benchmarks: ReadonlyMap<string, readonly MetricDefinition[]>,
-): Promise<ScoreIndex> {
-  const benchmarkIds = z
-    .array(id)
-    .parse([...benchmarks.keys()])
-    .sort();
-  const [models, tables] = await Promise.all([
-    readJsonFiles(join(root, "content", "models")),
-    Promise.all(
-      benchmarkIds.map(async (benchmarkId) => {
-        const directory = join(
-          root,
-          "content",
-          "benchmarks",
-          benchmarkId,
-          "evaluations",
-        );
-        const files = await readJsonFiles(directory);
-        return files.map((file) => ({ ...file, benchmarkId }));
-      }),
-    ),
-  ]);
-  return projectEvaluationScores(models, tables.flat(), benchmarks);
+const reportSchema = z.strictObject({
+  id, name: label.optional(),
+  source: source.omit({ locator:true }).extend({kind:z.enum(["vendor","paper","independent","organizer"])}),
+  seriesId: id.optional(), observedAt: date.optional(),
+  tables: z.array(tableSchema.omit({source:true,tableId:true}).extend({
+    benchmarkId:id, locator:label, sameTableAs:id.optional()
+  })).nonempty()
+});
+export type Report = z.infer<typeof reportSchema>;
+
+async function readGrouped(root:string, kind:string) {
+  const directory=join(root,"content",kind);
+  const entries=await readdir(directory,{withFileTypes:true}).catch((e:NodeJS.ErrnoException)=>{
+    if(e.code==="ENOENT")return [];
+    throw e;
+  });
+  return (await Promise.all(entries.map(async entry=>{
+    if(!entry.isDirectory())throw new Error("Expected publisher directory: "+entry.name);
+    const folder=join(directory,entry.name);
+    const files=await readJsonFiles(folder);
+    if(files.length!==(await readdir(folder)).length)throw new Error("Unexpected entry in "+folder);
+    return files;
+  }))).flat();
+}
+
+export async function readReports(root:string){
+  const files=await readGrouped(root,"reports");
+  const reports=new Map<string,Report>();
+  for(const file of files){
+    const report=parseFile(reportSchema,file);
+    if(basename(file.path)!==report.id+".json"||reports.has(report.id))throw new Error("Invalid report ID: "+file.path);
+    if(!!report.observedAt!==!!report.seriesId)throw new Error("Incomplete snapshot: "+file.path);
+    reports.set(report.id,report);
+  }
+  return reports;
+}
+
+export function reportTables(report:Report){
+  return report.tables.map(({benchmarkId,locator,sameTableAs,...table})=>{
+    const vendor=report.source.kind==="vendor";
+    if(table.rows.some(r=>!r.rowId||(vendor&&!r.role))) throw new Error("Missing stable rowId or role: "+table.id);
+    if(sameTableAs&&!report.tables.some(t=>t.id===sameTableAs)) throw new Error("Missing report table: "+sameTableAs);
+    const retest=vendor&&table.rows.every(r=>r.role==="retest");
+    return {
+      benchmarkId,path:report.id+"/"+table.id+".json",
+      data:{...table,reportId:report.id,seriesId:report.seriesId,observedAt:report.observedAt,
+        ...(sameTableAs && {tableId:sameTableAs}),
+        source:{...report.source,kind:retest?"vendor-retest":report.source.kind,locator}}
+    };
+  });
+}
+
+export async function loadEvaluationScores(root:string,benchmarks:ReadonlyMap<string,readonly MetricDefinition[]>) {
+  const [models,reports]=await Promise.all([readGrouped(root,"models"),readReports(root)]);
+  const tables=[...reports.values()].flatMap(reportTables).sort((a,b)=>a.path.split("/")[1].localeCompare(b.path.split("/")[1]));
+  return {...projectEvaluationScores(models,tables,benchmarks),reports};
 }

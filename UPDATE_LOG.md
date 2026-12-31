@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 报告迁移基线与数据转换
+
+- 采用 REPORT_MIGRATION_PLAN.md。以 e246658b 为基线，将 content/models 1,618 份模型按机构归档，将 content/benchmarks 下 1,276 份 evaluations 转为 content/reports 948 份报告。按披露方、时间及原文定位保留表块，缺日期的独立保留，补稳定行号与厂商角色。scripts/evaluation-scores.ts 改为仅从新目录投影。逐行回比全部 106,830 个值、条件、备注和模型，完全一致。类型检查通过。
+
 ## 2026-12-30 · 淡化共用误差棒并仅在悬停时显示正负数值
 
 - 为减少详情图的文字和线条干扰，src/preview/ScoreErrorBar.vue 集中提供可配置的端帽宽度、描边宽度和不透明度，默认 5px、1px、65%，按实际上下界绘制的区间长度不变。src/preview/ScorePlot.vue 的横图和竖图常驻标签仅显示点值，收紧竖图留白，横图改用 SVG 描述以避免原生提示重复，悬停保留正负误差和区间。src/preview/scores.ts 缩小分数格式化的入参范围，主分数与上下界复用单位格式。tests/browser/layout.test.ts 校验两方向的点值、悬停提示、误差棒比例和 SVG 导出。未改首页、数据及存储格式。构建验证 951 页，478 项自动化测试及 3 项相关浏览器测试通过，另复核桌面深色和移动浅色截图。
