@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 补录 EvalPlus 等 10 份成绩披露日
+
+- 核对官方数据版本新增的具体模型行，Z-TTS 逐一对比原始数据，排除网页模板更新时间。
+- 涉及 content/reports 下 evalplus-humaneval-base-chat、evalplus-mbpp-base-chat、organizer-bigym-2-results、organizer-compression-bench-wasm-1、organizer-nl4opt-results、organizer-olmocr-bench-results、organizer-orbia-results、organizer-physicianbench-results、organizer-zerobench-main-results、organizer-ztts2-eval-results 的 JSON 文件。
+
 ## 2026-12-31 · 补录 DeepSeek V3 论文两表 132 行
 
 - 表 3、6 保留复测、自测与对照的来源角色，不从不完整的 DROP 尾数补值。
