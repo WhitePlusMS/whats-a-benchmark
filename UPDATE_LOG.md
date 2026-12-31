@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-30 · 补录厂商对照列和报告披露日
+
+- content/reports 下 29 份报告按首发公告、论文或成绩表提交记录补 source.publishedAt。未采用抓取日、模型发布日期或普通网页更新日推算。LiveKit 的提交日早于部分参评模型公开日，继续留空。
+- content/reports/deepseek/{deepseek-r1-0528-model-card,deepseek-v3-1-model-card,official-thu-researchmath}.json、openai/gpt-5-3-codex-release.json、moonshot-ai/kimi-k2-instruct-release.json 共增加 217 行，按证据区分自测、复测和对照，保留框架、原表位置及采样条件。
+- content/benchmarks 下 aime-2024、aime-2025、gpqa-diamond、gsm8k、math-500、mmlu、supergpqa、tau2-bench 的 benchmark.json 补原表对应指标，避免把不同采样口径混排。tests/evaluation-scores.test.ts 核对新增记录及来源分组。
+- 构建验证 869 项，3477 个静态页面，478 项单测通过。913 份报告中 312 份仍未核定准确日期。
+
 ## 2026-12-30 · 撤下无对应成绩的卡片，补入 Browser Use 两期原榜
 
 - 撤下 content/benchmarks 中 aa-speech-to-speech-index-v2-0 browser-use-bench-v2-1-1 embodiedx floras-50 ispd26-buffering-sizing lifeworld scalarflow scienceagentbench-verified vbt 共 9 个目录。官网、论文和版本记录未提供可核实的匹配汇总分。删除五张关联卡（AA 初版、Big Bench Audio、Full Duplex Bench、Speech Agent Arena、τ-Voice）指向已撤 2.0 的关系及对应文字，复核既有主张并同步 review.json。

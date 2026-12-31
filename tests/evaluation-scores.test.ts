@@ -669,7 +669,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["aime-2025", "pass@1", 270],
     ["gpqa-diamond", "pass@1", 638],
     ["healthbench", "lengthAdjusted", 48],
-    ["hle", "textAccuracy", 686],
+    ["hle", "textAccuracy", 690],
     ["ifbench", "pass@1", 452],
     ["math-500", "scoreAA", 203],
     ["mmlu-pro", "pass@1", 349],
@@ -897,7 +897,17 @@ test("preserves reported values and omits cards without score data", async () =>
   }
 
   const original = byBenchmark.get("terminal-bench-4")!.rows;
-  const regraded = byBenchmark.get("terminal-bench-4-1")!.rows;
+  const tb41 = byBenchmark.get("terminal-bench-4-1")!;
+  const regraded = tb41.rows.filter(r => tb41.batches[r.batchId].source.kind === "organizer");
+  const ds41 = tb41.rows.filter(r => tb41.batches[r.batchId].source.publisher === "DeepSeek");
+  assert.deepEqual(ds41.map(r => r.value), [61.1, 39.2]);
+  assert.equal(ds41[0].conditions?.framework, "Claude Code");
+  assert.equal(tb41.mentions?.length, 4);
+  const browser = byBenchmark.get("browser-use-bench-v2-1")!;
+  const periods = tablesFor(browser, "score");
+  assert.deepEqual(periods.map(t => t.rows.length), [9, 40]);
+  assert.equal(periods[0].rows[0].conditions?.taskCount, 196);
+  assert.ok(periods.every(t => t.rows.every(r => r.confidenceInterval)));
   assert.deepEqual(
     original.map(({ subject, conditions }) => [subject, conditions]),
     regraded.map(({ subject, conditions }) => [subject, conditions]),
