@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 补充 Fireworks SII 官网快照
+
+- content/benchmarks/fireworks-specialized-intelligence-index/benchmark.json 定义分榜主指标、质量、Elo、金额、相对质量、费用与时长。content/reports/fireworks-ai/fireworks-sii-20261230.json 对照官网 12 月 30 日 JSON 的 135 个分榜，原表 2411 行中两项 rejected tasks 无成绩，仅保留说明。2409 行共 5781 项主指标、费用和耗时，按成员隔离。沿用卡片对 12 月 11 日资料的历史说明，不将新成绩回填旧日期。
+
 ## 2026-12-30 · 报告迁移基线与数据转换
 
 - 采用 REPORT_MIGRATION_PLAN.md。以 e246658b 为基线，将 content/models 1,618 份模型按机构归档，将 content/benchmarks 下 1,276 份 evaluations 转为 content/reports 948 份报告。按披露方、时间及原文定位保留表块，缺日期的独立保留，补稳定行号与厂商角色。scripts/evaluation-scores.ts 改为仅从新目录投影。逐行回比全部 106,830 个值、条件、备注和模型，完全一致。类型检查通过。
