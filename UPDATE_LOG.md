@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-31 · 模型成绩精确跳转
+
+- scripts/score-pages.ts 传递成绩 ID。src/preview/ScoreBoard.vue 和 scoreTasks.ts 还原相应指标、原表与分项，转引及对照打开来源。ModelEvidence.vue 按批次和原始行归并未绑定对象的多个指标。
+- tests/browser/layout.test.ts 验证 FinanceMath 刷新、KOR-Bench 同行七项和手机端来源。
+
+## 2026-12-31 · 快照与矩阵校验
+
+- scripts/evaluation-scores.ts 以披露日优先、缺失时按系列和留存日去重。厂商实测约束移到原表，允许只有对照的列。scripts/content-pipeline.ts 不为纯对照生成空图。
+- tests/report-matrix.test.ts 覆盖跨期、同期镜像、已知发布日期和稀疏列。MODEL_SCORE_STANDARD.md 统一批次键和校验边界，补 Meta 示例日期。
+
 ## 2026-12-31 · 第一阶段 · 矩阵表头与刷新定位
 
 - scripts/score-matrix.ts 固定表头和首列，在窄屏优先展示两列分数。scripts/score-pages.ts 只在矩阵报告页加载定位脚本，避免浏览器刷新仅恢复外层页面、丢失表内滚动位置。tests/browser/layout.test.ts 增加连续三次刷新后表头与单元格同时可见的回归检查。
