@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-31 · 按原始披露证据整理固定报告
+
+- content/reports 中 paper-acl-60-60-results、paper-snips-nlu-results 用 ACL 原始收录的 PDF 校验值匹配；paper-openeqa-results 按 Meta 发布日核对初版表 2，paper-tvgbench-results 按 OpenReview 公开日核对表格数值。
+- google/vendor-medcalc-bench-verified-results.json 改引 12 月 3 日公告的 4 组 16 个值；撤下公告未列的 AgentEHR rare、MedQA、MedMCQA 10 行。
+- 移除 paper-snips-goo、paper-snips-chen、organizer-genebench-pro-results 三份缺对应公开日的固定报告共 36 行。前两份出版信息仅到年或月且 Chen 预印本成绩不同，第三份 PDF 的署期与模型时间冲突，未用其他载体日期代替。保留仍有来源的相关卡片。原件保存在 5eac684f。
+
 ## 2026-12-31 · 核对 240 份历史榜单快照
 
 - content/reports 下 240 份主办方和独立机构榜单新增成对 seriesId、observedAt，不改成绩和披露日期。依据原始 URL、逐表采集清单及归档值序列比对，Epoch 另核对均值与标准误转换。78 份可在 12 月 29 日核查前归档对应，161 份在 12 月 30 日逐表复核归档 d43b317b 对应，CursorBench 4.0 按原记录使用 10 月 19 日留存日期。日期表达本站可证实的留存时点，不主张首次抓取或上游发布日。
