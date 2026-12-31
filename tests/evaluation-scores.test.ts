@@ -476,8 +476,9 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(official.head.source.kind, "organizer");
   assert.equal(official.rows.length, 137);
   assert.equal(official.rows.filter(r => r.uncertainty !== undefined).length, 130);
-  assert.equal(terminal.rows.length, 224);
-  assert.equal(terminal.mentions?.length, 51);
+  const gpt55 = "openai-gpt-5-5-terminal-bench-2-2";
+  assert.deepEqual(terminal.rows.filter(r => r.batchId === gpt55).map(r => r.value), [82.7, 75.1]);
+  assert.deepEqual(terminal.mentions?.filter(r => r.batchId === gpt55).map(r => r.value), [69.4, 68.5]);
   const opus = byModel.get("claude-opus-4-5")!;
   const pilot = opus.rows.filter(r => r.benchmarkId === "terminal-bench-2");
   assert.equal(pilot.length, 13);
@@ -646,8 +647,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 125],
-    ["mbpp", "pass@1", 89],
+    ["human-eval", "pass@1", 137],
+    ["mbpp", "pass@1", 93],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -657,7 +658,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
-    ["mcp-atlas", "successRate", 18],
+    ["mcp-atlas", "successRate", 31],
     ["pipecat-stt-benchmark", "semanticWerMean", 27],
     ["libero", "average", 7],
   ] as const) {
@@ -667,7 +668,7 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const [id, metricId, count] of [
     ["aime-2025", "pass@1", 270],
-    ["gpqa-diamond", "pass@1", 638],
+    ["gpqa-diamond", "pass@1", 642],
     ["healthbench", "lengthAdjusted", 48],
     ["hle", "textAccuracy", 690],
     ["ifbench", "pass@1", 452],
@@ -684,7 +685,6 @@ test("preserves reported values and omits cards without score data", async () =>
     ["spreadsheetbench-v2-verified", [8, 5]],
     ["charades", [7, 14]],
     ["detailcaps-4870", [26, 3, 2, 7, 6]],
-    ["clinseek-bench", [9, 12]],
     ["docops", [12, 12, 10, 10, 10, 10]],
     ["embodied-first-exam", [3, 3, 1]],
     ["finch-finworkbench", [2, 2]],
@@ -772,7 +772,7 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(repo.rows), []);
   assert.deepEqual(
     tablesFor(repo, "score").map((t) => t.rows.length),
-    [2, 3, 2],
+    [1, 2, 3, 2],
   );
   const ami = byBenchmark.get("ami-meeting-corpus")!;
   assert.deepEqual(
@@ -857,7 +857,7 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   assert.deepEqual(
     rowsFor(repo, "score").map((r) => r.value),
-    [55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5],
+    [55.9, 47.2, 42.7, 36.2, 32.2, 29.4, 27.3, 20.5],
   );
   const preview = byBenchmark
     .get("livecodebench-pro")!
@@ -896,7 +896,12 @@ test("preserves reported values and omits cards without score data", async () =>
     );
   }
 
-  const original = byBenchmark.get("terminal-bench-4")!.rows;
+  const clinseek = byBenchmark.get("clinseek-bench")!;
+  const paper = clinseek.rows.filter(r => r.batchId === "paper-clinseek-bench-results");
+  assert.deepEqual(subsetOptions(paper).map(key => inSubset(paper, key).length), [9, 12]);
+  assert.equal(clinseek.rows.filter(r => r.batchId === "google-medgemma-2-clinseek-bench").length, 4);
+  const tb4 = byBenchmark.get("terminal-bench-4")!;
+  const original = tb4.rows.filter(r => tb4.batches[r.batchId].source.kind === "organizer");
   const tb41 = byBenchmark.get("terminal-bench-4-1")!;
   const regraded = tb41.rows.filter(r => tb41.batches[r.batchId].source.kind === "organizer");
   const ds41 = tb41.rows.filter(r => tb41.batches[r.batchId].source.publisher === "DeepSeek");
@@ -915,12 +920,13 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(original.length, 10);
   assert.equal(original[0].value, 64.85);
   assert.equal(regraded[0].value, 65.76);
-  const humanEval = byBenchmark.get("human-eval")!.rows;
+  const evalPlus = (id: string) => byBenchmark.get(id)!.rows.filter(r => r.batchId.startsWith("evalplus-"));
+  const humanEval = evalPlus("human-eval");
   for (const [id, chat, completion] of [
     ["human-eval", 80, 45],
     ["mbpp", 67, 22],
   ] as const) {
-    const rows = byBenchmark.get(id)!.rows;
+    const rows = evalPlus(id);
     assert.equal(rows.length, chat + completion);
     assert.equal(
       rows.filter((r) => r.conditions?.subset === "chat").length,
@@ -944,7 +950,7 @@ test("preserves reported values and omits cards without score data", async () =>
     byBenchmark.get("fleurs")?.rows[0].subject.kind,
     "reported-label",
   );
-  assert.equal(byBenchmark.get("mbpp")?.rows[0].value, 95.5);
+  assert.equal(evalPlus("mbpp")[0].value, 95.5);
 
   const llama = byModel.get("llama-3-1-70b-instruct");
   assert.ok(llama);

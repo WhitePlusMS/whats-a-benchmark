@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 区分同名成绩表并按来源校验
+
+- src/preview/scores.ts 在同名时优先区分来源角色，再区分原表定位或不同配置，避免同一份报告多个表块在选择器中重名。tests/evaluation-scores.test.ts 分开断言 Terminal-Bench 实测与引用、EvalPlus 和 ClinSeek 原表范围，核对新增原表后各分项数值。38 项成绩测试通过。
+
 ## 2026-12-31 · 补录三份动态发布页并复核日期冲突
 
 - Qwen4-Max 官网标值图、Qwen3.5 原表和 GLM-5.1 共增 241 行。GLM-5.1 原脚注明确非星号 HLE 为纯文本，31 和 52.3 改归 textAccuracy，分数不变。Z-TTS 快照 12 月 18 日早于 ZONOS3-Small 模型档案的 12 月 22 日，撤回该日期，保留待核。

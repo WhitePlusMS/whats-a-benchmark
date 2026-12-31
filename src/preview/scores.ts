@@ -59,10 +59,22 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
     const initial = initialSubset(rows, subsets);
     return { id, label, head, subsets, initial, rows: ordered(rows) };
   });
-  const labels = entries.map(e => e.label);
+  const labels = new Map<string, typeof entries>();
   for (const entry of entries) {
-    if (labels.indexOf(entry.label) !== labels.lastIndexOf(entry.label))
-      entry.label += " · " + roles[entry.head.source.kind];
+    const group = labels.get(entry.label);
+    if (group) group.push(entry);
+    else labels.set(entry.label, [entry]);
+  }
+  for (const group of labels.values()) {
+    if (group.length === 1) continue;
+    const details = group.map(({ head }) => [
+      roles[head.source.kind], head.source.locator, head.conditions?.configuration?.join(" · "),
+    ]);
+    const column = [0, 1, 2].find(i => details.every(row => row[i]) &&
+      new Set(details.map(row => row[i])).size === group.length);
+    group.forEach((entry, i) => {
+      entry.label += " · " + (column === undefined ? entry.head.source.locator + " #" + (i + 1) : details[i][column]);
+    });
   }
   // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
   function order({ id, head }: typeof entries[number]) {
