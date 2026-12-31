@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · Yi 版本复核
+
+- content/reports/01-ai/yi-1-5-release.json 撤回未注明版本的 AlignBench 与 AGIEval 两个表块。AlignBench 首发图早于站内 v1.1，AGIEval 也未确认 v1.1，避免按名称推断。
+
 ## 2026-12-31 · 第一阶段 · Qwen2 和 Qwen2.5 小模型
 
 - content/reports/qwen 新增两份首发博客的小模型 Base 与 Instruct 表。横线跳过，旧代及竞品只作对照；未明示子集或版本的 GPQA、TruthfulQA 等暂缓。content/models/qwen 中两代 0.5B 和 1.5B 共八份档案按发布博客补日期与链接。
