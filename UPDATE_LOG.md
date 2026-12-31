@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · 跨评测共表规范
+
+- MODEL_SCORE_STANDARD.md 升级至 V2.1，约定单榜表与矩阵的适用范围、条件、原图分组、空值、列 ID 和批次引用。模型仍限五字段。
+- MODEL_RELEASE_AUDIT_PLAN.md 同步列定位与原图直链规则。以 81fed49c 的 916 份报告、1,693 个批次、114,785 个值为迁移核对基线，本提交仅变更文档。
+
 ## 2026-12-31 · 第一阶段 · UI-TARS v1
 
 - content/reports/bytedance/ui-tars-v1-release.json 按 2025-01-21 固定 README 录入 ScreenSpot Pro 总均值与全部 20 个分项、OSWorld 有值列。保留步数及 SFT、DPO 原名，不把多模态 Mind2Web 关联至原版。
