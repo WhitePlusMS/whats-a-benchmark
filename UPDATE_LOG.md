@@ -1,5 +1,17 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段 · 按权重记录补日期
+
+- 以 PR #198 的 a172a5e2 为基线，仅查上一轮缺日的 89 个模型。按用户确定的新规则，查到具体版本公开记录就保留该日。补齐 80 个模型，第二阶段 310 个模型中有日期的从 221 增至 301，其中本轮 68 个是权重记录。成绩值、披露日期、模型 ID 和报告角色均未改动。
+- MODEL_SCORE_STANDARD.md 第 2、3 节和 MODEL_RELEASE_AUDIT_PLAN.md 统一日期优先级。scripts/evaluation-scores.ts 按固定版本链接识别日期依据，scripts/score-pages.ts 在模型页上标明权重上传或公开下载。保留模型五字段，链接直达具体提交或对应版本的文件树。仅保存链接和日期。
+- 原作者论文可能早于公开权重。content/reports/vis-nlp/chartinstruct-report.json 和 content/reports/herimor/voxtream3-seed-tts-eval.json 各为 3 行增加作者模型卡与原文对应的说明。scripts/evaluation-scores.ts 对这类论文要求固定权重链接和行内同版依据，已有正式公告的日期约束不变。tests/evaluation-scores.test.ts 覆盖固定链接、普通分支、非官方域名、缺失证据和独立测评的拒绝路径。
+- 修改范围为以下 content/models/<机构>/<id>.json，逐项同步 releaseDate、releaseUrl。Hugging Face 按 UTC 核对提交文件名、大小和分片。Fibo-2.0-dev 的完整提交历史需要登录，以公开固定文件树中两片 transformer 权重共同标注的上传日为据。MS-CLAP 按 2022 版权重上传日记录。VGGish、YAMNet、AST 使用原作者仓库首次公开该版权重下载的提交。
+  - Hugging Face 权重上传（65）包括 muq-mulan-large、youtu-parsing-omni、youtu-parsing、qwen2-5-14b-instruct-awq、codet5p-16b、codet5p-2b、codet5p-6b、audio-flamingo-2、msclap-2022、multilingual-e5-base、multilingual-e5-large-instruct、multilingual-e5-large、multilingual-e5-small、speecht5-tts、wavlm-large、hubert-base-ls960、wav2vec2-lv-60-espeak-cv-ft、granite-timeseries-flowstate-r1、xwincoder-34b、xdan-l1-chat-rl-v1、whiterabbitneo-33b-v1、chartgemma-3b、chartinstruct-llama2-7b、tower-plus-9b、swe-llama-13b、swe-llama-7b、all-minilm-l12-v2、all-minilm-l6-v2、all-mpnet-base-v2、labse、pplx-decider-flash-v1-2、hermes-2-theta-llama-3-70b、kairos-50m、clap-htsat-fused、clap-htsat-unfused、larger-clap-general、larger-clap-music-and-speech、magicoder-s-cl-7b、magicoder-s-ds-6-7b、zwz-8b、lerobot-diffusion-pusht、e5-omni-3b、e5-omni-7b、ovis2-6-30b-a3b、ovisocr2、molmoweb2-27b-stage-1、molmoweb2-27b-stage-2、molmoweb2-2b-stage-1、molmoweb2-2b-stage-2、molmoweb2-4b-stage-1、molmoweb2-4b-stage-2、molmoweb2-9b-stage-1、molmoweb2-9b-stage-2、zyte-1b、sundial-base-128m、pym-studio-gpt-1-project-gutenberg、openvoice-v2、visiontspp、voxtream3、flux-2-dev-turbo、dolphin-2-6-mixtral-8x7b、fibo-2-0-dev、mistralhermes-codepro-7b-v1、artigenz-coder-ds-6-7b、openhermes-2-5-code-290k-13b。
+  - 官方发布或上市（12）包括 dreamina-seedance-2-6、sonar-reasoning、moss-tts-2-0-pro-preview、grok-imagine-video-1-5-lite、grok-imagine-video-1-5、bach-1-0-pro、p-image-edit、p-video-2-pro、luma-uni-1-max、luma-uni-1、flux-2-flash、deepgram-think-fast。
+  - GitHub 公开下载（3）包括 vggish、yamnet、ast-finetuned-audioset-10-10-0-4593。
+- Luma Uni-1 采用 3 月 23 日上线公告。Max 采用官方文件第 1.2 节的欧盟上市日 5 月 21 日，全球首发日未确认。Dreamina Seedance 2.6 依据 BytePlus 海外 API 上线通知。其余官方日期分别取厂商原帖或发布博客。
+- 仍缺 9 个。Minerva 8B、62B、540B 未发现官方权重公开记录。Dreamina Seedance 2.5 Flash 仅查到预告。Krea 2 Large、Medium 和 MiniMax Speech 2.8 HD、Turbo 缺逐版本上线依据。Recraft V4.1 Utility Pro 只有相对时间。未从论文、预告或后续文章倒推。
+
 ## 2026-12-31 · 第二阶段第三轮 · 110 个模型原始记录复核
 
 - 以 PR #198 的 5e0c2198 为基准，按第二轮剩余的 110 个 ID 分四组回查（15、21、38、36）。更新 27 份模型档案，补日期 21 个，其余 6 个仅细化来源。89 个仍缺可核实的日级记录，保留已有身份和可追溯成绩。仓库首次提交、权重上传、系列发布日期和论文日期分别判断。没有保存网页、图片或 PDF。
