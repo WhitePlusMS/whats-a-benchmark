@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 合并已核定的同一版本原表
+
+- content/reports 下 Arena、Artificial Analysis、Databricks、DeepSeek、FLORES-200、Harvey、Jiacheng Sang、Microsoft、PyM Studio、StepFun、Terminal-Bench、Zhanxun Liu 共 58 个输入文件按 16 份同版原始材料合并。保留每张表的 ID、原始路径定位、行、来源和指标。只有站点地址相同的动态数据未合并。
+- 重跑基线逐项对账，106830 个旧值都能追溯。当前 911 份报告、1428 表块、53724 行、111723 项数值，868 张卡有分。341 份未确认披露日，含两份仅有观察日的官网榜。上一轮 48 项浏览器回归通过。
+- 待核 9 张。ScienceAgentBench Verified、Browser Use 2.1.1、AA Speech-to-Speech 2.0 缺版本一致证据。ScalarFlow 的 AutoSim 表 2 是实验设置，FLORAS-50 未取到完整结果，LifeWorld 与 VBT 缺独立汇总。ISPD 2026 只核到获奖名单，EmbodiedX 记录为零社区提交。
+
 ## 2026-12-30 · 统一成绩索引与静态详情
 
 - content/reports 下 terminal-bench、anthropic、deepseek、openai 新增 4 份报告 271 行，content/models/deepseek 补 Flash 0424。官网榜 137 行中 130 行附误差。Vals 与 Frontier Memory 报告补 1266 处误差，7 张卡片的 benchmark.json 及 Epoch 报告将 1159 个标准误并到对应均分。
