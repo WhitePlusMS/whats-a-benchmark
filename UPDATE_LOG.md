@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段第二轮 · 模型日期与原表回查
+
+- 在 PR #198 的 6f300b7a 上按首轮 310 个固定 ID 重算。已有 169 个正式发布日期，缺日期 141 个（15、29、51、46），纠正此前口头误报的 151。链接、文件创建日、模型后缀和系列公告不能单独证明具体版本的发布日期。
+- 修改 content/models/ 下 33 份档案。bytedance 的两个 Dreamina 版本改用产品直链，已证实型号，未从后缀推日。其余 31 份补正式发布日期和对应入口，分布在 ai-singapore、ai2、amap-cvlab、boson-ai、cartesia、coqui、datalab、elevenlabs、fish-audio、google、hugging-face、ideogram、kingdomai、klingai、meta、microsoft、nanonets、salesforce、utter 和 uukuguy。Phi-3.5 Mini 与 MoE 采用 8 月 22 日微软明确点名的正式公告日，权重已有更早讨论。HuBERT Base LS960 和 MiniMax Speech 2.8 两个变体的证据未到具体版本，撤回候选日期。没有剔除可核实身份和原表的模型。
+- content/reports/ 中新增 16 份报告。deepseek/deepseek-vl2-paper、llava/llava-onevision-paper、llava/llava-video-paper、opengvlab/internvl25-paper、qwen/qwen2-vl-paper、qwen/qwen-image-paper 对齐图文、视频与生成评测的原始行列。区分字幕、测试集、训练阶段和 RL 变体。tencent/youtu-parsing-paper 与 youtu-parsing-omni-paper、lighton/lightonocr-2-olmocr、doctron/ocrverse-omnidocbench-v15 保留版本、总分和原报误差，榜单引用不重计为实测。ai2/ai2-tulu-3-card、baichuan/baichuan-omni-1-5-report、bigcode/bigcode-starcoder2-instruct-release、microsoft/microsoft-phi-35-release、mistral/mistral-codestral-22b-release、utter/eurollm-22b-2512-english 记录原表角色、条件与覆盖范围。
+- 同目录修订 8 份报告。amap-cvlab/abot-ocr-technical-report、datalab/surya-ocr-2-5-card 补提前披露依据。moonshot-ai/kimi-vl-paper 补 Video-MME 两种字幕条件。deepseek/deepseek-coder-v2-paper 补表 3 的 Python 列，依 §4.1 区分自测和复测。inclusionai/ming-lite-omni-image-card 与 ming-lite-omni-ocr-report 区分模型卡及论文，避免重复。lai-wei/paper-zoombench-results、shengbang-tong/paper-cv-bench-results 补查原表。
+- 原表净增 1,347 个值，含 331 个自测、9 个复测、12 个独立论文实测和 995 个对照。310 个模型中实测由 1,087 增至 1,268，对照由 49 增至 94。28 个模型增加实测，另 12 个只增加对照。已核实发布日期 200 个，仍缺 110 个。既有成绩键、值、关联对象、角色、指标与条件不变。所有编号和来源见 PR 核查记录。未新增原图、PDF、网页副本或手写前端索引。
 ## 2026-12-31 · 第二阶段 · 逐项核查与前端回查
 
 - content/models 下 anthropic、moonshot-ai、mistral 核对首发入口。content/reports 下 hugging-face/vendor-pusht-results.json 改引实际含 500 轮及四个值的首版，bigcode、bud-ecosystem、google 分开不同论文与补充披露。
