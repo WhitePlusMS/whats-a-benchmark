@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 单榜模型原表复查
+
+- content/reports/carlos-e-jimenez/paper-swe-bench-results.json 保留原表 10 行，补表 6、7、15 的 Oracle、年份和仓库分项 73 值。SWE-Llama 7B 和 13B 各从 2 行增至 16 行，按原表列序分别核对 psf/requests 为 18.18 和 13.64，仍属同一评测。
+- content/reports/cohere/aya-101-paper.json 补表 7、8 的 FLORES-200 双向 spBLEU 10 值。Tiny Aya 的 chrF 未混入 chrF++。
+- content/reports/mplug/mplug-owl3-paper.json 补表 5、6 中 Video-MME 和 BLINK 的 2 个自测及 11 个对照值。未推断 TextVQA 划分和 POPE 指标。
+- 生成前端索引并逐项比对 96 个新增值，核对阶段内关联模型索引，成绩测试 42 项通过。固定 310 个模型中单榜 62 → 60，缺厂商自测 193 → 191，去重 196 → 194。仅保存来源链接。
+
 ## 2026-12-31 · 第二阶段 · Ovis 官方图表复核
 
 - content/reports/ath-maas/ 下的 ovis1-6-gemma2-9b-performance.json、ovis1-6-llama3-2-3b-performance.json、ovis2-6-30b-a3b-performance.json 分别保留 36、20、70 个值，合计 22 个自测、104 个对照。1.6 保留提前披露说明，2.6 采用 2 月 24 日修订图，未混入早期图。
