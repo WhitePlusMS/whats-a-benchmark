@@ -1,13 +1,26 @@
 import assert from "node:assert/strict";
-import { glob, readdir, readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { inSubset, metricsFor, rowsFor, subsetOptions } from "../src/preview/scores";
 import {
-  loadEvaluationScores,
+  inSubset,
+  reportDate,
+  metricsFor,
+  rowsFor,
+  subsetOptions,
+  tablesFor,
+} from "../src/preview/scores";
+import {
+  loadEvaluationScores, reportTables, readReports,
   projectEvaluationScores,
 } from "../scripts/evaluation-scores";
+test("快照留存日与披露日分开标注", () => {
+  const observedAt = "2026-12-30";
+  assert.equal(reportDate({ source: {}, observedAt }), "快照留存于 2026-12-30");
+  assert.equal(reportDate({ source: { publishedAt: "2026-10-29" }, observedAt }), "发布于 2026-10-29");
+  assert.equal(reportDate({ source: {} }), "");
+});
 const model = {
   id: "m",
   name: "Model",
@@ -50,6 +63,162 @@ function project(data: unknown = table, m: unknown = model) {
     definitions,
   );
 }
+test("按模型找跨报告记录，引用与对照不计作实测，调换行序不改变成绩键", () => {
+  const own = { ...row, rowId: "own", role: "self" };
+  const other = { ...own, modelId: "other", rowId: "other" };
+  const ref = { ...own, role: "cited", cites: { batchId: "scores", rowId: "own" } };
+  function run(rows: unknown[]) {
+    return projectEvaluationScores(
+      [{ data: model, path: "m.json" }, { data: { ...model, id: "other", publisher: "Other" }, path: "other.json" }],
+      [input({ ...table, id: "report", source: { ...source, publisher: "Other" }, rows }, "report.json"),
+        input({ ...table, rows: [own] })], definitions);
+  }
+  const a = run([ref, other]);
+  const b = run([other, ref]);
+  const m = a.byModel.get("m")!;
+  assert.deepEqual(m, b.byModel.get("m"));
+  assert.deepEqual(m.rows.map(r => r.id), ["scores/own/pass@1"]);
+  assert.equal(m.mentions?.[0].id, "report/own/pass@1");
+  assert.equal(m.mentions?.[0].comparisonGroup, undefined);
+  assert.equal(a.byBenchmark.get("task")!.rows.length, 2);
+  assert.equal(run([other, { ...own, role: "comparison" }]).byModel.get("m")!.mentions?.length, 1);
+  assert.equal(run([other, { ...own, role: "retest", notes: "Table 1 *" }]).byModel.get("m")!.rows.length, 2);
+  for (const invalid of [own, { ...ref, rowId: undefined }, { ...ref, cites: undefined },
+    { ...ref, cites: { batchId: "scores", rowId: "missing" } },
+    { ...ref, values: { "pass@1": 1 } }, { ...ref, modelId: "other" },
+    { ...ref, conditions: { effort: "low" } }, { ...own, role: "retest" }])
+    assert.throws(() => run([other, invalid]));
+});
+
+test("配置按短语集合比较，表级与行级不覆盖", () => {
+  const config = (...configuration: string[]) => ({
+    ...row,
+    conditions: { configuration },
+  });
+  for (const invalid of [[], [" "], ["v2", " v2 "]])
+    assert.throws(() => project({ ...table, rows: [config(...invalid)] }));
+  assert.throws(
+    () =>
+      project({
+        ...table,
+        conditions: { configuration: ["v2"] },
+        rows: [config("v2")],
+      }),
+    /conflicting/,
+  );
+  assert.throws(
+    () =>
+      project({
+        ...table,
+        rows: [config("v2", " 4-bit"), config("4-bit", "v2")],
+      }),
+    /duplicate measurement/,
+  );
+  assert.equal(
+    project({ ...table, rows: [config("a · b"), config("b", "a")] }).byModel
+      .size,
+    1,
+  );
+});
+test("独立运行必须能逐次区分，缺号的单条照常通过", () => {
+  const a = { ...row, runId: "A" },
+    b = { ...row, runId: "B", values: { "pass@1": 2 } };
+  for (const rows of [
+    [a, row],
+    [row, a],
+    [a, { ...b, runId: "A" }],
+  ])
+    assert.throws(() => project({ ...table, rows }), /duplicate measurement/);
+  const scores = project({ ...table, rows: [a, b] }).byBenchmark.get(
+    "task",
+  )!.rows;
+  assert.deepEqual(
+    scores.map((r) => r.runId),
+    ["A", "B"],
+  );
+  assert.equal(scores[0].comparisonGroup, scores[1].comparisonGroup);
+  assert.equal(project().byBenchmark.get("task")!.rows[0].runId, undefined);
+});
+test("复测需要显式指向同一卡片的同一原表", () => {
+  const retest = {
+    ...table,
+    id: "retest",
+    tableId: "scores",
+    source: { ...source, kind: "vendor-retest" },
+    notes: "self-evaluated",
+    rows: [
+      { subject: { kind: "method", name: "baseline" }, values: row.values },
+    ],
+  };
+  const pair = (patch: Record<string, unknown>) =>
+    projectEvaluationScores(
+      [{ data: model, path: "m.json" }],
+      [input({ ...retest, ...patch }, "retest.json"), input()],
+      definitions,
+    );
+  assert.equal(pair({}).byBenchmark.get("task")?.rows.length, 2);
+  for (const patch of [
+    { tableId: "missing" },
+    { tableId: "retest" },
+    { conditions: { samples: 4 } },
+    { source: { ...retest.source, locator: "Table 2" } },
+    { source: { ...retest.source, publishedAt: "2024-03-02" } },
+  ])
+    assert.throws(() => pair(patch), /invalid tableId/);
+});
+test("原榜复用不新增测量，不继承原榜名次或误差", () => {
+  const original = {
+    ...table,
+    rows: [
+      {
+        ...row,
+        rowId: "base",
+        values: { "pass@1": { value: 0, rank: 1, uncertainty: 0.2 } },
+      },
+    ],
+  };
+  const reuse = {
+    from: "scores",
+    rowId: "base",
+    position: 1,
+    metric: "pass@1",
+  };
+  const run = (change: Record<string, unknown> = {}, refs = [reuse]) =>
+    projectEvaluationScores(
+      [{ path: "m.json", data: model }],
+      [
+        input(
+          {
+            ...table,
+            id: "later",
+            source: { ...source, publishedAt: "2024-03-02" },
+            rows: [{ ...row, conditions: { effort: "low" } }],
+            reused: refs,
+            ...change,
+          },
+          "later.json",
+        ),
+        input(original),
+      ],
+      definitions,
+    );
+  const result = run();
+  const projected = result.byBenchmark.get("task")!.replays![0];
+  assert.equal(projected.value, 0);
+  assert.equal(projected.rank, undefined);
+  assert.equal(projected.uncertainty, undefined);
+  assert.equal(result.byModel.get("m")!.rows.length, 2);
+  for (const patch of [
+    { from: "later" },
+    { rowId: "missing" },
+    { metric: "mixed" },
+    { position: 3 },
+  ]) {
+    assert.throws(() => run({}, [{ ...reuse, ...patch }]), /invalid reuse/);
+  }
+  assert.throws(() => run({}, [reuse, reuse]), /invalid reuse/);
+  assert.throws(() => run({ conditions: { samples: 5 } }), /invalid reuse/);
+});
 test("插入错误可使识别错误率超过百分之百，仍禁止负值", () => {
   function result(unit: string, value: number) {
     return projectEvaluationScores(
@@ -240,8 +409,11 @@ test("checks identifiers, complete metrics, duplicate and mirrored disclosures",
 });
 
 test("同一模型的不同上下文分组，改写来源或调整配置顺序不产生新测量", () => {
-  const wide = { ...row, notes: "配置 1M context；配置 v2" };
-  const narrow = { ...row, notes: "配置 272k context；配置 v2" };
+  const wide = { ...row, conditions: { configuration: ["1M context", "v2"] } };
+  const narrow = {
+    ...row,
+    conditions: { configuration: ["272k context", "v2"] },
+  };
   const rows = project({ ...table, rows: [wide, narrow] }).byBenchmark.get(
     "task",
   )!.rows;
@@ -252,13 +424,21 @@ test("同一模型的不同上下文分组，改写来源或调整配置顺序�
         ...table,
         rows: [
           wide,
-          { ...row, notes: "原表 A；配置 v2；配置 1M context；配置 v2" },
+          {
+            ...row,
+            conditions: { configuration: ["v2", "1M context"] },
+            notes: "原表 A",
+          },
         ],
       }),
     /duplicate measurement/,
   );
   assert.throws(
-    () => project({ ...table, rows: [row, { ...row, notes: "原表 B" }] }),
+    () =>
+      project({
+        ...table,
+        rows: [row, { ...row, notes: "原表 B；配置 不参与身份" }],
+      }),
     /duplicate measurement/,
   );
 });
@@ -285,16 +465,54 @@ test("preserves reported values and omits cards without score data", async () =>
         }),
     ),
   );
-  const files = new Map<string, string[]>();
-  for await (const name of glob("*/evaluations/*.json", {
-    cwd: benchmarkDirectory,
-  })) {
-    const id = name.split(/[\\/]/)[0];
-    const list = files.get(id) ?? [];
-    list.push(name);
-    files.set(id, list);
+  const files = new Map<string, ReturnType<typeof reportTables>>();
+  for (const report of (await readReports(root)).values()) {
+    for (const file of reportTables(report)) {
+      const list = files.get(file.benchmarkId) ?? [];
+      list.push(file);
+      files.set(file.benchmarkId, list);
+    }
   }
   const { byBenchmark, byModel } = await loadEvaluationScores(root, benchmarks);
+  const fireworks = byBenchmark.get("fireworks-specialized-intelligence-index")!;
+  assert.equal(Object.keys(fireworks.batches).length, 135);
+  assert.equal(fireworks.rows.length, 5781);
+  assert.equal(fireworks.rows.filter(row => row.rank).length, 2409);
+  const terminal = byBenchmark.get("terminal-bench-2")!;
+  const official = tablesFor(terminal, "resolution")[0];
+  assert.equal(official.head.source.kind, "organizer");
+  assert.equal(official.rows.length, 137);
+  assert.equal(official.rows.filter(r => r.uncertainty !== undefined).length, 130);
+  const gpt55 = "openai-gpt-5-5-terminal-bench-2-2";
+  assert.deepEqual(terminal.rows.filter(r => r.batchId === gpt55).map(r => r.value), [82.7, 75.1]);
+  assert.deepEqual(terminal.mentions?.filter(r => r.batchId === gpt55).map(r => r.value), [69.4, 68.5]);
+  const opus = byModel.get("claude-opus-4-5")!;
+  const pilot = opus.rows.filter(r => r.benchmarkId === "terminal-bench-2");
+  assert.equal(pilot.length, 13);
+  assert.deepEqual(pilot.filter(r => !terminal.batches[r.batchId].seriesId).map(r => r.value).sort((a,b) => a-b), [51.9, 52.1, 57.8, 57.8, 59.3]);
+  assert.equal(opus.mentions?.filter(r => r.benchmarkId === "terminal-bench-2").length, 5);
+  assert.ok(terminal.rows.every(r => !/\/\d+\//.test(r.id)));
+  const points = byBenchmark.get("aa-agentperf")!.rows;
+  assert.equal(points.length, 2612);
+  assert.ok(
+    points.every(
+      (r) =>
+        r.notes?.includes("点位 ID ") &&
+        !r.runId &&
+        !r.conditions?.configuration,
+    ),
+  );
+  const runs = byBenchmark
+    .get("swe-bench-verified")!
+    .rows.filter((r) => r.runId);
+  assert.deepEqual(
+    runs.map((r) => [r.runId, r.metricId, r.value]),
+    [
+      ["YoHtZpMNdsRE6qdj2K4Ucj", "epochMean", 67.97520661157024],
+      ["G5hTYKeE5buuWzwRQK7EgS", "epochMean", 65.9090909090909],
+    ],
+  );
+  assert.ok(runs.every((r) => r.notes?.includes("运行 ID " + r.runId)));
   assert.equal(byBenchmark.get("aider-polyglot")?.primaryMetricId, "accuracy");
   assert.equal(byBenchmark.get("fleurs")?.primaryMetricId, "wer");
   const retrieval = byBenchmark.get("rteb")!;
@@ -308,12 +526,23 @@ test("preserves reported values and omits cards without score data", async () =>
         r.conditions?.subset === subset &&
         r.metricId === "ndcg",
     );
-    assert.deepEqual(rows.map((r) => r.value), values);
+    assert.deepEqual(
+      rows.map((r) => r.value),
+      values,
+    );
     assert.ok(rows.every((r) => r.subject.kind === "model"));
   }
   const linked = new Set<string>();
   for (const id of files.keys()) assert.ok(byBenchmark.has(id), id);
-  for (const [id, { rows, batches }] of byBenchmark) {
+  for (const [id, { rows, batches, mentions = [] }] of byBenchmark) {
+    for (const record of mentions) {
+      assert.ok(record.role === "comparison" || record.role === "cited");
+      if (record.subject.kind === "model") {
+        const reverse = byModel.get(record.subject.modelId)!;
+        assert.deepEqual(reverse.mentions?.find(r => r.id === record.id), record);
+        assert.ok(!reverse.rows.some(r => r.id === record.id));
+      }
+    }
     for (const row of rows) {
       const batch = batches[row.batchId];
       assert.equal(batch.benchmarkId, id);
@@ -336,29 +565,27 @@ test("preserves reported values and omits cards without score data", async () =>
       assert.deepEqual(reverse.batches[row.batchId], batch);
       linked.add(row.id);
     }
-    const tableNames = (files.get(id) ?? []).sort();
+    const tableNames = (files.get(id) ?? []).sort((a,b)=>a.data.id + ".json" < b.data.id + ".json" ? -1 : a.data.id === b.data.id ? 0 : 1);
     const tables = await Promise.all(
-      tableNames.map(async (name) => {
-        const table: {
-          id: string;
-          source: { url: string; locator: string };
-          rows: {
-            modelId?: string;
-            values: Record<string, number | { value: number }>;
-          }[];
-        } = JSON.parse(await readFile(join(benchmarkDirectory, name), "utf8"));
+      tableNames.map(async ({data: table, path:name}) => {
         assert.deepEqual(batches[table.id].source, table.source, name);
+        const references = table.rows.filter(r => r.role === "comparison" || r.role === "cited");
+        assert.deepEqual(mentions.filter(r => r.batchId === table.id).map(r => [
+          r.subject.kind === "model" ? r.subject.modelId : undefined, r.metricId, r.value,
+        ]), references.flatMap(r => Object.entries(r.values).map(([key, v]) =>
+          ["modelId" in r ? r.modelId : undefined, key, typeof v === "number" ? v : v.value])), name);
+        const measured = table.rows.filter(r => !references.includes(r));
         const actual = rows.filter((row) => row.batchId === table.id);
         assert.deepEqual(
           actual.map((row) =>
             row.subject.kind === "model" ? row.subject.modelId : undefined,
           ),
-          table.rows.flatMap((row) =>
-            Object.keys(row.values).map(() => row.modelId),
+          measured.flatMap((row) =>
+            Object.keys(row.values).map(() => "modelId" in row ? row.modelId : undefined),
           ),
           name,
         );
-        return table;
+        return { ...table, rows: measured };
       }),
     );
     assert.deepEqual(
@@ -411,7 +638,9 @@ test("preserves reported values and omits cards without score data", async () =>
   const live = byBenchmark.get("livecodebench")!.rows;
   assert.ok(live.length >= 28 && live.every((r) => r.subject.provider));
   const flash = live.find(
-    (r) => r.subject.kind === "model" && r.subject.modelId === "gemini-2-5-flash-preview-04-17",
+    (r) =>
+      r.subject.kind === "model" &&
+      r.subject.modelId === "gemini-2-5-flash-preview-04-17",
   );
   assert.equal(flash?.subject.provider, "Google");
   assert.equal(flash.value, 75.07109);
@@ -425,8 +654,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 125],
-    ["mbpp", "pass@1", 89],
+    ["human-eval", "pass@1", 137],
+    ["mbpp", "pass@1", 93],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -436,7 +665,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
-    ["mcp-atlas", "successRate", 12],
+    ["mcp-atlas", "successRate", 31],
     ["pipecat-stt-benchmark", "semanticWerMean", 27],
     ["libero", "average", 7],
   ] as const) {
@@ -446,9 +675,9 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const [id, metricId, count] of [
     ["aime-2025", "pass@1", 270],
-    ["gpqa-diamond", "pass@1", 632],
+    ["gpqa-diamond", "pass@1", 642],
     ["healthbench", "lengthAdjusted", 48],
-    ["hle", "textAccuracy", 686],
+    ["hle", "textAccuracy", 690],
     ["ifbench", "pass@1", 452],
     ["math-500", "scoreAA", 203],
     ["mmlu-pro", "pass@1", 349],
@@ -463,7 +692,6 @@ test("preserves reported values and omits cards without score data", async () =>
     ["spreadsheetbench-v2-verified", [8, 5]],
     ["charades", [7, 14]],
     ["detailcaps-4870", [26, 3, 2, 7, 6]],
-    ["clinseek-bench", [9, 12]],
     ["docops", [12, 12, 10, 10, 10, 10]],
     ["embodied-first-exam", [3, 3, 1]],
     ["finch-finworkbench", [2, 2]],
@@ -482,7 +710,11 @@ test("preserves reported values and omits cards without score data", async () =>
     const entries = sheet.rows.filter((row) => row.metricId === metric);
     const options = subsetOptions(entries);
     assert.ok(!options.includes(""), id);
-    assert.deepEqual(options.map((key) => inSubset(entries, key).length), sizes, id);
+    assert.deepEqual(
+      options.map((key) => inSubset(entries, key).length),
+      sizes,
+      id,
+    );
   }
   const docops = rowsFor(byBenchmark.get("docops")!, "success");
   for (const [model, framework, enabled, disabled] of [
@@ -493,19 +725,40 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.equal(inSubset(pair, framework + " · w/ Skill")[0].value, enabled);
     assert.equal(inSubset(pair, framework + " · w/o Skill")[0].value, disabled);
   }
-  assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), ["Public", "Private"]);
-  assert.equal(subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length, 9);
+  assert.deepEqual(subsetOptions(byBenchmark.get("agentharm")!.rows), [
+    "Public",
+    "Private",
+  ]);
+  assert.equal(
+    subsetOptions(byBenchmark.get("martian-code-review-bench")!.rows).length,
+    9,
+  );
   const competition = byBenchmark.get("smt-comp")!;
   assert.equal(subsetOptions(rowsFor(competition, "winner")).length, 5);
-  assert.ok(inSubset(rowsFor(competition, "contribution"),
-    "incremental · 2026 · Parallel Performance").length > 1);
-  const earth = byBenchmark.get("earth-bench")!.rows.filter((r) => r.metricId === "accuracy");
-  assert.deepEqual(subsetOptions(earth).slice(0, 2), ["Auto-Planning", "Instruction-Following"]);
-  assert.equal(metricsFor(byBenchmark.get("scicode")!)[0].metricId, "subproblemPass@1");
+  assert.ok(
+    inSubset(
+      rowsFor(competition, "contribution"),
+      "incremental · 2026 · Parallel Performance",
+    ).length > 1,
+  );
+  const earth = byBenchmark
+    .get("earth-bench")!
+    .rows.filter((r) => r.metricId === "accuracy");
+  assert.deepEqual(subsetOptions(earth).slice(0, 2), [
+    "Auto-Planning",
+    "Instruction-Following",
+  ]);
+  assert.equal(
+    metricsFor(byBenchmark.get("scicode")!)[0].metricId,
+    "subproblemPass@1",
+  );
   const humanoid = rowsFor(byBenchmark.get("humanoidbench")!, "average");
   assert.equal(inSubset(humanoid, "walk").length, 3);
   assert.equal(subsetOptions(byBenchmark.get("locomo")!.rows).length, 2);
-  assert.equal(subsetOptions(byBenchmark.get("sierra-mu-bench")!.rows)[0], "overall");
+  assert.equal(
+    subsetOptions(byBenchmark.get("sierra-mu-bench")!.rows)[0],
+    "overall",
+  );
   const maze = byBenchmark.get("mazebench")!.rows;
   assert.deepEqual(subsetOptions(maze), ["ASCII · Tools", "ASCII · No tools"]);
   const ztts = rowsFor(byBenchmark.get("ztts2-eval")!, "wer");
@@ -524,6 +777,43 @@ test("preserves reported values and omits cards without score data", async () =>
   const repo = byBenchmark.get("nl2repo-bench")!;
   assert.equal(metricsFor(repo).length, 1);
   assert.deepEqual(subsetOptions(repo.rows), []);
+  assert.deepEqual(
+    tablesFor(repo, "score").map((t) => t.rows.length),
+    [1, 2, 3, 2],
+  );
+  const ami = byBenchmark.get("ami-meeting-corpus")!;
+  assert.deepEqual(
+    tablesFor(ami, ami.rows[0].metricId).map((t) => t.rows.length),
+    [91, 20, 48],
+  );
+  assert.equal(tablesFor(pro, "pass@1")[0].initial, "Easy");
+  const api = byBenchmark.get("api-bank")!;
+  assert.deepEqual(
+    tablesFor(api, api.rows[0].metricId).map((t) => t.rows.length),
+    [6],
+  );
+  const plotly = byBenchmark.get("dataanalyticsbench")!;
+  const boards = tablesFor(plotly, "passed");
+  assert.deepEqual(
+    boards.map((t) => t.rows.length).sort((a, b) => a - b),
+    [4, 22, 76],
+  );
+  assert.deepEqual(
+    boards[0].rows
+      .filter((r) => r.replay)
+      .map((r) => [r.replay!.position, r.value]),
+    [
+      [47, 43],
+      [33, 42],
+      [16, 38],
+      [24, 35],
+    ],
+  );
+  const count = tablesFor(byBenchmark.get("countbenchqa")!, "accuracy")[0];
+  assert.deepEqual(
+    inSubset(count.rows, "Table 4").map((r) => r.value),
+    [83.5, 81.9, 80.6, 78.3],
+  );
   const weather = byBenchmark.get("weatherbench-2")!;
   assert.equal(metricsFor(weather)[0].metricId, "rmse");
   const errors = rowsFor(weather, "rmse");
@@ -538,18 +828,44 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const sheet of byBenchmark.values()) {
     const metrics = metricsFor(sheet);
-    assert.equal(metrics.length, new Set(sheet.rows.map((r) => r.metricId)).size);
+    assert.equal(
+      metrics.length,
+      new Set(sheet.rows.map((r) => r.metricId)).size,
+    );
     for (const { metricId } of metrics) {
       const rows = rowsFor(sheet, metricId);
-      const options = subsetOptions(rows);
-      const displayed = options.length ? options.flatMap((key) => inSubset(rows, key)) : rows;
-      assert.equal(displayed.length, rows.length);
-      assert.equal(new Set(displayed.map((r) => r.id)).size, rows.length);
+      const options = tablesFor(sheet, metricId);
+      assert.equal(new Set(options.map((t) => t.label)).size, options.length);
+      const displayed = options.flatMap((t) => {
+        const initial = inSubset(t.rows, t.initial);
+        assert.ok(
+          initial.length &&
+            (initial.some((r) => r.value !== 0) ||
+              t.rows.every((r) => r.value === 0)),
+        );
+        assert.ok(
+          t.rows.every(
+            (r) => (sheet.batches[r.batchId].tableId ?? r.batchId) === t.id,
+          ),
+        );
+        return t.subsets.length
+          ? t.subsets.flatMap((key) => inSubset(t.rows, key))
+          : t.rows;
+      });
+      const originals = displayed.filter((r) => !r.replay);
+      assert.equal(originals.length, rows.length);
+      assert.equal(
+        displayed.length,
+        rows.length +
+          (sheet.replays ?? []).filter((r) => r.metricId === metricId).length,
+      );
+      assert.equal(new Set(displayed.map((r) => r.id)).size, displayed.length);
     }
   }
-  assert.deepEqual(rowsFor(repo, "score").map((r) => r.value), [
-    55.9, 47.2, 36.2, 32.2, 29.4, 27.3, 20.5,
-  ]);
+  assert.deepEqual(
+    rowsFor(repo, "score").map((r) => r.value),
+    [55.9, 47.2, 42.7, 36.2, 32.2, 29.4, 27.3, 20.5],
+  );
   const preview = byBenchmark
     .get("livecodebench-pro")!
     .rows.filter((r) => r.subject.name.startsWith("Gemini 2.5"));
@@ -587,8 +903,23 @@ test("preserves reported values and omits cards without score data", async () =>
     );
   }
 
-  const original = byBenchmark.get("terminal-bench-4")!.rows;
-  const regraded = byBenchmark.get("terminal-bench-4-1")!.rows;
+  const clinseek = byBenchmark.get("clinseek-bench")!;
+  const paper = clinseek.rows.filter(r => r.batchId === "paper-clinseek-bench-results");
+  assert.deepEqual(subsetOptions(paper).map(key => inSubset(paper, key).length), [9, 12]);
+  assert.equal(clinseek.rows.filter(r => r.batchId === "google-medgemma-2-clinseek-bench").length, 4);
+  const tb4 = byBenchmark.get("terminal-bench-4")!;
+  const original = tb4.rows.filter(r => tb4.batches[r.batchId].source.kind === "organizer");
+  const tb41 = byBenchmark.get("terminal-bench-4-1")!;
+  const regraded = tb41.rows.filter(r => tb41.batches[r.batchId].source.kind === "organizer");
+  const ds41 = tb41.rows.filter(r => tb41.batches[r.batchId].source.publisher === "DeepSeek");
+  assert.deepEqual(ds41.map(r => r.value), [61.1, 39.2]);
+  assert.equal(ds41[0].conditions?.framework, "Claude Code");
+  assert.equal(tb41.mentions?.length, 4);
+  const browser = byBenchmark.get("browser-use-bench-v2-1")!;
+  const periods = tablesFor(browser, "score");
+  assert.deepEqual(periods.map(t => t.rows.length), [9, 40]);
+  assert.equal(periods[0].rows[0].conditions?.taskCount, 196);
+  assert.ok(periods.every(t => t.rows.every(r => r.confidenceInterval)));
   assert.deepEqual(
     original.map(({ subject, conditions }) => [subject, conditions]),
     regraded.map(({ subject, conditions }) => [subject, conditions]),
@@ -596,12 +927,13 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(original.length, 10);
   assert.equal(original[0].value, 64.85);
   assert.equal(regraded[0].value, 65.76);
-  const humanEval = byBenchmark.get("human-eval")!.rows;
+  const evalPlus = (id: string) => byBenchmark.get(id)!.rows.filter(r => r.batchId.startsWith("evalplus-"));
+  const humanEval = evalPlus("human-eval");
   for (const [id, chat, completion] of [
     ["human-eval", 80, 45],
     ["mbpp", 67, 22],
   ] as const) {
-    const rows = byBenchmark.get(id)!.rows;
+    const rows = evalPlus(id);
     assert.equal(rows.length, chat + completion);
     assert.equal(
       rows.filter((r) => r.conditions?.subset === "chat").length,
@@ -625,7 +957,7 @@ test("preserves reported values and omits cards without score data", async () =>
     byBenchmark.get("fleurs")?.rows[0].subject.kind,
     "reported-label",
   );
-  assert.equal(byBenchmark.get("mbpp")?.rows[0].value, 95.5);
+  assert.equal(evalPlus("mbpp")[0].value, 95.5);
 
   const llama = byModel.get("llama-3-1-70b-instruct");
   assert.ok(llama);

@@ -35,6 +35,7 @@ const rowSettings = new Set([
 function task(row: Row) {
   if (rowSettings.has(row.benchmarkId)) return "";
   const c = row.conditions;
+  const configuration = c?.configuration?.join(" · ");
   const subset = c?.subset ?? "";
   const parts = subset.split(" · ");
   switch (row.benchmarkId) {
@@ -56,24 +57,28 @@ function task(row: Row) {
     case "rtaste":
     case "workbuddy-bench-office":
       return c?.framework ?? "";
+    case "financemath":
+      return subset || c?.framework || "";
+    case "include":
+      return [subset, configuration].filter(Boolean).join(" · ");
     case "docops":
-      return [c?.framework, row.configuration].filter(Boolean).join(" · ");
+      return [c?.framework, configuration].filter(Boolean).join(" · ");
     case "hiddenbench":
     case "spreadsheetbench-v2-verified":
     case "strable":
-      return row.configuration ?? "";
+      return configuration ?? "";
     case "charades":
       if (row.metricId !== "map") return "";
       // 两表共用的 IDT 只计在表 2 的模型对比中。
-      return !row.configuration || row.configuration === "K=256 · HOG+HOF+MBH"
+      return !configuration || configuration === "K=256 · HOG+HOF+MBH"
         ? "表 2 · 动作分类"
         : "表 3 · IDT";
     case "detailcaps-4870":
-      if (row.configuration?.startsWith("表 6 · ")) return "表 6 · 消融";
-      if (row.configuration?.startsWith("表 7 · ")) return "表 7 · 训练数据";
+      if (configuration?.startsWith("表 6 · ")) return "表 6 · 消融";
+      if (configuration?.startsWith("表 7 · ")) return "表 7 · 训练数据";
       return subset || "DetailCaps-4870";
     case "tvgbench":
-      return row.configuration?.split(" ").slice(0, 2).join(" ") ?? "";
+      return configuration?.split(" ").slice(0, 2).join(" ") ?? "";
     case "hle":
       if (subset === "HLE (Text-only)") return "text-only";
       if (subset === "HLE-Full (w/ tools)") return "Full w/ tools";
@@ -85,7 +90,7 @@ function task(row: Row) {
     case "earth-bench":
       return subset || c?.framework || "";
     case "countbenchqa":
-      return ["224px", "448px"].includes(subset) ? "Table 1" : "Table 4";
+      return !row.replay && ["224px", "448px"].includes(subset) ? "Table 1" : "Table 4";
     case "weatherbench-2":
       return parts.slice(0, 4).join(" · ");
     case "aa-agentperf":
@@ -136,7 +141,10 @@ function task(row: Row) {
   }
 }
 export function displayName(row: Row) {
+  const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
+  if (row.benchmarkId === "terminal-bench-2")
+    return [row.subject.name, row.conditions?.framework, row.conditions?.effort].filter(Boolean).join(" · ");
   if (rowSettings.has(row.benchmarkId))
     return [row.subject.name, subset].filter(Boolean).join(" · ");
   switch (row.benchmarkId) {
@@ -146,11 +154,11 @@ export function displayName(row: Row) {
         row.metricId === "winner" ? subset : subset?.split(" · ").at(-1),
       ].join(" · ");
     case "charades":
-      if (row.configuration && task(row) === "表 3 · IDT")
-        return row.configuration;
+      if (configuration && task(row) === "表 3 · IDT")
+        return configuration;
       return row.subject.name;
     case "detailcaps-4870":
-      return [row.subject.name, row.configuration?.split(" · ").at(-1)]
+      return [row.subject.name, configuration?.split(" · ").at(-1)]
         .filter(Boolean)
         .join(" · ");
     case "chinese-ecomqa":
@@ -160,7 +168,7 @@ export function displayName(row: Row) {
     case "mls-bench":
     case "swe-contextbench":
     case "browsecomp-v3":
-      return [row.subject.name, row.configuration].filter(Boolean).join(" · ");
+      return [row.subject.name, configuration].filter(Boolean).join(" · ");
     case "skill-use":
     case "swe-bench-multimodal":
     case "shellbench":
@@ -168,7 +176,7 @@ export function displayName(row: Row) {
     case "aa-paperpusher":
       return [row.subject.name, row.conditions?.tools?.join("、")].join(" · ");
     case "tvgbench": {
-      const setting = row.configuration?.split(" · ");
+      const setting = configuration?.split(" · ");
       if (setting?.[0].startsWith("表 2 ")) return setting[0];
       if (setting?.[0] === "表 4") return setting[1];
       return row.subject.name;
@@ -185,6 +193,7 @@ export function displayName(row: Row) {
         " · ",
       );
     case "countbenchqa":
+      return [row.subject.name,row.replay?.label ?? subset].filter(Boolean).join(" · ");
     case "locomo":
       return [row.subject.name, subset].filter(Boolean).join(" · ");
     case "ztts2-eval":
@@ -196,6 +205,7 @@ export function displayName(row: Row) {
   }
 }
 const initialTask: Record<string, string> = {
+  financemath: "PoT",
   "aa-agentperf": "kimi-k3-1-pro",
   "ztts2-eval": "clean · ALL",
   "vsi-bench": "VSI-Bench",
@@ -222,6 +232,12 @@ export function subsetOptions(rows: readonly Row[]) {
   const index = options.indexOf(first);
   if (index > 0) options.unshift(...options.splice(index, 1));
   return options;
+}
+export function initialSubset(rows: readonly Row[], options: string[]) {
+  if (!options.length) return undefined;
+  if (rows[0].benchmarkId === "livecodebench-pro" && options.includes("Easy")) return "Easy";
+  const nonZero = new Set(rows.filter(r => r.value !== 0).map(task));
+  return options.find(s => nonZero.has(s)) ?? options[0];
 }
 export function inSubset(rows: Row[], subset: string | undefined) {
   return subset === undefined ? rows : rows.filter((r) => task(r) === subset);

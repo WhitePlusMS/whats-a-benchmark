@@ -276,7 +276,7 @@ test("具身目录只包含具身评测，按单一主类与二级专题互斥�
     ),
     embodiedBenchmarks.length,
   );
-  for (const id of ["robotwin-2", "robolab-120", "robotrack-bench", "embodiedx"]) {
+  for (const id of ["robotwin-2", "robolab-120", "robotrack-bench"]) {
     assert.ok(!benchmarks.some((item) => item.id === id), id);
   }
   await catalog.setFilter("category", "bimanual-dexterous");
@@ -446,7 +446,6 @@ test("AI4S keeps migrated and newly added science benchmarks discoverable", () =
     "labbench2",
     "lifescibench",
     "matbench-discovery",
-    "scienceagentbench-verified",
     "scicode",
     "scicode-verified",
     "singlecellbench",
@@ -639,7 +638,7 @@ test("四个公开目录完整且互斥，筛选保留各自路径和分类", as
   }
   assert.ok(searchBenchmarks("GIFT-Eval", "specialized").some(({ id }) => id === "gift-eval"));
   assert.deepEqual(searchBenchmarks("GIFT-Eval", "llm"), []);
-  assert.ok(searchBenchmarks("EmbodiedX", "specialized").some(({ id }) => id === "embodiedx"));
+  assert.deepEqual(searchBenchmarks("EmbodiedX", "specialized"), []);
   assert.ok(searchBenchmarks("SVG", "media").some(({ id }) => id === "svgbench"));
 });
 

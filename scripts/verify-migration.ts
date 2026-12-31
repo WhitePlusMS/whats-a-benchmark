@@ -105,7 +105,7 @@ function readCards(root: string, snapshot: boolean, report: Difference[]): Side 
       const file = join(root, path);
       if (folder) {
         const types = new Map([["benchmark.json", "file"], ["samples.json", "file"],
-          ["review.json", "file"], ["assets", "directory"], ["evaluations", "directory"]]);
+          ["review.json", "file"], ["assets", "directory"]]);
         if (id === "gsm8k") types.set("publication.json", "file");
         for (const child of readdirSync(dirname(file), { withFileTypes: true })) {
           const type = child.isDirectory() ? "directory" : child.isFile() ? "file" : undefined;
@@ -295,8 +295,6 @@ async function main([from = ".scratch/full/source/content/benchmarks", to = "con
       differences(left.authoring, right.authoring, `${path}/原始字段`, report);
       differences(left.samples, right.samples, `content/benchmarks/${id}/samples.json`, report);
     }
-    const evaluations = `content/benchmarks/${id}/evaluations`;
-    compareInventory(inventory(before.root, evaluations, report), inventory(after.root, evaluations, report), report);
   }
   const order = (side: Side) => [...side.cards.values()].map(card => card.entry)
     .sort((left, right) => left.order - right.order || left.id.localeCompare(right.id)).map(entry => entry.id);
@@ -307,7 +305,7 @@ async function main([from = ".scratch/full/source/content/benchmarks", to = "con
   const policy = "content/benchmarks/gsm8k/publication.json";
   attempt(policy, report, () => compareFile(fingerprint(join(before.root, "content/publication/gsm8k.json")),
     fingerprint(join(after.root, policy)), policy, report));
-  for (const path of ["content/dictionaries", "content/models"]) {
+  for (const path of ["content/dictionaries", "content/models", "content/reports"]) {
     const oldFiles = inventory(before.root, path, report);
     const newFiles = inventory(after.root, path, report);
     if (path === "content/dictionaries") {

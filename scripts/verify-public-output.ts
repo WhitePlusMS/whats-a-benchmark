@@ -1,4 +1,5 @@
 import { benchmarkPath, benchmarkRoot } from "../src/lib/paths";
+import { scorePaths } from "./score-pages";
 import { contentPages, nonIndexPaths } from "../src/lib/pages";
 import { createHash } from "node:crypto";
 import { splitBenchmark, restoreBenchmark, type CatalogSummary } from "../src/lib/catalogDelivery";
@@ -84,9 +85,13 @@ export async function verifyPublicFiles(
       .filter((entry) => entry.sampleSet)
       .map((entry) => `samples/${entry.id}.json`),
   ].sort();
-  const htmlFiles = new Set([...contentPages(workspace.entries).map(page => page.path), ...nonIndexPaths]
+  const htmlFiles = new Set([...contentPages(workspace.entries).map(page => page.path), ...nonIndexPaths, ...scorePaths(workspace.evaluationScores)]
     .map(path => path.slice(1) + "index.html"));
-  const actual = (await listFiles(directory)).filter((name) => {
+  const publishedFiles = new Set(await listFiles(directory));
+  for (const path of scorePaths(workspace.evaluationScores)) {
+    if (!publishedFiles.has(path.slice(1)+"index.html")) throw new Error("缺少成绩页 "+path);
+  }
+  const actual = [...publishedFiles].filter((name) => {
     if (!build) return true;
     // 静态路由与打包器拥有这些位置，其余文件必须来自公开素材清单。
     return !(htmlFiles.has(name) || name.startsWith("assets/") ||

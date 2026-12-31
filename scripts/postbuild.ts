@@ -12,6 +12,7 @@ import {
   legacyHealthcarePath,
 } from "../src/content/healthcareRoute";
 import { resolveSiteUrl } from "../src/lib/siteUrl";
+import { writeScorePages } from "./score-pages";
 import { sitemapDates } from "./sitemap-dates";
 import { detailPath } from "../src/content/directory";
 export async function finishSite(directory: string) {
@@ -156,6 +157,7 @@ location.replace(target.href);
 </html>`,
   );
 
+  routes.push(...await writeScorePages(directory, workspace));
   // Never invent a deployment hostname. Actions supplies the actual Pages URL.
   if (process.env.SITE_URL) {
     const root = siteUrl.href;

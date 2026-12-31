@@ -14,10 +14,10 @@ import {
 } from "@lucide/vue";
 import {
   metricsFor,
-  subsetOptions,
+  tablesFor,
   inSubset,
-  rowsFor,
   subjectLabel,
+  reportDate,
   sourceLabel,
   rowNotes,
   evidenceLinks,
@@ -27,7 +27,9 @@ import {
   chartScale,
   unitLabel,
 } from "./scores";
+import ModelEvidence from "./ModelEvidence.vue";
 import ScorePlot from "./ScorePlot.vue";
+const base = import.meta.env.BASE_URL;
 const props = defineProps<{ benchmark: string; title: string }>();
 const sheet = await sheetFor(props.benchmark);
 const metrics = metricsFor(sheet);
@@ -43,11 +45,14 @@ const views = [
 const chosen = ref<string[]>([]);
 const search = ref("");
 const chooser = useTemplateRef<HTMLDialogElement>("chooser");
+const evidence = useTemplateRef<InstanceType<typeof ModelEvidence>>("evidence");
 const plot = useTemplateRef<InstanceType<typeof ScorePlot>>("plot");
-const results = computed(() => rowsFor(sheet, current.value));
-const subsets = computed(() => subsetOptions(sheet.rows.filter((r) => r.metricId === current.value)));
-const subset = ref(subsets.value[0]);
-const all = computed(() => inSubset(results.value, subset.value));
+const tables = computed(() => tablesFor(sheet, current.value));
+const selectedTable = ref(tables.value[0].id);
+const table = computed(() => tables.value.find(t => t.id === selectedTable.value) ?? tables.value[0]);
+const subsets = computed(() => table.value.subsets);
+const subset = ref(table.value.initial);
+const all = computed(() => inSubset(table.value.rows, subset.value));
 const color = computed(() => seriesColors(all.value));
 const view = ref(views[0].name);
 const first = computed(() => all.value[0]);
@@ -58,7 +63,7 @@ const title = computed(() => first.value.metricName === props.title
   ? props.title
   : props.title + " · " + first.value.metricName);
 const unit = computed(() => unitLabel(first.value));
-const scale = computed(() => chartScale(all.value));
+const scale = computed(() => chartScale(all.value, !weather));
 const noun = computed(() =>
   new Set(all.value.map((r) => r.subject.name)).size < all.value.length
     ? "成绩"
@@ -85,9 +90,13 @@ function selectAll() {
 }
 function change(k: string) {
   current.value = k;
-  changeSubset(subsets.value[0]);
+  changeTable(tables.value[0].id);
 }
-function changeSubset(value: string) {
+function changeTable(id: string) {
+  selectedTable.value = id;
+  changeSubset(table.value.initial);
+}
+function changeSubset(value: string | undefined) {
   subset.value = value;
   selectAll();
 }
@@ -132,10 +141,21 @@ selectAll();
             >{{ title }} <ArrowUpRight :size="15"
           /></a>
           <span v-else class="title">{{ title }}</span>
+          <a style="margin-left: 0.75rem; font-size: 13px; color: inherit" v-if="table.head.reportId" :href="base + 'reports/' + table.head.reportId + '/#' + table.head.id">查看报告</a>
           <p>
-            {{ batch ? sourceLabel(sheet, first) : batches.length + " 份来源" }} · {{ unit }}
+            {{ batch ? sourceLabel(sheet, first) : [table.head.source.publisher, "自测与复测", reportDate(table.head)].filter(Boolean).join(" · ") }} · {{ unit }}
             <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
           </p>
+          <div v-if="tables.length > 1 || subsets.length || sheet.mentions" class="filters">
+          <select
+            v-if="tables.length > 1"
+            aria-label="原始成绩表"
+            :value="table.id"
+            :title="table.head.source.locator"
+            @change="changeTable(($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="t in tables" :key="t.id" :value="t.id">{{ t.label }}</option>
+          </select>
           <select
             v-if="subsets.length"
             aria-label="测试子集"
@@ -144,6 +164,9 @@ selectAll();
           >
             <option v-for="s in subsets" :key="s" :value="s">{{ s || "原表未分项" }}</option>
           </select>
+          <button v-if="sheet.mentions" class="lookup" @click="evidence?.show(first)">按模型查来源</button>
+          </div>
+          <p v-if="!batch">同表分角色收录，具体范围见表格中的逐行来源。</p>
           <p v-if="batch?.coverage">{{ batch.coverage }}</p>
           <p v-if="batch?.notes">{{ batch.notes }}</p>
         </div>
@@ -169,7 +192,7 @@ selectAll();
             </button>
           </div>
           <button v-if="!weather" class="choose" @click="open">
-            {{ rows.length }} / {{ all.length }} {{ noun === "成绩" ? "条" : "个" }}{{ noun
+            已选 {{ rows.length }} / {{ all.length }} {{ noun === "成绩" ? "条" : "个" }}{{ noun
             }}<ChevronDown :size="14" />
           </button>
         </div>
@@ -177,12 +200,13 @@ selectAll();
       <ScorePlot
         v-if="view !== '表格'"
         ref="plot"
+        @evidence="evidence?.show($event)"
         :sheet="sheet"
         :rows="rows"
         :color="color"
         :horizontal="view === '横排'"
         :scale="scale"
-        :caption="[title + '（' + unit + '）', subset].filter(Boolean).join(' · ')"
+        :caption="[title + '（' + unit + '）', tables.length > 1 ? table.head.source.publisher : '', subset, '本站收录'].filter(Boolean).join(' · ')"
       />
       <div v-else class="scroll">
         <table>
@@ -199,13 +223,18 @@ selectAll();
             <tr v-for="r in rows" :key="r.id">
               <td>
                 <i :style="{ background: color(r) }" />
-                {{ displayName(r) }}
+                <button v-if="sheet.mentions" class="lookup" @click="evidence?.show(r)">{{ displayName(r) }}</button>
+                <a v-else-if="r.subject.kind === 'model'" :href="base + 'models/' + r.subject.modelId + '/'">{{ displayName(r) }}</a>
+                <template v-else>{{ displayName(r) }}</template>
               </td>
               <td>{{ score(r) }}</td>
               <td>{{ provider(r) || "—" }}</td>
               <td>
                 <a :href="sheet.batches[r.batchId].source.url" target="_blank" rel="noopener">
                   {{ sourceLabel(sheet, r) }} · {{ sheet.batches[r.batchId].source.locator }} ↗
+                </a>
+                <a v-if="r.replay" :href="sheet.batches[r.replay.from].source.url" target="_blank" rel="noopener">
+                  原测量 · {{ sheet.batches[r.replay.from].source.locator }} ↗
                 </a>
                 <template v-if="!batch">
                   <p v-if="sheet.batches[r.batchId].coverage">{{ sheet.batches[r.batchId].coverage }}</p>
@@ -233,7 +262,8 @@ selectAll();
         ><small v-else>各条成绩的来源和测试条件见表格</small><span>what’s a benchmark?</span>
       </div>
     </div>
-    <dialog ref="chooser" :aria-label="'选择' + noun">
+    <ModelEvidence v-if="sheet.mentions" ref="evidence" :sheet="sheet" />
+    <dialog class="chooser" ref="chooser" :aria-label="'选择' + noun">
       <div class="dialog-head">
         选择{{ noun
         }}<button aria-label="关闭" @click="chooser?.close()">
@@ -318,8 +348,14 @@ button:hover {
   overflow: auto;
   scrollbar-width: thin;
 }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
 select {
-  max-width: 100%;
+  max-width: min(100%, 32rem);
   padding: 6px 9px;
   font: inherit;
   color: inherit;
@@ -444,7 +480,8 @@ i {
   flex: none;
   margin-right: 7px;
 }
-dialog {
+.lookup { color: var(--accent-text); padding: 4px 6px; border-radius: 5px; }
+.chooser {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);

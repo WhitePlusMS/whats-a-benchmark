@@ -10,8 +10,8 @@ test("AA speech index keeps the components of each historical version", async ()
   const first = await summary("artificial-analysis-speech-to-speech-index");
   assert.match(first, /推理.*接话.*电话.*三分之一/);
   assert.doesNotMatch(first, /真人偏好|盲评|四项|四分之一/);
-  const second = await summary("aa-speech-to-speech-index-v2-0");
-  assert.match(second, /推理.*电话.*偏好.*任务成功率.*四分之一/);
+  const second = await summary("aa-speech-to-speech-index-v2-1");
+  assert.match(second, /电话.*推理.*偏好.*任务成功率.*四分之一/);
 });
 
 test("Finance Last Exam covers both prompt formats and LiveBench avoids fixed release claims", async () => {

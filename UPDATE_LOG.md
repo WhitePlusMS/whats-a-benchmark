@@ -1,5 +1,338 @@
 # 更新说明
 
+## 2026-12-31 · 维护流程覆盖缺日期报告
+
+- tests/directory-maintenance.test.ts 先验证缺披露日的厂商测试报告被拒绝，再给测试样本提供日期并校验删除保护，避免日期校验掩盖引用检查。未改业务数据。
+
+## 2026-12-31 · 分清披露日与快照留存日
+
+- MODEL_SCORE_STANDARD.md 与 scripts/evaluation-scores.ts 约束正式报告必须有披露日，仅主办方与独立机构快照允许凭已核实的留存日收录，拒绝观测早于发布的记录。
+- src/preview/scores.ts 统一日期文案，ScoreBoard.vue、ScorePlot.vue 和 scripts/score-pages.ts 同步应用到成绩、导出和来源页，缺发布日期的快照不进入披露时间轴。tests/evaluation-scores.test.ts、tests/browser/layout.test.ts 覆盖日期优先级与手机来源回查。
+- 逐行比对 5eac684f，保留 869 张卡、911 份报告、1642 张表、55703 行、113802 个值。669 份有披露日，另 242 份仅有快照留存日。
+
+## 2026-12-31 · 按原始披露证据整理固定报告
+
+- content/reports 中 paper-acl-60-60-results、paper-snips-nlu-results 用 ACL 原始收录的 PDF 校验值匹配；paper-openeqa-results 按 Meta 发布日核对初版表 2，paper-tvgbench-results 按 OpenReview 公开日核对表格数值。
+- google/vendor-medcalc-bench-verified-results.json 改引 12 月 3 日公告的 4 组 16 个值；撤下公告未列的 AgentEHR rare、MedQA、MedMCQA 10 行。
+- 移除 paper-snips-goo、paper-snips-chen、organizer-genebench-pro-results 三份缺对应公开日的固定报告共 36 行。前两份出版信息仅到年或月且 Chen 预印本成绩不同，第三份 PDF 的署期与模型时间冲突，未用其他载体日期代替。保留仍有来源的相关卡片。原件保存在 5eac684f。
+
+## 2026-12-31 · 核对 240 份历史榜单快照
+
+- content/reports 下 240 份主办方和独立机构榜单新增成对 seriesId、observedAt，不改成绩和披露日期。依据原始 URL、逐表采集清单及归档值序列比对，Epoch 另核对均值与标准误转换。78 份可在 12 月 29 日核查前归档对应，161 份在 12 月 30 日逐表复核归档 d43b317b 对应，CursorBench 4.0 按原记录使用 10 月 19 日留存日期。日期表达本站可证实的留存时点，不主张首次抓取或上游发布日。
+
+## 2026-12-31 · 核对扩充后的浏览器展示
+
+- tests/browser/layout.test.ts 更新 NL2Repo 四表八条实测和四个来源，检查 HumanEval 默认保持 EvalPlus 125 行且有四个来源、无任务选择器。DeepSeek V4 报告刷新验证 29 个表块，保留移动端回链和横向溢出检查。三项定向 Chrome 回归通过。
+
+## 2026-12-31 · 区分同名成绩表并按来源校验
+
+- src/preview/scores.ts 在同名时优先区分来源角色，再区分原表定位或不同配置，避免同一份报告多个表块在选择器中重名。tests/evaluation-scores.test.ts 分开断言 Terminal-Bench 实测与引用、EvalPlus 和 ClinSeek 原表范围，核对新增原表后各分项数值。38 项成绩测试通过。
+
+## 2026-12-31 · 补录三份动态发布页并复核日期冲突
+
+- Qwen4-Max 官网标值图、Qwen3.5 原表和 GLM-5.1 共增 241 行。GLM-5.1 原脚注明确非星号 HLE 为纯文本，31 和 52.3 改归 textAccuracy，分数不变。Z-TTS 快照 12 月 18 日早于 ZONOS3-Small 模型档案的 12 月 22 日，撤回该日期，保留待核。
+- 涉及 content/reports 下 official-work360、qwen3-5-release、glm-5-1-release、organizer-ztts2-eval-results 的 JSON 文件。
+
+## 2026-12-31 · 核对 Kimi 两份发布页内嵌数据，增加 163 行
+
+- 分别解析 47 和 35 组数据，按原方法说明保留框架、工具、裁判和回退条件，区分复测和对照。
+- 涉及 content/reports 下 kimi-k3-1-pro-release、vendor-kimi-code-bench-2-results 的 JSON 文件。
+
+## 2026-12-31 · 补录 DeepSeek V4 基座及 R1 0528 对照
+
+- 共 66 行，按原文保留基座名称与示例数，未将未独立发布的基座关联为推理版，未填缺测单元格。
+- 涉及 content/reports 下 deepseek-v4-release、deepseek-r1-0528-model-card 的 JSON 文件。
+
+## 2026-12-31 · 补录 EvalPlus 等 10 份成绩披露日
+
+- 核对官方数据版本新增的具体模型行，Z-TTS 逐一对比原始数据，排除网页模板更新时间。
+- 涉及 content/reports 下 evalplus-humaneval-base-chat、evalplus-mbpp-base-chat、organizer-bigym-2-results、organizer-compression-bench-wasm-1、organizer-nl4opt-results、organizer-olmocr-bench-results、organizer-orbia-results、organizer-physicianbench-results、organizer-zerobench-main-results、organizer-ztts2-eval-results 的 JSON 文件。
+
+## 2026-12-31 · 补录 DeepSeek V3 论文两表 132 行
+
+- 表 3、6 保留复测、自测与对照的来源角色，不从不完整的 DROP 尾数补值。
+- 涉及 content/reports 下 2412-19437v1-release 的 JSON 文件。
+
+## 2026-12-31 · 补齐 Google、Minish Lab 和 Hugging Face 三份原表的 26 行
+
+- content/benchmarks/agentehr-bench/benchmark.json 增加百分制 F1，medmcqa/benchmark.json 追加未声明数据切分的原表百分数。PushT 分开记录 LeRobot 环境和对照方法。Google 披露日未采用网页修改时间。
+- 涉及 content/reports 下 vendor-medcalc-bench-verified-results、vendor-minishlab-blink-rteb、vendor-pusht-results 的 JSON 文件。
+
+## 2026-12-31 · 补录智谱 GLM-4.7 和 GLM-5 对照成绩
+
+- 从官方发布页的表格数据核对 113 行对照，区分完整题集与纯文本，未将本家运行框架套给第三方。
+- 涉及 content/reports 下 glm-4-7-release、glm-5-release 的 JSON 文件。
+
+## 2026-12-31 · 保留 OmniDocBench 两期独立榜单
+
+- 分别固定官方 12 月 17 日 45 行及 30 日 46 行，新增 content/models/kingdee/lingee-ocr-v1-1.json 记录对应新版。DT-OCR 未确认发布方时保留原表名。使用 tablesFor 检查新版优先且旧版可查。
+- 涉及 content/reports 下 organizer-omnidocbench-results、organizer-omnidocbench-20261230 的 JSON 文件。
+
+## 2026-12-31 · 核对 Sierra 21 份 τ²-bench 公开结果
+
+- content/reports 下 tau2- 开头的 21 份 Sierra 报告固定至官方仓库对应文件版本，核对模型、评测方法及对应领域 pass^1 至 pass^4。以榜单公开加入、明确更正或 1.0.1 版公开日期记录，未采用路径中的日期。
+- 依 https://github.com/sierra-research/tau2-bench/pull/794 更正 Claude 3.7 Sonnet、GPT-4.1、GPT-4.1 mini、o4-mini 四份论文结果。48 个值中 47 个变更，保留原条件与行标识。
+
+## 2026-12-31 · 核对 11 份主办方成绩发布记录
+
+- 按对应成绩出现的官方原表及榜单公告记录日期，保留旧榜版本，排除网页其他更新。
+- 涉及 content/reports 下 organizer-blink-results、organizer-ebim-results、organizer-hotpotqa-results、organizer-hover-results、organizer-into-the-unknown-results、organizer-league-of-robot-runners-2024-results、organizer-livecodebench-results、organizer-perfrace-bench-results、organizer-rsi-infra-bench-preview-results、organizer-ui-vision-results、organizer-worldleague-results 的 JSON 文件。
+
+## 2026-12-31 · 补录 Anthropic、Meta、Minish Lab 和 Moonshot 报告
+
+- content/benchmarks/osworld-2-1/benchmark.json 增加严格完成率，区别部分奖励。按原始脚注区分复测、引用和工具，保留 RTEB 15 个子任务及 Kimi K2 Thinking 中不同来源的 Grok-4 分数。
+- 涉及 content/reports 下 vendor-graphwalks-opus-4-8、vendor-memorybench-meta-results、vendor-rteb-results、kimi-k2-thinking-release 的 JSON 文件。
+
+## 2026-12-31 · 补全三份 Qwen 原表中的 274 行对照与复测
+
+- 按模型卡脚注区分 SWE-bench Pro 复测和引用，保留题集和难度。内容校验通过。
+- 涉及 content/reports 下 qwen3-5-35b-a3b-release、qwen3-5-9b-release、qwen3-6-27b-release 的 JSON 文件。
+
+## 2026-12-31 · 补录两份 Qwen 模型卡的 135 条对照
+
+- 依据固定版本模型卡保留对照角色，按原文区分字幕及工具条件，未证实的版本不强行映射。
+- 涉及 content/reports 下 qwen3-5-397b-a17b-release、qwen3-6-35b-a3b-release 的 JSON 文件。
+
+## 2026-12-31 · 核定首批 18 份公开榜单日期
+
+- 核对发布文件、原榜新增条目或终榜公告，仅写入 source.publishedAt，保持成绩和原始引用。TypeSafe 四表按公开日记录，区别于 9 月 28 日快照。
+- 涉及 content/reports 下 officeqa-pro-v2-native、organizer-autoscientistbench-results、organizer-bullshitbench-v2-results、organizer-nyra-verbatim-speech-benchmark-results、organizer-qwenclawbench-results、organizer-rbench-gpt、organizer-rbench-qwen、organizer-roboeval-bimanual-challenge-results、organizer-runebench-results、organizer-short-story-results、organizer-small-overlapping-speech-bench-results、organizer-swe-polybench-verified-results、organizer-weirdml-v2-results、organizer-yc-bench-results、typesafe-agent-trace-observability、typesafe-customer-service、typesafe-invoice-processing、typesafe-security-incidents 的 JSON 文件。
+
+## 2026-12-31 · 复核 LifeSciBench、Meta 和 OpenAI 发布原表
+
+- content/reports/meta/meta-llama31.json 补 89 行，按原表保留 Base、Instruct 和多语言列及评分器。Multi-IF 增加第二指标后显式保留 score 为主指标。
+
+- content/reports 下 organizer-lifescibench-results.json 依据 https://openai.com/index/introducing-life-sci-bench/ 当日链接的同一 PDF 核定 2026-06-17。
+- content/benchmarks 下 aime-2024、aime-2025、mmlu、tau2-bench、multi-if、graphwalks、ifeval 的 benchmark.json 追加 reportedPercent。沿用原表百分数，不混入有专门采样定义、F1 或严格匹配的指标。
+- content/reports/openai 下 vendor-mrcr-results.json、vendor-openai-internal-coding-results.json、vendor-graphwalks-gpt-5-5.json 补录 GPT-4.1、GPT-5、GPT-5.5 报告中可匹配的成绩，保留模型版本、工具、长度、对照角色及原始出处。
+
+## 2026-12-30 · 核定 Pipecat 榜单版本
+
+- content/reports/pipecat-daily/pipecat-202611.json 按官方 PR #76 公开并入新成绩的版本修正覆盖说明和披露日。按固定版本 d5eab32c 的 Results Summary 对照 27 行各 7 个指标，保留各行原测试条件和分值。累计补 30 份日期，311 份待核。
+
+## 2026-12-30 · 补录厂商对照列和报告披露日
+
+- content/reports 下 29 份报告按首发公告、论文或成绩表提交记录补 source.publishedAt。未采用抓取日、模型发布日期或普通网页更新日推算。LiveKit 的提交日早于部分参评模型公开日，继续留空。
+- content/reports/deepseek/{deepseek-r1-0528-model-card,deepseek-v3-1-model-card,official-thu-researchmath}.json、openai/gpt-5-3-codex-release.json、moonshot-ai/kimi-k2-instruct-release.json 共增加 217 行，按证据区分自测、复测和对照，保留框架、原表位置及采样条件。
+- content/benchmarks 下 aime-2024、aime-2025、gpqa-diamond、gsm8k、math-500、mmlu、supergpqa、tau2-bench 的 benchmark.json 补原表对应指标，避免把不同采样口径混排。tests/evaluation-scores.test.ts 核对新增记录及来源分组。
+- 构建验证 869 项，3477 个静态页面，478 项单测通过。913 份报告中 312 份仍未核定准确日期。
+
+## 2026-12-30 · 撤下无对应成绩的卡片，补入 Browser Use 两期原榜
+
+- 撤下 content/benchmarks 中 aa-speech-to-speech-index-v2-0 browser-use-bench-v2-1-1 embodiedx floras-50 ispd26-buffering-sizing lifeworld scalarflow scienceagentbench-verified vbt 共 9 个目录。官网、论文和版本记录未提供可核实的匹配汇总分。删除五张关联卡（AA 初版、Big Bench Audio、Full Duplex Bench、Speech Agent Arena、τ-Voice）指向已撤 2.0 的关系及对应文字，复核既有主张并同步 review.json。
+- 新建 browser-use-bench-v2-1 的 benchmark.json、review.json，content/reports/browser-use 下按 agents.json 与 python-agents.json 保存十月和十二月共 49 行。原 2.1.1 的任务 185 示范不挪用。src/preview/scores.ts 同系列有榜期时优先按该期排序。
+- tests 下 benchmark-version-copy、case-studies、catalog-quality-gates、catalog-query、pr54-audit-regression 改用在库条目。478 项测试通过，撤下快照已另存，源码可通过 Git 恢复。
+
+## 2026-12-30 · 合并已核定的同一版本原表
+
+- content/reports 下 Arena、Artificial Analysis、Databricks、DeepSeek、FLORES-200、Harvey、Jiacheng Sang、Microsoft、PyM Studio、StepFun、Terminal-Bench、Zhanxun Liu 共 58 个输入文件按 16 份同版原始材料合并。保留每张表的 ID、原始路径定位、行、来源和指标。只有站点地址相同的动态数据未合并。
+- 重跑基线逐项对账，106830 个旧值都能追溯。当前 911 份报告、1428 表块、53724 行、111723 项数值，868 张卡有分。341 份未确认披露日，含两份仅有观察日的官网榜。上一轮 48 项浏览器回归通过。
+- 待核 9 张。ScienceAgentBench Verified、Browser Use 2.1.1、AA Speech-to-Speech 2.0 缺版本一致证据。ScalarFlow 的 AutoSim 表 2 是实验设置，FLORAS-50 未取到完整结果，LifeWorld 与 VBT 缺独立汇总。ISPD 2026 只核到获奖名单，EmbodiedX 记录为零社区提交。
+
+## 2026-12-30 · 统一成绩索引与静态详情
+
+- content/reports 下 terminal-bench、anthropic、deepseek、openai 新增 4 份报告 271 行，content/models/deepseek 补 Flash 0424。官网榜 137 行中 130 行附误差。Vals 与 Frontier Memory 报告补 1266 处误差，7 张卡片的 benchmark.json 及 Epoch 报告将 1159 个标准误并到对应均分。
+- scripts/evaluation-scores.ts、content-pipeline.ts 校验机构目录、来源与表块并生成评测、模型和报告索引，拒绝旧目录。content-browser.mjs、content-maintenance.ts、verify-migration.ts 同步浏览、删除保护及盘点路径。
+- scripts/score-pages.ts、postbuild.ts、verify-public-output.ts 生成模型、报告和可搜索目录，核对静态路径和站点地图。src/preview 下 ScoreBoard.vue、ModelEvidence.vue 提供报告和模型跳转，scores.ts 优先主办方快照，区分相对百分比。
+- tests/evaluation-scores.test.ts、directory-maintenance.test.ts 和 browser/layout.test.ts 覆盖分榜计数、逐表对照、删除依赖、官方历史切换及跨页导航。MODEL_SCORE_STANDARD.md、README.md、README_ZH.md 改用报告格式与实际路径。
+- 本机 478 项单测、11 项 Python 测试通过，构建 3525 页。逐值核验 106830 项旧值，标准误归位 1159 项，补入 6052 项新值，当前 111723 项，953 份报告中 357 份缺披露日（含两份快照）。未发布。
+
+## 2026-12-30 · 补充 Fireworks SII 官网快照
+
+- content/benchmarks/fireworks-specialized-intelligence-index/benchmark.json 定义分榜主指标、质量、Elo、金额、相对质量、费用与时长。content/reports/fireworks-ai/fireworks-sii-20261230.json 对照官网 12 月 30 日 JSON 的 135 个分榜，原表 2411 行中两项 rejected tasks 无成绩，仅保留说明。2409 行共 5781 项主指标、费用和耗时，按成员隔离。沿用卡片对 12 月 11 日资料的历史说明，不将新成绩回填旧日期。
+
+## 2026-12-30 · 报告迁移基线与数据转换
+
+- 采用 REPORT_MIGRATION_PLAN.md。以 e246658b 为基线，将 content/models 1,618 份模型按机构归档，将 content/benchmarks 下 1,276 份 evaluations 转为 content/reports 948 份报告。按披露方、时间及原文定位保留表块，缺日期的独立保留，补稳定行号与厂商角色。scripts/evaluation-scores.ts 改为仅从新目录投影。逐行回比全部 106,830 个值、条件、备注和模型，完全一致。类型检查通过。
+
+## 2026-12-30 · 淡化共用误差棒并仅在悬停时显示正负数值
+
+- 为减少详情图的文字和线条干扰，src/preview/ScoreErrorBar.vue 集中提供可配置的端帽宽度、描边宽度和不透明度，默认 5px、1px、65%，按实际上下界绘制的区间长度不变。src/preview/ScorePlot.vue 的横图和竖图常驻标签仅显示点值，收紧竖图留白，横图改用 SVG 描述以避免原生提示重复，悬停保留正负误差和区间。src/preview/scores.ts 缩小分数格式化的入参范围，主分数与上下界复用单位格式。tests/browser/layout.test.ts 校验两方向的点值、悬停提示、误差棒比例和 SVG 导出。未改首页、数据及存储格式。构建验证 951 页，478 项自动化测试及 3 项相关浏览器测试通过，另复核桌面深色和移动浅色截图。
+
+## 2026-12-30 · 为详情横纵柱状图绘制原始误差范围
+
+- 为解决原表已有 ± 而详情柱图只显示得分的问题，src/preview/scores.ts 优先使用 confidenceInterval 的原始上下界，缺少上下界时由 value ± uncertainty 计算，保留零误差，缺失时不补值。src/preview/ScoreBoard.vue 仅为详情柱图启用包含区间的刻度。src/preview/ScoreErrorBar.vue 共用 SVG 线段、端帽与主题描边，src/preview/ScorePlot.vue 统一竖图和横图的比例、标签避让、悬停范围与下载。首页不画误差棒，数据和两表格式不变。tests/score-interval.test.ts 覆盖零值、缺失、非对称和跨界范围，tests/browser/layout.test.ts 核查真实柱长、两端位置、悬停、下载和切表。Terminal-Bench 2.0 的 55 组及 DeepFinance 的 34 组已在本地对照，深浅主题、桌面与手机截图复核。严格类型检查、478 项自动化测试、47 项浏览器测试与 951 页构建通过。
+
+## 2026-12-30 · 在成绩图和表格按模型查看跨报告来源
+
+- src/preview/ModelEvidence.vue 新增按模型查出处的共用弹窗，按主办方优先列实测，另列不计入实测的报告对照和原链接。ScoreBoard.vue 与 ScorePlot.vue 仅在含对照数据时启用入口，支持选择模型、点击竖柱、横条及表格。scoreTasks.ts 在 Terminal-Bench 2.0 标明 Agent 和思考预算，scores.ts 复用报告简名并按行显示来源角色。tests/browser/layout.test.ts 增加窄屏跨报告切换和数量验证，点击得分避开斜标签包围盒。476 项自动化测试及 11 项 Python 测试通过，951 页构建正常。已有 45 项浏览器测试通过，新项修正点击定位后单独重跑通过。390px 下无横向溢出。
+
+## 2026-12-30 · 试点收录 Terminal-Bench 2.0 官方论文与厂商对照
+
+- content/benchmarks/terminal-bench-2/evaluations 下新增主办方论文初版表 2 的 55 组模型与 Agent 组合及原表 95% 置信半宽、Anthropic Opus 4.5 系统卡表 2.3.A 的 4 项自测与 3 项对照。该卡仅标注月份，不代填日。为原有智谱、Moonshot 和 Qwen 共 8 份报告的 17 项实测补稳定行标识和角色，按原表另收 43 项对照，不从自测列传播设置或推断复测。SCORE_GROUPS.csv 更新默认来源。tests/evaluation-scores.test.ts 核查官方 55 项、全卡 76 项实测、46 项对照以及 Claude Opus 4.5 的 5 项实测与 5 项对照。38 项测试通过。
+
+## 2026-12-30 · 按稳定行标识区分模型实测和报告对照
+
+- scripts/evaluation-scores.ts 增加厂商原表行级角色、来源引用校验和稳定的成绩键，按模型及评测将对照与转引放入 mentions，排除出实测、重放及排序。MODEL_SCORE_STANDARD.md 明确试点数据归属和查询规则。tests/evaluation-scores.test.ts 验证换序、跨报告查询、引用冲突、复测证据和双索引逐值核对。
+
+## 2026-12-30 · 按四份历史论文的原表核准日期和参评名称
+
+- content/benchmarks 下 3dsrbench 改引初版表 2 的 8 个模型和 40 个值，按论文更正网页三处名称，保留网页旧称。sealqa 改引初版表 1 的 15 项，数据卡误拼的 Qwen3 按论文全名关联既有 qwen3-235b-a22b，保留旧写法。mmmu-pro 采用初版表 1 共有 18 项，libero-plus 采用 v2 表 2 中已收录的 86 项，未补两项有争议的总分。SCORE_GROUPS.csv 同步 4 个出处。按版本历史核准本批日期并复核 136 份日期与原表，余 358 份未证实。全库成绩仍为 106725 个，模型反向索引由 46509 增至 46510。
+
+## 2026-12-30 · 锁定七份主办方与 IBM 原始报告并归并同表展示
+
+- content/benchmarks 下 BlenderWorld、FR-Bench PDF2MD、FrontierCutBench 改引主办方论文表 2，IBM Creative Layouts 与 DocLayNet v2 的 4 份数据按模型卡直接链接的技术报告表 5、6 定位，原始配置、列、模型与成绩保持不变。两个复测文件显式使用 tableId 对应同表自测，首图各显示 10 项并保留角色，标明模型卡未列的 Flash 配置及 Chandra 原名。SCORE_GROUPS.csv 同步本批与前批的 9 项定位。本轮原缺 494 份已核实 132 份，362 份没有可安全采用的日期。
+
+## 2026-12-30 · 通过榜单更新日志确认四期公布时间
+
+- content/benchmarks 下 BackOfficeBench、Vending-Bench 3 根据榜单正文的 Changelog 记录日期，并标明 Vending-Bench 3 仅收录前十项。FrontierSWE V2 逐值核对全部 29 个配置，对照 https://www.frontierswe.com/changelog 的 Gemini Helium 上榜记录。GDPx 官网切换全选后核对全部 33 项，用 https://gdpx.semianalysis.com/changelog 的 12 月 21 日综合榜记录，排除次日的网络安全单榜。
+
+## 2026-12-30 · 保留厂商报告简名并同步成绩分组核对表
+
+- content/benchmarks/*/evaluations 内 62 个有多份成绩来源的报告显式保留版本名称，避免从模型卡改引技术报告后下拉框仅剩厂商和日期。SCORE_GROUPS.csv 更新 53 条相符的代表原表链接和定位。重放全站 106,730 个展示位置，未发现同指标选项重名或可避免的全零默认分项。
+
+## 2026-12-30 · 核对 SMT-COMP 结果公布和 AISLE 公开修订版
+
+- content/benchmarks/smt-comp/evaluations 的五条赛道依据主办方宣布在 SMT Workshop 公布结果、7 月 25 日 Session 9 议程（https://smt-workshop.cs.uiowa.edu/2026/program.shtml）及同日五份成绩表交叉核实。content/benchmarks/aisle-ai-scientists-last-exam/evaluations 按原文件明示的公开快照 11 月 29 日修订版记录，区别 11 月 22 日模型批次。核对 2,138 个赛道值与 14 个实验值，未修改成绩。
+
+## 2026-12-30 · 补核 15 份论文的原表与公开版本
+
+- content/benchmarks 下 BiGym、Belebele、HaluEval、MedMCQA、Mind2Web、RoboCasa、SCITAB、VoxPopuli、SNIPS 两表、MultiHiertt、New Yorker、Clotho-AQA、KBL、HOIVG 的 evaluations 采用有版本日期的作者论文。核对表号、分值和比例单位，去掉旧版 PDF 的页码。TVGBench 的候选预印本数值不符，保留原文不填。
+
+## 2026-12-30 · 固定四份可核验的正式发布包
+
+- content/benchmarks 下 Ladder、FEV Text、ParseBench 2、OOLONG Pairs 的成绩文件引用正式版本。对照 GitHub Release 的 published_at，分别核对 README、两份 CSV、榜单 CSV 和报告共五份文件，确认与此前来源逐字节一致。仅记录所引发布包的公开日，无提交日期回填。
+
+## 2026-12-30 · 核对 13 份 DeepSeek 公告图表与 J-tau 修订版
+
+- content/benchmarks/*/evaluations 的 V3.2-Exp 八表、V3.1 四表和 R1-0528 的 Aider 改引带有对应实测数据的官方公告，V3.1 另标明模型卡配置版本。J-tau telecom 根据文首明确的实施修订说明和新版 16 项分数改引 8 月 17 日，去掉过期的待核提示。其余无法覆盖全部列的公告未套用。
+
+## 2026-12-30 · 按五份厂商原表核实 38 个披露日期
+
+- content/benchmarks/*/evaluations 的 Kimi K2 Thinking、K2.5、K3.1 Pro 和 GLM-4.7、5.1 改引官方技术博客。对照原文表格、嵌入的成绩列、发布日期和脚注，包括 K2.5 的 Terminal-Bench 关闭思考说明。保留自家模型范围、条件、分数与原始批次 ID，旧模型卡链接保留在变更历史。
+
+## 2026-12-30 · 将 27 份 DeepSeek 披露定位到有日期的原始技术报告
+
+- content/benchmarks/*/evaluations 中 DeepSeek-V3 16 份、R1 11 份改引作者技术报告 v1 的表 3、6 和表 4、5，分别使用 2024-12-27 和 2025-01-22。按原论文更正基座表定位中的 EM 等标记，保留原有条件、指标、数值与模型，旧模型卡地址可由本提交前版本追溯。此处没有推定模型卡上线日期。
+
+## 2026-12-30 · 核实 17 份论文成绩的版本日期
+
+- content/benchmarks 下 CALVIN、ClawGym、DAVIS、FLORES 等 16 张卡片的 17 份 evaluations 固定 arXiv 论文版本与表格位置，按对应版本记录 publishedAt，保留页码。核对论文版本历史、表格与模型时间，逐文件断言成绩行未变。此日期仅表示所引版本。
+
+## 2026-12-30 · 原表选择器使用短标题并区分选择数量
+
+- src/preview/scores.ts 统一选择简名、模型卡名称、分项和来源日期，重名仅追加角色，详情完整定位保留在来源链接；ScoreBoard.vue 适配窄屏换行并标明已选数量。MODEL_SCORE_STANDARD.md 记录可选 name。Terminal-Bench、DataAnalyticsBench、AMI、BEHAVIOR、Build-a-Chip、RBench 与 τ² 的 36 份披露补充明确短标题。全量 114 张多表卡、106730 个展示位置无同指标选项重名，类型检查通过。
+
+## 2026-12-30 · 复用原始测量还原主榜与对照列
+
+- scripts/evaluation-scores.ts、src/preview/{scores.ts,scoreTasks.ts,ScoreBoard.vue,ScorePlot.vue} 新增单跳展示引用，只投影分值，原表链接与引用出处均可查。dataanalyticsbench 的 11 月对照表、12 月主榜及 countbenchqa 的原始 JSON 增加稳定行号或引用。逐行比对 Plotly 的 76 条，主榜恢复 16、24、33、47 四个位置。CountBenchQA 表 4 恢复 81.9 的对照列。同步两份规范及 tests/evaluation-scores.test.ts，37 项测试通过。
+
+## 2026-12-30 · 本地预览 PR #196
+
+- 以 46641322 的 dist 构建启动 http://127.0.0.1:5196/，保留 5189 旧实例，便于对照。Chrome 验证首页与三张详情页可打开，LiveCodeBench Pro 默认 Easy，Terminal-Bench 2.0 按原表分组，DataAnalyticsBench 当前展示 72 条。仅本地更新 UPDATE_LOG.md，未改代码、成绩或部署。
+
+## 2026-12-30 · 删除配置备注解析与重复投影
+
+- 阶段 6。scripts/evaluation-scores.ts 只读结构化条件，去除重复配置字符串。src/preview/scores.ts、scoreTasks.ts 按需格式化条件，备注恢复完整呈现。tests/evaluation-scores.test.ts 验证备注不能改变身份，36 项通过。MODEL_SCORE_STANDARD.md 与 SCORE_TABLE_PROPOSAL.md 明确现行规则和设计原稿边界。阶段 5 最终新增 253 个披露日期（239 份论文和 14 份报告），其余 494 份仍留空。内容校验通过 877 卡、1,212 样例、22 报告。
+
+## 2026-12-30 · 核实论文披露日第 10 组（14 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-elaipbench-codex-agents、paper-financemath-codex-agents、paper-gisa-codex-agents、paper-industryor-codex-agents、paper-insightbench-codex-agents、paper-matscibench-codex-agents、paper-medagentsbench-codex-agents、paper-mortarbench-codex-agents、paper-multihiertt-codex-agents、paper-scitab-codex-agents、paper-sstqa-codex-agents、paper-stark-codex-agents、paper-test-of-time-codex-agents、paper-agentforgetbench-results。
+
+## 2026-12-30 · 核实论文披露日第 9 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 vendor-ami-meeting-corpus-results-table-9、vendor-ami-meeting-corpus-results、vendor-retest-ami-meeting-corpus-results、vendor-chime-6-results、vendor-retest-chime-6-results、vendor-librispeech-results、vendor-retest-librispeech-results、paper-maniskill2-results、paper-snips-pan、paper-sugarcrepe-results、paper-robovqa-results、paper-physics-iq-verified-results、paper-locomujoco-results、paper-robocoliseum-season-1-results、paper-shellbench-results、paper-autoformbench-results、paper-deltascience、paper-nl2repo-pro、paper-strongreject-results、vendor-retest-shift-crash-results、vendor-shift-crash-results、paper-biomni-eval1-codex-agents、paper-chembench-jablonka-codex-agents、paper-crag-codex-agents、paper-earth-bench-codex-agents。
+
+## 2026-12-30 · 核实论文披露日第 8 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-beyondarena-results、paper-switchlingua-results、paper-robodojo-results、paper-voxenes-2026-results、paper-inferencebench-results、paper-handbook-md-results、paper-labbench2-results、paper-rle-bench-results、paper-ffasr-leaderboard-results、paper-compmat-bench-results、paper-ke-semanticvad-bench-results、paper-smart-turn-bench-results、paper-humanitys-sixth-sense-results、paper-roboquest-results、paper-opendecisions-results、paper-embodied-playground、paper-embodiedlab-results、paper-rtaste-results、paper-memharmbench-results、paper-dexarena-results、paper-safe-teen-results、paper-culturalcrosswords-results、paper-everydaybench、paper-medguardbench-results、paper-posteriorbench-transluce-results。
+
+## 2026-12-30 · 核实论文披露日第 7 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-wild-omnidocbench-results、paper-mdpbench、paper-cua-world、paper-speed-bench-results、paper-bankertoolbench-results、paper-linuxarena-results、paper-mmeb-v3、paper-sparkle-bench-results、paper-mls-bench-results、paper-benchcad-results、paper-exploitgym-results、paper-strable-results、paper-eva-bench-results、paper-exploitbench-results、paper-saas-bench-results、paper-omni-streaming-eval-results、paper-voices-in-the-wild-bench-results、paper-finebench、paper-vla-replica-results、paper-agents-last-exam-results、paper-simple-embodied-results、paper-weavebench-results、paper-coffeebench-results、paper-mortarbench-results、paper-osworld-2。
+
+## 2026-12-30 · 核实论文披露日第 6 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-robotarena-infinity-results、paper-oolong-results、paper-thaiocrbench-results、paper-prbench-results、paper-cimemories-results、paper-av-speakerbench-results、paper-finch-finworkbench-results、organizer-speechfc-eval-results、paper-rlm-longcot-mini、paper-rlm-oolong、paper-longbench-pro-results、paper-mem-gallery-results、paper-vidore-v3-results、paper-anyviewbench-results、paper-groundedinter-results、paper-swe-contextbench-results、paper-gisa-results、paper-gamedevbench-results、paper-zoombench-results、paper-memoryarena-results、paper-refvie-bench-results、paper-posttrainbench-results、vendor-cohere-tiny-aya-global、vendor-retest-cohere-tiny-aya-global、paper-visbrowse-bench-results。
+
+## 2026-12-30 · 核实论文披露日第 5 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-online-mind2web-results、paper-chartqapro-results、paper-ewmbench-results、paper-hiddenbench-results、paper-robofac-results、paper-ocr-reasoning、paper-viewspatial-bench、paper-mmsi-bench-results、paper-mmsu、paper-finance-reasoning、paper-shade-arena-results、paper-instructttseval-results、paper-robotwin-2-results、paper-mindcube-results、paper-proactivevideoqa-results、paper-mcif-results、paper-sstqa-results、paper-mmsearch-plus-results、organizer-gaia2-results、paper-earth-bench-results、paper-easy-turn-testset-results、paper-open-asr-leaderboard-results、paper-warc-bench-results、paper-elaipbench-results、paper-matscibench-results。
+
+## 2026-12-30 · 核实论文披露日第 4 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-insightbench-results、vendor-countbenchqa-results、paper-realsi-results-retest、paper-realsi-results、paper-toolsandbox-results、paper-cybench-results、paper-longbench-cite、paper-truematch-results、paper-kalahi-results、paper-maniskill3-results、paper-kor-bench、paper-agentharm-results、paper-longmemeval-results、paper-milu、paper-hot3d-results、paper-egoplan-bench2、paper-comprecap-results、paper-vsi-bench-results、paper-ocrbench-v2-results、paper-medagentbench、paper-embodiedbench-results、paper-wmt24pp-results、paper-toolret-results、paper-full-duplex-bench-results、paper-medagentsbench-results。
+
+## 2026-12-30 · 核实论文披露日第 3 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-musr-results、paper-followbench-results、paper-financemath-results、paper-gpqa-results、paper-gaia-results、paper-vbench-results、paper-vstar-bench-results、paper-webvoyager-results、paper-colosseum-results、paper-locomo-results、paper-kormedmcqa、paper-humanoidbench-results、paper-jailbreakbench-results、paper-ruler-results、paper-osworld、paper-stark-results、paper-industryor-results、paper-detailcaps-4870-results、paper-or-bench-results、paper-afrimmlu-results、paper-crag-results、paper-ctibench-results、paper-test-of-time-results、paper-agentdojo-results、paper-cv-bench-results。
+
+## 2026-12-30 · 核实论文披露日第 2 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-contractnli-results、paper-scanqa、paper-chartqa、paper-repcount-a-results、paper-doclaynet-results、paper-bi-dexhands-results、paper-ocwcourses-results-retest、paper-ocwcourses-results、paper-vima-bench-results、paper-sqa3d-results、paper-armbench-results、paper-api-bank-results、paper-vendor-api-bank-results、paper-aloha-results、paper-pope-results、paper-toto-results、paper-optiguide-results、paper-bluex-results、paper-roborefit-results、paper-legalbench-results、paper-longbench、paper-rgb-rag-benchmark-results、paper-swe-bench-results、paper-geneval-results、paper-habitat-3-results。
+
+## 2026-12-30 · 核实论文披露日第 1 组（25 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。按各 URL 的 arXiv 版本查 /abs/ 对应 citation_online_date 并比对版本历史。无版本链接仅接收仅有 v1 的记录。 变更文件（省略 .json）为 paper-charades-results、paper-sciq-results、paper-r2r-results、paper-tum-vi-results、paper-textvqa-results、paper-social-iqa-results、paper-publaynet-results、paper-clinc150-results、paper-anli-results、paper-alfred-results、paper-banking77-results、paper-path-vqa-results、paper-chime-6-results、paper-euroc-mav-results、paper-medqa-results、paper-rxr-results、paper-hover-results、paper-mtedx-results、paper-suctionnet-1billion-results、paper-spgispeech-results、paper-aishell-4-results、paper-nisqa-speech-quality-corpus-results、paper-gigaspeech-results、paper-robomimic-results、paper-finqa。
+
+## 2026-12-30 · 核实报告披露日第 1 组（14 份）
+
+- 阶段 5。只修改 content/benchmarks 对应 evaluations 的 source.publishedAt，不改成绩、模型日或条件。核对原始 PDF 首页、文章署名日期或文章发布时间元数据。Kimi K3.1 Pro 见 https://www.kimi.ai/blog/ 技术文章索引。 变更文件（省略 .json）为 organizer-aa-paperpusher-results、vendor-cryoanalysisbench-results、official-cve-rediscovery、organizer-frontierml-synthetic-sciences-results、official-kimi-business-operation、official-kimi-financial-modeling、official-kimi-financial-research、official-kimi-hallu-bench、kimi-k31-osworld-2-1、official-putnam-2026、organizer-six-easy-tasks-results、organizer-spreadsheetbench-v2-verified-results、kimi-retest-xdev-bench-hard、official-xdev-bench-hard。
+
+## 2026-12-30 · 首页详情与导出按原表选取同一组成绩
+
+- 阶段 4。src/preview 的 scores.ts、scoreTasks.ts 统一原表和分项选择，CardScores、ScoreBoard、ScorePlot 共用结果，导出注明收录范围与证据。FMR 对齐同表定位，CountBenchQA 与 DataAnalyticsBench 说明缺口。同步 MODEL_SCORE_STANDARD.md、SCORE_GROUPS.csv 和 tests 下 evaluation-scores、browser/layout 用例。867 张有成绩卡中 114 张至少一项可切换原表，106,725 项均可达，原表内无重名选项或可避免的首项全零。36 项测试通过。
+
+## 2026-12-30 · 显式关联同表角色并拆分 Whisper 两种解码
+
+- 阶段 4。scripts/evaluation-scores.ts、MODEL_SCORE_STANDARD.md、tests/evaluation-scores.test.ts 约束 tableId 单跳，核对来源、条件、卡片和角色，36 项通过。content/benchmarks 下 29 份同表复测指向对应自测，不合并文件或来源。AMI 的 vendor-ami-meeting-corpus-results 行 0–19 保持 ID，20–39 对应同名前缀加 -table-9 的 0–19；表 8 的 28 行复测与 20 行自测对齐。多张表或定位不清继续分开。
+
+## 2026-12-30 · 纠正 MAI Figure 10 三列的分项名
+
+- 阶段 4。mai-held-out-math、mai-held-out-qa、mai-held-out-stem 各自 evaluations 内自测及复测两份 JSON。依照各文件 Figure 10 定位，更正复制的 Held-Out Code 分项，保留原数值。
+
+## 2026-12-30 · 迁移实验条件第 10 组（tvgbench 至 zerobench-main）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 11 份披露，共 397 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-tvgbench-results、vals-vals-finance-index-1229、vals-vals-index-1229、vals-vals-index-v2-2-1229、independent-vials-aa-results、vals-vibe-code-bench-1-100-1229、organizer-vibe-code-bench-v1-1-1-results、organizer-voice-code-bench-results、paper-wandr-results、organizer-worldleague-results、organizer-zerobench-main-results。
+
+## 2026-12-30 · 迁移实验条件第 9 组（scicode 至 tonebench）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 446 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 independent-aa-scicode、organizer-scicode-verified-results、organizer-sealqa-results、paper-shellbench-results、organizer-short-story-results、epoch-simpleqa-verified-simpleqa-verified、organizer-skillsbench-1-1-leaderboard、organizer-spatialbench-verified-results、paper-spgispeech-results、organizer-spreadsheetbench-v2-verified-results、paper-strable-results、paper-swe-bench-results、paper-swe-contextbench-results、paper-tabarena-results、independent-tau-banking-voice-aa-results、independent-tau-entity-aa-results、independent-tau-voice-results、independent-tau-voice-2-0-aa-results、paper-tau3-banking-results、vals-tax-agent-bench-1229、independent-tinkerbench-results、organizer-tonebench-results。
+
+## 2026-12-30 · 迁移实验条件第 8 组（medscribe 至 robotrack-bench）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 434 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 vals-medscribe-1229、paper-mind2web-results、independent-mka-results、independent-mlcr-aa-results、paper-mls-bench-results、independent-aa-mmlu-pro、organizer-modal-bench-results、vals-mysterymechanism-1229、paper-officeqa-pro-results、organizer-olmocr-bench-results、organizer-omni-extract-bench-results、organizer-omnidocbench-results、organizer-omniparsebench-results、organizer-open-tts-leaderboard-results、paper-open-universal-arabic-asr-leaderboard-results、paper-optiguide-results、organizer-pcb-gym-results、paper-pcbworld-bench-results、pipecat-202611、organizer-pmpp-hard-results、paper-realdocbench-results、organizer-robotrack-bench-results。
+
+## 2026-12-30 · 迁移实验条件第 7 组（kor-bench 至 medcode）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 16 份披露，共 437 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-kor-bench、vals-legal-research-vals-1229、vals-legal-research-vals-v2-1229、organizer-legalreasonbench-results、organizer-lhtb-terminus-2、vendor-librispeech-results、vendor-retest-librispeech-results、organizer-liveav-bench-results、organizer-liveworldbench-results、independent-aa-math-500、qwen3-5-35b-a3b-mathvision、qwen3-5-397b-a17b-mathvision、qwen3-5-9b-mathvision、qwen3-8-max-mathvision、paper-medagentbench、vals-medcode-1229。
+
+## 2026-12-30 · 迁移实验条件第 6 组（harness-leaderboard 至 itbench-aa）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 20 份披露，共 538 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 harness-leaderboard-v0-1-25、harness-ties-0122、independent-harvey-lab-results、organizer-harvey-lab-results-tenet-open、independent-harvey-lab-aa-v1-1-results、organizer-harvey-lab-contracts-results-tenet、independent-aa-healthbench、independent-aa-healthbench-professional、paper-hiddenbench-results、vals-hlab-vals-v1-1-1229、independent-aa-hle、qwen3-5-35b-a3b-hle、qwen3-5-397b-a17b-hle、qwen3-8-max-hle、paper-hscodecomp-results、independent-aa-ifbench、paper-include-results、paper-inferencebench-results、paper-insightbench-results、independent-itbench-aa-results。
+
+## 2026-12-30 · 迁移实验条件第 5 组（gamedevbench 至 gpqa-diamond）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 7 份披露，共 477 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 paper-gamedevbench-results、independent-gdp-pdf-results、organizer-gdpval-aa-v2-1-results、vendor-genebench-pro-results、paper-gpqa-results、epoch-gpqa-diamond-gpqa-diamond、independent-aa-gpqa-diamond。
+
+## 2026-12-30 · 迁移实验条件第 4 组（datacenterbench-tier-1 至 frontierphysics）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 478 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-datacenterbench-tier-1-results、paper-deepshop-results、paper-dense200-results、paper-detailcaps-4870-results、paper-ebench、paper-egoplan-bench2、independent-enterpriseops-gym-aa-results、paper-eva-bench-results、vals-excel-emb-1229、vals-excel-emb-v1-1-1229、paper-facts-parametric-results-retest、vals-finance-agent-1229、vals-finance-agent-v2-1-1229、paper-finebench、paper-finqa、independent-frontiercode-1-1-main-results、independent-frontiercode-aa-2-0-results、epoch-frontiermath-frontiermath、epoch-frontiermath-tier-4-frontiermath、epoch-frontiermath-tier-4-v2-frontiermath-v2-tier-4、epoch-frontiermath-tiers-1-3-v2-frontiermath-v2-tiers-1-3、independent-frontierphysics-results。
+
+## 2026-12-30 · 迁移实验条件第 3 组（chess-puzzles 至 cybergym-e2e）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 416 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 epoch-chess-puzzles-chess-puzzles、organizer-chexpert-results、paper-chime-6-results、vendor-chime-6-results、vendor-retest-chime-6-results、paper-chinese-ecomqa、paper-vendor-retest-chinese-ecomqa-results、vals-code-migration-1229、vals-code-migration-v1-1-1229、independent-code2video-aa-results、paper-codeactionbench-results、paper-compmat-bench-results、organizer-compression-bench-wasm-1、paper-crit-bench-results、independent-critpt-results、independent-critpt-v2-results、vendor-cryoanalysisbench-results、paper-culturalriddles-results、official-cve-rediscovery、independent-cwe-bench-v1-results、organizer-cyberbench-patch-v1-1-results、independent-cybergym-e2e-results。
+
+## 2026-12-30 · 迁移实验条件第 2 组（arc-agi-2 至 charxiv）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 340 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-arc-agi-2-results、organizer-arc-agi-3-results、arena-text-20261228-arena-creative-writing、arena-text-style-control-20261228-arena-creative-writing、independent-atlas-finance-aa-results、organizer-audio-decision-bench-results、organizer-autoform-hard-results、organizer-automationbench-aa-1-5-results、qwen3-5-35b-a3b-babyvision、qwen3-5-397b-a17b-babyvision、qwen3-5-9b-babyvision、qwen3-8-max-babyvision、paper-beyondarena-results、organizer-bhl-ocr-eval-results、organizer-bluejay-callm-whitepaper、results-bluejay-callm-1229、paper-browsecomp-plus-results、organizer-browsecomp-v3-results、paper-casablanca-results、paper-charades-results、paper-chartqa、qwen3-8-max-charxiv。
+
+## 2026-12-30 · 迁移实验条件第 1 组（aa-3d 至 ami-meeting-corpus）
+
+- 阶段 3。content/benchmarks/*/evaluations/ 下 22 份披露，共 420 行原备注配置。按专用条件、附加实验设置与计分或范围证据分别整理，避免说明文字参与测量身份。对照 837ef36f 全量双向索引，原值、对象、单位、来源不变。涉及文件（省略 .json）为 organizer-aa-3d-results、organizer-aa-3d-v2-0-results、organizer-aa-analyst-agent-results、organizer-aa-briefcase-results、organizer-aa-cyber-index-results、organizer-aa-image-editing-results、organizer-aa-image-t2i-results、organizer-aa-inboxbench-results、organizer-aa-intelligence-index-v5-1-1-results、organizer-aa-lcr-results、organizer-aa-omniscience-results、organizer-aa-aa-personalitybench、organizer-aa-tts-provider-voice-results、organizer-aa-video-editing-v1-2-results、organizer-aa-video-i2v-results、organizer-aa-video-t2v-results、organizer-aa-wer-results、paper-afrimmlu-results、paper-agents-last-exam-results、independent-aa-aime-2025、vendor-ami-meeting-corpus-results、vendor-retest-ami-meeting-corpus-results。
+
+## 2026-12-30 · 迁移六份试点并核对 Epoch 原始运行
+
+- 阶段 2。content/benchmarks 下 AA AgentPerf、AgentEHR、CLINC150、DocOps、RealPDEBench 和 SWE Verified 的 Epoch 披露。原地整理 960 行，保留另 24 行，653 个点位只作证据。按 https://epoch.ai/data/benchmark_data.zip 的 swe_bench_verified.csv 核实两次 GPT-5.1 high。tests/evaluation-scores.test.ts 锁定编号、均值和标准误。先内存对照后落盘，3,936 个值与模型索引对齐，35 项测试通过。
+
+## 2026-12-30 · 校验结构化配置与可追溯的独立运行
+
+- 阶段 1。MODEL_SCORE_STANDARD.md、scripts/evaluation-scores.ts 定义 configuration 和行级 runId，避免按备注顺序或运行日期误判，迁移期间继续读取旧备注。tests/evaluation-scores.test.ts 覆盖重排、条件冲突、缺号与同号，35 项通过。
+
+## 2026-12-30 · R5 分阶段实施基准
+
+- 收录 SCORE_TABLE_PROPOSAL.md，保留评审结论及六文件对账范围。初期先验证配置与执行身份，之后逐批推进，不把评审数字作为永久白名单。
+
 ## 2026-12-30 · 合并卡片审核与成绩展示
 
 - UPDATE_LOG.md 保留两侧记录。核对自动合并的 content/benchmarks/mls-bench/benchmark.json 和 tests/browser/layout.test.ts，沿用 #195 的同指标分组和本分支的核验与样例展示规则。

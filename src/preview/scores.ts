@@ -1,8 +1,16 @@
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 
+import { initialSubset, subsetOptions } from "./scoreTasks";
 export { displayName, subsetOptions, inSubset } from "./scoreTasks";
 
 export type Row = ScoreIndexEntry["rows"][number];
+export function reportDate({ source, observedAt }: {
+  source: { publishedAt?: string };
+  observedAt?: string;
+}) {
+  if (source.publishedAt) return "发布于 " + source.publishedAt;
+  return observedAt ? "快照留存于 " + observedAt : "";
+}
 export function subjectLabel(row: Row) {
   return {
     service: "服务",
@@ -20,12 +28,69 @@ export const roles = {
   "vendor-retest": "厂商复测",
 };
 export function rowsFor(sheet: ScoreIndexEntry, metricId: string) {
-  const rows = sheet.rows.filter((r) => r.metricId === metricId);
+  return ordered(sheet.rows.filter((r) => r.metricId === metricId));
+}
+function ordered(rows: Row[]) {
   const direction = rows[0]?.direction;
   if (direction === "mixed") return rows;
   return rows.sort((a, b) =>
     direction === "lower" ? a.value - b.value : b.value - a.value,
   );
+}
+// 每个指标先按原表归属分开，任务顺序取自原文，最后才对图中的值排序。
+export function reportName(batch: ScoreIndexEntry["batches"][string]) {
+  return batch.name ?? batch.source.url.match(/^https:\/\/huggingface\.co\/(?!datasets\/|spaces\/)[^/]+\/([^/?#]+)/)?.[1];
+}
+export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
+  const grouped = new Map<string, Row[]>();
+  for (const row of sheet.rows) {
+    if (row.metricId !== metricId) continue;
+    const id = sheet.batches[row.batchId].tableId ?? row.batchId;
+    const group = grouped.get(id);
+    if (group) group.push(row);
+    else grouped.set(id, [row]);
+  }
+  for (const row of sheet.replays ?? []) {
+    if (row.metricId === metricId && row.replay)
+      grouped.get(row.batchId)!.splice(row.replay.position - 1, 0, row);
+  }
+  const priority = { organizer: 0, independent: 1, paper: 2, vendor: 3, "vendor-retest": 4 };
+  const entries = [...grouped].map(([id, rows]) => {
+    const head = sheet.batches[id];
+    const source = head.source;
+    const detail = reportName(head) ??
+      head.conditions?.subset ?? head.conditions?.framework ??
+      (rows.length === 1 ? rows[0].subject.name : undefined);
+    const label = [...new Set([source.publisher, detail, reportDate(head)])].filter(Boolean).join(" · ");
+    const subsets = subsetOptions(rows);
+    const initial = initialSubset(rows, subsets);
+    return { id, label, head, subsets, initial, rows: ordered(rows) };
+  });
+  const labels = new Map<string, typeof entries>();
+  for (const entry of entries) {
+    const group = labels.get(entry.label);
+    if (group) group.push(entry);
+    else labels.set(entry.label, [entry]);
+  }
+  for (const group of labels.values()) {
+    if (group.length === 1) continue;
+    const details = group.map(({ head }) => [
+      roles[head.source.kind], head.source.locator, head.conditions?.configuration?.join(" · "),
+    ]);
+    const column = [0, 1, 2].find(i => details.every(row => row[i]) &&
+      new Set(details.map(row => row[i])).size === group.length);
+    group.forEach((entry, i) => {
+      entry.label += " · " + (column === undefined ? entry.head.source.locator + " #" + (i + 1) : details[i][column]);
+    });
+  }
+  // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
+  function order({ id, head }: typeof entries[number]) {
+    if (id === "plotly-dataanalyticsbench-full-20261222" || id === "organizer-frontierrsi-v1-1-results") return -1;
+    if (head.seriesId && head.source.kind === "organizer") return -1;
+    if (id.endsWith("-codex-agents")) return 5;
+    return priority[head.source.kind];
+  }
+  return entries.sort((a,b) => order(a) - order(b) || (a.head.seriesId && a.head.seriesId === b.head.seriesId ? (b.head.source.publishedAt ?? b.head.observedAt ?? "").localeCompare(a.head.source.publishedAt ?? a.head.observedAt ?? "") : 0));
 }
 const primaryMetrics: Record<string, string> = {
   "weatherbench-2": "rmse",
@@ -49,8 +114,10 @@ export function metricsFor(sheet: ScoreIndexEntry) {
   );
 }
 export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {
-  const { kind, publisher, publishedAt } = sheet.batches[row.batchId].source;
-  return [roles[kind], publisher, publishedAt].filter(Boolean).join(" · ");
+  const batch = sheet.batches[row.batchId];
+  const { kind, publisher } = batch.source;
+  const rowRole = { self: "自测", retest: "复测", cited: "转引", comparison: "对照" };
+  return [row.role ? rowRole[row.role] : roles[kind], publisher, reportDate(batch)].filter(Boolean).join(" · ");
 }
 function settings(r: Row) {
   const c = r.conditions;
@@ -81,7 +148,7 @@ export function context(r: Row) {
     r.confidenceInterval &&
       "置信区间 " + r.confidenceInterval.map(scoreNumber).join("–"),
     settings(r),
-    r.configuration,
+    r.conditions?.configuration?.join(" · "),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -92,7 +159,7 @@ export function evidenceLinks(row: Row) {
 export function rowNotes(row: Row) {
   return row.notes
     ?.split("；")
-    .filter((note) => !note.includes("https://") && !note.trim().startsWith("配置 "))
+    .filter((note) => !note.includes("https://"))
     .join("；");
 }
 const units: Record<string, { label: string; suffix: string }> = {
@@ -100,6 +167,7 @@ const units: Record<string, { label: string; suffix: string }> = {
   problems: { label: "题", suffix: " 题" },
   rating: { label: "评分", suffix: "" },
   percent: { label: "%", suffix: "%" },
+  "relative-percent": { label: "%", suffix: "%" },
   "error-percent": { label: "%", suffix: "%" },
   percentile: { label: "百分位", suffix: "" },
   words: { label: "词", suffix: " 词" },
@@ -137,7 +205,7 @@ export function scoreNumber(value: number) {
   if (Math.abs(value) < 1) return String(Number(value.toPrecision(4)));
   return String(Number(value.toFixed(2)));
 }
-export function score(r: Row) {
+export function score(r: Pick<Row, "value" | "unit" | "uncertainty">) {
   const prefix = r.unit.toLowerCase() === "usd" ? "$" : "";
   const spread =
     r.uncertainty !== undefined ? " ± " + scoreNumber(r.uncertainty) : "";
@@ -148,11 +216,31 @@ function limit(peak: number) {
   const step = 10 ** (Math.floor(Math.log10(peak)) - 1);
   return Math.ceil((peak * 1.05) / step) * step;
 }
-export function chartScale(rows: Row[]) {
-  const values = rows.map((r) => r.value);
-  const top = limit(Math.max(0, ...values));
-  const bottom = limit(-Math.min(0, ...values));
+type Estimate = Pick<Row, "value" | "uncertainty" | "confidenceInterval">;
+
+// 优先使用原表上下界，避免把非对称区间改成对称范围。
+export function scoreInterval(row: Estimate): readonly [number, number] | undefined {
+  if (row.confidenceInterval) return row.confidenceInterval;
+  if (row.uncertainty === undefined) return;
+  return [row.value - row.uncertainty, row.value + row.uncertainty];
+}
+
+export function rangeLabel(row: Row) {
+  const interval = scoreInterval(row);
+  if (!interval) return "";
+  return interval.map(value => score({ value, unit: row.unit })).join(" – ");
+}
+
+export function chartScale(rows: readonly (Estimate & Pick<Row, "unit">)[], withIntervals = false) {
+  let min = 0, max = 0;
+  for (const row of rows) {
+    const bounds = withIntervals ? scoreInterval(row) : undefined;
+    min = Math.min(min, row.value, bounds?.[0] ?? 0);
+    max = Math.max(max, row.value, bounds?.[1] ?? 0);
+  }
+  const top = limit(max);
+  const bottom = limit(-min);
   const range =
-    (rows[0].unit === "percent" ? Math.min(100, top) : top) + bottom || 1;
+    (rows[0].unit === "percent" && max <= 100 ? Math.min(100, top) : top) + bottom || 1;
   return { zero: bottom / range, range };
 }

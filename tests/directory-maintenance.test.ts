@@ -135,23 +135,27 @@ test("发布前核对审读记录，归档说明可选且恢复时移除", async
   const { loadContent } = await import("../scripts/content-pipeline");
   await setStatus(root, id, "published");
   assert.deepEqual((await loadContent(root)).entries[0]?.tags, ["人类偏好", "局部标签"]);
-  const model = join(root, "content/models/test-model.json");
+  const model = join(root, "content/models/test/test-model.json");
   const [{ id: metricId }] = z.array(z.object({ id: z.string() })).parse((await readRecord(path)).metrics);
   await writeJson(model, {
     id: "test-model",
     name: "Test Model",
     publisher: "Test",
   });
-  const table = join(dirname(path), "evaluations/test-evaluation.json");
-  await writeJson(table, {
+  const table = join(root, "content/reports/test/test-evaluation.json");
+  const report = {
     id: "test-evaluation",
-    source: { kind: "vendor", publisher: "Test", url: "https://example.org/test-evaluation", locator: "Test fixture" },
-    rows: [{ modelId: "test-model", values: { [metricId]: 1 } }],
-  });
+    source: { kind: "vendor", publisher: "Test", url: "https://example.org/test-evaluation" },
+    tables: [{ id: "test-table", benchmarkId: id, locator: "Test fixture",
+      rows: [{ rowId:"test-row", role:"self", modelId: "test-model", values: { [metricId]: 1 } }] }],
+  };
+  await writeJson(table, report);
+  await assert.rejects(inspectDeletion(root, id), /Missing report date/);
+  await writeJson(table, { ...report, source: { ...report.source, publishedAt: "2026-01-01" } });
   assert.deepEqual((await inspectDeletion(root, id)).references, [
-    `content/benchmarks/${id}/evaluations/test-evaluation.json`,
+    "报告 test-evaluation",
   ]);
-  await assert.rejects(deleteEntry(root, id), /evaluations\/test-evaluation\.json/);
+  await assert.rejects(deleteEntry(root, id), /test-evaluation/);
   await rm(table);
   await rm(model);
   await setStatus(root, id, "archived", "  本站暂停维护  ");

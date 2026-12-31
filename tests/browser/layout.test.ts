@@ -1366,25 +1366,32 @@ test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
   assert.ok(!(await readdir("dist")).includes("scorecards"));
 });
 
-test("NL2Repo-Bench 同图显示三个来源的七条成绩", async (t) => {
+test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t) => {
   const page = await visit("/?q=NL2Repo-Bench");
   t.after(() => page.close());
   const card = page.locator(".benchmark-card:visible").filter({
     has: page.locator('a.card-title[href="/benchmarks/nl2repo-bench/"]'),
   }).first();
   await card.locator(".score-readout").waitFor();
-  assert.equal(await card.locator(".mini-plot button").count(), 7);
+  assert.equal(await card.locator(".mini-plot button").count(), 1);
   await card.locator(".score-readout").click();
   const board = page.locator("#results .board");
-  await board.locator(".column").first().waitFor();
-  assert.equal(await board.locator(".column").count(), 7);
-  assert.equal(await board.locator(".tabs, select").count(), 0);
+  const select = board.getByLabel("原始成绩表");
+  await select.waitFor();
+  assert.equal(await select.locator("option").count(), 4);
+  assert.equal(await board.locator(".column").count(), 1);
   await board.getByLabel("表格").click();
-  const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
-    (nodes) => nodes.map((n) => n.getAttribute("href")),
-  );
-  assert.equal(links.length, 7);
-  assert.equal(new Set(links).size, 3);
+  const urls = new Set<string>();
+  for (const [index, count] of [1, 2, 3, 2].entries()) {
+    await select.selectOption({ index });
+    const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
+      nodes => nodes.map(n => n.getAttribute("href")),
+    );
+    assert.equal(links.length, count);
+    assert.equal(new Set(links).size, 1);
+    urls.add(links[0]!);
+  }
+  assert.equal(urls.size, 4);
 });
 
 test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {
@@ -1412,11 +1419,16 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   const columns = board.locator(".column");
   await columns.first().waitFor();
   assert.equal(await columns.count(), 125);
-  assert.equal(await board.locator("select").count(), 0);
+  assert.equal(await board.getByLabel("测试子集").count(), 0);
+  const sources = board.getByLabel("原始成绩表");
+  assert.equal(await sources.inputValue(), "evalplus-humaneval-base-chat");
+  assert.equal(await sources.locator("option").count(), 4);
   await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
   const select = board.getByLabel("测试子集");
   await select.waitFor();
   assert.deepEqual(await select.locator("option").allTextContents(), ["Hard", "Medium", "Easy"]);
+  assert.equal(await select.inputValue(), "Easy");
+  await select.selectOption("Hard");
   await select.selectOption("Easy");
   assert.equal(await columns.count(), 20);
   await board.getByLabel("表格").click();
@@ -1424,4 +1436,103 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   assert.equal(conditions.length, 20);
   assert.ok(conditions.every((s) => s.includes("Easy")));
   assert.ok(conditions.some((s) => s.includes("Non-Reasoning Models")));
+});
+
+test("成绩来源按模型跨报告查找，窄屏主图只画官方组合", async t => {
+  const page = await visit("/benchmarks/terminal-bench-2/#results");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 390, height: 844 });
+  const board = page.locator("#results .board");
+  const bars = board.locator(".column");
+  await bars.first().waitFor();
+  assert.equal(await bars.count(), 137);
+  await board.getByLabel("原始成绩表").selectOption("terminal-bench-2-official-table-2");
+  assert.equal(await bars.count(), 55);
+  await bars.nth(1).locator(".value").click();
+  const dialog = page.getByRole("dialog", { name: "按模型查来源" });
+  await dialog.waitFor();
+  assert.equal(await dialog.getByLabel("查看模型").inputValue(), "claude-opus-4-5");
+  assert.equal(await dialog.locator("section").count(), 2);
+  assert.equal(await dialog.locator("section").first().locator(".record").count(), 13);
+  assert.equal(await dialog.locator("section").last().locator(".record").count(), 5);
+  assert.match(await dialog.innerText(), /128K 思考预算/);
+  assert.match(await dialog.innerText(), /Moonshot AI/);
+  assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+  await dialog.getByLabel("查看模型").selectOption("deepseek-v3-2");
+  assert.match(await dialog.innerText(), /39\.3%/);
+  assert.doesNotMatch(await dialog.innerText(), /128K 思考预算/);
+  await page.keyboard.press("Escape");
+  await board.getByRole("button", {name: "按模型查来源"}).click();
+  await dialog.getByLabel("关闭模型来源").click();
+  assert.equal(await bars.count(), 55);
+});
+
+test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保持一致", async t => {
+  const page = await visit("/benchmarks/terminal-bench-2/");
+  t.after(() => page.close());
+  const board = page.locator("#results .board");
+  const marks = board.locator(".error-bar");
+  // 在同一帧读取 SVG 几何尺寸，排除描边和页面滚动的影响。
+  const measure = () => marks.nth(1).evaluate(mark => {
+    const bar = mark.parentElement!.querySelector(".score-bar")!;
+    return [mark, bar].map(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    });
+  });
+  const value = board.locator(".column").nth(1).locator(".value");
+  await board.getByLabel("原始成绩表").selectOption("terminal-bench-2-official-table-2");
+  await value.waitFor();
+  assert.equal(await marks.count(), 55);
+  assert.equal((await value.textContent())?.trim(), "57.8");
+  const visibleErrors = board.locator(".plot text").filter({ hasText: "±" });
+  assert.equal(await visibleErrors.count(), 0);
+  await value.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await value.hover();
+  const tooltip = board.locator(".tip");
+  const detail = /57\.8 ± 2\.5%[\s\S]*55\.3%.*60\.3%/;
+  assert.match(await tooltip.innerText({ timeout: 3000 }), detail);
+  const [vertical, column] = await measure();
+  assert.ok(Math.abs(vertical.y + vertical.height / 2 - column.y) < 1);
+  assert.ok(Math.abs(vertical.height - column.height * 5 / 57.8) < 1);
+
+  await board.getByRole("button", { name: "横排" }).click();
+  assert.equal(await marks.count(), 55);
+  assert.equal(await visibleErrors.count(), 0);
+  const label = board.locator(".plot text").filter({ hasText: /^57\.8%$/ }).first();
+  await label.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await label.hover();
+  assert.match(await tooltip.innerText({ timeout: 3000 }), detail);
+  const [horizontal, row] = await measure();
+  assert.ok(vertical.width < 8 && vertical.width === horizontal.height);
+  assert.ok(Math.abs(horizontal.x + horizontal.width / 2 - row.x - row.width) < 1);
+  assert.ok(Math.abs(horizontal.width - row.width * 5 / 57.8) < 1);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    board.getByRole("button", { name: "下载 SVG" }).click(),
+  ]);
+  const svg = await readFile(await file.path(), "utf8");
+  assert.equal(svg.match(/class="error-bar"/g)?.length, 55);
+  assert.doesNotMatch(svg, /<text\b[^>]*>[^<]*±/);
+  await board.getByLabel("原始成绩表").selectOption("glm-5-terminal-bench-2");
+  assert.equal(await marks.count(), 0);
+  assert.ok(await board.locator(".score-bar").count() > 0);
+});
+
+test("报告、模型和评测可来回追溯，手机刷新保留来源", async t => {
+  const page = await visit("/reports/");
+  t.after(() => page.close());
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole("searchbox").fill("deepseekV4release");
+  await page.locator('a[href="deepseek-v4-release/"]').click();
+  await page.reload();
+  assert.equal(await page.locator("h2").count(),29);
+  await page.locator('a[href="../../models/deepseek-v4-flash-0424/"]').first().click();
+  await page.reload();
+  assert.ok(await page.locator('a[href*="/reports/deepseek-v4-release/#"]').count()>=14);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('a[href="../../benchmarks/terminal-bench-2/#results"]').first().click();
+  await page.getByRole("link",{name:"查看报告",exact:true}).click();
+  assert.equal(await page.locator("tbody tr").count(),137);
+  assert.match(await page.locator("body").innerText(), /快照留存于 2026-12-30/);
 });

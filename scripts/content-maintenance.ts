@@ -178,9 +178,9 @@ async function deletionPlan(root: string, id: string) {
   const workspace = await loadContent(root);
   if (!workspace.documents.some((doc) => doc.id === id)) throw new Error(`条目不存在：${id}`);
   const impact = deletionImpact(workspace, id);
-  for (const file of card.files)
-    if (file.startsWith("evaluations/") && file.endsWith(".json"))
-      impact.references.push(`content/benchmarks/${id}/${file}`);
+  for (const report of workspace.evaluationScores?.reports.values() ?? [])
+    if (report.tables.some(table => table.benchmarkId === id))
+      impact.references.push("报告 " + report.id);
   return { card, impact: { ...impact, directory: `content/benchmarks/${id}`, files: card.files } };
 }
 
