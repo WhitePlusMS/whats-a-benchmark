@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · UI-TARS v1
+
+- content/reports/bytedance/ui-tars-v1-release.json 按 2025-01-21 固定 README 录入 ScreenSpot Pro 总均值与全部 20 个分项、OSWorld 有值列。保留步数及 SFT、DPO 原名，不把多模态 Mind2Web 关联至原版。
+
 ## 2026-12-31 · 第一阶段 · 补齐 KOR-Bench 原表分项
 
 - content/reports/kaijing-ma/paper-kor-bench.json 按论文 v3 表 2 核对 62 行原名和总体得分，补 372 个原表值。content/benchmarks/kor-bench/benchmark.json 保留总体得分为主指标，新增五个分项和越低越好的现实作答比例。
