@@ -1,5 +1,15 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段 · 余下九个版本的日期依据
+
+- 在 PR #198 的 772341e5 上回查第二阶段固定名单。九份模型 JSON 仅补 releaseDate、细化 releaseUrl。日期覆盖从 301/310 增到 310/310，包含系列发布、权重、开放和研究披露等不同事件。没有改写实测、对照、报告披露日或快照日。日期覆盖不代表成绩已全部收齐。
+- MODEL_SCORE_STANDARD.md 第 2 节规定五级取证顺序与不确定项的处理，MODEL_RELEASE_AUDIT_PLAN.md 同步核查步骤。保留五字段，补充证据随核验记录保存链接。scripts/evaluation-scores.ts 提供日期展示标签，scripts/score-pages.ts 对固定版 arXiv 入口显示“论文公开”，tests/evaluation-scores.test.ts 检查论文、权重和普通链接的区别，以及旧成绩时间校验仍生效。
+- content/models/google/minerva-{8b,62b,540b}.json 取 [arXiv 首版](https://arxiv.org/abs/2206.14858v1) 标注的在线日期 2022-06-29。[首版论文](https://arxiv.org/html/2206.14858v1) 同时列出三个尺寸。该日期不表示开放权重。6 月 30 日是 Google 博客日期，已录成绩来自 7 月 1 日的修订版。
+- content/models/minimax/minimax-speech-2-8-{hd,turbo}.json 取 [Speech 2.8 官方发布日](https://www.minimax.io/news/minimax-speech-28) 2026-01-23。[官方型号文档](https://platform.minimax.io/docs/guides/models-intro) 确认两个 ID，[逐型号发布记录](https://openaisuite.com/families/minimax-speech/) 对两款分别列出同一天。按同批系列日期收录。
+- content/models/recraft/recraft-v4-1-utility-pro.json 取 2026-05-14。[官方文档](https://recraft.mintlify.app/docs/recraft-models/recraft-v4-1) 同页列明系列发布日期、Utility Pro 型号及规格，[发布文章](https://www.recraft.ai/blog/recraft-v4-1-more-beautiful-by-nature) 也介绍 Utility。未用外部平台样例、上架日或后续榜单通稿倒推。
+- content/models/krea/krea-2-{large,medium}.json 取 [Krea 更新日志](https://www.krea.ai/docs/changelog#k2-is-now-available-for-pro) 2026-05-15。5 月 12 日只宣布系列，15 日明确向所有 Pro 用户开放两种型号，18 日向所有人开放。选择能直接确认两个型号的首个开放节点。
+- content/models/bytedance/dreamina-seedance-2-5-flash.json 取海外 API 开放日 2026-11-15。[BytePlus 预告](https://x.com/BytePlusGlobal/status/2120760891344036304) 给出开放计划，[当日记录](https://aiintelglobal.com/news/2026-11-15-bytedance-seedance-2-5-flash) 引用当时的 ModelArk 教程，明确线上体验和 API 的开放时间，[事后报道](https://pinnews.com.tw/archives/129207) 确认开放日。[当前教程](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) 可核对 dreamina-seedance-2-5-flash-261115，未用版本后缀推算日期。
+
 ## 2026-12-31 · 第二阶段 · 按权重记录补日期
 
 - 以 PR #198 的 a172a5e2 为基线，仅查上一轮缺日的 89 个模型。按用户确定的新规则，查到具体版本公开记录就保留该日。补齐 80 个模型，第二阶段 310 个模型中有日期的从 221 增至 301，其中本轮 68 个是权重记录。成绩值、披露日期、模型 ID 和报告角色均未改动。
