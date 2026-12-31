@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 补录 DeepSeek V3 论文两表 132 行
+
+- 表 3、6 保留复测、自测与对照的来源角色，不从不完整的 DROP 尾数补值。
+- 涉及 content/reports 下 2412-19437v1-release 的 JSON 文件。
+
 ## 2026-12-31 · 补齐 Google、Minish Lab 和 Hugging Face 三份原表的 26 行
 
 - content/benchmarks/agentehr-bench/benchmark.json 增加百分制 F1，medmcqa/benchmark.json 追加未声明数据切分的原表百分数。PushT 分开记录 LeRobot 环境和对照方法。Google 披露日未采用网页修改时间。
