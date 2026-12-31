@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段第二轮 · 回归用例
+
+- tests/evaluation-scores.test.ts 对照新增的 StarCoder2 和 Codestral 实测，HumanEval 的 pass@1 从 174 增至 187，MBPP 从 113 增至 115。DeepSeek 论文的原表百分数不占用 pass@1。
+- tests/browser/layout.test.ts 验证 HumanEval 的来源选项从 17 份增至 21 份，并逐项断言新增的四个来源 ID，避免把 Python、多语言和中间填充混为一组。EvalPlus 默认表仍为原来的 125 条。
+
 ## 2026-12-31 · 第二阶段第二轮 · 模型日期与原表回查
 
 - 在 PR #198 的 6f300b7a 上按首轮 310 个固定 ID 重算。已有 169 个正式发布日期，缺日期 141 个（15、29、51、46），纠正此前口头误报的 151。链接、文件创建日、模型后缀和系列公告不能单独证明具体版本的发布日期。
