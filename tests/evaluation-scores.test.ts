@@ -13,7 +13,7 @@ import {
 } from "../src/preview/scores";
 import {
   loadEvaluationScores, reportTables, readReports, weightRecord,
-  projectEvaluationScores,
+  projectEvaluationScores, modelDateLabel,
 } from "../scripts/evaluation-scores";
 test("快照留存日与披露日分开标注", () => {
   const observedAt = "2026-12-30";
@@ -75,6 +75,18 @@ test("提前发表必须有作者自测证据和独立发布入口，第三方�
   assert.throws(() => project({ ...paper, rows: [{ ...own, notes: undefined }] }), /predates/);
   assert.throws(() => project(paper, { ...model, releaseUrl: early.url }), /predates/);
   assert.throws(() => project({ ...paper, source: { ...early, kind: "independent" }, rows: [row] }), /predates/);
+});
+test("只有固定版论文链接标注论文公开，不豁免早于论文的实测", () => {
+  const url = "https://arxiv.org/abs/2206.14858";
+  const releaseUrl = url + "v1";
+  assert.equal(modelDateLabel(releaseUrl), "论文公开");
+  assert.equal(modelDateLabel(url), undefined);
+  assert.equal(modelDateLabel(model.releaseUrl), undefined);
+  assert.equal(modelDateLabel("https://huggingface.co/lab/m/commit/" + "a".repeat(40)), "权重上传");
+  const early = { ...source, kind: "paper", publishedAt: "2024-02-27" };
+  assert.throws(() => project({
+    ...table, source: early, rows: [{ ...row, notes: "另有说明" }],
+  }, { ...model, releaseUrl }), /predates/);
 });
 test("权重记录可晚于有同版依据的论文，仍需逐行证据", () => {
   const sha = "a".repeat(40);

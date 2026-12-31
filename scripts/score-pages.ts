@@ -1,4 +1,4 @@
-import { weightRecord } from "./evaluation-scores";
+import { modelDateLabel } from "./evaluation-scores";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ContentWorkspace } from "./content-pipeline";
@@ -221,7 +221,7 @@ export async function writeScorePages(
       );
     const detail = [
       esc(m.publisher),
-      m.releaseDate && [weightRecord(m.releaseUrl), esc(m.releaseDate)].filter(Boolean).join(" "),
+      m.releaseDate && [modelDateLabel(m.releaseUrl), esc(m.releaseDate)].filter(Boolean).join(" "),
       m.releaseUrl && link(m.releaseUrl, "模型来源 ↗"),
     ]
       .filter(Boolean)

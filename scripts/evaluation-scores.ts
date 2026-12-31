@@ -144,6 +144,13 @@ export function weightRecord(url?: string) {
     return "权重下载公告";
 }
 
+// 展示文献日期时仍按普通日期核验，不走权重上传的提前披露例外。
+export function modelDateLabel(url?: string) {
+  if (url && /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}v[1-9]\d*(?:[?#]|$)/.test(url))
+    return "论文公开";
+  return weightRecord(url);
+}
+
 const modelSchema = z
   .strictObject({
     id,
