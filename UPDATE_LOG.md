@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 核对扩充后的浏览器展示
+
+- tests/browser/layout.test.ts 更新 NL2Repo 四表八条实测和四个来源，检查 HumanEval 默认保持 EvalPlus 125 行且有四个来源、无任务选择器。DeepSeek V4 报告刷新验证 29 个表块，保留移动端回链和横向溢出检查。三项定向 Chrome 回归通过。
+
 ## 2026-12-31 · 区分同名成绩表并按来源校验
 
 - src/preview/scores.ts 在同名时优先区分来源角色，再区分原表定位或不同配置，避免同一份报告多个表块在选择器中重名。tests/evaluation-scores.test.ts 分开断言 Terminal-Bench 实测与引用、EvalPlus 和 ClinSeek 原表范围，核对新增原表后各分项数值。38 项成绩测试通过。

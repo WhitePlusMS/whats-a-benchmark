@@ -1366,23 +1366,23 @@ test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
   assert.ok(!(await readdir("dist")).includes("scorecards"));
 });
 
-test("NL2Repo-Bench 首页与详情同源，三表七条均可查看", async (t) => {
+test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t) => {
   const page = await visit("/?q=NL2Repo-Bench");
   t.after(() => page.close());
   const card = page.locator(".benchmark-card:visible").filter({
     has: page.locator('a.card-title[href="/benchmarks/nl2repo-bench/"]'),
   }).first();
   await card.locator(".score-readout").waitFor();
-  assert.equal(await card.locator(".mini-plot button").count(), 2);
+  assert.equal(await card.locator(".mini-plot button").count(), 1);
   await card.locator(".score-readout").click();
   const board = page.locator("#results .board");
   const select = board.getByLabel("原始成绩表");
   await select.waitFor();
-  assert.equal(await select.locator("option").count(), 3);
-  assert.equal(await board.locator(".column").count(), 2);
+  assert.equal(await select.locator("option").count(), 4);
+  assert.equal(await board.locator(".column").count(), 1);
   await board.getByLabel("表格").click();
   const urls = new Set<string>();
-  for (const [index, count] of [2, 3, 2].entries()) {
+  for (const [index, count] of [1, 2, 3, 2].entries()) {
     await select.selectOption({ index });
     const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
       nodes => nodes.map(n => n.getAttribute("href")),
@@ -1391,7 +1391,7 @@ test("NL2Repo-Bench 首页与详情同源，三表七条均可查看", async (t)
     assert.equal(new Set(links).size, 1);
     urls.add(links[0]!);
   }
-  assert.equal(urls.size, 3);
+  assert.equal(urls.size, 4);
 });
 
 test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {
@@ -1419,7 +1419,10 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   const columns = board.locator(".column");
   await columns.first().waitFor();
   assert.equal(await columns.count(), 125);
-  assert.equal(await board.locator("select").count(), 0);
+  assert.equal(await board.getByLabel("测试子集").count(), 0);
+  const sources = board.getByLabel("原始成绩表");
+  assert.equal(await sources.inputValue(), "evalplus-humaneval-base-chat");
+  assert.equal(await sources.locator("option").count(), 4);
   await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
   const select = board.getByLabel("测试子集");
   await select.waitFor();
@@ -1523,7 +1526,7 @@ test("报告、模型和评测可来回追溯，手机刷新保留来源", async
   await page.getByRole("searchbox").fill("deepseekV4release");
   await page.locator('a[href="deepseek-v4-release/"]').click();
   await page.reload();
-  assert.equal(await page.locator("h2").count(),14);
+  assert.equal(await page.locator("h2").count(),29);
   await page.locator('a[href="../../models/deepseek-v4-flash-0424/"]').first().click();
   await page.reload();
   assert.ok(await page.locator('a[href*="/reports/deepseek-v4-release/#"]').count()>=14);
