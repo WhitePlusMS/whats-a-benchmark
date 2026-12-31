@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 补齐 Google、Minish Lab 和 Hugging Face 三份原表的 26 行
+
+- content/benchmarks/agentehr-bench/benchmark.json 增加百分制 F1，medmcqa/benchmark.json 追加未声明数据切分的原表百分数。PushT 分开记录 LeRobot 环境和对照方法。Google 披露日未采用网页修改时间。
+- 涉及 content/reports 下 vendor-medcalc-bench-verified-results、vendor-minishlab-blink-rteb、vendor-pusht-results 的 JSON 文件。
+
 ## 2026-12-31 · 补录智谱 GLM-4.7 和 GLM-5 对照成绩
 
 - 从官方发布页的表格数据核对 113 行对照，区分完整题集与纯文本，未将本家运行框架套给第三方。
