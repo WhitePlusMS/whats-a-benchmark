@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 保留 OmniDocBench 两期独立榜单
+
+- 分别固定官方 12 月 17 日 45 行及 30 日 46 行，新增 content/models/kingdee/lingee-ocr-v1-1.json 记录对应新版。DT-OCR 未确认发布方时保留原表名。使用 tablesFor 检查新版优先且旧版可查。
+- 涉及 content/reports 下 organizer-omnidocbench-results、organizer-omnidocbench-20261230 的 JSON 文件。
+
 ## 2026-12-31 · 核对 Sierra 21 份 τ²-bench 公开结果
 
 - content/reports 下 tau2- 开头的 21 份 Sierra 报告固定至官方仓库对应文件版本，核对模型、评测方法及对应领域 pass^1 至 pass^4。以榜单公开加入、明确更正或 1.0.1 版公开日期记录，未采用路径中的日期。
