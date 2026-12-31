@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段 · 单榜模型与厂商成绩查漏
+
+- PR #198 基线 c5506ee6。按实测关联评测数统计，67 个单榜与 199 个无显式自测模型重叠 64 个，合计 202 个。检查 166 个不同入口，其中 188 个模型的页面请求成功，14 个未能读取。入口扫描只用于找表，不算逐表核齐。
+- content/reports/microsoft/microsoft-phi-3-medium-128k.json 对照首发卡的七列，保留 14 项自测与 84 项同流程复测，区分示例数与温度。content/reports/opengvlab/internvl-1-5-paper.json 补表 2 五项视觉任务，10 个自测、53 个对照，保留任务划分。
+- content/reports/qwen/qwen25-vl-32b-instruct.json 对照发布日固定版模型卡，补 Vision、Text 两表 14 项自测与 34 项对照。未分清顺序的双值、MATH 全集不录。content/reports/qwen/qwen2-audio-technical-report.json 补表 2 LibriSpeech 与 FLEURS 的 5 个自测和 16 个对照。论文未区分基础与指令权重，沿用原名，不强绑版本。
+- 四份报告中的 230 个值已逐项比对评测索引及本批模型反查。生成内容和 42 项成绩测试通过。单榜 67 → 65，无显式自测 199 → 196。未修改模型档案、前端或原有成绩。
+- [multilingual-e5 表 3–5](https://arxiv.org/html/2402.05672v1) 的英语 MTEB、MIRACL、BUCC、Tatoeba 缺对应卡片，未套入代码榜。LaBSE 转换版不套原版论文。Speechless StarCoder2 的 7B、15B 官方卡指标表为空，未填零。剩余入口仍需复核。
+
 ## 2026-12-31 · 第二阶段 · 余下九个版本的日期依据
 
 - 在 PR #198 的 772341e5 上回查第二阶段固定名单。九份模型 JSON 仅补 releaseDate、细化 releaseUrl。日期覆盖从 301/310 增到 310/310，包含系列发布、权重、开放和研究披露等不同事件。没有改写实测、对照、报告披露日或快照日。日期覆盖不代表成绩已全部收齐。
