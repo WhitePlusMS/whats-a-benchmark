@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · 补齐 KOR-Bench 原表分项
+
+- content/reports/kaijing-ma/paper-kor-bench.json 按论文 v3 表 2 核对 62 行原名和总体得分，补 372 个原表值。content/benchmarks/kor-bench/benchmark.json 保留总体得分为主指标，新增五个分项和越低越好的现实作答比例。
+
 ## 2026-12-31 · 第一阶段 · Llama 3.2 文本模型
 
 - content/reports/meta/meta-llama32-text.json 引用 2024-09-25 官方首发版本，录入英文 Base 与 Instruct 九个可定位表块，区分示例数、评分器和 BFCL V2。3.1 8B 只作对照。未确认版本的 SQuAD、GPQA、多语 MMLU 等未混入。
