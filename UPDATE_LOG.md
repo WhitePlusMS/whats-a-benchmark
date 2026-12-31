@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-31 · 复核 LifeSciBench、Meta 和 OpenAI 发布原表
+
+- content/reports/meta/meta-llama31.json 补 89 行，按原表保留 Base、Instruct 和多语言列及评分器。Multi-IF 增加第二指标后显式保留 score 为主指标。
+
+- content/reports 下 organizer-lifescibench-results.json 依据 https://openai.com/index/introducing-life-sci-bench/ 当日链接的同一 PDF 核定 2026-06-17。
+- content/benchmarks 下 aime-2024、aime-2025、mmlu、tau2-bench、multi-if、graphwalks、ifeval 的 benchmark.json 追加 reportedPercent。沿用原表百分数，不混入有专门采样定义、F1 或严格匹配的指标。
+- content/reports/openai 下 vendor-mrcr-results.json、vendor-openai-internal-coding-results.json、vendor-graphwalks-gpt-5-5.json 补录 GPT-4.1、GPT-5、GPT-5.5 报告中可匹配的成绩，保留模型版本、工具、长度、对照角色及原始出处。
+
 ## 2026-12-30 · 核定 Pipecat 榜单版本
 
 - content/reports/pipecat-daily/pipecat-202611.json 按官方 PR #76 公开并入新成绩的版本修正覆盖说明和披露日。按固定版本 d5eab32c 的 Results Summary 对照 27 行各 7 个指标，保留各行原测试条件和分值。累计补 30 份日期，311 份待核。
