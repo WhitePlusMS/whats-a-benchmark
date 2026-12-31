@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · Llama 3.2 文本模型
+
+- content/reports/meta/meta-llama32-text.json 引用 2024-09-25 官方首发版本，录入英文 Base 与 Instruct 九个可定位表块，区分示例数、评分器和 BFCL V2。3.1 8B 只作对照。未确认版本的 SQuAD、GPQA、多语 MMLU 等未混入。
+
 ## 2026-12-31 · Yi 版本复核
 
 - content/reports/01-ai/yi-1-5-release.json 撤回未注明版本的 AlignBench 与 AGIEval 两个表块。AlignBench 首发图早于站内 v1.1，AGIEval 也未确认 v1.1，避免按名称推断。
