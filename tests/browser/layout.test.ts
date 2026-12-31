@@ -1422,7 +1422,7 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   assert.equal(await board.getByLabel("测试子集").count(), 0);
   const sources = board.getByLabel("原始成绩表");
   assert.equal(await sources.inputValue(), "evalplus-humaneval-base-chat");
-  assert.equal(await sources.locator("option").count(), 4);
+  assert.equal(await sources.locator("option").count(), 17);
   await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
   const select = board.getByLabel("测试子集");
   await select.waitFor();
@@ -1554,13 +1554,13 @@ test("发布原表保留分组、行列方向与缺测，模型链接精确落�
   assert.equal(await heading.getAttribute("href"), "../../benchmarks/gsm8k/#results");
   await page.locator(".sheet summary").last().click();
   assert.match(await page.locator(".sheet details").last().innerText(), /括号外/);
-  for (const [id, values, missing] of [
-    ["qwen2-small-release", 80, 6],
-    ["qwen2-5-small-release", 74, 0],
-    ["meta-llama32-text", 27, 0],
+  for (const [id, tables, values, missing] of [
+    ["qwen2-small-release", 4, 208, 10],
+    ["qwen2-5-small-release", 2, 74, 0],
+    ["meta-llama32-text", 2, 27, 0],
   ] as const) {
     await page.goto(origin + "/reports/" + id + "/");
-    assert.equal(await page.locator(".matrix").count(), 2);
+    assert.equal(await page.locator(".matrix").count(), tables);
     assert.equal(await page.locator(".matrix td[id]").count(), values);
     assert.equal(await page.locator(".matrix td.missing").count(), missing);
     assert.equal(await page.locator(".matrix thead th").first().innerText(), "评测");
