@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 补录智谱 GLM-4.7 和 GLM-5 对照成绩
+
+- 从官方发布页的表格数据核对 113 行对照，区分完整题集与纯文本，未将本家运行框架套给第三方。
+- 涉及 content/reports 下 glm-4-7-release、glm-5-release 的 JSON 文件。
+
 ## 2026-12-31 · 保留 OmniDocBench 两期独立榜单
 
 - 分别固定官方 12 月 17 日 45 行及 30 日 46 行，新增 content/models/kingdee/lingee-ocr-v1-1.json 记录对应新版。DT-OCR 未确认发布方时保留原表名。使用 tablesFor 检查新版优先且旧版可查。
