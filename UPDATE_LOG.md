@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 核定首批 18 份公开榜单日期
+
+- 核对发布文件、原榜新增条目或终榜公告，仅写入 source.publishedAt，保持成绩和原始引用。TypeSafe 四表按公开日记录，区别于 9 月 28 日快照。
+- 涉及 content/reports 下 officeqa-pro-v2-native、organizer-autoscientistbench-results、organizer-bullshitbench-v2-results、organizer-nyra-verbatim-speech-benchmark-results、organizer-qwenclawbench-results、organizer-rbench-gpt、organizer-rbench-qwen、organizer-roboeval-bimanual-challenge-results、organizer-runebench-results、organizer-short-story-results、organizer-small-overlapping-speech-bench-results、organizer-swe-polybench-verified-results、organizer-weirdml-v2-results、organizer-yc-bench-results、typesafe-agent-trace-observability、typesafe-customer-service、typesafe-invoice-processing、typesafe-security-incidents 的 JSON 文件。
+
 ## 2026-12-31 · 复核 LifeSciBench、Meta 和 OpenAI 发布原表
 
 - content/reports/meta/meta-llama31.json 补 89 行，按原表保留 Base、Instruct 和多语言列及评分器。Multi-IF 增加第二指标后显式保留 score 为主指标。
