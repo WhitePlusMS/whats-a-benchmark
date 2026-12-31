@@ -132,6 +132,18 @@ const tableSchema = z.strictObject({
     )
     .nonempty(),
 });
+// 只认规范约定的固定版本链接。普通模型卡、README 和分支链接没有日期含义。
+export function weightRecord(url?: string) {
+  if (!url) return;
+  const { hostname, pathname } = new URL(url);
+  if (hostname === "huggingface.co" &&
+      /^\/[^/]+\/[^/]+\/(?:commit|tree)\/[a-f0-9]{40}(?:\/|$)/.test(pathname))
+    return "权重上传";
+  if (hostname === "github.com" &&
+      /^\/[^/]+\/[^/]+\/commit\/[a-f0-9]{40}$/.test(pathname))
+    return "权重下载公告";
+}
+
 const modelSchema = z
   .strictObject({
     id,
@@ -324,8 +336,10 @@ export function projectEvaluationScores(
       // 原作者可在公开权重前先发表论文。日期仍独立，其他提前记录必须回查。
       if (!mention && participant.kind === "model" && participant.releaseDate &&
           batch.source.publishedAt && batch.source.publishedAt < participant.releaseDate) {
-        const documented = batch.source.kind === "vendor" && row.role === "self" &&
-          owner === batch.source.publisher && participant.releaseUrl &&
+        const self = batch.source.kind === "vendor" && row.role === "self" &&
+          owner === batch.source.publisher;
+        const paperBeforeUpload = batch.source.kind === "paper" && weightRecord(participant.releaseUrl);
+        const documented = (self || paperBeforeUpload) && participant.releaseUrl &&
           participant.releaseUrl !== batch.source.url && row.notes?.trim();
         if (!documented) throw new Error(location + ": measurement predates model release");
       }

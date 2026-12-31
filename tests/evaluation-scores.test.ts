@@ -12,7 +12,7 @@ import {
   tablesFor,
 } from "../src/preview/scores";
 import {
-  loadEvaluationScores, reportTables, readReports,
+  loadEvaluationScores, reportTables, readReports, weightRecord,
   projectEvaluationScores,
 } from "../scripts/evaluation-scores";
 test("快照留存日与披露日分开标注", () => {
@@ -75,6 +75,22 @@ test("提前发表必须有作者自测证据和独立发布入口，第三方�
   assert.throws(() => project({ ...paper, rows: [{ ...own, notes: undefined }] }), /predates/);
   assert.throws(() => project(paper, { ...model, releaseUrl: early.url }), /predates/);
   assert.throws(() => project({ ...paper, source: { ...early, kind: "independent" }, rows: [row] }), /predates/);
+});
+test("权重记录可晚于有同版依据的论文，仍需逐行证据", () => {
+  const sha = "a".repeat(40);
+  const repo = "https://huggingface.co/lab/model";
+  const uploaded = { ...model, releaseUrl: repo + "/commit/" + sha };
+  assert.equal(weightRecord(uploaded.releaseUrl), "权重上传");
+  assert.equal(weightRecord(repo + "/tree/" + sha + "/transformer"), "权重上传");
+  assert.equal(weightRecord("https://github.com/lab/model/commit/" + sha), "权重下载公告");
+  assert.equal(weightRecord(repo + "/tree/main"), undefined);
+  assert.equal(weightRecord("https://example.org/lab/model/commit/" + sha), undefined);
+  const early = { ...source, publishedAt: "2024-02-27", kind: "paper" };
+  const paper = { ...table, source: early, rows: [{ ...row, notes: "作者模型卡明确对应本论文的版本。" }] };
+  assert.ok(project(paper, uploaded).byModel.get("m"));
+  assert.throws(() => project({ ...paper, rows: [row] }, uploaded), /predates/);
+  assert.throws(() => project(paper), /predates/);
+  assert.throws(() => project({ ...paper, source: { ...early, kind: "independent" } }, uploaded), /predates/);
 });
 test("按模型找跨报告记录，引用与对照不计作实测，调换行序不改变成绩键", () => {
   const own = { ...row, rowId: "own", role: "self" };
@@ -565,9 +581,13 @@ test("preserves reported values and omits cards without score data", async () =>
       if (row.subject.kind !== "model") continue;
       if (row.subject.releaseDate && batch.source.publishedAt &&
           batch.source.publishedAt < row.subject.releaseDate) {
-        assert.equal(batch.source.kind, "vendor");
-        assert.equal(batch.source.publisher, row.subject.provider);
-        assert.equal(row.role, "self");
+        if (batch.source.kind === "paper") {
+          assert.ok(weightRecord(row.subject.releaseUrl), row.id);
+        } else {
+          assert.equal(batch.source.kind, "vendor");
+          assert.equal(batch.source.publisher, row.subject.provider);
+          assert.equal(row.role, "self");
+        }
         assert.ok(row.subject.releaseUrl && row.subject.releaseUrl !== batch.source.url);
         assert.ok(row.notes?.trim(), row.id);
       }
