@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 补录 Anthropic、Meta、Minish Lab 和 Moonshot 报告
+
+- content/benchmarks/osworld-2-1/benchmark.json 增加严格完成率，区别部分奖励。按原始脚注区分复测、引用和工具，保留 RTEB 15 个子任务及 Kimi K2 Thinking 中不同来源的 Grok-4 分数。
+- 涉及 content/reports 下 vendor-graphwalks-opus-4-8、vendor-memorybench-meta-results、vendor-rteb-results、kimi-k2-thinking-release 的 JSON 文件。
+
 ## 2026-12-31 · 补全三份 Qwen 原表中的 274 行对照与复测
 
 - 按模型卡脚注区分 SWE-bench Pro 复测和引用，保留题集和难度。内容校验通过。
