@@ -10,7 +10,7 @@ const dialog = useTemplateRef<HTMLDialogElement>("dialog");
 const selected = ref("");
 // 未识别的名称仅按本行查阅，不凭拼写合并不同版本。
 function key(row: Row) {
-  return row.subject.kind === "model" ? row.subject.modelId : row.id;
+  return row.subject.kind === "model" ? row.subject.modelId : row.id.split("/", 2).join("/");
 }
 const models = computed(() => {
   const entries = new Map<string, string>();

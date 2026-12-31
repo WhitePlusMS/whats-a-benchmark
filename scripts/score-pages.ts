@@ -86,8 +86,10 @@ export async function writeScorePages(
       .filter((b) => b.status === "published")
       .map((b) => [b.id, b.name]),
   );
-  const card = (id: string, label?: string) =>
-    link("../../benchmarks/" + id + "/#results", label ?? cards.get(id) ?? id);
+  const card = (id: string, label?: string, scoreId?: string) => {
+    const query = scoreId ? "?score=" + encodeURIComponent(scoreId) : "";
+    return link("../../benchmarks/" + id + "/" + query + "#results", label ?? cards.get(id) ?? id);
+  };
   const names = new Map(
     [...s.reports].map(([id, r]) => [
       id,
@@ -148,7 +150,7 @@ export async function writeScorePages(
                 names.get(report)!,
               )
             : "";
-          return `<tr id="${esc(r.id)}"><td>${model ? card(r.benchmarkId) : participant(r)}<small>${r.role ? labels[r.role] : roles[batch.source.kind]}</small></td><td>${esc(r.metricName)}</td><td title="${esc(String(r.value))}">${esc(score(r))}</td><td>${from}<small>${esc([rangeLabel(r), context(r), r.notes, r.replay && "复用自 " + r.replay.from].filter(Boolean).join(" · "))}</small></td></tr>`;
+          return `<tr id="${esc(r.id)}"><td>${model ? card(r.benchmarkId, undefined, r.id) : participant(r)}<small>${r.role ? labels[r.role] : roles[batch.source.kind]}</small></td><td>${esc(r.metricName)}</td><td title="${esc(String(r.value))}">${esc(score(r))}</td><td>${from}<small>${esc([rangeLabel(r), context(r), r.notes, r.replay && "复用自 " + r.replay.from].filter(Boolean).join(" · "))}</small></td></tr>`;
         })
         .join("") +
       "</tbody></table></section>"

@@ -32,7 +32,7 @@ const rowSettings = new Set([
   "visbrowse-bench",
 ]);
 
-function task(row: Row) {
+export function task(row: Row) {
   if (rowSettings.has(row.benchmarkId)) return "";
   const c = row.conditions;
   const configuration = c?.configuration?.join(" · ");

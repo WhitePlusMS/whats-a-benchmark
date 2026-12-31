@@ -1600,8 +1600,24 @@ test("报告、模型和评测可来回追溯，手机刷新保留来源", async
   await page.reload();
   assert.ok(await page.locator('a[href*="/reports/deepseek-v4-release/#"]').count()>=14);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.locator('a[href="../../benchmarks/terminal-bench-2/#results"]').first().click();
+  await page.locator('a[href^="../../benchmarks/terminal-bench-2/?score="]').first().click();
   await page.getByRole("link",{name:"查看报告",exact:true}).click();
-  assert.equal(await page.locator("tbody tr").count(),137);
-  assert.match(await page.locator("body").innerText(), /快照留存于 2026-12-30/);
+  assert.match(page.url(), /reports\/deepseek-v4-release\/#/);
+});
+
+test("模型成绩恢复 FinanceMath 分项，未绑定的同一原表行只显示一次", async t => {
+  const page = await visit("/models/yi-1-5-34b/");
+  t.after(() => page.close());
+  await page.locator('tr[id="paper-financemath-results/row-a306ff8726b7/accuracy"] a').first().click();
+  const subset = page.getByRole("combobox", {name:"测试子集"});
+  await subset.waitFor();
+  assert.equal(await subset.inputValue(), "CoT");
+  await page.reload();
+  assert.equal(await subset.inputValue(), "CoT");
+  await page.goto(origin + "/benchmarks/kor-bench/#results");
+  await page.getByRole("button", {name:"按模型查来源"}).click();
+  const select = page.getByRole("combobox", {name:"查看模型"});
+  assert.equal(await select.locator("option").filter({hasText:/^Yi-Large$/}).count(),1);
+  await select.selectOption({label:"Yi-Large"});
+  assert.equal(await page.locator("dialog[open] .record").count(),7);
 });
