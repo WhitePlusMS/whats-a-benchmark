@@ -1,5 +1,17 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段第三轮 · 110 个模型原始记录复核
+
+- 以 PR #198 的 5e0c2198 为基准，按第二轮剩余的 110 个 ID 分四组回查（15、21、38、36）。更新 27 份模型档案，补日期 21 个，其余 6 个仅细化来源。89 个仍缺可核实的日级记录，保留已有身份和可追溯成绩。仓库首次提交、权重上传、系列发布日期和论文日期分别判断。没有保存网页、图片或 PDF。
+- content/models/deepseek/ 下 deepseek-coder 初版 1.3B 和 6.7B 的 Base、Instruct 以及 33B Instruct 共五份，按 [11 月 2 日公告](https://x.com/deepseek_ai/status/1720106723518918839)、[首发结果](https://github.com/deepseek-ai/DeepSeek-Coder/blob/0119ae577997c4bceaa26fc8c2e25d6cea0a14c1/pictures/table.png) 与 [1.3B Instruct 当时的模型卡](https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct/blob/86c3cbfd3da0ce61b38c9352aaf33e7d8fff5568/README.md) 核定。7B Instruct v1.5 根据 [官方帖](https://x.com/deepseek_ai/status/1750729891119771781) 和 [固定版模型卡](https://huggingface.co/deepseek-ai/deepseek-coder-7b-instruct-v1.5/blob/8a11174de6c3f9b0abe51217f5acea843f682094/README.md) 定为 2024-01-26。V2 Instruct、Lite Instruct 采用 6 月 17 日公告与[首发版本表](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/c84bfab8c9b6f5472fd9fb45d453a695fccae158/README.md)。
+- content/models/ 下 tencent/hy4-fp8 和 perplexity/pplx-decider-v1-3 取发布方原帖，[Hy4 发布记录](https://github.com/Tencent-Hunyuan/Hy4/blob/6eb6613298923f528b6f991f1d81c319e3603829/README.md) 明列 FP8，未移植其他精度的成绩。salesforce/moirai-1-1-r-{large,small} 由作者公告与同期 [large](https://huggingface.co/Salesforce/moirai-1.1-R-large/blob/95030981747a0494968b46f6453b820e1fbd9d1a/README.md) 和 [small](https://huggingface.co/Salesforce/moirai-1.1-R-small/blob/099976b9c78642b00b647d8402f3f60bf6b03a06/README.md) 模型卡交叉核对。
+- content/models/ 下 amazon/chronos-t5-{small,base,large} 结合作者公告和[论文首版脚注](https://arxiv.org/html/2403.07815v1#footnote1)。descript/wav2clip 以作者首次公开可下载权重的 v0.1.0-alpha 预发行记录为准。fish-audio/{fish-audio-s2-1-pro,openaudio-s1-mini}、speechifyai/simba-{3-0,3-2}、black-forest-labs/flux-3-image 采用官方博客和版本日志。krea/krea-2-{large,medium}、luma-labs/luma-uni-1 及 max、xai/grok-imagine-video-1-5 及 lite 仅更正 releaseUrl。
+- content/reports/deepseek/ 下 deepseek-coder-paper 与 deepseek-coder-v2-paper 各补表 8、10，合计 92 项。区分多语言 HumanEval 原表分、Python MBPP、程序辅助数学、CRUXEval-I/O 及不同示例数。v1.5 对比实验依据第 5 节重跑说明，保留 6.9B 原标注及提前披露依据。ise-uiuc/magicoder-technical-report 补表 4 共 14 项，括号内增强版不计入原版。
+- content/reports/ 下 google/2206-14858v2-s2-t3-6-release 和 nvidia/nvidia-audio-flamingo-2-mmau 各补 8 项。meta/meta-hubert-librispeech 与 microsoft/microsoft-wavlm-librispeech 分别收录 126、100 项 WER，保留微调数据量、划分及解码条件。fish-audio/fish-audio-openaudio-s1 和 herimor/voxtream3-seed-tts-eval 补 8 项语音指标。
+- content/reports/ 下 ath-maas/ovisocr2-technical-report 补 63 项，vis-nlp/chartgemma-report 和 chartinstruct-report 各补 33、27 项。消融实验、流水线和公开模型分列。ChartInstruct 原有三项配置从整表移至相应行，合并后的条件不变。
+- 6 份新报告、6 份补充共增 479 个值（186 自测、6 论文实测、259 对照、28 转引）。110 个目标中 17 个增加 94 项实测，目标实测 319 → 413，对照和转引 16 → 37。第二阶段 310 个固定模型中，日期 200 → 221，实测 1268 → 1362，对照和转引 94 → 130。全站 979 份报告、117435 个原表数值。
+- tests/evaluation-scores.test.ts 核对 Magicoder 两个实测版本使 HumanEval、MBPP 的 pass@1 分别增加至 189、117。tests/browser/layout.test.ts 断言 HumanEval 的 22 份 pass@1 原表含 Magicoder，排除按原表百分数记录的 DeepSeek-Coder 表 10。无前端逻辑、数据结构或发布配置更改。
+
 ## 2026-12-31 · 第二阶段第二轮 · 回归用例
 
 - tests/evaluation-scores.test.ts 对照新增的 StarCoder2 和 Codestral 实测，HumanEval 的 pass@1 从 174 增至 187，MBPP 从 113 增至 115。DeepSeek 论文的原表百分数不占用 pass@1。
