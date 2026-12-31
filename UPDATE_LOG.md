@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段 · 逐项核查与前端回查
+
+- content/models 下 anthropic、moonshot-ai、mistral 核对首发入口。content/reports 下 hugging-face/vendor-pusht-results.json 改引实际含 500 轮及四个值的首版，bigcode、bud-ecosystem、google 分开不同论文与补充披露。
+- amap-cvlab、ath-maas、datalab、inf、teleai、fireredteam、logics-mllm 在各报告中分别记载文档版本和评测配置。moonshot-ai、swiss-ai-initiative、inclusionai、vis-nlp、zhifeixie 补入模型配置与分项，保留原名和对照，详细路径见本轮提交。
+- IBM Granite Docling V2 两款、TeleOCR、WizardCoder 和 Audio-Reasoner 的原作者论文均先于模型正式发布。content/reports 下 ibm、teleai、wizardlm、zhifeixie 四份报告的 12 个值补行级证据，分别保留披露日与模型日。MODEL_SCORE_STANDARD.md 明确该边界。scripts/evaluation-scores.ts 把原来仅在测试运行的先后检查移到生成阶段，只允许有独立发布链接和版本说明的同厂自测提前披露。
+- tests/evaluation-scores.test.ts 测提前披露与误绑拦截，更新 HumanEval、MBPP 与两项网页任务新增的分组计数，FLEURS 按具体来源核对原表名、WER 和 BLEU 的方向。tests/browser/layout.test.ts 同步 17 个 HumanEval 来源，保留默认 125 根柱的断言。Qwen2 四表共 208 个值、10 处缺测分别断言。
+- 以 a2e9f3c9 为本轮起点，固定检查 310 个模型，展示值从 808 增至 1,136。逐项证据与缺口记录在 PR #198，不另建内容索引、不保存网页和论文。
+
 ## 2026-12-31 · 第二阶段 · 原表核对与条件补录
 
 - content/models 下按各厂正式版本说明核准 LLaVA-Video、Apertus、GPT、Granite、Voxtral 等 14 份档案，以及 MAGI-2、FLUX 3 Image Klein、四个语种的 Phonon 40m。语言专版沿用各自 ID。
