@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 核对 11 份主办方成绩发布记录
+
+- 按对应成绩出现的官方原表及榜单公告记录日期，保留旧榜版本，排除网页其他更新。
+- 涉及 content/reports 下 organizer-blink-results、organizer-ebim-results、organizer-hotpotqa-results、organizer-hover-results、organizer-into-the-unknown-results、organizer-league-of-robot-runners-2024-results、organizer-livecodebench-results、organizer-perfrace-bench-results、organizer-rsi-infra-bench-preview-results、organizer-ui-vision-results、organizer-worldleague-results 的 JSON 文件。
+
 ## 2026-12-31 · 补录 Anthropic、Meta、Minish Lab 和 Moonshot 报告
 
 - content/benchmarks/osworld-2-1/benchmark.json 增加严格完成率，区别部分奖励。按原始脚注区分复测、引用和工具，保留 RTEB 15 个子任务及 Kimi K2 Thinking 中不同来源的 Grok-4 分数。
