@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · Yi-1.5 官方四图
+
+- content/models/01-ai/yi-1-5-* 六款按官方 News 补系列公开日。content/reports/01-ai/yi-1-5-release.json 按首发模型卡四张图分别录入 Base、Chat 及对照，原图只以链接定位。human-eval、mbpp、big-bench-hard 的 benchmark.json 保留原主指标并补 reportedPercent，避免推断未明示的统计口径。未混入增强版、MATH、MT-Bench、ArenaHard、AlpacaEval 2.0；Chinese SimpleQA 未确认版本，保留原始标签。
+
 ## 2026-12-31 · 模型审核改用纯链接
 
 - MODEL_RELEASE_AUDIT_PLAN.md 取消本地归档、附件索引和容量管理。沿用现有模型及报告链接与表块定位，进度在 PR 记录。动态页面失效时按同版本复核。
