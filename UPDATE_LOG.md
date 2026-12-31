@@ -1,5 +1,9 @@
 # 更新说明
 
+## 2026-12-30 · 核定 Pipecat 榜单版本
+
+- content/reports/pipecat-daily/pipecat-202611.json 按官方 PR #76 公开并入新成绩的版本修正覆盖说明和披露日。按固定版本 d5eab32c 的 Results Summary 对照 27 行各 7 个指标，保留各行原测试条件和分值。累计补 30 份日期，311 份待核。
+
 ## 2026-12-30 · 补录厂商对照列和报告披露日
 
 - content/reports 下 29 份报告按首发公告、论文或成绩表提交记录补 source.publishedAt。未采用抓取日、模型发布日期或普通网页更新日推算。LiveKit 的提交日早于部分参评模型公开日，继续留空。
