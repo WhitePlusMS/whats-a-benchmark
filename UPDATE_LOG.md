@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · Qwen 与 Llama 原表
+
+- content/reports/qwen/qwen2-small-release.json、qwen2-5-small-release.json 分别还原两张小模型表。按官网模型横排，保留 154 个值和 Qwen2 六个缺测位置，旧代和竞品保留原角色。
+- content/reports/meta/meta-llama32-text.json 还原两张英文表的 27 个值，按列保留示例数、评分方式和版本。与两篇发布博客、Llama 固定修订逐格核对。四份矩阵迁移完毕，1,693 个展开批次、模型和评测索引与迁移前一致。
+
 ## 2026-12-31 · 第一阶段 · Yi-1.5 矩阵试点
 
 - content/reports/01-ai/yi-1-5-release.json 将十个批次合为 Chat 与 Base 两张矩阵，保留 23 个参评配置、116 个已有数值、四个原图分组与官方直链。按模型卡顺序先 Chat 后 Base，列和模型行沿用各自原顺序。

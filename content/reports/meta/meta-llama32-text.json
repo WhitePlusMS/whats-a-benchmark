@@ -1,5 +1,6 @@
 {
   "id": "meta-llama32-text",
+  "name": "Llama 3.2 英文评测",
   "source": {
     "kind": "vendor",
     "publisher": "Meta",
@@ -8,24 +9,60 @@
   },
   "tables": [
     {
-      "id": "meta-llama32-base-mmlu",
-      "benchmarkId": "mmlu",
+      "id": "meta-llama32-base",
       "name": "Llama 3.2 Base",
-      "locator": "Base Pretrained Models / MMLU / macro_avg/acc_char",
-      "conditions": {
-        "configuration": [
-          "5-shot",
-          "macro_avg/acc_char"
-        ]
-      },
       "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
+      "modelsOn": "columns",
+      "columns": [
+        {
+          "id": "mmlu",
+          "benchmarkId": "mmlu",
+          "metricId": "reportedPercent",
+          "label": "MMLU",
+          "locator": "Base Pretrained Models / MMLU / macro_avg/acc_char",
+          "conditions": {
+            "configuration": [
+              "5-shot",
+              "macro_avg/acc_char"
+            ]
+          }
+        },
+        {
+          "id": "arc-challenge",
+          "benchmarkId": "arc-challenge",
+          "metricId": "accuracy",
+          "label": "ARC-Challenge",
+          "locator": "Base Pretrained Models / ARC-Challenge / acc_char",
+          "conditions": {
+            "configuration": [
+              "25-shot",
+              "acc_char"
+            ]
+          }
+        },
+        {
+          "id": "drop",
+          "benchmarkId": "drop",
+          "metricId": "f1",
+          "label": "DROP (F1)",
+          "locator": "Base Pretrained Models / DROP (F1) / f1",
+          "conditions": {
+            "configuration": [
+              "3-shot",
+              "f1"
+            ]
+          }
+        }
+      ],
       "rows": [
         {
           "rowId": "llama-3-2-1b",
           "modelId": "llama-3-2-1b",
           "role": "self",
           "values": {
-            "reportedPercent": 32.2
+            "mmlu": 32.2,
+            "arc-challenge": 32.8,
+            "drop": 28.0
           }
         },
         {
@@ -33,7 +70,9 @@
           "modelId": "llama-3-2-3b",
           "role": "self",
           "values": {
-            "reportedPercent": 58.0
+            "mmlu": 58.0,
+            "arc-challenge": 69.1,
+            "drop": 45.2
           }
         },
         {
@@ -41,108 +80,111 @@
           "modelId": "llama-3-1-8b",
           "role": "comparison",
           "values": {
-            "reportedPercent": 66.7
+            "mmlu": 66.7,
+            "arc-challenge": 79.7,
+            "drop": 59.5
           }
         }
       ]
     },
     {
-      "id": "meta-llama32-base-arc-challenge",
-      "benchmarkId": "arc-challenge",
-      "name": "Llama 3.2 Base",
-      "locator": "Base Pretrained Models / ARC-Challenge / acc_char",
-      "conditions": {
-        "configuration": [
-          "25-shot",
-          "acc_char"
-        ]
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b",
-          "modelId": "llama-3-2-1b",
-          "role": "self",
-          "values": {
-            "accuracy": 32.8
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b",
-          "modelId": "llama-3-2-3b",
-          "role": "self",
-          "values": {
-            "accuracy": 69.1
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b",
-          "modelId": "llama-3-1-8b",
-          "role": "comparison",
-          "values": {
-            "accuracy": 79.7
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-base-drop",
-      "benchmarkId": "drop",
-      "name": "Llama 3.2 Base",
-      "locator": "Base Pretrained Models / DROP (F1) / f1",
-      "conditions": {
-        "configuration": [
-          "3-shot",
-          "f1"
-        ]
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b",
-          "modelId": "llama-3-2-1b",
-          "role": "self",
-          "values": {
-            "f1": 28.0
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b",
-          "modelId": "llama-3-2-3b",
-          "role": "self",
-          "values": {
-            "f1": 45.2
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b",
-          "modelId": "llama-3-1-8b",
-          "role": "comparison",
-          "values": {
-            "f1": 59.5
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-instruct-mmlu",
-      "benchmarkId": "mmlu",
+      "id": "meta-llama32-instruct",
       "name": "Llama 3.2 Instruct",
-      "locator": "Instruction Tuned Models / MMLU / macro_avg/acc",
-      "conditions": {
-        "configuration": [
-          "5-shot",
-          "macro_avg/acc"
-        ]
-      },
       "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
+      "modelsOn": "columns",
+      "columns": [
+        {
+          "id": "mmlu",
+          "benchmarkId": "mmlu",
+          "metricId": "reportedPercent",
+          "label": "MMLU",
+          "locator": "Instruction Tuned Models / MMLU / macro_avg/acc",
+          "conditions": {
+            "configuration": [
+              "5-shot",
+              "macro_avg/acc"
+            ]
+          }
+        },
+        {
+          "id": "ifeval",
+          "benchmarkId": "ifeval",
+          "metricId": "reportedPercent",
+          "label": "IFEval",
+          "locator": "Instruction Tuned Models / IFEval / avg(prompt/instruction acc loose/strict)",
+          "conditions": {
+            "configuration": [
+              "0-shot",
+              "avg(prompt/instruction acc loose/strict)"
+            ]
+          }
+        },
+        {
+          "id": "gsm8k",
+          "benchmarkId": "gsm8k",
+          "metricId": "exactMatch",
+          "label": "GSM8K (CoT)",
+          "locator": "Instruction Tuned Models / GSM8K (CoT) / em_maj1@1",
+          "conditions": {
+            "configuration": [
+              "8-shot",
+              "em_maj1@1"
+            ]
+          }
+        },
+        {
+          "id": "arc-challenge",
+          "benchmarkId": "arc-challenge",
+          "metricId": "accuracy",
+          "label": "ARC-C",
+          "locator": "Instruction Tuned Models / ARC-C / acc",
+          "conditions": {
+            "configuration": [
+              "0-shot",
+              "acc"
+            ]
+          }
+        },
+        {
+          "id": "hellaswag",
+          "benchmarkId": "hellaswag",
+          "metricId": "accuracy",
+          "label": "Hellaswag",
+          "locator": "Instruction Tuned Models / Hellaswag / acc",
+          "conditions": {
+            "configuration": [
+              "0-shot",
+              "acc"
+            ]
+          }
+        },
+        {
+          "id": "bfcl",
+          "benchmarkId": "bfcl",
+          "metricId": "score",
+          "label": "BFCL V2",
+          "locator": "Instruction Tuned Models / BFCL V2 / acc",
+          "conditions": {
+            "configuration": [
+              "0-shot",
+              "acc"
+            ],
+            "datasetVersion": "V2"
+          }
+        }
+      ],
       "rows": [
         {
           "rowId": "llama-3-2-1b-instruct",
           "modelId": "llama-3-2-1b-instruct",
           "role": "self",
           "values": {
-            "reportedPercent": 49.3
+            "mmlu": 49.3,
+            "ifeval": 59.5,
+            "gsm8k": 44.4,
+            "arc-challenge": 59.4,
+            "hellaswag": 41.2,
+            "bfcl": 25.7
           }
         },
         {
@@ -150,7 +192,12 @@
           "modelId": "llama-3-2-3b-instruct",
           "role": "self",
           "values": {
-            "reportedPercent": 63.4
+            "mmlu": 63.4,
+            "ifeval": 77.4,
+            "gsm8k": 77.7,
+            "arc-challenge": 78.6,
+            "hellaswag": 69.8,
+            "bfcl": 67.0
           }
         },
         {
@@ -158,203 +205,12 @@
           "modelId": "llama-3-1-8b-instruct",
           "role": "comparison",
           "values": {
-            "reportedPercent": 69.4
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-instruct-ifeval",
-      "benchmarkId": "ifeval",
-      "name": "Llama 3.2 Instruct",
-      "locator": "Instruction Tuned Models / IFEval / avg(prompt/instruction acc loose/strict)",
-      "conditions": {
-        "configuration": [
-          "0-shot",
-          "avg(prompt/instruction acc loose/strict)"
-        ]
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b-instruct",
-          "modelId": "llama-3-2-1b-instruct",
-          "role": "self",
-          "values": {
-            "reportedPercent": 59.5
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b-instruct",
-          "modelId": "llama-3-2-3b-instruct",
-          "role": "self",
-          "values": {
-            "reportedPercent": 77.4
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b-instruct",
-          "modelId": "llama-3-1-8b-instruct",
-          "role": "comparison",
-          "values": {
-            "reportedPercent": 80.4
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-instruct-gsm8k",
-      "benchmarkId": "gsm8k",
-      "name": "Llama 3.2 Instruct",
-      "locator": "Instruction Tuned Models / GSM8K (CoT) / em_maj1@1",
-      "conditions": {
-        "configuration": [
-          "8-shot",
-          "em_maj1@1"
-        ]
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b-instruct",
-          "modelId": "llama-3-2-1b-instruct",
-          "role": "self",
-          "values": {
-            "exactMatch": 44.4
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b-instruct",
-          "modelId": "llama-3-2-3b-instruct",
-          "role": "self",
-          "values": {
-            "exactMatch": 77.7
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b-instruct",
-          "modelId": "llama-3-1-8b-instruct",
-          "role": "comparison",
-          "values": {
-            "exactMatch": 84.5
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-instruct-arc-challenge",
-      "benchmarkId": "arc-challenge",
-      "name": "Llama 3.2 Instruct",
-      "locator": "Instruction Tuned Models / ARC-C / acc",
-      "conditions": {
-        "configuration": [
-          "0-shot",
-          "acc"
-        ]
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b-instruct",
-          "modelId": "llama-3-2-1b-instruct",
-          "role": "self",
-          "values": {
-            "accuracy": 59.4
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b-instruct",
-          "modelId": "llama-3-2-3b-instruct",
-          "role": "self",
-          "values": {
-            "accuracy": 78.6
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b-instruct",
-          "modelId": "llama-3-1-8b-instruct",
-          "role": "comparison",
-          "values": {
-            "accuracy": 83.4
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-instruct-hellaswag",
-      "benchmarkId": "hellaswag",
-      "name": "Llama 3.2 Instruct",
-      "locator": "Instruction Tuned Models / Hellaswag / acc",
-      "conditions": {
-        "configuration": [
-          "0-shot",
-          "acc"
-        ]
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b-instruct",
-          "modelId": "llama-3-2-1b-instruct",
-          "role": "self",
-          "values": {
-            "accuracy": 41.2
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b-instruct",
-          "modelId": "llama-3-2-3b-instruct",
-          "role": "self",
-          "values": {
-            "accuracy": 69.8
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b-instruct",
-          "modelId": "llama-3-1-8b-instruct",
-          "role": "comparison",
-          "values": {
-            "accuracy": 78.7
-          }
-        }
-      ]
-    },
-    {
-      "id": "meta-llama32-instruct-bfcl",
-      "benchmarkId": "bfcl",
-      "name": "Llama 3.2 Instruct",
-      "locator": "Instruction Tuned Models / BFCL V2 / acc",
-      "conditions": {
-        "configuration": [
-          "0-shot",
-          "acc"
-        ],
-        "datasetVersion": "V2"
-      },
-      "coverage": "首发图表中 1B、3B 为本次模型，3.1 8B 仅作对照。",
-      "rows": [
-        {
-          "rowId": "llama-3-2-1b-instruct",
-          "modelId": "llama-3-2-1b-instruct",
-          "role": "self",
-          "values": {
-            "score": 25.7
-          }
-        },
-        {
-          "rowId": "llama-3-2-3b-instruct",
-          "modelId": "llama-3-2-3b-instruct",
-          "role": "self",
-          "values": {
-            "score": 67.0
-          }
-        },
-        {
-          "rowId": "llama-3-1-8b-instruct",
-          "modelId": "llama-3-1-8b-instruct",
-          "role": "comparison",
-          "values": {
-            "score": 70.9
+            "mmlu": 69.4,
+            "ifeval": 80.4,
+            "gsm8k": 84.5,
+            "arc-challenge": 83.4,
+            "hellaswag": 78.7,
+            "bfcl": 70.9
           }
         }
       ]
