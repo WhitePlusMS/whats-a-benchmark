@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · 逐格纠正 Yi 报告的对照列
+
+- content/reports/01-ai/yi-1-5-release.json 对照固定模型卡 741a657 的四张图，放大复核后修正 Base 17 项及 Chat 1 项。包括 Qwen1.5-32B 的 MMLU 74.3 → 73.7、Llama-3-8B 的 GSM8K 50.8 → 54.7、Llama-3-8B-Instruct 的 HumanEval 61.4 → 61.6。按原文保留 Qwen1.5-7B 的 BBH 13.3。
+- 18 项均为 comparison，不改变模型实测、卡片排名及引用键。在内存中仅回滚这 18 个值，全部展开批次和两类索引的规范化摘要与 81fed49c 完全一致。
+
 ## 2026-12-31 · 第一阶段 · Qwen 与 Llama 原表
 
 - content/reports/qwen/qwen2-small-release.json、qwen2-5-small-release.json 分别还原两张小模型表。按官网模型横排，保留 154 个值和 Qwen2 六个缺测位置，旧代和竞品保留原角色。
