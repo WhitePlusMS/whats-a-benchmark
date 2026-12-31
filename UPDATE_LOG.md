@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-30 · 撤下无对应成绩的卡片，补入 Browser Use 两期原榜
+
+- 撤下 content/benchmarks 中 aa-speech-to-speech-index-v2-0 browser-use-bench-v2-1-1 embodiedx floras-50 ispd26-buffering-sizing lifeworld scalarflow scienceagentbench-verified vbt 共 9 个目录。官网、论文和版本记录未提供可核实的匹配汇总分。删除五张关联卡（AA 初版、Big Bench Audio、Full Duplex Bench、Speech Agent Arena、τ-Voice）指向已撤 2.0 的关系及对应文字，复核既有主张并同步 review.json。
+- 新建 browser-use-bench-v2-1 的 benchmark.json、review.json，content/reports/browser-use 下按 agents.json 与 python-agents.json 保存十月和十二月共 49 行。原 2.1.1 的任务 185 示范不挪用。src/preview/scores.ts 同系列有榜期时优先按该期排序。
+- tests 下 benchmark-version-copy、case-studies、catalog-quality-gates、catalog-query、pr54-audit-regression 改用在库条目。478 项测试通过，撤下快照已另存，源码可通过 Git 恢复。
+
 ## 2026-12-30 · 合并已核定的同一版本原表
 
 - content/reports 下 Arena、Artificial Analysis、Databricks、DeepSeek、FLORES-200、Harvey、Jiacheng Sang、Microsoft、PyM Studio、StepFun、Terminal-Bench、Zhanxun Liu 共 58 个输入文件按 16 份同版原始材料合并。保留每张表的 ID、原始路径定位、行、来源和指标。只有站点地址相同的动态数据未合并。

@@ -71,7 +71,7 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
     if (id.endsWith("-codex-agents")) return 5;
     return priority[head.source.kind];
   }
-  return entries.sort((a,b) => order(a) - order(b) || (a.head.seriesId && a.head.seriesId === b.head.seriesId ? (b.head.observedAt ?? "").localeCompare(a.head.observedAt ?? "") : 0));
+  return entries.sort((a,b) => order(a) - order(b) || (a.head.seriesId && a.head.seriesId === b.head.seriesId ? (b.head.source.publishedAt ?? b.head.observedAt ?? "").localeCompare(a.head.source.publishedAt ?? a.head.observedAt ?? "") : 0));
 }
 const primaryMetrics: Record<string, string> = {
   "weatherbench-2": "rmse",

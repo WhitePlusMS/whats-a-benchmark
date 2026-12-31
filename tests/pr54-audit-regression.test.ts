@@ -12,7 +12,6 @@ const PR54_BENCHMARK_IDS = [
   "crit-bench",
   "draco",
   "ebr-bench",
-  "embodiedx",
   "eva-bench",
   "gaia",
   "grafana-o11y-bench",

@@ -6,7 +6,7 @@ import { listBenchmarkFixtureIds, readBenchmarkFixture } from "./fixtures/benchm
 // Excluding those 50 IDs here keeps Stage 1-4 branches conflict-free with PR #54 until merged.
 const PR54_BENCHMARK_IDS = new Set([
   "api-bank", "arena-agent", "b3-agent-security", "bfcl", "browsecomp-zh", "browsecomp",
-  "crit-bench", "draco", "ebr-bench", "embodiedx", "eva-bench", "gaia",
+  "crit-bench", "draco", "ebr-bench", "eva-bench", "gaia",
   "grafana-o11y-bench", "handbook-md", "inferencebench", "lhtb", "lifeval", "liveclawbench",
   "mazebench", "mcp-atlas", "mind2web", "mls-bench", "mobileworld", "osworld-2",
   "osworld", "paperbench", "physicianbench", "posttrainbench-1-2", "posttrainbench", "sealqa",

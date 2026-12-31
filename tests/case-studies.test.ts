@@ -29,13 +29,13 @@ test("原题、实测结果和教学演示都有明确入口", () => {
   const ibm = byId.get("doclaynet-v2-ibm")!;
   assert.equal(sampleSectionTitle(ibm), "实测结果解读");
   assert.equal(sampleAction(ibm), "查看结果解读");
-  const vbt = byId.get("vbt")!;
-  assert.equal(sampleAction(vbt), "查看教学示例");
-  assert.equal(sampleSectionTitle(vbt), "评测方法演示");
+  const illustration = byId.get("mai-held-out-code")!;
+  assert.equal(sampleAction(illustration), "查看教学示例");
+  assert.equal(sampleSectionTitle(illustration), "评测方法演示");
   assert.equal(sampleAction(byId.get("openai-internal-coding")!), "查看官方演示");
   assert.equal(sampleAction(byId.get("arc-easy")!), "查看真实案例");
   assert.equal(sampleLabel(splitBenchmark(byId.get("arc-easy")!).summary), "真实案例");
-  assert.equal(sampleLabel(splitBenchmark(vbt).summary), "教学示例");
+  assert.equal(sampleLabel(splitBenchmark(illustration).summary), "教学示例");
 });
 
 test("对战流程在卡片和详情中都不标作原题或实测对局", () => {
