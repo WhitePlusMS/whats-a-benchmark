@@ -143,12 +143,15 @@ test("发布前核对审读记录，归档说明可选且恢复时移除", async
     publisher: "Test",
   });
   const table = join(root, "content/reports/test/test-evaluation.json");
-  await writeJson(table, {
+  const report = {
     id: "test-evaluation",
     source: { kind: "vendor", publisher: "Test", url: "https://example.org/test-evaluation" },
     tables: [{ id: "test-table", benchmarkId: id, locator: "Test fixture",
       rows: [{ rowId:"test-row", role:"self", modelId: "test-model", values: { [metricId]: 1 } }] }],
-  });
+  };
+  await writeJson(table, report);
+  await assert.rejects(inspectDeletion(root, id), /Missing report date/);
+  await writeJson(table, { ...report, source: { ...report.source, publishedAt: "2026-01-01" } });
   assert.deepEqual((await inspectDeletion(root, id)).references, [
     "报告 test-evaluation",
   ]);
