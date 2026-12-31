@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · 统一解析和引用保护
+
+- scripts/evaluation-scores.ts 校验矩阵列、分组、行、空值与条件，按列还原原批次，沿用原有角色、去重、指标和范围校验。scripts/score-pages.ts 暂用统一展开入口保证单榜视图可读取矩阵。
+- scripts/content-maintenance.ts 从评测索引追溯引用，避免误删只在列出现的评测。tests/directory-maintenance.test.ts、tests/report-matrix.test.ts 覆盖删除拦截、条件冲突、同指标工具列、零分、缺测、误差、排名与对照。vue-tsc 和 46 项专项测试通过。
+
 ## 2026-12-31 · 第一阶段 · 跨评测共表规范
 
 - MODEL_SCORE_STANDARD.md 升级至 V2.1，约定单榜表与矩阵的适用范围、条件、原图分组、空值、列 ID 和批次引用。模型仍限五字段。

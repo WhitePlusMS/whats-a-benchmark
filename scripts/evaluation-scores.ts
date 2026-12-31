@@ -628,6 +628,41 @@ async function readJsonFiles(directory: string): Promise<InputFile[]> {
   );
 }
 
+const singleTable = tableSchema
+  .omit({
+    source: true,
+    tableId: true,
+    reportId: true,
+    seriesId: true,
+    observedAt: true,
+  })
+  .extend({ benchmarkId: id, locator: label, sameTableAs: id.optional() });
+
+const matrixTable = tableSchema
+  .pick({ id: true, coverage: true, conditions: true, rows: true })
+  .extend({
+    name: label.max(48),
+    modelsOn: z.enum(["rows", "columns"]).optional(),
+    groups: z
+      .array(z.strictObject({ fromRowId: id, label, url: url.optional() }))
+      .nonempty()
+      .optional(),
+    columns: z
+      .array(
+        z.strictObject({
+          id,
+          benchmarkId: id,
+          metricId: label,
+          label: label.optional(),
+          locator: label,
+          conditions: context.optional(),
+          notes: label.optional(),
+        }),
+      )
+      .nonempty(),
+  });
+export type ReportMatrix = z.infer<typeof matrixTable>;
+
 const reportSchema = z.strictObject({
   id,
   name: label.optional(),
@@ -636,23 +671,7 @@ const reportSchema = z.strictObject({
     .extend({ kind: z.enum(["vendor", "paper", "independent", "organizer"]) }),
   seriesId: id.optional(),
   observedAt: date.optional(),
-  tables: z
-    .array(
-      tableSchema
-        .omit({
-          source: true,
-          tableId: true,
-          reportId: true,
-          seriesId: true,
-          observedAt: true,
-        })
-        .extend({
-          benchmarkId: id,
-          locator: label,
-          sameTableAs: id.optional(),
-        }),
-    )
-    .nonempty(),
+  tables: z.array(z.union([singleTable, matrixTable])).nonempty(),
 });
 export type Report = z.infer<typeof reportSchema>;
 
@@ -699,13 +718,69 @@ export async function readReports(root: string) {
   return reports;
 }
 
+export function columnBatchId(tableId: string, columnId: string) {
+  return tableId + "-" + columnId;
+}
+
+// 只展开原表实际有值的位置。列与原单榜批次共享同一个校验、索引和引用入口。
+function expandMatrix(table: ReportMatrix): z.infer<typeof singleTable>[] {
+  const columns = new Set(table.columns.map((c) => c.id));
+  if (columns.size !== table.columns.length)
+    throw new Error(table.id + ": duplicate column");
+  const ids = new Set<string>();
+  for (const row of table.rows) {
+    if (!row.rowId || ids.has(row.rowId))
+      throw new Error(table.id + ": missing or duplicate rowId");
+    ids.add(row.rowId);
+    for (const key of Object.keys(row.values))
+      if (!columns.has(key))
+        throw new Error(table.id + "/" + row.rowId + ": unknown column " + key);
+  }
+  let previous = -1;
+  for (const group of table.groups ?? []) {
+    const start = table.rows.findIndex((r) => r.rowId === group.fromRowId);
+    if (start <= previous || (previous < 0 && start !== 0))
+      throw new Error(table.id + ": invalid group start " + group.fromRowId);
+    previous = start;
+  }
+  return table.columns.map((column) => {
+    const id = columnBatchId(table.id, column.id);
+    const rows = table.rows
+      .filter((row) => Object.hasOwn(row.values, column.id))
+      .map(({ values, ...row }) => ({
+        ...row,
+        values: { [column.metricId]: values[column.id] },
+      }));
+    if (!rows.length) throw new Error(id + ": empty column");
+    return {
+      id,
+      benchmarkId: column.benchmarkId,
+      name: table.name,
+      locator: column.locator,
+      ...(table.coverage && { coverage: table.coverage }),
+      ...(column.notes && { notes: column.notes }),
+      ...((table.conditions || column.conditions) && {
+        conditions: conditionsFor(table.conditions ?? {}, column.conditions ?? {}, id),
+      }),
+      rows,
+    };
+  });
+}
+
+export function reportBlocks(report: Report) {
+  if (new Set(report.tables.map((t) => t.id)).size !== report.tables.length)
+    throw new Error(report.id + ": duplicate table ID");
+  return report.tables.flatMap((t) => "columns" in t ? expandMatrix(t) : [t]);
+}
+
 export function reportTables(report: Report) {
-  return report.tables.map(
+  const blocks = reportBlocks(report);
+  return blocks.map(
     ({ benchmarkId, locator, sameTableAs, ...table }) => {
       const vendor = report.source.kind === "vendor";
       if (table.rows.some((r) => !r.rowId || (vendor && !r.role)))
         throw new Error("Missing stable rowId or role: " + table.id);
-      if (sameTableAs && !report.tables.some((t) => t.id === sameTableAs))
+      if (sameTableAs && !blocks.some((t) => t.id === sameTableAs))
         throw new Error("Missing report table: " + sameTableAs);
       const retest = vendor && table.rows.every((r) => r.role === "retest");
       return {

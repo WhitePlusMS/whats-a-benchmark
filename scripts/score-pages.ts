@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ContentWorkspace } from "./content-pipeline";
+import { reportBlocks } from "./evaluation-scores";
 import {
   context,
   score,
@@ -135,7 +136,7 @@ export async function writeScorePages(
       values.set(row.id, row);
   }
   for (const [id, r] of s.reports) {
-    const blocks = r.tables.map((t) => {
+    const blocks = reportBlocks(r).map((t) => {
       const rows = t.rows.flatMap((row) =>
         Object.keys(row.values).map((metric) => {
           const key = t.id + "/" + row.rowId + "/" + metric;

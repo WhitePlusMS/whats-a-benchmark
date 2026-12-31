@@ -156,6 +156,17 @@ test("发布前核对审读记录，归档说明可选且恢复时移除", async
     "报告 test-evaluation",
   ]);
   await assert.rejects(deleteEntry(root, id), /test-evaluation/);
+  await writeJson(table, {
+    ...report,
+    source: { ...report.source, publishedAt: "2026-01-01" },
+    tables: [{
+      id: "matrix", name: "Rows",
+      columns: [{ id: "a", benchmarkId: id, metricId, locator: "Column A" }],
+      rows: [{ rowId: "m", modelId: "test-model", role: "self", values: { a: 0 } }],
+    }],
+  });
+  assert.deepEqual((await inspectDeletion(root, id)).references, ["报告 test-evaluation"]);
+  await assert.rejects(deleteEntry(root, id), /test-evaluation/);
   await rm(table);
   await rm(model);
   await setStatus(root, id, "archived", "  本站暂停维护  ");
