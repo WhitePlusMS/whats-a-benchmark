@@ -767,7 +767,7 @@ function expandMatrix(table: ReportMatrix): z.infer<typeof singleTable>[] {
   });
 }
 
-export function reportBlocks(report: Report) {
+function reportBlocks(report: Report) {
   if (new Set(report.tables.map((t) => t.id)).size !== report.tables.length)
     throw new Error(report.id + ": duplicate table ID");
   return report.tables.flatMap((t) => "columns" in t ? expandMatrix(t) : [t]);

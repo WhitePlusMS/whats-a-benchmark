@@ -1519,6 +1519,67 @@ test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保�
   assert.ok(await board.locator(".score-bar").count() > 0);
 });
 
+test("发布原表保留分组、行列方向与缺测，模型链接精确落到对应成绩", async t => {
+  const page = await visit("/models/yi-1-5-6b/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: "dark" });
+  assert.equal(await page.locator("tbody tr").count(), 13);
+  const key = "yi-1-5-base-gsm8k/yi-1-5-6b/accuracy";
+  await page.locator(`a[href$="#${key}"]`).click();
+  const targetVisible = () => page.waitForFunction(() => {
+    const cell = document.querySelector("td:target");
+    if (!cell) return false;
+    const box = cell.getBoundingClientRect();
+    const name = cell.closest("tr")!.querySelector("th")!.getBoundingClientRect();
+    return box.left >= name.right - 1 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+  }, undefined, { timeout: 5000 });
+  await targetVisible();
+  await page.reload();
+  await targetVisible();
+  assert.equal(await page.locator("td:target").innerText(), "62.2%");
+  assert.equal(await page.locator(".matrix td[id]").count(), 116);
+  assert.equal(await page.locator(".matrix .group a").count(), 4);
+  assert.equal(await page.locator(".matrix img").count(), 0);
+  assert.equal(await page.locator(".matrix thead th").first().innerText(), "参评对象");
+  const heading = page.locator('[id="yi-1-5-base-gsm8k"] a');
+  assert.equal(await heading.getAttribute("href"), "../../benchmarks/gsm8k/#results");
+  await page.locator(".sheet summary").last().click();
+  assert.match(await page.locator(".sheet details").last().innerText(), /括号外/);
+  for (const [id, values, missing] of [
+    ["qwen2-small-release", 80, 6],
+    ["qwen2-5-small-release", 74, 0],
+    ["meta-llama32-text", 27, 0],
+  ] as const) {
+    await page.goto(origin + "/reports/" + id + "/");
+    assert.equal(await page.locator(".matrix").count(), 2);
+    assert.equal(await page.locator(".matrix td[id]").count(), values);
+    assert.equal(await page.locator(".matrix td.missing").count(), missing);
+    assert.equal(await page.locator(".matrix thead th").first().innerText(), "评测");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  assert.match(await page.locator(".matrix").first().innerText(), /25-shot/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test("长表只过滤当前表，保留零分和其他表的记录", async t => {
+  const page = await visit("/reports/ui-tars-v1-release/");
+  t.after(() => page.close());
+  const tables = page.locator("table");
+  assert.equal(await tables.first().locator("tbody tr").count(), 301);
+  await page.getByRole("searchbox").first().fill("QwenVL-7B");
+  assert.equal(await tables.first().locator("tbody tr:visible").count(), 21);
+  assert.match(await tables.first().innerText(), /0%/);
+  assert.equal(await tables.last().locator("tbody tr:visible").count(), 13);
+  await page.goto(origin + "/reports/paper-kor-bench/");
+  await page.getByRole("searchbox").fill("Yi-1.5-6B");
+  assert.equal(await page.locator("tbody tr:visible").count(), 14);
+  await page.getByRole("searchbox").fill("Yi-1.5-6B-Chat");
+  assert.equal(await page.locator("tbody tr:visible").count(), 7);
+});
+
 test("报告、模型和评测可来回追溯，手机刷新保留来源", async t => {
   const page = await visit("/reports/");
   t.after(() => page.close());

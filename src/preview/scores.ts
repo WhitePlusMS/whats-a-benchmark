@@ -119,8 +119,7 @@ export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {
   const rowRole = { self: "自测", retest: "复测", cited: "转引", comparison: "对照" };
   return [row.role ? rowRole[row.role] : roles[kind], publisher, reportDate(batch)].filter(Boolean).join(" · ");
 }
-function settings(r: Row) {
-  const c = r.conditions;
+export function conditionLabel(c: Row["conditions"]) {
   if (!c) return "";
   return [
     c.subset,
@@ -136,6 +135,7 @@ function settings(r: Row) {
     c.language,
     c.from && "自 " + c.from,
     c.through && "至 " + c.through,
+    c.configuration?.join(" · "),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -147,8 +147,7 @@ export function context(r: Row) {
     r.votes !== undefined && r.votes + " 票",
     r.confidenceInterval &&
       "置信区间 " + r.confidenceInterval.map(scoreNumber).join("–"),
-    settings(r),
-    r.conditions?.configuration?.join(" · "),
+    conditionLabel(r.conditions),
   ]
     .filter(Boolean)
     .join(" · ");

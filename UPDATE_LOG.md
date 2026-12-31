@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-31 · 第一阶段 · 原表展示与成绩直达
+
+- scripts/score-matrix.ts 新增按原表轴向绘制的矩阵，分组原图仅作外链。自测与对照分色，缺测为横线，数值、条件与来源逐列查索引。scripts/score-html.ts 复用链接转义、角色和参评对象展示，src/preview/scores.ts 共用条件文案。
+- scripts/score-pages.ts 让模型来源直达报告的具体成绩，保留旧批次锚点和报告 ID 搜索，长表支持独立筛选。scripts/evaluation-scores.ts 收回仅供内部使用的展开接口。tests/browser/layout.test.ts 覆盖两种轴向、分组、缺测、零分、刷新定位及长表筛选。
+- 首轮构建验证 3,481 个静态页，481 项项目测试、11 项 Python 测试、三项报告页浏览器检查通过。
+
 ## 2026-12-31 · 第一阶段 · 逐格纠正 Yi 报告的对照列
 
 - content/reports/01-ai/yi-1-5-release.json 对照固定模型卡 741a657 的四张图，放大复核后修正 Base 17 项及 Chat 1 项。包括 Qwen1.5-32B 的 MMLU 74.3 → 73.7、Llama-3-8B 的 GSM8K 50.8 → 54.7、Llama-3-8B-Instruct 的 HumanEval 61.4 → 61.6。按原文保留 Qwen1.5-7B 的 BBH 13.3。

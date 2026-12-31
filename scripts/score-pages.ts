@@ -1,7 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ContentWorkspace } from "./content-pipeline";
-import { reportBlocks } from "./evaluation-scores";
+import { esc, labels, link, participant } from "./score-html";
+import { matrixStyle, renderMatrix } from "./score-matrix";
 import {
   context,
   score,
@@ -12,29 +13,35 @@ import {
 } from "../src/preview/scores";
 
 type Scores = NonNullable<ContentWorkspace["evaluationScores"]>;
-const esc = (s = "") =>
-  s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-const link = (url: string, text: string) =>
-  `<a href="${esc(url)}">${esc(text)}</a>`;
-const labels = {
-  self: "自测",
-  retest: "复测",
-  comparison: "报告对照",
-  cited: "转引",
-};
+const filterScript = `<script>
+for (const input of document.querySelectorAll(".find")) {
+  const rows = input.nextElementSibling.querySelectorAll("tbody tr");
+  const norm = s => s.toLowerCase().replace(/[ ._-]/g, "");
+  const texts = Array.from(rows, row => norm(row.textContent));
+  const filter = () => {
+    const query = norm(input.value);
+    rows.forEach((row, i) => row.hidden = !texts[i].includes(query));
+  };
+  input.addEventListener("input", filter);
+  window.addEventListener("hashchange", () => {
+    if (input.value) { input.value = ""; filter(); }
+  });
+}
+</script>`;
 const style = `
-:root{color-scheme:light dark;--bg:light-dark(#fff,#11141a);--line:light-dark(#dde3ec,#303743);--ink:light-dark(#202836,#eef2f8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11141a);--line:light-dark(#dde3ec,#303743);--ink:light-dark(#202836,#eef2f8);--accent:light-dark(#175a99,#95c6ff)}
 body{background:var(--bg);color:var(--ink);font:15px/1.65 system-ui;margin:auto;max-width:1150px;padding:28px 5%;overflow-wrap:anywhere}
 nav{display:flex;gap:24px;border-bottom:1px solid var(--line);padding-bottom:16px}
-a{color:light-dark(#175a99,#95c6ff);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 h1{line-height:1.25}h2{font-size:19px;margin-top:35px}
 section{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.list td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.list tr:target{outline:2px solid var(--accent);outline-offset:-2px;scroll-margin-block:100px}
+.list th{white-space:nowrap}
+.list td:first-child,.list th:first-child{position:sticky;left:0;background:var(--bg);max-width:26vw}
+.list td:first-child{border-right:1px solid var(--line)}
+.find{box-sizing:border-box;margin-bottom:12px}
 small{display:block;opacity:.78}input{padding:10px;width:min(90%,420px);font:inherit;border-radius:6px;border:1px solid var(--line)}
 li{padding:9px 0;border-bottom:1px solid var(--line)}ul{padding:0;list-style:none}
 `;
@@ -61,27 +68,29 @@ export async function writeScorePages(
       .filter((b) => b.status === "published")
       .map((b) => [b.id, b.name]),
   );
-  const card = (id: string) =>
-    link("../../benchmarks/" + id + "/#results", cards.get(id) ?? id);
+  const card = (id: string, label?: string) =>
+    link("../../benchmarks/" + id + "/#results", label ?? cards.get(id) ?? id);
   const names = new Map(
     [...s.reports].map(([id, r]) => [
       id,
-      [
-        r.source.publisher,
-        r.name ?? id,
-        reportDate(r),
-      ]
+      [r.source.publisher, r.name ?? id, reportDate(r)]
         .filter(Boolean)
         .join(" · "),
     ]),
   );
-  async function page(path: string, title: string, body: string) {
+  async function page(
+    path: string,
+    title: string,
+    body: string,
+    extraStyle = "",
+  ) {
     const root = path.split("/").length === 2 ? "../" : "../../";
+    const script = body.includes('class="find"') ? filterScript : "";
     const dir = join(directory, path);
     await mkdir(dir, { recursive: true });
     await writeFile(
       join(dir, "index.html"),
-      `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · 到底测什么？</title><style>${style}</style><nav>${link(root, "到底测什么？")}${link(root + "models/", "模型")}${link(root + "reports/", "成绩报告")}</nav><main><h1>${esc(title)}</h1>${body}</main></html>`,
+      `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · 到底测什么？</title><style>${style}${extraStyle}</style><nav>${link(root, "到底测什么？")}${link(root + "models/", "模型")}${link(root + "reports/", "成绩报告")}</nav><main><h1>${esc(title)}</h1>${body}</main>${script}</html>`,
     );
   }
   async function index(
@@ -91,33 +100,35 @@ export async function writeScorePages(
   ) {
     const items = [...entries]
       .sort((a, b) => a[1].localeCompare(b[1]))
-      .map(([id, name]) => "<li>" + link(id + "/", name) + "</li>")
+      .map(
+        ([id, name]) =>
+          '<li data-id="' + id + '">' + link(id + "/", name) + "</li>",
+      )
       .join("");
     await page(
       path,
       title,
-      `<input type="search" aria-label="搜索${title}" placeholder="搜索${entries.size} 个条目"><ul>${items}</ul><script>const norm=s=>s.toLowerCase().replace(/[ ._-]/g,"");document.querySelector("input").oninput=e=>{for(const li of document.querySelectorAll("li"))li.hidden=!norm(li.textContent).includes(norm(e.target.value))}</script>`,
+      `<input type="search" aria-label="搜索${title}" placeholder="搜索${entries.size} 个条目"><ul>${items}</ul><script>const norm=s=>s.toLowerCase().replace(/[ ._-]/g,"");document.querySelector("input").oninput=e=>{for(const li of document.querySelectorAll("li"))li.hidden=!norm(li.textContent+" "+li.dataset.id).includes(norm(e.target.value))}</script>`,
     );
   }
   function table(rows: readonly Row[], model = false) {
     if (!rows.length) return "";
     return (
-      `<section><table><thead><tr><th>${model ? "评测" : "参评对象"}</th><th>指标</th><th>成绩</th><th>条件与出处</th></tr></thead><tbody>` +
+      (rows.length > 20
+        ? '<input class="find" type="search" aria-label="筛选本表" placeholder="搜索本表的名称、指标或条件">'
+        : "") +
+      `<section class="list"><table><thead><tr><th>${model ? "评测" : "参评对象"}</th><th>指标</th><th>成绩</th><th>条件与出处</th></tr></thead><tbody>` +
       rows
         .map((r) => {
-          const who =
-            r.subject.kind === "model"
-              ? link("../../models/" + r.subject.modelId + "/", r.subject.name)
-              : esc(r.subject.name);
           const batch = s!.byBenchmark.get(r.benchmarkId)!.batches[r.batchId];
           const report = batch.reportId!;
           const from = model
             ? link(
-                "../../reports/" + report + "/#" + r.batchId,
+                "../../reports/" + report + "/#" + encodeURI(r.id),
                 names.get(report)!,
               )
             : "";
-          return `<tr><td>${model ? card(r.benchmarkId) : who}<small>${r.role ? labels[r.role] : roles[batch.source.kind]}</small></td><td>${esc(r.metricName)}</td><td title="${esc(String(r.value))}">${esc(score(r))}</td><td>${from}<small>${esc([rangeLabel(r), context(r), r.notes, r.replay && "复用自 " + r.replay.from].filter(Boolean).join(" · "))}</small></td></tr>`;
+          return `<tr id="${esc(r.id)}"><td>${model ? card(r.benchmarkId) : participant(r)}<small>${r.role ? labels[r.role] : roles[batch.source.kind]}</small></td><td>${esc(r.metricName)}</td><td title="${esc(String(r.value))}">${esc(score(r))}</td><td>${from}<small>${esc([rangeLabel(r), context(r), r.notes, r.replay && "复用自 " + r.replay.from].filter(Boolean).join(" · "))}</small></td></tr>`;
         })
         .join("") +
       "</tbody></table></section>"
@@ -135,15 +146,18 @@ export async function writeScorePages(
     for (const row of [...b.rows, ...(b.mentions ?? [])])
       values.set(row.id, row);
   }
+  function lookup(key: string) {
+    const value = values.get(key);
+    if (!value) throw new Error("报告缺值 " + key);
+    return value;
+  }
   for (const [id, r] of s.reports) {
-    const blocks = reportBlocks(r).map((t) => {
+    const blocks = r.tables.map((t) => {
+      if ("columns" in t) return renderMatrix(t, lookup, card);
       const rows = t.rows.flatMap((row) =>
-        Object.keys(row.values).map((metric) => {
-          const key = t.id + "/" + row.rowId + "/" + metric;
-          const value = values.get(key);
-          if (!value) throw new Error("报告缺值 " + key);
-          return value;
-        }),
+        Object.keys(row.values).map((metric) =>
+          lookup([t.id, row.rowId, metric].join("/")),
+        ),
       );
       for (const extra of s.byBenchmark.get(t.benchmarkId)?.replays ?? []) {
         if (extra.batchId !== t.id || !extra.replay) continue;
@@ -165,6 +179,7 @@ export async function writeScorePages(
         " · " +
         link(r.source.url, "原始来源 ↗") +
         blocks.join(""),
+      r.tables.some((t) => "columns" in t) ? matrixStyle : "",
     );
   }
   for (const m of s.modelProfiles) {
