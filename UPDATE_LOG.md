@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2026-12-31 · 补录三份动态发布页并复核日期冲突
+
+- Qwen4-Max 官网标值图、Qwen3.5 原表和 GLM-5.1 共增 241 行。GLM-5.1 原脚注明确非星号 HLE 为纯文本，31 和 52.3 改归 textAccuracy，分数不变。Z-TTS 快照 12 月 18 日早于 ZONOS3-Small 模型档案的 12 月 22 日，撤回该日期，保留待核。
+- 涉及 content/reports 下 official-work360、qwen3-5-release、glm-5-1-release、organizer-ztts2-eval-results 的 JSON 文件。
+
 ## 2026-12-31 · 核对 Kimi 两份发布页内嵌数据，增加 163 行
 
 - 分别解析 47 和 35 组数据，按原方法说明保留框架、工具、裁判和回退条件，区分复测和对照。
