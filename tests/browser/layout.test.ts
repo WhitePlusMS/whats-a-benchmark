@@ -1526,6 +1526,10 @@ test("发布原表保留分组、行列方向与缺测，模型链接精确落�
   await page.emulateMedia({ colorScheme: "dark" });
   assert.equal(await page.locator("tbody tr").count(), 13);
   const key = "yi-1-5-base-gsm8k/yi-1-5-6b/accuracy";
+  assert.ok(await page.locator(`a[href$="#${key}"]`).evaluate(a => {
+    const box = a.getBoundingClientRect();
+    return box.left >= 0 && box.right <= innerWidth;
+  }));
   await page.locator(`a[href$="#${key}"]`).click();
   const targetVisible = () => page.waitForFunction(() => {
     const cell = document.querySelector("td:target");

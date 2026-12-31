@@ -14,17 +14,22 @@ import {
 
 type Scores = NonNullable<ContentWorkspace["evaluationScores"]>;
 const filterScript = `<script>
+const norm = s => s.toLowerCase().replace(/[ ._-]/g, "");
 for (const input of document.querySelectorAll(".find")) {
-  const rows = input.nextElementSibling.querySelectorAll("tbody tr");
-  const norm = s => s.toLowerCase().replace(/[ ._-]/g, "");
-  const texts = Array.from(rows, row => norm(row.textContent));
+  const rows = input.nextElementSibling.querySelectorAll("tbody tr, li");
+  const texts = Array.from(rows, row => norm(row.textContent + " " + (row.dataset.id || "")));
   const filter = () => {
     const query = norm(input.value);
     rows.forEach((row, i) => row.hidden = !texts[i].includes(query));
   };
   input.addEventListener("input", filter);
   window.addEventListener("hashchange", () => {
-    if (input.value) { input.value = ""; filter(); }
+    const target = document.querySelector(":target");
+    if (input.value && target?.hidden && input.nextElementSibling.contains(target)) {
+      input.value = "";
+      filter();
+      target.scrollIntoView({block: "center"});
+    }
   });
 }
 </script>`;
@@ -33,7 +38,7 @@ const style = `
 body{background:var(--bg);color:var(--ink);font:15px/1.65 system-ui;margin:auto;max-width:1150px;padding:28px 5%;overflow-wrap:anywhere}
 nav{display:flex;gap:24px;border-bottom:1px solid var(--line);padding-bottom:16px}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-h1{line-height:1.25}h2{font-size:19px;margin-top:35px}
+h1{line-height:1.25;margin:22px 0 10px}h2{font-size:19px;margin-top:35px}
 section{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .list td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
@@ -44,6 +49,19 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-
 .find{box-sizing:border-box;margin-bottom:12px}
 small{display:block;opacity:.78}input{padding:10px;width:min(90%,420px);font:inherit;border-radius:6px;border:1px solid var(--line)}
 li{padding:9px 0;border-bottom:1px solid var(--line)}ul{padding:0;list-style:none}
+@media(max-width:740px){
+body{padding:20px 5%}
+h1{font-size:24px}
+.list table,.list tbody{display:block;min-width:0}
+.list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.list tr:not([hidden]){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.75fr);gap:6px 10px;padding:14px 6px;border-top:1px solid var(--line)}
+.list td,.list td:first-child{position:static;max-width:none;padding:0;border:0}
+.list td:first-child{font-weight:600}
+.list td:first-child small{font-weight:400}
+.list td:nth-child(3){text-align:right;white-space:normal}
+.list td:last-child{grid-column:1/-1;font-size:14px}
+.find{width:100%;font-size:16px}
+}
 `;
 
 export function scorePaths(s?: Scores) {
@@ -82,7 +100,7 @@ export async function writeScorePages(
     path: string,
     title: string,
     body: string,
-    extraStyle = "",
+    { extraStyle = "", heading = title } = {},
   ) {
     const root = path.split("/").length === 2 ? "../" : "../../";
     const script = body.includes('class="find"') ? filterScript : "";
@@ -90,7 +108,7 @@ export async function writeScorePages(
     await mkdir(dir, { recursive: true });
     await writeFile(
       join(dir, "index.html"),
-      `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · 到底测什么？</title><style>${style}${extraStyle}</style><nav>${link(root, "到底测什么？")}${link(root + "models/", "模型")}${link(root + "reports/", "成绩报告")}</nav><main><h1>${esc(title)}</h1>${body}</main>${script}</html>`,
+      `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · 到底测什么？</title><style>${style}${extraStyle}</style><nav>${link(root, "到底测什么？")}${link(root + "models/", "模型")}${link(root + "reports/", "成绩报告")}</nav><main><h1>${esc(heading)}</h1>${body}</main>${script}</html>`,
     );
   }
   async function index(
@@ -108,7 +126,7 @@ export async function writeScorePages(
     await page(
       path,
       title,
-      `<input type="search" aria-label="搜索${title}" placeholder="搜索${entries.size} 个条目"><ul>${items}</ul><script>const norm=s=>s.toLowerCase().replace(/[ ._-]/g,"");document.querySelector("input").oninput=e=>{for(const li of document.querySelectorAll("li"))li.hidden=!norm(li.textContent+" "+li.dataset.id).includes(norm(e.target.value))}</script>`,
+      `<input class="find" type="search" aria-label="搜索${title}" placeholder="搜索${entries.size} 个条目"><ul>${items}</ul>`,
     );
   }
   function table(rows: readonly Row[], model = false) {
@@ -175,11 +193,14 @@ export async function writeScorePages(
     await page(
       "reports/" + id + "/",
       names.get(id)!,
-      roles[r.source.kind] +
+      [roles[r.source.kind], r.source.publisher, reportDate(r)].map(esc).join(" · ") +
         " · " +
         link(r.source.url, "原始来源 ↗") +
         blocks.join(""),
-      r.tables.some((t) => "columns" in t) ? matrixStyle : "",
+      {
+        heading: r.name ?? id,
+        extraStyle: r.tables.some((t) => "columns" in t) ? matrixStyle : "",
+      },
     );
   }
   for (const m of s.modelProfiles) {
