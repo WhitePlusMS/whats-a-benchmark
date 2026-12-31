@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-31 · 第二阶段 · 原表核对与条件补录
+
+- content/models 下按各厂正式版本说明核准 LLaVA-Video、Apertus、GPT、Granite、Voxtral 等 14 份档案，以及 MAGI-2、FLUX 3 Image Klein、四个语种的 Phonon 40m。语言专版沿用各自 ID。
+- content/reports 下 qwen、bytedance、ai2、hugging-face 扩充 Qwen2 原矩阵、区分 UI-TARS 尺寸、记录 MolmoWeb2 分阶段实验、订正 PushT 的原权重说明。deepseek、m-a-p、tencent 区分 Python 原版、增强测试及多轮条件。
+- google、microsoft、anthropic、salesforce 分别按报告版本补实测与对照。xwin-lm、wizardlm、inf、hugging-face、prime-rl、uukuguy 采用固定论文或固定版模型卡，报告披露与模型日期独立。详细文件按各提交列出，合并输入通过 npm run validate。
+
 ## 2026-12-31 · 第二阶段 · 首轮档案与原始成绩
 
 - content/models 下按官方发布记录分组核对 68 个档案，覆盖通义、DeepSeek、Google、Salesforce、AI2 等。替换 CodeT5+ 失效出处，保留无法精确到日的空日期。按官方名称订正 Stable Code 3B、Audio-Reasoner-7B、Code Millenials 34B。每批路径随对应提交列出。
