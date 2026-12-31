@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2026-12-31 · 分清披露日与快照留存日
+
+- MODEL_SCORE_STANDARD.md 与 scripts/evaluation-scores.ts 约束正式报告必须有披露日，仅主办方与独立机构快照允许凭已核实的留存日收录，拒绝观测早于发布的记录。
+- src/preview/scores.ts 统一日期文案，ScoreBoard.vue、ScorePlot.vue 和 scripts/score-pages.ts 同步应用到成绩、导出和来源页，缺发布日期的快照不进入披露时间轴。tests/evaluation-scores.test.ts、tests/browser/layout.test.ts 覆盖日期优先级与手机来源回查。
+- 逐行比对 5eac684f，保留 869 张卡、911 份报告、1642 张表、55703 行、113802 个值。669 份有披露日，另 242 份仅有快照留存日。
+
 ## 2026-12-31 · 按原始披露证据整理固定报告
 
 - content/reports 中 paper-acl-60-60-results、paper-snips-nlu-results 用 ACL 原始收录的 PDF 校验值匹配；paper-openeqa-results 按 Meta 发布日核对初版表 2，paper-tvgbench-results 按 OpenReview 公开日核对表格数值。

@@ -688,6 +688,12 @@ export async function readReports(root: string) {
       throw new Error("Invalid report ID: " + file.path);
     if (!!report.observedAt !== !!report.seriesId)
       throw new Error("Incomplete snapshot: " + file.path);
+    const { publishedAt, kind } = report.source;
+    const snapshot = report.observedAt && (kind === "organizer" || kind === "independent");
+    if (!publishedAt && !snapshot)
+      throw new Error("Missing report date: " + file.path);
+    if (publishedAt && report.observedAt && report.observedAt < publishedAt)
+      throw new Error("Snapshot predates publication: " + file.path);
     reports.set(report.id, report);
   }
   return reports;

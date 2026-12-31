@@ -17,6 +17,7 @@ import {
   tablesFor,
   inSubset,
   subjectLabel,
+  reportDate,
   sourceLabel,
   rowNotes,
   evidenceLinks,
@@ -142,7 +143,7 @@ selectAll();
           <span v-else class="title">{{ title }}</span>
           <a style="margin-left: 0.75rem; font-size: 13px; color: inherit" v-if="table.head.reportId" :href="base + 'reports/' + table.head.reportId + '/#' + table.head.id">查看报告</a>
           <p>
-            {{ batch ? sourceLabel(sheet, first) : table.head.source.publisher + " · 自测与复测" }} · {{ unit }}
+            {{ batch ? sourceLabel(sheet, first) : [table.head.source.publisher, "自测与复测", reportDate(table.head)].filter(Boolean).join(" · ") }} · {{ unit }}
             <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
           </p>
           <div v-if="tables.length > 1 || subsets.length || sheet.mentions" class="filters">

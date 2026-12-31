@@ -4,6 +4,13 @@ import { initialSubset, subsetOptions } from "./scoreTasks";
 export { displayName, subsetOptions, inSubset } from "./scoreTasks";
 
 export type Row = ScoreIndexEntry["rows"][number];
+export function reportDate({ source, observedAt }: {
+  source: { publishedAt?: string };
+  observedAt?: string;
+}) {
+  if (source.publishedAt) return "发布于 " + source.publishedAt;
+  return observedAt ? "快照留存于 " + observedAt : "";
+}
 export function subjectLabel(row: Row) {
   return {
     service: "服务",
@@ -54,7 +61,7 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
     const detail = reportName(head) ??
       head.conditions?.subset ?? head.conditions?.framework ??
       (rows.length === 1 ? rows[0].subject.name : undefined);
-    const label = [...new Set([source.publisher, detail, source.publishedAt])].filter(Boolean).join(" · ");
+    const label = [...new Set([source.publisher, detail, reportDate(head)])].filter(Boolean).join(" · ");
     const subsets = subsetOptions(rows);
     const initial = initialSubset(rows, subsets);
     return { id, label, head, subsets, initial, rows: ordered(rows) };
@@ -107,9 +114,10 @@ export function metricsFor(sheet: ScoreIndexEntry) {
   );
 }
 export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {
-  const { kind, publisher, publishedAt } = sheet.batches[row.batchId].source;
+  const batch = sheet.batches[row.batchId];
+  const { kind, publisher } = batch.source;
   const rowRole = { self: "自测", retest: "复测", cited: "转引", comparison: "对照" };
-  return [row.role ? rowRole[row.role] : roles[kind], publisher, publishedAt].filter(Boolean).join(" · ");
+  return [row.role ? rowRole[row.role] : roles[kind], publisher, reportDate(batch)].filter(Boolean).join(" · ");
 }
 function settings(r: Row) {
   const c = r.conditions;

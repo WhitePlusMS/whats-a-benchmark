@@ -5,6 +5,7 @@ import {
   context,
   score,
   roles,
+  reportDate,
   rangeLabel,
   type Row,
 } from "../src/preview/scores";
@@ -67,7 +68,7 @@ export async function writeScorePages(
       [
         r.source.publisher,
         r.name ?? id,
-        r.source.publishedAt ?? (r.observedAt && "快照 " + r.observedAt),
+        reportDate(r),
       ]
         .filter(Boolean)
         .join(" · "),

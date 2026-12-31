@@ -1534,4 +1534,5 @@ test("报告、模型和评测可来回追溯，手机刷新保留来源", async
   await page.locator('a[href="../../benchmarks/terminal-bench-2/#results"]').first().click();
   await page.getByRole("link",{name:"查看报告",exact:true}).click();
   assert.equal(await page.locator("tbody tr").count(),137);
+  assert.match(await page.locator("body").innerText(), /快照留存于 2026-12-30/);
 });

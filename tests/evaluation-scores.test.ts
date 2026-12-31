@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   inSubset,
+  reportDate,
   metricsFor,
   rowsFor,
   subsetOptions,
@@ -14,6 +15,12 @@ import {
   loadEvaluationScores, reportTables, readReports,
   projectEvaluationScores,
 } from "../scripts/evaluation-scores";
+test("快照留存日与披露日分开标注", () => {
+  const observedAt = "2026-12-30";
+  assert.equal(reportDate({ source: {}, observedAt }), "快照留存于 2026-12-30");
+  assert.equal(reportDate({ source: { publishedAt: "2026-10-29" }, observedAt }), "发布于 2026-10-29");
+  assert.equal(reportDate({ source: {} }), "");
+});
 const model = {
   id: "m",
   name: "Model",
