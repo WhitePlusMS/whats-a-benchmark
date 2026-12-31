@@ -321,6 +321,14 @@ export function projectEvaluationScores(
       const mention = row.role === "cited" || row.role === "comparison";
       if ((row.role === "cited") !== !!row.cites)
         throw new Error(location + ": cited rows require cites exclusively");
+      // 原作者可在公开权重前先发表论文。日期仍独立，其他提前记录必须回查。
+      if (!mention && participant.kind === "model" && participant.releaseDate &&
+          batch.source.publishedAt && batch.source.publishedAt < participant.releaseDate) {
+        const documented = batch.source.kind === "vendor" && row.role === "self" &&
+          owner === batch.source.publisher && participant.releaseUrl &&
+          participant.releaseUrl !== batch.source.url && row.notes?.trim();
+        if (!documented) throw new Error(location + ": measurement predates model release");
+      }
       if (mention && row.runId)
         throw new Error(location + ": a mention is not a run");
       if (

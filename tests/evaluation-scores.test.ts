@@ -63,6 +63,19 @@ function project(data: unknown = table, m: unknown = model) {
     definitions,
   );
 }
+test("提前发表必须有作者自测证据和独立发布入口，第三方不能提前归分", () => {
+  const early = { ...source, publishedAt: "2024-02-27" };
+  const own = { ...row, rowId: "original", role: "self", notes: "发布前披露。公告明确关联本论文。" };
+  const paper = { ...table, source: early, rows: [own] };
+  const result = project(paper).byModel.get("m")!;
+  assert.equal(result.batches.scores.source.publishedAt, "2024-02-27");
+  const participant = result.rows[0].subject;
+  assert.ok(participant.kind === "model");
+  assert.equal(participant.releaseDate, "2024-02-29");
+  assert.throws(() => project({ ...paper, rows: [{ ...own, notes: undefined }] }), /predates/);
+  assert.throws(() => project(paper, { ...model, releaseUrl: early.url }), /predates/);
+  assert.throws(() => project({ ...paper, source: { ...early, kind: "independent" }, rows: [row] }), /predates/);
+});
 test("按模型找跨报告记录，引用与对照不计作实测，调换行序不改变成绩键", () => {
   const own = { ...row, rowId: "own", role: "self" };
   const other = { ...own, modelId: "other", rowId: "other" };
@@ -550,11 +563,13 @@ test("preserves reported values and omits cards without score data", async () =>
         batch.source.url.startsWith("https://") && batch.source.locator.trim(),
       );
       if (row.subject.kind !== "model") continue;
-      if (row.subject.releaseDate && batch.source.publishedAt) {
-        assert.ok(
-          row.subject.releaseDate <= batch.source.publishedAt,
-          `${row.id} predates ${row.subject.modelId}, verify the exact release`,
-        );
+      if (row.subject.releaseDate && batch.source.publishedAt &&
+          batch.source.publishedAt < row.subject.releaseDate) {
+        assert.equal(batch.source.kind, "vendor");
+        assert.equal(batch.source.publisher, row.subject.provider);
+        assert.equal(row.role, "self");
+        assert.ok(row.subject.releaseUrl && row.subject.releaseUrl !== batch.source.url);
+        assert.ok(row.notes?.trim(), row.id);
       }
       const reverse = byModel.get(row.subject.modelId);
       assert.ok(reverse, row.id);
@@ -654,8 +669,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 137],
-    ["mbpp", "pass@1", 93],
+    ["human-eval", "pass@1", 174],
+    ["mbpp", "pass@1", 113],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -697,11 +712,11 @@ test("preserves reported values and omits cards without score data", async () =>
     ["finch-finworkbench", [2, 2]],
     ["hiddenbench", [5, 5, 5, 5, 5]],
     ["medmcqa", [4, 4, 4]],
-    ["online-mind2web", [6, 6, 6, 6]],
+    ["online-mind2web", [16, 6, 6, 6, 6]],
     ["rtaste", [6, 6]],
     ["strable", [10, 10, 10]],
     ["tvgbench", [6, 7, 9, 7]],
-    ["webvoyager", [3, 3, 3]],
+    ["webvoyager", [16, 3, 3, 3]],
     ["workbuddy-bench-office", [7, 7]],
     ["physical-engineerings-last-exam", [12, 12, 13, 12, 12, 12, 12, 1]],
   ] as const) {
@@ -952,11 +967,13 @@ test("preserves reported values and omits cards without score data", async () =>
       (row) => row.unit === "percent",
     ),
   );
-  assert.equal(byBenchmark.get("fleurs")?.rows[0].direction, "lower");
-  assert.equal(
-    byBenchmark.get("fleurs")?.rows[0].subject.kind,
-    "reported-label",
-  );
+  const fleurs = byBenchmark.get("fleurs")!.rows;
+  assert.ok(fleurs.filter(r => r.metricId === "wer").every(r => r.direction === "lower"));
+  assert.ok(fleurs.filter(r => r.metricId === "bleu").every(r => r.direction === "higher"));
+  assert.equal(fleurs.find(r => r.id === "qwen3-omni-fleurs/row-32776bbeaab1/wer")?.subject.kind, "reported-label");
+  const mai = fleurs.find(r => r.batchId === "mai-transcribe-2-5-fleurs");
+  assert.ok(mai?.subject.kind === "model" && mai.subject.modelId === "mai-transcribe-2-5");
+  assert.equal(mai.value, 4.5);
   assert.equal(evalPlus("mbpp")[0].value, 95.5);
 
   const llama = byModel.get("llama-3-1-70b-instruct");
