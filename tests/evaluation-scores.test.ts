@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { glob, readdir, readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -11,7 +11,7 @@ import {
   tablesFor,
 } from "../src/preview/scores";
 import {
-  loadEvaluationScores,
+  loadEvaluationScores, reportTables, readReports,
   projectEvaluationScores,
 } from "../scripts/evaluation-scores";
 const model = {
@@ -458,26 +458,30 @@ test("preserves reported values and omits cards without score data", async () =>
         }),
     ),
   );
-  const files = new Map<string, string[]>();
-  for await (const name of glob("*/evaluations/*.json", {
-    cwd: benchmarkDirectory,
-  })) {
-    const id = name.split(/[\\/]/)[0];
-    const list = files.get(id) ?? [];
-    list.push(name);
-    files.set(id, list);
+  const files = new Map<string, ReturnType<typeof reportTables>>();
+  for (const report of (await readReports(root)).values()) {
+    for (const file of reportTables(report)) {
+      const list = files.get(file.benchmarkId) ?? [];
+      list.push(file);
+      files.set(file.benchmarkId, list);
+    }
   }
   const { byBenchmark, byModel } = await loadEvaluationScores(root, benchmarks);
+  const fireworks = byBenchmark.get("fireworks-specialized-intelligence-index")!;
+  assert.equal(Object.keys(fireworks.batches).length, 135);
+  assert.equal(fireworks.rows.length, 5781);
+  assert.equal(fireworks.rows.filter(row => row.rank).length, 2409);
   const terminal = byBenchmark.get("terminal-bench-2")!;
   const official = tablesFor(terminal, "resolution")[0];
   assert.equal(official.head.source.kind, "organizer");
-  assert.equal(official.rows.length, 55);
-  assert.equal(terminal.rows.length, 76);
-  assert.equal(terminal.mentions?.length, 46);
+  assert.equal(official.rows.length, 137);
+  assert.equal(official.rows.filter(r => r.uncertainty !== undefined).length, 130);
+  assert.equal(terminal.rows.length, 224);
+  assert.equal(terminal.mentions?.length, 51);
   const opus = byModel.get("claude-opus-4-5")!;
   const pilot = opus.rows.filter(r => r.benchmarkId === "terminal-bench-2");
-  assert.equal(pilot.length, 5);
-  assert.deepEqual(pilot.map(r => r.value).sort((a,b) => a-b), [51.9, 52.1, 57.8, 57.8, 59.3]);
+  assert.equal(pilot.length, 13);
+  assert.deepEqual(pilot.filter(r => !terminal.batches[r.batchId].seriesId).map(r => r.value).sort((a,b) => a-b), [51.9, 52.1, 57.8, 57.8, 59.3]);
   assert.equal(opus.mentions?.filter(r => r.benchmarkId === "terminal-bench-2").length, 5);
   assert.ok(terminal.rows.every(r => !/\/\d+\//.test(r.id)));
   const points = byBenchmark.get("aa-agentperf")!.rows;
@@ -497,9 +501,7 @@ test("preserves reported values and omits cards without score data", async () =>
     runs.map((r) => [r.runId, r.metricId, r.value]),
     [
       ["YoHtZpMNdsRE6qdj2K4Ucj", "epochMean", 67.97520661157024],
-      ["YoHtZpMNdsRE6qdj2K4Ucj", "epochStdErr", 2.122974956319103],
       ["G5hTYKeE5buuWzwRQK7EgS", "epochMean", 65.9090909090909],
-      ["G5hTYKeE5buuWzwRQK7EgS", "epochStdErr", 2.1568422716496705],
     ],
   );
   assert.ok(runs.every((r) => r.notes?.includes("运行 ID " + r.runId)));
@@ -555,24 +557,15 @@ test("preserves reported values and omits cards without score data", async () =>
       assert.deepEqual(reverse.batches[row.batchId], batch);
       linked.add(row.id);
     }
-    const tableNames = (files.get(id) ?? []).sort();
+    const tableNames = (files.get(id) ?? []).sort((a,b)=>a.data.id + ".json" < b.data.id + ".json" ? -1 : a.data.id === b.data.id ? 0 : 1);
     const tables = await Promise.all(
-      tableNames.map(async (name) => {
-        const table: {
-          id: string;
-          source: { url: string; locator: string };
-          rows: {
-            modelId?: string;
-            role?: string;
-            values: Record<string, number | { value: number }>;
-          }[];
-        } = JSON.parse(await readFile(join(benchmarkDirectory, name), "utf8"));
+      tableNames.map(async ({data: table, path:name}) => {
         assert.deepEqual(batches[table.id].source, table.source, name);
         const references = table.rows.filter(r => r.role === "comparison" || r.role === "cited");
         assert.deepEqual(mentions.filter(r => r.batchId === table.id).map(r => [
           r.subject.kind === "model" ? r.subject.modelId : undefined, r.metricId, r.value,
         ]), references.flatMap(r => Object.entries(r.values).map(([key, v]) =>
-          [r.modelId, key, typeof v === "number" ? v : v.value])), name);
+          ["modelId" in r ? r.modelId : undefined, key, typeof v === "number" ? v : v.value])), name);
         const measured = table.rows.filter(r => !references.includes(r));
         const actual = rows.filter((row) => row.batchId === table.id);
         assert.deepEqual(
@@ -580,7 +573,7 @@ test("preserves reported values and omits cards without score data", async () =>
             row.subject.kind === "model" ? row.subject.modelId : undefined,
           ),
           measured.flatMap((row) =>
-            Object.keys(row.values).map(() => row.modelId),
+            Object.keys(row.values).map(() => "modelId" in row ? row.modelId : undefined),
           ),
           name,
         );
@@ -664,7 +657,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
-    ["mcp-atlas", "successRate", 12],
+    ["mcp-atlas", "successRate", 18],
     ["pipecat-stt-benchmark", "semanticWerMean", 27],
     ["libero", "average", 7],
   ] as const) {
@@ -674,7 +667,7 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const [id, metricId, count] of [
     ["aime-2025", "pass@1", 270],
-    ["gpqa-diamond", "pass@1", 632],
+    ["gpqa-diamond", "pass@1", 638],
     ["healthbench", "lengthAdjusted", 48],
     ["hle", "textAccuracy", 686],
     ["ifbench", "pass@1", 452],

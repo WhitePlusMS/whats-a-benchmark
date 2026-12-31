@@ -67,10 +67,11 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
   // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
   function order({ id, head }: typeof entries[number]) {
     if (id === "plotly-dataanalyticsbench-full-20261222" || id === "organizer-frontierrsi-v1-1-results") return -1;
+    if (head.seriesId && head.source.kind === "organizer") return -1;
     if (id.endsWith("-codex-agents")) return 5;
     return priority[head.source.kind];
   }
-  return entries.sort((a,b) => order(a) - order(b));
+  return entries.sort((a,b) => order(a) - order(b) || (a.head.seriesId && a.head.seriesId === b.head.seriesId ? (b.head.observedAt ?? "").localeCompare(a.head.observedAt ?? "") : 0));
 }
 const primaryMetrics: Record<string, string> = {
   "weatherbench-2": "rmse",
@@ -146,6 +147,7 @@ const units: Record<string, { label: string; suffix: string }> = {
   problems: { label: "题", suffix: " 题" },
   rating: { label: "评分", suffix: "" },
   percent: { label: "%", suffix: "%" },
+  "relative-percent": { label: "%", suffix: "%" },
   "error-percent": { label: "%", suffix: "%" },
   percentile: { label: "百分位", suffix: "" },
   words: { label: "词", suffix: " 词" },

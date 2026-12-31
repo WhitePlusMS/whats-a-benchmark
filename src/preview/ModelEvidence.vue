@@ -4,6 +4,7 @@ import { ArrowUpRight, X } from "@lucide/vue";
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 import { context, score, reportName, sourceLabel, rowNotes, type Row } from "./scores";
 
+const base = import.meta.env.BASE_URL;
 const props = defineProps<{ sheet: ScoreIndexEntry }>();
 const dialog = useTemplateRef<HTMLDialogElement>("dialog");
 const selected = ref("");
@@ -39,6 +40,7 @@ defineExpose({ show });
       <select v-model="selected" aria-label="查看模型">
         <option v-for="[id, name] in models" :key="id" :value="id">{{ name }}</option>
       </select>
+      <a v-if="groups[0]?.rows[0]?.subject.kind === 'model'" :href="base + 'models/' + selected + '/'">模型档案</a>
       <button aria-label="关闭模型来源" @click="dialog?.close()"><X :size="18" /></button>
     </header>
     <div :key="selected" class="records">

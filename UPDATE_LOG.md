@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2026-12-30 · 统一成绩索引与静态详情
+
+- content/reports 下 terminal-bench、anthropic、deepseek、openai 新增 4 份报告 271 行，content/models/deepseek 补 Flash 0424。官网榜 137 行中 130 行附误差。Vals 与 Frontier Memory 报告补 1266 处误差，7 张卡片的 benchmark.json 及 Epoch 报告将 1159 个标准误并到对应均分。
+- scripts/evaluation-scores.ts、content-pipeline.ts 校验机构目录、来源与表块并生成评测、模型和报告索引，拒绝旧目录。content-browser.mjs、content-maintenance.ts、verify-migration.ts 同步浏览、删除保护及盘点路径。
+- scripts/score-pages.ts、postbuild.ts、verify-public-output.ts 生成模型、报告和可搜索目录，核对静态路径和站点地图。src/preview 下 ScoreBoard.vue、ModelEvidence.vue 提供报告和模型跳转，scores.ts 优先主办方快照，区分相对百分比。
+- tests/evaluation-scores.test.ts、directory-maintenance.test.ts 和 browser/layout.test.ts 覆盖分榜计数、逐表对照、删除依赖、官方历史切换及跨页导航。MODEL_SCORE_STANDARD.md、README.md、README_ZH.md 改用报告格式与实际路径。
+- 本机 478 项单测、11 项 Python 测试通过，构建 3525 页。逐值核验 106830 项旧值，标准误归位 1159 项，补入 6052 项新值，当前 111723 项，953 份报告中 357 份缺披露日（含两份快照）。未发布。
+
 ## 2026-12-30 · 补充 Fireworks SII 官网快照
 
 - content/benchmarks/fireworks-specialized-intelligence-index/benchmark.json 定义分榜主指标、质量、Elo、金额、相对质量、费用与时长。content/reports/fireworks-ai/fireworks-sii-20261230.json 对照官网 12 月 30 日 JSON 的 135 个分榜，原表 2411 行中两项 rejected tasks 无成绩，仅保留说明。2409 行共 5781 项主指标、费用和耗时，按成员隔离。沿用卡片对 12 月 11 日资料的历史说明，不将新成绩回填旧日期。

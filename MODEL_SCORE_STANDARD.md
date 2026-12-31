@@ -1,21 +1,21 @@
-# Benchmark Show 模型与评测成绩采集规范 V1.0
+# Benchmark Show 模型与评测成绩采集规范 V2.0
 
-2026-12-29 定稿。适用于人工采集、Agent 采集、复核和前端引用。存量数据、校验器和本地成绩预览已迁移，核验范围与未决项见 [更新说明](UPDATE_LOG.md)。下文示例用于说明格式，实际入库以所引版本的原始证据为准。
+2026-12-30 报告迁移版。适用于人工采集、Agent 采集、复核和前端引用。存量数据、校验器和本地成绩预览已迁移，核验范围与未决项见 [更新说明](UPDATE_LOG.md)。下文示例用于说明格式，实际入库以所引版本的原始证据为准。
 
 ## 1. 数据归属
 
 | 位置 | 只在这里维护的内容 |
 | --- | --- |
-| `content/models/<modelId>.json` | 一个独立发布的模型版本，五个字段 |
-| `content/benchmarks/<benchmarkId>/evaluations/<id>.json` | 一个评测的一次原始成绩披露，同一来源角色下可收录多行 |
+| `content/models/<机构>/<modelId>.json` | 一个独立发布的模型版本，五个字段 |
+| `content/reports/<机构>/<reportId>.json` | 一次原始披露，可含多个评测、多个表块和多个参评对象 |
 | `content/benchmarks/<benchmarkId>/benchmark.json` | 既有卡片，定义评测身份、固定版本、指标名称、单位和方向 |
 | `content/dictionaries/brands.json` | 既有品牌字典，管理厂商标识、Logo 文件、出处和配色 |
 
-模型与成绩是两类业务 JSON。成绩由目录取得 `benchmarkId`，由 `modelId` 引用具体模型。模型页反向索引、排名、图表和时间轴从这些数据生成。模型文件、前端和生成目录都不重复手填成绩。
+模型与成绩是两类业务 JSON。成绩由表块明确指定 `benchmarkId`，由 `modelId` 引用具体模型。模型页反向索引、排名、图表和时间轴从这些数据生成。模型文件、前端和生成目录都不重复手填成绩。
 
 ## 2. 模型 JSON
 
-`content/models/deepseek-r1.json`
+`content/models/deepseek/deepseek-r1.json`
 
 ```json
 {
@@ -41,34 +41,41 @@
 - 同一发布版本的 High、Medium、Low、思考开关、工具和测试框架写在成绩条件中。仅凭名称相似不能合并模型。
 - 不增设 `version`、`identity`、`family`、`aliases`、谱系、价格、颜色、Logo 或内嵌成绩。原表的特殊叫法需要追溯时记录在成绩的 `notes` 或核验材料中。
 
-## 3. 成绩 JSON
+## 3. 成绩报告 JSON
 
-`content/benchmarks/aime-2024/evaluations/deepseek-r1-aime-2024.json`
+[Meta 报告](content/reports/meta/meta-llama31.json) 节选，仅展示一个表块中的一行。
 
 ```json
 {
-  "id": "deepseek-r1-aime-2024",
+  "id": "meta-llama31",
   "source": {
     "kind": "vendor",
-    "publisher": "DeepSeek",
-    "publishedAt": "2025-01-22",
-    "url": "https://arxiv.org/pdf/2501.12948v1",
-    "locator": "Table 4 · p.13 · AIME 2024 (Pass@1)"
+    "publisher": "Meta",
+    "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
   },
-  "rows": [
+  "tables": [
     {
-      "modelId": "deepseek-r1",
-      "values": { "pass@1": 79.8 }
-    },
-    {
-      "modelId": "deepseek-v3",
-      "values": { "pass@1": 39.2 }
+      "id": "meta-llama31",
+      "benchmarkId": "gsm8k",
+      "locator": "Instruction tuned models / Math / GSM-8K (CoT)",
+      "coverage": "仅收录 Meta 自家模型。",
+      "notes": "示例数 8；思维链 是；评分器 em_maj1@1",
+      "rows": [
+        {
+          "modelId": "llama-3-8b-instruct",
+          "values": {
+            "accuracy": 80.6
+          },
+          "rowId": "row-06e6430e6848",
+          "role": "self"
+        }
+      ]
     }
   ]
 }
 ```
 
-[模型公告](https://api-docs.deepseek.com/news/news250120)在 1 月 20 日发布。[论文 v1 的提交记录](https://arxiv.org/abs/2501.12948v1)为 1 月 22 日，示例引用[该版第 13 页表 4](https://arxiv.org/pdf/2501.12948v1#page=13)。这里记录这份来源的日期，不能据此断定分数首次公开的日期。表中其他厂商的对照列按第 4 节处理。
+报告层保存来源。每个表块保存一个评测的原表定位及条件，以下从 locator 到 rows 的字段均位于 tables 数组的元素中。
 
 | 字段 | 规则 |
 | --- | --- |
@@ -77,43 +84,44 @@
 | `source.publisher` | 必填。实际披露这组成绩的厂商、主办方、机构或研究团队。网页托管平台不代表披露方。 |
 | `source.publishedAt` | 有证据时必填。这一版报告或榜单的发布日期，格式 `YYYY-MM-DD`，同批各行共享。 |
 | `source.url` | 必填。原始报告、模型卡、榜单、论文或数据文件的直接链接，优先固定版本。 |
-| `source.locator` | 必填。写明表号、页码、章节、图名、列名或筛选项，能找回具体数值及脚注。 |
+| `seriesId`、`observedAt` | 动态快照成对记录。同系列按观测日比较，不能替代发布日期。 |
+| `tables[].id`、`benchmarkId` | 非空表块数组，表块 ID 全库唯一，明确关联卡片。 |
+| `locator` | 必填。写明表号、页码、章节、图名、列名或筛选项，能找回具体数值及脚注。 |
 | `conditions` | 可选。全表共同测试条件，只使用第 6 节字段。 |
 | `coverage` | 可选。仅说明收录范围，例如原榜前十、仅收录原版题集。 |
 | `notes` | 可选。额外限制、特别说明或可追溯的原文注记。可放在表级或对应行。 |
 | `rows` | 必填，非空数组。一行对应一个参评对象在一组条件下的成绩。 |
 | `rows[].modelId` | 模型行必填，精确引用模型文件。同一模型的不同设置分行。 |
 | `rows[].subject` | 特殊对象与 `modelId` 二选一。沿用 `kind`、`name` 以及有依据的提供方或框架版本，类型包括 `reported-label`、`method`、`service`、`framework`。无法定位版本的原文名称不参与具体模型排名或时间轴。 |
-| `name` | 原表简名，可选。优先使用原文的报告名、分组名或模型版本，完整定位保留在 source.locator。 |
-| `rows[].rowId` | 被引用行和混合角色表的每一行必填。文件内唯一且稳定，不使用数组下标或纯数字。 |
+| `name` | 原表简名，可选。优先使用原文的报告名、分组名或模型版本，完整定位保留在 locator。 |
+| `rows[].rowId` | 每一行必填。表块内唯一且稳定，不使用数组下标或纯数字。 |
 | `reused` | 仅有原表复用证据时填写。每项用 from、rowId、metric 选择同卡、同发布方、同角色的一条原测量。position 为本披露该指标的展示位置（从 1 起），不是名次。label 可记录目标表的列名。只显示分值，原榜名次和误差不复制，不新增模型历史。 |
-| `tableId` | 可选，仅同卡片同一原表的厂商复测文件指向自测披露 ID。发布方、日期、URL、表定位及表级条件必须一致，逐行角色不变。禁止多跳或按链接自动合并。 |
+| `sameTableAs` | 可选，仅同卡片同一原表的同一报告内复测表块指向自测表块 ID。发布方、日期、URL、表定位及表级条件必须一致，逐行角色不变。禁止多跳或按链接自动合并。 |
 | `rows[].runId` | 仅同一次披露内对象、指标、有效条件相同且有证据证明为独立运行时，逐行填来源运行号，保留定位。不可编造或用日期、点位 ID 代替。不参与排名、筛选。 |
 | `rows[].conditions` | 可选。该行独有的条件，与公共条件合并，同名键不可重复。 |
 | `rows[].values` | 必填，非空对象。键必须已在所属卡片 `metrics` 中定义。 |
 
-成绩只用 `source.publishedAt` 表达本批发布日期。模型时间轴使用 `releaseDate`。评测卡片自身的发布日、采集日、提交日或网页最后修改日均不能代填。日期只有年月时保留原文证据，省略精确日。动态榜单缺发布时间可收录有证据的分数，排除出发布日期时间轴。旧 `asOf` 不自动转换。观察日期另存核验记录。
+成绩只用 `source.publishedAt` 表达本批发布日期。模型时间轴使用 `releaseDate`。评测卡片自身的发布日、采集日、提交日或网页最后修改日均不能代填。日期只有年月时保留原文证据，省略精确日。动态榜单缺发布时间可收录有证据的分数，排除出发布日期时间轴。旧 `asOf` 不自动转换。观测日期只用于快照或核验记录。
 
 ## 4. 来源、去重与冲突
 
 | `source.kind` | 提取范围 |
 | --- | --- |
-| `vendor` | 厂商报告中自家模型的原始披露。厂商技术论文仍按此类处理。 |
+| `vendor` | 厂商发布报告，逐行区分自测、复测、对照和转引。厂商技术论文仍按此类处理。 |
 | `organizer` | 评测主办方正式公布的榜单成绩，保持榜单赛道、版本和范围。 |
 | `independent` | 独立评测机构实际测得的成绩。同一机构发布自办评测时，按主办方角色归类。 |
 | `paper` | 学术团队独立开展的测评。排除论文转载的他人成绩。 |
-| `vendor-retest` | 厂商明确自行复测其他模型，需有复测方法或脚注证据，与自家成绩分批保存。 |
 
 1. 先定位原始材料，逐项核对模型版本、表头、分数、单位、脚注、测试条件和发布日期。新闻、聚合转载、其他厂商引用仅作线索。原文无法核实就先空着。
-2. 同一对比表含自报、引用、复测时按角色拆开。未证明独立复测的竞品列只用于核验。例如 DeepSeek 表中 Claude 的 16.0 应回查 [Anthropic 表 7](https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf#page=6)，保留其原始评分说明。多个来源数字相同不证明做过多次测试。
+2. 同一对比表逐行标明角色。没有独立复测证据的竞品列归入 comparison，有明确原始行的转引归入 cited。
 3. 同一原始测量的不同链接、镜像、转载或重复公告只保留一份。同一批次内，参评对象、有效条件和指标相同的成绩只允许一条。不能靠换 ID 或链接绕过去重。
 4. 不同机构独立测量、不同条件、不同版本或有证据的复测分别保留。来源矛盾先核查，未解决时不入正式排名。禁止自动取最大值、最新值、多数值、平均值或用零补缺。
 
-### Terminal-Bench 2.0 试点 · 同一份厂商报告内的多种角色
+### 同一份厂商报告内的多种角色
 
-此试点补充第 4 节第 2 条。模型 JSON 不存成绩，按发布版本的 `modelId` 查询。每份厂商原表仍归属一个 Benchmark，`source.publisher` 是披露方，不能覆盖模型厂商。稳定成绩键为 `披露 id / rowId / 指标键`，条件或数值不充当主键。旧表未指定 rowId 的临时行号不能用于引用。
+模型 JSON 不存成绩，按发布版本的 `modelId` 查询。每个表块归属一个 Benchmark，`source.publisher` 是披露方，不能覆盖模型厂商。稳定成绩键为 `表块 id / rowId / 指标键`，条件或数值不充当主键。模型、评测和报告索引由同一组输入生成，禁止手填反向列表。
 
-厂商表一旦使用 `role`，所有行都填 `rowId` 与 `role`，且至少包含一项实测。各列共用的条件才写入表级。按行区分以下四种情况。
+厂商表所有行都填 `rowId` 与 `role`，且至少包含一项实测。各列共用的条件才写入表级。按行区分以下四种情况。
 
 | role | 录入规则 | 生成索引 |
 |---|---|---|

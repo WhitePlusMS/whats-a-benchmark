@@ -86,7 +86,7 @@
 
 1. 在仓库根目录运行 `npm run content -- new <id>` 创建草稿。用短横线连接小写英文和数字作为 ID。主档是 `content/benchmarks/<id>/benchmark.json`，目录名应与主档的 `id` 一致。按模板填写任务、评分指标、官方来源和证据。
 2. 有案例时，在同目录补充 `samples.json`，记录原始材料、来源与定位、许可和展示内容。专属附件置于 `assets/`，案例里的附件路径相对于该目录。全站公用的许可文本位于 `content/assets/licenses/`，声明为 `sharedAssets` 的案例附件从 `content/assets/shared/` 查找。
-3. 有公开来源的成绩按披露来源存入 `evaluations/<披露ID>.json`，记录来源定位、评测条件和成绩行。模型身份存入 `content/models/`，分类、标签和品牌词表位于 `content/dictionaries/`。可参照 [GSM8K 主档](content/benchmarks/gsm8k/benchmark.json)、[案例](content/benchmarks/gsm8k/samples.json)和[成绩](content/benchmarks/gsm8k/evaluations/meta-llama31.json)。
+3. 有公开来源的成绩按披露来源存入 `content/reports/<机构>/<报告ID>.json`，记录来源定位、评测条件和成绩行。模型身份存入 `content/models/<publisher>/`，分类、标签和品牌词表位于 `content/dictionaries/`。可参照 [GSM8K 主档](content/benchmarks/gsm8k/benchmark.json)、[案例](content/benchmarks/gsm8k/samples.json)和[成绩](content/reports/meta/meta-llama31.json)。
 4. 运行 `npm run content -- review <id>` 生成待核验记录，核对事实、授权和公开范围。复核通过后以 `npm run content -- publish <id>` 更新状态，然后运行 `npm run validate` 校验内容。
 
 对已有记录先运行 `npm run content -- review-status <id>`，省略 ID 可查全库。查看 `pending[].changes.outstanding` 逐项补证，`changed` 和 `otherChanges` 提示新增改动。已通过且仍适用的证据保留。来源冲突记为 `conflicted`，覆盖不全记为 `insufficient`，两者都要填写原因，整卡核验日暂留空。七项全部通过后填写核验日，并与主档同步。发布检查会阻止未解决的冲突以及新增的待核字段。复用授权仍待核实时，原先标为可复用的站内样例改为仅提供来源入口，编辑原件保留。详见 [核验说明](REVIEW.md)。核验命令只比对本地记录，不能证明外部来源未变。

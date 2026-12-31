@@ -101,7 +101,9 @@ const rowFields = {
   values,
 };
 const tableSchema = z.strictObject({
-  reportId:id.optional(), seriesId:id.optional(), observedAt:date.optional(),
+  reportId: id.optional(),
+  seriesId: id.optional(),
+  observedAt: date.optional(),
   name: label.max(48).optional(),
   reused: z
     .array(
@@ -276,7 +278,11 @@ export function projectEvaluationScores(
     const measurements = disclosures.get(disclosure) ?? new Map<string, Runs>();
     disclosures.set(disclosure, measurements);
     const hasRoles = rows.some((row) => row.role);
-    if (hasRoles && batch.source.kind !== "vendor" && batch.source.kind !== "vendor-retest")
+    if (
+      hasRoles &&
+      batch.source.kind !== "vendor" &&
+      batch.source.kind !== "vendor-retest"
+    )
       throw new Error(path + ": row roles require a vendor report");
     if (hasRoles && !rows.some((r) => r.role === "self" || r.role === "retest"))
       throw new Error(path + ": missing measured row");
@@ -286,7 +292,9 @@ export function projectEvaluationScores(
       if (hasRoles && !(row.rowId && row.role))
         throw new Error(location + ": mixed report requires rowId and role");
       if (row.rowId && /^\d+$/.test(row.rowId))
-        throw new Error(location + ": numeric rowId can collide with a row index");
+        throw new Error(
+          location + ": numeric rowId can collide with a row index",
+        );
       const anchor = row.rowId && batch.id + "/" + row.rowId;
       if (anchor) {
         if (originals.has(anchor))
@@ -316,9 +324,19 @@ export function projectEvaluationScores(
         throw new Error(location + ": cited rows require cites exclusively");
       if (mention && row.runId)
         throw new Error(location + ": a mention is not a run");
-      if (row.role === "retest" && ((!owner && batch.source.kind !== "vendor-retest") || !(row.notes || batch.notes)))
-        throw new Error(location + ": retest requires a provider and evidence in notes");
-      if (batch.source.kind === "vendor" && (!row.role || row.role === "self") && owner !== batch.source.publisher)
+      if (
+        row.role === "retest" &&
+        ((!owner && batch.source.kind !== "vendor-retest") ||
+          !(row.notes || batch.notes))
+      )
+        throw new Error(
+          location + ": retest requires a provider and evidence in notes",
+        );
+      if (
+        batch.source.kind === "vendor" &&
+        (!row.role || row.role === "self") &&
+        owner !== batch.source.publisher
+      )
         throw new Error(
           `${location}: vendor must only disclose its own models`,
         );
@@ -352,7 +370,8 @@ export function projectEvaluationScores(
           );
         const key = JSON.stringify([participant, conditions, metricId]);
         if (hasRoles && !row.runId) {
-          if (reported.has(key)) throw new Error(location + ": duplicate report row");
+          if (reported.has(key))
+            throw new Error(location + ": duplicate report row");
           reported.add(key);
         }
         const runs = measurements.get(key) ?? new Map<string, string>();
@@ -384,9 +403,10 @@ export function projectEvaluationScores(
           ...(Object.keys(conditions).length && { conditions }),
           ...(row.notes && { notes: row.notes }),
           ...(row.runId && { runId: row.runId }),
-          ...(!mention && metric.direction !== "mixed" && {
-            comparisonGroup: JSON.stringify([batch.id, metricId, conditions]),
-          }),
+          ...(!mention &&
+            metric.direction !== "mixed" && {
+              comparisonGroup: JSON.stringify([batch.id, metricId, conditions]),
+            }),
         };
         if (anchor && !mention) originals.get(anchor)!.set(metricId, score);
         benchmark.push(score);
@@ -411,11 +431,20 @@ export function projectEvaluationScores(
       if (!row.cites) continue;
       const { batchId, rowId } = row.cites;
       const base = originals.get(batchId + "/" + rowId)?.get(row.metricId);
-      if (!base || batchId === row.batchId || base.benchmarkId !== row.benchmarkId ||
-          base.subject.kind !== "model" || row.subject.kind !== "model" ||
-          base.subject.modelId !== row.subject.modelId || base.value !== row.value ||
-          Object.entries(row.conditions ?? {}).some(([key, value]) =>
-            JSON.stringify(base.conditions?.[key as keyof Conditions]) !== JSON.stringify(value)))
+      if (
+        !base ||
+        batchId === row.batchId ||
+        base.benchmarkId !== row.benchmarkId ||
+        base.subject.kind !== "model" ||
+        row.subject.kind !== "model" ||
+        base.subject.modelId !== row.subject.modelId ||
+        base.value !== row.value ||
+        Object.entries(row.conditions ?? {}).some(
+          ([key, value]) =>
+            JSON.stringify(base.conditions?.[key as keyof Conditions]) !==
+            JSON.stringify(value),
+        )
+      )
         throw new Error(row.id + ": invalid citation");
     }
   }
@@ -529,7 +558,8 @@ export function projectEvaluationScores(
     const rows: ScoreRow[] = [];
     const mentions: ScoreRow[] = [];
     for (const record of records) {
-      if (record.role === "comparison" || record.role === "cited") mentions.push(record);
+      if (record.role === "comparison" || record.role === "cited")
+        mentions.push(record);
       else rows.push(record);
     }
     const includedBatches = new Map<string, Batch>();
@@ -599,59 +629,119 @@ async function readJsonFiles(directory: string): Promise<InputFile[]> {
 }
 
 const reportSchema = z.strictObject({
-  id, name: label.optional(),
-  source: source.omit({ locator:true }).extend({kind:z.enum(["vendor","paper","independent","organizer"])}),
-  seriesId: id.optional(), observedAt: date.optional(),
-  tables: z.array(tableSchema.omit({source:true,tableId:true}).extend({
-    benchmarkId:id, locator:label, sameTableAs:id.optional()
-  })).nonempty()
+  id,
+  name: label.optional(),
+  source: source
+    .omit({ locator: true })
+    .extend({ kind: z.enum(["vendor", "paper", "independent", "organizer"]) }),
+  seriesId: id.optional(),
+  observedAt: date.optional(),
+  tables: z
+    .array(
+      tableSchema
+        .omit({
+          source: true,
+          tableId: true,
+          reportId: true,
+          seriesId: true,
+          observedAt: true,
+        })
+        .extend({
+          benchmarkId: id,
+          locator: label,
+          sameTableAs: id.optional(),
+        }),
+    )
+    .nonempty(),
 });
 export type Report = z.infer<typeof reportSchema>;
 
-async function readGrouped(root:string, kind:string) {
-  const directory=join(root,"content",kind);
-  const entries=await readdir(directory,{withFileTypes:true}).catch((e:NodeJS.ErrnoException)=>{
-    if(e.code==="ENOENT")return [];
-    throw e;
-  });
-  return (await Promise.all(entries.map(async entry=>{
-    if(!entry.isDirectory())throw new Error("Expected publisher directory: "+entry.name);
-    const folder=join(directory,entry.name);
-    const files=await readJsonFiles(folder);
-    if(files.length!==(await readdir(folder)).length)throw new Error("Unexpected entry in "+folder);
-    return files;
-  }))).flat();
+async function readGrouped(root: string, kind: string) {
+  const directory = join(root, "content", kind);
+  const entries = await readdir(directory, { withFileTypes: true }).catch(
+    (e: NodeJS.ErrnoException) => {
+      if (e.code === "ENOENT") return [];
+      throw e;
+    },
+  );
+  return (
+    await Promise.all(
+      entries.map(async (entry) => {
+        if (!entry.isDirectory())
+          throw new Error("Expected publisher directory: " + entry.name);
+        const folder = join(directory, entry.name);
+        const files = await readJsonFiles(folder);
+        if (files.length !== (await readdir(folder)).length)
+          throw new Error("Unexpected entry in " + folder);
+        return files;
+      }),
+    )
+  ).flat();
 }
 
-export async function readReports(root:string){
-  const files=await readGrouped(root,"reports");
-  const reports=new Map<string,Report>();
-  for(const file of files){
-    const report=parseFile(reportSchema,file);
-    if(basename(file.path)!==report.id+".json"||reports.has(report.id))throw new Error("Invalid report ID: "+file.path);
-    if(!!report.observedAt!==!!report.seriesId)throw new Error("Incomplete snapshot: "+file.path);
-    reports.set(report.id,report);
+export async function readReports(root: string) {
+  const files = await readGrouped(root, "reports");
+  const reports = new Map<string, Report>();
+  for (const file of files) {
+    const report = parseFile(reportSchema, file);
+    if (basename(file.path) !== report.id + ".json" || reports.has(report.id))
+      throw new Error("Invalid report ID: " + file.path);
+    if (!!report.observedAt !== !!report.seriesId)
+      throw new Error("Incomplete snapshot: " + file.path);
+    reports.set(report.id, report);
   }
   return reports;
 }
 
-export function reportTables(report:Report){
-  return report.tables.map(({benchmarkId,locator,sameTableAs,...table})=>{
-    const vendor=report.source.kind==="vendor";
-    if(table.rows.some(r=>!r.rowId||(vendor&&!r.role))) throw new Error("Missing stable rowId or role: "+table.id);
-    if(sameTableAs&&!report.tables.some(t=>t.id===sameTableAs)) throw new Error("Missing report table: "+sameTableAs);
-    const retest=vendor&&table.rows.every(r=>r.role==="retest");
-    return {
-      benchmarkId,path:report.id+"/"+table.id+".json",
-      data:{...table,reportId:report.id,seriesId:report.seriesId,observedAt:report.observedAt,
-        ...(sameTableAs && {tableId:sameTableAs}),
-        source:{...report.source,kind:retest?"vendor-retest":report.source.kind,locator}}
-    };
-  });
+export function reportTables(report: Report) {
+  return report.tables.map(
+    ({ benchmarkId, locator, sameTableAs, ...table }) => {
+      const vendor = report.source.kind === "vendor";
+      if (table.rows.some((r) => !r.rowId || (vendor && !r.role)))
+        throw new Error("Missing stable rowId or role: " + table.id);
+      if (sameTableAs && !report.tables.some((t) => t.id === sameTableAs))
+        throw new Error("Missing report table: " + sameTableAs);
+      const retest = vendor && table.rows.every((r) => r.role === "retest");
+      return {
+        benchmarkId,
+        path: report.id + "/" + table.id + ".json",
+        data: {
+          ...table,
+          reportId: report.id,
+          seriesId: report.seriesId,
+          observedAt: report.observedAt,
+          ...(sameTableAs && { tableId: sameTableAs }),
+          source: {
+            ...report.source,
+            kind: retest ? "vendor-retest" : report.source.kind,
+            locator,
+          },
+        },
+      };
+    },
+  );
 }
 
-export async function loadEvaluationScores(root:string,benchmarks:ReadonlyMap<string,readonly MetricDefinition[]>) {
-  const [models,reports]=await Promise.all([readGrouped(root,"models"),readReports(root)]);
-  const tables=[...reports.values()].flatMap(reportTables).sort((a,b)=>a.path.split("/")[1].localeCompare(b.path.split("/")[1]));
-  return {...projectEvaluationScores(models,tables,benchmarks),reports};
+export async function loadEvaluationScores(
+  root: string,
+  benchmarks: ReadonlyMap<string, readonly MetricDefinition[]>,
+) {
+  const [models, reports] = await Promise.all([
+    readGrouped(root, "models"),
+    readReports(root),
+  ]);
+  const tables = [...reports.values()]
+    .flatMap(reportTables)
+    .sort((a, b) =>
+      a.data.id + ".json" < b.data.id + ".json"
+        ? -1
+        : a.data.id === b.data.id
+          ? 0
+          : 1,
+    );
+  return {
+    ...projectEvaluationScores(models, tables, benchmarks),
+    reports,
+    modelProfiles: models.map((file) => parseFile(modelSchema, file)),
+  };
 }

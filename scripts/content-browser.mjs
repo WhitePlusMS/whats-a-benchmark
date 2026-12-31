@@ -75,13 +75,10 @@ async function collect() {
       const samples = await readJson(samplesPath);
       await add(group, samplesPath, samples.raw, sampleMedia(samples.value, directory));
     }
-    for (const score of await filesIn(`${directory}/evaluations`, true)) {
-      if (score.endsWith('.json')) await add(group, score, (await readJson(score)).raw);
-    }
     groups.push(group);
   }
 
-  for (const [kind, title] of [['models', '模型'], ['dictionaries', '字典']]) {
+  for (const [kind, title] of [['reports', '报告'], ['models', '模型'], ['dictionaries', '字典']]) {
     const group = { title, search: [], kind, files: [] };
     for (const path of await filesIn(`content/${kind}`)) {
       if (!path.endsWith('.json')) continue;
@@ -106,7 +103,7 @@ function runBrowser() {
     if (content !== undefined) element.textContent = content;
     return element;
   };
-  const label = path => path.split('/').slice(path.includes('/evaluations/') ? -2 : -1).join('/');
+  const label = path => path.split('/').slice(path.startsWith('content/reports/') ? -2 : -1).join('/');
   const mediaUrl = path => '../../' + path.split('/').map(encodeURIComponent).join('/');
   let selected = groups[0].files[0];
 

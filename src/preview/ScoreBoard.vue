@@ -28,6 +28,7 @@ import {
 } from "./scores";
 import ModelEvidence from "./ModelEvidence.vue";
 import ScorePlot from "./ScorePlot.vue";
+const base = import.meta.env.BASE_URL;
 const props = defineProps<{ benchmark: string; title: string }>();
 const sheet = await sheetFor(props.benchmark);
 const metrics = metricsFor(sheet);
@@ -139,6 +140,7 @@ selectAll();
             >{{ title }} <ArrowUpRight :size="15"
           /></a>
           <span v-else class="title">{{ title }}</span>
+          <a style="margin-left: 0.75rem; font-size: 13px; color: inherit" v-if="table.head.reportId" :href="base + 'reports/' + table.head.reportId + '/#' + table.head.id">查看报告</a>
           <p>
             {{ batch ? sourceLabel(sheet, first) : table.head.source.publisher + " · 自测与复测" }} · {{ unit }}
             <template v-if="first.direction !== 'mixed'"> · 越{{ desc ? "高" : "低" }}越好</template>
@@ -221,6 +223,7 @@ selectAll();
               <td>
                 <i :style="{ background: color(r) }" />
                 <button v-if="sheet.mentions" class="lookup" @click="evidence?.show(r)">{{ displayName(r) }}</button>
+                <a v-else-if="r.subject.kind === 'model'" :href="base + 'models/' + r.subject.modelId + '/'">{{ displayName(r) }}</a>
                 <template v-else>{{ displayName(r) }}</template>
               </td>
               <td>{{ score(r) }}</td>

@@ -123,6 +123,7 @@ export async function loadContent(
     const name = item.name;
     if (!item.isDirectory() || !idSchema.safeParse(name).success)
       throw new Error("content/benchmarks 下只允许以评测 ID 命名的目录: " + name);
+    if ((await readdir(join(root, "content/benchmarks", name))).includes("evaluations")) throw new Error(name + ": 旧成绩目录已停用，请迁入 content/reports");
     const path = name + "/benchmark.json";
     const file = "content/benchmarks/" + path;
     const value = overrides.has(path) ? overrides.get(path) : await readJson(join(root, file));
@@ -480,6 +481,8 @@ async function generateContentWithLock(root: string) {
       await writeJson(join(next, "scores/brands.json"), providers);
       for (const [id, scores] of workspace.evaluationScores.byBenchmark)
         await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
+      for (const [id, report] of workspace.evaluationScores.reports)
+        await writeJson(join(next, "scores/by-report", id + ".json"), report);
       for (const [id, scores] of workspace.evaluationScores.byModel)
         await writeJson(join(next, "scores/by-model", id + ".json"), scores);
     }

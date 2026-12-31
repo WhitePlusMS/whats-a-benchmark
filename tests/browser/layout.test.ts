@@ -1442,14 +1442,16 @@ test("成绩来源按模型跨报告查找，窄屏主图只画官方组合", as
   const board = page.locator("#results .board");
   const bars = board.locator(".column");
   await bars.first().waitFor();
+  assert.equal(await bars.count(), 137);
+  await board.getByLabel("原始成绩表").selectOption("terminal-bench-2-official-table-2");
   assert.equal(await bars.count(), 55);
   await bars.nth(1).locator(".value").click();
   const dialog = page.getByRole("dialog", { name: "按模型查来源" });
   await dialog.waitFor();
   assert.equal(await dialog.getByLabel("查看模型").inputValue(), "claude-opus-4-5");
   assert.equal(await dialog.locator("section").count(), 2);
-  for (const group of await dialog.locator("section").all())
-    assert.equal(await group.locator(".record").count(), 5);
+  assert.equal(await dialog.locator("section").first().locator(".record").count(), 13);
+  assert.equal(await dialog.locator("section").last().locator(".record").count(), 5);
   assert.match(await dialog.innerText(), /128K 思考预算/);
   assert.match(await dialog.innerText(), /Moonshot AI/);
   assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -1476,6 +1478,7 @@ test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保�
     });
   });
   const value = board.locator(".column").nth(1).locator(".value");
+  await board.getByLabel("原始成绩表").selectOption("terminal-bench-2-official-table-2");
   await value.waitFor();
   assert.equal(await marks.count(), 55);
   assert.equal((await value.textContent())?.trim(), "57.8");
@@ -1508,7 +1511,24 @@ test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保�
   const svg = await readFile(await file.path(), "utf8");
   assert.equal(svg.match(/class="error-bar"/g)?.length, 55);
   assert.doesNotMatch(svg, /<text\b[^>]*>[^<]*±/);
-  await board.getByLabel("原始成绩表").selectOption({ index: 1 });
+  await board.getByLabel("原始成绩表").selectOption("glm-5-terminal-bench-2");
   assert.equal(await marks.count(), 0);
   assert.ok(await board.locator(".score-bar").count() > 0);
+});
+
+test("报告、模型和评测可来回追溯，手机刷新保留来源", async t => {
+  const page = await visit("/reports/");
+  t.after(() => page.close());
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole("searchbox").fill("deepseekV4release");
+  await page.locator('a[href="deepseek-v4-release/"]').click();
+  await page.reload();
+  assert.equal(await page.locator("h2").count(),14);
+  await page.locator('a[href="../../models/deepseek-v4-flash-0424/"]').first().click();
+  await page.reload();
+  assert.ok(await page.locator('a[href*="/reports/deepseek-v4-release/#"]').count()>=14);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('a[href="../../benchmarks/terminal-bench-2/#results"]').first().click();
+  await page.getByRole("link",{name:"查看报告",exact:true}).click();
+  assert.equal(await page.locator("tbody tr").count(),137);
 });
