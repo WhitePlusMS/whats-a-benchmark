@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实九份 NVIDIA 语音模型分项
+
+- 新增 9 份报告、35 表、147 个成绩值。保留语言、解码器及延迟。Canary-Qwen 元数据与正文冲突的四项只在说明中标示，不参加排名。
+- 文件：content/reports/nvidia/nvidia-canary-1b-flash-model-index.json、content/reports/nvidia/nvidia-canary-1b-v2-model-index.json、content/reports/nvidia/nvidia-canary-qwen-2-5b-model-index.json、content/reports/nvidia/nvidia-parakeet-ctc-1-1b-model-index.json、content/reports/nvidia/nvidia-parakeet-tdt-0-6b-v2-model-index.json、content/reports/nvidia/nvidia-parakeet-tdt-0-6b-v3-model-index.json、content/reports/nvidia/nvidia-parakeet-tdt-1-1b-model-index.json、content/reports/nvidia/nvidia-stt-en-conformer-ctc-large-model-index.json、content/reports/nvidia/nvidia-stt-en-fastconformer-hybrid-large-streaming-multi-model-index.json。
+
 ## 2027-01-01 · 第三阶段 · 核定 Gemma 新增代码成绩覆盖量
 
 - HumanEval 和 MBPP 各增 7 条 pass@1，另行披露的 pass@10 不计入这两项断言。
