@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 worldleague 可核实分项
+
+- 按原表补 13 个物理成功率，原排名只属于交互成绩。校验通过，核对了评测及模型生成值。
+- 文件：content/reports/xinyang-zhou-qi-li-xinchao-wang/organizer-worldleague-results.json、content/benchmarks/worldleague/benchmark.json。
+
 ## 2027-01-01 · 第二阶段 · 补齐 audio-decision-bench 可核实分项
 
 - 补全 7 个系统的公开集整组正确率，分母为 259 组；不混入非公开题。校验通过，核对了评测及模型生成值。
