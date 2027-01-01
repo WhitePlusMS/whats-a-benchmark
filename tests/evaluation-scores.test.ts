@@ -524,6 +524,11 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(official.head.source.kind, "organizer");
   assert.equal(official.rows.length, 137);
   assert.equal(official.rows.filter(r => r.uncertainty !== undefined).length, 130);
+  const codex52 = byModel.get("gpt-5-2-codex")!;
+  const terminal52 = codex52.rows.filter(r => r.batchId === "openai-codex-52-tb-tb");
+  assert.deepEqual(terminal52.map(r => r.value), [64]);
+  assert.equal(terminal.batches[terminal52[0].batchId].source.publishedAt, "2025-12-18");
+  assert.deepEqual(codex52.mentions?.filter(r => r.batchId === "gpt-5-3-codex-terminal-bench-2").map(r => r.value), [64]);
   const gpt54 = "openai-gpt-5-4-coding-terminal";
   assert.equal(terminal.batches[gpt54].source.publishedAt, "2026-03-05");
   assert.deepEqual(terminal.rows.filter(r => r.batchId === gpt54).map(r => r.value), [75.1]);
@@ -534,7 +539,7 @@ test("preserves reported values and omits cards without score data", async () =>
   const pilot = opus.rows.filter(r => r.benchmarkId === "terminal-bench-2");
   assert.equal(pilot.length, 13);
   assert.deepEqual(pilot.filter(r => !terminal.batches[r.batchId].seriesId).map(r => r.value).sort((a,b) => a-b), [51.9, 52.1, 57.8, 57.8, 59.3]);
-  assert.equal(opus.mentions?.filter(r => r.benchmarkId === "terminal-bench-2").length, 5);
+  assert.equal(opus.mentions?.filter(r => r.benchmarkId === "terminal-bench-2").length, 7);
   assert.ok(terminal.rows.every(r => !/\/\d+\//.test(r.id)));
   const points = byBenchmark.get("aa-agentperf")!.rows;
   assert.equal(points.length, 2612);
@@ -704,8 +709,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 231],
-    ["mbpp", "pass@1", 150],
+    ["human-eval", "pass@1", 239],
+    ["mbpp", "pass@1", 158],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -715,7 +720,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
-    ["mcp-atlas", "successRate", 34],
+    ["mcp-atlas", "successRate", 46],
     ["pipecat-stt-benchmark", "semanticWerMean", 27],
     ["libero", "average", 7],
   ] as const) {
@@ -725,12 +730,12 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const [id, metricId, count] of [
     ["aime-2025", "pass@1", 270],
-    ["gpqa-diamond", "pass@1", 658],
+    ["gpqa-diamond", "pass@1", 665],
     ["healthbench", "lengthAdjusted", 48],
     ["hle", "textAccuracy", 690],
     ["ifbench", "pass@1", 452],
     ["math-500", "scoreAA", 203],
-    ["mmlu-pro", "pass@1", 349],
+    ["mmlu-pro", "pass@1", 350],
   ] as const) {
     const sheet = byBenchmark.get(id)!;
     assert.equal(metricsFor(sheet)[0].metricId, metricId);
@@ -829,7 +834,7 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(repo.rows), []);
   assert.deepEqual(
     tablesFor(repo, "score").map((t) => t.rows.length),
-    [1, 2, 3, 2],
+    [1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1],
   );
   const ami = byBenchmark.get("ami-meeting-corpus")!;
   assert.deepEqual(
@@ -917,7 +922,7 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   assert.deepEqual(
     rowsFor(repo, "score").map((r) => r.value),
-    [55.9, 47.2, 42.7, 36.2, 32.2, 29.4, 27.3, 20.5],
+    [68.2, 61.5, 55.9, 54.2, 53, 48.3, 48.1, 47.2, 42.7, 41.1, 39.11, 36.2, 33.8, 32.2, 29.4, 27.4, 27.3, 20.5],
   );
   const preview = byBenchmark
     .get("livecodebench-pro")!
@@ -967,7 +972,7 @@ test("preserves reported values and omits cards without score data", async () =>
   const ds41 = tb41.rows.filter(r => tb41.batches[r.batchId].source.publisher === "DeepSeek");
   assert.deepEqual(ds41.map(r => r.value), [61.1, 39.2]);
   assert.equal(ds41[0].conditions?.framework, "Claude Code");
-  assert.equal(tb41.mentions?.length, 4);
+  assert.equal(tb41.mentions?.length, 11);
   const browser = byBenchmark.get("browser-use-bench-v2-1")!;
   const periods = tablesFor(browser, "score");
   assert.deepEqual(periods.map(t => t.rows.length), [9, 40]);
