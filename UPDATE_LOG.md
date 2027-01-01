@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 分开收录 SWE-bench Pro 三张原榜
+
+- V1 Public 25 行、Private 14 行、V2 Full 18 行。保留原表名次、误差和有证据的执行框架。
+- 涉及文件：content/reports/scale-ai/organizer-swe-bench-pro-v1-2027-01-01.json、content/reports/scale-ai/organizer-swe-bench-pro-v2-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Harness Full 0.1.27 九个分组
 
 - 按基础模型与推理强度保留 253 行、原榜排名和框架版本，补分项、每次试验成本、时长与三次可靠性；不拼接 Lite 或旧版榜单。
