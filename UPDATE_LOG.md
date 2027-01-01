@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Vals HLAB 与 MysteryMechanism 两张主榜
+
+- 将 59 和 43 行对应分数、成本、用量和时间按独立 UTC 快照保存，未披露的单元格保持缺失。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/hlab-vals-v1-1/benchmark.json、content/benchmarks/hlab-vals-v1-1/review.json、content/benchmarks/mysterymechanism/benchmark.json、content/benchmarks/mysterymechanism/review.json、content/reports/vals-ai/vals-hlab-vals-v1-1-snapshot-20270101.json、content/reports/vals-ai/vals-mysterymechanism-snapshot-20270101.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 收录 Vals 法律检索两个版本的独立快照
 
 - 保留原榜历史，补两版本当前分数、Token、单题费用及用时。按 UTC 观测日记录，区分榜面 Muse Spark 1.3 和 Max。
