@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 artificial-analysis 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/artificial-analysis/independent-tau3-banking-results.json、content/reports/ath-maas/ath-maas-ovisocr3-results.json、content/reports/baidu/2603-04205v1-s5-t1-12-1-release.json、content/reports/biomistral/biomistral-7b-paper-table-2.json、content/reports/chaoyou-fu/paper-video-mme-v2.json、content/reports/claw-eval/organizer-claw-eval-paper-v4.json、content/reports/designarena/organizer-design-arena-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 arena 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
