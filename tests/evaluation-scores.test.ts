@@ -636,6 +636,11 @@ test("preserves reported values and omits cards without score data", async () =>
       labels.add(key);
     }
   }
+  const fullSuite = byBenchmark.get("genebench-pro")!.rows.filter(r =>
+    r.batchId === "organizer-genebench-pro-paper-2026-06-30-full");
+  assert.equal(fullSuite.length, 60);
+  assert.deepEqual(fullSuite.filter(r => ["GPT-5.6 Sol max", "GPT-5.6 Sol Pro (Extended)"].includes(r.subject.name))
+    .map(r => [r.value, r.uncertainty]), [[28.7, 6.3], [31.5, 7.3]]);
   const hotpot = byBenchmark.get("hotpotqa")!;
   for (const metric of ["answerEM", "answerF1"]) {
     const rows = [...hotpot.rows, ...hotpot.replays ?? []].filter(r =>

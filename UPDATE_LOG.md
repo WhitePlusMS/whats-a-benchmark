@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 恢复 GeneBench-Pro 两个完整区间并去重公告
+
+- 补充表 2 五列每列 60 项，28.7±6.3 与 31.5±7.3 使用论文原名。两项均在正式发布前由主办方披露，不再反向绑定正式版，原公告链接随原表保留，删除只有两项重复结果的独立文件，旧报告地址停用。断言全套行数和两项误差。
+- 涉及文件：content/reports/openai/organizer-genebench-pro-paper-2026-06-30.json、content/reports/openai/vendor-genebench-pro-results.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 汇总 869 张卡的原表核查与增量
 
 - BENCHMARK_COMPLETENESS.csv 以 8d74c343 为基线，统计至 d967a9e3，固定首批 155 张；数值含对照，复用位置另计，来源可读不代表完整。首批已补、主表无新增、局部差异分别登记。
