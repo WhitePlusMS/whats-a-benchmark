@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 拆分 Crosby 侧别与轮次并补 Finch 实验
+
+- 区分两种红线统计，补 Finch 表 2–4 可核实数值，保留表 5 原记录。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/crosby-redlinebench/benchmark.json、content/benchmarks/crosby-redlinebench/review.json、content/benchmarks/finch-finworkbench/benchmark.json、content/benchmarks/finch-finworkbench/review.json、content/reports/crosby-micro1/organizer-crosby-redlinebench-results.json、content/reports/finch-members/paper-finch-finworkbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Scan Anything 分项与置信区间
 
 - 恢复原榜 35 个数值及披露的 95% 区间，缺测保持为空。
