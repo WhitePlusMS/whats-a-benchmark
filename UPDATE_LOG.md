@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 nvidia-canary-1b-flash 至 qwen3-coder-30b-a3b-instruct（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/olmo-2-0325-32b-instruct.json、content/models/ai2/olmo-2-1124-7b-instruct.json、content/models/ai2/olmo-3-1-32b-instruct.json、content/models/ai2/olmo-3-1-32b-think.json、content/models/ai2/olmo-3-32b-think.json、content/models/ai2/olmo-3-7b-instruct.json、content/models/ai2/olmo-3-7b-think.json、content/models/ai2/olmo-7b-instruct.json、content/models/ath-maas/ovisocr3.json、content/models/baidu/qianfan-ocr.json、content/models/gradium/phonon-31m-english.json、content/models/k2-fsa/omnivoice.json、content/models/microsoft/phi-3-mini-128k-instruct.json、content/models/microsoft/phi-3-mini-4k-instruct.json、content/models/microsoft/phi-4-mini-instruct.json、content/models/mistral/pixtral-12b-2409.json、content/models/nvidia/nvidia-canary-1b-flash.json、content/models/nvidia/nvidia-canary-1b-v2.json、content/models/nvidia/nvidia-nemotron-nano-12b-v2-vl-bf16.json、content/models/nvidia/nvidia-parakeet-ctc-1-1b.json、content/models/nvidia/nvidia-parakeet-tdt-0-6b-v2.json、content/models/nvidia/nvidia-parakeet-tdt-0-6b-v3.json、content/models/nvidia/nvidia-parakeet-tdt-1-1b.json、content/models/nvidia/nvidia-stt-en-conformer-ctc-large.json、content/models/nvidia/nvidia-stt-en-fastconformer-hybrid-large-streaming-multi.json、content/models/openchat/openchat-3-5-0106.json、content/models/openchat/openchat-3-5-1210.json、content/models/openchat/openchat-3-5.json、content/models/qwen/qwen3-coder-30b-a3b-instruct.json、content/models/thudyh/ola-7b.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 magpie-tts-multilingual-357m 至 nuextract-2-0-2b（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
