@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补齐 Aider 原榜费用与耗时
+
+- 对照官网 YAML 的 69 次运行补回 68 个费用和 69 个每题秒数，一条缺报不填。保留模型及原始运行设置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/aider-polyglot/benchmark.json、content/benchmarks/aider-polyglot/review.json、content/reports/aider/organizer-aider-polyglot.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补全 LiveCodeBench Pro 表 1 的四列
 
 - 按论文配置顺序复算比对三档通过率，新增 20 组 Elo、前百分比、每题平均生成量与美元费用，共 80 值。保留默认通过率和 Easy，增加四列与两款 Gemini 版本回归断言。
