@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 区分 Seed-TTS 相对 ICL 的偏好和真人基线
+
+- 按论文表 8 增加相对 ICL 的 CMOS 0.14 与偏好胜、平、负百分比 44.1、25、30.9，各自单列，不混入相对真人结果。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/seed-tts-eval/benchmark.json、content/benchmarks/seed-tts-eval/review.json、content/reports/seed-tts/paper-seed-tts-eval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 分开收录 LiveCodeBench 两个时间窗口
 
 - 保留全窗口成绩，补三档难度及官方默认窗 28 行，保留原榜过滤、并列和排名范围。
