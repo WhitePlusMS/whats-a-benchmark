@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 还原 RoboCasa365 与 OmniInteract 对照项
+
+- 补训练结果及不同交互类别的 IA-QTF1，避免仅展示全局值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/omniinteract/benchmark.json、content/benchmarks/omniinteract/review.json、content/reports/robocasa-team/paper-robocasa365-results.json、content/reports/xudong-lu/paper-omniinteract-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 UniVTAC 按任务与训练规模的成功率
 
 - 三个表块保留预训练数据规模及分任务成绩，共 117 行。
