@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补双工语音、Higgs 和 SALMONN 分项
+
+- 补 36 个分场景值、28 个语言层得分和 9 个语音识别结果。Fireworks 保留已有分数和原文名称，另将 12 行关联到已核明的 11 个版本。
+- content/benchmarks 下的 full-duplex-bench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 guan-ting-lin/paper-full-duplex-bench-results.json、boson-ai/organizer-higgs-multilingual-eval-results.json、tsinghua-university/salmonn-13b-asr.json、fireworks-ai/fireworks-sii-20261230.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补识别模型自测与无总分的分项
 
 - 精确关联 FP8 的原始模型卡，分开总体误差与八项通过率。IDP 的编辑距离单列。补 Indra 首发原表和主办方全部 51 行，未将不支持的布局或未知费用当零。修正 Markdown 加粗被误读为单星号脚注。
