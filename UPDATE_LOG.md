@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MMBench 与 MMStar 主表和分项
+
+- MMBench 表 5、6 共 32 行，MMStar 表 4、5 共 41 行，不填原表空格。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmbench/benchmark.json、content/benchmarks/mmbench/review.json、content/benchmarks/mmstar/benchmark.json、content/benchmarks/mmstar/review.json、content/reports/mmbench/paper-mmbench-results.json、content/reports/mmstar/paper-mmstar-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MathVision 与 MathVista 论文分项
 
 - MathVision 表 2 按原表补 16 行，MathVista 表 2 与 13 补 29 行，保留不同配置。
