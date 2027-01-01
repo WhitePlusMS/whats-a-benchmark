@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 说明 AISHELL-4 论文两处表述差异
+
+- 按表 3 保留两组 CER 并标明正文差异，不以重新计算的值覆盖原文。
+- 涉及文件：content/reports/aishell/paper-aishell-4-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 还原 RoboCasa365 与 OmniInteract 对照项
 
 - 补训练结果及不同交互类别的 IA-QTF1，避免仅展示全局值。
