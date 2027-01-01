@@ -78,6 +78,8 @@ test("提前发表必须有作者自测证据和独立发布入口，第三方�
 });
 test("归档日期区分评测记录和模型权重", () => {
   const dataset = "https://huggingface.co/datasets/lab/eval/commit/" + "a".repeat(40);
+  assert.equal(modelDateLabel("https://docs.inworld.ai/release-notes/stt"), "文档记录");
+  assert.equal(modelDateLabel("https://huggingface.co/lab/m/blob/main/benchmarks/test.md"), "评测记录");
   assert.equal(modelDateLabel(dataset), "评测数据提交");
   assert.equal(weightRecord(dataset), undefined);
   assert.equal(modelDateLabel("https://www.vals.ai/models/example"), "榜单记录");

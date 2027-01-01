@@ -152,6 +152,10 @@ export function modelDateLabel(url?: string) {
     return "评测数据提交";
   if (url && /^https:\/\/(?:(?:www\.)?vals\.ai|matbench-discovery\.materialsproject\.org)\/models\/[^/]+/.test(url))
     return "榜单记录";
+  if (url && /^https:\/\/(?:huggingface\.co\/[^/]+\/[^/]+\/blob\/[^/]+\/benchmarks\/|raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\/README\.md$)/.test(url))
+    return "评测记录";
+  if (url && /\/(?:changelog|release-notes|newly-released-models)(?:[./?#]|$)/.test(new URL(url).pathname))
+    return "文档记录";
   return weightRecord(url);
 }
 

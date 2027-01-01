@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 区分文档记录与评测归档日
+
+- 目录和详情共用日期说明，避免将 Inworld、Sonar 的文档提及或 Smart Turn 测试日解读为首发，不改变提前披露校验。
+- 文件：scripts\evaluation-scores.ts、tests\evaluation-scores.test.ts、MODEL_SCORE_STANDARD.md。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 nvidia 等模型卡的成绩
 
 - 逐表关联已建档型号与指标，保留评测配置和出处。
