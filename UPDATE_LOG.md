@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BrowseComp-ZH 和 CRAG 原始表
+
+- 补准确率与校准误差两列。区分 CRAG 两张表与人工评估，未补空白延迟。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/browsecomp-zh/benchmark.json、content/benchmarks/browsecomp-zh/review.json、content/reports/peilin-zhou/paper-browsecomp-zh-2504-19314v2.json、content/reports/xiao-yang/paper-crag-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BankerToolBench 与 CodeActionBench 实验分项
 
 - 补后训练实验和耗时标准差，区分九个执行配置，未披露的 wait 保持空值。
