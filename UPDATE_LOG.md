@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 SWE 多模态平均费用及 ToolSandbox 分项
+
+- 保留 SWE 主指标，为 10 行附上原表费用，ToolSandbox 按表 5 单列测试条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-bench-multimodal/benchmark.json、content/benchmarks/swe-bench-multimodal/review.json、content/reports/john-yang/paper-swe-bench-multimodal.json、content/reports/apple/paper-toolsandbox-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 纠正 CoffeeBench 净收益与误差错位
 
 - 按表 2 原始正负号恢复 10 行，并补费用、收入和毛利等列。表 8 与表 10 按框架和推理条件分开。
