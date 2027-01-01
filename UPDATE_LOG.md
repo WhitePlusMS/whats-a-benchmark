@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补识别模型自测与无总分的分项
+
+- 精确关联 FP8 的原始模型卡，分开总体误差与八项通过率。IDP 的编辑距离单列。补 Indra 首发原表和主办方全部 51 行，未将不支持的布局或未知费用当零。修正 Markdown 加粗被误读为单星号脚注。
+- content/benchmarks 下的 olmocr-bench、chartqa、omniparsebench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 ai2/ai2-olmocr-2-1025.json、nanonets/nanonets-ocr2-chartqa.json、datalab/indra-ocr-post.json、datalab/organizer-omniparsebench-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补录 Grafana 的能力保持和分类结果
 
 - 补原表 IFBench、HLE 及 o11y-bench 1.1 的四组配置和六类计数。与榜单相同的 Pass^3 不重复收录，未把厂商估计的排名当成正式名次。
