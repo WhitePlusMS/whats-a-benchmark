@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 ibm-granite-speech-4-1-2b-nar 至 lfm3-audio-2b（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ibm/ibm-granite-speech-4-1-2b-nar.json、content/models/ibm/ibm-granite-speech-5-0-470m-turboctc.json、content/models/institute-of-foundation-models/k2-think-v2.json、content/models/institute-of-foundation-models/k2-v2-instruct.json、content/models/internlm/internlm2-5-20b-chat.json、content/models/lco-embedding/lco-embedding-omni-3b.json、content/models/lco-embedding/lco-embedding-omni-7b.json、content/models/lg-ai-research/k-exaone-2-0-750b-a37b.json、content/models/lg-ai-research/k-exaone-236b-a23b.json、content/models/liquid-ai/lfm2-1-2b.json、content/models/liquid-ai/lfm2-2-6b.json、content/models/liquid-ai/lfm2-24b-a2b.json、content/models/liquid-ai/lfm2-5-1-2b-instruct.json、content/models/liquid-ai/lfm2-5-1-2b-thinking.json、content/models/liquid-ai/lfm2-5-2-6b.json、content/models/liquid-ai/lfm2-5-8b-a1b.json、content/models/liquid-ai/lfm2-5-audio-1-5b.json、content/models/liquid-ai/lfm2-5-vl-1-6b.json、content/models/liquid-ai/lfm2-8b-a1b.json、content/models/liquid-ai/lfm3-1-7b.json、content/models/liquid-ai/lfm3-audio-2b.json、content/models/moonshot-ai/kimi-k2-base.json、content/models/moonshot-ai/kimi-k2-instruct-0905.json、content/models/moonshot-ai/kimi-k2-instruct.json、content/models/moonshot-ai/kimi-linear-48b-a3b-instruct.json、content/models/opengvlab/internvl3-2b.json、content/models/opengvlab/internvl3-5-1b.json、content/models/opengvlab/internvl3-5-8b.json、content/models/prime-intellect/intellect-3.json、content/models/salesforce/instructblip-vicuna-7b.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 ecellm-s 至 hypernova-60b-2605（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
