@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补充评测记录与产品更新日
+
+- Inworld 与 Sonar 按公开文档提及日期，Smart Turn 采用基准记录，其余按产品公告或原榜模型日期归档。非首次上线证明。
+- 文件：content/models/cohere/embed-english-v3-0.json、content/models/ideogram/ideogram-4-0.json、content/models/inworld/inworld-stt-1.json、content/models/nace-ai/drex-v1-5.json、content/models/nace-ai/drex-v2-0.json、content/models/perplexity/sonar-reasoning-pro.json、content/models/pipecat/smart-turn-v3-2.json、content/models/recraft/recraft-v4-1-utility.json、content/models/ricursive-intelligence/ripple-65b-preview.json、content/models/scaledown/classify-1.json、content/models/spirit-ai/spirit-v1-6.json、content/models/stepfun/stepaudio-2-5-asr.json、content/models/voyage-ai/voyage-large-2-instruct.json、content/models/mimic-robotics/flux-mimic-x.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补齐音视频和语音服务的公告日期
 
 - 依据官方产品更新或 API 公告，分开 T2V、I2V、HD 和 Turbo 版本。
