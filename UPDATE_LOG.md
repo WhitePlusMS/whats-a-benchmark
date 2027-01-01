@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 撤回 ChartQA 转载对照并更正 RealSI 统计说明
+
+- 第 16 轮复审核对 ChartQAPro 附录 A.7 表 10，Claude Sonnet 3.5 在 ChartQA 的 90.5 仅作出处线索，无法核实独立复测，撤出一项实测。同步修正 RealSI 表 4 共 54 项，其中 18 项属于 CoVoST2，已录的 36 项不变。
+- 涉及文件：content/reports/ahmed-masry/paper-chartqapro-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 同步第 15 轮复核和后续逐表核查数字
 
 - 统一按 220d1bbf 的报告数值复算，补上此前滞后的五张卡片及之后核查结果。基线 172719 格，现有 234290 格，框架计数 34696。
@@ -23,7 +28,7 @@
 
 ## 2027-01-01 · 成绩完整性核查 · 恢复 RealSI 双方向延迟及小样本结果
 
-- 表 4 共 72 个延迟值，只取 RealSI 的 36 个值，排除另一个评测的 36 个值。另取表 3 脚注 CLASI 全量十样本的两个 VIP。
+- 表 4 共 54 个延迟值，只取 RealSI 双方向的 36 个值，排除 CoVoST2 的 18 个值。另取表 3 脚注 CLASI 全量十样本的两个 VIP。
 - 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
 - 涉及文件：content/benchmarks/realsi/benchmark.json、content/benchmarks/realsi/review.json、content/reports/bytedance/2407-21646v2-s4-t3-release.json。
 
