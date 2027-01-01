@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Codex 与三项专用智能体配对实测
+
+- 按表 12、13 和任务描述，补 BRIGHT、OOLONG-synth 256K 与 FrontierScience Research 共 8 项。分开各自样本和执行框架，排除 Published 转引。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/oolong/benchmark.json、content/benchmarks/oolong/review.json、content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 CLINC150 稀疏场景实验与 3DSRBench 附表
 
 - 补 CLINC150 表 3 的 24 项、3DSRBench 表 2–4 的 160 项，另复用 LLaVA 基线 5 个位置。
