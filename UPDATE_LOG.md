@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Jamba、K-EXAONE 与 LongCat
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/ai21-labs/ai21-jamba-reasoning-3b-model-card.json、content/reports/lg-ai-research/k-exaone-2-0-750b-a37b-model-card.json、content/reports/lg-ai-research/k-exaone-236b-a23b-model-card.json、content/reports/meituan/longcat-flash-chat-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 OLMo 各训练阶段
 
 - 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
