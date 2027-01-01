@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 julius-research 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/julius-research/organizer-julius-deepfinance-results.json、content/reports/kilo-code-pinchbench/organizer-pinchbench-results.json、content/reports/laion-e-v-hugging-face-christophschuhmann/organizer-small-overlapping-speech-bench-results.json、content/reports/lakera-ai-uk-ai-safety-institute-uk-aisi/organizer-b3-agent-security-results.json、content/reports/liquid-ai/release-lfm2-1-2b.json、content/reports/llamaindex/paper-extractbench-results.json、content/reports/metr/organizer-metr-time-horizon-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 doctron 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
