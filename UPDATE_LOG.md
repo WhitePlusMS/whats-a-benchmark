@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Qwen3 Max 与 3.5 Omni
+
+- 区分多模态和文本等测量范围，保留报告早于服务日志的证据。
+- 文件：content/reports/qwen/qwen3-max-instruct-launch.json、content/reports/qwen/qwen35-omni-release.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 GPT-5.2-Codex 原始发布位置
 
 - SWE-Bench Pro 56.4 和 Terminal-Bench 64 归首发，后续表保留 xhigh 说明作为对照。
