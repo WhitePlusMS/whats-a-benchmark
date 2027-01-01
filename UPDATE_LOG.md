@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 收录 Vals 法律检索两个版本的独立快照
+
+- 保留原榜历史，补两版本当前分数、Token、单题费用及用时。按 UTC 观测日记录，区分榜面 Muse Spark 1.3 和 Max。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/legal-research-vals/benchmark.json、content/benchmarks/legal-research-vals/review.json、content/benchmarks/legal-research-vals-v2/benchmark.json、content/benchmarks/legal-research-vals-v2/review.json、content/reports/vals-ai/vals-legal-research-vals-snapshot-20270101.json、content/reports/vals-ai/vals-legal-research-vals-v2-snapshot-20270101.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 纠正 AA 仿真占位成绩并补真机任务
 
 - 仿真按官方客户端 formal 试验复算 80 个任务均值，恢复 8 个官方 index 总分。真机补 40 个任务分、执行框架和推理档。独立核对两个 v0.1 协议。
