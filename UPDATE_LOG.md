@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Tri 正式与预览版本 模型卡
+
+- 按官方模型卡核对 tri-21b-think tri-21b-think-preview 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/trillion-labs/tri-21b-think-model-card.json、content/reports/trillion-labs/tri-21b-think-preview-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nanbeige、SimPO、Step 模型卡
 
 - 按官方模型卡核对 nanbeige4-1-3b gemma-2-9b-it-simpo step3-vl-10b 的自测和同表对照，模型页仅索引已核实实测。
