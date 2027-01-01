@@ -8,7 +8,7 @@ import { benchmarkPath } from "../lib/paths";
 import {
   chartScale,
   context,
-  displayName,
+  labelsFor,
   sourceLabel,
   metricsFor,
   tablesFor,
@@ -26,6 +26,7 @@ const subset = table.initial;
 const taskRows = inSubset(table.rows, subset);
 const preview = props.benchmark === "weatherbench-2" ? first.conditions?.subset : undefined;
 const rows = preview ? taskRows.filter((r) => r.conditions?.subset === preview) : taskRows;
+const displayName = labelsFor(rows);
 const color = seriesColors(rows);
 emit("badge", scoreBadge(rows));
 const allZero = rows.every((r) => r.value === 0);

@@ -6,6 +6,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   inSubset,
+  labelsFor,
   reportDate,
   metricsFor,
   rowsFor,
@@ -636,11 +637,33 @@ test("preserves reported values and omits cards without score data", async () =>
       labels.add(key);
     }
   }
+  const uni = byBenchmark.get("univtac")!;
+  for (const [batch, expected] of [
+    ["paper-univtac-pathway-ablation", [45, 43, 53, 60, 56]],
+    ["paper-univtac-data-scaling", [45, 48, 51, 51, 52, 36, 56]],
+  ] as const) {
+    const rows = [...uni.rows, ...uni.replays ?? []].filter(r =>
+      r.batchId === batch && r.conditions?.subset === "Insert Tube");
+    assert.equal(new Set(rows.map(displayName)).size, rows.length);
+    assert.deepEqual(rows.map(r => r.value), expected);
+  }
   const fullSuite = byBenchmark.get("genebench-pro")!.rows.filter(r =>
     r.batchId === "organizer-genebench-pro-paper-2026-06-30-full");
   assert.equal(fullSuite.length, 60);
   assert.deepEqual(fullSuite.filter(r => ["GPT-5.6 Sol max", "GPT-5.6 Sol Pro (Extended)"].includes(r.subject.name))
     .map(r => [r.value, r.uncertainty]), [[28.7, 6.3], [31.5, 7.3]]);
+  for (const [id, metric, values] of [
+    ["4dcodebench", "overall", [0.7908, 0.7653, 0.7264]],
+    ["agents-last-exam", "fullPass", [24, 23, 20.7]],
+    ["casablanca", "wer", [87.86, 87.82]],
+    ["aa-agentperf", "throughput", [85619.28886, 83081.60464]],
+    ["squad", "exactMatch", [85.083, 82.062]],
+  ] as const) {
+    const rows = byBenchmark.get(id)!.rows.filter(r => r.metricId === metric &&
+      values.some(v => Math.abs(v - r.value) < 0.00001));
+    assert.ok(rows.length >= values.length, id);
+    assert.ok(new Set(rows.map(labelsFor(rows))).size >= values.length, id);
+  }
   const hotpot = byBenchmark.get("hotpotqa")!;
   for (const metric of ["answerEM", "answerF1"]) {
     const rows = [...hotpot.rows, ...hotpot.replays ?? []].filter(r =>

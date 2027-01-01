@@ -144,6 +144,8 @@ export function task(row: Row) {
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
+  if (row.benchmarkId === "univtac")
+    return row.replay?.label ?? configuration?.split(": ").at(-1) ?? row.subject.name;
   if (["arena-hard-v2", "deepsecbench", "frames", "longbench-v2"].includes(row.benchmarkId)) {
     const { effort, framework, configuration = [] } = row.conditions ?? {};
     return [row.subject.name, effort, framework, ...configuration.filter(c => c !== "Style Control")]

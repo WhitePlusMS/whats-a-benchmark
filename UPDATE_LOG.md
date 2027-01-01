@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 按原表行列重核 UniVTAC 并统一同名图签
+
+- 三张表逐项核实，修正表 II 的 3 项和表 III 的 18 项，回放 Full 和 200K 共 18 个基线位置。首页和详情共用同名条件差异，保留未筛选时的图签。新增 Insert Tube 和五个跨卡重名样例回归。
+- 涉及文件：content/reports/d-robotics/paper-univtac-results.json、src/preview/CardScores.vue、src/preview/ScoreBoard.vue、src/preview/ScorePlot.vue、src/preview/scoreTasks.ts、src/preview/scores.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 C3 与 WikiText-103 论文对照
 
 - C3 表 6 补 48 项，WikiText-103 表 3、5 保留 26 项，区分语言模型条件。

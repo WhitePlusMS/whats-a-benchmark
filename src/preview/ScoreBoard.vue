@@ -24,7 +24,8 @@ import {
   evidenceLinks,
   score,
   context,
-  displayName,
+  labelsFor,
+  type Row,
   chartScale,
   unitLabel,
 } from "./scores";
@@ -63,6 +64,8 @@ onMounted(() => {
   if (mention) evidence.value?.show(mention);
 });
 const all = computed(() => inSubset(table.value.rows, subset.value));
+const labels = computed(() => labelsFor(all.value));
+const displayName = (row: Row) => labels.value(row);
 const color = computed(() => seriesColors(all.value));
 const view = ref(views[0].name);
 const first = computed(() => all.value[0]);
@@ -212,6 +215,7 @@ selectAll();
         ref="plot"
         @evidence="evidence?.show($event)"
         :sheet="sheet"
+        :label-for="displayName"
         :rows="rows"
         :color="color"
         :horizontal="view === '横排'"

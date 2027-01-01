@@ -1,6 +1,6 @@
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 
-import { initialSubset, subsetOptions } from "./scoreTasks";
+import { displayName, initialSubset, subsetOptions } from "./scoreTasks";
 export { displayName, subsetOptions, inSubset } from "./scoreTasks";
 
 export type Row = ScoreIndexEntry["rows"][number];
@@ -141,6 +141,31 @@ export function conditionLabel(c: Row["conditions"]) {
   ]
     .filter(Boolean)
     .join(" · ");
+}
+// 仅在同表同一视图重名时补充差异，按筛选前的整组生成，勾选模型不会改名。
+export function labelsFor(rows: readonly Row[]) {
+  const groups = new Map<string, Row[]>();
+  for (const row of rows) {
+    const name = displayName(row);
+    const group = groups.get(name);
+    if (group) group.push(row);
+    else groups.set(name, [row]);
+  }
+  const labels = new Map<string, string>();
+  for (const [name, group] of groups) {
+    if (group.length === 1) continue;
+    const details = group.map(row => new Set([
+      row.subject.provider,
+      row.replay?.label,
+      ...conditionLabel(row.conditions).split(" · "),
+    ].filter((part): part is string => !!part && !name.split(" · ").includes(part))));
+    const common = new Set([...details[0]].filter(part => details.every(d => d.has(part))));
+    group.forEach((row, i) => {
+      const unique = [...details[i]].filter(part => !common.has(part));
+      labels.set(row.id, [name, ...unique].join(" · "));
+    });
+  }
+  return (row: Row) => labels.get(row.id) ?? displayName(row);
 }
 export function context(r: Row) {
   return [
