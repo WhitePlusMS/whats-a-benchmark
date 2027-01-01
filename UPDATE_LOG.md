@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 llama-nemotron-embed-vl-1b-v2 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/nvidia/llama-nemotron-embed-vl-1b-v2.json、content/models/nvidia/nemotron-3-embed-1b-bf16.json、content/models/nvidia/nemotron-3-embed-8b-bf16.json、content/models/nvidia/nemotron-4-mini-hindi-4b-base.json、content/models/nvidia/nv-embed-v1.json、content/models/nvidia/nvidia-canary-1b.json、content/models/nvidia/nvidia-fastconformer-ctc-large-english.json、content/models/nvidia/nvidia-nemotron-3-5-decision-8b-nvfp4.json、content/models/nvidia/opencodereasoning-nemotron-1-1-32b.json、content/models/nvidia/openreasoning-nemotron-32b.json、content/models/nex-agi/nex-n2-6.json、content/models/nomic-ai/nomic-embed-multimodal-7b.json、content/models/nondzu/mistral-7b-codealpaca-lora.json、content/models/nous-research/hermes-2-pro-mistral-7b.json、content/models/numind/nuextract3.json、content/models/nyra-health/crisperwhisper.json、content/models/os-copilot/os-atlas-base-7b.json、content/models/osu-nlp-group/uground-7b.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 codellama-70b-python-hf 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
