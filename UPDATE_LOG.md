@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 按批次回归 EvalPlus 快照与 BigCode 实测
+
+- 补 BigCode 两位作者 50 样本的 pass@1、pass@10 以及 EvalPlus 2023-12-05 两条 MBPP。tests/evaluation-scores.test.ts 按批次隔离两个 EvalPlus 快照，保留主榜行数、分组和首位断言，另核历史成绩与采样次数。加上 WaveCoder 后两卡 pass@1 分别为 197 与 125。成绩测试 42 项通过。
+- content/benchmarks 下的 human-eval 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 artigenz/artigenz-coder-ds-6-7b-bigcode-humaneval.json、stability-ai/stable-code-3b-bigcode-humaneval.json、evalplus/evalplus-magicoder-mbpp-20231205.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 按原始口径补录 Hermes 和 WaveCoder
 
 - 归一化准确率与普通准确率分开，保留原主指标。Hermes 厂商卡与 WaveCoder 仓库、论文原始发布分别核对，分数不同且解码条件不同的保留。

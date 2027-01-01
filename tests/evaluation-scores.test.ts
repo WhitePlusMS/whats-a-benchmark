@@ -701,8 +701,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 189],
-    ["mbpp", "pass@1", 117],
+    ["human-eval", "pass@1", 197],
+    ["mbpp", "pass@1", 125],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -974,7 +974,20 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(original.length, 10);
   assert.equal(original[0].value, 64.85);
   assert.equal(regraded[0].value, 65.76);
-  const evalPlus = (id: string) => byBenchmark.get(id)!.rows.filter(r => r.batchId.startsWith("evalplus-"));
+  const evalPlus = (id: string) => {
+    const batch = id === "human-eval" ? "evalplus-humaneval-base-chat" : "evalplus-mbpp-base-chat";
+    return byBenchmark.get(id)!.rows.filter(r => r.batchId === batch);
+  };
+  const historical = byBenchmark.get("mbpp")!.rows.filter(
+    r => r.batchId === "evalplus-magicoder-mbpp-20231205",
+  );
+  assert.deepEqual(historical.map(r => [r.conditions?.subset, r.value]), [
+    ["completion", 68.4], ["completion", 75.4],
+  ]);
+  const bigcode = rowsFor(byBenchmark.get("human-eval")!, "pass@10");
+  assert.deepEqual(bigcode.map(r => [r.conditions?.samples, r.value]), [
+    [50, 80.60541182838087], [50, 46.843822538618504],
+  ]);
   const humanEval = evalPlus("human-eval");
   for (const [id, chat, completion] of [
     ["human-eval", 80, 45],
