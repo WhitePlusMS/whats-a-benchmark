@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 anthropic 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/anthropic/anthropic-claude-4-launch.json、content/reports/anthropic/anthropic-claude-opus-4-7-launch.json、content/reports/anthropic/vendor-biomysterybench-results.json、content/reports/anthropic/vendor-de-novo-binder-design-24h-results.json、content/reports/anthropic/vendor-graphwalks-mythos-preview.json、content/reports/antinuous-research/organizer-misalignmentbench-results.json、content/reports/arcadia-analog-design-bench/organizer-analog-design-bench-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 反查 zihan-zheng 报告与模型引用
 
 - 对照论文表 3 的 03-25、04-17 两个完整版本及各三种难度。同步断言，并回归 Astra 私有验证集、豆包原表误差与索引。
