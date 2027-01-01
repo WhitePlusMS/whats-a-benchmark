@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 MiMo、GLM 和 Nex 原表
+
+- 保留各型号、执行条件及未建档原名，区分 Terminal-Bench Hard、2.0、2.1。
+- 文件：content/reports/shanghai-innovation-institute/nex-n2-pro-card-evaluation.json、content/reports/xiaomi/mimo-v2-flash-card-evaluation.json、content/reports/zai/glm-4-7-flash-card-evaluation.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Apriel 与 dots 文档和视觉成绩
 
 - 分开文本、视觉与 OCR 条件，不将 OCRBench 原版并入 v2。
