@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 ClawGym 和 SpreadsheetBench V2 原表分项
+
+- 补 17 个模型六类任务得分与 8 个模型七项电子表格细分成绩，保留可视化只有准确率的原表结构。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/clawgym-bench/benchmark.json、content/benchmarks/spreadsheetbench-v2/benchmark.json、content/reports/clawgym-bench/paper-clawgym-bench-results.json、content/reports/jian-zhu/paper-spreadsheetbench-v2-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 VibePrevisBench 双重检查与 RewardBench 模板
 
 - 核对模型与档位后补表 2 的 110 项。RewardBench 2 按固定聚合原文件记录 179 条非空聊天模板，不变更成绩。
