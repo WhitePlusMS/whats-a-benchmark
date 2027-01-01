@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补空间定位三份原表
+
+- 增加 Existing works 对照，Where2Place 表 4 六项误差、RefSpatial 表 2 与表 8 条件各自保留。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/robospatial/benchmark.json、content/benchmarks/robospatial/review.json、content/reports/robospatial/organizer-robospatial-results.json、content/reports/university-of-washington-nvidia-robopoint/paper-where2place-results.json、content/reports/roborefer/paper-refspatial-bench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 HallusionBench 与 Vision2Web 分项
 
 - 补 19 行官方数据和四期 42 行的七项细分，按各期原榜展示。
