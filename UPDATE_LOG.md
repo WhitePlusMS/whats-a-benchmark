@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 按首次披露归位 GPT-5.4 两项编程成绩
+
+- 3 月 5 日原表已含 75.1 和 57.7。4 月对照未证明重新测量，保留为展示引用，测试核对索引归属及两表角色。
+- 文件：content/reports/openai/openai-gpt-5-4-coding.json、content/reports/openai/vendor-graphwalks-gpt-5-5.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 第三阶段 · 核实 Qwen3 next-80b 思考与指令版本
 
 - 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。

@@ -524,9 +524,12 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(official.head.source.kind, "organizer");
   assert.equal(official.rows.length, 137);
   assert.equal(official.rows.filter(r => r.uncertainty !== undefined).length, 130);
+  const gpt54 = "openai-gpt-5-4-coding-terminal";
+  assert.equal(terminal.batches[gpt54].source.publishedAt, "2026-03-05");
+  assert.deepEqual(terminal.rows.filter(r => r.batchId === gpt54).map(r => r.value), [75.1]);
   const gpt55 = "openai-gpt-5-5-terminal-bench-2-2";
-  assert.deepEqual(terminal.rows.filter(r => r.batchId === gpt55).map(r => r.value), [82.7, 75.1]);
-  assert.deepEqual(terminal.mentions?.filter(r => r.batchId === gpt55).map(r => r.value), [69.4, 68.5]);
+  assert.deepEqual(terminal.rows.filter(r => r.batchId === gpt55).map(r => r.value), [82.7]);
+  assert.deepEqual(terminal.mentions?.filter(r => r.batchId === gpt55).map(r => r.value), [75.1, 69.4, 68.5]);
   const opus = byModel.get("claude-opus-4-5")!;
   const pilot = opus.rows.filter(r => r.benchmarkId === "terminal-bench-2");
   assert.equal(pilot.length, 13);
