@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 收录 RedNote 原图中可对齐的成绩
+
+- 核对图表，无法对应的框架或 avg@3 未按 pass@1 入库。
+- 文件：content/reports/rednote/dots3-note-prev-card.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 LiveCC 视频问答的字幕条件
 
 - 表 3 取两列，保留唯一缺测，不将 LiveSports 成绩移给 VideoMME。
