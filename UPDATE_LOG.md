@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 补入 GPT-4o mini 与 GPT-5.1 首发评测
+
+- 保留两次不同披露的 MMMU 数值，按开发者附表记录推理强度与工具。
+- 文件：content/reports/openai/openai-gpt-4o-mini-launch.json、content/reports/openai/openai-gpt-51-developers.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nova Premier 与 Claude 2 公告
 
 - 保留检索条件，未将未注明版本的 BFCL 归入 V4。
