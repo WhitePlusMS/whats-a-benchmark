@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核 qwen 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/qwen/qwen15-base.json、content/reports/qwen/qwen25-vl-32b-instruct.json、content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results.json、content/reports/redwood-research-equistamp/paper-linuxarena-results.json、content/reports/runebench/organizer-runebench-results.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/scale-ai/organizer-rsi-bench-all-45.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核 neel-guha 等报告的公开型号
 
 - 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
