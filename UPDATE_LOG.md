@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 Olmo 和 Trinity 模型卡原表
+
+- 保留原始对照与模型训练阶段，排除 MBPP+ 混入 MBPP。
+- 文件：content/reports/ai2/ai2-olmo-3-1-32b-instruct-results.json、content/reports/ai2/ai2-olmo-3-1-32b-think-results.json、content/reports/arcee-ai/arcee-ai-trinity-large-preview-results.json、content/reports/arcee-ai/arcee-ai-trinity-large-thinking-results.json。
+
 ## 2027-01-01 · 第三阶段 · 核实 MiMo、GLM 和 Nex 原表
 
 - 保留各型号、执行条件及未建档原名，区分 Terminal-Bench Hard、2.0、2.1。
