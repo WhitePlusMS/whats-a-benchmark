@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Inkling 与 Beam 发布表
+
+- 按首次披露补入自测和对照，分开预览型号，未重复统计多模态摘要。
+- 文件：content/reports/reflection/beam-1-0-release.json、content/reports/thinking-machines/inkling-release.json、content/reports/thinking-machines/inkling-small-release.json。
+
 ## 2027-01-01 · 第三阶段 · 同步 HumanEval 和 MBPP 的单次通过率计数
 
 - 按新增报告生成的实际索引核对，分别增加 5 条和 1 条，原表对照不计入。
