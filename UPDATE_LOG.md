@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 3.5 与 3.7 原图
+
+- 区分 Sonnet 与 Haiku，保留思考、并行计算和不同题集。
+- 文件：content/reports/anthropic/anthropic-claude-3-5-sonnet-1022-launch.json、content/reports/anthropic/anthropic-claude-3-7-sonnet-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 补入 GPT-4o mini 与 GPT-5.1 首发评测
 
 - 保留两次不同披露的 MMMU 数值，按开发者附表记录推理强度与工具。
