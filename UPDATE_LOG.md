@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 Granite 3.0 至 4.2 原始报告
+
+- 新增 7 份报告、10 表、431 个成绩值。按原表分自测和复测，3.0 采用论文尺寸标注，4.2 的 BFCL 记录模型卡原值并注释博客差异。
+- 文件：content/reports/ibm/ibm-granite-3-0-instruct.json、content/reports/ibm/ibm-granite-3-1-instruct.json、content/reports/ibm/ibm-granite-3-3-instruct.json、content/reports/ibm/ibm-granite-4-0-compact.json、content/reports/ibm/ibm-granite-4-0.json、content/reports/ibm/ibm-granite-4-1.json、content/reports/ibm/ibm-granite-4-2.json。
+
 ## 2027-01-01 · 第三阶段 · 固定四份完整权重快照（4 项）
 
 - 将随时间变化的提交列表换成对应 SHA 的文件树，确保日期在目录和详情均显示为上传记录。
