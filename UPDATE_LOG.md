@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Harness Full 0.1.27 九个分组
+
+- 按基础模型与推理强度保留 253 行、原榜排名和框架版本，补分项、每次试验成本、时长与三次可靠性；不拼接 Lite 或旧版榜单。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harness-leaderboard/benchmark.json、content/benchmarks/harness-leaderboard/review.json、content/reports/harness-hub/harness-leaderboard-v0-1-27.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 分版录入 Terminal-Bench 2.1 与 4.0 的官方榜
 
 - 以版本 API 分别导入 22、57 行，保留 Agent、effort、名次、解决率与原报区间半宽、费用和 token，2.1 另有奖励漏洞比例。4.1 复评分开。
