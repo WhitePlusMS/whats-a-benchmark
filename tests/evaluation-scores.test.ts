@@ -76,6 +76,13 @@ test("提前发表必须有作者自测证据和独立发布入口，第三方�
   assert.throws(() => project(paper, { ...model, releaseUrl: early.url }), /predates/);
   assert.throws(() => project({ ...paper, source: { ...early, kind: "independent" }, rows: [row] }), /predates/);
 });
+test("归档日期区分评测记录和模型权重", () => {
+  const dataset = "https://huggingface.co/datasets/lab/eval/commit/" + "a".repeat(40);
+  assert.equal(modelDateLabel(dataset), "评测数据提交");
+  assert.equal(weightRecord(dataset), undefined);
+  assert.equal(modelDateLabel("https://www.vals.ai/models/example"), "榜单记录");
+  assert.equal(modelDateLabel("https://www.vals.ai/benchmarks/example"), undefined);
+});
 test("只有固定版论文链接标注论文公开，不豁免早于论文的实测", () => {
   const url = "https://arxiv.org/abs/2206.14858";
   const releaseUrl = url + "v1";

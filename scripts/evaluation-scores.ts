@@ -148,6 +148,10 @@ export function weightRecord(url?: string) {
 export function modelDateLabel(url?: string) {
   if (url && /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}v[1-9]\d*(?:[?#]|$)/.test(url))
     return "论文公开";
+  if (url && /^https:\/\/huggingface\.co\/datasets\/[^/]+\/[^/]+\/commit\/[a-f0-9]{40}$/.test(url))
+    return "评测数据提交";
+  if (url && /^https:\/\/(?:www\.)?vals\.ai\/models\/[^/]+/.test(url))
+    return "榜单记录";
   return weightRecord(url);
 }
 
