@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 Sarvam 两种尺寸的自测及对照
+
+- 按原始两表区分版本，采样参数只对自测生效，未按早期 AIME 工具标记推断结果。
+- 文件：content/reports/sarvam-ai/sarvam-105b-card-evaluation.json、content/reports/sarvam-ai/sarvam-30b-card-evaluation.json。
+
 ## 2027-01-01 · 第三阶段 · 校正 Qwen3 对照列的推理强度
 
 - 按脚注分离 O3 与 O4-mini 的 high 和 medium，补充输出长度与 Arena-Hard v2 评委条件。
