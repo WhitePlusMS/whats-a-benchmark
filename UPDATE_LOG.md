@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Video2World 和 Wild-OmniDocBench 原始分项
+
+- 表 2 九模型新增 81 个分项并补执行框架与有依据的推理档，另录 Wild 表 3 七系统的 21 个分数。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/video2world/benchmark.json、content/benchmarks/video2world/review.json、content/benchmarks/wild-omnidocbench/benchmark.json、content/benchmarks/wild-omnidocbench/review.json、content/reports/jinzhou-tang/paper-video2world-results.json、content/reports/gengluo-li/paper-wild-omnidocbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 分开 MILU 领域分数和相对变化
 
 - 表 4 补 144 个领域及均值，表 5 补 39 个相对变化，按原文用 relative-percent 保留负数。验证得分 46 表和变化指标单独一表。
