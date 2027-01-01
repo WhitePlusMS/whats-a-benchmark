@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补入 Jamba 1.7 两个尺寸的发布日期（2 项）
+
+- 对应上条日志所述 AI21 变更记录，Large 和 Mini 两条模型档案均采用 2025-07-03。
+- 文件：content/models/ai21-labs/ai21-jamba-large-1-7.json、content/models/ai21-labs/ai21-jamba-mini-1-7.json。
+
 ## 2027-01-01 · 第三阶段 · 消除 Mistral 跨版误关联并标明原始表方向
 
 - 正式版经追加训练，不能回填到较早的 KORA 榜。保留原表名称、61 分及名次。补 RoboPoint 早期论文与权重同版依据，Hermes 三张表恢复模型横排。
