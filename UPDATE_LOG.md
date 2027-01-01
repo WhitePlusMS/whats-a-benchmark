@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 SWE-Refactor-Bench 单题费用
+
+- 表 3 按参评对象、执行框架和推理档对齐 26 行，保留原有 52 项，新增 26 个单题成本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-refactor-bench/benchmark.json、content/benchmarks/swe-refactor-bench/review.json、content/reports/deyao-hong/paper-swe-refactor-bench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 RefVIE 和 Sparkle 分项
 
 - 按表 4 和表 5 补 42 个主体、背景及编辑分项结果，保留原综合分和 Vidu 选择说明。
