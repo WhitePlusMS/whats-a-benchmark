@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 GIFT-Eval 表 23 的重训对照
+
+- 51 行补 102 个非缺失值，区分重训与预训练数据重叠组，保留现有快照。
+- 涉及文件：content/reports/salesforce-ai-research/organizer-gift-eval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 SWE 多模态平均费用及 ToolSandbox 分项
 
 - 保留 SWE 主指标，为 10 行附上原表费用，ToolSandbox 按表 5 单列测试条件。
