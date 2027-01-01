@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实IBM模型公开记录（19 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/ibm/granite-3-0-2b-instruct.json、content/models/ibm/granite-3-0-8b-instruct.json、content/models/ibm/granite-3-1-2b-instruct.json、content/models/ibm/granite-3-1-8b-instruct.json、content/models/ibm/granite-3-3-8b-instruct.json、content/models/ibm/granite-4-0-1b.json、content/models/ibm/granite-4-0-350m.json、content/models/ibm/granite-4-0-h-1b.json、content/models/ibm/granite-4-0-h-350m.json、content/models/ibm/granite-4-0-h-small.json、content/models/ibm/granite-4-0-micro.json、content/models/ibm/granite-4-1-30b.json、content/models/ibm/granite-4-1-3b.json、content/models/ibm/granite-4-1-8b.json、content/models/ibm/granite-4-2-30b.json、content/models/ibm/granite-4-2-3b.json、content/models/ibm/granite-4-2-8b.json、content/models/ibm/ibm-granite-speech-5-0-2b.json、content/models/ibm/ibm-granite-speech-5-0-470m-turboctc-nc.json。
+
 ## 2027-01-01 · 第三阶段 · 核实Google、DeepSeek、Meta模型公开记录（36 项）
 
 - 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
