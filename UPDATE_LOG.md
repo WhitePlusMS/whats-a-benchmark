@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 接入 CharXiv 与 Video-MME 验证榜
+
+- 分别保留 54 和 52 行官方结果、任务分项与原始缺值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/charxiv/benchmark.json、content/benchmarks/charxiv/review.json、content/benchmarks/video-mme/benchmark.json、content/benchmarks/video-mme/review.json、content/reports/charxiv/organizer-charxiv-2027-01-01.json、content/reports/video-mme/organizer-video-mme-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 EverydayBench 时长与 PerceptionBench 实验分项
 
 - 补时长离散度等分项，区分 PerceptionBench 主实验及对照组。
