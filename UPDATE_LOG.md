@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 还原 ARC-AGI-2 各推理档位和每题成本
+
+- 半公开集 120 个榜内配置外增补 222 个展开档位，保留三项原表参考，339 个成本可核实。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/arc-agi-2/benchmark.json、content/benchmarks/arc-agi-2/review.json、content/reports/arc-prize-foundation/organizer-arc-agi-2-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 HotpotQA MMMLU 与 GSM8K 公开结果
 
 - 按原表保留 HotpotQA 六列、MMMLU 比例转百分数，GSM8K 从作者 1319 题逐题标记汇总，注明计算方式。
