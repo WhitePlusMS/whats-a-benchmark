@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补录 Meerkat 医疗评测
+
+- 分离单次和五次集成，不重复计入已有基线。
+- 文件：content/reports/dmis-lab/dmis-lab-llama-3-meerkat-70b-v1-0-evaluation.json、content/reports/dmis-lab/dmis-lab-meerkat-7b-v1-0-evaluation.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 收录 OLMo 0724 的基础与指令实验
 
 - 分离零样例和五样例，保留作者原表对照。
