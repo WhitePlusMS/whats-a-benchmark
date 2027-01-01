@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 LongBench v2 与 FRAMES 论文对照
+
+- 分开上下文条件与记忆实验；按 FRAMES 正文标注检索配置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/longbench-v2/benchmark.json、content/benchmarks/longbench-v2/review.json、content/reports/thudm/organizer-longbench-v2-paper-v1.json、content/reports/google/organizer-frames-paper-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 HLE 类别分项及 LiveBench 原论文
 
 - HLE 三个表块分别展示，LiveBench 主表保留 49 个模型的总分和六个类别。
