@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 OLMo、K2、InternLM 模型卡
+
+- 按官方模型卡核对 olmo-7b-instruct k2-think-v2 internlm2-5-20b-chat 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/ai2/olmo-7b-instruct-model-card.json、content/reports/institute-of-foundation-models/k2-think-v2-model-card.json、content/reports/internlm/internlm2-5-20b-chat-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4.6 与 4.7 发布图
 
 - 核对模型版本及工具配置，拆开 Pro 对照，未混入其他任务版本。
