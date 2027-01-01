@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 用 τ² 五项提交的首次公开记录修正日期
+
+- 查询 5 条仓库文件的提交历史，均于 UTC 2026-12-30 发布。分别链接各自首次提交，替换不完整的观测日记录，保留提交方报送日。
+- 涉及文件：content/reports/sierra/tau2-eh1-0-v41flash-retail-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-telecom-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-rapidchat-viperclaw-2026-10-09.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补文档解析快照及 VoxPopuli 分语言错误率
 
 - olmOCR 收录 12 个配置的八类文档列，OmniDocBench 两期报告分别补 225 和 230 个分项，VoxPopuli 表 4 补 56 个语言 WER。
