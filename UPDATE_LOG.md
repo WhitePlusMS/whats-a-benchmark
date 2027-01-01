@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Tower
+
+- 论文图 1 的指令微调参照与作者对 9B、27B Instruct 的描述对应。保留原简称，不与基础版权重合并。
+- 文件：content/reports/unbabel/tower-plus-translation.json。
+
 ## 2027-01-01 · 第三方证据补核 · 按原始资料关联 GPT版本
 
 - 根据 SWE-bench 论文的 32k-0613 名称建档，按 JailbreakBench 正文区分被测 GPT-4-0125-Preview 和裁判 GPT-4-0613。
