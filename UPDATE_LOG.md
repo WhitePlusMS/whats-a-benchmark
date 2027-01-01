@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 EverydayBench 时长与 PerceptionBench 实验分项
+
+- 补时长离散度等分项，区分 PerceptionBench 主实验及对照组。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/everydaybench/benchmark.json、content/benchmarks/everydaybench/review.json、content/benchmarks/perceptionbench/benchmark.json、content/benchmarks/perceptionbench/review.json、content/reports/fangrui-huang/paper-everydaybench.json、content/reports/moonshot-ai/paper-perceptionbench-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BrowseComp 与 DeepSearchQA 论文结果
 
 - 按表 3 对照准确率与校准，表 4 单独展示十组检索结果及原表区间，保留测试角色。
