@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 从 InclusionAI 三份原始图表补录成绩
+
+- 核对 16 项自测及原表对照，子集由正文核实，IFBench 和 MRCR 图表冲突暂缓。
+- 文件：content/reports/inclusionai/inclusionai-ling-2-6-flash-charts.json、content/reports/inclusionai/inclusionai-ling-mini-2-0-charts.json、content/reports/inclusionai/inclusionai-ring-flash-2-0-charts.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 North Mini Code 原始测试图
 
 - 保留三种子平均、框架及同表对照。
