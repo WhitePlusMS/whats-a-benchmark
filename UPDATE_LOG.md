@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 合并 Command A+ 的五月版与简称档案
+
+- [Cohere](https://docs.cohere.com/docs/command-a-plus) 明确唯一型号为 command-a-plus-05-2026。[AA](https://artificialanalysis.ai/models/command-a-plus) 与 [Plotly 专项报告](https://plotly.com/blog/cohere-command-a-plus-plotly-data-analytics-bench/) 均确认 5 月 20 日。保留总表冲突日期说明，4 行改用引用最多的 command-a-plus，显示月份，移除重复档案及旧入口。逐值核对 22 条双向索引与出处，未改原分。
+- 文件：content/models/cohere/command-a-plus-05-2026.json、content/models/cohere/command-a-plus.json、content/reports/louis-fran-ois-bouchard-towards-ai/organizer-tonebench-results.json、content/reports/plotly/plotly-dataanalyticsbench-full-20261222.json、content/reports/vals-ai/vals-finance-agent-1229.json、content/reports/vals-ai/vals-medcode-1229.json、content/reports/vals-ai/vals-medscribe-1229.json。
+
 ## 2027-01-01 · 第三阶段模型身份与收录初筛
 
 本次仓库只改 UPDATE_LOG.md。为识别别名、参数版本和专用模型，按 54f105a9 的 913 个 ID 回查 53ea9432 的全部实测引用。913 个均有实测，63 个仅关联一份实测报告，437 个未填发布日期。未删档、合并、重写分数或修改前端。工作区外提供可筛选的 model-audit-913.html，未存原图、论文或原网页。Chrome 回归 913 行、跨账号筛选 35 行、Command A+ ID 检索 2 行、390px 页面无横向溢出。
