@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MMLongBench-Doc 和 RefCOCO 原论文对照
+
+- 表 3 按输入与证据保留 240 个值，定位表 2 和表 3 分别补 16 与 56 个测试值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmlongbench-doc/benchmark.json、content/benchmarks/mmlongbench-doc/review.json、content/benchmarks/refcoco/benchmark.json、content/benchmarks/refcoco/review.json、content/reports/benchmark-authors/paper-mmlongbench-doc-original-results.json、content/reports/benchmark-authors/paper-refcoco-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Epoch 专项指数与发布时点对照
 
 - 原表逐项补数学与软件工程指数及区间，区分发布日和更新后结果，复用两项已有均值。
