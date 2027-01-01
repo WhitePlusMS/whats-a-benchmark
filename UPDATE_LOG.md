@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补屏幕定位软件分项与视觉问答成绩
+
+- ScreenSpot-Pro 补英语类别、英语与中文软件三表各 11 行。SimpleVQA 表 3 补 18 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/screenspot-pro/benchmark.json、content/benchmarks/screenspot-pro/review.json、content/benchmarks/simplevqa/benchmark.json、content/benchmarks/simplevqa/review.json、content/reports/screenspot-pro/paper-screenspot-pro-results.json、content/reports/simplevqa/paper-simplevqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MMMU 及 Pro 模式成绩
 
 - MMMU 表 2 以不同底座区分 OCR 与字幕配置，共 25 行。MMMU-Pro 表 1 扩到 23 行四列。
