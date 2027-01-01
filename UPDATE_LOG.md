@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 补入 Command R Plus 两次榜单运行
+
+- 分别保留 float16 与 4bit 原始运行及标准误，不混同 API。
+- 文件：content/reports/hugging-face/open-llm-v1-c4ai-command-r-plus-20240405.json、content/reports/hugging-face/open-llm-v1-c4ai-command-r-plus-20240415.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Gemini 3 系列发布页
 
 - 分开首发型号与预览型号及各自披露。
