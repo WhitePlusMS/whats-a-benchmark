@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Motif、Starling 与 Solar
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/motif-technologies/motif-3-model-card.json、content/reports/uc-berkeley/starling-lm-7b-alpha-model-card.json、content/reports/upstage/solar-open-100b-model-card.json、content/reports/upstage/solar-open2-250b-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Jamba、K-EXAONE 与 LongCat
 
 - 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
