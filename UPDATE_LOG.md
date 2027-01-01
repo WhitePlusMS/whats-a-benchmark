@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Scan Anything 分项与置信区间
+
+- 恢复原榜 35 个数值及披露的 95% 区间，缺测保持为空。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/scan-anything-1-0/benchmark.json、content/benchmarks/scan-anything-1-0/review.json、content/reports/amazon-far/organizer-scan-anything-1-0-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Kimi 发布图中的编码与幻觉评测对照
 
 - 核对图注和脚注，分别保留 Kimi Code 长程任务及 Hallu 两组配置。未按竞品推测技术条件。
