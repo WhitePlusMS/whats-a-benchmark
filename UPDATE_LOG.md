@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 ToolRet 两种指令条件下的细分成绩
+
+- 补附录表 12、13 共净增 621 项，区分检索场景。表 13 标题与正文有冲突，记录 D.4 解释及歧义。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/toolret/benchmark.json、content/benchmarks/toolret/review.json、content/reports/zhengliang-shi/paper-toolret-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 GIFT-Eval 表 23 的重训对照
 
 - 51 行补 102 个非缺失值，区分重训与预训练数据重叠组，保留现有快照。
