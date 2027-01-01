@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 分开 GIFT 重训与原版并补录 TIME 分项
+
+- content/reports/real-tsf/organizer-time-series-time-results.json 补表 4–6 的模式、数据集与采样频率结果，新增 3960 值。content/benchmarks/time-series-time/benchmark.json 分开原始误差、归一化误差和平均名次。
+- content/reports/salesforce-ai-research/organizer-gift-eval-results.json 对照表 10–11、15–23，补齐 7689 值。主表 Moirai 为排除重叠数据重训的实验，原版按表 23 的 Moi Leak. 三个尺寸独立关联。重训重复值仅计一次，标记两组数据集差异。content/benchmarks/gift-eval/benchmark.json 增加原报告相应指标。
+- 已通过内容校验与生成，按完整成绩键对照评测及模型反向索引，原有数值不变。
+
 ## 2027-01-01 · 第二阶段 · 补录 MMS 在 FLEURS 的分语言错误率
 
 - content/reports/meta/meta-mms-fleurs-54.json 对照表 A1 与 A2，保留 54 语种 540 项及去重后的 16 项。L-1107 的语言适配器与 Dense 分开，Whisper 作为对照。两表互换的 dev/test 项不录。
