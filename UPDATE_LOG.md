@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Toolathlon Verified 主办方五列指标
+
+- 主榜 25 行，按原文记录误差，缺报留空。保留交互轮数和工具调用数原顺序，不以轮数判断能力。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/toolathlon-verified/benchmark.json、content/benchmarks/toolathlon-verified/review.json、content/reports/hkust-nlp/organizer-toolathlon-verified-leaderboard-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 SWE-bench Verified 的 177 项提交及运行成本
 
 - 按固定版本 leaderboard 关联 Agent 与提交记录，保留未披露模型。补 47 项总费用、47 项平均费用、48 项调用次数，不把动态排序当原始名次。
