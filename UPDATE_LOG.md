@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 IFEval 和 IFBench 论文对照
+
+- 保留 IFEval 两个 API 版本原名与四项指标，IFBench 按训练约束及实验条件分表。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ifeval/benchmark.json、content/benchmarks/ifeval/review.json、content/benchmarks/ifbench/benchmark.json、content/benchmarks/ifbench/review.json、content/reports/google/organizer-ifeval-paper.json、content/reports/ai2/organizer-ai2-ifbench-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 按固定版本补 AlignBench 与 AGIEval
 
 - AlignBench 23 行分项和总分；AGIEval v1.1 六赛道与旧版结果分离。
