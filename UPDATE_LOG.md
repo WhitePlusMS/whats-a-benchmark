@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补齐 SWE PolyBench 的复杂度与检索指标
+
+- 按固定来源对照 15 行，保留 73 个旧值，补 372 项复杂度、文件和节点检索结果。iSWE-Agent 仅有 Java 和 Python，不填总体值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-polybench-verified/benchmark.json、content/benchmarks/swe-polybench-verified/review.json、content/reports/amazon-science/organizer-swe-polybench-verified-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补齐 Aider 原榜费用与耗时
 
 - 对照官网 YAML 的 69 次运行补回 68 个费用和 69 个每题秒数，一条缺报不填。保留模型及原始运行设置。
