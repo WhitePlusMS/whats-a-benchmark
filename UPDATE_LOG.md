@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4 与 4.1 原图
+
+- 标准结果与并行推理分列，旧终端任务未映射到 2.0。
+- 文件：content/reports/anthropic/anthropic-claude-4-launch.json、content/reports/anthropic/anthropic-claude-opus-4-1-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 3.5 与 3.7 原图
 
 - 区分 Sonnet 与 Haiku，保留思考、并行计算和不同题集。
