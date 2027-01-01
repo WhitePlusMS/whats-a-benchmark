@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 openflamingo-9b-vitl-mpt7b 等 9 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/openflamingo/openflamingo-9b-vitl-mpt7b.json、content/models/opengvlab/internvl3-5-30b-a3b.json、content/models/opengvlab/internvl3-5-4b.json、content/models/perplexity/pplx-decider-flash-v1-3.json、content/models/phind/phind-codellama-34b-v2.json、content/models/qwen/qwen-vl-chat.json、content/models/qwen/qwen3-embedding-0-6b.json、content/models/qwen/qwen3-embedding-8b.json、content/models/qwen/qwen3-vl-2b-thinking.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 llama-nemotron-embed-vl-1b-v2 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
