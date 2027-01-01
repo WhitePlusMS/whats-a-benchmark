@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BBH 分任务提示对照和 MATH-500 原文
+
+- 按表 2、3 补 18 项汇总和 156 项任务配置值，另收 MATH-500 原文六项。
+- 涉及文件：content/reports/benchmark-authors/paper-big-bench-hard-original-results.json、content/reports/benchmark-authors/paper-math-500-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MMLU 系列原始报告与多语言设置
 
 - 补 MMLU、MMLU-Pro 以及 ProX 原版与 Lite 的多语言和不同示例数设置。按思考配置区分附录基线。
