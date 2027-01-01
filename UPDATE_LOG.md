@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补齐音视频和语音服务的公告日期
+
+- 依据官方产品更新或 API 公告，分开 T2V、I2V、HD 和 Turbo 版本。
+- 文件：content/models/alibaba/happyhorse-1-0-i2v.json、content/models/alibaba/happyhorse-1-0-t2v.json、content/models/alibaba/happyhorse-1-1-i2v.json、content/models/alibaba/happyhorse-1-1-t2v.json、content/models/assemblyai/assemblyai-universal-3-pro.json、content/models/elevenlabs/eleven-music-v2.json、content/models/elevenlabs/eleven-music-v2-5.json、content/models/google/chirp-2.json、content/models/google/lyria-2.json、content/models/hume-ai/octave-2.json、content/models/minimax/minimax-speech-02-hd.json、content/models/minimax/minimax-speech-02-turbo.json、content/models/minimax/minimax-speech-2-6-hd.json、content/models/minimax/minimax-speech-2-6-turbo.json、content/models/mureka/mureka-v9.json、content/models/mureka/mureka-v9-5.json、content/models/mureka/mureka-v9-6.json、content/models/openai/tts-1.json、content/models/openai/tts-1-hd.json、content/models/qwen/qwen3-tts-flash.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按具体论文版本归档语言与多模态模型
 
 - 作者论文或已列该模型的评测论文日期，区分论文公开与权重上线。
