@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录九个社区模型的 17 份原榜记录
+
+- 按原始运行和精度分开收录 1813 个成绩值，保留标准误，避免不同精度混排。
+- 文件：content/reports/hugging-face/open-llm-v1-dolphin-2-2-1-mistral-7b-20240104.json、content/reports/hugging-face/open-llm-v1-hermes-2-pro-mistral-7b-20240314-001656.json、content/reports/hugging-face/open-llm-v1-hermes-2-pro-mistral-7b-20240314-072913.json、content/reports/hugging-face/open-llm-v1-nous-hermes-2-mixtral-8x7b-dpo-20240116.json、content/reports/hugging-face/open-llm-v1-nous-hermes-2-mixtral-8x7b-dpo-20240122.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-0106-20240110.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-1210-20231218.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-20231118-161503.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-20231118-162229.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-20231119.json、content/reports/hugging-face/open-llm-v1-tulu-2-dpo-70b-20240202.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-alpha-20231010.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-alpha-20231024.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231118-220956.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231118-222230.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231204.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231219.json。
+
 ## 2027-01-01 · 第三阶段 · 核实多家厂商模型公开记录（28 项）
 
 - 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
