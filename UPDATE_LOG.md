@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 AndroidWorld 与 OSWorld 两版公开评测
+
+- AndroidWorld v5 表 3 保留 10 个 Agent 输入配置。OSWorld 2 与 2.1 分开收录 23 和 11 条官方配置，保留工具、步数和费用。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/osworld-2/benchmark.json、content/benchmarks/osworld-2/review.json、content/benchmarks/osworld-2-1/benchmark.json、content/benchmarks/osworld-2-1/review.json、content/reports/google-deepmind/paper-android-world-v5.json、content/reports/xlang-lab/organizer-osworld-2-2027-01-01.json、content/reports/xlang-lab/organizer-osworld-2-1-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 PaperBench 逐论文与分次实验
 
 - 表 4、5、9–18 共 12 个表块，区分 BasicAgent、IterativeAgent、36 小时及单次与均值，共 201 行。
