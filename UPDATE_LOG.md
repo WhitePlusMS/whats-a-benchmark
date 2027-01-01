@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录语音生成与转录原始报告
+
+- Gradium 仅收首次完整精度表，LLM WER 与普通 WER、中文 CER 分列，不推断扩展语料译法。MAI 按 FLEURS 43 语言汇总。Fish 原表区分明确复测、引用及 95% 区间。
+- content/benchmarks 下的 seed-tts-eval 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 gradium/gradium-phonon-seed-tts.json、microsoft/mai-transcribe-1-5-fleurs.json、fish-audio/fish-realtime-audio-understanding.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补 Moirai 2 与 Kairos 自测和消融
 
 - 从两篇原始论文的对应版本补充 63 项，明确 Kairos 50M 与后续 53M 的区别，按原表标注重叠范围。
