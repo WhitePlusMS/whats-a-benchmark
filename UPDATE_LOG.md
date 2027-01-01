@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Claw Eval 通过率与 MobileWorld 任务分组
+
+- 保留 General、Multi-turn 与 Overall 的 Score、Pass@3 和 Pass^3。MobileWorld 依据原框架对齐三类成功率，保留未报项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/claw-eval/benchmark.json、content/benchmarks/mobileworld/benchmark.json、content/reports/claw-eval/organizer-claw-eval-paper-v4.json、content/reports/quyu-kong/paper-mobileworld.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Atlas Finance 六类任务及 AutomationBench 成本
 
 - 按模型配对表 3、4，补 Pass@3 和分领域得分共 77 项。AutomationBench 另补六个配置每任务美元成本。
