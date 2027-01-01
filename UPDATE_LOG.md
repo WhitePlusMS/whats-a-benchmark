@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Atlas Finance 六类任务及 AutomationBench 成本
+
+- 按模型配对表 3、4，补 Pass@3 和分领域得分共 77 项。AutomationBench 另补六个配置每任务美元成本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/atlas-finance/benchmark.json、content/benchmarks/automationbench/benchmark.json、content/reports/handshake-ai/paper-atlas-finance.json、content/reports/daniel-shepard/paper-automationbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补阿拉伯语 ASR 表 5 的效率和显存
 
 - 按论文对应 14 个系统，记录实时系数、模型加载和单样本推理显存，保留硬件批量与预热条件。
