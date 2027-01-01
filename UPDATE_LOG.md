@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Step 5 与 Meta 的原图模型对照
+
+- 恢复 AutoData 提升分及 PSI 对照。独立标识自测和未确认复测的引用，不把竞品得分改为厂商自测。
+- 涉及文件：content/reports/stepfun/step-5-report.json、content/reports/meta/muse-wonder-release.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 区分 SWE 独立运行日期并回归全站重名图签
 
 - 将两次 Epoch 运行和两条 Solver 提交的原文日期写入配置。遍历全部可见原表、指标与分项，防止同一图签对应不同数值。
