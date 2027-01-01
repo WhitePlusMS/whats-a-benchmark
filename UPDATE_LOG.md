@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 反查 zyphra 报告与模型引用
+
+- 逐语种保留 clean 与 in-the-wild 条件，匹配 MOSS-TTS、Pocket TTS、Gemini 3.8 Flash。
+- 文件：content/reports/zyphra/organizer-ztts2-eval-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 反查 david-ai-labs 报告与模型引用
 
 - IBM Granite Speech 5.0 2B 与 AssemblyAI STT 3.7 按版本和原表关联；保留早于 MAI 发布的标签。
