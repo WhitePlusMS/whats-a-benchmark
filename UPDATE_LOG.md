@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补韩国医考四类分数和 LocaBench 七档长度
+
+- 表 14 保留 59 个模型的考试分项，不混入考生平均。环境长度逐档对齐 7 个模型。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/kormedmcqa/benchmark.json、content/benchmarks/loca-bench/benchmark.json、content/reports/sunjun-kweon/paper-kormedmcqa.json、content/reports/weihao-zeng/paper-loca-bench.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Claw Eval 通过率与 MobileWorld 任务分组
 
 - 保留 General、Multi-turn 与 Overall 的 Score、Pass@3 和 Pass^3。MobileWorld 依据原框架对齐三类成功率，保留未报项。
