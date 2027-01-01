@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 UI-TARS、TextMonkey 与 Audio Flamingo
+
+- 按训练阶段、操作步数、数据子集保留原文语义。
+- 文件：content/reports/bytedance/ui-tars-v1-osworld.json、content/reports/monkey/textmonkey-chartqa.json、content/reports/nvidia/audio-flamingo-clotho-aqa.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 录入 PolyCoder 与 CodeGen2 代码生成结果
 
 - 按论文分开通过率与采样温度。
