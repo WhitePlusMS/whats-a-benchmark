@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按长文档子集补录 MRE-T1 原表
+
+- 保留对照来源角色，限制 BRIGHT 的比较范围。
+- 文件：content/reports/forward-ai-labs/forward-ai-labs-mre-t1-bright-long.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补录 Toto 与 Idefics3 模型卡成绩
 
 - 保留原模型卡可对齐的任务和条件。
