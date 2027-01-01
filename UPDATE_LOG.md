@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 按发布日志和原文索引核实 Jamba 与 Command R（1 项）
+
+- AI21 日志明确同时列出两个尺寸和 7 月 3 日，早于社媒通知。Cohere 原文链接现重定向，使用官方博客索引中 Command R: Retrieval-Augmented Generation at Production Scale 的 3 月 11 日。
+- 文件：content/models/cohere/c4ai-command-r-v01.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 vibevoice-realtime-0-5b 至 zephyr-orpo-141b-a35b-v0-1（13 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
