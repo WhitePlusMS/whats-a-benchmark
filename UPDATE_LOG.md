@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BankerToolBench 与 CodeActionBench 实验分项
+
+- 补后训练实验和耗时标准差，区分九个执行配置，未披露的 wait 保持空值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/bankertoolbench/benchmark.json、content/benchmarks/bankertoolbench/review.json、content/benchmarks/codeactionbench/benchmark.json、content/benchmarks/codeactionbench/review.json、content/reports/handshake-ai-research/paper-bankertoolbench-results.json、content/reports/yiheng-lyu/paper-codeactionbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 恢复 GeneBench-Pro 两个完整区间并去重公告
 
 - 补充表 2 五列每列 60 项，28.7±6.3 与 31.5±7.3 使用论文原名。两项均在正式发布前由主办方披露，不再反向绑定正式版，原公告链接随原表保留，删除只有两项重复结果的独立文件，旧报告地址停用。断言全套行数和两项误差。
