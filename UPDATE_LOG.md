@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 按原文还原 CVDP 参评标签并对齐 SciCode 版本
+
+- CVDP 表 2–4 再次核对后，70B 与 405B 同样仅保留原文名称及解码条件，补回 22 个明确值，仍不挂到具体权重。SciCode 按原文将两表的 Turbo 统一到 2024-04-09。
+- 涉及文件：content/reports/nathaniel-pinckney/paper-cvdp-results.json、content/reports/scicode/paper-scicode-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 PLawBench 和 FinSearchComp 原文分项
 
 - PLawBench 表 3 补 24 行十项。FinSearchComp 表 5 补 22 组九项，保留 Web 与 API、地区及搜索条件。
