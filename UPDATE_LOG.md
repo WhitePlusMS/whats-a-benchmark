@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 MAEB 任务与原榜音频名次
+
+- content/benchmarks/maeb/benchmark.json 增加音频名次、分类均分及任务指标。content/reports/maeb-mteb/organizer-maeb-results.json 按表 2 追加 321 个已披露值，附录 E 对照表 3、4 的勾选范围保留 30 项任务，共 10090 个分项值。相同英语 MInDS14 仅保留一份，分开语言、任务和方向，排除 MAEB+ 独有任务。
+- 生成后按 ID 核对所有变更报告的评测和已绑定模型索引，存量分值未改。
+
 ## 2027-01-01 · 第二阶段 · 分开 GIFT 重训与原版并补录 TIME 分项
 
 - content/reports/real-tsf/organizer-time-series-time-results.json 补表 4–6 的模式、数据集与采样频率结果，新增 3960 值。content/benchmarks/time-series-time/benchmark.json 分开原始误差、归一化误差和平均名次。
