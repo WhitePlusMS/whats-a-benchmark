@@ -553,6 +553,23 @@ test("preserves reported values and omits cards without score data", async () =>
       for (const table of tables) {
         const options = new Set(table.subsets);
         assert.ok(inSubset(table.rows, table.initial).length, id + "/" + table.id);
+        // 以实际筛选后的图表为界，同一标签不能指向不同数值。
+        const groups = new Map<string, (typeof table.rows)[number][]>();
+        for (const row of table.rows) {
+          const key = options.size ? task(row) : "";
+          const group = groups.get(key);
+          if (group) group.push(row);
+          else groups.set(key, [row]);
+        }
+        for (const group of groups.values()) {
+          const label = labelsFor(group);
+          const values = new Map<string, number>();
+          for (const row of group) {
+            const name = label(row);
+            if (values.has(name)) assert.equal(values.get(name), row.value, row.id + " · " + name);
+            values.set(name, row.value);
+          }
+        }
         for (const row of table.rows) {
           if (options.size) assert.ok(options.has(task(row)), row.id);
           assert.equal(row.metricId, metric.metricId);

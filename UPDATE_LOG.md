@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 区分 SWE 独立运行日期并回归全站重名图签
+
+- 将两次 Epoch 运行和两条 Solver 提交的原文日期写入配置。遍历全部可见原表、指标与分项，防止同一图签对应不同数值。
+- 涉及文件：content/reports/epoch-ai/epoch-swe-bench-verified-swe-bench-verified.json、content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 PerfRace 费用及 Six Easy Tasks 零值
 
 - 区分费用、消融和泛化设置，保留 Six Easy Tasks 十二项显式零值。
