@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 τ² 原始提交库的五项自定义运行
+
+- 固定提交 9826b62 的 16 个历史和 35 个当前文本目录逐一排查；加入 Entroprism 四条和 rapidchat 一条，共 20 个 pass 指标。按领域、框架、模拟器分开。未并入语音、Banking 或早期 τ-bench。
+- 涉及文件：content/reports/sierra/tau2-eh1-0-v41flash-retail-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-telecom-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-rapidchat-viperclaw-2026-10-09.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MCP Atlas 两份题集并回归多榜展示
 
 - 完整题集 37 行和公开 500 题 20 行单独收录。回归历史榜、当前框架九个分组、终端任务、SWE 提交运行 ID 和 LiveCodeBench 难度顺序，成绩测试 44 项通过。
