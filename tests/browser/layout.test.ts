@@ -1425,7 +1425,11 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   const options = await sources.locator("option").evaluateAll(items =>
     items.map(item => item.getAttribute("value")),
   );
-  assert.equal(options.length, 22);
+  const humanEval: { rows: { metricId: string; batchId: string }[] } = JSON.parse(
+    await readFile(".generated/scores/by-benchmark/human-eval.json", "utf8"),
+  );
+  const batches = humanEval.rows.filter(row => row.metricId === "pass@1").map(row => row.batchId);
+  assert.deepEqual(options.sort(), [...new Set(batches)].sort());
   assert.ok(options.includes("magicoder-deepseek-table-4-human-eval"));
   assert.ok(!options.includes("deepseek-coder-table-10-human-eval"));
   assert.deepEqual(options.filter(id => id?.startsWith("mistral-codestral-")).sort(), [
