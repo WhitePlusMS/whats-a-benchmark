@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 LiveCC 视频问答的字幕条件
+
+- 表 3 取两列，保留唯一缺测，不将 LiveSports 成绩移给 VideoMME。
+- 文件：content/reports/show-lab/livecc-videomme.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 Code Llama、InCoder 和 Phind
 
 - 分别保存 Phind 自述与 EvalPlus 独立结果。
