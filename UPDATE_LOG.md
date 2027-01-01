@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Higgs STT v2 全量语音评测
+
+- 核对模型卡 model-index 与正文，六个站内任务共七个 WER，区分 AMI IHM 和 LibriSpeech clean/other，不纳入缺少对应卡的 TED-LIUM 或均分。同步 AMI 原表回归。
+- 文件：content/reports/boson-ai/boson-higgs-stt-v2.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 第三阶段 · 按来源检查原表回放与 pass@10
 
 - 新增四份 AMI 原表，更新各自精确行数。CountBenchQA 用原表 ID 核对回放，HumanEval 分开检查 Tülu 15 行与 BigCode 两次 50 样本实测，42 项回归通过。

@@ -831,7 +831,7 @@ test("preserves reported values and omits cards without score data", async () =>
   const ami = byBenchmark.get("ami-meeting-corpus")!;
   assert.deepEqual(
     tablesFor(ami, ami.rows[0].metricId).map((t) => t.rows.length),
-    [91, 1, 1, 1, 1, 20, 48],
+    [91, 1, 1, 1, 1, 1, 20, 48],
   );
   assert.equal(tablesFor(pro, "pass@1")[0].initial, "Easy");
   const api = byBenchmark.get("api-bank")!;
