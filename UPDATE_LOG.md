@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 FollowBench 六张约束表和分级结果
+
+- 复核表 2 的 39 值，新增分级 130 项并按表 7–12 分开六类约束的 1014 项。
+- 涉及文件：content/reports/followbench/paper-followbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Skill-Use 与 Workspace-Bench-Lite 的框架实验
 
 - Skill-Use 表 1 补 96 值，Lite 表 4 按 28 个框架与模型组合补 84 个难度分值和 112 个阈值结果。
