@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按具体论文版本归档语言与多模态模型
+
+- 作者论文或已列该模型的评测论文日期，区分论文公开与权重上线。
+- 文件：content/models/baai/eva02-clip-bige-14.json、content/models/baai/eva02-clip-bige-14-plus.json、content/models/bytedance/ui-tars-72b.json、content/models/bytedance/ui-tars-7b.json、content/models/code-lms/polycoder-2-7b.json、content/models/google/palm-540b.json、content/models/google/palm-62b.json、content/models/google/palm-8b.json、content/models/inclusionai/realtime-venus-omni.json、content/models/krutrim/krutrim-spectre-v2.json、content/models/llava/llava-hr-x-13b.json、content/models/meta/omnilingual-asr-llm-7b-v2.json、content/models/monkey/textmonkey.json、content/models/nvidia/audio-flamingo.json、content/models/physical-intelligence/pi05-libero.json、content/models/salesforce/codegen2-16b.json、content/models/salesforce/codegen2-1b.json、content/models/salesforce/codegen2-3b.json、content/models/salesforce/codegen2-7b.json、content/models/show-lab/livecc-7b-base.json、content/models/show-lab/livecc-7b-instruct.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 spacetools-3b 等 5 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
