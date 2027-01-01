@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 GPT版本
+
+- 根据 SWE-bench 论文的 32k-0613 名称建档，按 JailbreakBench 正文区分被测 GPT-4-0125-Preview 和裁判 GPT-4-0613。
+- 文件：content/reports/carlos-e-jimenez/paper-swe-bench-results.json、content/reports/jailbreakbench/paper-jailbreakbench-results.json、content/models/openai/gpt-4-32k-0613.json。
+
 ## 2027-01-01 · 第三方证据补核 · 按原始资料关联 MAI
 
 - David AI v1.6 更新日志明确说明 21 种语言。关联 132 行，主办方日期与微软发布日期分别保留。
