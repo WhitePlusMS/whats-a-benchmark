@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Belebele 分语言和文字系统准确率
+
+- 保留原表翻译条件与各语言结果，表 9 中 XLM-V 与先前同条件冲突的数值不并入统一榜。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/belebele/benchmark.json、content/benchmarks/belebele/review.json、content/reports/belebele/paper-belebele-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BBH 分任务提示对照和 MATH-500 原文
 
 - 按表 2、3 补 18 项汇总和 156 项任务配置值，另收 MATH-500 原文六项。
