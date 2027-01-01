@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 starcoderbase-7b 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/bigcode/starcoderbase-7b.json、content/models/biomistral/biomistral-7b.json、content/models/black-forest-labs/flux-1-dev.json、content/models/black-forest-labs/flux-1-schnell.json、content/models/bytedance/seed-x-instruct-7b.json、content/models/bytedance/seed-x-ppo-7b.json、content/models/castorini/monot5-base-msmarco.json、content/models/chatdoc/ocrflux-3b.json、content/models/cloudflare/clef-2.json、content/models/dmis-lab/llama-3-meerkat-70b-v1-0.json、content/models/dmis-lab/llama-3-meerkat-8b-v1-0.json、content/models/dmis-lab/meerkat-7b-v1-0.json、content/models/datadog/toto-2-0-313m.json、content/models/datalab/datalab-lift-9b.json、content/models/deepseek/deepseek-coder-33b-base.json、content/models/deepseek/deepseek-vl-7b-chat.json、content/models/epfl-llm/meditron-70b.json、content/models/epfl-llm/meditron-7b.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 yi-6b-chat 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
