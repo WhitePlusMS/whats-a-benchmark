@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 按 Google 发布公告补两款 Pro 的公开日期
+
+- 按两份模型档案已链接的官方公告记录首次预览开放日期 2025-11-18、2026-02-19。通称不自动绑定特定 API。Gemini 3 Flash、3 Pro、3.1 Pro 三对原表名称保留，Google 变更记录注明 2026-03-09 起 3 Pro Preview 别名转向 3.1，MazeBench 又在不同框架分别使用通称和 Preview。内容校验和生成通过。
+- 文件：content/models/google/gemini-3-pro.json、content/models/google/gemini-3-1-pro.json。
+
 ## 2027-01-01 · 第三阶段 · 统一 Gemma 7B 指令版的官方标识
 
 - [Google 模型卡](https://huggingface.co/google/gemma-7b-it) 的 IT 即指令版，[INCLUDE](https://arxiv.org/html/2411.19799v1) 区分了原版和指令版，KorMedMCQA 直接用 gemma-7b-it。保留官方 ID，带入发布日和公告。5 行重绑，移除重复档案及旧入口，11 条生成值和来源双向复核通过，基础版不变。
