@@ -932,7 +932,7 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   assert.deepEqual(
     rowsFor(repo, "score").map((r) => r.value),
-    [68.2, 61.5, 55.9, 54.2, 53, 48.3, 48.1, 47.2, 42.7, 41.1, 39.11, 36.2, 33.8, 32.2, 29.4, 27.4, 27.3, 20.5],
+    [68.2, 61.5, 55.9, 54.2, 53, 49.8, 48.3, 48.1, 47.2, 42.7, 41.1, 39.11, 36.2, 33.8, 32.2, 29.4, 27.4, 27.3, 20.5],
   );
   const preview = byBenchmark
     .get("livecodebench-pro")!

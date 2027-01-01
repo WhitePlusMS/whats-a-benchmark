@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 校验 RedNote 的 NL2Repo 成绩排序
+
+- 按原始 49.8 核对降序位置，保留既有顺序断言。
+- 文件：tests\evaluation-scores.test.ts。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 MonkeyOCR 与 Qwen VL 的 OCR 评测
 
 - 按原文区分测试集和版本引用。
