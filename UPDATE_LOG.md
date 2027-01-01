@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 HotpotQA MMMLU 与 GSM8K 公开结果
+
+- 按原表保留 HotpotQA 六列、MMMLU 比例转百分数，GSM8K 从作者 1319 题逐题标记汇总，注明计算方式。
+- 涉及文件：content/reports/hotpotqa-carnegie-mellon-stanford-universit-de-mon/organizer-hotpotqa-paper-v1.json、content/reports/openai/organizer-openai-mmmlu-aa328c0d.json、content/reports/openai/organizer-gsm8k-released-completions.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 还原 SuperGPQA 及 OR-Bench 的附录分项
 
 - 保留 SuperGPQA 表 12–14，OR-Bench 补分类和温度实验。
