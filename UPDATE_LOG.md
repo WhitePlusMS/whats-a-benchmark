@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 DocLayNet 与 PubLayNet 原文行列
+
+- DocLayNet 表 2 按模型和文档类型展开；PubLayNet 表 III 分开验证集和测试集。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/publaynet/benchmark.json、content/benchmarks/publaynet/review.json、content/reports/ibm-research-deep-search/paper-doclaynet-results.json、content/reports/ibm-research-australia/paper-publaynet-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 DRACO 分析与 GDPval 成本对照
 
 - 记录七个系统的未加权通过率与标准差及用量，GDPval 估算条件独立存放，未按图形推算成绩。
