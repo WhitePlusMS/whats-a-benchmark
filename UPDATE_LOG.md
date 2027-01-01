@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 SWE-bench Verified 的 177 项提交及运行成本
+
+- 按固定版本 leaderboard 关联 Agent 与提交记录，保留未披露模型。补 47 项总费用、47 项平均费用、48 项调用次数，不把动态排序当原始名次。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-bench-verified/benchmark.json、content/benchmarks/swe-bench-verified/review.json、content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 分开收录 SWE-bench Pro 三张原榜
 
 - V1 Public 25 行、Private 14 行、V2 Full 18 行。保留原表名次、误差和有证据的执行框架。
