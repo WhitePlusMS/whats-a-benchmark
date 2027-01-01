@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总 869 张逐卡证据与第 17 至 20 轮独立复审
+
+- 追加来源配对范围、历史快照差异及待核项。无单列复核说明的卡标明原表定位。区分同行数值匹配和逐项复核，校正三份仅核验未修改的 review.json 日志。
+- 涉及文件：BENCHMARK_AUDIT.md、BENCHMARK_COMPLETENESS.csv。
+
 ## 2027-01-02 · 成绩完整性核查 · 逐榜期校验棋题均值与标准误
 
 - 新快照令同一模型有两个棋题观测。测试同时断言两期的批次、数值和标准误，区分 GPQA 最高分列与均值列。
@@ -24,19 +29,22 @@
 
 - 18 个模型配置逐行比对，软件、游戏、机器人三域的分子与分母分别相加均还原总数。保留零分、加速设置和各域原始计数。
 - 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
-- 涉及文件：content/benchmarks/liveworldbench/benchmark.json、content/benchmarks/liveworldbench/review.json、content/reports/agent-frontier/organizer-liveworldbench-results.json。
+- 已核验且内容未变的文件为 content/benchmarks/liveworldbench/review.json。
+- 修改文件为 content/benchmarks/liveworldbench/benchmark.json、content/reports/agent-frontier/organizer-liveworldbench-results.json。
 
 ## 2027-01-02 · 成绩完整性核查 · 补 ParseBench 2 六维原始成绩
 
 - 按 v2.4.0 CSV 逐项对齐原 69 项综合成绩，增加 414 个维度值，原综合指标仍为首页默认项。
 - 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
-- 涉及文件：content/benchmarks/parsebench-2/benchmark.json、content/benchmarks/parsebench-2/review.json、content/reports/llamaindex/organizer-parsebench-2-results.json。
+- 已核验且内容未变的文件为 content/benchmarks/parsebench-2/review.json。
+- 修改文件为 content/benchmarks/parsebench-2/benchmark.json、content/reports/llamaindex/organizer-parsebench-2-results.json。
 
 ## 2027-01-02 · 成绩完整性核查 · 补齐 LiveKit 四列误切率和延迟
 
 - 对齐固定提交的 16 行，保留缺测空格及原主指标，区分毫秒和百分比。
 - 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
-- 涉及文件：content/benchmarks/livekit-eot-bench/benchmark.json、content/benchmarks/livekit-eot-bench/review.json、content/reports/livekit/organizer-livekit-eot-bench-results.json。
+- 已核验且内容未变的文件为 content/benchmarks/livekit-eot-bench/review.json。
+- 修改文件为 content/benchmarks/livekit-eot-bench/benchmark.json、content/reports/livekit/organizer-livekit-eot-bench-results.json。
 
 ## 2027-01-02 · 成绩完整性核查 · 按 NC-Bench 原榜 CoT 栏校正思考条件
 
