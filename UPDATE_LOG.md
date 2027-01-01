@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 PhoneLLM 首次公告并排除 BLOOM 中间权重
+
+- 采用 Daily 的 8 月 27 日公告，BLOOM 5 月记录为训练中间检查点，改用 7 月 13 日 341B tokens 权重。
+- 文件：content/models/pipecat/phonellm-alpha-1.json、content/models/bigscience/bloom-3b.json。
+
 ## 2027-01-01 · 第三阶段 · 同步新增原表后的三项成绩数量断言
 
 - 逐项核对新表映射，HumanEval 增 22、MBPP 增 17、GPQA Diamond 增 16。保留精确行数和分组断言。
