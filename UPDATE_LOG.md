@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nanbeige、SimPO、Step 模型卡
+
+- 按官方模型卡核对 nanbeige4-1-3b gemma-2-9b-it-simpo step3-vl-10b 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/nanbeige/nanbeige4-1-3b-model-card.json、content/reports/princeton-university/gemma-2-9b-it-simpo-model-card.json、content/reports/stepfun/step3-vl-10b-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 LongCat、Muse、Phi 模型卡
 
 - 按官方模型卡核对 longcat-flash-lite muse-glimmer-30b phi-4 的自测和同表对照，模型页仅索引已核实实测。
