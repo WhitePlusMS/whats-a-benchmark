@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 核对 InternVL 与 HiDream 论文并纠正 MiniCPM 复测归属
+
+- 补 InternVL3.5 论文及 HiDream O1 两表，保留并行思考、原始对照和未明版本。MiniCPM-o 4.5 按原表星号将 32 项从对照分出，标为作者复测。逐项核对 125 个原始值及条件没有变化。
+- 报告文件为 content/reports 下的 opengvlab/internvl35-paper.json、hidream/hidream-o1-image-paper.json、openbmb/minicpm-o-45-release.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补双工语音、Higgs 和 SALMONN 分项
 
 - 补 36 个分场景值、28 个语言层得分和 9 个语音识别结果。Fireworks 保留已有分数和原文名称，另将 12 行关联到已核明的 11 个版本。
