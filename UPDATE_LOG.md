@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 区分 DeepSWE 统一框架与厂商择优披露
+
+- 公开页 70 个 mini-swe-agent 配置补 350 个值。首页以统一 pass@1 为主，保留置信区间、题数差异与厂商两框架择优指标。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/deep-swe-v1-1/benchmark.json、content/benchmarks/deep-swe-v1-1/review.json、content/reports/datacurve/organizer-deep-swe-v1-1-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 OCR 推理分类与附加实验
 
 - 表 2 补六类准确率，表 3、4、5、7、8 补推理过程、提示、示例数量和微调实验；未将版本不明流水线挂到具体模型。
