@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 GritLM 与 Pixtral 原始论文
+
+- 按初版披露区分作者自测、明确复测及原始对照。
+- 文件：content/reports/gritlm/release-2402-09906v1.json、content/reports/mistral/release-2410-07073v1.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 FLAN 与 Gemini 1.0 初版报告
 
 - 按原论文表格记录评测对象、条件及消融。
