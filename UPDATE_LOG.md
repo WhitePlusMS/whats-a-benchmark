@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 audio-decision-bench 可核实分项
+
+- 补全 7 个系统的公开集整组正确率，分母为 259 组；不混入非公开题。校验通过，核对了评测及模型生成值。
+- 文件：content/reports/decagon-labs/organizer-audio-decision-bench-results.json、content/benchmarks/audio-decision-bench/benchmark.json。
+
 ## 2027-01-01 · 第二阶段 · 校正判分器和复测说明
 
 - 按官方模型卡只在 O11y 两表补充裁判配置。按论文表 1 删除 GPT-4o 使用公开权重的错误说明，不改分数。内容校验与生成通过。
