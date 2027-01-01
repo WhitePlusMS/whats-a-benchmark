@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 按原作者附表补 GeneBench-Pro 汇总分
+
+- 仅存补充表 2 的公开汇总，区分各题量范围及运行设置。已有两条同日公告分数不重复计入，主办方试验与独立榜单分开。
+- 涉及文件：content/reports/openai/organizer-genebench-pro-paper-2026-06-30.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 核对 FrontierScience Research 图 6 与 ChemBench 配置
 
 - 固定 Research 初稿日期与图定位。ChemBench 仅核原表 60 条已验证结果的温度、工具和推理设置，未把 15 条未认证行列入官方成绩。
