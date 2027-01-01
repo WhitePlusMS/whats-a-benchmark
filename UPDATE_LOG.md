@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 将原表中可核实的 31 行关联到 16 个模型
+
+- 逐项对照 Arena 固定版 parquet、Artificial Analysis、Fireworks、原作者论文及官方发布材料，核实名字、厂商、版本与时间。31 行共 62 值从原名关联到准确 modelId。Wan 2.7、2.6 Image 的机构据原表为 Alibaba，2.6 无 Image 的独立条目不合并。OpenDecisions 论文直接引用 pplx-decider-v1.3 权重。保留原名、所有测量、角色和行 ID，对照不计实测。
+- 本批改动均在 content/reports，文件为 arena/arena-image-edit-20261216.json、arena/organizer-arena-text-to-image-results.json、artificial-analysis/organizer-pronunciation-robustness-results.json、ath-maas/ovis1-6-gemma2-9b-performance.json、bigcode/bigcode-starcoder2-paper.json、decagon-labs/organizer-audio-decision-bench-results.json、deepseek/deepseek-vl2-paper.json、doctron/ocrverse-omnidocbench-v15.json、fireredteam/firered-ocr-omnidocbench-v15.json、fireworks-ai/fireworks-sii-20261230.json、johns-hopkins-university-ccvl-et-al/3dsr-real-t1.json、jonathan-geuter-andrew-cheng-david-alvarez-melis/paper-opendecisions-results.json、ndlb-manu-gaur/paper-truematch-results.json、opengvlab/internvl25-paper.json、worldarena/organizer-worldarena-results.json、xinyang-zhou-qi-li-xinchao-wang/organizer-worldleague-results.json。
+- content:generate 后逐项核对评测与模型索引，原表数值、区间及名次不变。
+
 ## 2027-01-01 · 第二阶段 · 单榜模型原表复查
 
 - content/reports/carlos-e-jimenez/paper-swe-bench-results.json 保留原表 10 行，补表 6、7、15 的 Oracle、年份和仓库分项 73 值。SWE-Llama 7B 和 13B 各从 2 行增至 16 行，按原表列序分别核对 psf/requests 为 18.18 和 13.64，仍属同一评测。
