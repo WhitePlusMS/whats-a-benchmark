@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核 financebenchmark 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/financebenchmark/organizer-finbenchmark-results.json、content/reports/fireredteam/firered-ocr-omnidocbench-v15.json、content/reports/google-deepmind/paper-humanitys-first-exam-results.json、content/reports/google/google-gemma-3-technical-report.json、content/reports/halueval/paper-halueval-results.json、content/reports/intelligencelab-lhtb-authors/organizer-lhtb-terminus-2.json、content/reports/johns-hopkins-university-ccvl-et-al/3dsr-real-t1.json、content/reports/jonathan-roberts-zerobench/organizer-zerobench-main-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核 cais-scale-ai 等报告的公开型号
 
 - 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
