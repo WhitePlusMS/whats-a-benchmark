@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 ZTTS2 语音分项与置信区间
+
+- 原快照独立保留，新增 clean 和 wild 共 1577 行，多指标分开展示。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ztts2-eval/benchmark.json、content/benchmarks/ztts2-eval/review.json、content/reports/zyphra/organizer-ztts2-eval-results-20270101.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 CRI 推理档位和区间
 
 - 保留原有快照，新增 CSV 中有原生结果的 300 行与 1030 个置信区间半宽，未生成额外名次。
