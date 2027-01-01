@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 HotpotQA 消融实验并固定 GSM8K 逐题数据修订
+
+- 补表 6 四行、表 7 七行，重复基线不二次写入；GSM8K 使用更新逐题标记的提交及对应日期。
+- 涉及文件：content/reports/hotpotqa-carnegie-mellon-stanford-universit-de-mon/organizer-hotpotqa-paper-v1.json、content/reports/openai/organizer-gsm8k-released-completions.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 分开 ARC-AGI-3 标准与 Adapter 榜及整轮费用
 
 - 标准 105 行和 Adapter 84 行，分别保留 35 和 23 项主表名次。每题与整轮费用不混用。
