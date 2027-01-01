@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Seed-TTS 的主观和客观评测列
+
+- 从 Seed-TTS 表 1 和 7、VoXtream3 表 3 和 4 保留有明确数值的主客观结果，区分语种和实验配置，原有主指标保留。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/seed-tts-eval/benchmark.json、content/benchmarks/seed-tts-eval/review.json、content/reports/seed-tts/paper-seed-tts-eval-results.json、content/reports/herimor/voxtream3-seed-tts-eval.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补音频理解分项和 HuBERT 分组
 
 - 补 MMAR 两项级联组合及错误份额，MMSU 表 4 补 25 项并注明正文与表列的冲突。LibriSpeech 补 HuBERT 的八个 WER。
