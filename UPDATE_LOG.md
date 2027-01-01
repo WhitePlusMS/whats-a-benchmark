@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 OCR 推理分类与附加实验
+
+- 表 2 补六类准确率，表 3、4、5、7、8 补推理过程、提示、示例数量和微调实验；未将版本不明流水线挂到具体模型。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ocr-reasoning/benchmark.json、content/benchmarks/ocr-reasoning/review.json、content/reports/mingxin-huang/paper-ocr-reasoning.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 按原论文补 OOLONG 长度和 U-MATH 学科分项
 
 - 按 OOLONG 表 2 补 138 值，14 格原文破折号留空，表 3 重复不计。按 U-MATH 表 4 补 19 行六科文本与视觉共 228 值，原文日期按 UTC。保留先前版本不明的排除项。
