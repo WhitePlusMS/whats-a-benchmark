@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 NL2Repo 与 MTEB Code 跨语言结果
+
+- 区分任务数、通过率、语言 FAR 和输入输出中位数，保留原始缩写。MTEB Code 表 19 追加七种语言各十项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nl2repo-pro/benchmark.json、content/benchmarks/mteb-code/benchmark.json、content/reports/heli-qi/paper-nl2repo-pro.json、content/reports/mteb-mmteb/organizer-mteb-code-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补韩国医考四类分数和 LocaBench 七档长度
 
 - 表 14 保留 59 个模型的考试分项，不混入考生平均。环境长度逐档对齐 7 个模型。
