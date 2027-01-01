@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Phi-3 Mini 两种上下文和 Phi-4 Mini
+
+- 固定公开模型卡提交链接及其具体设置，预览型号单独保留原名，补入 35 项自测。
+- 文件：content/reports/microsoft/phi-3-mini-128k-instruct-initial.json、content/reports/microsoft/phi-3-mini-4k-instruct-initial.json、content/reports/microsoft/phi-4-mini-instruct-initial.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Phi-3 Medium 4K 与 Small 8K
 
 - 按首发模型卡保留各 13 项及对照，区分配置与上下文长度。
