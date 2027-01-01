@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 audio-flamingo-3 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/nvidia/audio-flamingo-3.json、content/models/opengvlab/videochat2-stage3-mistral-7b.json、content/models/rednote/dots3-note-prev.json、content/models/salesforce/blip2-flan-t5-xl.json、content/models/salesforce/instructblip-flan-t5-xl.json、content/models/salesforce/instructblip-vicuna-13b.json、content/models/salesforce/sfr-embedding-mistral.json、content/models/salesforce/xgen-7b-8k-inst.json、content/models/sarvam-ai/sarvam-1.json、content/models/sarvam-ai/sarvam-2b-v0-5.json、content/models/seeclick/seeclick.json、content/models/sentence-transformers/gtr-t5-base.json、content/models/sentence-transformers/gtr-t5-large.json、content/models/skywork/skywork-r1v-38b.json、content/models/stability-ai/stablelm-base-alpha-7b.json、content/models/stepfun/step-audio-editx.json、content/models/tiger-lab/vl-rethinker-7b.json、content/models/tiger-lab/vlm2vec-lora.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 openflamingo-9b-vitl-mpt7b 等 9 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
