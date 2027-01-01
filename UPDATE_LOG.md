@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 APEX-Agents 四张论文表和 FrontierMemory 版本榜
+
+- 分开呈现 Mercor 480 题的八次实验和 AA 榜，补 Letta v1.2 的 28 个模型与 3 个基线及成本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/apex-agents/benchmark.json、content/benchmarks/apex-agents/review.json、content/benchmarks/frontier-memory/benchmark.json、content/benchmarks/frontier-memory/review.json、content/reports/mercor/paper-apex-agents-v3.json、content/reports/letta/organizer-frontier-memory-v1-2-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BFCL 调用方式及效率指标
 
 - 按官方 CSV 逐行保留 109 个模型或配置，识别 FC 与 Prompt 方式，费用、时延、分项按实际披露记录，未解析标签保留原名。
