@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Gemma 2 与 3 论文成绩和对照列
+
+- 净增 296 个值，按原始表分开指令与预训练模型。未建档的 PT 保留原表名称，矛盾值不排名。
+- 文件：content/reports/google/google-gemma-3-technical-report.json、content/reports/google/google-gemma-2-technical-report.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Tülu 2 与 3 论文成绩和对照列
 
 - 净增 179 个值，按修订论文核实 BBH，CodexEval 按 pass@10 计，保留 118 个对照值。
