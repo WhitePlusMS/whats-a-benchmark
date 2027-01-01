@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 DeepSeek V4 四次增量发布
+
+- 按版本区分评测与框架，NL2Repo 同版本来源冲突未补录。
+- 文件：content/reports/deepseek/deepseek-v4-1-flash-0910-release-results.json、content/reports/deepseek/deepseek-v4-1-flash-1017-release-results.json、content/reports/deepseek/deepseek-v4-flash-0731-release-results.json、content/reports/deepseek/deepseek-v4-pro-0813-release-results.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 补入 Command R Plus 两次榜单运行
 
 - 分别保留 float16 与 4bit 原始运行及标准误，不混同 API。
