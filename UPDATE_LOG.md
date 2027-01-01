@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 WildASR 表 3 与 Pipette 的预填充数据
+
+- WildASR 口音、儿童与老年语音增加 42 项，保留中英指标差异。Pipette 272 个配置补 544 项，区分预填充时间与端到端时延。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/liquid-ai-pipette/benchmark.json、content/reports/artificial-analysis/independent-liquid-ai-pipette-results.json、content/reports/geeyang-tay/paper-wildasr-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 去掉第 21 轮复审发现的两处重复测量
 
 - MTEB Code 七语言分项在第二表已按语言记录。FEV 全任务技能分已在表 13 记录，表 16 的胜率对照范围变化不改变技能分基准。撤去 70 和 11 个重复值。
