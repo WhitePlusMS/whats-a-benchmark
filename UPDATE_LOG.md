@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 VibePrevisBench 双重检查与 RewardBench 模板
+
+- 核对模型与档位后补表 2 的 110 项。RewardBench 2 按固定聚合原文件记录 179 条非空聊天模板，不变更成绩。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/vibeprevisbench/benchmark.json、content/reports/klingai-research/organizer-vibeprevisbench-paper-v2.json、content/reports/ai2/organizer-rewardbench-2-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 纠正 MobileWorld 的框架和执行模型角色
 
 - 前三个组合按论文 4.1 使用 Planner-Executor，UI-Ins-7B 标作执行模型。端到端类别移入配置，退出框架索引。
