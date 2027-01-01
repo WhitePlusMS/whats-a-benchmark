@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Llama 3.3 与 4 指令模型
+
+- 按首版模型卡记录指令版成绩，避免混入基础版。
+- 文件：content/reports/meta/meta-llama-3-3-70b-instruct-results.json、content/reports/meta/meta-llama-4-scout-results.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 EXAONE 发布表
 
 - 按原始版本对应三款模型，保留发布表的对照。
