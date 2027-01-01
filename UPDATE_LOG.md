@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 按原论文补 OOLONG 长度和 U-MATH 学科分项
+
+- 按 OOLONG 表 2 补 138 值，14 格原文破折号留空，表 3 重复不计。按 U-MATH 表 4 补 19 行六科文本与视觉共 228 值，原文日期按 UTC。保留先前版本不明的排除项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/oolong/benchmark.json、content/benchmarks/oolong/review.json、content/benchmarks/u-math/benchmark.json、content/benchmarks/u-math/review.json、content/reports/oolong/paper-oolong-results.json、content/reports/toloka-ai-gradarius/paper-u-math-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补中文电商问答表 2 与中文事实问答四幅图的明示值
 
 - 补 16 项行为分类占比，修正论文 v1 日期。复核 SimpleQA 表 3 的 451 个数值，按图 3、5、6、8 补 113 个原文标数，含限定范围排名。图 4、7 缺精确数值或明确口径，未从图形估算。
