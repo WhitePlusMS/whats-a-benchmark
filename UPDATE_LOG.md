@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 SimpleVQA 领域与无图实验
+
+- 补中英文、九领域及附录 C 无图对照，保留错答率和未答率方向。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/simplevqa/benchmark.json、content/benchmarks/simplevqa/review.json、content/reports/simplevqa/paper-simplevqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BLINK 论文测试与验证对照
 
 - 分别收录各 21 行和 15 个值，区分官网 Mini 与论文测试集。
