@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 instructor-large 等 9 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/hkunlp/instructor-large.json、content/models/hkunlp/instructor-xl.json、content/models/hugging-face/idefics3-8b-llama3.json、content/models/hugging-face/smolvla-libero.json、content/models/ibm/smoldocling-256m-preview.json、content/models/idea-research/grounding-dino-tiny.json、content/models/inclusionai/lingsante-3-1-flash.json、content/models/inclusionai/ming-image-0-1-design.json、content/models/inclusionai/ming-image-0-2-design.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 meditron3-70b 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
