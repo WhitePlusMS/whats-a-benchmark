@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核视觉单榜模型原名拼写
+
+- 核实 VILA 1.5 40B、InstructBLIP Vicuna 13B 和 Qwen3 VL 2B Instruct，保留论文转引角色。
+- 文件：content/reports/nyu-vision-x-new-york-university-yale-university-s/paper-vsi-bench-results.json、content/reports/opengvlab/internvl25-paper.json、content/reports/opengvlab/internvl35-paper.json、content/reports/qwen/qwen-vl-paper-text-vqa.json、content/reports/rednote/dots-mocr-card-evaluation.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核语音单榜模型的分隔符与厂商前缀
 
 - 核对 StepAudio、AssemblyAI、Granite Speech 和 SenseVoice 的版本、实时模式和大小，保留榜单原名。
