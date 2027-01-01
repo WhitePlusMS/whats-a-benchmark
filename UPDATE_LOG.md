@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Crosby 与 Finch 分项
+
+- Crosby 图 4 和图 5 补分项，Finch 表 5 的通过数及一致性与原分数分开。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/finch-finworkbench/benchmark.json、content/benchmarks/finch-finworkbench/review.json、content/reports/crosby-micro1/organizer-crosby-redlinebench-results.json、content/reports/finch-members/paper-finch-finworkbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 GDPval 表 2 的胜率
 
 - 表 2 的四项 Win rate 单列，未与图 5 胜或平比例合并。
