@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Roboflow 两个赛道用量、费用及耗时
+
+- 按官网 124 行 OCR 和 115 行物体检测逐行比对模型名、推理档、名次和任务值，补 716 项。价格日期单列在表注，K 按原精度换算，未公开的耗时不填。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/roboflow-vision-evals/benchmark.json、content/benchmarks/roboflow-vision-evals/review.json、content/reports/roboflow/organizer-roboflow-vision-evals-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 记录第 16 轮独立验收和两批核对进度
 
 - 审核员复查 2d90d202 确认两项问题修复。全站清单同步撤回一条非独立实测，分开标明已补录、部分核对和待逐表核查。
