@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 INCLUDE 题集和主题实验
+
+- 表 1–3 补 289 值，保留表 4 的 Harness-Eval。区分提示语言和题库语言，注明重复总分的冲突。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/include/benchmark.json、content/benchmarks/include/review.json、content/reports/angelika-romanou/paper-include-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 DocOps 技能消融对照
 
 - 按附录 E 表 5 录入 160 个原值，分开原成功率与技能增量。
