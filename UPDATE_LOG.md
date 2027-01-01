@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 Qwen3 235b-a22b 思考与指令版本
+
+- 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。
+- 文件：content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/qwen/qwen3-235b-a22b-thinking-2507-release.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Qwen1.5、Qwen2 和 Omni 评测
 
 - 核对发布时的原表，分清基础与指令版本。LiveCodeBench v1 未确认 pass@1，不录入该指标。
