@@ -590,7 +590,8 @@ test("preserves reported values and omits cards without score data", async () =>
     }
   }
   const milu = tablesFor(byBenchmark.get("milu")!, "score");
-  assert.equal(milu.length, 45);
+  assert.equal(milu.length, 46);
+  assert.equal(tablesFor(byBenchmark.get("milu")!, "baselineDifference").length, 1);
   assert.equal(milu[0].initial, "原表平均");
   assert.equal(inSubset(milu[0].rows, milu[0].initial).length, 27);
   const coffee = byBenchmark.get("coffeebench")!;

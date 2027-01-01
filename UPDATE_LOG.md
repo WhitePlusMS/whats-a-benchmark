@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 分开 MILU 领域分数和相对变化
+
+- 表 4 补 144 个领域及均值，表 5 补 39 个相对变化，按原文用 relative-percent 保留负数。验证得分 46 表和变化指标单独一表。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/milu/benchmark.json、content/benchmarks/milu/review.json、content/reports/sshubam-verma/paper-milu.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 GameDevBench 核心分、难度和调用成本
 
 - 按表 2 的 28 个执行组合复核表 4、5，补 168 项，回放 Full 的 28 个既有测量，保留截图和视频设置。
