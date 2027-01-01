@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 VibePrevisBench 场景与 FEV 全任务技能分
+
+- 按原表模型对齐七个场景 77 格。FEV 表 16 对应的 All tasks 组补 11 个 sqlSkill。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/vibeprevisbench/benchmark.json、content/reports/klingai-research/organizer-vibeprevisbench-paper-v2.json、content/reports/autogluon-amazon/organizer-fev-bench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 NL2Repo 与 MTEB Code 跨语言结果
 
 - 区分任务数、通过率、语言 FAR 和输入输出中位数，保留原始缩写。MTEB Code 表 19 追加七种语言各十项。
