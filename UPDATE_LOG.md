@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实多家厂商模型公开记录（28 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/ai21-labs/ai21-jamba-large-1-6.json、content/models/ai21-labs/ai21-jamba-mini-1-6.json、content/models/black-forest-labs/flux-2-dev.json、content/models/bytedance/seed-oss-36b-instruct.json、content/models/cohere/aya-23-8b.json、content/models/cohere/c4ai-command-r-08-2024.json、content/models/cohere/c4ai-command-r-plus-08-2024.json、content/models/cohere/cohere-transcribe-03-2026.json、content/models/microsoft/phi-3-medium-4k-instruct.json、content/models/microsoft/phi-3-small-8k-instruct.json、content/models/mistral/devstral-small-2505.json、content/models/mistral/devstral-small-2507.json、content/models/mistral/ministral-3-14b-instruct-2512.json、content/models/mistral/ministral-3-3b-instruct-2512.json、content/models/mistral/ministral-3-8b-instruct-2512.json、content/models/mistral/mistral-7b-instruct-v0-1.json、content/models/mistral/mistral-large-instruct-2411.json、content/models/mistral/mistral-nemo-instruct-2407.json、content/models/mistral/mistral-small-24b-instruct-2501.json、content/models/mistral/mistral-small-3-1.json、content/models/mistral/mixtral-8x22b-instruct-v0-1.json、content/models/mistral/mixtral-8x7b-instruct-v0-1.json、content/models/mistral/pixtral-large-instruct-2411.json、content/models/mistral/voxtral-mini-3b-2507.json、content/models/mistral/voxtral-small-24b-2507.json、content/models/nvidia/nvidia-nemotron-3-nano-4b-bf16.json、content/models/nvidia/nvidia-nemotron-nano-9b-v2.json、content/models/snowflake/snowflake-arctic-instruct.json。
+
 ## 2027-01-01 · 第三阶段 · 核实IBM模型公开记录（19 项）
 
 - 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
