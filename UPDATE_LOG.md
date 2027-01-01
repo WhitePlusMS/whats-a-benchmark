@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 mace-mp-0 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/acesuit/mace-mp-0.json、content/models/acesuit/mace-mpa-0.json、content/models/ceder-group/chgnet-0-3-0.json、content/models/dive-lab/hienet.json、content/models/deepmodeling/dpa-4-0-1-pro-mptrj.json、content/models/deepmodeling/dpa-4-1-air-oam.json、content/models/deepmodeling/dpa-4-1-max-oam.json、content/models/deepmodeling/dpa-4-1-max-oam-pft.json、content/models/deepmodeling/dpa-4-1c-air-oam.json、content/models/hpc-ai-team/matris-10m-mp.json、content/models/hpc-ai-team/matris-10m-oam.json、content/models/icams/grace-1l-oam.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 标明 Matbench 模型页的榜单归档日期
 
 - 模型目录与详情共用来源标签，Added 表示榜单收录，不表示权重首发。
