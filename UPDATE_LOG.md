@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 udgam-labs 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/udgam-labs/organizer-hush-bench-asr-results.json、content/reports/utter/eurollm-22b-2512-english.json、content/reports/vals-ai/paper-safe-teen-results.json、content/reports/visual-ai-lab/organizer-autoscientistbench-results.json、content/reports/voice-arena/organizer-voice-arena-entity-bench-results.json、content/reports/weirdml/organizer-weirdml-v2-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 samuel-j-paech-eq-bench 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
