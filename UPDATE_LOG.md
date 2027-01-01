@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 统一 Gemma 7B 指令版的官方标识
+
+- [Google 模型卡](https://huggingface.co/google/gemma-7b-it) 的 IT 即指令版，[INCLUDE](https://arxiv.org/html/2411.19799v1) 区分了原版和指令版，KorMedMCQA 直接用 gemma-7b-it。保留官方 ID，带入发布日和公告。5 行重绑，移除重复档案及旧入口，11 条生成值和来源双向复核通过，基础版不变。
+- 文件：content/models/google/gemma-7b-instruct.json、content/models/google/gemma-7b-it.json、content/reports/angelika-romanou/paper-include-results.json、content/reports/sunjun-kweon/paper-kormedmcqa.json。
+
 ## 2027-01-01 · 第三阶段 · 合并 Command A+ 的五月版与简称档案
 
 - [Cohere](https://docs.cohere.com/docs/command-a-plus) 明确唯一型号为 command-a-plus-05-2026。[AA](https://artificialanalysis.ai/models/command-a-plus) 与 [Plotly 专项报告](https://plotly.com/blog/cohere-command-a-plus-plotly-data-analytics-bench/) 均确认 5 月 20 日。保留总表冲突日期说明，4 行改用引用最多的 command-a-plus，显示月份，移除重复档案及旧入口。逐值核对 22 条双向索引与出处，未改原分。
