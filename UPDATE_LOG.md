@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 反查 fireworks-ai 报告与模型引用
+
+- 根据历史快照模型和厂商绑定，保留报价、原始提供方及推理强度。
+- 文件：content/reports/fireworks-ai/fireworks-sii-20261230.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 反查 zyphra 报告与模型引用
 
 - 逐语种保留 clean 与 in-the-wild 条件，匹配 MOSS-TTS、Pocket TTS、Gemini 3.8 Flash。
