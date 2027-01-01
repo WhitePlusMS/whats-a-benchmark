@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Kimi 发布图中的编码与幻觉评测对照
+
+- 核对图注和脚注，分别保留 Kimi Code 长程任务及 Hallu 两组配置。未按竞品推测技术条件。
+- 涉及文件：content/reports/moonshot-ai/kimi-k3-1-pro-release-4459a263abe3.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Step 5 与 Meta 的原图模型对照
 
 - 恢复 AutoData 提升分及 PSI 对照。独立标识自测和未确认复测的引用，不把竞品得分改为厂商自测。
