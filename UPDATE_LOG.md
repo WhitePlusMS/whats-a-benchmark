@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 录入 PolyCoder 与 CodeGen2 代码生成结果
+
+- 按论文分开通过率与采样温度。
+- 文件：content/reports/code-lms/polycoder-human-eval.json、content/reports/salesforce/salesforce-codegen2-humaneval.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补充 PaLM 原文表 36 与表 11
 
 - 三个参数规模按样例数区分，保留 55 个值，DROP 重复的 1-shot 不重复计分。
