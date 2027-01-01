@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 修正 BBH 重复统计与原文差异
+
+- 表 3 复用 17 项汇总，保留 PaLM 同名结果 65.2 与 63.3 并分别说明出处。
+- 涉及文件：content/reports/benchmark-authors/paper-big-bench-hard-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 LVBench 六类视频准确率
 
 - 表 3 两个模型各六项，与总体准确率分别展示。
