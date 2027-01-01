@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 samuel-j-paech-eq-bench 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/samuel-j-paech-eq-bench/organizer-longform-writing-results.json、content/reports/scale-ai-prbench/paper-prbench-results.json、content/reports/scale-ai/organizer-rsi-bench-all-45.json、content/reports/surge-ai/organizer-dayjob-finance-results.json、content/reports/surge-ai/paper-dayjob-healthcare-results.json、content/reports/tencent/2607-04884v1-s7-t11-4-1-release.json、content/reports/trainai-by-rws/organizer-rws-mgate-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 rapidata 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
