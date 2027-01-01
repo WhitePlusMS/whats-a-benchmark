@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 CRI 推理档位和区间
+
+- 保留原有快照，新增 CSV 中有原生结果的 300 行与 1030 个置信区间半宽，未生成额外名次。
+- 涉及文件：content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results-20270101.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 GeneBench-Pro 公开预览
 
 - 独立保留十题子集、每题十次和执行框架，仅记录可核实的五项公开汇总。
