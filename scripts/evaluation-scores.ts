@@ -354,7 +354,9 @@ export function projectEvaluationScores(
         const self = batch.source.kind === "vendor" && row.role === "self" &&
           owner === batch.source.publisher;
         const paperBeforeUpload = batch.source.kind === "paper" && weightRecord(participant.releaseUrl);
-        const documented = (self || paperBeforeUpload) && participant.releaseUrl &&
+        const earlyBoard = (batch.source.kind === "organizer" || batch.source.kind === "independent") &&
+          !!batch.notes?.trim() && batch.source.publisher !== owner;
+        const documented = (self || paperBeforeUpload || earlyBoard) && participant.releaseUrl &&
           participant.releaseUrl !== batch.source.url && row.notes?.trim();
         if (!documented) throw new Error(location + ": measurement predates model release");
       }

@@ -63,7 +63,7 @@ function project(data: unknown = table, m: unknown = model) {
     definitions,
   );
 }
-test("提前发表必须有作者自测证据和独立发布入口，第三方不能提前归分", () => {
+test("提前自测须有独立入口，第三方不能只凭同名提前归分", () => {
   const early = { ...source, publishedAt: "2024-02-27" };
   const own = { ...row, rowId: "original", role: "self", notes: "发布前披露。公告明确关联本论文。" };
   const paper = { ...table, source: early, rows: [own] };
@@ -75,6 +75,23 @@ test("提前发表必须有作者自测证据和独立发布入口，第三方�
   assert.throws(() => project({ ...paper, rows: [{ ...own, notes: undefined }] }), /predates/);
   assert.throws(() => project(paper, { ...model, releaseUrl: early.url }), /predates/);
   assert.throws(() => project({ ...paper, source: { ...early, kind: "independent" }, rows: [row] }), /predates/);
+});
+test("主办方和独立榜单可记录有双重说明的提前评测，不改变发布日期", () => {
+  for (const kind of ["organizer", "independent"]) {
+    const measured = { ...row, notes: "原表 Model，提前评测。" };
+    const board = {
+      ...table,
+      source: { ...source, kind, publisher: "Board", publishedAt: "2024-02-27" },
+      notes: "榜单更新记录明确给出该版本及提供方。",
+      rows: [measured],
+    };
+    const participant = project(board).byModel.get("m")!.rows[0].subject;
+    assert.ok(participant.kind === "model");
+    assert.equal(participant.releaseDate, model.releaseDate);
+    assert.throws(() => project({ ...board, notes: undefined }), /predates/);
+    assert.throws(() => project({ ...board, rows: [row] }), /predates/);
+    assert.throws(() => project(board, { ...model, releaseUrl: source.url }), /predates/);
+  }
 });
 test("归档日期区分评测记录和模型权重", () => {
   const dataset = "https://huggingface.co/datasets/lab/eval/commit/" + "a".repeat(40);
@@ -624,7 +641,10 @@ test("preserves reported values and omits cards without score data", async () =>
       if (row.subject.kind !== "model") continue;
       if (row.subject.releaseDate && batch.source.publishedAt &&
           batch.source.publishedAt < row.subject.releaseDate) {
-        if (batch.source.kind === "paper") {
+        if (batch.source.kind === "organizer" || batch.source.kind === "independent") {
+          assert.notEqual(batch.source.publisher, row.subject.provider);
+          assert.ok(batch.notes?.trim(), row.id);
+        } else if (batch.source.kind === "paper") {
           assert.ok(weightRecord(row.subject.releaseUrl), row.id);
         } else {
           assert.equal(batch.source.kind, "vendor");
