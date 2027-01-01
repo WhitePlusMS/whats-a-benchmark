@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 GPT-4 技术报告表 2
+
+- 按论文初版逐项核对七组指标、基线、示例数及 GSM8K 训练集说明。
+- 文件：content/reports/openai/openai-gpt-four-technical-report.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Grok 4 与 Fast 发布数据
 
 - 区分 Heavy、Python 和联网工具。Fast 表按原文记录 Jan-May 范围，未推断日期。
