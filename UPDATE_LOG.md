@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Qwen1.5、Qwen2 和 Omni 评测
+
+- 核对发布时的原表，分清基础与指令版本。LiveCodeBench v1 未确认 pass@1，不录入该指标。
+- 文件：content/reports/qwen/qwen15-base.json、content/reports/qwen/qwen2-small-release.json、content/reports/qwen/qwen25-omni-3b-release.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Mi:dm K 3.0 Pro 上线日
 
 - KT Token Factory 型号页 출시일 明示 2026-10-29。使用发行方日期，排除评测截点 11 月 30 日和论文时间。
