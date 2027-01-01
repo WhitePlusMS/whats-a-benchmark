@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 B3 附录词元数与 DeepSecBench 官方汇总列
+
+- B3 第四表 19 项中保留一处 N/A。DeepSecBench 逐项对齐 63 个框架和分数，再补 2 项与首发不同的榜内配置，恢复原榜统计列。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/b3-agent-security/benchmark.json、content/benchmarks/b3-agent-security/review.json、content/benchmarks/deepsecbench/benchmark.json、content/benchmarks/deepsecbench/review.json、content/reports/lakera-ai-uk-ai-safety-institute-uk-aisi/organizer-b3-agent-security-results.json、content/reports/vercel/organizer-deepsecbench-board.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 逐份校验 Yi 详情的成绩来源
 
 - Yi-1.5-6B 新增 SuperGPQA 20 个成绩值，分别断言三份报告的 6、7、20 条来源链接，保留原 GSM8K 单元格跳转检查。
