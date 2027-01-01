@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 GPQA 各题集准确率与弃答率
+
+- 按原文补 Main、Diamond、Extended 对应弃答率及两个题集准确率，搜索回退设置只录明示准确率。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/gpqa/benchmark.json、content/benchmarks/gpqa/review.json、content/benchmarks/gpqa-diamond/benchmark.json、content/benchmarks/gpqa-diamond/review.json、content/reports/david-rein/paper-gpqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 ARC 双题集及推理和阅读理解基线
 
 - ARC 两卡原文表 6 各九项并列答案计分设置，ANLI 表 4 和 DROP 表 4 按原列补录，DROP 区分词元 F1。
