@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 补录九月版 Astra for Law 私有验证成绩
+
+- 9 月 17 日原文中 200 题整体正确性 54.0% 与 38.7%，保留最高推理档和搜索差异；原公开榜 all-pass 仍是主指标。
+- 文件：content/benchmarks/legal-research-vals/benchmark.json、content/reports/openai/openai-astra-for-law-validation.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 还原豆包 Turbo 三项原榜引用
 
 - 逐条比对 Epoch 下载表版本、日期、运行 ID、均值和标准误。火山文档 https://docs.volcengine.com/docs/lake-ai-service/fine-understanding-of-video?lang=en 对应 260628；保留原名和 high 条件。
