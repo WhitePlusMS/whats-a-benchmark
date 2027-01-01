@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 同报告复用保留角色并区分 MMLU 提示图签
+
+- 修复 ERQA 表 1 五项回放的自测和复测标记。MMLU 与 Pro 同模型不同提示在图签区分，测试覆盖两类情形。
+- 涉及文件：scripts/evaluation-scores.ts、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 同步 NL2Repo 主表与厂商来源的浏览器回归
 
 - 默认主指标在首页与详情均应出现 12 个论文结果；显式切换至厂商指标后继续逐表断言行数和链接。

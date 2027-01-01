@@ -143,7 +143,7 @@ export function task(row: Row) {
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
-  if (row.benchmarkId === "big-bench-hard" ||
+  if (["big-bench-hard", "mmlu", "mmlu-pro"].includes(row.benchmarkId) ||
       (row.benchmarkId === "fleurs" && row.metricId === "retrievalPrecisionAt1"))
     return [row.subject.name, configuration].filter(Boolean).join(" · ");
   if (["terminal-bench-2", "terminal-bench-2-1", "terminal-bench-4", "swe-bench-verified", "swe-bench-pro", "deep-swe-v1-1"].includes(row.benchmarkId))

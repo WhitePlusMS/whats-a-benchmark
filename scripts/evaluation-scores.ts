@@ -575,12 +575,15 @@ export function projectEvaluationScores(
         )
       )
         throw fail;
-      // 本表只复用分值。名次、误差、票数和原表备注不传播。
+      // 同报告复用保留测量角色。名次、误差、票数和原表备注不传播。
       list.push({
         id: target.id + "/reuse/" + original.id,
         benchmarkId: target.benchmarkId,
         batchId: target.id,
         subject: original.subject,
+        ...(source.reportId && source.reportId === target.reportId && original.role
+          ? { role: original.role }
+          : {}),
         metricId: ref.metric,
         metricName: original.metricName,
         unit: original.unit,

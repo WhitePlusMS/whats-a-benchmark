@@ -618,6 +618,16 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(new Set(cortexa.map(r => JSON.stringify(r.conditions?.configuration))).size, 2);
   assert.ok(cortexa.every(r => r.conditions?.configuration?.some(c => c.includes("meta-llama/Llama-3.3-70B-Instruct"))));
   for (const rows of [skywork, cortexa]) assert.equal(new Set(rows.map(displayName)).size, 2);
+  const erqa = byBenchmark.get("erqa")!.replays!.filter(row =>
+    row.batchId === "paper-erqa-results-table-1");
+  assert.deepEqual(erqa.map(row => row.role).sort(), ["retest", "retest", "retest", "self", "self"]);
+  for (const id of ["mmlu", "mmlu-pro"]) {
+    const modes = byBenchmark.get(id)!.rows.filter(r =>
+      r.batchId.startsWith("paper-mmlu-pro-original-results") &&
+      r.conditions?.configuration?.some(c => c === "Direct Answer" || c === "CoT"));
+    assert.ok(modes.length >= 5);
+    for (const r of modes) assert.ok(displayName(r).includes(r.conditions!.configuration![0]));
+  }
   const prompts = byBenchmark.get("big-bench-hard")!.rows.filter(r =>
     r.subject.name === "PaLM 540B" && r.conditions?.subset === "All" && [52.3, 65.2].includes(r.value));
   assert.equal(new Set(prompts.map(displayName)).size, 2);
