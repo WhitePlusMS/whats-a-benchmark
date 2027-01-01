@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Grok 4 与 Fast 发布数据
+
+- 区分 Heavy、Python 和联网工具。Fast 表按原文记录 Jan-May 范围，未推断日期。
+- 文件：content/reports/xai/xai-grok-4-fast-launch.json、content/reports/xai/xai-grok-4-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Grok 3 与 Mini 的思考及非思考表
 
 - Score 与 cons@64 单列，不把无统计量的 LCB 映射到 pass@1。
