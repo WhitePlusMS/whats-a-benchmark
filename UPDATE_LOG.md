@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MCP Atlas 两份题集并回归多榜展示
+
+- 完整题集 37 行和公开 500 题 20 行单独收录。回归历史榜、当前框架九个分组、终端任务、SWE 提交运行 ID 和 LiveCodeBench 难度顺序，成绩测试 44 项通过。
+- 涉及文件：content/reports/scale-ai/organizer-mcp-atlas-leaderboard-2027-01-01.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Toolathlon Verified 主办方五列指标
 
 - 主榜 25 行，按原文记录误差，缺报留空。保留交互轮数和工具调用数原顺序，不以轮数判断能力。

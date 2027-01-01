@@ -580,7 +580,7 @@ test("preserves reported values and omits cards without score data", async () =>
   );
   const runs = byBenchmark
     .get("swe-bench-verified")!
-    .rows.filter((r) => r.runId);
+    .rows.filter((r) => r.runId && r.metricId === "epochMean");
   assert.deepEqual(
     runs.map((r) => [r.runId, r.metricId, r.value]),
     [
@@ -589,6 +589,9 @@ test("preserves reported values and omits cards without score data", async () =>
     ],
   );
   assert.ok(runs.every((r) => r.notes?.includes("运行 ID " + r.runId)));
+  const verified = byBenchmark.get("swe-bench-verified")!.rows.filter(r => r.batchId.startsWith("organizer-swe-bench-verified-2026-12-31"));
+  assert.equal(verified.filter(r => r.metricId === "resolution").length, 177);
+  assert.equal(new Set(verified.flatMap(r => r.runId ? [r.runId] : [])).size, 6);
   assert.equal(byBenchmark.get("aider-polyglot")?.primaryMetricId, "accuracy");
   assert.equal(byBenchmark.get("fleurs")?.primaryMetricId, "wer");
   const retrieval = byBenchmark.get("rteb")!;
@@ -750,7 +753,7 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.equal(entries.find(r => r.subject.kind === "model" && r.subject.modelId === "o4-mini")?.value, expected);
     assert.deepEqual(subsetOptions(entries), []);
   }
-  assert.deepEqual(subsetOptions(rowsFor(pro, "pass@1")), ["Hard", "Medium", "Easy"]);
+  assert.deepEqual(subsetOptions(pro.rows.filter(r => r.metricId === "pass@1")), ["Hard", "Medium", "Easy"]);
   assert.equal(inSubset(rowsFor(pro, "pass@1"), "Hard").length, 20);
   for (const [id, metric, count] of [
     ["memoryarena", "sr", 12],
@@ -769,7 +772,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
-    ["mcp-atlas", "successRate", 46],
+    ["mcp-atlas", "successRate", 103],
     ["pipecat-stt-benchmark", "semanticWerMean", 27],
     ["libero", "average", 7],
   ] as const) {
@@ -1003,7 +1006,7 @@ test("preserves reported values and omits cards without score data", async () =>
       .rows.filter((r) =>
         id === "mathvision"
           ? r.batchId === "qwen3-5-397b-a17b-mathvision"
-          : r.conditions?.effort === "high",
+          : r.conditions?.effort === "high" && !r.batchId.startsWith("harness-0127-"),
       );
     assert.equal(
       new Set(rows.map((r) => r.comparisonGroup)).size,
@@ -1017,7 +1020,13 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(paper).map(key => inSubset(paper, key).length), [9, 12]);
   assert.equal(clinseek.rows.filter(r => r.batchId === "google-medgemma-2-clinseek-bench").length, 4);
   const tb4 = byBenchmark.get("terminal-bench-4")!;
-  const original = tb4.rows.filter(r => tb4.batches[r.batchId].source.kind === "organizer");
+  const original = tb4.rows.filter(r => r.batchId === "tb40-max-original");
+  const current = tb4.rows.filter(r => r.batchId === "organizer-terminal-bench-4-leaderboard-2027-01-01");
+  assert.equal(current.filter(r => r.metricId === "resolution").length, 57);
+  assert.equal(current.filter(r => r.metricId === "tokens").length, 57);
+  const full = byBenchmark.get("harness-leaderboard")!.rows.filter(r => r.batchId.startsWith("harness-0127-"));
+  assert.equal(new Set(full.map(r => r.batchId)).size, 9);
+  assert.equal(full.filter(r => r.metricId === "score").length, 253);
   const tb41 = byBenchmark.get("terminal-bench-4-1")!;
   const regraded = tb41.rows.filter(r => tb41.batches[r.batchId].source.kind === "organizer");
   const ds41 = tb41.rows.filter(r => tb41.batches[r.batchId].source.publisher === "DeepSeek");
