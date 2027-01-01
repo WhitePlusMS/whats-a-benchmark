@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 DiffusionGemma 与 Gemma 4 IT 发布成绩
+
+- 按原发布表区分工具和题集，保留原始对照。
+- 文件：content/reports/google/diffusiongemma-26b-a4b-it-benchmarks.json、content/reports/google/gemma-4-12b-it-benchmarks.json、content/reports/google/gemma-4-31b-it-benchmarks.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Kimi Linear 与 K2 0905
 
 - 核对配置及误差，按脚注区别复测和转引。
