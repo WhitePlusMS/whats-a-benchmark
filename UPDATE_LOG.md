@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 PushT 两张原表并标出 LeRobot 复测
+
+- 论文表 1、2 补 18 项。模型卡 Theirs 采用原仓库权重，由 LeRobot 复测，记录证据及团队。
+- 涉及文件：content/reports/cheng-chi/paper-diffusion-policy-pusht.json、content/reports/hugging-face/vendor-pusht-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 校正 RoboCasa365 基础策略归属
 
 - 按正文 4.2 节，表 2 起默认策略是 GR00T N1.5。保留表 1 四种方法各自标识。
