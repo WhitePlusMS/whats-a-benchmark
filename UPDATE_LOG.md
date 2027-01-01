@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 ClinicalCamel 论文时间与成绩
+
+- 论文 v2 早于上传记录，保留原始指标及版本来源。
+- 文件：content/models/wanglab/clinicalcamel-70b.json、content/reports/wanglab/clinicalcamel-70b-paper-v2.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 区分文档记录与评测归档日
 
 - 目录和详情共用日期说明，避免将 Inworld、Sonar 的文档提及或 Smart Turn 测试日解读为首发，不改变提前披露校验。
