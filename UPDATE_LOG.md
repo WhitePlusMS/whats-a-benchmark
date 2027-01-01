@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 DeepSeek V2.5 两次更新与 Ring 推理档
+
+- 分别记录两次模型更新的可核对成绩和不同推理条件。
+- 文件：content/reports/deepseek/deepseek-v25-0905-release.json、content/reports/deepseek/deepseek-v25-1210-release.json、content/reports/inclusionai/ring-26-1t-effort.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Inkling 与 Beam 发布表
 
 - 按首次披露补入自测和对照，分开预览型号，未重复统计多模态摘要。
