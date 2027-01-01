@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 消除 Mistral 跨版误关联并标明原始表方向
+
+- 正式版经追加训练，不能回填到较早的 KORA 榜。保留原表名称、61 分及名次。补 RoboPoint 早期论文与权重同版依据，Hermes 三张表恢复模型横排。
+- 文件：content/models/mistral/mistral-large-4.json、content/reports/kora/organizer-kora-v2-results.json、content/reports/university-of-washington-nvidia-robopoint/paper-where2place-results.json、content/reports/nous-research/nous-hermes-3-technical-report.json、content/reports/nous-research/nous-hermes-4-technical-report.json。
+
 ## 2027-01-01 · 第三阶段 · 按发布日志和原文索引核实 Jamba 与 Command R（1 项）
 
 - AI21 日志明确同时列出两个尺寸和 7 月 3 日，早于社媒通知。Cohere 原文链接现重定向，使用官方博客索引中 Command R: Retrieval-Augmented Generation at Production Scale 的 3 月 11 日。
