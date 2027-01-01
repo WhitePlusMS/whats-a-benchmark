@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实Google、DeepSeek、Meta模型公开记录（36 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/deepseek/deepseek-llm-67b-chat.json、content/models/deepseek/deepseek-r1-distill-llama-70b.json、content/models/deepseek/deepseek-r1-distill-llama-8b.json、content/models/deepseek/deepseek-r1-distill-qwen-1-5b.json、content/models/deepseek/deepseek-r1-distill-qwen-14b.json、content/models/deepseek/deepseek-r1-distill-qwen-7b.json、content/models/deepseek/deepseek-v2-5-1210.json、content/models/deepseek/deepseek-v3-1-terminus.json、content/models/deepseek/deepseek-v3-2-exp.json、content/models/deepseek/deepseek-v3-2-speciale.json、content/models/google/diffusiongemma-26b-a4b-it.json、content/models/google/flan-t5-xl.json、content/models/google/flan-t5-xxl.json、content/models/google/gemma-1-1-2b-it.json、content/models/google/gemma-1-1-7b-it.json、content/models/google/gemma-2-27b-it.json、content/models/google/gemma-2-2b-it.json、content/models/google/gemma-2-9b-it.json、content/models/google/gemma-2-9b.json、content/models/google/gemma-2b-it.json、content/models/google/gemma-3-1b-it.json、content/models/google/gemma-3-270m.json、content/models/google/gemma-3-4b-it.json、content/models/google/gemma-3n-e2b-it.json、content/models/google/gemma-3n-e4b-it.json、content/models/google/gemma-4-12b-it.json、content/models/google/gemma-4-31b-it.json、content/models/google/timesfm-2-5-200m-pytorch.json、content/models/google/tipsv2-g14.json、content/models/google/tipsv2-l14.json、content/models/meta/codellama-34b-instruct-hf.json、content/models/meta/llama-3-1-70b.json、content/models/meta/mms-1b-all.json、content/models/meta/muse-glimmer-30b.json、content/models/meta/seamless-m4t-v2-large.json、content/models/meta/seamless-streaming.json。
+
 ## 2027-01-01 · 第三阶段 · 核实Qwen模型公开记录（33 项）
 
 - 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
