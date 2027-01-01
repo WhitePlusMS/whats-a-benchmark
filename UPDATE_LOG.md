@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录 MMS 在 FLEURS 的分语言错误率
+
+- content/reports/meta/meta-mms-fleurs-54.json 对照表 A1 与 A2，保留 54 语种 540 项及去重后的 16 项。L-1107 的语言适配器与 Dense 分开，Whisper 作为对照。两表互换的 dev/test 项不录。
+- content/benchmarks/fleurs/benchmark.json 将 CER 单位改为 error-percent。插入错误可能令字错率超过 100%，原值如 128.9 保留。
+- 已通过内容校验与生成，按完整成绩键对照评测及模型反向索引，原有数值不变。
+
 ## 2027-01-01 · 第二阶段 · 补齐 Cohere 双向翻译和语言分项
 
 - content/reports/cohere/aya-23-flores.json 录入表 7 七行 FLORES-200 双向 spBLEU 14 个值，语言数注记不一致，不自行补数。2603-11510v1-s5-t4-release.json 对照 Tiny Aya 表 4、5、22，补 INCLUDE 6 值及 WMT24++ 十个模型的汇总和 55 个目标语言地区，保留标准差、译向、单位和作者复测依据。
