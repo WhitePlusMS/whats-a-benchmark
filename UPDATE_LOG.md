@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录翻译、长文本嵌入及代码语言分项
+
+- content/reports/unbabel/tower-plus-translation.json 补 IFEval 和 WMT24++，945 值。语言地区只按实际列，Qwen 均值冲突的三格留空。
+- content/benchmarks/longembed/benchmark.json 为 Needle 和 Passkey 单列 nDCG@10，避免与 Acc@1 混用。content/reports/jina-ai/jina-embeddings-v4-longembed.json 补表 A13 共 70 值。content/reports/mteb-mmteb/organizer-mteb-code-results.json 补表 19 十个模型七种语言共 70 值。
+- 生成后按 ID 核对所有变更报告的评测和已绑定模型索引，存量分值未改。
+
 ## 2027-01-01 · 第二阶段 · 补齐 MAEB 任务与原榜音频名次
 
 - content/benchmarks/maeb/benchmark.json 增加音频名次、分类均分及任务指标。content/reports/maeb-mteb/organizer-maeb-results.json 按表 2 追加 321 个已披露值，附录 E 对照表 3、4 的勾选范围保留 30 项任务，共 10090 个分项值。相同英语 MInDS14 仅保留一份，分开语言、任务和方向，排除 MAEB+ 独有任务。
