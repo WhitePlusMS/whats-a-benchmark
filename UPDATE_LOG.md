@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 arena 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/arena/arena-webdev-20261228.json、content/reports/arena/organizer-arena-agent-results.json、content/reports/arena/organizer-arena-search-results.json、content/reports/artificial-analysis/aa-gpt-61-sol.json、content/reports/artificial-analysis/independent-aa-multilingual-index-results.json、content/reports/artificial-analysis/independent-artificial-analysis-coding-agent-index-v2-1-results.json、content/reports/artificial-analysis/independent-global-mmlu-lite-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 anthropic 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
