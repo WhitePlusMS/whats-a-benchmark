@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 e5-v 等 4 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/royokong/e5-v.json、content/models/shlv/audiojev.json、content/models/topdu/unirec-0-1b.json、content/models/wangyueqian/mmduet2.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 mimo-vl-7b-rl 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
