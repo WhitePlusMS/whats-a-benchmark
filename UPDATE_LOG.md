@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4.5 两份发布图
+
+- 保留测试域和工具差异，避免重复统计系统卡已有的终端成绩。
+- 文件：content/reports/anthropic/anthropic-claude-opus-4-5-launch.json、content/reports/anthropic/anthropic-claude-sonnet-4-5-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4 与 4.1 原图
 
 - 标准结果与并行推理分列，旧终端任务未映射到 2.0。
