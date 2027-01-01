@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 ProactiveVideoQA 三个权重下的任务结果
+
+- 校验表 3 的 WEB 12 个原值，补 144 个原表值，分开人类参考和模型分组。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/proactivevideoqa/benchmark.json、content/benchmarks/proactivevideoqa/review.json、content/reports/yueqian-wang/paper-proactivevideoqa-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补三张智能体表的共同推理设置
 
 - 按论文实验条件记录 gpt-5.6-sol 的 medium 档和每例一次，与同一报告既有条件一致。
