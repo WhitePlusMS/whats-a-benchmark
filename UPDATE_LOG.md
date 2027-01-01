@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 分清 Skywork 微调模型和 CORTEXA 组合
+
+- 独立审查第 2 组：按 Skywork 官方卡与 6 月 16 日模型说明补档，38 和 47 两条归还微调模型，标注 OpenHands 和 Bo8。结构化 CORTEXA 与 devlo 模型配置，只保留 Solver 同条件独立提交号。双向检索图签显示方向，编码榜图签同时显示框架和强度。
+- 涉及文件：content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json、content/models/skywork/skywork-swe-32b.json、src/preview/scoreTasks.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补回 OCR 对照位置和 IBM 文档表分项
 
 - OCR 表 3、5、7、8 使用 63 次引用还原 9 个复用行。IBM 表 8 的五个新分项按两张卡单列，原有内容分不重复，表 9 按训练阶段标记并复用主表。
