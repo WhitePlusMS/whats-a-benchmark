@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对三份 Nemotron 模型卡
+
+- 仅录入型号和指标可确认的成绩，保留原表条件。
+- 文件：content/reports/nvidia/release-nemotron-cascade-2-30b-a3b.json、content/reports/nvidia/release-nvidia-nemotron-3-nano-4b-bf16.json、content/reports/nvidia/release-nvidia-nemotron-nano-9b-v2.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 LongCat、Phi、Mistral 与 GPT4All
 
 - 按原文匹配指标及对照列，仅原始测试进入实测索引。
