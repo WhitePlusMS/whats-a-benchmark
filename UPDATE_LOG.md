@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 分开记录 K2 Horizon 首发与后续更新
+
+- 新增 4 份报告、10 表、190 个成绩值。保留纠偏前后原值和六个尺寸的证据，明确区分自测和对照。
+- 文件：content/reports/ifm/ifm-k2-horizon-3-7b-update.json、content/reports/ifm/ifm-k2-horizon-32b-update.json、content/reports/ifm/ifm-k2-horizon-7b-update.json、content/reports/ifm/ifm-k2-horizon.json。
+
 ## 2027-01-01 · 第三阶段 · 核实 Granite 3.0 至 4.2 原始报告
 
 - 新增 7 份报告、10 表、431 个成绩值。按原表分自测和复测，3.0 采用论文尺寸标注，4.2 的 BFCL 记录模型卡原值并注释博客差异。
