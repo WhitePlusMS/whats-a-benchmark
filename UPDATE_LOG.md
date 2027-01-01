@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核 scale-ai 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/scale-ai/organizer-swe-atlas-refactoring-paper-rf.json、content/reports/skillsbench-team-benchflow/organizer-skillsbench-1-1-leaderboard.json、content/reports/svgbench-ai/organizer-svgbench-results.json、content/reports/tencent/youtu-parsing-omni-paper.json、content/reports/tencent/youtu-parsing-paper.json、content/reports/tianbao-xie/paper-osworld.json、content/reports/vals-ai/organizer-vals-index-v2-3-results.json、content/reports/yiheng-lyu/paper-codeactionbench-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核 qwen 等报告的公开型号
 
 - 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
