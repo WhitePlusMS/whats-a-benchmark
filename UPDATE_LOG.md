@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 R1 蒸馏与 MiniMax M1 原表
+
+- 按技术报告逐行补录，区分上下文预算及同表对照。
+- 文件：content/reports/deepseek/2501-12948v1-release.json、content/reports/minimax/minimax-m1-technical-report.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Liquid Thinking 与 DBRX Instruct
 
 - 以发布模型卡核对版本、题集与对照行。
