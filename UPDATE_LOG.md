@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Omni Extract 与 PureDocBench 原始分项
+
+- 前者补精确率、召回率、覆盖率，后者按表 2 补三个赛道对应分项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/omni-extract-bench/benchmark.json、content/benchmarks/omni-extract-bench/review.json、content/benchmarks/puredocbench/benchmark.json、content/benchmarks/puredocbench/review.json、content/reports/datalab/organizer-omni-extract-bench-results.json、content/reports/zhiheng-li/paper-puredocbench.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 CritPt 论文运行配置
 
 - 表 3 按表 2 的运行设置记录 12 个条件，区分挑战和检查点成绩。
