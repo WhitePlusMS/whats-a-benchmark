@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 保留 Voice Arena 新旧听写快照
+
+- 按官网公开 150 条的同一范围分开两次观察，新增 26 行三列、原名次及带哈希的站点资源出处。旧快照不改写。
+- 涉及文件：content/reports/voice-arena/organizer-voice-arena-dictation-bench-results-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 锁定 CoffeeBench 误差和 IMO 运行次数
 
 - 按 mini-SWE-agent 和推理档检验两项均值及误差。逐指标验证 IMO 主表有两行单次、十一行八次运行。
