@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 恢复 HotpotQA 基线与多配置标识
+
+- 两列按原表位置引用基线。补消融、工具和 ARC 档位标签，分开 MedMCQA 分科结果与原三组框架，回归 8 个消融位置及 20 个学科测试值。
+- 涉及文件：content/reports/hotpotqa-carnegie-mellon-stanford-universit-de-mon/organizer-hotpotqa-paper-v1.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Arena-Hard 三组原榜并去除 HLE 纯文本重复记录
 
 - 固定提交的三组 28 行，截断区间不推算；HLE 两组脚注结果仅在纯文本表计分。

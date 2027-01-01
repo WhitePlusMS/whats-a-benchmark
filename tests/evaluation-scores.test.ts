@@ -628,6 +628,12 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.equal(rows.length, count, id);
     assert.equal(new Set(rows.map(displayName)).size, count, id);
   }
+  const hotpot = byBenchmark.get("hotpotqa")!;
+  for (const metric of ["answerEM", "answerF1"]) {
+    const rows = [...hotpot.rows, ...hotpot.replays ?? []].filter(r =>
+      r.batchId === "organizer-hotpotqa-paper-v1-ablation" && r.metricId === metric);
+    assert.equal(new Set(rows.map(displayName)).size, 8);
+  }
   const erqa = byBenchmark.get("erqa")!.replays!.filter(row =>
     row.batchId === "paper-erqa-results-table-1");
   assert.deepEqual(erqa.map(row => row.role).sort(), ["retest", "retest", "retest", "self", "self"]);
@@ -862,7 +868,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["embodied-first-exam", [3, 3, 1]],
     ["finch-finworkbench", [2, 2]],
     ["hiddenbench", [5, 5, 5, 5, 5]],
-    ["medmcqa", [4, 4, 4]],
+    ["medmcqa", [20, 4, 4, 4]],
     ["online-mind2web", [16, 6, 6, 6, 6]],
     ["rtaste", [6, 6]],
     ["strable", [10, 10, 10]],

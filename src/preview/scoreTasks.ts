@@ -50,9 +50,10 @@ export function task(row: Row) {
     case "online-mind2web":
     case "webvoyager":
       return c?.judge ?? "";
+    case "medmcqa":
+      return c?.framework ?? (subset ? "分学科" : "");
     case "clinseek-bench":
     case "embodied-first-exam":
-    case "medmcqa":
     case "physical-engineerings-last-exam":
     case "rtaste":
     case "workbuddy-bench-office":
@@ -143,6 +144,14 @@ export function task(row: Row) {
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
+  if (row.benchmarkId === "medmcqa" && subset) return subset;
+  if (row.benchmarkId === "hotpotqa" && (row.replay?.label || configuration))
+    return row.replay?.label ?? configuration!;
+  if (["arc-agi-2", "arc-agi-3", "critpt"].includes(row.benchmarkId)) {
+    const { effort, tools } = row.conditions ?? {};
+    return [row.subject.name, effort, tools && (tools.join(" + ") || "无工具")]
+      .filter(Boolean).join(" · ");
+  }
   if (row.benchmarkId === "or-bench" && configuration)
     return [row.subject.name, configuration.replace("temperature ", "T=")].join(" · ");
   if (row.benchmarkId === "ifbench" && configuration)
