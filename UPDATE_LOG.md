@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 分版录入 Terminal-Bench 2.1 与 4.0 的官方榜
+
+- 以版本 API 分别导入 22、57 行，保留 Agent、effort、名次、解决率与原报区间半宽、费用和 token，2.1 另有奖励漏洞比例。4.1 复评分开。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/terminal-bench-2-1/benchmark.json、content/benchmarks/terminal-bench-2-1/review.json、content/benchmarks/terminal-bench-4/benchmark.json、content/benchmarks/terminal-bench-4/review.json、content/reports/terminal-bench/organizer-terminal-bench-2-1-leaderboard-2027-01-01.json、content/reports/terminal-bench/organizer-terminal-bench-4-leaderboard-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 区分 DeepSWE 统一框架与厂商择优披露
 
 - 公开页 70 个 mini-swe-agent 配置补 350 个值。首页以统一 pass@1 为主，保留置信区间、题数差异与厂商两框架择优指标。
