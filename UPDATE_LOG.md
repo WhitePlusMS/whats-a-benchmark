@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 reka-flash-3 至 vibevoice-asr（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/tulu-2-dpo-70b.json、content/models/arcee-ai/trinity-large-preview.json、content/models/arcee-ai/trinity-large-thinking.json、content/models/datadog/toto-open-base-1-0.json、content/models/funaudiollm/sensevoicesmall.json、content/models/hugging-face/smollm2-1-7b-instruct.json、content/models/inclusionai/ring-1t.json、content/models/inclusionai/ring-2-6-1t.json、content/models/inclusionai/ring-flash-2-0.json、content/models/microsoft/vibevoice-1-5b.json、content/models/microsoft/vibevoice-asr.json、content/models/minish-lab/shimmer-multilingual.json、content/models/nexusflow/starling-lm-7b-beta.json、content/models/reka/reka-flash-3.json、content/models/robopoint/robopoint-v1-vicuna-v1-5-13b.json、content/models/rwkv/rwkv-4-raven-14b.json、content/models/salesforce/sov-transcribe-1.json、content/models/sarvam-ai/sarvam-105b.json、content/models/sarvam-ai/sarvam-30b.json、content/models/sarvam-ai/sarvam-m.json、content/models/stability-ai/stablelm-tuned-alpha-7b.json、content/models/tencent/tencent-hy3.json、content/models/tencent/tencent-hy4-flash.json、content/models/together-ai/stripedhyena-nous-7b.json、content/models/trillion-labs/tri-21b-think-preview.json、content/models/trillion-labs/tri-21b-think.json、content/models/uc-berkeley/starling-lm-7b-alpha.json、content/models/upstage/solar-10-7b-instruct-v1-0.json、content/models/upstage/solar-open-100b.json、content/models/upstage/solar-open2-250b.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 nvidia-canary-1b-flash 至 qwen3-coder-30b-a3b-instruct（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
