@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 区分 SWE-bench 补丁应用率和解决率
+
+- 原始论文表 5、6 分三种检索配置补 13 个应用率。保留 GPT-4 随机子集限制。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-bench/benchmark.json、content/reports/carlos-e-jimenez/paper-swe-bench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 MedAgentBench 查询操作及 τ-bench 两领域
 
 - 逐模型对照原表，分别补 24 项，保留原框架和原榜总分。
