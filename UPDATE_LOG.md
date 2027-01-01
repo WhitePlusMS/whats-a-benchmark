@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 a-x-k2 至 ecellm-m（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai21-labs/ai21-jamba-reasoning-3b.json、content/models/bigscience/bloom-3b.json、content/models/cognitive-computations/dolphin-2-2-1-mistral-7b.json、content/models/deep-cogito/cogito-671b-v2-1.json、content/models/deepseek/deepseek-r1-0528-qwen3-8b.json、content/models/hugging-face/distil-whisper-large-v3-5.json、content/models/laion/clip-vit-bigg-14-laion2b-39b-b160k.json、content/models/laion/clip-vit-g-14-laion2b-s12b-b42k.json、content/models/laion/clip-vit-h-14-laion2b-s32b-b79k.json、content/models/laion/clip-vit-l-14-datacomp-xl-s13b-b90k.json、content/models/microsoft/e5-mistral-7b-instruct.json、content/models/minish-lab/blink-multilingual-64m.json、content/models/mistral/devstral-2-123b-instruct-2512.json、content/models/mistral/devstral-small-2-24b-instruct-2512.json、content/models/nexusflow/athene-70b.json、content/models/nexusflow/athene-v2-chat.json、content/models/ninglab/ecellm-l.json、content/models/ninglab/ecellm-m.json、content/models/nous-research/deephermes-3-llama-3-8b-preview.json、content/models/nous-research/deephermes-3-mistral-24b-preview.json、content/models/openai/clip-vit-large-patch14.json、content/models/rednote/dots-mocr.json、content/models/servicenow/apriel-1-5-15b-thinker.json、content/models/servicenow/apriel-1-6-15b-thinker.json、content/models/sk-telecom/a-x-k2.json、content/models/swiss-ai-initiative/apertus-70b-instruct-2509.json、content/models/swiss-ai-initiative/apertus-8b-instruct-2509.json、content/models/tencent/auk.json、content/models/zai/chatglm-6b.json、content/models/zai/chatglm3-6b.json。
+
 ## 2027-01-01 · 第三阶段 · 补齐语音、图像和多语言模型公告日期（42 项）
 
 - 核对官方发布页和首个版本记录。Grok Imagine Image 交叉核对 https://x.ai/news/grok-imagine-api 与 https://github.com/xai-org/xai-sdk-python/commit/9956a81f31529abe5b99985e2b5aa2144045aceb 。不把预览、量化版日期套给原模型。
