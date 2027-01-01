@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 还原 SuperGPQA 及 OR-Bench 的附录分项
+
+- 保留 SuperGPQA 表 12–14，OR-Bench 补分类和温度实验。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/supergpqa/benchmark.json、content/benchmarks/supergpqa/review.json、content/benchmarks/or-bench/benchmark.json、content/benchmarks/or-bench/review.json、content/reports/m-a-p/organizer-supergpqa-v4.json、content/reports/or-bench/paper-or-bench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 IFEval 和 IFBench 论文对照
 
 - 保留 IFEval 两个 API 版本原名与四项指标，IFBench 按训练约束及实验条件分表。
