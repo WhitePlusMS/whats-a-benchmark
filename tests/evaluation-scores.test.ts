@@ -780,7 +780,19 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(new Set(turbo.map(row => row.benchmarkId)), new Set([
     "chess-puzzles", "gpqa-diamond", "simpleqa-verified",
   ]));
-  assert.equal(turbo.filter(row => row.uncertainty !== undefined).length, 3);
+  assert.equal(turbo.filter(row => row.metricId === "epochMean").length, 4);
+  for (const row of turbo) {
+    assert.equal(row.uncertainty !== undefined, row.metricId === "epochMean");
+  }
+  const chess = turbo.filter(row => row.benchmarkId === "chess-puzzles");
+  assert.deepEqual(chess.map(row => row.batchId).sort(), [
+    "epoch-chess-puzzles-chess-puzzles",
+    "epoch-chess-puzzles-chess-puzzles-20270101",
+  ]);
+  for (const row of chess) {
+    assert.equal(row.value, 26);
+    assert.equal(row.uncertainty, 4.40844002276808);
+  }
   const linked = new Set<string>();
   for (const id of files.keys()) assert.ok(byBenchmark.has(id), id);
   for (const [id, { rows, batches, mentions = [] }] of byBenchmark) {
