@@ -39,6 +39,10 @@ export function task(row: Row) {
   const subset = c?.subset ?? "";
   const parts = subset.split(" · ");
   switch (row.benchmarkId) {
+    case "memoryarena":
+      return row.metricId === "sr" ? "" : subset;
+    case "followbench":
+      return configuration?.replace(/^Difficulty level /, "") ?? "平均";
     case "smt-comp":
       return [
         c?.framework,
@@ -132,7 +136,6 @@ export function task(row: Row) {
     case "vidore-v3":
     case "extractbench":
 
-    case "memoryarena":
     case "saas-bench":
     case "libero":
       return "";

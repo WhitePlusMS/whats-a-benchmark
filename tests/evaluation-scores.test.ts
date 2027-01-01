@@ -579,6 +579,20 @@ test("preserves reported values and omits cards without score data", async () =>
     }
     for (const row of [...sheet.rows, ...sheet.replays ?? []]) assert.ok(visible.has(row.id), id + "/" + row.id);
   }
+  const follow = byBenchmark.get("followbench")!;
+  for (const metric of ["hsr", "ssr"]) {
+    const followTables = tablesFor(follow, metric);
+    assert.equal(followTables.length, 7);
+    for (const table of followTables) {
+      assert.equal(table.initial, "平均");
+      assert.deepEqual(table.subsets, ["平均", "L1", "L2", "L3", "L4", "L5"]);
+      for (const option of table.subsets) assert.equal(inSubset(table.rows, option).length, 13);
+    }
+  }
+  const milu = tablesFor(byBenchmark.get("milu")!, "score");
+  assert.equal(milu.length, 45);
+  assert.equal(milu[0].initial, "原表平均");
+  assert.equal(inSubset(milu[0].rows, milu[0].initial).length, 27);
   const coffee = byBenchmark.get("coffeebench")!;
   // 表 2 的均值和标准差曾错位，表 10 的低推理档也需要独立检验。
   for (const [metric, effort, mean, deviation] of [

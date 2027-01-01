@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 分开 FollowBench 的均值与难度并恢复 MILU 总表优先
+
+- 修复第 17 轮指出的混排，补裁判和生成条件。为 7 张表的均值和 L1–L5 各 13 项、MILU 45 表与首屏 27 个均值添加断言。MemoryArena 细分任务单独筛选。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/followbench/benchmark.json、content/benchmarks/followbench/review.json、content/benchmarks/milu/benchmark.json、content/benchmarks/milu/review.json、content/reports/followbench/paper-followbench-results.json、src/preview/scoreTasks.ts、src/preview/scores.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-02 · 成绩完整性核查 · 标注专用智能体的辅助模型
 
 - 第 17 轮复审，按表 13 脚注及辅助模型说明补 EnSI-RAG 与 FrontierAgent 的 Luna 分工，不改变主模型与分数。

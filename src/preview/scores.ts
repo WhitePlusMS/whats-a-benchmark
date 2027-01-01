@@ -90,6 +90,9 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
     if (id === "plotly-dataanalyticsbench-full-20261222" || id === "organizer-frontierrsi-v1-1-results") return -1;
     if (head.seriesId && head.source.kind === "organizer") return -1;
     if (id.endsWith("-codex-agents")) return 5;
+    // 同份论文追加附表后，仍以跨任务的主表为默认入口。
+    if (id === "paper-milu" || id === "paper-mdpbench" || id === "paper-followbench-results" || id === "paper-pope-results")
+      return priority[head.source.kind] - 0.5;
     return priority[head.source.kind];
   }
   return entries.sort((a,b) => order(a) - order(b) || (a.head.seriesId && a.head.seriesId === b.head.seriesId ? (b.head.source.publishedAt ?? b.head.observedAt ?? "").localeCompare(a.head.source.publishedAt ?? a.head.observedAt ?? "") : 0));
