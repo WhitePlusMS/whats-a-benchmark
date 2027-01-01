@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Mi:dm K 3.0 Pro 上线日
+
+- KT Token Factory 型号页 출시일 明示 2026-10-29。使用发行方日期，排除评测截点 11 月 30 日和论文时间。
+- 文件：content/models/korea-telecom/mi-dm-k-3-0-pro.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Higgs STT v2 全量语音评测
 
 - 核对模型卡 model-index 与正文，六个站内任务共七个 WER，区分 AMI IHM 和 LibriSpeech clean/other，不纳入缺少对应卡的 TED-LIUM 或均分。同步 AMI 原表回归。
