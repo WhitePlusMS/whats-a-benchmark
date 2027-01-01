@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补回 OCR 对照位置和 IBM 文档表分项
+
+- OCR 表 3、5、7、8 使用 63 次引用还原 9 个复用行。IBM 表 8 的五个新分项按两张卡单列，原有内容分不重复，表 9 按训练阶段标记并复用主表。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/creative-layouts-ibm/benchmark.json、content/benchmarks/creative-layouts-ibm/review.json、content/benchmarks/doclaynet-v2-ibm/benchmark.json、content/benchmarks/doclaynet-v2-ibm/review.json、content/reports/mingxin-huang/paper-ocr-reasoning.json、content/reports/ibm/2611-37727v1-release.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Harness 0.1.27 综合分与汇总榜
 
 - 复核公开 JSON，补综合分与原榜排名、区间、运行翻转率及调用次数等。9 个配置、6 个按模型合并和 3 个在榜模型汇总共 506 行。保留宏平均与总评分差别，更新版本声明与对应核验事实。
