@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 FinQA 程序准确率与 JudgeBench 四个分项
+
+- 核对两篇论文表 2，补 10 与 44 格。程序直接生成未报程序准确率，保留缺测。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/finqa/benchmark.json、content/benchmarks/judgebench/benchmark.json、content/reports/zhiyu-chen/paper-finqa.json、content/reports/sijun-tan/paper-judgebench.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总 869 张逐卡证据与第 17 至 20 轮独立复审
 
 - 追加来源配对范围、历史快照差异及待核项。无单列复核说明的卡标明原表定位。区分同行数值匹配和逐项复核，校正三份仅核验未修改的 review.json 日志。
