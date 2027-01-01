@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 yi-6b-chat 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/01-ai/yi-6b-chat.json、content/models/aura-team/aura.json、content/models/ai2/olmo-7b-0724-hf.json、content/models/ai2/olmo-7b-0724-instruct-hf.json、content/models/alibaba/gte-base-en-v1-5.json、content/models/alibaba/gte-large-en-v1-5.json、content/models/alibaba/gte-qwen1-5-7b-instruct.json、content/models/alibaba/gte-qwen2-1-5b-instruct.json、content/models/alibaba/z-image-turbo.json、content/models/aria-ui/aria-ui-base.json、content/models/baai/bge-m3.json、content/models/baai/bge-reranker-v2-gemma.json、content/models/baai/bge-reranker-v2-m3.json、content/models/bigcode/santacoder-1-1b.json、content/models/bigcode/starcoder2-3b.json、content/models/bigcode/starcoder2-7b.json、content/models/bigcode/starcoderbase-1b.json、content/models/bigcode/starcoderbase-3b.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 hyff-mat-flash-v1-5 等
 
 - 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
