@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 CLINC150 稀疏场景实验与 3DSRBench 附表
+
+- 补 CLINC150 表 3 的 24 项、3DSRBench 表 2–4 的 160 项，另复用 LLaVA 基线 5 个位置。
+- 涉及文件：content/reports/clinc/paper-clinc150-results.json、content/reports/johns-hopkins-university-ccvl-et-al/3dsr-real-t1.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 SWE-Refactor-Bench 单题费用
 
 - 表 3 按参评对象、执行框架和推理档对齐 26 行，保留原有 52 项，新增 26 个单题成本。
