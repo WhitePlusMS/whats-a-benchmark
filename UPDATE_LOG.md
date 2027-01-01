@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Habitat 3 和 LocoMuJoCo 实验说明
+
+- 补 Habitat 分项成绩和 LocoMuJoCo 两个种子下失败计数的来源说明。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/habitat-3/benchmark.json、content/benchmarks/habitat-3/review.json、content/reports/xavier-puig/paper-habitat-3-results.json、content/reports/firas-al-hafez/paper-locomujoco-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 PushT 两张原表并标出 LeRobot 复测
 
 - 论文表 1、2 补 18 项。模型卡 Theirs 采用原仓库权重，由 LeRobot 复测，记录证据及团队。
