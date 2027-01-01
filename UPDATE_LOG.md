@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Arena-Hard 三组原榜并去除 HLE 纯文本重复记录
+
+- 固定提交的三组 28 行，截断区间不推算；HLE 两组脚注结果仅在纯文本表计分。
+- 涉及文件：content/reports/lmarena/organizer-arena-hard-v2-20250501.json、content/reports/center-for-ai-safety-scale-ai/organizer-hle-paper-v11.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 FACTS Parametric 及 Gemini MRCR v2 分项
 
 - FACTS 表 6 补 15 行各三项，准确率差异保留原文注释。MRCR v2 分开 128k 累计均值与 1M 单点。
