@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MMLU-Pro 直接回答与 ProX 原表回放
+
+- 补五个直接回答与十个 MMLU 对照；ProX 统一 5-shot CoT 条件，表 6 复用 450 个值，逐格对照 1260 项。
+- 涉及文件：content/reports/benchmark-authors/paper-mmlu-pro-original-results.json、content/reports/benchmark-authors/paper-mmlu-prox-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 修正 BBH 重复统计与原文差异
 
 - 表 3 复用 17 项汇总，保留 PaLM 同名结果 65.2 与 63.3 并分别说明出处。
