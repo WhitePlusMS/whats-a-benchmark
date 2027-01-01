@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 Cohere 双向翻译和语言分项
+
+- content/reports/cohere/aya-23-flores.json 录入表 7 七行 FLORES-200 双向 spBLEU 14 个值，语言数注记不一致，不自行补数。2603-11510v1-s5-t4-release.json 对照 Tiny Aya 表 4、5、22，补 INCLUDE 6 值及 WMT24++ 十个模型的汇总和 55 个目标语言地区，保留标准差、译向、单位和作者复测依据。
+- 已通过内容校验与生成，按完整成绩键对照评测及模型反向索引，原有数值不变。
+
 ## 2027-01-01 · 第二阶段 · 将原表中可核实的 31 行关联到 16 个模型
 
 - 逐项对照 Arena 固定版 parquet、Artificial Analysis、Fireworks、原作者论文及官方发布材料，核实名字、厂商、版本与时间。31 行共 62 值从原名关联到准确 modelId。Wan 2.7、2.6 Image 的机构据原表为 Alibaba，2.6 无 Image 的独立条目不合并。OpenDecisions 论文直接引用 pplx-decider-v1.3 权重。保留原名、所有测量、角色和行 ID，对照不计实测。
