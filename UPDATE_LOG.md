@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补齐三份 OCR 论文的语言及任务分项
+
+- OCRBench v2 附录表 10–13 分组，ThaiOCRBench 补 22 行十三分项和工具披露的六格，CMLOCRBench 补两项自测的八种语言。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ocrbench-v2/benchmark.json、content/benchmarks/ocrbench-v2/review.json、content/benchmarks/thaiocrbench/benchmark.json、content/benchmarks/thaiocrbench/review.json、content/benchmarks/cmlocrbench/benchmark.json、content/benchmarks/cmlocrbench/review.json、content/reports/ling-fu/paper-ocrbench-v2-results.json、content/reports/surapon-nonesung/paper-thaiocrbench-results.json、content/reports/baidu/paper-cmlocrbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 τ² 原始提交库的五项自定义运行
 
 - 固定提交 9826b62 的 16 个历史和 35 个当前文本目录逐一排查；加入 Entroprism 四条和 rapidchat 一条，共 20 个 pass 指标。按领域、框架、模拟器分开。未并入语音、Banking 或早期 τ-bench。
