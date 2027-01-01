@@ -81,6 +81,7 @@ test("归档日期区分评测记录和模型权重", () => {
   assert.equal(modelDateLabel(dataset), "评测数据提交");
   assert.equal(weightRecord(dataset), undefined);
   assert.equal(modelDateLabel("https://www.vals.ai/models/example"), "榜单记录");
+  assert.equal(modelDateLabel("https://matbench-discovery.materialsproject.org/models/mace-mp-0"), "榜单记录");
   assert.equal(modelDateLabel("https://www.vals.ai/benchmarks/example"), undefined);
 });
 test("只有固定版论文链接标注论文公开，不豁免早于论文的实测", () => {

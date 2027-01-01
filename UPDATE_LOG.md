@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 标明 Matbench 模型页的榜单归档日期
+
+- 模型目录与详情共用来源标签，Added 表示榜单收录，不表示权重首发。
+- 文件：scripts/evaluation-scores.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 模型日期归档 · 补齐第三阶段最后三款模型日期
 
 - KT 使用论文 v1 2026-03-19，Jev 使用 TypeSafe 评测提交 2026-09-29，Astra 使用 Vals 模型页 2026-12-17。版本依据 https://openai.com/index/astra-for-law/ ，该页旧文章日期不用于 6.3。原始身份链接 https://ax.kt.com/ax/solution/midm-k-2-5-pro 与 https://github.com/typesafe-docs/typesafeai/blob/main/docs/12-models.md 。只影响模型归档、列表排序及来源链接，成绩日期不变。

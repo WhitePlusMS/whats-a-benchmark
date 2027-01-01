@@ -150,7 +150,7 @@ export function modelDateLabel(url?: string) {
     return "论文公开";
   if (url && /^https:\/\/huggingface\.co\/datasets\/[^/]+\/[^/]+\/commit\/[a-f0-9]{40}$/.test(url))
     return "评测数据提交";
-  if (url && /^https:\/\/(?:www\.)?vals\.ai\/models\/[^/]+/.test(url))
+  if (url && /^https:\/\/(?:(?:www\.)?vals\.ai|matbench-discovery\.materialsproject\.org)\/models\/[^/]+/.test(url))
     return "榜单记录";
   return weightRecord(url);
 }
