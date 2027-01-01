@@ -719,8 +719,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 243],
-    ["mbpp", "pass@1", 160],
+    ["human-eval", "pass@1", 251],
+    ["mbpp", "pass@1", 167],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -844,12 +844,12 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(repo.rows), []);
   assert.deepEqual(
     tablesFor(repo, "score").map((t) => t.rows.length),
-    [1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1],
+    [1, 1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1],
   );
   const ami = byBenchmark.get("ami-meeting-corpus")!;
   assert.deepEqual(
     tablesFor(ami, ami.rows[0].metricId).map((t) => t.rows.length),
-    [91, 1, 1, 1, 1, 1, 20, 48],
+    [91, 1, 1, 1, 1, 1, 1, 20, 48],
   );
   assert.equal(tablesFor(pro, "pass@1")[0].initial, "Easy");
   const api = byBenchmark.get("api-bank")!;

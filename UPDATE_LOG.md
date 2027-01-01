@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 同步代码论文和两份新增来源的回归样本
+
+- 核对 HumanEval 与 MBPP 的 pass@1 数量、RedNote 和 CrisperWhisper 单独分组。
+- 文件：tests\evaluation-scores.test.ts。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 Falcon OCR v1 的两张表
 
 - 固定 7 月模型卡及 13 个值，避免引入 v1.5 分项。
