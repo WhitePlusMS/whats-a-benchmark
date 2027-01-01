@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 PLawBench 和 FinSearchComp 原文分项
+
+- PLawBench 表 3 补 24 行十项。FinSearchComp 表 5 补 22 组九项，保留 Web 与 API、地区及搜索条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/plawbench/benchmark.json、content/benchmarks/plawbench/review.json、content/benchmarks/finsearchcomp/benchmark.json、content/benchmarks/finsearchcomp/review.json、content/reports/alibaba/paper-plawbench-v1.json、content/reports/byteseedxpert/paper-finsearchcomp-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 PRBench 两个领域和工具消融
 
 - 按 Finance 与 Legal 分开保存官方成绩和误差各 61、63 行，Hard 工具消融分别记 13 行。
