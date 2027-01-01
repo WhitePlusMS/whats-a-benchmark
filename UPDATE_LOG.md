@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 HallusionBench 与 Vision2Web 分项
+
+- 补 19 行官方数据和四期 42 行的七项细分，按各期原榜展示。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/hallusionbench/benchmark.json、content/benchmarks/hallusionbench/review.json、content/benchmarks/vision2web/benchmark.json、content/benchmarks/vision2web/review.json、content/reports/hallusionbench/organizer-hallusionbench-2027-01-01.json、content/reports/vision2web/organizer-vision2web-s1-2026.json、content/reports/vision2web/organizer-vision2web-s2-2026.json、content/reports/vision2web/organizer-vision2web-s3-2026.json、content/reports/vision2web/organizer-vision2web-s4-2026.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 接入 CharXiv 与 Video-MME 验证榜
 
 - 分别保留 54 和 52 行官方结果、任务分项与原始缺值。
