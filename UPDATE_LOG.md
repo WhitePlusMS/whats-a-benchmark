@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补原始 HumanEval 与 MBPP 论文基线
+
+- HumanEval 表 1 补 13 项配置各 3 个采样指标。MBPP 两表 10 行区分 80 次中至少一次成功与样本成功比例。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mbpp/benchmark.json、content/benchmarks/mbpp/review.json、content/reports/google/paper-mbpp-results.json、content/reports/openai/paper-human-eval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 分清 Skywork 微调模型和 CORTEXA 组合
 
 - 独立审查第 2 组：按 Skywork 官方卡与 6 月 16 日模型说明补档，38 和 47 两条归还微调模型，标注 OpenHands 和 Bo8。结构化 CORTEXA 与 devlo 模型配置，只保留 Solver 同条件独立提交号。双向检索图签显示方向，编码榜图签同时显示框架和强度。
