@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Arena
+
+- 原表归属团队 Qwen，保留原文与 Alibaba 模型档案。
+- 文件：content/reports/arena/organizer-arena-image-to-video-results.json、content/reports/arena/organizer-arena-text-to-image-results.json、content/reports/arena/organizer-arena-text-to-video-results.json、content/reports/arena/organizer-arena-video-edit-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 按原始资料关联 提前披露
 
 - 记录同名厂商测试、Plotly 时区差与 Vals 早一天的榜单成绩，不改原日期。
