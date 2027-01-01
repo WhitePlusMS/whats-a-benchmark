@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 OLMo 各训练阶段
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/ai2/olmo-2-1124-7b-instruct-model-card.json、content/reports/ai2/olmo-2-0325-32b-instruct-model-card.json、content/reports/ai2/olmo-3-7b-instruct-model-card.json、content/reports/ai2/olmo-3-7b-think-model-card.json、content/reports/ai2/olmo-3-32b-think-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 ChatGLM2、Qwen 14B 与 QwQ 预览版
 
 - 分别保留发布页的实测范围与预览版身份。
