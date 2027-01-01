@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 改用三份可定位具体版本的公告链接
+
+- 将 Cohere Transcribe 2 Nano、Mistral Large 4 Preview 的更新列表和 Step 3.7 Flash 的旧路径换为原始发布页，日期与型号不变。校验通过。
+- 文件：content/models/cohere/cohere-transcribe-2-nano.json、content/models/mistral/mistral-large-4-preview.json、content/models/stepfun/step-3-7-flash.json。
+
 ## 2027-01-01 · 第三阶段 · 定位 MetaCLIP 2 两个尺寸的权重发布记录
 
 - 官方 README 在 2025-07-29 UTC 首次列出 H 与 bigG 两组实际下载地址，使用固定修订 cb836d2d9762cb42d0088a1dfbcdbfb4e3792786，非仓库创建或后续适配日。内容校验通过。
