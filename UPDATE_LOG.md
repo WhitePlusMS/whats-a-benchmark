@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补程序仓库生成与代码推理分项
+
+- NL2Repo 新增四表 34 行，注明论文内部数值冲突。CRUXEval 附录按输入输出和推理条件分组，重复基线不重复计量。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nl2repo-bench/benchmark.json、content/benchmarks/nl2repo-bench/review.json、content/benchmarks/cruxeval/benchmark.json、content/benchmarks/cruxeval/review.json、content/reports/m-a-p/paper-nl2repo-bench-results.json、content/reports/cruxeval/paper-cruxeval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 SciCode、CVDP 原文分类指标
 
 - SciCode 表 2 和 3 区分主问题、子问题和背景增益，CVDP 表 2–4 保留 21 行 154 值，版本不明的原三行仍排除。
