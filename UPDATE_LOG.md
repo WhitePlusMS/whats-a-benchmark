@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 vibevoice-realtime-0-5b 至 zephyr-orpo-141b-a35b-v0-1（13 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/01-ai/yi-34b-chat.json、content/models/baai/video-xl-2.json、content/models/damo-nlp-sg/videollama2-7b.json、content/models/damo-nlp-sg/videollama3-7b.json、content/models/hugging-face/zephyr-7b-alpha.json、content/models/hugging-face/zephyr-7b-beta.json、content/models/hugging-face/zephyr-orpo-141b-a35b-v0-1.json、content/models/languagebind/video-llava-7b.json、content/models/microsoft/vibevoice-realtime-0-5b.json、content/models/mistral/voxtral-4b-tts-2603.json、content/models/openai/whisper-large-v2.json、content/models/openai/whisper-large-v3-turbo.json、content/models/openbmb/voxcpm2.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 reka-flash-3 至 vibevoice-asr（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
