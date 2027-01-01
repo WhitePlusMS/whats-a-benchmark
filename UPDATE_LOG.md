@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Apriel 与 dots 文档和视觉成绩
+
+- 分开文本、视觉与 OCR 条件，不将 OCRBench 原版并入 v2。
+- 文件：content/reports/rednote/dots-mocr-card-evaluation.json、content/reports/servicenow/apriel-1-6-15b-thinker-card-evaluation.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Falcon 与 INTELLECT 推理评测
 
 - Falcon 将 DeepConf 和常规评测分别收录；INTELLECT 不将笼统的 GPQA 套到 Diamond。
