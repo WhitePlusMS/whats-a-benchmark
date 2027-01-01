@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录 Grafana 的能力保持和分类结果
+
+- 补原表 IFBench、HLE 及 o11y-bench 1.1 的四组配置和六类计数。与榜单相同的 Pass^3 不重复收录，未把厂商估计的排名当成正式名次。
+- content/benchmarks 下的 grafana-o11y-bench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 grafana/grafana-o11y-1-flash.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 核对七个代码模型的开源榜存档
 
 - 按模型修订与原始测量取回 1078 项，保留标准误及 57 科分项。DROP 精确匹配与 F1、MMLU 原始与归一化分开。Vicuna 同配置相同结果无独立运行证据时只记一份。
