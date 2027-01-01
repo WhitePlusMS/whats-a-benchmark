@@ -1,5 +1,212 @@
 # 更新说明
 
+## 第二阶段 194 个模型补采复核（2027-01-01）
+
+本次仅更新 UPDATE_LOG.md，汇总自 4432e0d8 至 8c80d1f5 的报告差异与未收录原因。逐项列一处核查入口，完整数值来源见各报告。按 modelId 计已关联的指标值，含对照、复测及新增关联，不等同独立实验次数。125 个增加，69 个持平，合计从 518 到 18,182。所有报告合计净增 42,350 个值，包含非目标对照。
+
+第二阶段 310 个模型中 41 个仅一个实测评测，152 个无显式 self，两者重合 37 个。两类合计 156 个，仅作为继续查证的线索。核查不代表全部公开来源均已收齐。
+
+<details><summary>逐模型对账与例外（链接为核查入口）</summary>
+
+| 模型 | 原值数 | 现值数 | 本轮核查 |
+|---|---:|---:|---|
+| [aleph-2-0](<https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide>) | 2 | 2 | Aleph 2.0 官方说明为编辑操作和示例；核对 RefVIE-Bench 论文表 4 无该版本，未将演示当测分。 |
+| [bach-1-0-pro](<https://www.videorebirth.com/bach>) | 3 | 3 | 官网图生视频第 2、静音编辑第 3 均转引 Artificial Analysis，未见同版厂商自测数值。 |
+| [bge-large-en-v1-5](<https://huggingface.co/BAAI/bge-large-en-v1.5>) | 2 | 2 | BRIGHT 纯模型、ToolRet 已绑定。其余 BRIGHT 搭配外部推理模型，保留组合身份；模型卡通用 MTEB 不能当 MTEB Code。 |
+| [cartesia-sonic-3](<https://www.cartesia.ai/learn/cartesia-sonic>) | 2 | 2 | 官方 Sonic 3 资料未给可独立定位的本站新榜测量。Higgs 测的是 3.6，未串版。 |
+| [deepgram-think-fast](<https://x.com/DeepgramAI/status/2115874448066658754>) | 3 | 3 | Think-Fast 的 CALLM 与 Fireworks 已收录。Deepgram Nova 系列为不同 ASR 模型。 |
+| [dolphin-2-6-mixtral-8x7b](<https://huggingface.co/dphn/dolphin-2.6-mixtral-8x7b>) | 2 | 2 | 官方卡未见同版自测表，核查 cognitivecomputations 与 dphn 未见匹配的 Open LLM v1/v2 成绩。保留 EvalPlus 两项。 |
+| [dreamina-seedance-2-5-flash](<https://x.com/BytePlusGlobal/status/2120760891344036304>) | 2 | 2 | BytePlus 公告比较与旗舰版的生成速度和价格，未列与现有评测卡一致的质量分数。 |
+| [e5-omni-3b](<https://huggingface.co/Haon-Chen/e5-omni-3B/commit/d2765489f361965142c069c2dc18291220a3819a>) | 3 | 3 | 已录 MVEB 表 3 与 MMEB-V3 表 2。模型卡另列 MMEB-V2、AudioCaps，不套入新版。动态 MVEB 暂无固定快照证据。 |
+| [e5-omni-7b](<https://huggingface.co/Haon-Chen/e5-omni-7B/commit/da8327c32a626b1afc12fc283fc854fc22d21ce5>) | 3 | 3 | 已录 MVEB 表 3 与 MMEB-V3 表 2。模型卡另列 MMEB-V2、AudioCaps，不套入新版。动态 MVEB 暂无固定快照证据。 |
+| [eleven-turbo-v2-5](<https://elevenlabs.io/blog/introducing-turbo-v25>) | 2 | 2 | Turbo v2.5 发布页说明支持语言与延迟，未找到对应站内任务的原始新分数。 |
+| [eleven-v3-conversational](<https://elevenlabs.io/blog/introducing-expressive-mode>) | 2 | 2 | 官方 Expressive Mode 指向 Conversational。Fireworks 的 ElevenLabs v3 仅标普通版，已归普通版档案。 |
+| [fibo-2-0-dev](<https://huggingface.co/briaai/Fibo-2.0-dev>) | 2 | 2 | 公开模型卡以 10 月 20 日 AA 生成和编辑榜排名及示例为主，不按厂商自测录入。 |
+| [flux-2-dev-turbo](<https://huggingface.co/fal/FLUX.2-dev-Turbo>) | 2 | 2 | 模型卡提供示例和推理说明，未核得对应 Turbo 版 GenEval 或 DPG-Bench 原表。 |
+| [flux-2-flash](<https://fal.ai/models/fal-ai/flux-2/flash>) | 2 | 2 | 产品页无对应卡原表。不能套用 FLUX.2-dev 或 Turbo。 |
+| [flux-3-image](<https://docs.bfl.ml/release-notes>) | 2 | 2 | 发布说明未核实该型号的对应定量原表；不沿用 FLUX.2 或 Erase 指标。 |
+| [flux-3-image-klein](<https://bfl.ai/blog/flux-3-image-klein>) | 2 | 2 | 发布说明未核实该型号的对应定量原表；不沿用 FLUX.2 或 Erase 指标。 |
+| [gemini-2-5-flash-image](<https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/>) | 2 | 2 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [glm-legal](<https://z.ai/blog/glm-legal>) | 2 | 2 | 发布页未能完整复核，保留原有 Harvey LAB 和 Vals AI 记录。 |
+| [gpt-1](<https://openai.com/index/language-unsupervised/>) | 2 | 2 | 原始 OpenAI 发布的 GLUE、RACE 与本站已有 WikiText-103 是不同任务，未借用其他 GPT 版本。 |
+| [grok-imagine-video-1-5-lite](<https://docs.x.ai/developers/models/grok-imagine-video-1.5-lite>) | 2 | 2 | Lite 单列发售与多分辨率价格，无独立实测表，不沿用 1.5 标准版数据。 |
+| [hy4-fp8](<https://huggingface.co/tencent/Hy4-FP8>) | 2 | 2 | 官方模型卡同时介绍多个版本，Hy4 通用附表未证明是 FP8 实测。 |
+| [hydra-1-flash](<https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research>) | 2 | 2 | 发布页提到法律和金融评测，保留已有榜单结果，不根据趋势图估读新分。 |
+| [ideogram-4-6](<https://ideogram.ai/features/about/>) | 2 | 2 | 官方测试入口指向 SVG Vectorizer，不等同该生图模型的 GenEval 或 DPG。 |
+| [kling-4-0](<https://kuaishou.gcs-web.com/node/11766/pdf>) | 2 | 2 | 快手原文给出 30 秒、15 份素材和 10 个关键帧上限，均为产品能力，未列对齐现有卡的评测。 |
+| [lerobot-diffusion-pusht](<https://huggingface.co/lerobot/diffusion_pusht/blob/a25d928d3dec2281a40103fd92e55c00258c4dbc/README.md>) | 2 | 2 | 核对 PushT 汇总指标，单回合记录不当作新榜单。 |
+| [ltx-2-3-fast](<https://docs.ltx.io/changelog/2026/3/5>) | 2 | 2 | Fast 为独立服务档位；官方变更记录说明音视频及帧率改进，未给该档位的独立测量。 |
+| [ltx-2-3-pro](<https://help.ltx.io/hc/en-us/articles/37060855160210-What-is-the-difference-between-LTX-2-3-Fast-and-LTX-2-3-Pro>) | 2 | 2 | 官方区分 Pro 和 Fast；开源 LTX-2.3 模型说明未提供 Pro 可核对的原表得分。 |
+| [ltx-2-5-fast](<https://docs.ltx.io/changelog/2026/8/11>) | 2 | 2 | 文档将 Fast 列为最高 4K 的服务档位；未见匹配现有评测卡片的该档位分数。 |
+| [ltx-2-5-pro](<https://docs.ltx.io/models/ltx-2-5>) | 2 | 2 | 文档将 Pro 限定于 720p/1080p，未见同档位原始评测，未套用开源权重分数。 |
+| [luma-uni-1](<https://lumalabs.ai/uni-1/tech-specs>) | 2 | 2 | 官方技术页列 RISEBench 和 ODinW-13，暂无对应卡。 |
+| [luma-uni-1-max](<https://lumalabs.ai/legal/training-content-summary-uni>) | 2 | 2 | Max 训练内容页无对应自测；普通 Uni-1 的结果不映射给 Max。 |
+| [magi-2](<https://sand.ai/blog/magi-2>) | 2 | 2 | 厂商列出的 1150.3 和 Preview 的 998.5 是 AA v2.1 四赛道平均 Elo，不能代填任一赛道，也不重复计为厂商测量。 |
+| [mai-image-2-5-flash](<https://microsoft.ai/news/introducing-mai-image-2-5/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [mai-image-2-5-pro](<https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [mai-image-2-6-flash](<https://microsoft.ai/news/pushing-the-quality-cost-frontier-with-mai-image-2-6/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [mai-image-2-7-flash](<https://microsoft.ai/news/introducing-mai-image-2-7/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [minimax-speech-2-8-hd](<https://www.minimax.io/news/minimax-speech-28>) | 3 | 3 | 未找到 HD 版适用本站的新自测结果。阶跃中文真人感竞技场为单独测试，与 AA 评价不通用。 |
+| [minimax-speech-2-8-turbo](<https://www.minimax.io/news/minimax-speech-28>) | 2 | 2 | 官方同页发布 HD 与 Turbo，未把其他报告的 HD 成绩归入 Turbo。 |
+| [moss-tts-2-0-pro-preview](<https://www.moss.cn/blog/moss-tts-2-0-pro-preview-speech-generation-capabilities>) | 3 | 3 | 模型发布页所列 Elo 未定位至本站对应声线赛道。AA 与 Cekura 已有记录。 |
+| [o1-pro](<https://developers.openai.com/api/docs/models/o1-pro>) | 2 | 2 | 核对 API 版本，未将早期 ChatGPT Pro Mode 的成绩直接归入 API 快照。 |
+| [omni-embed-nemotron-3b](<https://huggingface.co/nvidia/omni-embed-nemotron-3b>) | 3 | 3 | 已录 MVEB 表 3 与 MMEB-V3 表 2。模型卡另列 ViDoRe V1 等，不套入新版。动态 MVEB 暂无固定快照证据。 |
+| [openvoice-v2](<https://github.com/myshell-ai/OpenVoice>) | 2 | 2 | 核对 OpenVoice V2 权重和作者仓库，未确认对应本站的额外自测分数，不沿用初代论文结果。 |
+| [p-image-edit](<https://docs.api.pruna.ai/guides/models/p-image-edit>) | 3 | 3 | 官方指南说明编辑输入和使用方法，未见对应量化自测。 |
+| [p-video-2-pro](<https://www.pruna.ai/p-video-2-pro>) | 2 | 2 | 官方性能图指向 P-Bench，现有卡未覆盖。未将各速度模式的耗时或底模 MiniMax H3 分数代填。 |
+| [pixverse-v7](<https://pixverse.ai/en/blog/inside-pixverse-v7-architecture-ai-video-generation>) | 2 | 2 | 技术页自建 V-Pitfalls 为 300 例、15 类，与 Physics-IQ Verified 不同。偏好名次转引 AA。 |
+| [pym-studio-gpt-1-project-gutenberg](<https://huggingface.co/kmehrad/gpt1-project-gutenberg/blob/c7bb989cb48518c6cb13a1de3a32b14aa8b5d4d8/evaluation_results.json>) | 2 | 2 | 核对作者公布的 WikiText-103，既有结果不重复计数。 |
+| [qwen-audio-3-0-tts-plus](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 官方发布记录确认版本。阶跃中文真人感榜为其他协议，未计入 AA 声线榜。 |
+| [qwen-audio-3-1-realtime-flash](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 3 | 3 | AA 语音榜已收录。Fireworks 的 Qwen Audio Realtime 未标 3.1 Flash，不能直接绑定。 |
+| [qwen-audio-3-1-tts-plus](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 3 | 3 | 核对官方发布记录与现有 AA、发音鲁棒性榜，未找到另一个可核实的本站成绩表。 |
+| [qwen-image-2-0-2026-03-03](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-2-0-pro-2026-04-22](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-2-1-pro](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-2-1-turbo](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-3-0](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen2-5-14b-instruct-awq](<https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-AWQ>) | 3 | 3 | AWQ 卡未明确列出额外同版成绩，不沿用未量化模型的成绩。 |
+| [qwen3-vl-plus-2025-09-23](<https://arxiv.org/html/2603.16289v2#S4.T2>) | 2 | 2 | VisBrowse 原文只标 Qwen3-VL-Plus，无 09-23 版本证据，保留原文标签。 |
+| [sonar-reasoning](<https://x.com/perplexity_ai/status/1884409454675759211>) | 2 | 2 | 保留原版成绩，未借用 Reasoning Pro 等后续型号。 |
+| [sov-omni-1-mini](<https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini>) | 3 | 3 | 模型卡 Big Bench Audio 97% 与 AA 一致。Sierra 的 72.9% 未找到 SOV 具名提交，Launa v1 缺少同版证据，未绑定。 |
+| [speechless-starcoder2-15b](<https://huggingface.co/uukuguy/speechless-starcoder2-15b>) | 2 | 2 | 作者模型卡元数据署名为底模 starcoder2-15b，不能沿用其 HumanEval 46.3 等分数。未见同版独立档案，保留 EvalPlus 两项。 |
+| [speechless-starcoder2-7b](<https://huggingface.co/uukuguy/speechless-starcoder2-7b>) | 2 | 2 | 作者仓库公告只列发布链接。模型卡 0.0 为模板占位，未见实测依据，保留 EvalPlus 两项。 |
+| [speecht5-tts](<https://huggingface.co/microsoft/speecht5_tts>) | 3 | 3 | Open TTS 已录。MAEB 使用组合编码器，Qwen2-Audio 对照为 ASR。两者均不能绑定 TTS 专用权重。 |
+| [swe-llama-13b](<https://arxiv.org/html/2310.06770v1#S5.T5.4>) | 16 | 16 | 核对 SWE-bench 论文按仓库、年份和检索条件的成绩，不外推到 Verified。 |
+| [swe-llama-7b](<https://arxiv.org/html/2310.06770v1#S5.T5.4>) | 16 | 16 | 核对 SWE-bench 论文按仓库、年份和检索条件的成绩，不外推到 Verified。 |
+| [vapi-sapien](<https://vapi.ai/blog/introducing-vapi-sapien>) | 3 | 3 | 官方展示的内部通话测试与 CALLM 口径不同，保留已有 Bluejay 与 Fireworks 记录。 |
+| [veo-3-1-lite](<https://blog.google/innovation-and-ai/technology/ai/veo-3-1-lite/>) | 2 | 2 | 官方说明 Lite 相对 Fast 的价格与速度，未列本版可对齐的质量测评结果。 |
+| [voxtral-mini-transcribe-3-1](<https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-3-1>) | 3 | 3 | 官方 3.1 型号已核对。保留 AA、Fireworks 既有结果，不混入 2602 或 Realtime 3。 |
+| [voxtral-small-transcribe-3-1](<https://docs.mistral.ai/models/model-cards/voxtral-small-transcribe-3-1>) | 3 | 3 | 官方确认 3.1 版本。未把旧版 Voxtral Small 2507 当作同版，AA 和 Fireworks 已有成绩。 |
+| [xtts-v2](<https://huggingface.co/coqui/XTTS-v2>) | 2 | 2 | 核对 Coqui XTTS-v2 原始发布及模型卡，未找到可绑定的新测量。未把 XTTS 初版或未标版本结果归入。 |
+| [zyte-1b](<https://huggingface.co/venkycs/Zyte-1B>) | 2 | 2 | 官方卡未披露可定位实测；归档中的 zyte-v1-1.1B 与 Zyte-1B 标识不同。保留 EvalPlus 两项。 |
+| [abot-ocr](<https://arxiv.org/html/2605.27978v1>) | 5 | 15 | 补表 2、3 全表与表 5 消融。表 4 为内部十语种数据，不套用公开榜。 |
+| [all-minilm-l12-v2](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [all-minilm-l6-v2](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 3 | 10 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [all-mpnet-base-v2](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [artigenz-coder-ds-6-7b](<https://huggingface.co/spaces/bigcode/bigcode-models-leaderboard/blob/5ff4bccf918c944c2cb1b477486152403e8a1786/community_results/Artigenz_Artigenz-Coder-DS-6.7B_nikita1503/metrics_Artigenz-Coder-DS-6.7B/metrics_humaneval_Artigenz-Coder-DS-6.7B.json>) | 2 | 4 | 作者 Nikita Agarwal 向 BigCode #66 提交官方模型的 50 样本 HumanEval，补 pass@1、pass@10。 |
+| [assemblyai-tts-1](<https://www.assemblyai.com/blog/text-to-speech-api>) | 3 | 6 | 发布页词级准确率混合多个测试集，不可折算为单独 Seed-TTS 的 WER。保留 AA 与 Fireworks 既有记录。 |
+| [ast-finetuned-audioset-10-10-0-4593](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。AudioSet 和 MAEB 测量分开。 |
+| [astra-for-law-6-2](<https://artificialanalysis.ai/evaluations/harvey-lab-aa>) | 2 | 5 | 补充同配置的幻觉次数、评分项通过率等，不把发布页的转述重算一次。 |
+| [aya-23-35b](<https://arxiv.org/html/2405.15032v1#S5.T7>) | 3 | 5 | 补 FLORES-200 双向 spBLEU。原文语言数冲突已注。Okapi 翻译版 MMLU 与 OpenAI MMMLU 不同。 |
+| [cambrian-1-8b](<https://arxiv.org/html/2406.16860v2#S6.T9>) | 10 | 18 | 核对 8B 的图表 9、24。新增同表参数规模，13B 判分差异已注明；未将其他模型转引视作独立实验。 |
+| [chronos-t5-base](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | GIFT 表 15–22 补分组、97 配置和排名；另核官方配置对应 T5 base，补榜单原始误差。初版 Chronos 评测非该榜。 |
+| [chronos-t5-large](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | GIFT 表 15–22 补分组、97 配置和排名；另核官方配置对应 T5 large，补榜单原始误差。初版 Chronos 评测非该榜。 |
+| [chronos-t5-small](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | GIFT 表 15–22 补分组、97 配置和排名；另核官方配置对应 T5 small，补榜单原始误差。初版 Chronos 评测非该榜。 |
+| [clap-htsat-fused](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [clap-htsat-unfused](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [cnn14-esc50](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [cosmos3-super-text2image](<https://huggingface.co/nvidia/Cosmos3-Super-Text2Image>) | 2 | 9 | 模型卡原图列 UniGenBench、CVTG、AesV2、HPSv3，现无对应卡；技术报告未找到 GenEval 或 DPG-Bench 分数。AA 截图不作自测。 |
+| [d1-2](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 20 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。 |
+| [d1-2-ultra](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 20 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。 |
+| [d1-3-ultra](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 20 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。 |
+| [deepseek-ocr](<https://arxiv.org/html/2510.18234v1>) | 16 | 162 | 补论文表 3、4 的编辑距离及文档类型，另核 Real5 独立榜单。 |
+| [dolphin-1-5](<https://github.com/bytedance/Dolphin/blob/0342964bf24ae4616634c06988857116235fe38b/README.md>) | 4 | 48 | 按 README 三次不同成绩分别存档；另补主办方 Real5 分项。 |
+| [dolphin-v2](<https://github.com/bytedance/Dolphin/blob/0342964bf24ae4616634c06988857116235fe38b/README.md>) | 7 | 25 | 按 README 三次不同成绩分别存档；另补主办方 Real5 分项。 |
+| [dreamina-seedance-2-6](<https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-release-announcement>) | 3 | 6 | 官方公告描述高速动作和视觉改进，ModelArk 列版本及用途，未见原始评测数据。 |
+| [eleven-flash-v2-5](<https://elevenlabs.io/blog/meet-flash>) | 2 | 5 | Fireworks 的 ElevenLabs Flash v2.5 已绑定。发布页盲测仅描述优势，未给可直接归入站内榜的完整成绩。 |
+| [eleven-v4](<https://elevenlabs.io/blog/eleven-v4>) | 3 | 6 | 核对官方 v4 与 Turbo 同日发布，Fireworks 绑定 v4 原行。官方偏好盲测与 AA 排名未重复收作自测。 |
+| [eleven-v4-turbo](<https://elevenlabs.io/blog/eleven-v4>) | 3 | 6 | 单独绑定 Fireworks v4 Turbo。发布页约 150 毫秒为独立延迟测试，不当作其他榜单的延迟。 |
+| [fish-audio-s2-1-pro](<https://github.com/boson-ai/Higgs-Multilingual-Eval/blob/bf3e439a440e1db69e4349e3d0e02efccfdcfac8/README.md#leaderboard>) | 3 | 8 | 补 Higgs 主办方两层 WER/CER。AA 另列 Oct 2026 版本，未直接归为同版。 |
+| [fish-realtime-1-mini](<https://github.com/fishaudio/fish-realtime/blob/baef675612b1b7ae8f8b0b42d62b7873530dfa46/evals/audio_understanding/RESULTS.md>) | 3 | 18 | 官方音频理解结果按自测、复测、对照及转引区分，保留置信区间。Fireworks 另绑定 2 个语音榜任务。 |
+| [freeze-omni](<https://arxiv.org/html/2503.04721v3#S3.T3.4>) | 2 | 11 | 完整核对 Full-Duplex-Bench 表 III，补 9 个分场景值。不同条件 TOR 分开保留。 |
+| [gemini-3-1-flash-image](<https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/>) | 2 | 15 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [gemini-3-1-flash-lite-image](<https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-lite-image?hl=en>) | 2 | 12 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [gemini-3-pro-image](<https://blog.google/technology/ai/nano-banana-pro/>) | 2 | 15 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [gemini-decision-1](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 24 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。另核对公开决策评测分项。 |
+| [gemini-omni-flash-1-2](<https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/>) | 3 | 6 | 发布页展示 15 秒视频、连续编辑、分辨率和生成成本，未列匹配现有卡片的量化得分。 |
+| [glm-4-1v-9b-thinking](<https://arxiv.org/html/2507.01006v1#S6.T2>) | 2 | 51 | 补表 2 的 15 个指标和条件，星号复测逐格分开。 |
+| [granite-timeseries-flowstate-r1](<https://arxiv.org/html/2509.26468v5#A2.T12>) | 2 | 21 | 表 12 精确指定 Granite r1，补表 13–16、18–19 适用分项。研究版与 Granite 版分开。GIFT 新榜标明 r1.1，未合并。 |
+| [grok-imagine-video-1-5](<https://docs.x.ai/developers/models/grok-imagine-video-1.5>) | 3 | 4 | 官方说明图生视频的真实感、物理与速度改进，未披露对应 Physics-IQ Verified 或原版 VBench 的结果。 |
+| [hermes-2-theta-llama-3-70b](<https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-70B/blob/1b6f031ec50639dfb1952e8f70ffe35227885ea3/README.md>) | 2 | 29 | 依据官方模型卡的原始表格和对照图补分，区分 acc、acc_norm 及标准误，未将 8B 榜单套给 70B。 |
+| [hidream-o1-image](<https://arxiv.org/html/2605.11061v1>) | 2 | 23 | 核对模型卡与论文，表 1/2 的 37 行共 239 值入库，8B 与 Pro 分列；HPSv3、CVTG 等暂无对应卡。 |
+| [higgs-tts-3-1](<https://github.com/boson-ai/Higgs-Multilingual-Eval/blob/bf3e439a440e1db69e4349e3d0e02efccfdcfac8/README.md#leaderboard>) | 2 | 7 | 补官方 110 语言榜两层分项并绑定 Fireworks 的 Boson Higgs TTS 3.1，未重复收录官网转载。 |
+| [indra-ocr](<https://www.datalab.to/blog/indra-ocr>) | 2 | 20 | 首发三种配置与后续主办方榜单分开；未把缺页和无总分当作零分。 |
+| [internvl2-40b](<https://internvl.github.io/blog/2024-07-02-InternVL-2.0/>) | 2 | 8 | 收录官方发布页图像主表。MMMU 左值为本家自测，右值 OpenCompass 仅作对照。 |
+| [internvl2-llama3-76b](<https://internvl.github.io/blog/2024-07-02-InternVL-2.0/>) | 2 | 32 | 收录官方发布页图像主表。MMMU 左值为本家自测，右值 OpenCompass 仅作对照。 |
+| [internvl3-5-241b-a28b](<https://arxiv.org/html/2508.18265v1>) | 3 | 51 | 补表 2–7、9 可确认指标。区分并行思考与普通推理、星号复测、外部引述。 |
+| [jev-1-14-0](<https://typesafe.ai/blog/jev-1-14>) | 2 | 3 | 发布说明中的能力改进缺少可匹配的同版公开数值，保留外部实测。另从 WorldLeague 补录物理任务成功率。 |
+| [jina-embeddings-v4](<https://arxiv.org/html/2506.18902v3#A1.T13>) | 2 | 9 | 补 LongEmbed 全 6 项及均分，区分 nDCG@10 与 Acc@1。COIR 十项不同于本站 12 项，旧版 ViDoRe 不套 V3。 |
+| [kairos-50m](<https://arxiv.org/html/2509.25826v1#S4.T1>) | 2 | 1401 | v1 表 1 明列 50M，已录自测及对照。v4 的 53M 不回填。补 GIFT 官方原始误差与 TIME 分项。 |
+| [krea-2-large](<https://www.krea.ai/blog/krea-2-technical-report>) | 2 | 10 | 技术报告覆盖 HPSv3、训练评估及 AA 排名，未核得此尺寸的 GenEval 或 DPG 原表。 |
+| [krea-2-medium](<https://www.krea.ai/blog/krea-2-technical-report>) | 2 | 10 | 技术报告覆盖 HPSv3、训练评估及 AA 排名，未核得此尺寸的 GenEval 或 DPG 原表。 |
+| [labse](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [larger-clap-general](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [larger-clap-music-and-speech](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [lightning-v3-1-pro-oct-2026](<https://docs.smallest.ai/changelog/lightning-v-3-1/2026/10/29>) | 2 | 3 | 官方指向 10 月 Pro 版本。Fireworks 的 Lightning v3.1 未注明 Pro 或月份，保留原名。 |
+| [magicoder-s-cl-7b](<https://github.com/evalplus/evalplus.github.io/blob/a7ea2e163081c59c744b6f0ec47a98fc99a6e334/mbpp.csv#L25-L26>) | 2 | 123 | 论文表 1 转引 EvalPlus，旧 MBPP 68.4 与新版 70.6 模式标记不同，补旧版及 DS 同表 75.4。另补 Open LLM v1 五项。 |
+| [mai-transcribe-1-5](<https://microsoft.ai/pdf/MAI-Transcribe-1.5-Model-Card.PDF#page=2>) | 3 | 4 | 原始模型卡第 2 页补 43 语言平均 WER 4.86%，另记录 3 个对照。不同于 AA WER。 |
+| [minicpm-o-4-5](<https://huggingface.co/openbmb/MiniCPM-o-4_5/blob/9590e86230dce13592b29c40670f723d97ed9b36/README.md>) | 2 | 47 | 按发布当日固定版补视觉、视频、文本、语音及 TTS 测量，CER 与 WER 分开。 |
+| [minicpm-v-2-6](<https://github.com/OpenBMB/MiniCPM-o/blob/b1a15299e64128abdeb578d7fd6e559981268c97/README.md>) | 5 | 49 | 官方 2024-08-06 GitHub README 固定版本有完整 HTML 表，核实单图、多图、视频共 8 个自测值和对应对照，星号 CoT 保留原条件。 |
+| [minicpm-v-4-5](<https://arxiv.org/html/2509.18154v1#S3.T1>) | 4 | 26 | 补表 1 十项。思考三次均分和复测单列，TextVQA 未标 val/test。 |
+| [mistralhermes-codepro-7b-v1](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/c5f53b57fd8fea82d78518fa9c2f3962ab977fa7/beowolx/MistralHermes-CodePro-7B-v1/results_2024-01-13T23-16-31.615360.json>) | 2 | 122 | 模型卡未列自测。核对 Open LLM v1 的模型 SHA，补 5 个任务含 MMLU 分科及标准误。 |
+| [mms-1b-l1107](<https://arxiv.org/pdf/2305.13516v1#page=38>) | 2 | 260 | MAEB 表 2 分组与附录勾选任务共新增 146 项。另补 FLEURS-54 适配器版 112 项，未绑定 Dense 或 1162 语言版。 |
+| [moirai-1-1-r-large](<https://arxiv.org/html/2410.10393v2#A6.T23>) | 2 | 34 | 附录 F 明示主表为重训版，改用原表标签。1.1-R 仅关联表 23 的 Moi Leak. L 17 项。榜单 Moirai_small 的链接反指 Large，不套用。 |
+| [moirai-1-1-r-small](<https://arxiv.org/html/2410.10393v2#A6.T23>) | 2 | 34 | 附录 F 明示主表为重训版，改用原表标签。1.1-R 仅关联表 23 的 Moi Leak. S 17 项。榜单 Moirai_small 的链接反指 Large，不套用。 |
+| [moirai-2-0-r-small](<https://arxiv.org/html/2511.11698v1#S5.T1>) | 3 | 1091 | 表 1 补 11.4M Small 的归一化 MASE/CRPS，消融独立。补 GIFT 原始误差、GIFT-CTX 与 fev 分项，TIME 明列 Base 不关联。 |
+| [msclap-2022](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [msclap-2023](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [multilingual-e5-base](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [multilingual-e5-large](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 16 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。另收 Jina A13 表 LongEmbed 7 个对照值，未证独立复测。 |
+| [multilingual-e5-large-instruct](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 16 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。另收 Jina A13 表 LongEmbed 7 个对照值，未证独立复测。 |
+| [multilingual-e5-small](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [muq-mulan-large](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。模型卡特别注明权重训练数据差异，不套用其他版本论文成绩。 |
+| [nano-banana-3](<https://ai.google.dev/gemini-api/docs/changelog#12-08-2026>) | 2 | 15 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [nanonets-ocr2-3b](<https://huggingface.co/nanonets/Nanonets-OCR2-3B/blob/69605597c33f9e37629f7cdd7361ac4decbc54ab/README.md>) | 3 | 6 | 补原卡 ChartQA 的 IDP 编辑距离指标及 OmniParseBench 无总分的两项分数。未将 DocVQA 合入。 |
+| [o11y-1-flash](<https://huggingface.co/grafanalabs/o11y-1-flash/blob/d18ca0de317f18aed36b2783f16bba3fb6750843/README.md>) | 2 | 24 | 补原卡 IFBench、HLE、o11y 四项指标与六类计数，Pass^3 不重复入账。 |
+| [olmocr-2-7b-1025-fp8](<https://huggingface.co/allenai/olmOCR-2-7B-1025-FP8/blob/f7118f1125ea7d3ec68905e3d4a736bd853671cd/README.md>) | 2 | 11 | 核对模型卡明确写出 FP8 型号的版本，补总分、误差和 8 项分数。 |
+| [openhermes-2-5-code-290k-13b](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/585790b7eac7cfb4c83d287b1d73df34e8ab0b95/ajibawa-2023/OpenHermes-2.5-Code-290k-13B/results_2024-03-01T14-12-53.721553.json>) | 2 | 122 | 官方卡转引榜单，改取 Open LLM v1 完整测量，补 ARC-C、HellaSwag、MMLU 57 科、WinoGrande 与 GSM8K 共 120 值。 |
+| [phonon-40m-de](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 0.825%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [phonon-40m-es](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 0.848%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [phonon-40m-fr](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 1.282%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [phonon-40m-pt](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 1.08%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [points-reader](<https://huggingface.co/tencent/POINTS-Reader/blob/1e0d977f61ea4cfcf9ef33164d320f273835cab5/README.md>) | 4 | 18 | 发布卡 EN 与 ZH 分开，公式 CDM 两格未披露；保留论文版与发布版权重差别。 |
+| [pplx-decider-flash-v1-2](<https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2/blob/6d771ad7b5ecff5e93b8fc7b90d4c5ccc341954d/README.md>) | 2 | 22 | 按原报告分别补联合与逐题请求、五类分项及分差。0.3 文本公开榜与官网 0.4.1 分开。 |
+| [pplx-decider-v1-3](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 24 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。另核对公开决策评测分项。 |
+| [qwen-audio-chat](<https://arxiv.org/html/2505.13032v1#S4.T2.7.1>) | 6 | 21 | MMSU 与 MMAR 合计补 15 项。原始 Qwen-Audio 语音识别表未写 Chat，不混用。 |
+| [qwen-image-3-0-pro](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 3 | 10 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-sea-lion-v4-5-27b-it](<https://leaderboard.sea-lion.ai/detailed/ID>) | 3 | 8 | 增补 5 个语言的归一化平衡准确率，保留置信区间。 |
+| [qwen2-audio-7b](<https://arxiv.org/html/2407.10759v1#S3.T2>) | 3 | 385 | 补 MMAR 7 项。Qwen2-Audio 技术报告表 2 未区分 Base 与 Instruct，沿用原名。 |
+| [recraft-v4-1-utility-pro](<https://recraft.mintlify.app/docs/recraft-models/recraft-v4-1>) | 2 | 9 | 核对文档与 V4.1 介绍，未见 Utility Pro 对应卡量化原表。 |
+| [roborefer-8b-sft](<https://arxiv.org/html/2506.04308v1>) | 2 | 15 | 补表 1 与表 2。RGB-D、配置、放置及未见组合分别记录。 |
+| [salmonn-13b](<https://arxiv.org/pdf/2310.13289v2#page=8>) | 6 | 31 | 作者论文明确为 13B。表 3(a) 补齐激活调优前后在 LibriSpeech、GigaSpeech 的 6 项自测，另补 MMAR 及 MMAU-Pro 19 项。 |
+| [salmonn-7b](<https://arxiv.org/html/2508.13992v1#Sx3.T3.1.1>) | 3 | 30 | 补 MMSU、MMAR 与 MMAU-Pro 的 27 个值。原始 SALMONN 论文只测 13B，不套给 7B。 |
+| [simba-3-0](<https://docs.speechify.ai/build/changelog/2026/5/9>) | 2 | 5 | Fireworks 的 SpeechifyAI Simba 3.0 原行已绑定，未沿用后续版本。 |
+| [simba-3-2](<https://docs.speechify.ai/build/changelog/2026/7/8>) | 2 | 6 | Fireworks 的 SpeechifyAI Simba 3.2 原行已绑定，与已有 AA 和发音榜区分。 |
+| [simba-3-5](<https://speechify.com/blog/speechify-simba-3-5/>) | 2 | 6 | Fireworks 的 SpeechifyAI Simba 3.5 原行已绑定，发布说明未确认其他同协议分数。 |
+| [soniox-tts-real-time-v2](<https://docs.soniox.com/tts/models>) | 3 | 6 | Soniox 官方明确 tts-rt-v2 是实时语音合成，已绑定 Fireworks 的 Soniox TTS RT v2，不借用 STT。 |
+| [stable-code-3b](<https://huggingface.co/spaces/bigcode/bigcode-models-leaderboard/blob/233ce7e9ff9d42a0046ce11867aa5ddb75987a59/community_results/stabilityai_stable-code-3b/metrics_stable-code-3b/metrics_humaneval_stable-code-3b.json>) | 2 | 126 | 作者 Nikhil Pinnaparaju 公开提交 BigCode #57，补 HumanEval 两个 k 值与 Open LLM v1 五项。未把 Multi-PL 的 Python 32.4 当独立 HumanEval。 |
+| [stepaudio-3-tts](<https://audio.stepfun.com/>) | 2 | 3 | 官方中文真人感竞技场 Elo 与对战胜率属独立协议，未当作 AA 结果。Realtime、ASR 和 TTS 分开。 |
+| [sundial-base-128m](<https://arxiv.org/html/2509.26468v5#A2.T12>) | 2 | 1415 | 表 12 直指 128M，补 fev 完整/mini、TIME 分项和 GIFT 官方逐任务值。Sundial 自家论文表 2 只写系列，三尺寸未指定。 |
+| [timesfm-1-0-200m](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | 附录明确 google/timesfm-1.0-200m，补 GIFT 主办方分项和 97 组原始误差，不转 PyTorch 档。 |
+| [timesfm-1-0-200m-pytorch](<https://arxiv.org/html/2602.12147v4#A5.T6>) | 2 | 332 | TIME 表 3 明列 timesfm-1-0-200m-pytorch，表 4–6 补 7 个特征的有无分组和 50 项明细。GIFT 的 1.0 不带 PyTorch 后缀，不跨实现绑定。 |
+| [timesfm-2-0-500m-pytorch](<https://arxiv.org/html/2602.12147v4#A5.T6>) | 2 | 332 | TIME 表 3 明列 timesfm-2-0-500m-pytorch，表 4–6 补 7 个特征的有无分组和 50 项明细。GIFT 的 500M 指向 JAX，不跨实现绑定。 |
+| [tiny-aya-earth](<https://arxiv.org/html/2603.11510v1#A6.T22>) | 3 | 59 | 补 WMT24++ 全 55 个目标语言地区、均值及标准差。表 21 虽明确 chrF，但仅写 Flores，未确认 200 版本。 |
+| [tiny-aya-fire](<https://arxiv.org/html/2603.11510v1#A6.T22>) | 3 | 59 | 补 WMT24++ 全 55 个目标语言地区、均值及标准差。表 21 虽明确 chrF，但仅写 Flores，未确认 200 版本。 |
+| [tiny-aya-water](<https://arxiv.org/html/2603.11510v1#A6.T22>) | 3 | 64 | 补 WMT24++ 全 55 个目标语言地区、均值及标准差。表 21 虽明确 chrF，但仅写 Flores，未确认 200 版本。 |
+| [tower-plus-9b](<https://arxiv.org/html/2506.17080v1>) | 2 | 81 | 补 IFEval 与 WMT24++ 三项均分范围和 23 个原表语言地区。没有自行推算第 24 列。 |
+| [uzhi-ocr-luma-3-1](<https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1/blob/a6ea1b4e7edc2a6b88c6ca0c24a1b7d8062d7f22/README.md>) | 2 | 28 | 主办方 Real5 对应 3.1，厂商原报告明确 3.1.3 独立权重，另档保留自测。 |
+| [veo-3-1](<https://arxiv.org/html/2602.08971v2#S4.T2>) | 2 | 22 | WorldArena 表 2 与表 3 新补 13 项，连同已有 3 项保留 16 项原分及同表模型。厂商 MovieGenBench 与 355 组 VBench I2V 人评不属于原版 VBench 文生视频。 |
+| [veo-3-1-fast](<https://developers.googleblog.com/en/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/>) | 2 | 6 | Google 同时发布 Fast，DeepMind 评测页未单独列出可映射现有卡片的 Fast 得分。 |
+| [vggish](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。AudioSet 和 MAEB 测量分开。 |
+| [vicuna-33b-v1-3](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/3e7947bc28c47124094ce7bef023d5ba0f15c97e/lmsys/vicuna-33b-v1.3/results_2023-08-09T10:57:18.726696.json>) | 3 | 361 | Open LLM v1 补 4 批 358 值，按框架版本和精度分开，8 月 16 日同批重复分项只计一次。MT-Bench 暂无对应卡。 |
+| [visiontspp](<https://arxiv.org/html/2602.12147v4#A5.T6>) | 2 | 332 | TIME 表 3 明指 Lefei/VisionTSpp，补表 4–6。自家论文图 4 为榜位，表 2 另测其他任务。GIFT 原榜 VisionTS 不等同于 ++。 |
+| [voxtral-tts-3-preview](<https://github.com/boson-ai/Higgs-Multilingual-Eval/blob/bf3e439a440e1db69e4349e3d0e02efccfdcfac8/README.md#leaderboard>) | 2 | 4 | 补 Higgs 表中的 Preview 两层分项。Fireworks 未标 Preview 的 Voxtral TTS 3 保留原名。 |
+| [voxtream3](<https://arxiv.org/html/2612.07804v1>) | 6 | 8 | 原论文 Seed-TTS 成绩已收录，增补 Higgs 主办方 Tier 1、Tier 2 的 WER/CER。 |
+| [wan2-6-image](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 6 | 阿里云发布记录能确证版本，未见该生图型号的对应原表，不套用 Wan 视频模型。 |
+| [wan2-7-image](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 12 | 阿里云发布记录能确证版本，未见该生图型号的对应原表，不套用 Wan 视频模型。 |
+| [wan2-7-image-pro](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 12 | 阿里云发布记录能确证版本，未见该生图型号的对应原表，不套用 Wan 视频模型。 |
+| [wav2clip](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [wav2vec2-lv-60-espeak-cv-ft](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。不把 CommonVoice 音素错误率作语音识别 WER。 |
+| [wav2vec2-xls-r-2b](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。XLS-R 的 VoxPopuli 和 LibriSpeech 表只含 0.3B、1B，21-to-en 另列。 |
+| [wavecoder-ultra-6-7b](<https://arxiv.org/html/2312.14187v4#S2.T3>) | 2 | 6 | 微软模型卡与论文 v4 的 HumanEval、MBPP 分别为 79.9/64.6 与 78.6/64.4，按原表分开录入并含对照。 |
+| [whiterabbitneo-33b-v1](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/c9a7f2ad2be1424635600532ad6c262ed156dd70/WhiteRabbitNeo/WhiteRabbitNeo-33B-v1/results_2024-01-17T09-51-00.139544.json>) | 2 | 122 | 官方卡未给量化自测表。核对 Open LLM v1 精确版本，补五项含 MMLU 分科。 |
+| [xdan-l1-chat-rl-v1](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/c56c2edaf3905a721311e477cd8ebc7745775b9b/xDAN-AI/xDAN-L1-Chat-RL-v1/results_2023-12-28T09-30-28.410673.json>) | 2 | 122 | 官方卡中 MT-Bench 两轮 8.875、7.825 暂无对应卡；补 Open LLM v1 五项含 57 科。 |
+| [yamnet](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。AudioSet 和 MAEB 测量分开。 |
+| [yi-vl-6b](<https://arxiv.org/html/2403.04652v1#S7.T7>) | 4 | 11 | 补全表 7 全部 MMMU test 总分与六科分项，对照不计自测。 |
+| [zwz-8b](<https://arxiv.org/html/2602.11858v2#S5.T7>) | 7 | 19 | 逐项核对八模型两种视图平均值，补全六维分数，补表 2 自研 4B、7B。 |
+
+</details>
+
 ## 2027-01-01 · 第二阶段 · 补齐 opendecisions 可核实分项
 
 - 表 3 和 20 能唯一核对的 5 个公开系统补 10 个智力与校准分项，同分不猜。校验通过，核对了评测及模型生成值。
