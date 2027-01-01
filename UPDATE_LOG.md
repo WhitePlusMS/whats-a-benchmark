@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Mistral 三份官方发布页
+
+- 将首发图表按对应型号记录，不推断后续更新。
+- 文件：content/reports/mistral/mistral-large-february-2024-launch.json、content/reports/mistral/mistral-medium-december-2023-launch.json、content/reports/mistral/mistral-small-4-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Qwen、A.X 与 Step Flash
 
 - 保留原始型别、框架和复测条件，避免同型号不同实验被合并。
