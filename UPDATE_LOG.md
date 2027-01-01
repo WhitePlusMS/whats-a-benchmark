@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 ARC 双题集及推理和阅读理解基线
+
+- ARC 两卡原文表 6 各九项并列答案计分设置，ANLI 表 4 和 DROP 表 4 按原列补录，DROP 区分词元 F1。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/drop/benchmark.json、content/benchmarks/drop/review.json、content/reports/benchmark-authors/paper-arc-original-results.json、content/reports/meta-fair/paper-anli-results.json、content/reports/benchmark-authors/paper-drop-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补常识推理的四份论文对照
 
 - 收录 HellaSwag、PIQA、WinoGrande 和 Social IQa 原论文实验，保留开发集、消融与不同解法。
