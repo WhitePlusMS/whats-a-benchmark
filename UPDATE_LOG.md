@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 GameDevBench 核心分、难度和调用成本
+
+- 按表 2 的 28 个执行组合复核表 4、5，补 168 项，回放 Full 的 28 个既有测量，保留截图和视频设置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/gamedevbench/benchmark.json、content/benchmarks/gamedevbench/review.json、content/reports/wayne-chi/paper-gamedevbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 POPE 各模板和 ZoomBench 差值
 
 - 补 POPE 表 4–6 原表值和模板说明，保留疑义注记。ZoomBench 表 7 逐格核 112 项，补原文差值 56 项，其他矩阵不变。
