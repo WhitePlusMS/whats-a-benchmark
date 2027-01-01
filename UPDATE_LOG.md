@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 PRBench 两个领域和工具消融
+
+- 按 Finance 与 Legal 分开保存官方成绩和误差各 61、63 行，Hard 工具消融分别记 13 行。
+- 涉及文件：content/reports/scale-ai/organizer-prbench-finance-2027-01-01.json、content/reports/scale-ai/organizer-prbench-legal-2027-01-01.json、content/reports/scale-ai/paper-prbench-finance-tool-ablation-v1.json、content/reports/scale-ai/paper-prbench-legal-tool-ablation-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 AndroidWorld 与 OSWorld 两版公开评测
 
 - AndroidWorld v5 表 3 保留 10 个 Agent 输入配置。OSWorld 2 与 2.1 分开收录 23 和 11 条官方配置，保留工具、步数和费用。
