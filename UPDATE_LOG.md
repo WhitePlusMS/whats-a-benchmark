@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 GDPval 表 2 的胜率
+
+- 表 2 的四项 Win rate 单列，未与图 5 胜或平比例合并。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/gdpval/benchmark.json、content/benchmarks/gdpval/review.json、content/reports/openai/organizer-gdpval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 按原表行列重核 UniVTAC 并统一同名图签
 
 - 三张表逐项核实，修正表 II 的 3 项和表 III 的 18 项，回放 Full 和 200K 共 18 个基线位置。首页和详情共用同名条件差异，保留未筛选时的图签。新增 Insert Tube 和五个跨卡重名样例回归。
