@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 ChatGLM2、Qwen 14B 与 QwQ 预览版
+
+- 分别保留发布页的实测范围与预览版身份。
+- 文件：content/reports/qwen/qwen14b-chat-release.json、content/reports/qwen/qwq-32b-preview-blog.json、content/reports/zai/chatglm2-6b-release.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 DeepSeek V3.2 与 MiniMax M2.5
 
 - 按原文区分执行框架、思考开关与试验次数，避开未填的占位值。
