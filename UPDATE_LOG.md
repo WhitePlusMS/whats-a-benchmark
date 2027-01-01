@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 lfm3-vl-2b 至 magistral-small-2509（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/llama-3-1-tulu-3-405b.json、content/models/ai2/llama-3-1-tulu-3-70b.json、content/models/ai2/llama-3-1-tulu-3-8b.json、content/models/inclusionai/ling-1t.json、content/models/inclusionai/ling-2-6-1t.json、content/models/inclusionai/ling-2-6-flash.json、content/models/inclusionai/ling-3-0-flash-fin.json、content/models/inclusionai/ling-3-0-flash-vl.json、content/models/inclusionai/ling-3-0-tiny.json、content/models/inclusionai/ling-3-1-flash-1019.json、content/models/inclusionai/ling-3-1-flash.json、content/models/inclusionai/ling-3-2-air.json、content/models/inclusionai/ling-3-2-flash.json、content/models/inclusionai/ling-3-3-flash.json、content/models/inclusionai/ling-flash-2-0.json、content/models/inclusionai/ling-mini-2-0.json、content/models/lighton/lightonocr-3-0-8b.json、content/models/lighton/lightonocr-3-4b.json、content/models/liquid-ai/lfm3-vl-2b.json、content/models/lmms-lab/llava-next-video-7b.json、content/models/lmsys/longchat-7b-v1-5-32k.json、content/models/meituan/longcat-2-0.json、content/models/meituan/longcat-flash-lite.json、content/models/mistral/magistral-small-2509.json、content/models/nvidia/llama-3-1-nemotron-51b-instruct.json、content/models/nvidia/llama-3-1-nemotron-70b-instruct-hf.json、content/models/nvidia/llama-3-1-nemotron-nano-4b-v1-1.json、content/models/nvidia/llama-3-1-nemotron-ultra-253b-v1.json、content/models/nvidia/llama-3-3-nemotron-super-49b-v1-5.json、content/models/nvidia/llama-3-3-nemotron-super-49b-v1.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 ibm-granite-speech-4-1-2b-nar 至 lfm3-audio-2b（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
