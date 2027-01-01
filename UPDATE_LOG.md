@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 Arena 同日图像分榜及视频模型身份
+
+- 逐项对照官方 Parquet。补 720 项分榜成绩，保留原名次和票数。核对 Google、ByteDance、xAI 的版本与配置，排除异日语言榜，不合并 Preview。
+- 报告文件为 content/reports 下的 arena/arena-image-edit-20261216.json、arena/organizer-arena-image-to-video-results.json、arena/organizer-arena-text-to-image-results.json、arena/organizer-arena-text-to-video-results.json、arena/organizer-arena-video-edit-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补录 SEA-HELM 五种语言的归一化成绩
 
 - 按 AI Singapore 五份原表录入 380 项和置信区间，与原始正确率独立。
