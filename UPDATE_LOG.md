@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nanbeige 与 MiniCPM5
+
+- 保留原始型别、框架和复测条件，避免同型号不同实验被合并。
+- 文件：content/reports/nanbeige/nanbeige4-3-33b-model-card.json、content/reports/nanbeige/nanbeige4-3-3b-model-card.json、content/reports/openbmb/minicpm5-2b-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 DeepSeek V4 四次增量发布
 
 - 按版本区分评测与框架，NL2Repo 同版本来源冲突未补录。
