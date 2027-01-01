@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 定位 MetaCLIP 2 两个尺寸的权重发布记录
+
+- 官方 README 在 2025-07-29 UTC 首次列出 H 与 bigG 两组实际下载地址，使用固定修订 cb836d2d9762cb42d0088a1dfbcdbfb4e3792786，非仓库创建或后续适配日。内容校验通过。
+- 文件：content/models/meta/metaclip-2-h.json、content/models/meta/metaclip-2-bigg.json。
+
 ## 2027-01-01 · 第三阶段 · 核准四个具体型号的首发及开放日
 
 - Claude 3.5 Haiku 采用 API 开放日 2024-11-04，排除 1022 后缀和预告日。FLUX.2 flex 取首发公告 2025-11-25。Sonic 3.6 取更新记录明确的 GA 日 2026-08-27。Scribe v3 取 2026-11-10 首发，排除 12 月修订日。各档案改为日期证据直链，内容校验通过。
