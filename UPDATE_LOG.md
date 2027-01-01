@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 CritPt 论文运行配置
+
+- 表 3 按表 2 的运行设置记录 12 个条件，区分挑战和检查点成绩。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/critpt/benchmark.json、content/benchmarks/critpt/review.json、content/reports/critpt-authors/paper-critpt-2509-26574v4-table-3.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 纠正 OR-Bench 温度复用和三类配置图签
 
 - 表 4 复用两条温度零的测量，避免 Llama 重复计分。OR、IFBench、DPG 按温度、训练数量及组件区分图签，断言 10、11、5 个位置均可辨。
