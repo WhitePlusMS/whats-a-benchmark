@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Skill-Use 与 Workspace-Bench-Lite 的框架实验
+
+- Skill-Use 表 1 补 96 值，Lite 表 4 按 28 个框架与模型组合补 84 个难度分值和 112 个阈值结果。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/skill-use/benchmark.json、content/benchmarks/skill-use/review.json、content/benchmarks/workspace-bench-lite/benchmark.json、content/benchmarks/workspace-bench-lite/review.json、content/reports/jinyi-han/paper-skill-use-results.json、content/reports/workspace-bench/paper-workspace-bench-lite-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Codex 与三项专用智能体配对实测
 
 - 按表 12、13 和任务描述，补 BRIGHT、OOLONG-synth 256K 与 FrontierScience Research 共 8 项。分开各自样本和执行框架，排除 Published 转引。
