@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实Qwen模型公开记录（33 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/qwen/qwen-14b-chat.json、content/models/qwen/qwen-image-2-1.json、content/models/qwen/qwen1-5-14b-chat.json、content/models/qwen/qwen1-5-32b-chat.json、content/models/qwen/qwen1-5-4b-chat.json、content/models/qwen/qwen1-5-72b-chat.json、content/models/qwen/qwen1-5-7b-chat.json、content/models/qwen/qwen2-5-32b.json、content/models/qwen/qwen2-5-coder-7b-instruct.json、content/models/qwen/qwen2-72b-instruct.json、content/models/qwen/qwen2-7b-instruct.json、content/models/qwen/qwen2-audio-7b-instruct.json、content/models/qwen/qwen3-235b-a22b-instruct-2507.json、content/models/qwen/qwen3-235b-a22b-thinking-2507.json、content/models/qwen/qwen3-4b-instruct-2507.json、content/models/qwen/qwen3-4b-thinking-2507.json、content/models/qwen/qwen3-5-122b-a10b.json、content/models/qwen/qwen3-8-flash-next.json、content/models/qwen/qwen3-asr-0-6b.json、content/models/qwen/qwen3-coder-480b-a35b-instruct.json、content/models/qwen/qwen3-coder-next.json、content/models/qwen/qwen3-next-80b-a3b-instruct.json、content/models/qwen/qwen3-next-80b-a3b-thinking.json、content/models/qwen/qwen3-tts-12hz-0-6b-customvoice.json、content/models/qwen/qwen3-tts-12hz-1-7b-customvoice.json、content/models/qwen/qwen3-vl-30b-a3b-instruct.json、content/models/qwen/qwen3-vl-30b-a3b-thinking.json、content/models/qwen/qwen3-vl-32b-instruct.json、content/models/qwen/qwen3-vl-32b-thinking.json、content/models/qwen/qwen3-vl-4b-instruct.json、content/models/qwen/qwen3-vl-4b-thinking.json、content/models/qwen/qwen3-vl-8b-thinking.json、content/models/qwen/qwq-32b.json。
+
 ## 2027-01-01 · 第三阶段 · 按厂商公告和服务版本记录补齐日期（38 项）
 
 - 采用明确列出相应版本的公告、日志或检查点记录，保留预览与正式版区别，不以型号后缀推算。
