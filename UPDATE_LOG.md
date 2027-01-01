@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补充 PaLM 原文表 36 与表 11
+
+- 三个参数规模按样例数区分，保留 55 个值，DROP 重复的 1-shot 不重复计分。
+- 文件：content/reports/google/google-palm-v1-results.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 分别定义 HumanEval 百次和 MBPP 八十次通过率
 
 - 论文原表有不同 k，不能混入 pass@1。
