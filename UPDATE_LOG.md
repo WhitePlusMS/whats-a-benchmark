@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Liquid AI 多尺寸模型发布表
+
+- 按独立检查点保留可核实值，排除 VoiceBench 音频任务与无确切子集的题库。
+- 文件：content/reports/liquid-ai/release-lfm2-1-2b.json、content/reports/liquid-ai/release-lfm2-2-6b.json、content/reports/liquid-ai/release-lfm2-5-1-2b-instruct.json、content/reports/liquid-ai/release-lfm2-5-8b-a1b.json、content/reports/liquid-ai/release-lfm2-8b-a1b.json、content/reports/liquid-ai/release-lfm3-1-7b.json。
+
 ## 2027-01-01 · 第三阶段 · 按版本还原 OpenChat 三次披露
 
 - 按模型卡逐项核对原表，保留数据集、推理条件和行角色，避免与独立榜混淆。
