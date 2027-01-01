@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Liquid AI 模型卡
+
+- 按官方模型卡核对 lfm2-5-2-6b lfm2-5-vl-1-6b lfm3-vl-2b 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/liquid-ai/lfm2-5-2-6b-model-card.json、content/reports/liquid-ai/lfm2-5-vl-1-6b-model-card.json、content/reports/liquid-ai/lfm3-vl-2b-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 OLMo、K2、InternLM 模型卡
 
 - 按官方模型卡核对 olmo-7b-instruct k2-think-v2 internlm2-5-20b-chat 的自测和同表对照，模型页仅索引已核实实测。
