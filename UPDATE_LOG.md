@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Epoch 专项指数与发布时点对照
+
+- 原表逐项补数学与软件工程指数及区间，区分发布日和更新后结果，复用两项已有均值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/epoch-capabilities-index/benchmark.json、content/benchmarks/epoch-capabilities-index/review.json、content/reports/epoch-ai/organizer-epoch-capabilities-index-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 核正 BrowseComp 快照与禁用浏览条件
 
 - 据论文第 4 节绑定 GPT-4o 和 o1，补 o1 推理强度、检索预览名称及 GPT-4.5 无工具条件。
