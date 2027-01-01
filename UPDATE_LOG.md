@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 复审 ibm 等原表的型号边界
+
+- 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
+- 文件：content/reports/ibm/2611-37727v1-release.json、content/reports/infinigence/megrez-3b-omni-hf-results.json、content/reports/llava/llava-video-paper.json、content/reports/metr/organizer-metr-time-horizon-results.json、content/reports/nex-agi/nex-n2-6-hf-results.json、content/reports/openai/22-release.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 复审 01-ai 等原表的型号边界
 
 - 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
