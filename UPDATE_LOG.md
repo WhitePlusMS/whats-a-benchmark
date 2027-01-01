@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MedMCQA 与 MedQA 论文分项
+
+- 收录 21 个学科的开发和测试集结果，补 MedQA 分卷对照，区分考试和语言范围。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/medqa/benchmark.json、content/benchmarks/medqa/review.json、content/reports/ankit-pal/paper-medmcqa-results.json、content/reports/di-jin/paper-medqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 KORA 原名行和 Harvey 成本时长
 
 - KORA v2 以原表名称记录第十名，Harvey 81 行补用量及时长，仅 78 项有官方费用。
