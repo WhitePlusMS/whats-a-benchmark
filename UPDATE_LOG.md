@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 收录 Real5 官网 53 行及五类图像明细
+
+- 取主办方 a7e2a51e 明确标注的 12 月 29 日榜。53 行共 1378 值，五张明细表的总分逐项对齐主表，避免重复记录。按当前榜的模型标签引用，不追认未标明的补丁版本。
+- content/benchmarks 下的 real5-omnidocbench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 paddlepaddle/real5-omnidocbench-20261229.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补齐 OmniDocBench 原文分项与不同披露
 
 - 新增 1034 项。区分编辑距离与高分为优的 CDM 和 TEDS。ABot 表 2、3、5 不重复收最终训练行。DeepSeek 表 3、4 分开模式、语言和文档类型。POINTS-Reader 保留 EN/ZH 与缺测。Dolphin 同一版本不同原表修订分别收录，未将旧值覆盖或反复追加到新数据。
