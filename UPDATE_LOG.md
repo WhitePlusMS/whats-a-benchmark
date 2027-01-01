@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BLINK 论文测试与验证对照
+
+- 分别收录各 21 行和 15 个值，区分官网 Mini 与论文测试集。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/blink/benchmark.json、content/benchmarks/blink/review.json、content/reports/blink/paper-blink-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 区分 BBH 同一任务的提示方式
 
 - 共用图签追加配置，回归测试覆盖 PaLM 540B 两种回答方式。
