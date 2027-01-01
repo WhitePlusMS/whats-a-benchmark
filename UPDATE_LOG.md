@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 LongCat、Muse、Phi 模型卡
+
+- 按官方模型卡核对 longcat-flash-lite muse-glimmer-30b phi-4 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/meituan/longcat-flash-lite-model-card.json、content/reports/meta/muse-glimmer-30b-model-card.json、content/reports/microsoft/phi-4-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Liquid AI 模型卡
 
 - 按官方模型卡核对 lfm2-5-2-6b lfm2-5-vl-1-6b lfm3-vl-2b 的自测和同表对照，模型页仅索引已核实实测。
