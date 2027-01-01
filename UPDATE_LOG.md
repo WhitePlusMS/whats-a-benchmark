@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 EXAONE 和 MAP Neo 原始论文
+
+- 按论文记录自测和对照，保留测试条件。
+- 文件：content/reports/lg-ai-research/exaone-3-0-7-8b-instruct-paper.json、content/reports/m-a-p/map-neo-7b-paper.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补录小米 MiMo VL 原始评测图表
 
 - 核对版本后保留原图对应成绩，只存链接。
