@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 补入 Qwen3 VL 与 MiniCPM 原表
+
+- 区分文本推理、字幕、语言和测试划分。
+- 文件：content/reports/openbmb/minicpm-o-2-6-card.json、content/reports/openbmb/minicpm-v-4-0-card.json、content/reports/qwen/qwen3-vl-text-thinking.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nemotron 视觉及 Llama 衍生型号
 
 - 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
