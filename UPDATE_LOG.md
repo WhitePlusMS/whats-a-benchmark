@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 opendecisions 可核实分项
+
+- 表 3 和 20 能唯一核对的 5 个公开系统补 10 个智力与校准分项，同分不猜。校验通过，核对了评测及模型生成值。
+- 文件：content/reports/jonathan-geuter-andrew-cheng-david-alvarez-melis/paper-opendecisions-results.json。
+
 ## 2027-01-01 · 第二阶段 · 补齐 worldleague 可核实分项
 
 - 按原表补 13 个物理成功率，原排名只属于交互成绩。校验通过，核对了评测及模型生成值。
