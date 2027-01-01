@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 HealthBench 重复试验及 MedXpertQA 分组
+
+- 按原文收录 16 轮实验的统计值，区分医学推理与理解。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/healthbench/benchmark.json、content/benchmarks/healthbench/review.json、content/benchmarks/medxpertqa/benchmark.json、content/benchmarks/medxpertqa/review.json、content/reports/openai/organizer-openai-healthbench-repeat.json、content/reports/medxpertqa/organizer-medxpertqa-paper-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MedMCQA 与 MedQA 论文分项
 
 - 收录 21 个学科的开发和测试集结果，补 MedQA 分卷对照，区分考试和语言范围。
