@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 infinigence 等模型卡的成绩
+
+- 逐表关联已建档型号与指标，保留评测配置和出处。
+- 文件：content/reports/infinigence/megrez-3b-omni-hf-results.json、content/reports/liquid-ai/d1-2b-hf-results.json、content/reports/microsoft/phi-3-5-vision-hf-results.json、content/reports/nex-agi/nex-n2-6-hf-results.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补充 BioMistral 与 Meditron 论文
 
 - 分开题目选项数，保留论文披露的误差。
