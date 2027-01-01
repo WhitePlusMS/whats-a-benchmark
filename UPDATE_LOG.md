@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Falcon 与 INTELLECT 推理评测
+
+- Falcon 将 DeepConf 和常规评测分别收录；INTELLECT 不将笼统的 GPQA 套到 Diamond。
+- 文件：content/reports/prime-intellect/intellect-3-card-evaluation.json、content/reports/tii/falcon-h1r-7b-card-evaluation.json。
+
 ## 2027-01-01 · 第三阶段 · 核实 Sarvam 两种尺寸的自测及对照
 
 - 按原始两表区分版本，采样参数只对自测生效，未按早期 AIME 工具标记推断结果。
