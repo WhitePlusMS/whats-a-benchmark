@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 nvidia 等模型卡的成绩
+
+- 逐表关联已建档型号与指标，保留评测配置和出处。
+- 文件：content/reports/nvidia/nemotron-4-mini-hindi-4b-base-hf-results.json、content/reports/nvidia/nvidia-canary-1b-hf-results.json、content/reports/nvidia/nvidia-fastconformer-ctc-large-english-hf-results.json、content/reports/nvidia/nvidia-nemotron-3-5-decision-8b-nvfp4-hf-results.json、content/reports/nvidia/opencodereasoning-nemotron-1-1-32b-hf-results.json、content/reports/nvidia/openreasoning-nemotron-32b-hf-results.json、content/reports/nyra-health/crisperwhisper-hf-results.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 infinigence 等模型卡的成绩
 
 - 逐表关联已建档型号与指标，保留评测配置和出处。
