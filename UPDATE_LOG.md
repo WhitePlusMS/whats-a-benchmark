@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 KORA 原名行和 Harvey 成本时长
+
+- KORA v2 以原表名称记录第十名，Harvey 81 行补用量及时长，仅 78 项有官方费用。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harvey-lab/benchmark.json、content/benchmarks/harvey-lab/review.json、content/reports/kora/organizer-kora-v2-results.json、content/reports/vals-ai/independent-harvey-lab-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 B3 附录词元数与 DeepSecBench 官方汇总列
 
 - B3 第四表 19 项中保留一处 N/A。DeepSecBench 逐项对齐 63 个框架和分数，再补 2 项与首发不同的榜内配置，恢复原榜统计列。
