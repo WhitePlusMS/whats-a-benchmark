@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nemotron 视觉及 Llama 衍生型号
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/nvidia/llama-3-1-nemotron-51b-instruct-model-card.json、content/reports/nvidia/nvidia-nemotron-nano-12b-v2-vl-bf16-model-card.json、content/reports/nvidia/llama-3-1-nemotron-nano-4b-v1-1-model-card.json、content/reports/nvidia/llama-3-3-nemotron-super-49b-v1-5-model-card.json、content/reports/nvidia/llama-3-1-nemotron-ultra-253b-v1-model-card.json、content/reports/nvidia/llama-3-3-nemotron-super-49b-v1-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nemotron 3 系列
 
 - 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
