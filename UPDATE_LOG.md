@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 恢复 WikiText 表 5 两项展示并补 PerfRace 框架
+
+- 第 13 轮复核，表 5 引用原表 3 的 19.79 和 20.51，不重复计算测量。主实验与消融标记初始框架，主表采样次数为 3。
+- 涉及文件：content/reports/alexei-baevski/paper-adaptive-input-wikitext-103.json、content/reports/microsoft-research/organizer-perfrace-bench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Habitat 3 附表并说明图表冲突
 
 - 第 13 轮复审，补 44 项并回放 33 项，更正替换 oracle 的名称。三处冲突保留图 4 数值并在两表备注逐项说明。
