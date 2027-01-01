@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Habitat 3 附表并说明图表冲突
+
+- 第 13 轮复审，补 44 项并回放 33 项，更正替换 oracle 的名称。三处冲突保留图 4 数值并在两表备注逐项说明。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/habitat-3/benchmark.json、content/benchmarks/habitat-3/review.json、content/reports/xavier-puig/paper-habitat-3-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 核对 Harvey 共识与 Putnam 计分
 
 - 补图 4 的 11 组双指标，排除图示估计值，说明 Putnam 的判卷与题目。
