@@ -1613,10 +1613,14 @@ test("长表只过滤当前表，保留零分和其他表的记录", async t => 
   assert.match(await tables.first().innerText(), /0%/);
   assert.equal(await tables.last().locator("tbody tr:visible").count(), 13);
   await page.goto(origin + "/reports/paper-kor-bench/");
-  await page.getByRole("searchbox").fill("Yi-1.5-6B");
-  assert.equal(await page.locator("tbody tr:visible").count(), 14);
-  await page.getByRole("searchbox").fill("Yi-1.5-6B-Chat");
-  assert.equal(await page.locator("tbody tr:visible").count(), 7);
+  const filters = page.getByRole("searchbox");
+  assert.equal(await filters.count(), 3);
+  await filters.first().fill("Yi-1.5-6B");
+  assert.equal(await tables.first().locator("tbody tr:visible").count(), 14);
+  await filters.first().fill("Yi-1.5-6B-Chat");
+  assert.equal(await tables.first().locator("tbody tr:visible").count(), 7);
+  for (const table of [tables.nth(1), tables.nth(2)])
+    assert.equal(await table.locator("tbody tr:visible").count(), 16 * 7);
 });
 
 test("报告、模型和评测可来回追溯，手机刷新保留来源", async t => {
@@ -1648,9 +1652,13 @@ test("模型成绩恢复 FinanceMath 分项，未绑定的同一原表行只显�
   await page.goto(origin + "/benchmarks/kor-bench/#results");
   await page.getByRole("button", {name:"按模型查来源"}).click();
   const select = page.getByRole("combobox", {name:"查看模型"});
-  assert.equal(await select.locator("option").filter({hasText:/^Yi-Large$/}).count(),1);
-  await select.selectOption({label:"Yi-Large"});
-  assert.equal(await page.locator("dialog[open] .record").count(),7);
+  const labels = await select.locator("option").filter({hasText:/^Yi-Large · /}).allTextContents();
+  assert.equal(labels.length, 3);
+  assert.equal(new Set(labels).size, 3);
+  for (const label of labels) {
+    await select.selectOption({label});
+    assert.equal(await page.locator("dialog[open] .record").count(), 7);
+  }
 });
 
 test("模型目录按发布方折叠，支持组合筛选与窄屏查看", async t => {

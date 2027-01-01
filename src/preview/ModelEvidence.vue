@@ -13,10 +13,25 @@ function key(row: Row) {
   return row.subject.kind === "model" ? row.subject.modelId : row.id.split("/", 2).join("/");
 }
 const models = computed(() => {
-  const entries = new Map<string, string>();
+  const entries = new Map<string, Row>();
   for (const row of [...props.sheet.rows, ...(props.sheet.mentions ?? [])])
-    entries.set(key(row), row.subject.name);
-  return [...entries].sort((a, b) => a[1].localeCompare(b[1]));
+    entries.set(key(row), row);
+  const counts = new Map<string, number>();
+  for (const { subject } of entries.values())
+    counts.set(subject.name, (counts.get(subject.name) ?? 0) + 1);
+  const labels = new Map<string, string>();
+  const seen = new Map<string, number>();
+  for (const [id, row] of entries) {
+    const name = row.subject.name;
+    const batch = props.sheet.batches[row.batchId];
+    const label = counts.get(name) === 1 || row.subject.kind === "model"
+      ? name
+      : name + " · " + (reportName(batch) ?? batch.source.locator);
+    const n = (seen.get(label) ?? 0) + 1;
+    seen.set(label, n);
+    labels.set(id, n === 1 ? label : label + " (" + n + ")");
+  }
+  return [...labels].sort((a, b) => a[1].localeCompare(b[1]));
 });
 const groups = computed(() => [
   { title: "实测成绩", rows: props.sheet.rows },
