@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MMLU 系列原始报告与多语言设置
+
+- 补 MMLU、MMLU-Pro 以及 ProX 原版与 Lite 的多语言和不同示例数设置。按思考配置区分附录基线。
+- 涉及文件：content/reports/dan-hendrycks/paper-mmlu-v3-results.json、content/reports/benchmark-authors/paper-mmlu-pro-original-results.json、content/reports/benchmark-authors/paper-mmlu-prox-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 C-Eval 和 CMMLU 学科附录
 
 - 录入正文对比与附录表 8 和表 6 各学科明示数值，空格不补零。
