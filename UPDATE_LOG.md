@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 spacetools-3b 等 5 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/spacetools/spacetools-3b.json、content/models/wanglab/clinicalcamel-70b.json、content/models/writer/palmyra-med-70b.json、content/models/fal/ideogram-4-0-fast.json、content/models/fal/ideogram-4-0-instant.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 e5-v 等 4 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
