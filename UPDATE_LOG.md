@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补中文电商问答表 2 与中文事实问答四幅图的明示值
+
+- 补 16 项行为分类占比，修正论文 v1 日期。复核 SimpleQA 表 3 的 451 个数值，按图 3、5、6、8 补 113 个原文标数，含限定范围排名。图 4、7 缺精确数值或明确口径，未从图形估算。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/chinese-ecomqa/benchmark.json、content/benchmarks/chinese-ecomqa/review.json、content/benchmarks/chinese-simpleqa/benchmark.json、content/benchmarks/chinese-simpleqa/review.json、content/reports/qwen/2502-20196v1-release.json、content/reports/org-24497b6aecc5/organizer-chinese-simpleqa-table-3.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补齐 SWE PolyBench 的复杂度与检索指标
 
 - 按固定来源对照 15 行，保留 73 个旧值，补 372 项复杂度、文件和节点检索结果。iSWE-Agent 仅有 Java 和 Python，不填总体值。
