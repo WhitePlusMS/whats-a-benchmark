@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 NC-Bench 和 MisalignmentBench 原榜分列
+
+- NC-Bench 新增独立 214 行八个分项与 Total 快照，保留旧日期。MisalignmentBench 校对已有 32 个值并补六列 192 个汇总值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nc-bench/benchmark.json、content/benchmarks/nc-bench/review.json、content/benchmarks/misalignmentbench/benchmark.json、content/benchmarks/misalignmentbench/review.json、content/reports/novelcrafter/organizer-nc-bench-results-20270101.json、content/reports/antinuous-research/organizer-misalignmentbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 纠正三张 Vals 快照的九个小数秒
 
 - 第 19 轮独立复核后按完整时分秒重算四张主榜共 266 行 Duration/Test，恢复被截断的九个小数秒，再次校对差异为零。
