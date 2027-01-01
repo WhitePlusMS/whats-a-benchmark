@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 RULER 两种权重下的原始排名
+
+- 按表 3 区分两套加权排名，保留原始分数方向。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ruler/benchmark.json、content/benchmarks/ruler/review.json、content/reports/nvidia/paper-ruler-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 OSWorld 表 5 分域和人类参照
 
 - 将五个领域的表现与整体分数区分，补入原表的人类基线。
