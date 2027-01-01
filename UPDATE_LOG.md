@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补全 LiveCodeBench Pro 表 1 的四列
+
+- 按论文配置顺序复算比对三档通过率，新增 20 组 Elo、前百分比、每题平均生成量与美元费用，共 80 值。保留默认通过率和 Easy，增加四列与两款 Gemini 版本回归断言。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/livecodebench-pro/benchmark.json、content/benchmarks/livecodebench-pro/review.json、content/reports/zihan-zheng/paper-livecodebench-pro-results.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 百行核销 · 收窄 OR-Bench 未能核对端点的原表范围
 
 - 原论文仅说明公开 API，不能由拒答或接受率推断具体版本。三套结果合计 84 行保留 58 行。全批基于 a5228a80 的 100 行已核销，46 行归属、54 行移除，另补同表 11 行。移除 53 个实测值和 62 个对照值，无整表或档案删除。逐行差异已比对，488 个测试通过，Chrome 检查 247 个图标及模型目录，静态核对 90,375 条成绩和对照引用均通过。移除26 行，涉及 26 个数值。

@@ -743,8 +743,14 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(flash?.subject.provider, "Google");
   assert.equal(flash.value, 75.07109);
   const pro = byBenchmark.get("livecodebench-pro")!;
-  assert.equal(metricsFor(pro).length, 1);
-  assert.deepEqual(subsetOptions(pro.rows), ["Hard", "Medium", "Easy"]);
+  assert.equal(metricsFor(pro).length, 5);
+  for (const [metric, expected] of [["rating", 2116], ["topPercent", 1.5], ["avgTokens", 23819], ["avgCost", 0.1048]] as const) {
+    const entries = rowsFor(pro, metric);
+    assert.equal(entries.length, 20);
+    assert.equal(entries.find(r => r.subject.kind === "model" && r.subject.modelId === "o4-mini")?.value, expected);
+    assert.deepEqual(subsetOptions(entries), []);
+  }
+  assert.deepEqual(subsetOptions(rowsFor(pro, "pass@1")), ["Hard", "Medium", "Easy"]);
   assert.equal(inSubset(rowsFor(pro, "pass@1"), "Hard").length, 20);
   for (const [id, metric, count] of [
     ["memoryarena", "sr", 12],
@@ -969,7 +975,7 @@ test("preserves reported values and omits cards without score data", async () =>
   );
   const preview = byBenchmark
     .get("livecodebench-pro")!
-    .rows.filter((r) => r.subject.name.startsWith("Gemini 2.5"));
+    .rows.filter((r) => r.metricId === "pass@1" && r.subject.name.startsWith("Gemini 2.5"));
   assert.equal(preview.length, 6);
   assert.equal(new Set(preview.map((r) => r.subject.name)).size, 2);
   for (const modelId of ["gemini-2-5-pro-experimental-03-25", "gemini-2-5-flash-preview-04-17"]) {
