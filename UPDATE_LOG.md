@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 MedAgentBench 查询操作及 τ-bench 两领域
+
+- 逐模型对照原表，分别补 24 项，保留原框架和原榜总分。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/medagentbench/benchmark.json、content/benchmarks/tau-bench/benchmark.json、content/reports/yixing-jiang/paper-medagentbench.json、content/reports/sierra-research-princeton/paper-tau-bench.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 FinQA 程序准确率与 JudgeBench 四个分项
 
 - 核对两篇论文表 2，补 10 与 44 格。程序直接生成未报程序准确率，保留缺测。
