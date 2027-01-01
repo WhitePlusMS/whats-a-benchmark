@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 HLE 类别分项及 LiveBench 原论文
+
+- HLE 三个表块分别展示，LiveBench 主表保留 49 个模型的总分和六个类别。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/hle/benchmark.json、content/benchmarks/hle/review.json、content/benchmarks/livebench/benchmark.json、content/benchmarks/livebench/review.json、content/reports/center-for-ai-safety-scale-ai/organizer-hle-paper-v11.json、content/reports/livebench-abacus-ai/organizer-livebench-paper-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 HealthBench 重复试验及 MedXpertQA 分组
 
 - 按原文收录 16 轮实验的统计值，区分医学推理与理解。
