@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 明确 Pipette 时间单位和 MobileWorld 模型版本证据
+
+- 限定仅端到端时间换算为秒。MobileWorld 两个 Qwen3-VL 型号的 Instruct 后缀来自论文正文，保留表中原名。
+- 涉及文件：content/reports/artificial-analysis/independent-liquid-ai-pipette-results.json、content/reports/quyu-kong/paper-mobileworld.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Open ASR 实时倍速和 MVEB 八列类别均值
 
 - 分别核对 25 项词错率和 16 项均分及名次，补 19 条 RTFx 与 128 个类别值，不为未报值填零。
