@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BabyVision 与 LVBench 分类实验
+
+- BabyVision 表 1、2、6 合计 459 行，保留原报误差与推理设置。LVBench 表 2 添加 8 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/lvbench/benchmark.json、content/benchmarks/lvbench/review.json、content/reports/babyvision/paper-babyvision-results.json、content/reports/lvbench/paper-lvbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 ChartQA 与基础空间推理对照
 
 - ChartQA 表 6 补 9 组 3 个口径。按 EmbSpatial 表 2 与 ERQA 表 2 收录 13 与 10 行，保留输入及思维链配置。
