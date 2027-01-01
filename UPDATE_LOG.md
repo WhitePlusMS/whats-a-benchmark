@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 ecellm-s 至 hypernova-60b-2605（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai9stars/g9v3-39a5b.json、content/models/ai9stars/g9v3-3b.json、content/models/baidu/ernie-4-5-300b-a47b-paddle.json、content/models/boson-ai/higgs-audio-v3-8b-stt-v2.json、content/models/boson-ai/higgs-audio-v3-stt.json、content/models/boson-ai/higgs-tts-3-4b.json、content/models/eleutherai/gpt-j-6b.json、content/models/fish-audio/fish-audio-drama-3.json、content/models/fish-audio/fish-audio-s2-pro.json、content/models/funaudiollm/fun-asr-nano-2512.json、content/models/google/gemma-4-31b-it-qat-w4a16-ct.json、content/models/gritlm/gritlm-7b.json、content/models/h2o-ai/h2ovl-mississippi-800m.json、content/models/lg-ai-research/exaone-4-0-1-2b.json、content/models/lg-ai-research/exaone-4-0-32b.json、content/models/lg-ai-research/exaone-4-5-33b.json、content/models/lmsys/fastchat-t5-3b-v1-0.json、content/models/multiverse-computing/hypernova-60b-2605.json、content/models/naver/hyperclovax-seed-think-32b.json、content/models/ninglab/ecellm-s.json、content/models/nomic-ai/gpt4all-13b-snoozy.json、content/models/princeton-university/gemma-2-9b-it-simpo.json、content/models/tencent/hunyuanocr.json、content/models/tencent/hy3-preview.json、content/models/tii/falcon-7b-instruct.json、content/models/tii/falcon-h1r-7b.json、content/models/zai/glm-4-5-air.json、content/models/zai/glm-4-5.json、content/models/zai/glm-4-7-flash.json、content/models/zai/glm-ocr.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 a-x-k2 至 ecellm-m（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
