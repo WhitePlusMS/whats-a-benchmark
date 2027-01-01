@@ -715,7 +715,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["vidore-v3", "ndcg@10", 17],
     ["taxcalcbench", "strict", 73],
     ["aa-speech-to-speech-index-v2-1", "index", 30],
-    ["mcp-atlas", "successRate", 31],
+    ["mcp-atlas", "successRate", 34],
     ["pipecat-stt-benchmark", "semanticWerMean", 27],
     ["libero", "average", 7],
   ] as const) {

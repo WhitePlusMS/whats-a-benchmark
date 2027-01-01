@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补入 Codex Max、GPT-5.2 与 5.4 小型号发布表
+
+- 分开表头推理强度、工具和无工具结果，保留 Codex CLI 与 Harbor 条件。对照列不作实测，MCP Atlas 核对 GPT-5.2、mini、nano 三条新增。
+- 文件：content/reports/openai/openai-codex-max-coding.json、content/reports/openai/openai-gpt-5-2-thinking.json、content/reports/openai/openai-gpt-5-4-mini-nano.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 第三阶段 · 按复现脚本核对 Nemotron Nano 9B 题集
 
 - 模型卡、作者教程和同期评测代码共同指向 Diamond，保留卡片 64.0 与对照列，未使用教程另一次运行结果。
