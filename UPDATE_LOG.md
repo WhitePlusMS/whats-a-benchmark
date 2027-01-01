@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 FACTS Parametric 及 Gemini MRCR v2 分项
+
+- FACTS 表 6 补 15 行各三项，准确率差异保留原文注释。MRCR v2 分开 128k 累计均值与 1M 单点。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/facts-parametric/benchmark.json、content/benchmarks/facts-parametric/review.json、content/reports/google/2512-10791v1-s1-t1-6-release.json、content/reports/google/vendor-google-mrcr-v2-gemini-31-pro-preview.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 LongBench v2 与 FRAMES 论文对照
 
 - 分开上下文条件与记忆实验；按 FRAMES 正文标注检索配置。
