@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 LVBench 六类视频准确率
+
+- 表 3 两个模型各六项，与总体准确率分别展示。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/lvbench/benchmark.json、content/benchmarks/lvbench/review.json、content/reports/lvbench/paper-lvbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 ERQA 与 BabyVision 原表位置
 
 - 区分 Google 自测与其他模型复测，补 Gemini 1.5 两项；补 GRPO 27 项，复用基线。
