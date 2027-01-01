@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核 neel-guha 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/neel-guha/paper-legalbench-results.json、content/reports/novelcrafter/organizer-nc-bench-results.json、content/reports/nvidia/paper-swe-serve-results.json、content/reports/opengvlab/internvl35-paper.json、content/reports/openvibeeval/organizer-openvibeeval-results.json、content/reports/orbia/organizer-orbia-results.json、content/reports/org-1c17c4732fcf/paper-rgb-rag-benchmark-results.json、content/reports/qwen/codeqwen1-5-release.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核 le-thien-phuc-nguyen 等报告的公开型号
 
 - 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
