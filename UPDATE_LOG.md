@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 区分机器人空间任务与视觉分项
+
+- 将 RoboSpatial 的 configuration 与 placement 分开，RoboRefIt 的掩码命中率单列。ZoomBench 补语言和条件，CV-Bench 补原作者实验变体，表间冲突不强合并。
+- content/benchmarks 下的 roborefit、robospatial 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 roborefer/roborefer-sft-paper.json、lai-wei/paper-zoombench-results.json、shengbang-tong/paper-cv-bench-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补入四家视觉模型的发布原表
 
 - 按发布材料补 Yi-VL、GLM、InternVL2、MiniCPM-V/O。保留原表复测标记、OpenCompass 转述、思考设置与三次平均，不关联不明尺寸。
