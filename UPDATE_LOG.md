@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补常识推理的四份论文对照
+
+- 收录 HellaSwag、PIQA、WinoGrande 和 Social IQa 原论文实验，保留开发集、消融与不同解法。
+- 涉及文件：content/reports/benchmark-authors/paper-hellaswag-original-results.json、content/reports/benchmark-authors/paper-piqa-original-results.json、content/reports/benchmark-authors/paper-winogrande-original-results.json、content/reports/ai2/paper-social-iqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 NL2Repo 表 7 工具统计并修复组合显示
 
 - 九个模型各补六个描述统计，保留 GLM 原表合计与分项差异。SWE 组合模型保留名称中的斜杠，图签去掉重复框架名并区分提交及 Bo8。补重复展示位置、模型名、图签和主榜版本测试。
