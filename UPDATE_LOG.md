@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 按原表列序校正 Babelfish 并核对 RealSI 实际增量
+
+- 逐格核对表 2 后纠正 17 个值，RealSI 此轮净增 134 个，更新上一条日志里表 4 跨评测的统计说明。
+- 涉及文件：content/reports/timekettle/paper-babelfish-realsi.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 RealSI 长短集与两类延迟口径
 
 - 按 Babelfish 表 2 补六个系统、双方向两套题集的 96 个成绩，分离模拟流式和实测墙钟延迟，区分 COMET 版本。
@@ -8,7 +13,7 @@
 
 ## 2027-01-01 · 成绩完整性核查 · 恢复 RealSI 双方向延迟及小样本结果
 
-- 按表 4 收录 72 个延迟值，另取表 3 脚注的两个小样本 VIP，区分完整任务和十样本。
+- 表 4 共 72 个延迟值，只取 RealSI 的 36 个值，排除另一个评测的 36 个值。另取表 3 脚注 CLASI 全量十样本的两个 VIP。
 - 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
 - 涉及文件：content/benchmarks/realsi/benchmark.json、content/benchmarks/realsi/review.json、content/reports/bytedance/2407-21646v2-s4-t3-release.json。
 
