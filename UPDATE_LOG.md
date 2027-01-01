@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Seed、GPT-J、Ember 与 OvisOCR3
+
+- 按原表标记区分复测与转引。OCR 任务分版本，无法对应的分值不参与排名。
+- 文件：content/reports/ath-maas/ath-maas-ovisocr3-results.json、content/reports/bytedance/bytedance-seed-oss-36b-instruct-results.json、content/reports/eleutherai/eleutherai-gpt-j-6b-results.json、content/reports/fireworks-ai/fireworks-ai-ember-1-results.json。
+
 ## 2027-01-01 · 第三阶段 · 核实 Olmo 和 Trinity 模型卡原表
 
 - 保留原始对照与模型训练阶段，排除 MBPP+ 混入 MBPP。
