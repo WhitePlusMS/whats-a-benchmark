@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 区分 GeneBench-Pro 完整套件和独立预览
+
+- 明确同日公告与原表对应关系，公开子集保留独立出处与条件。
+- 涉及文件：content/reports/mercor/independent-mercor-genebench-pro-2027-01-01.json、content/reports/openai/vendor-genebench-pro-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 明确 AIME 运行次数、原始标识与误差定义
 
 - 补 MathArena 可追溯原名及 Vals AI 的 8 次运行说明，区分标准误与置信区间。
