@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 Open ASR 实时倍速和 MVEB 八列类别均值
+
+- 分别核对 25 项词错率和 16 项均分及名次，补 19 条 RTFx 与 128 个类别值，不为未报值填零。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/open-asr-leaderboard/benchmark.json、content/benchmarks/mveb/benchmark.json、content/reports/hugging-face/paper-open-asr-leaderboard-results.json、content/reports/adnan-el-assadi/paper-mveb-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 ClawGym 和 SpreadsheetBench V2 原表分项
 
 - 补 17 个模型六类任务得分与 8 个模型七项电子表格细分成绩，保留可视化只有准确率的原表结构。
