@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 按版本还原 OpenChat 三次披露
+
+- 按模型卡逐项核对原表，保留数据集、推理条件和行角色，避免与独立榜混淆。
+- 文件：content/reports/openchat/openchat-openchat-3-5-0106-results.json、content/reports/openchat/openchat-openchat-3-5-1210-results.json、content/reports/openchat/openchat-openchat-3-5-results.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Seed、GPT-J、Ember 与 OvisOCR3
 
 - 按原表标记区分复测与转引。OCR 任务分版本，无法对应的分值不参与排名。
