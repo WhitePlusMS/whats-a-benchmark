@@ -701,8 +701,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 197],
-    ["mbpp", "pass@1", 125],
+    ["human-eval", "pass@1", 219],
+    ["mbpp", "pass@1", 142],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -722,7 +722,7 @@ test("preserves reported values and omits cards without score data", async () =>
   }
   for (const [id, metricId, count] of [
     ["aime-2025", "pass@1", 270],
-    ["gpqa-diamond", "pass@1", 642],
+    ["gpqa-diamond", "pass@1", 658],
     ["healthbench", "lengthAdjusted", 48],
     ["hle", "textAccuracy", 690],
     ["ifbench", "pass@1", 452],
