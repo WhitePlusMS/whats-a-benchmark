@@ -926,7 +926,7 @@ test("preserves reported values and omits cards without score data", async () =>
     ["detailcaps-4870", [26, 3, 2, 7, 6]],
     ["docops", [12, 12, 10, 10, 10, 10]],
     ["embodied-first-exam", [3, 3, 1]],
-    ["finch-finworkbench", [2, 2]],
+    ["finch-finworkbench", [2, 2, 1, 1, 1, 1, 2]],
     ["hiddenbench", [5, 5, 5, 5, 5]],
     ["medmcqa", [20, 4, 4, 4]],
     ["online-mind2web", [16, 6, 6, 6, 6]],

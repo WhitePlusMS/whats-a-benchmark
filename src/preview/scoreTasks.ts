@@ -45,8 +45,9 @@ export function task(row: Row) {
         c?.datasetVersion,
         row.metricId === "winner" ? "Winners" : parts[0],
       ].join(" · ");
-    case "rbench-revidgen":
     case "finch-finworkbench":
+      return [c?.judge, subset].filter(Boolean).join(" · ");
+    case "rbench-revidgen":
     case "online-mind2web":
     case "webvoyager":
       return c?.judge ?? "";
