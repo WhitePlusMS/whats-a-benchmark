@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 固定四份完整权重快照（4 项）
+
+- 将随时间变化的提交列表换成对应 SHA 的文件树，确保日期在目录和详情均显示为上传记录。
+- 文件：content/models/funaudiollm/fun-cosyvoice3-0-5b-2512.json、content/models/monkeyocr/monkeyocr-pro-3b.json、content/models/stepfun/step3-vl-10b.json、content/models/tencent/hy4-1-flash.json。
+
 ## 2027-01-01 · 第三阶段 · 补入 Jamba 1.7 两个尺寸的发布日期（2 项）
 
 - 对应上条日志所述 AI21 变更记录，Large 和 Mini 两条模型档案均采用 2025-07-03。
