@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 按复现脚本核对 Nemotron Nano 9B 题集
+
+- 模型卡、作者教程和同期评测代码共同指向 Diamond，保留卡片 64.0 与对照列，未使用教程另一次运行结果。
+- 文件：content/reports/nvidia/release-nvidia-nemotron-nano-9b-v2.json。
+
 ## 2027-01-01 · 第三阶段 · 核对三份 Nemotron 模型卡
 
 - 仅录入型号和指标可确认的成绩，保留原表条件。
