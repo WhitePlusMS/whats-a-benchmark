@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 还原豆包 Turbo 三项原榜引用
+
+- 逐条比对 Epoch 下载表版本、日期、运行 ID、均值和标准误。火山文档 https://docs.volcengine.com/docs/lake-ai-service/fine-understanding-of-video?lang=en 对应 260628；保留原名和 high 条件。
+- 文件：content/reports/epoch-ai/epoch-chess-puzzles-chess-puzzles.json、content/reports/epoch-ai/epoch-gpqa-diamond-gpqa-diamond.json、content/reports/epoch-ai/epoch-simpleqa-verified-simpleqa-verified.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 逐表检查 NL2Repo 第十二个来源的成绩和引用
 
 - 浏览器用例纳入 RedNote 原始发布链接与 49.8 分，仍逐表核查行数和唯一来源。
