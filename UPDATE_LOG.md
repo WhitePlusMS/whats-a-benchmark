@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 按原始口径补录 Hermes 和 WaveCoder
+
+- 归一化准确率与普通准确率分开，保留原主指标。Hermes 厂商卡与 WaveCoder 仓库、论文原始发布分别核对，分数不同且解码条件不同的保留。
+- content/benchmarks 下的 agieval、arc-challenge、arc-easy、hellaswag、piqa 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 nous-research/hermes-2-theta-70b.json、microsoft/microsoft-wavecoder-card.json、microsoft/microsoft-wavecoder-paper.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 区分机器人空间任务与视觉分项
 
 - 将 RoboSpatial 的 configuration 与 placement 分开，RoboRefIt 的掩码命中率单列。ZoomBench 补语言和条件，CV-Bench 补原作者实验变体，表间冲突不强合并。
