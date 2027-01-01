@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 ChartQA 和 ChartQAPro 题型与对照实验
+
+- ChartQA 补原表和新论文对照。Pro 表 3 按 63 个行配置补五类题型，人类单列，表 4 收录不同实验条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/chartqapro/benchmark.json、content/benchmarks/chartqapro/review.json、content/reports/ahmed-masry/paper-chartqa.json、content/reports/ahmed-masry/paper-chartqapro-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 清理 BLINK 的 Yi-VL 脚注编号
 
 - 按名称合并论文左右表块复核 630 值，移除 4 个误当版本的脚注，保留原始行键。另核 RefCOCO 两表拆分后的 72 项。
