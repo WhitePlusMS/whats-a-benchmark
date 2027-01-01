@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 明确 AIME 运行次数、原始标识与误差定义
+
+- 补 MathArena 可追溯原名及 Vals AI 的 8 次运行说明，区分标准误与置信区间。
+- 涉及文件：content/reports/vals-ai/independent-vals-aime-2026-04-16.json、content/reports/matharena/independent-matharena-aime-2025-2027-01-01.json、content/reports/matharena/independent-matharena-aime-2026-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 按原作者附表补 GeneBench-Pro 汇总分
 
 - 仅存补充表 2 的公开汇总，区分各题量范围及运行设置。已有两条同日公告分数不重复计入，主办方试验与独立榜单分开。
