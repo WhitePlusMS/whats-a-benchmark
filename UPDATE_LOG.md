@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 PerfRace 费用及 Six Easy Tasks 零值
+
+- 区分费用、消融和泛化设置，保留 Six Easy Tasks 十二项显式零值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/perfrace-bench/benchmark.json、content/benchmarks/perfrace-bench/review.json、content/reports/microsoft-research/organizer-perfrace-bench-results.json、content/reports/robocurve/organizer-six-easy-tasks-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Crosby 与 Finch 分项
 
 - Crosby 图 4 和图 5 补分项，Finch 表 5 的通过数及一致性与原分数分开。
