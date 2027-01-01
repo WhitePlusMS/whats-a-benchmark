@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BrowseComp 与 DeepSearchQA 论文结果
+
+- 按表 3 对照准确率与校准，表 4 单独展示十组检索结果及原表区间，保留测试角色。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/browsecomp/benchmark.json、content/benchmarks/browsecomp/review.json、content/benchmarks/deepsearchqa/benchmark.json、content/benchmarks/deepsearchqa/review.json、content/reports/openai/paper-browsecomp-v1.json、content/reports/google-deepmind/paper-deepsearchqa-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 APEX-Agents 四张论文表和 FrontierMemory 版本榜
 
 - 分开呈现 Mercor 480 题的八次实验和 AA 榜，补 Letta v1.2 的 28 个模型与 3 个基线及成本。
