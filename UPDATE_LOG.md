@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 纠正 OR-Bench 温度复用和三类配置图签
+
+- 表 4 复用两条温度零的测量，避免 Llama 重复计分。OR、IFBench、DPG 按温度、训练数量及组件区分图签，断言 10、11、5 个位置均可辨。
+- 涉及文件：content/reports/or-bench/paper-or-bench-results.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 恢复 IFBench 原论文六个重复位置
 
 - 表 3、6、7 分别复用三项、两项及一项，另保留表 6 原文的 25.2 并解释与 25.5 的差异尚未确定。

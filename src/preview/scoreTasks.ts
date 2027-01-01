@@ -143,6 +143,14 @@ export function task(row: Row) {
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
+  if (row.benchmarkId === "or-bench" && configuration)
+    return [row.subject.name, configuration.replace("temperature ", "T=")].join(" · ");
+  if (row.benchmarkId === "ifbench" && configuration)
+    return [row.subject.name, configuration.replace(" constraints per instance", " 约束/题")
+      .replace(" instances per constraint", " 题/约束")].join(" · ");
+  if (row.benchmarkId === "dpg-bench" && row.conditions?.configuration?.includes("SD v1.5 backbone"))
+    return [row.subject.name, ...row.conditions.configuration.filter(c => !["SD v1.5 backbone", "140,000 optimization steps"].includes(c)).map(c =>
+      c.replace("Text encoder ", "").replace("Timestep aware: ", "t="))].join(" · ");
   if (["big-bench-hard", "mmlu", "mmlu-pro"].includes(row.benchmarkId) ||
       (row.benchmarkId === "fleurs" && row.metricId === "retrievalPrecisionAt1"))
     return [row.subject.name, configuration].filter(Boolean).join(" · ");
