@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 DeepSeek V3.2 与 MiniMax M2.5
+
+- 按原文区分执行框架、思考开关与试验次数，避开未填的占位值。
+- 文件：content/reports/deepseek/deepseek-v32-paper.json、content/reports/minimax/minimax-m25-coding-blog.json、content/reports/minimax/minimax-m25-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Tri 正式与预览版本 模型卡
 
 - 按官方模型卡核对 tri-21b-think tri-21b-think-preview 的自测和同表对照，模型页仅索引已核实实测。
