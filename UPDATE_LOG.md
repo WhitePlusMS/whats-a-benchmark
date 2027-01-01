@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 xAI RealWorldQA 及两份生成实验
+
+- 区分 1 个自测、4 个对照；GenEval 表 2 补九项，DPG 表 5–6 补七项，复用已有基线。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/geneval/benchmark.json、content/benchmarks/geneval/review.json、content/reports/xai/xai-grok-1-5v-realworldqa.json、content/reports/uc-berkeley-allenai-dhruba-ghosh/paper-geneval-results.json、content/reports/tencent/2403-05135v1-s5-t4-9-release.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MMLongBench-Doc 和 RefCOCO 原论文对照
 
 - 表 3 按输入与证据保留 240 个值，定位表 2 和表 3 分别补 16 与 56 个测试值。
