@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Devstral 两版与 Magistral
+
+- 按评测框架和采样口径保留原成绩。
+- 文件：content/reports/mistral/devstral-small-2505-benchmarks.json、content/reports/mistral/devstral-small-2507-benchmarks.json、content/reports/mistral/magistral-small-2509-benchmarks.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 DiffusionGemma 与 Gemma 4 IT 发布成绩
 
 - 按原发布表区分工具和题集，保留原始对照。
