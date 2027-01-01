@@ -27,6 +27,7 @@
 | 12 | b4ef811e..b7d91864 | UniVTAC 校正 21 格、GDPval 胜率与含平局口径 |
 | 13 | b7d91864..391e0add | Habitat 3 的 3 处冲突、WikiText 复用、PerfRace 条件 |
 | 14 | 391e0add..50679a3d | CoffeeBench 表 10 校正一项标准差，ToolSandbox 表 5 核对 208 格 |
+| 15 | 50679a3d..779ac7b6 | ToolRet、IMO 和 KOR 核对 958 格，修正 140 格的初检与重排配置，更新清单滞后的 630 格 |
 
 ## 需保留的差异
 
