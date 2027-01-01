@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 microsoft 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/microsoft/mai-thinking-1-report.json、content/reports/nvidia/opencodereasoning-nemotron-1-1-32b-hf-results.json、content/reports/nvidia/paper-ruler-results.json、content/reports/nyra-health/crisperwhisper-hf-results.json、content/reports/or-bench/paper-or-bench-results.json、content/reports/org-bcbe108d3d61/organizer-browsecomp-v3-results.json、content/reports/probayes-openvalue-la-poste/organizer-fr-bench-pdf2md-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 julius-research 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
