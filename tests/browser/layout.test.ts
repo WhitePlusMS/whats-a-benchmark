@@ -1551,7 +1551,11 @@ test("发布原表保留分组、行列方向与缺测，模型链接精确落�
   t.after(() => page.close());
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ colorScheme: "dark" });
-  assert.equal(await page.locator("tbody tr").count(), 13);
+  for (const [report, count] of [
+    ["yi-1-5-release", 6], ["paper-kor-bench", 7], ["organizer-supergpqa-v4", 20],
+  ] as const) {
+    assert.equal(await page.locator(`tbody tr a[href*="/reports/${report}/#"]`).count(), count);
+  }
   const key = "yi-1-5-base-gsm8k/yi-1-5-6b/accuracy";
   assert.ok(await page.locator(`a[href$="#${key}"]`).evaluate(a => {
     const box = a.getBoundingClientRect();
