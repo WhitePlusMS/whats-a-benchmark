@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 修正 CoffeeBench 表 10 的 Sonnet 低推理私信标准差
+
+- 第 14 轮逐对核对 112 个均值和标准差，Sonnet 低档修为 4±1，Haiku 的 4±3 保留。
+- 涉及文件：content/reports/issa-sugiura/paper-coffeebench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 明确 GIFT-Eval 表 23 两组训练数据条件
 
 - 按表 23 将重训数据集和原 LOTSA 预训练分组写入行条件。复核附录表 15–18 的 1386 个值和固定榜 8536 个值，不修改匹配项。
