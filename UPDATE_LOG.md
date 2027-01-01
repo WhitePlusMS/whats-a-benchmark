@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 eqv2-s-dens-mp 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/meta/eqv2-s-dens-mp.json、content/models/meta/esen-30m-mp.json、content/models/meta/esen-30m-oam.json、content/models/microsoft/mattersim-v1-5m.json、content/models/myung-group/bam-mp-dens.json、content/models/myung-group/race-v2-2-12m-oam.json、content/models/orbital-materials/orb-v2.json、content/models/orbital-materials/orb-v2-mptrj.json、content/models/orbital-materials/orb-v3.json、content/models/princesshakuryu/mace-soyo-mptrj.json、content/models/princesshakuryu/mace-soyo-oam.json、content/models/samsung-electronics/equflash-29m-oam.json、content/models/samsung-electronics/equflashv2-45m-oam.json、content/models/suthphy2ai/atomicflow.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 grace-2l-mptrj 等
 
 - 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
