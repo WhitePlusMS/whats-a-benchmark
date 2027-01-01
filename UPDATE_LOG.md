@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 MDPBench 的组件、对照和标准差
+
+- 表 2–4、7、8 补入 775 项，另将表 7 Original 的九项映射到已有测量。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mdpbench/benchmark.json、content/benchmarks/mdpbench/review.json、content/reports/zhang-li/paper-mdpbench.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 压缩 MILU 分表选择器文案
 
 - 减少机构前缀，超长名称保留首尾，避免超过 48 字符上限，完整身份仍由原表与行保存。
