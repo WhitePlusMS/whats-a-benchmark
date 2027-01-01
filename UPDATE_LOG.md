@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 纠正 AA 仿真占位成绩并补真机任务
+
+- 仿真按官方客户端 formal 试验复算 80 个任务均值，恢复 8 个官方 index 总分。真机补 40 个任务分、执行框架和推理档。独立核对两个 v0.1 协议。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/aa-robotics/benchmark.json、content/benchmarks/aa-robotics/review.json、content/benchmarks/aa-robotics-sim/benchmark.json、content/benchmarks/aa-robotics-sim/review.json、content/reports/artificial-analysis/organizer-aa-robotics-results.json、content/reports/artificial-analysis/organizer-aa-robotics-sim-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 按默认表为大榜生成首页缩略成绩
 
 - 复用详情的选表、选指标和分项逻辑。超过 500 条且可缩减过半时，首页仅加载默认行和所用出处。MILU 缩略数据 24441 字节，详情保留 28578032 字节完整数据。回归覆盖每张卡的非空行、来源和指标。
