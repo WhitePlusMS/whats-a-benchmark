@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 按首图补齐 TruthfulQA V2 三条原名
+
+- 对照主办方柱图恢复 42.6、63.2、70.5，仅作为原表标签，不推断检查点、训练方式或误差。
+- 涉及文件：content/reports/owain-evans-james-chua-steph-lin/organizer-truthfulqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 还原 TextVQA 上界及 SHOW3D 对象分项
 
 - 补人类及三项启发式上界，保留 Test 缺测。补 SHOW3D 表 3 对象细分，保留均值。
