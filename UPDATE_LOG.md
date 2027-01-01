@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按 AURA 原论文核对日期和表 5
+
+- 论文比权重记录更早，同时存入作者可核实结果。
+- 文件：content/models/aura-team/aura.json、content/reports/aura-team/aura-paper-table-5.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 恢复三款代码模型及 EEVE 的分任务成绩
 
 - 按 HF 原始评测结果记录各科成绩与标准误，EEVE 相同结果只录一次。
