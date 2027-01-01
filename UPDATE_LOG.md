@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 DRACO 分析与 GDPval 成本对照
+
+- 记录七个系统的未加权通过率与标准差及用量，GDPval 估算条件独立存放，未按图形推算成绩。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/draco/benchmark.json、content/benchmarks/draco/review.json、content/benchmarks/gdpval/benchmark.json、content/benchmarks/gdpval/review.json、content/reports/perplexity-harvard/paper-draco-results.json、content/reports/openai/organizer-gdpval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 CUA World 与 DeepResearch II 汇总列
 
 - 恢复两种预算下的长任务表现，DeepResearch II 保留服务原名与四项实验指标。
