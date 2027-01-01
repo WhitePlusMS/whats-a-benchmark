@@ -1,3 +1,4 @@
+import { scorePreview } from "../src/preview/scorePreview";
 import { task, displayName } from "../src/preview/scoreTasks";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
@@ -546,6 +547,12 @@ test("preserves reported values and omits cards without score data", async () =>
   const { byBenchmark, byModel } = await loadEvaluationScores(root, benchmarks);
   // 逐指标走详情页同一套分表、分项和默认选择，避免已入库的行在选择器中消失。
   for (const [id, sheet] of byBenchmark) {
+    const card = scorePreview(sheet);
+    assert.ok(card.rows.length, id);
+    for (const row of card.rows) {
+      assert.equal(row.metricId, card.first.metricId, id);
+      assert.equal(card.batches[row.batchId], sheet.batches[row.batchId], id);
+    }
     const visible = new Set<string>();
     for (const metric of metricsFor(sheet)) {
       const tables = tablesFor(sheet, metric.metricId);

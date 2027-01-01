@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 按默认表为大榜生成首页缩略成绩
+
+- 复用详情的选表、选指标和分项逻辑。超过 500 条且可缩减过半时，首页仅加载默认行和所用出处。MILU 缩略数据 24441 字节，详情保留 28578032 字节完整数据。回归覆盖每张卡的非空行、来源和指标。
+- 涉及文件：scripts/content-pipeline.ts、src/preview/available.ts、src/preview/CardScores.vue、src/preview/scorePreview.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-02 · 成绩完整性核查 · 修复复用行在详情页的分项归属
 
 - 第 18 轮复核，MDPBench 表 7 的原图与校正结果合并到同一个 Overall 分项，GameDevBench 表 4 的 Full 对照保留名称，验证 6、28、28 条。

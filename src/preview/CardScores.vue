@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { barStyle, seriesColors, logo, provider, scoreBadge, type ScoreBadge } from "./scoreAppearance";
 import ScoreBar from "./ScoreBar.vue";
-import { sheetFor } from "./available";
+import { previewFor } from "./available";
 import { computed, ref, useTemplateRef } from "vue";
 import { ChevronLeft, ChevronRight } from "@lucide/vue";
 import { benchmarkPath } from "../lib/paths";
@@ -10,22 +10,14 @@ import {
   context,
   labelsFor,
   sourceLabel,
-  metricsFor,
-  tablesFor,
-  inSubset,
   type Row,
   score,
   scoreNumber,
 } from "./scores";
 const props = defineProps<{ benchmark: string }>();
 const emit = defineEmits<{ badge: [value: ScoreBadge] }>();
-const sheet = await sheetFor(props.benchmark);
-const first = metricsFor(sheet)[0];
-const table = tablesFor(sheet, first.metricId)[0];
-const subset = table.initial;
-const taskRows = inSubset(table.rows, subset);
-const preview = props.benchmark === "weatherbench-2" ? first.conditions?.subset : undefined;
-const rows = preview ? taskRows.filter((r) => r.conditions?.subset === preview) : taskRows;
+const sheet = await previewFor(props.benchmark);
+const { rows, subset, preview, first } = sheet;
 const displayName = labelsFor(rows);
 const color = seriesColors(rows);
 emit("badge", scoreBadge(rows));
