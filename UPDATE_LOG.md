@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 模型日期归档 · 补齐第三阶段最后三款模型日期
+
+- KT 使用论文 v1 2026-03-19，Jev 使用 TypeSafe 评测提交 2026-09-29，Astra 使用 Vals 模型页 2026-12-17。版本依据 https://openai.com/index/astra-for-law/ ，该页旧文章日期不用于 6.3。原始身份链接 https://ax.kt.com/ax/solution/midm-k-2-5-pro 与 https://github.com/typesafe-docs/typesafeai/blob/main/docs/12-models.md 。只影响模型归档、列表排序及来源链接，成绩日期不变。
+- 文件：content/models/korea-telecom/mi-dm-k-2-5-pro.json、content/models/typesafe/jev-1-13-0.json、content/models/openai/astra-for-law-6-3.json。
+
 ## 2027-01-01 · 模型日期归档 · 按实际证据标明归档日期来源
 
 - 不再要求先证明全球首发，沿用五字段。目录和详情区分评测数据提交、榜单记录和论文公开；保留权重和成绩校验规则。
