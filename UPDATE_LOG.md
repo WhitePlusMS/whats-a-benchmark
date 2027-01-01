@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 UniVTAC 按任务与训练规模的成功率
+
+- 三个表块保留预训练数据规模及分任务成绩，共 117 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/univtac/benchmark.json、content/benchmarks/univtac/review.json、content/reports/d-robotics/paper-univtac-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 DocLayNet 与 PubLayNet 原文行列
 
 - DocLayNet 表 2 按模型和文档类型展开；PubLayNet 表 III 分开验证集和测试集。
