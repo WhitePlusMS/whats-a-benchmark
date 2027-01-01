@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Ministral 与 Mistral Small 3.1、3.2
+
+- 核对型号及题集，原表对照不计入自测。
+- 文件：content/reports/mistral/ministral-8b-instruct-2410-benchmarks.json、content/reports/mistral/mistral-small-3-1-benchmarks.json、content/reports/mistral/mistral-small-3-2-24b-instruct-2506-benchmarks.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Devstral 两版与 Magistral
 
 - 按评测框架和采样口径保留原成绩。
