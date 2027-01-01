@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 收录 OLMo 0724 的基础与指令实验
+
+- 分离零样例和五样例，保留作者原表对照。
+- 文件：content/reports/ai2/ai2-olmo-7b-0724-base.json、content/reports/ai2/ai2-olmo-7b-0724-instruct.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 instructor-large 等 9 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
