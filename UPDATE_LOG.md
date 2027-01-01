@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 ChartQA 与基础空间推理对照
+
+- ChartQA 表 6 补 9 组 3 个口径。按 EmbSpatial 表 2 与 ERQA 表 2 收录 13 与 10 行，保留输入及思维链配置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/chartqa/benchmark.json、content/benchmarks/chartqa/review.json、content/benchmarks/embspatial-bench/benchmark.json、content/benchmarks/embspatial-bench/review.json、content/reports/ahmed-masry/paper-chartqa.json、content/reports/embspatial/paper-embspatial-bench-results.json、content/reports/google-deepmind/paper-erqa-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 逐卡回归原表和分项的前端可达性
 
 - 覆盖全库已有实测值，验证页面指标、表块、子集选择及默认项。增加 Skywork、CORTEXA、FLEURS 双向图签、SWE Pro 默认版本和附录 Elo 的回归断言。更新原论文及新榜对应的精确数量，成绩测试 44 项通过。
