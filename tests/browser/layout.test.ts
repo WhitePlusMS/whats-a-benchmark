@@ -1366,7 +1366,7 @@ test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
   assert.ok(!(await readdir("dist")).includes("scorecards"));
 });
 
-test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t) => {
+test("NL2Repo-Bench 首页与详情同源，逐表核对全部成绩和引用", async (t) => {
   const page = await visit("/?q=NL2Repo-Bench");
   t.after(() => page.close());
   const card = page.locator(".benchmark-card:visible").filter({
@@ -1378,11 +1378,12 @@ test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t)
   const board = page.locator("#results .board");
   const select = board.getByLabel("原始成绩表");
   await select.waitFor();
-  assert.equal(await select.locator("option").count(), 4);
+  const rowCounts = [1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1];
+  assert.equal(await select.locator("option").count(), rowCounts.length);
   assert.equal(await board.locator(".column").count(), 1);
   await board.getByLabel("表格").click();
   const urls = new Set<string>();
-  for (const [index, count] of [1, 2, 3, 2].entries()) {
+  for (const [index, count] of rowCounts.entries()) {
     await select.selectOption({ index });
     const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
       nodes => nodes.map(n => n.getAttribute("href")),
@@ -1391,7 +1392,7 @@ test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t)
     assert.equal(new Set(links).size, 1);
     urls.add(links[0]!);
   }
-  assert.equal(urls.size, 4);
+  assert.equal(urls.size, rowCounts.length);
 });
 
 test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {
@@ -1469,7 +1470,7 @@ test("成绩来源按模型跨报告查找，窄屏主图只画官方组合", as
   assert.equal(await dialog.getByLabel("查看模型").inputValue(), "claude-opus-4-5");
   assert.equal(await dialog.locator("section").count(), 2);
   assert.equal(await dialog.locator("section").first().locator(".record").count(), 13);
-  assert.equal(await dialog.locator("section").last().locator(".record").count(), 5);
+  assert.equal(await dialog.locator("section").last().locator(".record").count(), 7);
   assert.match(await dialog.innerText(), /128K 思考预算/);
   assert.match(await dialog.innerText(), /Moonshot AI/);
   assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
