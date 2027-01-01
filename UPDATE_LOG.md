@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 WebsiteBench 资源用时与 SWE-ContextBench 效率
+
+- 按各自来源补入 64 和 70 项，保留 WebsiteBench 运行设置与合格样本数，区分 SWE 两种上下文设置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/websitebench/benchmark.json、content/benchmarks/websitebench/review.json、content/benchmarks/swe-contextbench/benchmark.json、content/benchmarks/swe-contextbench/review.json、content/reports/yuxuan-zhang/paper-websitebench-results.json、content/reports/jiayuan-zhu/paper-swe-contextbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Video2World 和 Wild-OmniDocBench 原始分项
 
 - 表 2 九模型新增 81 个分项并补执行框架与有依据的推理档，另录 Wild 表 3 七系统的 21 个分数。
