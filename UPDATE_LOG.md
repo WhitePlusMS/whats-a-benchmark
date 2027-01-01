@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Epoch
+
+- 第三方记录可通过运行 ID、模型组和配置追溯，保留原测试日期。
+- 文件：content/reports/epoch-ai/epoch-chess-puzzles-chess-puzzles.json、content/reports/epoch-ai/epoch-frontiermath-erdos-frontiermath.json、content/reports/epoch-ai/epoch-frontiermath-tier-4-v2-frontiermath-v2-tier-4.json、content/reports/epoch-ai/epoch-frontiermath-tiers-1-3-v2-frontiermath-v2-tiers-1-3.json、content/reports/epoch-ai/epoch-gpqa-diamond-gpqa-diamond.json、content/reports/epoch-ai/epoch-simpleqa-verified-simpleqa-verified.json。
+
 ## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Tower
 
 - 论文图 1 的指令微调参照与作者对 9B、27B Instruct 的描述对应。保留原简称，不与基础版权重合并。
