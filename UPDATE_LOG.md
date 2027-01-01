@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 CREF 论文主榜和缺失率
+
+- 表 8 的 26 行与动态快照独立展示，区分数据截止和报告公开时间。排除不同时间窗与反推结果。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/cref-live/benchmark.json、content/benchmarks/cref-live/review.json、content/reports/autogluon-cref/organizer-cref-live-paper-table-8.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 KOR-Bench 无规则问题两张附表
 
 - 表 14、15 各 16 行，区分零样例和三样例；复核原表 2 的 434 个值。未将提示示例数误当采样次数。
