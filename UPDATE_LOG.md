@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 复审 01-ai 等原表的型号边界
+
+- 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
+- 文件：content/reports/01-ai/yi-vl-mmmu.json、content/reports/ath-maas/ovis1-6-llama3-2-3b-performance.json、content/reports/balrog-davide-paglieri/organizer-balrog-nethack-nethack.json、content/reports/cais-scale-ai/organizer-mask-honesty-results.json、content/reports/cohere/aya-23-flores.json、content/reports/hidream/hidream-o1-image-paper.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 补齐 SVG 榜单中的型号引用
 
 - 官方 JSON 的 GET 复查返回 200；保留历史快照评级与投票数，回填明确型号。
