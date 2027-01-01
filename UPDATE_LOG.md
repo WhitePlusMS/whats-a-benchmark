@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核 alibaba 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/alibaba/2304-08244v2-s5-t3-2-1-release.json、content/reports/anthropic/anthropic-claude-sonnet-4-6-launch.json、content/reports/anthropic/paper-shade-arena-results.json、content/reports/ath-maas/ovis2-6-30b-a3b-performance.json、content/reports/ath-maas/ovisocr2-technical-report.json、content/reports/baidu/baidu-qianfan-ocr.json、content/reports/balrog-davide-paglieri/organizer-balrog-nethack-nethack.json、content/reports/ben-rank/paper-posttrainbench-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Arena
 
 - 原表归属团队 Qwen，保留原文与 Alibaba 模型档案。
