@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 FrontierScience Research 59 题 Codex 独立结果
+
+- 第 17 轮复核表 12，补 66.1，保留表 13 配对 15 题实验，不收 Published 列。
+- 涉及文件：content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 分开 FollowBench 的均值与难度并恢复 MILU 总表优先
 
 - 修复第 17 轮指出的混排，补裁判和生成条件。为 7 张表的均值和 L1–L5 各 13 项、MILU 45 表与首屏 27 个均值添加断言。MemoryArena 细分任务单独筛选。
