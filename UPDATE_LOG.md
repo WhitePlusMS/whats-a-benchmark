@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Qwen、A.X 与 Step Flash
+
+- 保留原始型别、框架和复测条件，避免同型号不同实验被合并。
+- 文件：content/reports/qwen/qwen3-8-flash-next-model-card.json、content/reports/sk-telecom/a-x-k2-model-card.json、content/reports/stepfun/step-3-5-flash-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nanbeige 与 MiniCPM5
 
 - 保留原始型别、框架和复测条件，避免同型号不同实验被合并。
