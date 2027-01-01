@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Kimi Linear 与 K2 0905
+
+- 核对配置及误差，按脚注区别复测和转引。
+- 文件：content/reports/moonshot-ai/kimi-k2-0905-coding.json、content/reports/moonshot-ai/kimi-linear-instruct-paper.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 DeepSeek V2.5 两次更新与 Ring 推理档
 
 - 分别记录两次模型更新的可核对成绩和不同推理条件。
