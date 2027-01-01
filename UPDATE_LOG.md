@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 暂缓未标明 GPQA 子集的新增列
+
+- 11 组新增候选缺少题集证据，避免将未说明的 GPQA 视为 448 题主集。
+- 文件：content/reports/ai2/ai2-olmo-3-1-32b-instruct-results.json、content/reports/ai2/ai2-olmo-3-1-32b-think-results.json、content/reports/qwen/qwen2-small-release.json、content/reports/qwen/qwen25-omni-3b-release.json、content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/qwen/qwen3-235b-a22b-thinking-2507-release.json、content/reports/qwen/qwen3-4b-instruct-2507-release.json、content/reports/qwen/qwen3-4b-thinking-2507-release.json、content/reports/qwen/qwen3-next-80b-a3b-instruct-release.json、content/reports/qwen/qwen3-next-80b-a3b-thinking-release.json。
+
 ## 2027-01-01 · 第三阶段 · 补齐 Qwen3 Omni 文本及视觉披露
 
 - 保留原表分组，未确认的 GPQA 子集及语音对话指标不跨卡映射。
