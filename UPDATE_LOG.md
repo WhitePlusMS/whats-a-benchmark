@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补音频理解分项和 HuBERT 分组
+
+- 补 MMAR 两项级联组合及错误份额，MMSU 表 4 补 25 项并注明正文与表列的冲突。LibriSpeech 补 HuBERT 的八个 WER。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmar/benchmark.json、content/benchmarks/mmar/review.json、content/benchmarks/mmsu/benchmark.json、content/benchmarks/mmsu/review.json、content/reports/ziyang-ma/paper-mmar.json、content/reports/dingdong-wang/paper-mmsu.json、content/reports/meta/meta-hubert-librispeech.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 FLEURS 与 MMAU 原论文实测数据
 
 - FLEURS 补语音识别 220、语言识别 16、检索 220 项，CMN 大区与 cmn 语言分别标识。MMAU 补原文表 3–5 的 175 项，排除人类与猜测参照。
