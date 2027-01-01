@@ -146,7 +146,9 @@ export function displayName(row: Row) {
   if (row.benchmarkId === "fleurs" && row.metricId === "retrievalPrecisionAt1")
     return [row.subject.name, configuration].filter(Boolean).join(" · ");
   if (["terminal-bench-2", "terminal-bench-2-1", "terminal-bench-4", "swe-bench-verified", "swe-bench-pro", "deep-swe-v1-1"].includes(row.benchmarkId))
-    return [row.subject.name, row.conditions?.framework, row.conditions?.effort].filter(Boolean).join(" · ");
+    return [...new Set([row.subject.name, row.conditions?.framework, row.conditions?.effort,
+      row.conditions?.configuration?.find(value => /^(提交 |TTS )/.test(value)),
+    ].filter(Boolean))].join(" · ");
   if (rowSettings.has(row.benchmarkId))
     return [row.subject.name, subset].filter(Boolean).join(" · ");
   switch (row.benchmarkId) {

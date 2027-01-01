@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 NL2Repo 表 7 工具统计并修复组合显示
+
+- 九个模型各补六个描述统计，保留 GLM 原表合计与分项差异。SWE 组合模型保留名称中的斜杠，图签去掉重复框架名并区分提交及 Bo8。补重复展示位置、模型名、图签和主榜版本测试。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nl2repo-bench/benchmark.json、content/benchmarks/nl2repo-bench/review.json、content/reports/m-a-p/paper-nl2repo-bench-results.json、content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts、tests/leaderboard-cards.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 按原文还原 CVDP 参评标签并对齐 SciCode 版本
 
 - CVDP 表 2–4 再次核对后，70B 与 405B 同样仅保留原文名称及解码条件，补回 22 个明确值，仍不挂到具体权重。SciCode 按原文将两表的 Turbo 统一到 2024-04-09。

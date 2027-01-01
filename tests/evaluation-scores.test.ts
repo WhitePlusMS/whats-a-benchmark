@@ -559,7 +559,7 @@ test("preserves reported values and omits cards without score data", async () =>
         }
       }
     }
-    for (const row of sheet.rows) assert.ok(visible.has(row.id), id + "/" + row.id);
+    for (const row of [...sheet.rows, ...sheet.replays ?? []]) assert.ok(visible.has(row.id), id + "/" + row.id);
   }
   const fireworks = byBenchmark.get("fireworks-specialized-intelligence-index")!;
   assert.equal(Object.keys(fireworks.batches).length, 135);
@@ -616,6 +616,8 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.ok(skywork.every(r => r.conditions?.framework === "OpenHands v0.32.0"));
   const cortexa = verified.filter(r => r.conditions?.framework === "Nemotron-CORTEXA");
   assert.equal(new Set(cortexa.map(r => JSON.stringify(r.conditions?.configuration))).size, 2);
+  assert.ok(cortexa.every(r => r.conditions?.configuration?.some(c => c.includes("meta-llama/Llama-3.3-70B-Instruct"))));
+  for (const rows of [skywork, cortexa]) assert.equal(new Set(rows.map(displayName)).size, 2);
   const retrievalDirs = byBenchmark.get("fleurs")!.rows.filter(r => r.metricId === "retrievalPrecisionAt1" && r.conditions?.subset === "WE");
   assert.equal(new Set(retrievalDirs.map(displayName)).size, 2);
   assert.equal(byBenchmark.get("aider-polyglot")?.primaryMetricId, "accuracy");
@@ -916,7 +918,7 @@ test("preserves reported values and omits cards without score data", async () =>
   const frontier = byBenchmark.get("frontiercode-1-1-extended")!;
   assert.equal(rowsFor(frontier, "score").length, 36);
   const repo = byBenchmark.get("nl2repo-bench")!;
-  assert.equal(metricsFor(repo).length, 22);
+  assert.equal(metricsFor(repo).length, 28);
   assert.equal(metricsFor(repo)[0].metricId, "meanTestPassRate");
   assert.deepEqual(subsetOptions(rowsFor(repo, "score")), []);
   assert.deepEqual(
