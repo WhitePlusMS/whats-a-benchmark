@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核语音单榜模型的分隔符与厂商前缀
+
+- 核对 StepAudio、AssemblyAI、Granite Speech 和 SenseVoice 的版本、实时模式和大小，保留榜单原名。
+- 文件：content/reports/fireworks-ai/fireworks-sii-20261230.json、content/reports/voice-arena/organizer-voice-arena-entity-bench-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 补齐对话版及预训练模型的跨表引用
 
 - 按 SealQA 的 Chat 类型区分 Instruct、按 Gemma 论文区分预训练比较，其他按公开的通用名和尺寸关联。
