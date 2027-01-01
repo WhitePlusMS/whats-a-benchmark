@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 分开 ARC-AGI-3 标准与 Adapter 榜及整轮费用
+
+- 标准 105 行和 Adapter 84 行，分别保留 35 和 23 项主表名次。每题与整轮费用不混用。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/arc-agi-3/benchmark.json、content/benchmarks/arc-agi-3/review.json、content/reports/arc-prize-foundation/organizer-arc-agi-3-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 还原 ARC-AGI-2 各推理档位和每题成本
 
 - 半公开集 120 个榜内配置外增补 222 个展开档位，保留三项原表参考，339 个成本可核实。
