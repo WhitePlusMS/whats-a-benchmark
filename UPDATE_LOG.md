@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 复核 le-thien-phuc-nguyen 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/le-thien-phuc-nguyen/paper-av-speakerbench-results.json、content/reports/liquid-ai/release-lfm2-5-1-2b-instruct.json、content/reports/llamaindex/organizer-parsebench-2-results.json、content/reports/meituan/release-longcat-2-0.json、content/reports/metr/organizer-metr-time-horizon-results.json、content/reports/microsoft/microsoft-wavecoder-card.json、content/reports/microsoft/microsoft-wavecoder-paper.json、content/reports/microsoft/phi-3-5-vision-hf-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核 financebenchmark 等报告的公开型号
 
 - 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
