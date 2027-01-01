@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 North Mini Code 原始测试图
+
+- 保留三种子平均、框架及同表对照。
+- 文件：content/reports/cohere/north-mini-code-1-0-benchmarks.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 补录 Qwen3.7 的首发及 3.8 对照
 
 - GPQA Diamond 与 HLE 三条实测按首发披露归位，后续重复值保留为对照。
