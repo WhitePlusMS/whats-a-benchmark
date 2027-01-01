@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补 Moirai 2 与 Kairos 自测和消融
+
+- 从两篇原始论文的对应版本补充 63 项，明确 Kairos 50M 与后续 53M 的区别，按原表标注重叠范围。
+- 报告文件为 content/reports 下的 salesforce/moirai-2-gift-eval.json、mldi-lab/kairos-50m-gift-eval.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 分开 Uzhi Luma 初版与 v3.1.3 权重
 
 - content/models/kingdomai/uzhi-ocr-luma-3-1-3.json 依据 12 月 9 日发布记录和独立权重 7331a900 建档。Real5 发布卡标明全量 6775 张的 95.57 与主办方仅标 3.1 的 94.15 分开。olmOCR-Bench 的 Macro 和 Micro 分列，不将未注明精度的对照分配给 FP8。
