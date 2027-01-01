@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 核对 FrontierScience Research 图 6 与 ChemBench 配置
+
+- 固定 Research 初稿日期与图定位。ChemBench 仅核原表 60 条已验证结果的温度、工具和推理设置，未把 15 条未认证行列入官方成绩。
+- 涉及文件：content/reports/openai/organizer-frontierscience-research-results.json、content/reports/lamalab-friedrich-schiller-university-jena-jablonk/organizer-chembench-jablonka-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 修复 FRAMES 原名及四类图签并核对不同快照
 
 - 撤销论文未说明的 Gemma IT 归属。FRAMES、LongBench、Arena-Hard、DeepSecBench 同名结果显示实验配置。按来源及快照检查 AIME 和 ZTTS 数量。
