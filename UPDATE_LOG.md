@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 POPE 各模板和 ZoomBench 差值
+
+- 补 POPE 表 4–6 原表值和模板说明，保留疑义注记。ZoomBench 表 7 逐格核 112 项，补原文差值 56 项，其他矩阵不变。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/pope/benchmark.json、content/benchmarks/pope/review.json、content/benchmarks/zoombench/benchmark.json、content/benchmarks/zoombench/review.json、content/reports/ruc-ai-box/paper-pope-results.json、content/reports/lai-wei/paper-zoombench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 区分 MemoryArena 子任务和完整任务的时间
 
 - 保留表 3 的总体 SR，分任务补 132 项，表 4、5 补 156 个耗时，区分记忆类型。
