@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核准四个具体型号的首发及开放日
+
+- Claude 3.5 Haiku 采用 API 开放日 2024-11-04，排除 1022 后缀和预告日。FLUX.2 flex 取首发公告 2025-11-25。Sonic 3.6 取更新记录明确的 GA 日 2026-08-27。Scribe v3 取 2026-11-10 首发，排除 12 月修订日。各档案改为日期证据直链，内容校验通过。
+- 文件：content/models/anthropic/claude-3-5-haiku-1022.json、content/models/black-forest-labs/flux-2-flex.json、content/models/cartesia/cartesia-sonic-3-6.json、content/models/elevenlabs/elevenlabs-scribe-v3.json。
+
 ## 2027-01-01 · 第三阶段 · 按 Google 发布公告补两款 Pro 的公开日期
 
 - 按两份模型档案已链接的官方公告记录首次预览开放日期 2025-11-18、2026-02-19。通称不自动绑定特定 API。Gemini 3 Flash、3 Pro、3.1 Pro 三对原表名称保留，Google 变更记录注明 2026-03-09 起 3 Pro Preview 别名转向 3.1，MazeBench 又在不同框架分别使用通称和 Preview。内容校验和生成通过。
