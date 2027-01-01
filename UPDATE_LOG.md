@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 纠正 CoffeeBench 净收益与误差错位
+
+- 按表 2 原始正负号恢复 10 行，并补费用、收入和毛利等列。表 8 与表 10 按框架和推理条件分开。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/coffeebench/benchmark.json、content/benchmarks/coffeebench/review.json、content/reports/issa-sugiura/paper-coffeebench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 按判卷方式和工作流任务数筛选 Finch
 
 - 工作流和其他文件类型需要按子集查看，分开七组并核对各组行数。
