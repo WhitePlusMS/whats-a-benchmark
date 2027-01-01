@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段模型身份与收录初筛
+
+本次仓库只改 UPDATE_LOG.md。为识别别名、参数版本和专用模型，按 54f105a9 的 913 个 ID 回查 53ea9432 的全部实测引用。913 个均有实测，63 个仅关联一份实测报告，437 个未填发布日期。未删档、合并、重写分数或修改前端。工作区外提供可筛选的 model-audit-913.html，未存原图、论文或原网页。Chrome 回归 913 行、跨账号筛选 35 行、Command A+ ID 检索 2 行、390px 页面无横向溢出。
+
+- 708 个不同发布链接。403 个模型的 Hugging Face API 仓库 ID 与入口路径一致，390 个网页可匹配规范化名称，120 个需继续核实具体版本（含直接请求返回 403 的 IFM 公告）。匹配名称不等同于核清每条分数。
+- HF 上游标签显示 135 个微调，其中 35 个跨账号，9 个有量化关系。标签不能证明成绩的实际精度或是否为社区发布。[Gemma 4 QAT](https://huggingface.co/google/gemma-4-31B-it-qat-w4a16-ct) 是名称关键词可能漏掉的官方量化版。专用候选依据评测分区、模型卡任务及用途关键词初筛。按身份优先、再分领域、分版本、其余保留索引，分别 14、156、341、402 项，均为建议。
+- 六组待辨别：[Command A+](https://docs.cohere.com/docs/command-a-plus) 与 05-2026、[Gemma 7B IT](https://huggingface.co/google/gemma-7b-it) 与 Instruct、[C4AI Command R+](https://huggingface.co/CohereLabs/c4ai-command-r-plus) 与 April 2024，以及 Gemini 3 Flash、3 Pro、3.1 Pro 的简称与各自 Preview。须按原表分辨权重、服务版本和日期。[Gemini 3.8 Live 发布说明](https://ai.google.dev/gemini-api/docs/changelog#09-15-2026) 分列 Extended Thinking 的模型 ID，不能仅按后缀合并。
+- 两个日期倒序线索：internvl3-5-2b 与 qwen2-vl-72b-instruct 的最早已知实测披露均比模型档案日期早一天。需检查时区和提前评测，不直接改日期。
+
 ## 第二阶段 194 个模型补采复核（2027-01-01）
 
 本次仅更新 UPDATE_LOG.md，汇总自 4432e0d8 至 8c80d1f5 的报告差异与未收录原因。逐项列一处核查入口，完整数值来源见各报告。按 modelId 计已关联的指标值，含对照、复测及新增关联，不等同独立实验次数。125 个增加，69 个持平，合计从 518 到 18,182。所有报告合计净增 42,350 个值，包含非目标对照。
