@@ -831,7 +831,7 @@ test("preserves reported values and omits cards without score data", async () =>
   const ami = byBenchmark.get("ami-meeting-corpus")!;
   assert.deepEqual(
     tablesFor(ami, ami.rows[0].metricId).map((t) => t.rows.length),
-    [91, 20, 48],
+    [91, 1, 1, 1, 1, 20, 48],
   );
   assert.equal(tablesFor(pro, "pass@1")[0].initial, "Easy");
   const api = byBenchmark.get("api-bank")!;
@@ -856,7 +856,10 @@ test("preserves reported values and omits cards without score data", async () =>
       [24, 35],
     ],
   );
-  const count = tablesFor(byBenchmark.get("countbenchqa")!, "accuracy")[0];
+  const count = tablesFor(byBenchmark.get("countbenchqa")!, "accuracy").find(
+    (table) => table.id === "vendor-countbenchqa-results",
+  );
+  assert.ok(count);
   assert.deepEqual(
     inSubset(count.rows, "Table 4").map((r) => r.value),
     [83.5, 81.9, 80.6, 78.3],
@@ -984,7 +987,9 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(historical.map(r => [r.conditions?.subset, r.value]), [
     ["completion", 68.4], ["completion", 75.4],
   ]);
-  const bigcode = rowsFor(byBenchmark.get("human-eval")!, "pass@10");
+  const pass10 = rowsFor(byBenchmark.get("human-eval")!, "pass@10");
+  assert.equal(pass10.filter(r => r.batchId.startsWith("ai2-tulu-")).length, 15);
+  const bigcode = pass10.filter(r => r.batchId.endsWith("-bigcode-humaneval"));
   assert.deepEqual(bigcode.map(r => [r.conditions?.samples, r.value]), [
     [50, 80.60541182838087], [50, 46.843822538618504],
   ]);
