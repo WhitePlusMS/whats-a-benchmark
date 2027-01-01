@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 WorldArena 原表分项
+
+- 对照官方原榜，新增 182 个分项，保留既有绑定与排名。
+- content/benchmarks 下的 worldarena 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 worldarena/organizer-worldarena-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补 Perplexity 决策模型公开分项
 
 - 保留 0.3 公开文本榜五个维度及总分和分差，分开披露，排除重复数值。
