@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4.6 与 4.7 发布图
+
+- 核对模型版本及工具配置，拆开 Pro 对照，未混入其他任务版本。
+- 文件：content/reports/anthropic/anthropic-claude-opus-4-6-launch.json、content/reports/anthropic/anthropic-claude-opus-4-7-launch.json、content/reports/anthropic/anthropic-claude-sonnet-4-6-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4.5 两份发布图
 
 - 保留测试域和工具差异，避免重复统计系统卡已有的终端成绩。
