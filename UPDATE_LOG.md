@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 百行核销 · 清理缺少检查点的论文与榜单记录
+
+- 保留榜单原名次。概念推理榜区分初版与 2507，移除其余无法确认版本的目标行。归属1 行，涉及 4 个数值。移除14 行，涉及 27 个数值。
+- 文件：content/reports/kora/organizer-kora-v2-results.json、content/reports/mingxin-huang/paper-ocr-reasoning.json、content/reports/nathaniel-pinckney/paper-cvdp-results.json、content/reports/oolong/paper-oolong-results.json、content/reports/owain-evans-james-chua-steph-lin/organizer-truthfulqa-results.json、content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results.json、content/reports/toloka-ai-gradarius/paper-u-math-results.json。
+
 ## 2027-01-01 · 百行核销 · 移除无法区分权重或预览版的厂商对照
 
 - 仅移除版本不明的对照行，更新原表收录范围，不改厂商自测。移除14 行，涉及 62 个数值。
