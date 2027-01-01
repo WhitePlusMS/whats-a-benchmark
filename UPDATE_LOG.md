@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 区分 MemoryArena 子任务和完整任务的时间
+
+- 保留表 3 的总体 SR，分任务补 132 项，表 4、5 补 156 个耗时，区分记忆类型。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/memoryarena/benchmark.json、content/benchmarks/memoryarena/review.json、content/reports/memoryarena-stanford-ucsd/paper-memoryarena-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 FrontierScience Research 59 题 Codex 独立结果
 
 - 第 17 轮复核表 12，补 66.1，保留表 13 配对 15 题实验，不收 Published 列。
