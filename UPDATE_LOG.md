@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补齐 LiveKit 四列误切率和延迟
+
+- 对齐固定提交的 16 行，保留缺测空格及原主指标，区分毫秒和百分比。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/livekit-eot-bench/benchmark.json、content/benchmarks/livekit-eot-bench/review.json、content/reports/livekit/organizer-livekit-eot-bench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 按 NC-Bench 原榜 CoT 栏校正思考条件
 
 - 逐行检查 214 行，补齐 46 行明确勾选，3 个仅原名含 Reasoning 的 Gemini 配置保留冲突说明。横线不推断为关闭，不改成绩。
