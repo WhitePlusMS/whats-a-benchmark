@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 百行核销 · 移除无法区分权重或预览版的厂商对照
+
+- 仅移除版本不明的对照行，更新原表收录范围，不改厂商自测。移除14 行，涉及 62 个数值。
+- 文件：content/reports/microsoft/phi-3-mini-128k-instruct-initial.json、content/reports/microsoft/phi-3-mini-4k-instruct-initial.json、content/reports/microsoft/phi-3-small-8k-instruct-initial.json、content/reports/mistral/mistral-codestral-22b-release.json、content/reports/mistral/release-mistral-small-24b-instruct-2501.json、content/reports/roborefer/roborefer-sft-paper.json。
+
 ## 2027-01-01 · 百行核销 · 补充早期评测、论文及对照表的型号引用
 
 - 按早期披露、调用端点、原文命名与第三方对照归属。保留 Gemini 早期访问限制、所有原分、误差及对照角色。归属21 行，涉及 47 个数值。
