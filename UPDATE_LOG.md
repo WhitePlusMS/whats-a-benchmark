@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 修正 SimpleVQA 错答率与未答率方向
+
+- 错答率以低为优，未答率没有单一优劣方向，避免错误排序。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/simplevqa/benchmark.json、content/benchmarks/simplevqa/review.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 PaperBench 表 9 的标准误口径与表 17 缺测原因
 
 - 按附录说明保留两组双种子例外，区分基础设施故障缺测与违规计零。
