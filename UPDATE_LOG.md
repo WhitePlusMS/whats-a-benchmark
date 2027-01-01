@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 校正 Qwen3 对照列的推理强度
+
+- 按脚注分离 O3 与 O4-mini 的 high 和 medium，补充输出长度与 Arena-Hard v2 评委条件。
+- 文件：content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/qwen/qwen3-235b-a22b-thinking-2507-release.json、content/reports/qwen/qwen3-4b-instruct-2507-release.json、content/reports/qwen/qwen3-4b-thinking-2507-release.json、content/reports/qwen/qwen3-next-80b-a3b-instruct-release.json、content/reports/qwen/qwen3-next-80b-a3b-thinking-release.json。
+
 ## 2027-01-01 · 第三阶段 · 按首次披露归位 GPT-5.4 两项编程成绩
 
 - 3 月 5 日原表已含 75.1 和 57.7。4 月对照未证明重新测量，保留为展示引用，测试核对索引归属及两表角色。
