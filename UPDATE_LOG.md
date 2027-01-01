@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 核对 rapidata 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/rapidata/organizer-rapidata-svg-results.json、content/reports/razavi-bench/organizer-razavi-bench-results.json、content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results.json、content/reports/roboflow/organizer-roboflow-vision-evals-results.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/samuel-j-paech-eq-bench/organizer-creative-writing-v3-results.json、content/reports/samuel-j-paech-eq-bench/organizer-eq-bench-4-results.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 核对 microsoft 等报告的原始标签
 
 - 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
