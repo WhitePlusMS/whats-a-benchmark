@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 DocOps 技能消融对照
+
+- 按附录 E 表 5 录入 160 个原值，分开原成功率与技能增量。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/docops/benchmark.json、content/benchmarks/docops/review.json、content/reports/jiazhen-jiang/paper-docops-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 Roboflow 两个赛道用量、费用及耗时
 
 - 按官网 124 行 OCR 和 115 行物体检测逐行比对模型名、推理档、名次和任务值，补 716 项。价格日期单列在表注，K 按原精度换算，未公开的耗时不填。
