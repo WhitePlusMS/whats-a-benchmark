@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Hermes 3 与 4 两份论文成绩
+
+- 对照表 5 及表 3、4 录入 242 个成绩值，推理模式和采样数分开，保留对照角色。
+- 文件：content/reports/nous-research/nous-hermes-3-technical-report.json、content/reports/nous-research/nous-hermes-4-technical-report.json。
+
 ## 2027-01-01 · 第三阶段 · 补录九个社区模型的 17 份原榜记录
 
 - 按原始运行和精度分开收录 1813 个成绩值，保留标准误，避免不同精度混排。
