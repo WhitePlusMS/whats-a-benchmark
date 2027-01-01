@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 按 LongBench 原表对齐两张任务表
+
+- 用原名配对表 2、3 的 8 个模型，补任务、类别平均、语言分项共 232 格。保留原总分。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/longbench/benchmark.json、content/reports/yushi-bai/paper-longbench.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 区分 SWE-bench 补丁应用率和解决率
 
 - 原始论文表 5、6 分三种检索配置补 13 个应用率。保留 GPT-4 随机子集限制。
