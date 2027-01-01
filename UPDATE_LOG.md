@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补入 fev-bench 和 GIFT 逐任务误差
+
+- content/benchmarks/{fev-bench,gift-eval}/benchmark.json 分开技能分和原始误差。content/reports/autogluon-amazon/organizer-fev-bench-results.json 补表 12–19 共 351 项，含负技能分。content/reports/salesforce-ai-research/organizer-gift-eval-ctx-results.json 补评测窗口内外的 153 项。
+- 同目录 gift-eval-raw-20270101.json 保存发布方 0e128720 固定修订中 7 份已核明模型配置与季节基线的 97 个任务 × 11 项原始指标。报告按观测日保存，未推算发布日期或合成榜单，保留数据交叠警示。
+- 生成后按 ID 核对所有变更报告的评测和已绑定模型索引，存量分值未改。
+
 ## 2027-01-01 · 第二阶段 · 补录翻译、长文本嵌入及代码语言分项
 
 - content/reports/unbabel/tower-plus-translation.json 补 IFEval 和 WMT24++，945 值。语言地区只按实际列，Qwen 均值冲突的三格留空。
