@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 LiveWorldBench 三类场景的通过率
+
+- 18 个模型配置逐行比对，软件、游戏、机器人三域的分子与分母分别相加均还原总数。保留零分、加速设置和各域原始计数。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/liveworldbench/benchmark.json、content/benchmarks/liveworldbench/review.json、content/reports/agent-frontier/organizer-liveworldbench-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 ParseBench 2 六维原始成绩
 
 - 按 v2.4.0 CSV 逐项对齐原 69 项综合成绩，增加 414 个维度值，原综合指标仍为首页默认项。
