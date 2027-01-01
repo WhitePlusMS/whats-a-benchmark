@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实权重记录 magpie-tts-multilingual-357m 至 nuextract-2-0-2b（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/molmo-7b-d-0924.json、content/models/ai2/molmo2-8b.json、content/models/cohere/north-mini-code-1-0.json、content/models/inclusionai/ming-3-0-tts-0-5b.json、content/models/minimax/minimax-m1-40k.json、content/models/minimax/minimax-m1-80k.json、content/models/mistral/ministral-8b-instruct-2410.json、content/models/mistral/mistral-7b-instruct-v0-2.json、content/models/mistral/mistral-7b-instruct-v0-3.json、content/models/mistral/mistral-small-3-2-24b-instruct-2506.json、content/models/mistral/mistral-small-instruct-2409.json、content/models/motif-technologies/motif-3.json、content/models/nanbeige/nanbeige4-1-3b.json、content/models/nanbeige/nanbeige4-3-33b.json、content/models/nanbeige/nanbeige4-3-3b.json、content/models/nanonets/nanonets-ocr-s.json、content/models/nous-research/nous-hermes-2-mixtral-8x7b-dpo.json、content/models/numind/nuextract-2-0-2b.json、content/models/nvidia/magpie-tts-multilingual-357m.json、content/models/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-bf16.json、content/models/nvidia/nemotron-cascade-2-30b-a3b.json、content/models/openbmb/minicpm-v-4-6.json、content/models/openbmb/minicpm5-15b-a2-5b.json、content/models/openbmb/minicpm5-1b.json、content/models/openbmb/minicpm5-2b.json、content/models/opendatalab/mineru-2-5-pro.json、content/models/opendatalab/mineru-2-5.json、content/models/openmoss/moss-tts.json、content/models/salesforce/moirai-1-1-r-base.json、content/models/shanghai-innovation-institute/nex-n2-pro.json。
+
 ## 2027-01-01 · 第三阶段 · 核实权重记录 lfm3-vl-2b 至 magistral-small-2509（30 项）
 
 - 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
