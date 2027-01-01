@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 恢复三款代码模型及 EEVE 的分任务成绩
+
+- 按 HF 原始评测结果记录各科成绩与标准误，EEVE 相同结果只录一次。
+- 文件：content/reports/hugging-face/open-llm-v1-code-13b-20231209.json、content/reports/hugging-face/open-llm-v1-code-290k-6-7b-instruct-20240229.json、content/reports/hugging-face/open-llm-v1-eeve-korean-instruct-10-8b-v1-0-20240224.json、content/reports/hugging-face/open-llm-v1-python-code-13b-20231118.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 UI-TARS、TextMonkey 与 Audio Flamingo
 
 - 按训练阶段、操作步数、数据子集保留原文语义。
