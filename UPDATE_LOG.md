@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录 SEA-HELM 五种语言的归一化成绩
+
+- 按 AI Singapore 五份原表录入 380 项和置信区间，与原始正确率独立。
+- content/benchmarks 下的 global-mmlu-lite 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 ai-singapore/sea-helm-global-mmlu-lite-20270101.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 核对 InternVL 与 HiDream 论文并纠正 MiniCPM 复测归属
 
 - 补 InternVL3.5 论文及 HiDream O1 两表，保留并行思考、原始对照和未明版本。MiniCPM-o 4.5 按原表星号将 32 项从对照分出，标为作者复测。逐项核对 125 个原始值及条件没有变化。
