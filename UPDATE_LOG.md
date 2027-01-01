@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Gemini 3 系列发布页
+
+- 分开首发型号与预览型号及各自披露。
+- 文件：content/reports/google/gemini-3-1-flash-lite-preview-launch.json、content/reports/google/gemini-3-flash-launch.json、content/reports/google/gemini-3-pro-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 GritLM 与 Pixtral 原始论文
 
 - 按初版披露区分作者自测、明确复测及原始对照。
