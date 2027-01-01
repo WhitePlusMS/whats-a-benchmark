@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 PaperBench 逐论文与分次实验
+
+- 表 4、5、9–18 共 12 个表块，区分 BasicAgent、IterativeAgent、36 小时及单次与均值，共 201 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/paperbench/benchmark.json、content/benchmarks/paperbench/review.json、content/reports/openai/paper-paperbench-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补屏幕定位软件分项与视觉问答成绩
 
 - ScreenSpot-Pro 补英语类别、英语与中文软件三表各 11 行。SimpleVQA 表 3 补 18 行。
