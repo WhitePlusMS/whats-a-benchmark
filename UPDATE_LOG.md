@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 hyff-mat-flash-v1-5 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/tencent/hyff-mat-flash-v1-5.json、content/models/the-atomic-architects/equiformer-v3-mp.json、content/models/the-atomic-architects/equiformer-v3-oam.json、content/models/the-atomic-architects/nequix-mp-1.json、content/models/the-atomic-architects/nequix-mp-1-pft.json、content/models/atomgptlab/alignn-ff-mptrj.json、content/models/iatecoding/mena-lam-6.json、content/models/jhaens/ilmlip-s-oam-mpa.json、content/models/jhaens/ilmlip-xl-oam-mpa.json、content/models/jhaens/ilmlip-xxl-oam-mpa.json、content/models/lab-cosmo/pet-oam-xl-1-0-0.json、content/models/materialsvirtuallab/m3gnet.json、content/models/xvzemin/tace-oam-l.json、content/models/xvzemin/tece-oam-rra-1-0.json、content/models/kairos-materials/prophet-oame-mbd.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 eqv2-s-dens-mp 等
 
 - 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
