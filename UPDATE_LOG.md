@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补齐音频、视觉和编程模型卡
+
+- 严格区分原权重与单独训练的参赛版。
+- 文件：content/reports/shlv/audiojev-card.json、content/reports/skywork/skywork-r1v-38b-card.json、content/reports/wizardlm/wizardcoder-33b-v1-1-card.json、content/reports/xiaomi/r1-aqa-card.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 ClinicalCamel 论文时间与成绩
 
 - 论文 v2 早于上传记录，保留原始指标及版本来源。
