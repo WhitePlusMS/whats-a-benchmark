@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 GPT-5.2-Codex 原始发布位置
+
+- SWE-Bench Pro 56.4 和 Terminal-Bench 64 归首发，后续表保留 xhigh 说明作为对照。
+- 文件：content/reports/openai/gpt-5-3-codex-release.json、content/reports/openai/openai-codex-52-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Magistral 技术报告与 Laguna、Command A+
 
 - 按论文表、首发动态图和官方正文复核语言与运行次数。
