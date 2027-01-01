@@ -1378,7 +1378,7 @@ test("NL2Repo-Bench 首页与详情同源，逐表核对全部成绩和引用", 
   const board = page.locator("#results .board");
   const select = board.getByLabel("原始成绩表");
   await select.waitFor();
-  const rowCounts = [1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1];
+  const rowCounts = [1, 1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1];
   assert.equal(await select.locator("option").count(), rowCounts.length);
   assert.equal(await board.locator(".column").count(), 1);
   await board.getByLabel("表格").click();
@@ -1393,6 +1393,12 @@ test("NL2Repo-Bench 首页与详情同源，逐表核对全部成绩和引用", 
     urls.add(links[0]!);
   }
   assert.equal(urls.size, rowCounts.length);
+  const rednote = board.locator('tbody tr').filter({
+    has: page.locator('a[href^="https://huggingface.co/dots-studio/dots3-note-prev/"]'),
+  });
+  await select.selectOption("dots3-note-prev-card-t1-nl2repo-bench");
+  assert.equal(await rednote.count(), 1);
+  assert.match(await rednote.locator("td:nth-child(2)").innerText(), /^49\.8%?$/);
 });
 
 test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {

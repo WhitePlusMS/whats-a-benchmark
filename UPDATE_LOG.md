@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 逐表检查 NL2Repo 第十二个来源的成绩和引用
+
+- 浏览器用例纳入 RedNote 原始发布链接与 49.8 分，仍逐表核查行数和唯一来源。
+- 文件：tests\browser\layout.test.ts。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 关联五份原报告中已明确的对照型号
 
 - 匹配 Phi 3.5 Vision、MonkeyOCR、ShareGPT4Video、InCoder、MU-LLaMA；保持对照角色与原分。
