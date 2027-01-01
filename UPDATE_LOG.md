@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录 aa-decision-index-v2-1 原榜分项
+
+- 逐配置对照原榜主分，新增 714 项补充指标。单独记录本次观测日期，不重录主分，不回填旧快照。逐项核对模型、评测两侧生成值。
+- 文件：content/reports/artificial-analysis/aa-decision-index-v2-1-details-20270101.json、content/benchmarks/aa-decision-index-v2-1/benchmark.json。
+
 ## 2027-01-01 · 第二阶段 · 按 HumanEval 实测来源核对下拉框
 
 - tests/browser/layout.test.ts 原先固定为 22，现有 25 份 pass@1 来源。按生成索引核对完整来源 ID 列表，保留默认来源、排除项、任务切换等回归断言。
