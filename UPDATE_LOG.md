@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 收录 IMO-AnswerBench 论文主表及原题对照
+
+- 表 4 共 13 行、表 9 原题 5 行，各含总准确率和 4 科成绩。区分单次与八次均值，排除中止测试，注明 o4-mini 两表代数值差异。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/imo-answerbench/benchmark.json、content/benchmarks/imo-answerbench/review.json、content/reports/google-deepmind/organizer-imo-answerbench-paper-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 汇总 14 轮独立复核与逐卡差异
 
 - 列出提交边界及关键纠错。869 卡累计净增 60378 项，区分补录、核对、仅读取与无法读取，保留原文冲突。
