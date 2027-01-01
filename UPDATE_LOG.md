@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 还原 TextVQA 上界及 SHOW3D 对象分项
+
+- 补人类及三项启发式上界，保留 Test 缺测。补 SHOW3D 表 3 对象细分，保留均值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/show3d/benchmark.json、content/benchmarks/show3d/review.json、content/reports/facebook-ai-research-georgia-tech/paper-textvqa-results.json、content/reports/meta/paper-show3d-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 修正 SimpleVQA 错答率与未答率方向
 
 - 错答率以低为优，未答率没有单一优劣方向，避免错误排序。
