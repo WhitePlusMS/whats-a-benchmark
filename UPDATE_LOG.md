@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补阿拉伯语 ASR 表 5 的效率和显存
+
+- 按论文对应 14 个系统，记录实时系数、模型加载和单样本推理显存，保留硬件批量与预热条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/open-universal-arabic-asr-leaderboard/benchmark.json、content/reports/elm-research-center/paper-open-universal-arabic-asr-leaderboard-results.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 按 LongBench 原表对齐两张任务表
 
 - 用原名配对表 2、3 的 8 个模型，补任务、类别平均、语言分项共 232 格。保留原总分。
