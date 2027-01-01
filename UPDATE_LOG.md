@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 Liquid Thinking 与 DBRX Instruct
+
+- 以发布模型卡核对版本、题集与对照行。
+- 文件：content/reports/databricks/databricks-dbrx-instruct.json、content/reports/liquid-ai/liquid-lfm2-5-1-2b-thinking.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Llama 3.3 与 4 指令模型
 
 - 按首版模型卡记录指令版成绩，避免混入基础版。
