@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐 OmniDocBench 原文分项与不同披露
+
+- 新增 1034 项。区分编辑距离与高分为优的 CDM 和 TEDS。ABot 表 2、3、5 不重复收最终训练行。DeepSeek 表 3、4 分开模式、语言和文档类型。POINTS-Reader 保留 EN/ZH 与缺测。Dolphin 同一版本不同原表修订分别收录，未将旧值覆盖或反复追加到新数据。
+- content/benchmarks 下的 omnidocbench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 amap-cvlab/abot-ocr-technical-report.json、deepseek/deepseek-ocr-paper.json、tencent/points-reader-omnidocbench.json、bytedance/dolphin-omnidoc-20251019.json、bytedance/dolphin-omnidoc-20251022.json、bytedance/dolphin-omnidoc-20251212.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补入 fev-bench 和 GIFT 逐任务误差
 
 - content/benchmarks/{fev-bench,gift-eval}/benchmark.json 分开技能分和原始误差。content/reports/autogluon-amazon/organizer-fev-bench-results.json 补表 12–19 共 351 项，含负技能分。content/reports/salesforce-ai-research/organizer-gift-eval-ctx-results.json 补评测窗口内外的 153 项。
