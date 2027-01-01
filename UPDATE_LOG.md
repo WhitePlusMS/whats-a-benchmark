@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 按 NC-Bench 原榜 CoT 栏校正思考条件
+
+- 逐行检查 214 行，补齐 46 行明确勾选，3 个仅原名含 Reasoning 的 Gemini 配置保留冲突说明。横线不推断为关闭，不改成绩。
+- 涉及文件：content/reports/novelcrafter/organizer-nc-bench-results-20270101.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 NC-Bench 和 MisalignmentBench 原榜分列
 
 - NC-Bench 新增独立 214 行八个分项与 Total 快照，保留旧日期。MisalignmentBench 校对已有 32 个值并补六列 192 个汇总值。
