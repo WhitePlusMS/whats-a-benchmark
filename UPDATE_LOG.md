@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 按固定版本补 AlignBench 与 AGIEval
+
+- AlignBench 23 行分项和总分；AGIEval v1.1 六赛道与旧版结果分离。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/alignbench/benchmark.json、content/benchmarks/alignbench/review.json、content/reports/coai-group-alignbench/organizer-alignbench-results.json、content/reports/microsoft-research/organizer-agieval-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 xAI RealWorldQA 及两份生成实验
 
 - 区分 1 个自测、4 个对照；GenEval 表 2 补九项，DPG 表 5–6 补七项，复用已有基线。
