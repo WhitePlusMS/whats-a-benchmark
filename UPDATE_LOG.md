@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 提前披露
+
+- 记录同名厂商测试、Plotly 时区差与 Vals 早一天的榜单成绩，不改原日期。
+- 文件：content/reports/openai/vendor-genebench-pro-results.json、content/reports/plotly/organizer-dataanalyticsbench-results.json、content/reports/vals-ai/organizer-vibe-code-bench-v1-1-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Epoch
 
 - 第三方记录可通过运行 ID、模型组和配置追溯，保留原测试日期。
