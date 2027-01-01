@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补 Perplexity 决策模型公开分项
+
+- 保留 0.3 公开文本榜五个维度及总分和分差，分开披露，排除重复数值。
+- content/benchmarks 下的 jev-decision-index 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 perplexity/pplx-decider-v1-2-decision-index.json、perplexity/pplx-decider-flash-v1-2-decision-index.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补录 MiniCPM-V 2.6 发布原表
 
 - 固定 GitHub 修订，补齐 84 个可对应的成绩值，区分自测和引用。
