@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补充 BioMistral 与 Meditron 论文
+
+- 分开题目选项数，保留论文披露的误差。
+- 文件：content/reports/biomistral/biomistral-7b-paper-table-2.json、content/reports/epfl-llm/meditron-70b-paper-table-4.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按 AURA 原论文核对日期和表 5
 
 - 论文比权重记录更早，同时存入作者可核实结果。
