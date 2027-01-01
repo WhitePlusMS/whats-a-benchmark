@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对音频模型论文及原表型号
+
+- 分别关联 AF2 两个参数规模，既有成绩只补引用，另录第三代原表。
+- 文件：content/reports/nvidia/audio-flamingo-3-paper.json、content/reports/nvidia/nvidia-audio-flamingo-2-mmau.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 同步代码论文和两份新增来源的回归样本
 
 - 核对 HumanEval 与 MBPP 的 pass@1 数量、RedNote 和 CrisperWhisper 单独分组。
