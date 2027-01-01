@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 补录 Toto 与 Idefics3 模型卡成绩
+
+- 保留原模型卡可对齐的任务和条件。
+- 文件：content/reports/datadog/datadog-toto-2-0-313m-model-card.json、content/reports/hugging-face/idefics3-8b-llama3-model-card.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补充评测记录与产品更新日
 
 - Inworld 与 Sonar 按公开文档提及日期，Smart Turn 采用基准记录，其余按产品公告或原榜模型日期归档。非首次上线证明。
