@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核实 Qwen3 next-80b 思考与指令版本
+
+- 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。
+- 文件：content/reports/qwen/qwen3-next-80b-a3b-instruct-release.json、content/reports/qwen/qwen3-next-80b-a3b-thinking-release.json。
+
 ## 2027-01-01 · 第三阶段 · 核实 Qwen3 4b 思考与指令版本
 
 - 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。
