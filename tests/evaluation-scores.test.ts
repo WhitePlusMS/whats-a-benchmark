@@ -719,8 +719,8 @@ test("preserves reported values and omits cards without score data", async () =>
     ["extractbench", "f1", 14],
     ["frontierml-synthetic-sciences", "score", 5],
     ["mmsearch-plus", "accuracy", 16],
-    ["human-eval", "pass@1", 239],
-    ["mbpp", "pass@1", 158],
+    ["human-eval", "pass@1", 243],
+    ["mbpp", "pass@1", 160],
     ["squad", "exactMatch", 178],
     ["dataanalyticsbench", "passed", 98],
     ["edacc", "test", 4],
@@ -1005,6 +1005,11 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(historical.map(r => [r.conditions?.subset, r.value]), [
     ["completion", 68.4], ["completion", 75.4],
   ]);
+  assert.deepEqual(
+    rowsFor(byBenchmark.get("human-eval")!, "pass@100").map(r => r.value).sort((a, b) => b - a),
+    [76.2, 56.71, 50.41, 17.68],
+  );
+  assert.deepEqual(rowsFor(byBenchmark.get("mbpp")!, "pass@80").map(r => r.value), [75]);
   const pass10 = rowsFor(byBenchmark.get("human-eval")!, "pass@10");
   assert.equal(pass10.filter(r => r.batchId.startsWith("ai2-tulu-")).length, 15);
   const bigcode = pass10.filter(r => r.batchId.endsWith("-bigcode-humaneval"));
