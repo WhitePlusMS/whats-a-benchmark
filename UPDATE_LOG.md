@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 纠正 MobileWorld 的框架和执行模型角色
+
+- 前三个组合按论文 4.1 使用 Planner-Executor，UI-Ins-7B 标作执行模型。端到端类别移入配置，退出框架索引。
+- 涉及文件：content/reports/quyu-kong/paper-mobileworld.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 WildASR 表 3 与 Pipette 的预填充数据
 
 - WildASR 口音、儿童与老年语音增加 42 项，保留中英指标差异。Pipette 272 个配置补 544 项，区分预填充时间与端到端时延。
