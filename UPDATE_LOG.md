@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 vlm2vec-qwen2vl-7b 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/tiger-lab/vlm2vec-qwen2vl-7b.json、content/models/tii/falcon-ocr-v1.json、content/models/tencent/hy-mt2-1-8b-2bit.json、content/models/tencent/hy-mt2-1-8b-fp8.json、content/models/tencent/hy-mt2-1-8b-q4-k-m.json、content/models/tencent/hy-mt2-30b-a3b-fp8.json、content/models/tencent/hy-mt2-7b-fp8.json、content/models/tencent/hy-mt2-7b-q4-k-m.json、content/models/vita-mllm/vita-1-5.json、content/models/vidore/colpali-v1-3.json、content/models/vidore/colqwen2-5-v0-2.json、content/models/vidore/colqwen2-v1-0.json、content/models/wangyipu2002/cropond-3b.json、content/models/wangyipu2002/cropond-7b.json、content/models/wizardlm/wizardcoder-33b-v1-1.json、content/models/xlang-lab/aguvis-7b-720p.json、content/models/xlang-lab/jedi-3b-1080p.json、content/models/xlang-lab/jedi-7b-1080p.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 audio-flamingo-3 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
