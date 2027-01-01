@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Phi-3 Medium 4K 与 Small 8K
+
+- 按首发模型卡保留各 13 项及对照，区分配置与上下文长度。
+- 文件：content/reports/microsoft/phi-3-medium-4k-instruct-initial.json、content/reports/microsoft/phi-3-small-8k-instruct-initial.json。
+
 ## 2027-01-01 · 第三阶段 · 同步 Qwen2 发布表浏览器回归样本
 
 - 新增两表后逐格重算，共 262 个值与 15 个缺测格，保留精确断言。
