@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 LongCat、Phi、Mistral 与 GPT4All
+
+- 按原文匹配指标及对照列，仅原始测试进入实测索引。
+- 文件：content/reports/meituan/release-longcat-2-0.json、content/reports/microsoft/release-phi-2.json、content/reports/mistral/release-mistral-small-24b-instruct-2501.json、content/reports/nomic-ai/release-gpt4all-13b-snoozy.json。
+
 ## 2027-01-01 · 第三阶段 · 核对 Liquid AI 多尺寸模型发布表
 
 - 按独立检查点保留可核实值，排除 VoiceBench 音频任务与无确切子集的题库。
