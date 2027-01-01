@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 CUA World 与 DeepResearch II 汇总列
+
+- 恢复两种预算下的长任务表现，DeepResearch II 保留服务原名与四项实验指标。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/cua-world/benchmark.json、content/benchmarks/cua-world/review.json、content/benchmarks/deepresearch-bench-ii/benchmark.json、content/benchmarks/deepresearch-bench-ii/review.json、content/reports/pranjal-aggarwal/paper-cua-world.json、content/reports/deepresearch-bench-ii-muset-ai/organizer-deepresearch-bench-ii-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BrowseComp-ZH 和 CRAG 原始表
 
 - 补准确率与校准误差两列。区分 CRAG 两张表与人工评估，未补空白延迟。
