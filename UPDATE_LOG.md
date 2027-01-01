@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 MonkeyOCR 与 Qwen VL 的 OCR 评测
+
+- 按原文区分测试集和版本引用。
+- 文件：content/reports/monkeyocr/monkeyocr-pro-1-2b-hf-results.json、content/reports/qwen/qwen-vl-paper-text-vqa.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对音频模型论文及原表型号
 
 - 分别关联 AF2 两个参数规模，既有成绩只补引用，另录第三代原表。
