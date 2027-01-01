@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 codellama-70b-python-hf 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/meta/codellama-70b-python-hf.json、content/models/meta/contriever-msmarco.json、content/models/meta/incoder-1-3b.json、content/models/meta/incoder-6-7b.json、content/models/microsoft/e5-base-v2.json、content/models/microsoft/e5-large-v2.json、content/models/microsoft/e5-small-v2.json、content/models/microsoft/phi-3-5-vision.json、content/models/minish-lab/blink-8m.json、content/models/minish-lab/potion-base-32m.json、content/models/minish-lab/potion-base-8m.json、content/models/minish-lab/potion-retrieval-32m.json、content/models/mixedbread/mxbai-rerank-large-v1.json、content/models/monkeyocr/monkeyocr-pro-1-2b.json、content/models/nlp-ai-lab/kullm3.json、content/models/nvidia/audio-flamingo-2-0-5b.json、content/models/nvidia/audio-flamingo-2-1-5b.json、content/models/nvidia/gr00t-n1-7-libero.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 megrez-3b-omni 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
