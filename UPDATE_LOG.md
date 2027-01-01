@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 恢复 RealSI 双方向延迟及小样本结果
+
+- 按表 4 收录 72 个延迟值，另取表 3 脚注的两个小样本 VIP，区分完整任务和十样本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/realsi/benchmark.json、content/benchmarks/realsi/review.json、content/reports/bytedance/2407-21646v2-s4-t3-release.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 ChartQA 和 ChartQAPro 题型与对照实验
 
 - ChartQA 补原表和新论文对照。Pro 表 3 按 63 个行配置补五类题型，人类单列，表 4 收录不同实验条件。
