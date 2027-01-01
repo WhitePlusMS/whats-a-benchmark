@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补齐音频理解论文分项
+
+- 三份原表补充 217、176、300 个分项值，既有总体得分仍为主指标。
+- content/benchmarks 下的 mmar、mmsu、mmau-pro 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 ziyang-ma/paper-mmar.json、dingdong-wang/paper-mmsu.json、sonal-kumar/paper-mmau-pro.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补录语音生成与转录原始报告
 
 - Gradium 仅收首次完整精度表，LLM WER 与普通 WER、中文 CER 分列，不推断扩展语料译法。MAI 按 FLEURS 43 语言汇总。Fish 原表区分明确复测、引用及 95% 区间。
