@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 按原始模型和推理配置补 MLCR-AA 快照
+
+- 核对既有 223 行主指标，另存 225 行，保留历史披露。
+- 涉及文件：content/reports/artificial-analysis/independent-mlcr-aa-results-2027-01-01.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 保留 FrontierPhysics 与 GDP.pdf 各自新旧榜期
 
 - 按 AA 原始配置保存 132 和 128 行，分别比历史多 5 项。API 比例换算为页面百分数，未确认型号使用原名。
