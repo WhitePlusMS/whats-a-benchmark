@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补录 MiniCPM-V 2.6 发布原表
+
+- 固定 GitHub 修订，补齐 84 个可对应的成绩值，区分自测和引用。
+- 报告文件为 content/reports 下的 openbmb/minicpm-v-26-release.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补齐 Arena 同日图像分榜及视频模型身份
 
 - 逐项对照官方 Parquet。补 720 项分榜成绩，保留原名次和票数。核对 Google、ByteDance、xAI 的版本与配置，排除异日语言榜，不合并 Preview。
