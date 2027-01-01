@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 规范 BrowseComp 与 PerceptionBench 条件
+
+- 明确无浏览的两项使用空工具数组，16 行开闭源分组移到备注以免误作实验配置。
+- 涉及文件：content/reports/openai/paper-browsecomp-v1.json、content/reports/moonshot-ai/paper-perceptionbench-v1.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 恢复 FrontierMemory 官方标准差与推理强度
 
 - 逐行核对官方无障碍标签均值，补 31 项标准差含两个零，用成本与得分交叉核对 28 个记忆模型强度。
