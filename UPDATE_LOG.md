@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 标注专用智能体的辅助模型
+
+- 第 17 轮复审，按表 13 脚注及辅助模型说明补 EnSI-RAG 与 FrontierAgent 的 Luna 分工，不改变主模型与分数。
+- 涉及文件：content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 MDPBench 的组件、对照和标准差
 
 - 表 2–4、7、8 补入 775 项，另将表 7 Original 的九项映射到已有测量。
