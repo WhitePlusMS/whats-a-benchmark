@@ -144,6 +144,11 @@ export function task(row: Row) {
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
+  if (["arena-hard-v2", "deepsecbench", "frames", "longbench-v2"].includes(row.benchmarkId)) {
+    const { effort, framework, configuration = [] } = row.conditions ?? {};
+    return [row.subject.name, effort, framework, ...configuration.filter(c => c !== "Style Control")]
+      .filter(Boolean).join(" · ");
+  }
   if (row.benchmarkId === "medmcqa" && subset) return subset;
   if (row.benchmarkId === "hotpotqa" && (row.replay?.label || configuration))
     return row.replay?.label ?? configuration!;

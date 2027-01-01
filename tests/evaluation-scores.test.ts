@@ -628,6 +628,14 @@ test("preserves reported values and omits cards without score data", async () =>
     assert.equal(rows.length, count, id);
     assert.equal(new Set(rows.map(displayName)).size, count, id);
   }
+  for (const id of ["frames", "longbench-v2", "arena-hard-v2", "deepsecbench"]) {
+    const labels = new Set<string>();
+    for (const row of byBenchmark.get(id)!.rows) {
+      const key = [row.batchId, row.metricId, row.conditions?.subset, displayName(row)].join("/");
+      assert.ok(!labels.has(key), key);
+      labels.add(key);
+    }
+  }
   const hotpot = byBenchmark.get("hotpotqa")!;
   for (const metric of ["answerEM", "answerF1"]) {
     const rows = [...hotpot.rows, ...hotpot.replays ?? []].filter(r =>
@@ -857,7 +865,14 @@ test("preserves reported values and omits cards without score data", async () =>
     const sheet = byBenchmark.get(id)!;
     assert.equal(metricsFor(sheet)[0].metricId, metricId);
     const raw = sheet.rows.filter((r) => r.metricId === metricId);
-    assert.equal(inSubset(raw, subsetOptions(raw)[0]).length, count, id);
+    const selected = inSubset(raw, subsetOptions(raw)[0]);
+    if (id === "aime-2025") {
+      const mathArena = selected.filter(r => r.batchId === "independent-matharena-aime-2025");
+      assert.equal(mathArena.length, 61);
+      const vals = selected.filter(r => r.batchId === "independent-vals-aime-2025-2026-04-16");
+      assert.equal(vals.length, 96);
+      assert.equal(selected.length - mathArena.length - vals.length, count, id);
+    } else assert.equal(selected.length, count, id);
   }
   for (const [id, sizes] of [
     ["rbench-revidgen", [30, 20]],
@@ -935,7 +950,9 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.deepEqual(subsetOptions(maze), ["ASCII · Tools", "ASCII · No tools"]);
   const ztts = rowsFor(byBenchmark.get("ztts2-eval")!, "wer");
   assert.equal(subsetOptions(ztts)[0], "clean · ALL");
-  assert.equal(inSubset(ztts, "clean · ALL").length, 23);
+  const clean = inSubset(ztts, "clean · ALL");
+  assert.deepEqual([...new Set(clean.map(r => r.batchId))].map(
+    id => clean.filter(r => r.batchId === id).length), [23, 23]);
   const perf = rowsFor(byBenchmark.get("aa-agentperf")!, "throughput");
   assert.equal(subsetOptions(perf).length, 7);
   assert.equal(inSubset(perf, "kimi-k3-1-pro").length, 26);

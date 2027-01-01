@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 修复 FRAMES 原名及四类图签并核对不同快照
+
+- 撤销论文未说明的 Gemma IT 归属。FRAMES、LongBench、Arena-Hard、DeepSecBench 同名结果显示实验配置。按来源及快照检查 AIME 和 ZTTS 数量。
+- 涉及文件：content/reports/google/organizer-frames-paper-v1.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 ZTTS2 语音分项与置信区间
 
 - 原快照独立保留，新增 clean 和 wild 共 1577 行，多指标分开展示。
