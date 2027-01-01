@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 ERQA 与 BabyVision 原表位置
+
+- 区分 Google 自测与其他模型复测，补 Gemini 1.5 两项；补 GRPO 27 项，复用基线。
+- 涉及文件：content/reports/google-deepmind/paper-erqa-results.json、content/reports/babyvision/paper-babyvision-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 SimpleVQA 领域与无图实验
 
 - 补中英文、九领域及附录 C 无图对照，保留错答率和未答率方向。
