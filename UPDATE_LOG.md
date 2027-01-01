@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Grok 3 与 Mini 的思考及非思考表
+
+- Score 与 cons@64 单列，不把无统计量的 LCB 映射到 pass@1。
+- 文件：content/reports/xai/xai-grok-3-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 补入 Qwen3 VL 与 MiniCPM 原表
 
 - 区分文本推理、字幕、语言和测试划分。
