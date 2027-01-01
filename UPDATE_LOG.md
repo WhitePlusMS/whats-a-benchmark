@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 mimo-vl-7b-rl 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/xiaomi/mimo-vl-7b-rl.json、content/models/xiaomi/mimo-vl-7b-rl-2508.json、content/models/xiaomi/mimo-vl-7b-sft-2508.json、content/models/xiaomi/r1-aqa.json、content/models/yanolja/eeve-korean-instruct-10-8b-v1-0.json、content/models/zai/cogagent-9b-20241220.json、content/models/zai/glm-4-voice-9b.json、content/models/zai/longcite-glm4-9b.json、content/models/zai/longcite-llama3-1-8b.json、content/models/ajibawa-2023/code-13b.json、content/models/ajibawa-2023/code-290k-6-7b-instruct.json、content/models/ajibawa-2023/code-33b.json、content/models/ajibawa-2023/python-code-13b.json、content/models/mplug/gui-owl-32b.json、content/models/mplug/gui-owl-7b.json、content/models/mplug/mplug-docowl2.json、content/models/mplug/mplug-owl2-llama2-7b.json、content/models/neulab/pangea-7b.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 vlm2vec-qwen2vl-7b 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
