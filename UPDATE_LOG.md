@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 SciCode、CVDP 原文分类指标
+
+- SciCode 表 2 和 3 区分主问题、子问题和背景增益，CVDP 表 2–4 保留 21 行 154 值，版本不明的原三行仍排除。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/scicode/benchmark.json、content/benchmarks/scicode/review.json、content/benchmarks/cvdp/benchmark.json、content/benchmarks/cvdp/review.json、content/reports/scicode/paper-scicode-results.json、content/reports/nathaniel-pinckney/paper-cvdp-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补原始 HumanEval 与 MBPP 论文基线
 
 - HumanEval 表 1 补 13 项配置各 3 个采样指标。MBPP 两表 10 行区分 80 次中至少一次成功与样本成功比例。
