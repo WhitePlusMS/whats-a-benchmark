@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 核对 Harvey 共识与 Putnam 计分
+
+- 补图 4 的 11 组双指标，排除图示估计值，说明 Putnam 的判卷与题目。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harvey-lab-2-0/benchmark.json、content/benchmarks/harvey-lab-2-0/review.json、content/reports/harvey-ai/organizer-harvey-lab-2-0-consensus.json、content/reports/mistral/official-putnam-2026.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 拆分 Crosby 侧别与轮次并补 Finch 实验
 
 - 区分两种红线统计，补 Finch 表 2–4 可核实数值，保留表 5 原记录。
