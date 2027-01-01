@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 Code Llama、InCoder 和 Phind
+
+- 分别保存 Phind 自述与 EvalPlus 独立结果。
+- 文件：content/reports/meta/code-llama-70b-paper.json、content/reports/meta/incoder-paper.json、content/reports/phind/phind-codellama-34b-v2-hf-results.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 EXAONE 和 MAP Neo 原始论文
 
 - 按论文记录自测和对照，保留测试条件。
