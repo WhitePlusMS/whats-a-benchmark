@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 GeneBench-Pro 公开预览
+
+- 独立保留十题子集、每题十次和执行框架，仅记录可核实的五项公开汇总。
+- 涉及文件：content/reports/mercor/independent-mercor-genebench-pro-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MathArena 与 Vals AI 的三届 AIME 原表
 
 - Vals AI 按年份各 96 行，MathArena 2025 与 2026 分别保留 61 与 31 行。区分标准误与置信区间，排除预估。
