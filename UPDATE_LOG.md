@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MathVision 与 MathVista 论文分项
+
+- MathVision 表 2 按原表补 16 行，MathVista 表 2 与 13 补 29 行，保留不同配置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mathvision/benchmark.json、content/benchmarks/mathvision/review.json、content/benchmarks/mathvista/benchmark.json、content/benchmarks/mathvista/review.json、content/reports/mathvision/paper-mathvision-results.json、content/reports/mathvista/paper-mathvista-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 BabyVision 与 LVBench 分类实验
 
 - BabyVision 表 1、2、6 合计 459 行，保留原报误差与推理设置。LVBench 表 2 添加 8 行。
