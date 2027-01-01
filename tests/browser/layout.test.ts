@@ -1373,9 +1373,14 @@ test("NL2Repo-Bench 首页与详情同源，逐表核对全部成绩和引用", 
     has: page.locator('a.card-title[href="/benchmarks/nl2repo-bench/"]'),
   }).first();
   await card.locator(".score-readout").waitFor();
-  assert.equal(await card.locator(".mini-plot button").count(), 1);
+  assert.equal(await card.locator(".mini-plot button").count(), 12);
   await card.locator(".score-readout").click();
   const board = page.locator("#results .board");
+  const metric = board.getByLabel("选择指标");
+  await metric.waitFor();
+  assert.equal(await metric.inputValue(), "meanTestPassRate");
+  assert.equal(await board.locator(".column").count(), 12);
+  await metric.selectOption("score");
   const select = board.getByLabel("原始成绩表");
   await select.waitFor();
   const rowCounts = [1, 1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1];
