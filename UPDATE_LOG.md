@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补文档解析快照及 VoxPopuli 分语言错误率
+
+- olmOCR 收录 12 个配置的八类文档列，OmniDocBench 两期报告分别补 225 和 230 个分项，VoxPopuli 表 4 补 56 个语言 WER。
+- 涉及文件：content/reports/ai2/organizer-olmocr-bench-results.json、content/reports/opendatalab/organizer-omnidocbench-20261230.json、content/reports/opendatalab/organizer-omnidocbench-results.json、content/reports/voxpopuli/paper-voxpopuli-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补齐三份 OCR 论文的语言及任务分项
 
 - OCRBench v2 附录表 10–13 分组，ThaiOCRBench 补 22 行十三分项和工具披露的六格，CMLOCRBench 补两项自测的八种语言。
