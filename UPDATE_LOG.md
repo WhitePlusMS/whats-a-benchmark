@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 grace-2l-mptrj 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/icams/grace-2l-mptrj.json、content/models/icams/grace-2l-oam.json、content/models/icams/grace-2l-oam-l.json、content/models/icams/grace-3l-oam-l.json、content/models/mdil-snu/sevennet-l3i5.json、content/models/mdil-snu/sevennet-omni-i12.json、content/models/mir-group/allegro-mp-l-0-1.json、content/models/mir-group/allegro-oam-l-0-1.json、content/models/mir-group/nequip-mp-l-0-1.json、content/models/mir-group/nequip-oam-l-0-1.json、content/models/mir-group/nequip-oam-xl-0-1.json、content/models/meta/eqv2-m-omat-salex-mp.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 mace-mp-0 等
 
 - 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
