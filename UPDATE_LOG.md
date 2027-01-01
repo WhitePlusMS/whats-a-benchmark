@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 恢复 CharXiv 图例许可引用并更新六张卡的指标核验摘要
+
+- 案例所用 Fig. S-2 仍指向 2012.06308v1，定义论文由 s3 单独引用。修复增补指标后的来源校验，未扩大授权。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/charxiv/benchmark.json、content/benchmarks/charxiv/review.json、content/benchmarks/frontier-memory/benchmark.json、content/benchmarks/frontier-memory/review.json、content/benchmarks/hallusionbench/benchmark.json、content/benchmarks/hallusionbench/review.json、content/benchmarks/robospatial/benchmark.json、content/benchmarks/robospatial/review.json、content/benchmarks/video-mme/benchmark.json、content/benchmarks/video-mme/review.json、content/benchmarks/vision2web/benchmark.json、content/benchmarks/vision2web/review.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补空间定位三份原表
 
 - 增加 Existing works 对照，Where2Place 表 4 六项误差、RefSpatial 表 2 与表 8 条件各自保留。
