@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nova Premier 与 Claude 2 公告
+
+- 保留检索条件，未将未注明版本的 BFCL 归入 V4。
+- 文件：content/reports/amazon/amazon-nova-premier-launch.json、content/reports/anthropic/anthropic-claude-2-launch.json。
+
 ## 2027-01-01 · 第三阶段 · 补录 Ministral 与 Mistral Small 3.1、3.2
 
 - 核对型号及题集，原表对照不计入自测。
