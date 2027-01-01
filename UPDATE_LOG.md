@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MMMU 及 Pro 模式成绩
+
+- MMMU 表 2 以不同底座区分 OCR 与字幕配置，共 25 行。MMMU-Pro 表 1 扩到 23 行四列。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmmu/benchmark.json、content/benchmarks/mmmu/review.json、content/benchmarks/mmmu-pro/benchmark.json、content/benchmarks/mmmu-pro/review.json、content/reports/mmmu/paper-mmmu-results.json、content/reports/mmmu/organizer-mmmu-pro-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 MMBench 与 MMStar 主表和分项
 
 - MMBench 表 5、6 共 32 行，MMStar 表 4、5 共 41 行，不填原表空格。
