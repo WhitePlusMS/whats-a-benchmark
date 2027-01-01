@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 核对七个代码模型的开源榜存档
+
+- 按模型修订与原始测量取回 1078 项，保留标准误及 57 科分项。DROP 精确匹配与 F1、MMLU 原始与归一化分开。Vicuna 同配置相同结果无独立运行证据时只记一份。
+- content/benchmarks 下的 drop、mmlu 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 hugging-face/open-llm-v1-magicoder-s-cl-7b-20240218.json、hugging-face/open-llm-v1-mistralhermes-codepro-7b-v1-20240113.json、hugging-face/open-llm-v1-openhermes-2-5-code-290k-13b-20240301.json、hugging-face/open-llm-v1-stable-code-3b-20240419.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230809.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230816.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230823.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230917.json、hugging-face/open-llm-v1-whiterabbitneo-33b-v1-20240117.json、hugging-face/open-llm-v1-xdan-l1-chat-rl-v1-20231228.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 按批次回归 EvalPlus 快照与 BigCode 实测
 
 - 补 BigCode 两位作者 50 样本的 pass@1、pass@10 以及 EvalPlus 2023-12-05 两条 MBPP。tests/evaluation-scores.test.ts 按批次隔离两个 EvalPlus 快照，保留主榜行数、分组和首位断言，另核历史成绩与采样次数。加上 WaveCoder 后两卡 pass@1 分别为 197 与 125。成绩测试 42 项通过。
