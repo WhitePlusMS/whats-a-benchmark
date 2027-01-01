@@ -618,6 +618,9 @@ test("preserves reported values and omits cards without score data", async () =>
   assert.equal(new Set(cortexa.map(r => JSON.stringify(r.conditions?.configuration))).size, 2);
   assert.ok(cortexa.every(r => r.conditions?.configuration?.some(c => c.includes("meta-llama/Llama-3.3-70B-Instruct"))));
   for (const rows of [skywork, cortexa]) assert.equal(new Set(rows.map(displayName)).size, 2);
+  const prompts = byBenchmark.get("big-bench-hard")!.rows.filter(r =>
+    r.subject.name === "PaLM 540B" && r.conditions?.subset === "All" && [52.3, 65.2].includes(r.value));
+  assert.equal(new Set(prompts.map(displayName)).size, 2);
   const retrievalDirs = byBenchmark.get("fleurs")!.rows.filter(r => r.metricId === "retrievalPrecisionAt1" && r.conditions?.subset === "WE");
   assert.equal(new Set(retrievalDirs.map(displayName)).size, 2);
   assert.equal(byBenchmark.get("aider-polyglot")?.primaryMetricId, "accuracy");
