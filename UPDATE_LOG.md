@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 Harness 0.1.27 综合分与汇总榜
+
+- 复核公开 JSON，补综合分与原榜排名、区间、运行翻转率及调用次数等。9 个配置、6 个按模型合并和 3 个在榜模型汇总共 506 行。保留宏平均与总评分差别，更新版本声明与对应核验事实。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harness-leaderboard/benchmark.json、content/benchmarks/harness-leaderboard/review.json、content/reports/harness-hub/harness-leaderboard-v0-1-27.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 修正 SWE Pro 默认榜和竞赛附录遗漏
 
 - 独立审查第 1 组：优先选 V2 Full，避免字典序误选旧版私榜。LiveCodeBench Pro 表 5 补六赛区共 60 个 Elo，表 1 仍为默认。更正 PolyBench 日志为原有 72 个值。
