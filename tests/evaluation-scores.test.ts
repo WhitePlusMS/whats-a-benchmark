@@ -591,6 +591,19 @@ test("preserves reported values and omits cards without score data", async () =>
     );
     assert.ok(rows.every((r) => r.subject.kind === "model"));
   }
+  const validation = byModel.get("astra-for-law")!.rows.find(
+    row => row.batchId === "openai-astra-for-law-validation",
+  )!;
+  assert.equal(validation.metricId, "overall-correctness");
+  assert.equal(validation.value, 54);
+  assert.equal(validation.conditions?.taskCount, 200);
+  const turbo = byModel.get("doubao-seed-2-1-turbo")!.rows.filter(
+    row => row.notes?.includes("doubao-seed-2.1-turbo-260628_high"),
+  );
+  assert.deepEqual(new Set(turbo.map(row => row.benchmarkId)), new Set([
+    "chess-puzzles", "gpqa-diamond", "simpleqa-verified",
+  ]));
+  assert.equal(turbo.filter(row => row.uncertainty !== undefined).length, 3);
   const linked = new Set<string>();
   for (const id of files.keys()) assert.ok(byBenchmark.has(id), id);
   for (const [id, { rows, batches, mentions = [] }] of byBenchmark) {
@@ -939,7 +952,9 @@ test("preserves reported values and omits cards without score data", async () =>
     .rows.filter((r) => r.subject.name.startsWith("Gemini 2.5"));
   assert.equal(preview.length, 6);
   assert.equal(new Set(preview.map((r) => r.subject.name)).size, 2);
-  assert.ok(preview.every((r) => r.subject.kind === "reported-label"));
+  for (const modelId of ["gemini-2-5-pro-experimental-03-25", "gemini-2-5-flash-preview-04-17"]) {
+    assert.equal(preview.filter(r => r.subject.kind === "model" && r.subject.modelId === modelId).length, 3);
+  }
 
   for (const [id, count] of [
     ["mcp-atlas", 5],

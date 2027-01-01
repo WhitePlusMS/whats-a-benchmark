@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 反查 zihan-zheng 报告与模型引用
+
+- 对照论文表 3 的 03-25、04-17 两个完整版本及各三种难度。同步断言，并回归 Astra 私有验证集、豆包原表误差与索引。
+- 文件：content/reports/zihan-zheng/paper-livecodebench-pro-results.json、tests/evaluation-scores.test.ts。
+
 ## 2027-01-01 · 第五阶段报告反查 · 反查 fireworks-ai 报告与模型引用
 
 - 根据历史快照模型和厂商绑定，保留报价、原始提供方及推理强度。
