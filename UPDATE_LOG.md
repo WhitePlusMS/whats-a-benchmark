@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nemotron 3 系列
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/nvidia/nemotron-3-5-lightning-30b-a3b-model-card.json、content/reports/nvidia/nemotron-3-super-120b-a12b-model-card.json、content/reports/nvidia/nemotron-3-ultra-550b-a55b-model-card.json、content/reports/nvidia/nvidia-nemotron-3-5-bolt-74b-a9b-bf16-model-card.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Motif、Starling 与 Solar
 
 - 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
