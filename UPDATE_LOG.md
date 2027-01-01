@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 C-Eval 和 CMMLU 学科附录
+
+- 录入正文对比与附录表 8 和表 6 各学科明示数值，空格不补零。
+- 涉及文件：content/reports/benchmark-authors/paper-ceval-original-results.json、content/reports/benchmark-authors/paper-cmmlu-original-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 GPQA 各题集准确率与弃答率
 
 - 按原文补 Main、Diamond、Extended 对应弃答率及两个题集准确率，搜索回退设置只录明示准确率。
