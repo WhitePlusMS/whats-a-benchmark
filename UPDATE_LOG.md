@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 补录 Qwen3.7 的首发及 3.8 对照
+
+- GPQA Diamond 与 HLE 三条实测按首发披露归位，后续重复值保留为对照。
+- 文件：content/reports/qwen/qwen3-8-release.json、content/reports/qwen/qwen37-max.json、content/reports/qwen/qwen37-plus.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Qwen3 Max 与 3.5 Omni
 
 - 区分多模态和文本等测量范围，保留报告早于服务日志的证据。
