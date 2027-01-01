@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 补入四家视觉模型的发布原表
+
+- 按发布材料补 Yi-VL、GLM、InternVL2、MiniCPM-V/O。保留原表复测标记、OpenCompass 转述、思考设置与三次平均，不关联不明尺寸。
+- 报告文件为 content/reports 下的 01-ai/yi-vl-mmmu.json、zai/glm-4-1v-9b-thinking-paper.json、opengvlab/internvl2-release.json、openbmb/minicpm-v-45-paper.json、openbmb/minicpm-o-45-release.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 补齐音频理解论文分项
 
 - 三份原表补充 217、176、300 个分项值，既有总体得分仍为主指标。
