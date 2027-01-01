@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 修正 SWE Pro 默认榜和竞赛附录遗漏
+
+- 独立审查第 1 组：优先选 V2 Full，避免字典序误选旧版私榜。LiveCodeBench Pro 表 5 补六赛区共 60 个 Elo，表 1 仍为默认。更正 PolyBench 日志为原有 72 个值。
+- 涉及文件：content/reports/zihan-zheng/paper-livecodebench-pro-results.json、src/preview/scores.ts。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Seed-TTS 的主观和客观评测列
 
 - 从 Seed-TTS 表 1 和 7、VoXtream3 表 3 和 4 保留有明确数值的主客观结果，区分语种和实验配置，原有主指标保留。
@@ -99,7 +104,7 @@
 
 ## 2027-01-01 · 成绩完整性核查 · 补齐 SWE PolyBench 的复杂度与检索指标
 
-- 按固定来源对照 15 行，保留 73 个旧值，补 372 项复杂度、文件和节点检索结果。iSWE-Agent 仅有 Java 和 Python，不填总体值。
+- 按固定来源对照 15 行，保留 72 个旧值，补 372 项复杂度、文件和节点检索结果。iSWE-Agent 仅有 Java 和 Python，不填总体值。
 - 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
 - 涉及文件：content/benchmarks/swe-polybench-verified/benchmark.json、content/benchmarks/swe-polybench-verified/review.json、content/reports/amazon-science/organizer-swe-polybench-verified-results.json。
 

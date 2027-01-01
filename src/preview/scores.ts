@@ -85,6 +85,8 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
   }
   // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
   function order({ id, head }: typeof entries[number]) {
+    if (id === "paper-livecodebench-pro-results") return -1;
+    if (head.seriesId === "scale-swe-bench-pro-v2" && head.conditions?.subset === "full") return -2;
     if (id === "plotly-dataanalyticsbench-full-20261222" || id === "organizer-frontierrsi-v1-1-results") return -1;
     if (head.seriesId && head.source.kind === "organizer") return -1;
     if (id.endsWith("-codex-agents")) return 5;
