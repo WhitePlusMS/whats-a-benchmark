@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 BFCL 调用方式及效率指标
+
+- 按官方 CSV 逐行保留 109 个模型或配置，识别 FC 与 Prompt 方式，费用、时延、分项按实际披露记录，未解析标签保留原名。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/bfcl/benchmark.json、content/benchmarks/bfcl/review.json、content/reports/berkeley-gorilla/organizer-bfcl-v4-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Belebele 分语言和文字系统准确率
 
 - 保留原表翻译条件与各语言结果，表 9 中 XLM-V 与先前同条件冲突的数值不并入统一榜。
