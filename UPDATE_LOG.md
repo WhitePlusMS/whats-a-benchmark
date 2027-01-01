@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 补录 EXAONE 发布表
+
+- 按原始版本对应三款模型，保留发布表的对照。
+- 文件：content/reports/lg-ai-research/lg-ai-research-exaone-4-0-32b-results.json、content/reports/lg-ai-research/lg-ai-research-exaone-4-5-33b-results.json。
+
 ## 2027-01-01 · 第三阶段 · 补入 Codex Max、GPT-5.2 与 5.4 小型号发布表
 
 - 分开表头推理强度、工具和无工具结果，保留 Codex CLI 与 Harbor 条件。对照列不作实测，MCP Atlas 核对 GPT-5.2、mini、nano 三条新增。
