@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 分别定义 HumanEval 百次和 MBPP 八十次通过率
+
+- 论文原表有不同 k，不能混入 pass@1。
+- 文件：content/benchmarks/human-eval/benchmark.json、content/benchmarks/mbpp/benchmark.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 按长文档子集补录 MRE-T1 原表
 
 - 保留对照来源角色，限制 BRIGHT 的比较范围。
