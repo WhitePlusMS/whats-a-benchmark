@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Magistral 技术报告与 Laguna、Command A+
+
+- 按论文表、首发动态图和官方正文复核语言与运行次数。
+- 文件：content/reports/cohere/command-a-plus-launch.json、content/reports/mistral/release-2506-10910v1.json、content/reports/poolside/laguna-xs2-m1-launch.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 核对 Mistral 三份官方发布页
 
 - 将首发图表按对应型号记录，不推断后续更新。
