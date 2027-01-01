@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 IFMTBench 厂商原表中的对照列
+
+- 按表 4 补 15 个配置的三列原值，标为 comparison 不增加复测，T 与成对的非 T 行按论文标识思考。
+- 涉及文件：content/reports/tencent/vendor-ifmtbench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 HotpotQA 消融实验并固定 GSM8K 逐题数据修订
 
 - 补表 6 四行、表 7 七行，重复基线不二次写入；GSM8K 使用更新逐题标记的提交及对应日期。
