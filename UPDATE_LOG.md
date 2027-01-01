@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 按厂商公告和服务版本记录补齐日期（38 项）
+
+- 采用明确列出相应版本的公告、日志或检查点记录，保留预览与正式版区别，不以型号后缀推算。
+- 文件：content/models/anthropic/claude-mythos-5-2.json、content/models/baidu/ernie-5-1.json、content/models/black-forest-labs/flux-2-pro.json、content/models/boson-ai/higgs-realtime.json、content/models/boson-ai/higgs-tts-3.json、content/models/bytedance/seedream-4-5.json、content/models/bytedance/seedream-5-0-lite.json、content/models/cartesia/cartesia-sonic-3-5.json、content/models/elevenlabs/eleven-multilingual-v2.json、content/models/elevenlabs/eleven-v3.json、content/models/google/chirp-3.json、content/models/google/gemini-3-1-flash-tts.json、content/models/google/gemini-3-8-flash-lite-tts.json、content/models/inception-labs/mercury-2-5.json、content/models/inworld/inworld-tts-2-flash.json、content/models/inworld/inworld-tts-2.json、content/models/minimax/minimax-music-3-0.json、content/models/mistral/mistral-medium-3-5.json、content/models/nvidia/nemotron-3-nano-30b-a3b.json、content/models/openai/gpt-5-1-codex-mini.json、content/models/openai/gpt-live-1-2.json、content/models/perplexity/pplx-decider-v1-2.json、content/models/perplexity/sonar-pro.json、content/models/perplexity/sonar.json、content/models/physical-intelligence/pi0-fast-droid.json、content/models/physical-intelligence/pi05-droid.json、content/models/qwen/qwen3-5-omni-plus.json、content/models/qwen/qwen3-max.json、content/models/qwen/qwen3-omni-flash-instruct.json、content/models/qwen/qwen3-omni-flash-thinking.json、content/models/somark-ai/oxr-1-0.json、content/models/upstage/solar-mini-4.json、content/models/upstage/solar-pro-2-preview.json、content/models/upstage/solar-pro-3.json、content/models/xai/grok-3.json、content/models/xai/grok-4-20-0309.json、content/models/xiaomi/mimo-v2-6-flash.json、content/models/xiaomi/mimo-v2-6-pro.json。
+
 ## 2027-01-01 · 第三阶段身份复核结论
 
 本次仅更新 UPDATE_LOG.md。基线 913 个 ID 归并为 911 个有效档案，428 个仍缺日期。全站 1,619 份档案。原表成绩未删。两个已撤销的旧模型地址不再生成，站内报告均使用保留的 ID。更新了仓库外的 model-audit-911.html 便于检查，未新增原始附件。
