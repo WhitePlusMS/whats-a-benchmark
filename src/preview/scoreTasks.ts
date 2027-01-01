@@ -39,6 +39,12 @@ export function task(row: Row) {
   const subset = c?.subset ?? "";
   const parts = subset.split(" · ");
   switch (row.benchmarkId) {
+    case "mdpbench":
+      if (row.batchId === "paper-mdpbench-table-7" && row.replay && !subset) return "Overall";
+      break;
+    case "gamedevbench":
+      if (row.batchId === "paper-gamedevbench-table-4" && row.replay && !subset) return "full";
+      break;
     case "memoryarena":
       return row.metricId === "sr" ? "" : subset;
     case "followbench":
@@ -139,11 +145,8 @@ export function task(row: Row) {
     case "saas-bench":
     case "libero":
       return "";
-    default:
-      return [c?.datasetVersion, subset, c?.language]
-        .filter(Boolean)
-        .join(" · ");
   }
+  return [c?.datasetVersion, subset, c?.language].filter(Boolean).join(" · ");
 }
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");

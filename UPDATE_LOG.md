@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 修复复用行在详情页的分项归属
+
+- 第 18 轮复核，MDPBench 表 7 的原图与校正结果合并到同一个 Overall 分项，GameDevBench 表 4 的 Full 对照保留名称，验证 6、28、28 条。
+- 涉及文件：src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 WebsiteBench 资源用时与 SWE-ContextBench 效率
 
 - 按各自来源补入 64 和 70 项，保留 WebsiteBench 运行设置与合格样本数，区分 SWE 两种上下文设置。

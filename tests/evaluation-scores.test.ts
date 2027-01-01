@@ -579,6 +579,13 @@ test("preserves reported values and omits cards without score data", async () =>
     }
     for (const row of [...sheet.rows, ...sheet.replays ?? []]) assert.ok(visible.has(row.id), id + "/" + row.id);
   }
+  const scans = tablesFor(byBenchmark.get("mdpbench")!, "overallScore")
+    .find(t => t.id === "paper-mdpbench-table-7")!;
+  assert.equal(inSubset(scans.rows, "Overall").length, 6);
+  const games = tablesFor(byBenchmark.get("gamedevbench")!, "pass@1")
+    .find(t => t.id === "paper-gamedevbench-table-4")!;
+  assert.equal(inSubset(games.rows, "full").length, 28);
+  assert.equal(inSubset(games.rows, "core").length, 28);
   const follow = byBenchmark.get("followbench")!;
   for (const metric of ["hsr", "ssr"]) {
     const followTables = tablesFor(follow, metric);
