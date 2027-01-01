@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 第二阶段 · 分开 Uzhi Luma 初版与 v3.1.3 权重
+
+- content/models/kingdomai/uzhi-ocr-luma-3-1-3.json 依据 12 月 9 日发布记录和独立权重 7331a900 建档。Real5 发布卡标明全量 6775 张的 95.57 与主办方仅标 3.1 的 94.15 分开。olmOCR-Bench 的 Macro 和 Micro 分列，不将未注明精度的对照分配给 FP8。
+- content/benchmarks 下的 olmocr-bench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 kingdomai/uzhi-luma-313-real5.json、kingdomai/uzhi-ocr-luma-313.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
 ## 2027-01-01 · 第二阶段 · 收录 Real5 官网 53 行及五类图像明细
 
 - 取主办方 a7e2a51e 明确标注的 12 月 29 日榜。53 行共 1378 值，五张明细表的总分逐项对齐主表，避免重复记录。按当前榜的模型标签引用，不追认未标明的补丁版本。
