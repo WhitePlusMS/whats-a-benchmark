@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 OSWorld 表 5 分域和人类参照
+
+- 将五个领域的表现与整体分数区分，补入原表的人类基线。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/osworld/benchmark.json、content/benchmarks/osworld/review.json、content/reports/tianbao-xie/paper-osworld.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Omni Extract 与 PureDocBench 原始分项
 
 - 前者补精确率、召回率、覆盖率，后者按表 2 补三个赛道对应分项。
