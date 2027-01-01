@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 FLAN 与 Gemini 1.0 初版报告
+
+- 按原论文表格记录评测对象、条件及消融。
+- 文件：content/reports/google/release-2210-11416v1.json、content/reports/google/release-2312-11805v1.json。
+
 ## 2027-01-01 · 第三阶段 151 款复核 · 补齐 GPT-5 与 Pro 官方图表
 
 - 核对图表总值，分开思考与工具配置；同日开发者报告重复的原值仅列为对照。
