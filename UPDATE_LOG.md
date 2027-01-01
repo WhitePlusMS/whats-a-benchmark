@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 百行核销 · 补充早期评测、论文及对照表的型号引用
+
+- 按早期披露、调用端点、原文命名与第三方对照归属。保留 Gemini 早期访问限制、所有原分、误差及对照角色。归属21 行，涉及 47 个数值。
+- 文件：content/reports/ai2/ai2-olmo-3-1-32b-instruct-results.json、content/reports/artificial-analysis/independent-aa-intelligence-index-v5-0-1-results.json、content/reports/artificial-analysis/independent-artificial-analysis-coding-agent-index-v2-0-results-chart-2026-11-09.json、content/reports/coai-group-alignbench/organizer-alignbench-results.json、content/reports/eth-z-rich-invariant-labs/paper-agentdojo-results.json、content/reports/infinigence/megrez-3b-omni-hf-results.json、content/reports/mistral/mistral-large-february-2024-launch.json、content/reports/neel-guha/paper-legalbench-results.json、content/reports/qwen/qwen25-omni-3b-release.json、content/reports/tianbao-xie/paper-osworld.json。
+
 ## 2027-01-01 · 百行核销 · 对齐多语言 MMLU 与两份中文评测的模型版本
 
 - 按 Meta 模型卡、Chinese SimpleQA 图 6 与 Chinese EcomQA 表 3 核对后缀。同表另有 11 行可归属，纳入本次修复。对图 6 未直接展示的同系列型号注明推定。归属35 行，涉及 175 个数值。
