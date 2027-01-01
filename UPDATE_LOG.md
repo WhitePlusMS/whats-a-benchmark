@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 关联五份原报告中已明确的对照型号
+
+- 匹配 Phi 3.5 Vision、MonkeyOCR、ShareGPT4Video、InCoder、MU-LLaMA；保持对照角色与原分。
+- 文件：content/reports/deepseek/deepseek-vl2-paper.json、content/reports/fireredteam/firered-ocr-omnidocbench-v15.json、content/reports/mplug/mplug-owl3-paper.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/zhifeixie/audio-reasoner-mmau.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 校验 RedNote 的 NL2Repo 成绩排序
 
 - 按原始 49.8 核对降序位置，保留既有顺序断言。
