@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 DeepSeek VL 表 5
+
+- 按原文收录已核实的聊天版结果。
+- 文件：content/reports/deepseek/deepseek-vl-7b-chat-paper-table-5.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补齐音频、视觉和编程模型卡
 
 - 严格区分原权重与单独训练的参赛版。
