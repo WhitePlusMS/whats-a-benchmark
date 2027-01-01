@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 C3 与 WikiText-103 论文对照
+
+- C3 表 6 补 48 项，WikiText-103 表 3、5 保留 26 项，区分语言模型条件。
+- 涉及文件：content/reports/kai-sun/paper-c3-baselines.json、content/reports/alexei-baevski/paper-adaptive-input-wikitext-103.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补 Habitat 3 和 LocoMuJoCo 实验说明
 
 - 补 Habitat 分项成绩和 LocoMuJoCo 两个种子下失败计数的来源说明。
