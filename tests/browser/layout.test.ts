@@ -1636,3 +1636,28 @@ test("模型成绩恢复 FinanceMath 分项，未绑定的同一原表行只显�
   await select.selectOption({label:"Yi-Large"});
   assert.equal(await page.locator("dialog[open] .record").count(),7);
 });
+
+test("模型目录按发布方折叠，支持组合筛选与窄屏查看", async t => {
+  const page = await visit("/models/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 390, height: 844 });
+  const search = page.getByRole("searchbox");
+  const area = page.getByLabel("实测领域");
+  const yi = page.locator('a[href="yi-1-5-6b/"]');
+  assert.equal(await yi.count(), 1);
+  assert.ok(await yi.isHidden());
+  await search.fill("yi 1.5_6B");
+  assert.ok(await yi.isVisible());
+  await area.selectOption("embodied");
+  assert.ok(await yi.isHidden());
+  await area.selectOption("");
+  assert.ok(await yi.isVisible());
+  await search.fill("no_such_model_999999");
+  assert.equal(await page.locator("output").innerText(), "没有匹配的模型");
+  await search.fill("");
+  await page.getByRole("button", { name: "全部展开" }).click();
+  assert.ok(await yi.isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("button", { name: "全部收起" }).click();
+  assert.ok(await yi.isHidden());
+});

@@ -1,3 +1,4 @@
+import { modelDirectory, directoryStyle, directoryScript } from "./model-directory";
 import { modelDateLabel } from "./evaluation-scores";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -106,9 +107,9 @@ export async function writeScorePages(
     { matrix = false, heading = title } = {},
   ) {
     const root = path.split("/").length === 2 ? "../" : "../../";
-    const extraStyle = matrix ? matrixStyle : "";
+    const extraStyle = path === "models/" ? directoryStyle : matrix ? matrixStyle : "";
     const script = (body.includes('class="find"') ? filterScript : "") +
-      (matrix ? matrixAnchorScript : "");
+      (matrix ? matrixAnchorScript : path === "models/" ? directoryScript : "");
     const dir = join(directory, path);
     await mkdir(dir, { recursive: true });
     await writeFile(
@@ -157,11 +158,7 @@ export async function writeScorePages(
       "</tbody></table></section>"
     );
   }
-  await index(
-    "models/",
-    "模型",
-    new Map(s.modelProfiles.map((m) => [m.id, m.publisher + " · " + m.name])),
-  );
+  await page("models/", "模型", modelDirectory(workspace.entries, s));
   await index("reports/", "成绩报告", names);
   const values = new Map<string, Row>();
   for (const [id, b] of s.byBenchmark) {
