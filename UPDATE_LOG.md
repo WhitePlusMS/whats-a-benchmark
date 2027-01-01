@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 核对 Tülu 2 与 3 论文成绩和对照列
+
+- 净增 179 个值，按修订论文核实 BBH，CodexEval 按 pass@10 计，保留 118 个对照值。
+- 文件：content/reports/ai2/ai2-tulu-2-report.json、content/reports/ai2/ai2-tulu-3-405b.json、content/reports/ai2/ai2-tulu-3-evaluations.json、content/reports/ai2/ai2-tulu-3-card.json。
+
 ## 2027-01-01 · 第三阶段 · 核实 PhoneLLM 首次公告并排除 BLOOM 中间权重
 
 - 采用 Daily 的 8 月 27 日公告，BLOOM 5 月记录为训练中间检查点，改用 7 月 13 日 341B tokens 权重。
