@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 meditron3-70b 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/epflight/meditron3-70b.json、content/models/epflight/meditron3-8b.json、content/models/efficient-large-model/vila1-5-40b.json、content/models/eleutherai/gpt-neo-2-7b.json、content/models/fanqingm/mm-eureka-qwen-7b.json、content/models/fixie/ultravad.json、content/models/forward-ai-labs/mre-t1.json、content/models/google/medgemma-27b-it.json、content/models/google/siglip-base-patch16-224.json、content/models/google/siglip-base-patch16-256.json、content/models/google/siglip-base-patch16-256-multilingual.json、content/models/google/siglip-base-patch16-384.json、content/models/google/siglip-base-patch16-512.json、content/models/google/siglip-large-patch16-256.json、content/models/google/siglip-large-patch16-384.json、content/models/google/siglip-so400m-patch14-384.json、content/models/google/timesfm-3-0-pytorch.json、content/models/gorilla/gorilla-openfunctions-v2.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 核对 starcoderbase-7b 等 18 个模型的日期证据
 
 - 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
