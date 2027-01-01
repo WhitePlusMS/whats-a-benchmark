@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三方证据补核 · 补齐对话版及预训练模型的跨表引用
+
+- 按 SealQA 的 Chat 类型区分 Instruct、按 Gemma 论文区分预训练比较，其他按公开的通用名和尺寸关联。
+- 文件：content/reports/ath-maas/ovis1-6-gemma2-9b-performance.json、content/reports/bigcode/bigcode-starcoder-paper.json、content/reports/cais-scale-ai/organizer-mask-honesty-results.json、content/reports/deepseek/deepseek-vl-7b-chat-paper-table-5.json、content/reports/google/google-gemma-technical-report.json、content/reports/nomic-ai/release-gpt4all-13b-snoozy.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/vt-llms-sealqa/organizer-sealqa-results.json。
+
 ## 2027-01-01 · 第三方证据补核 · 复核 zayne-sprague 等报告的公开型号
 
 - 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
