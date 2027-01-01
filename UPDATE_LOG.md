@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补 RefVIE 和 Sparkle 分项
+
+- 按表 4 和表 5 补 42 个主体、背景及编辑分项结果，保留原综合分和 Vidu 选择说明。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/refvie-bench/benchmark.json、content/benchmarks/refvie-bench/review.json、content/benchmarks/sparkle-bench/benchmark.json、content/benchmarks/sparkle-bench/review.json、content/reports/org-d88fc598b80a/2612-05429v1-s6-t4-5-release.json、content/reports/org-d88fc598b80a/2612-05429v1-s6-t5-5-release.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 INCLUDE 题集和主题实验
 
 - 表 1–3 补 289 值，保留表 4 的 Harness-Eval。区分提示语言和题库语言，注明重复总分的冲突。
