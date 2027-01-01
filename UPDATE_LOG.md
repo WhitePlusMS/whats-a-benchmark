@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 保留 FrontierPhysics 与 GDP.pdf 各自新旧榜期
+
+- 按 AA 原始配置保存 132 和 128 行，分别比历史多 5 项。API 比例换算为页面百分数，未确认型号使用原名。
+- 涉及文件：content/reports/artificial-analysis/independent-frontierphysics-results-2027-01-01.json、content/reports/artificial-analysis/independent-gdp-pdf-results-2027-01-01.json。
+
 ## 2027-01-02 · 成绩完整性核查 · 补 LiveWorldBench 三类场景的通过率
 
 - 18 个模型配置逐行比对，软件、游戏、机器人三域的分子与分母分别相加均还原总数。保留零分、加速设置和各域原始计数。
