@@ -1,5 +1,11 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 分开收录 LiveCodeBench 两个时间窗口
+
+- 保留全窗口成绩，补三档难度及官方默认窗 28 行，保留原榜过滤、并列和排名范围。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/livecodebench/benchmark.json、content/benchmarks/livecodebench/review.json、content/reports/livecodebench/organizer-livecodebench-results.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 补程序仓库生成与代码推理分项
 
 - NL2Repo 新增四表 34 行，注明论文内部数值冲突。CRUXEval 附录按输入输出和推理条件分组，重复基线不重复计量。
