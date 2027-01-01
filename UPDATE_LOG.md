@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 megrez-3b-omni 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/infinigence/megrez-3b-omni.json、content/models/jina-ai/jina-ocr-v1.json、content/models/kdlai/kdl-frontier-parser-nano-v2.json、content/models/laion/clip-vit-b-16-datacomp-xl-s13b-b90k.json、content/models/laion/clip-vit-l-14-laion2b-s32b-b82k.json、content/models/lg-ai-research/exaone-3-0-7-8b-instruct.json、content/models/lighton/lightonocr-1b-1025.json、content/models/lin-chen/sharegpt4video-8b.json、content/models/liquid-ai/d1-2b.json、content/models/liquid-ai/d1-omni-2b.json、content/models/liquid-ai/lfm2-colbert-350m.json、content/models/m-a-p/map-neo-7b.json、content/models/m-a-p/map-neo-7b-instruct-v0-1.json、content/models/mbzuai/video-chatgpt-7b.json、content/models/meralion/meralion-2-10b.json、content/models/mu-llama/mu-llama.json、content/models/maya-research/maya1.json、content/models/meta/codellama-70b-instruct-hf.json。
+
 ## 2027-01-01 · 第四阶段 297 款核查 · 补录 Meerkat 医疗评测
 
 - 分离单次和五次集成，不重复计入已有基线。
