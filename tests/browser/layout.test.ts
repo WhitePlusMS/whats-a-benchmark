@@ -1570,7 +1570,7 @@ test("发布原表保留分组、行列方向与缺测，模型链接精确落�
   await page.locator(".sheet summary").last().click();
   assert.match(await page.locator(".sheet details").last().innerText(), /括号外/);
   for (const [id, tables, values, missing] of [
-    ["qwen2-small-release", 4, 208, 10],
+    ["qwen2-small-release", 6, 262, 15],
     ["qwen2-5-small-release", 2, 74, 0],
     ["meta-llama32-text", 2, 27, 0],
   ] as const) {
