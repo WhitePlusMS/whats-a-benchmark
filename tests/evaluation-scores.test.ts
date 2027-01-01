@@ -579,6 +579,24 @@ test("preserves reported values and omits cards without score data", async () =>
     }
     for (const row of [...sheet.rows, ...sheet.replays ?? []]) assert.ok(visible.has(row.id), id + "/" + row.id);
   }
+  const coffee = byBenchmark.get("coffeebench")!;
+  // 表 2 的均值和标准差曾错位，表 10 的低推理档也需要独立检验。
+  for (const [metric, effort, mean, deviation] of [
+    ["netIncome", "max", 15925, 3541],
+    ["directMessages", "low", 4, 1],
+  ] as const) {
+    const cell = rowsFor(coffee, metric).filter(r => r.subject.kind === "model" &&
+      r.subject.modelId === "claude-sonnet-5-5" && r.conditions?.effort === effort &&
+      r.batchId.startsWith("paper-coffeebench-results") && r.conditions?.framework === "mini-SWE-agent");
+    assert.deepEqual(cell.map(r => [r.value, r.uncertainty]), [[mean, deviation]]);
+  }
+  const imo = byBenchmark.get("imo-answerbench")!;
+  for (const metric of ["accuracy", "algebra", "geometry", "combinatorics", "numberTheory"]) {
+    const main = tablesFor(imo, metric).find(t => t.id === "organizer-imo-answerbench-paper-v1")!;
+    assert.equal(main.rows.length, 13);
+    assert.equal(main.rows.filter(r => r.conditions?.samples === 1).length, 2);
+    assert.equal(main.rows.filter(r => r.conditions?.samples === 8).length, 11);
+  }
   const fireworks = byBenchmark.get("fireworks-specialized-intelligence-index")!;
   assert.equal(Object.keys(fireworks.batches).length, 135);
   assert.equal(fireworks.rows.length, 5781);
