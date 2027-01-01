@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 成绩完整性核查 · 补 MathArena 与 Vals AI 的三届 AIME 原表
+
+- Vals AI 按年份各 96 行，MathArena 2025 与 2026 分别保留 61 与 31 行。区分标准误与置信区间，排除预估。
+- 涉及文件：content/reports/vals-ai/independent-vals-aime-2026-04-16.json、content/reports/matharena/independent-matharena-aime-2025-2027-01-01.json、content/reports/matharena/independent-matharena-aime-2026-2027-01-01.json。
+
 ## 2027-01-01 · 成绩完整性核查 · 恢复 HotpotQA 基线与多配置标识
 
 - 两列按原表位置引用基线。补消融、工具和 ARC 档位标签，分开 MedMCQA 分科结果与原三组框架，回归 8 个消融位置及 20 个学科测试值。
