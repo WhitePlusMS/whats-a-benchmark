@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第五阶段报告反查 · 反查 david-ai-labs 报告与模型引用
+
+- IBM Granite Speech 5.0 2B 与 AssemblyAI STT 3.7 按版本和原表关联；保留早于 MAI 发布的标签。
+- 文件：content/reports/david-ai-labs/organizer-dai-asr-i18n-v1-6.json。
+
 ## 2027-01-01 · 第五阶段报告反查 · 补录九月版 Astra for Law 私有验证成绩
 
 - 9 月 17 日原文中 200 题整体正确性 54.0% 与 38.7%，保留最高推理档和搜索差异；原公开榜 all-pass 仍是主指标。
