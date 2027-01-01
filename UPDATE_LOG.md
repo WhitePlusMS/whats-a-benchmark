@@ -1,5 +1,10 @@
 # 更新说明
 
+## 2027-01-01 · 第三阶段 · 依据腾讯具体公告校正 Hy4 Preview 发布日期
+
+- 腾讯中文发布页明确标注 2026-08-28，替代研究目录及原 08-27 日期，按发布方页面自然日记录。只影响型号日期和证据链接，保留评测披露日期。
+- 文件：content/models/tencent/tencent-hy4-preview.json。
+
 ## 2027-01-01 · 第三阶段 · 改用三份可定位具体版本的公告链接
 
 - 将 Cohere Transcribe 2 Nano、Mistral Large 4 Preview 的更新列表和 Step 3.7 Flash 的旧路径换为原始发布页，日期与型号不变。校验通过。
