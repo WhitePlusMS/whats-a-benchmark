@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第五批 32 张只读复核卡片状态
+
+- 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **25 张**标记为 `主表复核无新增`（静态表/PDF/SVG/数据载荷/活榜逐格精确匹配，含 `personamem-v2` 高分 PDF 图像视觉核对 36/36 全对）。
+  - **5 张**标记为 `已定点核对，范围见说明`：`vals-index-v2-3`（41/41 全对，活榜新增 2 项）、`aa-cyber-index`/`cwe-bench-v1`/`cybergym-e2e`（AA SSR 默认 27 条记录匹配，全量 41 项结构完整）、`pronunciation-robustness`（28/36 匹配，8 项活榜更新）。
+  - **2 张**标记为 `部分核对，仍需补查`：`robotarena-infinity`（原表图 6–7 为位图 PNG）、`speech-agent-arena`（两张柱状图为图片/客户端渲染）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第四批 20 张只读复核卡片状态
 
 - 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
