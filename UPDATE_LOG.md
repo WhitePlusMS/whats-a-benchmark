@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十七批 19 张只读复核卡片状态
+
+- 按官方来源只读复核 19 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **13 张**由 `部分核对，仍需补查` 更新为 `主表复核无新增`：`rle-bench`（PDF Fig 8 矢量表 11/11）、`robovqa`（PDF 第 4 页 + 矢量图 14/14）、`shift-crash`（正文 7/11 + 矢量图 Fig 26 4 项 `1.6×` 共 11/11）、`arena-alignment-index`（Wayback 2026-12-17 flight JSON 102/102，live 403）、`frontiercs-2`（JS `fcs2-data.js` PASS 取整 + ECI 1 位小数 62/62）、`vending-bench-2`（SvelteKit chunk `vb2` 77/77 含 run counts）、`deeprsi`（JS rating+CI+rankSpread 8/8）、`lifeval`（OpenAI Next.js flight 原始浮点 5/5）、`analog-design-bench`（官方 API v2 2026-12-30 与归档 2608 版 33/33；live HTML 默认 v2.1 7 模型）、`apex-agents-1-1`（Fig 5 PNG OCR 10/10 + 博客正文 1/1 = 11/11；live 榜 8/10 轻微漂移已记录）、`rctbench`（v1 归档 `_astro` JSON 2026-12-02 版 20/20；live 已为 v1.1 19 行 2026-12-29）、`monsoon-asr`（HF Space Gradio v1.23.0 `30-12-2026` Voice Arena Monsoon 列 13 共 91/91；v1.24.0 已移除 6 模型）、`agents-last-exam`（论文 35/35 + Qwen 官方 API 表 4/4 = 39/39）。另 `hr-bench` 原已为 `主表复核无新增`，本次仅刷新复核说明（三报告 48/48）。
+  - **2 张**由 `部分核对，仍需补查` 更新为 `已定点核对，范围见说明`：`artificial-analysis-speech-to-speech-index`（正文 6/10 + live RSC 确认 66.2、58.1 及 Deepslate 组件均值 62.8，正文写作 62.1；`Grok Voice Agent 64.1` 在 live RSC 中缺失）、`frontierscience`（定位 2 张原始位图 PNG，PDF/e-print 无数字表格）。
+  - **3 张**仍为 `部分核对，仍需补查` 并更新复核说明：`skillsbench`（53/54，Qwen API 补齐 11/12，仅 `dots3-note-prev=52.8` 在 HF `bench_en1.png` 图表待视觉复核）、`deskwork-arena`（JS 文本 3/5，`Step 5 Preview 6.8` 在图表 `knowledge-deskwork-arena.webp`）、`speech-agent-arena`（18/42 正文/flight 匹配，24 项在两份 Sanity PNG 图表中）。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 19 行复核状态/说明；全表守恒保持 `172,719 + 104,623 = 277,342`，剩余 `部分核对，仍需补查` 22 → 7。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 补齐 Open TTS KOMOS 26 项与 SQuAD F1 178 项指标
 
 - `open-tts-leaderboard`：在 `benchmark.json` 的 `metrics[]` 中新增 `komos`（`KOMOS (ko)`，`unit: "score"`，`direction: "higher"`），与 `utmos` 同级；依据 HF Space v1.8.1（`28-11-2026`）Gradio `/partial` 接口返回的韩语 `普通合成`（15 项）与 `语音克隆`（11 项）非空 `KOMOS (ko)` 值，为已存在的 26 条韩语记录补充 `komos` 数值，所有原有 2,028 项数值与 791 项名次保持不变。现有数值 2,028 → 2,054（净增 +26），有值指标数 6 → 7。
