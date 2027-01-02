@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十五批 37 张多报告卡片并完成全部 430 张复核
+
+- 按官方来源只读复核最后 37 张多报告卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`，累计完成全部 430/430 待核卡片）：
+  - **28 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/HF/JS 逐格精确匹配，0 差异/0 重复）。
+  - **6 张**标记为 `已定点核对，范围见说明`：`officeqa-pro-v2`（30/31 + 1 图表 PNG）、`clinseek-bench`（23/25，MedGemma 图表 2 项）、`build-a-chip-bench`（22/22，活榜新增 5 项）、`biomysterybench`（16/22，Qwen 图表 6 项）、`ebr-bench`（48/48，xlsx 45/45 + 图表说明 3/3）、`programbench`（45/45，活榜新增 6 项致排名后移）。
+  - **3 张**标记为 `部分核对，仍需补查`：`agents-last-exam`（37/39，Qwen SPA 2 项）、`agentehr-bench`（30/32，MedGemma 图表 2 项）、`vstar-bench`（16/24，图片 8 项）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十四批 20 张多报告复核卡片状态
 
 - 按官方来源只读复核 20 张多报告卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
