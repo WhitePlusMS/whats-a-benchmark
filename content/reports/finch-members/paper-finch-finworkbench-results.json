@@ -10,8 +10,8 @@
     {
       "id": "paper-finch-finworkbench-results",
       "benchmarkId": "finch-finworkbench",
-      "locator": "Table 5 · Product · Automated and human pass rates",
-      "coverage": "两个产品分别按 172 项工作流的人评和自动评测通过率记录，不混入 API 模型配置。",
+      "locator": "Table 5 · Model (Product) · Automated Eval / Human Eval / Agreement w/ Human Eval",
+      "coverage": "两款产品在相同 172 项工作流上的人评、自动评测及两者一致性。",
       "rows": [
         {
           "subject": {
@@ -20,7 +20,11 @@
             "provider": "OpenAI"
           },
           "values": {
-            "passRate": 41.9
+            "passRate": 41.9,
+            "passCount": 72,
+            "judgeAgreementAccuracy": 82.1,
+            "judgeRecall": 83.3,
+            "judgePrecision": 73.6
           },
           "conditions": {
             "judge": "Automated Eval"
@@ -35,7 +39,8 @@
             "provider": "OpenAI"
           },
           "values": {
-            "passRate": 38.4
+            "passRate": 38.4,
+            "passCount": 66
           },
           "conditions": {
             "judge": "Human Eval"
@@ -50,7 +55,11 @@
             "provider": "Anthropic"
           },
           "values": {
-            "passRate": 29.1
+            "passRate": 29.1,
+            "passCount": 50,
+            "judgeAgreementAccuracy": 90.2,
+            "judgeRecall": 88.4,
+            "judgePrecision": 76.0
           },
           "conditions": {
             "judge": "Automated Eval"
@@ -65,7 +74,8 @@
             "provider": "Anthropic"
           },
           "values": {
-            "passRate": 25.0
+            "passRate": 25.0,
+            "passCount": 43
           },
           "conditions": {
             "judge": "Human Eval"
@@ -76,7 +86,156 @@
       ],
       "conditions": {
         "taskCount": 172
-      }
+      },
+      "notes": "通过数分母为 172；一致性指标比较 GPT-5-mini 自动判定与人工标签，其中召回率和精确率以人工通过标签为参照。"
+    },
+    {
+      "id": "paper-finch-finworkbench-table-2",
+      "benchmarkId": "finch-finworkbench",
+      "locator": "§3.2 · Table 2 · GPT 5.1 Pro completion time by number of tasks",
+      "notes": "按每个工作流包含的任务数分组，各组样本量为工作流数。",
+      "rows": [
+        {
+          "subject": {
+            "name": "GPT 5.1 Pro (Product)",
+            "kind": "service",
+            "provider": "OpenAI"
+          },
+          "rowId": "one-task",
+          "conditions": {
+            "subset": "1 task per workflow",
+            "taskCount": 37
+          },
+          "values": {
+            "passRate": 48.6,
+            "averageTime": 13.1
+          }
+        },
+        {
+          "subject": {
+            "name": "GPT 5.1 Pro (Product)",
+            "kind": "service",
+            "provider": "OpenAI"
+          },
+          "rowId": "two-tasks",
+          "conditions": {
+            "subset": "2 tasks per workflow",
+            "taskCount": 84
+          },
+          "values": {
+            "passRate": 42.4,
+            "averageTime": 17.4
+          }
+        },
+        {
+          "subject": {
+            "name": "GPT 5.1 Pro (Product)",
+            "kind": "service",
+            "provider": "OpenAI"
+          },
+          "rowId": "three-tasks",
+          "conditions": {
+            "subset": "3 tasks per workflow",
+            "taskCount": 33
+          },
+          "values": {
+            "passRate": 33.3,
+            "averageTime": 18.7
+          }
+        },
+        {
+          "subject": {
+            "name": "GPT 5.1 Pro (Product)",
+            "kind": "service",
+            "provider": "OpenAI"
+          },
+          "rowId": "four-plus-tasks",
+          "conditions": {
+            "subset": "4 or more tasks per workflow",
+            "taskCount": 18
+          },
+          "values": {
+            "passRate": 5.6,
+            "averageTime": 17.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper-finch-finworkbench-table-3",
+      "benchmarkId": "finch-finworkbench",
+      "locator": "§3.2 · Table 3 · Other file types",
+      "conditions": {
+        "subset": "Other file types",
+        "taskCount": 20,
+        "judge": "Human Eval"
+      },
+      "coverage": "仅收原表其他文件类型子集；Overall 栏复述 Table 5 人评总成绩。",
+      "rows": [
+        {
+          "subject": {
+            "name": "GPT 5.1 Pro (Product)",
+            "kind": "service",
+            "provider": "OpenAI"
+          },
+          "rowId": "gpt-other-files",
+          "values": {
+            "passRate": 35.0,
+            "passCount": 7
+          }
+        },
+        {
+          "subject": {
+            "name": "Claude Sonnet 4.5 (Product)",
+            "kind": "service",
+            "provider": "Anthropic"
+          },
+          "rowId": "sonnet-other-files",
+          "values": {
+            "passRate": 25.0,
+            "passCount": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper-finch-finworkbench-table-4",
+      "benchmarkId": "finch-finworkbench",
+      "locator": "§3.2 · Table 4 · Rubric-level scores under automated evaluation",
+      "conditions": {
+        "judge": "Automated Eval"
+      },
+      "notes": "GPT-5-mini 在一次结构化判断中为四个维度分别打分。",
+      "rows": [
+        {
+          "subject": {
+            "name": "Claude Sonnet 4.5 (Product)",
+            "kind": "service",
+            "provider": "Anthropic"
+          },
+          "rowId": "sonnet-rubric",
+          "values": {
+            "rubricCompleteness": 55.8,
+            "rubricCorrectness": 36.0,
+            "rubricOverEditAvoidance": 55.8,
+            "rubricReadability": 65.1
+          }
+        },
+        {
+          "subject": {
+            "kind": "service",
+            "name": "Claude Opus 4.5 (Product)",
+            "provider": "Anthropic"
+          },
+          "rowId": "opus-rubric",
+          "values": {
+            "rubricCompleteness": 69.8,
+            "rubricCorrectness": 45.3,
+            "rubricOverEditAvoidance": 64.0,
+            "rubricReadability": 74.4
+          }
+        }
+      ]
     }
   ]
 }

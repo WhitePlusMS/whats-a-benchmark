@@ -10,12 +10,15 @@
     {
       "id": "organizer-perfrace-bench-results",
       "benchmarkId": "perfrace-bench",
-      "locator": "Results · 50 test tasks, three four-hour runs per method and task · Speedup@4h",
+      "locator": "Results · 50 test tasks, three four-hour runs per method and task · Speedup@4h / Avg. cost / Speedup/$",
       "conditions": {
-        "effort": "high"
+        "effort": "high",
+        "taskCount": 50,
+        "framework": "Terminus-KIRA",
+        "samples": 3
       },
       "coverage": "论文主比较的 50 个留出任务，每种方法每题独立运行 3 次。统一从 Terminus-KIRA 和 GPT-5.6 Luna 高推理档起步。",
-      "notes": "基础模型 GPT-5.6 Luna；initialHarness Terminus-KIRA；hours 4",
+      "notes": "基础模型 GPT-5.6 Luna；initialHarness Terminus-KIRA；hours 4。费用是每次测试运行到第 4 小时的平均模型花费，包括在线优化，不含 Harness Evolution 的离线开支。Speedup/$ 是逐任务比值的平均。",
       "rows": [
         {
           "subject": {
@@ -23,7 +26,9 @@
             "name": "Frozen Harness"
           },
           "values": {
-            "score": 1.442
+            "score": 1.442,
+            "averageCost": 23.21,
+            "speedupPerDollar": 0.2143
           },
           "rowId": "row-77370faed080"
         },
@@ -33,7 +38,9 @@
             "name": "Harness Evolution"
           },
           "values": {
-            "score": 1.281
+            "score": 1.281,
+            "averageCost": 24.56,
+            "speedupPerDollar": 0.1243
           },
           "rowId": "row-010015ab9bf6"
         },
@@ -43,7 +50,9 @@
             "name": "Harness Scaling"
           },
           "values": {
-            "score": 1.539
+            "score": 1.539,
+            "averageCost": 12.98,
+            "speedupPerDollar": 0.2872
           },
           "rowId": "row-dc6aff839e76"
         },
@@ -54,9 +63,141 @@
             "provider": "Microsoft"
           },
           "values": {
-            "score": 1.702
+            "score": 1.702,
+            "averageCost": 16.41,
+            "speedupPerDollar": 0.489
           },
           "rowId": "row-8ffd99accafe"
+        }
+      ]
+    },
+    {
+      "id": "organizer-perfrace-bench-ablation",
+      "benchmarkId": "perfrace-bench",
+      "locator": "What Makes Harness Optimization Effective? · Ablations on 14 PerfRace test tasks with a four-hour budget",
+      "conditions": {
+        "effort": "high",
+        "subset": "PerfRace ablation tasks",
+        "taskCount": 14,
+        "framework": "Terminus-KIRA"
+      },
+      "notes": "基础模型 GPT-5.6 Luna；initialHarness Terminus-KIRA；hours 4。费用是每次测试运行到第 4 小时的平均模型花费，包括在线优化，不含 Harness Evolution 的离线开支。Speedup/$ 是逐任务比值的平均。",
+      "rows": [
+        {
+          "subject": {
+            "kind": "method",
+            "name": "w/o Agent Triggering"
+          },
+          "rowId": "scheduled-review",
+          "values": {
+            "score": 1.508,
+            "averageCost": 21.58,
+            "speedupPerDollar": 0.1338
+          }
+        },
+        {
+          "subject": {
+            "kind": "method",
+            "name": "w/o Unrestricted Editing"
+          },
+          "rowId": "restricted-editing",
+          "values": {
+            "score": 1.349,
+            "averageCost": 16.07,
+            "speedupPerDollar": 0.1132
+          }
+        },
+        {
+          "subject": {
+            "kind": "method",
+            "name": "Full BOXBOX (Ours)"
+          },
+          "rowId": "full-boxbox",
+          "values": {
+            "score": 1.584,
+            "averageCost": 15.07,
+            "speedupPerDollar": 0.3452
+          }
+        }
+      ]
+    },
+    {
+      "id": "organizer-perfrace-bench-generalization",
+      "benchmarkId": "perfrace-bench",
+      "locator": "Generalization · Across models and initial harnesses · Model and initial-harness comparisons on 14 PerfRace test tasks",
+      "conditions": {
+        "subset": "PerfRace ablation tasks",
+        "taskCount": 14
+      },
+      "notes": "表格仅报告速度比和平均费用。基础模型与初始脚手架的组合写在各行条件中。",
+      "rows": [
+        {
+          "subject": {
+            "kind": "method",
+            "name": "Frozen Harness"
+          },
+          "rowId": "grok-frozen",
+          "conditions": {
+            "framework": "Terminus-KIRA",
+            "configuration": [
+              "基础模型 Grok 4.6"
+            ]
+          },
+          "values": {
+            "score": 1.9297,
+            "averageCost": 78.63
+          }
+        },
+        {
+          "subject": {
+            "kind": "method",
+            "name": "BOXBOX (Ours)"
+          },
+          "rowId": "grok-boxbox",
+          "conditions": {
+            "framework": "Terminus-KIRA",
+            "configuration": [
+              "基础模型 Grok 4.6"
+            ]
+          },
+          "values": {
+            "score": 2.1036,
+            "averageCost": 56.98
+          }
+        },
+        {
+          "subject": {
+            "kind": "method",
+            "name": "Frozen Harness"
+          },
+          "rowId": "luna-frozen",
+          "conditions": {
+            "framework": "OpenHands",
+            "configuration": [
+              "基础模型 GPT-5.6 Luna"
+            ]
+          },
+          "values": {
+            "score": 1.7317,
+            "averageCost": 17.48
+          }
+        },
+        {
+          "subject": {
+            "kind": "method",
+            "name": "BOXBOX (Ours)"
+          },
+          "rowId": "luna-boxbox",
+          "conditions": {
+            "framework": "OpenHands",
+            "configuration": [
+              "基础模型 GPT-5.6 Luna"
+            ]
+          },
+          "values": {
+            "score": 1.8701,
+            "averageCost": 10.9
+          }
         }
       ]
     }

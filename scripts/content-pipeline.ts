@@ -1,3 +1,4 @@
+import { scorePreview } from "../src/preview/scorePreview";
 import { embodiedGroups } from "../src/content/embodiedCategories";
 import { getBenchmarkTrack, DEFAULT_TRACK } from "../src/content/tracks";
 import { prepareLogos } from "./optimize-logos";
@@ -480,7 +481,14 @@ async function generateContentWithLock(root: string) {
       const providers = await scoreBrands(workspace.brands, async file => readFile(await sourceAssetPath(root, file)));
       await writeJson(join(next, "scores/brands.json"), providers);
       for (const [id, scores] of workspace.evaluationScores.byBenchmark)
-        await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
+        if (scores.rows.length) {
+          await writeJson(join(next, "scores/by-benchmark", id + ".json"), scores);
+          if (scores.rows.length > 500) {
+            const preview = scorePreview(scores);
+            if (preview.rows.length < scores.rows.length / 2)
+              await writeJson(join(next, "scores/previews", id + ".json"), preview);
+          }
+        }
       for (const [id, report] of workspace.evaluationScores.reports)
         await writeJson(join(next, "scores/by-report", id + ".json"), report);
       for (const [id, scores] of workspace.evaluationScores.byModel)

@@ -132,6 +132,33 @@ const tableSchema = z.strictObject({
     )
     .nonempty(),
 });
+// 只认规范约定的固定版本链接。普通模型卡、README 和分支链接没有日期含义。
+export function weightRecord(url?: string) {
+  if (!url) return;
+  const { hostname, pathname } = new URL(url);
+  if (hostname === "huggingface.co" &&
+      /^\/[^/]+\/[^/]+\/(?:commit|tree)\/[a-f0-9]{40}(?:\/|$)/.test(pathname))
+    return "权重上传";
+  if (hostname === "github.com" &&
+      /^\/[^/]+\/[^/]+\/commit\/[a-f0-9]{40}$/.test(pathname))
+    return "权重下载公告";
+}
+
+// 展示文献日期时仍按普通日期核验，不走权重上传的提前披露例外。
+export function modelDateLabel(url?: string) {
+  if (url && /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}v[1-9]\d*(?:[?#]|$)/.test(url))
+    return "论文公开";
+  if (url && /^https:\/\/huggingface\.co\/datasets\/[^/]+\/[^/]+\/commit\/[a-f0-9]{40}$/.test(url))
+    return "评测数据提交";
+  if (url && /^https:\/\/(?:(?:www\.)?vals\.ai|matbench-discovery\.materialsproject\.org)\/models\/[^/]+/.test(url))
+    return "榜单记录";
+  if (url && /^https:\/\/(?:huggingface\.co\/[^/]+\/[^/]+\/blob\/[^/]+\/benchmarks\/|raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\/README\.md$)/.test(url))
+    return "评测记录";
+  if (url && /\/(?:changelog|release-notes|newly-released-models)(?:[./?#]|$)/.test(new URL(url).pathname))
+    return "文档记录";
+  return weightRecord(url);
+}
+
 const modelSchema = z
   .strictObject({
     id,
@@ -273,7 +300,8 @@ export function projectEvaluationScores(
     const disclosure = JSON.stringify([
       batch.benchmarkId,
       batch.source.publisher,
-      batch.source.publishedAt,
+      batch.source.publishedAt ?? (batch.seriesId && batch.observedAt
+        ? [batch.seriesId, batch.observedAt] : null),
     ]);
     const measurements = disclosures.get(disclosure) ?? new Map<string, Runs>();
     disclosures.set(disclosure, measurements);
@@ -284,8 +312,6 @@ export function projectEvaluationScores(
       batch.source.kind !== "vendor-retest"
     )
       throw new Error(path + ": row roles require a vendor report");
-    if (hasRoles && !rows.some((r) => r.role === "self" || r.role === "retest"))
-      throw new Error(path + ": missing measured row");
     const reported = new Set<string>();
     for (const [rowIndex, row] of rows.entries()) {
       const location = `${path}: batch ${batch.id}, row ${rowIndex}`;
@@ -322,6 +348,18 @@ export function projectEvaluationScores(
       const mention = row.role === "cited" || row.role === "comparison";
       if ((row.role === "cited") !== !!row.cites)
         throw new Error(location + ": cited rows require cites exclusively");
+      // 原作者可在公开权重前先发表论文。日期仍独立，其他提前记录必须回查。
+      if (!mention && participant.kind === "model" && participant.releaseDate &&
+          batch.source.publishedAt && batch.source.publishedAt < participant.releaseDate) {
+        const self = batch.source.kind === "vendor" && row.role === "self" &&
+          owner === batch.source.publisher;
+        const paperBeforeUpload = batch.source.kind === "paper" && weightRecord(participant.releaseUrl);
+        const earlyBoard = (batch.source.kind === "organizer" || batch.source.kind === "independent") &&
+          !!batch.notes?.trim() && batch.source.publisher !== owner;
+        const documented = (self || paperBeforeUpload || earlyBoard) && participant.releaseUrl &&
+          participant.releaseUrl !== batch.source.url && row.notes?.trim();
+        if (!documented) throw new Error(location + ": measurement predates model release");
+      }
       if (mention && row.runId)
         throw new Error(location + ": a mention is not a run");
       if (
@@ -537,12 +575,15 @@ export function projectEvaluationScores(
         )
       )
         throw fail;
-      // 本表只复用分值。名次、误差、票数和原表备注不传播。
+      // 同报告复用保留测量角色。名次、误差、票数和原表备注不传播。
       list.push({
         id: target.id + "/reuse/" + original.id,
         benchmarkId: target.benchmarkId,
         batchId: target.id,
         subject: original.subject,
+        ...(source.reportId && source.reportId === target.reportId && original.role
+          ? { role: original.role }
+          : {}),
         metricId: ref.metric,
         metricName: original.metricName,
         unit: original.unit,
@@ -628,6 +669,41 @@ async function readJsonFiles(directory: string): Promise<InputFile[]> {
   );
 }
 
+const singleTable = tableSchema
+  .omit({
+    source: true,
+    tableId: true,
+    reportId: true,
+    seriesId: true,
+    observedAt: true,
+  })
+  .extend({ benchmarkId: id, locator: label, sameTableAs: id.optional() });
+
+const matrixTable = tableSchema
+  .pick({ id: true, coverage: true, conditions: true, rows: true })
+  .extend({
+    name: label.max(48),
+    modelsOn: z.enum(["rows", "columns"]).optional(),
+    groups: z
+      .array(z.strictObject({ fromRowId: id, label, url: url.optional() }))
+      .nonempty()
+      .optional(),
+    columns: z
+      .array(
+        z.strictObject({
+          id,
+          benchmarkId: id,
+          metricId: label,
+          label: label.optional(),
+          locator: label,
+          conditions: context.optional(),
+          notes: label.optional(),
+        }),
+      )
+      .nonempty(),
+  });
+export type ReportMatrix = z.infer<typeof matrixTable>;
+
 const reportSchema = z.strictObject({
   id,
   name: label.optional(),
@@ -636,23 +712,7 @@ const reportSchema = z.strictObject({
     .extend({ kind: z.enum(["vendor", "paper", "independent", "organizer"]) }),
   seriesId: id.optional(),
   observedAt: date.optional(),
-  tables: z
-    .array(
-      tableSchema
-        .omit({
-          source: true,
-          tableId: true,
-          reportId: true,
-          seriesId: true,
-          observedAt: true,
-        })
-        .extend({
-          benchmarkId: id,
-          locator: label,
-          sameTableAs: id.optional(),
-        }),
-    )
-    .nonempty(),
+  tables: z.array(z.union([singleTable, matrixTable])).nonempty(),
 });
 export type Report = z.infer<typeof reportSchema>;
 
@@ -699,13 +759,76 @@ export async function readReports(root: string) {
   return reports;
 }
 
+export function columnBatchId(tableId: string, columnId: string) {
+  return tableId + "-" + columnId;
+}
+
+// 只展开原表实际有值的位置。列与原单榜批次共享同一个校验、索引和引用入口。
+function expandMatrix(table: ReportMatrix): z.infer<typeof singleTable>[] {
+  const columns = new Set(table.columns.map((c) => c.id));
+  if (columns.size !== table.columns.length)
+    throw new Error(table.id + ": duplicate column");
+  const ids = new Set<string>();
+  for (const row of table.rows) {
+    if (!row.rowId || ids.has(row.rowId))
+      throw new Error(table.id + ": missing or duplicate rowId");
+    ids.add(row.rowId);
+    for (const key of Object.keys(row.values))
+      if (!columns.has(key))
+        throw new Error(table.id + "/" + row.rowId + ": unknown column " + key);
+  }
+  let previous = -1;
+  for (const group of table.groups ?? []) {
+    const start = table.rows.findIndex((r) => r.rowId === group.fromRowId);
+    if (start <= previous || (previous < 0 && start !== 0))
+      throw new Error(table.id + ": invalid group start " + group.fromRowId);
+    previous = start;
+  }
+  return table.columns.map((column) => {
+    const id = columnBatchId(table.id, column.id);
+    const rows = table.rows
+      .filter((row) => Object.hasOwn(row.values, column.id))
+      .map(({ values, ...row }) => ({
+        ...row,
+        values: { [column.metricId]: values[column.id] },
+      }));
+    if (!rows.length) throw new Error(id + ": empty column");
+    return {
+      id,
+      benchmarkId: column.benchmarkId,
+      name: table.name,
+      locator: column.locator,
+      ...(table.coverage && { coverage: table.coverage }),
+      ...(column.notes && { notes: column.notes }),
+      ...((table.conditions || column.conditions) && {
+        conditions: conditionsFor(table.conditions ?? {}, column.conditions ?? {}, id),
+      }),
+      rows,
+    };
+  });
+}
+
+function reportBlocks(report: Report) {
+  if (new Set(report.tables.map((t) => t.id)).size !== report.tables.length)
+    throw new Error(report.id + ": duplicate table ID");
+  // 厂商原表至少含一次实测。展开后的稀疏列可只有对照。
+  if (report.source.kind === "vendor") {
+    for (const table of report.tables) {
+      if (!table.rows.some(r => r.role === "self" || r.role === "retest"))
+        throw new Error(table.id + ": missing measured row");
+    }
+  }
+  return report.tables.flatMap((t) => "columns" in t ? expandMatrix(t) : [t]);
+}
+
 export function reportTables(report: Report) {
-  return report.tables.map(
+  const blocks = reportBlocks(report);
+  return blocks.map(
     ({ benchmarkId, locator, sameTableAs, ...table }) => {
       const vendor = report.source.kind === "vendor";
       if (table.rows.some((r) => !r.rowId || (vendor && !r.role)))
         throw new Error("Missing stable rowId or role: " + table.id);
-      if (sameTableAs && !report.tables.some((t) => t.id === sameTableAs))
+      if (sameTableAs && !blocks.some((t) => t.id === sameTableAs))
         throw new Error("Missing report table: " + sameTableAs);
       const retest = vendor && table.rows.every((r) => r.role === "retest");
       return {

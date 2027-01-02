@@ -20,13 +20,13 @@ import {
   scoreInterval,
   rangeLabel,
   context,
-  displayName,
   reportDate,
   sourceLabel,
 } from "./scores";
 const props = defineProps<{
   sheet: ScoreIndexEntry;
   rows: Row[];
+  labelFor: (row: Row) => string;
   color: (row: Row) => string;
   scale: ReturnType<typeof chartScale>;
   horizontal: boolean;
@@ -93,7 +93,7 @@ function tag(name: string) {
     height: lines.length === 1 ? 19 : 29,
   };
 }
-const tags = computed(() => props.rows.map((r) => tag(displayName(r))));
+const tags = computed(() => props.rows.map((r) => tag(props.labelFor(r))));
 const inset = computed(() =>
   Math.max(25, Math.ceil(tags.value[0].width * 0.5) + 1),
 );
@@ -145,7 +145,7 @@ const span = computed(
 const names = computed(() =>
   props.rows.map((r) =>
     wrapName(
-      displayName(r),
+      props.labelFor(r),
       stacked.value ? slot.value - 126 : xStart.value - 46,
     ),
   ),
@@ -300,7 +300,7 @@ defineExpose({ download });
           @click="activate($event, r)"
           @mouseleave="clearTip"
         >
-          <desc>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
+          <desc>{{ props.labelFor(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
           <rect
             class="stripe"
             :x="-step / 2"
@@ -409,7 +409,7 @@ defineExpose({ download });
           @click="activate($event, r)"
           @pointerleave="point = undefined"
         >
-          <desc>{{ displayName(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
+          <desc>{{ props.labelFor(r) }} · {{ score(r) }} · {{ sourceLabel(sheet, r) }} {{ context(r) }}</desc>
           <rect
             :width="slot"
             :height="layout.items[i].size"
@@ -514,7 +514,7 @@ defineExpose({ download });
     >
       <strong
         ><i :style="{ background: color(point.row) }" />{{
-          displayName(point.row)
+          props.labelFor(point.row)
         }}</strong
       >
       <div>

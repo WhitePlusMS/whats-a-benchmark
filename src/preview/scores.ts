@@ -1,6 +1,6 @@
 import type { ScoreIndexEntry } from "../../scripts/evaluation-scores";
 
-import { initialSubset, subsetOptions } from "./scoreTasks";
+import { displayName, initialSubset, subsetOptions } from "./scoreTasks";
 export { displayName, subsetOptions, inSubset } from "./scoreTasks";
 
 export type Row = ScoreIndexEntry["rows"][number];
@@ -85,9 +85,14 @@ export function tablesFor(sheet: ScoreIndexEntry, metricId: string) {
   }
   // 同级先列主实验，再列追加实验。首选项不代表完整或最新。
   function order({ id, head }: typeof entries[number]) {
+    if (id === "paper-livecodebench-pro-results") return -1;
+    if (head.seriesId === "scale-swe-bench-pro-v2" && head.conditions?.subset === "full") return -2;
     if (id === "plotly-dataanalyticsbench-full-20261222" || id === "organizer-frontierrsi-v1-1-results") return -1;
     if (head.seriesId && head.source.kind === "organizer") return -1;
     if (id.endsWith("-codex-agents")) return 5;
+    // 同份论文追加附表后，仍以跨任务的主表为默认入口。
+    if (id === "paper-milu" || id === "paper-mdpbench" || id === "paper-followbench-results" || id === "paper-pope-results")
+      return priority[head.source.kind] - 0.5;
     return priority[head.source.kind];
   }
   return entries.sort((a,b) => order(a) - order(b) || (a.head.seriesId && a.head.seriesId === b.head.seriesId ? (b.head.source.publishedAt ?? b.head.observedAt ?? "").localeCompare(a.head.source.publishedAt ?? a.head.observedAt ?? "") : 0));
@@ -119,8 +124,7 @@ export function sourceLabel(sheet: ScoreIndexEntry, row: Row) {
   const rowRole = { self: "自测", retest: "复测", cited: "转引", comparison: "对照" };
   return [row.role ? rowRole[row.role] : roles[kind], publisher, reportDate(batch)].filter(Boolean).join(" · ");
 }
-function settings(r: Row) {
-  const c = r.conditions;
+export function conditionLabel(c: Row["conditions"]) {
   if (!c) return "";
   return [
     c.subset,
@@ -136,9 +140,35 @@ function settings(r: Row) {
     c.language,
     c.from && "自 " + c.from,
     c.through && "至 " + c.through,
+    c.configuration?.join(" · "),
   ]
     .filter(Boolean)
     .join(" · ");
+}
+// 仅在同表同一视图重名时补充差异，按筛选前的整组生成，勾选模型不会改名。
+export function labelsFor(rows: readonly Row[]) {
+  const groups = new Map<string, Row[]>();
+  for (const row of rows) {
+    const name = displayName(row);
+    const group = groups.get(name);
+    if (group) group.push(row);
+    else groups.set(name, [row]);
+  }
+  const labels = new Map<string, string>();
+  for (const [name, group] of groups) {
+    if (group.length === 1) continue;
+    const details = group.map(row => new Set([
+      row.subject.provider,
+      row.replay?.label,
+      ...conditionLabel(row.conditions).split(" · "),
+    ].filter((part): part is string => !!part && !name.split(" · ").includes(part))));
+    const common = new Set([...details[0]].filter(part => details.every(d => d.has(part))));
+    group.forEach((row, i) => {
+      const unique = [...details[i]].filter(part => !common.has(part));
+      labels.set(row.id, [name, ...unique].join(" · "));
+    });
+  }
+  return (row: Row) => labels.get(row.id) ?? displayName(row);
 }
 export function context(r: Row) {
   return [
@@ -147,8 +177,7 @@ export function context(r: Row) {
     r.votes !== undefined && r.votes + " 票",
     r.confidenceInterval &&
       "置信区间 " + r.confidenceInterval.map(scoreNumber).join("–"),
-    settings(r),
-    r.conditions?.configuration?.join(" · "),
+    conditionLabel(r.conditions),
   ]
     .filter(Boolean)
     .join(" · ");

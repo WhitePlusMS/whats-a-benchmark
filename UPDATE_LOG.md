@@ -1,5 +1,3023 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十九批 3 张位图 OCR 复核卡片状态（清零全部待查卡片）
+
+- 通过论文文本 + 位图切片 OCR/像素测量核验最后 3 张位图卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - `prbench`（66/66，`部分核对` → `主表复核无新增`）：arXiv 2511.11562v1 表 5–6 Hard 子集 26/26 + Figure 5 `average_scores_by_field.png`（12600×4800，旋转 -45° 标签 OCR + 柱顶网格测量）Finance/Legal 40/40 在 ±0.001 内匹配。
+  - `robotarena-infinity`（42/42，`部分核对` → `主表复核无新增`）：arXiv 2510.23571v3 位图 `btscores.pdf` 6 项技能（1.328/1.2932/1.1736/1.1526/1.0819/1.0816）+ `TestsComparisonPlot.pdf` 24 项与 `DatasetsComparisonPlot.pdf` 12 项进度在 ±0.12 内匹配。
+  - `frontierscience`（20/20，`已定点核对` → `主表复核无新增`）：arXiv 2601.21165v1 两张位图 3 倍放大 WinRT OCR，`olympiad_headline_plot.png` 10/10 + `research_headline_plot.png` 10/10。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 3 行；全表守恒保持 `172,719 + 104,623 = 277,342`，剩余 `部分核对，仍需补查` 2 → 0（状态分布：`主表复核无新增` 417、`已补录，仍需逐表复核` 241、`已定点核对，范围见说明` 207、`已核行列或注释，无净增` 4）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十八批 6 张图表 OCR 复核卡片状态
+
+- 通过文字/JS/论文与 Windows WinRT OCR 图表核验 6 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - `skillsbench`（54/54，原 `部分核对，仍需补查` → `主表复核无新增`）：9 份报告全对，Qwen API 11/12 + HF `dots-studio/dots3-note-prev` commit `09293f6` 图 `benchmark_appendix_en_reasoning.png` OCR 确认 `Skills-Bench` 行 `dots3-note Preview` 列 = 52.8。
+  - `agentehr-bench`（32/32，`部分核对` → `主表复核无新增`）：论文 28/28 + MedGemma2 Figure2 1250px 2 倍 OCR 确认 `AgentEHR` 行 Gemma 4 E4B=10.2、Gemma 4 26B=23.5。
+  - `clinseek-bench`（25/25，`已定点核对` → `主表复核无新增`）：论文 21/21 + 同一图表 OCR 确认 `ClinSeek-Bench` 行 Gemma 4 E4B=33.5、Gemma 4 26B=47.2。
+  - `deskwork-arena`（5/5，`部分核对` → `主表复核无新增`）：JS 文本 3/5（win=68、tie=25.2、nonloss=93.2）+ 图表 `knowledge-deskwork-arena.webp` OCR 确认 93.20%、68.0%、25.2%、6.8% Preview higher。
+  - `speech-agent-arena`（42/42，`部分核对` → `主表复核无新增`）：正文/flight 18 项 + 两份 Sanity PNG 图表 OCR 21 elo + 21 success 全对。
+  - `vstar-bench`（24/24，`部分核对` → `主表复核无新增`）：文本 16 项 + Ovis2.6 README PNG OCR `V*` 5/5 + MiMo `metric.jpeg` OCR `V*` 3/3。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 6 行；全表守恒保持 `172,719 + 104,623 = 277,342`，剩余 `部分核对，仍需补查` 7 → 2（`prbench`、`robotarena-infinity`，待 ocr3 图表 OCR）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十七批 19 张只读复核卡片状态
+
+- 按官方来源只读复核 19 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **13 张**由 `部分核对，仍需补查` 更新为 `主表复核无新增`：`rle-bench`（PDF Fig 8 矢量表 11/11）、`robovqa`（PDF 第 4 页 + 矢量图 14/14）、`shift-crash`（正文 7/11 + 矢量图 Fig 26 4 项 `1.6×` 共 11/11）、`arena-alignment-index`（Wayback 2026-12-17 flight JSON 102/102，live 403）、`frontiercs-2`（JS `fcs2-data.js` PASS 取整 + ECI 1 位小数 62/62）、`vending-bench-2`（SvelteKit chunk `vb2` 77/77 含 run counts）、`deeprsi`（JS rating+CI+rankSpread 8/8）、`lifeval`（OpenAI Next.js flight 原始浮点 5/5）、`analog-design-bench`（官方 API v2 2026-12-30 与归档 2608 版 33/33；live HTML 默认 v2.1 7 模型）、`apex-agents-1-1`（Fig 5 PNG OCR 10/10 + 博客正文 1/1 = 11/11；live 榜 8/10 轻微漂移已记录）、`rctbench`（v1 归档 `_astro` JSON 2026-12-02 版 20/20；live 已为 v1.1 19 行 2026-12-29）、`monsoon-asr`（HF Space Gradio v1.23.0 `30-12-2026` Voice Arena Monsoon 列 13 共 91/91；v1.24.0 已移除 6 模型）、`agents-last-exam`（论文 35/35 + Qwen 官方 API 表 4/4 = 39/39）。另 `hr-bench` 原已为 `主表复核无新增`，本次仅刷新复核说明（三报告 48/48）。
+  - **2 张**由 `部分核对，仍需补查` 更新为 `已定点核对，范围见说明`：`artificial-analysis-speech-to-speech-index`（正文 6/10 + live RSC 确认 66.2、58.1 及 Deepslate 组件均值 62.8，正文写作 62.1；`Grok Voice Agent 64.1` 在 live RSC 中缺失）、`frontierscience`（定位 2 张原始位图 PNG，PDF/e-print 无数字表格）。
+  - **3 张**仍为 `部分核对，仍需补查` 并更新复核说明：`skillsbench`（53/54，Qwen API 补齐 11/12，仅 `dots3-note-prev=52.8` 在 HF `bench_en1.png` 图表待视觉复核）、`deskwork-arena`（JS 文本 3/5，`Step 5 Preview 6.8` 在图表 `knowledge-deskwork-arena.webp`）、`speech-agent-arena`（18/42 正文/flight 匹配，24 项在两份 Sanity PNG 图表中）。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 19 行复核状态/说明；全表守恒保持 `172,719 + 104,623 = 277,342`，剩余 `部分核对，仍需补查` 22 → 7。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 补齐 Open TTS KOMOS 26 项与 SQuAD F1 178 项指标
+
+- `open-tts-leaderboard`：在 `benchmark.json` 的 `metrics[]` 中新增 `komos`（`KOMOS (ko)`，`unit: "score"`，`direction: "higher"`），与 `utmos` 同级；依据 HF Space v1.8.1（`28-11-2026`）Gradio `/partial` 接口返回的韩语 `普通合成`（15 项）与 `语音克隆`（11 项）非空 `KOMOS (ko)` 值，为已存在的 26 条韩语记录补充 `komos` 数值，所有原有 2,028 项数值与 791 项名次保持不变。现有数值 2,028 → 2,054（净增 +26），有值指标数 6 → 7。
+- `squad`：在 `benchmark.json` 的 `metrics[]` 中新增 `f1`（`F1`，`unit: "percent"`，`direction: "higher"`），并按多指标规范补充 `"primaryMetricId": "exactMatch"`；依据 SQuAD 1.1 官方榜（`https://rajpurkar.github.io/SQuAD-explorer/` 第 2 张表，排除 Human Performance 行）为全部 178 条记录逐一补齐 `f1` 数值，178 项 `exactMatch` 与模型映射保持不变。现有数值 178 → 356（净增 +178），有值指标数 1 → 2。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 两行（`open-tts-leaderboard` 2,054 / +26 / 7 指标；`squad` 356 / +178 / 2 指标），全表守恒 `172,719 + 104,623 = 277,342`（较上轮 +204），含执行框架值保持 64,850。
+- 涉及文件：`content/benchmarks/open-tts-leaderboard/benchmark.json`、`content/benchmarks/squad/benchmark.json`、`content/reports/hugging-face/organizer-open-tts-leaderboard-results.json`、`content/reports/stanford-nlp/organizer-squad-results.json`、`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+- 验证：独立 `verifier` 只读复核 PASS（0 差异）；`npm.cmd run validate` 通过（869 条目、1,207 样例、22 报告）；`npm.cmd test` 通过（488/488 通过，0 失败）。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十五批 37 张多报告卡片并完成全部 430 张复核
+
+- 按官方来源只读复核最后 37 张多报告卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`，累计完成全部 430/430 待核卡片）：
+  - **28 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/HF/JS 逐格精确匹配，0 差异/0 重复）。
+  - **6 张**标记为 `已定点核对，范围见说明`：`officeqa-pro-v2`（30/31 + 1 图表 PNG）、`clinseek-bench`（23/25，MedGemma 图表 2 项）、`build-a-chip-bench`（22/22，活榜新增 5 项）、`biomysterybench`（16/22，Qwen 图表 6 项）、`ebr-bench`（48/48，xlsx 45/45 + 图表说明 3/3）、`programbench`（45/45，活榜新增 6 项致排名后移）。
+  - **3 张**标记为 `部分核对，仍需补查`：`agents-last-exam`（37/39，Qwen SPA 2 项）、`agentehr-bench`（30/32，MedGemma 图表 2 项）、`vstar-bench`（16/24，图片 8 项）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十四批 20 张多报告复核卡片状态
+
+- 按官方来源只读复核 20 张多报告卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **15 张**标记为 `主表复核无新增`（多报告静态表/PDF/GitHub/HF/API 逐格精确匹配，0 差异/0 重复）。
+  - **4 张**标记为 `已定点核对，范围见说明`：`ami-meeting-corpus`（162/166，4 条旧 Open ASR 行不在实时 SSR 且 CSV 返回 401）、`multi-if`（137/141，4 项待原图）、`swe-bench-multilingual`（89/113，6 厂商稿图/JS）、`jobbench`（66/82，Meta 位图 + Qwen SPA）。
+  - **1 张**标记为 `部分核对，仍需补查`：`skillsbench`（42/54，12 项待图/SPA 复核）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十三批 30 张只读复核卡片状态
+
+- 按官方来源只读复核 30 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **27 张**标记为 `主表复核无新增`（多报告/单报告静态表、PDF、GitHub、API、DOM 逐格精确匹配，含 `webarena-verified` System Card PDF p.39 目视 8/8 全对）。
+  - **3 张**标记为 `已定点核对，范围见说明`：`aa-capability-indexes`（175/178，`grok-4-7` 活榜差异）、`robocoliseum-season-2`（论文 40/40，活榜 API 113/131）、`tau3-banking`（论文 130/130，AA 活榜 24/27）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十二批 55 张只读复核卡片状态
+
+- 按官方来源只读复核 55 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **51 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/JS/HTML 逐格精确匹配，含 `linuxarena` PDF p.9 Fig.2 与 `memorybench-meta` PDF p.3 目视全对）。
+  - **1 张**标记为 `已定点核对，范围见说明`：`autoform-hard`（13/13 全对，活榜新增 `#10 Kimi K3.2 Flash` `8.93%`）。
+  - **3 张**标记为 `部分核对，仍需补查`：`deeprsi`（SSR 0/8）、`lifeval`（SSR 3/5）、`deskwork-arena`（SSR 0/5，客户端渲染，内部一致性已核）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 第 23 轮复审里程碑与第十一批 22 张只读复核卡片
+
+- 按官方来源只读复核 22 张卡片（本提交 **0 数值改动**，未修改 `content/reports/`）：
+  - **20 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/HTML 逐格精确匹配，含 `factory-legacy-bench` 原图目视 12/12 全对）。
+  - **2 张**标记为 `部分核对，仍需补查`：`shift-crash`（A9.SS1 文本 7/11，其余 4 项 `bendRatio=1.6` 待图 26 视觉核对）、`artificial-analysis-speech-to-speech-index`（SSR 文本 6/10，其余 4 项待首图视觉复核）。
+- 同步更新 `BENCHMARK_AUDIT.md` 汇总统计（869 张卡，277,138 个数值，较基线 172,719 净增 104,419；严格区分 `来源未充分对齐` 70 张与 `同行数值匹配，待核列与范围` 72 张）并追加第 23 轮独立复审记录（`10346ff2..aaf2ec87`，本轮 swarm Gemini Helium (Medium) 只读 `verifier`）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`BENCHMARK_AUDIT.md`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第十批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **17 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/JS/DOM 逐格精确匹配，0 差异/0 重复）。
+  - **3 张**标记为 `部分核对，仍需补查`：`robovqa`（图 5 为嵌入图片，HTML 仅 1/14 文本命中）、`apex-agents-1-1`（来源返回 HTTP 403）、`rle-bench`（图 8 为位图 PNG）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第九批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **19 张**标记为 `主表复核无新增`（静态表/PDF/JS 包/RSC/DOM 逐格精确匹配，含 `simple-voice-queries` 官方 webp 图表目视 32/32 全对）。
+  - **1 张**标记为 `已定点核对，范围见说明`：`tau-voice-2-0-aa`（32/32 全对，活榜新增 `Qwen Audio 4 Live (alpha)` `89.6%`）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第八批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **19 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/RSC/DOM 逐格精确匹配，0 差异/0 重复）。
+  - **1 张**标记为 `部分核对，仍需补查`：`rctbench`（活榜 `2026-12-29` 19 行与归档快照 `vals-rctbench-1229.json` 20 行 0/20 重合，疑似重跑或改版，待决定是否重采）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第七批 32 张只读复核卡片状态
+
+- 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **28 张**标记为 `主表复核无新增`（静态表/PDF/JS/RSC/DOM/HF 卡片逐格精确匹配，含 `inclusionmed-index` PDF 图 4 目视 22/22 全对）。
+  - **3 张**标记为 `已定点核对，范围见说明`：`healthadminbench`（38.7 MB JSON 22/26 原值命中，其余 4 项为前端 `/135` 聚合）、`memharmbench`（24/24 全对，论文已于 2026-12-28 撤稿）、`higgsfield-arena-code-to-video-llm`（17/20 原值命中，3 项胜率待浏览器复核）。
+  - **1 张**标记为 `部分核对，仍需补查`：`frontierscience`（图 6 为位图，结构完整）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第六批 28 张只读复核卡片状态
+
+- 按官方来源只读复核 28 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **25 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/实时 RSC/DOM 逐格精确匹配，0 差异/0 重复）。
+  - **2 张**标记为 `已定点核对，范围见说明`：`gdpx`（31/33 文本命中，其余 2 模型见实时 SVG 图）、`code2video-aa`（16/30 精确匹配，其余 Elo 自然漂移）。
+  - **1 张**标记为 `部分核对，仍需补查`：`analog-design-bench`（官网默认视图为 8 行他版，33 行 `2608` 快照结构完整）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第五批 32 张只读复核卡片状态
+
+- 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **25 张**标记为 `主表复核无新增`（静态表/PDF/SVG/数据载荷/活榜逐格精确匹配，含 `personamem-v2` 高分 PDF 图像视觉核对 36/36 全对）。
+  - **5 张**标记为 `已定点核对，范围见说明`：`vals-index-v2-3`（41/41 全对，活榜新增 2 项）、`aa-cyber-index`/`cwe-bench-v1`/`cybergym-e2e`（AA SSR 默认 27 条记录匹配，全量 41 项结构完整）、`pronunciation-robustness`（28/36 匹配，8 项活榜更新）。
+  - **2 张**标记为 `部分核对，仍需补查`：`robotarena-infinity`（原表图 6–7 为位图 PNG）、`speech-agent-arena`（两张柱状图为图片/客户端渲染）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第四批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **18 张**标记为 `主表复核无新增`（静态表/xlsx/JS 数据块/快照逐格核对精确匹配，0 差异/0 重复；备注 `vqa-rad` 报告 `locator` 写为 `Tables 2–3`，Nature 网页索引为 `Tables 3–4`）。
+  - **2 张**标记为 `已定点核对，范围见说明`：`spatialbench-verified`（48/48 全对，活榜新增 3 项）、`aa-video-t2v`（45 行中 27 行存在持续投票 Elo 漂移）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第三批 32 张只读复核卡片状态
+
+- 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **21 张**标记为 `主表复核无新增`（静态表/数据块/快照逐格核对精确匹配，0 差异/0 重复）。
+  - **8 张**标记为 `已定点核对，范围见说明`：`cursorbench-4`（4.0 已升级至 4.1）、`aa-wer`（63/65，2 项变更）、`vibe-code-bench-v1-1-1`（+1 `Kimi K3.2 Flash`）、`aa-image-editing`（Elo 漂移）、`excel-emb-v1-1`（活榜 +1）、`finance-agent-v2-1`（活榜 +1）、`aa-tts-controlled-voice`（58/59，#1 替换）、`vals-finance-index`（+1 `Kimi K3.2 Flash`）。
+  - **3 张**标记为 `部分核对，仍需补查`：`vending-bench-2`（SSR 仅前 9/77）、`prbench`（表 5–6 26/26 全对，图 5 40 项为位图未读）、`frontiercs-2`（前端 JS 动态计算，待浏览器复核）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总第二批 60 张只读复核卡片状态
+
+- 按官方来源只读复核 60 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **51 张**标记为 `主表复核无新增`（静态表/数据块逐格核对精确匹配，0 差异/0 重复）。
+  - **8 张**标记为 `已定点核对，范围见说明`：`smt-comp`（5 份 `best-overall-*` 2,138/2,138 全对，另 89 链接未归档且 `primary` 无数值）、`squad`（EM 178/178 全对，`f1` 未建指标），以及 6 个活榜快照差异已记录（`apex-agents-pro` +12 配置/+36 值、`tax-agent-bench` +1 行 `Kimi K3.2 Flash`、`design-arena` +3 模型、`svgbench` 16 项漂移/2 项资格变更、`aa-tts-provider-voice` +1 模型、`aa-image-t2i` +1 模型）。
+  - **1 张**标记为 `部分核对，仍需补查`：`monsoon-asr`（底层 HF 数据集无鉴权返回 HTTP 401，仅完成结构核验）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 修正 Open TTS 韩语克隆 sim 错列并补齐 AgentForgetBench 表 2(b) 5 项
+
+- Open TTS Leaderboard（`Korean|clone` 分组）修正 11 条 `sim` 指标错列（原误取 `UTMOS (en)`，已按官方榜单改为 `Average SIM`），净增 0，现 2,028/2,028 项数值与 791/791 项名次对齐。
+- AgentForgetBench 按 arXiv 2612.33038v1 表 2(b)（`S4.T2`，Synthetic Factual，Rule-based）补齐 5 条缺失的 `deletedValid`（`row-e20709afef42`: `0.0`、`row-6f52fafe63f3`: `0.0`、`row-0b4a8d30665e`: `2000.0`、`row-85e16a83dcd0`: `0.0`、`row-7e025ba7992d`: `1670.4`），数值 294 → 299。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 对应两行状态与复核说明（未改动 `BENCHMARK_AUDIT.md`）。
+- 涉及文件：`content/reports/hugging-face/organizer-open-tts-leaderboard-results.json`、`content/reports/agentforgetbench/paper-agentforgetbench-results.json`、`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总 495 张待核卡片本轮新增的 65 份核查说明
+
+- 逐卡更新 21 张补录和 44 张定点证据，区分同行命中与核实列，更新第 21 至 22 轮复审和未解差异。
+- 涉及文件：BENCHMARK_AUDIT.md、BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-02 · 成绩完整性核查 · 明确 Pipette 时间单位和 MobileWorld 模型版本证据
+
+- 限定仅端到端时间换算为秒。MobileWorld 两个 Qwen3-VL 型号的 Instruct 后缀来自论文正文，保留表中原名。
+- 涉及文件：content/reports/artificial-analysis/independent-liquid-ai-pipette-results.json、content/reports/quyu-kong/paper-mobileworld.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Open ASR 实时倍速和 MVEB 八列类别均值
+
+- 分别核对 25 项词错率和 16 项均分及名次，补 19 条 RTFx 与 128 个类别值，不为未报值填零。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/open-asr-leaderboard/benchmark.json、content/benchmarks/mveb/benchmark.json、content/reports/hugging-face/paper-open-asr-leaderboard-results.json、content/reports/adnan-el-assadi/paper-mveb-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 ClawGym 和 SpreadsheetBench V2 原表分项
+
+- 补 17 个模型六类任务得分与 8 个模型七项电子表格细分成绩，保留可视化只有准确率的原表结构。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/clawgym-bench/benchmark.json、content/benchmarks/spreadsheetbench-v2/benchmark.json、content/reports/clawgym-bench/paper-clawgym-bench-results.json、content/reports/jian-zhu/paper-spreadsheetbench-v2-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 VibePrevisBench 双重检查与 RewardBench 模板
+
+- 核对模型与档位后补表 2 的 110 项。RewardBench 2 按固定聚合原文件记录 179 条非空聊天模板，不变更成绩。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/vibeprevisbench/benchmark.json、content/reports/klingai-research/organizer-vibeprevisbench-paper-v2.json、content/reports/ai2/organizer-rewardbench-2-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 纠正 MobileWorld 的框架和执行模型角色
+
+- 前三个组合按论文 4.1 使用 Planner-Executor，UI-Ins-7B 标作执行模型。端到端类别移入配置，退出框架索引。
+- 涉及文件：content/reports/quyu-kong/paper-mobileworld.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 WildASR 表 3 与 Pipette 的预填充数据
+
+- WildASR 口音、儿童与老年语音增加 42 项，保留中英指标差异。Pipette 272 个配置补 544 项，区分预填充时间与端到端时延。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/liquid-ai-pipette/benchmark.json、content/reports/artificial-analysis/independent-liquid-ai-pipette-results.json、content/reports/geeyang-tay/paper-wildasr-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 去掉第 21 轮复审发现的两处重复测量
+
+- MTEB Code 七语言分项在第二表已按语言记录。FEV 全任务技能分已在表 13 记录，表 16 的胜率对照范围变化不改变技能分基准。撤去 70 和 11 个重复值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mteb-code/benchmark.json、content/reports/mteb-mmteb/organizer-mteb-code-results.json、content/reports/autogluon-amazon/organizer-fev-bench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 VibePrevisBench 场景与 FEV 全任务技能分
+
+- 按原表模型对齐七个场景 77 格。FEV 表 16 对应的 All tasks 组补 11 个 sqlSkill。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/vibeprevisbench/benchmark.json、content/reports/klingai-research/organizer-vibeprevisbench-paper-v2.json、content/reports/autogluon-amazon/organizer-fev-bench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 NL2Repo 与 MTEB Code 跨语言结果
+
+- 区分任务数、通过率、语言 FAR 和输入输出中位数，保留原始缩写。MTEB Code 表 19 追加七种语言各十项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nl2repo-pro/benchmark.json、content/benchmarks/mteb-code/benchmark.json、content/reports/heli-qi/paper-nl2repo-pro.json、content/reports/mteb-mmteb/organizer-mteb-code-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补韩国医考四类分数和 LocaBench 七档长度
+
+- 表 14 保留 59 个模型的考试分项，不混入考生平均。环境长度逐档对齐 7 个模型。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/kormedmcqa/benchmark.json、content/benchmarks/loca-bench/benchmark.json、content/reports/sunjun-kweon/paper-kormedmcqa.json、content/reports/weihao-zeng/paper-loca-bench.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Claw Eval 通过率与 MobileWorld 任务分组
+
+- 保留 General、Multi-turn 与 Overall 的 Score、Pass@3 和 Pass^3。MobileWorld 依据原框架对齐三类成功率，保留未报项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/claw-eval/benchmark.json、content/benchmarks/mobileworld/benchmark.json、content/reports/claw-eval/organizer-claw-eval-paper-v4.json、content/reports/quyu-kong/paper-mobileworld.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Atlas Finance 六类任务及 AutomationBench 成本
+
+- 按模型配对表 3、4，补 Pass@3 和分领域得分共 77 项。AutomationBench 另补六个配置每任务美元成本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/atlas-finance/benchmark.json、content/benchmarks/automationbench/benchmark.json、content/reports/handshake-ai/paper-atlas-finance.json、content/reports/daniel-shepard/paper-automationbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补阿拉伯语 ASR 表 5 的效率和显存
+
+- 按论文对应 14 个系统，记录实时系数、模型加载和单样本推理显存，保留硬件批量与预热条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/open-universal-arabic-asr-leaderboard/benchmark.json、content/reports/elm-research-center/paper-open-universal-arabic-asr-leaderboard-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 按 LongBench 原表对齐两张任务表
+
+- 用原名配对表 2、3 的 8 个模型，补任务、类别平均、语言分项共 232 格。保留原总分。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/longbench/benchmark.json、content/reports/yushi-bai/paper-longbench.json。
+
+## 2027-01-02 · 成绩完整性核查 · 区分 SWE-bench 补丁应用率和解决率
+
+- 原始论文表 5、6 分三种检索配置补 13 个应用率。保留 GPT-4 随机子集限制。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-bench/benchmark.json、content/reports/carlos-e-jimenez/paper-swe-bench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 MedAgentBench 查询操作及 τ-bench 两领域
+
+- 逐模型对照原表，分别补 24 项，保留原框架和原榜总分。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/medagentbench/benchmark.json、content/benchmarks/tau-bench/benchmark.json、content/reports/yixing-jiang/paper-medagentbench.json、content/reports/sierra-research-princeton/paper-tau-bench.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 FinQA 程序准确率与 JudgeBench 四个分项
+
+- 核对两篇论文表 2，补 10 与 44 格。程序直接生成未报程序准确率，保留缺测。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/finqa/benchmark.json、content/benchmarks/judgebench/benchmark.json、content/reports/zhiyu-chen/paper-finqa.json、content/reports/sijun-tan/paper-judgebench.json。
+
+## 2027-01-02 · 成绩完整性核查 · 汇总 869 张逐卡证据与第 17 至 20 轮独立复审
+
+- 追加来源配对范围、历史快照差异及待核项。无单列复核说明的卡标明原表定位。区分同行数值匹配和逐项复核，校正三份仅核验未修改的 review.json 日志。
+- 涉及文件：BENCHMARK_AUDIT.md、BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-02 · 成绩完整性核查 · 逐榜期校验棋题均值与标准误
+
+- 新快照令同一模型有两个棋题观测。测试同时断言两期的批次、数值和标准误，区分 GPQA 最高分列与均值列。
+- 涉及文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-02 · 成绩完整性核查 · 保留 Epoch 棋题榜新增运行与标准误
+
+- 逐运行对齐原 190 条，另存 191 条新榜，Kimi K3.2 Flash Max 均值 45%、标准误 5 个百分点。抓取时间不替代披露日。
+- 涉及文件：content/reports/epoch-ai/epoch-chess-puzzles-chess-puzzles-20270101.json。
+
+## 2027-01-02 · 成绩完整性核查 · 按原始模型和推理配置补 MLCR-AA 快照
+
+- 核对既有 223 行主指标，另存 225 行，保留历史披露。
+- 涉及文件：content/reports/artificial-analysis/independent-mlcr-aa-results-2027-01-01.json。
+
+## 2027-01-02 · 成绩完整性核查 · 保留 FrontierPhysics 与 GDP.pdf 各自新旧榜期
+
+- 按 AA 原始配置保存 132 和 128 行，分别比历史多 5 项。API 比例换算为页面百分数，未确认型号使用原名。
+- 涉及文件：content/reports/artificial-analysis/independent-frontierphysics-results-2027-01-01.json、content/reports/artificial-analysis/independent-gdp-pdf-results-2027-01-01.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 LiveWorldBench 三类场景的通过率
+
+- 18 个模型配置逐行比对，软件、游戏、机器人三域的分子与分母分别相加均还原总数。保留零分、加速设置和各域原始计数。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 已核验且内容未变的文件为 content/benchmarks/liveworldbench/review.json。
+- 修改文件为 content/benchmarks/liveworldbench/benchmark.json、content/reports/agent-frontier/organizer-liveworldbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 ParseBench 2 六维原始成绩
+
+- 按 v2.4.0 CSV 逐项对齐原 69 项综合成绩，增加 414 个维度值，原综合指标仍为首页默认项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 已核验且内容未变的文件为 content/benchmarks/parsebench-2/review.json。
+- 修改文件为 content/benchmarks/parsebench-2/benchmark.json、content/reports/llamaindex/organizer-parsebench-2-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补齐 LiveKit 四列误切率和延迟
+
+- 对齐固定提交的 16 行，保留缺测空格及原主指标，区分毫秒和百分比。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 已核验且内容未变的文件为 content/benchmarks/livekit-eot-bench/review.json。
+- 修改文件为 content/benchmarks/livekit-eot-bench/benchmark.json、content/reports/livekit/organizer-livekit-eot-bench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 按 NC-Bench 原榜 CoT 栏校正思考条件
+
+- 逐行检查 214 行，补齐 46 行明确勾选，3 个仅原名含 Reasoning 的 Gemini 配置保留冲突说明。横线不推断为关闭，不改成绩。
+- 涉及文件：content/reports/novelcrafter/organizer-nc-bench-results-20270101.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 NC-Bench 和 MisalignmentBench 原榜分列
+
+- NC-Bench 新增独立 214 行八个分项与 Total 快照，保留旧日期。MisalignmentBench 校对已有 32 个值并补六列 192 个汇总值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nc-bench/benchmark.json、content/benchmarks/nc-bench/review.json、content/benchmarks/misalignmentbench/benchmark.json、content/benchmarks/misalignmentbench/review.json、content/reports/novelcrafter/organizer-nc-bench-results-20270101.json、content/reports/antinuous-research/organizer-misalignmentbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 纠正三张 Vals 快照的九个小数秒
+
+- 第 19 轮独立复核后按完整时分秒重算四张主榜共 266 行 Duration/Test，恢复被截断的九个小数秒，再次校对差异为零。
+- 涉及文件：content/reports/vals-ai/vals-hlab-vals-v1-1-snapshot-20270101.json、content/reports/vals-ai/vals-legal-research-vals-snapshot-20270101.json、content/reports/vals-ai/vals-legal-research-vals-v2-snapshot-20270101.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Vals HLAB 与 MysteryMechanism 两张主榜
+
+- 将 59 和 43 行对应分数、成本、用量和时间按独立 UTC 快照保存，未披露的单元格保持缺失。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/hlab-vals-v1-1/benchmark.json、content/benchmarks/hlab-vals-v1-1/review.json、content/benchmarks/mysterymechanism/benchmark.json、content/benchmarks/mysterymechanism/review.json、content/reports/vals-ai/vals-hlab-vals-v1-1-snapshot-20270101.json、content/reports/vals-ai/vals-mysterymechanism-snapshot-20270101.json。
+
+## 2027-01-02 · 成绩完整性核查 · 收录 Vals 法律检索两个版本的独立快照
+
+- 保留原榜历史，补两版本当前分数、Token、单题费用及用时。按 UTC 观测日记录，区分榜面 Muse Spark 1.3 和 Max。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/legal-research-vals/benchmark.json、content/benchmarks/legal-research-vals/review.json、content/benchmarks/legal-research-vals-v2/benchmark.json、content/benchmarks/legal-research-vals-v2/review.json、content/reports/vals-ai/vals-legal-research-vals-snapshot-20270101.json、content/reports/vals-ai/vals-legal-research-vals-v2-snapshot-20270101.json。
+
+## 2027-01-02 · 成绩完整性核查 · 纠正 AA 仿真占位成绩并补真机任务
+
+- 仿真按官方客户端 formal 试验复算 80 个任务均值，恢复 8 个官方 index 总分。真机补 40 个任务分、执行框架和推理档。独立核对两个 v0.1 协议。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/aa-robotics/benchmark.json、content/benchmarks/aa-robotics/review.json、content/benchmarks/aa-robotics-sim/benchmark.json、content/benchmarks/aa-robotics-sim/review.json、content/reports/artificial-analysis/organizer-aa-robotics-results.json、content/reports/artificial-analysis/organizer-aa-robotics-sim-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 按默认表为大榜生成首页缩略成绩
+
+- 复用详情的选表、选指标和分项逻辑。超过 500 条且可缩减过半时，首页仅加载默认行和所用出处。MILU 缩略数据 24441 字节，详情保留 28578032 字节完整数据。回归覆盖每张卡的非空行、来源和指标。
+- 涉及文件：scripts/content-pipeline.ts、src/preview/available.ts、src/preview/CardScores.vue、src/preview/scorePreview.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-02 · 成绩完整性核查 · 修复复用行在详情页的分项归属
+
+- 第 18 轮复核，MDPBench 表 7 的原图与校正结果合并到同一个 Overall 分项，GameDevBench 表 4 的 Full 对照保留名称，验证 6、28、28 条。
+- 涉及文件：src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-02 · 成绩完整性核查 · 补 WebsiteBench 资源用时与 SWE-ContextBench 效率
+
+- 按各自来源补入 64 和 70 项，保留 WebsiteBench 运行设置与合格样本数，区分 SWE 两种上下文设置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/websitebench/benchmark.json、content/benchmarks/websitebench/review.json、content/benchmarks/swe-contextbench/benchmark.json、content/benchmarks/swe-contextbench/review.json、content/reports/yuxuan-zhang/paper-websitebench-results.json、content/reports/jiayuan-zhu/paper-swe-contextbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Video2World 和 Wild-OmniDocBench 原始分项
+
+- 表 2 九模型新增 81 个分项并补执行框架与有依据的推理档，另录 Wild 表 3 七系统的 21 个分数。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/video2world/benchmark.json、content/benchmarks/video2world/review.json、content/benchmarks/wild-omnidocbench/benchmark.json、content/benchmarks/wild-omnidocbench/review.json、content/reports/jinzhou-tang/paper-video2world-results.json、content/reports/gengluo-li/paper-wild-omnidocbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 分开 MILU 领域分数和相对变化
+
+- 表 4 补 144 个领域及均值，表 5 补 39 个相对变化，按原文用 relative-percent 保留负数。验证得分 46 表和变化指标单独一表。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/milu/benchmark.json、content/benchmarks/milu/review.json、content/reports/sshubam-verma/paper-milu.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-02 · 成绩完整性核查 · 补 GameDevBench 核心分、难度和调用成本
+
+- 按表 2 的 28 个执行组合复核表 4、5，补 168 项，回放 Full 的 28 个既有测量，保留截图和视频设置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/gamedevbench/benchmark.json、content/benchmarks/gamedevbench/review.json、content/reports/wayne-chi/paper-gamedevbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 POPE 各模板和 ZoomBench 差值
+
+- 补 POPE 表 4–6 原表值和模板说明，保留疑义注记。ZoomBench 表 7 逐格核 112 项，补原文差值 56 项，其他矩阵不变。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/pope/benchmark.json、content/benchmarks/pope/review.json、content/benchmarks/zoombench/benchmark.json、content/benchmarks/zoombench/review.json、content/reports/ruc-ai-box/paper-pope-results.json、content/reports/lai-wei/paper-zoombench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 区分 MemoryArena 子任务和完整任务的时间
+
+- 保留表 3 的总体 SR，分任务补 132 项，表 4、5 补 156 个耗时，区分记忆类型。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/memoryarena/benchmark.json、content/benchmarks/memoryarena/review.json、content/reports/memoryarena-stanford-ucsd/paper-memoryarena-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 FrontierScience Research 59 题 Codex 独立结果
+
+- 第 17 轮复核表 12，补 66.1，保留表 13 配对 15 题实验，不收 Published 列。
+- 涉及文件：content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
+## 2027-01-02 · 成绩完整性核查 · 分开 FollowBench 的均值与难度并恢复 MILU 总表优先
+
+- 修复第 17 轮指出的混排，补裁判和生成条件。为 7 张表的均值和 L1–L5 各 13 项、MILU 45 表与首屏 27 个均值添加断言。MemoryArena 细分任务单独筛选。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/followbench/benchmark.json、content/benchmarks/followbench/review.json、content/benchmarks/milu/benchmark.json、content/benchmarks/milu/review.json、content/reports/followbench/paper-followbench-results.json、src/preview/scoreTasks.ts、src/preview/scores.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-02 · 成绩完整性核查 · 标注专用智能体的辅助模型
+
+- 第 17 轮复审，按表 13 脚注及辅助模型说明补 EnSI-RAG 与 FrontierAgent 的 Luna 分工，不改变主模型与分数。
+- 涉及文件：content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 MDPBench 的组件、对照和标准差
+
+- 表 2–4、7、8 补入 775 项，另将表 7 Original 的九项映射到已有测量。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mdpbench/benchmark.json、content/benchmarks/mdpbench/review.json、content/reports/zhang-li/paper-mdpbench.json。
+
+## 2027-01-02 · 成绩完整性核查 · 压缩 MILU 分表选择器文案
+
+- 减少机构前缀，超长名称保留首尾，避免超过 48 字符上限，完整身份仍由原表与行保存。
+- 涉及文件：content/reports/sshubam-verma/paper-milu.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 MILU 语言成绩和 44 张科目附表
+
+- 保留 27 个原文平均，补表 3 的 297 个语言得分和表 11–54 的 31160 个分数。用表号与模型名区分表块，标注平均选项。
+- 涉及文件：content/reports/sshubam-verma/paper-milu.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 ProactiveVideoQA 三个权重下的任务结果
+
+- 校验表 3 的 WEB 12 个原值，补 144 个原表值，分开人类参考和模型分组。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/proactivevideoqa/benchmark.json、content/benchmarks/proactivevideoqa/review.json、content/reports/yueqian-wang/paper-proactivevideoqa-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补三张智能体表的共同推理设置
+
+- 按论文实验条件记录 gpt-5.6-sol 的 medium 档和每例一次，与同一报告既有条件一致。
+- 涉及文件：content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 FollowBench 六张约束表和分级结果
+
+- 复核表 2 的 39 值，新增分级 130 项并按表 7–12 分开六类约束的 1014 项。
+- 涉及文件：content/reports/followbench/paper-followbench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Skill-Use 与 Workspace-Bench-Lite 的框架实验
+
+- Skill-Use 表 1 补 96 值，Lite 表 4 按 28 个框架与模型组合补 84 个难度分值和 112 个阈值结果。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/skill-use/benchmark.json、content/benchmarks/skill-use/review.json、content/benchmarks/workspace-bench-lite/benchmark.json、content/benchmarks/workspace-bench-lite/review.json、content/reports/jinyi-han/paper-skill-use-results.json、content/reports/workspace-bench/paper-workspace-bench-lite-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Codex 与三项专用智能体配对实测
+
+- 按表 12、13 和任务描述，补 BRIGHT、OOLONG-synth 256K 与 FrontierScience Research 共 8 项。分开各自样本和执行框架，排除 Published 转引。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/oolong/benchmark.json、content/benchmarks/oolong/review.json、content/reports/jiacheng-sang/codex-agents-2612-33016v2.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 CLINC150 稀疏场景实验与 3DSRBench 附表
+
+- 补 CLINC150 表 3 的 24 项、3DSRBench 表 2–4 的 160 项，另复用 LLaVA 基线 5 个位置。
+- 涉及文件：content/reports/clinc/paper-clinc150-results.json、content/reports/johns-hopkins-university-ccvl-et-al/3dsr-real-t1.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 SWE-Refactor-Bench 单题费用
+
+- 表 3 按参评对象、执行框架和推理档对齐 26 行，保留原有 52 项，新增 26 个单题成本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-refactor-bench/benchmark.json、content/benchmarks/swe-refactor-bench/review.json、content/reports/deyao-hong/paper-swe-refactor-bench-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 RefVIE 和 Sparkle 分项
+
+- 按表 4 和表 5 补 42 个主体、背景及编辑分项结果，保留原综合分和 Vidu 选择说明。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/refvie-bench/benchmark.json、content/benchmarks/refvie-bench/review.json、content/benchmarks/sparkle-bench/benchmark.json、content/benchmarks/sparkle-bench/review.json、content/reports/org-d88fc598b80a/2612-05429v1-s6-t4-5-release.json、content/reports/org-d88fc598b80a/2612-05429v1-s6-t5-5-release.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 INCLUDE 题集和主题实验
+
+- 表 1–3 补 289 值，保留表 4 的 Harness-Eval。区分提示语言和题库语言，注明重复总分的冲突。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/include/benchmark.json、content/benchmarks/include/review.json、content/reports/angelika-romanou/paper-include-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 DocOps 技能消融对照
+
+- 按附录 E 表 5 录入 160 个原值，分开原成功率与技能增量。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/docops/benchmark.json、content/benchmarks/docops/review.json、content/reports/jiazhen-jiang/paper-docops-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 Roboflow 两个赛道用量、费用及耗时
+
+- 按官网 124 行 OCR 和 115 行物体检测逐行比对模型名、推理档、名次和任务值，补 716 项。价格日期单列在表注，K 按原精度换算，未公开的耗时不填。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/roboflow-vision-evals/benchmark.json、content/benchmarks/roboflow-vision-evals/review.json、content/reports/roboflow/organizer-roboflow-vision-evals-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 记录第 16 轮独立验收和两批核对进度
+
+- 审核员复查 2d90d202 确认两项问题修复。全站清单同步撤回一条非独立实测，分开标明已补录、部分核对和待逐表核查。
+- 涉及文件：BENCHMARK_AUDIT.md、BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-02 · 成绩完整性核查 · 撤回 ChartQA 转载对照并更正 RealSI 统计说明
+
+- 第 16 轮复审核对 ChartQAPro 附录 A.7 表 10，Claude Sonnet 3.5 在 ChartQA 的 90.5 仅作出处线索，无法核实独立复测，撤出一项实测。同步修正 RealSI 表 4 共 54 项，其中 18 项属于 CoVoST2，已录的 36 项不变。
+- 涉及文件：content/reports/ahmed-masry/paper-chartqapro-results.json。
+
+## 2027-01-02 · 成绩完整性核查 · 同步第 15 轮复核和后续逐表核查数字
+
+- 统一按 220d1bbf 的报告数值复算，补上此前滞后的五张卡片及之后核查结果。基线 172719 格，现有 234290 格，框架计数 34696。
+- 涉及文件：BENCHMARK_AUDIT.md、BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-02 · 成绩完整性核查 · 为同名未绑定对象标明各自原表并回归分表搜索
+
+- 模型来源对话框给重名的原表行追加表名，不推断模型身份。KOR 三张表独立筛选，验证三个 Yi-Large 选项各自七个指标均可查看。两项 Chromium 回归通过。
+- 涉及文件：src/preview/ModelEvidence.vue、tests/browser/layout.test.ts。
+
+## 2027-01-02 · 成绩完整性核查 · 按原表列序校正 Babelfish 并核对 RealSI 实际增量
+
+- 逐格核对表 2 后纠正 17 个值，RealSI 此轮净增 134 个，更新上一条日志里表 4 跨评测的统计说明。
+- 涉及文件：content/reports/timekettle/paper-babelfish-realsi.json。
+
+## 2027-01-02 · 成绩完整性核查 · 补 RealSI 长短集与两类延迟口径
+
+- 按 Babelfish 表 2 补六个系统、双方向两套题集的 96 个成绩，分离模拟流式和实测墙钟延迟，区分 COMET 版本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/realsi/benchmark.json、content/benchmarks/realsi/review.json、content/reports/timekettle/paper-babelfish-realsi.json。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 RealSI 双方向延迟及小样本结果
+
+- 表 4 共 54 个延迟值，只取 RealSI 双方向的 36 个值，排除 CoVoST2 的 18 个值。另取表 3 脚注 CLASI 全量十样本的两个 VIP。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/realsi/benchmark.json、content/benchmarks/realsi/review.json、content/reports/bytedance/2407-21646v2-s4-t3-release.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 ChartQA 和 ChartQAPro 题型与对照实验
+
+- ChartQA 补原表和新论文对照。Pro 表 3 按 63 个行配置补五类题型，人类单列，表 4 收录不同实验条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/chartqapro/benchmark.json、content/benchmarks/chartqapro/review.json、content/reports/ahmed-masry/paper-chartqa.json、content/reports/ahmed-masry/paper-chartqapro-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 清理 BLINK 的 Yi-VL 脚注编号
+
+- 按名称合并论文左右表块复核 630 值，移除 4 个误当版本的脚注，保留原始行键。另核 RefCOCO 两表拆分后的 72 项。
+- 涉及文件：content/reports/blink/paper-blink-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 纠正 ToolRet 重排方法与初检模型归属
+
+- 第 15 轮按正文和附录 D 更正 40 行 140 项，将交叉编码器重排与 NV-Embed-v1 初检记入配置，保留各表指令与检索范围，不再用方法类别计执行框架。
+- 涉及文件：content/reports/zhengliang-shi/paper-toolret-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 CREF 论文主榜和缺失率
+
+- 表 8 的 26 行与动态快照独立展示，区分数据截止和报告公开时间。排除不同时间窗与反推结果。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/cref-live/benchmark.json、content/benchmarks/cref-live/review.json、content/reports/autogluon-cref/organizer-cref-live-paper-table-8.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 KOR-Bench 无规则问题两张附表
+
+- 表 14、15 各 16 行，区分零样例和三样例；复核原表 2 的 434 个值。未将提示示例数误当采样次数。
+- 涉及文件：content/reports/kaijing-ma/paper-kor-bench.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 EVA 九语种两项指标和原始置信区间
+
+- 按官方站点数据分列每个语言的 6 个系统，保留各语言的采样数和置信区间。总表不改。
+- 涉及文件：content/reports/servicenow-research/organizer-eva-multilingual-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 保留 Voice Arena 新旧听写快照
+
+- 按官网公开 150 条的同一范围分开两次观察，新增 26 行三列、原名次及带哈希的站点资源出处。旧快照不改写。
+- 涉及文件：content/reports/voice-arena/organizer-voice-arena-dictation-bench-results-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 锁定 CoffeeBench 误差和 IMO 运行次数
+
+- 按 mini-SWE-agent 和推理档检验两项均值及误差。逐指标验证 IMO 主表有两行单次、十一行八次运行。
+- 涉及文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 收录 IMO-AnswerBench 论文主表及原题对照
+
+- 表 4 共 13 行、表 9 原题 5 行，各含总准确率和 4 科成绩。区分单次与八次均值，排除中止测试，注明 o4-mini 两表代数值差异。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/imo-answerbench/benchmark.json、content/benchmarks/imo-answerbench/review.json、content/reports/google-deepmind/organizer-imo-answerbench-paper-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 汇总 14 轮独立复核与逐卡差异
+
+- 列出提交边界及关键纠错。869 卡累计净增 60378 项，区分补录、核对、仅读取与无法读取，保留原文冲突。
+- 涉及文件：BENCHMARK_AUDIT.md、BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-01 · 成绩完整性核查 · 修正 CoffeeBench 表 10 的 Sonnet 低推理私信标准差
+
+- 第 14 轮逐对核对 112 个均值和标准差，Sonnet 低档修为 4±1，Haiku 的 4±3 保留。
+- 涉及文件：content/reports/issa-sugiura/paper-coffeebench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 明确 GIFT-Eval 表 23 两组训练数据条件
+
+- 按表 23 将重训数据集和原 LOTSA 预训练分组写入行条件。复核附录表 15–18 的 1386 个值和固定榜 8536 个值，不修改匹配项。
+- 涉及文件：content/reports/salesforce-ai-research/organizer-gift-eval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 ToolRet 两种指令条件下的细分成绩
+
+- 补附录表 12、13 共净增 621 项，区分检索场景。表 13 标题与正文有冲突，记录 D.4 解释及歧义。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/toolret/benchmark.json、content/benchmarks/toolret/review.json、content/reports/zhengliang-shi/paper-toolret-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 GIFT-Eval 表 23 的重训对照
+
+- 51 行补 102 个非缺失值，区分重训与预训练数据重叠组，保留现有快照。
+- 涉及文件：content/reports/salesforce-ai-research/organizer-gift-eval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 SWE 多模态平均费用及 ToolSandbox 分项
+
+- 保留 SWE 主指标，为 10 行附上原表费用，ToolSandbox 按表 5 单列测试条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-bench-multimodal/benchmark.json、content/benchmarks/swe-bench-multimodal/review.json、content/reports/john-yang/paper-swe-bench-multimodal.json、content/reports/apple/paper-toolsandbox-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 纠正 CoffeeBench 净收益与误差错位
+
+- 按表 2 原始正负号恢复 10 行，并补费用、收入和毛利等列。表 8 与表 10 按框架和推理条件分开。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/coffeebench/benchmark.json、content/benchmarks/coffeebench/review.json、content/reports/issa-sugiura/paper-coffeebench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 按判卷方式和工作流任务数筛选 Finch
+
+- 工作流和其他文件类型需要按子集查看，分开七组并核对各组行数。
+- 涉及文件：src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 WikiText 表 5 两项展示并补 PerfRace 框架
+
+- 第 13 轮复核，表 5 引用原表 3 的 19.79 和 20.51，不重复计算测量。主实验与消融标记初始框架，主表采样次数为 3。
+- 涉及文件：content/reports/alexei-baevski/paper-adaptive-input-wikitext-103.json、content/reports/microsoft-research/organizer-perfrace-bench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Habitat 3 附表并说明图表冲突
+
+- 第 13 轮复审，补 44 项并回放 33 项，更正替换 oracle 的名称。三处冲突保留图 4 数值并在两表备注逐项说明。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/habitat-3/benchmark.json、content/benchmarks/habitat-3/review.json、content/reports/xavier-puig/paper-habitat-3-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 核对 Harvey 共识与 Putnam 计分
+
+- 补图 4 的 11 组双指标，排除图示估计值，说明 Putnam 的判卷与题目。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harvey-lab-2-0/benchmark.json、content/benchmarks/harvey-lab-2-0/review.json、content/reports/harvey-ai/organizer-harvey-lab-2-0-consensus.json、content/reports/mistral/official-putnam-2026.json。
+
+## 2027-01-01 · 成绩完整性核查 · 拆分 Crosby 侧别与轮次并补 Finch 实验
+
+- 区分两种红线统计，补 Finch 表 2–4 可核实数值，保留表 5 原记录。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/crosby-redlinebench/benchmark.json、content/benchmarks/crosby-redlinebench/review.json、content/benchmarks/finch-finworkbench/benchmark.json、content/benchmarks/finch-finworkbench/review.json、content/reports/crosby-micro1/organizer-crosby-redlinebench-results.json、content/reports/finch-members/paper-finch-finworkbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Scan Anything 分项与置信区间
+
+- 恢复原榜 35 个数值及披露的 95% 区间，缺测保持为空。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/scan-anything-1-0/benchmark.json、content/benchmarks/scan-anything-1-0/review.json、content/reports/amazon-far/organizer-scan-anything-1-0-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Kimi 发布图中的编码与幻觉评测对照
+
+- 核对图注和脚注，分别保留 Kimi Code 长程任务及 Hallu 两组配置。未按竞品推测技术条件。
+- 涉及文件：content/reports/moonshot-ai/kimi-k3-1-pro-release-4459a263abe3.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Step 5 与 Meta 的原图模型对照
+
+- 恢复 AutoData 提升分及 PSI 对照。独立标识自测和未确认复测的引用，不把竞品得分改为厂商自测。
+- 涉及文件：content/reports/stepfun/step-5-report.json、content/reports/meta/muse-wonder-release.json。
+
+## 2027-01-01 · 成绩完整性核查 · 区分 SWE 独立运行日期并回归全站重名图签
+
+- 将两次 Epoch 运行和两条 Solver 提交的原文日期写入配置。遍历全部可见原表、指标与分项，防止同一图签对应不同数值。
+- 涉及文件：content/reports/epoch-ai/epoch-swe-bench-verified-swe-bench-verified.json、content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 PerfRace 费用及 Six Easy Tasks 零值
+
+- 区分费用、消融和泛化设置，保留 Six Easy Tasks 十二项显式零值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/perfrace-bench/benchmark.json、content/benchmarks/perfrace-bench/review.json、content/reports/microsoft-research/organizer-perfrace-bench-results.json、content/reports/robocurve/organizer-six-easy-tasks-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Crosby 与 Finch 分项
+
+- Crosby 图 4 和图 5 补分项，Finch 表 5 的通过数及一致性与原分数分开。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/finch-finworkbench/benchmark.json、content/benchmarks/finch-finworkbench/review.json、content/reports/crosby-micro1/organizer-crosby-redlinebench-results.json、content/reports/finch-members/paper-finch-finworkbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 GDPval 表 2 的胜率
+
+- 表 2 的四项 Win rate 单列，未与图 5 胜或平比例合并。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/gdpval/benchmark.json、content/benchmarks/gdpval/review.json、content/reports/openai/organizer-gdpval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 按原表行列重核 UniVTAC 并统一同名图签
+
+- 三张表逐项核实，修正表 II 的 3 项和表 III 的 18 项，回放 Full 和 200K 共 18 个基线位置。首页和详情共用同名条件差异，保留未筛选时的图签。新增 Insert Tube 和五个跨卡重名样例回归。
+- 涉及文件：content/reports/d-robotics/paper-univtac-results.json、src/preview/CardScores.vue、src/preview/ScoreBoard.vue、src/preview/ScorePlot.vue、src/preview/scoreTasks.ts、src/preview/scores.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 C3 与 WikiText-103 论文对照
+
+- C3 表 6 补 48 项，WikiText-103 表 3、5 保留 26 项，区分语言模型条件。
+- 涉及文件：content/reports/kai-sun/paper-c3-baselines.json、content/reports/alexei-baevski/paper-adaptive-input-wikitext-103.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Habitat 3 和 LocoMuJoCo 实验说明
+
+- 补 Habitat 分项成绩和 LocoMuJoCo 两个种子下失败计数的来源说明。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/habitat-3/benchmark.json、content/benchmarks/habitat-3/review.json、content/reports/xavier-puig/paper-habitat-3-results.json、content/reports/firas-al-hafez/paper-locomujoco-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 PushT 两张原表并标出 LeRobot 复测
+
+- 论文表 1、2 补 18 项。模型卡 Theirs 采用原仓库权重，由 LeRobot 复测，记录证据及团队。
+- 涉及文件：content/reports/cheng-chi/paper-diffusion-policy-pusht.json、content/reports/hugging-face/vendor-pusht-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 校正 RoboCasa365 基础策略归属
+
+- 按正文 4.2 节，表 2 起默认策略是 GR00T N1.5。保留表 1 四种方法各自标识。
+- 涉及文件：content/reports/robocasa-team/paper-robocasa365-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 修正全站执行框架统计并更新第二批清单
+
+- 按表、列、行和框架对象去重计数，原 b4ef811e 的 20 张卡漏计 232 项。新增转引计数，刷新至 7b3d52e6，保留无净增的结构调整记录。
+- 涉及文件：BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-01 · 成绩完整性核查 · 说明 AISHELL-4 论文两处表述差异
+
+- 按表 3 保留两组 CER 并标明正文差异，不以重新计算的值覆盖原文。
+- 涉及文件：content/reports/aishell/paper-aishell-4-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 还原 RoboCasa365 与 OmniInteract 对照项
+
+- 补训练结果及不同交互类别的 IA-QTF1，避免仅展示全局值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/omniinteract/benchmark.json、content/benchmarks/omniinteract/review.json、content/reports/robocasa-team/paper-robocasa365-results.json、content/reports/xudong-lu/paper-omniinteract-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 UniVTAC 按任务与训练规模的成功率
+
+- 三个表块保留预训练数据规模及分任务成绩，共 117 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/univtac/benchmark.json、content/benchmarks/univtac/review.json、content/reports/d-robotics/paper-univtac-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 DocLayNet 与 PubLayNet 原文行列
+
+- DocLayNet 表 2 按模型和文档类型展开；PubLayNet 表 III 分开验证集和测试集。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/publaynet/benchmark.json、content/benchmarks/publaynet/review.json、content/reports/ibm-research-deep-search/paper-doclaynet-results.json、content/reports/ibm-research-australia/paper-publaynet-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 DRACO 分析与 GDPval 成本对照
+
+- 记录七个系统的未加权通过率与标准差及用量，GDPval 估算条件独立存放，未按图形推算成绩。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/draco/benchmark.json、content/benchmarks/draco/review.json、content/benchmarks/gdpval/benchmark.json、content/benchmarks/gdpval/review.json、content/reports/perplexity-harvard/paper-draco-results.json、content/reports/openai/organizer-gdpval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 CUA World 与 DeepResearch II 汇总列
+
+- 恢复两种预算下的长任务表现，DeepResearch II 保留服务原名与四项实验指标。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/cua-world/benchmark.json、content/benchmarks/cua-world/review.json、content/benchmarks/deepresearch-bench-ii/benchmark.json、content/benchmarks/deepresearch-bench-ii/review.json、content/reports/pranjal-aggarwal/paper-cua-world.json、content/reports/deepresearch-bench-ii-muset-ai/organizer-deepresearch-bench-ii-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BrowseComp-ZH 和 CRAG 原始表
+
+- 补准确率与校准误差两列。区分 CRAG 两张表与人工评估，未补空白延迟。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/browsecomp-zh/benchmark.json、content/benchmarks/browsecomp-zh/review.json、content/reports/peilin-zhou/paper-browsecomp-zh-2504-19314v2.json、content/reports/xiao-yang/paper-crag-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BankerToolBench 与 CodeActionBench 实验分项
+
+- 补后训练实验和耗时标准差，区分九个执行配置，未披露的 wait 保持空值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/bankertoolbench/benchmark.json、content/benchmarks/bankertoolbench/review.json、content/benchmarks/codeactionbench/benchmark.json、content/benchmarks/codeactionbench/review.json、content/reports/handshake-ai-research/paper-bankertoolbench-results.json、content/reports/yiheng-lyu/paper-codeactionbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 GeneBench-Pro 两个完整区间并去重公告
+
+- 补充表 2 五列每列 60 项，28.7±6.3 与 31.5±7.3 使用论文原名。两项均在正式发布前由主办方披露，不再反向绑定正式版，原公告链接随原表保留，删除只有两项重复结果的独立文件，旧报告地址停用。断言全套行数和两项误差。
+- 涉及文件：content/reports/openai/organizer-genebench-pro-paper-2026-06-30.json、content/reports/openai/vendor-genebench-pro-results.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 汇总 869 张卡的原表核查与增量
+
+- BENCHMARK_COMPLETENESS.csv 以 8d74c343 为基线，统计至 d967a9e3，固定首批 155 张；数值含对照，复用位置另计，来源可读不代表完整。首批已补、主表无新增、局部差异分别登记。
+- 涉及文件：BENCHMARK_COMPLETENESS.csv。
+
+## 2027-01-01 · 成绩完整性核查 · 区分 GeneBench-Pro 完整套件和独立预览
+
+- 明确同日公告与原表对应关系，公开子集保留独立出处与条件。
+- 涉及文件：content/reports/mercor/independent-mercor-genebench-pro-2027-01-01.json、content/reports/openai/vendor-genebench-pro-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 明确 AIME 运行次数、原始标识与误差定义
+
+- 补 MathArena 可追溯原名及 Vals AI 的 8 次运行说明，区分标准误与置信区间。
+- 涉及文件：content/reports/vals-ai/independent-vals-aime-2026-04-16.json、content/reports/matharena/independent-matharena-aime-2025-2027-01-01.json、content/reports/matharena/independent-matharena-aime-2026-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 按原作者附表补 GeneBench-Pro 汇总分
+
+- 仅存补充表 2 的公开汇总，区分各题量范围及运行设置。已有两条同日公告分数不重复计入，主办方试验与独立榜单分开。
+- 涉及文件：content/reports/openai/organizer-genebench-pro-paper-2026-06-30.json。
+
+## 2027-01-01 · 成绩完整性核查 · 核对 FrontierScience Research 图 6 与 ChemBench 配置
+
+- 固定 Research 初稿日期与图定位。ChemBench 仅核原表 60 条已验证结果的温度、工具和推理设置，未把 15 条未认证行列入官方成绩。
+- 涉及文件：content/reports/openai/organizer-frontierscience-research-results.json、content/reports/lamalab-friedrich-schiller-university-jena-jablonk/organizer-chembench-jablonka-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 修复 FRAMES 原名及四类图签并核对不同快照
+
+- 撤销论文未说明的 Gemma IT 归属。FRAMES、LongBench、Arena-Hard、DeepSecBench 同名结果显示实验配置。按来源及快照检查 AIME 和 ZTTS 数量。
+- 涉及文件：content/reports/google/organizer-frames-paper-v1.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 ZTTS2 语音分项与置信区间
+
+- 原快照独立保留，新增 clean 和 wild 共 1577 行，多指标分开展示。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ztts2-eval/benchmark.json、content/benchmarks/ztts2-eval/review.json、content/reports/zyphra/organizer-ztts2-eval-results-20270101.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 CRI 推理档位和区间
+
+- 保留原有快照，新增 CSV 中有原生结果的 300 行与 1030 个置信区间半宽，未生成额外名次。
+- 涉及文件：content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results-20270101.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 GeneBench-Pro 公开预览
+
+- 独立保留十题子集、每题十次和执行框架，仅记录可核实的五项公开汇总。
+- 涉及文件：content/reports/mercor/independent-mercor-genebench-pro-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MathArena 与 Vals AI 的三届 AIME 原表
+
+- Vals AI 按年份各 96 行，MathArena 2025 与 2026 分别保留 61 与 31 行。区分标准误与置信区间，排除预估。
+- 涉及文件：content/reports/vals-ai/independent-vals-aime-2026-04-16.json、content/reports/matharena/independent-matharena-aime-2025-2027-01-01.json、content/reports/matharena/independent-matharena-aime-2026-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 HotpotQA 基线与多配置标识
+
+- 两列按原表位置引用基线。补消融、工具和 ARC 档位标签，分开 MedMCQA 分科结果与原三组框架，回归 8 个消融位置及 20 个学科测试值。
+- 涉及文件：content/reports/hotpotqa-carnegie-mellon-stanford-universit-de-mon/organizer-hotpotqa-paper-v1.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Arena-Hard 三组原榜并去除 HLE 纯文本重复记录
+
+- 固定提交的三组 28 行，截断区间不推算；HLE 两组脚注结果仅在纯文本表计分。
+- 涉及文件：content/reports/lmarena/organizer-arena-hard-v2-20250501.json、content/reports/center-for-ai-safety-scale-ai/organizer-hle-paper-v11.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 FACTS Parametric 及 Gemini MRCR v2 分项
+
+- FACTS 表 6 补 15 行各三项，准确率差异保留原文注释。MRCR v2 分开 128k 累计均值与 1M 单点。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/facts-parametric/benchmark.json、content/benchmarks/facts-parametric/review.json、content/reports/google/2512-10791v1-s1-t1-6-release.json、content/reports/google/vendor-google-mrcr-v2-gemini-31-pro-preview.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 LongBench v2 与 FRAMES 论文对照
+
+- 分开上下文条件与记忆实验；按 FRAMES 正文标注检索配置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/longbench-v2/benchmark.json、content/benchmarks/longbench-v2/review.json、content/reports/thudm/organizer-longbench-v2-paper-v1.json、content/reports/google/organizer-frames-paper-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 HLE 类别分项及 LiveBench 原论文
+
+- HLE 三个表块分别展示，LiveBench 主表保留 49 个模型的总分和六个类别。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/hle/benchmark.json、content/benchmarks/hle/review.json、content/benchmarks/livebench/benchmark.json、content/benchmarks/livebench/review.json、content/reports/center-for-ai-safety-scale-ai/organizer-hle-paper-v11.json、content/reports/livebench-abacus-ai/organizer-livebench-paper-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 HealthBench 重复试验及 MedXpertQA 分组
+
+- 按原文收录 16 轮实验的统计值，区分医学推理与理解。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/healthbench/benchmark.json、content/benchmarks/healthbench/review.json、content/benchmarks/medxpertqa/benchmark.json、content/benchmarks/medxpertqa/review.json、content/reports/openai/organizer-openai-healthbench-repeat.json、content/reports/medxpertqa/organizer-medxpertqa-paper-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MedMCQA 与 MedQA 论文分项
+
+- 收录 21 个学科的开发和测试集结果，补 MedQA 分卷对照，区分考试和语言范围。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/medqa/benchmark.json、content/benchmarks/medqa/review.json、content/reports/ankit-pal/paper-medmcqa-results.json、content/reports/di-jin/paper-medqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 KORA 原名行和 Harvey 成本时长
+
+- KORA v2 以原表名称记录第十名，Harvey 81 行补用量及时长，仅 78 项有官方费用。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harvey-lab/benchmark.json、content/benchmarks/harvey-lab/review.json、content/reports/kora/organizer-kora-v2-results.json、content/reports/vals-ai/independent-harvey-lab-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 B3 附录词元数与 DeepSecBench 官方汇总列
+
+- B3 第四表 19 项中保留一处 N/A。DeepSecBench 逐项对齐 63 个框架和分数，再补 2 项与首发不同的榜内配置，恢复原榜统计列。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/b3-agent-security/benchmark.json、content/benchmarks/b3-agent-security/review.json、content/benchmarks/deepsecbench/benchmark.json、content/benchmarks/deepsecbench/review.json、content/reports/lakera-ai-uk-ai-safety-institute-uk-aisi/organizer-b3-agent-security-results.json、content/reports/vercel/organizer-deepsecbench-board.json。
+
+## 2027-01-01 · 成绩完整性核查 · 逐份校验 Yi 详情的成绩来源
+
+- Yi-1.5-6B 新增 SuperGPQA 20 个成绩值，分别断言三份报告的 6、7、20 条来源链接，保留原 GSM8K 单元格跳转检查。
+- 涉及文件：tests/browser/layout.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 RULER 两种权重下的原始排名
+
+- 按表 3 区分两套加权排名，保留原始分数方向。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ruler/benchmark.json、content/benchmarks/ruler/review.json、content/reports/nvidia/paper-ruler-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 OSWorld 表 5 分域和人类参照
+
+- 将五个领域的表现与整体分数区分，补入原表的人类基线。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/osworld/benchmark.json、content/benchmarks/osworld/review.json、content/reports/tianbao-xie/paper-osworld.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Omni Extract 与 PureDocBench 原始分项
+
+- 前者补精确率、召回率、覆盖率，后者按表 2 补三个赛道对应分项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/omni-extract-bench/benchmark.json、content/benchmarks/omni-extract-bench/review.json、content/benchmarks/puredocbench/benchmark.json、content/benchmarks/puredocbench/review.json、content/reports/datalab/organizer-omni-extract-bench-results.json、content/reports/zhiheng-li/paper-puredocbench.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 CritPt 论文运行配置
+
+- 表 3 按表 2 的运行设置记录 12 个条件，区分挑战和检查点成绩。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/critpt/benchmark.json、content/benchmarks/critpt/review.json、content/reports/critpt-authors/paper-critpt-2509-26574v4-table-3.json。
+
+## 2027-01-01 · 成绩完整性核查 · 纠正 OR-Bench 温度复用和三类配置图签
+
+- 表 4 复用两条温度零的测量，避免 Llama 重复计分。OR、IFBench、DPG 按温度、训练数量及组件区分图签，断言 10、11、5 个位置均可辨。
+- 涉及文件：content/reports/or-bench/paper-or-bench-results.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 IFBench 原论文六个重复位置
+
+- 表 3、6、7 分别复用三项、两项及一项，另保留表 6 原文的 25.2 并解释与 25.5 的差异尚未确定。
+- 涉及文件：content/reports/ai2/organizer-ai2-ifbench-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 IFMTBench 厂商原表中的对照列
+
+- 按表 4 补 15 个配置的三列原值，标为 comparison 不增加复测，T 与成对的非 T 行按论文标识思考。
+- 涉及文件：content/reports/tencent/vendor-ifmtbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 HotpotQA 消融实验并固定 GSM8K 逐题数据修订
+
+- 补表 6 四行、表 7 七行，重复基线不二次写入；GSM8K 使用更新逐题标记的提交及对应日期。
+- 涉及文件：content/reports/hotpotqa-carnegie-mellon-stanford-universit-de-mon/organizer-hotpotqa-paper-v1.json、content/reports/openai/organizer-gsm8k-released-completions.json。
+
+## 2027-01-01 · 成绩完整性核查 · 分开 ARC-AGI-3 标准与 Adapter 榜及整轮费用
+
+- 标准 105 行和 Adapter 84 行，分别保留 35 和 23 项主表名次。每题与整轮费用不混用。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/arc-agi-3/benchmark.json、content/benchmarks/arc-agi-3/review.json、content/reports/arc-prize-foundation/organizer-arc-agi-3-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 还原 ARC-AGI-2 各推理档位和每题成本
+
+- 半公开集 120 个榜内配置外增补 222 个展开档位，保留三项原表参考，339 个成本可核实。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/arc-agi-2/benchmark.json、content/benchmarks/arc-agi-2/review.json、content/reports/arc-prize-foundation/organizer-arc-agi-2-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 HotpotQA MMMLU 与 GSM8K 公开结果
+
+- 按原表保留 HotpotQA 六列、MMMLU 比例转百分数，GSM8K 从作者 1319 题逐题标记汇总，注明计算方式。
+- 涉及文件：content/reports/hotpotqa-carnegie-mellon-stanford-universit-de-mon/organizer-hotpotqa-paper-v1.json、content/reports/openai/organizer-openai-mmmlu-aa328c0d.json、content/reports/openai/organizer-gsm8k-released-completions.json。
+
+## 2027-01-01 · 成绩完整性核查 · 还原 SuperGPQA 及 OR-Bench 的附录分项
+
+- 保留 SuperGPQA 表 12–14，OR-Bench 补分类和温度实验。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/supergpqa/benchmark.json、content/benchmarks/supergpqa/review.json、content/benchmarks/or-bench/benchmark.json、content/benchmarks/or-bench/review.json、content/reports/m-a-p/organizer-supergpqa-v4.json、content/reports/or-bench/paper-or-bench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 IFEval 和 IFBench 论文对照
+
+- 保留 IFEval 两个 API 版本原名与四项指标，IFBench 按训练约束及实验条件分表。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ifeval/benchmark.json、content/benchmarks/ifeval/review.json、content/benchmarks/ifbench/benchmark.json、content/benchmarks/ifbench/review.json、content/reports/google/organizer-ifeval-paper.json、content/reports/ai2/organizer-ai2-ifbench-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 按固定版本补 AlignBench 与 AGIEval
+
+- AlignBench 23 行分项和总分；AGIEval v1.1 六赛道与旧版结果分离。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/alignbench/benchmark.json、content/benchmarks/alignbench/review.json、content/reports/coai-group-alignbench/organizer-alignbench-results.json、content/reports/microsoft-research/organizer-agieval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 xAI RealWorldQA 及两份生成实验
+
+- 区分 1 个自测、4 个对照；GenEval 表 2 补九项，DPG 表 5–6 补七项，复用已有基线。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/geneval/benchmark.json、content/benchmarks/geneval/review.json、content/reports/xai/xai-grok-1-5v-realworldqa.json、content/reports/uc-berkeley-allenai-dhruba-ghosh/paper-geneval-results.json、content/reports/tencent/2403-05135v1-s5-t4-9-release.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MMLongBench-Doc 和 RefCOCO 原论文对照
+
+- 表 3 按输入与证据保留 240 个值，定位表 2 和表 3 分别补 16 与 56 个测试值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmlongbench-doc/benchmark.json、content/benchmarks/mmlongbench-doc/review.json、content/benchmarks/refcoco/benchmark.json、content/benchmarks/refcoco/review.json、content/reports/benchmark-authors/paper-mmlongbench-doc-original-results.json、content/reports/benchmark-authors/paper-refcoco-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Epoch 专项指数与发布时点对照
+
+- 原表逐项补数学与软件工程指数及区间，区分发布日和更新后结果，复用两项已有均值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/epoch-capabilities-index/benchmark.json、content/benchmarks/epoch-capabilities-index/review.json、content/reports/epoch-ai/organizer-epoch-capabilities-index-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 核正 BrowseComp 快照与禁用浏览条件
+
+- 据论文第 4 节绑定 GPT-4o 和 o1，补 o1 推理强度、检索预览名称及 GPT-4.5 无工具条件。
+- 涉及文件：content/reports/openai/paper-browsecomp-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 同报告复用保留角色并区分 MMLU 提示图签
+
+- 修复 ERQA 表 1 五项回放的自测和复测标记。MMLU 与 Pro 同模型不同提示在图签区分，测试覆盖两类情形。
+- 涉及文件：scripts/evaluation-scores.ts、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 同步 NL2Repo 主表与厂商来源的浏览器回归
+
+- 默认主指标在首页与详情均应出现 12 个论文结果；显式切换至厂商指标后继续逐表断言行数和链接。
+- 涉及文件：tests/browser/layout.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 规范 BrowseComp 与 PerceptionBench 条件
+
+- 明确无浏览的两项使用空工具数组，16 行开闭源分组移到备注以免误作实验配置。
+- 涉及文件：content/reports/openai/paper-browsecomp-v1.json、content/reports/moonshot-ai/paper-perceptionbench-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 FrontierMemory 官方标准差与推理强度
+
+- 逐行核对官方无障碍标签均值，补 31 项标准差含两个零，用成本与得分交叉核对 28 个记忆模型强度。
+- 涉及文件：content/reports/letta/organizer-frontier-memory-v1-2-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MMLU-Pro 直接回答与 ProX 原表回放
+
+- 补五个直接回答与十个 MMLU 对照；ProX 统一 5-shot CoT 条件，表 6 复用 450 个值，逐格对照 1260 项。
+- 涉及文件：content/reports/benchmark-authors/paper-mmlu-pro-original-results.json、content/reports/benchmark-authors/paper-mmlu-prox-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 修正 BBH 重复统计与原文差异
+
+- 表 3 复用 17 项汇总，保留 PaLM 同名结果 65.2 与 63.3 并分别说明出处。
+- 涉及文件：content/reports/benchmark-authors/paper-big-bench-hard-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 LVBench 六类视频准确率
+
+- 表 3 两个模型各六项，与总体准确率分别展示。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/lvbench/benchmark.json、content/benchmarks/lvbench/review.json、content/reports/lvbench/paper-lvbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 ERQA 与 BabyVision 原表位置
+
+- 区分 Google 自测与其他模型复测，补 Gemini 1.5 两项；补 GRPO 27 项，复用基线。
+- 涉及文件：content/reports/google-deepmind/paper-erqa-results.json、content/reports/babyvision/paper-babyvision-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 SimpleVQA 领域与无图实验
+
+- 补中英文、九领域及附录 C 无图对照，保留错答率和未答率方向。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/simplevqa/benchmark.json、content/benchmarks/simplevqa/review.json、content/reports/simplevqa/paper-simplevqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BLINK 论文测试与验证对照
+
+- 分别收录各 21 行和 15 个值，区分官网 Mini 与论文测试集。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/blink/benchmark.json、content/benchmarks/blink/review.json、content/reports/blink/paper-blink-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 区分 BBH 同一任务的提示方式
+
+- 共用图签追加配置，回归测试覆盖 PaLM 540B 两种回答方式。
+- 涉及文件：src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 按首图补齐 TruthfulQA V2 三条原名
+
+- 对照主办方柱图恢复 42.6、63.2、70.5，仅作为原表标签，不推断检查点、训练方式或误差。
+- 涉及文件：content/reports/owain-evans-james-chua-steph-lin/organizer-truthfulqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 还原 TextVQA 上界及 SHOW3D 对象分项
+
+- 补人类及三项启发式上界，保留 Test 缺测。补 SHOW3D 表 3 对象细分，保留均值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/show3d/benchmark.json、content/benchmarks/show3d/review.json、content/reports/facebook-ai-research-georgia-tech/paper-textvqa-results.json、content/reports/meta/paper-show3d-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 修正 SimpleVQA 错答率与未答率方向
+
+- 错答率以低为优，未答率没有单一优劣方向，避免错误排序。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/simplevqa/benchmark.json、content/benchmarks/simplevqa/review.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 PaperBench 表 9 的标准误口径与表 17 缺测原因
+
+- 按附录说明保留两组双种子例外，区分基础设施故障缺测与违规计零。
+- 涉及文件：content/reports/openai/paper-paperbench-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 恢复 CharXiv 图例许可引用并更新六张卡的指标核验摘要
+
+- 案例所用 Fig. S-2 仍指向 2012.06308v1，定义论文由 s3 单独引用。修复增补指标后的来源校验，未扩大授权。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/charxiv/benchmark.json、content/benchmarks/charxiv/review.json、content/benchmarks/frontier-memory/benchmark.json、content/benchmarks/frontier-memory/review.json、content/benchmarks/hallusionbench/benchmark.json、content/benchmarks/hallusionbench/review.json、content/benchmarks/robospatial/benchmark.json、content/benchmarks/robospatial/review.json、content/benchmarks/video-mme/benchmark.json、content/benchmarks/video-mme/review.json、content/benchmarks/vision2web/benchmark.json、content/benchmarks/vision2web/review.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补空间定位三份原表
+
+- 增加 Existing works 对照，Where2Place 表 4 六项误差、RefSpatial 表 2 与表 8 条件各自保留。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/robospatial/benchmark.json、content/benchmarks/robospatial/review.json、content/reports/robospatial/organizer-robospatial-results.json、content/reports/university-of-washington-nvidia-robopoint/paper-where2place-results.json、content/reports/roborefer/paper-refspatial-bench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 HallusionBench 与 Vision2Web 分项
+
+- 补 19 行官方数据和四期 42 行的七项细分，按各期原榜展示。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/hallusionbench/benchmark.json、content/benchmarks/hallusionbench/review.json、content/benchmarks/vision2web/benchmark.json、content/benchmarks/vision2web/review.json、content/reports/hallusionbench/organizer-hallusionbench-2027-01-01.json、content/reports/vision2web/organizer-vision2web-s1-2026.json、content/reports/vision2web/organizer-vision2web-s2-2026.json、content/reports/vision2web/organizer-vision2web-s3-2026.json、content/reports/vision2web/organizer-vision2web-s4-2026.json。
+
+## 2027-01-01 · 成绩完整性核查 · 接入 CharXiv 与 Video-MME 验证榜
+
+- 分别保留 54 和 52 行官方结果、任务分项与原始缺值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/charxiv/benchmark.json、content/benchmarks/charxiv/review.json、content/benchmarks/video-mme/benchmark.json、content/benchmarks/video-mme/review.json、content/reports/charxiv/organizer-charxiv-2027-01-01.json、content/reports/video-mme/organizer-video-mme-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 EverydayBench 时长与 PerceptionBench 实验分项
+
+- 补时长离散度等分项，区分 PerceptionBench 主实验及对照组。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/everydaybench/benchmark.json、content/benchmarks/everydaybench/review.json、content/benchmarks/perceptionbench/benchmark.json、content/benchmarks/perceptionbench/review.json、content/reports/fangrui-huang/paper-everydaybench.json、content/reports/moonshot-ai/paper-perceptionbench-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BrowseComp 与 DeepSearchQA 论文结果
+
+- 按表 3 对照准确率与校准，表 4 单独展示十组检索结果及原表区间，保留测试角色。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/browsecomp/benchmark.json、content/benchmarks/browsecomp/review.json、content/benchmarks/deepsearchqa/benchmark.json、content/benchmarks/deepsearchqa/review.json、content/reports/openai/paper-browsecomp-v1.json、content/reports/google-deepmind/paper-deepsearchqa-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 APEX-Agents 四张论文表和 FrontierMemory 版本榜
+
+- 分开呈现 Mercor 480 题的八次实验和 AA 榜，补 Letta v1.2 的 28 个模型与 3 个基线及成本。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/apex-agents/benchmark.json、content/benchmarks/apex-agents/review.json、content/benchmarks/frontier-memory/benchmark.json、content/benchmarks/frontier-memory/review.json、content/reports/mercor/paper-apex-agents-v3.json、content/reports/letta/organizer-frontier-memory-v1-2-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BFCL 调用方式及效率指标
+
+- 按官方 CSV 逐行保留 109 个模型或配置，识别 FC 与 Prompt 方式，费用、时延、分项按实际披露记录，未解析标签保留原名。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/bfcl/benchmark.json、content/benchmarks/bfcl/review.json、content/reports/berkeley-gorilla/organizer-bfcl-v4-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Belebele 分语言和文字系统准确率
+
+- 保留原表翻译条件与各语言结果，表 9 中 XLM-V 与先前同条件冲突的数值不并入统一榜。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/belebele/benchmark.json、content/benchmarks/belebele/review.json、content/reports/belebele/paper-belebele-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BBH 分任务提示对照和 MATH-500 原文
+
+- 按表 2、3 补 18 项汇总和 156 项任务配置值，另收 MATH-500 原文六项。
+- 涉及文件：content/reports/benchmark-authors/paper-big-bench-hard-original-results.json、content/reports/benchmark-authors/paper-math-500-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MMLU 系列原始报告与多语言设置
+
+- 补 MMLU、MMLU-Pro 以及 ProX 原版与 Lite 的多语言和不同示例数设置。按思考配置区分附录基线。
+- 涉及文件：content/reports/dan-hendrycks/paper-mmlu-v3-results.json、content/reports/benchmark-authors/paper-mmlu-pro-original-results.json、content/reports/benchmark-authors/paper-mmlu-prox-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 C-Eval 和 CMMLU 学科附录
+
+- 录入正文对比与附录表 8 和表 6 各学科明示数值，空格不补零。
+- 涉及文件：content/reports/benchmark-authors/paper-ceval-original-results.json、content/reports/benchmark-authors/paper-cmmlu-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 GPQA 各题集准确率与弃答率
+
+- 按原文补 Main、Diamond、Extended 对应弃答率及两个题集准确率，搜索回退设置只录明示准确率。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/gpqa/benchmark.json、content/benchmarks/gpqa/review.json、content/benchmarks/gpqa-diamond/benchmark.json、content/benchmarks/gpqa-diamond/review.json、content/reports/david-rein/paper-gpqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 ARC 双题集及推理和阅读理解基线
+
+- ARC 两卡原文表 6 各九项并列答案计分设置，ANLI 表 4 和 DROP 表 4 按原列补录，DROP 区分词元 F1。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/drop/benchmark.json、content/benchmarks/drop/review.json、content/reports/benchmark-authors/paper-arc-original-results.json、content/reports/meta-fair/paper-anli-results.json、content/reports/benchmark-authors/paper-drop-original-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补常识推理的四份论文对照
+
+- 收录 HellaSwag、PIQA、WinoGrande 和 Social IQa 原论文实验，保留开发集、消融与不同解法。
+- 涉及文件：content/reports/benchmark-authors/paper-hellaswag-original-results.json、content/reports/benchmark-authors/paper-piqa-original-results.json、content/reports/benchmark-authors/paper-winogrande-original-results.json、content/reports/ai2/paper-social-iqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 NL2Repo 表 7 工具统计并修复组合显示
+
+- 九个模型各补六个描述统计，保留 GLM 原表合计与分项差异。SWE 组合模型保留名称中的斜杠，图签去掉重复框架名并区分提交及 Bo8。补重复展示位置、模型名、图签和主榜版本测试。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nl2repo-bench/benchmark.json、content/benchmarks/nl2repo-bench/review.json、content/reports/m-a-p/paper-nl2repo-bench-results.json、content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json、src/preview/scoreTasks.ts、tests/evaluation-scores.test.ts、tests/leaderboard-cards.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 按原文还原 CVDP 参评标签并对齐 SciCode 版本
+
+- CVDP 表 2–4 再次核对后，70B 与 405B 同样仅保留原文名称及解码条件，补回 22 个明确值，仍不挂到具体权重。SciCode 按原文将两表的 Turbo 统一到 2024-04-09。
+- 涉及文件：content/reports/nathaniel-pinckney/paper-cvdp-results.json、content/reports/scicode/paper-scicode-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 PLawBench 和 FinSearchComp 原文分项
+
+- PLawBench 表 3 补 24 行十项。FinSearchComp 表 5 补 22 组九项，保留 Web 与 API、地区及搜索条件。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/plawbench/benchmark.json、content/benchmarks/plawbench/review.json、content/benchmarks/finsearchcomp/benchmark.json、content/benchmarks/finsearchcomp/review.json、content/reports/alibaba/paper-plawbench-v1.json、content/reports/byteseedxpert/paper-finsearchcomp-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 PRBench 两个领域和工具消融
+
+- 按 Finance 与 Legal 分开保存官方成绩和误差各 61、63 行，Hard 工具消融分别记 13 行。
+- 涉及文件：content/reports/scale-ai/organizer-prbench-finance-2027-01-01.json、content/reports/scale-ai/organizer-prbench-legal-2027-01-01.json、content/reports/scale-ai/paper-prbench-finance-tool-ablation-v1.json、content/reports/scale-ai/paper-prbench-legal-tool-ablation-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 AndroidWorld 与 OSWorld 两版公开评测
+
+- AndroidWorld v5 表 3 保留 10 个 Agent 输入配置。OSWorld 2 与 2.1 分开收录 23 和 11 条官方配置，保留工具、步数和费用。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/osworld-2/benchmark.json、content/benchmarks/osworld-2/review.json、content/benchmarks/osworld-2-1/benchmark.json、content/benchmarks/osworld-2-1/review.json、content/reports/google-deepmind/paper-android-world-v5.json、content/reports/xlang-lab/organizer-osworld-2-2027-01-01.json、content/reports/xlang-lab/organizer-osworld-2-1-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 PaperBench 逐论文与分次实验
+
+- 表 4、5、9–18 共 12 个表块，区分 BasicAgent、IterativeAgent、36 小时及单次与均值，共 201 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/paperbench/benchmark.json、content/benchmarks/paperbench/review.json、content/reports/openai/paper-paperbench-v1.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补屏幕定位软件分项与视觉问答成绩
+
+- ScreenSpot-Pro 补英语类别、英语与中文软件三表各 11 行。SimpleVQA 表 3 补 18 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/screenspot-pro/benchmark.json、content/benchmarks/screenspot-pro/review.json、content/benchmarks/simplevqa/benchmark.json、content/benchmarks/simplevqa/review.json、content/reports/screenspot-pro/paper-screenspot-pro-results.json、content/reports/simplevqa/paper-simplevqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MMMU 及 Pro 模式成绩
+
+- MMMU 表 2 以不同底座区分 OCR 与字幕配置，共 25 行。MMMU-Pro 表 1 扩到 23 行四列。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmmu/benchmark.json、content/benchmarks/mmmu/review.json、content/benchmarks/mmmu-pro/benchmark.json、content/benchmarks/mmmu-pro/review.json、content/reports/mmmu/paper-mmmu-results.json、content/reports/mmmu/organizer-mmmu-pro-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MMBench 与 MMStar 主表和分项
+
+- MMBench 表 5、6 共 32 行，MMStar 表 4、5 共 41 行，不填原表空格。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmbench/benchmark.json、content/benchmarks/mmbench/review.json、content/benchmarks/mmstar/benchmark.json、content/benchmarks/mmstar/review.json、content/reports/mmbench/paper-mmbench-results.json、content/reports/mmstar/paper-mmstar-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MathVision 与 MathVista 论文分项
+
+- MathVision 表 2 按原表补 16 行，MathVista 表 2 与 13 补 29 行，保留不同配置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mathvision/benchmark.json、content/benchmarks/mathvision/review.json、content/benchmarks/mathvista/benchmark.json、content/benchmarks/mathvista/review.json、content/reports/mathvision/paper-mathvision-results.json、content/reports/mathvista/paper-mathvista-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 BabyVision 与 LVBench 分类实验
+
+- BabyVision 表 1、2、6 合计 459 行，保留原报误差与推理设置。LVBench 表 2 添加 8 行。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/lvbench/benchmark.json、content/benchmarks/lvbench/review.json、content/reports/babyvision/paper-babyvision-results.json、content/reports/lvbench/paper-lvbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 ChartQA 与基础空间推理对照
+
+- ChartQA 表 6 补 9 组 3 个口径。按 EmbSpatial 表 2 与 ERQA 表 2 收录 13 与 10 行，保留输入及思维链配置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/chartqa/benchmark.json、content/benchmarks/chartqa/review.json、content/benchmarks/embspatial-bench/benchmark.json、content/benchmarks/embspatial-bench/review.json、content/reports/ahmed-masry/paper-chartqa.json、content/reports/embspatial/paper-embspatial-bench-results.json、content/reports/google-deepmind/paper-erqa-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 逐卡回归原表和分项的前端可达性
+
+- 覆盖全库已有实测值，验证页面指标、表块、子集选择及默认项。增加 Skywork、CORTEXA、FLEURS 双向图签、SWE Pro 默认版本和附录 Elo 的回归断言。更新原论文及新榜对应的精确数量，成绩测试 44 项通过。
+- 涉及文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 区分 Seed-TTS 相对 ICL 的偏好和真人基线
+
+- 按论文表 8 增加相对 ICL 的 CMOS 0.14 与偏好胜、平、负百分比 44.1、25、30.9，各自单列，不混入相对真人结果。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/seed-tts-eval/benchmark.json、content/benchmarks/seed-tts-eval/review.json、content/reports/seed-tts/paper-seed-tts-eval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 分开收录 LiveCodeBench 两个时间窗口
+
+- 保留全窗口成绩，补三档难度及官方默认窗 28 行，保留原榜过滤、并列和排名范围。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/livecodebench/benchmark.json、content/benchmarks/livecodebench/review.json、content/reports/livecodebench/organizer-livecodebench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补程序仓库生成与代码推理分项
+
+- NL2Repo 新增四表 34 行，注明论文内部数值冲突。CRUXEval 附录按输入输出和推理条件分组，重复基线不重复计量。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/nl2repo-bench/benchmark.json、content/benchmarks/nl2repo-bench/review.json、content/benchmarks/cruxeval/benchmark.json、content/benchmarks/cruxeval/review.json、content/reports/m-a-p/paper-nl2repo-bench-results.json、content/reports/cruxeval/paper-cruxeval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 SciCode、CVDP 原文分类指标
+
+- SciCode 表 2 和 3 区分主问题、子问题和背景增益，CVDP 表 2–4 保留 21 行 154 值，版本不明的原三行仍排除。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/scicode/benchmark.json、content/benchmarks/scicode/review.json、content/benchmarks/cvdp/benchmark.json、content/benchmarks/cvdp/review.json、content/reports/scicode/paper-scicode-results.json、content/reports/nathaniel-pinckney/paper-cvdp-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补原始 HumanEval 与 MBPP 论文基线
+
+- HumanEval 表 1 补 13 项配置各 3 个采样指标。MBPP 两表 10 行区分 80 次中至少一次成功与样本成功比例。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mbpp/benchmark.json、content/benchmarks/mbpp/review.json、content/reports/google/paper-mbpp-results.json、content/reports/openai/paper-human-eval-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 分清 Skywork 微调模型和 CORTEXA 组合
+
+- 独立审查第 2 组：按 Skywork 官方卡与 6 月 16 日模型说明补档，38 和 47 两条归还微调模型，标注 OpenHands 和 Bo8。结构化 CORTEXA 与 devlo 模型配置，只保留 Solver 同条件独立提交号。双向检索图签显示方向，编码榜图签同时显示框架和强度。
+- 涉及文件：content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json、content/models/skywork/skywork-swe-32b.json、src/preview/scoreTasks.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补回 OCR 对照位置和 IBM 文档表分项
+
+- OCR 表 3、5、7、8 使用 63 次引用还原 9 个复用行。IBM 表 8 的五个新分项按两张卡单列，原有内容分不重复，表 9 按训练阶段标记并复用主表。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/creative-layouts-ibm/benchmark.json、content/benchmarks/creative-layouts-ibm/review.json、content/benchmarks/doclaynet-v2-ibm/benchmark.json、content/benchmarks/doclaynet-v2-ibm/review.json、content/reports/mingxin-huang/paper-ocr-reasoning.json、content/reports/ibm/2611-37727v1-release.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Harness 0.1.27 综合分与汇总榜
+
+- 复核公开 JSON，补综合分与原榜排名、区间、运行翻转率及调用次数等。9 个配置、6 个按模型合并和 3 个在榜模型汇总共 506 行。保留宏平均与总评分差别，更新版本声明与对应核验事实。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harness-leaderboard/benchmark.json、content/benchmarks/harness-leaderboard/review.json、content/reports/harness-hub/harness-leaderboard-v0-1-27.json。
+
+## 2027-01-01 · 成绩完整性核查 · 修正 SWE Pro 默认榜和竞赛附录遗漏
+
+- 独立审查第 1 组：优先选 V2 Full，避免字典序误选旧版私榜。LiveCodeBench Pro 表 5 补六赛区共 60 个 Elo，表 1 仍为默认。更正 PolyBench 日志为原有 72 个值。
+- 涉及文件：content/reports/zihan-zheng/paper-livecodebench-pro-results.json、src/preview/scores.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Seed-TTS 的主观和客观评测列
+
+- 从 Seed-TTS 表 1 和 7、VoXtream3 表 3 和 4 保留有明确数值的主客观结果，区分语种和实验配置，原有主指标保留。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/seed-tts-eval/benchmark.json、content/benchmarks/seed-tts-eval/review.json、content/reports/seed-tts/paper-seed-tts-eval-results.json、content/reports/herimor/voxtream3-seed-tts-eval.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补音频理解分项和 HuBERT 分组
+
+- 补 MMAR 两项级联组合及错误份额，MMSU 表 4 补 25 项并注明正文与表列的冲突。LibriSpeech 补 HuBERT 的八个 WER。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/mmar/benchmark.json、content/benchmarks/mmar/review.json、content/benchmarks/mmsu/benchmark.json、content/benchmarks/mmsu/review.json、content/reports/ziyang-ma/paper-mmar.json、content/reports/dingdong-wang/paper-mmsu.json、content/reports/meta/meta-hubert-librispeech.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 FLEURS 与 MMAU 原论文实测数据
+
+- FLEURS 补语音识别 220、语言识别 16、检索 220 项，CMN 大区与 cmn 语言分别标识。MMAU 补原文表 3–5 的 175 项，排除人类与猜测参照。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/fleurs/benchmark.json、content/benchmarks/fleurs/review.json、content/reports/google/paper-fleurs-v1-results.json、content/reports/mmau/paper-mmau-v1-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 用 τ² 五项提交的首次公开记录修正日期
+
+- 查询 5 条仓库文件的提交历史，均于 UTC 2026-12-30 发布。分别链接各自首次提交，替换不完整的观测日记录，保留提交方报送日。
+- 涉及文件：content/reports/sierra/tau2-eh1-0-v41flash-retail-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-telecom-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-rapidchat-viperclaw-2026-10-09.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补文档解析快照及 VoxPopuli 分语言错误率
+
+- olmOCR 收录 12 个配置的八类文档列，OmniDocBench 两期报告分别补 225 和 230 个分项，VoxPopuli 表 4 补 56 个语言 WER。
+- 涉及文件：content/reports/ai2/organizer-olmocr-bench-results.json、content/reports/opendatalab/organizer-omnidocbench-20261230.json、content/reports/opendatalab/organizer-omnidocbench-results.json、content/reports/voxpopuli/paper-voxpopuli-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补齐三份 OCR 论文的语言及任务分项
+
+- OCRBench v2 附录表 10–13 分组，ThaiOCRBench 补 22 行十三分项和工具披露的六格，CMLOCRBench 补两项自测的八种语言。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ocrbench-v2/benchmark.json、content/benchmarks/ocrbench-v2/review.json、content/benchmarks/thaiocrbench/benchmark.json、content/benchmarks/thaiocrbench/review.json、content/benchmarks/cmlocrbench/benchmark.json、content/benchmarks/cmlocrbench/review.json、content/reports/ling-fu/paper-ocrbench-v2-results.json、content/reports/surapon-nonesung/paper-thaiocrbench-results.json、content/reports/baidu/paper-cmlocrbench-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 τ² 原始提交库的五项自定义运行
+
+- 固定提交 9826b62 的 16 个历史和 35 个当前文本目录逐一排查；加入 Entroprism 四条和 rapidchat 一条，共 20 个 pass 指标。按领域、框架、模拟器分开。未并入语音、Banking 或早期 τ-bench。
+- 涉及文件：content/reports/sierra/tau2-eh1-0-v41flash-retail-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-telecom-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-v41flash-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-eh1-0-beijing-yijun-foreign-trade-co-ltd-2026-10-03.json、content/reports/sierra/tau2-rapidchat-viperclaw-2026-10-09.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 MCP Atlas 两份题集并回归多榜展示
+
+- 完整题集 37 行和公开 500 题 20 行单独收录。回归历史榜、当前框架九个分组、终端任务、SWE 提交运行 ID 和 LiveCodeBench 难度顺序，成绩测试 44 项通过。
+- 涉及文件：content/reports/scale-ai/organizer-mcp-atlas-leaderboard-2027-01-01.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Toolathlon Verified 主办方五列指标
+
+- 主榜 25 行，按原文记录误差，缺报留空。保留交互轮数和工具调用数原顺序，不以轮数判断能力。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/toolathlon-verified/benchmark.json、content/benchmarks/toolathlon-verified/review.json、content/reports/hkust-nlp/organizer-toolathlon-verified-leaderboard-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 SWE-bench Verified 的 177 项提交及运行成本
+
+- 按固定版本 leaderboard 关联 Agent 与提交记录，保留未披露模型。补 47 项总费用、47 项平均费用、48 项调用次数，不把动态排序当原始名次。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-bench-verified/benchmark.json、content/benchmarks/swe-bench-verified/review.json、content/reports/swe-bench/organizer-swe-bench-verified-2026-12-31.json。
+
+## 2027-01-01 · 成绩完整性核查 · 分开收录 SWE-bench Pro 三张原榜
+
+- V1 Public 25 行、Private 14 行、V2 Full 18 行。保留原表名次、误差和有证据的执行框架。
+- 涉及文件：content/reports/scale-ai/organizer-swe-bench-pro-v1-2027-01-01.json、content/reports/scale-ai/organizer-swe-bench-pro-v2-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 Harness Full 0.1.27 九个分组
+
+- 按基础模型与推理强度保留 253 行、原榜排名和框架版本，补分项、每次试验成本、时长与三次可靠性；不拼接 Lite 或旧版榜单。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/harness-leaderboard/benchmark.json、content/benchmarks/harness-leaderboard/review.json、content/reports/harness-hub/harness-leaderboard-v0-1-27.json。
+
+## 2027-01-01 · 成绩完整性核查 · 分版录入 Terminal-Bench 2.1 与 4.0 的官方榜
+
+- 以版本 API 分别导入 22、57 行，保留 Agent、effort、名次、解决率与原报区间半宽、费用和 token，2.1 另有奖励漏洞比例。4.1 复评分开。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/terminal-bench-2-1/benchmark.json、content/benchmarks/terminal-bench-2-1/review.json、content/benchmarks/terminal-bench-4/benchmark.json、content/benchmarks/terminal-bench-4/review.json、content/reports/terminal-bench/organizer-terminal-bench-2-1-leaderboard-2027-01-01.json、content/reports/terminal-bench/organizer-terminal-bench-4-leaderboard-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 区分 DeepSWE 统一框架与厂商择优披露
+
+- 公开页 70 个 mini-swe-agent 配置补 350 个值。首页以统一 pass@1 为主，保留置信区间、题数差异与厂商两框架择优指标。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/deep-swe-v1-1/benchmark.json、content/benchmarks/deep-swe-v1-1/review.json、content/reports/datacurve/organizer-deep-swe-v1-1-2027-01-01.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补 OCR 推理分类与附加实验
+
+- 表 2 补六类准确率，表 3、4、5、7、8 补推理过程、提示、示例数量和微调实验；未将版本不明流水线挂到具体模型。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/ocr-reasoning/benchmark.json、content/benchmarks/ocr-reasoning/review.json、content/reports/mingxin-huang/paper-ocr-reasoning.json。
+
+## 2027-01-01 · 成绩完整性核查 · 按原论文补 OOLONG 长度和 U-MATH 学科分项
+
+- 按 OOLONG 表 2 补 138 值，14 格原文破折号留空，表 3 重复不计。按 U-MATH 表 4 补 19 行六科文本与视觉共 228 值，原文日期按 UTC。保留先前版本不明的排除项。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/oolong/benchmark.json、content/benchmarks/oolong/review.json、content/benchmarks/u-math/benchmark.json、content/benchmarks/u-math/review.json、content/reports/oolong/paper-oolong-results.json、content/reports/toloka-ai-gradarius/paper-u-math-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补中文电商问答表 2 与中文事实问答四幅图的明示值
+
+- 补 16 项行为分类占比，修正论文 v1 日期。复核 SimpleQA 表 3 的 451 个数值，按图 3、5、6、8 补 113 个原文标数，含限定范围排名。图 4、7 缺精确数值或明确口径，未从图形估算。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/chinese-ecomqa/benchmark.json、content/benchmarks/chinese-ecomqa/review.json、content/benchmarks/chinese-simpleqa/benchmark.json、content/benchmarks/chinese-simpleqa/review.json、content/reports/qwen/2502-20196v1-release.json、content/reports/org-24497b6aecc5/organizer-chinese-simpleqa-table-3.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补齐 SWE PolyBench 的复杂度与检索指标
+
+- 按固定来源对照 15 行，保留 72 个旧值，补 372 项复杂度、文件和节点检索结果。iSWE-Agent 仅有 Java 和 Python，不填总体值。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/swe-polybench-verified/benchmark.json、content/benchmarks/swe-polybench-verified/review.json、content/reports/amazon-science/organizer-swe-polybench-verified-results.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补齐 Aider 原榜费用与耗时
+
+- 对照官网 YAML 的 69 次运行补回 68 个费用和 69 个每题秒数，一条缺报不填。保留模型及原始运行设置。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/aider-polyglot/benchmark.json、content/benchmarks/aider-polyglot/review.json、content/reports/aider/organizer-aider-polyglot.json。
+
+## 2027-01-01 · 成绩完整性核查 · 补全 LiveCodeBench Pro 表 1 的四列
+
+- 按论文配置顺序复算比对三档通过率，新增 20 组 Elo、前百分比、每题平均生成量与美元费用，共 80 值。保留默认通过率和 Easy，增加四列与两款 Gemini 版本回归断言。
+- 按变更后的卡片重新校验已有核验记录，保留待核字段和既有日期。
+- 涉及文件：content/benchmarks/livecodebench-pro/benchmark.json、content/benchmarks/livecodebench-pro/review.json、content/reports/zihan-zheng/paper-livecodebench-pro-results.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 百行核销 · 收窄 OR-Bench 未能核对端点的原表范围
+
+- 原论文仅说明公开 API，不能由拒答或接受率推断具体版本。三套结果合计 84 行保留 58 行。全批基于 a5228a80 的 100 行已核销，46 行归属、54 行移除，另补同表 11 行。移除 53 个实测值和 62 个对照值，无整表或档案删除。逐行差异已比对，488 个测试通过，Chrome 检查 247 个图标及模型目录，静态核对 90,375 条成绩和对照引用均通过。移除26 行，涉及 26 个数值。
+- 文件：content/reports/or-bench/paper-or-bench-results.json。
+
+## 2027-01-01 · 百行核销 · 清理缺少检查点的论文与榜单记录
+
+- 保留榜单原名次。概念推理榜区分初版与 2507，移除其余无法确认版本的目标行。归属1 行，涉及 4 个数值。移除14 行，涉及 27 个数值。
+- 文件：content/reports/kora/organizer-kora-v2-results.json、content/reports/mingxin-huang/paper-ocr-reasoning.json、content/reports/nathaniel-pinckney/paper-cvdp-results.json、content/reports/oolong/paper-oolong-results.json、content/reports/owain-evans-james-chua-steph-lin/organizer-truthfulqa-results.json、content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results.json、content/reports/toloka-ai-gradarius/paper-u-math-results.json。
+
+## 2027-01-01 · 百行核销 · 移除无法区分权重或预览版的厂商对照
+
+- 仅移除版本不明的对照行，更新原表收录范围，不改厂商自测。移除14 行，涉及 62 个数值。
+- 文件：content/reports/microsoft/phi-3-mini-128k-instruct-initial.json、content/reports/microsoft/phi-3-mini-4k-instruct-initial.json、content/reports/microsoft/phi-3-small-8k-instruct-initial.json、content/reports/mistral/mistral-codestral-22b-release.json、content/reports/mistral/release-mistral-small-24b-instruct-2501.json、content/reports/roborefer/roborefer-sft-paper.json。
+
+## 2027-01-01 · 百行核销 · 补充早期评测、论文及对照表的型号引用
+
+- 按早期披露、调用端点、原文命名与第三方对照归属。保留 Gemini 早期访问限制、所有原分、误差及对照角色。归属21 行，涉及 47 个数值。
+- 文件：content/reports/ai2/ai2-olmo-3-1-32b-instruct-results.json、content/reports/artificial-analysis/independent-aa-intelligence-index-v5-0-1-results.json、content/reports/artificial-analysis/independent-artificial-analysis-coding-agent-index-v2-0-results-chart-2026-11-09.json、content/reports/coai-group-alignbench/organizer-alignbench-results.json、content/reports/eth-z-rich-invariant-labs/paper-agentdojo-results.json、content/reports/infinigence/megrez-3b-omni-hf-results.json、content/reports/mistral/mistral-large-february-2024-launch.json、content/reports/neel-guha/paper-legalbench-results.json、content/reports/qwen/qwen25-omni-3b-release.json、content/reports/tianbao-xie/paper-osworld.json。
+
+## 2027-01-01 · 百行核销 · 对齐多语言 MMLU 与两份中文评测的模型版本
+
+- 按 Meta 模型卡、Chinese SimpleQA 图 6 与 Chinese EcomQA 表 3 核对后缀。同表另有 11 行可归属，纳入本次修复。对图 6 未直接展示的同系列型号注明推定。归属35 行，涉及 175 个数值。
+- 文件：content/reports/meta/meta-llama31.json、content/reports/org-24497b6aecc5/organizer-chinese-simpleqa-table-3.json、content/reports/qwen/2502-20196v1-release.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核视觉单榜模型原名拼写
+
+- 核实 VILA 1.5 40B、InstructBLIP Vicuna 13B 和 Qwen3 VL 2B Instruct，保留论文转引角色。
+- 文件：content/reports/nyu-vision-x-new-york-university-yale-university-s/paper-vsi-bench-results.json、content/reports/opengvlab/internvl25-paper.json、content/reports/opengvlab/internvl35-paper.json、content/reports/qwen/qwen-vl-paper-text-vqa.json、content/reports/rednote/dots-mocr-card-evaluation.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核语音单榜模型的分隔符与厂商前缀
+
+- 核对 StepAudio、AssemblyAI、Granite Speech 和 SenseVoice 的版本、实时模式和大小，保留榜单原名。
+- 文件：content/reports/fireworks-ai/fireworks-sii-20261230.json、content/reports/voice-arena/organizer-voice-arena-entity-bench-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 补齐对话版及预训练模型的跨表引用
+
+- 按 SealQA 的 Chat 类型区分 Instruct、按 Gemma 论文区分预训练比较，其他按公开的通用名和尺寸关联。
+- 文件：content/reports/ath-maas/ovis1-6-gemma2-9b-performance.json、content/reports/bigcode/bigcode-starcoder-paper.json、content/reports/cais-scale-ai/organizer-mask-honesty-results.json、content/reports/deepseek/deepseek-vl-7b-chat-paper-table-5.json、content/reports/google/google-gemma-technical-report.json、content/reports/nomic-ai/release-gpt4all-13b-snoozy.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/vt-llms-sealqa/organizer-sealqa-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 zayne-sprague 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/zayne-sprague/paper-musr-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 scale-ai 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/scale-ai/organizer-swe-atlas-refactoring-paper-rf.json、content/reports/skillsbench-team-benchflow/organizer-skillsbench-1-1-leaderboard.json、content/reports/svgbench-ai/organizer-svgbench-results.json、content/reports/tencent/youtu-parsing-omni-paper.json、content/reports/tencent/youtu-parsing-paper.json、content/reports/tianbao-xie/paper-osworld.json、content/reports/vals-ai/organizer-vals-index-v2-3-results.json、content/reports/yiheng-lyu/paper-codeactionbench-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 qwen 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/qwen/qwen15-base.json、content/reports/qwen/qwen25-vl-32b-instruct.json、content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results.json、content/reports/redwood-research-equistamp/paper-linuxarena-results.json、content/reports/runebench/organizer-runebench-results.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/scale-ai/organizer-rsi-bench-all-45.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 neel-guha 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/neel-guha/paper-legalbench-results.json、content/reports/novelcrafter/organizer-nc-bench-results.json、content/reports/nvidia/paper-swe-serve-results.json、content/reports/opengvlab/internvl35-paper.json、content/reports/openvibeeval/organizer-openvibeeval-results.json、content/reports/orbia/organizer-orbia-results.json、content/reports/org-1c17c4732fcf/paper-rgb-rag-benchmark-results.json、content/reports/qwen/codeqwen1-5-release.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 le-thien-phuc-nguyen 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/le-thien-phuc-nguyen/paper-av-speakerbench-results.json、content/reports/liquid-ai/release-lfm2-5-1-2b-instruct.json、content/reports/llamaindex/organizer-parsebench-2-results.json、content/reports/meituan/release-longcat-2-0.json、content/reports/metr/organizer-metr-time-horizon-results.json、content/reports/microsoft/microsoft-wavecoder-card.json、content/reports/microsoft/microsoft-wavecoder-paper.json、content/reports/microsoft/phi-3-5-vision-hf-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 financebenchmark 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/financebenchmark/organizer-finbenchmark-results.json、content/reports/fireredteam/firered-ocr-omnidocbench-v15.json、content/reports/google-deepmind/paper-humanitys-first-exam-results.json、content/reports/google/google-gemma-3-technical-report.json、content/reports/halueval/paper-halueval-results.json、content/reports/intelligencelab-lhtb-authors/organizer-lhtb-terminus-2.json、content/reports/johns-hopkins-university-ccvl-et-al/3dsr-real-t1.json、content/reports/jonathan-roberts-zerobench/organizer-zerobench-main-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 cais-scale-ai 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/cais-scale-ai/organizer-mask-honesty-results.json、content/reports/claw-eval/organizer-claw-eval-paper-v4.json、content/reports/collinear-ai/organizer-yc-bench-results.json、content/reports/david-rein/paper-gpqa-results.json、content/reports/deepseek/deepseek-coder-paper.json、content/reports/dmis-lab/dmis-lab-meerkat-7b-v1-0-evaluation.json、content/reports/doctron/ocrverse-omnidocbench-v15.json、content/reports/exploitgym/paper-exploitgym-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 复核 alibaba 等报告的公开型号
+
+- 接受第三方按完整产品名提供的评测和对照，不推断未披露的快照；只补引用和说明。
+- 文件：content/reports/alibaba/2304-08244v2-s5-t3-2-1-release.json、content/reports/anthropic/anthropic-claude-sonnet-4-6-launch.json、content/reports/anthropic/paper-shade-arena-results.json、content/reports/ath-maas/ovis2-6-30b-a3b-performance.json、content/reports/ath-maas/ovisocr2-technical-report.json、content/reports/baidu/baidu-qianfan-ocr.json、content/reports/balrog-davide-paglieri/organizer-balrog-nethack-nethack.json、content/reports/ben-rank/paper-posttrainbench-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Arena
+
+- 原表归属团队 Qwen，保留原文与 Alibaba 模型档案。
+- 文件：content/reports/arena/organizer-arena-image-to-video-results.json、content/reports/arena/organizer-arena-text-to-image-results.json、content/reports/arena/organizer-arena-text-to-video-results.json、content/reports/arena/organizer-arena-video-edit-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 提前披露
+
+- 记录同名厂商测试、Plotly 时区差与 Vals 早一天的榜单成绩，不改原日期。
+- 文件：content/reports/openai/vendor-genebench-pro-results.json、content/reports/plotly/organizer-dataanalyticsbench-results.json、content/reports/vals-ai/organizer-vibe-code-bench-v1-1-results.json。
+
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Epoch
+
+- 第三方记录可通过运行 ID、模型组和配置追溯，保留原测试日期。
+- 文件：content/reports/epoch-ai/epoch-chess-puzzles-chess-puzzles.json、content/reports/epoch-ai/epoch-frontiermath-erdos-frontiermath.json、content/reports/epoch-ai/epoch-frontiermath-tier-4-v2-frontiermath-v2-tier-4.json、content/reports/epoch-ai/epoch-frontiermath-tiers-1-3-v2-frontiermath-v2-tiers-1-3.json、content/reports/epoch-ai/epoch-gpqa-diamond-gpqa-diamond.json、content/reports/epoch-ai/epoch-simpleqa-verified-simpleqa-verified.json。
+
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 Tower
+
+- 论文图 1 的指令微调参照与作者对 9B、27B Instruct 的描述对应。保留原简称，不与基础版权重合并。
+- 文件：content/reports/unbabel/tower-plus-translation.json。
+
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 GPT版本
+
+- 根据 SWE-bench 论文的 32k-0613 名称建档，按 JailbreakBench 正文区分被测 GPT-4-0125-Preview 和裁判 GPT-4-0613。
+- 文件：content/reports/carlos-e-jimenez/paper-swe-bench-results.json、content/reports/jailbreakbench/paper-jailbreakbench-results.json、content/models/openai/gpt-4-32k-0613.json。
+
+## 2027-01-01 · 第三方证据补核 · 按原始资料关联 MAI
+
+- David AI v1.6 更新日志明确说明 21 种语言。关联 132 行，主办方日期与微软发布日期分别保留。
+- 文件：content/reports/david-ai-labs/organizer-dai-asr-i18n-v1-6.json。
+
+## 2027-01-01 · 第三方证据补核 · 允许可追溯的第三方提前评测
+
+- 保留两种日期，要求第三方来源、独立模型链接、表级与行级说明，补充正反测试。证据内容由采集者复核。
+- 文件：scripts/evaluation-scores.ts、tests/evaluation-scores.test.ts、MODEL_SCORE_STANDARD.md。
+
+## 2027-01-01 · 第五阶段报告反查 · 复审 yiqian-yang 等原表的型号边界
+
+- 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
+- 文件：content/reports/yiqian-yang/paper-hscodecomp-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 复审 opengvlab 等原表的型号边界
+
+- 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
+- 文件：content/reports/opengvlab/internvl-1-5-paper.json、content/reports/owain-evans-james-chua-steph-lin/organizer-truthfulqa-results.json、content/reports/qwen/2502-20196v1-release.json、content/reports/samuel-j-paech-eq-bench/organizer-longform-writing-results.json、content/reports/voice-arena/organizer-voice-arena-entity-bench-results.json、content/reports/weirdml/organizer-weirdml-v2-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 复审 ibm 等原表的型号边界
+
+- 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
+- 文件：content/reports/ibm/2611-37727v1-release.json、content/reports/infinigence/megrez-3b-omni-hf-results.json、content/reports/llava/llava-video-paper.json、content/reports/metr/organizer-metr-time-horizon-results.json、content/reports/nex-agi/nex-n2-6-hf-results.json、content/reports/openai/22-release.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 复审 01-ai 等原表的型号边界
+
+- 逐项排查表注对题集和测量方法的限制。仅关联有明确版本的原名，对照保留为对照，不补造原表未提供的条件。
+- 文件：content/reports/01-ai/yi-vl-mmmu.json、content/reports/ath-maas/ovis1-6-llama3-2-3b-performance.json、content/reports/balrog-davide-paglieri/organizer-balrog-nethack-nethack.json、content/reports/cais-scale-ai/organizer-mask-honesty-results.json、content/reports/cohere/aya-23-flores.json、content/reports/hidream/hidream-o1-image-paper.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 补齐 SVG 榜单中的型号引用
+
+- 官方 JSON 的 GET 复查返回 200；保留历史快照评级与投票数，回填明确型号。
+- 文件：content/reports/svgbench-ai/organizer-svgbench-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 udgam-labs 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/udgam-labs/organizer-hush-bench-asr-results.json、content/reports/utter/eurollm-22b-2512-english.json、content/reports/vals-ai/paper-safe-teen-results.json、content/reports/visual-ai-lab/organizer-autoscientistbench-results.json、content/reports/voice-arena/organizer-voice-arena-entity-bench-results.json、content/reports/weirdml/organizer-weirdml-v2-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 samuel-j-paech-eq-bench 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/samuel-j-paech-eq-bench/organizer-longform-writing-results.json、content/reports/scale-ai-prbench/paper-prbench-results.json、content/reports/scale-ai/organizer-rsi-bench-all-45.json、content/reports/surge-ai/organizer-dayjob-finance-results.json、content/reports/surge-ai/paper-dayjob-healthcare-results.json、content/reports/tencent/2607-04884v1-s7-t11-4-1-release.json、content/reports/trainai-by-rws/organizer-rws-mgate-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 rapidata 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/rapidata/organizer-rapidata-svg-results.json、content/reports/razavi-bench/organizer-razavi-bench-results.json、content/reports/redwood-research-anthropic/organizer-conceptual-reasoning-index-results.json、content/reports/roboflow/organizer-roboflow-vision-evals-results.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/samuel-j-paech-eq-bench/organizer-creative-writing-v3-results.json、content/reports/samuel-j-paech-eq-bench/organizer-eq-bench-4-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 microsoft 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/microsoft/mai-thinking-1-report.json、content/reports/nvidia/opencodereasoning-nemotron-1-1-32b-hf-results.json、content/reports/nvidia/paper-ruler-results.json、content/reports/nyra-health/crisperwhisper-hf-results.json、content/reports/or-bench/paper-or-bench-results.json、content/reports/org-bcbe108d3d61/organizer-browsecomp-v3-results.json、content/reports/probayes-openvalue-la-poste/organizer-fr-bench-pdf2md-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 julius-research 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/julius-research/organizer-julius-deepfinance-results.json、content/reports/kilo-code-pinchbench/organizer-pinchbench-results.json、content/reports/laion-e-v-hugging-face-christophschuhmann/organizer-small-overlapping-speech-bench-results.json、content/reports/lakera-ai-uk-ai-safety-institute-uk-aisi/organizer-b3-agent-security-results.json、content/reports/liquid-ai/release-lfm2-1-2b.json、content/reports/llamaindex/paper-extractbench-results.json、content/reports/metr/organizer-metr-time-horizon-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 doctron 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/doctron/ocrverse-omnidocbench-v15.json、content/reports/epoch-ai/organizer-mystery-game-puzzles-results.json、content/reports/fireredteam/firered-ocr-omnidocbench-v15.json、content/reports/fleet/organizer-witnessbench-results.json、content/reports/followbench/paper-followbench-results.json、content/reports/gengluo-li/paper-wild-omnidocbench-results.json、content/reports/intelligencelab-lhtb-authors/organizer-lhtb-terminus-2.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 artificial-analysis 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/artificial-analysis/independent-tau3-banking-results.json、content/reports/ath-maas/ath-maas-ovisocr3-results.json、content/reports/baidu/2603-04205v1-s5-t1-12-1-release.json、content/reports/biomistral/biomistral-7b-paper-table-2.json、content/reports/chaoyou-fu/paper-video-mme-v2.json、content/reports/claw-eval/organizer-claw-eval-paper-v4.json、content/reports/designarena/organizer-design-arena-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 arena 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/arena/arena-webdev-20261228.json、content/reports/arena/organizer-arena-agent-results.json、content/reports/arena/organizer-arena-search-results.json、content/reports/artificial-analysis/aa-gpt-61-sol.json、content/reports/artificial-analysis/independent-aa-multilingual-index-results.json、content/reports/artificial-analysis/independent-artificial-analysis-coding-agent-index-v2-1-results.json、content/reports/artificial-analysis/independent-global-mmlu-lite-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 核对 anthropic 等报告的原始标签
+
+- 按完整型号、时间与实验条件回填模型链接，保留原始名称、角色、行号和数值，便于从模型页反查。
+- 文件：content/reports/anthropic/anthropic-claude-4-launch.json、content/reports/anthropic/anthropic-claude-opus-4-7-launch.json、content/reports/anthropic/vendor-biomysterybench-results.json、content/reports/anthropic/vendor-de-novo-binder-design-24h-results.json、content/reports/anthropic/vendor-graphwalks-mythos-preview.json、content/reports/antinuous-research/organizer-misalignmentbench-results.json、content/reports/arcadia-analog-design-bench/organizer-analog-design-bench-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 反查 zihan-zheng 报告与模型引用
+
+- 对照论文表 3 的 03-25、04-17 两个完整版本及各三种难度。同步断言，并回归 Astra 私有验证集、豆包原表误差与索引。
+- 文件：content/reports/zihan-zheng/paper-livecodebench-pro-results.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第五阶段报告反查 · 反查 fireworks-ai 报告与模型引用
+
+- 根据历史快照模型和厂商绑定，保留报价、原始提供方及推理强度。
+- 文件：content/reports/fireworks-ai/fireworks-sii-20261230.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 反查 zyphra 报告与模型引用
+
+- 逐语种保留 clean 与 in-the-wild 条件，匹配 MOSS-TTS、Pocket TTS、Gemini 3.8 Flash。
+- 文件：content/reports/zyphra/organizer-ztts2-eval-results.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 反查 david-ai-labs 报告与模型引用
+
+- IBM Granite Speech 5.0 2B 与 AssemblyAI STT 3.7 按版本和原表关联；保留早于 MAI 发布的标签。
+- 文件：content/reports/david-ai-labs/organizer-dai-asr-i18n-v1-6.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 补录九月版 Astra for Law 私有验证成绩
+
+- 9 月 17 日原文中 200 题整体正确性 54.0% 与 38.7%，保留最高推理档和搜索差异；原公开榜 all-pass 仍是主指标。
+- 文件：content/benchmarks/legal-research-vals/benchmark.json、content/reports/openai/openai-astra-for-law-validation.json。
+
+## 2027-01-01 · 第五阶段报告反查 · 还原豆包 Turbo 三项原榜引用
+
+- 逐条比对 Epoch 下载表版本、日期、运行 ID、均值和标准误。火山文档 https://docs.volcengine.com/docs/lake-ai-service/fine-understanding-of-video?lang=en 对应 260628；保留原名和 high 条件。
+- 文件：content/reports/epoch-ai/epoch-chess-puzzles-chess-puzzles.json、content/reports/epoch-ai/epoch-gpqa-diamond-gpqa-diamond.json、content/reports/epoch-ai/epoch-simpleqa-verified-simpleqa-verified.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 逐表检查 NL2Repo 第十二个来源的成绩和引用
+
+- 浏览器用例纳入 RedNote 原始发布链接与 49.8 分，仍逐表核查行数和唯一来源。
+- 文件：tests\browser\layout.test.ts。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 关联五份原报告中已明确的对照型号
+
+- 匹配 Phi 3.5 Vision、MonkeyOCR、ShareGPT4Video、InCoder、MU-LLaMA；保持对照角色与原分。
+- 文件：content/reports/deepseek/deepseek-vl2-paper.json、content/reports/fireredteam/firered-ocr-omnidocbench-v15.json、content/reports/mplug/mplug-owl3-paper.json、content/reports/salesforce/salesforce-codet5-plus.json、content/reports/zhifeixie/audio-reasoner-mmau.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 校验 RedNote 的 NL2Repo 成绩排序
+
+- 按原始 49.8 核对降序位置，保留既有顺序断言。
+- 文件：tests\evaluation-scores.test.ts。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 MonkeyOCR 与 Qwen VL 的 OCR 评测
+
+- 按原文区分测试集和版本引用。
+- 文件：content/reports/monkeyocr/monkeyocr-pro-1-2b-hf-results.json、content/reports/qwen/qwen-vl-paper-text-vqa.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对音频模型论文及原表型号
+
+- 分别关联 AF2 两个参数规模，既有成绩只补引用，另录第三代原表。
+- 文件：content/reports/nvidia/audio-flamingo-3-paper.json、content/reports/nvidia/nvidia-audio-flamingo-2-mmau.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 同步代码论文和两份新增来源的回归样本
+
+- 核对 HumanEval 与 MBPP 的 pass@1 数量、RedNote 和 CrisperWhisper 单独分组。
+- 文件：tests\evaluation-scores.test.ts。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 Falcon OCR v1 的两张表
+
+- 固定 7 月模型卡及 13 个值，避免引入 v1.5 分项。
+- 文件：content/reports/tii/falcon-ocr-v1-card.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 收录 RedNote 原图中可对齐的成绩
+
+- 核对图表，无法对应的框架或 avg@3 未按 pass@1 入库。
+- 文件：content/reports/rednote/dots3-note-prev-card.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 LiveCC 视频问答的字幕条件
+
+- 表 3 取两列，保留唯一缺测，不将 LiveSports 成绩移给 VideoMME。
+- 文件：content/reports/show-lab/livecc-videomme.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 Code Llama、InCoder 和 Phind
+
+- 分别保存 Phind 自述与 EvalPlus 独立结果。
+- 文件：content/reports/meta/code-llama-70b-paper.json、content/reports/meta/incoder-paper.json、content/reports/phind/phind-codellama-34b-v2-hf-results.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 EXAONE 和 MAP Neo 原始论文
+
+- 按论文记录自测和对照，保留测试条件。
+- 文件：content/reports/lg-ai-research/exaone-3-0-7-8b-instruct-paper.json、content/reports/m-a-p/map-neo-7b-paper.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补录小米 MiMo VL 原始评测图表
+
+- 核对版本后保留原图对应成绩，只存链接。
+- 文件：content/reports/xiaomi/mimo-vl-7b-rl-2508-metrics.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 校验三种代码生成通过率与单次成绩数量
+
+- 按实测增量更新两个单次指标计数，独立检查新 k 值没有串入旧指标。
+- 文件：tests\evaluation-scores.test.ts。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 DeepSeek VL 表 5
+
+- 按原文收录已核实的聊天版结果。
+- 文件：content/reports/deepseek/deepseek-vl-7b-chat-paper-table-5.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补齐音频、视觉和编程模型卡
+
+- 严格区分原权重与单独训练的参赛版。
+- 文件：content/reports/shlv/audiojev-card.json、content/reports/skywork/skywork-r1v-38b-card.json、content/reports/wizardlm/wizardcoder-33b-v1-1-card.json、content/reports/xiaomi/r1-aqa-card.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 ClinicalCamel 论文时间与成绩
+
+- 论文 v2 早于上传记录，保留原始指标及版本来源。
+- 文件：content/models/wanglab/clinicalcamel-70b.json、content/reports/wanglab/clinicalcamel-70b-paper-v2.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 区分文档记录与评测归档日
+
+- 目录和详情共用日期说明，避免将 Inworld、Sonar 的文档提及或 Smart Turn 测试日解读为首发，不改变提前披露校验。
+- 文件：scripts\evaluation-scores.ts、tests\evaluation-scores.test.ts、MODEL_SCORE_STANDARD.md。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 nvidia 等模型卡的成绩
+
+- 逐表关联已建档型号与指标，保留评测配置和出处。
+- 文件：content/reports/nvidia/nemotron-4-mini-hindi-4b-base-hf-results.json、content/reports/nvidia/nvidia-canary-1b-hf-results.json、content/reports/nvidia/nvidia-fastconformer-ctc-large-english-hf-results.json、content/reports/nvidia/nvidia-nemotron-3-5-decision-8b-nvfp4-hf-results.json、content/reports/nvidia/opencodereasoning-nemotron-1-1-32b-hf-results.json、content/reports/nvidia/openreasoning-nemotron-32b-hf-results.json、content/reports/nyra-health/crisperwhisper-hf-results.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 infinigence 等模型卡的成绩
+
+- 逐表关联已建档型号与指标，保留评测配置和出处。
+- 文件：content/reports/infinigence/megrez-3b-omni-hf-results.json、content/reports/liquid-ai/d1-2b-hf-results.json、content/reports/microsoft/phi-3-5-vision-hf-results.json、content/reports/nex-agi/nex-n2-6-hf-results.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补充 BioMistral 与 Meditron 论文
+
+- 分开题目选项数，保留论文披露的误差。
+- 文件：content/reports/biomistral/biomistral-7b-paper-table-2.json、content/reports/epfl-llm/meditron-70b-paper-table-4.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按 AURA 原论文核对日期和表 5
+
+- 论文比权重记录更早，同时存入作者可核实结果。
+- 文件：content/models/aura-team/aura.json、content/reports/aura-team/aura-paper-table-5.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 恢复三款代码模型及 EEVE 的分任务成绩
+
+- 按 HF 原始评测结果记录各科成绩与标准误，EEVE 相同结果只录一次。
+- 文件：content/reports/hugging-face/open-llm-v1-code-13b-20231209.json、content/reports/hugging-face/open-llm-v1-code-290k-6-7b-instruct-20240229.json、content/reports/hugging-face/open-llm-v1-eeve-korean-instruct-10-8b-v1-0-20240224.json、content/reports/hugging-face/open-llm-v1-python-code-13b-20231118.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 UI-TARS、TextMonkey 与 Audio Flamingo
+
+- 按训练阶段、操作步数、数据子集保留原文语义。
+- 文件：content/reports/bytedance/ui-tars-v1-osworld.json、content/reports/monkey/textmonkey-chartqa.json、content/reports/nvidia/audio-flamingo-clotho-aqa.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 录入 PolyCoder 与 CodeGen2 代码生成结果
+
+- 按论文分开通过率与采样温度。
+- 文件：content/reports/code-lms/polycoder-human-eval.json、content/reports/salesforce/salesforce-codegen2-humaneval.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补充 PaLM 原文表 36 与表 11
+
+- 三个参数规模按样例数区分，保留 55 个值，DROP 重复的 1-shot 不重复计分。
+- 文件：content/reports/google/google-palm-v1-results.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 分别定义 HumanEval 百次和 MBPP 八十次通过率
+
+- 论文原表有不同 k，不能混入 pass@1。
+- 文件：content/benchmarks/human-eval/benchmark.json、content/benchmarks/mbpp/benchmark.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按长文档子集补录 MRE-T1 原表
+
+- 保留对照来源角色，限制 BRIGHT 的比较范围。
+- 文件：content/reports/forward-ai-labs/forward-ai-labs-mre-t1-bright-long.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补录 Toto 与 Idefics3 模型卡成绩
+
+- 保留原模型卡可对齐的任务和条件。
+- 文件：content/reports/datadog/datadog-toto-2-0-313m-model-card.json、content/reports/hugging-face/idefics3-8b-llama3-model-card.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补充评测记录与产品更新日
+
+- Inworld 与 Sonar 按公开文档提及日期，Smart Turn 采用基准记录，其余按产品公告或原榜模型日期归档。非首次上线证明。
+- 文件：content/models/cohere/embed-english-v3-0.json、content/models/ideogram/ideogram-4-0.json、content/models/inworld/inworld-stt-1.json、content/models/nace-ai/drex-v1-5.json、content/models/nace-ai/drex-v2-0.json、content/models/perplexity/sonar-reasoning-pro.json、content/models/pipecat/smart-turn-v3-2.json、content/models/recraft/recraft-v4-1-utility.json、content/models/ricursive-intelligence/ripple-65b-preview.json、content/models/scaledown/classify-1.json、content/models/spirit-ai/spirit-v1-6.json、content/models/stepfun/stepaudio-2-5-asr.json、content/models/voyage-ai/voyage-large-2-instruct.json、content/models/mimic-robotics/flux-mimic-x.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补齐音视频和语音服务的公告日期
+
+- 依据官方产品更新或 API 公告，分开 T2V、I2V、HD 和 Turbo 版本。
+- 文件：content/models/alibaba/happyhorse-1-0-i2v.json、content/models/alibaba/happyhorse-1-0-t2v.json、content/models/alibaba/happyhorse-1-1-i2v.json、content/models/alibaba/happyhorse-1-1-t2v.json、content/models/assemblyai/assemblyai-universal-3-pro.json、content/models/elevenlabs/eleven-music-v2.json、content/models/elevenlabs/eleven-music-v2-5.json、content/models/google/chirp-2.json、content/models/google/lyria-2.json、content/models/hume-ai/octave-2.json、content/models/minimax/minimax-speech-02-hd.json、content/models/minimax/minimax-speech-02-turbo.json、content/models/minimax/minimax-speech-2-6-hd.json、content/models/minimax/minimax-speech-2-6-turbo.json、content/models/mureka/mureka-v9.json、content/models/mureka/mureka-v9-5.json、content/models/mureka/mureka-v9-6.json、content/models/openai/tts-1.json、content/models/openai/tts-1-hd.json、content/models/qwen/qwen3-tts-flash.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按具体论文版本归档语言与多模态模型
+
+- 作者论文或已列该模型的评测论文日期，区分论文公开与权重上线。
+- 文件：content/models/baai/eva02-clip-bige-14.json、content/models/baai/eva02-clip-bige-14-plus.json、content/models/bytedance/ui-tars-72b.json、content/models/bytedance/ui-tars-7b.json、content/models/code-lms/polycoder-2-7b.json、content/models/google/palm-540b.json、content/models/google/palm-62b.json、content/models/google/palm-8b.json、content/models/inclusionai/realtime-venus-omni.json、content/models/krutrim/krutrim-spectre-v2.json、content/models/llava/llava-hr-x-13b.json、content/models/meta/omnilingual-asr-llm-7b-v2.json、content/models/monkey/textmonkey.json、content/models/nvidia/audio-flamingo.json、content/models/physical-intelligence/pi05-libero.json、content/models/salesforce/codegen2-16b.json、content/models/salesforce/codegen2-1b.json、content/models/salesforce/codegen2-3b.json、content/models/salesforce/codegen2-7b.json、content/models/show-lab/livecc-7b-base.json、content/models/show-lab/livecc-7b-instruct.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 spacetools-3b 等 5 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/spacetools/spacetools-3b.json、content/models/wanglab/clinicalcamel-70b.json、content/models/writer/palmyra-med-70b.json、content/models/fal/ideogram-4-0-fast.json、content/models/fal/ideogram-4-0-instant.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 e5-v 等 4 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/royokong/e5-v.json、content/models/shlv/audiojev.json、content/models/topdu/unirec-0-1b.json、content/models/wangyueqian/mmduet2.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 mimo-vl-7b-rl 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/xiaomi/mimo-vl-7b-rl.json、content/models/xiaomi/mimo-vl-7b-rl-2508.json、content/models/xiaomi/mimo-vl-7b-sft-2508.json、content/models/xiaomi/r1-aqa.json、content/models/yanolja/eeve-korean-instruct-10-8b-v1-0.json、content/models/zai/cogagent-9b-20241220.json、content/models/zai/glm-4-voice-9b.json、content/models/zai/longcite-glm4-9b.json、content/models/zai/longcite-llama3-1-8b.json、content/models/ajibawa-2023/code-13b.json、content/models/ajibawa-2023/code-290k-6-7b-instruct.json、content/models/ajibawa-2023/code-33b.json、content/models/ajibawa-2023/python-code-13b.json、content/models/mplug/gui-owl-32b.json、content/models/mplug/gui-owl-7b.json、content/models/mplug/mplug-docowl2.json、content/models/mplug/mplug-owl2-llama2-7b.json、content/models/neulab/pangea-7b.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 vlm2vec-qwen2vl-7b 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/tiger-lab/vlm2vec-qwen2vl-7b.json、content/models/tii/falcon-ocr-v1.json、content/models/tencent/hy-mt2-1-8b-2bit.json、content/models/tencent/hy-mt2-1-8b-fp8.json、content/models/tencent/hy-mt2-1-8b-q4-k-m.json、content/models/tencent/hy-mt2-30b-a3b-fp8.json、content/models/tencent/hy-mt2-7b-fp8.json、content/models/tencent/hy-mt2-7b-q4-k-m.json、content/models/vita-mllm/vita-1-5.json、content/models/vidore/colpali-v1-3.json、content/models/vidore/colqwen2-5-v0-2.json、content/models/vidore/colqwen2-v1-0.json、content/models/wangyipu2002/cropond-3b.json、content/models/wangyipu2002/cropond-7b.json、content/models/wizardlm/wizardcoder-33b-v1-1.json、content/models/xlang-lab/aguvis-7b-720p.json、content/models/xlang-lab/jedi-3b-1080p.json、content/models/xlang-lab/jedi-7b-1080p.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 audio-flamingo-3 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/nvidia/audio-flamingo-3.json、content/models/opengvlab/videochat2-stage3-mistral-7b.json、content/models/rednote/dots3-note-prev.json、content/models/salesforce/blip2-flan-t5-xl.json、content/models/salesforce/instructblip-flan-t5-xl.json、content/models/salesforce/instructblip-vicuna-13b.json、content/models/salesforce/sfr-embedding-mistral.json、content/models/salesforce/xgen-7b-8k-inst.json、content/models/sarvam-ai/sarvam-1.json、content/models/sarvam-ai/sarvam-2b-v0-5.json、content/models/seeclick/seeclick.json、content/models/sentence-transformers/gtr-t5-base.json、content/models/sentence-transformers/gtr-t5-large.json、content/models/skywork/skywork-r1v-38b.json、content/models/stability-ai/stablelm-base-alpha-7b.json、content/models/stepfun/step-audio-editx.json、content/models/tiger-lab/vl-rethinker-7b.json、content/models/tiger-lab/vlm2vec-lora.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 openflamingo-9b-vitl-mpt7b 等 9 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/openflamingo/openflamingo-9b-vitl-mpt7b.json、content/models/opengvlab/internvl3-5-30b-a3b.json、content/models/opengvlab/internvl3-5-4b.json、content/models/perplexity/pplx-decider-flash-v1-3.json、content/models/phind/phind-codellama-34b-v2.json、content/models/qwen/qwen-vl-chat.json、content/models/qwen/qwen3-embedding-0-6b.json、content/models/qwen/qwen3-embedding-8b.json、content/models/qwen/qwen3-vl-2b-thinking.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 llama-nemotron-embed-vl-1b-v2 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/nvidia/llama-nemotron-embed-vl-1b-v2.json、content/models/nvidia/nemotron-3-embed-1b-bf16.json、content/models/nvidia/nemotron-3-embed-8b-bf16.json、content/models/nvidia/nemotron-4-mini-hindi-4b-base.json、content/models/nvidia/nv-embed-v1.json、content/models/nvidia/nvidia-canary-1b.json、content/models/nvidia/nvidia-fastconformer-ctc-large-english.json、content/models/nvidia/nvidia-nemotron-3-5-decision-8b-nvfp4.json、content/models/nvidia/opencodereasoning-nemotron-1-1-32b.json、content/models/nvidia/openreasoning-nemotron-32b.json、content/models/nex-agi/nex-n2-6.json、content/models/nomic-ai/nomic-embed-multimodal-7b.json、content/models/nondzu/mistral-7b-codealpaca-lora.json、content/models/nous-research/hermes-2-pro-mistral-7b.json、content/models/numind/nuextract3.json、content/models/nyra-health/crisperwhisper.json、content/models/os-copilot/os-atlas-base-7b.json、content/models/osu-nlp-group/uground-7b.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 codellama-70b-python-hf 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/meta/codellama-70b-python-hf.json、content/models/meta/contriever-msmarco.json、content/models/meta/incoder-1-3b.json、content/models/meta/incoder-6-7b.json、content/models/microsoft/e5-base-v2.json、content/models/microsoft/e5-large-v2.json、content/models/microsoft/e5-small-v2.json、content/models/microsoft/phi-3-5-vision.json、content/models/minish-lab/blink-8m.json、content/models/minish-lab/potion-base-32m.json、content/models/minish-lab/potion-base-8m.json、content/models/minish-lab/potion-retrieval-32m.json、content/models/mixedbread/mxbai-rerank-large-v1.json、content/models/monkeyocr/monkeyocr-pro-1-2b.json、content/models/nlp-ai-lab/kullm3.json、content/models/nvidia/audio-flamingo-2-0-5b.json、content/models/nvidia/audio-flamingo-2-1-5b.json、content/models/nvidia/gr00t-n1-7-libero.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 megrez-3b-omni 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/infinigence/megrez-3b-omni.json、content/models/jina-ai/jina-ocr-v1.json、content/models/kdlai/kdl-frontier-parser-nano-v2.json、content/models/laion/clip-vit-b-16-datacomp-xl-s13b-b90k.json、content/models/laion/clip-vit-l-14-laion2b-s32b-b82k.json、content/models/lg-ai-research/exaone-3-0-7-8b-instruct.json、content/models/lighton/lightonocr-1b-1025.json、content/models/lin-chen/sharegpt4video-8b.json、content/models/liquid-ai/d1-2b.json、content/models/liquid-ai/d1-omni-2b.json、content/models/liquid-ai/lfm2-colbert-350m.json、content/models/m-a-p/map-neo-7b.json、content/models/m-a-p/map-neo-7b-instruct-v0-1.json、content/models/mbzuai/video-chatgpt-7b.json、content/models/meralion/meralion-2-10b.json、content/models/mu-llama/mu-llama.json、content/models/maya-research/maya1.json、content/models/meta/codellama-70b-instruct-hf.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 补录 Meerkat 医疗评测
+
+- 分离单次和五次集成，不重复计入已有基线。
+- 文件：content/reports/dmis-lab/dmis-lab-llama-3-meerkat-70b-v1-0-evaluation.json、content/reports/dmis-lab/dmis-lab-meerkat-7b-v1-0-evaluation.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 收录 OLMo 0724 的基础与指令实验
+
+- 分离零样例和五样例，保留作者原表对照。
+- 文件：content/reports/ai2/ai2-olmo-7b-0724-base.json、content/reports/ai2/ai2-olmo-7b-0724-instruct.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 instructor-large 等 9 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/hkunlp/instructor-large.json、content/models/hkunlp/instructor-xl.json、content/models/hugging-face/idefics3-8b-llama3.json、content/models/hugging-face/smolvla-libero.json、content/models/ibm/smoldocling-256m-preview.json、content/models/idea-research/grounding-dino-tiny.json、content/models/inclusionai/lingsante-3-1-flash.json、content/models/inclusionai/ming-image-0-1-design.json、content/models/inclusionai/ming-image-0-2-design.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 meditron3-70b 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/epflight/meditron3-70b.json、content/models/epflight/meditron3-8b.json、content/models/efficient-large-model/vila1-5-40b.json、content/models/eleutherai/gpt-neo-2-7b.json、content/models/fanqingm/mm-eureka-qwen-7b.json、content/models/fixie/ultravad.json、content/models/forward-ai-labs/mre-t1.json、content/models/google/medgemma-27b-it.json、content/models/google/siglip-base-patch16-224.json、content/models/google/siglip-base-patch16-256.json、content/models/google/siglip-base-patch16-256-multilingual.json、content/models/google/siglip-base-patch16-384.json、content/models/google/siglip-base-patch16-512.json、content/models/google/siglip-large-patch16-256.json、content/models/google/siglip-large-patch16-384.json、content/models/google/siglip-so400m-patch14-384.json、content/models/google/timesfm-3-0-pytorch.json、content/models/gorilla/gorilla-openfunctions-v2.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 starcoderbase-7b 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/bigcode/starcoderbase-7b.json、content/models/biomistral/biomistral-7b.json、content/models/black-forest-labs/flux-1-dev.json、content/models/black-forest-labs/flux-1-schnell.json、content/models/bytedance/seed-x-instruct-7b.json、content/models/bytedance/seed-x-ppo-7b.json、content/models/castorini/monot5-base-msmarco.json、content/models/chatdoc/ocrflux-3b.json、content/models/cloudflare/clef-2.json、content/models/dmis-lab/llama-3-meerkat-70b-v1-0.json、content/models/dmis-lab/llama-3-meerkat-8b-v1-0.json、content/models/dmis-lab/meerkat-7b-v1-0.json、content/models/datadog/toto-2-0-313m.json、content/models/datalab/datalab-lift-9b.json、content/models/deepseek/deepseek-coder-33b-base.json、content/models/deepseek/deepseek-vl-7b-chat.json、content/models/epfl-llm/meditron-70b.json、content/models/epfl-llm/meditron-7b.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 核对 yi-6b-chat 等 18 个模型的日期证据
+
+- 按具体版本的发布记录、权重或公开文档归档，保留逐模型证据链接，供时间轴回查。
+- 文件：content/models/01-ai/yi-6b-chat.json、content/models/aura-team/aura.json、content/models/ai2/olmo-7b-0724-hf.json、content/models/ai2/olmo-7b-0724-instruct-hf.json、content/models/alibaba/gte-base-en-v1-5.json、content/models/alibaba/gte-large-en-v1-5.json、content/models/alibaba/gte-qwen1-5-7b-instruct.json、content/models/alibaba/gte-qwen2-1-5b-instruct.json、content/models/alibaba/z-image-turbo.json、content/models/aria-ui/aria-ui-base.json、content/models/baai/bge-m3.json、content/models/baai/bge-reranker-v2-gemma.json、content/models/baai/bge-reranker-v2-m3.json、content/models/bigcode/santacoder-1-1b.json、content/models/bigcode/starcoder2-3b.json、content/models/bigcode/starcoder2-7b.json、content/models/bigcode/starcoderbase-1b.json、content/models/bigcode/starcoderbase-3b.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 hyff-mat-flash-v1-5 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/tencent/hyff-mat-flash-v1-5.json、content/models/the-atomic-architects/equiformer-v3-mp.json、content/models/the-atomic-architects/equiformer-v3-oam.json、content/models/the-atomic-architects/nequix-mp-1.json、content/models/the-atomic-architects/nequix-mp-1-pft.json、content/models/atomgptlab/alignn-ff-mptrj.json、content/models/iatecoding/mena-lam-6.json、content/models/jhaens/ilmlip-s-oam-mpa.json、content/models/jhaens/ilmlip-xl-oam-mpa.json、content/models/jhaens/ilmlip-xxl-oam-mpa.json、content/models/lab-cosmo/pet-oam-xl-1-0-0.json、content/models/materialsvirtuallab/m3gnet.json、content/models/xvzemin/tace-oam-l.json、content/models/xvzemin/tece-oam-rra-1-0.json、content/models/kairos-materials/prophet-oame-mbd.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 eqv2-s-dens-mp 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/meta/eqv2-s-dens-mp.json、content/models/meta/esen-30m-mp.json、content/models/meta/esen-30m-oam.json、content/models/microsoft/mattersim-v1-5m.json、content/models/myung-group/bam-mp-dens.json、content/models/myung-group/race-v2-2-12m-oam.json、content/models/orbital-materials/orb-v2.json、content/models/orbital-materials/orb-v2-mptrj.json、content/models/orbital-materials/orb-v3.json、content/models/princesshakuryu/mace-soyo-mptrj.json、content/models/princesshakuryu/mace-soyo-oam.json、content/models/samsung-electronics/equflash-29m-oam.json、content/models/samsung-electronics/equflashv2-45m-oam.json、content/models/suthphy2ai/atomicflow.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 grace-2l-mptrj 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/icams/grace-2l-mptrj.json、content/models/icams/grace-2l-oam.json、content/models/icams/grace-2l-oam-l.json、content/models/icams/grace-3l-oam-l.json、content/models/mdil-snu/sevennet-l3i5.json、content/models/mdil-snu/sevennet-omni-i12.json、content/models/mir-group/allegro-mp-l-0-1.json、content/models/mir-group/allegro-oam-l-0-1.json、content/models/mir-group/nequip-mp-l-0-1.json、content/models/mir-group/nequip-oam-l-0-1.json、content/models/mir-group/nequip-oam-xl-0-1.json、content/models/meta/eqv2-m-omat-salex-mp.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 按 Matbench 收录记录归档 mace-mp-0 等
+
+- 按各模型页 Added 日期及版本归档，保留 Unique Prototypes 历史快照成绩。
+- 文件：content/models/acesuit/mace-mp-0.json、content/models/acesuit/mace-mpa-0.json、content/models/ceder-group/chgnet-0-3-0.json、content/models/dive-lab/hienet.json、content/models/deepmodeling/dpa-4-0-1-pro-mptrj.json、content/models/deepmodeling/dpa-4-1-air-oam.json、content/models/deepmodeling/dpa-4-1-max-oam.json、content/models/deepmodeling/dpa-4-1-max-oam-pft.json、content/models/deepmodeling/dpa-4-1c-air-oam.json、content/models/hpc-ai-team/matris-10m-mp.json、content/models/hpc-ai-team/matris-10m-oam.json、content/models/icams/grace-1l-oam.json。
+
+## 2027-01-01 · 第四阶段 297 款核查 · 标明 Matbench 模型页的榜单归档日期
+
+- 模型目录与详情共用来源标签，Added 表示榜单收录，不表示权重首发。
+- 文件：scripts/evaluation-scores.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 模型日期归档 · 补齐第三阶段最后三款模型日期
+
+- KT 使用论文 v1 2026-03-19，Jev 使用 TypeSafe 评测提交 2026-09-29，Astra 使用 Vals 模型页 2026-12-17。版本依据 https://openai.com/index/astra-for-law/ ，该页旧文章日期不用于 6.3。原始身份链接 https://ax.kt.com/ax/solution/midm-k-2-5-pro 与 https://github.com/typesafe-docs/typesafeai/blob/main/docs/12-models.md 。只影响模型归档、列表排序及来源链接，成绩日期不变。
+- 文件：content/models/korea-telecom/mi-dm-k-2-5-pro.json、content/models/typesafe/jev-1-13-0.json、content/models/openai/astra-for-law-6-3.json。
+
+## 2027-01-01 · 模型日期归档 · 按实际证据标明归档日期来源
+
+- 不再要求先证明全球首发，沿用五字段。目录和详情区分评测数据提交、榜单记录和论文公开；保留权重和成绩校验规则。
+- 文件：MODEL_SCORE_STANDARD.md、scripts/evaluation-scores.ts、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 NL2Repo 十一张表与终端对照来源
+
+- 浏览器逐表检查 18 行、11 个原始链接，Opus 4.5 保持 13 条实测并增至 7 条对照。Chrome 本地核对通过。
+- 文件：tests/browser/layout.test.ts。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对新增分数、原表范围与 Codex 首发出处
+
+- 按本轮真实数据更新分表规模、对照和排序断言；确认 5.2-Codex 终端成绩归首次披露，5.3 表仅作对照。
+- 文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 从 InclusionAI 三份原始图表补录成绩
+
+- 核对 16 项自测及原表对照，子集由正文核实，IFBench 和 MRCR 图表冲突暂缓。
+- 文件：content/reports/inclusionai/inclusionai-ling-2-6-flash-charts.json、content/reports/inclusionai/inclusionai-ling-mini-2-0-charts.json、content/reports/inclusionai/inclusionai-ring-flash-2-0-charts.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 North Mini Code 原始测试图
+
+- 保留三种子平均、框架及同表对照。
+- 文件：content/reports/cohere/north-mini-code-1-0-benchmarks.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 补录 Qwen3.7 的首发及 3.8 对照
+
+- GPQA Diamond 与 HLE 三条实测按首发披露归位，后续重复值保留为对照。
+- 文件：content/reports/qwen/qwen3-8-release.json、content/reports/qwen/qwen37-max.json、content/reports/qwen/qwen37-plus.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Qwen3 Max 与 3.5 Omni
+
+- 区分多模态和文本等测量范围，保留报告早于服务日志的证据。
+- 文件：content/reports/qwen/qwen3-max-instruct-launch.json、content/reports/qwen/qwen35-omni-release.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 GPT-5.2-Codex 原始发布位置
+
+- SWE-Bench Pro 56.4 和 Terminal-Bench 64 归首发，后续表保留 xhigh 说明作为对照。
+- 文件：content/reports/openai/gpt-5-3-codex-release.json、content/reports/openai/openai-codex-52-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Magistral 技术报告与 Laguna、Command A+
+
+- 按论文表、首发动态图和官方正文复核语言与运行次数。
+- 文件：content/reports/cohere/command-a-plus-launch.json、content/reports/mistral/release-2506-10910v1.json、content/reports/poolside/laguna-xs2-m1-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Mistral 三份官方发布页
+
+- 将首发图表按对应型号记录，不推断后续更新。
+- 文件：content/reports/mistral/mistral-large-february-2024-launch.json、content/reports/mistral/mistral-medium-december-2023-launch.json、content/reports/mistral/mistral-small-4-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Qwen、A.X 与 Step Flash
+
+- 保留原始型别、框架和复测条件，避免同型号不同实验被合并。
+- 文件：content/reports/qwen/qwen3-8-flash-next-model-card.json、content/reports/sk-telecom/a-x-k2-model-card.json、content/reports/stepfun/step-3-5-flash-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nanbeige 与 MiniCPM5
+
+- 保留原始型别、框架和复测条件，避免同型号不同实验被合并。
+- 文件：content/reports/nanbeige/nanbeige4-3-33b-model-card.json、content/reports/nanbeige/nanbeige4-3-3b-model-card.json、content/reports/openbmb/minicpm5-2b-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 DeepSeek V4 四次增量发布
+
+- 按版本区分评测与框架，NL2Repo 同版本来源冲突未补录。
+- 文件：content/reports/deepseek/deepseek-v4-1-flash-0910-release-results.json、content/reports/deepseek/deepseek-v4-1-flash-1017-release-results.json、content/reports/deepseek/deepseek-v4-flash-0731-release-results.json、content/reports/deepseek/deepseek-v4-pro-0813-release-results.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 补入 Command R Plus 两次榜单运行
+
+- 分别保留 float16 与 4bit 原始运行及标准误，不混同 API。
+- 文件：content/reports/hugging-face/open-llm-v1-c4ai-command-r-plus-20240405.json、content/reports/hugging-face/open-llm-v1-c4ai-command-r-plus-20240415.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Gemini 3 系列发布页
+
+- 分开首发型号与预览型号及各自披露。
+- 文件：content/reports/google/gemini-3-1-flash-lite-preview-launch.json、content/reports/google/gemini-3-flash-launch.json、content/reports/google/gemini-3-pro-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 GritLM 与 Pixtral 原始论文
+
+- 按初版披露区分作者自测、明确复测及原始对照。
+- 文件：content/reports/gritlm/release-2402-09906v1.json、content/reports/mistral/release-2410-07073v1.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 FLAN 与 Gemini 1.0 初版报告
+
+- 按原论文表格记录评测对象、条件及消融。
+- 文件：content/reports/google/release-2210-11416v1.json、content/reports/google/release-2312-11805v1.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 补齐 GPT-5 与 Pro 官方图表
+
+- 核对图表总值，分开思考与工具配置；同日开发者报告重复的原值仅列为对照。
+- 文件：content/reports/openai/openai-gpt-five-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 GPT-4 技术报告表 2
+
+- 按论文初版逐项核对七组指标、基线、示例数及 GSM8K 训练集说明。
+- 文件：content/reports/openai/openai-gpt-four-technical-report.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Grok 4 与 Fast 发布数据
+
+- 区分 Heavy、Python 和联网工具。Fast 表按原文记录 Jan-May 范围，未推断日期。
+- 文件：content/reports/xai/xai-grok-4-fast-launch.json、content/reports/xai/xai-grok-4-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Grok 3 与 Mini 的思考及非思考表
+
+- Score 与 cons@64 单列，不把无统计量的 LCB 映射到 pass@1。
+- 文件：content/reports/xai/xai-grok-3-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 补入 Qwen3 VL 与 MiniCPM 原表
+
+- 区分文本推理、字幕、语言和测试划分。
+- 文件：content/reports/openbmb/minicpm-o-2-6-card.json、content/reports/openbmb/minicpm-v-4-0-card.json、content/reports/qwen/qwen3-vl-text-thinking.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nemotron 视觉及 Llama 衍生型号
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/nvidia/llama-3-1-nemotron-51b-instruct-model-card.json、content/reports/nvidia/nvidia-nemotron-nano-12b-v2-vl-bf16-model-card.json、content/reports/nvidia/llama-3-1-nemotron-nano-4b-v1-1-model-card.json、content/reports/nvidia/llama-3-3-nemotron-super-49b-v1-5-model-card.json、content/reports/nvidia/llama-3-1-nemotron-ultra-253b-v1-model-card.json、content/reports/nvidia/llama-3-3-nemotron-super-49b-v1-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nemotron 3 系列
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/nvidia/nemotron-3-5-lightning-30b-a3b-model-card.json、content/reports/nvidia/nemotron-3-super-120b-a12b-model-card.json、content/reports/nvidia/nemotron-3-ultra-550b-a55b-model-card.json、content/reports/nvidia/nvidia-nemotron-3-5-bolt-74b-a9b-bf16-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Motif、Starling 与 Solar
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/motif-technologies/motif-3-model-card.json、content/reports/uc-berkeley/starling-lm-7b-alpha-model-card.json、content/reports/upstage/solar-open-100b-model-card.json、content/reports/upstage/solar-open2-250b-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Jamba、K-EXAONE 与 LongCat
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/ai21-labs/ai21-jamba-reasoning-3b-model-card.json、content/reports/lg-ai-research/k-exaone-2-0-750b-a37b-model-card.json、content/reports/lg-ai-research/k-exaone-236b-a23b-model-card.json、content/reports/meituan/longcat-flash-chat-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 OLMo 各训练阶段
+
+- 按原始表头和训练阶段明确自测归属，保留对照、采样和推理条件。
+- 文件：content/reports/ai2/olmo-2-1124-7b-instruct-model-card.json、content/reports/ai2/olmo-2-0325-32b-instruct-model-card.json、content/reports/ai2/olmo-3-7b-instruct-model-card.json、content/reports/ai2/olmo-3-7b-think-model-card.json、content/reports/ai2/olmo-3-32b-think-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 ChatGLM2、Qwen 14B 与 QwQ 预览版
+
+- 分别保留发布页的实测范围与预览版身份。
+- 文件：content/reports/qwen/qwen14b-chat-release.json、content/reports/qwen/qwq-32b-preview-blog.json、content/reports/zai/chatglm2-6b-release.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 DeepSeek V3.2 与 MiniMax M2.5
+
+- 按原文区分执行框架、思考开关与试验次数，避开未填的占位值。
+- 文件：content/reports/deepseek/deepseek-v32-paper.json、content/reports/minimax/minimax-m25-coding-blog.json、content/reports/minimax/minimax-m25-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Tri 正式与预览版本 模型卡
+
+- 按官方模型卡核对 tri-21b-think tri-21b-think-preview 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/trillion-labs/tri-21b-think-model-card.json、content/reports/trillion-labs/tri-21b-think-preview-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nanbeige、SimPO、Step 模型卡
+
+- 按官方模型卡核对 nanbeige4-1-3b gemma-2-9b-it-simpo step3-vl-10b 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/nanbeige/nanbeige4-1-3b-model-card.json、content/reports/princeton-university/gemma-2-9b-it-simpo-model-card.json、content/reports/stepfun/step3-vl-10b-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 LongCat、Muse、Phi 模型卡
+
+- 按官方模型卡核对 longcat-flash-lite muse-glimmer-30b phi-4 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/meituan/longcat-flash-lite-model-card.json、content/reports/meta/muse-glimmer-30b-model-card.json、content/reports/microsoft/phi-4-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Liquid AI 模型卡
+
+- 按官方模型卡核对 lfm2-5-2-6b lfm2-5-vl-1-6b lfm3-vl-2b 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/liquid-ai/lfm2-5-2-6b-model-card.json、content/reports/liquid-ai/lfm2-5-vl-1-6b-model-card.json、content/reports/liquid-ai/lfm3-vl-2b-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 OLMo、K2、InternLM 模型卡
+
+- 按官方模型卡核对 olmo-7b-instruct k2-think-v2 internlm2-5-20b-chat 的自测和同表对照，模型页仅索引已核实实测。
+- 文件：content/reports/ai2/olmo-7b-instruct-model-card.json、content/reports/institute-of-foundation-models/k2-think-v2-model-card.json、content/reports/internlm/internlm2-5-20b-chat-model-card.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4.6 与 4.7 发布图
+
+- 核对模型版本及工具配置，拆开 Pro 对照，未混入其他任务版本。
+- 文件：content/reports/anthropic/anthropic-claude-opus-4-6-launch.json、content/reports/anthropic/anthropic-claude-opus-4-7-launch.json、content/reports/anthropic/anthropic-claude-sonnet-4-6-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4.5 两份发布图
+
+- 保留测试域和工具差异，避免重复统计系统卡已有的终端成绩。
+- 文件：content/reports/anthropic/anthropic-claude-opus-4-5-launch.json、content/reports/anthropic/anthropic-claude-sonnet-4-5-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 4 与 4.1 原图
+
+- 标准结果与并行推理分列，旧终端任务未映射到 2.0。
+- 文件：content/reports/anthropic/anthropic-claude-4-launch.json、content/reports/anthropic/anthropic-claude-opus-4-1-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Claude 3.5 与 3.7 原图
+
+- 区分 Sonnet 与 Haiku，保留思考、并行计算和不同题集。
+- 文件：content/reports/anthropic/anthropic-claude-3-5-sonnet-1022-launch.json、content/reports/anthropic/anthropic-claude-3-7-sonnet-launch.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 补入 GPT-4o mini 与 GPT-5.1 首发评测
+
+- 保留两次不同披露的 MMMU 数值，按开发者附表记录推理强度与工具。
+- 文件：content/reports/openai/openai-gpt-4o-mini-launch.json、content/reports/openai/openai-gpt-51-developers.json。
+
+## 2027-01-01 · 第三阶段 151 款复核 · 核对 Nova Premier 与 Claude 2 公告
+
+- 保留检索条件，未将未注明版本的 BFCL 归入 V4。
+- 文件：content/reports/amazon/amazon-nova-premier-launch.json、content/reports/anthropic/anthropic-claude-2-launch.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Ministral 与 Mistral Small 3.1、3.2
+
+- 核对型号及题集，原表对照不计入自测。
+- 文件：content/reports/mistral/ministral-8b-instruct-2410-benchmarks.json、content/reports/mistral/mistral-small-3-1-benchmarks.json、content/reports/mistral/mistral-small-3-2-24b-instruct-2506-benchmarks.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Devstral 两版与 Magistral
+
+- 按评测框架和采样口径保留原成绩。
+- 文件：content/reports/mistral/devstral-small-2505-benchmarks.json、content/reports/mistral/devstral-small-2507-benchmarks.json、content/reports/mistral/magistral-small-2509-benchmarks.json。
+
+## 2027-01-01 · 第三阶段 · 核对 DiffusionGemma 与 Gemma 4 IT 发布成绩
+
+- 按原发布表区分工具和题集，保留原始对照。
+- 文件：content/reports/google/diffusiongemma-26b-a4b-it-benchmarks.json、content/reports/google/gemma-4-12b-it-benchmarks.json、content/reports/google/gemma-4-31b-it-benchmarks.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Kimi Linear 与 K2 0905
+
+- 核对配置及误差，按脚注区别复测和转引。
+- 文件：content/reports/moonshot-ai/kimi-k2-0905-coding.json、content/reports/moonshot-ai/kimi-linear-instruct-paper.json。
+
+## 2027-01-01 · 第三阶段 · 核对 DeepSeek V2.5 两次更新与 Ring 推理档
+
+- 分别记录两次模型更新的可核对成绩和不同推理条件。
+- 文件：content/reports/deepseek/deepseek-v25-0905-release.json、content/reports/deepseek/deepseek-v25-1210-release.json、content/reports/inclusionai/ring-26-1t-effort.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Inkling 与 Beam 发布表
+
+- 按首次披露补入自测和对照，分开预览型号，未重复统计多模态摘要。
+- 文件：content/reports/reflection/beam-1-0-release.json、content/reports/thinking-machines/inkling-release.json、content/reports/thinking-machines/inkling-small-release.json。
+
+## 2027-01-01 · 第三阶段 · 同步 HumanEval 和 MBPP 的单次通过率计数
+
+- 按新增报告生成的实际索引核对，分别增加 5 条和 1 条，原表对照不计入。
+- 文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 核对 Phi-3 Mini 两种上下文和 Phi-4 Mini
+
+- 固定公开模型卡提交链接及其具体设置，预览型号单独保留原名，补入 35 项自测。
+- 文件：content/reports/microsoft/phi-3-mini-128k-instruct-initial.json、content/reports/microsoft/phi-3-mini-4k-instruct-initial.json、content/reports/microsoft/phi-4-mini-instruct-initial.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Phi-3 Medium 4K 与 Small 8K
+
+- 按首发模型卡保留各 13 项及对照，区分配置与上下文长度。
+- 文件：content/reports/microsoft/phi-3-medium-4k-instruct-initial.json、content/reports/microsoft/phi-3-small-8k-instruct-initial.json。
+
+## 2027-01-01 · 第三阶段 · 同步 Qwen2 发布表浏览器回归样本
+
+- 新增两表后逐格重算，共 262 个值与 15 个缺测格，保留精确断言。
+- 文件：tests/browser/layout.test.ts。
+
+## 2027-01-01 · 第三阶段 · 暂缓未标明 GPQA 子集的新增列
+
+- 11 组新增候选缺少题集证据，避免将未说明的 GPQA 视为 448 题主集。
+- 文件：content/reports/ai2/ai2-olmo-3-1-32b-instruct-results.json、content/reports/ai2/ai2-olmo-3-1-32b-think-results.json、content/reports/qwen/qwen2-small-release.json、content/reports/qwen/qwen25-omni-3b-release.json、content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/qwen/qwen3-235b-a22b-thinking-2507-release.json、content/reports/qwen/qwen3-4b-instruct-2507-release.json、content/reports/qwen/qwen3-4b-thinking-2507-release.json、content/reports/qwen/qwen3-next-80b-a3b-instruct-release.json、content/reports/qwen/qwen3-next-80b-a3b-thinking-release.json。
+
+## 2027-01-01 · 第三阶段 · 补齐 Qwen3 Omni 文本及视觉披露
+
+- 保留原表分组，未确认的 GPQA 子集及语音对话指标不跨卡映射。
+- 文件：content/reports/qwen/qwen3-omni-multi-if.json。
+
+## 2027-01-01 · 第三阶段 · 补录 R1 蒸馏与 MiniMax M1 原表
+
+- 按技术报告逐行补录，区分上下文预算及同表对照。
+- 文件：content/reports/deepseek/2501-12948v1-release.json、content/reports/minimax/minimax-m1-technical-report.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Liquid Thinking 与 DBRX Instruct
+
+- 以发布模型卡核对版本、题集与对照行。
+- 文件：content/reports/databricks/databricks-dbrx-instruct.json、content/reports/liquid-ai/liquid-lfm2-5-1-2b-thinking.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Llama 3.3 与 4 指令模型
+
+- 按首版模型卡记录指令版成绩，避免混入基础版。
+- 文件：content/reports/meta/meta-llama-3-3-70b-instruct-results.json、content/reports/meta/meta-llama-4-scout-results.json。
+
+## 2027-01-01 · 第三阶段 · 补录 EXAONE 发布表
+
+- 按原始版本对应三款模型，保留发布表的对照。
+- 文件：content/reports/lg-ai-research/lg-ai-research-exaone-4-0-32b-results.json、content/reports/lg-ai-research/lg-ai-research-exaone-4-5-33b-results.json。
+
+## 2027-01-01 · 第三阶段 · 补入 Codex Max、GPT-5.2 与 5.4 小型号发布表
+
+- 分开表头推理强度、工具和无工具结果，保留 Codex CLI 与 Harbor 条件。对照列不作实测，MCP Atlas 核对 GPT-5.2、mini、nano 三条新增。
+- 文件：content/reports/openai/openai-codex-max-coding.json、content/reports/openai/openai-gpt-5-2-thinking.json、content/reports/openai/openai-gpt-5-4-mini-nano.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 按复现脚本核对 Nemotron Nano 9B 题集
+
+- 模型卡、作者教程和同期评测代码共同指向 Diamond，保留卡片 64.0 与对照列，未使用教程另一次运行结果。
+- 文件：content/reports/nvidia/release-nvidia-nemotron-nano-9b-v2.json。
+
+## 2027-01-01 · 第三阶段 · 核对三份 Nemotron 模型卡
+
+- 仅录入型号和指标可确认的成绩，保留原表条件。
+- 文件：content/reports/nvidia/release-nemotron-cascade-2-30b-a3b.json、content/reports/nvidia/release-nvidia-nemotron-3-nano-4b-bf16.json、content/reports/nvidia/release-nvidia-nemotron-nano-9b-v2.json。
+
+## 2027-01-01 · 第三阶段 · 核对 LongCat、Phi、Mistral 与 GPT4All
+
+- 按原文匹配指标及对照列，仅原始测试进入实测索引。
+- 文件：content/reports/meituan/release-longcat-2-0.json、content/reports/microsoft/release-phi-2.json、content/reports/mistral/release-mistral-small-24b-instruct-2501.json、content/reports/nomic-ai/release-gpt4all-13b-snoozy.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Liquid AI 多尺寸模型发布表
+
+- 按独立检查点保留可核实值，排除 VoiceBench 音频任务与无确切子集的题库。
+- 文件：content/reports/liquid-ai/release-lfm2-1-2b.json、content/reports/liquid-ai/release-lfm2-2-6b.json、content/reports/liquid-ai/release-lfm2-5-1-2b-instruct.json、content/reports/liquid-ai/release-lfm2-5-8b-a1b.json、content/reports/liquid-ai/release-lfm2-8b-a1b.json、content/reports/liquid-ai/release-lfm3-1-7b.json。
+
+## 2027-01-01 · 第三阶段 · 按版本还原 OpenChat 三次披露
+
+- 按模型卡逐项核对原表，保留数据集、推理条件和行角色，避免与独立榜混淆。
+- 文件：content/reports/openchat/openchat-openchat-3-5-0106-results.json、content/reports/openchat/openchat-openchat-3-5-1210-results.json、content/reports/openchat/openchat-openchat-3-5-results.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Seed、GPT-J、Ember 与 OvisOCR3
+
+- 按原表标记区分复测与转引。OCR 任务分版本，无法对应的分值不参与排名。
+- 文件：content/reports/ath-maas/ath-maas-ovisocr3-results.json、content/reports/bytedance/bytedance-seed-oss-36b-instruct-results.json、content/reports/eleutherai/eleutherai-gpt-j-6b-results.json、content/reports/fireworks-ai/fireworks-ai-ember-1-results.json。
+
+## 2027-01-01 · 第三阶段 · 核实 Olmo 和 Trinity 模型卡原表
+
+- 保留原始对照与模型训练阶段，排除 MBPP+ 混入 MBPP。
+- 文件：content/reports/ai2/ai2-olmo-3-1-32b-instruct-results.json、content/reports/ai2/ai2-olmo-3-1-32b-think-results.json、content/reports/arcee-ai/arcee-ai-trinity-large-preview-results.json、content/reports/arcee-ai/arcee-ai-trinity-large-thinking-results.json。
+
+## 2027-01-01 · 第三阶段 · 核实 MiMo、GLM 和 Nex 原表
+
+- 保留各型号、执行条件及未建档原名，区分 Terminal-Bench Hard、2.0、2.1。
+- 文件：content/reports/shanghai-innovation-institute/nex-n2-pro-card-evaluation.json、content/reports/xiaomi/mimo-v2-flash-card-evaluation.json、content/reports/zai/glm-4-7-flash-card-evaluation.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Apriel 与 dots 文档和视觉成绩
+
+- 分开文本、视觉与 OCR 条件，不将 OCRBench 原版并入 v2。
+- 文件：content/reports/rednote/dots-mocr-card-evaluation.json、content/reports/servicenow/apriel-1-6-15b-thinker-card-evaluation.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Falcon 与 INTELLECT 推理评测
+
+- Falcon 将 DeepConf 和常规评测分别收录；INTELLECT 不将笼统的 GPQA 套到 Diamond。
+- 文件：content/reports/prime-intellect/intellect-3-card-evaluation.json、content/reports/tii/falcon-h1r-7b-card-evaluation.json。
+
+## 2027-01-01 · 第三阶段 · 核实 Sarvam 两种尺寸的自测及对照
+
+- 按原始两表区分版本，采样参数只对自测生效，未按早期 AIME 工具标记推断结果。
+- 文件：content/reports/sarvam-ai/sarvam-105b-card-evaluation.json、content/reports/sarvam-ai/sarvam-30b-card-evaluation.json。
+
+## 2027-01-01 · 第三阶段 · 校正 Qwen3 对照列的推理强度
+
+- 按脚注分离 O3 与 O4-mini 的 high 和 medium，补充输出长度与 Arena-Hard v2 评委条件。
+- 文件：content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/qwen/qwen3-235b-a22b-thinking-2507-release.json、content/reports/qwen/qwen3-4b-instruct-2507-release.json、content/reports/qwen/qwen3-4b-thinking-2507-release.json、content/reports/qwen/qwen3-next-80b-a3b-instruct-release.json、content/reports/qwen/qwen3-next-80b-a3b-thinking-release.json。
+
+## 2027-01-01 · 第三阶段 · 按首次披露归位 GPT-5.4 两项编程成绩
+
+- 3 月 5 日原表已含 75.1 和 57.7。4 月对照未证明重新测量，保留为展示引用，测试核对索引归属及两表角色。
+- 文件：content/reports/openai/openai-gpt-5-4-coding.json、content/reports/openai/vendor-graphwalks-gpt-5-5.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 核实 Qwen3 next-80b 思考与指令版本
+
+- 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。
+- 文件：content/reports/qwen/qwen3-next-80b-a3b-instruct-release.json、content/reports/qwen/qwen3-next-80b-a3b-thinking-release.json。
+
+## 2027-01-01 · 第三阶段 · 核实 Qwen3 4b 思考与指令版本
+
+- 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。
+- 文件：content/reports/qwen/qwen3-4b-instruct-2507-release.json、content/reports/qwen/qwen3-4b-thinking-2507-release.json。
+
+## 2027-01-01 · 第三阶段 · 核实 Qwen3 235b-a22b 思考与指令版本
+
+- 按各自模型卡保留全部可核实的原表对照，区分 GPQA Diamond、AIME 与指令遵循条件。
+- 文件：content/reports/qwen/qwen3-235b-a22b-instruct-2507-release.json、content/reports/qwen/qwen3-235b-a22b-thinking-2507-release.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Qwen1.5、Qwen2 和 Omni 评测
+
+- 核对发布时的原表，分清基础与指令版本。LiveCodeBench v1 未确认 pass@1，不录入该指标。
+- 文件：content/reports/qwen/qwen15-base.json、content/reports/qwen/qwen2-small-release.json、content/reports/qwen/qwen25-omni-3b-release.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Mi:dm K 3.0 Pro 上线日
+
+- KT Token Factory 型号页 출시일 明示 2026-10-29。使用发行方日期，排除评测截点 11 月 30 日和论文时间。
+- 文件：content/models/korea-telecom/mi-dm-k-3-0-pro.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Higgs STT v2 全量语音评测
+
+- 核对模型卡 model-index 与正文，六个站内任务共七个 WER，区分 AMI IHM 和 LibriSpeech clean/other，不纳入缺少对应卡的 TED-LIUM 或均分。同步 AMI 原表回归。
+- 文件：content/reports/boson-ai/boson-higgs-stt-v2.json、tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 按来源检查原表回放与 pass@10
+
+- 新增四份 AMI 原表，更新各自精确行数。CountBenchQA 用原表 ID 核对回放，HumanEval 分开检查 Tülu 15 行与 BigCode 两次 50 样本实测，42 项回归通过。
+- 文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 核实九份 NVIDIA 语音模型分项
+
+- 新增 9 份报告、35 表、147 个成绩值。保留语言、解码器及延迟。Canary-Qwen 元数据与正文冲突的四项只在说明中标示，不参加排名。
+- 文件：content/reports/nvidia/nvidia-canary-1b-flash-model-index.json、content/reports/nvidia/nvidia-canary-1b-v2-model-index.json、content/reports/nvidia/nvidia-canary-qwen-2-5b-model-index.json、content/reports/nvidia/nvidia-parakeet-ctc-1-1b-model-index.json、content/reports/nvidia/nvidia-parakeet-tdt-0-6b-v2-model-index.json、content/reports/nvidia/nvidia-parakeet-tdt-0-6b-v3-model-index.json、content/reports/nvidia/nvidia-parakeet-tdt-1-1b-model-index.json、content/reports/nvidia/nvidia-stt-en-conformer-ctc-large-model-index.json、content/reports/nvidia/nvidia-stt-en-fastconformer-hybrid-large-streaming-multi-model-index.json。
+
+## 2027-01-01 · 第三阶段 · 核定 Gemma 新增代码成绩覆盖量
+
+- HumanEval 和 MBPP 各增 7 条 pass@1，另行披露的 pass@10 不计入这两项断言。
+- 文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 核对千帆 OCR 原始模型卡
+
+- 按版本和原表指标补入文档解析、英文 OCR、图表问答和 OlmOCR，原表对照保留角色，模糊名称不做版本绑定。
+- 文件：content/reports/baidu/baidu-qianfan-ocr.json。
+
+## 2027-01-01 · 第三阶段 · 补入 BLOOM 3B 原模型卡准确率
+
+- 新增 1 份报告、1 表、6 个成绩值。仅选对应数据集的 acc，按站内百分数换算，不混用长度归一化成绩。
+- 文件：content/reports/bigscience/bigscience-bloom-3b.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Gemma 2 与 3 论文成绩和对照列
+
+- 净增 296 个值，按原始表分开指令与预训练模型。未建档的 PT 保留原表名称，矛盾值不排名。
+- 文件：content/reports/google/google-gemma-3-technical-report.json、content/reports/google/google-gemma-2-technical-report.json。
+
+## 2027-01-01 · 第三阶段 · 核对 Tülu 2 与 3 论文成绩和对照列
+
+- 净增 179 个值，按修订论文核实 BBH，CodexEval 按 pass@10 计，保留 118 个对照值。
+- 文件：content/reports/ai2/ai2-tulu-2-report.json、content/reports/ai2/ai2-tulu-3-405b.json、content/reports/ai2/ai2-tulu-3-evaluations.json、content/reports/ai2/ai2-tulu-3-card.json。
+
+## 2027-01-01 · 第三阶段 · 核实 PhoneLLM 首次公告并排除 BLOOM 中间权重
+
+- 采用 Daily 的 8 月 27 日公告，BLOOM 5 月记录为训练中间检查点，改用 7 月 13 日 341B tokens 权重。
+- 文件：content/models/pipecat/phonellm-alpha-1.json、content/models/bigscience/bloom-3b.json。
+
+## 2027-01-01 · 第三阶段 · 同步新增原表后的三项成绩数量断言
+
+- 逐项核对新表映射，HumanEval 增 22、MBPP 增 17、GPQA Diamond 增 16。保留精确行数和分组断言。
+- 文件：tests/evaluation-scores.test.ts。
+
+## 2027-01-01 · 第三阶段 · 隔离 Granite 4.2 8B 的 BFCL 冲突值
+
+- 官方卡 52.39 与博客 50.29 暂无复测依据，两个原值均保留在注释，不参与正式排名。
+- 文件：content/reports/ibm/ibm-granite-4-2.json。
+
+## 2027-01-01 · 第三阶段 · 补入 SmolLM2 指令模型原表
+
+- 新增 1 份报告、1 表、24 个成绩值。对照最早含表的模型卡，保留 LightEval 协议和四列；无法拆分的 ARC 均值不进入子项。
+- 文件：content/reports/hugging-face/smollm2-1-7b-instruct.json。
+
+## 2027-01-01 · 第三阶段 · 模型目录按发布方折叠并支持实测领域筛选
+
+- 目录组件聚合发布方、按日期排序、去重统计评测，按实际参评领域筛选，区分权重记录。静态生成入口仅为模型目录挂载交互，新增窄屏搜索、筛选、空结果与展开回归。Chrome 390px 实测 1619 项及类型检查通过。
+- 文件：scripts/model-directory.ts、scripts/score-pages.ts、tests/browser/layout.test.ts。
+
+## 2027-01-01 · 第三阶段 · 分开记录 K2 Horizon 首发与后续更新
+
+- 新增 4 份报告、10 表、190 个成绩值。保留纠偏前后原值和六个尺寸的证据，明确区分自测和对照。
+- 文件：content/reports/ifm/ifm-k2-horizon-3-7b-update.json、content/reports/ifm/ifm-k2-horizon-32b-update.json、content/reports/ifm/ifm-k2-horizon-7b-update.json、content/reports/ifm/ifm-k2-horizon.json。
+
+## 2027-01-01 · 第三阶段 · 核实 Granite 3.0 至 4.2 原始报告
+
+- 新增 7 份报告、10 表、431 个成绩值。按原表分自测和复测，3.0 采用论文尺寸标注，4.2 的 BFCL 记录模型卡原值并注释博客差异。
+- 文件：content/reports/ibm/ibm-granite-3-0-instruct.json、content/reports/ibm/ibm-granite-3-1-instruct.json、content/reports/ibm/ibm-granite-3-3-instruct.json、content/reports/ibm/ibm-granite-4-0-compact.json、content/reports/ibm/ibm-granite-4-0.json、content/reports/ibm/ibm-granite-4-1.json、content/reports/ibm/ibm-granite-4-2.json。
+
+## 2027-01-01 · 第三阶段 · 固定四份完整权重快照（4 项）
+
+- 将随时间变化的提交列表换成对应 SHA 的文件树，确保日期在目录和详情均显示为上传记录。
+- 文件：content/models/funaudiollm/fun-cosyvoice3-0-5b-2512.json、content/models/monkeyocr/monkeyocr-pro-3b.json、content/models/stepfun/step3-vl-10b.json、content/models/tencent/hy4-1-flash.json。
+
+## 2027-01-01 · 第三阶段 · 补入 Jamba 1.7 两个尺寸的发布日期（2 项）
+
+- 对应上条日志所述 AI21 变更记录，Large 和 Mini 两条模型档案均采用 2025-07-03。
+- 文件：content/models/ai21-labs/ai21-jamba-large-1-7.json、content/models/ai21-labs/ai21-jamba-mini-1-7.json。
+
+## 2027-01-01 · 第三阶段 · 消除 Mistral 跨版误关联并标明原始表方向
+
+- 正式版经追加训练，不能回填到较早的 KORA 榜。保留原表名称、61 分及名次。补 RoboPoint 早期论文与权重同版依据，Hermes 三张表恢复模型横排。
+- 文件：content/models/mistral/mistral-large-4.json、content/reports/kora/organizer-kora-v2-results.json、content/reports/university-of-washington-nvidia-robopoint/paper-where2place-results.json、content/reports/nous-research/nous-hermes-3-technical-report.json、content/reports/nous-research/nous-hermes-4-technical-report.json。
+
+## 2027-01-01 · 第三阶段 · 按发布日志和原文索引核实 Jamba 与 Command R（1 项）
+
+- AI21 日志明确同时列出两个尺寸和 7 月 3 日，早于社媒通知。Cohere 原文链接现重定向，使用官方博客索引中 Command R: Retrieval-Augmented Generation at Production Scale 的 3 月 11 日。
+- 文件：content/models/cohere/c4ai-command-r-v01.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 vibevoice-realtime-0-5b 至 zephyr-orpo-141b-a35b-v0-1（13 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/01-ai/yi-34b-chat.json、content/models/baai/video-xl-2.json、content/models/damo-nlp-sg/videollama2-7b.json、content/models/damo-nlp-sg/videollama3-7b.json、content/models/hugging-face/zephyr-7b-alpha.json、content/models/hugging-face/zephyr-7b-beta.json、content/models/hugging-face/zephyr-orpo-141b-a35b-v0-1.json、content/models/languagebind/video-llava-7b.json、content/models/microsoft/vibevoice-realtime-0-5b.json、content/models/mistral/voxtral-4b-tts-2603.json、content/models/openai/whisper-large-v2.json、content/models/openai/whisper-large-v3-turbo.json、content/models/openbmb/voxcpm2.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 reka-flash-3 至 vibevoice-asr（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/tulu-2-dpo-70b.json、content/models/arcee-ai/trinity-large-preview.json、content/models/arcee-ai/trinity-large-thinking.json、content/models/datadog/toto-open-base-1-0.json、content/models/funaudiollm/sensevoicesmall.json、content/models/hugging-face/smollm2-1-7b-instruct.json、content/models/inclusionai/ring-1t.json、content/models/inclusionai/ring-2-6-1t.json、content/models/inclusionai/ring-flash-2-0.json、content/models/microsoft/vibevoice-1-5b.json、content/models/microsoft/vibevoice-asr.json、content/models/minish-lab/shimmer-multilingual.json、content/models/nexusflow/starling-lm-7b-beta.json、content/models/reka/reka-flash-3.json、content/models/robopoint/robopoint-v1-vicuna-v1-5-13b.json、content/models/rwkv/rwkv-4-raven-14b.json、content/models/salesforce/sov-transcribe-1.json、content/models/sarvam-ai/sarvam-105b.json、content/models/sarvam-ai/sarvam-30b.json、content/models/sarvam-ai/sarvam-m.json、content/models/stability-ai/stablelm-tuned-alpha-7b.json、content/models/tencent/tencent-hy3.json、content/models/tencent/tencent-hy4-flash.json、content/models/together-ai/stripedhyena-nous-7b.json、content/models/trillion-labs/tri-21b-think-preview.json、content/models/trillion-labs/tri-21b-think.json、content/models/uc-berkeley/starling-lm-7b-alpha.json、content/models/upstage/solar-10-7b-instruct-v1-0.json、content/models/upstage/solar-open-100b.json、content/models/upstage/solar-open2-250b.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 nvidia-canary-1b-flash 至 qwen3-coder-30b-a3b-instruct（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/olmo-2-0325-32b-instruct.json、content/models/ai2/olmo-2-1124-7b-instruct.json、content/models/ai2/olmo-3-1-32b-instruct.json、content/models/ai2/olmo-3-1-32b-think.json、content/models/ai2/olmo-3-32b-think.json、content/models/ai2/olmo-3-7b-instruct.json、content/models/ai2/olmo-3-7b-think.json、content/models/ai2/olmo-7b-instruct.json、content/models/ath-maas/ovisocr3.json、content/models/baidu/qianfan-ocr.json、content/models/gradium/phonon-31m-english.json、content/models/k2-fsa/omnivoice.json、content/models/microsoft/phi-3-mini-128k-instruct.json、content/models/microsoft/phi-3-mini-4k-instruct.json、content/models/microsoft/phi-4-mini-instruct.json、content/models/mistral/pixtral-12b-2409.json、content/models/nvidia/nvidia-canary-1b-flash.json、content/models/nvidia/nvidia-canary-1b-v2.json、content/models/nvidia/nvidia-nemotron-nano-12b-v2-vl-bf16.json、content/models/nvidia/nvidia-parakeet-ctc-1-1b.json、content/models/nvidia/nvidia-parakeet-tdt-0-6b-v2.json、content/models/nvidia/nvidia-parakeet-tdt-0-6b-v3.json、content/models/nvidia/nvidia-parakeet-tdt-1-1b.json、content/models/nvidia/nvidia-stt-en-conformer-ctc-large.json、content/models/nvidia/nvidia-stt-en-fastconformer-hybrid-large-streaming-multi.json、content/models/openchat/openchat-3-5-0106.json、content/models/openchat/openchat-3-5-1210.json、content/models/openchat/openchat-3-5.json、content/models/qwen/qwen3-coder-30b-a3b-instruct.json、content/models/thudyh/ola-7b.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 magpie-tts-multilingual-357m 至 nuextract-2-0-2b（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/molmo-7b-d-0924.json、content/models/ai2/molmo2-8b.json、content/models/cohere/north-mini-code-1-0.json、content/models/inclusionai/ming-3-0-tts-0-5b.json、content/models/minimax/minimax-m1-40k.json、content/models/minimax/minimax-m1-80k.json、content/models/mistral/ministral-8b-instruct-2410.json、content/models/mistral/mistral-7b-instruct-v0-2.json、content/models/mistral/mistral-7b-instruct-v0-3.json、content/models/mistral/mistral-small-3-2-24b-instruct-2506.json、content/models/mistral/mistral-small-instruct-2409.json、content/models/motif-technologies/motif-3.json、content/models/nanbeige/nanbeige4-1-3b.json、content/models/nanbeige/nanbeige4-3-33b.json、content/models/nanbeige/nanbeige4-3-3b.json、content/models/nanonets/nanonets-ocr-s.json、content/models/nous-research/nous-hermes-2-mixtral-8x7b-dpo.json、content/models/numind/nuextract-2-0-2b.json、content/models/nvidia/magpie-tts-multilingual-357m.json、content/models/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-bf16.json、content/models/nvidia/nemotron-cascade-2-30b-a3b.json、content/models/openbmb/minicpm-v-4-6.json、content/models/openbmb/minicpm5-15b-a2-5b.json、content/models/openbmb/minicpm5-1b.json、content/models/openbmb/minicpm5-2b.json、content/models/opendatalab/mineru-2-5-pro.json、content/models/opendatalab/mineru-2-5.json、content/models/openmoss/moss-tts.json、content/models/salesforce/moirai-1-1-r-base.json、content/models/shanghai-innovation-institute/nex-n2-pro.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 lfm3-vl-2b 至 magistral-small-2509（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai2/llama-3-1-tulu-3-405b.json、content/models/ai2/llama-3-1-tulu-3-70b.json、content/models/ai2/llama-3-1-tulu-3-8b.json、content/models/inclusionai/ling-1t.json、content/models/inclusionai/ling-2-6-1t.json、content/models/inclusionai/ling-2-6-flash.json、content/models/inclusionai/ling-3-0-flash-fin.json、content/models/inclusionai/ling-3-0-flash-vl.json、content/models/inclusionai/ling-3-0-tiny.json、content/models/inclusionai/ling-3-1-flash-1019.json、content/models/inclusionai/ling-3-1-flash.json、content/models/inclusionai/ling-3-2-air.json、content/models/inclusionai/ling-3-2-flash.json、content/models/inclusionai/ling-3-3-flash.json、content/models/inclusionai/ling-flash-2-0.json、content/models/inclusionai/ling-mini-2-0.json、content/models/lighton/lightonocr-3-0-8b.json、content/models/lighton/lightonocr-3-4b.json、content/models/liquid-ai/lfm3-vl-2b.json、content/models/lmms-lab/llava-next-video-7b.json、content/models/lmsys/longchat-7b-v1-5-32k.json、content/models/meituan/longcat-2-0.json、content/models/meituan/longcat-flash-lite.json、content/models/mistral/magistral-small-2509.json、content/models/nvidia/llama-3-1-nemotron-51b-instruct.json、content/models/nvidia/llama-3-1-nemotron-70b-instruct-hf.json、content/models/nvidia/llama-3-1-nemotron-nano-4b-v1-1.json、content/models/nvidia/llama-3-1-nemotron-ultra-253b-v1.json、content/models/nvidia/llama-3-3-nemotron-super-49b-v1-5.json、content/models/nvidia/llama-3-3-nemotron-super-49b-v1.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 ibm-granite-speech-4-1-2b-nar 至 lfm3-audio-2b（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ibm/ibm-granite-speech-4-1-2b-nar.json、content/models/ibm/ibm-granite-speech-5-0-470m-turboctc.json、content/models/institute-of-foundation-models/k2-think-v2.json、content/models/institute-of-foundation-models/k2-v2-instruct.json、content/models/internlm/internlm2-5-20b-chat.json、content/models/lco-embedding/lco-embedding-omni-3b.json、content/models/lco-embedding/lco-embedding-omni-7b.json、content/models/lg-ai-research/k-exaone-2-0-750b-a37b.json、content/models/lg-ai-research/k-exaone-236b-a23b.json、content/models/liquid-ai/lfm2-1-2b.json、content/models/liquid-ai/lfm2-2-6b.json、content/models/liquid-ai/lfm2-24b-a2b.json、content/models/liquid-ai/lfm2-5-1-2b-instruct.json、content/models/liquid-ai/lfm2-5-1-2b-thinking.json、content/models/liquid-ai/lfm2-5-2-6b.json、content/models/liquid-ai/lfm2-5-8b-a1b.json、content/models/liquid-ai/lfm2-5-audio-1-5b.json、content/models/liquid-ai/lfm2-5-vl-1-6b.json、content/models/liquid-ai/lfm2-8b-a1b.json、content/models/liquid-ai/lfm3-1-7b.json、content/models/liquid-ai/lfm3-audio-2b.json、content/models/moonshot-ai/kimi-k2-base.json、content/models/moonshot-ai/kimi-k2-instruct-0905.json、content/models/moonshot-ai/kimi-k2-instruct.json、content/models/moonshot-ai/kimi-linear-48b-a3b-instruct.json、content/models/opengvlab/internvl3-2b.json、content/models/opengvlab/internvl3-5-1b.json、content/models/opengvlab/internvl3-5-8b.json、content/models/prime-intellect/intellect-3.json、content/models/salesforce/instructblip-vicuna-7b.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 ecellm-s 至 hypernova-60b-2605（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai9stars/g9v3-39a5b.json、content/models/ai9stars/g9v3-3b.json、content/models/baidu/ernie-4-5-300b-a47b-paddle.json、content/models/boson-ai/higgs-audio-v3-8b-stt-v2.json、content/models/boson-ai/higgs-audio-v3-stt.json、content/models/boson-ai/higgs-tts-3-4b.json、content/models/eleutherai/gpt-j-6b.json、content/models/fish-audio/fish-audio-drama-3.json、content/models/fish-audio/fish-audio-s2-pro.json、content/models/funaudiollm/fun-asr-nano-2512.json、content/models/google/gemma-4-31b-it-qat-w4a16-ct.json、content/models/gritlm/gritlm-7b.json、content/models/h2o-ai/h2ovl-mississippi-800m.json、content/models/lg-ai-research/exaone-4-0-1-2b.json、content/models/lg-ai-research/exaone-4-0-32b.json、content/models/lg-ai-research/exaone-4-5-33b.json、content/models/lmsys/fastchat-t5-3b-v1-0.json、content/models/multiverse-computing/hypernova-60b-2605.json、content/models/naver/hyperclovax-seed-think-32b.json、content/models/ninglab/ecellm-s.json、content/models/nomic-ai/gpt4all-13b-snoozy.json、content/models/princeton-university/gemma-2-9b-it-simpo.json、content/models/tencent/hunyuanocr.json、content/models/tencent/hy3-preview.json、content/models/tii/falcon-7b-instruct.json、content/models/tii/falcon-h1r-7b.json、content/models/zai/glm-4-5-air.json、content/models/zai/glm-4-5.json、content/models/zai/glm-4-7-flash.json、content/models/zai/glm-ocr.json。
+
+## 2027-01-01 · 第三阶段 · 核实权重记录 a-x-k2 至 ecellm-m（30 项）
+
+- 对照仓库历史，按 UTC 记录对应权重上传日，固定完整提交哈希，排除空仓初始化与不完整分片。详情标明权重上传，不推断全球首发。
+- 文件：content/models/ai21-labs/ai21-jamba-reasoning-3b.json、content/models/bigscience/bloom-3b.json、content/models/cognitive-computations/dolphin-2-2-1-mistral-7b.json、content/models/deep-cogito/cogito-671b-v2-1.json、content/models/deepseek/deepseek-r1-0528-qwen3-8b.json、content/models/hugging-face/distil-whisper-large-v3-5.json、content/models/laion/clip-vit-bigg-14-laion2b-39b-b160k.json、content/models/laion/clip-vit-g-14-laion2b-s12b-b42k.json、content/models/laion/clip-vit-h-14-laion2b-s32b-b79k.json、content/models/laion/clip-vit-l-14-datacomp-xl-s13b-b90k.json、content/models/microsoft/e5-mistral-7b-instruct.json、content/models/minish-lab/blink-multilingual-64m.json、content/models/mistral/devstral-2-123b-instruct-2512.json、content/models/mistral/devstral-small-2-24b-instruct-2512.json、content/models/nexusflow/athene-70b.json、content/models/nexusflow/athene-v2-chat.json、content/models/ninglab/ecellm-l.json、content/models/ninglab/ecellm-m.json、content/models/nous-research/deephermes-3-llama-3-8b-preview.json、content/models/nous-research/deephermes-3-mistral-24b-preview.json、content/models/openai/clip-vit-large-patch14.json、content/models/rednote/dots-mocr.json、content/models/servicenow/apriel-1-5-15b-thinker.json、content/models/servicenow/apriel-1-6-15b-thinker.json、content/models/sk-telecom/a-x-k2.json、content/models/swiss-ai-initiative/apertus-70b-instruct-2509.json、content/models/swiss-ai-initiative/apertus-8b-instruct-2509.json、content/models/tencent/auk.json、content/models/zai/chatglm-6b.json、content/models/zai/chatglm3-6b.json。
+
+## 2027-01-01 · 第三阶段 · 补齐语音、图像和多语言模型公告日期（42 项）
+
+- 核对官方发布页和首个版本记录。Grok Imagine Image 交叉核对 https://x.ai/news/grok-imagine-api 与 https://github.com/xai-org/xai-sdk-python/commit/9956a81f31529abe5b99985e2b5aa2144045aceb 。不把预览、量化版日期套给原模型。
+- 文件：content/models/black-forest-labs/flux-2-klein-4b.json、content/models/black-forest-labs/flux-2-klein-9b.json、content/models/black-forest-labs/flux-2-max.json、content/models/cohere/c4ai-command-r-plus.json、content/models/cohere/tiny-aya-global.json、content/models/desta/desta2-8b-beta.json、content/models/funaudiollm/fun-cosyvoice3-0-5b-2512.json、content/models/google/gemma-3n-e4b-it-preview-05-20.json、content/models/gradium/phonon-40m-en.json、content/models/hexgrad/kokoro-82m-v1-0.json、content/models/ideogram/ideogram-4-5.json、content/models/inception-labs/mercury-2.json、content/models/indexteam/indextts-2-5.json、content/models/institute-of-foundation-models/k2-horizon-0-9b.json、content/models/institute-of-foundation-models/k2-horizon-3-7b.json、content/models/institute-of-foundation-models/k2-horizon-32b.json、content/models/institute-of-foundation-models/k2-horizon-7b.json、content/models/institute-of-foundation-models/k2-horizon-mova-36b-a4b.json、content/models/kyutai/pocket-tts.json、content/models/meituan/longcat-flash-chat.json、content/models/minimax/minimax-h3-image.json、content/models/monkeyocr/monkeyocr-pro-3b.json、content/models/multiverse-computing/quasar-1-2-358b.json、content/models/nous-research/hermes-3-llama-3-1-70b.json、content/models/nous-research/hermes-4-405b.json、content/models/nous-research/hermes-4-70b.json、content/models/nvidia/llama-2-70b-steerlm-chat.json、content/models/nvidia/nemotron-4-340b-instruct.json、content/models/nvidia/nvidia-nemotron-3-5-bolt-74b-a9b-bf16.json、content/models/nvidia/nvidia-nemotron-3-5-bolt-e4b-4gb.json、content/models/nx-ai/tirex.json、content/models/pika-labs/pika-h3-flex.json、content/models/stepfun/step-3-5-flash.json、content/models/stepfun/step-3.json、content/models/stepfun/step3-vl-10b.json、content/models/supertone/supertonic-3.json、content/models/tencent/hy4-1-flash.json、content/models/tii/falcon-180b-chat.json、content/models/xai/grok-2-1212.json、content/models/xai/grok-4-3.json、content/models/xai/grok-imagine-image.json、content/models/xiaomi/mimo-v2-flash.json。
+
+## 2027-01-01 · 第三阶段 · 补录 Hermes 3 与 4 两份论文成绩
+
+- 对照表 5 及表 3、4 录入 242 个成绩值，推理模式和采样数分开，保留对照角色。
+- 文件：content/reports/nous-research/nous-hermes-3-technical-report.json、content/reports/nous-research/nous-hermes-4-technical-report.json。
+
+## 2027-01-01 · 第三阶段 · 补录九个社区模型的 17 份原榜记录
+
+- 按原始运行和精度分开收录 1813 个成绩值，保留标准误，避免不同精度混排。
+- 文件：content/reports/hugging-face/open-llm-v1-dolphin-2-2-1-mistral-7b-20240104.json、content/reports/hugging-face/open-llm-v1-hermes-2-pro-mistral-7b-20240314-001656.json、content/reports/hugging-face/open-llm-v1-hermes-2-pro-mistral-7b-20240314-072913.json、content/reports/hugging-face/open-llm-v1-nous-hermes-2-mixtral-8x7b-dpo-20240116.json、content/reports/hugging-face/open-llm-v1-nous-hermes-2-mixtral-8x7b-dpo-20240122.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-0106-20240110.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-1210-20231218.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-20231118-161503.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-20231118-162229.json、content/reports/hugging-face/open-llm-v1-openchat-3-5-20231119.json、content/reports/hugging-face/open-llm-v1-tulu-2-dpo-70b-20240202.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-alpha-20231010.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-alpha-20231024.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231118-220956.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231118-222230.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231204.json、content/reports/hugging-face/open-llm-v1-zephyr-7b-beta-20231219.json。
+
+## 2027-01-01 · 第三阶段 · 核实多家厂商模型公开记录（28 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/ai21-labs/ai21-jamba-large-1-6.json、content/models/ai21-labs/ai21-jamba-mini-1-6.json、content/models/black-forest-labs/flux-2-dev.json、content/models/bytedance/seed-oss-36b-instruct.json、content/models/cohere/aya-23-8b.json、content/models/cohere/c4ai-command-r-08-2024.json、content/models/cohere/c4ai-command-r-plus-08-2024.json、content/models/cohere/cohere-transcribe-03-2026.json、content/models/microsoft/phi-3-medium-4k-instruct.json、content/models/microsoft/phi-3-small-8k-instruct.json、content/models/mistral/devstral-small-2505.json、content/models/mistral/devstral-small-2507.json、content/models/mistral/ministral-3-14b-instruct-2512.json、content/models/mistral/ministral-3-3b-instruct-2512.json、content/models/mistral/ministral-3-8b-instruct-2512.json、content/models/mistral/mistral-7b-instruct-v0-1.json、content/models/mistral/mistral-large-instruct-2411.json、content/models/mistral/mistral-nemo-instruct-2407.json、content/models/mistral/mistral-small-24b-instruct-2501.json、content/models/mistral/mistral-small-3-1.json、content/models/mistral/mixtral-8x22b-instruct-v0-1.json、content/models/mistral/mixtral-8x7b-instruct-v0-1.json、content/models/mistral/pixtral-large-instruct-2411.json、content/models/mistral/voxtral-mini-3b-2507.json、content/models/mistral/voxtral-small-24b-2507.json、content/models/nvidia/nvidia-nemotron-3-nano-4b-bf16.json、content/models/nvidia/nvidia-nemotron-nano-9b-v2.json、content/models/snowflake/snowflake-arctic-instruct.json。
+
+## 2027-01-01 · 第三阶段 · 核实IBM模型公开记录（19 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/ibm/granite-3-0-2b-instruct.json、content/models/ibm/granite-3-0-8b-instruct.json、content/models/ibm/granite-3-1-2b-instruct.json、content/models/ibm/granite-3-1-8b-instruct.json、content/models/ibm/granite-3-3-8b-instruct.json、content/models/ibm/granite-4-0-1b.json、content/models/ibm/granite-4-0-350m.json、content/models/ibm/granite-4-0-h-1b.json、content/models/ibm/granite-4-0-h-350m.json、content/models/ibm/granite-4-0-h-small.json、content/models/ibm/granite-4-0-micro.json、content/models/ibm/granite-4-1-30b.json、content/models/ibm/granite-4-1-3b.json、content/models/ibm/granite-4-1-8b.json、content/models/ibm/granite-4-2-30b.json、content/models/ibm/granite-4-2-3b.json、content/models/ibm/granite-4-2-8b.json、content/models/ibm/ibm-granite-speech-5-0-2b.json、content/models/ibm/ibm-granite-speech-5-0-470m-turboctc-nc.json。
+
+## 2027-01-01 · 第三阶段 · 核实Google、DeepSeek、Meta模型公开记录（36 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/deepseek/deepseek-llm-67b-chat.json、content/models/deepseek/deepseek-r1-distill-llama-70b.json、content/models/deepseek/deepseek-r1-distill-llama-8b.json、content/models/deepseek/deepseek-r1-distill-qwen-1-5b.json、content/models/deepseek/deepseek-r1-distill-qwen-14b.json、content/models/deepseek/deepseek-r1-distill-qwen-7b.json、content/models/deepseek/deepseek-v2-5-1210.json、content/models/deepseek/deepseek-v3-1-terminus.json、content/models/deepseek/deepseek-v3-2-exp.json、content/models/deepseek/deepseek-v3-2-speciale.json、content/models/google/diffusiongemma-26b-a4b-it.json、content/models/google/flan-t5-xl.json、content/models/google/flan-t5-xxl.json、content/models/google/gemma-1-1-2b-it.json、content/models/google/gemma-1-1-7b-it.json、content/models/google/gemma-2-27b-it.json、content/models/google/gemma-2-2b-it.json、content/models/google/gemma-2-9b-it.json、content/models/google/gemma-2-9b.json、content/models/google/gemma-2b-it.json、content/models/google/gemma-3-1b-it.json、content/models/google/gemma-3-270m.json、content/models/google/gemma-3-4b-it.json、content/models/google/gemma-3n-e2b-it.json、content/models/google/gemma-3n-e4b-it.json、content/models/google/gemma-4-12b-it.json、content/models/google/gemma-4-31b-it.json、content/models/google/timesfm-2-5-200m-pytorch.json、content/models/google/tipsv2-g14.json、content/models/google/tipsv2-l14.json、content/models/meta/codellama-34b-instruct-hf.json、content/models/meta/llama-3-1-70b.json、content/models/meta/mms-1b-all.json、content/models/meta/muse-glimmer-30b.json、content/models/meta/seamless-m4t-v2-large.json、content/models/meta/seamless-streaming.json。
+
+## 2027-01-01 · 第三阶段 · 核实Qwen模型公开记录（33 项）
+
+- 关联对应型号的公告、模型卡或权重记录，优先采用正文明确日期，修复模型详情和目录的日期缺口。
+- 文件：content/models/qwen/qwen-14b-chat.json、content/models/qwen/qwen-image-2-1.json、content/models/qwen/qwen1-5-14b-chat.json、content/models/qwen/qwen1-5-32b-chat.json、content/models/qwen/qwen1-5-4b-chat.json、content/models/qwen/qwen1-5-72b-chat.json、content/models/qwen/qwen1-5-7b-chat.json、content/models/qwen/qwen2-5-32b.json、content/models/qwen/qwen2-5-coder-7b-instruct.json、content/models/qwen/qwen2-72b-instruct.json、content/models/qwen/qwen2-7b-instruct.json、content/models/qwen/qwen2-audio-7b-instruct.json、content/models/qwen/qwen3-235b-a22b-instruct-2507.json、content/models/qwen/qwen3-235b-a22b-thinking-2507.json、content/models/qwen/qwen3-4b-instruct-2507.json、content/models/qwen/qwen3-4b-thinking-2507.json、content/models/qwen/qwen3-5-122b-a10b.json、content/models/qwen/qwen3-8-flash-next.json、content/models/qwen/qwen3-asr-0-6b.json、content/models/qwen/qwen3-coder-480b-a35b-instruct.json、content/models/qwen/qwen3-coder-next.json、content/models/qwen/qwen3-next-80b-a3b-instruct.json、content/models/qwen/qwen3-next-80b-a3b-thinking.json、content/models/qwen/qwen3-tts-12hz-0-6b-customvoice.json、content/models/qwen/qwen3-tts-12hz-1-7b-customvoice.json、content/models/qwen/qwen3-vl-30b-a3b-instruct.json、content/models/qwen/qwen3-vl-30b-a3b-thinking.json、content/models/qwen/qwen3-vl-32b-instruct.json、content/models/qwen/qwen3-vl-32b-thinking.json、content/models/qwen/qwen3-vl-4b-instruct.json、content/models/qwen/qwen3-vl-4b-thinking.json、content/models/qwen/qwen3-vl-8b-thinking.json、content/models/qwen/qwq-32b.json。
+
+## 2027-01-01 · 第三阶段 · 按厂商公告和服务版本记录补齐日期（38 项）
+
+- 采用明确列出相应版本的公告、日志或检查点记录，保留预览与正式版区别，不以型号后缀推算。
+- 文件：content/models/anthropic/claude-mythos-5-2.json、content/models/baidu/ernie-5-1.json、content/models/black-forest-labs/flux-2-pro.json、content/models/boson-ai/higgs-realtime.json、content/models/boson-ai/higgs-tts-3.json、content/models/bytedance/seedream-4-5.json、content/models/bytedance/seedream-5-0-lite.json、content/models/cartesia/cartesia-sonic-3-5.json、content/models/elevenlabs/eleven-multilingual-v2.json、content/models/elevenlabs/eleven-v3.json、content/models/google/chirp-3.json、content/models/google/gemini-3-1-flash-tts.json、content/models/google/gemini-3-8-flash-lite-tts.json、content/models/inception-labs/mercury-2-5.json、content/models/inworld/inworld-tts-2-flash.json、content/models/inworld/inworld-tts-2.json、content/models/minimax/minimax-music-3-0.json、content/models/mistral/mistral-medium-3-5.json、content/models/nvidia/nemotron-3-nano-30b-a3b.json、content/models/openai/gpt-5-1-codex-mini.json、content/models/openai/gpt-live-1-2.json、content/models/perplexity/pplx-decider-v1-2.json、content/models/perplexity/sonar-pro.json、content/models/perplexity/sonar.json、content/models/physical-intelligence/pi0-fast-droid.json、content/models/physical-intelligence/pi05-droid.json、content/models/qwen/qwen3-5-omni-plus.json、content/models/qwen/qwen3-max.json、content/models/qwen/qwen3-omni-flash-instruct.json、content/models/qwen/qwen3-omni-flash-thinking.json、content/models/somark-ai/oxr-1-0.json、content/models/upstage/solar-mini-4.json、content/models/upstage/solar-pro-2-preview.json、content/models/upstage/solar-pro-3.json、content/models/xai/grok-3.json、content/models/xai/grok-4-20-0309.json、content/models/xiaomi/mimo-v2-6-flash.json、content/models/xiaomi/mimo-v2-6-pro.json。
+
+## 2027-01-01 · 第三阶段身份复核结论
+
+本次仅更新 UPDATE_LOG.md。基线 913 个 ID 归并为 911 个有效档案，428 个仍缺日期。全站 1,619 份档案。原表成绩未删。两个已撤销的旧模型地址不再生成，站内报告均使用保留的 ID。更新了仓库外的 model-audit-911.html 便于检查，未新增原始附件。
+
+- 前次 120 个网页未直接命中的 ID 中两个已归并。余 118 项里，61 项找到补充仓库候选，31 项可匹配简称，26 项另查版本、公告和报告。这里按原基线编号计数，不将合并后的 gemma-7b-it 再计入原 120。仓库及简称仅作线索，未批量绑定。Step 5 报告与 Preview 有明确对照，但动态官网未独立复现正式版日期。Sonic 3.5 四月已开放，五月稳定快照不能补为首发日。另有两款 KT Mi:dm、Astra for Law 6.3 暂无准确到日的首发依据。
+- Command R+ 四月 API 别名有 Cohere 文档依据，尚不足以证明和 C4AI 研究权重完全一致。保留分档。三个 Gemini 名称对也保留原表归属。此次未改评测规则。
+- InternVL3.5-2B 论文 2025-08-25，官方 GitHub 2025-08-26 引入模型。Qwen2-VL-72B-Instruct 论文 2024-09-18，官方仓库 09-19 公布指令版权重；08-29 公告为 72B API，无法单凭简称证明部署检查点相同。保留已注明先后关系的原始日期。
+
+## 2027-01-01 · 第三阶段 · 依据腾讯具体公告校正 Hy4 Preview 发布日期
+
+- 腾讯中文发布页明确标注 2026-08-28，替代研究目录及原 08-27 日期，按发布方页面自然日记录。只影响型号日期和证据链接，保留评测披露日期。
+- 文件：content/models/tencent/tencent-hy4-preview.json。
+
+## 2027-01-01 · 第三阶段 · 改用三份可定位具体版本的公告链接
+
+- 将 Cohere Transcribe 2 Nano、Mistral Large 4 Preview 的更新列表和 Step 3.7 Flash 的旧路径换为原始发布页，日期与型号不变。校验通过。
+- 文件：content/models/cohere/cohere-transcribe-2-nano.json、content/models/mistral/mistral-large-4-preview.json、content/models/stepfun/step-3-7-flash.json。
+
+## 2027-01-01 · 第三阶段 · 定位 MetaCLIP 2 两个尺寸的权重发布记录
+
+- 官方 README 在 2025-07-29 UTC 首次列出 H 与 bigG 两组实际下载地址，使用固定修订 cb836d2d9762cb42d0088a1dfbcdbfb4e3792786，非仓库创建或后续适配日。内容校验通过。
+- 文件：content/models/meta/metaclip-2-h.json、content/models/meta/metaclip-2-bigg.json。
+
+## 2027-01-01 · 第三阶段 · 核准四个具体型号的首发及开放日
+
+- Claude 3.5 Haiku 采用 API 开放日 2024-11-04，排除 1022 后缀和预告日。FLUX.2 flex 取首发公告 2025-11-25。Sonic 3.6 取更新记录明确的 GA 日 2026-08-27。Scribe v3 取 2026-11-10 首发，排除 12 月修订日。各档案改为日期证据直链，内容校验通过。
+- 文件：content/models/anthropic/claude-3-5-haiku-1022.json、content/models/black-forest-labs/flux-2-flex.json、content/models/cartesia/cartesia-sonic-3-6.json、content/models/elevenlabs/elevenlabs-scribe-v3.json。
+
+## 2027-01-01 · 第三阶段 · 按 Google 发布公告补两款 Pro 的公开日期
+
+- 按两份模型档案已链接的官方公告记录首次预览开放日期 2025-11-18、2026-02-19。通称不自动绑定特定 API。Gemini 3 Flash、3 Pro、3.1 Pro 三对原表名称保留，Google 变更记录注明 2026-03-09 起 3 Pro Preview 别名转向 3.1，MazeBench 又在不同框架分别使用通称和 Preview。内容校验和生成通过。
+- 文件：content/models/google/gemini-3-pro.json、content/models/google/gemini-3-1-pro.json。
+
+## 2027-01-01 · 第三阶段 · 统一 Gemma 7B 指令版的官方标识
+
+- [Google 模型卡](https://huggingface.co/google/gemma-7b-it) 的 IT 即指令版，[INCLUDE](https://arxiv.org/html/2411.19799v1) 区分了原版和指令版，KorMedMCQA 直接用 gemma-7b-it。保留官方 ID，带入发布日和公告。5 行重绑，移除重复档案及旧入口，11 条生成值和来源双向复核通过，基础版不变。
+- 文件：content/models/google/gemma-7b-instruct.json、content/models/google/gemma-7b-it.json、content/reports/angelika-romanou/paper-include-results.json、content/reports/sunjun-kweon/paper-kormedmcqa.json。
+
+## 2027-01-01 · 第三阶段 · 合并 Command A+ 的五月版与简称档案
+
+- [Cohere](https://docs.cohere.com/docs/command-a-plus) 明确唯一型号为 command-a-plus-05-2026。[AA](https://artificialanalysis.ai/models/command-a-plus) 与 [Plotly 专项报告](https://plotly.com/blog/cohere-command-a-plus-plotly-data-analytics-bench/) 均确认 5 月 20 日。保留总表冲突日期说明，4 行改用引用最多的 command-a-plus，显示月份，移除重复档案及旧入口。逐值核对 22 条双向索引与出处，未改原分。
+- 文件：content/models/cohere/command-a-plus-05-2026.json、content/models/cohere/command-a-plus.json、content/reports/louis-fran-ois-bouchard-towards-ai/organizer-tonebench-results.json、content/reports/plotly/plotly-dataanalyticsbench-full-20261222.json、content/reports/vals-ai/vals-finance-agent-1229.json、content/reports/vals-ai/vals-medcode-1229.json、content/reports/vals-ai/vals-medscribe-1229.json。
+
+## 2027-01-01 · 第三阶段模型身份与收录初筛
+
+本次仓库只改 UPDATE_LOG.md。为识别别名、参数版本和专用模型，按 54f105a9 的 913 个 ID 回查 53ea9432 的全部实测引用。913 个均有实测，63 个仅关联一份实测报告，437 个未填发布日期。未删档、合并、重写分数或修改前端。工作区外提供可筛选的 model-audit-913.html，未存原图、论文或原网页。Chrome 回归 913 行、跨账号筛选 35 行、Command A+ ID 检索 2 行、390px 页面无横向溢出。
+
+- 708 个不同发布链接。403 个模型的 Hugging Face API 仓库 ID 与入口路径一致，390 个网页可匹配规范化名称，120 个需继续核实具体版本（含直接请求返回 403 的 IFM 公告）。匹配名称不等同于核清每条分数。
+- HF 上游标签显示 135 个微调，其中 35 个跨账号，9 个有量化关系。标签不能证明成绩的实际精度或是否为社区发布。[Gemma 4 QAT](https://huggingface.co/google/gemma-4-31B-it-qat-w4a16-ct) 是名称关键词可能漏掉的官方量化版。专用候选依据评测分区、模型卡任务及用途关键词初筛。按身份优先、再分领域、分版本、其余保留索引，分别 14、156、341、402 项，均为建议。
+- 六组待辨别：[Command A+](https://docs.cohere.com/docs/command-a-plus) 与 05-2026、[Gemma 7B IT](https://huggingface.co/google/gemma-7b-it) 与 Instruct、[C4AI Command R+](https://huggingface.co/CohereLabs/c4ai-command-r-plus) 与 April 2024，以及 Gemini 3 Flash、3 Pro、3.1 Pro 的简称与各自 Preview。须按原表分辨权重、服务版本和日期。[Gemini 3.8 Live 发布说明](https://ai.google.dev/gemini-api/docs/changelog#09-15-2026) 分列 Extended Thinking 的模型 ID，不能仅按后缀合并。
+- 两个日期倒序线索：internvl3-5-2b 与 qwen2-vl-72b-instruct 的最早已知实测披露均比模型档案日期早一天。需检查时区和提前评测，不直接改日期。
+
+## 第二阶段 194 个模型补采复核（2027-01-01）
+
+本次仅更新 UPDATE_LOG.md，汇总自 4432e0d8 至 8c80d1f5 的报告差异与未收录原因。逐项列一处核查入口，完整数值来源见各报告。按 modelId 计已关联的指标值，含对照、复测及新增关联，不等同独立实验次数。125 个增加，69 个持平，合计从 518 到 18,182。所有报告合计净增 42,350 个值，包含非目标对照。
+
+第二阶段 310 个模型中 41 个仅一个实测评测，152 个无显式 self，两者重合 37 个。两类合计 156 个，仅作为继续查证的线索。核查不代表全部公开来源均已收齐。
+
+<details><summary>逐模型对账与例外（链接为核查入口）</summary>
+
+| 模型 | 原值数 | 现值数 | 本轮核查 |
+|---|---:|---:|---|
+| [aleph-2-0](<https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide>) | 2 | 2 | Aleph 2.0 官方说明为编辑操作和示例；核对 RefVIE-Bench 论文表 4 无该版本，未将演示当测分。 |
+| [bach-1-0-pro](<https://www.videorebirth.com/bach>) | 3 | 3 | 官网图生视频第 2、静音编辑第 3 均转引 Artificial Analysis，未见同版厂商自测数值。 |
+| [bge-large-en-v1-5](<https://huggingface.co/BAAI/bge-large-en-v1.5>) | 2 | 2 | BRIGHT 纯模型、ToolRet 已绑定。其余 BRIGHT 搭配外部推理模型，保留组合身份；模型卡通用 MTEB 不能当 MTEB Code。 |
+| [cartesia-sonic-3](<https://www.cartesia.ai/learn/cartesia-sonic>) | 2 | 2 | 官方 Sonic 3 资料未给可独立定位的本站新榜测量。Higgs 测的是 3.6，未串版。 |
+| [deepgram-think-fast](<https://x.com/DeepgramAI/status/2115874448066658754>) | 3 | 3 | Think-Fast 的 CALLM 与 Fireworks 已收录。Deepgram Nova 系列为不同 ASR 模型。 |
+| [dolphin-2-6-mixtral-8x7b](<https://huggingface.co/dphn/dolphin-2.6-mixtral-8x7b>) | 2 | 2 | 官方卡未见同版自测表，核查 cognitivecomputations 与 dphn 未见匹配的 Open LLM v1/v2 成绩。保留 EvalPlus 两项。 |
+| [dreamina-seedance-2-5-flash](<https://x.com/BytePlusGlobal/status/2120760891344036304>) | 2 | 2 | BytePlus 公告比较与旗舰版的生成速度和价格，未列与现有评测卡一致的质量分数。 |
+| [e5-omni-3b](<https://huggingface.co/Haon-Chen/e5-omni-3B/commit/d2765489f361965142c069c2dc18291220a3819a>) | 3 | 3 | 已录 MVEB 表 3 与 MMEB-V3 表 2。模型卡另列 MMEB-V2、AudioCaps，不套入新版。动态 MVEB 暂无固定快照证据。 |
+| [e5-omni-7b](<https://huggingface.co/Haon-Chen/e5-omni-7B/commit/da8327c32a626b1afc12fc283fc854fc22d21ce5>) | 3 | 3 | 已录 MVEB 表 3 与 MMEB-V3 表 2。模型卡另列 MMEB-V2、AudioCaps，不套入新版。动态 MVEB 暂无固定快照证据。 |
+| [eleven-turbo-v2-5](<https://elevenlabs.io/blog/introducing-turbo-v25>) | 2 | 2 | Turbo v2.5 发布页说明支持语言与延迟，未找到对应站内任务的原始新分数。 |
+| [eleven-v3-conversational](<https://elevenlabs.io/blog/introducing-expressive-mode>) | 2 | 2 | 官方 Expressive Mode 指向 Conversational。Fireworks 的 ElevenLabs v3 仅标普通版，已归普通版档案。 |
+| [fibo-2-0-dev](<https://huggingface.co/briaai/Fibo-2.0-dev>) | 2 | 2 | 公开模型卡以 10 月 20 日 AA 生成和编辑榜排名及示例为主，不按厂商自测录入。 |
+| [flux-2-dev-turbo](<https://huggingface.co/fal/FLUX.2-dev-Turbo>) | 2 | 2 | 模型卡提供示例和推理说明，未核得对应 Turbo 版 GenEval 或 DPG-Bench 原表。 |
+| [flux-2-flash](<https://fal.ai/models/fal-ai/flux-2/flash>) | 2 | 2 | 产品页无对应卡原表。不能套用 FLUX.2-dev 或 Turbo。 |
+| [flux-3-image](<https://docs.bfl.ml/release-notes>) | 2 | 2 | 发布说明未核实该型号的对应定量原表；不沿用 FLUX.2 或 Erase 指标。 |
+| [flux-3-image-klein](<https://bfl.ai/blog/flux-3-image-klein>) | 2 | 2 | 发布说明未核实该型号的对应定量原表；不沿用 FLUX.2 或 Erase 指标。 |
+| [gemini-2-5-flash-image](<https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/>) | 2 | 2 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [glm-legal](<https://z.ai/blog/glm-legal>) | 2 | 2 | 发布页未能完整复核，保留原有 Harvey LAB 和 Vals AI 记录。 |
+| [gpt-1](<https://openai.com/index/language-unsupervised/>) | 2 | 2 | 原始 OpenAI 发布的 GLUE、RACE 与本站已有 WikiText-103 是不同任务，未借用其他 GPT 版本。 |
+| [grok-imagine-video-1-5-lite](<https://docs.x.ai/developers/models/grok-imagine-video-1.5-lite>) | 2 | 2 | Lite 单列发售与多分辨率价格，无独立实测表，不沿用 1.5 标准版数据。 |
+| [hy4-fp8](<https://huggingface.co/tencent/Hy4-FP8>) | 2 | 2 | 官方模型卡同时介绍多个版本，Hy4 通用附表未证明是 FP8 实测。 |
+| [hydra-1-flash](<https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research>) | 2 | 2 | 发布页提到法律和金融评测，保留已有榜单结果，不根据趋势图估读新分。 |
+| [ideogram-4-6](<https://ideogram.ai/features/about/>) | 2 | 2 | 官方测试入口指向 SVG Vectorizer，不等同该生图模型的 GenEval 或 DPG。 |
+| [kling-4-0](<https://kuaishou.gcs-web.com/node/11766/pdf>) | 2 | 2 | 快手原文给出 30 秒、15 份素材和 10 个关键帧上限，均为产品能力，未列对齐现有卡的评测。 |
+| [lerobot-diffusion-pusht](<https://huggingface.co/lerobot/diffusion_pusht/blob/a25d928d3dec2281a40103fd92e55c00258c4dbc/README.md>) | 2 | 2 | 核对 PushT 汇总指标，单回合记录不当作新榜单。 |
+| [ltx-2-3-fast](<https://docs.ltx.io/changelog/2026/3/5>) | 2 | 2 | Fast 为独立服务档位；官方变更记录说明音视频及帧率改进，未给该档位的独立测量。 |
+| [ltx-2-3-pro](<https://help.ltx.io/hc/en-us/articles/37060855160210-What-is-the-difference-between-LTX-2-3-Fast-and-LTX-2-3-Pro>) | 2 | 2 | 官方区分 Pro 和 Fast；开源 LTX-2.3 模型说明未提供 Pro 可核对的原表得分。 |
+| [ltx-2-5-fast](<https://docs.ltx.io/changelog/2026/8/11>) | 2 | 2 | 文档将 Fast 列为最高 4K 的服务档位；未见匹配现有评测卡片的该档位分数。 |
+| [ltx-2-5-pro](<https://docs.ltx.io/models/ltx-2-5>) | 2 | 2 | 文档将 Pro 限定于 720p/1080p，未见同档位原始评测，未套用开源权重分数。 |
+| [luma-uni-1](<https://lumalabs.ai/uni-1/tech-specs>) | 2 | 2 | 官方技术页列 RISEBench 和 ODinW-13，暂无对应卡。 |
+| [luma-uni-1-max](<https://lumalabs.ai/legal/training-content-summary-uni>) | 2 | 2 | Max 训练内容页无对应自测；普通 Uni-1 的结果不映射给 Max。 |
+| [magi-2](<https://sand.ai/blog/magi-2>) | 2 | 2 | 厂商列出的 1150.3 和 Preview 的 998.5 是 AA v2.1 四赛道平均 Elo，不能代填任一赛道，也不重复计为厂商测量。 |
+| [mai-image-2-5-flash](<https://microsoft.ai/news/introducing-mai-image-2-5/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [mai-image-2-5-pro](<https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [mai-image-2-6-flash](<https://microsoft.ai/news/pushing-the-quality-cost-frontier-with-mai-image-2-6/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [mai-image-2-7-flash](<https://microsoft.ai/news/introducing-mai-image-2-7/>) | 2 | 2 | 发布页直连受限。公开厂商检索结果以 AA 和 Arena 排名为主，未核实该型号可对应的自测原表。 |
+| [minimax-speech-2-8-hd](<https://www.minimax.io/news/minimax-speech-28>) | 3 | 3 | 未找到 HD 版适用本站的新自测结果。阶跃中文真人感竞技场为单独测试，与 AA 评价不通用。 |
+| [minimax-speech-2-8-turbo](<https://www.minimax.io/news/minimax-speech-28>) | 2 | 2 | 官方同页发布 HD 与 Turbo，未把其他报告的 HD 成绩归入 Turbo。 |
+| [moss-tts-2-0-pro-preview](<https://www.moss.cn/blog/moss-tts-2-0-pro-preview-speech-generation-capabilities>) | 3 | 3 | 模型发布页所列 Elo 未定位至本站对应声线赛道。AA 与 Cekura 已有记录。 |
+| [o1-pro](<https://developers.openai.com/api/docs/models/o1-pro>) | 2 | 2 | 核对 API 版本，未将早期 ChatGPT Pro Mode 的成绩直接归入 API 快照。 |
+| [omni-embed-nemotron-3b](<https://huggingface.co/nvidia/omni-embed-nemotron-3b>) | 3 | 3 | 已录 MVEB 表 3 与 MMEB-V3 表 2。模型卡另列 ViDoRe V1 等，不套入新版。动态 MVEB 暂无固定快照证据。 |
+| [openvoice-v2](<https://github.com/myshell-ai/OpenVoice>) | 2 | 2 | 核对 OpenVoice V2 权重和作者仓库，未确认对应本站的额外自测分数，不沿用初代论文结果。 |
+| [p-image-edit](<https://docs.api.pruna.ai/guides/models/p-image-edit>) | 3 | 3 | 官方指南说明编辑输入和使用方法，未见对应量化自测。 |
+| [p-video-2-pro](<https://www.pruna.ai/p-video-2-pro>) | 2 | 2 | 官方性能图指向 P-Bench，现有卡未覆盖。未将各速度模式的耗时或底模 MiniMax H3 分数代填。 |
+| [pixverse-v7](<https://pixverse.ai/en/blog/inside-pixverse-v7-architecture-ai-video-generation>) | 2 | 2 | 技术页自建 V-Pitfalls 为 300 例、15 类，与 Physics-IQ Verified 不同。偏好名次转引 AA。 |
+| [pym-studio-gpt-1-project-gutenberg](<https://huggingface.co/kmehrad/gpt1-project-gutenberg/blob/c7bb989cb48518c6cb13a1de3a32b14aa8b5d4d8/evaluation_results.json>) | 2 | 2 | 核对作者公布的 WikiText-103，既有结果不重复计数。 |
+| [qwen-audio-3-0-tts-plus](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 官方发布记录确认版本。阶跃中文真人感榜为其他协议，未计入 AA 声线榜。 |
+| [qwen-audio-3-1-realtime-flash](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 3 | 3 | AA 语音榜已收录。Fireworks 的 Qwen Audio Realtime 未标 3.1 Flash，不能直接绑定。 |
+| [qwen-audio-3-1-tts-plus](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 3 | 3 | 核对官方发布记录与现有 AA、发音鲁棒性榜，未找到另一个可核实的本站成绩表。 |
+| [qwen-image-2-0-2026-03-03](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-2-0-pro-2026-04-22](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-2-1-pro](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-2-1-turbo](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-image-3-0](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 2 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen2-5-14b-instruct-awq](<https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-AWQ>) | 3 | 3 | AWQ 卡未明确列出额外同版成绩，不沿用未量化模型的成绩。 |
+| [qwen3-vl-plus-2025-09-23](<https://arxiv.org/html/2603.16289v2#S4.T2>) | 2 | 2 | VisBrowse 原文只标 Qwen3-VL-Plus，无 09-23 版本证据，保留原文标签。 |
+| [sonar-reasoning](<https://x.com/perplexity_ai/status/1884409454675759211>) | 2 | 2 | 保留原版成绩，未借用 Reasoning Pro 等后续型号。 |
+| [sov-omni-1-mini](<https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini>) | 3 | 3 | 模型卡 Big Bench Audio 97% 与 AA 一致。Sierra 的 72.9% 未找到 SOV 具名提交，Launa v1 缺少同版证据，未绑定。 |
+| [speechless-starcoder2-15b](<https://huggingface.co/uukuguy/speechless-starcoder2-15b>) | 2 | 2 | 作者模型卡元数据署名为底模 starcoder2-15b，不能沿用其 HumanEval 46.3 等分数。未见同版独立档案，保留 EvalPlus 两项。 |
+| [speechless-starcoder2-7b](<https://huggingface.co/uukuguy/speechless-starcoder2-7b>) | 2 | 2 | 作者仓库公告只列发布链接。模型卡 0.0 为模板占位，未见实测依据，保留 EvalPlus 两项。 |
+| [speecht5-tts](<https://huggingface.co/microsoft/speecht5_tts>) | 3 | 3 | Open TTS 已录。MAEB 使用组合编码器，Qwen2-Audio 对照为 ASR。两者均不能绑定 TTS 专用权重。 |
+| [swe-llama-13b](<https://arxiv.org/html/2310.06770v1#S5.T5.4>) | 16 | 16 | 核对 SWE-bench 论文按仓库、年份和检索条件的成绩，不外推到 Verified。 |
+| [swe-llama-7b](<https://arxiv.org/html/2310.06770v1#S5.T5.4>) | 16 | 16 | 核对 SWE-bench 论文按仓库、年份和检索条件的成绩，不外推到 Verified。 |
+| [vapi-sapien](<https://vapi.ai/blog/introducing-vapi-sapien>) | 3 | 3 | 官方展示的内部通话测试与 CALLM 口径不同，保留已有 Bluejay 与 Fireworks 记录。 |
+| [veo-3-1-lite](<https://blog.google/innovation-and-ai/technology/ai/veo-3-1-lite/>) | 2 | 2 | 官方说明 Lite 相对 Fast 的价格与速度，未列本版可对齐的质量测评结果。 |
+| [voxtral-mini-transcribe-3-1](<https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-3-1>) | 3 | 3 | 官方 3.1 型号已核对。保留 AA、Fireworks 既有结果，不混入 2602 或 Realtime 3。 |
+| [voxtral-small-transcribe-3-1](<https://docs.mistral.ai/models/model-cards/voxtral-small-transcribe-3-1>) | 3 | 3 | 官方确认 3.1 版本。未把旧版 Voxtral Small 2507 当作同版，AA 和 Fireworks 已有成绩。 |
+| [xtts-v2](<https://huggingface.co/coqui/XTTS-v2>) | 2 | 2 | 核对 Coqui XTTS-v2 原始发布及模型卡，未找到可绑定的新测量。未把 XTTS 初版或未标版本结果归入。 |
+| [zyte-1b](<https://huggingface.co/venkycs/Zyte-1B>) | 2 | 2 | 官方卡未披露可定位实测；归档中的 zyte-v1-1.1B 与 Zyte-1B 标识不同。保留 EvalPlus 两项。 |
+| [abot-ocr](<https://arxiv.org/html/2605.27978v1>) | 5 | 15 | 补表 2、3 全表与表 5 消融。表 4 为内部十语种数据，不套用公开榜。 |
+| [all-minilm-l12-v2](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [all-minilm-l6-v2](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 3 | 10 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [all-mpnet-base-v2](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [artigenz-coder-ds-6-7b](<https://huggingface.co/spaces/bigcode/bigcode-models-leaderboard/blob/5ff4bccf918c944c2cb1b477486152403e8a1786/community_results/Artigenz_Artigenz-Coder-DS-6.7B_nikita1503/metrics_Artigenz-Coder-DS-6.7B/metrics_humaneval_Artigenz-Coder-DS-6.7B.json>) | 2 | 4 | 作者 Nikita Agarwal 向 BigCode #66 提交官方模型的 50 样本 HumanEval，补 pass@1、pass@10。 |
+| [assemblyai-tts-1](<https://www.assemblyai.com/blog/text-to-speech-api>) | 3 | 6 | 发布页词级准确率混合多个测试集，不可折算为单独 Seed-TTS 的 WER。保留 AA 与 Fireworks 既有记录。 |
+| [ast-finetuned-audioset-10-10-0-4593](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。AudioSet 和 MAEB 测量分开。 |
+| [astra-for-law-6-2](<https://artificialanalysis.ai/evaluations/harvey-lab-aa>) | 2 | 5 | 补充同配置的幻觉次数、评分项通过率等，不把发布页的转述重算一次。 |
+| [aya-23-35b](<https://arxiv.org/html/2405.15032v1#S5.T7>) | 3 | 5 | 补 FLORES-200 双向 spBLEU。原文语言数冲突已注。Okapi 翻译版 MMLU 与 OpenAI MMMLU 不同。 |
+| [cambrian-1-8b](<https://arxiv.org/html/2406.16860v2#S6.T9>) | 10 | 18 | 核对 8B 的图表 9、24。新增同表参数规模，13B 判分差异已注明；未将其他模型转引视作独立实验。 |
+| [chronos-t5-base](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | GIFT 表 15–22 补分组、97 配置和排名；另核官方配置对应 T5 base，补榜单原始误差。初版 Chronos 评测非该榜。 |
+| [chronos-t5-large](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | GIFT 表 15–22 补分组、97 配置和排名；另核官方配置对应 T5 large，补榜单原始误差。初版 Chronos 评测非该榜。 |
+| [chronos-t5-small](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | GIFT 表 15–22 补分组、97 配置和排名；另核官方配置对应 T5 small，补榜单原始误差。初版 Chronos 评测非该榜。 |
+| [clap-htsat-fused](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [clap-htsat-unfused](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [cnn14-esc50](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [cosmos3-super-text2image](<https://huggingface.co/nvidia/Cosmos3-Super-Text2Image>) | 2 | 9 | 模型卡原图列 UniGenBench、CVTG、AesV2、HPSv3，现无对应卡；技术报告未找到 GenEval 或 DPG-Bench 分数。AA 截图不作自测。 |
+| [d1-2](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 20 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。 |
+| [d1-2-ultra](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 20 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。 |
+| [d1-3-ultra](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 20 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。 |
+| [deepseek-ocr](<https://arxiv.org/html/2510.18234v1>) | 16 | 162 | 补论文表 3、4 的编辑距离及文档类型，另核 Real5 独立榜单。 |
+| [dolphin-1-5](<https://github.com/bytedance/Dolphin/blob/0342964bf24ae4616634c06988857116235fe38b/README.md>) | 4 | 48 | 按 README 三次不同成绩分别存档；另补主办方 Real5 分项。 |
+| [dolphin-v2](<https://github.com/bytedance/Dolphin/blob/0342964bf24ae4616634c06988857116235fe38b/README.md>) | 7 | 25 | 按 README 三次不同成绩分别存档；另补主办方 Real5 分项。 |
+| [dreamina-seedance-2-6](<https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-release-announcement>) | 3 | 6 | 官方公告描述高速动作和视觉改进，ModelArk 列版本及用途，未见原始评测数据。 |
+| [eleven-flash-v2-5](<https://elevenlabs.io/blog/meet-flash>) | 2 | 5 | Fireworks 的 ElevenLabs Flash v2.5 已绑定。发布页盲测仅描述优势，未给可直接归入站内榜的完整成绩。 |
+| [eleven-v4](<https://elevenlabs.io/blog/eleven-v4>) | 3 | 6 | 核对官方 v4 与 Turbo 同日发布，Fireworks 绑定 v4 原行。官方偏好盲测与 AA 排名未重复收作自测。 |
+| [eleven-v4-turbo](<https://elevenlabs.io/blog/eleven-v4>) | 3 | 6 | 单独绑定 Fireworks v4 Turbo。发布页约 150 毫秒为独立延迟测试，不当作其他榜单的延迟。 |
+| [fish-audio-s2-1-pro](<https://github.com/boson-ai/Higgs-Multilingual-Eval/blob/bf3e439a440e1db69e4349e3d0e02efccfdcfac8/README.md#leaderboard>) | 3 | 8 | 补 Higgs 主办方两层 WER/CER。AA 另列 Oct 2026 版本，未直接归为同版。 |
+| [fish-realtime-1-mini](<https://github.com/fishaudio/fish-realtime/blob/baef675612b1b7ae8f8b0b42d62b7873530dfa46/evals/audio_understanding/RESULTS.md>) | 3 | 18 | 官方音频理解结果按自测、复测、对照及转引区分，保留置信区间。Fireworks 另绑定 2 个语音榜任务。 |
+| [freeze-omni](<https://arxiv.org/html/2503.04721v3#S3.T3.4>) | 2 | 11 | 完整核对 Full-Duplex-Bench 表 III，补 9 个分场景值。不同条件 TOR 分开保留。 |
+| [gemini-3-1-flash-image](<https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/>) | 2 | 15 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [gemini-3-1-flash-lite-image](<https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-lite-image?hl=en>) | 2 | 12 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [gemini-3-pro-image](<https://blog.google/technology/ai/nano-banana-pro/>) | 2 | 15 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [gemini-decision-1](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 24 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。另核对公开决策评测分项。 |
+| [gemini-omni-flash-1-2](<https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/>) | 3 | 6 | 发布页展示 15 秒视频、连续编辑、分辨率和生成成本，未列匹配现有卡片的量化得分。 |
+| [glm-4-1v-9b-thinking](<https://arxiv.org/html/2507.01006v1#S6.T2>) | 2 | 51 | 补表 2 的 15 个指标和条件，星号复测逐格分开。 |
+| [granite-timeseries-flowstate-r1](<https://arxiv.org/html/2509.26468v5#A2.T12>) | 2 | 21 | 表 12 精确指定 Granite r1，补表 13–16、18–19 适用分项。研究版与 Granite 版分开。GIFT 新榜标明 r1.1，未合并。 |
+| [grok-imagine-video-1-5](<https://docs.x.ai/developers/models/grok-imagine-video-1.5>) | 3 | 4 | 官方说明图生视频的真实感、物理与速度改进，未披露对应 Physics-IQ Verified 或原版 VBench 的结果。 |
+| [hermes-2-theta-llama-3-70b](<https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-70B/blob/1b6f031ec50639dfb1952e8f70ffe35227885ea3/README.md>) | 2 | 29 | 依据官方模型卡的原始表格和对照图补分，区分 acc、acc_norm 及标准误，未将 8B 榜单套给 70B。 |
+| [hidream-o1-image](<https://arxiv.org/html/2605.11061v1>) | 2 | 23 | 核对模型卡与论文，表 1/2 的 37 行共 239 值入库，8B 与 Pro 分列；HPSv3、CVTG 等暂无对应卡。 |
+| [higgs-tts-3-1](<https://github.com/boson-ai/Higgs-Multilingual-Eval/blob/bf3e439a440e1db69e4349e3d0e02efccfdcfac8/README.md#leaderboard>) | 2 | 7 | 补官方 110 语言榜两层分项并绑定 Fireworks 的 Boson Higgs TTS 3.1，未重复收录官网转载。 |
+| [indra-ocr](<https://www.datalab.to/blog/indra-ocr>) | 2 | 20 | 首发三种配置与后续主办方榜单分开；未把缺页和无总分当作零分。 |
+| [internvl2-40b](<https://internvl.github.io/blog/2024-07-02-InternVL-2.0/>) | 2 | 8 | 收录官方发布页图像主表。MMMU 左值为本家自测，右值 OpenCompass 仅作对照。 |
+| [internvl2-llama3-76b](<https://internvl.github.io/blog/2024-07-02-InternVL-2.0/>) | 2 | 32 | 收录官方发布页图像主表。MMMU 左值为本家自测，右值 OpenCompass 仅作对照。 |
+| [internvl3-5-241b-a28b](<https://arxiv.org/html/2508.18265v1>) | 3 | 51 | 补表 2–7、9 可确认指标。区分并行思考与普通推理、星号复测、外部引述。 |
+| [jev-1-14-0](<https://typesafe.ai/blog/jev-1-14>) | 2 | 3 | 发布说明中的能力改进缺少可匹配的同版公开数值，保留外部实测。另从 WorldLeague 补录物理任务成功率。 |
+| [jina-embeddings-v4](<https://arxiv.org/html/2506.18902v3#A1.T13>) | 2 | 9 | 补 LongEmbed 全 6 项及均分，区分 nDCG@10 与 Acc@1。COIR 十项不同于本站 12 项，旧版 ViDoRe 不套 V3。 |
+| [kairos-50m](<https://arxiv.org/html/2509.25826v1#S4.T1>) | 2 | 1401 | v1 表 1 明列 50M，已录自测及对照。v4 的 53M 不回填。补 GIFT 官方原始误差与 TIME 分项。 |
+| [krea-2-large](<https://www.krea.ai/blog/krea-2-technical-report>) | 2 | 10 | 技术报告覆盖 HPSv3、训练评估及 AA 排名，未核得此尺寸的 GenEval 或 DPG 原表。 |
+| [krea-2-medium](<https://www.krea.ai/blog/krea-2-technical-report>) | 2 | 10 | 技术报告覆盖 HPSv3、训练评估及 AA 排名，未核得此尺寸的 GenEval 或 DPG 原表。 |
+| [labse](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [larger-clap-general](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [larger-clap-music-and-speech](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [lightning-v3-1-pro-oct-2026](<https://docs.smallest.ai/changelog/lightning-v-3-1/2026/10/29>) | 2 | 3 | 官方指向 10 月 Pro 版本。Fireworks 的 Lightning v3.1 未注明 Pro 或月份，保留原名。 |
+| [magicoder-s-cl-7b](<https://github.com/evalplus/evalplus.github.io/blob/a7ea2e163081c59c744b6f0ec47a98fc99a6e334/mbpp.csv#L25-L26>) | 2 | 123 | 论文表 1 转引 EvalPlus，旧 MBPP 68.4 与新版 70.6 模式标记不同，补旧版及 DS 同表 75.4。另补 Open LLM v1 五项。 |
+| [mai-transcribe-1-5](<https://microsoft.ai/pdf/MAI-Transcribe-1.5-Model-Card.PDF#page=2>) | 3 | 4 | 原始模型卡第 2 页补 43 语言平均 WER 4.86%，另记录 3 个对照。不同于 AA WER。 |
+| [minicpm-o-4-5](<https://huggingface.co/openbmb/MiniCPM-o-4_5/blob/9590e86230dce13592b29c40670f723d97ed9b36/README.md>) | 2 | 47 | 按发布当日固定版补视觉、视频、文本、语音及 TTS 测量，CER 与 WER 分开。 |
+| [minicpm-v-2-6](<https://github.com/OpenBMB/MiniCPM-o/blob/b1a15299e64128abdeb578d7fd6e559981268c97/README.md>) | 5 | 49 | 官方 2024-08-06 GitHub README 固定版本有完整 HTML 表，核实单图、多图、视频共 8 个自测值和对应对照，星号 CoT 保留原条件。 |
+| [minicpm-v-4-5](<https://arxiv.org/html/2509.18154v1#S3.T1>) | 4 | 26 | 补表 1 十项。思考三次均分和复测单列，TextVQA 未标 val/test。 |
+| [mistralhermes-codepro-7b-v1](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/c5f53b57fd8fea82d78518fa9c2f3962ab977fa7/beowolx/MistralHermes-CodePro-7B-v1/results_2024-01-13T23-16-31.615360.json>) | 2 | 122 | 模型卡未列自测。核对 Open LLM v1 的模型 SHA，补 5 个任务含 MMLU 分科及标准误。 |
+| [mms-1b-l1107](<https://arxiv.org/pdf/2305.13516v1#page=38>) | 2 | 260 | MAEB 表 2 分组与附录勾选任务共新增 146 项。另补 FLEURS-54 适配器版 112 项，未绑定 Dense 或 1162 语言版。 |
+| [moirai-1-1-r-large](<https://arxiv.org/html/2410.10393v2#A6.T23>) | 2 | 34 | 附录 F 明示主表为重训版，改用原表标签。1.1-R 仅关联表 23 的 Moi Leak. L 17 项。榜单 Moirai_small 的链接反指 Large，不套用。 |
+| [moirai-1-1-r-small](<https://arxiv.org/html/2410.10393v2#A6.T23>) | 2 | 34 | 附录 F 明示主表为重训版，改用原表标签。1.1-R 仅关联表 23 的 Moi Leak. S 17 项。榜单 Moirai_small 的链接反指 Large，不套用。 |
+| [moirai-2-0-r-small](<https://arxiv.org/html/2511.11698v1#S5.T1>) | 3 | 1091 | 表 1 补 11.4M Small 的归一化 MASE/CRPS，消融独立。补 GIFT 原始误差、GIFT-CTX 与 fev 分项，TIME 明列 Base 不关联。 |
+| [msclap-2022](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [msclap-2023](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [multilingual-e5-base](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [multilingual-e5-large](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 16 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。另收 Jina A13 表 LongEmbed 7 个对照值，未证独立复测。 |
+| [multilingual-e5-large-instruct](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 16 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。另收 Jina A13 表 LongEmbed 7 个对照值，未证独立复测。 |
+| [multilingual-e5-small](<https://arxiv.org/html/2502.13595v4#A8.T19>) | 2 | 9 | 核对 MMTEB 表 19 总均分、Borda 与名次，补全部 7 个编程语言分项。该表属于主办方评测。 |
+| [muq-mulan-large](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。模型卡特别注明权重训练数据差异，不套用其他版本论文成绩。 |
+| [nano-banana-3](<https://ai.google.dev/gemini-api/docs/changelog#12-08-2026>) | 2 | 15 | 官方发布或型号文档未核得同版自测原表。HiDream 的 Nano Banana 2.0 转引指向通用页，未绑定 API 版本。 |
+| [nanonets-ocr2-3b](<https://huggingface.co/nanonets/Nanonets-OCR2-3B/blob/69605597c33f9e37629f7cdd7361ac4decbc54ab/README.md>) | 3 | 6 | 补原卡 ChartQA 的 IDP 编辑距离指标及 OmniParseBench 无总分的两项分数。未将 DocVQA 合入。 |
+| [o11y-1-flash](<https://huggingface.co/grafanalabs/o11y-1-flash/blob/d18ca0de317f18aed36b2783f16bba3fb6750843/README.md>) | 2 | 24 | 补原卡 IFBench、HLE、o11y 四项指标与六类计数，Pass^3 不重复入账。 |
+| [olmocr-2-7b-1025-fp8](<https://huggingface.co/allenai/olmOCR-2-7B-1025-FP8/blob/f7118f1125ea7d3ec68905e3d4a736bd853671cd/README.md>) | 2 | 11 | 核对模型卡明确写出 FP8 型号的版本，补总分、误差和 8 项分数。 |
+| [openhermes-2-5-code-290k-13b](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/585790b7eac7cfb4c83d287b1d73df34e8ab0b95/ajibawa-2023/OpenHermes-2.5-Code-290k-13B/results_2024-03-01T14-12-53.721553.json>) | 2 | 122 | 官方卡转引榜单，改取 Open LLM v1 完整测量，补 ARC-C、HellaSwag、MMLU 57 科、WinoGrande 与 GSM8K 共 120 值。 |
+| [phonon-40m-de](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 0.825%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [phonon-40m-es](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 0.848%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [phonon-40m-fr](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 1.282%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [phonon-40m-pt](<https://huggingface.co/gradium/phonon-40m-de/blob/92779a83a64c81de1e1c15f522b7846b093f89da/README.md>) | 2 | 3 | 首版五语表中该版 Seed-TTS LLM WER 为 1.08%。按厂商语言分列，句子适配方式未披露，不混入原版 WER。 |
+| [points-reader](<https://huggingface.co/tencent/POINTS-Reader/blob/1e0d977f61ea4cfcf9ef33164d320f273835cab5/README.md>) | 4 | 18 | 发布卡 EN 与 ZH 分开，公式 CDM 两格未披露；保留论文版与发布版权重差别。 |
+| [pplx-decider-flash-v1-2](<https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2/blob/6d771ad7b5ecff5e93b8fc7b90d4c5ccc341954d/README.md>) | 2 | 22 | 按原报告分别补联合与逐题请求、五类分项及分差。0.3 文本公开榜与官网 0.4.1 分开。 |
+| [pplx-decider-v1-3](<https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>) | 3 | 24 | 核对 AA 原榜对应型号及决策指数，补充该版本分项，未将其他套件的均值混入。另核对公开决策评测分项。 |
+| [qwen-audio-chat](<https://arxiv.org/html/2505.13032v1#S4.T2.7.1>) | 6 | 21 | MMSU 与 MMAR 合计补 15 项。原始 Qwen-Audio 语音识别表未写 Chat，不混用。 |
+| [qwen-image-3-0-pro](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 3 | 10 | 阿里云版本记录未提供该型号对应分数。早期 Qwen-Image 的 GenEval 与 DPG 不跨版本。 |
+| [qwen-sea-lion-v4-5-27b-it](<https://leaderboard.sea-lion.ai/detailed/ID>) | 3 | 8 | 增补 5 个语言的归一化平衡准确率，保留置信区间。 |
+| [qwen2-audio-7b](<https://arxiv.org/html/2407.10759v1#S3.T2>) | 3 | 385 | 补 MMAR 7 项。Qwen2-Audio 技术报告表 2 未区分 Base 与 Instruct，沿用原名。 |
+| [recraft-v4-1-utility-pro](<https://recraft.mintlify.app/docs/recraft-models/recraft-v4-1>) | 2 | 9 | 核对文档与 V4.1 介绍，未见 Utility Pro 对应卡量化原表。 |
+| [roborefer-8b-sft](<https://arxiv.org/html/2506.04308v1>) | 2 | 15 | 补表 1 与表 2。RGB-D、配置、放置及未见组合分别记录。 |
+| [salmonn-13b](<https://arxiv.org/pdf/2310.13289v2#page=8>) | 6 | 31 | 作者论文明确为 13B。表 3(a) 补齐激活调优前后在 LibriSpeech、GigaSpeech 的 6 项自测，另补 MMAR 及 MMAU-Pro 19 项。 |
+| [salmonn-7b](<https://arxiv.org/html/2508.13992v1#Sx3.T3.1.1>) | 3 | 30 | 补 MMSU、MMAR 与 MMAU-Pro 的 27 个值。原始 SALMONN 论文只测 13B，不套给 7B。 |
+| [simba-3-0](<https://docs.speechify.ai/build/changelog/2026/5/9>) | 2 | 5 | Fireworks 的 SpeechifyAI Simba 3.0 原行已绑定，未沿用后续版本。 |
+| [simba-3-2](<https://docs.speechify.ai/build/changelog/2026/7/8>) | 2 | 6 | Fireworks 的 SpeechifyAI Simba 3.2 原行已绑定，与已有 AA 和发音榜区分。 |
+| [simba-3-5](<https://speechify.com/blog/speechify-simba-3-5/>) | 2 | 6 | Fireworks 的 SpeechifyAI Simba 3.5 原行已绑定，发布说明未确认其他同协议分数。 |
+| [soniox-tts-real-time-v2](<https://docs.soniox.com/tts/models>) | 3 | 6 | Soniox 官方明确 tts-rt-v2 是实时语音合成，已绑定 Fireworks 的 Soniox TTS RT v2，不借用 STT。 |
+| [stable-code-3b](<https://huggingface.co/spaces/bigcode/bigcode-models-leaderboard/blob/233ce7e9ff9d42a0046ce11867aa5ddb75987a59/community_results/stabilityai_stable-code-3b/metrics_stable-code-3b/metrics_humaneval_stable-code-3b.json>) | 2 | 126 | 作者 Nikhil Pinnaparaju 公开提交 BigCode #57，补 HumanEval 两个 k 值与 Open LLM v1 五项。未把 Multi-PL 的 Python 32.4 当独立 HumanEval。 |
+| [stepaudio-3-tts](<https://audio.stepfun.com/>) | 2 | 3 | 官方中文真人感竞技场 Elo 与对战胜率属独立协议，未当作 AA 结果。Realtime、ASR 和 TTS 分开。 |
+| [sundial-base-128m](<https://arxiv.org/html/2509.26468v5#A2.T12>) | 2 | 1415 | 表 12 直指 128M，补 fev 完整/mini、TIME 分项和 GIFT 官方逐任务值。Sundial 自家论文表 2 只写系列，三尺寸未指定。 |
+| [timesfm-1-0-200m](<https://arxiv.org/html/2410.10393v2#A6.T19>) | 2 | 1430 | 附录明确 google/timesfm-1.0-200m，补 GIFT 主办方分项和 97 组原始误差，不转 PyTorch 档。 |
+| [timesfm-1-0-200m-pytorch](<https://arxiv.org/html/2602.12147v4#A5.T6>) | 2 | 332 | TIME 表 3 明列 timesfm-1-0-200m-pytorch，表 4–6 补 7 个特征的有无分组和 50 项明细。GIFT 的 1.0 不带 PyTorch 后缀，不跨实现绑定。 |
+| [timesfm-2-0-500m-pytorch](<https://arxiv.org/html/2602.12147v4#A5.T6>) | 2 | 332 | TIME 表 3 明列 timesfm-2-0-500m-pytorch，表 4–6 补 7 个特征的有无分组和 50 项明细。GIFT 的 500M 指向 JAX，不跨实现绑定。 |
+| [tiny-aya-earth](<https://arxiv.org/html/2603.11510v1#A6.T22>) | 3 | 59 | 补 WMT24++ 全 55 个目标语言地区、均值及标准差。表 21 虽明确 chrF，但仅写 Flores，未确认 200 版本。 |
+| [tiny-aya-fire](<https://arxiv.org/html/2603.11510v1#A6.T22>) | 3 | 59 | 补 WMT24++ 全 55 个目标语言地区、均值及标准差。表 21 虽明确 chrF，但仅写 Flores，未确认 200 版本。 |
+| [tiny-aya-water](<https://arxiv.org/html/2603.11510v1#A6.T22>) | 3 | 64 | 补 WMT24++ 全 55 个目标语言地区、均值及标准差。表 21 虽明确 chrF，但仅写 Flores，未确认 200 版本。 |
+| [tower-plus-9b](<https://arxiv.org/html/2506.17080v1>) | 2 | 81 | 补 IFEval 与 WMT24++ 三项均分范围和 23 个原表语言地区。没有自行推算第 24 列。 |
+| [uzhi-ocr-luma-3-1](<https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1/blob/a6ea1b4e7edc2a6b88c6ca0c24a1b7d8062d7f22/README.md>) | 2 | 28 | 主办方 Real5 对应 3.1，厂商原报告明确 3.1.3 独立权重，另档保留自测。 |
+| [veo-3-1](<https://arxiv.org/html/2602.08971v2#S4.T2>) | 2 | 22 | WorldArena 表 2 与表 3 新补 13 项，连同已有 3 项保留 16 项原分及同表模型。厂商 MovieGenBench 与 355 组 VBench I2V 人评不属于原版 VBench 文生视频。 |
+| [veo-3-1-fast](<https://developers.googleblog.com/en/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/>) | 2 | 6 | Google 同时发布 Fast，DeepMind 评测页未单独列出可映射现有卡片的 Fast 得分。 |
+| [vggish](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。AudioSet 和 MAEB 测量分开。 |
+| [vicuna-33b-v1-3](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/3e7947bc28c47124094ce7bef023d5ba0f15c97e/lmsys/vicuna-33b-v1.3/results_2023-08-09T10:57:18.726696.json>) | 3 | 361 | Open LLM v1 补 4 批 358 值，按框架版本和精度分开，8 月 16 日同批重复分项只计一次。MT-Bench 暂无对应卡。 |
+| [visiontspp](<https://arxiv.org/html/2602.12147v4#A5.T6>) | 2 | 332 | TIME 表 3 明指 Lefei/VisionTSpp，补表 4–6。自家论文图 4 为榜位，表 2 另测其他任务。GIFT 原榜 VisionTS 不等同于 ++。 |
+| [voxtral-tts-3-preview](<https://github.com/boson-ai/Higgs-Multilingual-Eval/blob/bf3e439a440e1db69e4349e3d0e02efccfdcfac8/README.md#leaderboard>) | 2 | 4 | 补 Higgs 表中的 Preview 两层分项。Fireworks 未标 Preview 的 Voxtral TTS 3 保留原名。 |
+| [voxtream3](<https://arxiv.org/html/2612.07804v1>) | 6 | 8 | 原论文 Seed-TTS 成绩已收录，增补 Higgs 主办方 Tier 1、Tier 2 的 WER/CER。 |
+| [wan2-6-image](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 6 | 阿里云发布记录能确证版本，未见该生图型号的对应原表，不套用 Wan 视频模型。 |
+| [wan2-7-image](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 12 | 阿里云发布记录能确证版本，未见该生图型号的对应原表，不套用 Wan 视频模型。 |
+| [wan2-7-image-pro](<https://help.aliyun.com/zh/model-studio/newly-released-models>) | 2 | 12 | 阿里云发布记录能确证版本，未见该生图型号的对应原表，不套用 Wan 视频模型。 |
+| [wav2clip](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 377 | MAEB 表 2 分组与附录勾选任务共新增 375 项。ESC50、AudioSet 或其他独立任务不套入 MAEB。 |
+| [wav2vec2-lv-60-espeak-cv-ft](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。不把 CommonVoice 音素错误率作语音识别 WER。 |
+| [wav2vec2-xls-r-2b](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。XLS-R 的 VoxPopuli 和 LibriSpeech 表只含 0.3B、1B，21-to-en 另列。 |
+| [wavecoder-ultra-6-7b](<https://arxiv.org/html/2312.14187v4#S2.T3>) | 2 | 6 | 微软模型卡与论文 v4 的 HumanEval、MBPP 分别为 79.9/64.6 与 78.6/64.4，按原表分开录入并含对照。 |
+| [whiterabbitneo-33b-v1](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/c9a7f2ad2be1424635600532ad6c262ed156dd70/WhiteRabbitNeo/WhiteRabbitNeo-33B-v1/results_2024-01-17T09-51-00.139544.json>) | 2 | 122 | 官方卡未给量化自测表。核对 Open LLM v1 精确版本，补五项含 MMLU 分科。 |
+| [xdan-l1-chat-rl-v1](<https://huggingface.co/datasets/open-llm-leaderboard-old/results/blob/c56c2edaf3905a721311e477cd8ebc7745775b9b/xDAN-AI/xDAN-L1-Chat-RL-v1/results_2023-12-28T09-30-28.410673.json>) | 2 | 122 | 官方卡中 MT-Bench 两轮 8.875、7.825 暂无对应卡；补 Open LLM v1 五项含 57 科。 |
+| [yamnet](<https://arxiv.org/html/2602.16008v1#S4.T2>) | 2 | 148 | MAEB 表 2 分组与附录勾选任务共新增 146 项。AudioSet 和 MAEB 测量分开。 |
+| [yi-vl-6b](<https://arxiv.org/html/2403.04652v1#S7.T7>) | 4 | 11 | 补全表 7 全部 MMMU test 总分与六科分项，对照不计自测。 |
+| [zwz-8b](<https://arxiv.org/html/2602.11858v2#S5.T7>) | 7 | 19 | 逐项核对八模型两种视图平均值，补全六维分数，补表 2 自研 4B、7B。 |
+
+</details>
+
+## 2027-01-01 · 第二阶段 · 补齐 opendecisions 可核实分项
+
+- 表 3 和 20 能唯一核对的 5 个公开系统补 10 个智力与校准分项，同分不猜。校验通过，核对了评测及模型生成值。
+- 文件：content/reports/jonathan-geuter-andrew-cheng-david-alvarez-melis/paper-opendecisions-results.json。
+
+## 2027-01-01 · 第二阶段 · 补齐 worldleague 可核实分项
+
+- 按原表补 13 个物理成功率，原排名只属于交互成绩。校验通过，核对了评测及模型生成值。
+- 文件：content/reports/xinyang-zhou-qi-li-xinchao-wang/organizer-worldleague-results.json、content/benchmarks/worldleague/benchmark.json。
+
+## 2027-01-01 · 第二阶段 · 补齐 audio-decision-bench 可核实分项
+
+- 补全 7 个系统的公开集整组正确率，分母为 259 组；不混入非公开题。校验通过，核对了评测及模型生成值。
+- 文件：content/reports/decagon-labs/organizer-audio-decision-bench-results.json、content/benchmarks/audio-decision-bench/benchmark.json。
+
+## 2027-01-01 · 第二阶段 · 校正判分器和复测说明
+
+- 按官方模型卡只在 O11y 两表补充裁判配置。按论文表 1 删除 GPT-4o 使用公开权重的错误说明，不改分数。内容校验与生成通过。
+- 文件：content/reports/grafana/grafana-o11y-1-flash.json、content/reports/openbmb/minicpm-v-45-paper.json。
+
+## 2027-01-01 · 第二阶段 · 补录 harvey-lab-aa-v1-1 原榜分项
+
+- 逐配置对照原榜主分，新增 178 项补充指标。单独记录本次观测日期，不重录主分，不回填旧快照。逐项核对模型、评测两侧生成值。
+- 文件：content/reports/artificial-analysis/aa-harvey-lab-aa-v1-1-details-20270101.json、content/benchmarks/harvey-lab-aa-v1-1/benchmark.json。
+
+## 2027-01-01 · 第二阶段 · 补录 aa-decision-index-v2-1 原榜分项
+
+- 逐配置对照原榜主分，新增 714 项补充指标。单独记录本次观测日期，不重录主分，不回填旧快照。逐项核对模型、评测两侧生成值。
+- 文件：content/reports/artificial-analysis/aa-decision-index-v2-1-details-20270101.json、content/benchmarks/aa-decision-index-v2-1/benchmark.json。
+
+## 2027-01-01 · 第二阶段 · 按 HumanEval 实测来源核对下拉框
+
+- tests/browser/layout.test.ts 原先固定为 22，现有 25 份 pass@1 来源。按生成索引核对完整来源 ID 列表，保留默认来源、排除项、任务切换等回归断言。
+
+## 2027-01-01 · 第二阶段 · 补齐 WorldArena 原表分项
+
+- 对照官方原榜，新增 182 个分项，保留既有绑定与排名。
+- content/benchmarks 下的 worldarena 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 worldarena/organizer-worldarena-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补 Perplexity 决策模型公开分项
+
+- 保留 0.3 公开文本榜五个维度及总分和分差，分开披露，排除重复数值。
+- content/benchmarks 下的 jev-decision-index 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 perplexity/pplx-decider-v1-2-decision-index.json、perplexity/pplx-decider-flash-v1-2-decision-index.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补录 MiniCPM-V 2.6 发布原表
+
+- 固定 GitHub 修订，补齐 84 个可对应的成绩值，区分自测和引用。
+- 报告文件为 content/reports 下的 openbmb/minicpm-v-26-release.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补齐 Arena 同日图像分榜及视频模型身份
+
+- 逐项对照官方 Parquet。补 720 项分榜成绩，保留原名次和票数。核对 Google、ByteDance、xAI 的版本与配置，排除异日语言榜，不合并 Preview。
+- 报告文件为 content/reports 下的 arena/arena-image-edit-20261216.json、arena/organizer-arena-image-to-video-results.json、arena/organizer-arena-text-to-image-results.json、arena/organizer-arena-text-to-video-results.json、arena/organizer-arena-video-edit-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补录 SEA-HELM 五种语言的归一化成绩
+
+- 按 AI Singapore 五份原表录入 380 项和置信区间，与原始正确率独立。
+- content/benchmarks 下的 global-mmlu-lite 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 ai-singapore/sea-helm-global-mmlu-lite-20270101.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 核对 InternVL 与 HiDream 论文并纠正 MiniCPM 复测归属
+
+- 补 InternVL3.5 论文及 HiDream O1 两表，保留并行思考、原始对照和未明版本。MiniCPM-o 4.5 按原表星号将 32 项从对照分出，标为作者复测。逐项核对 125 个原始值及条件没有变化。
+- 报告文件为 content/reports 下的 opengvlab/internvl35-paper.json、hidream/hidream-o1-image-paper.json、openbmb/minicpm-o-45-release.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补双工语音、Higgs 和 SALMONN 分项
+
+- 补 36 个分场景值、28 个语言层得分和 9 个语音识别结果。Fireworks 保留已有分数和原文名称，另将 12 行关联到已核明的 11 个版本。
+- content/benchmarks 下的 full-duplex-bench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 guan-ting-lin/paper-full-duplex-bench-results.json、boson-ai/organizer-higgs-multilingual-eval-results.json、tsinghua-university/salmonn-13b-asr.json、fireworks-ai/fireworks-sii-20261230.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补识别模型自测与无总分的分项
+
+- 精确关联 FP8 的原始模型卡，分开总体误差与八项通过率。IDP 的编辑距离单列。补 Indra 首发原表和主办方全部 51 行，未将不支持的布局或未知费用当零。修正 Markdown 加粗被误读为单星号脚注。
+- content/benchmarks 下的 olmocr-bench、chartqa、omniparsebench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 ai2/ai2-olmocr-2-1025.json、nanonets/nanonets-ocr2-chartqa.json、datalab/indra-ocr-post.json、datalab/organizer-omniparsebench-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补录 Grafana 的能力保持和分类结果
+
+- 补原表 IFBench、HLE 及 o11y-bench 1.1 的四组配置和六类计数。与榜单相同的 Pass^3 不重复收录，未把厂商估计的排名当成正式名次。
+- content/benchmarks 下的 grafana-o11y-bench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 grafana/grafana-o11y-1-flash.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 核对七个代码模型的开源榜存档
+
+- 按模型修订与原始测量取回 1078 项，保留标准误及 57 科分项。DROP 精确匹配与 F1、MMLU 原始与归一化分开。Vicuna 同配置相同结果无独立运行证据时只记一份。
+- content/benchmarks 下的 drop、mmlu 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 hugging-face/open-llm-v1-magicoder-s-cl-7b-20240218.json、hugging-face/open-llm-v1-mistralhermes-codepro-7b-v1-20240113.json、hugging-face/open-llm-v1-openhermes-2-5-code-290k-13b-20240301.json、hugging-face/open-llm-v1-stable-code-3b-20240419.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230809.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230816.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230823.json、hugging-face/open-llm-v1-vicuna-33b-v1-3-20230917.json、hugging-face/open-llm-v1-whiterabbitneo-33b-v1-20240117.json、hugging-face/open-llm-v1-xdan-l1-chat-rl-v1-20231228.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 按批次回归 EvalPlus 快照与 BigCode 实测
+
+- 补 BigCode 两位作者 50 样本的 pass@1、pass@10 以及 EvalPlus 2023-12-05 两条 MBPP。tests/evaluation-scores.test.ts 按批次隔离两个 EvalPlus 快照，保留主榜行数、分组和首位断言，另核历史成绩与采样次数。加上 WaveCoder 后两卡 pass@1 分别为 197 与 125。成绩测试 42 项通过。
+- content/benchmarks 下的 human-eval 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 artigenz/artigenz-coder-ds-6-7b-bigcode-humaneval.json、stability-ai/stable-code-3b-bigcode-humaneval.json、evalplus/evalplus-magicoder-mbpp-20231205.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 按原始口径补录 Hermes 和 WaveCoder
+
+- 归一化准确率与普通准确率分开，保留原主指标。Hermes 厂商卡与 WaveCoder 仓库、论文原始发布分别核对，分数不同且解码条件不同的保留。
+- content/benchmarks 下的 agieval、arc-challenge、arc-easy、hellaswag、piqa 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 nous-research/hermes-2-theta-70b.json、microsoft/microsoft-wavecoder-card.json、microsoft/microsoft-wavecoder-paper.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 区分机器人空间任务与视觉分项
+
+- 将 RoboSpatial 的 configuration 与 placement 分开，RoboRefIt 的掩码命中率单列。ZoomBench 补语言和条件，CV-Bench 补原作者实验变体，表间冲突不强合并。
+- content/benchmarks 下的 roborefit、robospatial 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 roborefer/roborefer-sft-paper.json、lai-wei/paper-zoombench-results.json、shengbang-tong/paper-cv-bench-results.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补入四家视觉模型的发布原表
+
+- 按发布材料补 Yi-VL、GLM、InternVL2、MiniCPM-V/O。保留原表复测标记、OpenCompass 转述、思考设置与三次平均，不关联不明尺寸。
+- 报告文件为 content/reports 下的 01-ai/yi-vl-mmmu.json、zai/glm-4-1v-9b-thinking-paper.json、opengvlab/internvl2-release.json、openbmb/minicpm-v-45-paper.json、openbmb/minicpm-o-45-release.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补齐音频理解论文分项
+
+- 三份原表补充 217、176、300 个分项值，既有总体得分仍为主指标。
+- content/benchmarks 下的 mmar、mmsu、mmau-pro 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 ziyang-ma/paper-mmar.json、dingdong-wang/paper-mmsu.json、sonal-kumar/paper-mmau-pro.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补录语音生成与转录原始报告
+
+- Gradium 仅收首次完整精度表，LLM WER 与普通 WER、中文 CER 分列，不推断扩展语料译法。MAI 按 FLEURS 43 语言汇总。Fish 原表区分明确复测、引用及 95% 区间。
+- content/benchmarks 下的 seed-tts-eval 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 gradium/gradium-phonon-seed-tts.json、microsoft/mai-transcribe-1-5-fleurs.json、fish-audio/fish-realtime-audio-understanding.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补 Moirai 2 与 Kairos 自测和消融
+
+- 从两篇原始论文的对应版本补充 63 项，明确 Kairos 50M 与后续 53M 的区别，按原表标注重叠范围。
+- 报告文件为 content/reports 下的 salesforce/moirai-2-gift-eval.json、mldi-lab/kairos-50m-gift-eval.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 分开 Uzhi Luma 初版与 v3.1.3 权重
+
+- content/models/kingdomai/uzhi-ocr-luma-3-1-3.json 依据 12 月 9 日发布记录和独立权重 7331a900 建档。Real5 发布卡标明全量 6775 张的 95.57 与主办方仅标 3.1 的 94.15 分开。olmOCR-Bench 的 Macro 和 Micro 分列，不将未注明精度的对照分配给 FP8。
+- content/benchmarks 下的 olmocr-bench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 kingdomai/uzhi-luma-313-real5.json、kingdomai/uzhi-ocr-luma-313.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 收录 Real5 官网 53 行及五类图像明细
+
+- 取主办方 a7e2a51e 明确标注的 12 月 29 日榜。53 行共 1378 值，五张明细表的总分逐项对齐主表，避免重复记录。按当前榜的模型标签引用，不追认未标明的补丁版本。
+- content/benchmarks 下的 real5-omnidocbench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 paddlepaddle/real5-omnidocbench-20261229.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补齐 OmniDocBench 原文分项与不同披露
+
+- 新增 1034 项。区分编辑距离与高分为优的 CDM 和 TEDS。ABot 表 2、3、5 不重复收最终训练行。DeepSeek 表 3、4 分开模式、语言和文档类型。POINTS-Reader 保留 EN/ZH 与缺测。Dolphin 同一版本不同原表修订分别收录，未将旧值覆盖或反复追加到新数据。
+- content/benchmarks 下的 omnidocbench 更新 benchmark.json 的分项定义。报告文件为 content/reports 下的 amap-cvlab/abot-ocr-technical-report.json、deepseek/deepseek-ocr-paper.json、tencent/points-reader-omnidocbench.json、bytedance/dolphin-omnidoc-20251019.json、bytedance/dolphin-omnidoc-20251022.json、bytedance/dolphin-omnidoc-20251212.json。
+- 按完整成绩键复核各评测与已关联模型的生成索引，原有成绩值未改。
+
+## 2027-01-01 · 第二阶段 · 补入 fev-bench 和 GIFT 逐任务误差
+
+- content/benchmarks/{fev-bench,gift-eval}/benchmark.json 分开技能分和原始误差。content/reports/autogluon-amazon/organizer-fev-bench-results.json 补表 12–19 共 351 项，含负技能分。content/reports/salesforce-ai-research/organizer-gift-eval-ctx-results.json 补评测窗口内外的 153 项。
+- 同目录 gift-eval-raw-20270101.json 保存发布方 0e128720 固定修订中 7 份已核明模型配置与季节基线的 97 个任务 × 11 项原始指标。报告按观测日保存，未推算发布日期或合成榜单，保留数据交叠警示。
+- 生成后按 ID 核对所有变更报告的评测和已绑定模型索引，存量分值未改。
+
+## 2027-01-01 · 第二阶段 · 补录翻译、长文本嵌入及代码语言分项
+
+- content/reports/unbabel/tower-plus-translation.json 补 IFEval 和 WMT24++，945 值。语言地区只按实际列，Qwen 均值冲突的三格留空。
+- content/benchmarks/longembed/benchmark.json 为 Needle 和 Passkey 单列 nDCG@10，避免与 Acc@1 混用。content/reports/jina-ai/jina-embeddings-v4-longembed.json 补表 A13 共 70 值。content/reports/mteb-mmteb/organizer-mteb-code-results.json 补表 19 十个模型七种语言共 70 值。
+- 生成后按 ID 核对所有变更报告的评测和已绑定模型索引，存量分值未改。
+
+## 2027-01-01 · 第二阶段 · 补齐 MAEB 任务与原榜音频名次
+
+- content/benchmarks/maeb/benchmark.json 增加音频名次、分类均分及任务指标。content/reports/maeb-mteb/organizer-maeb-results.json 按表 2 追加 321 个已披露值，附录 E 对照表 3、4 的勾选范围保留 30 项任务，共 10090 个分项值。相同英语 MInDS14 仅保留一份，分开语言、任务和方向，排除 MAEB+ 独有任务。
+- 生成后按 ID 核对所有变更报告的评测和已绑定模型索引，存量分值未改。
+
+## 2027-01-01 · 第二阶段 · 分开 GIFT 重训与原版并补录 TIME 分项
+
+- content/reports/real-tsf/organizer-time-series-time-results.json 补表 4–6 的模式、数据集与采样频率结果，新增 3960 值。content/benchmarks/time-series-time/benchmark.json 分开原始误差、归一化误差和平均名次。
+- content/reports/salesforce-ai-research/organizer-gift-eval-results.json 对照表 10–11、15–23，补齐 7689 值。主表 Moirai 为排除重叠数据重训的实验，原版按表 23 的 Moi Leak. 三个尺寸独立关联。重训重复值仅计一次，标记两组数据集差异。content/benchmarks/gift-eval/benchmark.json 增加原报告相应指标。
+- 已通过内容校验与生成，按完整成绩键对照评测及模型反向索引，原有数值不变。
+
+## 2027-01-01 · 第二阶段 · 补录 MMS 在 FLEURS 的分语言错误率
+
+- content/reports/meta/meta-mms-fleurs-54.json 对照表 A1 与 A2，保留 54 语种 540 项及去重后的 16 项。L-1107 的语言适配器与 Dense 分开，Whisper 作为对照。两表互换的 dev/test 项不录。
+- content/benchmarks/fleurs/benchmark.json 将 CER 单位改为 error-percent。插入错误可能令字错率超过 100%，原值如 128.9 保留。
+- 已通过内容校验与生成，按完整成绩键对照评测及模型反向索引，原有数值不变。
+
+## 2027-01-01 · 第二阶段 · 补齐 Cohere 双向翻译和语言分项
+
+- content/reports/cohere/aya-23-flores.json 录入表 7 七行 FLORES-200 双向 spBLEU 14 个值，语言数注记不一致，不自行补数。2603-11510v1-s5-t4-release.json 对照 Tiny Aya 表 4、5、22，补 INCLUDE 6 值及 WMT24++ 十个模型的汇总和 55 个目标语言地区，保留标准差、译向、单位和作者复测依据。
+- 已通过内容校验与生成，按完整成绩键对照评测及模型反向索引，原有数值不变。
+
+## 2027-01-01 · 第二阶段 · 将原表中可核实的 31 行关联到 16 个模型
+
+- 逐项对照 Arena 固定版 parquet、Artificial Analysis、Fireworks、原作者论文及官方发布材料，核实名字、厂商、版本与时间。31 行共 62 值从原名关联到准确 modelId。Wan 2.7、2.6 Image 的机构据原表为 Alibaba，2.6 无 Image 的独立条目不合并。OpenDecisions 论文直接引用 pplx-decider-v1.3 权重。保留原名、所有测量、角色和行 ID，对照不计实测。
+- 本批改动均在 content/reports，文件为 arena/arena-image-edit-20261216.json、arena/organizer-arena-text-to-image-results.json、artificial-analysis/organizer-pronunciation-robustness-results.json、ath-maas/ovis1-6-gemma2-9b-performance.json、bigcode/bigcode-starcoder2-paper.json、decagon-labs/organizer-audio-decision-bench-results.json、deepseek/deepseek-vl2-paper.json、doctron/ocrverse-omnidocbench-v15.json、fireredteam/firered-ocr-omnidocbench-v15.json、fireworks-ai/fireworks-sii-20261230.json、johns-hopkins-university-ccvl-et-al/3dsr-real-t1.json、jonathan-geuter-andrew-cheng-david-alvarez-melis/paper-opendecisions-results.json、ndlb-manu-gaur/paper-truematch-results.json、opengvlab/internvl25-paper.json、worldarena/organizer-worldarena-results.json、xinyang-zhou-qi-li-xinchao-wang/organizer-worldleague-results.json。
+- content:generate 后逐项核对评测与模型索引，原表数值、区间及名次不变。
+
+## 2027-01-01 · 第二阶段 · 单榜模型原表复查
+
+- content/reports/carlos-e-jimenez/paper-swe-bench-results.json 保留原表 10 行，补表 6、7、15 的 Oracle、年份和仓库分项 73 值。SWE-Llama 7B 和 13B 各从 2 行增至 16 行，按原表列序分别核对 psf/requests 为 18.18 和 13.64，仍属同一评测。
+- content/reports/cohere/aya-101-paper.json 补表 7、8 的 FLORES-200 双向 spBLEU 10 值。Tiny Aya 的 chrF 未混入 chrF++。
+- content/reports/mplug/mplug-owl3-paper.json 补表 5、6 中 Video-MME 和 BLINK 的 2 个自测及 11 个对照值。未推断 TextVQA 划分和 POPE 指标。
+- 生成前端索引并逐项比对 96 个新增值，核对阶段内关联模型索引，成绩测试 42 项通过。固定 310 个模型中单榜 62 → 60，缺厂商自测 193 → 191，去重 196 → 194。仅保存来源链接。
+
+## 2026-12-31 · 第二阶段 · Ovis 官方图表复核
+
+- content/reports/ath-maas/ 下的 ovis1-6-gemma2-9b-performance.json、ovis1-6-llama3-2-3b-performance.json、ovis2-6-30b-a3b-performance.json 分别保留 36、20、70 个值，合计 22 个自测、104 个对照。1.6 保留提前披露说明，2.6 采用 2 月 24 日修订图，未混入早期图。
+- 重新生成并逐值对照本轮七份报告及卡片索引，检查第二阶段模型反查，356 个值一致，42 项成绩测试通过。单榜剩 62 个，缺显式自测 193 个，合计去重 196 个。mPLUG-Owl3 卡片未见分数，仍需查原论文。
+
+## 2026-12-31 · 第二阶段 · 单榜模型与厂商成绩查漏
+
+- PR #198 基线 c5506ee6。按实测关联评测数统计，67 个单榜与 199 个无显式自测模型重叠 64 个，合计 202 个。检查 166 个不同入口，其中 188 个模型的页面请求成功，14 个未能读取。入口扫描只用于找表，不算逐表核齐。
+- content/reports/microsoft/microsoft-phi-3-medium-128k.json 对照首发卡的七列，保留 14 项自测与 84 项同流程复测，区分示例数与温度。content/reports/opengvlab/internvl-1-5-paper.json 补表 2 五项视觉任务，10 个自测、53 个对照，保留任务划分。
+- content/reports/qwen/qwen25-vl-32b-instruct.json 对照发布日固定版模型卡，补 Vision、Text 两表 14 项自测与 34 项对照。未分清顺序的双值、MATH 全集不录。content/reports/qwen/qwen2-audio-technical-report.json 补表 2 LibriSpeech 与 FLEURS 的 5 个自测和 16 个对照。论文未区分基础与指令权重，沿用原名，不强绑版本。
+- 四份报告中的 230 个值已逐项比对评测索引及本批模型反查。生成内容和 42 项成绩测试通过。单榜 67 → 65，无显式自测 199 → 196。未修改模型档案、前端或原有成绩。
+- [multilingual-e5 表 3–5](https://arxiv.org/html/2402.05672v1) 的英语 MTEB、MIRACL、BUCC、Tatoeba 缺对应卡片，未套入代码榜。LaBSE 转换版不套原版论文。Speechless StarCoder2 的 7B、15B 官方卡指标表为空，未填零。剩余入口仍需复核。
+
+## 2026-12-31 · 第二阶段 · 余下九个版本的日期依据
+
+- 在 PR #198 的 772341e5 上回查第二阶段固定名单。九份模型 JSON 仅补 releaseDate、细化 releaseUrl。日期覆盖从 301/310 增到 310/310，包含系列发布、权重、开放和研究披露等不同事件。没有改写实测、对照、报告披露日或快照日。日期覆盖不代表成绩已全部收齐。
+- MODEL_SCORE_STANDARD.md 第 2 节规定五级取证顺序与不确定项的处理，MODEL_RELEASE_AUDIT_PLAN.md 同步核查步骤。保留五字段，补充证据随核验记录保存链接。scripts/evaluation-scores.ts 提供日期展示标签，scripts/score-pages.ts 对固定版 arXiv 入口显示“论文公开”，tests/evaluation-scores.test.ts 检查论文、权重和普通链接的区别，以及旧成绩时间校验仍生效。
+- content/models/google/minerva-{8b,62b,540b}.json 取 [arXiv 首版](https://arxiv.org/abs/2206.14858v1) 标注的在线日期 2022-06-29。[首版论文](https://arxiv.org/html/2206.14858v1) 同时列出三个尺寸。该日期不表示开放权重。6 月 30 日是 Google 博客日期，已录成绩来自 7 月 1 日的修订版。
+- content/models/minimax/minimax-speech-2-8-{hd,turbo}.json 取 [Speech 2.8 官方发布日](https://www.minimax.io/news/minimax-speech-28) 2026-01-23。[官方型号文档](https://platform.minimax.io/docs/guides/models-intro) 确认两个 ID，[逐型号发布记录](https://openaisuite.com/families/minimax-speech/) 对两款分别列出同一天。按同批系列日期收录。
+- content/models/recraft/recraft-v4-1-utility-pro.json 取 2026-05-14。[官方文档](https://recraft.mintlify.app/docs/recraft-models/recraft-v4-1) 同页列明系列发布日期、Utility Pro 型号及规格，[发布文章](https://www.recraft.ai/blog/recraft-v4-1-more-beautiful-by-nature) 也介绍 Utility。未用外部平台样例、上架日或后续榜单通稿倒推。
+- content/models/krea/krea-2-{large,medium}.json 取 [Krea 更新日志](https://www.krea.ai/docs/changelog#k2-is-now-available-for-pro) 2026-05-15。5 月 12 日只宣布系列，15 日明确向所有 Pro 用户开放两种型号，18 日向所有人开放。选择能直接确认两个型号的首个开放节点。
+- content/models/bytedance/dreamina-seedance-2-5-flash.json 取海外 API 开放日 2026-11-15。[BytePlus 预告](https://x.com/BytePlusGlobal/status/2120760891344036304) 给出开放计划，[当日记录](https://aiintelglobal.com/news/2026-11-15-bytedance-seedance-2-5-flash) 引用当时的 ModelArk 教程，明确线上体验和 API 的开放时间，[事后报道](https://pinnews.com.tw/archives/129207) 确认开放日。[当前教程](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) 可核对 dreamina-seedance-2-5-flash-261115，未用版本后缀推算日期。
+
+## 2026-12-31 · 第二阶段 · 按权重记录补日期
+
+- 以 PR #198 的 a172a5e2 为基线，仅查上一轮缺日的 89 个模型。按用户确定的新规则，查到具体版本公开记录就保留该日。补齐 80 个模型，第二阶段 310 个模型中有日期的从 221 增至 301，其中本轮 68 个是权重记录。成绩值、披露日期、模型 ID 和报告角色均未改动。
+- MODEL_SCORE_STANDARD.md 第 2、3 节和 MODEL_RELEASE_AUDIT_PLAN.md 统一日期优先级。scripts/evaluation-scores.ts 按固定版本链接识别日期依据，scripts/score-pages.ts 在模型页上标明权重上传或公开下载。保留模型五字段，链接直达具体提交或对应版本的文件树。仅保存链接和日期。
+- 原作者论文可能早于公开权重。content/reports/vis-nlp/chartinstruct-report.json 和 content/reports/herimor/voxtream3-seed-tts-eval.json 各为 3 行增加作者模型卡与原文对应的说明。scripts/evaluation-scores.ts 对这类论文要求固定权重链接和行内同版依据，已有正式公告的日期约束不变。tests/evaluation-scores.test.ts 覆盖固定链接、普通分支、非官方域名、缺失证据和独立测评的拒绝路径。
+- 修改范围为以下 content/models/<机构>/<id>.json，逐项同步 releaseDate、releaseUrl。Hugging Face 按 UTC 核对提交文件名、大小和分片。Fibo-2.0-dev 的完整提交历史需要登录，以公开固定文件树中两片 transformer 权重共同标注的上传日为据。MS-CLAP 按 2022 版权重上传日记录。VGGish、YAMNet、AST 使用原作者仓库首次公开该版权重下载的提交。
+  - Hugging Face 权重上传（65）包括 muq-mulan-large、youtu-parsing-omni、youtu-parsing、qwen2-5-14b-instruct-awq、codet5p-16b、codet5p-2b、codet5p-6b、audio-flamingo-2、msclap-2022、multilingual-e5-base、multilingual-e5-large-instruct、multilingual-e5-large、multilingual-e5-small、speecht5-tts、wavlm-large、hubert-base-ls960、wav2vec2-lv-60-espeak-cv-ft、granite-timeseries-flowstate-r1、xwincoder-34b、xdan-l1-chat-rl-v1、whiterabbitneo-33b-v1、chartgemma-3b、chartinstruct-llama2-7b、tower-plus-9b、swe-llama-13b、swe-llama-7b、all-minilm-l12-v2、all-minilm-l6-v2、all-mpnet-base-v2、labse、pplx-decider-flash-v1-2、hermes-2-theta-llama-3-70b、kairos-50m、clap-htsat-fused、clap-htsat-unfused、larger-clap-general、larger-clap-music-and-speech、magicoder-s-cl-7b、magicoder-s-ds-6-7b、zwz-8b、lerobot-diffusion-pusht、e5-omni-3b、e5-omni-7b、ovis2-6-30b-a3b、ovisocr2、molmoweb2-27b-stage-1、molmoweb2-27b-stage-2、molmoweb2-2b-stage-1、molmoweb2-2b-stage-2、molmoweb2-4b-stage-1、molmoweb2-4b-stage-2、molmoweb2-9b-stage-1、molmoweb2-9b-stage-2、zyte-1b、sundial-base-128m、pym-studio-gpt-1-project-gutenberg、openvoice-v2、visiontspp、voxtream3、flux-2-dev-turbo、dolphin-2-6-mixtral-8x7b、fibo-2-0-dev、mistralhermes-codepro-7b-v1、artigenz-coder-ds-6-7b、openhermes-2-5-code-290k-13b。
+  - 官方发布或上市（12）包括 dreamina-seedance-2-6、sonar-reasoning、moss-tts-2-0-pro-preview、grok-imagine-video-1-5-lite、grok-imagine-video-1-5、bach-1-0-pro、p-image-edit、p-video-2-pro、luma-uni-1-max、luma-uni-1、flux-2-flash、deepgram-think-fast。
+  - GitHub 公开下载（3）包括 vggish、yamnet、ast-finetuned-audioset-10-10-0-4593。
+- Luma Uni-1 采用 3 月 23 日上线公告。Max 采用官方文件第 1.2 节的欧盟上市日 5 月 21 日，全球首发日未确认。Dreamina Seedance 2.6 依据 BytePlus 海外 API 上线通知。其余官方日期分别取厂商原帖或发布博客。
+- 仍缺 9 个。Minerva 8B、62B、540B 未发现官方权重公开记录。Dreamina Seedance 2.5 Flash 仅查到预告。Krea 2 Large、Medium 和 MiniMax Speech 2.8 HD、Turbo 缺逐版本上线依据。Recraft V4.1 Utility Pro 只有相对时间。未从论文、预告或后续文章倒推。
+
+## 2026-12-31 · 第二阶段第三轮 · 110 个模型原始记录复核
+
+- 以 PR #198 的 5e0c2198 为基准，按第二轮剩余的 110 个 ID 分四组回查（15、21、38、36）。更新 27 份模型档案，补日期 21 个，其余 6 个仅细化来源。89 个仍缺可核实的日级记录，保留已有身份和可追溯成绩。仓库首次提交、权重上传、系列发布日期和论文日期分别判断。没有保存网页、图片或 PDF。
+- content/models/deepseek/ 下 deepseek-coder 初版 1.3B 和 6.7B 的 Base、Instruct 以及 33B Instruct 共五份，按 [11 月 2 日公告](https://x.com/deepseek_ai/status/1720106723518918839)、[首发结果](https://github.com/deepseek-ai/DeepSeek-Coder/blob/0119ae577997c4bceaa26fc8c2e25d6cea0a14c1/pictures/table.png) 与 [1.3B Instruct 当时的模型卡](https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct/blob/86c3cbfd3da0ce61b38c9352aaf33e7d8fff5568/README.md) 核定。7B Instruct v1.5 根据 [官方帖](https://x.com/deepseek_ai/status/1750729891119771781) 和 [固定版模型卡](https://huggingface.co/deepseek-ai/deepseek-coder-7b-instruct-v1.5/blob/8a11174de6c3f9b0abe51217f5acea843f682094/README.md) 定为 2024-01-26。V2 Instruct、Lite Instruct 采用 6 月 17 日公告与[首发版本表](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/c84bfab8c9b6f5472fd9fb45d453a695fccae158/README.md)。
+- content/models/ 下 tencent/hy4-fp8 和 perplexity/pplx-decider-v1-3 取发布方原帖，[Hy4 发布记录](https://github.com/Tencent-Hunyuan/Hy4/blob/6eb6613298923f528b6f991f1d81c319e3603829/README.md) 明列 FP8，未移植其他精度的成绩。salesforce/moirai-1-1-r-{large,small} 由作者公告与同期 [large](https://huggingface.co/Salesforce/moirai-1.1-R-large/blob/95030981747a0494968b46f6453b820e1fbd9d1a/README.md) 和 [small](https://huggingface.co/Salesforce/moirai-1.1-R-small/blob/099976b9c78642b00b647d8402f3f60bf6b03a06/README.md) 模型卡交叉核对。
+- content/models/ 下 amazon/chronos-t5-{small,base,large} 结合作者公告和[论文首版脚注](https://arxiv.org/html/2403.07815v1#footnote1)。descript/wav2clip 以作者首次公开可下载权重的 v0.1.0-alpha 预发行记录为准。fish-audio/{fish-audio-s2-1-pro,openaudio-s1-mini}、speechifyai/simba-{3-0,3-2}、black-forest-labs/flux-3-image 采用官方博客和版本日志。krea/krea-2-{large,medium}、luma-labs/luma-uni-1 及 max、xai/grok-imagine-video-1-5 及 lite 仅更正 releaseUrl。
+- content/reports/deepseek/ 下 deepseek-coder-paper 与 deepseek-coder-v2-paper 各补表 8、10，合计 92 项。区分多语言 HumanEval 原表分、Python MBPP、程序辅助数学、CRUXEval-I/O 及不同示例数。v1.5 对比实验依据第 5 节重跑说明，保留 6.9B 原标注及提前披露依据。ise-uiuc/magicoder-technical-report 补表 4 共 14 项，括号内增强版不计入原版。
+- content/reports/ 下 google/2206-14858v2-s2-t3-6-release 和 nvidia/nvidia-audio-flamingo-2-mmau 各补 8 项。meta/meta-hubert-librispeech 与 microsoft/microsoft-wavlm-librispeech 分别收录 126、100 项 WER，保留微调数据量、划分及解码条件。fish-audio/fish-audio-openaudio-s1 和 herimor/voxtream3-seed-tts-eval 补 8 项语音指标。
+- content/reports/ 下 ath-maas/ovisocr2-technical-report 补 63 项，vis-nlp/chartgemma-report 和 chartinstruct-report 各补 33、27 项。消融实验、流水线和公开模型分列。ChartInstruct 原有三项配置从整表移至相应行，合并后的条件不变。
+- 6 份新报告、6 份补充共增 479 个值（186 自测、6 论文实测、259 对照、28 转引）。110 个目标中 17 个增加 94 项实测，目标实测 319 → 413，对照和转引 16 → 37。第二阶段 310 个固定模型中，日期 200 → 221，实测 1268 → 1362，对照和转引 94 → 130。全站 979 份报告、117435 个原表数值。
+- tests/evaluation-scores.test.ts 核对 Magicoder 两个实测版本使 HumanEval、MBPP 的 pass@1 分别增加至 189、117。tests/browser/layout.test.ts 断言 HumanEval 的 22 份 pass@1 原表含 Magicoder，排除按原表百分数记录的 DeepSeek-Coder 表 10。无前端逻辑、数据结构或发布配置更改。
+
+## 2026-12-31 · 第二阶段第二轮 · 回归用例
+
+- tests/evaluation-scores.test.ts 对照新增的 StarCoder2 和 Codestral 实测，HumanEval 的 pass@1 从 174 增至 187，MBPP 从 113 增至 115。DeepSeek 论文的原表百分数不占用 pass@1。
+- tests/browser/layout.test.ts 验证 HumanEval 的来源选项从 17 份增至 21 份，并逐项断言新增的四个来源 ID，避免把 Python、多语言和中间填充混为一组。EvalPlus 默认表仍为原来的 125 条。
+
+## 2026-12-31 · 第二阶段第二轮 · 模型日期与原表回查
+
+- 在 PR #198 的 6f300b7a 上按首轮 310 个固定 ID 重算。已有 169 个正式发布日期，缺日期 141 个（15、29、51、46），纠正此前口头误报的 151。链接、文件创建日、模型后缀和系列公告不能单独证明具体版本的发布日期。
+- 修改 content/models/ 下 33 份档案。bytedance 的两个 Dreamina 版本改用产品直链，已证实型号，未从后缀推日。其余 31 份补正式发布日期和对应入口，分布在 ai-singapore、ai2、amap-cvlab、boson-ai、cartesia、coqui、datalab、elevenlabs、fish-audio、google、hugging-face、ideogram、kingdomai、klingai、meta、microsoft、nanonets、salesforce、utter 和 uukuguy。Phi-3.5 Mini 与 MoE 采用 8 月 22 日微软明确点名的正式公告日，权重已有更早讨论。HuBERT Base LS960 和 MiniMax Speech 2.8 两个变体的证据未到具体版本，撤回候选日期。没有剔除可核实身份和原表的模型。
+- content/reports/ 中新增 16 份报告。deepseek/deepseek-vl2-paper、llava/llava-onevision-paper、llava/llava-video-paper、opengvlab/internvl25-paper、qwen/qwen2-vl-paper、qwen/qwen-image-paper 对齐图文、视频与生成评测的原始行列。区分字幕、测试集、训练阶段和 RL 变体。tencent/youtu-parsing-paper 与 youtu-parsing-omni-paper、lighton/lightonocr-2-olmocr、doctron/ocrverse-omnidocbench-v15 保留版本、总分和原报误差，榜单引用不重计为实测。ai2/ai2-tulu-3-card、baichuan/baichuan-omni-1-5-report、bigcode/bigcode-starcoder2-instruct-release、microsoft/microsoft-phi-35-release、mistral/mistral-codestral-22b-release、utter/eurollm-22b-2512-english 记录原表角色、条件与覆盖范围。
+- 同目录修订 8 份报告。amap-cvlab/abot-ocr-technical-report、datalab/surya-ocr-2-5-card 补提前披露依据。moonshot-ai/kimi-vl-paper 补 Video-MME 两种字幕条件。deepseek/deepseek-coder-v2-paper 补表 3 的 Python 列，依 §4.1 区分自测和复测。inclusionai/ming-lite-omni-image-card 与 ming-lite-omni-ocr-report 区分模型卡及论文，避免重复。lai-wei/paper-zoombench-results、shengbang-tong/paper-cv-bench-results 补查原表。
+- 原表净增 1,347 个值，含 331 个自测、9 个复测、12 个独立论文实测和 995 个对照。310 个模型中实测由 1,087 增至 1,268，对照由 49 增至 94。28 个模型增加实测，另 12 个只增加对照。已核实发布日期 200 个，仍缺 110 个。既有成绩键、值、关联对象、角色、指标与条件不变。所有编号和来源见 PR 核查记录。未新增原图、PDF、网页副本或手写前端索引。
+## 2026-12-31 · 第二阶段 · 逐项核查与前端回查
+
+- content/models 下 anthropic、moonshot-ai、mistral 核对首发入口。content/reports 下 hugging-face/vendor-pusht-results.json 改引实际含 500 轮及四个值的首版，bigcode、bud-ecosystem、google 分开不同论文与补充披露。
+- amap-cvlab、ath-maas、datalab、inf、teleai、fireredteam、logics-mllm 在各报告中分别记载文档版本和评测配置。moonshot-ai、swiss-ai-initiative、inclusionai、vis-nlp、zhifeixie 补入模型配置与分项，保留原名和对照，详细路径见本轮提交。
+- IBM Granite Docling V2 两款、TeleOCR、WizardCoder 和 Audio-Reasoner 的原作者论文均先于模型正式发布。content/reports 下 ibm、teleai、wizardlm、zhifeixie 四份报告的 12 个值补行级证据，分别保留披露日与模型日。MODEL_SCORE_STANDARD.md 明确该边界。scripts/evaluation-scores.ts 把原来仅在测试运行的先后检查移到生成阶段，只允许有独立发布链接和版本说明的同厂自测提前披露。
+- tests/evaluation-scores.test.ts 测提前披露与误绑拦截，更新 HumanEval、MBPP 与两项网页任务新增的分组计数，FLEURS 按具体来源核对原表名、WER 和 BLEU 的方向。tests/browser/layout.test.ts 同步 17 个 HumanEval 来源，保留默认 125 根柱的断言。Qwen2 四表共 208 个值、10 处缺测分别断言。
+- 以 a2e9f3c9 为本轮起点，固定检查 310 个模型，展示值从 808 增至 1,136。逐项证据与缺口记录在 PR #198，不另建内容索引、不保存网页和论文。
+
+## 2026-12-31 · 第二阶段 · 原表核对与条件补录
+
+- content/models 下按各厂正式版本说明核准 LLaVA-Video、Apertus、GPT、Granite、Voxtral 等 14 份档案，以及 MAGI-2、FLUX 3 Image Klein、四个语种的 Phonon 40m。语言专版沿用各自 ID。
+- content/reports 下 qwen、bytedance、ai2、hugging-face 扩充 Qwen2 原矩阵、区分 UI-TARS 尺寸、记录 MolmoWeb2 分阶段实验、订正 PushT 的原权重说明。deepseek、m-a-p、tencent 区分 Python 原版、增强测试及多轮条件。
+- google、microsoft、anthropic、salesforce 分别按报告版本补实测与对照。xwin-lm、wizardlm、inf、hugging-face、prime-rl、uukuguy 采用固定论文或固定版模型卡，报告披露与模型日期独立。详细文件按各提交列出，合并输入通过 npm run validate。
+
+## 2026-12-31 · 第二阶段 · 首轮档案与原始成绩
+
+- content/models 下按官方发布记录分组核对 68 个档案，覆盖通义、DeepSeek、Google、Salesforce、AI2 等。替换 CodeT5+ 失效出处，保留无法精确到日的空日期。按官方名称订正 Stable Code 3B、Audio-Reasoner-7B、Code Millenials 34B。每批路径随对应提交列出。
+- content/reports 下 probayes-openvalue-la-poste、baidu、gengluo-li、ling-fu、blink 五份报告按原表与模型卡回绑三款模型共十个值，保留行号、来源及原值。qwen/codeqwen1-5-release.json 分开 0-shot、3-shot 与 SWE-bench，增强版未混入。bud-ecosystem/code-millenials-34b-release.json 仅采用发布公告明确披露的 HumanEval pass@1。
+- 修复后 43 项成绩测试、3,481 页构建、两项浏览器定位回归通过。原始材料仅保留出处，不落盘。
+
+## 2026-12-31 · 模型成绩精确跳转
+
+- scripts/score-pages.ts 传递成绩 ID。src/preview/ScoreBoard.vue 和 scoreTasks.ts 还原相应指标、原表与分项，转引及对照打开来源。ModelEvidence.vue 按批次和原始行归并未绑定对象的多个指标。
+- tests/browser/layout.test.ts 验证 FinanceMath 刷新、KOR-Bench 同行七项和手机端来源。
+
+## 2026-12-31 · 快照与矩阵校验
+
+- scripts/evaluation-scores.ts 以披露日优先、缺失时按系列和留存日去重。厂商实测约束移到原表，允许只有对照的列。scripts/content-pipeline.ts 不为纯对照生成空图。
+- tests/report-matrix.test.ts 覆盖跨期、同期镜像、已知发布日期和稀疏列。MODEL_SCORE_STANDARD.md 统一批次键和校验边界，补 Meta 示例日期。
+
+## 2026-12-31 · 第一阶段 · 矩阵表头与刷新定位
+
+- scripts/score-matrix.ts 固定表头和首列，在窄屏优先展示两列分数。scripts/score-pages.ts 只在矩阵报告页加载定位脚本，避免浏览器刷新仅恢复外层页面、丢失表内滚动位置。tests/browser/layout.test.ts 增加连续三次刷新后表头与单元格同时可见的回归检查。
+- 修复前 16 次刷新复现 2 次回到首列，注入修复后 35 次均定位正确。对照原图、厂商表格和论文，重新从生成器逐项核对本轮 1,045 个值，无剩余数值差异。核查限本轮已收录范围，不代表 397 个模型均已完成来源审核。
+
+## 2026-12-31 · 第一阶段 · 窄屏来源与全站链接核对
+
+- scripts/score-pages.ts 在窄屏将条件和原始出处移到成绩下方，报告日期和来源同列。索引和长表共用查找逻辑。tests/browser/layout.test.ts 增加来源无需横滑和手机刷新定位检查。
+- 本地复核 1,620 个模型页、916 个报告页和 1,693 个批次锚点。51,937 个模型成绩链接均指向对应报告、评测和数值。报告中 114,790 个展示位置含 5 个复用位置，原始值仍为 114,785 个。构建、50 项浏览器回归通过。
+
+## 2026-12-31 · 第一阶段 · 原表展示与成绩直达
+
+- scripts/score-matrix.ts 新增按原表轴向绘制的矩阵，分组原图仅作外链。自测与对照分色，缺测为横线，数值、条件与来源逐列查索引。scripts/score-html.ts 复用链接转义、角色和参评对象展示，src/preview/scores.ts 共用条件文案。
+- scripts/score-pages.ts 让模型来源直达报告的具体成绩，保留旧批次锚点和报告 ID 搜索，长表支持独立筛选。scripts/evaluation-scores.ts 收回仅供内部使用的展开接口。tests/browser/layout.test.ts 覆盖两种轴向、分组、缺测、零分、刷新定位及长表筛选。
+- 首轮构建验证 3,481 个静态页，481 项项目测试、11 项 Python 测试、三项报告页浏览器检查通过。
+
+## 2026-12-31 · 第一阶段 · 逐格纠正 Yi 报告的对照列
+
+- content/reports/01-ai/yi-1-5-release.json 对照固定模型卡 741a657 的四张图，放大复核后修正 Base 17 项及 Chat 1 项。包括 Qwen1.5-32B 的 MMLU 74.3 → 73.7、Llama-3-8B 的 GSM8K 50.8 → 54.7、Llama-3-8B-Instruct 的 HumanEval 61.4 → 61.6。按原文保留 Qwen1.5-7B 的 BBH 13.3。
+- 18 项均为 comparison，不改变模型实测、卡片排名及引用键。在内存中仅回滚这 18 个值，全部展开批次和两类索引的规范化摘要与 81fed49c 完全一致。
+
+## 2026-12-31 · 第一阶段 · Qwen 与 Llama 原表
+
+- content/reports/qwen/qwen2-small-release.json、qwen2-5-small-release.json 分别还原两张小模型表。按官网模型横排，保留 154 个值和 Qwen2 六个缺测位置，旧代和竞品保留原角色。
+- content/reports/meta/meta-llama32-text.json 还原两张英文表的 27 个值，按列保留示例数、评分方式和版本。与两篇发布博客、Llama 固定修订逐格核对。四份矩阵迁移完毕，1,693 个展开批次、模型和评测索引与迁移前一致。
+
+## 2026-12-31 · 第一阶段 · Yi-1.5 矩阵试点
+
+- content/reports/01-ai/yi-1-5-release.json 将十个批次合为 Chat 与 Base 两张矩阵，保留 23 个参评配置、116 个已有数值、四个原图分组与官方直链。按模型卡顺序先 Chat 后 Base，列和模型行沿用各自原顺序。
+- 格式迁移后全部展开批次、模型和评测索引按键规范化摘要均与 81fed49c 一致。另发现部分对照值与固定版本原图有差异，留待独立复核修正。
+
+## 2026-12-31 · 第一阶段 · 统一解析和引用保护
+
+- scripts/evaluation-scores.ts 校验矩阵列、分组、行、空值与条件，按列还原原批次，沿用原有角色、去重、指标和范围校验。scripts/score-pages.ts 暂用统一展开入口保证单榜视图可读取矩阵。
+- scripts/content-maintenance.ts 从评测索引追溯引用，避免误删只在列出现的评测。tests/directory-maintenance.test.ts、tests/report-matrix.test.ts 覆盖删除拦截、条件冲突、同指标工具列、零分、缺测、误差、排名与对照。vue-tsc 和 46 项专项测试通过。
+
+## 2026-12-31 · 第一阶段 · 跨评测共表规范
+
+- MODEL_SCORE_STANDARD.md 升级至 V2.1，约定单榜表与矩阵的适用范围、条件、原图分组、空值、列 ID 和批次引用。模型仍限五字段。
+- MODEL_RELEASE_AUDIT_PLAN.md 同步列定位与原图直链规则。以 81fed49c 的 916 份报告、1,693 个批次、114,785 个值为迁移核对基线，本提交仅变更文档。
+
+## 2026-12-31 · 第一阶段 · UI-TARS v1
+
+- content/reports/bytedance/ui-tars-v1-release.json 按 2025-01-21 固定 README 录入 ScreenSpot Pro 总均值与全部 20 个分项、OSWorld 有值列。保留步数及 SFT、DPO 原名，不把多模态 Mind2Web 关联至原版。
+
+## 2026-12-31 · 第一阶段 · 补齐 KOR-Bench 原表分项
+
+- content/reports/kaijing-ma/paper-kor-bench.json 按论文 v3 表 2 核对 62 行原名和总体得分，补 372 个原表值。content/benchmarks/kor-bench/benchmark.json 保留总体得分为主指标，新增五个分项和越低越好的现实作答比例。
+
+## 2026-12-31 · 第一阶段 · Llama 3.2 文本模型
+
+- content/reports/meta/meta-llama32-text.json 引用 2024-09-25 官方首发版本，录入英文 Base 与 Instruct 九个可定位表块，区分示例数、评分器和 BFCL V2。3.1 8B 只作对照。未确认版本的 SQuAD、GPQA、多语 MMLU 等未混入。
+
+## 2026-12-31 · Yi 版本复核
+
+- content/reports/01-ai/yi-1-5-release.json 撤回未注明版本的 AlignBench 与 AGIEval 两个表块。AlignBench 首发图早于站内 v1.1，AGIEval 也未确认 v1.1，避免按名称推断。
+
+## 2026-12-31 · 第一阶段 · Qwen2 和 Qwen2.5 小模型
+
+- content/reports/qwen 新增两份首发博客的小模型 Base 与 Instruct 表。横线跳过，旧代及竞品只作对照；未明示子集或版本的 GPQA、TruthfulQA 等暂缓。content/models/qwen 中两代 0.5B 和 1.5B 共八份档案按发布博客补日期与链接。
+
+## 2026-12-31 · 第一阶段 · Yi-1.5 官方四图
+
+- content/models/01-ai/yi-1-5-* 六款按官方 News 补系列公开日。content/reports/01-ai/yi-1-5-release.json 按首发模型卡四张图分别录入 Base、Chat 及对照，原图只以链接定位。human-eval、mbpp、big-bench-hard 的 benchmark.json 保留原主指标并补 reportedPercent，避免推断未明示的统计口径。未混入增强版、MATH、MT-Bench、ArenaHard、AlpacaEval 2.0；Chinese SimpleQA 未确认版本，保留原始标签。
+
+## 2026-12-31 · 模型审核改用纯链接
+
+- MODEL_RELEASE_AUDIT_PLAN.md 取消本地归档、附件索引和容量管理。沿用现有模型及报告链接与表块定位，进度在 PR 记录。动态页面失效时按同版本复核。
+- 清除上次试点生成的站外 yi-1.5-pilot.zip、model-audit-54f105a9.csv 和空目录 benchmark-evidence，不保留本地原件。未改模型、成绩、站点或已有业务资源。
+
+## 2026-12-31 · 模型发布报告全量审核计划与证据留存试点
+
+- 新增 MODEL_RELEASE_AUDIT_PLAN.md。针对模型详情成绩稀疏，按 54f105a9 统计三批，定义反向查源、原表逐格复核、角色与版本核对、站外归档及验收流程。
+- 站外 benchmark-evidence 生成 model-audit-54f105a9.csv 与 yi-1.5-pilot.zip，分别用于 1,620 个模型的待审跟踪和固定版本 README、关键原图、校验清单留存。未改业务数据、网站构建与正式采集规范。
+
 ## 2026-12-31 · 维护流程覆盖缺日期报告
 
 - tests/directory-maintenance.test.ts 先验证缺披露日的厂商测试报告被拒绝，再给测试样本提供日期并校验删除保护，避免日期校验掩盖引用检查。未改业务数据。

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { seriesColors, provider } from "./scoreAppearance";
 import { sheetFor } from "./available";
-import { computed, ref, useTemplateRef } from "vue";
+import { task } from "./scoreTasks";
+import { computed, onMounted, ref, useTemplateRef } from "vue";
 import {
   ArrowUpRight,
   ChartLine,
@@ -23,7 +24,8 @@ import {
   evidenceLinks,
   score,
   context,
-  displayName,
+  labelsFor,
+  type Row,
   chartScale,
   unitLabel,
 } from "./scores";
@@ -33,7 +35,9 @@ const base = import.meta.env.BASE_URL;
 const props = defineProps<{ benchmark: string; title: string }>();
 const sheet = await sheetFor(props.benchmark);
 const metrics = metricsFor(sheet);
-const current = ref(metrics[0].metricId);
+const scoreId = new URLSearchParams(window.location.search).get("score");
+const target = scoreId ? sheet.rows.find(r => r.id === scoreId) : undefined;
+const current = ref(target?.metricId ?? metrics[0].metricId);
 const weather = props.benchmark === "weatherbench-2";
 const views = [
   ...(weather ? [{ name: "折线", icon: ChartLine }] : [
@@ -48,11 +52,20 @@ const chooser = useTemplateRef<HTMLDialogElement>("chooser");
 const evidence = useTemplateRef<InstanceType<typeof ModelEvidence>>("evidence");
 const plot = useTemplateRef<InstanceType<typeof ScorePlot>>("plot");
 const tables = computed(() => tablesFor(sheet, current.value));
-const selectedTable = ref(tables.value[0].id);
+const selectedTable = ref(target
+  ? sheet.batches[target.batchId].tableId ?? target.batchId
+  : tables.value[0].id);
 const table = computed(() => tables.value.find(t => t.id === selectedTable.value) ?? tables.value[0]);
 const subsets = computed(() => table.value.subsets);
-const subset = ref(table.value.initial);
+const subset = ref(target && subsets.value.length ? task(target) : table.value.initial);
+onMounted(() => {
+  if (!scoreId || target) return;
+  const mention = sheet.mentions?.find(r => r.id === scoreId);
+  if (mention) evidence.value?.show(mention);
+});
 const all = computed(() => inSubset(table.value.rows, subset.value));
+const labels = computed(() => labelsFor(all.value));
+const displayName = (row: Row) => labels.value(row);
 const color = computed(() => seriesColors(all.value));
 const view = ref(views[0].name);
 const first = computed(() => all.value[0]);
@@ -202,6 +215,7 @@ selectAll();
         ref="plot"
         @evidence="evidence?.show($event)"
         :sheet="sheet"
+        :label-for="displayName"
         :rows="rows"
         :color="color"
         :horizontal="view === '横排'"

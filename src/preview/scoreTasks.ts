@@ -32,27 +32,39 @@ const rowSettings = new Set([
   "visbrowse-bench",
 ]);
 
-function task(row: Row) {
+export function task(row: Row) {
   if (rowSettings.has(row.benchmarkId)) return "";
   const c = row.conditions;
   const configuration = c?.configuration?.join(" · ");
   const subset = c?.subset ?? "";
   const parts = subset.split(" · ");
   switch (row.benchmarkId) {
+    case "mdpbench":
+      if (row.batchId === "paper-mdpbench-table-7" && row.replay && !subset) return "Overall";
+      break;
+    case "gamedevbench":
+      if (row.batchId === "paper-gamedevbench-table-4" && row.replay && !subset) return "full";
+      break;
+    case "memoryarena":
+      return row.metricId === "sr" ? "" : subset;
+    case "followbench":
+      return configuration?.replace(/^Difficulty level /, "") ?? "平均";
     case "smt-comp":
       return [
         c?.framework,
         c?.datasetVersion,
         row.metricId === "winner" ? "Winners" : parts[0],
       ].join(" · ");
-    case "rbench-revidgen":
     case "finch-finworkbench":
+      return [c?.judge, subset].filter(Boolean).join(" · ");
+    case "rbench-revidgen":
     case "online-mind2web":
     case "webvoyager":
       return c?.judge ?? "";
+    case "medmcqa":
+      return c?.framework ?? (subset ? "分学科" : "");
     case "clinseek-bench":
     case "embodied-first-exam":
-    case "medmcqa":
     case "physical-engineerings-last-exam":
     case "rtaste":
     case "workbuddy-bench-office":
@@ -130,21 +142,45 @@ function task(row: Row) {
     case "vidore-v3":
     case "extractbench":
 
-    case "memoryarena":
     case "saas-bench":
     case "libero":
       return "";
-    default:
-      return [c?.datasetVersion, subset, c?.language]
-        .filter(Boolean)
-        .join(" · ");
   }
+  return [c?.datasetVersion, subset, c?.language].filter(Boolean).join(" · ");
 }
 export function displayName(row: Row) {
   const configuration = row.conditions?.configuration?.join(" · ");
   const subset = row.conditions?.subset;
-  if (row.benchmarkId === "terminal-bench-2")
-    return [row.subject.name, row.conditions?.framework, row.conditions?.effort].filter(Boolean).join(" · ");
+  if (row.benchmarkId === "univtac")
+    return row.replay?.label ?? configuration?.split(": ").at(-1) ?? row.subject.name;
+  if (["arena-hard-v2", "deepsecbench", "frames", "longbench-v2"].includes(row.benchmarkId)) {
+    const { effort, framework, configuration = [] } = row.conditions ?? {};
+    return [row.subject.name, effort, framework, ...configuration.filter(c => c !== "Style Control")]
+      .filter(Boolean).join(" · ");
+  }
+  if (row.benchmarkId === "medmcqa" && subset) return subset;
+  if (row.benchmarkId === "hotpotqa" && (row.replay?.label || configuration))
+    return row.replay?.label ?? configuration!;
+  if (["arc-agi-2", "arc-agi-3", "critpt"].includes(row.benchmarkId)) {
+    const { effort, tools } = row.conditions ?? {};
+    return [row.subject.name, effort, tools && (tools.join(" + ") || "无工具")]
+      .filter(Boolean).join(" · ");
+  }
+  if (row.benchmarkId === "or-bench" && configuration)
+    return [row.subject.name, configuration.replace("temperature ", "T=")].join(" · ");
+  if (row.benchmarkId === "ifbench" && configuration)
+    return [row.subject.name, configuration.replace(" constraints per instance", " 约束/题")
+      .replace(" instances per constraint", " 题/约束")].join(" · ");
+  if (row.benchmarkId === "dpg-bench" && row.conditions?.configuration?.includes("SD v1.5 backbone"))
+    return [row.subject.name, ...row.conditions.configuration.filter(c => !["SD v1.5 backbone", "140,000 optimization steps"].includes(c)).map(c =>
+      c.replace("Text encoder ", "").replace("Timestep aware: ", "t="))].join(" · ");
+  if (["big-bench-hard", "mmlu", "mmlu-pro"].includes(row.benchmarkId) ||
+      (row.benchmarkId === "fleurs" && row.metricId === "retrievalPrecisionAt1"))
+    return [row.subject.name, configuration].filter(Boolean).join(" · ");
+  if (["terminal-bench-2", "terminal-bench-2-1", "terminal-bench-4", "swe-bench-verified", "swe-bench-pro", "deep-swe-v1-1"].includes(row.benchmarkId))
+    return [...new Set([row.subject.name, row.conditions?.framework, row.conditions?.effort,
+      row.conditions?.configuration?.find(value => /^(提交 |TTS )/.test(value)),
+    ].filter(Boolean))].join(" · ");
   if (rowSettings.has(row.benchmarkId))
     return [row.subject.name, subset].filter(Boolean).join(" · ");
   switch (row.benchmarkId) {

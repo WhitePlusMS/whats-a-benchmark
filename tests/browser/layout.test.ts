@@ -1366,23 +1366,29 @@ test("成绩从首页卡片进入详情，无独立成绩目录", async (t) => {
   assert.ok(!(await readdir("dist")).includes("scorecards"));
 });
 
-test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t) => {
+test("NL2Repo-Bench 首页与详情同源，逐表核对全部成绩和引用", async (t) => {
   const page = await visit("/?q=NL2Repo-Bench");
   t.after(() => page.close());
   const card = page.locator(".benchmark-card:visible").filter({
     has: page.locator('a.card-title[href="/benchmarks/nl2repo-bench/"]'),
   }).first();
   await card.locator(".score-readout").waitFor();
-  assert.equal(await card.locator(".mini-plot button").count(), 1);
+  assert.equal(await card.locator(".mini-plot button").count(), 12);
   await card.locator(".score-readout").click();
   const board = page.locator("#results .board");
+  const metric = board.getByLabel("选择指标");
+  await metric.waitFor();
+  assert.equal(await metric.inputValue(), "meanTestPassRate");
+  assert.equal(await board.locator(".column").count(), 12);
+  await metric.selectOption("score");
   const select = board.getByLabel("原始成绩表");
   await select.waitFor();
-  assert.equal(await select.locator("option").count(), 4);
+  const rowCounts = [1, 1, 1, 1, 1, 4, 1, 2, 3, 2, 1, 1];
+  assert.equal(await select.locator("option").count(), rowCounts.length);
   assert.equal(await board.locator(".column").count(), 1);
   await board.getByLabel("表格").click();
   const urls = new Set<string>();
-  for (const [index, count] of [1, 2, 3, 2].entries()) {
+  for (const [index, count] of rowCounts.entries()) {
     await select.selectOption({ index });
     const links = await board.locator("tbody td:nth-child(4) a").evaluateAll(
       nodes => nodes.map(n => n.getAttribute("href")),
@@ -1391,7 +1397,13 @@ test("NL2Repo-Bench 首页与详情同源，四表八条均可查看", async (t)
     assert.equal(new Set(links).size, 1);
     urls.add(links[0]!);
   }
-  assert.equal(urls.size, 4);
+  assert.equal(urls.size, rowCounts.length);
+  const rednote = board.locator('tbody tr').filter({
+    has: page.locator('a[href^="https://huggingface.co/dots-studio/dots3-note-prev/"]'),
+  });
+  await select.selectOption("dots3-note-prev-card-t1-nl2repo-bench");
+  assert.equal(await rednote.count(), 1);
+  assert.match(await rednote.locator("td:nth-child(2)").innerText(), /^49\.8%?$/);
 });
 
 test("WeatherBench 按气压层切换，预报时长沿横轴展开", async (t) => {
@@ -1422,7 +1434,22 @@ test("原表行标记不拆图，原表任务切换后同步刷新成绩", async
   assert.equal(await board.getByLabel("测试子集").count(), 0);
   const sources = board.getByLabel("原始成绩表");
   assert.equal(await sources.inputValue(), "evalplus-humaneval-base-chat");
-  assert.equal(await sources.locator("option").count(), 4);
+  const options = await sources.locator("option").evaluateAll(items =>
+    items.map(item => item.getAttribute("value")),
+  );
+  const humanEval: { rows: { metricId: string; batchId: string }[] } = JSON.parse(
+    await readFile(".generated/scores/by-benchmark/human-eval.json", "utf8"),
+  );
+  const batches = humanEval.rows.filter(row => row.metricId === "pass@1").map(row => row.batchId);
+  assert.deepEqual(options.sort(), [...new Set(batches)].sort());
+  assert.ok(options.includes("magicoder-deepseek-table-4-human-eval"));
+  assert.ok(!options.includes("deepseek-coder-table-10-human-eval"));
+  assert.deepEqual(options.filter(id => id?.startsWith("mistral-codestral-")).sort(), [
+    "mistral-codestral-fim",
+    "mistral-codestral-languages",
+    "mistral-codestral-python-human-eval",
+  ]);
+  assert.ok(options.includes("bigcode-sc2-instruct-evalplus-human-eval"));
   await page.goto(origin + "/benchmarks/livecodebench-pro/#results");
   const select = board.getByLabel("测试子集");
   await select.waitFor();
@@ -1454,7 +1481,7 @@ test("成绩来源按模型跨报告查找，窄屏主图只画官方组合", as
   assert.equal(await dialog.getByLabel("查看模型").inputValue(), "claude-opus-4-5");
   assert.equal(await dialog.locator("section").count(), 2);
   assert.equal(await dialog.locator("section").first().locator(".record").count(), 13);
-  assert.equal(await dialog.locator("section").last().locator(".record").count(), 5);
+  assert.equal(await dialog.locator("section").last().locator(".record").count(), 7);
   assert.match(await dialog.innerText(), /128K 思考预算/);
   assert.match(await dialog.innerText(), /Moonshot AI/);
   assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -1519,6 +1546,83 @@ test("详情误差棒按同一刻度绘制，切换横竖、导出与切表保�
   assert.ok(await board.locator(".score-bar").count() > 0);
 });
 
+test("发布原表保留分组、行列方向与缺测，模型链接精确落到对应成绩", async t => {
+  const page = await visit("/models/yi-1-5-6b/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: "dark" });
+  for (const [report, count] of [
+    ["yi-1-5-release", 6], ["paper-kor-bench", 7], ["organizer-supergpqa-v4", 20],
+  ] as const) {
+    assert.equal(await page.locator(`tbody tr a[href*="/reports/${report}/#"]`).count(), count);
+  }
+  const key = "yi-1-5-base-gsm8k/yi-1-5-6b/accuracy";
+  assert.ok(await page.locator(`a[href$="#${key}"]`).evaluate(a => {
+    const box = a.getBoundingClientRect();
+    return box.left >= 0 && box.right <= innerWidth;
+  }));
+  await page.locator(`a[href$="#${key}"]`).click();
+  const targetVisible = () => page.waitForFunction(() => {
+    const cell = document.querySelector("td:target");
+    if (!cell) return false;
+    const box = cell.getBoundingClientRect();
+    const name = cell.closest("tr")!.querySelector("th")!.getBoundingClientRect();
+    const header = cell.closest("table")!.querySelector("thead")!.getBoundingClientRect();
+    return box.left >= name.right - 1 && box.right <= innerWidth &&
+      header.top >= 0 && box.top >= header.bottom && box.bottom <= innerHeight;
+  }, undefined, { timeout: 5000 });
+  await targetVisible();
+  for (let i = 0; i < 3; i++) {
+    await page.reload();
+    await targetVisible();
+  }
+  assert.equal(await page.locator("td:target").innerText(), "62.2%");
+  assert.equal(await page.locator(".matrix td[id]").count(), 116);
+  assert.equal(await page.locator(".matrix .group a").count(), 4);
+  assert.equal(await page.locator(".matrix img").count(), 0);
+  assert.equal(await page.locator(".matrix thead th").first().innerText(), "参评对象");
+  const heading = page.locator('[id="yi-1-5-base-gsm8k"] a');
+  assert.equal(await heading.getAttribute("href"), "../../benchmarks/gsm8k/#results");
+  await page.locator(".sheet summary").last().click();
+  assert.match(await page.locator(".sheet details").last().innerText(), /括号外/);
+  for (const [id, tables, values, missing] of [
+    ["qwen2-small-release", 6, 262, 15],
+    ["qwen2-5-small-release", 2, 74, 0],
+    ["meta-llama32-text", 2, 27, 0],
+  ] as const) {
+    await page.goto(origin + "/reports/" + id + "/");
+    assert.equal(await page.locator(".matrix").count(), tables);
+    assert.equal(await page.locator(".matrix td[id]").count(), values);
+    assert.equal(await page.locator(".matrix td.missing").count(), missing);
+    assert.equal(await page.locator(".matrix thead th").first().innerText(), "评测");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  assert.match(await page.locator(".matrix").first().innerText(), /25-shot/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test("长表只过滤当前表，保留零分和其他表的记录", async t => {
+  const page = await visit("/reports/ui-tars-v1-release/");
+  t.after(() => page.close());
+  const tables = page.locator("table");
+  assert.equal(await tables.first().locator("tbody tr").count(), 301);
+  await page.getByRole("searchbox").first().fill("QwenVL-7B");
+  assert.equal(await tables.first().locator("tbody tr:visible").count(), 21);
+  assert.match(await tables.first().innerText(), /0%/);
+  assert.equal(await tables.last().locator("tbody tr:visible").count(), 13);
+  await page.goto(origin + "/reports/paper-kor-bench/");
+  const filters = page.getByRole("searchbox");
+  assert.equal(await filters.count(), 3);
+  await filters.first().fill("Yi-1.5-6B");
+  assert.equal(await tables.first().locator("tbody tr:visible").count(), 14);
+  await filters.first().fill("Yi-1.5-6B-Chat");
+  assert.equal(await tables.first().locator("tbody tr:visible").count(), 7);
+  for (const table of [tables.nth(1), tables.nth(2)])
+    assert.equal(await table.locator("tbody tr:visible").count(), 16 * 7);
+});
+
 test("报告、模型和评测可来回追溯，手机刷新保留来源", async t => {
   const page = await visit("/reports/");
   t.after(() => page.close());
@@ -1531,8 +1635,53 @@ test("报告、模型和评测可来回追溯，手机刷新保留来源", async
   await page.reload();
   assert.ok(await page.locator('a[href*="/reports/deepseek-v4-release/#"]').count()>=14);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.locator('a[href="../../benchmarks/terminal-bench-2/#results"]').first().click();
+  await page.locator('a[href^="../../benchmarks/terminal-bench-2/?score="]').first().click();
   await page.getByRole("link",{name:"查看报告",exact:true}).click();
-  assert.equal(await page.locator("tbody tr").count(),137);
-  assert.match(await page.locator("body").innerText(), /快照留存于 2026-12-30/);
+  assert.match(page.url(), /reports\/deepseek-v4-release\/#/);
+});
+
+test("模型成绩恢复 FinanceMath 分项，未绑定的同一原表行只显示一次", async t => {
+  const page = await visit("/models/yi-1-5-34b/");
+  t.after(() => page.close());
+  await page.locator('tr[id="paper-financemath-results/row-a306ff8726b7/accuracy"] a').first().click();
+  const subset = page.getByRole("combobox", {name:"测试子集"});
+  await subset.waitFor();
+  assert.equal(await subset.inputValue(), "CoT");
+  await page.reload();
+  assert.equal(await subset.inputValue(), "CoT");
+  await page.goto(origin + "/benchmarks/kor-bench/#results");
+  await page.getByRole("button", {name:"按模型查来源"}).click();
+  const select = page.getByRole("combobox", {name:"查看模型"});
+  const labels = await select.locator("option").filter({hasText:/^Yi-Large · /}).allTextContents();
+  assert.equal(labels.length, 3);
+  assert.equal(new Set(labels).size, 3);
+  for (const label of labels) {
+    await select.selectOption({label});
+    assert.equal(await page.locator("dialog[open] .record").count(), 7);
+  }
+});
+
+test("模型目录按发布方折叠，支持组合筛选与窄屏查看", async t => {
+  const page = await visit("/models/");
+  t.after(() => page.close());
+  await page.setViewportSize({ width: 390, height: 844 });
+  const search = page.getByRole("searchbox");
+  const area = page.getByLabel("实测领域");
+  const yi = page.locator('a[href="yi-1-5-6b/"]');
+  assert.equal(await yi.count(), 1);
+  assert.ok(await yi.isHidden());
+  await search.fill("yi 1.5_6B");
+  assert.ok(await yi.isVisible());
+  await area.selectOption("embodied");
+  assert.ok(await yi.isHidden());
+  await area.selectOption("");
+  assert.ok(await yi.isVisible());
+  await search.fill("no_such_model_999999");
+  assert.equal(await page.locator("output").innerText(), "没有匹配的模型");
+  await search.fill("");
+  await page.getByRole("button", { name: "全部展开" }).click();
+  assert.ok(await yi.isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("button", { name: "全部收起" }).click();
+  assert.ok(await yi.isHidden());
 });
