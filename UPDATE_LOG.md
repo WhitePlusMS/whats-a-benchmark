@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第九批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **19 张**标记为 `主表复核无新增`（静态表/PDF/JS 包/RSC/DOM 逐格精确匹配，含 `simple-voice-queries` 官方 webp 图表目视 32/32 全对）。
+  - **1 张**标记为 `已定点核对，范围见说明`：`tau-voice-2-0-aa`（32/32 全对，活榜新增 `Qwen Audio 4 Live (alpha)` `89.6%`）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第八批 20 张只读复核卡片状态
 
 - 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
