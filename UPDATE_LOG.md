@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **17 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/JS/DOM 逐格精确匹配，0 差异/0 重复）。
+  - **3 张**标记为 `部分核对，仍需补查`：`robovqa`（图 5 为嵌入图片，HTML 仅 1/14 文本命中）、`apex-agents-1-1`（来源返回 HTTP 403）、`rle-bench`（图 8 为位图 PNG）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第九批 20 张只读复核卡片状态
 
 - 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
