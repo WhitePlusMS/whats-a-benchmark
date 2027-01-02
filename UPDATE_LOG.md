@@ -1,5 +1,17 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十八批 6 张图表 OCR 复核卡片状态
+
+- 通过文字/JS/论文与 Windows WinRT OCR 图表核验 6 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - `skillsbench`（54/54，原 `部分核对，仍需补查` → `主表复核无新增`）：9 份报告全对，Qwen API 11/12 + HF `dots-studio/dots3-note-prev` commit `09293f6` 图 `benchmark_appendix_en_reasoning.png` OCR 确认 `Skills-Bench` 行 `dots3-note Preview` 列 = 52.8。
+  - `agentehr-bench`（32/32，`部分核对` → `主表复核无新增`）：论文 28/28 + MedGemma2 Figure2 1250px 2 倍 OCR 确认 `AgentEHR` 行 Gemma 4 E4B=10.2、Gemma 4 26B=23.5。
+  - `clinseek-bench`（25/25，`已定点核对` → `主表复核无新增`）：论文 21/21 + 同一图表 OCR 确认 `ClinSeek-Bench` 行 Gemma 4 E4B=33.5、Gemma 4 26B=47.2。
+  - `deskwork-arena`（5/5，`部分核对` → `主表复核无新增`）：JS 文本 3/5（win=68、tie=25.2、nonloss=93.2）+ 图表 `knowledge-deskwork-arena.webp` OCR 确认 93.20%、68.0%、25.2%、6.8% Preview higher。
+  - `speech-agent-arena`（42/42，`部分核对` → `主表复核无新增`）：正文/flight 18 项 + 两份 Sanity PNG 图表 OCR 21 elo + 21 success 全对。
+  - `vstar-bench`（24/24，`部分核对` → `主表复核无新增`）：文本 16 项 + Ovis2.6 README PNG OCR `V*` 5/5 + MiMo `metric.jpeg` OCR `V*` 3/3。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 6 行；全表守恒保持 `172,719 + 104,623 = 277,342`，剩余 `部分核对，仍需补查` 7 → 2（`prbench`、`robotarena-infinity`，待 ocr3 图表 OCR）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十七批 19 张只读复核卡片状态
 
 - 按官方来源只读复核 19 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
