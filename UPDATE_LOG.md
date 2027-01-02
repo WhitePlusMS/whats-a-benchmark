@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第四批 20 张只读复核卡片状态
+
+- 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **18 张**标记为 `主表复核无新增`（静态表/xlsx/JS 数据块/快照逐格核对精确匹配，0 差异/0 重复；备注 `vqa-rad` 报告 `locator` 写为 `Tables 2–3`，Nature 网页索引为 `Tables 3–4`）。
+  - **2 张**标记为 `已定点核对，范围见说明`：`spatialbench-verified`（48/48 全对，活榜新增 3 项）、`aa-video-t2v`（45 行中 27 行存在持续投票 Elo 漂移）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第三批 32 张只读复核卡片状态
 
 - 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
