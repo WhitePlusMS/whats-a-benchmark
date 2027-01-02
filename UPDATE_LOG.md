@@ -1,5 +1,14 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十九批 3 张位图 OCR 复核卡片状态（清零全部待查卡片）
+
+- 通过论文文本 + 位图切片 OCR/像素测量核验最后 3 张位图卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - `prbench`（66/66，`部分核对` → `主表复核无新增`）：arXiv 2511.11562v1 表 5–6 Hard 子集 26/26 + Figure 5 `average_scores_by_field.png`（12600×4800，旋转 -45° 标签 OCR + 柱顶网格测量）Finance/Legal 40/40 在 ±0.001 内匹配。
+  - `robotarena-infinity`（42/42，`部分核对` → `主表复核无新增`）：arXiv 2510.23571v3 位图 `btscores.pdf` 6 项技能（1.328/1.2932/1.1736/1.1526/1.0819/1.0816）+ `TestsComparisonPlot.pdf` 24 项与 `DatasetsComparisonPlot.pdf` 12 项进度在 ±0.12 内匹配。
+  - `frontierscience`（20/20，`已定点核对` → `主表复核无新增`）：arXiv 2601.21165v1 两张位图 3 倍放大 WinRT OCR，`olympiad_headline_plot.png` 10/10 + `research_headline_plot.png` 10/10。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 3 行；全表守恒保持 `172,719 + 104,623 = 277,342`，剩余 `部分核对，仍需补查` 2 → 0（状态分布：`主表复核无新增` 417、`已补录，仍需逐表复核` 241、`已定点核对，范围见说明` 207、`已核行列或注释，无净增` 4）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十八批 6 张图表 OCR 复核卡片状态
 
 - 通过文字/JS/论文与 Windows WinRT OCR 图表核验 6 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
