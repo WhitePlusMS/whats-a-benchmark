@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第七批 32 张只读复核卡片状态
+
+- 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **28 张**标记为 `主表复核无新增`（静态表/PDF/JS/RSC/DOM/HF 卡片逐格精确匹配，含 `inclusionmed-index` PDF 图 4 目视 22/22 全对）。
+  - **3 张**标记为 `已定点核对，范围见说明`：`healthadminbench`（38.7 MB JSON 22/26 原值命中，其余 4 项为前端 `/135` 聚合）、`memharmbench`（24/24 全对，论文已于 2026-12-28 撤稿）、`higgsfield-arena-code-to-video-llm`（17/20 原值命中，3 项胜率待浏览器复核）。
+  - **1 张**标记为 `部分核对，仍需补查`：`frontierscience`（图 6 为位图，结构完整）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第六批 28 张只读复核卡片状态
 
 - 按官方来源只读复核 28 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
