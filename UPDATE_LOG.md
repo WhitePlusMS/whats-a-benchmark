@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 修正 Open TTS 韩语克隆 sim 错列并补齐 AgentForgetBench 表 2(b) 5 项
+
+- Open TTS Leaderboard（`Korean|clone` 分组）修正 11 条 `sim` 指标错列（原误取 `UTMOS (en)`，已按官方榜单改为 `Average SIM`），净增 0，现 2,028/2,028 项数值与 791/791 项名次对齐。
+- AgentForgetBench 按 arXiv 2612.33038v1 表 2(b)（`S4.T2`，Synthetic Factual，Rule-based）补齐 5 条缺失的 `deletedValid`（`row-e20709afef42`: `0.0`、`row-6f52fafe63f3`: `0.0`、`row-0b4a8d30665e`: `2000.0`、`row-85e16a83dcd0`: `0.0`、`row-7e025ba7992d`: `1670.4`），数值 294 → 299。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 对应两行状态与复核说明（未改动 `BENCHMARK_AUDIT.md`）。
+- 涉及文件：`content/reports/hugging-face/organizer-open-tts-leaderboard-results.json`、`content/reports/agentforgetbench/paper-agentforgetbench-results.json`、`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总 495 张待核卡片本轮新增的 65 份核查说明
 
 - 逐卡更新 21 张补录和 44 张定点证据，区分同行命中与核实列，更新第 21 至 22 轮复审和未解差异。
