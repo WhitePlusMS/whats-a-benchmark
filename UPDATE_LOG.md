@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 补齐 Open TTS KOMOS 26 项与 SQuAD F1 178 项指标
+
+- `open-tts-leaderboard`：在 `benchmark.json` 的 `metrics[]` 中新增 `komos`（`KOMOS (ko)`，`unit: "score"`，`direction: "higher"`），与 `utmos` 同级；依据 HF Space v1.8.1（`28-11-2026`）Gradio `/partial` 接口返回的韩语 `普通合成`（15 项）与 `语音克隆`（11 项）非空 `KOMOS (ko)` 值，为已存在的 26 条韩语记录补充 `komos` 数值，所有原有 2,028 项数值与 791 项名次保持不变。现有数值 2,028 → 2,054（净增 +26），有值指标数 6 → 7。
+- `squad`：在 `benchmark.json` 的 `metrics[]` 中新增 `f1`（`F1`，`unit: "percent"`，`direction: "higher"`），并按多指标规范补充 `"primaryMetricId": "exactMatch"`；依据 SQuAD 1.1 官方榜（`https://rajpurkar.github.io/SQuAD-explorer/` 第 2 张表，排除 Human Performance 行）为全部 178 条记录逐一补齐 `f1` 数值，178 项 `exactMatch` 与模型映射保持不变。现有数值 178 → 356（净增 +178），有值指标数 1 → 2。
+- 同步更新 `BENCHMARK_COMPLETENESS.csv` 两行（`open-tts-leaderboard` 2,054 / +26 / 7 指标；`squad` 356 / +178 / 2 指标），全表守恒 `172,719 + 104,623 = 277,342`（较上轮 +204），含执行框架值保持 64,850。
+- 涉及文件：`content/benchmarks/open-tts-leaderboard/benchmark.json`、`content/benchmarks/squad/benchmark.json`、`content/reports/hugging-face/organizer-open-tts-leaderboard-results.json`、`content/reports/stanford-nlp/organizer-squad-results.json`、`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+- 验证：独立 `verifier` 只读复核 PASS（0 差异）；`npm.cmd run validate` 通过（869 条目、1,207 样例、22 报告）；`npm.cmd test` 通过（488/488 通过，0 失败）。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十五批 37 张多报告卡片并完成全部 430 张复核
 
 - 按官方来源只读复核最后 37 张多报告卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`，累计完成全部 430/430 待核卡片）：
