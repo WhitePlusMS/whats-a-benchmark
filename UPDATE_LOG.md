@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十四批 20 张多报告复核卡片状态
+
+- 按官方来源只读复核 20 张多报告卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **15 张**标记为 `主表复核无新增`（多报告静态表/PDF/GitHub/HF/API 逐格精确匹配，0 差异/0 重复）。
+  - **4 张**标记为 `已定点核对，范围见说明`：`ami-meeting-corpus`（162/166，4 条旧 Open ASR 行不在实时 SSR 且 CSV 返回 401）、`multi-if`（137/141，4 项待原图）、`swe-bench-multilingual`（89/113，6 厂商稿图/JS）、`jobbench`（66/82，Meta 位图 + Qwen SPA）。
+  - **1 张**标记为 `部分核对，仍需补查`：`skillsbench`（42/54，12 项待图/SPA 复核）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十三批 30 张只读复核卡片状态
 
 - 按官方来源只读复核 30 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
