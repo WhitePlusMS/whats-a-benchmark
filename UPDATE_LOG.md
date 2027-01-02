@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第二批 60 张只读复核卡片状态
+
+- 按官方来源只读复核 60 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **51 张**标记为 `主表复核无新增`（静态表/数据块逐格核对精确匹配，0 差异/0 重复）。
+  - **8 张**标记为 `已定点核对，范围见说明`：`smt-comp`（5 份 `best-overall-*` 2,138/2,138 全对，另 89 链接未归档且 `primary` 无数值）、`squad`（EM 178/178 全对，`f1` 未建指标），以及 6 个活榜快照差异已记录（`apex-agents-pro` +12 配置/+36 值、`tax-agent-bench` +1 行 `Kimi K3.2 Flash`、`design-arena` +3 模型、`svgbench` 16 项漂移/2 项资格变更、`aa-tts-provider-voice` +1 模型、`aa-image-t2i` +1 模型）。
+  - **1 张**标记为 `部分核对，仍需补查`：`monsoon-asr`（底层 HF 数据集无鉴权返回 HTTP 401，仅完成结构核验）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 修正 Open TTS 韩语克隆 sim 错列并补齐 AgentForgetBench 表 2(b) 5 项
 
 - Open TTS Leaderboard（`Korean|clone` 分组）修正 11 条 `sim` 指标错列（原误取 `UTMOS (en)`，已按官方榜单改为 `Average SIM`），净增 0，现 2,028/2,028 项数值与 791/791 项名次对齐。
