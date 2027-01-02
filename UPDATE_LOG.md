@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十二批 55 张只读复核卡片状态
+
+- 按官方来源只读复核 55 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **51 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/JS/HTML 逐格精确匹配，含 `linuxarena` PDF p.9 Fig.2 与 `memorybench-meta` PDF p.3 目视全对）。
+  - **1 张**标记为 `已定点核对，范围见说明`：`autoform-hard`（13/13 全对，活榜新增 `#10 Kimi K3.2 Flash` `8.93%`）。
+  - **3 张**标记为 `部分核对，仍需补查`：`deeprsi`（SSR 0/8）、`lifeval`（SSR 3/5）、`deskwork-arena`（SSR 0/5，客户端渲染，内部一致性已核）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 第 23 轮复审里程碑与第十一批 22 张只读复核卡片
 
 - 按官方来源只读复核 22 张卡片（本提交 **0 数值改动**，未修改 `content/reports/`）：
