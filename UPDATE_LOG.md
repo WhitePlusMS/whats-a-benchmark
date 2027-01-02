@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 第 23 轮复审里程碑与第十一批 22 张只读复核卡片
+
+- 按官方来源只读复核 22 张卡片（本提交 **0 数值改动**，未修改 `content/reports/`）：
+  - **20 张**标记为 `主表复核无新增`（静态表/PDF/GitHub/HTML 逐格精确匹配，含 `factory-legacy-bench` 原图目视 12/12 全对）。
+  - **2 张**标记为 `部分核对，仍需补查`：`shift-crash`（A9.SS1 文本 7/11，其余 4 项 `bendRatio=1.6` 待图 26 视觉核对）、`artificial-analysis-speech-to-speech-index`（SSR 文本 6/10，其余 4 项待首图视觉复核）。
+- 同步更新 `BENCHMARK_AUDIT.md` 汇总统计（869 张卡，277,138 个数值，较基线 172,719 净增 104,419；严格区分 `来源未充分对齐` 70 张与 `同行数值匹配，待核列与范围` 72 张）并追加第 23 轮独立复审记录（`10346ff2..aaf2ec87`，本轮 swarm Gemini Helium (Medium) 只读 `verifier`）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`BENCHMARK_AUDIT.md`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十批 20 张只读复核卡片状态
 
 - 按官方来源只读复核 20 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
