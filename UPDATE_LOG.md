@@ -1,5 +1,12 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第十三批 30 张只读复核卡片状态
+
+- 按官方来源只读复核 30 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **27 张**标记为 `主表复核无新增`（多报告/单报告静态表、PDF、GitHub、API、DOM 逐格精确匹配，含 `webarena-verified` System Card PDF p.39 目视 8/8 全对）。
+  - **3 张**标记为 `已定点核对，范围见说明`：`aa-capability-indexes`（175/178，`grok-4-7` 活榜差异）、`robocoliseum-season-2`（论文 40/40，活榜 API 113/131）、`tau3-banking`（论文 130/130，AA 活榜 24/27）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第十二批 55 张只读复核卡片状态
 
 - 按官方来源只读复核 55 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
