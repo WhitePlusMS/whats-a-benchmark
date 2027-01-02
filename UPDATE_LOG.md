@@ -1,5 +1,13 @@
 # 更新说明
 
+## 2027-01-02 · 成绩完整性核查 · 汇总第三批 32 张只读复核卡片状态
+
+- 按官方来源只读复核 32 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
+  - **21 张**标记为 `主表复核无新增`（静态表/数据块/快照逐格核对精确匹配，0 差异/0 重复）。
+  - **8 张**标记为 `已定点核对，范围见说明`：`cursorbench-4`（4.0 已升级至 4.1）、`aa-wer`（63/65，2 项变更）、`vibe-code-bench-v1-1-1`（+1 `Kimi K3.2 Flash`）、`aa-image-editing`（Elo 漂移）、`excel-emb-v1-1`（活榜 +1）、`finance-agent-v2-1`（活榜 +1）、`aa-tts-controlled-voice`（58/59，#1 替换）、`vals-finance-index`（+1 `Kimi K3.2 Flash`）。
+  - **3 张**标记为 `部分核对，仍需补查`：`vending-bench-2`（SSR 仅前 9/77）、`prbench`（表 5–6 26/26 全对，图 5 40 项为位图未读）、`frontiercs-2`（前端 JS 动态计算，待浏览器复核）。
+- 涉及文件：`BENCHMARK_COMPLETENESS.csv`、`UPDATE_LOG.md`。
+
 ## 2027-01-02 · 成绩完整性核查 · 汇总第二批 60 张只读复核卡片状态
 
 - 按官方来源只读复核 60 张卡片（本提交 **0 数值改动**，未修改 `content/reports/` 与 `BENCHMARK_AUDIT.md`）：
